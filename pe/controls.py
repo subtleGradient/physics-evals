@@ -24,6 +24,11 @@ def check(results=None):
     problems = []
     rows = {r["label"]: r for r in report.summarise(results)}
     theories = results["theories"]
+    if not results.get("evals"):
+        return ["no evals were run"]
+    for required in ("noise", "lookup", "standard"):
+        if required not in rows:
+            problems.append(f"the {required} theory is missing from the results; the controls cannot be checked")
     for eval_id, e in results["evals"].items():
         noise = theories.get("noise", {}).get("results", {}).get(eval_id)
         if noise is None or noise["status"] == "declined":
@@ -46,6 +51,9 @@ def check(results=None):
             continue
         if table["counts"]["pass"] == 0:
             problems.append(f"{name}: the memorised table passes nothing (regenerate it: tools/make_lookup*.py)")
+        if reference_rows and table["counts"]["pass"] < 0.5 * reference_rows["counts"]["pass"]:
+            problems.append(f"{name}: the memorised table passes {table['counts']['pass']} evals against the "
+                            f"reference's {reference_rows['counts']['pass']}; regenerate it (tools/make_lookup*.py)")
         if reference_rows:
             for eval_id, cell in table["cells"].items():
                 if cell["status"] in ("fail", "error") and reference_rows["cells"][eval_id]["status"] == "pass":
@@ -59,7 +67,7 @@ def check(results=None):
             problems.append(f"{name}: typed digits ({table['typed_digits']}) do not stand out against the "
                             f"reference ({reference_rows['typed_digits']}); the size columns are not catching it")
     for label, row in rows.items():
-        if row["kind"] == "control":
+        if label in ("noise", "lookup", "lookup-smart"):     # the named controls, not whatever says 'control'
             continue
         for name, ok in row["probes"].items():
             if ok is False:

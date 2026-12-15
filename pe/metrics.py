@@ -94,6 +94,16 @@ def _manifest_numbers(directory):
             if parameter.get("fixed") is not None:
                 fixed += 1
                 digits += _digits(repr(float(parameter["fixed"])))
+            # A free parameter that nothing fits reaches the theory at its starting value, so the
+            # numbers that set it (init, prior bounds) are typed numbers too.
+            prior = parameter.get("prior") or {}
+            for value in (parameter.get("init"), prior.get("lo"), prior.get("hi")):
+                if value is not None and abs(float(value)) not in TRIVIAL:
+                    digits += _digits(repr(float(value)))
+        for argument in body.get("entry") or []:
+            c, d = _count_numbers(str(argument), small_integers_free=False)
+            options += c
+            digits += d
 
         def walk(node):
             nonlocal options, digits

@@ -107,12 +107,12 @@ def main(argv=None):
 def _print(results):
     rows = report.summarise(results)
     width = max(len(r["label"]) for r in rows) if rows else 10
-    print(f"\n{'theory'.ljust(width)}  pass fail none  skill  params  digits  probes(R/U/C)")
+    print(f"\n{'theory'.ljust(width)}  pass part fail none  skill  params  digits  probes(R/U/C)")
     for r in rows:
         c = r["counts"]
         flags = "".join({True: "+", False: "x", None: "?"}[r["probes"][k]]
                         for k in ("determinism", "unit_covariance", "continuity"))
-        print(f"{r['label'].ljust(width)}  {c['pass']:4d} {c['fail'] + c['error']:4d} {c['declined']:4d}  "
+        print(f"{r['label'].ljust(width)}  {c['pass']:4d} {c['partial']:4d} {c['fail'] + c['error']:4d} {c['declined']:4d}  "
               f"{r['overall_skill']:.2f}   {r['k_free']:3d}+{r['k_local']:<3d} {r['typed_digits']:6d}  {flags}")
 
 

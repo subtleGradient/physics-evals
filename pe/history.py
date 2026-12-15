@@ -13,7 +13,7 @@ HISTORY = RESULTS / "history.jsonl"
 def append(results):
     rows = report.summarise(results)
     line = {"generated": results["generated"], "commit": results.get("commit"), "evals": len(results["evals"]),
-            "theories": {r["label"]: {"pass": r["counts"]["pass"], "fail": r["counts"]["fail"] + r["counts"]["error"],
+            "theories": {r["label"]: {"pass": r["counts"]["pass"], "partial": r["counts"]["partial"], "fail": r["counts"]["fail"] + r["counts"]["error"],
                                       "none": r["counts"]["declined"], "skill": round(r["overall_skill"], 4),
                                       "params": r["k_free"] + r["k_local"],
                                       "digits": r["typed_digits"]} for r in rows}}

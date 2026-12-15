@@ -8,7 +8,8 @@ from pathlib import Path
 from .run import RESULTS, ROOT, skill
 
 KIND_ORDER = {"reference": 0, "candidate": 1, "baseline": 2, "control": 3}
-MARK = {"pass": "PASS", "fail": "FAIL", "declined": "–", "error": "ERR"}
+MARK = {"pass": "PASS", "partial": "PART", "fail": "FAIL", "declined": "–", "error": "ERR"}
+SCORED = ("pass", "partial", "fail")
 
 
 def summarise(results):
@@ -18,7 +19,7 @@ def summarise(results):
     rows = []
     for label, t in results["theories"].items():
         cells, skills, bits = {}, [], 0.0
-        counts = {"pass": 0, "fail": 0, "declined": 0, "error": 0}
+        counts = {"pass": 0, "partial": 0, "fail": 0, "declined": 0, "error": 0}
         null_passes = dagger_passes = slack_passes = 0
         k_local = 0
         no_holdout = []
@@ -30,10 +31,10 @@ def summarise(results):
                 dagger_passes += bool(r.get("no_holdout"))
                 slack_passes += bool(r.get("via_slack"))
             d_noise = (noise.get(eval_id, {}).get("anchor") or noise.get(eval_id, {}).get("median"))
-            s = skill(r.get("distance"), d_noise) if r["status"] in ("pass", "fail") else 0.0
-            if r["status"] in ("pass", "fail") and s is None:
+            s = skill(r.get("distance"), d_noise) if r["status"] in SCORED else 0.0
+            if r["status"] in SCORED and s is None:
                 s = 1.0 if r["status"] == "pass" else 0.0
-            coverage = r.get("coverage", 1.0) if r["status"] in ("pass", "fail") else 0.0
+            coverage = r.get("coverage", 1.0) if r["status"] in SCORED else 0.0
             s = (s or 0.0) * coverage
             cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p"),
                               "coverage": coverage, "no_holdout": bool(r.get("no_holdout")),
@@ -53,13 +54,13 @@ def summarise(results):
         typed_digits = static.get("literal_digits", 0) + static.get("manifest_digits", 0)
         description_bits = (8 * static.get("gzip_bytes", 0) + 32 * (k_free + k_local)
                             + 3.32 * static.get("manifest_digits", 0))
-        attempted = counts["pass"] + counts["fail"]
+        attempted = counts["pass"] + counts["partial"] + counts["fail"]
         probes = t.get("probes") or {}
         rows.append({
             "label": label, "kind": t.get("kind", "?"), "name": t.get("name", label), "counts": counts,
             "null_passes": null_passes, "dagger_passes": dagger_passes, "slack_passes": slack_passes,
             "attempted": attempted, "overall_skill": sum(skills) / max(len(skills), 1),
-            "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in ("pass", "fail"))
+            "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in SCORED)
                                 / attempted) if attempted else None,
             "k_free": k_free, "k_local": k_local, "constants": t.get("constants_used", []),
             "static": static, "typed_digits": typed_digits, "bits_explained": bits,
@@ -93,14 +94,14 @@ def markdown(results):
            "`python3 -m pe run && python3 -m pe report`. Do not edit by hand.", "",
            f"{len(evals)} evals, {len(rows)} theory variants.", "",
            "## Theories", "",
-           "| theory | kind | pass | fail | no prediction | skill (all evals) | skill (attempted) | free params | per-object params | fixed inputs | measured constants used | code lines | typed digits | gzip bytes | bits explained / bit of theory | probes: repeat / units / continuity |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "| theory | kind | pass | partial | fail | no prediction | skill (all evals) | skill (attempted) | free params | per-object params | fixed inputs | measured constants used | code lines | typed digits | gzip bytes | bits explained / bit of theory | probes: repeat / units / continuity |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         c = r["counts"]
         comp = f"{r['compression']:.2f}" if r["compression"] is not None else "n/a"
         att = f"{r['attempted_skill']:.2f}" if r["attempted_skill"] is not None else "n/a"
         st = r["static"]
-        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{_qualify(r)} | {c['fail'] + c['error']} | {c['declined']} | "
+        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{_qualify(r)} | {c['partial']} | {c['fail'] + c['error']} | {c['declined']} | "
                    f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | {st.get('fixed_parameters', 0)} | "
                    f"{len(r['constants'])} ({', '.join(r['constants']) or 'none'}) | {st.get('loc', 0)} | "
                    f"{r['typed_digits']} | {st.get('gzip_bytes', 0)} | {comp} | "
@@ -111,6 +112,8 @@ def markdown(results):
             "*null* tests, where answering zero to every question passes; † passes, where a parameter was "
             "fitted on the eval's own data; ‡ passes, which depend on or are no sharper than the uncertainty "
             "of the theory's own fitted parameters.",
+            "- **partial** means the theory answered only some of an eval's points and is consistent with "
+            "those; it is not a pass, and skill is scaled by the fraction covered.",
             "- **skill** is the fraction of the distance from knowing nothing (0) to the data's own precision (1) "
             "that a theory covers, measured in decades of root-mean-square misfit. A missing prediction counts as 0 "
             "in *all evals* and is left out of *attempted*. FAIL with high skill means close, but not at the "
@@ -146,7 +149,7 @@ def markdown(results):
             cells = []
             for l in labels:
                 cell = by_label[l]["cells"][eval_id]
-                if cell["status"] in ("pass", "fail"):
+                if cell["status"] in SCORED:
                     part = f" ({cell['coverage']:.0%} of points)" if cell.get("coverage", 1.0) < 1.0 else ""
                     dagger = ("†" if cell.get("no_holdout") else "") + ("‡" if cell.get("via_slack") else "")
                     cells.append(f"{MARK[cell['status']]}{dagger} {cell['skill']:.2f}{part}")
@@ -217,7 +220,7 @@ def details(results):
         for r in rows:
             t = results["theories"][r["label"]]
             x = t.get("results", {}).get(eval_id, {})
-            if x.get("status") not in ("pass", "fail"):
+            if x.get("status") not in SCORED:
                 continue
             for capability, statements in (t.get("assumptions") or {}).items():
                 if capability in e["capabilities"] or any(capability in str(v) for v in x.get("routes", {}).values()):
@@ -243,7 +246,7 @@ def figure(results, path):
     for j, r in enumerate(rows):
         for i, e in enumerate(evals):
             cell = r["cells"][e]
-            if cell["status"] in ("pass", "fail"):
+            if cell["status"] in SCORED:
                 grid[i, j] = cell["skill"]
     fig, ax = plt.subplots(figsize=(2.6 + 0.42 * len(rows), 1.8 + 0.2 * len(evals)), dpi=130)
     cmap = plt.get_cmap("RdYlGn").copy()

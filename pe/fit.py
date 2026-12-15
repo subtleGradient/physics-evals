@@ -21,7 +21,12 @@ from .theory import TheoryDeclined, TheoryError
 
 def _chi2(theory, ev, which="fit"):
     try:
-        return ev.evaluate_theory(theory, which).chi2
+        score = ev.evaluate_theory(theory, which)
+        coverage = score.info.get("coverage", 1.0)
+        if coverage < 1.0:
+            # a fit must not be able to improve chi2 by covering fewer points
+            return score.chi2 + 1.0e6 * round(score.n * (1.0 / coverage - 1.0))
+        return score.chi2
     except (TheoryDeclined, TheoryError, FloatingPointError, ValueError, ZeroDivisionError):
         return float("inf")
 

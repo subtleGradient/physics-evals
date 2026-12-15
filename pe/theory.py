@@ -41,6 +41,8 @@ class Parameter:
         self.init = number(raw.get("init"))
         if self.fixed is None and (self.lo is None or self.hi is None):
             raise ValueError(f"parameter {self.name}: give either 'fixed' or a prior with lo and hi")
+        if self.fixed is None and not self.lo < self.hi:
+            raise ValueError(f"parameter {self.name}: prior needs lo < hi (a single value is 'fixed')")
 
     @property
     def free(self):
@@ -94,6 +96,8 @@ ALLOWED_EXTRA_READS = {"spec"}        # and only for kind: control (the noise th
 
 CODATA_STUB = '''"""Masked by the physics-evals sandbox: theories get measured constants from ctx.const only."""
 physical_constants = {}
+_obsolete_constants = {}
+_aliases = {}
 class ConstantWarning(DeprecationWarning):
     pass
 def value(key):
@@ -143,6 +147,18 @@ def staged_files(directory):
         if path.is_file():
             out.append(relative)
     return out
+
+
+def _hidden_paths():
+    paths = ["/usr/share"] if Path("/usr/share").is_dir() else []
+    try:
+        import sympy
+        units_dir = Path(sympy.__file__).parent / "physics" / "units"
+        if units_dir.is_dir():
+            paths.append(str(units_dir))
+    except Exception:
+        pass
+    return paths
 
 
 def _scipy_codata():
@@ -199,9 +215,16 @@ class Process:
                     wrapper += ["--ro-bind-try", path, path]
                 wrapper += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind", str(stage), "/stage",
                             "--chdir", f"/stage/theories/{manifest.id}"]
+                # Hide the tables of measured values that ship with the system: scipy's CODATA
+                # table (source and compiled), sympy's unit definitions, and /usr/share (TeX
+                # isotope tables, unit databases, documentation).
                 codata = _scipy_codata()
                 if codata is not None:
                     wrapper += ["--ro-bind", str(stub), str(codata)]
+                    if (codata.parent / "__pycache__").is_dir():
+                        wrapper += ["--tmpfs", str(codata.parent / "__pycache__")]
+                for hidden in _hidden_paths():
+                    wrapper += ["--tmpfs", hidden]
                 env.update({"PYTHONPATH": "/stage/lib", "HOME": "/tmp", "TMPDIR": "/tmp", "MPLCONFIGDIR": "/tmp"})
                 for key, value in env.items():
                     wrapper += ["--setenv", key, value]
@@ -302,6 +325,7 @@ class Theory:
         self.label = self.manifest.id if variant == "default" else f"{self.manifest.id}@{variant}"
         self.catalogue = catalogue or spec.load()
         self.adapters = adapters.load_all()
+        self._sandbox = sandbox
         self.proc = Process(self.manifest, sandbox=sandbox)
         self.direct = set(self.proc.capabilities)
         unknown = self.direct - set(self.catalogue)
@@ -426,6 +450,12 @@ class Theory:
         if len(self._cache) < 20000:
             self._cache[key] = outputs
         return outputs
+
+    def restart(self):
+        """Start the theory program afresh (no memory of earlier questions)."""
+        self.proc.close()
+        self.proc = Process(self.manifest, sandbox=self._sandbox)
+        self._cache.clear()
 
     def close(self):
         self.proc.close()

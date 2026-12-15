@@ -2,7 +2,8 @@
 
 They need no data.  For a sample of each eval's questions the harness checks:
 
-determinism      the same question gets the same answer twice;
+determinism      the same question, asked again of a freshly started copy of the
+                 theory, gets the answer that was scored;
 unit covariance  the question re-asked in another coherent unit system gets the
                  same physics (a dimensional number typed into the source, or a
                  hidden dimensional parameter, breaks this);
@@ -46,20 +47,36 @@ def probe(theory, evals, seed=0, per_eval=3):
     rng = np.random.default_rng(seed)
     out = {"determinism": [0, 0], "unit_covariance": [0, 0], "continuity": [0, 0], "failures": []}
     saved_system = theory.system
+    theory.system = units.SI
+    # 1. Pick the questions and note the answers that were scored (still in the call cache).
+    plan = []
     for ev in evals:
         requests = [q for q in ev.requests() if theory.route(q.capability) is not None]
         if not requests:
             continue
-        # probe the theory's own code: direct capabilities only would miss adapter routes, so probe both
         chosen = [requests[i] for i in sorted(rng.choice(len(requests), size=min(per_eval, len(requests)),
                                                          replace=False))]
         for q in chosen:
+            try:
+                plan.append((ev, q, theory.call(q.capability, q.inputs)))
+            except (TheoryDeclined, TheoryError):
+                continue
+    # 2. Start the theory afresh, so that nothing it remembers about having been asked before
+    #    can distinguish a probe from the scored question.
+    try:
+        theory.restart()
+    except TheoryError:
+        pass
+    for ev, q, scored in plan:
+        if True:
             cap = theory.catalogue[q.capability]
             try:
                 theory.system = units.SI
                 theory._cache.clear()
                 base = theory.call(q.capability, q.inputs)
             except (TheoryDeclined, TheoryError):
+                out["determinism"][1] += 1
+                out["failures"].append({"probe": "determinism", "eval": ev.id, "request": q.key})
                 continue
 
             def check(name, function):
@@ -75,7 +92,7 @@ def probe(theory, evals, seed=0, per_eval=3):
 
             def again():
                 theory._cache.clear()
-                return _close(base, theory.call(q.capability, q.inputs), 0.0)
+                return _close(scored, base, 0.0) and _close(base, theory.call(q.capability, q.inputs), 0.0)
 
             def rescaled():
                 theory.system = units.random_system(rng)

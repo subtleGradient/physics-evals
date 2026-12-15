@@ -60,7 +60,11 @@ def _score_one(theory, ev, fit_report):
     # Distance, for skill: a prediction is charged its misfit and its own width.
     distance = math.sqrt(score.distance ** 2 + slack ** 2) if math.isfinite(score.distance) else score.distance
     routes = {c: theory.stats["routes"].get(c, "?") for c in needs}
-    return {"status": "pass" if p >= ev.pass_p else "fail", "chi2": score.chi2, "n": score.n,
+    coverage = score.info.get("coverage", 1.0)
+    status = "pass" if p >= ev.pass_p else "fail"
+    if status == "pass" and coverage < 1.0:
+        status = "partial"          # consistent on the points it covers; not a pass
+    return {"status": status, "chi2": score.chi2, "n": score.n,
             "dof": max(score.n - score.k_nuisance - score.k_local - k, 1), "p": p, "p_raw": p_raw,
             "slack": slack, "via_slack": via_slack,
             "distance": distance, "coverage": score.info.get("coverage", 1.0),
