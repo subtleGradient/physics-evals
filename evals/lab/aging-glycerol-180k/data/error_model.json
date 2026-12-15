@@ -1,0 +1,69 @@
+{
+ "sigma_X_eq": 0.0023911689952803407,
+ "sigma_X_noise": 0.00032005068336425293,
+ "X_eq_by_end_temperature": {
+  "180": [
+   -0.1284511697301049,
+   -0.12794659643684483,
+   -0.12806725456055268
+  ],
+  "184": [
+   0.49140405437100626,
+   0.4923771747804356
+  ],
+  "176": [
+   -0.7070709783984617,
+   -0.7003988831991754
+  ],
+  "178": [
+   -0.42280520110618697
+  ]
+ },
+ "how": "sigma_X_eq: pooled standard deviation of X_eq among jumps ending at the same temperature (all 8 jumps, 4 degrees of freedom); sigma_X_noise: rms deviation of a point from the chord of its neighbours (all 8 jumps, t > 10 x first sample)",
+ "pairs": [
+  {
+   "reference": [
+    178,
+    180
+   ],
+   "target": [
+    176,
+    180
+   ],
+   "dX_ref": -0.2944784,
+   "dX": -0.5775515,
+   "X_eq_ref": -0.12794659643684483,
+   "X_eq_target": -0.1284511697301049,
+   "T_end_ref": 180.0901,
+   "T_end_target": 180.0894,
+   "dT_ref": 1.9985,
+   "dT": 3.9985,
+   "files": [
+    "glycerol_178_to_180K_imeps_averaged.txt",
+    "glycerol_176_to_180K_imeps_averaged.txt"
+   ]
+  },
+  {
+   "reference": [
+    178,
+    180
+   ],
+   "target": [
+    184,
+    180
+   ],
+   "dX_ref": -0.2944784,
+   "dX": 0.6206042,
+   "X_eq_ref": -0.12794659643684483,
+   "X_eq_target": -0.12806725456055268,
+   "T_end_ref": 180.0901,
+   "T_end_target": 180.0896,
+   "dT_ref": 1.9985,
+   "dT": -3.9986,
+   "files": [
+    "glycerol_178_to_180K_imeps_averaged.txt",
+    "glycerol_184_to_180K_imeps_averaged.txt"
+   ]
+  }
+ ]
+}

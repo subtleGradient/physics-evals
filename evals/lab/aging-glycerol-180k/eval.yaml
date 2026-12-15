@@ -1,0 +1,13 @@
+id: aging-glycerol-180k
+title: "Aging of glycerol after temperature jumps to 180 K (train)"
+question: >
+  Glycerol just below its glass transition is stepped to 180 K from 178 K,
+  from 176 K and from 184 K, and its dielectric loss is followed to
+  equilibrium.  Given the relaxation curve of the 2 K jump, when do the two
+  4 K jumps (one up, one down) cross the same levels?  Theories may fit a
+  declared material constant here; it is frozen for aging-glycerol-176k-184k.
+split: train
+reference: null
+sources:
+  - cite: "L. A. Roed, T. Hecksher, J. C. Dyre, K. Niss, Generalized single-parameter aging tests and their application to glycerol, J. Chem. Phys. 150, 044501 (2019); data from the Glass and Time data repository, glass.ruc.dk/data"
+    file: "Uploads/05b_cavitation-glass-qcd-nuclear-datasets/data2/glass-rheology/roskilde_JCP150_044501_2019_glycerol_aging.zip"

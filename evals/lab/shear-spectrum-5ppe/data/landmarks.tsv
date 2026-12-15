@@ -1,0 +1,12 @@
+# Per-temperature landmarks of PPE.  f_peak, G_loss_peak: parabola through 7 points of ln G'' vs ln f.
+# sigma_ln_f_peak: half-range over parabola windows of 5, 7, 9, 11 points.
+# log10_eta: mean of the two shear-transducer methods (columns 2-3 of shearViscosity.dat) that exist.
+# sigma_log10_eta: half-range over all available methods, floored at the rms half-range (0.0589).
+T_K	f_peak_Hz	sigma_ln_f_peak	G_loss_peak_GPa	log10_eta_Pa_s	sigma_log10_eta	log10_eta_TTS	log10_eta_dc	log10_eta_helmholtz
+245.0000	7.5499172e-03	0.00774	0.353969	10.439702	0.05886	10.474986	10.404419	nan
+247.5000	4.9499184e-02	0.01155	0.327948	9.569996	0.05886	9.626647	9.513346	nan
+250.0000	2.8725751e-01	0.00769	0.309332	8.841152	0.05886	8.834569	8.847734	nan
+252.5000	1.5258974e+00	0.01202	0.291184	8.094314	0.05886	8.084683	8.103944	nan
+255.0000	7.5987790e+00	0.01041	0.275509	7.383486	0.05886	7.363683	7.403289	nan
+257.5000	3.4814265e+01	0.00841	0.262177	6.693540	0.05886	6.672248	6.714833	nan
+260.0000	1.5309757e+02	0.02100	0.249416	6.050956	0.13717	6.020919	6.080992	6.295257

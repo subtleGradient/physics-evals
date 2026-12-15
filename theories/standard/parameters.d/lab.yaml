@@ -1,0 +1,21 @@
+# Parameters of theories/standard/cap_lab.py.
+sources:
+  - cite: "B. Jakobsen, K. Niss, C. Maggi, N. B. Olsen, T. Christensen, J. C. Dyre, J. Non-Cryst. Solids 357, 267 (2011), Eq. 7 (functional form of the shear response; image of the equation in the archive, Fit/Eq7.png)"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_non_Cryst_Solids_357_267.zip"
+  - cite: "P. Debye, Polar Molecules (Chemical Catalog Company, New York, 1929): rotational diffusion of a sphere in a viscous continuum (formula quoted from memory; it contains no fitted number)"
+  - cite: "T. Hecksher, N. B. Olsen, J. C. Dyre, J. Chem. Phys. 142, 241103 (2015) and L. A. Roed, T. Hecksher, J. C. Dyre, K. Niss, J. Chem. Phys. 150, 044501 (2019): single-parameter aging (equations quoted from memory; the one constant is fitted by the harness)"
+parameters:
+  - name: shear_alpha_q
+    dims: ""
+    prior: {lo: 0.0, hi: 5.0}
+    init: 1.0
+    doc: "weight q of the power-law term in the empirical shear response of a supercooled liquid (alpha relaxation)"
+  - name: shear_alpha_exponent
+    dims: ""
+    prior: {lo: 0.2, hi: 0.8}
+    init: 0.5
+    doc: "exponent a of the power-law term in the empirical shear response"
+  - name: aging_X_const
+    dims: ""
+    prior: {lo: 0.03, hi: 3.0, log: true}
+    doc: "single-parameter-aging constant of glycerol for X = log10 of the dielectric loss at 0.1 Hz: the change of X that changes the aging rate by a factor e"

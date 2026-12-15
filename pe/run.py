@@ -43,7 +43,7 @@ def _score_one(theory, ev, fit_report):
             "dof": max(score.n - score.k_nuisance - score.k_local - k, 1), "p": p,
             "distance": score.distance, "coverage": score.info.get("coverage", 1.0),
             "fitted_here": fitted_here, "k_local": score.k_local,
-            "no_holdout": bool(set(fitted_here) and ev.fit_mask is None),
+            "no_holdout": bool(set(fitted_here) and ev.fit_mask is None and ev.split != "train"),
             "routes": routes, "seconds": round(seconds, 4), "info": score.info}
 
 

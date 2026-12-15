@@ -1,0 +1,16 @@
+id: shear-spectrum-dc704
+title: "Shear-modulus spectrum of a supercooled liquid (DC704, train)"
+question: >
+  A molecular liquid close to its glass transition has a measured steady shear
+  viscosity and a measured loss-peak frequency.  What are its storage and loss
+  shear moduli across seven decades of frequency?  (Tetramethyl-tetraphenyl-
+  trisiloxane, 210-226 K; theories may fit declared shape parameters here and
+  are tested on another liquid in shear-spectrum-5ppe.)
+split: train
+reference: standard
+liquid: DC704
+sources:
+  - cite: "T. Hecksher, N. B. Olsen, K. A. Nelson, J. C. Dyre, T. Christensen, J. Chem. Phys. 138, 12A543 (2013); data from the Glass and Time data repository, glass.ruc.dk/data"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_138_12A543.zip"
+  - cite: "B. Jakobsen, K. Niss, N. B. Olsen, J. Chem. Phys. 123, 234511 (2005) (independent campaign, used for the error model only)"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_123_234511.zip"

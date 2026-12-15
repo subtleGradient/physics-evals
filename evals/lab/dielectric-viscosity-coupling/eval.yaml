@@ -1,0 +1,14 @@
+id: dielectric-viscosity-coupling
+title: "Dielectric loss peak against viscosity in two supercooled liquids"
+question: >
+  The dielectric loss peak of a molecular liquid sits at a known frequency at
+  one temperature, where its shear viscosity is also known.  When the liquid is
+  cooled or heated and its viscosity changes by up to eight decades, where does
+  the dielectric loss peak go?  (DC704 at 214-230 K and 5PPE at 245-280 K.)
+split: test
+reference: standard
+sources:
+  - cite: "B. Jakobsen, T. Hecksher, T. Christensen, N. B. Olsen, J. C. Dyre, K. Niss, J. Chem. Phys. 136, 081102 (2012): loss-peak frequencies of several response functions"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_136_081102.zip"
+  - cite: "T. Hecksher, N. B. Olsen, K. A. Nelson, J. C. Dyre, T. Christensen, J. Chem. Phys. 138, 12A543 (2013), Fig. 11: dc shear viscosities"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_138_12A543.zip"

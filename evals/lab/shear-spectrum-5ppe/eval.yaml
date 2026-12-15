@@ -1,0 +1,15 @@
+id: shear-spectrum-5ppe
+title: "Shear-modulus spectrum of a supercooled liquid (5PPE, test)"
+question: >
+  Same question as shear-spectrum-dc704, for a chemically different liquid
+  (5-polyphenyl-4-ether, 245-260 K), with every theory parameter frozen at the
+  value fitted on DC704.  It asks whether the shape of the structural
+  relaxation is a property of viscous liquids in general.
+split: test
+reference: null
+liquid: 5PPE
+sources:
+  - cite: "T. Hecksher, N. B. Olsen, K. A. Nelson, J. C. Dyre, T. Christensen, J. Chem. Phys. 138, 12A543 (2013); data from the Glass and Time data repository, glass.ruc.dk/data"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_138_12A543.zip"
+  - cite: "B. Jakobsen, K. Niss, N. B. Olsen, J. Chem. Phys. 123, 234511 (2005) (independent campaign, used for the error model only)"
+    file: "Uploads/15_datasets-extra-hepdata-glass-cavitation/data3/glass-roskilde/roskilde_J_Chem_Phys_123_234511.zip"

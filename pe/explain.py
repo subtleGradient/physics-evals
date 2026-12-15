@@ -60,8 +60,9 @@ def explain(label, eval_token, top=12, out=print):
             out(f"  route:    {capability} <- {theory.stats['routes'].get(capability, '?')}")
         noise = (stored.get("noise", {}).get(ev.id, {}).get("anchor") or stored.get("noise", {}).get(ev.id, {}).get("median"))
         s = skill(score.distance, noise)
-        out(f"  chi2 = {score.chi2:.6g} over {score.n} points; rms pull = {score.distance:.4g}; "
-            f"p = {score.p_value():.3g} (passes at {ev.pass_p:g}); skill = "
+        verdict = "PASS" if score.p_value() >= ev.pass_p else "FAIL"
+        out(f"  {verdict}: chi2 = {score.chi2:.6g} over {score.n} points; rms pull = {score.distance:.4g}; "
+            f"p = {score.p_value():.3g} (threshold {ev.pass_p:g}); skill = "
             f"{'n/a' if s is None else format(s, '.3f')}" + (f" (noise rms pull {noise:.3g})" if noise else ""))
         if score.info:
             out(f"  info: {json.dumps(score.info, default=float)[:600]}")

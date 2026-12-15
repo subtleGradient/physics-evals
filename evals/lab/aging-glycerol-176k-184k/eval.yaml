@@ -1,0 +1,12 @@
+id: aging-glycerol-176k-184k
+title: "Aging of glycerol after 4 K and 8 K jumps to 176 K and 184 K (test)"
+question: >
+  Same question as aging-glycerol-180k at two other temperatures and for
+  larger steps: given the relaxation after a 4 K jump to 176 K (to 184 K),
+  when does the 8 K jump to the same temperature cross the same levels?
+  Every theory parameter is frozen at its value fitted at 180 K.
+split: test
+reference: null
+sources:
+  - cite: "L. A. Roed, T. Hecksher, J. C. Dyre, K. Niss, Generalized single-parameter aging tests and their application to glycerol, J. Chem. Phys. 150, 044501 (2019); data from the Glass and Time data repository, glass.ruc.dk/data"
+    file: "Uploads/05b_cavitation-glass-qcd-nuclear-datasets/data2/glass-rheology/roskilde_JCP150_044501_2019_glycerol_aging.zip"

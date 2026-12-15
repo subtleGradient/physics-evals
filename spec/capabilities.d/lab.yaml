@@ -1,0 +1,71 @@
+# Laboratory continuum physics ("lab" domain): questions where a constitutive law
+# or an equation of state of ordinary matter is the thing being tested.
+#
+# Conventions as in spec/capabilities.yaml.  Frequencies that cross the boundary
+# are ANGULAR frequencies (radians per unit time); evals convert from hertz.
+# Temperatures are absolute.
+
+continuum.viscoelastic.shear_modulus:
+  doc: |
+    Linear dynamic shear modulus G*(omega) = G' + i G'' of a viscous liquid (in
+    practice: a molecular liquid supercooled towards its glass transition)
+    under small sinusoidal shear strain at angular frequency omega, in thermal
+    equilibrium.  The liquid is characterised by two measured landmarks only:
+    its steady-state (zero-frequency) shear viscosity eta, and the angular
+    frequency omega_peak at which its loss modulus G'' is largest.  No other
+    property of the liquid is given; a theory whose constitutive law needs an
+    instantaneous shear modulus must derive it from these two
+    (for a single Maxwell element G_inf = eta * omega_peak).
+  assumes: "linear response; the liquid is in equilibrium at a fixed temperature"
+  inputs:
+    omega:      {dims: "T^-1", doc: "angular frequencies of the applied strain (array)"}
+    eta:        {dims: "M L^-1 T^-1", doc: "steady-state shear viscosity at this temperature"}
+    omega_peak: {dims: "T^-1", doc: "angular frequency of the maximum of the loss modulus G'' at this temperature"}
+  outputs:
+    G_storage: {dims: "M L^-1 T^-2", shape_like: omega, doc: "G'(omega), in-phase (elastic) part", noise: {lo: 1.0e2, hi: 1.0e11, log: true}}
+    G_loss:    {dims: "M L^-1 T^-2", shape_like: omega, doc: "G''(omega), out-of-phase (dissipative) part", noise: {lo: 1.0e2, hi: 1.0e11, log: true}}
+
+continuum.relaxation.dielectric_peak_shift:
+  doc: |
+    A dipolar molecular liquid has its dielectric loss peak (maximum of the
+    imaginary part of the permittivity) at angular frequency omega_ref when its
+    temperature is T_ref and its steady shear viscosity is eta_ref.  The same
+    liquid is brought to temperature T, where its measured steady shear
+    viscosity is eta.  At what angular frequency is the dielectric loss peak
+    now?  (This asks how molecular reorientation is tied to viscous flow,
+    without needing any molecular size.)
+  assumes: "equilibrium liquid, same pressure at both temperatures"
+  inputs:
+    T:         {dims: "K", doc: "temperatures (array)"}
+    eta:       {dims: "M L^-1 T^-1", doc: "measured steady shear viscosity at each T (array, same shape as T)"}
+    T_ref:     {dims: "K", doc: "reference temperature"}
+    eta_ref:   {dims: "M L^-1 T^-1", doc: "measured steady shear viscosity at T_ref"}
+    omega_ref: {dims: "T^-1", doc: "measured angular frequency of the dielectric loss peak at T_ref"}
+  outputs:
+    omega_peak: {dims: "T^-1", shape_like: T, doc: "angular frequency of the dielectric loss peak at each T", noise: {lo: 1.0e-6, hi: 1.0e12, log: true}}
+
+continuum.aging.jump_crossing_times:
+  doc: |
+    A glass-forming liquid held in equilibrium is taken by a sudden small
+    temperature step to a new temperature, and a quantity X is monitored while
+    the liquid ages to its new equilibrium value X_eq (here X is the decimal
+    logarithm of the dielectric loss at a fixed frequency).  The normalised
+    relaxation function is R(t) = (X(t) - X_eq) / dX, where dX is the whole
+    equilibrium change of X between the start and the end temperature
+    (X_eq(start) - X_eq(end)), so R falls from at most 1 to 0.
+    A reference jump of amplitude dX_ref was observed at times t_ref, where it
+    had the values R_ref (decreasing; the first sample is the first
+    observation, nothing is known before it).  Another jump, of amplitude dX
+    (other size or other sign), ends at the same temperature.  At what time
+    does it cross each level R?
+  assumes: "both jumps end at the same temperature and pressure; ideal (instantaneous) temperature steps"
+  inputs:
+    R_ref:  {dims: "", doc: "normalised relaxation of the reference jump at the times t_ref (array, decreasing)"}
+    t_ref:  {dims: "T", doc: "observation times of the reference jump since the step (array, same shape as R_ref)"}
+    dX_ref: {dims: "", doc: "amplitude of the reference jump in X (decimal-log units; sign: X_eq(start) - X_eq(end))"}
+    dX:     {dims: "", doc: "amplitude of the jump asked about, same convention"}
+    dT_ref: {dims: "K", doc: "temperature step of the reference jump (end minus start)"}
+    dT:     {dims: "K", doc: "temperature step of the jump asked about (end minus start)"}
+    R:      {dims: "", doc: "levels of the normalised relaxation asked about (array, within the range of R_ref)"}
+  outputs:
+    t: {dims: "T", shape_like: R, doc: "time since the step at which the jump asked about crosses each level", noise: {lo: 1.0, hi: 1.0e8, log: true}}

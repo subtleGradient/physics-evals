@@ -126,12 +126,54 @@ def markdown(results):
         if r["fatal"]:
             notes.append(f"- `{r['label']}` could not be run: {r['fatal'].splitlines()[0]}")
         if r["no_holdout"]:
-            notes.append(f"- `{r['label']}`: parameters were fitted on the same data that score "
-                         f"{', '.join(r['no_holdout'])} (no holdout).")
+            notes.append(f"- `{r['label']}`: no train eval constrains some parameter, so it was fitted on the "
+                         f"test data that score {', '.join(r['no_holdout'])} (no holdout there).")
         if r["sandboxed"] is False:
             notes.append(f"- `{r['label']}` ran without the sandbox.")
     if notes:
         out += ["## Notes", ""] + notes + [""]
+    return "\n".join(out)
+
+
+def details(results):
+    """One section per eval: every theory's numbers side by side, with delta chi2 against the reference."""
+    rows = summarise(results)
+    out = ["# Results in detail", "",
+           f"Generated {results['generated']}. One section per eval. D is the root-mean-square pull "
+           "(1 = as good as the data). The last column is chi-squared minus the reference theory's.", ""]
+    for eval_id, e in results["evals"].items():
+        noise = results.get("noise", {}).get(eval_id, {})
+        out += [f"## {e['domain']}/{eval_id}", "", e["title"] + ".  " + " ".join(str(e.get("question", "")).split()), "",
+                f"{e['n']} points; split: {e['split']}; reference: {e['reference'] or 'none (open problem)'}; "
+                f"passes at p >= {e['pass_p']:g}; noise D (median over seeds) = {noise.get('median', float('nan')):.3g}; "
+                f"zero-prediction D = {noise.get('null') if noise.get('null') is None else format(noise['null'], '.3g')}.", "",
+                "| theory | verdict | chi2 | N | p | D | skill | route | parameters fitted here | chi2 - reference |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
+        reference = results["theories"].get(e["reference"] or "", {}).get("results", {}).get(eval_id, {})
+        for r in rows:
+            t = results["theories"][r["label"]]
+            x = t.get("results", {}).get(eval_id, {"status": "declined"})
+            if x["status"] == "declined":
+                continue
+            if x["status"] == "error":
+                out.append(f"| `{r['label']}` | ERROR | | | | | | | {x.get('reason', '')[:80]} | |")
+                continue
+            route = "; ".join(sorted({v.split(":")[0] if v == "direct" else v for v in x.get("routes", {}).values()}))
+            delta = ""
+            if reference.get("chi2") is not None and x.get("n") == reference.get("n") and math.isfinite(x["chi2"]):
+                delta = f"{x['chi2'] - reference['chi2']:+.4g}"
+            flags = ", ".join(x.get("fitted_here", [])) + (" (no holdout)" if x.get("no_holdout") else "")
+            if x.get("k_local"):
+                flags += f" +{x['k_local']} per-object"
+            cov = f" ({x['coverage']:.0%} of points)" if x.get("coverage", 1.0) < 1.0 else ""
+            chi2 = f"{x['chi2']:.5g}" if math.isfinite(x["chi2"]) else "inf"
+            out.append(f"| `{r['label']}` | {MARK[x['status']]}{cov} | {chi2} | {x['n']} | {x['p']:.3g} | "
+                       f"{x['distance']:.3g} | {r['cells'][eval_id]['skill']:.2f} | {route} | {flags} | {delta} |")
+        silent = [r["label"] for r in rows
+                  if results["theories"][r["label"]].get("results", {}).get(eval_id, {"status": "declined"})["status"] == "declined"]
+        if silent:
+            out += ["", "No prediction: " + ", ".join(f"`{s}`" for s in silent) + "."]
+        out.append("")
     return "\n".join(out)
 
 
@@ -173,6 +215,7 @@ def write(results=None):
     if results is None:
         results = json.loads((RESULTS / "latest.json").read_text(encoding="utf-8"))
     (ROOT / "LEADERBOARD.md").write_text(markdown(results) + "\n", encoding="utf-8")
+    (RESULTS / "DETAILS.md").write_text(details(results) + "\n", encoding="utf-8")
     try:
         figure(results, RESULTS / "skill-matrix.png")
     except Exception as error:    # a missing plotting backend must not block the table
