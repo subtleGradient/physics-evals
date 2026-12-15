@@ -1,0 +1,31 @@
+1. numbers of the medium
+   reduced Planck energy = 2.4353e+27 eV
+   alpha = (a0 M_Pl / Lambda^2)^(1/3) = 2.522   for a0 = 1.2e-10 m/s^2, Lambda = 0.2 meV
+   Lane-Emden n = 1/2: surface at x_1 = 2.7527, central over mean density = 1.8351
+   m = 0.6 eV, Lambda = 0.2 meV:  alpha = 2.522 (recalled formula 2.515);  1e12 Msun condensate: R = 125.8 kpc (recalled formula 158 kpc, ratio 1.2574; pi^(1/5) = 1.2573),  rho_c = 1.49e-23 kg/m^3 = 2.20e+05 Msun/kpc^3
+   m = 1.0 eV, Lambda = 1.0 meV:  alpha = 0.863 (recalled formula 0.860);  1e12 Msun condensate: R = 35.8 kpc (recalled formula 45 kpc, ratio 1.2574; pi^(1/5) = 1.2573),  rho_c = 6.47e-22 kg/m^3 = 9.56e+06 Msun/kpc^3
+
+2. galaxies/sparc-rotation-curves, dev split (104 galaxies): pooled chi2/n and median galaxy chi2/n
+   baryons + phonon force + condensate gravity (as implemented)   pooled   6.37   median  2.26
+   baryons + phonon force                                         pooled   4.93   median  2.22
+   baryons + condensate gravity                                   pooled  20.41   median  7.41
+
+3. share of V^2 at the last measured radius, median over dev galaxies (10th-90th percentile)
+   baryons              0.17  (0.11-0.28)
+   phonon force         0.77  (0.59-0.85)
+   condensate gravity   0.03  (0.01-0.19)
+   condensate edge: median 93 kpc (59-253);  halo mass: median 2.3e+11 Msun (2.3e+10-3.3e+13)
+
+4. galaxies/kids-lensing-rar: predicted / measured 4 G DeltaSigma
+   baryons 1.38e+10 Msun, halo 3.70e+11 Msun, condensate edge 103 kpc:
+      R [kpc]       39     52     69     92    122    162    215    285
+      pred/meas   0.25   0.24   0.30   0.82   0.70   0.76   0.57   0.70
+   baryons 3.72e+10 Msun, halo 8.67e+11 Msun, condensate edge 122 kpc:
+      R [kpc]       36     48     64     85    113    150    200    265
+      pred/meas   0.31   0.31   0.32   0.63   1.11   1.44   0.52   0.57
+   baryons 6.03e+10 Msun, halo 1.69e+12 Msun, condensate edge 140 kpc:
+      R [kpc]       46     62     82    109    144    191    254
+      pred/meas   0.33   0.28   0.54   1.02   1.73   1.48   0.81
+   baryons 9.12e+10 Msun, halo 3.46e+12 Msun, condensate edge 161 kpc:
+      R [kpc]       57     76    101    134    177    236
+      pred/meas   0.35   0.43   0.75   1.60   2.00   1.34
