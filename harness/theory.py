@@ -29,9 +29,22 @@ class TheoryError(Exception):
     pass
 
 
-def discover(include_fixtures=True):
-    names = sorted(path.parent.name for path in paths.THEORIES.glob("*/theory.yaml"))
-    return [name for name in names if include_fixtures or not name.startswith("_")]
+def discover(include_fixtures=True, valid_only=True):
+    """Names of the theories.  A theory whose manifest does not load is reported and skipped,
+    so that one half-written theory cannot stop everybody else's run."""
+    names = sorted(path.parent.name for path in paths.THEORIES.glob("*/theory.yaml") if not path.parent.name.startswith("_tmp_"))
+    names = [name for name in names if include_fixtures or not name.startswith("_")]
+    if not valid_only:
+        return names
+    good = []
+    for name in names:
+        try:
+            load_manifest(name)
+            good.append(name)
+        except (TheoryError, yaml.YAMLError, OSError) as error:
+            import sys
+            print(f"warning: skipping theory {name}: {error}", file=sys.stderr)
+    return good
 
 
 def load_manifest(name):
