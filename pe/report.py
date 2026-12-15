@@ -34,7 +34,8 @@ def summarise(results):
             coverage = r.get("coverage", 1.0) if r["status"] in ("pass", "fail") else 0.0
             s = (s or 0.0) * coverage
             cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p"),
-                              "coverage": coverage, "no_holdout": bool(r.get("no_holdout"))}
+                              "coverage": coverage, "no_holdout": bool(r.get("no_holdout")),
+                              "via_slack": bool(r.get("via_slack"))}
             skills.append(s or 0.0)
             if r["status"] == "pass" and d_noise and math.isfinite(d_noise) and d_noise > 1 and r.get("distance") is not None:
                 # points used up by parameters fitted on this very eval explain nothing
@@ -45,9 +46,11 @@ def summarise(results):
                 no_holdout.append(eval_id)
         static = t.get("static", {})
         params = t.get("parameters", {})
-        used = set(t.get("parameters_used", []))
-        k_free = sum(1 for name, p in params.items() if p.get("free") and name in used)
-        description_bits = 8 * static.get("gzip_bytes", 0) + 32 * (k_free + k_local)
+        # counted from what the fit observed (which evals respond), never from the theory's own report
+        k_free = sum(1 for name, p in params.items() if p.get("free") and p.get("responds"))
+        typed_digits = static.get("literal_digits", 0) + static.get("manifest_digits", 0)
+        description_bits = (8 * static.get("gzip_bytes", 0) + 32 * (k_free + k_local)
+                            + 3.32 * static.get("manifest_digits", 0))
         attempted = counts["pass"] + counts["fail"]
         probes = t.get("probes") or {}
         rows.append({
@@ -57,7 +60,8 @@ def summarise(results):
             "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in ("pass", "fail"))
                                 / attempted) if attempted else None,
             "k_free": k_free, "k_local": k_local, "constants": t.get("constants_used", []),
-            "static": static, "bits_explained": bits, "description_bits": description_bits,
+            "static": static, "typed_digits": typed_digits, "bits_explained": bits,
+            "description_bits": description_bits,
             "compression": bits / description_bits if description_bits else None,
             "probes": {k: (probes.get(k, {}).get("ok") if probes.get(k, {}).get("total") else None)
                        for k in ("determinism", "unit_covariance", "continuity")},
@@ -81,17 +85,17 @@ def markdown(results):
            "`python3 -m pe run && python3 -m pe report`. Do not edit by hand.", "",
            f"{len(evals)} evals, {len(rows)} theory variants.", "",
            "## Theories", "",
-           "| theory | kind | pass | fail | no prediction | skill (all evals) | skill (attempted) | free params | per-object params | measured constants used | code lines | typed digits | gzip bytes | bits explained / bit of theory | probes: repeat / units / continuity |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "| theory | kind | pass | fail | no prediction | skill (all evals) | skill (attempted) | free params | per-object params | fixed inputs | measured constants used | code lines | typed digits | gzip bytes | bits explained / bit of theory | probes: repeat / units / continuity |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         c = r["counts"]
         comp = f"{r['compression']:.2f}" if r["compression"] is not None else "n/a"
         att = f"{r['attempted_skill']:.2f}" if r["attempted_skill"] is not None else "n/a"
         st = r["static"]
         out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{' (' + str(r['null_passes']) + ' null)' if r['null_passes'] else ''} | {c['fail'] + c['error']} | {c['declined']} | "
-                   f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | "
+                   f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | {st.get('fixed_parameters', 0)} | "
                    f"{len(r['constants'])} ({', '.join(r['constants']) or 'none'}) | {st.get('loc', 0)} | "
-                   f"{st.get('literal_digits', 0)} | {st.get('gzip_bytes', 0)} | {comp} | "
+                   f"{r['typed_digits']} | {st.get('gzip_bytes', 0)} | {comp} | "
                    f"{_flag(r['probes']['determinism'])} / {_flag(r['probes']['unit_covariance'])} / "
                    f"{_flag(r['probes']['continuity'])} |")
     out += ["", "Reading the columns:", "",
@@ -103,8 +107,12 @@ def markdown(results):
             "in *all evals* and is left out of *attempted*.",
             "- **free params** are fitted by the harness on train evals only; **per-object params** are fitted "
             "inside an eval (one set per galaxy, for example).",
-            "- **typed digits** counts the significant digits of numeric literals in the theory's source. A "
-            "memorised table needs about as many as the data it reproduces.",
+            "- **fixed inputs** are numbers the theory declares and does not fit (measured masses, chosen "
+            "integers). They are visible in its manifest and their digits are counted.",
+            "- **measured constants used** is observed by perturbing each constant and watching the answers.",
+            "- **typed digits** counts the significant digits of numeric literals in everything the theory can "
+            "read (source, strings, bundled data files) plus its fixed inputs and variant options. A memorised "
+            "table needs about as many as the data it reproduces.",
             "- **bits explained / bit of theory** divides the information in the data a theory reproduces "
             "(passed evals only) by the compressed size of its source plus 32 bits per fitted parameter. It is "
             "below 1 for a table and grows with every eval an honest theory passes without new code.",
@@ -113,8 +121,9 @@ def markdown(results):
     out += ["## Results by eval", "",
             "Each cell: verdict and skill. `–` means the theory makes no prediction. † means a parameter of "
             "the theory was fitted on this eval's own data because no train eval constrains it: the verdict "
-            "then tests less than it appears to. Test evals are scored with the uncertainty of the "
-            "parameters fitted on train evals included.", ""]
+            "then tests less than it appears to. ‡ means the theory fails as a point prediction and passes "
+            "only when the uncertainty of its own fitted parameters is allowed for (at most three times the "
+            "data's uncertainty is honoured, and skill is charged for it).", ""]
     labels = [r["label"] for r in rows]
     by_label = {r["label"]: r for r in rows}
     for domain in domains:
@@ -128,7 +137,7 @@ def markdown(results):
                 cell = by_label[l]["cells"][eval_id]
                 if cell["status"] in ("pass", "fail"):
                     part = f" ({cell['coverage']:.0%} of points)" if cell.get("coverage", 1.0) < 1.0 else ""
-                    dagger = "†" if cell.get("no_holdout") else ""
+                    dagger = ("†" if cell.get("no_holdout") else "") + ("‡" if cell.get("via_slack") else "")
                     cells.append(f"{MARK[cell['status']]}{dagger} {cell['skill']:.2f}{part}")
                 else:
                     cells.append(MARK[cell["status"]])
@@ -144,6 +153,9 @@ def markdown(results):
                          f"test data that score {', '.join(r['no_holdout'])} (no holdout there).")
         if r["sandboxed"] is False:
             notes.append(f"- `{r['label']}` ran without the sandbox.")
+        libraries = r["static"].get("constant_libraries")
+        if libraries:
+            notes.append(f"- `{r['label']}` refers to a library of tabulated constants ({', '.join(libraries)}).")
     if notes:
         out += ["## Notes", ""] + notes + [""]
     return "\n".join(out)

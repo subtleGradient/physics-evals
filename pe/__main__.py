@@ -113,7 +113,7 @@ def _print(results):
         flags = "".join({True: "+", False: "x", None: "?"}[r["probes"][k]]
                         for k in ("determinism", "unit_covariance", "continuity"))
         print(f"{r['label'].ljust(width)}  {c['pass']:4d} {c['fail'] + c['error']:4d} {c['declined']:4d}  "
-              f"{r['overall_skill']:.2f}   {r['k_free']:3d}+{r['k_local']:<3d} {r['static'].get('literal_digits', 0):6d}  {flags}")
+              f"{r['overall_skill']:.2f}   {r['k_free']:3d}+{r['k_local']:<3d} {r['typed_digits']:6d}  {flags}")
 
 
 if __name__ == "__main__":

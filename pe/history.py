@@ -16,7 +16,7 @@ def append(results):
             "theories": {r["label"]: {"pass": r["counts"]["pass"], "fail": r["counts"]["fail"] + r["counts"]["error"],
                                       "none": r["counts"]["declined"], "skill": round(r["overall_skill"], 4),
                                       "params": r["k_free"] + r["k_local"],
-                                      "digits": r["static"].get("literal_digits", 0)} for r in rows}}
+                                      "digits": r["typed_digits"]} for r in rows}}
     with HISTORY.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(line) + "\n")
 

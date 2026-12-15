@@ -87,49 +87,169 @@ def discover(root=None):
     return sorted(p.parent for p in base.glob("*/theory.yaml"))
 
 
+# What a theory cannot see is not counted, and everything it can see is counted (pe/metrics.py
+# uses the same rule): documentation and the manifest stay outside the sandbox.
+UNSTAGED = {"README.md", "NOTES.md", "theory.yaml", "parameters.d", "docs", "__pycache__"}
+ALLOWED_EXTRA_READS = {"spec"}        # and only for kind: control (the noise theory reads the catalogue)
+
+CODATA_STUB = '''"""Masked by the physics-evals sandbox: theories get measured constants from ctx.const only."""
+physical_constants = {}
+class ConstantWarning(DeprecationWarning):
+    pass
+def value(key):
+    return float("nan")
+def unit(key):
+    return ""
+def precision(key):
+    return float("nan")
+def find(sub=None, disp=False):
+    return []
+__all__ = ["physical_constants", "value", "unit", "precision", "find", "ConstantWarning"]
+'''
+
+CANARY = r'''
+import json, os, socket, sys
+leaks = []
+for path in sys.argv[1:]:
+    try:
+        os.listdir(path) if os.path.isdir(path) else open(path).read(1)
+        leaks.append("read " + path)
+    except OSError:
+        pass
+try:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.sendto(b"x", ("192.0.2.1", 9))
+    leaks.append("udp send")
+except OSError:
+    pass
+if os.getppid() not in (0, 1) and os.path.exists("/proc/%d/cmdline" % os.getppid()) and os.getpid() > 50:
+    leaks.append("sees host processes")
+print(json.dumps(leaks))
+'''
+
+_canary_cache = {}
+
+
+def staged_files(directory):
+    """The files of a theory that are copied into its sandbox, relative to its directory."""
+    directory = Path(directory)
+    out = []
+    for path in sorted(directory.rglob("*")):
+        relative = path.relative_to(directory)
+        if relative.parts[0] in UNSTAGED or any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
+            continue
+        if path.is_symlink():
+            raise TheoryError(f"{directory.name}: symbolic links are not allowed in a theory directory ({relative})")
+        if path.is_file():
+            out.append(relative)
+    return out
+
+
+def _scipy_codata():
+    try:
+        import scipy.constants
+        path = Path(scipy.constants.__file__).parent / "_codata.py"
+        return path if path.is_file() else None
+    except Exception:
+        return None
+
+
 class Process:
-    """One running theory program.  Sandboxed with Landlock when landrun is available:
-    it can read its own directory, the SDK and the Python installation, and nothing else
-    (in particular not evals/, where the observed values live), and has no network."""
+    """One running theory program, confined.
+
+    The theory's files (minus documentation and manifest) are copied to a staging directory
+    and the program is started inside a bubblewrap container: new mount, network, IPC and PID
+    namespaces, in which only the system libraries, the staged copy, a private copy of the SDK
+    and a private /tmp exist.  The repository, the data and the home directory are not there to
+    be read; there is no network and no view of other processes.  Without bubblewrap the
+    Landlock wrapper landrun is used (files only); without either the theory runs unconfined
+    and is reported as such.  A canary checks on every start that the confinement holds."""
 
     def __init__(self, manifest, sandbox=True):
         self.manifest = manifest
-        self.sandboxed = False
+        self.sandboxed, self.sandbox, self.leaks = False, "none", []
         self.tmp = tempfile.mkdtemp(prefix=f"pe-{manifest.id}-")
-        command = list(manifest.entry)
-        # The theory sees a private copy of the SDK and nothing else of the harness.
-        lib = Path(self.tmp) / "lib" / "pe"
+        stage = Path(self.tmp) / "stage"
+        home = stage / "theories" / manifest.id
+        home.mkdir(parents=True)
+        for relative in staged_files(manifest.dir):
+            (home / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(manifest.dir / relative, home / relative)
+        lib = stage / "lib" / "pe"
         lib.mkdir(parents=True)
         for name in ("__init__.py", "sdk.py"):
             shutil.copy(ROOT / "pe" / name, lib / name)
-        env = {"PYTHONPATH": str(lib.parent), "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": self.tmp,
-               "TMPDIR": self.tmp, "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1",
-               "OPENBLAS_NUM_THREADS": "1", "MPLCONFIGDIR": self.tmp, "LANG": "C.UTF-8"}
-        if sandbox and LANDRUN.is_file() and os.environ.get("PE_NO_SANDBOX") != "1":
-            guard = [str(LANDRUN), "--best-effort", "--ignore-missing", "--log-level", "error"]
-            for path in ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/opt"):
-                guard += ["--rox", path]
-            for path in ("/etc", "/dev", "/proc", "/sys", str(manifest.dir)):
-                guard += ["--ro", path]
-            for extra in (manifest.raw.get("sandbox") or {}).get("read", []):
-                path = (manifest.dir / os.path.expanduser(extra)).resolve()
-                for forbidden in (ROOT / "evals", ROOT / "results"):
-                    if path == forbidden or forbidden in path.parents or path in forbidden.parents:
-                        raise TheoryError(f"{manifest.id}: sandbox.read may not expose {forbidden.name}/ ({path})")
-                guard += ["--rox", str(path)]
-            guard += ["--rw", self.tmp]
-            for key in env:
-                guard += ["--env", key]
-            command = guard + ["--"] + command
-            self.sandboxed = True
+        for extra in (manifest.raw.get("sandbox") or {}).get("read", []):
+            path = (manifest.dir / extra).resolve()
+            if manifest.kind != "control" or path.parent != ROOT or path.name not in ALLOWED_EXTRA_READS:
+                raise TheoryError(f"{manifest.id}: sandbox.read may only name ../../spec, and only for kind: control")
+            shutil.copytree(path, stage / path.name)
+        stub = Path(self.tmp) / "codata_stub.py"
+        stub.write_text(CODATA_STUB)
+        scratch = Path(self.tmp) / "scratch"
+        scratch.mkdir()
+        base_env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "1",
+                    "OPENBLAS_NUM_THREADS": "1", "LANG": "C.UTF-8"}
+        command, cwd, env = list(manifest.entry), str(home), dict(base_env)
+        wrapper = None
+        if sandbox and os.environ.get("PE_NO_SANDBOX") != "1":
+            if shutil.which("bwrap") and os.environ.get("PE_SANDBOX") != "landrun":
+                wrapper = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv"]
+                for path in ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/opt", "/etc"):
+                    wrapper += ["--ro-bind-try", path, path]
+                wrapper += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind", str(stage), "/stage",
+                            "--chdir", f"/stage/theories/{manifest.id}"]
+                codata = _scipy_codata()
+                if codata is not None:
+                    wrapper += ["--ro-bind", str(stub), str(codata)]
+                env.update({"PYTHONPATH": "/stage/lib", "HOME": "/tmp", "TMPDIR": "/tmp", "MPLCONFIGDIR": "/tmp"})
+                for key, value in env.items():
+                    wrapper += ["--setenv", key, value]
+                self.sandbox = "bubblewrap"
+            elif LANDRUN.is_file():
+                wrapper = [str(LANDRUN), "--best-effort", "--ignore-missing", "--log-level", "error"]
+                for path in ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/opt"):
+                    wrapper += ["--rox", path]
+                for path in ("/etc", "/dev", str(stage)):
+                    wrapper += ["--ro", path]
+                wrapper += ["--rw", str(scratch)]
+                env.update({"PYTHONPATH": str(lib.parent), "HOME": str(scratch), "TMPDIR": str(scratch),
+                            "MPLCONFIGDIR": str(scratch)})
+                for key in env:
+                    wrapper += ["--env", key]
+                self.sandbox = "landlock"
+        if wrapper is None:
+            env.update({"PYTHONPATH": str(lib.parent), "HOME": str(scratch), "TMPDIR": str(scratch)})
+        else:
+            self.leaks = self._canary(wrapper, env, cwd)
+            self.sandboxed = not any(leak.startswith("read ") for leak in self.leaks)
+            command = wrapper + ["--"] + command
         self.stderr_path = Path(tempfile.mkstemp(prefix=f"pe-{manifest.id}-", suffix=".stderr")[1])
-        self.proc = subprocess.Popen(command, cwd=str(manifest.dir), env=env, stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=open(self.stderr_path, "w"), text=True,
-                                     bufsize=1)
+        self.proc = subprocess.Popen(command, cwd=cwd if self.sandbox != "bubblewrap" else None, env=env,
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=open(self.stderr_path, "w"), text=True, bufsize=1)
         hello = self.send({"op": "hello"})
         if not hello.get("ok"):
             raise TheoryError(f"{manifest.id}: bad hello: {hello}")
         self.capabilities = set(hello.get("capabilities", []))
+
+    def _canary(self, wrapper, env, cwd):
+        """Run a probe under the same wrapper: can it read the repository, the data or the
+        home directory, send a packet, or see the harness process?  Cached per wrapper kind."""
+        if self.sandbox in _canary_cache:
+            return _canary_cache[self.sandbox]
+        targets = [str(ROOT / "SPEC.md"), str(ROOT / "evals"), str(ROOT / "results"), str(Path.home()),
+                   str(ROOT / ".git")]
+        try:
+            done = subprocess.run(wrapper + ["--", "python3", "-c", CANARY] + targets, env=env,
+                                  cwd=cwd if self.sandbox != "bubblewrap" else None, capture_output=True,
+                                  text=True, timeout=60)
+            leaks = json.loads(done.stdout.strip().splitlines()[-1]) if done.stdout.strip() else \
+                ["read (canary did not run: " + done.stderr.strip()[-200:] + ")"]
+        except Exception as error:
+            leaks = [f"read (canary failed: {error})"]
+        _canary_cache[self.sandbox] = leaks
+        return leaks
 
     def send(self, message):
         try:
@@ -191,6 +311,7 @@ class Theory:
         self.seed = 0
         self.system = units.SI
         self.stats = {"calls": 0, "seconds": 0.0, "const": set(), "params": set(), "routes": {}}
+        self.const_scale = {}         # probe hook: multiply named constants (pe/probes.py dependencies)
         self._cache = {}
         self._resolving = set()
 
@@ -257,10 +378,12 @@ class Theory:
         wire_params = {k: float(v) * units.factor(dims.get(k, {}), system) for k, v in params.items()}
         message = {"op": "call", "cap": capability, "inputs": wire_inputs, "params": wire_params,
                    "options": self.options, "seed": self.seed}
-        key = json.dumps(message, sort_keys=True) + json.dumps(system, sort_keys=True)
+        key = json.dumps(message, sort_keys=True) + json.dumps(system, sort_keys=True) + json.dumps(self.const_scale, sort_keys=True)
         if key in self._cache:
             return self._cache[key]
         message["const"] = constants.in_system(system)
+        for name, scale in self.const_scale.items():
+            message["const"][name] *= scale
         started = time.perf_counter()
         reply = self.proc.send(message)
         self.stats["seconds"] += time.perf_counter() - started

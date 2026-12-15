@@ -36,36 +36,54 @@ def _score_one(theory, ev, fit_report):
     except TheoryError as error:
         return {"status": "error", "reason": str(error).strip().splitlines()[0][:300]}
     fitted_here = [name for name, ids in fit_report["fitted_on"].items() if ev.id in ids]
-    propagated = []
+    propagated, slack, widened = [], 0.0, None
     try:
-        score, propagated = _propagate(theory, ev, which, score, fit_report, fitted_here)
+        widened, propagated, slack = _propagate(theory, ev, which, score, fit_report, fitted_here)
     except (TheoryDeclined, TheoryError, ValueError, np.linalg.LinAlgError):
         pass
     seconds = time.perf_counter() - started
     k = len(fitted_here) if ev.fit_mask is None else 0
-    p = score.p_value(k)
+    p_raw = score.p_value(k)
+    p = p_raw
+    # Parameters fitted elsewhere are known only so well.  A theory is not failed for that
+    # alone: if it fails as a point prediction but is consistent once the uncertainty of its
+    # own parameters is added, it passes "within slack".  The slack honoured is limited to
+    # three times the data's own uncertainty, and it always costs skill (see distance below).
+    via_slack = False
+    if widened is not None and p_raw < ev.pass_p and slack <= SLACK_LIMIT:
+        p = widened.p_value(k)
+        via_slack = p >= ev.pass_p
+    # Distance, for skill: a prediction is charged its misfit and its own width.
+    distance = math.sqrt(score.distance ** 2 + slack ** 2) if math.isfinite(score.distance) else score.distance
     routes = {c: theory.stats["routes"].get(c, "?") for c in needs}
     return {"status": "pass" if p >= ev.pass_p else "fail", "chi2": score.chi2, "n": score.n,
-            "dof": max(score.n - score.k_nuisance - score.k_local - k, 1), "p": p,
-            "distance": score.distance, "coverage": score.info.get("coverage", 1.0),
+            "dof": max(score.n - score.k_nuisance - score.k_local - k, 1), "p": p, "p_raw": p_raw,
+            "slack": slack, "via_slack": via_slack,
+            "distance": distance, "coverage": score.info.get("coverage", 1.0),
             "fitted_here": fitted_here, "k_local": score.k_local,
             "no_holdout": bool(set(fitted_here) and ev.fit_mask is None and ev.split != "train"),
             "propagated": propagated, "routes": routes, "seconds": round(seconds, 4), "info": score.info}
 
 
+SLACK_LIMIT = 3.0
+
+
 def _propagate(theory, ev, which, score, fit_report, fitted_here):
-    """Rescore a test eval with the uncertainty of parameters fitted elsewhere added to the data
-    covariance (linear propagation: J Sigma J^T).  A theory whose parameters are only known as
-    well as its training data allow must not fail a more precise test for that reason alone.
-    Only for evals that use the standard scoring path."""
+    """The uncertainty of parameters fitted elsewhere, carried to this eval's predictions
+    (linear propagation: J Sigma J^T).  Returns (score with that covariance added, names of the
+    parameters involved, slack) where slack is the rms predictive width in units of the data's
+    uncertainty.  Only for evals that use the standard scoring path, and only for parameter
+    blocks whose own training fit passed: failing the training data earns no slack."""
     from .evals import Eval
     standard_path = type(ev).evaluate_theory is Eval.evaluate_theory and type(ev).evaluate is Eval.evaluate
     if not standard_path or ev.last_model is None or not math.isfinite(score.chi2):
-        return score, []
+        return None, [], 0.0
     base = np.array(ev.last_model, dtype=float)
     extra = np.zeros((ev.y.size, ev.y.size))
     used = []
     for block in fit_report.get("covariances", []):
+        if not block.get("train_passed"):
+            continue
         names = [n for n in block["names"]]
         active = [i for i, n in enumerate(names)
                   if n not in fitted_here and ev.id in fit_report["parameters"][n].get("responds", [])]
@@ -92,8 +110,11 @@ def _propagate(theory, ev, which, score, fit_report, fitted_here):
         extra += jac @ cov @ jac.T
     ev.last_model = base
     if not used:
-        return score, []
-    return ev.chi2(base, which, extra_cov=extra), used
+        return None, [], 0.0
+    sigma2 = np.diag(ev.cov) if ev.cov is not None else ev.sigma ** 2
+    idx = ev.last_index if getattr(ev, "last_index", None) is not None else np.arange(ev.y.size)
+    slack = float(np.sqrt(np.mean(np.diag(extra)[idx] / sigma2[idx])))
+    return ev.chi2(base, which, extra_cov=extra), used, slack
 
 
 def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print):
@@ -113,11 +134,14 @@ def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print)
         return {
             "label": theory.label, "id": manifest.id, "variant": variant, "name": manifest.name,
             "kind": manifest.kind, "summary": manifest.summary, "sandboxed": theory.proc.sandboxed,
+            "sandbox": theory.proc.sandbox, "sandbox_leaks": theory.proc.leaks,
             "capabilities": sorted(theory.direct), "parameters": fit_report["parameters"],
             "fitted_on": fit_report["fitted_on"], "fitted_on_test": fit_report["fitted_on_test"],
             "fit_evaluations": fit_report["evaluations"], "fit_seconds": round(fit_seconds, 3),
             "parameter_sigma": _sigmas(fit_report),
-            "constants_used": sorted(theory.stats["const"]), "parameters_used": sorted(theory.stats["params"]),
+            "constants_used": sorted(set(theory.stats["const"]) | set((probe_report or {}).get("constants_observed", []))),
+            "constants_reported": sorted(theory.stats["const"]),
+            "parameters_used": sorted(theory.stats["params"]),
             "calls": score_stats["calls"], "theory_seconds": round(score_stats["seconds"], 4),
             "static": metrics.static(manifest.dir), "probes": probe_report, "results": results,
             "sandbox_reads": (manifest.raw.get("sandbox") or {}).get("read", []),

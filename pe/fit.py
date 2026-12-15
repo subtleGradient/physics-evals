@@ -36,10 +36,10 @@ def _from_x(p, x):
     return math.exp(x) if p.log else x
 
 
-def _covariance(objective, x, bounds, f0, n_points):
+def _covariance(objective, x, bounds, f0):
     """Covariance of the fitted parameters (in the fit's own coordinates: logarithms for scale
-    parameters) from the curvature of chi-squared at the minimum: 2 * inverse Hessian, scaled
-    by chi2/dof when the fit is poor.  None when the minimum sits on a bound or is not a bowl."""
+    parameters) from the curvature of chi-squared at the minimum: 2 * inverse Hessian.
+    None when the minimum sits on a bound or is not a bowl."""
     k = len(x)
     steps = []
     for i in range(k):
@@ -80,7 +80,7 @@ def _covariance(objective, x, bounds, f0, n_points):
         covariance = 2.0 * np.linalg.inv(hessian)
     except np.linalg.LinAlgError:
         return None
-    return covariance * max(1.0, f0 / max(n_points - k, 1))
+    return covariance
 
 
 def fit(theory, evals, seed=0, log=lambda *_: None):
@@ -163,13 +163,16 @@ def fit(theory, evals, seed=0, log=lambda *_: None):
             theory.params[p.name] = _from_x(p, float(xi))
         for name in names:
             report["fitted_on"][name] = [ev.id for ev in evs]
-        covariance = _covariance(objective, np.array(best.x, dtype=float), bounds, best.fun,
-                                 sum(ev.y.size if ev.fit_mask is None else int(np.sum(ev.fit_mask)) for ev in evs))
+        covariance = _covariance(objective, np.array(best.x, dtype=float), bounds, best.fun)
+        n_fit = sum(ev.y.size if ev.fit_mask is None else int(np.sum(ev.fit_mask)) for ev in evs)
+        from scipy import stats as _stats
+        train_passed = bool(_stats.chi2.sf(best.fun, max(n_fit - k, 1)) >= min(ev.pass_p for ev in evs))
         for p, xi in zip(group, best.x):                 # the Hessian probe moved the parameters
             theory.params[p.name] = _from_x(p, float(xi))
         if covariance is not None:
             report["covariances"].append({"names": names, "log": [p.log for p in group],
-                                          "x": [float(v) for v in best.x], "cov": covariance.tolist()})
+                                          "x": [float(v) for v in best.x], "cov": covariance.tolist(),
+                                          "train_passed": train_passed})
         log(f"    fitted {', '.join(f'{p.name}={theory.params[p.name]:.6g}' for p in group)} "
             f"on {', '.join(ev.id for ev in evs)} (chi2 {best.fun:.4g})")
 
