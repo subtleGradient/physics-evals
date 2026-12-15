@@ -43,6 +43,11 @@ when the product is missing or older than the sources
       creates: .lake/build/bin/bohr
     command: [.lake/build/bin/bohr]
 
+When a theory is an extraction of someone else's work, an observable whose answer
+its author never printed, and which was worked out here as a consequence of what
+the author did state, carries `stated: false`. Its cells are flagged `implied`, so
+that a failure on our inference does not read as a failure of a printed prediction.
+
 Status words, used consistently:
 
 - **derived**: follows from the theory's stated postulates by calculation in this repository.

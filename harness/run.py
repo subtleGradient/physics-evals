@@ -210,6 +210,9 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     else:
         result["implemented"] = True
         result["status_declared"] = declared["status"]
+        if declared.get("stated") is False:
+            # An answer worked out here as a consequence of the theory's statements; its author never printed it.
+            result["implied"] = True
         borrowed = declared.get("borrows") or []
         if borrowed:
             result["borrows"] = [borrowed] if isinstance(borrowed, str) else list(borrowed)
@@ -311,4 +314,4 @@ def flags_of(result, evaluation):
         flags.append("unsandboxed")
     if result.get("circular"):
         flags.append("circular")
-    return flags + [f"borrows:{other}" for other in result.get("borrows", [])]
+    return flags + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])]

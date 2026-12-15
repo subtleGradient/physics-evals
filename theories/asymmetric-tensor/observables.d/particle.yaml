@@ -21,6 +21,7 @@ observables:
     note: a_e = alpha/(2 pi), stated for the electron; asserted, not derived from the tensor; abstains for the muon
   particle.mass:
     status: postulated
+    stated: false
     module: modules/particle.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821

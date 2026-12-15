@@ -93,6 +93,7 @@ Flags on a cell:
 | `fits-many-numbers` | draws at least as many independent numbers from the calibration data as the probe can count |
 | `rough-response`, `nondeterministic` | response not proportional to the step; different answers to the same question |
 | `borrows:X` | the calculation is theory X's module, reused |
+| `implied` | the answer is a consequence worked out in this repository; the theory's author never printed it (manifest: `stated: false`) |
 | `circular`, `unsandboxed` | consumes what it is asked to predict; ran without the sandbox |
 
 A verdict of **PARTIAL** means the theory answered only some cases of the eval
