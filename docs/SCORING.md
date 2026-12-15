@@ -23,8 +23,8 @@ A `loguniform` prior means residuals are taken in log10.
 ## 2. Is it excluded? — tension
 
 χ² with the eval's covariance (published errors, correlated systematics, nuisance
-offsets profiled where the eval says so), plus the theory's own `sigma` if it
-states one. The verdict is per eval:
+offsets profiled where the eval says so). The verdict is **strict**: it takes the
+prediction as exact. The rule is per eval:
 
 | rule in `eval.yaml` | PASS | TENSION | FAIL |
 |---|---|---|---|
@@ -32,8 +32,25 @@ states one. The verdict is per eval:
 | `chi2_per_dof_max: x` (indicative error models) | χ²/dof ≤ x | ≤ 2x | > 2x |
 
 ABSTAIN: the theory declined. ERROR: malformed, late or circular answers.
-Scores are also reported on the `holdout` split (a fixed pseudo-random share of
-cases that parameter fits must not use; `./pe dev-data EVAL` prints the rest).
+
+**Within its own ±.** A theory may return its own 1σ uncertainty. The verdict is
+then computed a second time with that uncertainty added, and reported together
+with the **vagueness**: the share of the measurement's bits that the stated
+uncertainty declines to predict. "FAIL · within its own ±: PASS (vagueness 8%)"
+is an honest approximation. "within its own ±: PASS (vagueness 90%)" has said
+almost nothing. A large error bar is never a way to pass unnoticed.
+
+**Δχ² against the best.** A goodness-of-fit verdict on a large dataset dilutes
+the difference between two theories that both fit. The per-eval tables therefore
+also give each theory's χ² minus the lowest χ² among the real theories. On the
+Pantheon+ supernovae an empty universe passes absolutely and loses to ΛCDM by
+Δχ² ≈ 48; both statements are on the board.
+
+**Holdout.** Scores are also reported on a fixed pseudo-random share of cases
+that parameter fits must not use (`./pe dev-data EVAL` prints the rest).
+
+**Counted and uncounted evals.** An eval marked `counts: false` is shown but not
+summed into a theory's totals, because another eval already counts its data.
 
 ## 3. How was the answer produced? — metadata and probes
 
@@ -44,6 +61,7 @@ Accuracy alone cannot tell a theory from a table of answers. These can:
 | **knob bits** | 3.32 bits per significant digit of every numeric literal in the theory's files and of every declared parameter | hard-coded results, hidden fits |
 | **elasticities** (jitter probe) | the harness scales one input by 1.001 and 1.002 and watches the outputs | a lookup table is `dead` or `brittle`; a real theory is `smooth`, and its exponent (d ln v / d ln M = 0.5 or 0.25) is physics you can compare |
 | **GDF** (generalized degrees of freedom) | for evals with calibration data, the harness perturbs that data and measures trace(∂prediction/∂data) | how many numbers were fitted at run time, whatever the manifest says |
+| **off-grid questions** | the eval asks about objects that were never measured (unscored) | a table cannot answer them |
 | **determinism** | the same question twice | noise |
 | **constants in** | the harness hands out only the constants listed in `theory.yaml`; evals that ask for a constant refuse theories that consume it | circular "derivations" |
 | **declared parameters** | `theory.yaml`, each marked fitted / postulated / measured / derived | the theory's own account, to compare with the measured ones |
