@@ -1,0 +1,267 @@
+{
+ "cells": {
+  "_noise::galaxies/sparc-rotation-curves": {
+   "chi2_per_dof": 17527.66622780445,
+   "closeness": 0.007962087857307476,
+   "flags": [
+    "nondeterministic",
+    "rough-response"
+   ],
+   "holdout": {
+    "abstained": 0,
+    "answered": 42,
+    "available_bits": 2544.255517848839,
+    "cases": 42,
+    "chi2": 7534889.013865973,
+    "chi2_per_dof": 9610.827823808639,
+    "closeness": 0.021125086082954332,
+    "dof": 784,
+    "errors": 0,
+    "matched_bits": 53.74761683158828,
+    "max_abs_z": 55.1658691748053,
+    "n": 784,
+    "p_value": 0.0,
+    "rms_z": 16.80060610096149,
+    "sigma": 2743.524210383347,
+    "verdict": "FAIL"
+   },
+   "n": 2654,
+   "probes": {
+    "deterministic": false,
+    "jitter": {
+     "radius_kpc": {
+      "elasticity": null,
+      "kind": "rough",
+      "kinds": [
+       "rough",
+       "rough",
+       "rough",
+       "rough"
+      ]
+     },
+     "v_disk_kms": {
+      "elasticity": null,
+      "kind": "rough",
+      "kinds": [
+       "rough",
+       "rough",
+       "rough",
+       "rough"
+      ]
+     },
+     "v_gas_kms": {
+      "elasticity": null,
+      "kind": "rough",
+      "kinds": [
+       "rough",
+       "rough",
+       "rough",
+       "rough"
+      ]
+     }
+    }
+   },
+   "sigma": 6818.346498814782,
+   "verdict": "FAIL"
+  },
+  "_oracle::galaxies/sparc-rotation-curves": {
+   "chi2_per_dof": 0.0,
+   "closeness": 0.9999999999999996,
+   "flags": [
+    "lookup-like"
+   ],
+   "holdout": {
+    "abstained": 0,
+    "answered": 42,
+    "available_bits": 2544.255517848839,
+    "cases": 42,
+    "chi2": 0.0,
+    "chi2_per_dof": 0.0,
+    "closeness": 0.9999999999999998,
+    "dof": 784,
+    "errors": 0,
+    "matched_bits": 2544.2555178488387,
+    "max_abs_z": 0.0,
+    "n": 784,
+    "p_value": 1.0,
+    "rms_z": 0.0,
+    "sigma": 0.0,
+    "verdict": "PASS"
+   },
+   "n": 2654,
+   "probes": {
+    "deterministic": true,
+    "jitter": {
+     "radius_kpc": {
+      "elasticity": null,
+      "kind": "brittle",
+      "kinds": [
+       "brittle",
+       "brittle",
+       "brittle",
+       "brittle"
+      ]
+     },
+     "v_disk_kms": {
+      "elasticity": null,
+      "kind": "brittle",
+      "kinds": [
+       "brittle",
+       "brittle",
+       "brittle",
+       "brittle"
+      ]
+     },
+     "v_gas_kms": {
+      "elasticity": null,
+      "kind": "brittle",
+      "kinds": [
+       "brittle",
+       "brittle",
+       "brittle",
+       "brittle"
+      ]
+     }
+    }
+   },
+   "sigma": 0.0,
+   "verdict": "PASS"
+  }
+ },
+ "commit": "c5cfcc3",
+ "evals": [
+  {
+   "id": "galaxies/sparc-rotation-curves",
+   "observable": "galaxy.rotation_curve",
+   "title": "Galaxy rotation curves from the visible matter (SPARC)"
+  }
+ ],
+ "generated": "2026-12-15T21:25:50+0000",
+ "theories": [
+  {
+   "ABSTAIN": 0,
+   "ERROR": 0,
+   "FAIL": 0,
+   "PASS": 0,
+   "TENSION": 0,
+   "closeness_answered": NaN,
+   "coverage_closeness": NaN,
+   "evals_answered": 0,
+   "evals_run": 0,
+   "flags": [],
+   "gdf_total": 0,
+   "kind": "historical",
+   "knob_bits": 0.0,
+   "matched_bits": 0,
+   "metadata": {
+    "constants_consumed": [],
+    "files": 2,
+    "gzip_bytes": 509,
+    "knob_bits": 0.0,
+    "languages": {
+     "Python": 901
+    },
+    "literal_bits": 0.0,
+    "literals": 1,
+    "literals_counted": 0,
+    "observables": {
+     "galaxy.rotation_curve": "derived"
+    },
+    "parameter_bits": 0.0,
+    "parameters": {},
+    "parameters_total": 0,
+    "source_bytes": 901
+   },
+   "net_bits": 0.0,
+   "runtime_fit_bits": 0.0,
+   "summary": "Newtonian gravity with absolute time and only the matter that is seen. The baseline every later theory had to beat.",
+   "theory": "newton",
+   "theory_seconds": 0,
+   "version": "0.1"
+  },
+  {
+   "ABSTAIN": 0,
+   "ERROR": 0,
+   "FAIL": 1,
+   "PASS": 0,
+   "TENSION": 0,
+   "closeness_answered": 0.007962087857307476,
+   "coverage_closeness": 0.007962087857307476,
+   "evals_answered": 1,
+   "evals_run": 1,
+   "flags": [
+    "nondeterministic",
+    "rough-response"
+   ],
+   "gdf_total": 0.0,
+   "kind": "fixture",
+   "knob_bits": 0.0,
+   "matched_bits": 68.65580377685474,
+   "metadata": {
+    "constants_consumed": [],
+    "files": 1,
+    "gzip_bytes": 505,
+    "knob_bits": 0.0,
+    "languages": {
+     "Python": 1009
+    },
+    "literal_bits": 0,
+    "literals": 0,
+    "literals_counted": 0,
+    "observables": {},
+    "parameter_bits": 0.0,
+    "parameters": {},
+    "parameters_total": 0,
+    "source_bytes": 1009
+   },
+   "net_bits": 68.65580377685474,
+   "runtime_fit_bits": 0.0,
+   "summary": "Calibration fixture, not a theory. Answers every question with values of the right shape and unit drawn at random from the eval's own ignorance prior. Its score is the floor of every eval: an eval that noise can pass is not a test.",
+   "theory": "_noise",
+   "theory_seconds": 0.08,
+   "version": "1"
+  },
+  {
+   "ABSTAIN": 0,
+   "ERROR": 0,
+   "FAIL": 0,
+   "PASS": 1,
+   "TENSION": 0,
+   "closeness_answered": 0.9999999999999996,
+   "coverage_closeness": 0.9999999999999996,
+   "evals_answered": 1,
+   "evals_run": 1,
+   "flags": [
+    "lookup-like"
+   ],
+   "gdf_total": 0.0,
+   "kind": "fixture",
+   "knob_bits": 25439.32535064742,
+   "matched_bits": 8622.839261167348,
+   "metadata": {
+    "constants_consumed": [],
+    "files": 2,
+    "gzip_bytes": 7072,
+    "knob_bits": 25439.32535064742,
+    "languages": {
+     "Python": 966,
+     "data": 20386
+    },
+    "literal_bits": 25439.32535064742,
+    "literals": 2655,
+    "literals_counted": 2635,
+    "observables": {},
+    "parameter_bits": 0.0,
+    "parameters": {},
+    "parameters_total": 0,
+    "source_bytes": 21352
+   },
+   "net_bits": -16816.486089480073,
+   "runtime_fit_bits": 0.0,
+   "summary": "Calibration fixture, not a theory. A lookup table of the measured answers, generated by the harness (pe oracle). It is the ceiling of every eval and the reference cheat: it must score perfectly on accuracy and must be caught by the probes and by the knob count. If it is not caught, the eval cannot tell a theory from a memorized table.",
+   "theory": "_oracle",
+   "theory_seconds": 0.08,
+   "version": "1"
+  }
+ ]
+}

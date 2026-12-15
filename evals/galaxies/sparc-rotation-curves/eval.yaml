@@ -1,0 +1,61 @@
+id: galaxies/sparc-rotation-curves
+title: Galaxy rotation curves from the visible matter (SPARC)
+question: >
+  Given where the stars and gas of a disk galaxy are, how fast does matter orbit
+  at each radius?  No part of the observed rotation curve is shown to the theory.
+observable: galaxy.rotation_curve
+inputs:
+  radius_kpc: galactocentric radius of each point, kpc (array)
+  v_gas_kms: Newtonian circular speed due to the gas alone, km/s (array; negative means a net outward pull)
+  v_disk_kms: Newtonian circular speed due to the stellar disk for mass-to-light ratio 1, km/s (array)
+  v_bulge_kms: the same for the bulge, km/s (array)
+  upsilon_disk: adopted disk mass-to-light ratio at 3.6 micron (0.5)
+  upsilon_bulge: adopted bulge mass-to-light ratio (0.7)
+  sb_disk_lsun_pc2: disk surface brightness at each radius, Lsun/pc^2 (array)
+  sb_bulge_lsun_pc2: bulge surface brightness at each radius (array)
+  distance_mpc: adopted distance, Mpc
+  inclination_deg: adopted inclination, degrees
+  luminosity_1e9lsun: total 3.6 micron luminosity, 1e9 Lsun
+  disk_scale_length_kpc: exponential scale length of the stellar disk, kpc
+  hi_mass_1e9msun: total atomic hydrogen mass, 1e9 Msun
+  hubble_type: 0 (S0) to 11 (BCD)
+outputs:
+  v_circ_kms:
+    unit: km/s
+    meaning: circular speed at each radius_kpc
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error model is indicative (see theory_laden), so the verdict is a band
+    in chi-squared per degree of freedom rather than a p-value: PASS up to 2,
+    TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [v_disk_kms, v_gas_kms, radius_kpc], rel: 0.001, cases: 4}
+data:
+  - path: data/sparc/Rotmod_LTG.zip
+    sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157
+  - path: data/sparc/SPARC_Lelli2016c.mrt
+    sha256: 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157
+theory_laden:
+  - The inputs v_gas, v_disk, v_bulge are Newtonian circular speeds computed by the SPARC team from the
+    observed light and gas.  They encode the mass distribution; a theory with a different field equation
+    has to read them as "the Newtonian acceleration of the visible matter is v^2/r".
+  - Stellar masses assume mass-to-light ratios of 0.5 (disk) and 0.7 (bulge) at 3.6 micron from stellar
+    population models, the same for every galaxy and every theory.
+  - Distances of 97 galaxies come from the Hubble flow with H0 = 73 km/s/Mpc.
+  - "Error model v1.  Per point: the published velocity error.  Per galaxy, fully correlated: inclination
+    (d inc / tan inc), distance (half of dD/D) and mass-to-light scatter (0.11 dex, Newtonian response).
+    Non-circular motions and disk thickness are not modelled."
+  - Selection as in McGaugh, Lelli & Schombert 2016 (quality 1-2, inclination >= 30 deg, velocity error <= 10%)
+    plus at least 5 surviving points.
+status_quo_note: >
+  General relativity with only the visible matter reduces to the Newtonian input and fails.  The standard
+  cosmological model answers by adding a dark halo with two or more free numbers per galaxy, which this
+  eval gives it no data to fit; see galaxies/sparc-outer-from-inner for the version that does.
