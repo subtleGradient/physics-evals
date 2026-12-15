@@ -31,6 +31,7 @@ CONSTANTS = {
     "eV": (1.602176634e-19, "J", True, "electron volt"),
     "MeV_per_u": (931.49410372, "MeV", False, "atomic mass constant energy equivalent, CODATA 2022"),
     "G_F": (1.1663787e-5, "GeV^-2", False, "Fermi coupling constant G_F/(hbar c)^3, CODATA 2022"),
+    "m_tau": (1.77693, "GeV", False, "tau lepton mass, PDG 2025 (+-0.00009)"),
     "m_Z": (91.1880, "GeV", False, "Z boson mass, PDG 2025 (+-0.0020)"),
     "Gamma_Z": (2.4955, "GeV", False, "Z boson width, PDG 2025 (+-0.0023)"),
     "m_W": (80.369, "GeV", False, "W boson mass, PDG 2025 (+-0.013)"),
