@@ -27,9 +27,10 @@ series) is not used here.
 | dirac, newton | ABSTAIN | | | |
 
 For reference, not as a score: applying the manuscript's closure at other Z, which its author
-does not do, gives 75.612 eV for Li⁺ (reference 75.640) and misses the correlation gap by
-−1.8% there against +0.3% at helium, as the author's own audit records
-(asymmetric-tensor repository, `empirical/constants/REPORT.md` §4.3).
+does not do, gives 75.612 eV for ⁷Li⁺ (reference 75.640, −3.7 × 10⁻⁴) against +2.4 × 10⁻⁴ at helium:
+the constant 9/160 does not follow the correlation energy along Z. (Computed with the
+theory's own formula; the same conclusion is in the audit kept in that repository,
+`empirical/constants/REPORT.md` §4.3.)
 
 **Known weaknesses.**
 

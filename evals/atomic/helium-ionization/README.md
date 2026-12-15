@@ -35,9 +35,10 @@ incompleteness of the 95-term basis (the non-relativistic energy is 7 × 10⁻�
 converged value); the theory's stated uncertainty includes a basis-convergence term of that size.
 
 The asymmetric-tensor number is the manuscript's own (24.5932 eV). Two remarks that belong to
-the scoring of that claim: the closure energy lies *below* the exact non-relativistic energy of
-the Hamiltonian it is derived from (so it is not a variational result), and the manuscript
-evaluates it at Z = 2 only; the theory therefore abstains on the off-grid questions H⁻ and Li⁺.
+the scoring of that claim: the closure energy, −2.903 906 hartree, lies 1.8 × 10⁻⁴ hartree *below*
+the variational energy computed here for the same Hamiltonian (−2.903 724 3, converged to about
+10⁻⁷), so it is not a variational result; and the manuscript evaluates it at Z = 2 only, so the
+theory abstains on the off-grid questions H⁻ and ⁶Li⁺.
 
 **Known weaknesses.**
 

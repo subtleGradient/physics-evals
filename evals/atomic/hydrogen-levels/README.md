@@ -36,7 +36,7 @@ p-value. Prior: log-uniform from 10³ to 10⁶ cm⁻¹. 30% of the levels are a 
 | status-quo | FAIL | 86.5% | 8.6 × 10⁷ | 5 × 10⁻¹⁰ off; within its own stated truncation error (PASS, vagueness 18%) |
 | newton | ABSTAIN | | | no discrete levels |
 
-Holdout closeness is within one point of the full-sample value for every theory (nothing is fitted).
+Holdout closeness (9 levels) is within two points of the full-sample value for every theory; nothing is fitted.
 The status-quo theory fails strictly because it stops at the order this repository computes
 (see its module docstring): the omitted numerical coefficients of order α(Zα)⁶ and α²(Zα)⁵
 shift the 1s level by 1.6 MHz, and the data resolve 10 Hz. With every known term, QED agrees.
