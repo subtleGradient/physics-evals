@@ -12,6 +12,7 @@ is the size of that correction.
 | `particle.mass` (W only) | M_W²(1 − M_W²/M_Z²) = πα/(√2 G_F) with α = α(0) | running of α to M_Z (Δα ≈ 6%), the top-quark loop (Δρ ≈ 1%) |
 | `lepton.anomalous_magnetic_moment` | α/2π | two loops and beyond (−0.15% for the electron), mass-dependent and hadronic terms |
 | `decay.leptonic_rate` | G_F² m⁵/(192π³) × phase space | the photonic correction (−0.42%) |
+| `hadron.multiplet_mass` | the mean of the known members (exact flavour symmetry) | the breaking of the symmetry by the strange-quark mass, first order of which is the Gell-Mann–Okubo formula |
 
 **Parameters.** One fitted number, `alpha_s_mz` (its own one-loop fit on the dev
 split of `particle/alpha-s-running`; see `derivations/fit_alpha_s.py`). Measured

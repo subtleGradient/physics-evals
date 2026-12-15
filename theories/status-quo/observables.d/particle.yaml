@@ -81,3 +81,9 @@ observables:
     note: >
       Fermi theory with two-loop QED corrections and the W propagator.  G_F is defined from the muon lifetime
       by this formula, so the muon rate is a closure check; the tau rates are predictions
+  hadron.multiplet_mass:
+    status: derived
+    module: modules/particle.py
+    note: >
+      Gell-Mann-Okubo mass formula (first-order flavour-SU(3) breaking), coefficients solved from the known
+      members given in the question; no parameter of the theory enters

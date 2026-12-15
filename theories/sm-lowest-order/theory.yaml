@@ -6,8 +6,8 @@ summary: >
   electroweak relations with the low-energy fine-structure constant, the Schwinger
   term alone for the lepton anomaly, the Fermi-theory muon and tau decay rates
   without photonic corrections, the quark-parton model with three colours but
-  without gluons or the Z for e+e- annihilation, and one-loop running of the
-  strong coupling.  It is what the theory looked like at first order, and the
+  without gluons or the Z for e+e- annihilation, one-loop running of the
+  strong coupling, and exact flavour symmetry for hadron multiplets.  It is what the theory looked like at first order, and the
   anchor of the graded scale: each place where it fails and status-quo does not
   is a measured radiative correction.
 command: [python3, main.py]
@@ -55,6 +55,10 @@ observables:
     status: derived
     module: modules/particle.py
     note: Fermi theory with the phase-space factor for the daughter mass; no photonic correction
+  hadron.multiplet_mass:
+    status: derived
+    module: modules/particle.py
+    note: zeroth order in flavour breaking, all members of a multiplet degenerate at the mean of the known masses
 references:
   - J. Schwinger, Phys. Rev. 73, 416 (1948)
   - S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967)

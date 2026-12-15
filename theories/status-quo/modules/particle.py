@@ -23,6 +23,9 @@ What is computed, and what is not:
                  plus the muon loop.  Hadronic and weak loops are left out.
   l -> l' nu nu  Fermi theory with phase space, QED corrections to two loops
                  and the W propagator (PDG 2024, Eqs. 10.9-10.10 and 10.44).
+  hadron masses  not calculated.  Within a flavour multiplet, first-order
+                 breaking of SU(3) by the strange-quark mass (Gell-Mann-Okubo)
+                 relates one member to the others.
 
 Stated uncertainties are truncation estimates: the size of the last term kept or
 of the first effect left out, named where they are computed.
@@ -270,3 +273,34 @@ def leptonic_rate(inputs, ctx):
     rate = width_gev * gev / c["hbar"]
     # Left out: three-loop QED and the hadronic part of the two-loop term; taken as the two-loop term times a.
     return {"rate_per_s": rate}, {"sigma": {"rate_per_s": rate * np.abs(h2) * a ** 3}}
+
+
+# ---------------------------------------------------------------- hadron multiplets
+
+@observable("hadron.multiplet_mass")
+def multiplet_mass(inputs, ctx):
+    """Gell-Mann-Okubo: first-order breaking of flavour SU(3) by an octet operator.
+
+    M^p = a + b Y + c [I(I + 1) - Y^2/4],  Y = baryon number + strangeness,
+    with p = 1 for baryons and p = 2 for mesons (whose squared masses are linear
+    in the quark masses; b = 0 because a meson family contains its antiparticles).
+    The coefficients are solved from the known members, in the least-squares
+    sense when there are more members than independent terms (in the decuplet
+    the two terms are proportional, which gives the equal-spacing rule).
+    """
+    baryon = inputs["baryon_number"]
+    power = 1 if baryon else 2
+
+    def terms(strangeness, isospin):
+        hypercharge = baryon + strangeness
+        row = [1.0, isospin * (isospin + 1) - hypercharge ** 2 / 4]
+        return row + [hypercharge] if baryon else row
+
+    known = np.asarray(inputs["known_mass_mev"], dtype=float)
+    design = np.array([terms(s, i) for s, i in zip(inputs["known_strangeness"], inputs["known_isospin"])])
+    coefficients = np.linalg.lstsq(design, known ** power, rcond=None)[0]
+    mass = float(np.dot(terms(inputs["strangeness"], inputs["isospin"]), coefficients)) ** (1 / power)
+    # Left out: second order in the breaking.  The first-order effect is the spread of the known
+    # masses; the second-order one is taken as that spread squared over the mean mass.
+    spread = float(np.std(known))
+    return {"mass_mev": mass}, {"sigma": {"mass_mev": spread ** 2 / float(np.mean(known))}}

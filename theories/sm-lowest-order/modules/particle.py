@@ -57,3 +57,9 @@ def leptonic_rate(inputs, ctx):
     phase_space = 1 - 8 * rho + 8 * rho ** 3 - rho ** 4 - 12 * rho ** 2 * np.log(rho)
     width_gev = ctx.constants["G_F"] ** 2 * parent ** 5 / (192 * math.pi ** 3) * phase_space
     return {"rate_per_s": width_gev * ctx.constants["eV"] * 1e9 / ctx.constants["hbar"]}
+
+
+@observable("hadron.multiplet_mass")
+def multiplet_mass(inputs, ctx):
+    """Exact flavour symmetry: every member of a multiplet has the same mass, the mean of the known ones."""
+    return {"mass_mev": float(np.mean(inputs["known_mass_mev"]))}
