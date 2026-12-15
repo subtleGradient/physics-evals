@@ -1,0 +1,29 @@
+name: bohr
+version: "0.1"
+kind: historical
+summary: >
+  Bohr's atom of 1913: an electron on a circular orbit around a point nucleus, angular momentum
+  quantized in units of h/2pi, light emitted in jumps between orbits, nucleus and electron moving
+  about their centre of mass.  No spin, no relativity, no fine structure.  Kept as a calibrated
+  failure: right to about five digits on the levels of hydrogen, wrong on every interval within
+  a shell and on helium.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, h, e]
+parameters: []
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    from: [Coulomb attraction, quantized angular momentum L = n h/2pi, frequency condition, reduced mass]
+    note: E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 with mu the reduced mass; the same for every l and j
+  atom.ionization_energy:
+    status: postulated
+    module: modules/atomic.py
+    from: [as above for one electron; for two electrons the 1913 ring model, both electrons on one circle at opposite ends of a diameter]
+    note: >
+      One electron: derived.  Two electrons in the ground level: each electron sees the charge Z - 1/4,
+      E = -2 (Z - 1/4)^2 Ry (Bohr 1913, Part II); an added assumption about the configuration, hence
+      'postulated'.  Excited two-electron levels: abstains.
+references:
+  - "N. Bohr, On the Constitution of Atoms and Molecules, Philosophical Magazine 26, 1-25 (Part I) and 476-502 (Part II) (1913)"
+  - "N. Bohr, The Spectra of Helium and Hydrogen, Nature 92, 231 (1913) (the reduced-mass correction)"

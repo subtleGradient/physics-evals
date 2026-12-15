@@ -8,7 +8,6 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `atom.ionization_energy` | `nuclear_charge`, `nuclear_mass_u`, `nuclear_charge_radius_fm`, `electrons` (number bound before ionization: 1 or 2), labels of the level ionized: `n`, `l` (of the outer electron), `multiplicity` (2S+1), `j` (total J) | `ionization_energy_ev`: energy to remove one electron, leaving the ion in its ground level, eV | atomic/helium-ionization, atomic/hydrogenlike-ionization, atomic/heliumlike-ionization |
 | `constants.alpha` | none | `alpha`, the fine-structure constant | atomic/fine-structure-constant |
 | `constants.proton_electron_mass_ratio` | none | `ratio` = m_p/m_e | atomic/proton-electron-mass-ratio |
-| `constants.electron_g_anomaly` | none | `a_e` = (|g_e| − 2)/2 | atomic/electron-g-anomaly |
 
 Conventions:
 

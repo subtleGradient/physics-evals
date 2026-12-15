@@ -1,0 +1,28 @@
+name: eddington
+version: "0.1"
+kind: historical
+summary: >
+  Eddington's "fundamental theory" of the 1930s, in which the pure numbers of physics are
+  counted rather than measured: the fine-structure constant is the reciprocal of the number of
+  independent components of a symmetric tensor in sixteen dimensions plus one, and the
+  proton-to-electron mass ratio is the ratio of the roots of a quadratic with the same
+  integers.  It consumes no measured constant.  Kept as a calibrated failure for the
+  constants evals: a non-circular derivation that is right to three digits and wrong.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  constants.alpha:
+    status: derived
+    module: modules/constants.py
+    from: [counting of degrees of freedom of the two-particle wave tensor]
+    note: 1/alpha = (16^2 + 16)/2 + 1 = 137 exactly
+  constants.proton_electron_mass_ratio:
+    status: derived
+    module: modules/constants.py
+    from: [the quadratic 10 m^2 - 136 m m0 + m0^2 = 0 for the masses of proton and electron]
+    note: ratio of the two roots, 1847.6
+references:
+  - "A. S. Eddington, The Charge of an Electron, Proc. R. Soc. A 122, 358 (1929) (first 1/136, later 1/137)"
+  - "A. S. Eddington, Relativity Theory of Protons and Electrons (Cambridge, 1936)"
+  - "A. S. Eddington, Fundamental Theory (Cambridge, 1946)"

@@ -1,0 +1,43 @@
+# Atomic statements of the Cheat Sheet (evals/atomic/).  Owner: pk-atomic.
+# The Preprint (L2269) and the Lean library (rydberg_energy_quantization) state only E_n ~ 1/n^2;
+# every absolute number below is the Cheat Sheet's, hence 'postulated'.
+constants: [alpha, m_e, m_u, c, h, hbar, e, epsilon_0]
+observables:
+  atom.level_energy:
+    status: postulated
+    module: modules/atomic.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4030
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4039
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1131-L1133
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2269
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/FutureTargets.lean#L586-L593
+    note: >
+      E_n = -Z^2 alpha^2 m_e c^2 / (2 n^2): Bohr's quantization conditions (circulation m v r = n hbar,
+      centripetal balance with the force alpha hbar c / r^2) in the vocabulary of the medium, with alpha
+      and m_e as inputs and no reduced mass (the printed 1 -> 2 energy, 1.6349e-18 J, is the
+      infinite-nuclear-mass value).  Abstains on intervals within a shell.
+  atom.ionization_energy:
+    status: postulated
+    module: modules/atomic.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4031
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1140
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
+    note: >
+      One electron, ground level: E_bind(Z) = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)).  The shell formula at n = 1
+      is a second, inequivalent statement of the same quantity (smaller by the fraction (Z alpha)^2 / 4); the
+      one the manuscript labels as the binding energy is used.  Two electrons: the closure
+      [(Z - 5/16)^2 + 9/160] alpha^2 m_e c^2 with the reduced-mass factor, which the manuscript evaluates at
+      Z = 2 only (24.5932 eV); abstains for other Z.
+  constants.alpha:
+    status: postulated
+    module: modules/atomic.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4468-L4476
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1773-L1778
+    note: >
+      alpha = e^2 / (4 pi epsilon_0 hbar c), "the classical definition" recovered by equating the model's
+      Coulomb force with the measured one.  The other members of the "twelve-way" chain (L1773-L1778) either
+      define new quantities of the medium or need measured inputs the harness does not hand out
+      (2 m_e / m_pi = 1/136.57, 2 pi a_e = 1/137.24).
