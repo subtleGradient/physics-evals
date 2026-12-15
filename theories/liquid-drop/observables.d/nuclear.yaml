@@ -67,6 +67,11 @@ observables:
     module: modules/nuclear.py
     from: [Coulomb energy of the drop]
     note: uses r0 only; no number was fitted to mirror pairs except the stated error
+  nn.np_total_cross_section:
+    status: derived
+    module: modules/nuclear.py
+    from: [postulate 1 applied to A = 1, classical contact of two spheres]
+    note: "geometric cross section 4 pi r0^2 = 189 mb at every energy; no quantum mechanics, no number fitted to scattering"
   nucleus.separation_energies:
     status: derived
     module: modules/nuclear.py

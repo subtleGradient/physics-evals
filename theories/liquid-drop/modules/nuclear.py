@@ -73,6 +73,13 @@ def mirror_difference(inputs, ctx):
     return with_sigma({"mirror_difference_mev": value}, ctx.parameters["sigma_mirror_mev"])
 
 
+@observable("nn.np_total_cross_section")
+def np_total_cross_section(inputs, ctx):
+    """Two classical drops of radius r0 touch when their centres pass within 2 r0: the geometric
+    cross section pi (2 r0)^2, whatever the energy.  1 fm^2 = 10 mb."""
+    return {"sigma_tot_mb": 10 * math.pi * (2 * ctx.parameters["r0_fm"]) ** 2}
+
+
 @observable("nucleus.separation_energies")
 def separation_energies(inputs, ctx):
     z, n = inputs["Z"], inputs["N"]
