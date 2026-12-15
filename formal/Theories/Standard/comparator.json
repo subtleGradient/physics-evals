@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Theories.Standard.Challenge",
+  "solution_module": "Theories.Standard.Solution",
+  "theorem_names": [
+    "Theories.Standard.computed",
+    "Theories.Standard.ppn",
+    "Theories.Standard.perihelion",
+    "Theories.Standard.deflection",
+    "Theories.Standard.areal_ppn",
+    "Theories.Standard.harmonic_ppn",
+    "Theories.Standard.isotropic_is_reparam_of_areal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

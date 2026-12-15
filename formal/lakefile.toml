@@ -1,0 +1,24 @@
+name = "physics_evals_formal"
+version = "0.1.0"
+defaultTargets = ["PhysicsEvals", "Theories"]
+
+# Pinned to the Mathlib revision of the offline bundle (Lean 4.35.0).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "aa35a481e5f0cdb3b04a899ead15d6ca7305a624"
+
+# Eval-owned, theory-agnostic definitions and the lemmas that justify them.
+[[lean_lib]]
+name = "PhysicsEvals"
+
+# One directory per theory: Defs (what the theory states), Challenge (what it
+# must prove; reviewed by a human), Solution (the proofs; untrusted).
+[[lean_lib]]
+name = "Theories"
+
+# Negative controls for the judge: solutions that cheat.  Comparator must
+# reject each of them (run.sh checks that it does).  Not a default target.
+[[lean_lib]]
+name = "Controls"

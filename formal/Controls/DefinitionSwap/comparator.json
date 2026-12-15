@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Controls.DefinitionSwap.Challenge",
+  "solution_module": "Controls.DefinitionSwap.Solution",
+  "theorem_names": [
+    "Controls.DefinitionSwap.ppn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

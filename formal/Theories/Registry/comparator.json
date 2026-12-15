@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Theories.Registry.Challenge",
+  "solution_module": "Theories.Registry.Solution",
+  "theorem_names": [
+    "Theories.registry_sound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

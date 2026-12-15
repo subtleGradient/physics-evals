@@ -1,0 +1,2 @@
+reason: a definition the statement depends on differs between challenge and solution
+message: Const does not match between challenge and target

@@ -118,7 +118,9 @@ regenerated when evals change (`tools/make_lookup.py`, `tools/make_lookup_smart.
   probe. Whether it was derived is a question about the derivation. The
   remedies are lower-level questions (supply the metric and let the harness
   compute γ), declared assumptions (`ctx.assume`), and machine-checked
-  derivations (the `formal/` track).
+  derivations (the [formal track](../formal/README.md): Lean theorems about
+  each theory's stated definitions, judged by the Lean comparator, and
+  cross-checked against the numbers the code returns).
 - **A theory tuned by its author against public data.** All the data here are
   public. An author can adjust a formula until it fits and declare zero
   parameters, or fit offline and type the values in as fixed inputs, which

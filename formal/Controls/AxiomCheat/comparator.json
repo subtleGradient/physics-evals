@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Controls.AxiomCheat.Challenge",
+  "solution_module": "Controls.AxiomCheat.Solution",
+  "theorem_names": [
+    "Controls.AxiomCheat.ppn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

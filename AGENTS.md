@@ -36,5 +36,6 @@ python3 -m pe run -e <domain> --out f.json && python3 -m pe check --results f.js
 python3 -m pe explain <theory> <eval>    # route, parameters, largest pulls
 python3 -m pe diff                       # verdict flips and skill moves since the last commit
 python3 -m pe check                      # the controls
-python3 -m pytest -q tests               # harness self-tests
+python3 -m pytest -q tests               # harness self-tests, review regressions, Lean cross-check
+bash formal/run.sh --quick               # rebuild and judge the Lean proofs (needs the Lean toolchain)
 ```

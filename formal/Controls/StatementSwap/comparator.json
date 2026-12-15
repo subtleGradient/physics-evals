@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Controls.StatementSwap.Challenge",
+  "solution_module": "Controls.StatementSwap.Solution",
+  "theorem_names": [
+    "Controls.StatementSwap.ppn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

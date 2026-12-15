@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Theories.BinyaminAT.Challenge",
+  "solution_module": "Theories.BinyaminAT.Solution",
+  "theorem_names": [
+    "Theories.BinyaminAT.isotropic_computed",
+    "Theories.BinyaminAT.isotropic_ppn",
+    "Theories.BinyaminAT.isotropic_perihelion",
+    "Theories.BinyaminAT.isotropic_deflection",
+    "Theories.BinyaminAT.areal_computed",
+    "Theories.BinyaminAT.areal_eq_schwarzschild",
+    "Theories.BinyaminAT.areal_ppn",
+    "Theories.BinyaminAT.areal_perihelion",
+    "Theories.BinyaminAT.variants_inequivalent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

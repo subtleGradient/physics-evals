@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Theories.Nordstrom.Challenge",
+  "solution_module": "Theories.Nordstrom.Solution",
+  "theorem_names": [
+    "Theories.Nordstrom.computed",
+    "Theories.Nordstrom.ppn",
+    "Theories.Nordstrom.perihelion",
+    "Theories.Nordstrom.deflection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
