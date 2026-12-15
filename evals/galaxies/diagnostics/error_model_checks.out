@@ -1,0 +1,31 @@
+1. NEIGHBOUR INTERPOLATION (independent errors would give mean 1, median 0.45)
+   lag 1: 2406 points, mean z^2 = 0.264, median z^2 = 0.019
+   lag 2: 2126 points, mean z^2 = 1.055, median z^2 = 0.070
+   lag 3: 1868 points, mean z^2 = 2.187, median z^2 = 0.153
+   lag 4: 1638 points, mean z^2 = 3.270, median z^2 = 0.268
+   -> at lag 1 the curves are about four times smoother (in variance) than independent errors allow;
+      the growth with lag is real curvature of the curves, not noise.
+2. WHERE THE CHI-SQUARED IS (one-function law, a0 = 1.107e-10 m/s^2 fitted on the dev split)
+   pooled chi2/n = 4.44 (2700 points, 149 galaxies); median galaxy 1.87
+   galaxies with chi2/n < 1: 32%; < 2: 51%; > 5: 21%
+   share of the pooled chi2 in the 10 worst galaxies: 49%; in the 20 worst: 65%
+      UGC06787     chi2  1280.6  points  68  chi2/n  18.8  median errV/V 0.015
+      NGC2403      chi2   886.6  points  72  chi2/n  12.3  median errV/V 0.020
+      UGC02953     chi2   632.6  points 113  chi2/n   5.6  median errV/V 0.018
+      UGC09133     chi2   533.3  points  67  chi2/n   8.0  median errV/V 0.017
+      NGC6015      chi2   515.2  points  44  chi2/n  11.7  median errV/V 0.023
+      NGC5371      chi2   472.1  points  19  chi2/n  24.8  median errV/V 0.014
+      UGC02916     chi2   457.0  points  41  chi2/n  11.1  median errV/V 0.023
+      IC4202       chi2   407.1  points  31  chi2/n  13.1  median errV/V 0.025
+      F571-8       chi2   312.7  points  11  chi2/n  28.4  median errV/V 0.038
+      ESO563-G021  chi2   312.2  points  28  chi2/n  11.2  median errV/V 0.029
+3. FLEXIBLE REFERENCE (NFW halo + mass-to-light scale, 3 numbers per galaxy, fitted to the whole curve)
+   126 galaxies with >= 6 points, 2624 points, 378 fitted numbers
+   its own objective (independent errors): chi2/dof = 4.52 pooled, 1.21 median galaxy
+   scored like a theory (adopted covariance, no credit for the fitted numbers): chi2/n = 3.09 pooled, 1.00 median galaxy
+4. SENSITIVITY TO THE CORRELATION OF THE PER-POINT ERRORS (pooled chi2/n | median galaxy)
+   independent (adopted)                       law:   4.44 |  1.87  newton:  20.76 |  9.97
+   AR(1), rho = 0.7                            law:   3.95 |  2.06  newton:  16.22 |  8.65
+   26% independent + 74% common                law:  13.17 |  4.95  newton:  44.70 | 20.43
+   independent, variances x (1+rho)/(1-rho)    law:   0.99 |  0.51  newton:   8.37 |  3.99
+   (the last row is shown only to record that it was considered and rejected: nothing fixes its factor.)

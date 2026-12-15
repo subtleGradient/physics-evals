@@ -1,0 +1,18 @@
+name: _halofit
+version: "1"
+kind: fixture
+summary: >
+  Reference fixture, not a theory.  An NFW halo and a stellar mass-to-light
+  scale fitted beforehand to the whole observed rotation curve of each SPARC
+  galaxy (three numbers per galaxy, stored in halos.json), then evaluated from
+  the inputs.  It shows the ceiling that a smooth per-galaxy model reaches on
+  galaxies/sparc-rotation-curves with the adopted error model, and what that
+  ceiling costs in stored numbers.  It abstains when calibration data are
+  offered and for galaxies it was not fitted to.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  galaxy.rotation_curve:
+    status: lookup
+    note: per-galaxy halo parameters fitted offline to the scored data (derivations/fit_halos.py); 3 numbers per galaxy
