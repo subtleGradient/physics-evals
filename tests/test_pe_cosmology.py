@@ -100,6 +100,49 @@ class SoundHorizon(unittest.TestCase):
                                float(model.sound_horizon(1089.9, ratio)[0] / model.transverse_distance(1089.9)[0]), places=15)
 
 
+class AgainstPlanckTable(unittest.TestCase):
+    """The sound horizon at Planck's own best parameters against Planck's own table (a Boltzmann code).
+
+    Planck's base model has one neutrino of 0.06 eV, which is radiation before last scattering and
+    matter today; the test removes its present-day mass density from the early matter density.
+    """
+
+    def test_sound_horizons(self):
+        import yaml
+        from scipy.special import zeta
+        path = Path(__file__).resolve().parent.parent / "data" / "planck-2018" / "cmb_summary.yaml"
+        if not path.exists():
+            self.skipTest("data/planck-2018 not present")
+        planck = yaml.safe_load(path.read_text())["planck_2018_vi"]
+        known = ThermalHistory.CONSTANTS
+        h = planck["H0_km_s_mpc"]["value"] / 100
+        omega_gamma = pc.blackbody_density_parameter(planck["T_cmb_K"]["value"], known)
+        species = 3.046
+        omega_r = omega_gamma * (1 + pc.neutrino_to_photon_density(species)) / h ** 2
+        # one massive species: number density (3/11) n_gamma (slightly more for N_eff > 3), times its mass
+        thermal = known["k_B"] * planck["T_cmb_K"]["value"] / (known["hbar"] * known["c"])
+        photons = 2 * zeta(3) / math.pi ** 2 * thermal ** 3
+        neutrinos = (3 / 11) * (species / 3) ** 0.75 * photons
+        mass_kg = 0.06 * 1.602176634e-19 / known["c"] ** 2
+        critical = 3 * (1e5 / (1e6 * known["pc"])) ** 2 / (8 * math.pi * known["G"])
+        omega_nu = mass_kg * neutrinos / critical / h ** 2
+        self.assertAlmostEqual(omega_nu * h ** 2, 0.06 / 93.14, delta=2e-6)
+        omega_m = planck["Omega_m"]["value"]
+        early = pc.Background(lambda z: np.sqrt((omega_m - omega_nu) * (1 + z) ** 3 + omega_r * (1 + z) ** 4 + 1 - omega_m - omega_r))
+        ratio = 3 * planck["omega_b_h2"]["value"] / (4 * omega_gamma)
+        hubble_distance = known["c"] / 1e3 / planck["H0_km_s_mpc"]["value"]
+        r_star = float(early.sound_horizon(planck["z_star"]["value"], ratio)[0]) * hubble_distance
+        r_drag = float(early.sound_horizon(planck["z_drag"]["value"], ratio)[0]) * hubble_distance
+        self.assertAlmostEqual(r_star / planck["r_star_mpc"]["value"], 1.0, delta=3e-4)
+        self.assertAlmostEqual(r_drag / planck["r_drag_mpc"]["value"], 1.0, delta=3e-4)
+        # with massless neutrinos only (what a short calculation does) the horizon is 0.11% smaller
+        massless = pc.Background(lambda z: np.sqrt(omega_m * (1 + z) ** 3 + omega_r * (1 + z) ** 4 + 1 - omega_m - omega_r))
+        short = float(massless.sound_horizon(planck["z_star"]["value"], ratio)[0]) * hubble_distance
+        self.assertAlmostEqual(short / r_star, 1 - 1.1e-3, delta=2e-4)
+        theta = 100 * float(massless.acoustic_angle(planck["z_star"]["value"], ratio)[0])
+        self.assertAlmostEqual(theta / planck["theta_star_100"]["value"], 1 - 7e-4, delta=2e-4)
+
+
 class ThermalHistory(unittest.TestCase):
     CONSTANTS = {"k_B": 1.380649e-23, "hbar": 1.054571817646156e-34, "c": 299792458.0, "G": 6.67430e-11,
                  "pc": 3.0856775814913673e16}
