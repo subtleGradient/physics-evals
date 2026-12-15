@@ -2,4 +2,16 @@ observables:
   galaxy.rotation_curve:
     status: derived
     module: modules/galaxies.py
-    note: circular speed of the visible matter; no dark matter
+    note: circular speed of the visible matter; no dark matter; calibration data ignored
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: g_obs = g_bar
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/galaxies.py
+    note: no flat part; the Newtonian speed of the visible matter at the outermost measured radius
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: corpuscular light (Soldner), half the relativistic deflection, by the visible matter taken as a point mass
