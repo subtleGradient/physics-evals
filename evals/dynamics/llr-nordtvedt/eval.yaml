@@ -28,7 +28,7 @@ data:
     source: typed from arXiv:gr-qc/0411113v2 (abstract, Eqs. 3-7); checked by evals/gravity/check_typed_numbers.py
     cite: "Williams, Turyshev & Boggs, Phys. Rev. Lett. 93, 261101 (2004)"
   - path: data/dynamics-tests/sep_gdot_frames.yaml
-    sha256: 244ef3974693372d90ebc47420a11b5ecc4a543b14df0e3e6332e3372a05f0f0
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
     source: typed from arXiv:gr-qc/0411113v2 p.3, arXiv:1403.7377v1 pp.46-47, arXiv:2012.12032v1 pp.7-8 (pages in the file); checked by evals/dynamics/check_typed_numbers.py
     cite: "the same; C. M. Will, Living Rev. Relativity 17, 4 (2014); Biskupek, Mueller & Torre, Universe 7, 34 (2021)"
 theory_laden:

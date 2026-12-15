@@ -14,14 +14,14 @@ dynamical rest frame (Einstein-aether) has α₁ and α₂ of the order of its
 coupling constants unless two combinations of them are tuned away.
 
 **Data.** Limits on PPN coefficients; no source on this machine gives
-anything else. Will (arXiv:1403.7377), Table 4, and Oost, Mukohyama & Wang
-(arXiv:1802.04303), Eq. (1.2):
+anything else. Will (arXiv:1403.7377), Table 4, and, for the one bound
+that table omits, Jacobson (arXiv:0801.1547), p.4:
 
 | case | output | regime | limit (used as 1σ around 0) | how |
 |---|---|---|---|---|
 | alpha1-lunar-ranging | α₁ | weak field | 10⁻⁴ | orbital polarization of the Moon's orbit |
 | alpha1-psr-j1738+0333 | α₁ | neutron star | 7×10⁻⁵ | orbital polarization of a pulsar–white-dwarf binary |
-| alpha2-solar-spin-axis | α₂ | weak field | 10⁻⁷ | the Sun's spin axis is still aligned with the planetary orbits |
+| alpha2-solar-spin-axis | α₂ | weak field | 4×10⁻⁷ | the Sun's spin axis is still aligned with the planetary orbits |
 | alpha2-millisecond-pulsars | α₂ | neutron star | 2×10⁻⁹ | no precession of the spin of two solitary pulsars |
 | xi-millisecond-pulsars | ξ | neutron star | 4×10⁻⁹ | the same |
 

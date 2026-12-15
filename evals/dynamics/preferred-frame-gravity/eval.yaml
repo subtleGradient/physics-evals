@@ -40,9 +40,9 @@ probes:
   jitter: {inputs: [gravity_to_light_speed_ratio], rel: 0.001, cases: 5}
 data:
   - path: data/dynamics-tests/sep_gdot_frames.yaml
-    sha256: 244ef3974693372d90ebc47420a11b5ecc4a543b14df0e3e6332e3372a05f0f0
-    source: typed from arXiv:1403.7377v1 (Table 4, p.44; Box 2, p.31; p.48) and arXiv:1802.04303v3 (Eqs. 1.2, 3.8); checked by evals/dynamics/check_typed_numbers.py
-    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014); Oost, Mukohyama & Wang, Phys. Rev. D 97, 124023 (2018)"
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
+    source: typed from arXiv:1403.7377v1 (Table 4, p.44; Box 2, p.31; p.48), arXiv:0801.1547 (p.4) and arXiv:1802.04303v3 (Eqs. 1.2, 3.8); checked by evals/dynamics/check_typed_numbers.py
+    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014); T. Jacobson, PoS QG-Ph 020 (2007), arXiv:0801.1547; Oost, Mukohyama & Wang, Phys. Rev. D 97, 124023 (2018)"
 theory_laden:
   - "The outputs are parameters of a framework, not measurements.  Every source on this machine states these
     bounds as limits on coefficients of the parametrized post-Newtonian (PPN) metric: a metric theory, slow
@@ -54,8 +54,9 @@ theory_laden:
     the ratio of speeds for alpha_2 and by the ratio for alpha_1."
   - "Limits as standard deviations.  Will's Table 4 prints a 'limit' per parameter with no central value and no
     confidence level; Oost et al. quote the pulsar limits on alpha_1 and alpha_2 'at 95% confidence' (1e-5 and
-    1e-9, against Will's 7e-5 and 2e-9 from earlier analyses).  We use Will's numbers, and Oost et al.'s
-    1e-7 for the weak-field alpha_2, as one standard deviation around zero.  A theory is therefore failed only
+    1e-9, against Will's 7e-5 and 2e-9 from earlier analyses).  For the weak-field alpha_2 (the Sun's spin axis) Will's 2014
+    table has no row; Jacobson's status report quotes 4e-7 from Will's earlier review and Oost et al. round
+    it to 1e-7.  We use Will's numbers and Jacobson's 4e-7, each as one standard deviation around zero.  A theory is therefore failed only
     beyond five times a published limit."
   - "How each limit was obtained.  alpha_1: a forced eccentricity ('orbital polarization') of the lunar orbit and
     of the pulsar-white-dwarf binary PSR J1738+0333.  alpha_2 and xi: the spin axes of two solitary millisecond

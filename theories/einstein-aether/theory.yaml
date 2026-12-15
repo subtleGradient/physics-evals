@@ -1,0 +1,77 @@
+name: einstein-aether
+version: "0.1"
+kind: alternative
+summary: >
+  Einstein-aether theory (Jacobson & Mattingly 2001): general relativity plus a dynamical unit timelike
+  vector field, the most general action with two derivatives, four dimensionless couplings c1..c4.  It is
+  the best-studied covariant theory in which gravity has a local rest frame: a serious "medium" theory,
+  with three kinds of waves at three speeds, preferred-frame effects and modified radiation, all functions
+  of the couplings.  The couplings are declared at one point of the region that survives every test on
+  this board; the README says which eval fixes which combination and by how much.  At that point the
+  theory differs from general relativity by parts in a hundred million.
+command: [python3, main.py]
+borrows: [status-quo]
+constants: [c, day, julian_year]
+parameters:
+  - name: c1
+    value: 1.0e-8
+    status: postulated
+    note: "coefficient of (D_a u_m)(D^a u^m).  Must be >= c14 for the spin-1 waves not to be slower than light (Oost et al. 2018, Eq. 3.13); otherwise free below about 1e-4 (binary pulsars)."
+  - name: c2
+    value: 1.0e-8
+    status: postulated
+    note: "coefficient of (D_a u^a)^2.  Must be >= c14 for the spin-0 waves not to be slower than light, and <= 0.095 for primordial helium (Oost et al. 2018, Eqs. 3.17-3.20)."
+  - name: c3
+    value: -1.0e-8
+    status: postulated
+    fitted_on: ["dynamics/gw170817-speed fixes c1 + c3 = 0 to 1e-14"]
+    note: "coefficient of (D_a u_m)(D^m u^a).  Set to -c1: the tensor waves then travel at the speed of light."
+  - name: c4
+    value: -9.0e-9
+    status: postulated
+    fitted_on: ["dynamics/preferred-frame-gravity bounds c1 + c4: alpha_1 = -4 c14, alpha_2 ~ -c14/2"]
+    note: "coefficient of (u.D u)^2.  c14 = c1 + c4 = 1e-9 > 0 (positive energy of the spin-1 modes), small enough for alpha_2 = -4.5e-10 to sit inside the millisecond-pulsar limit of 2e-9."
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["spin-2 wave speed 1/sqrt(1 - c13) (Jacobson 2008, Eq. 4.1; Oost et al. 2018, Eq. 3.4)"]
+    note: c/v - 1 = sqrt(1 - c13) - 1
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Newtonian limit with G_N = G/(1 - c14/2) (Jacobson 2008, Eq. 2.1)"]
+    note: zero
+  binary.orbital_decay:
+    status: postulated
+    module: modules/dynamics.py
+    borrows: status-quo
+    from: ["quadrupole power (G_N A[c_i]/5)(d^3Q/dt^3)^2 with A -> 1 as c_i -> 0 (Jacobson 2008, Sec. 6.1); A and the neutron-star sensitivities are not printed in a source on this machine"]
+    note: the general-relativistic value with a stated uncertainty of relative size max|c_i|
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    borrows: status-quo
+    from: ["beta = gamma = 1 for any c_i (Jacobson 2008, Sec. 2)"]
+    note: the general-relativistic first-order values; corrections of the order of the couplings stated as sigma
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from: ["eta = -alpha_1 + (2/3) alpha_2 (Will 2014, Eq. 66; Jacobson 2008, Eq. 6.2)"]
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    from: ["G_N and G_cosmo are constants (Jacobson 2008, Eqs. 2.1, 3.2)"]
+    note: zero
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: ["alpha_1, alpha_2 of Will 2014 Eqs. (46)-(47) = Jacobson 2008 Eqs. (2.2)-(2.3); xi = 0"]
+    note: >
+      Responds to the eval's handle through c13, which is what sets the speed of the tensor waves in this
+      theory.  Neutron-star cases: weak-field value, with the unknown sensitivity term as sigma.
+references:
+  - "T. Jacobson, 'Einstein-aether gravity: a status report', arXiv:0801.1547"
+  - "J. Oost, S. Mukohyama and A. Wang, 'Constraints on Einstein-aether theory after GW170817', arXiv:1802.04303"
+  - "C. M. Will, arXiv:1403.7377, Sec. 3.3.4, Eqs. (41)-(47)"
+  - "T. Jacobson and D. Mattingly, 'Einstein-aether waves', arXiv:gr-qc/0402005"

@@ -7,7 +7,7 @@ Cheat Sheet (C):    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee
 """
 import math
 
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 def yield_acceleration(ctx):
@@ -37,3 +37,52 @@ def anomalous_acceleration(inputs, ctx):
     a0 = yield_acceleration(ctx)
     extra = 0.0 if newtonian > a0 else math.sqrt(a0 * newtonian) - newtonian
     return {"extra_acceleration_m_s2": extra}
+
+
+@observable("binary.orbital_decay")
+def orbital_decay(inputs, ctx):
+    """"Dynamic fluctuations in this compressive field propagate as Gravitational Radiation." C#L3444-L3449
+    That sentence and the source-free wave equation (P#L839-L844) are all the manuscripts say about
+    radiation.  The one sourced equation, box S = (8 pi G / Lambda c^4) box T (P#L825-L830), is the
+    d'Alembertian of an algebraic relation between strain and stress and gives no field outside
+    matter; the 1/r potential comes from a separately assumed Laplace equation (P#L815).  No energy
+    flux, no coupling of the wave to a moving source and no two-body equation of motion is stated."""
+    raise Abstain("the manuscripts state that fluctuations of the compressive field propagate as gravitational radiation, "
+                  "but give no sourced wave equation, no energy flux and no two-body dynamics from which a rate could follow")
+
+
+@observable("binary.post_keplerian")
+def post_keplerian(inputs, ctx):
+    """The manuscripts state a static metric around one body and geodesic motion in it (P#L584); the
+    gravity pack draws the consequences for test bodies.  Two comparable masses, the clock of a
+    moving self-gravitating body, and light passing a moving companion are not treated."""
+    raise Abstain("the manuscripts give the field of one static body; they state no two-body equations of motion, "
+                  "so periastron advance, clock term and propagation delay of a binary do not follow from them")
+
+
+@observable("freefall.self_gravity")
+def self_gravity(inputs, ctx):
+    """"inertial density cancels with gravitational density ... acceleration due to gravity applies
+    independently of internal mass or boundary velocity" C#L2662; "the Weak Equivalence Principle
+    mandates that inertial mass and passive gravitational mass are identical" P#L558.  Both are
+    statements of the weak principle.  Whether the energy of a body's own gravitational field has the
+    same weight as inertia is a further statement, which the manuscripts do not make."""
+    raise Abstain("the manuscripts assert the weak equivalence principle; they do not say whether gravitational self-energy weighs what it resists")
+
+
+@observable("gravity.constant_drift")
+def constant_drift(inputs, ctx):
+    """The manuscripts let the yield acceleration depend on epoch, a0(z) = c^2 / (2 pi R_h0 (1 + z))
+    (P#L1670-L1677); G appears throughout as a constant and no statement about its time dependence is made."""
+    raise Abstain("the manuscripts use G as a constant and make no statement about its variation in time")
+
+
+@observable("gravity.preferred_frame")
+def preferred_frame(inputs, ctx):
+    """The continuum has a state of rest: "u_mu: Continuum 4-Velocity.  The normalized, timelike vector
+    field (u_mu u^mu = -1) representing the rest frame of the coordinate metric" P#L172.  For light the
+    manuscripts assert that motion through it is undetectable (P#L2240, a roadmap entry).  For the
+    gravitational field of a body moving through the continuum they state nothing, and the PPN
+    coefficients are defined by exactly that."""
+    raise Abstain("the manuscripts introduce a rest frame of the continuum (a unit timelike vector field) but do not state "
+                  "the field of a body moving through it; alpha_1, alpha_2 and xi cannot be read off")

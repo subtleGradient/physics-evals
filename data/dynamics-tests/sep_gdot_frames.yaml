@@ -4,6 +4,7 @@
 # (2) Williams, Turyshev & Boggs, arXiv:gr-qc/0411113v2.   PDF: Uploads/38_reference-pdfs-4-invalidation-suite/gr-qc_0411113_Williams-Turyshev-Boggs-lunar-laser-ranging.pdf
 # (3) Biskupek, Mueller & Torre, arXiv:2012.12032v1.       PDF: Uploads/35_reference-pdfs-3/2012.12032_Biskupek-lunar-laser-ranging-relativistic-parameters.pdf
 # (4) Oost, Mukohyama & Wang, arXiv:1802.04303v3.           PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf
+# (5) T. Jacobson, arXiv:0801.1547v2.                       PDF: Uploads/38_reference-pdfs-4-invalidation-suite/0801.1547_Jacobson-Einstein-aether-status-report.pdf
 # Nothing here was typed from memory.  Machine check: python3 evals/dynamics/check_typed_numbers.py
 will2014:
   source: arXiv:1403.7377v1
@@ -54,3 +55,10 @@ oost2018:
   strong_field_limits_95: {alpha_1: 1.0e-5, alpha_2: 1.0e-9}   # Eq. (3.8), p.3: isolated millisecond pulsars PSR B1937+21 and PSR J1744-1134, 'at 95% confidence'
   gw_speed_constraint_on_c13: 1.0e-15                  # Eq. (1.4), p.2: |c13| < 10^-15
   allowed_region: "Eq. (3.23), p.4, with c13 = 0: (i) 0 < c14 <= 2e-7, c14 <~ c2 <~ 0.095; (ii) 2e-6 <~ c14 <~ 2.5e-5, 0 <~ c2 - c14 <~ 2e-7; and Eq. (3.13): 0 < c14 <= 2.5e-5, c14 <~ c1"
+jacobson2008:
+  source: arXiv:0801.1547
+  weak_field_limits: {alpha_1: 1.0e-4, alpha_2: 4.0e-7}       # Sec. 2, p.4: 'Observations currently impose the strong constraints alpha1 <~ 10^-4 and alpha2 <~ 4 x 10^-7 [19]' (his ref. [19] is Will's 2006 review)
+  radiation: "Sec. 6.1, p.8: net power (G_N A / 5) (d^3 Q_ij/dt^3)^2 with A[c_i] 'a function of the coupling parameters c_i that reduces to unity in the case of GR'; the function itself is not printed"
+  sensitivities: "Sec. 6.2, p.9: sigma = (alpha1 - 2 alpha2/3)(Omega/m) + O(f[c_i] (G_N m/d)^2), 'where f[c_i] scales as c_i for c_i << 1'; constraints 'are met provided the sensitivities are less than ~0.001, which will certainly be the case if c_i <~ 0.01'"
+  alpha_zero_conditions: "Eqs. (2.4)-(2.5), p.4: c2 = (-2 c1^2 - c1 c3 + c3^2)/(3 c1), c4 = -c3^2/c1"
+  stable_region: "Eqs. (4.10)-(4.11), p.6: 0 <= c+ <= 1, 0 <= c- <= c+/(3 (1 - c+)), c+- = c1 +- c3"

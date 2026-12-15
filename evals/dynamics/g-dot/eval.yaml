@@ -25,7 +25,7 @@ data:
     source: typed from arXiv:2012.12032v1 (abstract, Table 1); checked by evals/gravity/check_typed_numbers.py
     cite: "Biskupek, Mueller & Torre, Universe 7, 34 (2021)"
   - path: data/dynamics-tests/sep_gdot_frames.yaml
-    sha256: 244ef3974693372d90ebc47420a11b5ecc4a543b14df0e3e6332e3372a05f0f0
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
     source: typed from arXiv:1403.7377v1, Table 5 and p.48; arXiv:2012.12032v1 p.9 (pages in the file); checked by evals/dynamics/check_typed_numbers.py
     cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014), Table 5 (Mars ephemeris: his ref. [202]); Biskupek et al. as above"
 theory_laden:

@@ -6,7 +6,7 @@ HANDLE = 1.0          # limiting speed of the gravitational field / speed of lig
 ROWS = [
     ("alpha1-lunar-ranging", "alpha_1", "weak field", ("will2014", "ppn_limits_table_4", "alpha_1_llr", "limit"), None),
     ("alpha1-psr-j1738+0333", "alpha_1", "neutron star", ("will2014", "ppn_limits_table_4", "alpha_1_psr", "limit"), None),
-    ("alpha2-solar-spin-axis", "alpha_2", "weak field", ("oost2018", "weak_field_limits", "alpha_2"), 2.0),
+    ("alpha2-solar-spin-axis", "alpha_2", "weak field", ("jacobson2008", "weak_field_limits", "alpha_2"), 2.0),
     ("alpha2-millisecond-pulsars", "alpha_2", "neutron star", ("will2014", "ppn_limits_table_4", "alpha_2", "limit"), 2.0),
     ("xi-millisecond-pulsars", "xi", "neutron star", ("will2014", "ppn_limits_table_4", "xi", "limit"), None),
 ]

@@ -1,0 +1,34 @@
+# Gravity pack (evals/gravity): the post-Newtonian metric of Brans-Dicke theory.  Written by pk-dynamics, who owns this theory.
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    from: ["PPN metric with gamma = (1 + omega)/(2 + omega), beta = 1 (Will 2014, Table 3)", "test bodies on geodesics"]
+    note: (2 + 2 gamma - beta)/3 of the Einstein value at first order
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric", "light on null geodesics"]
+    note: (1 + gamma)/2 of the Einstein value
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric", "light on null geodesics"]
+    note: (1 + gamma)/2 of the Einstein value
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric", "ideal clocks read proper time"]
+    note: as in general relativity at first order
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    from: ["parallel transport in the same metric (geodetic)", "frame dragging scales as (1 + gamma)/2 (Will 2014, Eq. 69)"]
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    from: ["black holes in Brans-Dicke theory are those of general relativity (Will 2014, Sec. 5.4)"]
+    note: the Schwarzschild shadow
