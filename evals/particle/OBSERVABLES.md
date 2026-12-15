@@ -10,3 +10,4 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry units.
 | `particle.mass` | `particle` (PDG name: "W", "H") | `mass_gev` | particle/w-mass, particle/higgs-mass |
 | `lepton.anomalous_magnetic_moment` | `lepton` ("e") | `anomaly`: a = (g − 2)/2 | particle/electron-anomaly |
 | `decay.leptonic_rate` | `parent_mass_mev`, `daughter_mass_mev[]` | `rate_per_s[]`: branching fraction / mean life of ℓ → ℓ′ ν ν̄ (γ) | particle/leptonic-decay-rates |
+| `hadron.multiplet_mass` | `baryon_number`, `spin`, `strangeness`, `isospin` of the particle asked for; `known_strangeness[]`, `known_isospin[]`, `known_mass_mev[]` of the other members | `mass_mev` | particle/hadron-mass-relations |

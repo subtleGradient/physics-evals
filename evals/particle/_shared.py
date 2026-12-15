@@ -204,3 +204,36 @@ def pdg_summary(ctx):
                              "error": 0.5 * (float(row["error_plus"]) + float(row["error_minus"])),
                              "unit": row["unit"], "display": row["display_value_text"], "note": row["note"]}
                 for row in csv.DictReader(handle)}
+
+
+# ---------------------------------------------------------------------------
+# PDG 2025 mass table (data/pdg-2025/mass_width_2025.txt)
+# ---------------------------------------------------------------------------
+
+def pdg_mass_table(path):
+    """{Monte Carlo particle number: (mass in MeV, error in MeV)} from the PDG mass-width file.
+
+    Fixed columns as documented in the file's header: up to four particle
+    numbers in columns 1-32, the mass in 34-51, its positive and negative
+    errors in 53-60 and 62-69 (GeV).  A line with several numbers (charge
+    states sharing one entry) yields the same mass for each.
+    """
+    masses = {}
+    for line in path.read_text().splitlines():
+        if line.startswith("*") or not line[33:51].strip():
+            continue
+        value = float(line[33:51]) * 1e3
+        error = 0.5 * (abs(float(line[52:60])) + abs(float(line[61:69]))) * 1e3
+        for start in range(0, 32, 8):
+            field = line[start:start + 8].strip()
+            if field:
+                masses[int(field)] = (value, error)
+    return masses
+
+
+def isospin_average(masses, numbers):
+    """(mean mass, error of the mean treating the members as independent) over charge states."""
+    values = [masses[number] for number in numbers]
+    mean = sum(value for value, _ in values) / len(values)
+    error = math.sqrt(sum(sigma ** 2 for _, sigma in values)) / len(values)
+    return mean, error
