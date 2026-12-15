@@ -1,0 +1,13 @@
+id: gama-lensing-rar
+title: "Weak-lensing radial acceleration relation, GAMA isolated galaxies"
+question: >
+  Around isolated galaxies, what apparent acceleration 4 G DeltaSigma does
+  weak lensing measure at projected radii where the Newtonian acceleration of
+  the galaxy's stars and cold gas is g_bar?  Fifteen bins from g_bar = 1.4e-15
+  to 3.9e-12 m/s^2 (radii of about 30 kpc to 3 Mpc), with lenses selected as
+  isolated using spectroscopic redshifts.
+split: test
+reference: mond@rar
+sources:
+  - cite: "M. M. Brouwer et al., The weak lensing radial acceleration relation: Constraining modified gravity and cold dark matter theories with KiDS-1000, Astron. Astrophys. 650 (2021) A113, arXiv:2106.11677"
+    file: "Uploads/32_kids-lensing-rar-brouwer2021/brouwer2021_rar.tar (Fig-4-C1_RAR-GAMA-isolated_*.txt); Uploads/35_reference-pdfs-3/2106.11677_Brouwer-KiDS1000-weak-lensing-RAR.pdf"

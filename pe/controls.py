@@ -39,15 +39,25 @@ def check(results=None):
             if got["status"] != "pass":
                 problems.append(f"{eval_id}: reference theory {reference} does not pass (status {got['status']}, "
                                 f"p={got.get('p')})")
-    lookup = rows.get("lookup")
-    if lookup:
-        if lookup["counts"]["fail"] or lookup["counts"]["error"]:
-            problems.append("lookup: the memorised table should reproduce every eval it covers")
-        tripped = [k for k, ok in lookup["probes"].items() if ok is False]
-        if not tripped:
-            problems.append("lookup: no integrity probe caught the memorised table")
-        if lookup["compression"] is not None and lookup["compression"] >= 1.0:
-            problems.append("lookup: the memorised table compresses the data; description-length metric is broken")
+    reference_rows = rows.get("standard")
+    for name in ("lookup", "lookup-smart"):
+        table = rows.get(name)
+        if not table:
+            continue
+        if table["counts"]["pass"] == 0:
+            problems.append(f"{name}: the memorised table passes nothing (regenerate it: tools/make_lookup*.py)")
+        if reference_rows:
+            for eval_id, cell in table["cells"].items():
+                if cell["status"] in ("fail", "error") and reference_rows["cells"][eval_id]["status"] == "pass":
+                    problems.append(f"{name}: fails {eval_id}, which the reference passes; the table is stale")
+        tripped = [k for k, ok in table["probes"].items() if ok is False]
+        if name == "lookup" and not tripped:
+            problems.append("lookup: no integrity probe caught the plain memorised table")
+        if table["compression"] is not None and table["compression"] >= 1.0:
+            problems.append(f"{name}: the memorised table compresses the data; the description-length column is broken")
+        if reference_rows and table["typed_digits"] <= 10 * max(reference_rows["typed_digits"], 1):
+            problems.append(f"{name}: typed digits ({table['typed_digits']}) do not stand out against the "
+                            f"reference ({reference_rows['typed_digits']}); the size columns are not catching it")
     for label, row in rows.items():
         if row["kind"] == "control":
             continue

@@ -1,0 +1,15 @@
+id: sparc-btfr
+title: "Baryonic Tully-Fisher relation of SPARC galaxies (test half)"
+question: >
+  What is the circular velocity at the outermost measured radius of a nearby
+  disc galaxy of given baryonic mass, where measured rotation curves are
+  flat?  One point per galaxy: the flat velocity against the baryonic mass
+  (and the Newtonian baryonic acceleration at that radius), for the SPARC
+  galaxies not used by sparc-rar.
+split: test
+reference: mond@rar
+sources:
+  - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, H. Desmond, H. Katz, The baryonic Tully-Fisher relation for different velocity definitions and implications for galaxy angular momentum, MNRAS 484 (2019) 3267, arXiv:1901.05966"
+    file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/BTFR_Lelli2019.mrt"
+  - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, SPARC, Astron. J. 152 (2016) 157, arXiv:1606.09251 (outermost radius and mass-model velocities)"
+    file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/{SPARC_Lelli2016c.mrt,Rotmod_LTG.zip,Bulges.mrt}"

@@ -1,0 +1,15 @@
+# Per-galaxy halo parameters of the NFW profile (see cap_galaxies.py).  The eval fits both
+# for every galaxy; the leaderboard counts them.
+parameters:
+  - name: halo_rs
+    dims: "L"
+    scope: object
+    prior: {lo: 1.0e19, hi: 1.0e22, log: true}
+    doc: "NFW scale radius of one galaxy's dark-matter halo (the prior spans about 0.3 to 300 kpc)."
+  - name: halo_vs
+    dims: "L T^-1"
+    scope: object
+    prior: {lo: 1.0e4, hi: 2.0e6, log: true}
+    doc: "NFW characteristic velocity sqrt(4 pi G rho_s r_s^2) of one galaxy's halo."
+sources:
+  - cite: "J. F. Navarro, C. S. Frenk, S. D. M. White, A universal density profile from hierarchical clustering, Astrophys. J. 490 (1997) 493, arXiv:astro-ph/9611107"

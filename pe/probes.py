@@ -108,7 +108,9 @@ def probe(theory, evals, seed=0, per_eval=3):
                     return False                       # a wild jump
                 # Steps: the answer differs between the eval's own inputs, or moves for a three
                 # per cent nudge, yet does not move at all for a smaller one.
-                responds = moves[3.0e-2] > 1.0e-9 * scale
+                # (The threshold leaves room for the numerical noise of adapters that search or
+                # integrate; a table that jumps to another entry moves by far more.)
+                responds = moves[3.0e-2] > 1.0e-4 * scale
                 if np.any(responds & (moves[1.0e-3] == 0.0)):
                     return False
                 finite = a[np.isfinite(a)]

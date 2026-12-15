@@ -1,0 +1,90 @@
+# Galaxy dynamics and galaxy-galaxy lensing.
+#
+# Conventions shared by these capabilities:
+#   * "Baryons" are what is seen: stars (light times a stellar mass-to-light
+#     ratio chosen by the eval, identically for every theory) and gas (21 cm
+#     flux times a helium factor).  Nothing unseen is included.
+#   * "Newtonian acceleration of the baryons" means the solution of Poisson's
+#     equation for the observed baryon distribution.  It is a summary of the
+#     observed mass distribution (an input), not a claim that Newton holds.
+#   * Accelerations are positive towards the galaxy centre.
+
+gravity.weak_field.acceleration_relation:
+  doc: |
+    Centripetal acceleration g_obs = v_circ^2 / r of a test body on a circular
+    orbit in a nearby (redshift below about 0.01), isolated galaxy, at a place
+    where the Newtonian acceleration of the observed baryons is g_bar.
+    For theories in which that is a function of g_bar alone.  A theory in which
+    the answer depends on more than the local g_bar (a halo with its own
+    parameters, an external field, the geometry of the source) should not
+    implement this and should answer galaxy.rotation_curve and
+    galaxy.outer_circular_velocity instead.
+  assumes: "g_obs is a function of the local g_bar only"
+  inputs:
+    g_bar: {dims: "L T^-2", doc: "Newtonian acceleration of the observed baryons; positive; array"}
+  outputs:
+    g_obs: {dims: "L T^-2", shape_like: g_bar, doc: "total centripetal acceleration",
+            noise: {lo: 1.0e-15, hi: 1.0e-7, log: true}}
+
+gravity.weak_field.lensing_acceleration_relation:
+  doc: |
+    The same question asked of light instead of orbiting matter.  Around an
+    isolated galaxy one measures the mean tangential shear of background
+    galaxies and converts it, with the standard lensing formulae, into an
+    excess surface density DeltaSigma(R) at projected radius R.  The apparent
+    lensing acceleration is defined operationally as
+        g_lens(R) = 4 G DeltaSigma(R),
+    which equals v_circ^2 / R for a singular isothermal mass distribution in
+    general relativity.  g_bar is the Newtonian acceleration G M_bar / R^2 of
+    the galaxy's baryons treated as a point mass at the same R.  Return the
+    g_lens the theory predicts at each g_bar, for an average over lens
+    orientations.
+  assumes: "g_lens is a function of g_bar only"
+  inputs:
+    g_bar: {dims: "L T^-2", doc: "G M_bar / R^2 for the lens galaxy's baryonic mass; array"}
+  outputs:
+    g_lens: {dims: "L T^-2", shape_like: g_bar, doc: "4 G times the excess surface density",
+             noise: {lo: 1.0e-15, hi: 1.0e-7, log: true}}
+
+galaxy.rotation_curve:
+  doc: |
+    Circular velocity of gas in the disc plane of one nearby, isolated,
+    rotationally supported galaxy at radii r, given the Newtonian accelerations
+    that its observed gas, stellar disc and stellar bulge each produce in the
+    plane at those radii (from 21 cm and 3.6 micron surface photometry, with
+    the eval's mass-to-light ratios already applied) and the galaxy's total
+    baryonic mass.  Component accelerations can be negative (a central hole in
+    the gas pulls outwards); their sum is the Newtonian baryonic acceleration.
+    Theories with per-galaxy parameters (a halo) declare them with
+    'scope: object' and a name starting 'halo_' or 'galaxy_'; the eval fits
+    those for each galaxy inside their declared prior range and counts them.
+  inputs:
+    r:       {dims: "L", doc: "galactocentric radius in the disc plane; array"}
+    g_gas:   {dims: "L T^-2", doc: "Newtonian acceleration from the gas (HI times helium factor) at r; array like r"}
+    g_disk:  {dims: "L T^-2", doc: "Newtonian acceleration from the stellar disc at r; array like r"}
+    g_bulge: {dims: "L T^-2", doc: "Newtonian acceleration from the stellar bulge at r (zeros if none); array like r"}
+    M_bar:   {dims: "M", doc: "total baryonic mass of the galaxy (stars plus gas); scalar"}
+  outputs:
+    v_circ: {dims: "L T^-1", shape_like: r, doc: "circular velocity at r",
+             noise: {lo: 1.0e3, hi: 1.0e6, log: true}}
+
+galaxy.outer_circular_velocity:
+  doc: |
+    Circular velocity at the outermost measured radius r of the rotation curve
+    of an isolated, rotating disc galaxy observed at redshift z, whose total
+    baryonic mass is M_bar and whose observed baryons produce the Newtonian
+    acceleration g_bar at r (from the mass model, so the flattened geometry is
+    included; for a disc, g_bar exceeds G M_bar / r^2 by some tens of per cent
+    at these radii).  Measured rotation curves are flat there.  This is the
+    question behind the baryonic Tully-Fisher relation, asked with the radius
+    and the local Newtonian acceleration stated so that every kind of theory
+    can answer: one that predicts an asymptotic velocity from M_bar alone,
+    one that predicts the acceleration from g_bar, or one that needs both.
+  inputs:
+    M_bar: {dims: "M", doc: "total baryonic mass (stars plus gas); array"}
+    r:     {dims: "L", doc: "outermost measured radius; array like M_bar"}
+    g_bar: {dims: "L T^-2", doc: "Newtonian acceleration of the observed baryons at r; array like M_bar"}
+    z:     {dims: "", doc: "redshift of the galaxy (0 for nearby galaxies); array like M_bar"}
+  outputs:
+    v: {dims: "L T^-1", shape_like: M_bar, doc: "circular velocity at r",
+        noise: {lo: 1.0e3, hi: 1.0e6, log: true}}

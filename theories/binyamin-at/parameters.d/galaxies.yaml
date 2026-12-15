@@ -1,0 +1,19 @@
+# Galactic sector (cap_galaxies.py).  One fixed number: the sources' present scale radius, from which
+# a_0 = c^2 / (2 pi R_h0) and H_0 = c / R_h0 follow.  SI: 4200 Mpc = 1.296e26 m.
+parameters:
+  - name: at_R_h0
+    dims: "L"
+    fixed: 1.296e26
+    doc: >
+      Present scale radius R_h0, "approximately 4200 Mpc" in the sources (Cheat Sheet, present-day
+      calibration), which gives their a_0 = 1.10e-10 m/s^2.  In the sources this is the same length as
+      the cosmological scale radius (cle_K, fitted to cosmological data in that sector); it is fixed
+      here at the quoted value so that the galactic predictions are the parameter-free ones the
+      sources state and galaxy data cannot refit the cosmology.
+sources:
+  - cite: "Binyamin, Asymmetric Tensor Preprint, Sec. 11.6 items 5-9: a_0(z), the three zones, r_t, v_rot^4 = a_0(z) G M_bar, R_max, tensor lensing"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1656-L1757"
+  - cite: "Binyamin, Continuum Mechanics Cheat Sheet (Condensed), box 'Galactic Kinematics & Shear' (a_0 ~ 1.10e-10/(1+z) m/s^2) and present-day calibration R_h0 ~ 4200 Mpc"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L247-L256"
+  - cite: "AsymmetricTensor/Applications/Geometry.lean, theorem baryonic_tully_fisher_derivation"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Applications/Geometry.lean#L669"

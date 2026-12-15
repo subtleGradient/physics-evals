@@ -1,0 +1,15 @@
+id: sparc-rar
+title: "Radial acceleration relation of SPARC disc galaxies (train half, binned)"
+question: >
+  In nearby rotating disc galaxies, what is the centripetal acceleration
+  v^2/r at places where the Newtonian acceleration of the observed stars and
+  gas is g_bar?  Fourteen bins between g_bar = 2e-12 and 1.2e-9 m/s^2, from
+  1356 rotation-curve points in 78 galaxies (every second SPARC galaxy; the
+  other half is kept for the test evals).
+split: train
+reference: mond@rar
+sources:
+  - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves, Astron. J. 152 (2016) 157, arXiv:1606.09251"
+    file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/{SPARC_Lelli2016c.mrt,Rotmod_LTG.zip}"
+  - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, M. S. Pawlowski, One Law to Rule Them All: The Radial Acceleration Relation of Galaxies, Astrophys. J. 836 (2017) 152, arXiv:1610.08981 (selection cuts; published bins used as a check)"
+    file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/RARbins.mrt"

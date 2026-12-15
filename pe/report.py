@@ -228,27 +228,54 @@ def figure(results, path):
 
     rows = summarise(results)
     evals = list(results["evals"])
+    noise = results.get("noise", {})
     grid = np.full((len(evals), len(rows)), np.nan)
     for j, r in enumerate(rows):
         for i, e in enumerate(evals):
             cell = r["cells"][e]
             if cell["status"] in ("pass", "fail"):
                 grid[i, j] = cell["skill"]
-    fig, ax = plt.subplots(figsize=(1.6 + 0.62 * len(rows), 1.4 + 0.27 * len(evals)), dpi=150)
+    fig, ax = plt.subplots(figsize=(2.6 + 0.42 * len(rows), 1.8 + 0.2 * len(evals)), dpi=130)
     cmap = plt.get_cmap("RdYlGn").copy()
-    cmap.set_bad("#e6e6e6")
+    cmap.set_bad("#e9e9e9")
     image = ax.imshow(grid, cmap=cmap, vmin=0, vmax=1, aspect="auto")
     ax.set_xticks(range(len(rows)), [r["label"] for r in rows], rotation=60, ha="right", fontsize=7)
-    ax.set_yticks(range(len(evals)), evals, fontsize=7)
+    labels = []
+    for e in evals:
+        meta = results["evals"][e]
+        tag = " (open)" if not meta.get("reference") else ""
+        tag += " (null)" if noise.get(e, {}).get("null_test") else ""
+        labels.append(e + tag)
+    ax.set_yticks(range(len(evals)), labels, fontsize=6.5)
     for j, r in enumerate(rows):
         for i, e in enumerate(evals):
-            status = r["cells"][e]["status"]
-            if status == "pass":
-                ax.text(j, i, "✓", ha="center", va="center", fontsize=7, color="black")
-            elif status == "error":
-                ax.text(j, i, "!", ha="center", va="center", fontsize=7, color="black")
-    ax.set_title("skill: 0 = random noise, 1 = as good as the data; ✓ = passes; grey = no prediction", fontsize=8)
-    fig.colorbar(image, ax=ax, fraction=0.025, pad=0.02)
+            cell = r["cells"][e]
+            if cell["status"] == "pass":
+                mark = "✓" + ("†" if cell.get("no_holdout") else "") + ("‡" if cell.get("via_slack") else "")
+                ax.text(j, i, mark, ha="center", va="center", fontsize=6, color="black")
+            elif cell["status"] == "error":
+                ax.text(j, i, "!", ha="center", va="center", fontsize=6, color="black")
+    # domain blocks on the left, theory kinds on top
+    domains = [results["evals"][e]["domain"] for e in evals]
+    start = 0
+    for i in range(1, len(evals) + 1):
+        if i == len(evals) or domains[i] != domains[start]:
+            if i < len(evals):
+                ax.axhline(i - 0.5, color="white", linewidth=2.0)
+            ax.text(len(rows) - 0.3, (start + i - 1) / 2.0, domains[start], fontsize=8, va="center", ha="left",
+                    rotation=270, color="#333333")
+            start = i
+    kinds = [r["kind"] for r in rows]
+    start = 0
+    for j in range(1, len(rows) + 1):
+        if j == len(rows) or kinds[j] != kinds[start]:
+            if j < len(rows):
+                ax.axvline(j - 0.5, color="white", linewidth=2.0)
+            ax.text((start + j - 1) / 2.0, -0.9, kinds[start], fontsize=8, ha="center", va="bottom", color="#333333")
+            start = j
+    ax.set_title("skill: 0 = knows nothing, 1 = as good as the data.  ✓ passes († parameter fitted here, "
+                 "‡ within own parameter uncertainty).  grey = no prediction", fontsize=8, pad=16)
+    fig.colorbar(image, ax=ax, fraction=0.02, pad=0.05)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

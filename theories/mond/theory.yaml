@@ -1,0 +1,30 @@
+id: mond
+name: "MOND (Milgrom 1983), algebraic acceleration relation"
+kind: baseline
+summary: >
+  Milgrom's modified dynamics in its simplest usable form: below one universal
+  acceleration scale a0 the centripetal acceleration of a test body exceeds the
+  Newtonian acceleration of the visible matter, g_obs = nu(g_bar/a0) g_bar,
+  with nu -> 1 for g_bar >> a0 and nu -> sqrt(a0/g_bar) for g_bar << a0.  No
+  dark matter, no per-galaxy parameter.  The interpolating function nu is not
+  fixed by the theory; two common choices are two variants.  This baseline
+  states nothing about cosmology, clusters or the relativistic completion; for
+  lensing it relies on the harness adapter (light follows the same potential
+  with the GR factor of two, as in TeVeS or AeST).  It is kept as the yardstick
+  for what one acceleration scale and no dark matter can and cannot do.
+sources:
+  - cite: "M. Milgrom, A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis, Astrophys. J. 270 (1983) 365"
+  - cite: "B. Famaey, J. Binney, Modified Newtonian dynamics in the Milky Way, MNRAS 363 (2005) 603 (the 'simple' interpolating function)"
+  - cite: "S. McGaugh, F. Lelli, J. Schombert, Radial acceleration relation in rotationally supported galaxies, Phys. Rev. Lett. 117 (2016) 201101, arXiv:1609.05917 (the 'rar' function)"
+variants:
+  rar:
+    note: "nu(y) = 1 / (1 - exp(-sqrt(y))), the fitting function of McGaugh, Lelli and Schombert (2016)."
+    options: {interpolation: rar}
+  simple:
+    note: "nu(y) = 1/2 + sqrt(1/4 + 1/y), i.e. mu(x) = x / (1 + x), Famaey and Binney (2005)."
+    options: {interpolation: simple}
+parameters:
+  - name: a0
+    dims: "L T^-2"
+    prior: {lo: 1.0e-11, hi: 1.0e-9, log: true}
+    doc: "Milgrom's acceleration scale.  Not predicted by MOND; fitted on the train split."

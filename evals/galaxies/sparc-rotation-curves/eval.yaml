@@ -1,0 +1,14 @@
+id: sparc-rotation-curves
+title: "SPARC rotation curves, point by point (test half)"
+question: >
+  Given the Newtonian accelerations of the observed gas, stellar disc and
+  bulge of a nearby disc galaxy at each measured radius, what is the circular
+  velocity there?  1299 points in 67 galaxies (the SPARC galaxies not used by
+  sparc-rar), with distance, inclination, stellar mass-to-light ratios and gas
+  calibration of each galaxy profiled within their stated uncertainties, and a
+  5 per cent velocity error floor.
+split: test
+reference: standard
+sources:
+  - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves, Astron. J. 152 (2016) 157, arXiv:1606.09251"
+    file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/{SPARC_Lelli2016c.mrt,Rotmod_LTG.zip,Bulges.mrt}"
