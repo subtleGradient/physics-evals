@@ -22,7 +22,7 @@ series) is not used here.
 | theory | verdict | closeness | χ²/dof | note |
 |---|---|---|---|---|
 | bohr | FAIL | 18.6% | 1.2 × 10¹³ | ring model |
-| status-quo | TENSION | 96.9% | 4.3 | differs from the reference calculations by 5 × 10⁻⁸ (Li⁺, +2.8σ) … 3 × 10⁻⁷ (C⁴⁺, −2.8σ); within its stated error (PASS, vagueness 17%) |
+| status-quo | TENSION | 96.9% | 4.3 | differs from the reference calculations by 5 × 10⁻⁸ (Li⁺, +2.8σ) … 3 × 10⁻⁷ (C⁴⁺, −2.8σ); within its stated error (PASS, vagueness 20%) |
 | asymmetric-tensor | ABSTAIN | | | closure evaluated by the manuscript at Z = 2 only |
 | dirac, newton | ABSTAIN | | | |
 
