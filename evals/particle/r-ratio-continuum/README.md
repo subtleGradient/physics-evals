@@ -44,11 +44,25 @@ file's header says varying normalization errors were put in that column). Code:
 [`../_shared.py`](../_shared.py), `r_block`. The verdict is the default p-value
 rule, because the errors are the published ones.
 
-*Sensitivity to that choice.* With every point-to-point error uncorrelated
-instead, the reference calculation (status-quo, α_s(M_Z) = 0.118) changes from
-χ² = 172 to 130 for 184 points, and the one-colour quark model from 8.8 × 10³ to
-1.8 × 10⁴. No verdict changes. The window that moves most is `uds`, where 15
-KEDR points share one systematic error.
+*Sensitivity to that choice* ([`checks/ptp_sensitivity.py`](checks/ptp_sensitivity.py)),
+χ² for 184 points, per window (`uds` / `udsc` / `udscb-petra-pep` / `udscb-tristan`):
+
+| theory | eval's model | every point-to-point error uncorrelated |
+|---|---|---|
+| status-quo | 183 (51 / 28 / 79 / 25), PASS | 132 (16 / 28 / 63 / 25), PASS |
+| sm-lowest-order | 645 (88 / 32 / 138 / 387), FAIL | 814 (210 / 32 / 178 / 393), FAIL |
+| quark-model-no-colour | 2.6 × 10⁴, FAIL | 5.5 × 10⁴, FAIL |
+
+No verdict changes. The window that moves most is `uds`, where 15 KEDR points
+share one systematic error: read as a common normalization it lets the data test
+the *slope* of R at the statistical precision, and the reference calculation's
+slope (R falling from 2.22 to 2.17 as α_s runs) is then mildly disfavoured
+(χ² = 51 for 29 points); read as uncorrelated it is not (16 for 29).
+
+Because the prior is log-uniform the harness takes residuals in log₁₀ R, with
+the covariance transformed accordingly. For a theory within a few per cent of
+the data that is the same as a linear χ²; for one that is off by a factor of
+three it is not, and the size of a large χ² should not be over-read.
 
 **Probes.** Jitter on √s (a parton-model R is flat between thresholds, so a
 "dead" response is legitimate physics here); four off-grid energies that no
@@ -69,6 +83,15 @@ experiment ran at, which a table cannot answer.
   was not on this machine.
 - Quark-mass effects just above the thresholds are real and the windows start
   close enough (5 GeV, 12 GeV) for them to be a per cent or two.
+
+**Results (2026-12-15).**
+
+| theory | verdict | closeness | χ²/dof | what it says |
+|---|---|---|---|---|
+| status-quo | PASS | 97.9% | 183/184 | 3 colours, γ and Z exchange, QCD to α_s²; α_s(M_Z) fitted elsewhere |
+| sm-lowest-order | FAIL | 79.4% | 645/184 | the same without gluons or the Z: low by 4–10% below 47 GeV (TENSION alone), by up to 30% at TRISTAN |
+| quark-model-no-colour | FAIL | 2.1% | 2.6 × 10⁴/184 | low by the factor of three |
+| asymmetric-tensor, newton | ABSTAIN | | | no statement |
 
 **Selftest (2026-12-15).** noise: FAIL, closeness 0%, χ²/dof ≈ 2 × 10³. oracle:
 PASS at 100% and flagged `lookup-like`. Mutation detected (χ²/dof 19).

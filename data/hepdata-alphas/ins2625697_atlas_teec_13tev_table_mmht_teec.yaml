@@ -1,0 +1,88 @@
+independent_variables:
+  - header: {name: '$Q$'}
+    values:
+      - {low: 650.85, high: 650.85}
+      - {low: 758.99, high: 758.99}
+      - {low: 866.06, high: 866.06}
+      - {low: 972.12, high: 972.12}
+      - {low: 1076.7, high: 1076.7}
+      - {low: 1198, high: 1198}
+      - {low: 1353, high: 1353}
+      - {low: 1520.8, high: 1520.8}
+      - {low: 1737.9, high: 1737.9}
+      - {low: 2094.3, high: 2094.3}
+dependent_variables:
+  - header: {name: '$\alpha_{s}(Q)$', units: ''}
+    qualifiers:
+      - {name: 'Re', value: '$pp \rightarrow jets'}
+    values:
+      - value: 0.0929
+        errors:
+          - {symerror: 0.0006, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0019, minus: -9e-05}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0002, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0004, label: 'sys,modelling'}
+      - value: 0.0912
+        errors:
+          - {symerror: 0.0006, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0016, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0002, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0005, label: 'sys,modelling'}
+      - value: 0.0905
+        errors:
+          - {symerror: 0.0006, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0017, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0003, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0006, label: 'sys,modelling'}
+      - value: 0.0888
+        errors:
+          - {symerror: 0.0007, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0017, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0003, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0005, label: 'sys,modelling'}
+      - value: 0.0877
+        errors:
+          - {symerror: 0.0007, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0016, minus: -0.0002}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0002, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0005, label: 'sys,modelling'}
+      - value: 0.087
+        errors:
+          - {symerror: 0.0007, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0016, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0006, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0006, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0007, label: 'sys,modelling'}
+      - value: 0.0851
+        errors:
+          - {symerror: 0.0008, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0016, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0007, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0003, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0006, label: 'sys,modelling'}
+      - value: 0.0841
+        errors:
+          - {symerror: 0.0009, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0016, minus: -0.0003}, label: 'sys,scale variation'}
+          - {symerror: 0.0007, label: 'sys,PDF parametrization'}
+          - {symerror: 0, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.0008, label: 'sys,modelling'}
+      - value: 0.0819
+        errors:
+          - {symerror: 0.001, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0017, minus: -0.0006}, label: 'sys,scale variation'}
+          - {symerror: 0.0007, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0001, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.001, label: 'sys,modelling'}
+      - value: 0.0793
+        errors:
+          - {symerror: 0.001, label: 'sys,exp'}
+          - {asymerror: {plus: 0.0015, minus: -0.0005}, label: 'sys,scale variation'}
+          - {symerror: 0.0008, label: 'sys,PDF parametrization'}
+          - {symerror: 0.0001, label: 'sys,non-pQCD tuning'}
+          - {symerror: 0.001, label: 'sys,modelling'}

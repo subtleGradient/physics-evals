@@ -1,0 +1,50 @@
+independent_variables:
+  - header: {name: 'Q [GeV]'}
+    values:
+      - {low: 411.99, high: 412.01}
+      - {low: 436.99, high: 437.01}
+      - {low: 471.99, high: 472.01}
+      - {low: 521.99, high: 522.01}
+      - {low: 603.99, high: 604.01}
+      - {low: 809.99, high: 810.01}
+dependent_variables:
+  - header: {name: 'alphaS (mZ)'}
+    qualifiers:
+      - {name: 'RE', value: 'P P --> JETS'}
+    values:
+      - value: 0.0966
+        errors:
+          - {symerror: 0.0014, label: 'exp'}
+          - {asymerror: {plus: 0.0054, minus: -0.0015}, label: 'scale'}
+          - {symerror: 0.0009, label: 'PDF'}
+          - {symerror: 0.0001, label: 'NP'}
+      - value: 0.0964
+        errors:
+          - {symerror: 0.0012, label: 'exp'}
+          - {asymerror: {plus: 0.0048, minus: -0.0011}, label: 'scale'}
+          - {symerror: 0.0009, label: 'PDF'}
+          - {symerror: 0.0002, label: 'NP'}
+      - value: 0.0955
+        errors:
+          - {symerror: 0.0011, label: 'exp'}
+          - {asymerror: {plus: 0.0051, minus: -0.0015}, label: 'scale'}
+          - {symerror: 0.0009, label: 'PDF'}
+          - {symerror: 0.0001, label: 'NP'}
+      - value: 0.0936
+        errors:
+          - {symerror: 0.0011, label: 'exp'}
+          - {asymerror: {plus: 0.0043, minus: -0.0010}, label: 'scale'}
+          - {symerror: 0.0010, label: 'PDF'}
+          - {symerror: 0.0001, label: 'NP'}
+      - value: 0.0933
+        errors:
+          - {symerror: 0.0011, label: 'exp'}
+          - {asymerror: {plus: 0.0050, minus: -0.0014}, label: 'scale'}
+          - {symerror: 0.0011, label: 'PDF'}
+          - {symerror: 0.0003, label: 'NP'}
+      - value: 0.0907
+        errors:
+          - {symerror: 0.0013, label: 'exp'}
+          - {asymerror: {plus: 0.0049, minus: -0.0020}, label: 'scale'}
+          - {symerror: 0.0011, label: 'PDF'}
+          - {symerror: 0.0002, label: 'NP'}

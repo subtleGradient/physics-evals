@@ -88,3 +88,49 @@ def r_block(points, ptp_model="norm-if-alone"):
             cov[index, index] += ptp[index] ** 2
     return {"sqrt_s_gev": energy, "r": value, "cov": cov, "codes": codes,
             "stat": stat, "norm": norm, "ptp": ptp}
+
+
+# ---------------------------------------------------------------------------
+# HEPData tables of alpha_s at a scale
+# ---------------------------------------------------------------------------
+
+def read_hepdata_table(path):
+    """One independent variable, one dependent variable -> (x, value, [{label: (plus, minus)}]).
+
+    x is the quoted value, or the middle of the quoted bin.  Errors are kept
+    by label, with their signs removed.
+    """
+    import yaml
+    table = yaml.safe_load(path.read_text())
+    xs = []
+    for entry in table["independent_variables"][0]["values"]:
+        xs.append(float(entry["value"]) if "value" in entry else 0.5 * (float(entry["low"]) + float(entry["high"])))
+    values, errors = [], []
+    for entry in table["dependent_variables"][0]["values"]:
+        values.append(float(entry["value"]))
+        by_label = {}
+        for index, error in enumerate(entry.get("errors", [])):
+            label = error.get("label", "")
+            if label in by_label:                      # ALEPH 1991 has two errors labelled 'sys'
+                label = f"{label}#{index}"
+            if "symerror" in error:
+                by_label[label] = (abs(float(error["symerror"])), abs(float(error["symerror"])))
+            else:
+                by_label[label] = (abs(float(error["asymerror"]["plus"])), abs(float(error["asymerror"]["minus"])))
+        errors.append(by_label)
+    return np.array(xs), np.array(values), errors
+
+
+def alpha_s_block(values, errors, correlated_labels):
+    """Covariance of one analysis: errors whose label contains one of
+    correlated_labels are fully correlated between its points, the rest are
+    uncorrelated.  An asymmetric error enters as the mean of its two sides."""
+    n = len(values)
+    cov = np.zeros((n, n))
+    for label in sorted({label for row in errors for label in row}):
+        size = np.array([0.5 * sum(row.get(label, (0.0, 0.0))) for row in errors])
+        if any(key in label for key in correlated_labels):
+            cov += np.outer(size, size)
+        else:
+            cov += np.diag(size ** 2)
+    return cov
