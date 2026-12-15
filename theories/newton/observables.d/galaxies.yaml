@@ -1,0 +1,5 @@
+observables:
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/galaxies.py
+    note: circular speed of the visible matter; no dark matter

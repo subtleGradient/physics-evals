@@ -1,0 +1,11 @@
+name: newton
+version: "0.1"
+kind: historical
+summary: >
+  Newtonian gravity with absolute time and only the matter that is seen.
+  The baseline every later theory had to beat.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - Newton, Philosophiae Naturalis Principia Mathematica (1687)

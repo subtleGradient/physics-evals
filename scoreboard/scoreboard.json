@@ -126,9 +126,70 @@
    },
    "sigma": 0.0,
    "verdict": "PASS"
+  },
+  "newton::galaxies/sparc-rotation-curves": {
+   "chi2_per_dof": 120.7964181423078,
+   "closeness": 0.5416958072238423,
+   "flags": [],
+   "holdout": {
+    "abstained": 0,
+    "answered": 42,
+    "available_bits": 2544.255517848839,
+    "cases": 42,
+    "chi2": 34560.58520235261,
+    "chi2_per_dof": 44.08237908463343,
+    "closeness": 0.49315605201510054,
+    "dof": 784,
+    "errors": 0,
+    "matched_bits": 1254.7150064999687,
+    "max_abs_z": 17.6645375588929,
+    "n": 784,
+    "p_value": 0.0,
+    "rms_z": 4.85061885613921,
+    "sigma": 175.53606030922137,
+    "verdict": "FAIL"
+   },
+   "n": 2654,
+   "probes": {
+    "deterministic": true,
+    "jitter": {
+     "radius_kpc": {
+      "elasticity": null,
+      "kind": "dead",
+      "kinds": [
+       "dead",
+       "dead",
+       "dead",
+       "dead"
+      ]
+     },
+     "v_disk_kms": {
+      "elasticity": 0.4465089344604301,
+      "kind": "smooth",
+      "kinds": [
+       "smooth",
+       "smooth",
+       "smooth",
+       "smooth"
+      ]
+     },
+     "v_gas_kms": {
+      "elasticity": 0.5537380627368048,
+      "kind": "smooth",
+      "kinds": [
+       "smooth",
+       "smooth",
+       "smooth",
+       "smooth"
+      ]
+     }
+    }
+   },
+   "sigma": 552.468706135411,
+   "verdict": "FAIL"
   }
  },
- "commit": "c5cfcc3",
+ "commit": "1fb6ae9",
  "evals": [
   {
    "id": "galaxies/sparc-rotation-curves",
@@ -136,23 +197,23 @@
    "title": "Galaxy rotation curves from the visible matter (SPARC)"
   }
  ],
- "generated": "2026-12-15T21:25:50+0000",
+ "generated": "2026-12-15T21:25:53+0000",
  "theories": [
   {
    "ABSTAIN": 0,
    "ERROR": 0,
-   "FAIL": 0,
+   "FAIL": 1,
    "PASS": 0,
    "TENSION": 0,
-   "closeness_answered": NaN,
-   "coverage_closeness": NaN,
-   "evals_answered": 0,
-   "evals_run": 0,
+   "closeness_answered": 0.5416958072238423,
+   "coverage_closeness": 0.5416958072238423,
+   "evals_answered": 1,
+   "evals_run": 1,
    "flags": [],
-   "gdf_total": 0,
+   "gdf_total": 0.0,
    "kind": "historical",
    "knob_bits": 0.0,
-   "matched_bits": 0,
+   "matched_bits": 4670.955874139488,
    "metadata": {
     "constants_consumed": [],
     "files": 2,
@@ -172,11 +233,11 @@
     "parameters_total": 0,
     "source_bytes": 901
    },
-   "net_bits": 0.0,
+   "net_bits": 4670.955874139488,
    "runtime_fit_bits": 0.0,
    "summary": "Newtonian gravity with absolute time and only the matter that is seen. The baseline every later theory had to beat.",
    "theory": "newton",
-   "theory_seconds": 0,
+   "theory_seconds": 0.1,
    "version": "0.1"
   },
   {
