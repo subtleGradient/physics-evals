@@ -17,8 +17,8 @@ window:
 
 | case | √s (GeV) | points | publications | what is open |
 |---|---|---|---|---|
-| `uds` | 2.0–3.0 and 3.15–3.60 | 29 | KEDR 2018, BES 2000 and 2002, Mark I 1977 | above the light resonances, below open charm; the J/ψ cut out |
-| `udsc` | 5.0–9.3 | 40 | Crystal Ball 1990, MD-1 1993, LENA 1982, BES 2000 | above the ψ family, below the Υ(1S) |
+| `uds` | 2.0–3.0 and 3.15–3.60 | 29 | KEDR (ANASHIN 18A), BES (BAI 00C, BAI 01), Mark I (RAPIDIS 77) | above the light resonances, below open charm; the J/ψ cut out |
+| `udsc` | 5.0–9.3 | 40 | Crystal Ball (EDWARDS 90), MD-1 (BLINOV 93), NICZYPORUK 82, BES (BAI 00C) | above the ψ family, below the Υ(1S) |
 | `udscb-petra-pep` | 12–47 | 76 | eleven publications from PETRA and PEP | above the Υ family |
 | `udscb-tristan` | 50–64 | 39 | six publications from TRISTAN | where Z exchange adds 10–50% |
 
@@ -26,10 +26,10 @@ window:
 
 | region | reason |
 |---|---|
-| below 2.0 GeV (876 points) | sum of exclusive channels, dominated by the ρ, ω, φ and their excitations: a spectroscopy question, to be asked separately |
-| 3.0–3.15 GeV | the J/ψ and its radiative tail |
-| 3.60–5.0 GeV | ψ(2S), ψ(3770), the open-charm threshold and the broad ψ(4040), ψ(4160), ψ(4415) |
-| 9.3–12 GeV | the Υ family and the open-bottom threshold |
+| below 2.0 GeV (878 points) | 876 are a sum of exclusive channels, dominated by the ρ, ω, φ and their excitations: a spectroscopy question, to be asked separately |
+| 3.0–3.15 GeV (3 points) | the J/ψ and its radiative tail |
+| 3.60–5.0 GeV (221 points) | ψ(2S), ψ(3770), the open-charm threshold and the broad ψ(4040), ψ(4160), ψ(4415) |
+| 9.3–12 GeV (21 points) | the Υ family and the open-bottom threshold |
 | 88–95 GeV (74 points) | the Z peak: a resonance line shape, a different observable |
 | 130–189 GeV (19 points) | LEP2 points are cross sections with experiment-specific cuts on the energy left after initial-state radiation (ALEPH and L3 differ by 14% at 183 GeV for that reason); not one observable |
 

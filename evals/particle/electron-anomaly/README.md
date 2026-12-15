@@ -44,7 +44,8 @@ Schwinger term alone is high by 0.15%: right to three digits, which is the
 
 - One datum, no probe (the anomaly does not respond to the electron's own mass
   in QED, so there is nothing honest to jitter). A hard-coded answer is caught
-  only by the literal count: 40 bits of digits for 32 bits of credit.
+  only by the literal count (3.3 bits per digit typed, against the 32 bits the
+  datum is worth).
 - The allowance for α assumes a ∝ α (see `theory_laden`).
 - The four- and five-loop coefficients used by status-quo were typed from the
   literature from memory (no copy of the papers on this machine); they are
