@@ -12,7 +12,7 @@ is not a claim of new mathematics.
 | version | idea | what killed it |
 |---|---|---|
 | [`fluid3d-sink`](../fluid3d-sink/) | a classical fluid in absolute time; masses are sinks; gravity is the inflow; light is a wave carried by the flow | detectable motion through the medium (`lorentz/*`), no perihelion advance, no time dilation |
-| [`fluid3d-river`](../fluid3d-river/) | all matter is waves of the medium, so rods and clocks are made of the same stuff and motion is undetectable; the inflow at escape speed gives the acoustic metric | its waves are longitudinal (gravitational-wave polarization), the inflow violates the medium's own conservation law, no rotation |
+| [`fluid3d-river`](../fluid3d-river/) | all matter is waves of the medium, so rods and clocks are made of the same stuff and motion is undetectable; the inflow at escape speed gives the acoustic metric | its waves are longitudinal (gravitational-wave polarization), the inflow violates conservation for a medium of uniform density, no rotation |
 | **`fluid4d`** (this) | the medium is four-dimensional and has no reference configuration | see "Known failures and gaps" |
 
 ## Postulates
@@ -59,7 +59,7 @@ massive scalar mode, the medium's breathing mode, and makes the early universe
 inflate (Starobinsky 1980).
 
 **P8 — Matter excitations are second-gradient flows.** A bound excitation of mass
-*m* is a stationary state of a fluid with capillary stress ħ²/(4*m*²ρ) whose
+*m* is a stationary state of a fluid with capillarity ħ²/(4*m*²ρ) whose
 circulation is quantized in units of *h*/*m* (Madelung 1927). This is Schrödinger's
 equation in hydrodynamic variables: ħ and the coupling α are consumed, not derived.
 
@@ -70,7 +70,7 @@ equation in hydrodynamic variables: ħ and the coupling α are consumed, not der
 |---|---|---|---|
 | P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG (a force, 4.8 × 10⁴² N) and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived | `gravity/*` |
 | P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed and polarization |
-| P2 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions. A medium whose stress is proportional to its metric has no rest frame. Motion through it is undetectable. | derived | `lorentz/*` |
+| P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions. A medium whose stress is proportional to its metric has no rest frame (P2). With P4, rods and clocks are excitations on the same cone, and motion through the medium is undetectable. | derived | `lorentz/*` |
 | P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM in the limit ε → 0. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
 | P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
