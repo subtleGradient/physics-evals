@@ -15,7 +15,6 @@ is the size of that correction.
 
 **Parameters.** One fitted number, `alpha_s_mz` (its own one-loop fit on the dev
 split of `particle/alpha-s-running`; see `derivations/fit_alpha_s.py`). Measured
-thresholds as in `status-quo`. `HBAR_GEV_S` in the module is ħ in GeV·s, exact
-in the SI; it is a literal and is charged as one.
+thresholds as in `status-quo`.
 
 **Known failures** are the point; see the scoreboard.

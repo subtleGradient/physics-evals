@@ -14,14 +14,15 @@ parameters:
       integral over low-energy e+e- -> hadrons data; PDG 2024, Sec. 10.2.2, p. 186
   - name: qed_anomaly_four_loop
     value: -1.912245764926
-    status: derived
+    status: postulated
     note: >
       coefficient of (alpha/pi)^4 in the electron anomaly: a numerical evaluation of 891 four-loop QED diagrams
-      (Laporta 2017).  A result of QED, not of a fit, but it is not recomputed here and the value was typed from
-      the literature without a copy of the paper on this machine.
+      (Laporta 2017).  A result of QED, not of a fit; but it is not recomputed in this repository, so it is
+      declared 'postulated' and its digits are charged.  Typed from the literature without a copy of the paper
+      on this machine.
   - name: qed_anomaly_five_loop
     value: 6.7
-    status: derived
+    status: postulated
     note: >
       coefficient of (alpha/pi)^5 (Aoyama, Kinoshita, Nio 2019: 6.74(16); an independent evaluation differs in
       the second digit).  Contributes 4.5e-13; typed from the literature, no copy on this machine.

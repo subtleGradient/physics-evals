@@ -6,7 +6,6 @@ from pe_theory import Abstain, observable
 
 COLOURS = 3
 CHARGES = [2 / 3, -1 / 3, -1 / 3, 2 / 3, -1 / 3]          # u d s c b
-HBAR_GEV_S = 6.582119569e-25                               # hbar in GeV s (exact in the SI since 2019)
 
 
 @observable("collider.r_ratio")
@@ -57,4 +56,4 @@ def leptonic_rate(inputs, ctx):
     rho = (daughters / parent) ** 2
     phase_space = 1 - 8 * rho + 8 * rho ** 3 - rho ** 4 - 12 * rho ** 2 * np.log(rho)
     width_gev = ctx.constants["G_F"] ** 2 * parent ** 5 / (192 * math.pi ** 3) * phase_space
-    return {"rate_per_s": width_gev / HBAR_GEV_S}
+    return {"rate_per_s": width_gev * ctx.constants["eV"] * 1e9 / ctx.constants["hbar"]}

@@ -11,7 +11,7 @@ summary: >
   anchor of the graded scale: each place where it fails and status-quo does not
   is a measured radiative correction.
 command: [python3, main.py]
-constants: [alpha, G_F, m_Z]
+constants: [alpha, G_F, m_Z, hbar, eV]
 parameters:
   - name: alpha_s_mz
     value: 0.1204
