@@ -11,7 +11,9 @@ e, m_e and h (here: α, m_e, c, h as measured constants). Levels depend on n onl
 **Two electrons.** Bohr's Part II puts both electrons of helium on one circle, opposite each other;
 each then sees the charge Z − ¼ and the ground energy is −2(Z − ¼)² Ry. Ionization energy of helium:
 2.125 Ry = 28.9 eV (measured: 24.59 eV). This is an added assumption about the configuration and is
-declared `postulated`.
+declared `postulated`. For an excited two-electron atom the outer electron is put on a Bohr orbit
+around the nucleus screened completely by the inner electron: binding energy (Z − 1)² Ry/n², with
+no dependence on l, spin or J (no quantum defects, no exchange splitting).
 
 **Why it is here.** It is the first rung of the ladder bohr → dirac → status-quo on the hydrogen
 evals, where graded scoring shows how far five correct digits are from twelve.

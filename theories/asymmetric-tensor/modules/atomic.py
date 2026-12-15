@@ -14,8 +14,11 @@ Sources (pinned), all in Continuum Mechanics/Cheat Sheet - Condensed.tex unless 
                     I_1 = 3/16, evaluated "at Z = 2" and scaled by the reduced-mass factor
                     mu_M = (1 + m_e/M_alpha)^-1; first ionization energy
                     (1157/1280) mu_M alpha^2 P_c V_tau = 24.5932 eV                        [L4054-L4064]
-  alpha             "reveals the classical definition of the fine structure constant":
-                    alpha = e^2 / (4 pi epsilon_0 hbar c)                                  [L4468-L4476]
+  alpha             an input: "the classical definition of the fine structure constant",
+                    alpha = e^2 / (4 pi epsilon_0 hbar c), is what equating the model's Coulomb
+                    force with the measured one "reveals" [L4468-L4476]; the manuscripts give it
+                    the measured value (Cavitation Mechanics L135).  No prediction of alpha
+                    is made, so constants.alpha is not implemented
 
 https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex
 
@@ -23,8 +26,8 @@ What is not stated and therefore not answered: any interval between levels of th
 (fine structure, Lamb shift), two-electron ions other than helium (the closure is written
 with the symbol Z and evaluated only at Z = 2), excited two-electron levels.
 
-alpha, m_e and the SI electromagnetic constants are consumed as measured inputs, as in the
-manuscripts, which insert alpha into the Coulomb force constant K_tau = alpha hbar c [L4021].
+alpha and m_e are consumed as measured inputs, as in the manuscripts, which insert alpha
+into the Coulomb force constant K_tau = alpha hbar c [L4021].
 """
 import math
 
@@ -69,15 +72,3 @@ def ionization_energy(inputs, ctx):
     else:
         raise Abstain("the manuscripts evaluate the two-vortex closure at Z = 2 in the ground shell only")
     return {"ionization_energy_ev": joule / ctx.constants["e"]}
-
-
-@observable("constants.alpha")
-def alpha(inputs, ctx):
-    """alpha = e^2 / (4 pi epsilon_0 hbar c).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4468-L4476
-
-    The manuscript equates its Coulomb force alpha hbar c / a_0^2 with the measured
-    e^2 / (4 pi epsilon_0 a_0^2) and reads off alpha.  The SI value of epsilon_0 is itself
-    obtained from the measured alpha, so the harness refuses this as circular.
-    """
-    constants = ctx.constants
-    return {"alpha": constants["e"] ** 2 / (4 * math.pi * constants["epsilon_0"] * constants["hbar"] * constants["c"])}

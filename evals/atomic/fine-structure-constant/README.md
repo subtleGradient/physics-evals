@@ -6,43 +6,42 @@
 it makes the boldest prediction available in physics: one dimensionless number known to
 1.6 × 10⁻¹⁰. The eval checks such a claim twice. *Structurally:* `forbidden_constants` lists α and
 the four harness constants that are α in disguise (ε₀, μ₀, R∞, a₀, given the exact h, c, e and the
-measured m_e); a theory that consumes any of them anywhere is refused before it is asked, and
-shows as ERROR `circular`. *Numerically:* against 7.297 352 5643(11) × 10⁻³ (CODATA 2022).
+measured m_e); a theory that declares the observable and consumes any of them anywhere is refused before it
+is asked, and shows as ERROR `circular`. *Numerically:* against 7.297 352 5643(11) × 10⁻³ (CODATA 2022).
 
 **Results (2026-12-15, run here).**
 
 | theory | verdict | closeness | note |
 |---|---|---|---|
 | eddington | FAIL | 37.9% | 1/137 exactly: 2.6 × 10⁻⁴ off, 1.7 × 10⁶ σ; consumes no constant |
-| asymmetric-tensor | ERROR (circular) | | consumes alpha and epsilon_0 |
-| status-quo | ABSTAIN | | the Standard Model takes α as an input and says so: it does not implement the observable |
+| status-quo | ABSTAIN | | the Standard Model takes α as an input: it does not implement the observable |
+| asymmetric-tensor | ABSTAIN | | the manuscripts take α as an input: it does not implement the observable |
 | bohr, dirac, newton | ABSTAIN | | |
 
-**Why asymmetric-tensor is refused, exactly.** Its manifest lists `alpha` in two fragments and
-`epsilon_0` in one:
-
-- `observables.d/atomic.yaml` (modules/atomic.py): the shell energies E_n = −Z²α² m_e c²/2n²,
-  the binding energy m_e c²(1 − √(1 − (Zα)²)) and the helium closure all take α as a number; the
-  declared `constants.alpha` is the manuscript's "recovery" α = e²/(4πε₀ħc), which needs ε₀.
-- `observables.d/particle.yaml` (modules/particle.py, another pack): a_e = α/2π.
-
-The manuscripts do the same. They introduce α as a property of the medium (the ratio of shear to
-bulk capacity) and then insert the measured value:
+**Both shared theories take α as an input, and say so.** Neither is refused, because neither
+claims the number. For asymmetric-tensor this is a reading of the manuscripts that should be
+on record. They introduce α as a property of the medium (the ratio of its shear capacity to its
+bulk capacity) and give it the measured value:
 "α ≡ (Kξ₀)² = v_s²/c² = v_drift/c ≈ 1/137.036 (measured in atomic spectroscopy as the
 fine-structure constant)"
-([Cavitation Mechanics L135](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L135));
-the Coulomb force constant is defined as 𝒦_τ = αħc
-([Cheat Sheet L4019–L4022](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4019-L4022));
-and the step presented as recovering α equates that force with the measured e²/4πε₀r²
-([Cheat Sheet L4468–L4476](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4468-L4476)),
-which returns the α that was put in. The "twelve-way equivalence" of α
+([Cavitation Mechanics L135](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L135)).
+The Coulomb force constant is then defined as 𝒦_τ = αħc
+([Cheat Sheet L4019–L4022](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4019-L4022)),
+and equating that force with the measured e²/4πε₀r² "reveals the classical definition of the
+fine structure constant", α = e²/4πε₀ħc
+([Cheat Sheet L4468–L4476](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4468-L4476)):
+a definition recovered, not a value predicted. The theory's modules consume `alpha` accordingly
+(`modules/atomic.py`: shell energies, binding energy, helium closure; `modules/particle.py`:
+a_e = α/2π). Were the "recovery" implemented as a prediction, the harness would refuse it as
+circular, since it needs ε₀ and the theory consumes α elsewhere; that would brand a whole row
+with a flag the manuscript did not earn. The "twelve-way equivalence" of α
 ([L1773–L1778](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1773-L1778))
-has two members that are not definitions: α = 2m_e/m_π± (1/136.57) and α = 2π a_e (1/137.24).
-Both need a measured input that the harness does not hand out, so they are not implemented; as
-predictions of α they would fail at the third digit.
+has two members that are relations between measured quantities rather than definitions,
+α = 2m_e/m_π± (which gives 1/136.57) and α = 2π a_e (1/137.24); they are scored where they
+belong, as statements about the pion mass and about a_e, not here.
 
-**How the refusal works** (tested in [../tests/test_atomic.py](../tests/test_atomic.py)):
-harness/run.py compares `forbidden_constants` with the theory's whole list of consumed
+**How the refusal works** (tested in [../tests/test_atomic.py](../tests/test_atomic.py) with
+stand-in theories): harness/run.py compares `forbidden_constants` with the theory's whole list of consumed
 constants, merged over all its modules. That is the right granularity for the claim "this
 theory predicts α", and it means a theory cannot keep α out of one module and use it in another.
 

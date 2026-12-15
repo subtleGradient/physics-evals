@@ -52,4 +52,11 @@
       orbit_orbit  -2.267923299
       one_over_r3  -71.572497180
       breit_pauli  -240.634469746
-   helium ionization energy: 24.587388496 eV, stated uncertainty 4.9e-06 eV
+Traceback (most recent call last):
+  File "/home/model/physics-evals/theories/status-quo/derivations/atomic_checks.py", line 59, in <module>
+    value, extra = atomic_twoelectron.ionization_energy(helium, Context, atomic.level, atomic_bethe.bethe_logarithm)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/model/physics-evals/theories/status-quo/modules/atomic_twoelectron.py", line 373, in ionization_energy
+    log_term = 4 * z / 3 * (19 / 30 - 2 * math.log(alpha) - bethe.bethe_logarithm(1, 0) - 2 * math.log(z))
+                                                            ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'bethe_logarithm'

@@ -5,7 +5,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `atom.level_energy` | `nuclear_charge` (Z), `nuclear_mass_u`, `nuclear_charge_radius_fm`, level labels `n`, `l`, `j`, reference level `ref_n`, `ref_l`, `ref_j` (one-electron atom) | `energy_cm1` = [E(n,l,j) − E(ref)]/(hc), hyperfine centroids, cm⁻¹; may be zero or negative | atomic/hydrogen-levels, atomic/hydrogen-lamb-shift, atomic/hydrogen-fine-structure |
-| `atom.ionization_energy` | `nuclear_charge`, `nuclear_mass_u`, `nuclear_charge_radius_fm`, `electrons` (number bound before ionization: 1 or 2), labels of the level ionized: `n`, `l` (of the outer electron), `multiplicity` (2S+1), `j` (total J) | `ionization_energy_ev`: energy to remove one electron, leaving the ion in its ground level, eV | atomic/helium-ionization, atomic/hydrogenlike-ionization, atomic/heliumlike-ionization |
+| `atom.ionization_energy` | `nuclear_charge`, `nuclear_mass_u`, `nuclear_charge_radius_fm`, `electrons` (number bound before ionization: 1 or 2), labels of the level ionized: `n`, `l` (of the outer electron; for two electrons the other one is in 1s), `multiplicity` (2S+1), `j` (total J) | `ionization_energy_ev`: energy to remove one electron, leaving the ion in its ground level, eV | atomic/helium-ionization, atomic/heliumlike-term-values, atomic/hydrogenlike-ionization, atomic/heliumlike-ionization |
 | `constants.alpha` | none | `alpha`, the fine-structure constant | atomic/fine-structure-constant |
 | `constants.proton_electron_mass_ratio` | none | `ratio` = m_p/m_e | atomic/proton-electron-mass-ratio |
 
@@ -16,4 +16,5 @@ Conventions:
   electron masses plus the total electronic binding energy (NIST ASD) divided by c²; for the proton and the alpha
   particle it is the CODATA 2022 value.
 - The `constants.*` observables ask for a number that the harness also hands out as a measured constant. Their evals
-  list `forbidden_constants`: a theory that consumes any of them is refused as circular (harness/run.py).
+  list `forbidden_constants`: a theory that implements the observable and consumes any of them is refused as
+  circular (harness/run.py); a theory that takes the constant as an input does not implement the observable.

@@ -1,6 +1,6 @@
 # evals/atomic — the simplest bound systems
 
-Eight evals on one-electron atoms, two-electron atoms and the dimensionless constants that set
+Nine evals on one-electron atoms, two-electron atoms and the dimensionless constants that set
 their scale. Observables and input names: [OBSERVABLES.md](OBSERVABLES.md). Data:
 [data/nist-asd](../../data/nist-asd/PROVENANCE.md), [data/codata-2022](../../data/codata-2022/PROVENANCE.md).
 
@@ -10,6 +10,7 @@ their scale. Observables and input names: [OBSERVABLES.md](OBSERVABLES.md). Data
 | [hydrogen-lamb-shift](hydrogen-lamb-shift/README.md) | `atom.level_energy` | 3 | differences of the same levels | no (view) |
 | [hydrogen-fine-structure](hydrogen-fine-structure/README.md) | `atom.level_energy` | 9 | differences of the same levels | no (view) |
 | [helium-ionization](helium-ionization/README.md) | `atom.ionization_energy` | 1 | measured | yes |
+| [heliumlike-term-values](heliumlike-term-values/README.md) | `atom.ionization_energy` | 130 | measured (term values of excited Li⁺, Be²⁺, B³⁺ levels) | yes |
 | [hydrogenlike-ionization](hydrogenlike-ionization/README.md) | `atom.ionization_energy` | 6 | **QED calculations** | no |
 | [heliumlike-ionization](heliumlike-ionization/README.md) | `atom.ionization_energy` | 4 | **calculations** | no |
 | [fine-structure-constant](fine-structure-constant/README.md) | `constants.alpha` | 1 | CODATA adjustment | yes |

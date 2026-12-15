@@ -1,7 +1,9 @@
 # Atomic statements of the Cheat Sheet (evals/atomic/).  Owner: pk-atomic.
 # The Preprint (L2269) and the Lean library (rydberg_energy_quantization) state only E_n ~ 1/n^2;
 # every absolute number below is the Cheat Sheet's, hence 'postulated'.
-constants: [alpha, m_e, m_u, c, h, hbar, e, epsilon_0]
+# alpha is an input of the manuscripts (Cheat Sheet L4468-L4476 calls e^2/(4 pi epsilon_0 hbar c) its classical
+# definition; Cavitation Mechanics L135 gives it the measured value), so constants.alpha is not declared.
+constants: [alpha, m_e, m_u, c, h, e]
 observables:
   atom.level_energy:
     status: postulated
@@ -30,14 +32,3 @@ observables:
       one the manuscript labels as the binding energy is used.  Two electrons: the closure
       [(Z - 5/16)^2 + 9/160] alpha^2 m_e c^2 with the reduced-mass factor, which the manuscript evaluates at
       Z = 2 only (24.5932 eV); abstains for other Z.
-  constants.alpha:
-    status: postulated
-    module: modules/atomic.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4468-L4476
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1773-L1778
-    note: >
-      alpha = e^2 / (4 pi epsilon_0 hbar c), "the classical definition" recovered by equating the model's
-      Coulomb force with the measured one.  The other members of the "twelve-way" chain (L1773-L1778) either
-      define new quantities of the medium or need measured inputs the harness does not hand out
-      (2 m_e / m_pi = 1/136.57, 2 pi a_e = 1/137.24).

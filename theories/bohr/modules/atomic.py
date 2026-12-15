@@ -8,6 +8,10 @@ turns one into the other.  The level does not depend on l or j.
 Two electrons, ground level: both electrons on the same circle at opposite ends of a
 diameter.  Each is attracted by Z e and repelled by the other at twice the radius, so
 the net central charge is Z - 1/4 and the energy is -2 (Z - 1/4)^2 Rydberg.
+
+Two electrons, one excited: the outer electron moves on a Bohr orbit of quantum number
+n around a nucleus whose charge is screened completely by the inner electron, so its
+binding energy is (Z - 1)^2 Rydberg / n^2, the same for every l, spin and J.
 """
 from pe_theory import Abstain, observable
 
@@ -38,6 +42,9 @@ def ionization_energy(inputs, ctx):
     elif electrons == 2 and round(inputs["n"]) == 1:
         z = inputs["nuclear_charge"]
         joule = rydberg_joule(ctx, inputs["nuclear_mass_u"]) * (2 * (z - 1 / 4) ** 2 - z ** 2)
+    elif electrons == 2:
+        # outer electron on a Bohr orbit around the nucleus screened by the inner electron
+        joule = rydberg_joule(ctx, inputs["nuclear_mass_u"]) * (inputs["nuclear_charge"] - 1) ** 2 / inputs["n"] ** 2
     else:
-        raise Abstain("the 1913 model has no excited two-electron levels and no atoms beyond the ring models")
+        raise Abstain("the 1913 model has no account of atoms with more than two electrons beyond ring models")
     return {"ionization_energy_ev": joule / ctx.constants["e"]}

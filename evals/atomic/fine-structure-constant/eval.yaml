@@ -13,8 +13,10 @@ outputs:
     prior: {kind: loguniform, lo: 1.0e-4, hi: 1.0}
 forbidden_constants: [alpha, epsilon_0, mu_0, R_inf, a_0]
 forbidden_note: >
-  A theory that takes alpha from experiment cannot be said to predict it; the harness refuses it as
-  circular (harness/run.py checks the theory's whole list of consumed constants, across all its modules).
+  A theory that takes alpha from experiment cannot be said to predict it.  One that implements this
+  observable while consuming alpha is refused as circular (harness/run.py checks the theory's whole list
+  of consumed constants, across all its modules); one that takes alpha as an input and says so simply
+  does not implement the observable and shows as ABSTAIN.
   Four other harness constants are alpha in disguise, given the exact h, c and e of the SI and the measured
   electron mass: epsilon_0 = e^2 / (2 alpha h c), mu_0 = 2 alpha h / (e^2 c), R_inf = alpha^2 m_e c / (2 h),
   a_0 = hbar / (alpha m_e c).  They are forbidden for the same reason.
@@ -42,7 +44,8 @@ theory_laden:
     exactly 1/137 would be about the same fraction; the verdict does not depend on the prior."
 status_quo_note: >
   The Standard Model does not predict alpha; it is an input.  The status-quo theory therefore does not
-  implement this observable and shows as ABSTAIN.  Any theory that lists alpha (or an equivalent constant)
-  among the constants it consumes is refused as circular.  No accepted theory passes; the eval exists so
+  implement this observable and shows as ABSTAIN (so does asymmetric-tensor, whose manuscripts take alpha
+  as the medium's dimensionless input).  A theory that implements the observable and lists alpha, or an
+  equivalent constant, among the constants it consumes is refused as circular.  No accepted theory passes; the eval exists so
   that a claimed derivation of alpha has a place where it is checked structurally (is it circular?) and
   numerically (to 1.6e-10).

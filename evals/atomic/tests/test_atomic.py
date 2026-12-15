@@ -87,16 +87,20 @@ class ForbiddenConstants(unittest.TestCase):
         exact, _ = run.run_cell(manifest([]), self.alpha, process_factory=lambda: Answers(self.target))
         self.assertEqual(exact["score"]["all"]["verdict"], "PASS")
 
-    def test_the_shared_theories(self):
-        tensor = theory_module.load_manifest("asymmetric-tensor")
-        result, _ = run.run_cell(tensor, self.alpha, process_factory=lambda: Refuses(0.0))
+    def test_the_shared_theories_take_alpha_as_input_and_abstain(self):
+        for name in ("status-quo", "asymmetric-tensor"):
+            shared = theory_module.load_manifest(name)
+            self.assertIn("alpha", shared["constants"], name)
+            self.assertNotIn("constants.alpha", shared["observables"], name)     # neither claims to predict alpha
+            result, _ = run.run_cell(shared, self.alpha)
+            self.assertEqual(result["score"]["all"]["verdict"], "ABSTAIN", name)
+            self.assertNotIn("circular", result["flags"], name)
+
+    def test_a_theory_that_consumed_alpha_and_claimed_it_would_be_refused(self):
+        claimed = dict(theory_module.load_manifest("asymmetric-tensor"))
+        claimed["observables"] = dict(claimed["observables"], **{"constants.alpha": {"status": "postulated"}})
+        result, _ = run.run_cell(claimed, self.alpha, process_factory=lambda: Refuses(0.0))
         self.assertIn("alpha", result["circular"])
-        self.assertIn("epsilon_0", result["circular"])
-        status_quo = theory_module.load_manifest("status-quo")
-        self.assertIn("alpha", status_quo["constants"])
-        self.assertNotIn("constants.alpha", status_quo["observables"])     # the Standard Model does not claim alpha
-        result, _ = run.run_cell(status_quo, self.alpha)
-        self.assertEqual(result["score"]["all"]["verdict"], "ABSTAIN")
 
     def test_mass_ratio_forbids_the_proton_mass(self):
         ratio = evalspec.load("atomic/proton-electron-mass-ratio")
@@ -125,6 +129,15 @@ class WhatTheDataAre(unittest.TestCase):
         self.assertAlmostEqual(n2["interval_mhz"], 1057.847, delta=0.001)
         self.assertAlmostEqual(n2["sigma_mhz"], 0.009, delta=0.001)
 
+    def test_term_values_are_limit_minus_level_for_published_sources(self):
+        cases = {case["id"]: case for case in evalspec.load("atomic/heliumlike-term-values").cases}
+        self.assertEqual(len(cases), 130)
+        lithium = cases["Li-II-1s2s-3S1"]["meta"]
+        self.assertAlmostEqual(lithium["term_value_cm1"], 610078.5260 - 476034.11, delta=1e-6)
+        self.assertEqual(lithium["unc_cm1"], 0.10)
+        self.assertTrue(all(case["meta"]["reference"].startswith("L") for case in cases.values()))
+        self.assertFalse(any(name.startswith("Li-II") and case["inputs"]["l"] >= 3 for name, case in cases.items()))
+
     def test_reference_calculations_are_kept_apart_from_measurements(self):
         measured = evalspec.load("atomic/helium-ionization")
         self.assertEqual([case["meta"]["flag"] for case in measured.cases], ["measured"])
@@ -152,7 +165,8 @@ class Ladder(unittest.TestCase):
     def setUpClass(cls):
         cls.scores = {}
         for theory in ("bohr", "dirac", "status-quo", "asymmetric-tensor"):
-            for name in ("hydrogen-levels", "hydrogen-lamb-shift", "hydrogen-fine-structure", "helium-ionization"):
+            for name in ("hydrogen-levels", "hydrogen-lamb-shift", "hydrogen-fine-structure", "helium-ionization",
+                         "heliumlike-term-values"):
                 result, _ = run.run_cell(theory_module.load_manifest(theory), evalspec.load(f"atomic/{name}"), probes=False)
                 cls.scores[(theory, name)] = result["score"]["all"]
 
@@ -181,6 +195,22 @@ class Ladder(unittest.TestCase):
         self.assertLess(self.closeness("bohr", "helium-ionization"), self.closeness("asymmetric-tensor", "helium-ionization"))
         self.assertLess(self.closeness("asymmetric-tensor", "helium-ionization") + 0.3, self.closeness("status-quo", "helium-ionization"))
         self.assertEqual(self.scores[("status-quo", "helium-ionization")]["stated"]["verdict"], "PASS")
+
+
+    def test_excited_two_electron_levels(self):
+        screened, status_quo = self.scores[("bohr", "heliumlike-term-values")], self.scores[("status-quo", "heliumlike-term-values")]
+        self.assertEqual((screened["answered"], status_quo["answered"]), (130, 130))
+        self.assertLess(screened["closeness"] + 0.1, status_quo["closeness"])
+        self.assertEqual(self.scores[("asymmetric-tensor", "heliumlike-term-values")]["verdict"], "ABSTAIN")
+
+    def test_core_polarizabilities_are_computed_not_typed(self):
+        sys.path.insert(0, str(ROOT / "theories" / "status-quo" / "modules"))
+        import atomic_bethe
+        import atomic_twoelectron
+        dipole, quadrupole, nonadiabatic = atomic_twoelectron.core_polarizabilities(atomic_bethe)
+        self.assertAlmostEqual(dipole, 9 / 2, delta=1e-8)            # the exact values for hydrogen
+        self.assertAlmostEqual(quadrupole, 15, delta=1e-7)
+        self.assertAlmostEqual(nonadiabatic, 43 / 8, delta=1e-8)
 
 
 class BetheLogarithm(unittest.TestCase):
