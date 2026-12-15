@@ -1,0 +1,26 @@
+name: ether-lattice
+version: "0.1"
+kind: alternative
+summary: >
+  An ether with microscopic structure: a medium of elements a distance a apart carries light as its
+  long-wavelength elastic waves (the molecular ether of Cauchy's theory of dispersion; also any
+  lattice or condensate with a healing length).  Waves shorter than a few a travel slower.  Kept as
+  the known-wrong theory of lorentz/vacuum-dispersion-grb: a vacuum with a length scale.
+command: [python3, main.py]
+constants: [c, hbar, eV, pc]
+parameters:
+  - name: spacing_m
+    value: 1.0e-20
+    status: postulated
+    note: >
+      distance between the elements of the medium, metres.  Chosen small enough for the medium to carry
+      the photons that are observed (31 GeV needs a < 1.3e-17 m) and otherwise arbitrary; the eval
+      requires it to be below about 2e-26 m.
+observables:
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/lorentz.py
+    from: ["omega = (2c/a) sin(k a/2) for a chain of elements with nearest-neighbour coupling", "E = hbar omega", "delay = (3/(2 H0)) kappa_2 E^2/E_s^2 with E_s^2 = 12 (hbar c/a)^2"]
+    note: quadratic, high energies late; no linear term (the lattice has inversion symmetry)
+references:
+  - "A.-L. Cauchy, Memoire sur la dispersion de la lumiere (1836)"
