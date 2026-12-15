@@ -107,6 +107,7 @@ def _plain(value):
 
 
 def _load_modules(directory):
+    sys.path.insert(0, str(directory))       # modules may import one another by name
     for path in sorted(Path(directory).glob("*.py")):
         if path.name.startswith("_"):
             continue

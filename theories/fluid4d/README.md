@@ -1,0 +1,102 @@
+# fluid4d — the vacuum as a four-dimensional second-gradient fluid
+
+A continuum model built inside this repository by invalidation: each postulate is
+here because an eval killed the simpler alternative. It shares no decision with
+the Asymmetric Metric-Tensor model. It is a synthesis of known results, chosen and
+assembled so that one medium carries as much physics as the evals will let it; it
+is not a claim of new mathematics.
+
+## Lineage
+
+| version | idea | what killed it |
+|---|---|---|
+| [`fluid3d-sink`](../fluid3d-sink/) | a classical fluid in absolute time; masses are sinks; gravity is the inflow; light is a wave carried by the flow | detectable motion through the medium (`lorentz/*`), no perihelion advance, no time dilation |
+| [`fluid3d-river`](../fluid3d-river/) | all matter is waves of the medium, so rods and clocks are made of the same stuff and motion is undetectable; the inflow at escape speed gives the acoustic metric | its waves are longitudinal (gravitational-wave polarization), the inflow violates the medium's own conservation law, no rotation |
+| **`fluid4d`** (this) | the medium is four-dimensional and has no reference configuration | see "Known failures and gaps" |
+
+## Postulates
+
+**P1 — One medium, no container.** There is one continuous medium. Its state at a
+point is the spacing of neighbouring elements in four independent directions: a
+symmetric tensor *g* (ten numbers), the medium's internal metric. Lengths and
+durations are relations between elements of the medium, not properties of a
+background.
+
+**P2 — Fluid symmetry in four dimensions.** The medium has no preferred reference
+configuration: its action is unchanged by any smooth relabelling of its elements.
+In three dimensions this is Noll's definition of a fluid as opposed to a solid.
+Here it holds in four.
+
+**P3 — Second gradient, stable.** The action density depends on *g* and its first
+and second derivatives (a second-gradient material, like Korteweg's capillary
+fluids), and the equations of motion are second order.
+
+**P4 — Matter is excitation.** Matter and radiation are excitations of the medium.
+At wavelengths long compared with its microstructure they are fields on *g*,
+coupled to it universally.
+
+**P5 — The elements are conserved.** The number of elements is conserved, so the
+medium has a phase θ with a shift symmetry and an excitation pressure *P(X)*,
+*X* = −*g*^{μν}∂_μθ∂_νθ, with an equilibrium *P′(X₀)* = 0.
+
+**P6 — Critical response at low stress.** Where the medium is condensed around a
+galaxy, its phonons add to the attraction of visible matter by the factor
+ν(*y*) = 1/(1 − e^{−√y}), *y* = *g*_N/*a*₀, with *a*₀ = *c*²√(Λ/3)/2π fixed by the
+equilibrium tension of P3. (Both the form of ν and the tie are postulates. The form
+is the empirical fitting function of McGaugh, Lelli & Schombert 2016; see
+"Honest accounting".)
+
+## What follows
+
+| from | consequence | status | evals |
+|---|---|---|---|
+| P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG (a force, 4.8 × 10⁴² N) and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived | `gravity/*` |
+| P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed and polarization |
+| P2 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions. A medium whose stress is proportional to its metric has no rest frame. Motion through it is undetectable. | derived | `lorentz/*` |
+| P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
+| P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
+| P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
+
+Runnable checks of the steps that can be checked by machine are in
+[derivations/](derivations/).
+
+## Honest accounting
+
+- **In its gravity sector this model is general relativity.** P1–P3 are a
+  continuum-mechanics reading of diffeomorphism invariance and Lovelock's theorem.
+  Every gravity eval is passed or failed exactly as GR passes or fails it. The
+  reading buys an answer to "why is motion through the medium undetectable" that
+  is a symmetry of the material rather than a coincidence, and it evades the
+  Weinberg–Witten obstruction to emergent gravity the same way GR does: the
+  relabelling symmetry is exact, not emergent.
+- **P4 assumes what a microscopic theory would have to prove**: that every
+  excitation sees the same light cone. Condensed-matter analogues generically give
+  each species its own speed.
+- **P5 reproduces ΛCDM's expansion and does not improve on it.** Its extra
+  prediction (a small sound speed in the dark component) is not tested by any eval
+  here yet.
+- **P6 is where the model differs from the status quo, and it is the weakest
+  postulate.** The functional form was chosen by the SPARC data (by McGaugh et al.,
+  and again here among four candidates; see the journal), so on rotation curves
+  only the absence of per-galaxy numbers is a success. The tie of *a*₀ to Λ removes
+  the one remaining number; whether the data tolerate it is an eval result, not an
+  assumption.
+- **The model says nothing yet about charge, spin, the particle spectrum or
+  nuclei.** It abstains on those evals. The abstentions are the to-do list.
+
+## Known failures and gaps
+
+Filled in from the scoreboard; see [../../scoreboard/SCOREBOARD.md](../../scoreboard/SCOREBOARD.md)
+and the journal.
+
+## References
+
+- D. Lovelock, J. Math. Phys. 12, 498 (1971); 13, 874 (1972).
+- W. Noll, Arch. Rational Mech. Anal. 2, 197 (1958) (material symmetry; fluids).
+- M. O. Katanaev and I. V. Volovich, Ann. Phys. 216, 1 (1992) (defects in solids as geometry).
+- T. G. Tenev and M. F. Horstemeyer, Int. J. Mod. Phys. D 27, 1850083 (2018) (general relativity as solid mechanics).
+- R. J. Scherrer, Phys. Rev. Lett. 93, 011301 (2004) (one kinetic fluid as dark matter and dark energy).
+- L. Berezhiani and J. Khoury, Phys. Rev. D 92, 103510 (2015) (superfluid dark matter; phonon force).
+- M. Milgrom, Astrophys. J. 698, 1630 (2009) (scale invariance of the low-acceleration limit).
+- S. McGaugh, F. Lelli and J. Schombert, Phys. Rev. Lett. 117, 201101 (2016) (the fitting function used in P6).
+- A. Jenkins, arXiv:0904.0453 (constraints on emergent gravity); G. E. Volovik, arXiv:gr-qc/0005091; C. Barceló, S. Liberati and M. Visser, arXiv:gr-qc/0505065; A. J. S. Hamilton and J. P. Lisle, arXiv:gr-qc/0411060.

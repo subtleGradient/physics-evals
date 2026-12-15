@@ -1,0 +1,19 @@
+# P5: the conserved excitations of the medium near equilibrium are Lambda plus pressureless
+# matter (derivations/02_one_fluid_lambda_plus_matter.py), so the expansion history is that of
+# flat Lambda-CDM and carries the same two numbers, fitted on the same data as status-quo's.
+constants: [c, pc]
+parameters:
+  - name: Omega_m
+    value: 0.31
+    status: fitted
+    fitted_on: [provisional; to be set equal to the status-quo fit, the expansion law being identical]
+    note: today's share of the matter-like excitation (visible matter included) in the total density
+  - name: H0_km_s_mpc
+    value: 68.0
+    status: fitted
+    fitted_on: [provisional]
+    note: expansion rate today, km/s/Mpc
+observables:
+  cosmo.distance_modulus: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P5]}
+  cosmo.bao: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P5]}
+  cosmo.hubble_rate: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P5]}

@@ -1,0 +1,17 @@
+# P6: critical response of the condensed medium.  No number per galaxy, and no number of
+# its own: the scale a0 is computed from Omega_m and H0 (modules/medium.py).  The form of
+# the response was selected among four candidates on the dev split
+# (derivations/03_choose_constitutive_law.py); that selection is a choice made with data
+# and is recorded as a postulated, two-bit parameter.
+constants: [c, pc, GM_sun]
+parameters:
+  - name: response_law
+    value: bose
+    status: postulated
+    note: >
+      nu(y) = 1/(1 - exp(-sqrt(y))), chosen among {additive, simple, standard, bose}: it fits the dev split
+      best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.
+observables:
+  galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
+  galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
+  galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}

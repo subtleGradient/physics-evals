@@ -1,0 +1,20 @@
+dev split of galaxies/sparc-rotation-curves; H0 = 68.0, Omega_m = 0.31
+tied scales: lambda 8.734e-11, hubble 1.051e-10, verlinde 1.101e-10 m/s^2; g_N at Saturn 6.46e-05
+law                a0  value m/s2  chi2/dof closeness   extra accel. at Saturn
+additive       fitted   1.559e-10      4.87     88.6%                 1.00e-07
+additive       lambda   8.734e-11      5.13     92.8%                 7.51e-08
+additive       hubble   1.051e-10      4.99     92.1%                 8.24e-08
+additive     verlinde   1.101e-10      4.97     91.9%                 8.43e-08
+simple         fitted   1.212e-10      4.73     93.6%                 1.21e-10
+simple         lambda   8.734e-11      4.86     93.1%                 8.73e-11
+simple         hubble   1.051e-10      4.76     93.6%                 1.05e-10
+simple       verlinde   1.101e-10      4.74     93.7%                 1.10e-10
+standard       fitted   1.274e-10      5.38     92.5%                 1.26e-16
+standard       lambda   8.734e-11      5.77     89.0%                 5.90e-17
+standard       hubble   1.051e-10      5.49     91.1%                 8.56e-17
+standard     verlinde   1.101e-10      5.44     91.5%                 9.38e-17
+bose           fitted   1.095e-10      4.69     93.7%                 0.00e+00
+bose           lambda   8.734e-11      4.75     93.1%                 0.00e+00
+bose           hubble   1.051e-10      4.69     93.6%                 0.00e+00
+bose         verlinde   1.101e-10      4.69     93.7%                 0.00e+00
+newton              -           -     23.51     54.6%
