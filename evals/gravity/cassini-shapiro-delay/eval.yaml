@@ -40,9 +40,11 @@ theory_laden:
     to isolate it the trajectories of the Earth and of the spacecraft must be known from data taken away
     from conjunction and from equations of motion, which the analysis took from general relativity."
   - "Convention.  Splitting a light time into a Euclidean part and an excess needs a convention for the
-    positions.  Here: stations by areal radius, rays by impact parameter.  In this convention every metric of
-    the post-Newtonian family gives (1+gamma)/2 times the formula to a few parts in a million for this
-    geometry.  In the convention of the orbit-determination programs (isotropic coordinates and the straight
+    positions.  Here: stations by areal radius, rays by impact parameter.  In this convention a post-Newtonian
+    metric with parameter gamma gives [(1+gamma)/2 + 1.5e-4 (gamma - 1)] times the formula for this geometry,
+    plus second-order terms of a few parts in a million (pe_geodesics, gamma = 0, 1/2, 1, 2).  For the
+    measured gamma, within 2e-5 of 1, the extra term is below 1e-8, so the target is unaffected; a theory
+    far from gamma = 1 is shifted by a few parts in 1e4 of its own answer.  In the convention of the orbit-determination programs (isotropic coordinates and the straight
     chord between the stations) the same physics is split differently, by 3e-4 of the answer for these
     impact parameters.  A theory must answer in the convention of the question; sdk/python/pe_geodesics.py
     does so for any static metric."

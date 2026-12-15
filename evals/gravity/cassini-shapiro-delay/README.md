@@ -38,8 +38,10 @@ Splitting a light time into "Euclidean" and "excess" requires saying where the s
 question says it with quantities that do not depend on coordinates: the **areal radius** of each station
 (circumference/2π) and the **impact parameter** of each ray. With that convention
 
-- every metric of the post-Newtonian family gives (1+γ)/2 times the formula, to a few parts in 10⁶ for
-  this geometry (checked with `pe_geodesics` for γ = 0, ½, 1);
+- a post-Newtonian metric with parameter γ gives [(1+γ)/2 + 1.5 × 10⁻⁴ (γ − 1)] times the formula for
+  this geometry (checked with `pe_geodesics` for γ = 0, ½, 1, 2). For the measured γ, within 2 × 10⁻⁵ of 1,
+  the second term is below 10⁻⁸ and the target is unaffected; a theory far from γ = 1 is shifted by a few
+  parts in 10⁴ of its own answer, which changes no verdict;
 - the exact Schwarzschild value is 90.73112 μs, 2.4 × 10⁻⁶ above the formula (second-order terms);
 - the isotropic metric of the Asymmetric Tensor manuscripts gives 90.73128 μs, 4.3 × 10⁻⁶ above.
 
