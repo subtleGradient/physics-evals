@@ -44,7 +44,7 @@ With calibration data (`galaxies/sparc-outer-from-inner`) one number per galaxy 
 of the stellar mass-to-light ratios with the 0.1 dex population-synthesis scatter as prior; this is a
 number of the stars, not of the theory, and the harness measures 0.75 fitted degrees of freedom per galaxy.
 
-**Own uncertainty outside the regime.** Two thirds of a bright galaxy's rotation curve lie at
+**Own uncertainty outside the regime.** A quarter of the SPARC points (471 of 1,910 on the dev split) lie at
 g_bar > a0, where P2 says the formula "should be taken with a grain of salt". The theory still answers
 there, and returns the whole ADM term as its own 1σ uncertainty (the truth is then said to lie between
 Newton and Eq. 14). The size of that uncertainty is the implementer's choice. The strict verdict ignores
@@ -71,8 +71,9 @@ For comparison, `mond` (one fitted a0) on the same evals: lensing 1.47, rotation
   [derivations/regime_check.py](derivations/regime_check.py) (dev split, nothing fitted; output in
   `regime_check.out`): with Eq. 14 the pooled χ²/n is 10.8 (median galaxy 4.6) and the predicted speeds
   are too high at 86% of the points, by 0.075 dex on average; with the point-mass form of Eq. 17 applied
-  at every radius it is 4.9 (median 2.1), close to MOND. Inside a galaxy d[M_B r]/dr > M_B, so Eq. 14
-  gives up to √3 times the point-mass ADM acceleration. The misfit is larger *inside* the stated regime
+  at every radius it is 4.9 (median 2.1), close to MOND. Inside a galaxy d[M_B r]/dr = M_B (1 + dlnM_B/dlnr) > M_B, so Eq. 14
+  gives √(1 + dlnM_B/dlnr) times the point-mass ADM acceleration: √2 where the baryonic curve is flat, 2 where it
+  rises as a solid body. The misfit is larger *inside* the stated regime
   (g_bar < a0) than outside it, and no value of H0 repairs it (left free, the dev curves choose 64 km/s/Mpc
   and the χ² does not move). The published tests say the same: Lelli, McGaugh & Schombert (2017) and
   Pardo (2017) found that Eq. 14 over-predicts rotation speeds unless stellar masses are lowered (from
