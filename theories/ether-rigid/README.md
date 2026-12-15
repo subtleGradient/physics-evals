@@ -26,7 +26,7 @@ and the anisotropy asked for is second order.
 
 ## Known failures
 
-All three kinematic evals, by 10 to 13 orders of magnitude. The symmetry-breaking handle
+All three kinematic evals, by 7 to 13 orders of magnitude in units of the measurement error. The symmetry-breaking handle
 (`matter_to_light_speed_ratio`) is not used: matter has no limiting speed here. It passes the
 vacuum-dispersion eval, correctly: a structureless ether does not disperse.
 
