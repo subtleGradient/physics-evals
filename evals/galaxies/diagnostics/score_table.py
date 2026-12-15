@@ -42,7 +42,7 @@ def main():
                 if name in ORDER:
                     print(f"| {name} | {score['verdict'].lower()} |" + " |" * (header.count("|") - 3))
                 continue
-            median = score.get("median_case_chi2_per_n")
+            median = score.get("median_case_chi2_per_n") if score["cases"] > 1 else None
             gdf = (result.get("probes") or {}).get("gdf")
             holdout = result["score"].get("holdout", {})
             row = [name, f"**{score['verdict']}**", f"{100 * score['closeness']:.1f}%", f"{score['chi2_per_dof']:.3g}",
