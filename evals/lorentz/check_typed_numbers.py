@@ -164,6 +164,10 @@ expect("schlamminger2008", f"({entry['eotvos'] * 1e13:.1f}+-{entry['sigma'] * 1e
 expect("schlamminger2008", "(0.6+-3.1)x10-15", text)
 for value in entry["baryons_per_u"].values():
     expect("schlamminger2008", repr(value), text)
+entry = data["eotwash2008-galaxy"]
+expect("schlamminger2008", f"= ({entry['eotvos_dark_matter'] * 1e5:.0f} +- {entry['sigma_dark_matter'] * 1e5:.0f}) x 10-5", text)
+expect("schlamminger2008", f"({entry['differential_acceleration_m_s2'][0] * 1e15:.1f} +- {entry['differential_acceleration_m_s2'][1] * 1e15:.1f}) x 10-15 m/s2", text)
+expect("schlamminger2008", "only about a quarter of the total acceleration", text)
 text = text_of("touboul2022")
 entry = data["microscope2022"]
 expect("touboul2022", f"[{entry['eotvos'] * 1e15:.1f} +- {entry['sigma_stat'] * 1e15:.1f} (stat) +- {entry['sigma_syst'] * 1e15:.1f} (syst)] x 10-15", text)

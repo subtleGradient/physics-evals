@@ -7,7 +7,7 @@ A theory in which the vacuum is a medium has to explain three things before anyt
 3. why all bodies fall alike.
 
 These are the cheapest and sharpest invalidations of continuum theories, so this pack is the gate:
-six evals, 21 measured numbers, each a few lines of arithmetic for a theory to answer.
+six evals, 22 measured numbers, each a few lines of arithmetic for a theory to answer.
 
 | eval | what is asked | data | points |
 |---|---|---|---|
@@ -15,7 +15,7 @@ six evals, 21 measured numbers, each a few lines of arithmetic for a theory to a
 | [time-dilation-ives-stilwell](time-dilation-ives-stilwell/README.md) | the laser frequency that a fast ion's second transition needs, given the first | ⁷Li⁺ at 0.338 c, Botermann 2014 | 1 |
 | [electron-isotropy](electron-isotropy/README.md) | anisotropy of the electron's kinetic energy in a moving atom | trapped ions: Pruttivarasin 2015 (Ca⁺), Sanner 2019 (Yb⁺) | 3 |
 | [vacuum-dispersion-grb](vacuum-dispersion-grb/README.md) | arrival delay of photons per GeV and per GeV² over cosmological distances | four Fermi-LAT bursts, Vasileiou 2013 | 8 |
-| [free-fall-universality](free-fall-universality/README.md) | difference of the free-fall accelerations of two compositions | Eöt-Wash Be–Ti, MICROSCOPE Ti–Pt | 2 |
+| [free-fall-universality](free-fall-universality/README.md) | difference of the free-fall accelerations of two compositions, towards the Earth and towards the galactic centre | Eöt-Wash Be–Ti, MICROSCOPE Ti–Pt | 3 |
 | [gw-polarization](gw-polarization/README.md) | which polarizations gravitational waves from compact binaries carry | GWTC-5.0 null-stream Bayes factors | 3 |
 
 Observables and field names: [OBSERVABLES.md](OBSERVABLES.md).
@@ -69,7 +69,7 @@ All numbers are typed from seven papers into [`data/lorentz-tests/`](../../data/
 with page references; the polarization Bayes factors are vendored from the collaboration's release
 ([`data/lvk-gwtc5-tgr-pol/`](../../data/lvk-gwtc5-tgr-pol/PROVENANCE.md)). Two scripts keep them honest:
 
-    python3 evals/lorentz/check_typed_numbers.py    # every typed table row is found in the PDF as printed (93 of 93)
+    python3 evals/lorentz/check_typed_numbers.py    # every typed table row is found in the PDF as printed (96 of 96)
     python3 evals/lorentz/check_reductions.py       # published summary numbers are reproduced from the typed inputs
     python3 -m unittest discover -s evals/lorentz/tests   # reductions, ranking of the reference theories, handle behaviour
 

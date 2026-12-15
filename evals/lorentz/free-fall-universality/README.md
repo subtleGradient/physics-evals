@@ -1,7 +1,7 @@
 # lorentz/free-fall-universality
 
-**Question.** Two bodies of different composition fall towards the Earth. By what fraction do
-their accelerations differ?
+**Question.** Two bodies of different composition fall towards the Earth, or towards the centre of
+the Galaxy. By what fraction do their accelerations differ?
 
     eotvos_parameter = η(A, B) = 2 (a_A − a_B) / (a_A + a_B)
 
@@ -14,18 +14,28 @@ energy, electrostatic energy and the neutron–proton mass difference separately
 ## What the theory sees
 
 The composition of each body as mean proton number, mean neutron number and mean atomic mass (in
-u) per atom, the source (`"earth"`), and the null handle.
+u) per atom, the source (`"earth"` or `"milky way"`), and the null handle.
 
 | case | body A | body B | measured η |
 |---|---|---|---|
 | `eotwash2008` | Be (Z 4, N 5, 9.0122 u) | Ti (Z 22, N 25.918, 47.8667 u) | (0.3 ± 1.8) × 10⁻¹³ |
+| `eotwash2008-galaxy` | Be | Ti | (−1.0 ± 1.75) × 10⁻⁵, towards the galactic centre |
 | `microscope2022` | Ti 90/Al 6/V 4 (Z 21.118, N 24.778, 45.8481 u) | Pt 90/Rh 10 (Z 72.258, N 106.834, 179.0461 u) | (−1.5 ± 2.7) × 10⁻¹⁵ |
 
-The first is a rotating torsion balance on the ground (Schlamminger et al., arXiv:0712.0607); the
-second is the final result of the MICROSCOPE satellite (Touboul et al., arXiv:2209.15487),
+The first two are a rotating torsion balance on the ground (Schlamminger et al., arXiv:0712.0607);
+the third is the final result of the MICROSCOPE satellite (Touboul et al., arXiv:2209.15487),
 statistical 2.3 and systematic 1.5 × 10⁻¹⁵ added in quadrature. Compositions are computed from
 natural isotopic abundances and AME2020 masses (IAEA LiveChart table); our beryllium and titanium
 reproduce the baryon numbers per atomic mass unit printed in the torsion-balance paper.
+
+**The galactic case** asks the same question in a field of about 2 × 10⁻¹⁰ m/s² (the value implied
+by the paper's own numbers: 3.1 × 10⁻¹⁵ m/s² over 7 × 10⁻⁵, times four), the regime in which
+galaxies fail to follow Newtonian gravity from their visible matter. The paper fits a differential
+acceleration of beryllium and titanium towards the galactic centre, (−2.1 ± 3.1) × 10⁻¹⁵ m/s², and
+quotes η = (−4 ± 7) × 10⁻⁵ for the quarter of the solar system's acceleration that it attributes to
+dark matter. The eval asks about the whole acceleration, whatever a theory says causes it, and
+uses a quarter of the published number. A theory that explains rotation curves with a new force or
+a flow of a medium has to make beryllium and titanium follow it alike to 2 × 10⁻⁵.
 
 ## What a derivation of zero requires
 
@@ -50,10 +60,10 @@ kind of energy.
 
 | theory | verdict | closeness | chi2/dof | answered | flags |
 |---|---|---|---|---|---|
-| status-quo | PASS | 100.0% | 0.326/2 | 2/2 |  |
-| newton | PASS | 100.0% | 0.326/2 | 2/2 | asserted-null |
-| defect-count-gravity | FAIL | 3.8% | 8.45e+22/2 | 2/2 |  |
-| asymmetric-tensor | PASS | 100.0% | 0.326/2 | 2/2 | asserted-null |
+| status-quo | PASS | 100.0% | 0.653/3 | 3/3 |  |
+| newton | PASS | 100.0% | 0.653/3 | 3/3 | asserted-null |
+| defect-count-gravity | FAIL | 4.1% | 8.45e+22/3 | 3/3 |  |
+| asymmetric-tensor | PASS | 100.0% | 0.653/3 | 3/3 | asserted-null |
 
 [`defect-count-gravity`](../../../theories/defect-count-gravity/README.md) is the reference
 failure: weight counts nucleons, inertia is the measured mass, η(Be, Ti) = −2.4 × 10⁻³.
@@ -64,8 +74,10 @@ density"); composition does not enter its statement, and it is flagged.
 
 - **Two pairs of materials.** Four independent composition-dependent couplings are conceivable
   (to baryon number, to neutron excess, to electrostatic and to nuclear binding energy); two
-  measurements cannot bound all of them. The torsion-balance paper's other sources (the Sun, the
-  galactic centre: η_DM = (−4 ± 7) × 10⁻⁵) and lunar laser ranging (gravity pack) are not used here.
+  pairs cannot bound all of them. Lunar laser ranging (gravity pack) is not used here.
+- **The galactic case rests on "about a quarter"**, the share of the solar system's acceleration
+  that the paper attributes to dark matter (its ref. 10), stated to one digit; the acceleration
+  itself is not printed in the paper. A 20% error of the share is a 20% error of the target's scale.
 - **Alloys as mass fractions.** The MICROSCOPE paper gives "PtRh(90/10)" and "TiAlV(90/6/4)"
   without saying mass or atom fractions; we assume mass. For atom fractions the mean Z of the
   platinum alloy would change by 3%, which matters only to a theory that fails anyway.

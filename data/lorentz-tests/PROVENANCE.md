@@ -5,7 +5,7 @@ Every file here was typed by hand on 2026-12-15 from a PDF supplied by the repos
 `pdftotext -layout`. Each number carries the page, table or equation it came from as a comment or
 a `where:` field. Nothing here was typed from memory. The typing is checked by machine: `python3 evals/lorentz/check_typed_numbers.py` rebuilds each
 table row as the paper prints it from the YAML values and finds it in the text extracted from the
-PDF (93 of 93 entries). The YAML and the patterns were written by the same context; the files
+PDF (96 of 96 entries). The YAML and the patterns were written by the same context; the files
 **have not yet been checked by a second reader**, as docs/PROCESS.md requires.
 
 | file | paper | what is taken |
@@ -16,7 +16,7 @@ PDF (93 of 93 entries). The YAML and the patterns were written by the same conte
 | `pruttivarasin2015.yaml` | arXiv:1412.2194v2 | Table I: four uncorrelated combinations of the electron tensor; date and place of the run |
 | `sanner2019.yaml` | arXiv:1809.10742v1 | Table 2: four uncorrelated combinations (and the correlated components, unused) |
 | `vasileiou2013.yaml` | arXiv:1305.3463v1 | Table I (redshifts, κ1, κ2), Table V (limits on E_QG with intrinsic effects), Table III (total dispersion, unused in scoring) |
-| `free_fall.yaml` | arXiv:0712.0607v1, arXiv:2209.15487v1 | Eötvös parameters of Be–Ti (abstract) and of Ti–Pt alloys (Eq. 5), test-body materials |
+| `free_fall.yaml` | arXiv:0712.0607v1, arXiv:2209.15487v1 | Eötvös parameters of Be–Ti towards the Earth (abstract) and towards galactic dark matter (p.4), and of Ti–Pt alloys (Eq. 5); test-body materials |
 
 Checks that the typed numbers are self-consistent (run `python3 evals/lorentz/check_reductions.py`):
 
