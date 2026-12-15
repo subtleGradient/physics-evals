@@ -34,6 +34,8 @@ def rotation_curve(inputs, ctx):
 
 @observable("galaxy.tully_fisher")
 def tully_fisher(inputs, ctx):
-    # Far outside the visible matter y << 1 and g = sqrt(g_N a0), so v^4 = G M a0 at every radius: a flat curve.
-    gm = ctx.constants["GM_sun"] * inputs["baryonic_mass_msun"]
-    return {"v_flat_kms": (gm * medium.critical_acceleration(ctx)) ** 0.25 / 1e3}
+    # The same law at the outermost measured radius, from the Newtonian pull of the visible matter there.
+    kilometre = 1e3
+    radius = inputs["radius_outer_kpc"] * kilometre * ctx.constants["pc"]
+    squared = (inputs["v_baryon_outer_kms"] * kilometre) ** 2
+    return {"v_flat_kms": float(np.sqrt(boosted(squared / radius, ctx) * radius)) / kilometre}

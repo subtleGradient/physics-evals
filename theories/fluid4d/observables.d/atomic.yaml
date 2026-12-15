@@ -1,0 +1,8 @@
+# P8: a bound matter excitation is an irrotational flow of a second-gradient (Korteweg) fluid with
+# capillarity hbar^2/(4 m^2 rho) and circulation quantized in units of h/m (Madelung 1927).  This is
+# Schroedinger's equation in hydrodynamic variables: hbar and alpha are consumed, not derived, and the
+# flow is non-relativistic and spinless, so fine structure and the Lamb shift are absent.
+constants: [c, h, alpha, m_e, m_u, eV]
+observables:
+  atom.level_energy: {status: postulated, module: modules/atomic.py, from: [P8]}
+  atom.ionization_energy: {status: postulated, module: modules/atomic.py, from: [P8]}

@@ -3,7 +3,7 @@
 # the response was selected among four candidates on the dev split
 # (derivations/03_choose_constitutive_law.py); that selection is a choice made with data
 # and is recorded as a postulated, two-bit parameter.
-constants: [c, pc, GM_sun]
+constants: [c, pc]
 parameters:
   - name: response_law
     value: bose
