@@ -1,0 +1,46 @@
+id: particle/leptonic-decay-rates
+title: Decay rates of the muon and the tau into a lighter lepton and two neutrinos
+question: >
+  A charged lepton of given mass decays into a lighter charged lepton and two
+  neutrinos.  How fast?  Asked for the muon (to the electron) and for the tau (to the
+  electron and to the muon).
+observable: decay.leptonic_rate
+inputs:
+  parent_mass_mev: mass of the decaying lepton, MeV
+  daughter_mass_mev: mass of the charged lepton in the final state, MeV (array, one entry per channel)
+outputs:
+  rate_per_s:
+    unit: 1/s
+    meaning: partial decay rate = branching fraction / mean life, photons in the final state included, one per channel
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+15}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [parent_mass_mev], rel: 0.001, cases: 2}
+data:
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The muon case is circular for the Standard Model and for every theory that takes the Fermi constant from
+    CODATA or the PDG: G_F is *defined* as the number that makes the two-loop QED-corrected Fermi formula
+    reproduce the muon lifetime.  For such a theory the muon case checks only that it uses the defining formula
+    (which is still informative: the formula without its radiative correction misses by 0.4%, four thousand
+    standard deviations).  The tau case is the prediction.  A theory that obtains the weak coupling from
+    something else is tested by both."
+  - "The tau rates are branching fraction over lifetime.  The branching fractions come from the PDG's
+    constrained fit to all tau decay modes; the two used here are correlated with each other through that fit,
+    and the database does not carry the correlation, so only their common lifetime (and mass) error is treated
+    as correlated."
+  - The error of the parent mass, an input, is folded into the target assuming the rate scales as the fifth
+    power of the mass.  For the tau this adds 2.4e-4 to a relative error of 2.8e-3.
+  - The tau lifetime is measured from decay lengths of taus of known momentum, using relativistic time dilation.
+  - The neutrinos are not observed; 'into a lighter lepton and two neutrinos' means 'into a lighter lepton and
+    nothing else detected', with radiative photons included.
+status_quo_note: >
+  Fermi theory with the universal coupling G_F: rate = G_F^2 m^5 / (192 pi^3), times a phase-space factor for
+  the daughter mass, QED corrections (-0.42%) and a small W-propagator term.  Universality, the statement that
+  the tau couples exactly as the muon does, is what the tau case tests, at 0.3%.

@@ -1,0 +1,48 @@
+id: particle/electron-anomaly
+title: The anomalous magnetic moment of the electron
+question: >
+  By how much does the electron's magnetic moment exceed one Bohr magneton?  The theory
+  may use the fine-structure constant and the lepton masses.  Measured to 1 part in
+  10^10; the comparison is limited to 6 parts in 10^10 by how well alpha is known
+  independently of this measurement.
+observable: lepton.anomalous_magnetic_moment
+inputs:
+  lepton: '"e" (the muon is not asked in this eval)'
+outputs:
+  anomaly:
+    unit: "1"
+    meaning: a = (g - 2)/2 = mu / mu_Bohr - 1
+    prior: {kind: loguniform, lo: 1.0e-6, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = experimental error (1.2e-13) and the anomaly times half the relative spread of the rubidium and
+    caesium determinations of alpha (6.8e-13), in quadrature.  See theory_laden.
+holdout_fraction: 0.0
+data:
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+  - path: data/pdg-rpp-typed/electroweak_inputs.yaml
+    sha256: a2642de01f15a82b82cb7fe0ac05200dd66a1ab91a8b3c7a40c91a18f4450cb6
+    source: typed from the PDG 2024 electroweak review, p. 186 (file, page and sentence per number inside)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10.2.2"
+theory_laden:
+  - "Circularity of alpha.  The CODATA fine-structure constant that the harness hands to theories is a
+    least-squares adjustment in which this measurement, interpreted with five-loop QED, is one of the main
+    inputs.  Predicting the anomaly from that alpha is partly predicting the input.  The determinations of
+    alpha that do not use the anomaly (recoil of rubidium and of caesium atoms) disagree with each other by
+    5.5 standard deviations; half their spread, 5.8e-10 relative, is therefore added to the error.  With it,
+    the digits of the anomaly beyond the tenth are not being tested, for any theory."
+  - That added error assumes the anomaly scales as the first power of alpha.  For a theory in which it does not,
+    the allowance is wrong by the ratio of the exponents.
+  - The measured quantity is a ratio of two frequencies (spin-flip and cyclotron) of one electron in a Penning
+    trap; the reduction to g uses the Dirac equation in a uniform field plus computed cavity and relativistic
+    shifts.  No theory of the anomaly itself enters.
+  - The PDG value is an average of trap measurements (1.18e-13); the latest alone is quoted in the review as
+    1159652180.59(13)e-12.
+status_quo_note: >
+  QED gives the anomaly as a power series in alpha/pi whose first coefficient is 1/2 (Schwinger 1948) and whose
+  next four are known, the second and third in closed form.  Muon, tau, hadron and weak loops add about 4.5e-12.

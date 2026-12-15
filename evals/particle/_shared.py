@@ -190,3 +190,17 @@ def one_per_group_and_energy(rows, tolerance=2e-3):
                       and abs(other["sqrt_s_gev"] - row["sqrt_s_gev"]) <= tolerance * row["sqrt_s_gev"]), None)
         (dropped if rival else kept).append(row)
     return sorted(kept, key=lambda row: row["number"]), sorted(dropped, key=lambda row: row["number"])
+
+
+# ---------------------------------------------------------------------------
+# PDG 2025 summary values (data/pdg-2025/summary_values.csv, written by extract.py)
+# ---------------------------------------------------------------------------
+
+def pdg_summary(ctx):
+    """{key: {"value", "error" (mean of the two sides), "unit", "display", "note"}}"""
+    import csv
+    with open(ctx.data("pdg-2025/summary_values.csv"), newline="") as handle:
+        return {row["key"]: {"value": float(row["value"]),
+                             "error": 0.5 * (float(row["error_plus"]) + float(row["error_minus"])),
+                             "unit": row["unit"], "display": row["display_value_text"], "note": row["note"]}
+                for row in csv.DictReader(handle)}
