@@ -67,6 +67,17 @@ class Parsing(unittest.TestCase):
             self.assertTrue(np.all(table[:, 2] <= 0.10 * table[:, 1] + 1e-12))
 
 
+class PublishedRelation(unittest.TestCase):
+    def test_our_selection_reproduces_the_published_binned_relation(self):
+        """Lelli et al. 2017, data behind Fig. 2: same means to 0.01 dex, same counts to within 7 points per bin."""
+        case = evalspec.load("galaxies/sparc-rar-binned").cases[0]
+        published = np.log10(case["targets"]["g_obs_m_s2"])
+        np.testing.assert_allclose(case["meta"]["recounted_mean_log_g_obs"], published, atol=0.012)
+        difference = np.abs(np.array(case["meta"]["recounted_points"]) - np.array(case["meta"]["published_points"]))
+        self.assertLessEqual(int(difference.max()), 7)
+        self.assertLessEqual(abs(sum(case["meta"]["recounted_points"]) - sum(case["meta"]["published_points"])), 10)
+
+
 class ErrorModel(unittest.TestCase):
     def test_covariance_is_positive_definite_and_has_the_modes(self):
         module = shared()

@@ -6,6 +6,9 @@ values:
   hubble_constant_km_s_mpc:
     value: 70.0
     where: "p. 3, end of Sect. 1: 'H0 = 70 km/s/Mpc. Throughout the paper we use the reduced Hubble constant h70'; all radii, masses and surface densities of the release are in h70 units"
+  cosmology_of_the_reduction:
+    value: {Omega_m: 0.2793, Omega_Lambda: 0.7207, H0_km_s_mpc: 70.0}
+    where: "p. 3, end of Sect. 1: 'Throughout this work we adopt the WMAP 9-year (Hinshaw et al. 2013) cosmological parameters: Omega_m = 0.2793, Omega_b = 0.0463, Omega_Lambda = 0.7207, sigma_8 = 0.821 and H0 = 70 km/s/Mpc'"
   stellar_mass_bin_edges_log10_msun:
     value: [8.5, 10.3, 10.6, 10.8, 11.0]
     where: "p. 12, Sect. 5.1: 'four stellar mass bins using the following limits: log10(M*/h70^-2 Msun) = [8.5, 10.3, 10.6, 10.8, 11.0]'; same limits in the release README"

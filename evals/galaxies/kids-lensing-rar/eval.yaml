@@ -48,7 +48,7 @@ data:
     source: http://kids.strw.leidenuniv.nl/sciencedata.php
     cite: Brouwer et al. 2021, analytical covariance (Viola et al. 2015, Sect. 3.4)
   - path: data/kids-brouwer2021/paper_values.yaml
-    sha256: a6e15ce93c2d509f3226b9f93006f67caba137ba74cc5b7077145011932c7ece
+    sha256: 2a252d1ecc3bbce4227ccc72470e8556beb9902af75287513a4971b409dd37d0
     source: typed from arXiv:2106.11677 with page references
     cite: Brouwer et al. 2021
 theory_laden:

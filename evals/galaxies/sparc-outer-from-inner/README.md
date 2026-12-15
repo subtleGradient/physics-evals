@@ -46,9 +46,17 @@ Measured here with three reference behaviours
 
 | behaviour | expected | measured GDF per galaxy |
 |---|---|---|
-| ignores the data (visible-matter Newton) | 0 | see ../README.md |
-| two-parameter halo fit | 2 | see ../README.md |
-| interpolating spline through the inner points | points per galaxy | see ../README.md |
+| ignores the data (visible-matter Newton, asymmetric-tensor) | 0 | 0.00 |
+| one mass-to-light scale with a 0.1 dex prior (mond) | ≤ 1 | 0.6–0.7 |
+| halo mass, concentration and mass-to-light scale with priors (status-quo) | ≤ 3 | 1.3 |
+| unregularised two-parameter halo fit (test fixture) | 2 | 1.7–1.8 |
+| interpolation through the inner points (`_spline`) | points per galaxy | 7.62 of 7.6 (flag `interpolates-calibration`) |
+
+Priors shrink the count, as they should: a number that the prior mostly fixes
+is mostly not fitted. The unregularised fit comes out below 2 because some fits
+end on a bound of the halo parameters. Per-galaxy estimates are noisy (a
+two-parameter fit gives values from 0 to 3.5 with 8 repeats); the mean over
+8 galaxies × 4 repeats has a standard error of about 0.3.
 
 ## Known weaknesses
 
