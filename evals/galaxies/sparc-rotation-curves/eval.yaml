@@ -6,16 +6,18 @@ question: >
 observable: galaxy.rotation_curve
 inputs:
   radius_kpc: galactocentric radius of each point, kpc (array)
-  v_gas_kms: Newtonian circular speed due to the gas alone, km/s (array; negative means a net outward pull)
+  v_gas_kms: Newtonian circular speed due to the gas alone, km/s (array; negative means a net outward pull; includes helium)
   v_disk_kms: Newtonian circular speed due to the stellar disk for mass-to-light ratio 1, km/s (array)
   v_bulge_kms: the same for the bulge, km/s (array)
   upsilon_disk: adopted disk mass-to-light ratio at 3.6 micron (0.5)
   upsilon_bulge: adopted bulge mass-to-light ratio (0.7)
+  helium_factor: gas mass / atomic hydrogen mass adopted by SPARC (1.33)
   sb_disk_lsun_pc2: disk surface brightness at each radius, Lsun/pc^2 (array)
   sb_bulge_lsun_pc2: bulge surface brightness at each radius (array)
   distance_mpc: adopted distance, Mpc
   inclination_deg: adopted inclination, degrees
   luminosity_1e9lsun: total 3.6 micron luminosity, 1e9 Lsun
+  bulge_luminosity_1e9lsun: the part of it assigned to the bulge, 1e9 Lsun (0 for 118 of the 149 galaxies)
   disk_scale_length_kpc: exponential scale length of the stellar disk, kpc
   hi_mass_1e9msun: total atomic hydrogen mass, 1e9 Msun
   hubble_type: 0 (S0) to 11 (BCD)
@@ -28,9 +30,9 @@ scoring:
   kind: gaussian
   pass: {chi2_per_dof_max: 2.0}
   note: >
-    The error model is indicative (see theory_laden), so the verdict is a band
-    in chi-squared per degree of freedom rather than a p-value: PASS up to 2,
-    TENSION up to 4, FAIL beyond.
+    The per-galaxy part of the error model is ours (see theory_laden and the
+    README), so the verdict is a band in chi-squared per degree of freedom
+    rather than a p-value: PASS up to 2, TENSION up to 4, FAIL beyond.
 holdout_fraction: 0.3
 probes:
   jitter: {inputs: [v_disk_kms, v_gas_kms, radius_kpc], rel: 0.001, cases: 4}
@@ -38,24 +40,44 @@ data:
   - path: data/sparc/Rotmod_LTG.zip
     sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
     source: http://astroweb.cwru.edu/SPARC/
-    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157 (arXiv:1606.09251), Newtonian mass models
   - path: data/sparc/SPARC_Lelli2016c.mrt
     sha256: 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
     source: http://astroweb.cwru.edu/SPARC/
-    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157, Table 1
+  - path: data/sparc/Bulges.mrt
+    sha256: 5af4fb0706df8cd097eded2ca7749fe3fb3240314afed333f84ab8c00b662a84
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, bulge luminosities from the non-parametric decompositions
+  - path: data/sparc/adopted.yaml
+    sha256: d8051280c38a031ecd61fd50cb139cd2109ff472e32cb2204c2343bfcbbffe1e
+    source: typed from arXiv:1606.09251 with page references
+    cite: Lelli, McGaugh & Schombert 2016
 theory_laden:
   - The inputs v_gas, v_disk, v_bulge are Newtonian circular speeds computed by the SPARC team from the
-    observed light and gas.  They encode the mass distribution; a theory with a different field equation
-    has to read them as "the Newtonian acceleration of the visible matter is v^2/r".
+    observed light and gas (thick-disk Poisson solutions).  They encode the mass distribution; a theory with
+    a different field equation has to read them as "the Newtonian acceleration of the visible matter in the
+    plane is v^2/r", which is exact only if its force is a local function of that acceleration.
   - Stellar masses assume mass-to-light ratios of 0.5 (disk) and 0.7 (bulge) at 3.6 micron from stellar
-    population models, the same for every galaxy and every theory.
-  - Distances of 97 galaxies come from the Hubble flow with H0 = 73 km/s/Mpc.
-  - "Error model v1.  Per point: the published velocity error.  Per galaxy, fully correlated: inclination
-    (d inc / tan inc), distance (half of dD/D) and mass-to-light scatter (0.11 dex, Newtonian response).
-    Non-circular motions and disk thickness are not modelled."
-  - Selection as in McGaugh, Lelli & Schombert 2016 (quality 1-2, inclination >= 30 deg, velocity error <= 10%)
-    plus at least 5 surviving points.
+    population models, the same for every galaxy and every theory.  Gas is 1.33 x atomic hydrogen; molecular
+    gas is not included.
+  - Distances of 82 of the 149 galaxies come from the Hubble flow with H0 = 73 km/s/Mpc and a
+    Virgo-infall correction; luminosities, radii and the Newtonian speeds scale with the distance.
+  - The observed speeds assume circular orbits in a flat disk with one inclination per galaxy (tilted-ring
+    fits by many authors); pressure support (asymmetric drift) was corrected by the original authors only in
+    some dwarfs.
+  - "Error model v2 (ours).  Per point: the published velocity error, which SPARC defines from the fit and the
+    approaching/receding asymmetry.  Per galaxy, five fully correlated modes: inclination, d inc / tan inc;
+    distance, (1/2) dD/D; disk and bulge mass-to-light, 0.1 dex each, independent; gas, 10%.  The last four are
+    uncertainties of the INPUTS, moved to the data side with the Newtonian response dlnV/dlnM = 1/2 times the
+    component's share of V_bar^2 at each radius.  That response is exact for visible-matter Newton and an upper
+    bound for theories with V^4 ~ M or with a halo: the convention is generous to them."
+  - "Selection: SPARC science sample (quality 1-2, inclination >= 30 deg: 153 galaxies) and, per point, velocity
+    error <= 10% of the velocity (convention of the radial-acceleration-relation literature).  149 galaxies
+    keep at least one point; 2,700 points in all.  The 10% cut removes 468 points, mostly slow inner points of
+    dwarfs."
 status_quo_note: >
   General relativity with only the visible matter reduces to the Newtonian input and fails.  The standard
-  cosmological model answers by adding a dark halo with two or more free numbers per galaxy, which this
-  eval gives it no data to fit; see galaxies/sparc-outer-from-inner for the version that does.
+  cosmological model answers by adding a dark halo; without data to fit, it has to predict the halo from the
+  stellar mass (abundance matching plus a concentration-mass relation), which is what theories/status-quo does
+  here.  galaxies/sparc-outer-from-inner is the version that lets a theory fit each galaxy.

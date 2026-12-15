@@ -1,0 +1,77 @@
+id: galaxies/sparc-outer-from-inner
+title: The outer rotation curve, given the visible matter and the inner rotation curve (SPARC)
+question: >
+  Given where the stars and gas of a disk galaxy are, and given the measured
+  rotation speeds of the inner half of its rotation curve, how fast does matter
+  orbit in the outer half?  The theory may fit anything it likes to the inner
+  half; the harness measures how much it fitted.
+observable: galaxy.rotation_curve
+inputs:
+  radius_kpc: galactocentric radius of each point to predict, kpc (array; the outer half)
+  v_gas_kms: Newtonian circular speed due to the gas alone, km/s (array; negative means a net outward pull; includes helium)
+  v_disk_kms: Newtonian circular speed due to the stellar disk for mass-to-light ratio 1, km/s (array)
+  v_bulge_kms: the same for the bulge, km/s (array)
+  upsilon_disk: adopted disk mass-to-light ratio at 3.6 micron (0.5)
+  upsilon_bulge: adopted bulge mass-to-light ratio (0.7)
+  helium_factor: gas mass / atomic hydrogen mass adopted by SPARC (1.33)
+  sb_disk_lsun_pc2: disk surface brightness at each radius, Lsun/pc^2 (array)
+  sb_bulge_lsun_pc2: bulge surface brightness at each radius (array)
+  distance_mpc: adopted distance, Mpc
+  inclination_deg: adopted inclination, degrees
+  luminosity_1e9lsun: total 3.6 micron luminosity, 1e9 Lsun
+  bulge_luminosity_1e9lsun: the part of it assigned to the bulge, 1e9 Lsun
+  disk_scale_length_kpc: exponential scale length of the stellar disk, kpc
+  hi_mass_1e9msun: total atomic hydrogen mass, 1e9 Msun
+  hubble_type: 0 (S0) to 11 (BCD)
+calibration: >
+  The same input names evaluated at the inner half of the radii (the first
+  ceil(n/2) points), with targets v_circ_kms (the measured speeds there) and
+  sigma (their published per-point errors).
+outputs:
+  v_circ_kms:
+    unit: km/s
+    meaning: circular speed at each radius_kpc
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The per-galaxy part of the error model is ours, so the verdict is a band in
+    chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [v_disk_kms, v_gas_kms, radius_kpc], rel: 0.001, cases: 4}
+  gdf: {cases: 8, repeats: 4}
+data:
+  - path: data/sparc/Rotmod_LTG.zip
+    sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157 (arXiv:1606.09251), Newtonian mass models
+  - path: data/sparc/SPARC_Lelli2016c.mrt
+    sha256: 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157, Table 1
+  - path: data/sparc/Bulges.mrt
+    sha256: 5af4fb0706df8cd097eded2ca7749fe3fb3240314afed333f84ab8c00b662a84
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, bulge luminosities from the non-parametric decompositions
+  - path: data/sparc/adopted.yaml
+    sha256: d8051280c38a031ecd61fd50cb139cd2109ff472e32cb2204c2343bfcbbffe1e
+    source: typed from arXiv:1606.09251 with page references
+    cite: Lelli, McGaugh & Schombert 2016
+theory_laden:
+  - Everything listed for galaxies/sparc-rotation-curves (Newtonian input speeds, mass-to-light ratios of
+    0.5 and 0.7, Hubble-flow distances with H0 = 73 km/s/Mpc, circular orbits with one inclination per
+    galaxy, our five-mode error model with the Newtonian response, the 10% cut on velocity errors).
+  - "The scored points carry the covariance CONDITIONED on the inner half: C_oo - C_oi C_ii^-1 C_io.  This
+    assumes that a theory uses the inner points to settle the galaxy's inclination, distance and mass-to-light
+    offsets as far as those points determine them.  A theory that ignores the calibration data is therefore
+    judged more strictly here than in galaxies/sparc-rotation-curves, by design: this eval asks what can be
+    predicted once a galaxy's own numbers have been fitted."
+  - The split is by point count (first ceil(n/2) radii), not by radius in units of the disk scale length,
+    so the physical meaning of "inner" differs between galaxies.
+  - Only galaxies with at least 8 selected points (113 of 149).
+status_quo_note: >
+  The standard model fits a dark halo (two numbers) and, usually, the stellar mass-to-light ratio to each
+  galaxy.  Here it may do so on the inner half and must then extrapolate.  The scoreboard shows the fitted
+  degrees of freedom per galaxy next to the score.
