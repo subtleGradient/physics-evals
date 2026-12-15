@@ -5,8 +5,8 @@
 
 1. Bethe logarithms computed by modules/atomic_bethe.py, with the sum rules they must obey.
 2. Budget of the hydrogen 1s level and of the 2s1/2 - 2p1/2 interval, term by term, in MHz.
-3. Helium: expectation values of the 95-term Hylleraas function, the budget of the ionization
-   energy, and the convergence from OMEGA - 1 to OMEGA.
+3. Two-electron ground states: expectation values of the 161-term Hylleraas function and the
+   convergence of the energy from OMEGA - 1 to OMEGA; the helium ionization energy.
 Nothing here is fitted.  Comparison with measurement is made by the evals, not by this script.
 """
 import math
@@ -44,10 +44,10 @@ print("   2p3/2 - 2p1/2: %.4f MHz" % ((sum(budget["2p3/2"].values()) - sum(budge
 
 print("\n3. Two-electron ground states (atomic units, infinite nuclear mass)")
 for z in (1, 2, 3, 6):
-    full, smaller = atomic_twoelectron.ground_state(z)
-    print("   Z = %d" % z)
+    state = atomic_twoelectron.ground_state(z)
+    print("   Z = %d   (energy with OMEGA - 1: %+.2e higher)" % (z, state["energy_smaller_basis"] - state["energy"]))
     for name in ("energy", "p1p2", "delta_1", "delta_12", "p4", "orbit_orbit", "one_over_r3", "breit_pauli"):
-        print("      %-12s %+.9f   (OMEGA - 1: %+.2e)" % (name, full[name], smaller[name] - full[name]))
+        print("      %-12s %+.9f" % (name, state[name]))
 helium = evalspec.load("atomic/helium-ionization").cases[0]["inputs"]
 
 

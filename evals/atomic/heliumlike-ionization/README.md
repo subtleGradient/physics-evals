@@ -22,7 +22,7 @@ series) is not used here.
 | theory | verdict | closeness | χ²/dof | note |
 |---|---|---|---|---|
 | bohr | FAIL | 18.6% | 1.2 × 10¹³ | ring model |
-| status-quo | PASS | 97.4% | 3.2 | agrees with the reference calculations to 3 × 10⁻⁸ (Li⁺) … 3 × 10⁻⁷ (C⁴⁺) |
+| status-quo | TENSION | 96.9% | 4.3 | differs from the reference calculations by 5 × 10⁻⁸ (Li⁺, +2.8σ) … 3 × 10⁻⁷ (C⁴⁺, −2.8σ); within its stated error (PASS, vagueness 17%) |
 | asymmetric-tensor | ABSTAIN | | | closure evaluated by the manuscript at Z = 2 only |
 | dirac, newton | ABSTAIN | | | |
 
@@ -34,7 +34,9 @@ theory's own formula; the same conclusion is in the audit kept in that repositor
 
 **Known weaknesses.**
 
-- Agreement of status-quo here is agreement of two implementations of the same theory.
+- Agreement of status-quo here is agreement of two implementations of the same theory; the
+  3σ tension is this implementation's approximations (hydrogenic Bethe logarithm, no
+  electron–electron terms of order α⁴), not a discrepancy in the physics.
 - Four points.
 - Inputs as in atomic/hydrogenlike-ionization (derived nuclear masses; radii from Angeli &
   Marinova 2013).
