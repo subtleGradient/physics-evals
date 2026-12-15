@@ -72,3 +72,46 @@ def slowness_window(arrival_delay_s, emission_lags_s, distance_mpc):
 def box_as_gaussian(lo, hi, extra_sigma=0.0):
     """Mean and standard deviation of a flat distribution on [lo, hi], with an independent Gaussian error added."""
     return 0.5 * (lo + hi), math.sqrt((hi - lo) ** 2 / 12.0 + extra_sigma ** 2)
+
+
+# --- an extra sunward acceleration from a bound on the turning of a perihelion ---------------------
+
+def mean_motion_rad_s(period_days):
+    return 2.0 * math.pi / (period_days * DAY)
+
+
+def mas_per_yr_to_rad_s(rate):
+    return rate * 1.0e-3 * ARCSEC / JULIAN_YEAR
+
+
+def perihelion_rate_of_uniform_acceleration(extra_m_s2, semi_major_axis_m, eccentricity, mean_motion):
+    """Secular perihelion rate (rad/s) caused by a small constant sunward acceleration A.
+
+    Lagrange's planetary equation for a radial disturbing acceleration R(r) (outward positive):
+        d(omega)/dt = -sqrt(1 - e^2) / (n a e) * <R cos f>,
+    and for R = -A the time average <cos f> = -e gives  -A sqrt(1 - e^2) / (n a):  an extra pull
+    that does not fall off makes the perihelion retreat.  For A ~ r^k the average is
+    -A(a) sqrt(1 - e^2) (1 + k/2) / (n a) to lowest order in e: a perihelion measures
+    A + (r/2) dA/dr, and is blind to k = -2 (a change of GM).
+    """
+    return -extra_m_s2 * math.sqrt(1.0 - eccentricity ** 2) / (mean_motion * semi_major_axis_m)
+
+
+def uniform_acceleration_of_perihelion_rate(rate_rad_s, semi_major_axis_m, eccentricity, mean_motion):
+    """Inverse of the above: the constant sunward acceleration that turns the perihelion at the given rate."""
+    return -rate_rad_s * mean_motion * semi_major_axis_m / math.sqrt(1.0 - eccentricity ** 2)
+
+
+def perihelion_rate_numerical(acceleration, semi_major_axis_m, eccentricity, mean_motion, points=4096):
+    """The same average for an arbitrary extra sunward acceleration A(r), by quadrature over one orbit
+    (used by the unit tests to check the closed form and the (1 + k/2) rule)."""
+    total = 0.0
+    for index in range(points):
+        mean_anomaly = 2.0 * math.pi * (index + 0.5) / points
+        ecc_anomaly = mean_anomaly
+        for _ in range(50):
+            ecc_anomaly -= (ecc_anomaly - eccentricity * math.sin(ecc_anomaly) - mean_anomaly) / (1.0 - eccentricity * math.cos(ecc_anomaly))
+        radius = semi_major_axis_m * (1.0 - eccentricity * math.cos(ecc_anomaly))
+        cos_f = (math.cos(ecc_anomaly) - eccentricity) / (1.0 - eccentricity * math.cos(ecc_anomaly))
+        total += acceleration(radius) * cos_f
+    return math.sqrt(1.0 - eccentricity ** 2) / (mean_motion * semi_major_axis_m * eccentricity) * total / points
