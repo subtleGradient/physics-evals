@@ -36,6 +36,7 @@ and a theory that is worse by Δχ² = 50 still "passes". That is what happens t
 | milne | PASS | 96.9% | 1451.4 / 1589 | +44.3 | 0.0 |
 | asymmetric-tensor | PASS | 96.9% | 1449.0 / 1589 | +41.8 | 0.0 |
 | eds | FAIL | 93.4% | 2101.3 / 1589 | +694.2 | 8.4 |
+| tired-light | FAIL | 88.2% | 3302.2 / 1589 | +1895.0 | 23.5 |
 | newton | FAIL | 88.6% | 3169.0 / 1589 | +1761.8 | 22.0 |
 
 (2026-12-15; status-quo at its declared Ω_m = 0.295, a joint fit to all counted cosmology evals, hence

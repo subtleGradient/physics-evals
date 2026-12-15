@@ -37,6 +37,7 @@ check: flat ΛCDM fitted to this eval gives Ω_m = 0.299 ± 0.017 and χ² = 10.
 | milne | FAIL | 82.0% | 116.9 / 12 | +106.8 | 9.0 |
 | asymmetric-tensor | FAIL | 79.4% | 151.9 / 12 | +141.8 | 10.6 |
 | eds | FAIL | 67.8% | 402.3 / 12 | +392.2 | 18.8 |
+| tired-light | TENSION | 90.6% | 35.2 / 12 | +25.1 | 3.5 |
 | newton | FAIL | 42.1% | 2809.5 / 12 | +2799.4 | 52.3 |
 
 (2026-12-15.) Exact linear-space values: 10.2 (status-quo), 132 (Milne), 176 (CLE), 343 (EdS). Out of sample

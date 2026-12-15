@@ -19,7 +19,8 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 `mu_mag` = 5 log10(d_L) plus any constant. It never sees a magnitude.
 
 **Scoring.** χ² with the released covariance after profiling one additive constant; 1819 degrees of freedom.
-Flat ΛCDM fitted to this eval gives Ω_m = 0.330 ± 0.015 (the original calibration gave 0.352 ± 0.017).
+Flat ΛCDM fitted to this eval gives Ω_m = 0.330 ± 0.015 (the same fit to the original calibration, in
+cosmology/des-sn5yr, gives 0.352 ± 0.017); no published value is on this machine to compare with.
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
@@ -27,6 +28,7 @@ Flat ΛCDM fitted to this eval gives Ω_m = 0.330 ± 0.015 (the original calibra
 | milne | PASS | 96.6% | 1664.8 / 1819 | +27.8 | 0.0 |
 | asymmetric-tensor | PASS | 96.6% | 1662.4 / 1819 | +25.4 | 0.0 |
 | eds | FAIL | 92.9% | 2558.8 / 1819 | +921.8 | 11.0 |
+| tired-light | FAIL | 87.8% | 4202.5 / 1819 | +2565.4 | 29.4 |
 | newton | FAIL | 88.4% | 4009.1 / 1819 | +2372.1 | 27.5 |
 
 (2026-12-15.) The verdict cannot see a Δχ² of 25–28 on 1819 degrees of freedom; see the node eval.

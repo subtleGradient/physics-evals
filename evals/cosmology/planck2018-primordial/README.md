@@ -27,6 +27,7 @@ the limit. A theory without tensor modes answers 0 and pays nothing; a theory wi
 | milne | ABSTAIN | | | | |
 | asymmetric-tensor | ABSTAIN | | | | |
 | eds | FAIL | 69.9% | 69.8 / 2 | +69.8 | 8.1 |
+| tired-light | ABSTAIN | | | | |
 | newton | ABSTAIN | | | | |
 
 (2026-12-15.) status-quo returns its declared fitted parameter 0.965 and the base model's assumption r = 0:

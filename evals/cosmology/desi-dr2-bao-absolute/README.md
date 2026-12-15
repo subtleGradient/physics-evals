@@ -27,6 +27,7 @@ its own sound horizon at z_drag.
 | milne | ABSTAIN | | | | |
 | asymmetric-tensor | ABSTAIN | | | | |
 | eds | FAIL | 51.2% | 6582.7 / 13 | +6572.4 | 80.6 |
+| tired-light | ABSTAIN | | | | |
 | newton | ABSTAIN | | | | |
 
 (2026-12-15.) status-quo computes r_d = 147.8 Mpc and c/(H0 r_d) = 29.47; the scale that DESI prefers for its

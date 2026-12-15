@@ -19,7 +19,8 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 `mu_mag` = 5 log10(d_L) plus any constant. It never sees a magnitude.
 
 **Scoring.** χ² with that covariance after profiling one additive constant; 1828 degrees of freedom.
-Literature check: flat ΛCDM fitted to this eval gives Ω_m = 0.352 ± 0.017, the collaboration's value.
+Flat ΛCDM fitted to this eval gives Ω_m = 0.352 ± 0.017. The collaboration's cosmology-results paper is not on
+this machine, so this number is not checked against a published one here.
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
@@ -27,6 +28,7 @@ Literature check: flat ΛCDM fitted to this eval gives Ω_m = 0.352 ± 0.017, th
 | milne | PASS | 96.7% | 1665.1 / 1828 | +12.7 | 0.0 |
 | asymmetric-tensor | PASS | 96.7% | 1668.4 / 1828 | +15.9 | 0.0 |
 | eds | FAIL | 93.3% | 2395.0 / 1828 | +742.6 | 8.6 |
+| tired-light | FAIL | 88.4% | 3796.6 / 1828 | +2144.2 | 25.2 |
 | newton | FAIL | 88.9% | 3637.6 / 1828 | +1985.2 | 23.5 |
 
 (2026-12-15.) As with Pantheon+, the error floor is tuned to χ²/dof = 1 and the verdict cannot see a

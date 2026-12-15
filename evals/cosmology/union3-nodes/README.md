@@ -25,6 +25,7 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 | milne | PASS | 99.0% | 39.3 / 21 | +9.8 | 2.6 |
 | asymmetric-tensor | TENSION | 96.9% | 49.7 / 21 | +20.1 | 3.5 |
 | eds | FAIL | 78.5% | 295.6 / 21 | +266.1 | 14.9 |
+| tired-light | FAIL | 65.1% | 844.5 / 21 | +814.9 | 27.4 |
 | newton | FAIL | 66.3% | 767.8 / 21 | +738.3 | 26.0 |
 
 (2026-12-15.) Out of sample for the status-quo Ω_m = 0.295 (29.6, against 24.0 at its own best 0.356). Union3

@@ -24,8 +24,8 @@ distance). For a smooth theory, χ² of the full 354-row likelihood with M profi
 checked for flat ΛCDM at H0 = 65–75 and for Einstein–de Sitter and empty models to better than 0.13.
 
 **Check against the literature.** The full likelihood (all rows with z > 0.01 or calibrator, flat ΛCDM,
-M free) run through the same loader gives H0 = 73.5 ± 1.0 km/s/Mpc and Ω_m = 0.332; Brout et al. 2022 quote
-73.4–73.6 ± 1.1 depending on the model.
+M free) run through the same loader gives H0 = 73.5 ± 1.0 km/s/Mpc and Ω_m = 0.332; Brout et al. 2022 (Table 3)
+quote 73.6 ± 1.1 and 0.334 ± 0.018 for flat ΛCDM.
 
 **What the theory sees.** `z_cmb` and `z_hel` (equal at the nodes). It returns `mu_mag`, absolute.
 
@@ -37,6 +37,7 @@ M free) run through the same loader gives H0 = 73.5 ± 1.0 km/s/Mpc and Ω_m = 0
 | milne | PASS | 97.3% | 5.3 / 4 | +0.0 | 1.1 |
 | asymmetric-tensor | PASS | 96.4% | 5.6 / 4 | +0.3 | 1.2 |
 | eds | FAIL | 31.8% | 896.6 / 4 | +891.4 | 29.6 |
+| tired-light | FAIL | 88.8% | 35.6 / 4 | +30.4 | 5.1 |
 | newton | ABSTAIN | | | | |
 
 (2026-12-15.) status-quo, with H0 = 68.85 from its joint fit, predicts distances 6.8% larger than the ladder

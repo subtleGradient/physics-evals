@@ -34,6 +34,7 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 | milne | TENSION | 94.7% | 49.5 / 19 | +27.8 | 3.8 |
 | asymmetric-tensor | TENSION | 95.1% | 45.4 / 19 | +23.6 | 3.4 |
 | eds | FAIL | 69.1% | 943.5 / 19 | +921.8 | 29.2 |
+| tired-light | FAIL | 59.2% | 2581.4 / 19 | +2559.6 | 49.7 |
 | newton | FAIL | 60.2% | 2382.5 / 19 | +2360.8 | 47.7 |
 
 (2026-12-15.) χ² = 21.7 on 19 at the status-quo Ω_m = 0.295 (a joint fit that includes this eval), against

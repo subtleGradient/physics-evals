@@ -30,6 +30,7 @@ errors are used as they are.
 | milne | PASS | 85.4% | 16.1 / 15 | +9.8 | 0.9 |
 | asymmetric-tensor | PASS | 86.0% | 15.6 / 15 | +9.2 | 0.8 |
 | eds | PASS | 94.2% | 20.3 / 15 | +14.0 | 1.4 |
+| tired-light | ABSTAIN | | | | |
 | newton | ABSTAIN | | | | |
 
 (2026-12-15.) The Hubble constants are each theory's joint fit to all counted cosmology evals it answers

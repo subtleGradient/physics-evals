@@ -33,6 +33,7 @@ gives Ω_m = 0.297 ± 0.009 and χ² = 10.26; the paper has χ²/dof = 10.2/(13 
 | milne | FAIL | 70.8% | 530.7 / 12 | +520.4 | 21.9 |
 | asymmetric-tensor | FAIL | 65.1% | 700.0 / 12 | +689.6 | 25.4 |
 | eds | FAIL | 58.1% | 1524.2 / 12 | +1513.8 | 38.2 |
+| tired-light | FAIL | 90.6% | 172.2 / 12 | +161.9 | 11.5 |
 | newton | FAIL | 41.5% | 10696.6 / 12 | +10686.3 | 103.0 |
 
 (2026-12-15.) With the exact linear-space profile of the scale the numbers are 10.35 (status-quo), 569

@@ -53,6 +53,7 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 | milne | FAIL | 91.2% | 74.9 / 19 | +43.7 | 5.7 |
 | asymmetric-tensor | FAIL | 92.3% | 70.1 / 19 | +39.0 | 5.3 |
 | eds | FAIL | 66.9% | 726.0 / 19 | +694.9 | 25.3 |
+| tired-light | FAIL | 56.8% | 1923.3 / 19 | +1892.2 | 42.7 |
 | newton | FAIL | 57.4% | 1787.3 / 19 | +1756.1 | 41.1 |
 
 (2026-12-15.) Flat ΛCDM with Ω_m fitted to this eval alone gives 0.331 ± 0.018 and χ² = 27.0; the declared

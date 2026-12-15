@@ -24,6 +24,7 @@ returns `theta_star_100`.
 | milne | ABSTAIN | | | | |
 | asymmetric-tensor | ABSTAIN | | | | |
 | eds | PASS | 94.6% | 2.4 / 1 | +2.3 | 1.5 |
+| tired-light | ABSTAIN | | | | |
 | newton | ABSTAIN | | | | |
 
 (2026-12-15.) status-quo fits H0 to this number, jointly with its other counted evals: 68.85 km/s/Mpc at

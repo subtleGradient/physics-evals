@@ -36,6 +36,7 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 | milne | TENSION | 94.8% | 48.2 / 19 | +12.8 | 3.7 |
 | asymmetric-tensor | TENSION | 94.9% | 50.0 / 19 | +14.6 | 3.8 |
 | eds | FAIL | 70.2% | 778.1 / 19 | +742.6 | 26.3 |
+| tired-light | FAIL | 59.5% | 2173.5 / 19 | +2138.1 | 45.5 |
 | newton | FAIL | 60.6% | 2008.7 / 19 | +1973.3 | 43.7 |
 
 (2026-12-15.) This eval is out of sample for the status-quo Ω_m = 0.295 (a joint fit to the counted evals):

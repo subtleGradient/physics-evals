@@ -25,6 +25,7 @@ gives Ω_m = 0.294 ± 0.015 and χ² = 12.37 in log space; the paper has 12.66 f
 | milne | FAIL | 80.5% | 185.4 / 11 | +173.0 | 12.1 |
 | asymmetric-tensor | FAIL | 72.2% | 241.4 / 11 | +229.0 | 14.2 |
 | eds | FAIL | 60.8% | 521.1 / 11 | +508.8 | 21.7 |
+| tired-light | FAIL | 90.0% | 76.9 / 11 | +64.5 | 6.9 |
 | newton | FAIL | 46.6% | 3729.5 / 11 | +3717.1 | 60.5 |
 
 (2026-12-15.) Exact linear-space values: 12.75 (status-quo, whose Ω_m = 0.295 happens to be DR1's own best
