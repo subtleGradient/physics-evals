@@ -3,7 +3,7 @@
 Read by the independent reviewer on 2026-12-15 with `pdftotext -layout` on the PDFs under `~/Uploads`
 (35_reference-pdfs-3, 38_reference-pdfs-4-invalidation-suite, 12_reference-pdfs-papers-books,
 19_reference-pdfs-2), by searching for the printed string and reading the surrounding lines, independently of
-`evals/*/check_typed_numbers.py`. One row may cover several numbers of one table; 58 rows, about 250 numbers.
+`evals/*/check_typed_numbers.py`. One row may cover several numbers of one table; 60 rows, about 270 numbers.
 "ok" means value, unit, sign and meaning (1σ or limit; statistical or total) agree with the source and with
 what the eval does with the number.
 
@@ -69,6 +69,8 @@ No mismatch was found.
 | 56 | `data/pdg-2025/summary_values.csv (by script from the PDG database)` | w_mass, z_mass, higgs_mass, electron_anomaly, muon/tau mean life, tau mass, two tau branching fractions, CDF W mass | 80.3692±0.0133; 91.1880±0.0020; 125.20±0.11 (S=1.4); 1159.65218062(12)e-6; 2.1969811(22)e-6 s; 290.3±0.5 fs; 1776.93±0.09; 17.39±0.04%, 17.82±0.04%; 80.4335±0.0094 | identical | RPP 2024 summary tables and listings (pdg_RPP2024 PDF) | ok — not typed; checked anyway because four single-number evals rest on it |
 | 57 | `harness/constants.py` | 13 CODATA 2022 constants | G, alpha, m_e, m_p, m_n, m_mu, m_u, eps0, mu0, R_inf, a_0, MeV/u, G_F | identical to data/codata-2022/codata_allascii.txt to all digits | vendored NIST file | ok — docstring points to data/constants/PROVENANCE.md, which does not exist |
 | 58 | `harness/constants.py` | m_Z, Gamma_Z, m_t, m_tau, m_W, m_H; IAU nominal GM_sun, GM_earth, R_sun; au, pc, arcsec | 91.1880; 2.4955; 172.56; 1.77693; 80.369; 125.20; 1.3271244e20; 3.986004e14; 6.957e8 | PDG mass_width_2025.txt rows; IAU 2015 B3 (reviewer's memory); pc and arcsec recomputed | - | ok |
+| 59 | `data/dynamics-tests/sep_gdot_frames.yaml` | Will Table 4 (xi, alpha_1 ×2, alpha_2, alpha_3), Table 5 (five G-dot rows), self-energies, Eq. 67, H0 | 4e-9; 1e-4, 7e-5; 2e-9; 4e-20 | 0.1±1.6, 4±9, −7±33, 0±16, 0±4 (1e-13/yr) | 3.6e-6, 1e-8, 4.6e-10, 0.2e-10 | 13.1 m | 73±3 | identical | 1403.7377 pp.44, 46, 48 | ok — Table 4 entries are limits with no stated confidence level, as the file says |
+| 60 | `data/dynamics-tests/sep_gdot_frames.yaml` | oost2018 and jacobson2008 limits | |α1|≤1e-4, |α2|≤1e-7; strong-field 1e-5, 1e-9 (95%); |c13|≤1e-15; α2 ≲ 4e-7 | identical | 1802.04303 Eqs. 1.2, 3.8, abstract; 0801.1547 Sec. 2 | ok |
 
 ## Items their authors said came from memory
 
