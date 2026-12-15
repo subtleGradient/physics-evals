@@ -1,0 +1,45 @@
+uncounted atomic/heliumlike-ionization               status-quo: TENSION 3.1s | asymmetric-tensor: abstain
+counted  atomic/heliumlike-term-values              status-quo: FAIL 32569.2s | asymmetric-tensor: abstain
+uncounted atomic/hydrogen-fine-structure             status-quo: PASS 1.1s | asymmetric-tensor: abstain
+uncounted atomic/hydrogen-lamb-shift                 status-quo: FAIL 20.9s | asymmetric-tensor: abstain
+counted  cosmology/cmb-temperature                  status-quo: PASS 0.0s | asymmetric-tensor: abstain
+counted  cosmology/des-dovekie-nodes                status-quo: PASS 1.0s | asymmetric-tensor: TENSION 3.4s
+uncounted cosmology/des-sn5yr-nodes                  status-quo: PASS 2.5s | asymmetric-tensor: TENSION 3.8s
+uncounted cosmology/desi-dr1-bao                     status-quo: PASS 1.0s | asymmetric-tensor: FAIL 14.2s
+counted  cosmology/desi-dr2-bao                     status-quo: PASS 0.5s | asymmetric-tensor: FAIL 25.4s
+uncounted cosmology/desi-dr2-bao-absolute            status-quo: PASS 0.4s | asymmetric-tensor: abstain
+counted  cosmology/pantheonplus-nodes               status-quo: PASS 2.1s | asymmetric-tensor: FAIL 5.3s
+counted  cosmology/planck2018-acoustic-scale        status-quo: PASS 0.2s | asymmetric-tensor: abstain
+counted  cosmology/planck2018-primordial            status-quo: PASS 0.0s | asymmetric-tensor: abstain
+uncounted cosmology/sdss-eboss-bao                   status-quo: PASS 0.5s | asymmetric-tensor: FAIL 10.6s
+counted  cosmology/shoes-distance-ladder            status-quo: TENSION 3.9s | asymmetric-tensor: PASS 1.2s
+uncounted cosmology/union3-nodes                     status-quo: PASS 1.6s | asymmetric-tensor: TENSION 3.5s
+counted  dynamics/binary-pulsar-orbital-decay       status-quo: PASS 0.7s | asymmetric-tensor: abstain
+counted  dynamics/double-pulsar-post-keplerian      status-quo: PASS 0.1s | asymmetric-tensor: abstain
+counted  dynamics/g-dot                             status-quo: PASS 0.2s | asymmetric-tensor: abstain
+uncounted dynamics/gw170817-shapiro-delay            status-quo: PASS 1.1s | asymmetric-tensor: abstain
+counted  dynamics/llr-nordtvedt                     status-quo: PASS 1.0s | asymmetric-tensor: abstain
+counted  dynamics/preferred-frame-gravity           status-quo: PASS 0.0s | asymmetric-tensor: abstain
+counted  galaxies/kids-lensing-rar                  status-quo: FAIL 7.9s | asymmetric-tensor: TENSION 3.4s
+uncounted galaxies/sparc-btfr                        status-quo: FAIL~ 15.4s | asymmetric-tensor: PASS 5.9s
+uncounted galaxies/sparc-outer-from-inner            status-quo: PASS~ 108.7s | asymmetric-tensor: FAIL 178.5s
+uncounted galaxies/sparc-rar-binned                  status-quo: abstain | asymmetric-tensor: FAIL 10.2s
+counted  galaxies/sparc-rotation-curves             status-quo: TENSION~ 112.8s | asymmetric-tensor: FAIL 199.6s
+counted  gravity/gyroscope-precession               status-quo: PASS 0.0s | asymmetric-tensor: PARTIAL 0.1s
+counted  lorentz/electron-isotropy                  status-quo: PASS 0.0s | asymmetric-tensor: abstain
+counted  lorentz/gw-polarization                    status-quo: PASS 0.0s | asymmetric-tensor: FAIL 9.0s
+counted  nuclear/ame2020-binding-energies           status-quo: FAIL 1825470.7s | asymmetric-tensor: abstain
+counted  nuclear/charge-radii                       status-quo: FAIL 166.5s | asymmetric-tensor: abstain
+uncounted nuclear/mirror-energy-differences          status-quo: FAIL 17381.4s | asymmetric-tensor: abstain
+counted  nuclear/np-total-cross-section             status-quo: PARTIAL 0.0s | asymmetric-tensor: abstain
+uncounted nuclear/separation-energies                status-quo: FAIL 389984.3s | asymmetric-tensor: abstain
+uncounted nuclear/shell-gaps                         status-quo: FAIL 67657.6s | asymmetric-tensor: abstain
+counted  particle/alpha-s-running                   status-quo: PASS 0.0s | asymmetric-tensor: FAIL 1103.1s
+counted  particle/electron-anomaly                  status-quo: PASS 2.6s | asymmetric-tensor: FAIL 2555710.4s
+counted  particle/hadron-mass-relations             status-quo: FAIL 901.0s | asymmetric-tensor: abstain
+counted  particle/higgs-mass                        status-quo: abstain | asymmetric-tensor: FAIL 18.3s
+counted  particle/leptonic-decay-rates              status-quo: PASS 1.2s | asymmetric-tensor: abstain
+counted  particle/r-ratio-continuum                 status-quo: PASS 0.7s | asymmetric-tensor: abstain
+counted  particle/total-cross-section-pp            status-quo: PASS 0.3s | asymmetric-tensor: abstain
+counted  particle/w-mass                            status-quo: PASS 2.7s | asymmetric-tensor: abstain
+counted evals with identical verdict words: 19; with different: 29   (~ = marginal)

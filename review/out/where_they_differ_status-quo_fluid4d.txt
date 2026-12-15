@@ -1,0 +1,24 @@
+counted  atomic/helium-ionization                   status-quo: FAIL 20.6s | fluid4d: abstain
+uncounted atomic/heliumlike-ionization               status-quo: TENSION 3.1s | fluid4d: abstain
+counted  atomic/heliumlike-term-values              status-quo: FAIL 32569.2s | fluid4d: abstain
+uncounted atomic/hydrogen-fine-structure             status-quo: PASS 1.1s | fluid4d: abstain
+uncounted atomic/hydrogen-lamb-shift                 status-quo: FAIL 20.9s | fluid4d: abstain
+uncounted dynamics/gw170817-shapiro-delay            status-quo: PASS 1.1s | fluid4d: abstain
+counted  galaxies/kids-lensing-rar                  status-quo: FAIL 7.9s | fluid4d: PASS~ 2.2s
+uncounted galaxies/sparc-btfr                        status-quo: FAIL~ 15.4s | fluid4d: PASS 1.9s
+uncounted galaxies/sparc-rar-binned                  status-quo: abstain | fluid4d: PASS 2.2s
+counted  galaxies/sparc-rotation-curves             status-quo: TENSION~ 112.8s | fluid4d: PASS~ 73.0s
+counted  nuclear/ame2020-binding-energies           status-quo: FAIL 1825470.7s | fluid4d: abstain
+counted  nuclear/charge-radii                       status-quo: FAIL 166.5s | fluid4d: abstain
+uncounted nuclear/mirror-energy-differences          status-quo: FAIL 17381.4s | fluid4d: abstain
+counted  nuclear/np-total-cross-section             status-quo: PARTIAL 0.0s | fluid4d: abstain
+uncounted nuclear/separation-energies                status-quo: FAIL 389984.3s | fluid4d: abstain
+uncounted nuclear/shell-gaps                         status-quo: FAIL 67657.6s | fluid4d: abstain
+counted  particle/alpha-s-running                   status-quo: PASS 0.0s | fluid4d: abstain
+counted  particle/electron-anomaly                  status-quo: PASS 2.6s | fluid4d: abstain
+counted  particle/hadron-mass-relations             status-quo: FAIL 901.0s | fluid4d: abstain
+counted  particle/leptonic-decay-rates              status-quo: PASS 1.2s | fluid4d: abstain
+counted  particle/r-ratio-continuum                 status-quo: PASS 0.7s | fluid4d: abstain
+counted  particle/total-cross-section-pp            status-quo: PASS 0.3s | fluid4d: abstain
+counted  particle/w-mass                            status-quo: PASS 2.7s | fluid4d: abstain
+counted evals with identical verdict words: 34; with different: 14   (~ = marginal)

@@ -1,0 +1,9 @@
+a0 = 1.104e-10 m/s^2
+galaxies/sparc-rotation-curves   global (as implemented)         FAIL     median   7.52 pooled  18.68 closeness  85.8% | holdout median   8.07 pooled  21.54
+galaxies/sparc-rotation-curves   local-rar (its own RAR module)  TENSION  median   2.28 pooled   8.01 closeness  88.7% | holdout median   2.59 pooled   5.81
+galaxies/sparc-rotation-curves   local-flat (v^2 = a0 r_t)       FAIL     median   6.34 pooled  15.56 closeness  72.5% | holdout median   5.30 pooled  11.75
+galaxies/sparc-rotation-curves   local-global                    FAIL     median   5.02 pooled  14.60 closeness  87.0% | holdout median   4.52 pooled  11.30
+galaxies/sparc-outer-from-inner  global (as implemented)         FAIL     median   5.34 pooled  29.95 closeness  65.5% | holdout median   8.28 pooled  17.45
+galaxies/sparc-outer-from-inner  local-rar (its own RAR module)  FAIL     median   6.36 pooled  31.86 closeness  66.2% | holdout median   7.45 pooled  14.09
+galaxies/sparc-outer-from-inner  local-flat (v^2 = a0 r_t)       FAIL     median  33.80 pooled 126.72 closeness  47.2% | holdout median  32.43 pooled 204.80
+galaxies/sparc-outer-from-inner  local-global                    FAIL     median   4.84 pooled  28.85 closeness  65.9% | holdout median   8.28 pooled  16.70

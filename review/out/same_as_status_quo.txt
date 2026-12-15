@@ -1,0 +1,19 @@
+48 counted evals
+theory                       answers same as SQ differs SQ abstains | where it differs: better verdict / same verdict / worse verdict | lower chi2 than SQ
+fluid4d                           31         27       4           0 | 2 / 2 / 0 | 2
+                               better verdict than status-quo on: galaxies/kids-lensing-rar, galaxies/sparc-rotation-curves
+asymmetric-tensor                 26         12      13           1 | 2 / 3 / 8 | 2
+                               better verdict than status-quo on: cosmology/shoes-distance-ladder, galaxies/kids-lensing-rar
+                               answers where status-quo abstains: particle/higgs-mass
+asymmetric-tensor-isotropic        6          1       5           0 | 0 / 2 / 3 | 1
+fluid3d-river                     17         14       3           0 | 0 / 0 / 3 | 0
+fluid3d-sink                      17          9       8           0 | 0 / 0 / 8 | 0
+superfluid-dark-matter            29         27       2           0 | 0 / 2 / 0 | 1
+teves                             17          9       8           0 | 2 / 3 / 3 | 3
+                               better verdict than status-quo on: galaxies/kids-lensing-rar, galaxies/sparc-rotation-curves
+polarizable-vacuum                14          8       6           0 | 0 / 4 / 2 | 2
+mond                               3          1       2           0 | 2 / 0 / 0 | 2
+                               better verdict than status-quo on: galaxies/kids-lensing-rar, galaxies/sparc-rotation-curves
+verlinde-emergent                  3          1       2           0 | 1 / 0 / 1 | 1
+                               better verdict than status-quo on: galaxies/kids-lensing-rar
+newton                            23          5      18           0 | 0 / 1 / 17 | 0
