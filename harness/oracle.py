@@ -13,7 +13,7 @@ def write_oracle(eval_ids=None, merge=False):
         except evalspec.DataMissing:
             continue
         for case in evaluation.cases:
-            key = evalspec.question_key(evaluation.observable, case["inputs"])
+            key = evalspec.question_key(evaluation.observable, case["inputs"], case["targets"])
             table[key] = evalspec.canonical(case["targets"])
     path.write_text(json.dumps(table, sort_keys=True, separators=(",", ":")) + "\n")
     return len(table)

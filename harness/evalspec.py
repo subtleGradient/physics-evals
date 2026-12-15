@@ -189,7 +189,8 @@ def canonical(value):
     return value
 
 
-def question_key(observable, inputs):
-    """Stable identity of a question, used by the oracle and by caches."""
-    text = json.dumps({"observable": observable, "inputs": canonical(inputs)}, sort_keys=True, separators=(",", ":"))
+def question_key(observable, inputs, outputs):
+    """Stable identity of a question (observable, inputs, requested output names)."""
+    text = json.dumps({"observable": observable, "inputs": canonical(inputs), "outputs": sorted(outputs)},
+                      sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(text.encode()).hexdigest()[:20]
