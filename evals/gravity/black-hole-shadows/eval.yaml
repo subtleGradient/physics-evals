@@ -1,0 +1,60 @@
+id: gravity/black-hole-shadows
+title: Angular size of black-hole shadows (Event Horizon Telescope, Sgr A* and M87*)
+question: >
+  The mass-to-distance ratio of a compact dark object is measured from orbits far from it.  What is the
+  angular diameter of the dark disc it casts on light coming from behind?
+observable: bh.shadow_diameter
+inputs:
+  theta_g_uas: GM/(c^2 D) of the object in micro-arcseconds, from stellar or gas dynamics at thousands of gravitational radii or more
+outputs:
+  shadow_diameter_uas:
+    unit: micro-arcsec
+    meaning: angular diameter of the region from which no light from behind reaches a distant observer (twice the critical impact parameter over the distance), for a hole that does not rotate
+    prior: {kind: uniform, lo: 0.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Compared linearly: the published interval for the shadow of Sgr A* is symmetric in the diameter
+    (+5.2 -5.1 uas).  The choice matters for one theory on the board; see the README, "How firm is the verdict".
+probes:
+  jitter: {inputs: [theta_g_uas], rel: 0.001, cases: 2}
+data:
+  - path: data/gravity-tests/eht.yaml
+    sha256: 28e0755f1d342fdeef6c2991407250bc628337dd80477c8ac44fb7015f678ab3
+    source: typed from arXiv:2311.09484 (Sec. 2.1, Table 1, Table 2) and arXiv:1906.11243 (abstract, Table 7); pages in the file
+    cite: Event Horizon Telescope Collaboration, Astrophys. J. Lett. 930, L17 (2022); Astrophys. J. Lett. 875, L6 (2019)
+theory_laden:
+  - "The telescope does not see a shadow.  It measures interferometric visibilities at 1.3 mm on a handful of
+    baselines; images and ring models are fitted to them, and the diameter of the bright ring is converted
+    to a shadow diameter with a calibration factor taken from simulated images of hot plasma around black
+    holes.  For Sgr A* the eval uses the collaboration's shadow diameter with the calibration from
+    magnetohydrodynamic simulations in the Kerr metric (48.9 +5.2 -5.1 uas); the same paper gives 49.9 with
+    analytic plasma models in non-Kerr metrics, and 46.9 to 48.1 with two other imaging algorithms."
+  - "Sgr A* input.  theta_g = 5.125 uas comes from the orbit of the star S0-2 (VLTI/GRAVITY), fitted with
+    general relativity at distances of more than a thousand gravitational radii, where the relativistic
+    part of the orbit is a small correction.  The Keck group finds 4.92; half the difference is carried as
+    an error of the input (2%)."
+  - "M87* target.  The M87 paper publishes no shadow diameter but an 'angular gravitational radius'
+    theta_g(EHT) = 3.8 +- 0.4 uas, which is the ring diameter (42 +- 3 uas) divided by a simulation-calibrated
+    factor.  The eval turns it back into a shadow diameter with the collaboration's own definition,
+    6 sqrt(3) theta_g: 39.5 +- 4.2 uas.  That is the shadow the simulations associate with the observed ring."
+  - "M87* input is disputed.  Far from the hole, stellar dynamics give theta_g = 3.62 (+0.60 -0.34) uas and gas
+    dynamics 2.05 (+0.48 -0.16) uas.  The collaboration compares with the stellar value and calls the
+    gaseous one inconsistent with its image at 99%; using the image to choose the mass would make the
+    test circular.  The eval gives the midpoint, 2.84 uas, and an error that spans both (31%).  With the
+    stellar value alone general relativity would be 0.3 sigma from the measurement and the isotropic
+    Asymmetric Tensor metric 2.7 sigma; with the gaseous value alone, 2.4 sigma and 0.9 sigma.  As asked,
+    M87* decides nothing between them, and says so; Sgr A* carries the eval."
+  - "Errors of the inputs are moved into the error of the target, as a fraction of the measured diameter;
+    this is exact for theories in which the shadow is proportional to GM/(c^2 D)."
+  - "Rotation.  The question is about a hole that does not rotate.  In the Kerr family the shadow of a
+    rotating hole is smaller by 0 to 7.5% depending on spin and inclination (Sgr A* paper, p.6); half that
+    range, 3.75%, is added to the error.  That number is a property of general relativity's rotating
+    solutions, applied to every theory."
+  - "That the object is a hole at all (that no light comes from the dark region) is argued separately by the
+    collaboration from the absence of a thermal surface emission; a theory in which the object has a
+    luminous or reflecting surface is not addressed by this eval."
+status_quo_note: >
+  For the Schwarzschild metric the critical impact parameter is 3 sqrt(3) GM/c^2 and the shadow diameter
+  6 sqrt(3) theta_g = 10.39 theta_g: 53.3 uas for Sgr A* and 29.5 uas for the M87* input used here.

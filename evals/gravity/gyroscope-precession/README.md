@@ -51,7 +51,7 @@ size of what has been absorbed.
 
 The proper motion of the guide star (VLBI), the geodetic precession due to the Sun (7.3 and −16.2 mas/yr,
 *computed with general relativity*), and classical torques from patch potentials on the rotors, which
-were a hundred times larger than expected and were modelled with fitted parameters. The quoted errors
+were "unexpectedly large" (Will, p.50) and were modelled with fitted parameters. The quoted errors
 include the spread over modelling choices.
 
 ## Scores (2026-12-15)
@@ -81,4 +81,4 @@ where zero or a negative rate is simply off the scale.
   theory that abstains on frame dragging to fail them. The jitter probe covers the three cases.
 - χ²/dof = 0.07 for general relativity is small because two of the three targets were built from it.
 - Laser-ranged satellites (LAGEOS, LARES) measure frame dragging of an orbit rather than of a gyroscope,
-  at a claimed 5–10%; the review on this machine gives no numbers that could be typed.
+  at a reported 10–30% (Will, p.50; the Gravity Probe B paper, p.5); no measured value with an error is printed in a file here.
