@@ -1,0 +1,14 @@
+dev cases: 104;  a0 = c H0 / 6 = 1.133e-10 m/s^2 for H0 = 70
+
+1. pooled chi2/n and median galaxy chi2/n on the dev split
+   Eq. 14, slope of the mass profile (as implemented)   pooled  10.78   median  4.55   (1910 points)
+   Eq. 17, point-mass form at every radius              pooled   4.95   median  2.11   (1910 points)
+
+2. mean squared pull with the diagonal of the eval's covariance, by regime
+   Eq. 14:  g_bar < a0:   3.94 (1439 points)    g_bar > a0:   2.19 (471 points)
+   Eq. 17:  g_bar < a0:   1.73 (1439 points)    g_bar > a0:   1.31 (471 points)
+   Eq. 14: mean log10(predicted / observed speed) = +0.075 dex; predicted above observed at 86% of the points
+
+3. H0 the dev rotation curves would choose (not used)
+   Eq. 14: H0 =   64.0 km/s/Mpc  (a0 = 1.04e-10)   pooled chi2/n 10.78
+   Eq. 17: H0 =   97.4 km/s/Mpc  (a0 = 1.58e-10)   pooled chi2/n 4.87
