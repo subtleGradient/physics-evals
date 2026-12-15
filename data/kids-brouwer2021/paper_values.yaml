@@ -1,0 +1,38 @@
+# Numbers typed from Brouwer et al. 2021, A&A 650, A113 = arXiv:2106.11677 (v2), and from the README of the
+# authors' data release.  Page numbers are those of the arXiv PDF (checked with pdftotext -layout on 2026-12-15).
+# Nothing here was typed from memory.
+source: arXiv:2106.11677
+values:
+  hubble_constant_km_s_mpc:
+    value: 70.0
+    where: "p. 3, end of Sect. 1: 'H0 = 70 km/s/Mpc. Throughout the paper we use the reduced Hubble constant h70'; all radii, masses and surface densities of the release are in h70 units"
+  stellar_mass_bin_edges_log10_msun:
+    value: [8.5, 10.3, 10.6, 10.8, 11.0]
+    where: "p. 12, Sect. 5.1: 'four stellar mass bins using the following limits: log10(M*/h70^-2 Msun) = [8.5, 10.3, 10.6, 10.8, 11.0]'; same limits in the release README"
+  mean_log10_galaxy_mass_msun_per_bin:
+    value: [10.14, 10.57, 10.78, 10.96]
+    where: "p. 13, Fig. 3 and p. 20, Fig. 9, panel titles: 'log<M_gal / h70^-2 Msun> = 10.14, 10.57, 10.78, 10.96' (stars + cold gas)"
+  mean_log10_galaxy_mass_msun_all:
+    value: 10.69
+    where: "p. 30, Appendix C: 'the average stellar + cold gas mass of the lens sample (log10<M_gal> = 10.69)'"
+  mean_log10_stellar_mass_msun_all:
+    value: 10.61
+    where: "p. 26, Appendix A: 'for the full isolated sample: log<M*/h70^-2 Msun> = 10.61'"
+  cold_gas_fraction_relation:
+    value: {slope: -0.69, intercept: 6.63}
+    where: "p. 10, Sect. 4.3, Eq. (23): log(f_cold) = -0.69 log(M*/h70^-2 Msun) + 6.63, with M_gal = M* (1 + f_cold)"
+  isolation_reliable_radius_mpc:
+    value: 0.3
+    where: "p. 13, Sect. 5.2: the 'offset' mock sample 'diverges from the truly isolated MICE galaxies at radius R > 0.3 h70^-1 Mpc ... a ~30% increase in DeltaSigma due to the contribution of satellite galaxies'; the paper's own chi-squared tests use 'only the seven data points within the isolation criterion' (p. 15)"
+  mean_lens_redshift:
+    value: 0.25
+    where: "p. 8, Sect. 3.3: 'the mean redshift <z_ANN> = 0.25 of KiDS-bright between 0.1 < z < 0.5, which is the lens redshift range used throughout this work'"
+  stellar_mass_systematic_dex:
+    value: 0.2
+    where: "p. 13, Sect. 5.2: 'The grey band shows the range of possible bias due to a Delta M* = +-0.2 dex systematic shift in stellar mass'"
+  rar_conversion:
+    value: "g_obs = 4 G DeltaSigma"
+    where: "p. 4, Eq. (7), exact for a singular isothermal sphere; release README: g_obs[m/s^2] = 4 G ESD_t / bias"
+  multiplicative_bias:
+    value: "ESD_t[corrected] = ESD_t / bias; covariance[corrected] = covariance / bias"
+    where: "release README, section 1 (columns of the ESD and covariance files)"

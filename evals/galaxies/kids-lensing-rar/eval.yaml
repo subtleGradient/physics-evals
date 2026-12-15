@@ -1,0 +1,82 @@
+id: galaxies/kids-lensing-rar
+title: Weak-lensing radial acceleration relation of isolated galaxies (KiDS-1000, Brouwer et al. 2021)
+question: >
+  How strongly do isolated galaxies bend the light of background galaxies, at
+  projected radii of 30 to 300 kpc where the Newtonian pull of their stars and
+  gas is 100 to 10,000 times weaker than in the outer parts of rotation curves?
+observable: lensing.galaxy_acceleration
+inputs:
+  g_bar_m_s2: Newtonian acceleration G M_gal / R^2 of the lens's stars and cold gas, taken as a point mass, at the projected radius R of each point, m/s^2 (array)
+  baryonic_mass_msun: mean stars + cold gas mass of the lens sample each point belongs to, Msun (array, four distinct values)
+  stellar_mass_msun: the stellar part of it, Msun (array)
+  redshift_lens: mean redshift of the lenses (0.25)
+outputs:
+  g_lens_m_s2:
+    unit: m/s^2
+    meaning: >
+      4 G DeltaSigma(R), where DeltaSigma is the excess surface density that a general-relativistic thin lens
+      would need in order to produce the measured mean tangential shear (DeltaSigma = Sigma_crit x shear).
+      For a singular isothermal sphere this equals the acceleration at R; for a point mass it is 4/pi times it.
+    prior: {kind: loguniform, lo: 1.0e-15, hi: 1.0e-9}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published covariance of the stacked profiles (60 x 60 before the cut), plus one common mode for the
+    stellar-mass scale.  PASS if p >= 0.0027 (3 sigma), TENSION to 5 sigma, FAIL beyond.
+probes:
+  jitter: {inputs: [g_bar_m_s2, baryonic_mass_msun, stellar_mass_msun], rel: 0.001, cases: 1}
+data:
+  - path: data/kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbin-1.txt
+    sha256: 528416155bfd9a2bfbf250606df398480412aec5463abd42ffac2440c9b3c1cc
+    source: http://kids.strw.leidenuniv.nl/sciencedata.php
+    cite: Brouwer et al. 2021, A&A 650, A113 (arXiv:2106.11677), Fig. 9
+  - path: data/kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbin-2.txt
+    sha256: a3cdb9b0ccdefd5ff84679ea3904231f3966d9b6087fada30b8aa848b0bc55cc
+    source: http://kids.strw.leidenuniv.nl/sciencedata.php
+    cite: Brouwer et al. 2021, Fig. 9
+  - path: data/kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbin-3.txt
+    sha256: 817fb4e4b9ef1bba1b8f9e50ef641b3ac4edf312118f999a4fa59f3694ca20d5
+    source: http://kids.strw.leidenuniv.nl/sciencedata.php
+    cite: Brouwer et al. 2021, Fig. 9
+  - path: data/kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbin-4.txt
+    sha256: 013f0f39c4c30ec99f5e5ec9b284c48cf36974a5e0bd7210f56bc55c97f66f09
+    source: http://kids.strw.leidenuniv.nl/sciencedata.php
+    cite: Brouwer et al. 2021, Fig. 9
+  - path: data/kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbins_covmatrix.txt
+    sha256: c12c6dada0810b054e33672f299691eea5bd22b673bbeb829432d299b7a7fe50
+    source: http://kids.strw.leidenuniv.nl/sciencedata.php
+    cite: Brouwer et al. 2021, analytical covariance (Viola et al. 2015, Sect. 3.4)
+  - path: data/kids-brouwer2021/paper_values.yaml
+    sha256: a6e15ce93c2d509f3226b9f93006f67caba137ba74cc5b7077145011932c7ece
+    source: typed from arXiv:2106.11677 with page references
+    cite: Brouwer et al. 2021
+theory_laden:
+  - "Shear to surface density.  DeltaSigma = Sigma_crit x tangential shear uses the thin-lens formula of general
+    relativity and angular-diameter distances of a flat Lambda-CDM model (H0 = 70 km/s/Mpc, Omega_m = 0.2793)
+    at lens redshifts 0.1-0.5 and photometric source redshifts.  A theory with another distance-redshift
+    relation or another coupling of light to the potential must state what shear it predicts and convert it
+    the same way; the output is defined as 4 G DeltaSigma precisely so that no deprojection is assumed."
+  - "The abscissa.  g_bar = G M_gal / R^2 treats the baryons as a point mass M_gal = M_* (1 + f_cold), with
+    stellar masses from nine-band photometry (LePhare, Chabrier IMF) at photometric redshifts and cold gas from
+    a scaling relation (Eq. 23 of the paper).  Hot gas and baryons beyond the galaxy are NOT included; the
+    authors estimate they could raise g_bar at the largest radii.  R is a physical projected radius computed
+    with the same distances."
+  - "Stacking.  Each point is a weighted mean over 10^4-10^5 lenses with different masses and redshifts, binned
+    in g_bar per lens.  A theory is asked for the value at the bin centre for the mean galaxy mass of the bin
+    (10^10.14, 10^10.57, 10^10.78, 10^10.96 Msun), which is exact only if g_lens depends on g_bar alone.  The
+    stellar mass given to the theory is obtained by inverting the gas-fraction relation at that mean mass."
+  - "Isolation.  Lenses have no neighbour with more than 10% of their stellar mass within 3 Mpc (projected,
+    photometric redshifts).  The authors find with mock catalogues that beyond R = 0.3 Mpc missed satellites
+    raise DeltaSigma by about 30%; we keep only points inside that radius (30 of 60), as the paper's own
+    chi-squared tests do.  The isolated sample is not representative of all galaxies, and the lenses are a
+    mixture of discs and spheroids."
+  - "Stellar-mass scale.  The paper quotes a possible systematic shift of +-0.2 dex in stellar mass.  We read it
+    as one sigma of a mode common to all 30 points: a shift of the abscissa by 0.2 dex, seen from a relation
+    with the logarithmic slope of these data (0.46), i.e. 0.09 dex in g_lens."
+  - The covariance is the authors' analytical shape-noise covariance; it does not include sample variance.
+  - The multiplicative shear calibration (1 + K = 0.985) is applied as the release README prescribes.
+status_quo_note: >
+  In Lambda-CDM the signal is the projected mass of a dark halo.  The status-quo theory uses one NFW halo per
+  lens with the abundance-matching mass for the given stellar mass; the paper shows that such a one-halo model
+  falls below the data at large radii, where neighbouring structure (the two-halo term) contributes.
