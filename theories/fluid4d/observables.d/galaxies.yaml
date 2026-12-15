@@ -7,10 +7,19 @@ constants: [c, pc]
 parameters:
   - name: response_law
     value: bose
-    status: postulated
+    status: fitted
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split)", "dynamics/solar-system-extra-acceleration (as a bound)"]
     note: >
-      nu(y) = 1/(1 - exp(-sqrt(y))), chosen among {additive, simple, standard, bose}: it fits the dev split
-      best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.
+      nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
+      best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
+      is the function McGaugh, Lelli and Schombert (2016) fitted to these same galaxies, holdout included, so
+      the holdout of the SPARC evals is not clean for this law.  The selection is charged as a fitted shape.
+  - name: response_shape_bits
+    value: 1024
+    status: fitted
+    note: >
+      bookkeeping, not used by the code: the charge for one continuous shape parameter (ten bits), which is what
+      a fitting function chosen on the data is worth, plus two bits for the choice among four candidates
   - name: upsilon_scatter_dex
     value: 0.1
     status: measured
@@ -21,5 +30,5 @@ observables:
   galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], borrows: mond, note: only the thin-lens projection routine is borrowed}
+  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], note: projected with the suite's thin-lens routine (sdk/python/pe_lensing.py)}
   lensing.mass_ratio: {status: derived, module: modules/galaxies.py, from: [P1, P2, P3, P4], note: "one metric with equal potentials: the ratio is 1"}

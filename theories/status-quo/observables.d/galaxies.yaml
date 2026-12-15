@@ -72,6 +72,7 @@ parameters:
     note: "width of the prior on the per-galaxy stellar mass-to-light scale when fitting calibration data"
 observables:
   galaxy.rotation_curve:
+    approximation: "halo from a stellar-to-halo relation that its authors fitted for z > 0.5, used at z = 0; one concentration for all masses; one halo per galaxy; the source paper of the lensing eval finds that a full Lambda-CDM mock reproduces that measurement"
     status: fitted
     module: modules/galaxies.py
     from: [Newtonian limit of general relativity, NFW halo, abundance matching, concentration relation]
@@ -84,10 +85,12 @@ observables:
     module: modules/galaxies.py
     note: abstains; Lambda-CDM has no law g_obs(g_bar), only a population average
   galaxy.tully_fisher:
+    approximation: "halo from a stellar-to-halo relation that its authors fitted for z > 0.5, used at z = 0; one concentration for all masses; one halo per galaxy; the source paper of the lensing eval finds that a full Lambda-CDM mock reproduces that measurement"
     status: fitted
     module: modules/galaxies.py
     from: [NFW halo from abundance matching and the concentration relation, at the redshift of the galaxy]
   lensing.galaxy_acceleration:
+    approximation: "halo from a stellar-to-halo relation that its authors fitted for z > 0.5, used at z = 0; one concentration for all masses; one halo per galaxy; the source paper of the lensing eval finds that a full Lambda-CDM mock reproduces that measurement"
     status: fitted
     module: modules/galaxies.py
     from: [general-relativistic thin lens, baryonic point mass plus one NFW halo per lens]

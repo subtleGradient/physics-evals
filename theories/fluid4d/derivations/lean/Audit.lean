@@ -121,7 +121,9 @@ end Fluid4DAudit
 -- Inflation.lean
 #print axioms Fluid4D.Inflation.slow_roll_parameters
 #print axioms Fluid4D.Inflation.tilt_and_tensor_ratio
+#print axioms Fluid4D.Inflation.efolds_antiderivative
+#print axioms Fluid4D.Inflation.efolds_integral
+#print axioms Fluid4D.Inflation.end_of_inflation
+#print axioms Fluid4D.Inflation.efolds_strictMonoOn
 #print axioms Fluid4D.Inflation.tilt_and_tensor_ratio_in_efolds
 #print axioms Fluid4D.Inflation.tilt_and_tensor_ratio_limits
-#print axioms Fluid4D.Inflation.sensitivity_to_efolds
-#print axioms Fluid4D.Inflation.efolds_antiderivative

@@ -5,8 +5,9 @@ public import Mathlib
 /-!
 # The next gradient order: tilt and tensor ratio (fluid4d postulate P7)
 
-P7 adds `ℓ² R²` to the action of P3.  README row P7 and `primordial_spectrum` in
-`modules/cosmology.py` then use `n_s = 1 - 2/N` and `r = 12/N²`.
+P7 adds `ℓ² R²` to the action of P3.  README row P7 quotes
+`n_s = 1 - 2/N` and `r = 12/N²` as the leading order, and `modules/cosmology.py` uses the full
+slow-roll expressions listed in its docstring.
 
 **Taken as input, not formalized** (Starobinsky 1980; Whitt 1984; Mukhanov & Chibisov 1981):
 
@@ -15,12 +16,13 @@ P7 adds `ℓ² R²` to the action of P3.  README row P7 and `primordial_spectrum
 * the slow-roll formulas `ε = ½ (V'/V)²`, `η = V''/V`, `n_s = 1 - 6ε + 2η`, `r = 16ε`, and
   `dN/dφ = V/V'` for the number of e-folds.
 
-**Proved here**: the slow-roll parameters of that potential, exactly; an antiderivative of
-`V/V'`; and the sense in which `1 - 2/N` and `12/N²` follow: they are the *leading terms* for
+**Proved here**: the slow-roll parameters of that potential, exactly; the e-fold integral; the
+field value at which inflation ends; and the sense in which `1 - 2/N` and `12/N²` follow: they are the *leading terms* for
 large `N` when `N` stands for `(3/4) e^{√(2/3) φ}`, with the exact correction factors
 `(1 + 3/4N)/(1 - 3/4N)²` and `1/(1 - 3/4N)²`, both above `1`.  The e-fold count proper differs from
-`(3/4) e^{√(2/3) φ}` by a logarithm (`efolds_antiderivative`), a further correction of relative
-order `ln N / N` that is stated but not bounded here.
+`(3/4) e^{√(2/3) φ}` by a logarithm and a constant (`efolds_integral`, `end_of_inflation`); that is the
+form `modules/cosmology.py` uses, solved numerically for `x` (the numerical solution is not checked
+here, only that the root is unique: `efolds_strictMonoOn`).
 -/
 
 @[expose] public section
@@ -188,57 +190,36 @@ theorem tilt_and_tensor_ratio_limits :
       field_simp)
     simpa using h
 
-/-- **How the answers move with `N`** (`primordial_spectrum` in `modules/cosmology.py` states
-`σ(n_s) = 2 ΔN/N²` and `σ(r) = 24 ΔN/N³` for a spread `ΔN` in the number of e-folds): the
-derivatives of `1 - 2/N` and `12/N²` are `2/N²` and `-24/N³`. -/
-theorem sensitivity_to_efolds (N : ℝ) (hN : N ≠ 0) :
-    HasDerivAt (fun s : ℝ => 1 - 2 / s) (2 / N ^ 2) N ∧
-      HasDerivAt (fun s : ℝ => 12 / s ^ 2) (-24 / N ^ 3) N := by
-  have hinv : HasDerivAt (fun s : ℝ => s⁻¹) (-(N ^ 2)⁻¹) N := hasDerivAt_inv hN
-  constructor
-  · have h := HasDerivAt.const_sub 1 (HasDerivAt.const_mul 2 hinv)
-    have e : (fun s : ℝ => 1 - 2 / s) = fun s : ℝ => 1 - 2 * s⁻¹ := by
-      funext s
-      rw [div_eq_mul_inv]
-    rw [e]
-    refine h.congr_deriv ?_
-    field_simp
-  · have h := HasDerivAt.const_mul 12 (HasDerivAt.mul hinv hinv)
-    have e : (fun s : ℝ => 12 / s ^ 2) = fun s : ℝ => 12 * (s⁻¹ * s⁻¹) := by
-      funext s
-      rw [div_eq_mul_inv, sq, mul_inv]
-    rw [e]
-    refine h.congr_deriv ?_
-    field_simp
-    ring
+/-- `√6 = 3 √(2/3)`. -/
+theorem sqrt_six : √6 = 3 * √(2 / 3) := by
+  rw [show (6 : ℝ) = 3 ^ 2 * (2 / 3) by norm_num, Real.sqrt_mul (by norm_num),
+    Real.sqrt_sq (by norm_num)]
 
-/-- **What `N` is** (input: `dN/dφ = V/V'`).  An antiderivative of `V/V'` for the `R²` potential is
-`(3/4) e^{√(2/3) φ} - (√6/4) φ = (3/4)(x - ln x)`.  The number of e-folds between two field values
-is the difference of this function, so it equals `(3/4) x` only up to the logarithm and a constant
-from the end of inflation. -/
+/-- The derivative of `(3/4) e^{√(2/3) φ} - (√6/4) φ`, written out. -/
+theorem efoldsPrimitive_hasDerivAt (φ : ℝ) :
+    HasDerivAt (fun s : ℝ => 3 / 4 * exp (√(2 / 3) * s) - √6 / 4 * s)
+      (3 / 4 * (exp (√(2 / 3) * φ) * (√(2 / 3) * 1)) - √6 / 4 * 1) φ := by
+  have h1 : HasDerivAt (fun s : ℝ => √(2 / 3) * s) (√(2 / 3) * 1) φ :=
+    HasDerivAt.const_mul (√(2 / 3)) (hasDerivAt_id φ)
+  exact HasDerivAt.sub (HasDerivAt.const_mul (3 / 4) (HasDerivAt.exp h1))
+    (HasDerivAt.const_mul (√6 / 4) (hasDerivAt_id φ))
+
+/-- **An antiderivative of `V/V'`** (input: `dN/dφ = V/V'`).  For the `R²` potential and `φ > 0`,
+`d/dφ [(3/4) e^{√(2/3) φ} - (√6/4) φ] = V/V'`. -/
 theorem efolds_antiderivative (V₀ φ : ℝ) (hV : V₀ ≠ 0) (hφ : 0 < φ) :
     HasDerivAt (fun s : ℝ => 3 / 4 * exp (√(2 / 3) * s) - √6 / 4 * s)
       (potential V₀ φ / deriv (potential V₀) φ) φ := by
   have ha0 : 0 < √(2 / 3) := Real.sqrt_pos.mpr (by norm_num)
   have ha : √(2 / 3) ^ 2 = 2 / 3 := Real.sq_sqrt (by norm_num)
-  have h6 : √6 = 3 * √(2 / 3) := by
-    rw [show (6 : ℝ) = 3 ^ 2 * (2 / 3) by norm_num, Real.sqrt_mul (by norm_num),
-      Real.sqrt_sq (by norm_num)]
   have hx : 1 < exp (√(2 / 3) * φ) := by
     rw [← Real.exp_zero]
     exact Real.exp_lt_exp.mpr (mul_pos ha0 hφ)
   have hE : exp (-√(2 / 3) * φ) = (exp (√(2 / 3) * φ))⁻¹ := by
     rw [neg_mul, Real.exp_neg]
-  have h1 : HasDerivAt (fun s : ℝ => √(2 / 3) * s) (√(2 / 3) * 1) φ :=
-    HasDerivAt.const_mul (√(2 / 3)) (hasDerivAt_id φ)
-  have h2 : HasDerivAt (fun s : ℝ => 3 / 4 * exp (√(2 / 3) * s) - √6 / 4 * s)
-      (3 / 4 * (exp (√(2 / 3) * φ) * (√(2 / 3) * 1)) - √6 / 4 * 1) φ :=
-    HasDerivAt.sub (HasDerivAt.const_mul (3 / 4) (HasDerivAt.exp h1))
-      (HasDerivAt.const_mul (√6 / 4) (hasDerivAt_id φ))
-  refine h2.congr_deriv ?_
+  refine (efoldsPrimitive_hasDerivAt φ).congr_deriv ?_
   rw [(potential_hasDerivAt V₀ φ).deriv]
   unfold potential
-  rw [hE, h6]
+  rw [hE, sqrt_six]
   set x := exp (√(2 / 3) * φ) with hxdef
   set a := √(2 / 3) with hadef
   have hx0 : x ≠ 0 := by linarith
@@ -247,5 +228,69 @@ theorem efolds_antiderivative (V₀ φ : ℝ) (hV : V₀ ≠ 0) (hφ : 0 < φ) :
   field_simp
   rw [ha]
   ring
+
+/-- **The number of e-folds** (docstring of `modules/cosmology.py`:
+"N = (3/4) [(x - ln x) - (x_end - ln x_end)]").  Between two positive field values,
+`∫ V/V' dφ = (3/4) [(x - ln x) - (x_e - ln x_e)]` with `x = e^{√(2/3) φ}`, `x_e = e^{√(2/3) φ_e}`.
+So `N` equals `(3/4) x` only up to the logarithm and a constant from the end of inflation. -/
+theorem efolds_integral (V₀ φe φ : ℝ) (hV : V₀ ≠ 0) (hφe : 0 < φe) (hφ : 0 < φ) :
+    ∫ s in φe..φ, potential V₀ s / deriv (potential V₀) s
+      = 3 / 4 * ((exp (√(2 / 3) * φ) - log (exp (√(2 / 3) * φ)))
+          - (exp (√(2 / 3) * φe) - log (exp (√(2 / 3) * φe)))) := by
+  have hpos : ∀ s ∈ Set.uIcc φe φ, 0 < s := fun s hs => lt_of_lt_of_le (lt_min hφe hφ) hs.1
+  have hder : ∀ s ∈ Set.uIcc φe φ,
+      HasDerivAt (fun s : ℝ => 3 / 4 * exp (√(2 / 3) * s) - √6 / 4 * s)
+        (potential V₀ s / deriv (potential V₀) s) s :=
+    fun s hs => efolds_antiderivative V₀ s hV (hpos s hs)
+  have hcont : ContinuousOn (fun s : ℝ => potential V₀ s / deriv (potential V₀) s)
+      (Set.uIcc φe φ) := by
+    have hg : Continuous (fun s : ℝ => 3 / 4 * (exp (√(2 / 3) * s) * (√(2 / 3) * 1)) - √6 / 4 * 1) := by
+      fun_prop
+    refine hg.continuousOn.congr ?_
+    intro s hs
+    exact (hder s hs).unique (efoldsPrimitive_hasDerivAt s)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder hcont.intervalIntegrable,
+    Real.log_exp, Real.log_exp, sqrt_six]
+  ring
+
+/-- **The end of inflation** (docstring of `modules/cosmology.py`: "x_end = 1 + 2/sqrt(3)
+(epsilon = 1)").  For `x > 1` the slow-roll parameter `ε = 4/(3 (x - 1)²)` equals `1` exactly at
+`x = 1 + 2/√3`. -/
+theorem end_of_inflation (x : ℝ) (hx : 1 < x) : 4 / (3 * (x - 1) ^ 2) = 1 ↔ x = 1 + 2 / √3 := by
+  have h3 : 0 < √3 := Real.sqrt_pos.mpr (by norm_num)
+  have h3sq : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hx1 : 0 < x - 1 := by linarith
+  constructor
+  · intro h
+    have h2 : (x - 1) ^ 2 = (2 / √3) ^ 2 := by
+      rw [div_pow, h3sq]
+      have hne : 3 * (x - 1) ^ 2 ≠ 0 := by positivity
+      rw [div_eq_one_iff_eq hne] at h
+      linarith
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp h2 with h' | h'
+    · linarith
+    · have : 0 < 2 / √3 := by positivity
+      linarith
+  · intro h
+    have h' : x - 1 = 2 / √3 := by linarith
+    rw [h', div_pow, h3sq]
+    norm_num
+
+/-- **The field value is determined by `N`** (`field_at` in `modules/cosmology.py` solves
+`x - ln x = const` by bisection): `x - ln x` is strictly increasing for `x ≥ 1`, so the root is
+unique. -/
+theorem efolds_strictMonoOn : StrictMonoOn (fun x : ℝ => x - log x) (Set.Ici 1) := by
+  intro x hx y _ hxy
+  have hx1 : (1 : ℝ) ≤ x := hx
+  have hx0 : 0 < x := by linarith
+  have hy0 : 0 < y := by linarith
+  have hq : 1 < y / x := (one_lt_div hx0).mpr hxy
+  have hlog : log (y / x) < y / x - 1 := Real.log_lt_sub_one_of_pos (by positivity) hq.ne'
+  rw [Real.log_div hy0.ne' hx0.ne'] at hlog
+  have hle : y / x - 1 ≤ y - x := by
+    rw [div_sub_one hx0.ne', div_le_iff₀ hx0]
+    nlinarith
+  show x - log x < y - log y
+  linarith
 
 end Fluid4D.Inflation

@@ -1,8 +1,9 @@
 # fluid4d — the vacuum as a four-dimensional second-gradient fluid
 
 A continuum model built inside this repository by invalidation: each postulate is
-here because an eval killed the simpler alternative. It shares no decision with
-the Asymmetric Metric-Tensor model. It is a synthesis of known results, chosen and
+here because an eval killed the simpler alternative. It was designed without reference
+to the Asymmetric Metric-Tensor model and differs from it in every structural choice;
+the one thing the two share is noted under P6. It is a synthesis of known results, chosen and
 assembled so that one medium carries as much physics as the evals will let it; it
 is not a claim of new mathematics.
 
@@ -27,9 +28,11 @@ configuration: its action is unchanged by any smooth relabelling of its elements
 In three dimensions this is Noll's definition of a fluid as opposed to a solid.
 Here it holds in four.
 
-**P3 — Second gradient, stable.** The action density depends on *g* and its first
-and second derivatives (a second-gradient material, like Korteweg's capillary
-fluids), and the equations of motion are second order.
+**P3 — Second gradient, stable.** At leading order in curvature the action density
+depends on *g* and its first and second derivatives (a second-gradient material,
+like Korteweg's capillary fluids), and the equations of motion are second order.
+(P7 adds the next order, where the equations are fourth order and Lovelock's
+uniqueness no longer applies.)
 
 **P4 — Matter is excitation.** Matter and radiation are excitations of the medium.
 At wavelengths long compared with its microstructure they are fields on *g*,
@@ -41,10 +44,13 @@ medium has a phase θ with a shift symmetry and an excitation pressure *P(X)*,
 
 **P6 — Critical response at low stress.** Where the medium is condensed around a
 galaxy, its phonons add to the attraction of visible matter by the factor
-ν(*y*) = 1/(1 − e^{−√y}), *y* = *g*_N/*a*₀, with *a*₀ = *c*²√(Λ/3)/2π fixed by the
-equilibrium tension of P3. (Both the form of ν and the tie are postulates. The form
-is the empirical fitting function of McGaugh, Lelli & Schombert 2016; see
-"Honest accounting".)
+ν(*y*) = 1/(1 − e^{−√y}), *y* = *g*_N/*a*₀, with *a*₀ = *c*²√(Λ/3)/2π. Both the form of ν and the tie
+are postulates, and neither is derived. The form is the empirical fitting function
+of McGaugh, Lelli & Schombert 2016, selected here among four candidates with the
+data. The tie is the known coincidence *a*₀ ≈ *cH*₀/2π, which the Asymmetric
+Metric-Tensor model also uses, written with the medium's equilibrium tension
+instead of the Hubble rate (a factor √(1 − Ω_m) = 0.84); the 1/2π has no derivation
+in either model.
 
 **P7 — The next gradient order.** P3 is the leading order at low curvature. The only
 correction at the next order that P2 allows and that keeps the medium stable is ℓ²R²
@@ -68,7 +74,7 @@ equation in hydrodynamic variables: ħ and the coupling α are consumed, not der
 | P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM in the limit ε → 0. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
 | P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
-| P7 | The fluctuations inflation leaves have a tilt and a tensor ratio fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. ΛCDM fits n_s; here it follows. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
+| P7 | The fluctuations inflation leaves have a tilt and a tensor ratio fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. This is Starobinsky's inflation; it is equally available to the status quo, whose implementation here fits n_s instead. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
 | P8 | The levels of one-electron atoms, −μc²(Zα)²/2n². No spin and no relativity: no fine structure, no Lamb shift; two electrons are a flow in six dimensions and are out of reach. | postulated | `atomic/*` |
 
 Checks by machine of the steps that can be checked: numerical and computer-algebra
@@ -106,8 +112,40 @@ on which the first row rests, is cited, not checked.
 
 ## Known failures and gaps
 
-Filled in from the scoreboard; see [../../scoreboard/SCOREBOARD.md](../../scoreboard/SCOREBOARD.md)
-and the journal.
+From the scoreboard ([../../scoreboard/SCOREBOARD.md](../../scoreboard/SCOREBOARD.md)) and
+the independent review ([../../review/](../../review/)).
+
+1. **P5 and P6 contradict each other as implemented, and this is the first thing a
+   referee would say.** The cosmology cells use the medium's excitation as cold dark
+   matter: five sixths of the matter, and it has to cluster for the acoustic scale
+   and the BAO ruler to come out as ΛCDM's. The galaxy cells then compute every
+   galaxy as visible matter times ν(g_N/a₀), with no gravity from that component at
+   all. A pressureless component that clusters is a halo; added to the P6 response it
+   would spoil the rotation-curve and lensing fits, and if it does not cluster it is
+   not the matter the cosmology assumed. Superfluid dark matter, which keeps the
+   halo's gravity, fails the lensing eval for it. So `fluid4d` passes cosmology as
+   ΛCDM and galaxies as MOND, and no single set of equations in this repository does
+   both. Until one does, the two sectors are two models sharing a name.
+2. **On its own cells the model is small.** Every gravity, dynamics and Lorentz cell
+   and all but one cosmology cell is general relativity's or ΛCDM's calculation,
+   borrowed. Its own cells are the galaxy pack, the primordial tilt, the hydrogen
+   levels and the solar-system acceleration: 13% mean closeness over packs against
+   63% with the borrowed cells (first table of the scoreboard).
+3. **The galaxy verdicts are marginal.** Rotation curves: median χ²/n 1.82 against a
+   band edge of 2, and TENSION on the held-out galaxies. The binned acceleration
+   relation passes at 1.85 with the distance ladder in the cosmology fit and is in
+   tension (2.08 to 2.19) without it, because a₀ moves with H₀ and Ω_m. On the
+   Tully–Fisher eval MOND with a fitted a₀ is slightly ahead (1.13 against 1.20).
+   The weak-lensing relation passes at 1.55, where the status quo's halo recipe
+   fails; that recipe is flagged `approximate` and the source paper finds that a full
+   ΛCDM mock reproduces the measurement.
+4. **It inherits the Hubble tension** (3.9σ against the Cepheid distance ladder)
+   with the ΛCDM background.
+5. **Hydrogen to five digits of ten; nothing on fine structure, the Lamb shift,
+   helium, nuclei, charges or the particle spectrum.**
+6. **The primordial tilt** passes (0.9650 ± 0.0032 against 0.9649 ± 0.0042), for any
+   N between 50 and 60. The module first used the leading-order 1 − 2/N (0.9636) and
+   was refined to the full slow-roll expression after its first score; both pass.
 
 ## References
 

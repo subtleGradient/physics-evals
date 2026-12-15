@@ -1,12 +1,10 @@
 """P6: the condensed medium adds to the pull of visible matter by a Bose factor in sqrt(g_N / a0)."""
 import numpy as np
-from pe_theory import borrow, observable
+from pe_lensing import lensing_ratio
+from pe_theory import observable
 from scipy.optimize import minimize_scalar
 
 import medium
-
-# Only the theory-neutral thin-lens projection is taken from mond's module; no observable is.
-projection = borrow("mond", "modules/galaxies.py", only=[])
 
 
 response, boosted = medium.response, medium.boosted
@@ -64,7 +62,7 @@ def lensing_acceleration(inputs, ctx):
     # projected along the line of sight.  In units of sqrt(G M / a0) that mass is nu(1 / x^2) M.
     g_bar = np.asarray(inputs["g_bar_m_s2"], dtype=float)
     x = 1.0 / np.sqrt(g_bar / medium.critical_acceleration(ctx))
-    return {"g_lens_m_s2": g_bar * projection.lensing_ratio(x, lambda r: response(1.0 / r ** 2))}
+    return {"g_lens_m_s2": g_bar * lensing_ratio(x, lambda r: response(1.0 / r ** 2))}
 
 
 @observable("lensing.mass_ratio")

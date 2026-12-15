@@ -24,6 +24,32 @@ records not only how close each answer is but how it was produced.**
 5. **Net bits** = what a theory explains − what it had to be told. Noise and lookup
    tables both score near zero. The top of that column is the goldilocks zone.
 
+## The board
+
+![closeness and verdict of the status quo, the continuum models and the references on every counted eval](scoreboard/matrix_headline.png)
+
+Colour is closeness (how much of each measurement a theory reproduces, 0 to 100%); the word is the
+strict verdict; grey is an abstention. The full board, every theory and every eval, with how each
+answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) and
+[scoreboard/matrix.png](scoreboard/matrix.png).
+
+What is on it:
+
+- **Evals** in eight packs: the static gravity of one body; gravity that moves (waves, binary
+  pulsars, preferred frames); the null tests that kill medium theories (isotropy, time dilation,
+  dispersion, free fall, polarization); cosmology (supernovae, BAO, the CMB acoustic scale, the
+  distance ladder); galaxies (rotation curves, lensing); atoms; nuclei; particles.
+- **Theories**: the status quo (general relativity, ΛCDM, the Standard Model, with every fitted
+  number declared); the famous failures that calibrate the suite (Newton, a rigid ether, Nordström's
+  scalar gravity, Einstein–de Sitter, tired light, Bohr, the quark model without colour); published
+  rivals (MOND, Verlinde's emergent gravity, superfluid dark matter, Einstein-aether, Brans–Dicke,
+  TeVeS, a Chaplygin gas, R_h = ct, a polarizable vacuum); a minimal extraction of the Asymmetric
+  Metric-Tensor model with permalinks to its manuscripts; and `fluid4d`, a continuum model built in
+  this repository by invalidation, with its two failed drafts kept on the board
+  ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
+- **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
+  ceiling and the reference cheat), and the red team's cheats (`theories/_cheat_*`, [redteam/](redteam/)).
+
 ## Where to look
 
 | | |
@@ -35,6 +61,7 @@ records not only how close each answer is but how it was produced.**
 | [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |
 | [evals/OBSERVABLES.md](evals/OBSERVABLES.md) | the vocabulary shared by evals and theories |
 | [journal/](journal/) | what was tried, in order |
+| [redteam/](redteam/), [review/](review/) | attempts to game the harness; an independent review of fairness and of every typed number |
 
 ## Requirements
 

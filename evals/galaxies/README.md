@@ -188,3 +188,10 @@ median rule, for the reasons and with the cautions given in
   v/H0), is not scored because the authors' isolation criterion is unreliable
   there. It needs the spectroscopic GAMA sample with its larger errors, or the
   Mistele et al. (2024) reanalysis, whose data are not on this machine.
+
+## A caveat on the holdout of the SPARC evals
+
+The interpolating function ν(y) = 1/(1 − e^(−√y)) used by `mond` and `fluid4d` was fitted by
+McGaugh, Lelli & Schombert (2016) to all of these galaxies, the held-out ones included. The
+holdout split is therefore clean for the value of a₀ fitted here and for the halo relations,
+but not for the shape of that function. Both theories carry a ten-bit charge for it.

@@ -100,3 +100,20 @@ Where the medium adds something of its own:
    orientation: fine structure), two electrons (a flow in six dimensions), nuclei
    (drops of what?), charges and the particle spectrum (defects of what symmetry?).
    Each has an eval waiting.
+
+## After the independent review
+
+The reviewer's findings on this model, all accepted (details in `review/REPORT.md` and
+`theories/fluid4d/README.md`, "Known failures and gaps"):
+
+- P5 and P6 contradict each other as implemented: the excitation is cold dark matter in
+  the cosmology cells and exerts no gravity in the galaxy cells. The model passes
+  cosmology as ΛCDM and galaxies as MOND, and no single set of equations does both.
+- The first table of the scoreboard counted borrowed cells as the model's own. It now
+  prints both: 63% over all cells, 13% on its own cells, and sorts by the second.
+- The response law is `fitted`, not `postulated` (it was selected with the data), and
+  carries the same ten-bit charge as in `mond`. The tie to Λ shares its coincidence and
+  its unexplained 1/2π with the Asymmetric Metric-Tensor model's a₀.
+- The galaxy verdicts are marginal, and one of them moves with another pack's fit.
+- The P7 module was refined from the leading order (0.9636) to the full slow-roll
+  value (0.9650) after its first score. Both pass; the change is recorded here.
