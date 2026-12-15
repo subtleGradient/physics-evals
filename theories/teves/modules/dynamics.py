@@ -7,10 +7,7 @@ scalar) and is declined, except where the source states a number.
 """
 import math
 
-import numpy as np
 from pe_theory import Abstain, borrow, observable
-
-import fields
 
 mond = borrow("mond", "modules/galaxies.py", only=[])          # the interpolating function nu and nothing else
 
@@ -32,15 +29,18 @@ def gw_speed(inputs, ctx):
 
         c / v_gw - 1  =  (1/D) Int_R0^r_max [exp(2 phi) - 1] dr  ~  -(2 V^2 / c^2) [r_max - R0 - R0 ln(r_max/R0)] / D .
 
-    The integral is done numerically with the exact exponential.  The host galaxy's own scalar field
-    and the Newtonian part of V^2 near the Sun are left out; both make the number larger.
+    The integral is done in closed form: exp(2 phi) = (r/r_max)^s with s = 2 V^2/c^2, so with x = R0/r_max
+
+        Int_R0^r_max [(r/r_max)^s - 1] dr = r_max [ -x (x^s - 1) - s (1 - x) ] / (1 + s) ,
+
+    written with expm1 because s is of order 1e-6.  The host galaxy's own scalar field and the Newtonian
+    part of V^2 near the Sun are left out; both make the number larger.
     """
     kiloparsec_per_megaparsec = 1e3
     start, end = ctx.parameters["sun_galactocentric_radius_kpc"], ctx.parameters["galactic_field_extent_kpc"]
-    depth = flat_speed_squared_over_c2(ctx)
-    nodes, weights = np.polynomial.legendre.leggauss(64)
-    radius = 0.5 * (end - start) * (nodes + 1.0) + start
-    lag = 0.5 * (end - start) * float(np.sum(weights * np.array([fields.light_over_wave_speed_minus_one(-depth * math.log(end / r)) for r in radius])))
+    s = 2.0 * flat_speed_squared_over_c2(ctx)
+    x = start / end
+    lag = end * (-x * math.expm1(s * math.log(x)) - s * (1.0 - x)) / (1.0 + s)          # kpc of path, negative: light is late
     return {"c_over_vgw_minus_1": lag / (inputs["distance_mpc"] * kiloparsec_per_megaparsec)}
 
 

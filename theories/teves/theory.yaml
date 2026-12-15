@@ -9,8 +9,8 @@ summary: >
   the stars (gamma = 1), so galaxy lensing is derived.  Gravitational waves follow the Einstein metric and
   are not delayed by the scalar: the theory is excluded by GW170817.
 command: [python3, main.py]
-constants: [c, pc, GM_sun, m_p, m_n, m_e, m_u]
-borrows: [mond, status-quo]
+constants: [c, pc, GM_sun]
+borrows: [mond, ether-lorentz]
 parameters:
   - name: a0_m_s2
     value: 1.1e-10
@@ -129,11 +129,11 @@ observables:
     status: derived
     module: modules/lorentz.py
     from: ["Einstein-Hilbert action for the Einstein metric: tensor modes are present"]
-  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
-  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
-  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
-  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["light on the null cone of the physical metric at every frequency"]}
-  freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, borrows: status-quo, from: ["universal coupling of matter to the physical metric (assumed by the theory)"]}
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
+  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["light on the null cone of the physical metric at every frequency"]}
+  freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, from: ["universal coupling of matter to the physical metric (assumed by the theory)"], note: "zero by assumption; does not respond to the eval's handle"}
 references:
   - "C. M. Will, Living Rev. Relativity 17, 4 (2014), arXiv:1403.7377, Sect. 3.3.5, Eqs. 48-55 (on this machine)"
   - "M. Kramer et al., Phys. Rev. X 11, 041050 (2021), arXiv:2112.06795, Sects. I and VII B (on this machine): falsified by GW170817 and by the double pulsar"

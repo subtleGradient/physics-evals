@@ -8,9 +8,9 @@ summary: >
   general relativity; there is no horizon, the shadow of a compact mass is 4.6% larger, and the model's
   waves are scalar.  No parameter.
 command: [python3, main.py]
-constants: [c, m_p, m_n, m_e, m_u]
+constants: [c]
 parameters: []
-borrows: [status-quo]
+borrows: [ether-lorentz]
 observables:
   orbit.perihelion_advance:
     status: derived
@@ -74,28 +74,28 @@ observables:
   lorentz.light_speed_anisotropy:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
+    borrows: ether-lorentz
     from: ["a uniform scalar K rescales permittivity and permeability alike and singles out no frame", "matter is electromagnetic and rescales with them (assumed by the model)"]
   lorentz.electron_kinetic_anisotropy:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
+    borrows: ether-lorentz
     from: ["as lorentz.light_speed_anisotropy"]
   lorentz.doppler_two_laser_resonance:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
+    borrows: ether-lorentz
     from: ["as lorentz.light_speed_anisotropy"]
   lorentz.photon_time_of_flight:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
+    borrows: ether-lorentz
     from: ["K does not depend on frequency: the polarizable vacuum is taken to be dispersionless (assumed; a medium with structure would not be)"]
   freefall.eotvos_parameter:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
     from: ["every mass scales with the same power of K (the model's assumption), so all bodies fall alike"]
+    note: zero by assumption; does not respond to the eval's handle
 references:
   - "R. H. Dicke, Rev. Mod. Phys. 29, 363 (1957), 'Gravitation without a principle of equivalence' (not on this machine; cited from memory)"
   - "H. E. Puthoff, Found. Phys. 32, 927 (2002), 'Polarizable-vacuum (PV) approach to general relativity' (not on this machine; cited from memory)"

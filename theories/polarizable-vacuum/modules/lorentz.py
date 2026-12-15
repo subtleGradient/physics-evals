@@ -3,13 +3,22 @@
 K is a scalar and multiplies the permittivity and the permeability alike.  A region of uniform K
 is therefore the ordinary vacuum with rescaled units: Maxwell's equations keep their form, with
 c/K for c, and matter, which the model takes to be held together electromagnetically, rescales
-with them.  A uniform scalar singles out no frame, so a laboratory cannot detect its motion and
-the calculations are those of special relativity; they are borrowed from theories/status-quo,
-not rewritten.  The one place the scalar shows is its waves.
+with them (P2).  The model is an ether theory of Lorentz's kind: a medium at rest in one frame,
+light at one speed in it, and matter whose internal forces propagate at that same speed.  The
+calculation of what a moving laboratory then measures is the one in theories/ether-lorentz and is
+borrowed from it, not rewritten.  Two statements are the model's own: all bodies fall alike, by
+assumption, and its waves are scalar.
 """
 from pe_theory import borrow, observable
 
-borrow("status-quo", "modules/lorentz.py", exclude=["gw.polarization_content"])
+borrow("ether-lorentz", "modules/lorentz.py")
+
+
+@observable("freefall.eotvos_parameter")
+def eotvos_parameter(inputs, ctx):
+    """P2: every mass scales with the same power of K, whatever it is made of.  Zero by assumption; the
+    model has no calculation that could respond to the eval's handle."""
+    return {"eotvos_parameter": 0.0}
 
 
 @observable("gw.polarization_content")

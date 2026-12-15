@@ -47,7 +47,8 @@ g₀₀ = −e^{2φ}(1 + 2V) and g_ij = e^{−2φ}(1 − 2V) δ_ij (three lines,
 | `gravity.preferred_frame` | derived for ξ (= 0, T4); abstains for α₁, α₂ | free couplings |
 | `binary.*`, `freefall.self_gravity`, `gravity.constant_drift` | abstains | free couplings. Kramer et al. (Sect. VII B) compute the binary case: no dipole radiation, but a modified Einstein delay and quadrupole damping that "clearly falsify that theory" for a natural scalar coupling, leaving \|α₀\| < 9 × 10⁻³ |
 | `gw.polarization_content` | derived (T1) | tensor modes are present (plus vector and scalar ones, which the eval does not score in a mixture) |
-| `lorentz.*` null tests, `freefall.eotvos_parameter` | derived / postulated (T2), borrowed from `status-quo` | one physical metric for all matter and light |
+| `lorentz.*` null tests | derived (T2), calculation borrowed from `ether-lorentz` | one physical metric for all matter and light; the frame of the vector field is invisible to them |
+| `freefall.eotvos_parameter` | postulated (T2) | 0, asserted |
 | cosmology | not implemented | needs F |
 
 ## The prediction that kills it: `gw.speed`
@@ -95,7 +96,7 @@ recently been falsified by the multi-messenger observation of the LIGO/Virgo mer
 | dynamics/solar-system-extra-acceleration | PASS | 100% | 0 |
 | dynamics/preferred-frame-gravity | PARTIAL (ξ only, 1 of 5) | 27% | 0 |
 | dynamics/binary pulsars, llr-nordtvedt, g-dot | abstain | | |
-| lorentz/* (6) | PASS (5 borrowed from status-quo) | 99.5–100% | |
+| lorentz/* (6) | PASS (4 with the calculation of ether-lorentz, free fall asserted) | 99.5–100% | |
 
 Every galaxy score is `mond`'s, by construction.
 

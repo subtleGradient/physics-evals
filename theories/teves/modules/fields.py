@@ -22,10 +22,9 @@ Two consequences are used by the modules of this theory.
   * Gravitational waves are waves of gt and travel on ITS null cone; light travels on the null
     cone of g.  Along a ray, dx/dt = exp(2 phi)(1 + 2 V) for light and (1 + 2 V) for the wave: the
     wave is not delayed by the scalar part of a galaxy's potential and light is.
+
+    Locally c_light / v_gw - 1 = exp(2 phi) - 1, negative inside a potential well (dynamics.py integrates it
+    along the path of GW170817).
+
+This file holds the argument only; it defines nothing that runs.
 """
-import math
-
-
-def light_over_wave_speed_minus_one(phi):
-    """c_light / v_gw - 1 where the scalar has the value phi (negative inside a potential well)."""
-    return math.expm1(2.0 * phi)

@@ -92,8 +92,10 @@ def condensate(gm_halo, ctx):
     """(radius in m, central density in kg/m^3) of the static condensate of total mass gm_halo / G.
 
     Lane-Emden scaling: length^2 = (n + 1) K rho_c^(1/n - 1) / (4 pi G), M = 4 pi length^3 rho_c (-x_1^2 theta'_1).
+    For n = 1/2 the length^2 is proportional to rho_c, so M is proportional to rho_c^((3 - n) / 2n) = rho_c^(5/2).
     """
     newton = ctx.constants["G"]
     stiffness = (INDEX + 1.0) * polytropic_constant(ctx) / (4.0 * math.pi * newton)          # length^2 / rho_c
-    central = (gm_halo / (4.0 * math.pi * newton * _MASS_AT_SURFACE * stiffness ** 1.5)) ** (1.0 / 2.5)
+    volume_power = 3.0 / 2.0                                                                  # length^3 = (length^2)^(3/2)
+    central = (gm_halo / (4.0 * math.pi * newton * _MASS_AT_SURFACE * stiffness ** volume_power)) ** (2.0 * INDEX / (3.0 - INDEX))
     return SURFACE * math.sqrt(stiffness * central), central

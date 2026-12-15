@@ -43,7 +43,8 @@ post-Newtonian expansion.
 | `gw.polarization_content` | derived (P1) | **scalar only.** The single gravitational degree of freedom is K; a wave of K has no transverse-traceless part |
 | `binary.orbital_decay`, `binary.post_keplerian` | abstains | the sources give the field of one static mass; the two-body problem with strongly self-gravitating bodies and the power radiated in K-waves are not worked out. (A scalar theory generically radiates at monopole and dipole order and at a different quadrupole rate; see `theories/nordstrom` for a scalar theory where that was computed) |
 | `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | abstains | each needs something the sources do not give: the post-Newtonian field of a moving self-gravitating body, the cosmic value of K, the field of a mass moving through the vacuum's rest frame. The last is a real question for the model: the metric is K η + (K − 1/K) u u with u the time direction of the frame in which the vacuum rests, so a preferred frame is built in, and only its gravitational effects (α₁, α₂) could reveal it |
-| `lorentz.*` null tests, `freefall.eotvos_parameter` | postulated, **borrowed** from `status-quo` | a uniform scalar K rescales ε and μ alike and singles out no rest frame; matter is assumed to rescale with them (P2) and to fall alike. Dispersionless by assumption: a real dielectric has structure and a resonance, this one is given none |
+| `lorentz.*` null tests | postulated, calculation **borrowed** from `ether-lorentz` | the model is an ether of Lorentz's kind: light at one speed in the medium's frame, and matter (P2) whose internal forces propagate at that speed, so a moving laboratory finds nothing. Dispersionless by assumption: a real dielectric has structure and a resonance, this one is given none |
+| `freefall.eotvos_parameter` | postulated | 0: all masses scale with the same power of K (P2). Asserted; the scoreboard flags it as a null that does not respond to the eval's handle |
 | cosmology, galaxies | not implemented | the model makes no statement |
 
 ## Scores (2026-12-15)
@@ -60,7 +61,8 @@ post-Newtonian expansion.
 | dynamics/solar-system-extra-acceleration | PASS | 100% | 0 |
 | dynamics/binary-pulsar-orbital-decay, double-pulsar-post-keplerian, llr-nordtvedt, g-dot, preferred-frame-gravity | abstain | | |
 | **lorentz/gw-polarization** | **FAIL (9.0σ)** | 36.8% | 29.9 |
-| lorentz/light-speed-isotropy, electron-isotropy, time-dilation-ives-stilwell, vacuum-dispersion-grb, free-fall-universality | PASS (borrowed from status-quo) | 99.5–100% | 0.07–0.70 |
+| lorentz/light-speed-isotropy, electron-isotropy, time-dilation-ives-stilwell, vacuum-dispersion-grb | PASS (calculation borrowed from ether-lorentz) | 99.5–100% | 0.07–0.70 |
+| lorentz/free-fall-universality | PASS (asserted) | 100% | 0.22 |
 
 Every number of the gravity pack agrees with general relativity's to the digits shown by
 `python3 evals/gravity/show_answers.py -t polarizable-vacuum -t status-quo`.
@@ -78,7 +80,7 @@ Every number of the gravity pack agrees with general relativity's to the digits 
   do not exclude it (0.9σ here, against 0.6σ for Schwarzschild; Sgr A* alone: +1.2σ against +0.8σ).
 - **A preferred frame in the gravitational sector** is built into the metric and has not been computed
   (see the table); the preferred-frame eval is therefore an open question for the model, not a pass.
-- The Lorentz-pack passes are by assumption (P2), not by a microscopic calculation, and are borrowed.
+- The Lorentz-pack passes are by assumption (P2), not by a microscopic calculation; the kinematics is borrowed.
 
 ## References
 
