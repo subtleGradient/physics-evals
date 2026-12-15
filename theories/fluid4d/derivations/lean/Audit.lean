@@ -86,6 +86,7 @@ end Fluid4DAudit
 #print axioms Fluid4D.Galaxies.rotation_speed_bounds
 #print axioms Fluid4D.Galaxies.tully_fisher
 #print axioms Fluid4D.Galaxies.critical_acceleration_tie
+#print axioms Fluid4D.Galaxies.tie_factor_value
 
 -- Atom.lean
 #print axioms Fluid4D.Atom.circular_orbit_levels
@@ -97,6 +98,7 @@ end Fluid4DAudit
 #print axioms Fluid4D.Lorentz.round_trip_parallel
 #print axioms Fluid4D.Lorentz.round_trip_perpendicular
 #print axioms Fluid4D.Lorentz.two_way_speeds
+#print axioms Fluid4D.Lorentz.anisotropy_from_round_trips
 #print axioms Fluid4D.Lorentz.one_minus_qSq
 #print axioms Fluid4D.Lorentz.anisotropy_as_computed
 #print axioms Fluid4D.Lorentz.anisotropy_vanishes_for_one_cone

@@ -76,7 +76,8 @@ theorem deriv_potential_hasDerivAt (V₀ φ : ℝ) :
   rw [this, ha]
   ring
 
-/-- **Slow-roll parameters of the `R²` potential, exactly.**  With `x = e^{√(2/3) φ}` and `φ > 0`:
+/-- **Slow-roll parameters of the `R²` potential, exactly** (docstring of
+`modules/cosmology.py`: "epsilon = 4 / (3 (x - 1)^2), eta = -4 (x - 2) / (3 (x - 1)^2)").  With `x = e^{√(2/3) φ}` and `φ > 0`:
 `ε = ½ (V'/V)² = 4/(3 (x - 1)²)` and `η = V''/V = -4 (x - 2)/(3 (x - 1)²)`. -/
 theorem slow_roll_parameters (V₀ φ : ℝ) (hV : V₀ ≠ 0) (hφ : 0 < φ) :
     1 / 2 * (deriv (potential V₀) φ / potential V₀ φ) ^ 2
@@ -103,7 +104,8 @@ theorem slow_roll_parameters (V₀ φ : ℝ) (hV : V₀ ≠ 0) (hφ : 0 < φ) :
   · field_simp
     ring
 
-/-- **Tilt and tensor ratio in terms of the field** (inputs: `n_s = 1 - 6ε + 2η`, `r = 16ε`).
+/-- **Tilt and tensor ratio in terms of the field** (`tilt_and_tensor_ratio` in
+`modules/cosmology.py`; inputs: `n_s = 1 - 6ε + 2η`, `r = 16ε`).
 With the exact `ε`, `η` of `slow_roll_parameters` and `x = e^{√(2/3) φ} ≠ 1`:
 `1 - n_s = 8 (x + 1)/(3 (x - 1)²)` and `r = 64/(3 (x - 1)²)`. -/
 theorem tilt_and_tensor_ratio (x : ℝ) (hx : x ≠ 1) :
@@ -117,11 +119,11 @@ theorem tilt_and_tensor_ratio (x : ℝ) (hx : x ≠ 1) :
   · field_simp
     ring
 
-/-- **The formulas of the README are leading order in `1/N`** (README row P7, "n_s = 1 − 2/N and
-tensor ratio r = 12/N²"; `primordial_spectrum` in `modules/cosmology.py`).  Write
-`N = (3/4) x`, `x = e^{√(2/3) φ}`.  Then for `N > 3/4`, exactly,
+/-- **`1 - 2/N` and `12/N²` are leading order in `1/N`** (README row P7: "to leading order
+n_s = 1 − 2/N, r = 12/N²"; docstring of `modules/cosmology.py`).  Write `N = (3/4) x`,
+`x = e^{√(2/3) φ}`.  Then for `N > 3/4`, exactly,
 `1 - n_s = (2/N) (1 + 3/(4N))/(1 - 3/(4N))²` and `r = (12/N²)/(1 - 3/(4N))²`.  Both exceed the
-README's values `2/N` and `12/N²`. -/
+leading-order values `2/N` and `12/N²`. -/
 theorem tilt_and_tensor_ratio_in_efolds (N : ℝ) (hN : 3 / 4 < N) :
     8 * (4 * N / 3 + 1) / (3 * (4 * N / 3 - 1) ^ 2)
         = 2 / N * ((1 + 3 / (4 * N)) / (1 - 3 / (4 * N)) ^ 2) ∧

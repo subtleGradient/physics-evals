@@ -191,13 +191,10 @@ theorem inflow_flux_hasDerivAt (μ r : ℝ) (hμ : 0 < μ) (hr : 0 < r) :
   linarith
 
 /-- **The inflow does not conserve a fluid of uniform density** (fluid3d-river README, "Two
-defects no eval is needed to see"; fluid4d README, lineage table).  The divergence of the
-velocity field `-v(r) r̂` is `-(1/r²) d(r² v)/dr = -(3/2) v/r`, strictly negative at every
-`r > 0`: fluid is compressed everywhere, not only at the mass.
-
-The README says "does not conserve the fluid".  That needs the density to be uniform, which the
-README does not state; see `steady_density_of_inflow` for the non-uniform density that would make
-the same inflow conserve mass. -/
+defects no eval is needed to see": "div v = −(3/2) v/r ≠ 0"; fluid4d README, lineage table).
+The divergence of the velocity field `-v(r) r̂` is `-(1/r²) d(r² v)/dr = -(3/2) v/r`, strictly
+negative at every `r > 0`: the fluid is compressed everywhere, not only at the mass.  Uniform
+density is essential to the conclusion; see `steady_density_of_inflow`. -/
 theorem inflow_divergence_negative (μ r : ℝ) (hμ : 0 < μ) (hr : 0 < r) :
     -(1 / r ^ 2) * deriv (fun s : ℝ => s ^ 2 * √(2 * μ / s)) r = -(3 / 2) * √(2 * μ / r) / r ∧
       -(1 / r ^ 2) * deriv (fun s : ℝ => s ^ 2 * √(2 * μ / s)) r < 0 := by
@@ -209,9 +206,10 @@ theorem inflow_divergence_negative (μ r : ℝ) (hμ : 0 < μ) (hr : 0 < r) :
   rw [e]
   exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by norm_num) hs) hr
 
-/-- The density a steady inflow `√(2μ/r)` would need in order to conserve mass: the flux
-`ρ r² v` through every sphere is the same only if `ρ r^{3/2}` is constant, i.e. `ρ ∝ r^{-3/2}`.
-(Not used by any README; it states what "does not conserve the fluid" leaves out.) -/
+/-- **The density that would conserve the fluid** (fluid3d-river README: "a density ∝ r^(−3/2)
+would conserve it").  For the steady inflow `√(2μ/r)` the flux `ρ r² v` through two spheres is the
+same only if `ρ r^{3/2}` is the same on both, i.e. `ρ ∝ r^{-3/2}`.  (What such a density does to
+the wave speed and to the acoustic metric is not formalized.) -/
 theorem steady_density_of_inflow (μ r r₀ ρ ρ₀ : ℝ) (hμ : 0 < μ) (hr : 0 < r) (hr₀ : 0 < r₀)
     (hflux : ρ * r ^ 2 * √(2 * μ / r) = ρ₀ * r₀ ^ 2 * √(2 * μ / r₀)) :
     ρ * (r * √r) = ρ₀ * (r₀ * √r₀) := by

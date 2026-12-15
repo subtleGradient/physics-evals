@@ -93,6 +93,27 @@ theorem two_way_speeds (c L b r : ℝ) (hc : 0 < c) (hL : 0 < L) (hb : b ^ 2 < 1
   · rw [Real.sqrt_div hs0.le]
     field_simp
 
+/-- **From the round trips to the answer** (the whole calculation of the docstring of
+`light_speed_anisotropy` in one statement).  Let the rod along the motion have length
+`L √(1 - b²/r²)` in S, let `T_par` be the time light takes to chase its far end and return, let
+`T_perp > 0` be the round-trip time across the motion (two hypotenuses), and let the laboratory
+clock run slow by `√(1 - b²/r²)`.  Then the difference of the two-way speeds the laboratory reads,
+across minus along, is `c (q - q²)`. -/
+theorem anisotropy_from_round_trips (c L b r Tpar Tperp : ℝ) (hc : 0 < c) (hL : 0 < L)
+    (hb : b ^ 2 < 1) (hbr : b ^ 2 < r ^ 2)
+    (hpar : Tpar = L * √(1 - b ^ 2 / r ^ 2) / (c - b * c) + L * √(1 - b ^ 2 / r ^ 2) / (c + b * c))
+    (hTperp : 0 < Tperp) (hperp : (c * Tperp / 2) ^ 2 = L ^ 2 + (b * c * Tperp / 2) ^ 2) :
+    2 * L / (Tperp * √(1 - b ^ 2 / r ^ 2)) - 2 * L / (Tpar * √(1 - b ^ 2 / r ^ 2))
+      = c * anisotropy b r := by
+  obtain ⟨h1, h2⟩ := two_way_speeds c L b r hc hL hb hbr
+  have hT1 : Tpar = 2 * L * √(1 - b ^ 2 / r ^ 2) / (c * (1 - b ^ 2)) := by
+    rw [hpar, round_trip_parallel c _ b hc hb]
+    ring
+  have hT2 := round_trip_perpendicular c L b Tperp hc hL hb hTperp hperp
+  unfold anisotropy
+  rw [hT1, hT2, h1, h2]
+  ring
+
 /-! ## The answer and its two limits -/
 
 /-- The modules compute `1 - q²` as `b² (1 - 1/r²)/(1 - b²/r²)` (function `one_minus_q_squared`).

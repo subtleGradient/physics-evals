@@ -229,4 +229,14 @@ theorem critical_acceleration_tie (c H₀ Ωm Λ a₀ : ℝ) (hc : 0 < c) (hH : 
   rw [ha, e, Real.sqrt_mul' _ (sq_nonneg _), Real.sqrt_sq (div_nonneg hH hc.le)]
   field_simp
 
+/-- **The factor between the two forms of the tie** (P6: "written with the medium's equilibrium
+tension instead of the Hubble rate (a factor √(1 − Ω_m) = 0.84)").  For the fitted
+`Ω_m = 0.295` of `observables.d/cosmology.yaml`, `0.839 < √(1 - Ω_m) < 0.840`. -/
+theorem tie_factor_value : (0.839 : ℝ) < √(1 - 0.295) ∧ √(1 - 0.295) < (0.840 : ℝ) := by
+  constructor
+  · rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  · rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+
 end Fluid4D.Galaxies

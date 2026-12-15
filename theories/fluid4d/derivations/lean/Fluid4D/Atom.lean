@@ -5,20 +5,23 @@ public import Mathlib
 /-!
 # One-electron atoms (fluid4d, `modules/atomic.py`)
 
-`modules/atomic.py` answers with `E_n = -μ c² (Z α)²/(2 n²)` and attributes it to stationary
-flows of a fluid with capillary (quantum) pressure around a Coulomb centre.  Two things are
-checked here, and they are different things:
+Postulate P8 and `modules/atomic.py` answer with `E_n = -μ c² (Z α)²/(2 n²)`, the energies of the
+stationary states of a fluid with capillarity `ħ²/(4 m² ρ)` around a Coulomb centre, and the
+module's docstring adds that `n` is not the circulation and that "the ground state does not flow:
+it is held up by the capillary pressure alone".  Two things are checked here, and they are
+different things:
 
-1. **The circular-orbit shortcut** (Bohr 1913): force balance on a circular streamline plus
-   circulation `n h/m` gives `E_n`.  This is *not* the Madelung fluid: in the stationary states of
-   that fluid the circulation about the axis is `m_ℓ h/m` with `|m_ℓ| ≤ n - 1`, and the ground
-   state has no flow at all.  The shortcut reproduces the right energies for the Coulomb
-   potential; it is not a derivation of them from the model's equations.
-
-2. **Two static states of the Madelung fluid itself**: with zero velocity the stationary
+1. **Two static states of the Madelung fluid itself**: with zero velocity the stationary
    equations reduce to "quantum potential + Coulomb potential = constant",
    `-(ħ²/2m) ∇²√ρ/√ρ - k/r = E`.  The profiles `√ρ = e^{-r/a}` and `√ρ = (1 - r/2a) e^{-r/2a}`,
    `a = ħ²/(m k)`, satisfy it with `E = E₁` and `E = E₁/4`.  Both have zero circulation.
+
+2. **The circular-orbit shortcut** (Bohr 1913): force balance on a circular streamline plus
+   circulation `n h/m` gives the same `E_n` for every `n`.  This is *not* a state of the Madelung
+   fluid: in its stationary states the circulation about the axis is `m_ℓ h/m` with
+   `|m_ℓ| ≤ n - 1`.  The shortcut reproduces the energies of the Coulomb problem; it is not a
+   derivation of them from P8.  It is kept because an earlier docstring of the module gave it as
+   the reason, and so that the difference is on record.
 
 **Not formalized**: the levels `n ≥ 3` and the states with flow, the statement that there are no
 other bound-state energies, the reduction of the two-body problem to the reduced mass `μ`, and
@@ -33,8 +36,8 @@ open Real
 
 /-! ## The circular-orbit shortcut -/
 
-/-- **Circular streamline with quantized circulation** (docstring of `modules/atomic.py`:
-"with circulation n h/m, has the energies E_n").  On a circle of radius `r` around a centre that
+/-- **Circular streamline with circulation `n h/m`** (Bohr's shortcut to the `E_n` of
+`modules/atomic.py`; not the reason the module gives).  On a circle of radius `r` around a centre that
 attracts with force `k/r²`, force balance `m v²/r = k/r²` and circulation
 `∮ v·dl = 2π r v = n h/m` (written with `h = 2π ħ`) force `v = k/(n ħ)`, `r = n² ħ²/(m k)` and
 `E = m v²/2 - k/r = -m k²/(2 n² ħ²)`.  Hypotheses: `m, r, ħ > 0` and `n ≠ 0`.
@@ -125,7 +128,9 @@ theorem radialLaplacian_linear_mul_exp (A B κ r : ℝ) :
   rw [d1, (hasDerivAt_linear_mul_exp (B - κ * A) (-κ * B) κ r).deriv]
   ring
 
-/-- **The ground state of the Madelung fluid is static, and its size and energy are forced.**
+/-- **The ground state of the Madelung fluid is static, and its size and energy are forced**
+(docstring of `modules/atomic.py`: "the ground state does not flow: it is held up by the capillary
+pressure alone").
 For a fluid at rest with density `ρ = R²`, `R(r) = e^{-κ r}`, the stationary Madelung (Bernoulli)
 equation with zero velocity, `-(ħ²/2m) ∇²R/R - k/r = E`, holds at every `r > 0` if and only if
 `κ = m k/ħ²` (the inverse Bohr radius) and `E = -m k²/(2 ħ²)`, the `n = 1` value of
