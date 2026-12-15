@@ -1,0 +1,17 @@
+id: nordstrom
+name: "Nordstrom's scalar gravity (1913), in JavaScript"
+kind: baseline
+summary: >
+  The first consistent relativistic theory of gravity: one scalar field in
+  flat spacetime, matter moving on geodesics of the conformally flat metric
+  phi^2 eta (Einstein and Fokker 1914).  It obeys the equivalence principle and
+  special relativity and is still wrong: no light bending, and a perihelion
+  advance of -1/6 the observed one.  Kept for two reasons.  It shows that the
+  suite kills a serious alternative for specific, numerical reasons.  And it is
+  written in another language, to keep the protocol honest: a theory is any
+  program that answers the questions.
+entry: ["node", "theory.js"]
+sources:
+  - cite: "G. Nordstrom, Zur Theorie der Gravitation vom Standpunkt des Relativitatsprinzips, Ann. Phys. 347 (1913) 533"
+  - cite: "A. Einstein, A. D. Fokker, Die Nordstromsche Gravitationstheorie vom Standpunkt des absoluten Differentialkalkuls, Ann. Phys. 349 (1914) 321"
+  - cite: "C. M. Will, Theory and Experiment in Gravitational Physics (Cambridge, 2018), Sec. 5.2: gamma = -1, beta = 1/2"

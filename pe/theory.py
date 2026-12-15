@@ -32,12 +32,13 @@ class Parameter:
         self.name = raw["name"]
         self.dims = units.parse_dims(raw.get("dims"))
         self.doc = raw.get("doc", "")
-        self.fixed = raw.get("fixed")                      # a number: not fitted
+        number = lambda v: None if v is None else float(v)    # YAML reads 1.0e19 (unsigned exponent) as a string
+        self.fixed = number(raw.get("fixed"))              # a number: not fitted
         prior = raw.get("prior") or {}
-        self.lo, self.hi = prior.get("lo"), prior.get("hi")
+        self.lo, self.hi = number(prior.get("lo")), number(prior.get("hi"))
         self.log = bool(prior.get("log", False))
         self.scope = raw.get("scope", "global")            # 'global' or 'object'
-        self.init = raw.get("init")
+        self.init = number(raw.get("init"))
         if self.fixed is None and (self.lo is None or self.hi is None):
             raise ValueError(f"parameter {self.name}: give either 'fixed' or a prior with lo and hi")
 

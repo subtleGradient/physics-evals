@@ -41,7 +41,8 @@ def _score_one(theory, ev, fit_report):
     routes = {c: theory.stats["routes"].get(c, "?") for c in needs}
     return {"status": "pass" if p >= ev.pass_p else "fail", "chi2": score.chi2, "n": score.n,
             "dof": max(score.n - score.k_nuisance - score.k_local - k, 1), "p": p,
-            "distance": score.distance, "fitted_here": fitted_here, "k_local": score.k_local,
+            "distance": score.distance, "coverage": score.info.get("coverage", 1.0),
+            "fitted_here": fitted_here, "k_local": score.k_local,
             "no_holdout": bool(set(fitted_here) and ev.fit_mask is None),
             "routes": routes, "seconds": round(seconds, 4), "info": score.info}
 
@@ -91,7 +92,18 @@ def noise_baseline(evs, seeds=15, sandbox=True, log=print):
                     pass
             if distances:
                 finite = [d for d in distances if math.isfinite(d)]
-                out[ev.id] = {"median": float(np.median(finite)) if finite else float("inf"),
+                median = float(np.median(finite)) if finite else float("inf")
+                # The other way to know nothing: predict zero everywhere.  Where the data are far
+                # from zero this is a better "no content" baseline than noise for a theory that
+                # undershoots, so skill is anchored on whichever of the two is closer to the data.
+                try:
+                    null = ev.null_distance()
+                except Exception:
+                    null = None
+                anchor = median
+                if null is not None and math.isfinite(null) and null > 3.0:
+                    anchor = min(anchor, null)
+                out[ev.id] = {"median": median, "null": null, "anchor": anchor,
                               "min": float(min(distances)), "seeds": len(distances),
                               "fingerprint": ev.fingerprint()}
     return out

@@ -71,6 +71,17 @@ def static(directory):
                 c, d = python_literals(text)
                 lit_count += c
                 lit_digits += d
+            else:                          # other languages: same rule, lexed by pattern
+                for number in NUMBER.findall(text):
+                    try:
+                        value = float(number)
+                    except ValueError:
+                        continue
+                    plain_integer = "." not in number and "e" not in number.lower()
+                    if abs(value) in TRIVIAL or (plain_integer and abs(value) <= 64):
+                        continue
+                    lit_count += 1
+                    lit_digits += _digits(number)
         else:
             # Bundled data count as typed digits too: a table is a table in any file format.
             data_bytes += len(raw)

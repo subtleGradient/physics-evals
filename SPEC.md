@@ -146,6 +146,9 @@ class Eval(Base):
   the masked points, the score uses the rest.
 - `reference`: the theory expected to pass (normally `standard`). `null`
   declares an open problem that nothing yet passes.
+- `partial: true` in `eval.yaml` lets a theory answer NaN for points it does not
+  cover. It is scored on the rest and its skill is multiplied by the fraction
+  covered, so declining the hard points is never free.
 - Evals that need per-object parameters override `evaluate_theory`.
 - An eval is theory-agnostic if its inputs are things one measures and its
   outputs are things one observes. If a number in `data/` was itself obtained
@@ -154,8 +157,11 @@ class Eval(Base):
 ## 4. Scores and metadata
 
 For each theory and eval: verdict, χ², p, and **distance** D = √(χ²/N) (1 means
-"as good as the data"). **Skill** = 1 − ln max(D,1) / ln D_noise, clipped to
-[0, 1]: the fraction of the decades between random noise and the data's
+"as good as the data"). **Skill** = 1 − ln max(D,1) / ln D₀, clipped to
+[0, 1], where D₀ is the distance of a prediction with no content: the median
+over seeds of the noise theory, or the prediction "zero everywhere" when that
+is closer to the data (and the data are not themselves consistent with zero).
+Skill is the fraction of the decades between knowing nothing and the data's
 precision that the theory covers. It is the number to push up one commit at a
 time.
 

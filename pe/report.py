@@ -24,13 +24,16 @@ def summarise(results):
         for eval_id in evals:
             r = t.get("results", {}).get(eval_id, {"status": "declined"})
             counts[r["status"]] += 1
-            d_noise = noise.get(eval_id, {}).get("median")
+            d_noise = (noise.get(eval_id, {}).get("anchor") or noise.get(eval_id, {}).get("median"))
             s = skill(r.get("distance"), d_noise) if r["status"] in ("pass", "fail") else 0.0
             if r["status"] in ("pass", "fail") and s is None:
                 s = 1.0 if r["status"] == "pass" else 0.0
-            cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p")}
+            coverage = r.get("coverage", 1.0) if r["status"] in ("pass", "fail") else 0.0
+            s = (s or 0.0) * coverage
+            cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p"),
+                              "coverage": coverage}
             skills.append(s or 0.0)
-            if r["status"] == "pass" and d_noise and math.isfinite(d_noise) and d_noise > 1:
+            if r["status"] == "pass" and d_noise and math.isfinite(d_noise) and d_noise > 1 and r.get("distance") is not None:
                 bits += r["n"] * math.log2(d_noise / max(r["distance"], 1.0))
             k_local += r.get("k_local", 0) or 0
             if r.get("no_holdout"):
@@ -112,7 +115,8 @@ def markdown(results):
             for l in labels:
                 cell = by_label[l]["cells"][eval_id]
                 if cell["status"] in ("pass", "fail"):
-                    cells.append(f"{MARK[cell['status']]} {cell['skill']:.2f}")
+                    part = f" ({cell['coverage']:.0%} of points)" if cell.get("coverage", 1.0) < 1.0 else ""
+                    cells.append(f"{MARK[cell['status']]} {cell['skill']:.2f}{part}")
                 else:
                     cells.append(MARK[cell["status"]])
             out.append(f"| `{eval_id}` | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")

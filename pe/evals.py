@@ -62,6 +62,9 @@ class Eval:
         self.split = self.meta.get("split", "test")          # 'train': theories may fit parameters here
         self.reference = self.meta.get("reference")           # theory label expected to pass, or None (open)
         self.pass_p = float(self.meta.get("pass_p", type(self).pass_p))
+        # partial: true lets a theory answer NaN for points it does not cover; it is then scored
+        # on the rest, and its skill is multiplied by the fraction covered.
+        self.partial = bool(self.meta.get("partial", False))
         self.y = self.sigma = self.cov = self.nuisance = self.fit_mask = None
         self.load()
         self._prepare()
@@ -122,8 +125,11 @@ class Eval:
             raise ValueError(f"{self.id}: model() returned shape {m.shape}, data have {self.y.shape}")
         idx, whiten = self._solver(which)
         self.last_model, self.last_index = m, idx          # for 'pe explain'
-        if not np.all(np.isfinite(m[idx])):
-            return Score(float("inf"), idx.size, info={"reason": "non-finite prediction"})
+        finite = np.isfinite(m[idx])
+        if not np.all(finite):
+            if not self.partial or not np.any(finite):
+                return Score(float("inf"), idx.size, info={"reason": "non-finite prediction"})
+            return self._partial_chi2(m, idx[finite], idx.size)
         r = whiten(self.y[idx] - m[idx])
         chi2, k = float(r @ r), 0
         if self.nuisance is not None:
@@ -133,6 +139,23 @@ class Eval:
             chi2, k = float(r @ r), int(np.linalg.matrix_rank(a))
             return Score(chi2, idx.size, k, info={"nuisance": [float(c) for c in coef]})
         return Score(chi2, idx.size, k)
+
+    def _partial_chi2(self, m, covered, total):
+        """Score on the covered points only (their own covariance block)."""
+        if self.cov is not None:
+            chol = linalg.cholesky(self.cov[np.ix_(covered, covered)], lower=True)
+            whiten = lambda v: linalg.solve_triangular(chol, v, lower=True)
+        else:
+            whiten = lambda v: (v.T / self.sigma[covered]).T
+        r = whiten(self.y[covered] - m[covered])
+        k, info = 0, {"coverage": covered.size / total}
+        if self.nuisance is not None:
+            a = whiten(self.nuisance[covered])
+            coef, *_ = np.linalg.lstsq(a, r, rcond=None)
+            r = r - a @ coef
+            k, info["nuisance"] = int(np.linalg.matrix_rank(a)), [float(c) for c in coef]
+        self.last_index = covered
+        return Score(float(r @ r), covered.size, k, info=info)
 
     def answers(self, ask):
         return {q.key: ask(q.capability, q.inputs) for q in self.requests()}
@@ -149,6 +172,15 @@ class Eval:
         theory.call(capability, inputs, extra_params={...}) sets them for one question.
         Report how many were fitted through Score(k_local=...)."""
         return self.evaluate(theory.call, which)
+
+    def null_distance(self):
+        """Distance of the prediction 'zero everywhere' from the data, or None if that is
+        meaningless for this eval (override and return None when y is not a physical amount)."""
+        saved = getattr(self, "last_model", None), getattr(self, "last_index", None)
+        try:
+            return self.chi2(np.zeros_like(self.y)).distance
+        finally:
+            self.last_model, self.last_index = saved
 
     def capabilities(self):
         return sorted({q.capability for q in self.requests()})
