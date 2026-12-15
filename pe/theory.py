@@ -289,7 +289,13 @@ class Process:
             except Exception:
                 pass
             raise TheoryError(f"{self.manifest.id}: theory process died. stderr tail:\n{err}")
-        return json.loads(line)
+        try:
+            reply = json.loads(line)
+        except ValueError:
+            reply = None
+        if not isinstance(reply, dict):
+            raise TheoryError(f"{self.manifest.id}: reply is not a JSON object: {line[:200]!r}")
+        return reply
 
     def close(self):
         try:
@@ -421,19 +427,27 @@ class Theory:
             if reply.get("kind") == "declined":
                 raise TheoryDeclined(reply.get("error", "declined"))
             raise TheoryError(f"{self.label}: {capability}: {reply.get('error')}\n{reply.get('trace', '')}")
+        # Everything a theory reports about itself is text from an untrusted program that ends
+        # up in published tables: keep only known names, and flatten free text.
         for statement in reply.get("assumptions") or []:
+            statement = " ".join(str(statement).split()).replace("|", "/").replace("`", "'")[:300]
             self.stats["assumptions"].setdefault(capability, [])
-            if statement not in self.stats["assumptions"][capability]:
-                self.stats["assumptions"][capability].append(str(statement)[:300])
-        self.stats["const"].update(reply.get("used_const", []))
-        self.stats["params"].update(reply.get("used_params", []))
-        raw = reply["outputs"]
+            if statement not in self.stats["assumptions"][capability] and len(self.stats["assumptions"][capability]) < 8:
+                self.stats["assumptions"][capability].append(statement)
+        self.stats["const"].update(n for n in reply.get("used_const") or [] if n in constants.CODATA)
+        self.stats["params"].update(n for n in reply.get("used_params") or [] if n in self.params)
+        raw = reply.get("outputs")
+        if not isinstance(raw, dict):
+            raise TheoryError(f"{self.label}: {capability}: reply has no outputs object")
         missing = set(cap.outputs) - set(raw)
         if missing:
             raise TheoryError(f"{self.label}: {capability}: outputs missing {sorted(missing)}")
         outputs = {}
         for name, quantity in cap.outputs.items():
-            value = np.asarray(raw[name], dtype=float)
+            try:
+                value = np.asarray(raw[name], dtype=float)
+            except (TypeError, ValueError) as error:
+                raise TheoryError(f"{self.label}: {capability}.{name}: malformed output: {error}")
             like = quantity.get("shape_like")
             if like is not None:
                 expected = np.shape(inputs[like])

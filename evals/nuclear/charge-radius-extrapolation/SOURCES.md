@@ -54,11 +54,25 @@ In this region the measurement uncertainties are larger (median 0.018 fm, up to
   depend on where the pass line is drawn.
 - Z >= 8 and N >= 8 is the usual lower cut of global mass and radius fits: below it
   nuclei are few-body systems and no smooth formula is expected to hold.  The light
-  nuclei have their own evals (few-nucleon-*, alpha-conjugate-*).
+  nuclei have their own evals (few-nucleon-*, light-nuclei-*, alpha-conjugate-*).
 - Radii extrapolate far more gently than binding energies: saturation makes
-  r ~ A^(1/3) a good guide, so this eval is passed by a two-parameter formula.
-  The one-parameter constant-density law fitted below A = 150 fails it, which is
-  the reason it is kept.
+  r ~ A^(1/3) a good guide, so this eval is passed by a two-parameter formula
+  ('standard': chi2 = 23.9 for 124 nuclides, rms pull 0.44).  The one-parameter
+  constant-density law fitted below A = 150 ('bethe-weizsacker') fails it, which
+  is the reason it is kept; but it fails narrowly: chi2 = 182.5 for 124
+  nuclides, rms pull 1.21, p = 5.0e-4 against the pass line of 1e-3 (run of
+  2026-12-15).
+- **slack: false.**  By default the harness adds the uncertainty of parameters
+  fitted elsewhere to a test eval's errors and lets a theory pass "within slack"
+  when it fails as a point prediction.  Here the question is whether the numbers
+  frozen below A = 150 carry over as they stand, so `slack: false` in eval.yaml
+  scores the frozen values as point values.  It decides a verdict: with the
+  allowance 'bethe-weizsacker' was reported as passing within slack (its one
+  radius parameter gives a predictive width of only 0.08 sigma rms, but the
+  width is common to all 124 nuclides, and allowing that common shift moved p
+  from 5.0e-4 to 0.93); as a point prediction it fails.  'standard' passes either
+  way.  The distance and skill columns still charge a theory for its predictive
+  width; only the verdict ignores it.
 
 ## Split
 

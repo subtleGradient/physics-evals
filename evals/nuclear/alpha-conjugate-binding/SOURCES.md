@@ -79,5 +79,6 @@ because the floor dominates.
   nevertheless measured (from the resonance energy) and it is in the fit part.
 - **reference: hafstad-teller**, the one-formula alpha-bond model, because this is
   the eval written for cluster models.  'standard' (liquid drop plus shell term,
-  parameters from the A < 150 training set) also passes, narrowly.
+  parameters from the A < 150 training set) also passes (p = 0.28 on the six
+  scored nuclei, against 0.31 for 'hafstad-teller'; run of 2026-12-15).
 - Six scored points: a small eval.

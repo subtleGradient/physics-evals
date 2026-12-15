@@ -4,6 +4,7 @@ question: >
   With parameters frozen on nuclides lighter than A = 150, what are the total binding energies of the measured nuclides with A >= 200, to 3 MeV (0.2 per cent)?
 split: test
 reference: null
+slack: false        # frozen parameters are scored as point values: carrying them over is the question
 sources:
   - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
     file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

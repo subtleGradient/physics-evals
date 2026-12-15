@@ -1,0 +1,12 @@
+id: light-nuclei-binding
+title: "Binding energies of the light nuclei 6He to 23N (A >= 5, Z <= 7)"
+question: >
+  What are the total binding energies of the particle-stable nuclides with five or more nucleons and at most seven protons (6He to 23N), to 0.5 MeV? A theory may answer for some of them only.
+split: test
+reference: null
+partial: true
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (half-life and decay-mode columns: which nuclides are particle-stable)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

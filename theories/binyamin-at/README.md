@@ -44,8 +44,9 @@ Rules the extraction followed:
   available through the option `hydrogenic_ground_state: compliance`.
 - One length K for both cosmology and galaxies, instead of the quoted R_h0.
 - Two deuteron radii (2.208 fm from the Nuclear Geometry output, 2.1750 fm in
-  Cavitation Mechanics L1126); the few-nucleon radius verdict is marginal and
-  depends on which is used.
+  Cavitation Mechanics L1126). The second would score better; the first is
+  used because the rest of the nuclear table comes from the same manuscript.
+  The few-nucleon radius verdict is marginal either way.
 
 ## Two results worth knowing before reading the leaderboard
 

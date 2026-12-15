@@ -4,6 +4,7 @@ question: >
   With parameters frozen on nuclides lighter than A = 150, what are the rms charge radii of the measured nuclides with A >= 200, to 0.1 fm?
 split: test
 reference: standard
+slack: false        # frozen parameters are scored as point values: carrying them over is the question
 sources:
   - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column)"
     file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

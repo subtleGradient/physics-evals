@@ -1,0 +1,10 @@
+id: light-nuclei-charge-radius
+title: "Charge radii of the light nuclei 6He to 15N (A >= 5, Z <= 7)"
+question: >
+  What are the rms charge radii of the particle-stable nuclides with five or more nucleons and at most seven protons for which a radius has been measured (6He to 15N), to 0.02 fm? A theory may answer for some of them only.
+split: test
+reference: null
+partial: true
+sources:
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column; half-life and decay-mode columns)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

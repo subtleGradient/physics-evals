@@ -64,16 +64,27 @@ because the floor dominates.
   depend on where the pass line is drawn.
 - Z >= 8 and N >= 8 is the usual lower cut of global mass and radius fits: below it
   nuclei are few-body systems and no smooth formula is expected to hold.  The light
-  nuclei have their own evals (few-nucleon-*, alpha-conjugate-*).
+  nuclei have their own evals (few-nucleon-*, light-nuclei-*, alpha-conjugate-*).
 - **reference: null.**  The training eval stops at A = 149.  A liquid-drop formula
   whose Coulomb coefficient is fitted there misses the nuclides above A = 200 by
   about 20 MeV (baseline 'bethe-weizsacker'); deriving the Coulomb energy from the
   measured charge radius instead brings this down to about 5 MeV ('standard'),
-  which is still 1.6 times the 3 MeV floor.  So nothing here passes, and the eval
-  is declared open.  Whether a microscopic energy functional fitted only below
+  which is still 1.6 times the 3 MeV floor.  So nothing here passes as a point
+  prediction (see slack: false below), and the eval is declared open.  Whether a microscopic energy functional fitted only below
   A = 150 would pass is not known to the author of this eval; published mass
   models are fitted to the whole chart, and their mutual disagreement away from
   the fitted region is of the same several-MeV size.
+- **slack: false.**  By default the harness adds the uncertainty of parameters
+  fitted elsewhere to a test eval's errors and lets a theory pass "within slack"
+  when it fails as a point prediction.  Here the question is whether the numbers
+  frozen below A = 150 carry over as they stand, so `slack: false` in eval.yaml
+  scores the frozen values as point values.  It decides a verdict: with the
+  allowance 'standard' was reported as passing within slack (the eight fitted
+  parameters give its predictions a width of 0.59 sigma rms, and chi-squared
+  with that covariance added gave p = 1); as a point prediction it has
+  chi2 = 1248 for 468 nuclides, p = 3e-72, and fails (run of 2026-12-15).  The
+  distance and skill columns still charge a theory for its predictive width;
+  only the verdict ignores it.
 - 3 MeV at A >= 200 is 0.2 per cent of the binding energy.  The same floor as in
   the fitted region is kept on purpose: the question is whether the accuracy
   survives the extrapolation.

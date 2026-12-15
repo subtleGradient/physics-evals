@@ -24,7 +24,8 @@ Sources (nothing is typed in; every number below is read from these two files):
         Cross-checked against the 17 even-even nuclides that have an IAEA level file in
         ~/Uploads/29_iaea-livechart-levels-gammas-radii/levels/ (see check_e2plus()).
   IAEA  ~/Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv
-        IAEA LiveChart of Nuclides, ground-state export; columns z, n, symbol, radius, unc_r [fm].
+        IAEA LiveChart of Nuclides, ground-state export; columns z, n, symbol, radius, unc_r [fm];
+        for the light-nuclei-* evals also half_life, half_life_sec [s] and decay_1 (the main decay mode).
 
 Splits.  A nuclide (Z, N) belongs to the 'even' half when the first byte of sha256("Z,N") is even,
 else to the 'odd' half.  The hash has nothing to do with physics, so the halves are statistically alike.
@@ -33,6 +34,12 @@ else to the 'odd' half.  The hash has nothing to do with physics, so the halves 
                   the alpha-conjugate-* evals are out of sample for every theory)
   extrapolation   Z >= 8, N >= 8, A >= 200:  all nuclides
   (150 <= A < 200 is left unused, as a gap between the region fitted and the region extrapolated to.)
+
+Light nuclei.  few-nucleon-*: every particle-stable nuclide with 2 <= A <= 4.  light-nuclei-*: every
+particle-stable nuclide with A >= 5 and Z <= 7 (so the two sets and the Z >= 8, N >= 8 region do not
+overlap).  'Particle-stable' is read from the IAEA export: the ground state is stable or its main decay
+mode is a weak one (see particle_stable()); main() checks that the half-lives and the separation
+energies computed from AME draw the same line.
 """
 import csv
 import hashlib
@@ -79,6 +86,55 @@ def read_radii():
                 continue
             out[(int(row["z"]), int(row["n"]))] = (row["symbol"], float(row["radius"]), float(row["unc_r"]))
     return out
+
+
+def read_ground_states():
+    """(Z, N) -> the nuclide's row of the IAEA ground-state export (a dict of strings)."""
+    with open(IAEA, newline="") as handle:
+        return {(int(row["z"]), int(row["n"])): row for row in csv.DictReader(handle)}
+
+
+WEAK = ("B-", "B+", "EC")      # beta-minus, beta-plus, electron capture; 'B-N', 'B-A', 'EC+B+', 'B+P' are these with a delayed particle
+
+
+def particle_stable(row):
+    """True when the ground state is stable, or decays mainly by the weak interaction (column decay_1 of
+    the IAEA export).  False when it emits a neutron, a proton, two of them or an alpha particle
+    ('N', '2N', 'P', '2P', 'A': an unbound resonance), when no half-life and no weak mode is listed, and
+    when the export has no row for the nuclide at all (row is None; 13Li is the one such case with A >= 5, Z <= 7)."""
+    return row is not None and (row["half_life"].strip() == "STABLE" or row["decay_1"].strip().startswith(WEAK))
+
+
+def light_nuclei(ame, states):
+    """Every nuclide with A >= 5 and Z <= 7 that has a measured AME mass, split into (particle-stable, not).
+    Asserts that two other readings of 'bound' give the same split."""
+    region = sorted(k for k in ame if k[0] <= 7 and sum(k) >= 5)
+    bound = [k for k in region if particle_stable(states.get(k))]
+    unbound = [k for k in region if not particle_stable(states.get(k))]
+    # 1. half-lives: weak decays here take milliseconds or longer, particle emission less than 1e-15 s
+    for k in bound:
+        assert states[k]["half_life"].strip() == "STABLE" or float(states[k]["half_life_sec"]) > 1.0e-3, k
+    for k in unbound:
+        assert k not in states or states[k]["half_life_sec"].strip() == "" or float(states[k]["half_life_sec"]) < 1.0e-15, k
+    # 2. separation energies from the AME binding energies themselves: removing n, p, 2n, 2p or 4He
+    #    costs energy for every bound nuclide and releases energy in at least one channel for the others
+    #    (channels whose daughter has no measured mass are skipped)
+    free = {(0, 0): 0.0, (0, 1): 0.0, (1, 0): 0.0}
+    channels = {"n": (0, 1, 0.0), "p": (1, 0, 0.0), "2n": (0, 2, 0.0), "2p": (2, 0, 0.0), "alpha": (2, 2, ame[(2, 2)][1])}
+
+    def separation(k):
+        out = {}
+        for name, (dz, dn, fragment) in channels.items():
+            daughter = (k[0] - dz, k[1] - dn)
+            if daughter in free or daughter in ame:
+                out[name] = ame[k][1] - fragment - (free[daughter] if daughter in free else ame[daughter][1])
+        return out
+
+    for k in bound:
+        assert min(separation(k).values()) > 0.0, (k, separation(k))
+    for k in unbound:
+        assert min(separation(k).values()) < 0.0, (k, separation(k))
+    return bound, unbound
 
 
 def element_numbers():
@@ -163,7 +219,10 @@ def write(eval_id, name, header, columns, rows):
 
 
 def main():
-    ame, radii = read_ame(), read_radii()
+    ame, radii, states = read_ame(), read_radii(), read_ground_states()
+    light, light_unbound = light_nuclei(ame, states)
+    print("light nuclei (A >= 5, Z <= 7) with a measured mass:", len(light), "particle-stable,", len(light_unbound), "unbound:",
+          " ".join(f"{sum(k)}{ame[k][0]}" for k in light_unbound))
     few = [(1, 1), (1, 2), (2, 1), (2, 2)]
     alpha = [(2 * k, 2 * k) for k in range(1, 11)]
 
@@ -185,6 +244,9 @@ def main():
 
     write("few-nucleon-binding", "binding.csv", head + ["selection: every particle-stable nuclide with 2 <= A <= 4"], cols, [fmt(k) for k in few])
     write("alpha-conjugate-binding", "binding.csv", head + ["selection: N = Z = 2k, k = 1..10 (4He to 40Ca)"], cols, [fmt(k) for k in alpha])
+    write("light-nuclei-binding", "binding.csv",
+          head + ["selection: every particle-stable nuclide with A >= 5 and Z <= 7 (IAEA export: stable, or main decay mode weak)"], cols,
+          [fmt(k) for k in light])
 
     # ---- charge radii ----------------------------------------------------------------------
     head = ["rms charge radius, IAEA LiveChart ground-state export (columns radius, unc_r), fm",
@@ -205,6 +267,11 @@ def main():
     write("alpha-conjugate-charge-radius", "radii.csv",
           head + ["selection: N = Z = 2k, k = 1..10 (4He to 40Ca) with a measured radius (8Be is unbound and has none)"], cols,
           [fmt(k) for k in alpha if k in radii])
+    light_radii = sorted(k for k in radii if k[0] <= 7 and sum(k) >= 5)
+    assert all(particle_stable(states[k]) for k in light_radii) and set(light_radii) <= set(light)
+    write("light-nuclei-charge-radius", "radii.csv",
+          head + ["selection: every particle-stable nuclide with A >= 5 and Z <= 7 that has a radius in the file"], cols,
+          [fmt(k) for k in light_radii])
 
     # ---- first 2+ states of even-even nuclei -------------------------------------------------
     e2 = read_e2plus()

@@ -53,7 +53,7 @@ level shell closures (kinks), deformation and odd-even staggering show.
   depend on where the pass line is drawn.
 - Z >= 8 and N >= 8 is the usual lower cut of global mass and radius fits: below it
   nuclei are few-body systems and no smooth formula is expected to hold.  The light
-  nuclei have their own evals (few-nucleon-*, alpha-conjugate-*).
+  nuclei have their own evals (few-nucleon-*, light-nuclei-*, alpha-conjugate-*).
 - **reference: null.**  Nothing implemented here reaches 0.02 fm: 'standard' uses a
   two-parameter Fermi distribution without shell or isospin effects and reaches
   0.05 to 0.06 fm.  Self-consistent mean-field calculations do reach this level

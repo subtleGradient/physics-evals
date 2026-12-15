@@ -32,9 +32,9 @@ def _score_one(theory, ev, fit_report):
     try:
         score = ev.evaluate_theory(theory, which)
     except TheoryDeclined as reason:
-        return {"status": "declined", "reason": str(reason)}
+        return {"status": "declined", "reason": " ".join(str(reason).split()).replace("|", "/")[:300]}
     except TheoryError as error:
-        return {"status": "error", "reason": str(error).strip().splitlines()[0][:300]}
+        return {"status": "error", "reason": " ".join(str(error).split()).replace("|", "/")[:300]}
     fitted_here = [name for name, ids in fit_report["fitted_on"].items() if ev.id in ids]
     propagated, slack, widened = [], 0.0, None
     try:

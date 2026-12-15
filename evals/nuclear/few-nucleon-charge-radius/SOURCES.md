@@ -57,6 +57,34 @@ than the floor.
   the difference.
 - **Four points.**  A small eval, kept because these are the nuclei where a
   microscopic theory starts.
+- **The one verdict here that is not a clear fail is marginal.**  The published
+  table 'binyamin-at-tabulated' passes with chi2 = 15.7 for 4 points, p = 0.0034
+  (run of 2026-12-15; pulls 3.0, 1.5, 2.0 and 0.7 sigma for 2H, 3H, 3He and 4He).
+  That is a pass only because of two choices, each of which has a defensible
+  alternative that changes the picture, in opposite directions:
+  - *The pass line.*  `pass_p` is the harness default, 0.001, as in every other
+    eval of this domain; it was not chosen for this eval.  At pass_p = 0.01 the
+    same numbers fail.  The floor matters as much: with 0.015 fm instead of
+    0.02 fm, p = 6e-5 (fail); with 0.025 fm, p = 0.03.
+  - *Which deuteron radius the table holds.*  Most of the chi-squared is the
+    deuteron.  The table uses r_E = 2.208 fm, printed in the committed output of
+    the Nuclear Geometry scripts (`trefoil_00_Output.txt`, line 7).  Another
+    manuscript of the same author, Cavitation Mechanics (line 1126 of its .tex),
+    states a deuteron charge radius of 2.1750 fm.  With that value the deuteron
+    pull drops from 3.0 to 1.5 sigma and the four points give chi2 = 8.9,
+    p = 0.064: a pass at either pass line.  (In the other direction, the 4He row
+    of the Nuclear Geometry table also quotes 1.646 fm from a second basis, next
+    to the 1.690 fm used; with it, p = 0.0017.)
+  The choices made: the default pass line, because a pass line tuned per eval is
+  a knob; and, in the theory's table, the Nuclear Geometry value 2.208 fm,
+  because every other number in that table is from the Nuclear Geometry
+  manuscript and its outputs, and taking the one number that scores better from
+  a different manuscript would be selecting by outcome.  So the row reads
+  "pass", and should be read as "2 sigma rms from the data on four points;
+  passes at 0.001, fails at 0.01".  The skill column (0.85), which does not
+  depend on the pass line, is the number to quote.  Both manuscript values were
+  checked in the copy of the author's repository under
+  `~/Uploads/02_asymmetric-tensor-repo/`.
 - **reference: null.**  The standard answer (few-body calculations with realistic
   potentials and nucleon form factors) is not implemented; the Fermi-distribution
   formula of 'standard' is not meant for A <= 4 and fails.

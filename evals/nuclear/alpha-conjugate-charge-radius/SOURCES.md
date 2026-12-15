@@ -58,5 +58,5 @@ uncertainties (median 0.005 fm) are well below it.
   charge-radius-train, which contains no nuclide of this list (the four that the
   hash had put there, 16O, 24Mg, 32S and 36Ar, were taken out), so this eval is
   out of sample for such a theory.
-- Nine points: a small eval.  'standard' passes it narrowly (its formula is 0.3 fm
+- Nine points: a small eval.  'standard' passes it narrowly (p = 0.08; its formula is 0.3 fm
   off for 4He and within 0.1 fm for most of the others).
