@@ -1,20 +1,23 @@
 # Parameters of the status-quo theory that more than one pack reads.
-# Owner: pk-cosmo.  Fitted by theories/status-quo/derivations/cosmology_fit.py (output in cosmology_fit.md);
-# values are rounded to the coarsest decimal place whose rounding error is below a fifth of the 1-sigma
-# uncertainty of the fit.
+# Owner: pk-cosmo.  Fitted by theories/status-quo/derivations/cosmology_fit.py (output in cosmology_fit.md)
+# under the rule of evals/cosmology/fit_tools.py: jointly to every counted cosmology eval the theory answers,
+# written with the fewest decimals that leave the chi2 of the fit within 0.1 of its minimum.
 parameters:
   - name: Omega_m
-    value: 0.304
+    value: 0.295
     status: fitted
-    fitted_on: [cosmology/pantheonplus-nodes, cosmology/desi-dr2-bao, cosmology/cosmic-chronometers]
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
     note: >
-      matter density parameter of flat Lambda-CDM today (Omega_Lambda = 1 - Omega_m); joint fit 0.3044 +- 0.0079.
-      The supernovae alone prefer 0.331 +- 0.018 and DESI DR2 BAO alone 0.298 +- 0.009; one value has to serve both.
+      matter density parameter of flat Lambda-CDM today (Omega_Lambda = 1 - Omega_m - Omega_r); joint fit
+      0.2950 +- 0.0061.  The data sets pull apart: the supernova compilations alone prefer 0.33 +- 0.02, DESI DR2
+      BAO alone 0.297 +- 0.009, and the Cepheid distance ladder, through the CMB acoustic scale that ties H0 to
+      Omega_m, pulls it down (without the ladder the fit gives 0.310 +- 0.007).
   - name: H0_km_s_mpc
-    value: 68.0
+    value: 68.85
     status: fitted
-    fitted_on: [cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/desi-dr2-bao]
+    fitted_on: [cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
     note: >
-      Hubble constant, km/s/Mpc; joint fit 68.4 +- 4.0.  Only the cosmic chronometers constrain it here (the
-      supernova and BAO evals profile their absolute scales), so this is neither the distance-ladder value
-      (about 73) nor the CMB value (about 67), and its uncertainty covers both.
+      Hubble constant, km/s/Mpc; joint fit 68.85 +- 0.44.  The angular size of the sound horizon in the CMB fixes
+      it to +- 0.04 once Omega_m is given (-0.71 per +0.01 in Omega_m).  The Cepheid distance ladder alone
+      prefers 73.5 +- 1.0; including it moves the fit from 67.8 to 68.85 and leaves a 3.9-sigma misfit to the
+      ladder (the Hubble tension).  The chronometers alone give 68 +- 4.

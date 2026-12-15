@@ -27,7 +27,7 @@ The manuscript has a single redshift.  z_cmb is used wherever it writes z,
 including the (1 + z) factor of d_L (its scripts read the zHD column).
 """
 import numpy as np
-from pe_cosmology import Distances, answer_bao, answer_distance_modulus
+from pe_cosmology import Distances, answer_bao, answer_distance_modulus, answer_distance_modulus_absolute
 from pe_theory import observable
 
 
@@ -62,6 +62,14 @@ LAWS = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity)
 @observable("cosmo.distance_modulus")
 def distance_modulus(inputs, ctx):
     return answer_distance_modulus(LAWS, inputs)
+
+
+@observable("cosmo.distance_modulus_absolute")
+def distance_modulus_absolute(inputs, ctx):
+    """mu = 5 log10[(1 + z) r_opt(z; K) / Mpc] + 25 with the author's fitted K.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
+    K = R_h0 = 4200.4 Mpc was fitted to Pantheon+ with the SH0ES calibration   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377"""
+    laws = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity, unit_mpc=ctx.parameters["R_h0_mpc"])
+    return answer_distance_modulus_absolute(laws, inputs)
 
 
 @observable("cosmo.bao")

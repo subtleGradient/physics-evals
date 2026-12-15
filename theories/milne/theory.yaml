@@ -7,15 +7,16 @@ summary: >
   curvature parameter Omega_k = 1.  No shape parameter.  Kept as a calibrated failure: the zero-acceleration
   baseline that supernovae reject at several sigma.
 command: [python3, main.py]
-constants: []
+constants: [c]
 parameters:
   - name: H0_km_s_mpc
-    value: 61.0
+    value: 71.7
     status: fitted
-    fitted_on: [cosmology/cosmic-chronometers]
+    fitted_on: [cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
     note: >
-      Hubble constant, km/s/Mpc; the theory's only number, used only by cosmo.hubble_rate.  Generalised
-      least squares on the whole eval (derivations/fit_h0.py): 61.5 +- 3.6.
+      Hubble constant, km/s/Mpc; the theory's only number.  Fitted by derivations/fit_h0.py jointly to every
+      counted cosmology eval the theory answers: 71.7 +- 1.0.  The Cepheid distance ladder alone gives
+      72.5 +- 1.0 for this expansion history, the chronometers alone 61.5 +- 3.6.
 observables:
   cosmo.distance_modulus:
     status: derived
@@ -29,5 +30,9 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: H0 fitted
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with the fitted H0
 references:
   - Milne 1935, Relativity, Gravitation and World-Structure (Oxford)

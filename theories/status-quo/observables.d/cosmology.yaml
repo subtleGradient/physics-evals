@@ -1,5 +1,13 @@
 # Flat Lambda-CDM background.  Parameters Omega_m and H0_km_s_mpc are declared in _shared.yaml.
+constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: >
+      effective number of relativistic neutrino species: three families, plus the small heating of the
+      neutrinos by electron-positron annihilation.  A Standard-Model calculation, not done here; the value is
+      the one the Planck 2018 analysis assumes (arXiv:1807.06209, abstract).
   - name: n_s
     value: 0.965
     status: fitted
@@ -11,18 +19,33 @@ observables:
   cosmo.distance_modulus:
     status: fitted
     module: modules/cosmology.py
-    from: [general relativity, Friedmann equation for matter + Lambda, flatness]
+    from: [general relativity, Friedmann equation for matter + radiation + Lambda, flatness]
     note: shape fixed by Omega_m (fitted); the absolute magnitude of a supernova is not predicted
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted to the CMB acoustic scale)
   cosmo.bao:
     status: fitted
     module: modules/cosmology.py
-    from: [general relativity, Friedmann equation for matter + Lambda, flatness]
-    note: shape fixed by Omega_m (fitted); the sound horizon r_d is not computed, the eval profiles the scale
+    from: [general relativity, Friedmann equation for matter + radiation + Lambda, flatness]
+    note: shape fixed by Omega_m (fitted); the eval profiles the scale
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: [sound horizon of the photon-baryon plasma at the drag epoch]
+    note: >
+      the ruler r_d is computed from T_cmb, N_eff, Omega_m, H0 and the baryon density and drag redshift given
+      by the eval; no number is fitted to BAO scales
   cosmo.hubble_rate:
     status: fitted
     module: modules/cosmology.py
     note: H0 and Omega_m fitted
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: "H0 is fitted to this number (given Omega_m): the standard model does not predict theta_*, it uses it"
   cosmo.primordial_spectrum:
     status: fitted
     module: modules/cosmology.py
-    note: n_s is a fitted parameter of the model, fitted to the data the eval quotes; r = 0 is assumed
+    note: "n_s is a fitted parameter of the model, fitted to the data the eval quotes; r = 0 is assumed"
