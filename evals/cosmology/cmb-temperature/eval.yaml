@@ -1,0 +1,50 @@
+id: cosmology/cmb-temperature
+title: Temperature of the cosmic microwave background in the past (Sunyaev-Zel'dovich clusters and absorption lines)
+question: >
+  Today the microwave background is a black body at 2.7255 K.  How hot was it at the places and times we see
+  at redshift z, from 0.04 to 6.3?  Clusters of galaxies and cold gas clouds in front of quasars act as
+  thermometers placed there.
+observable: cosmo.cmb_temperature
+inputs:
+  z: redshift of the cluster bin or absorber (array)
+outputs:
+  T_K:
+    unit: K
+    meaning: temperature of the microwave background radiation at the redshift z, as a local thermometer there would read it
+    prior: {kind: uniform, lo: 0.0, hi: 40.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error model is partly ours (asymmetric errors symmetrised; one correlated systematic for the Planck
+    bins, none known for the rest), so the verdict is a band in chi2 per degree of freedom: PASS up to 2,
+    TENSION up to 4, FAIL beyond.  45 numbers in 17 independent cases.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [z], rel: 0.001, cases: 4}
+data:
+  - path: data/cmb-temperature/tcmb_measurements.csv
+    sha256: 246fc4e5bc593866e6929bdacb54edb7d02e485dbddc7119f60d2b911dffbb5d
+    source: typed from arXiv:1311.4694 (Tables 3-4) and arXiv:2211.05377 (Table 1)
+    cite: "Hurier et al. 2014, A&A 561, A143; Gelo et al. 2022 (arXiv:2211.05377) and the measurements it compiles (Saro et al. 2014; Muller et al. 2013; Klimenko et al. 2021; Srianand et al. 2000; Cui et al. 2005; Molaro et al. 2002; Riechers et al. 2022)"
+theory_laden:
+  - "Sunyaev-Zel'dovich thermometers.  Hot cluster gas scatters microwave photons and distorts their spectrum in
+    a way that depends on frequency over temperature.  What is measured is the shape of the distortion in
+    today's frequencies; it gives T(z) on the assumptions that the radiation is a black body at the cluster,
+    that every photon frequency has since fallen by exactly (1 + z), and that the scattering is ordinary
+    inverse-Compton scattering.  A theory in which the redshift is not a uniform frequency shift of a black
+    body contests the thermometer itself.  Foregrounds (dust, radio sources, the infrared background) are
+    modelled and subtracted."
+  - "Absorption-line thermometers.  The relative populations of fine-structure levels of neutral carbon or of
+    rotational levels of CO in gas clouds in front of quasars give an excitation temperature.  It equals the
+    radiation temperature only if the radiation field dominates the excitation; collisions and ultraviolet
+    pumping raise it, and the quoted values correct for them with a model of the gas.  The z = 6.34 point uses
+    water-vapour absorption against the background in a starburst galaxy and a radiative-transfer model of it."
+  - "Error model, partly ours.  Asymmetric errors (12 SPT bins, 9 absorbers) are replaced by the mean of the
+    upper and lower error.  The Planck bins carry the systematic error of the source, fully correlated across
+    bins; the SPT bins are treated as independent because the compilation gives no covariance.  Against
+    T0 (1 + z) the 45 points give chi2 = 25: the errors are generous."
+  - "Redshifts of the Planck bins are the flux-weighted means of the source (Hurier et al. 2014, Table 3); the
+    stacks average over bins of width 0.05."
+  - "Today's temperature is not asked; it is the harness constant T_cmb (COBE/FIRAS).  The eval tests the change
+    with redshift."

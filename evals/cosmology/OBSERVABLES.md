@@ -13,4 +13,5 @@ h0_km_s_mpc, c_km_s))`, and the two early-universe ones from the same object onc
 | `cosmo.bao_absolute` | `z_eff[]`, `quantity[]`, `z_drag`, `omega_b_h2` | `distance_over_rd[]` with r_d the theory's own sound horizon at `z_drag`; nothing profiled (a theory without a sound horizon abstains) | not counted: cosmology/desi-dr2-bao-absolute |
 | `cosmo.hubble_rate` | `z[]` | `H_km_s_Mpc[]` = −(1 + z)⁻¹ dz/dt, absolute | cosmology/cosmic-chronometers |
 | `cosmo.cmb_acoustic_scale` | `z_star`, `omega_b_h2` (harness constant `T_cmb`) | `theta_star_100` = 100 r_s(z_star)/D_M(z_star) | cosmology/planck2018-acoustic-scale |
+| `cosmo.cmb_temperature` | `z[]` (harness constant `T_cmb` for today's value) | `T_K[]`, temperature of the microwave background at redshift z | cosmology/cmb-temperature |
 | `cosmo.primordial_spectrum` | `pivot_k_per_mpc` | `n_s` (scalar spectral index) or `r` (tensor-to-scalar ratio), whichever the question asks | cosmology/planck2018-primordial |

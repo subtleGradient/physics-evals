@@ -445,6 +445,43 @@ def sdss_eboss(ctx):
     return joined
 
 
+# ---- CMB temperature at z > 0 -------------------------------------------------------------------
+
+def cmb_temperature_cases(ctx):
+    """Cases for T_CMB(z): statistically independent blocks of data/cmb-temperature/tcmb_measurements.csv.
+
+    planck-sz   one case, 18 redshift bins: statistical errors on the diagonal plus the systematic
+                error, "fully correlated from one redshift bin to the next" (Hurier et al. 2014, Table 4)
+    spt-sz      one case, 12 bins, diagonal (no covariance is given in the compilation)
+    absorber    one case per absorption system
+    Asymmetric errors are symmetrised to the mean of the upper and lower error; the eval says so
+    and uses a chi2-per-degree-of-freedom verdict for that reason.
+    """
+    lines = [line for line in ctx.data("cmb-temperature/tcmb_measurements.csv").read_text().splitlines() if not line.startswith("#")]
+    rows = list(csv.DictReader(lines))
+    number = lambda row, key: float(row[key])  # noqa: E731
+    cases = []
+    for group in ("planck-sz", "spt-sz"):
+        block = [row for row in rows if row["group"] == group]
+        statistical = np.array([0.5 * (number(row, "err_plus_K") + number(row, "err_minus_K")) for row in block])
+        systematic = np.array([number(row, "err_sys_K") for row in block])
+        cases.append({"id": group,
+                      "inputs": {"z": [number(row, "z") for row in block]},
+                      "targets": {"T_K": [number(row, "T_K") for row in block]},
+                      "cov": {"T_K": np.diag(statistical ** 2) + np.outer(systematic, systematic)},
+                      "meta": {"points": len(block), "method": block[0]["method"], "source": block[0]["source"]}})
+    for row in rows:
+        if row["group"] != "absorber":
+            continue
+        cases.append({"id": row["id"],
+                      "inputs": {"z": [number(row, "z")]},
+                      "targets": {"T_K": [number(row, "T_K")]},
+                      "sigma": {"T_K": [0.5 * (number(row, "err_plus_K") + number(row, "err_minus_K"))]},
+                      "meta": {"points": 1, "method": row["method"], "source": row["source"],
+                               "err_plus_K": number(row, "err_plus_K"), "err_minus_K": number(row, "err_minus_K")}})
+    return cases
+
+
 # ---- cosmic chronometers ----------------------------------------------------------------------
 
 def chronometers(ctx):

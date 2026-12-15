@@ -1,0 +1,62 @@
+# Measurements of the temperature of the cosmic microwave background at redshift z > 0.
+# Typed 2026-12-15 by pk-cosmo from pdftotext output of PDFs in the owner's uploads (19_reference-pdfs-2/).
+# To be checked by a second reader.
+#
+# group planck-sz : Hurier, Aghanim, Douspis & Pointecouteau 2014, A&A 561, A143 (arXiv:1311.4694).
+#     z = z_eff of Table 3 (page 7); T, statistical and systematic error from Table 4 (page 9).  "Systematic
+#     errors are fully correlated from one redshift bin to the next" (caption of Table 4).  err_plus = err_minus = stat.
+# group spt-sz and group absorber : Gelo, Martins, Quevedo & Vieira 2022 (arXiv:2211.05377), Table 1 (page 2),
+#     which compiles them from the references given in the last column (numbers in brackets are that paper's).
+#     The originals are not on this machine, except Riechers et al. 2022 (arXiv:2202.00693, abstract:
+#     "16.4-30.2 K (1 sigma range) at z = 6.34", which is the 23.1 +7.1 -6.7 of the compilation).
+#     Note on z = 1.97: the compilation cites its reference [19], whose title concerns the z = 2.34 absorber
+#     toward QSO 1232+0815; the number is typed as tabulated.
+# The 18 Planck bins also appear in the compilation's Table 1 (errors combined in quadrature; three of its
+# redshifts, 0.332, 0.619, 0.783, differ from the z_eff of the original, which is used here).
+#
+id,group,z,T_K,err_plus_K,err_minus_K,err_sys_K,method,source
+planck-0.00-0.05,planck-sz,0.037,2.888,0.039,0.039,0.011,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.05-0.10,planck-sz,0.072,2.931,0.017,0.017,0.011,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.10-0.15,planck-sz,0.125,3.059,0.032,0.032,0.012,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.15-0.20,planck-sz,0.171,3.197,0.030,0.030,0.012,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.20-0.25,planck-sz,0.220,3.288,0.032,0.032,0.013,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.25-0.30,planck-sz,0.273,3.416,0.038,0.038,0.013,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.30-0.35,planck-sz,0.322,3.562,0.050,0.050,0.014,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.35-0.40,planck-sz,0.377,3.717,0.063,0.063,0.014,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.40-0.45,planck-sz,0.428,3.971,0.071,0.071,0.015,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.45-0.50,planck-sz,0.471,3.943,0.112,0.112,0.015,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.50-0.55,planck-sz,0.525,4.380,0.119,0.119,0.016,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.55-0.60,planck-sz,0.565,4.075,0.156,0.156,0.016,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.60-0.65,planck-sz,0.618,4.404,0.194,0.194,0.016,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.65-0.70,planck-sz,0.676,4.779,0.278,0.278,0.017,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.70-0.75,planck-sz,0.718,4.933,0.371,0.371,0.017,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.75-0.80,planck-sz,0.777,4.515,0.621,0.621,0.018,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.85-0.90,planck-sz,0.870,5.356,0.617,0.617,0.019,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+planck-0.95-1.00,planck-sz,0.972,5.813,1.025,1.025,0.020,thermal SZ spectrum of stacked Planck clusters,"Hurier et al. 2014, Tables 3-4"
+spt-0.129,spt-sz,0.129,3.01,0.14,0.11,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.265,spt-sz,0.265,3.44,0.16,0.13,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.371,spt-sz,0.371,3.53,0.18,0.14,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.416,spt-sz,0.416,3.82,0.19,0.15,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.447,spt-sz,0.447,4.09,0.25,0.19,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.499,spt-sz,0.499,4.16,0.27,0.20,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.590,spt-sz,0.590,4.62,0.36,0.26,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.628,spt-sz,0.628,4.45,0.31,0.23,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.681,spt-sz,0.681,4.72,0.39,0.27,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.742,spt-sz,0.742,5.01,0.49,0.33,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-0.887,spt-sz,0.887,4.97,0.24,0.19,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+spt-1.022,spt-sz,1.022,5.37,0.22,0.18,0,thermal SZ spectrum of SPT clusters,"[11] Saro et al. 2014, MNRAS 440, 2610, via Gelo et al. 2022 Table 1"
+absorber-0.89,absorber,0.89,5.08,0.1,0.1,0,molecular rotational excitation in a lensing galaxy,"[17] Muller et al. 2013, A&A 551, A109, via Gelo et al. 2022 Table 1"
+absorber-1.73,absorber,1.73,7.9,1.7,1.4,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, Astron. Lett. 46, 715, via Gelo et al. 2022 Table 1"
+absorber-1.77,absorber,1.77,6.6,1.2,1.1,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-1.78,absorber,1.78,7.2,0.8,0.8,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[18] Cui et al. 2005, ApJ 633, 649, via Gelo et al. 2022 Table 1"
+absorber-1.97,absorber,1.97,7.9,1,1,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[19] Ge, Bechtold & Kulkarni 2001, ApJL 547, L1 (as cited; see note), via Gelo et al. 2022 Table 1"
+absorber-2.04,absorber,2.04,8.6,1.9,1.4,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-2.34,absorber,2.34,10,4,4,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[4] Srianand, Petitjean & Ledoux 2000, Nature 408, 931, via Gelo et al. 2022 Table 1"
+absorber-2.42,absorber,2.42,9,0.9,0.7,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-2.53,absorber,2.53,9.8,0.7,0.6,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-2.63,absorber,2.63,10.8,1.4,3.3,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-2.69,absorber,2.69,10.4,0.8,0.7,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-3.02,absorber,3.02,12.1,1.7,3.2,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[20] Molaro et al. 2002, A&A 381, L64, via Gelo et al. 2022 Table 1"
+absorber-3.09,absorber,3.09,12.9,3.3,4.5,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-3.29,absorber,3.29,15.2,1,4.2,0,excitation of C I fine-structure or CO rotational levels in a quasar absorber,"[12] Klimenko et al. 2021, via Gelo et al. 2022 Table 1"
+absorber-6.34,absorber,6.34,23.1,7.1,6.7,0,H2O absorption against the CMB in a starburst galaxy,"[5] Riechers et al. 2022 (arXiv:2202.00693), via Gelo et al. 2022 Table 1"
