@@ -129,7 +129,7 @@ def probe_gdf(process, evaluation, settings):
 
     For cases that offer calibration data, ask for predictions at the
     calibration points themselves, perturb the calibration targets by random
-    delta ~ N(0, sigma^2), and estimate  trace(d prediction / d data)  by
+    delta = +-sigma, and estimate  trace(d prediction / d data)  by
     sum(delta * change) / sigma^2  (Ye 1998; Hutchinson's estimator).  A theory
     that ignores the data scores 0, a k-parameter fit about k, an interpolator
     about the number of points.
@@ -139,7 +139,7 @@ def probe_gdf(process, evaluation, settings):
         return None
     limit = int(settings.get("cases", 6))
     chosen = cases[:: max(1, len(cases) // limit)][:limit]
-    repeats = int(settings.get("repeats", 3))
+    repeats = int(settings.get("repeats", 4))
     scale = float(settings.get("scale", 1.0))
     per_case = []
     for case in chosen:
@@ -157,7 +157,7 @@ def probe_gdf(process, evaluation, settings):
         estimates = []
         rng = _rng(evaluation.id, case["id"], "gdf")
         for _ in range(repeats):
-            delta = rng.normal(0.0, 1.0, sigma.size) * sigma * scale
+            delta = rng.choice([-1.0, 1.0], sigma.size) * sigma * scale      # Rademacher probes: least variance
             shifted, start = {}, 0
             for name in names:
                 size = np.atleast_1d(calibration["targets"][name]).size
