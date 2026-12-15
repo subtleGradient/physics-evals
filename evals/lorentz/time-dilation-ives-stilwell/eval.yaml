@@ -30,8 +30,9 @@ theory_laden:
     speed from the first resonance with its own Doppler law and apply it to the second.  The nominal speed
     (0.338 c from the beam energy) is in the case meta and is not used."
   - "The laboratory (a storage ring on the Earth) is taken to be at rest in whatever frame the theory needs.
-    For a theory with a medium the Earth's 370 km/s changes the answer at relative order 1e-3 times 0.3,
-    which matters for the size of a failure and not for its existence."
+    For a theory with a medium and no time dilation the Earth's 370 km/s changes the answer by a few 1e-4
+    (ion speed times laboratory speed over c^2), which matters for the size of a failure and not for its
+    existence."
   - "Error model.  The published 1-sigma errors of the two rest frequencies and of the parallel laser are
     propagated into the error of the answer with the logarithmic derivatives of the special-relativistic
     relation (1, 1, -1) and added in quadrature to the error of the antiparallel laser, as independent
