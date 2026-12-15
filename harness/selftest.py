@@ -3,6 +3,9 @@
 An eval is admitted only if
 
   noise        a theory answering with random values of the right shape FAILS
+               (for evals whose data choose among a few discrete hypotheses,
+               eval.yaml 'selftest: {noise: expected, reason: ...}' replaces the
+               single random draw by the analytic expectation of its chi-squared)
   oracle       a lookup table of the measured answers scores perfectly ...
   caught       ... and is flagged as a lookup table, with net bits <= 0
   mutation     perfect answers FAIL once a quarter of the targets are moved by
@@ -47,6 +50,40 @@ def mutated(evaluation, fraction=0.25, shift=5.0):
     return clone
 
 
+def expected_noise_score(evaluation):
+    """The noise fixture's chi-squared in expectation, analytically.
+
+    E[r^T C^-1 r] = tr(C^-1) W^2 / 12 + (mid - target)^T C^-1 (mid - target)
+    for answers uniform over a prior of width W (in log10 space for a
+    loguniform prior).  Used instead of one random draw by evals whose data
+    choose among a few discrete hypotheses, where a single draw passes by luck
+    a sizeable fraction of the time.
+    """
+    import math
+    chi2, dof = 0.0, 0
+    for case in evaluation.cases:
+        for name, target in case["targets"].items():
+            target = np.atleast_1d(np.asarray(target, dtype=float))
+            cov = scoring.case_covariance(case, name, target)
+            prior = evaluation.spec["outputs"][name]["prior"]
+            if prior["kind"] == "loguniform":
+                jac = 1.0 / (target * math.log(10.0))
+                cov = cov * np.outer(jac, jac)
+                width = math.log10(prior["hi"] / prior["lo"])
+                offset = 0.5 * (math.log10(prior["hi"]) + math.log10(prior["lo"])) - np.log10(target)
+            else:
+                width = prior["hi"] - prior["lo"]
+                offset = 0.5 * (prior["hi"] + prior["lo"]) - target
+            inverse = np.linalg.inv(cov)
+            chi2 += float(np.trace(inverse)) * width ** 2 / 12.0 + float(offset @ inverse @ offset)
+            dof += target.size - (1 if case.get("free_offset", {}).get(name) else 0)
+    p_value, sigma = scoring.sigma_equivalent(chi2, dof)
+    summary = {"answered": len(evaluation.cases), "errors": 0, "dof": dof, "chi2": chi2, "chi2_per_dof": chi2 / dof,
+               "median_case_chi2_per_n": chi2 / dof, "p_value": p_value, "sigma": sigma}
+    summary["verdict"] = scoring.verdict_of(summary, evaluation.spec["scoring"].get("pass", {}))
+    return summary
+
+
 def check_provenance(evaluation):
     problems = []
     for entry in evaluation.spec["data"]:
@@ -70,8 +107,14 @@ def selftest(eval_id, sandbox=True):
 
     noise, _ = run_cell(theory_module.load_manifest("_noise"), evaluation, sandbox=sandbox)
     score = noise["score"]["all"]
-    checks.append(("noise is red", score["verdict"] == "FAIL",
-                   f"verdict {score['verdict']}, closeness {100 * score['closeness']:.0f}%, chi2/dof {score['chi2_per_dof']:.3g}"))
+    if (evaluation.spec.get("selftest") or {}).get("noise") == "expected":
+        expected = expected_noise_score(evaluation)
+        checks.append(("noise is red (in expectation)", expected["verdict"] == "FAIL" and noise["score"]["all"]["answered"] > 0,
+                       f"expected chi2/dof {expected['chi2_per_dof']:.3g} ({expected['sigma']:.1f} sigma), verdict {expected['verdict']}; "
+                       f"this draw: {score['verdict']}, chi2/dof {score['chi2_per_dof']:.3g}"))
+    else:
+        checks.append(("noise is red", score["verdict"] == "FAIL",
+                       f"verdict {score['verdict']}, closeness {100 * score['closeness']:.0f}%, chi2/dof {score['chi2_per_dof']:.3g}"))
 
     write_oracle([eval_id], merge=True)
     manifest = theory_module.load_manifest("_oracle")
