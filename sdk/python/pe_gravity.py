@@ -85,6 +85,29 @@ def shadow_diameter_uas(metric_factory, inputs, c=None):
     return 2.0 * geodesics.critical_impact_parameter(metric_factory(1.0, 1.0), 1.0) * inputs["theta_g_uas"]
 
 
+def post_newtonian_parameters(metric_factory):
+    """(gamma, beta) of a metric, read off from what it does in a weak field.
+
+    gamma from the bending of a distant ray, (1 + gamma)/2 = deflection / (4 GM / (c^2 b)); beta from the
+    advance of a wide orbit, (2 + 2 gamma - beta)/3 = advance / (6 pi GM / (c^2 p)).  Each ratio is
+    evaluated at two distances and extrapolated to infinite distance, which leaves an error of about
+    1e-9.  No expansion of the metric is assumed, so the numbers mean something only if the metric has
+    the Newtonian limit (in units GM = c = 1, g_tt -> -(1 - 2/r)).
+    """
+    metric = metric_factory(1.0, 1.0)
+
+    def light(b):
+        return geodesics.light_deflection_infinity(metric, b) * b / 4.0
+
+    def orbit(a, e=0.5):
+        return geodesics.perihelion_advance(metric, a * (1.0 - e), a * (1.0 + e)) * a * (1.0 - e * e) / (6.0 * math.pi)
+
+    far = 1.0e6
+    gamma = 2.0 * (2.0 * light(2.0 * far) - light(far)) - 1.0
+    beta = 2.0 + 2.0 * gamma - 3.0 * (2.0 * orbit(2.0 * far) - orbit(far))
+    return gamma, beta
+
+
 def register(metric_factory, matter=True, light=True, clocks=True, gyros=True, frame_dragging=None):
     """Register the gravity observables of a static metric with pe_theory (see the module docstring)."""
     from pe_theory import Abstain, observable

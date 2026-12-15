@@ -150,6 +150,11 @@ def _refine(rule, reference, floor=0, first=16, limit=2048):
     raise GeodesicError("quadrature did not converge; is the metric analytic along the path?")
 
 
+def _or_zero(angle):
+    """An angle that is zero to the working precision is returned as exactly zero."""
+    return angle if abs(angle) > mp.mpf(10) ** (20 - mp.mp.dps) else mp.mpf(0)
+
+
 def kepler_gm(semi_major_axis_m, period_s):
     """GM from Kepler's third law, 4 pi^2 a^3 / P^2 (exact in the Newtonian limit)."""
     return float(4 * mp.pi ** 2 * mp.mpf(semi_major_axis_m) ** 3 / mp.mpf(period_s) ** 2)
@@ -227,7 +232,7 @@ def light_deflection_infinity(metric, impact_parameter_m, c=None):
     """Total bending, radians, of a ray from infinity to infinity with impact parameter b."""
     b = mp.mpf(impact_parameter_m)
     r0 = _periapsis(metric, b, b)
-    return 2 * _excess_angle(metric, b, r0, mp.pi / 2)
+    return _or_zero(2 * _excess_angle(metric, b, r0, mp.pi / 2))
 
 
 @_precise
@@ -255,8 +260,8 @@ def light_deflection(metric, R_observer_m, elongation_rad, c=None):
     to_infinity = _excess_angle(metric, b, r0, mp.pi / 2)
     to_observer = _excess_angle(metric, b, r0, s_obs, floor=abs(to_infinity))
     if psi < mp.pi / 2:
-        return (psi - (mp.pi / 2 - s_obs)) + to_infinity + to_observer
-    return (psi - (mp.pi / 2 + s_obs)) + to_infinity - to_observer
+        return _or_zero((psi - (mp.pi / 2 - s_obs)) + to_infinity + to_observer)
+    return _or_zero((psi - (mp.pi / 2 + s_obs)) + to_infinity - to_observer)
 
 
 def _leg_time(metric, b, r0, r_end, c):

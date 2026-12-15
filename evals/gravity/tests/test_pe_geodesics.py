@@ -252,9 +252,9 @@ class PhotonSphere(unittest.TestCase):
         with self.assertRaises(g.NoPhotonSphere):
             g.critical_impact_parameter(flat, 1.0, span=(1.5, 1000.0))
         # ... and no bending of light at all, for any observer
-        self.assertLess(abs(g.light_deflection_infinity(flat, 50.0)), 1e-25)
+        self.assertEqual(g.light_deflection_infinity(flat, 50.0), 0.0)
         for degrees in (0.3, 60.0, 90.0, 150.0):
-            self.assertLess(abs(g.light_deflection(flat, 1.0e8, math.radians(degrees))), 1e-25)
+            self.assertEqual(g.light_deflection(flat, 1.0e8, math.radians(degrees)), 0.0)
 
 
 class Conventions(unittest.TestCase):
