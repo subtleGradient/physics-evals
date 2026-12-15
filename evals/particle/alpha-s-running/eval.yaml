@@ -14,7 +14,7 @@ outputs:
     meaning: >
       strong coupling alpha_s(Q) as the experiments quote it: modified-minimal-subtraction scheme, with the
       quarks lighter than Q active except the top quark (five flavours at every scale above the bottom mass)
-    prior: {kind: loguniform, lo: 0.001, hi: 10.0}
+    prior: {kind: loguniform, lo: 1.0e-7, hi: 10.0}
 scoring:
   kind: gaussian
   pass: {p_min: 0.0027}

@@ -37,16 +37,15 @@ mean of the two sides.
 
 | theory | verdict | closeness | χ² (dev, 8 points) | χ² (holdout, 12 points) | response d ln α_s / d ln Q |
 |---|---|---|---|---|---|
-| status-quo (two-loop running, α_s(M_Z) = 0.1206 fitted on dev) | PASS | 99.4% | 2.2 | 7.0 | about −0.6 at the charm scale, −0.10 at 2 TeV (probe median −0.33) |
-| sm-lowest-order (one-loop running, 0.1204 fitted on dev) | PASS | 98.7% | 2.4 | 8.1 | similar |
-| asymmetric-tensor (α_s = mₑc²/Q, no free number) | FAIL | −40% | 3.7 × 10⁵ | 8.5 × 10⁵ | −1 exactly |
+| status-quo (two-loop running, α_s(M_Z) = 0.1206 fitted on dev) | PASS | 99.5% | 2.2 | 7.0 | about −0.6 at the charm scale, −0.10 at 2 TeV (probe median −0.33) |
+| sm-lowest-order (one-loop running, 0.1204 fitted on dev) | PASS | 99.0% | 2.4 | 8.1 | similar |
+| asymmetric-tensor (α_s = mₑc²/Q, no free number) | FAIL | −21% | 3.7 × 10⁵ | 8.5 × 10⁵ | −1 exactly |
 | newton, quark-model-no-colour | ABSTAIN | | | | |
 
 The Cheat Sheet's formula gives 3.7 × 10⁻⁴ at the charm scale (measured 0.45)
 and 2.4 × 10⁻⁷ at 2.1 TeV (measured 0.079): low by three to five orders of
 magnitude, and falling as 1/Q where the data fall as about Q⁻⁰·¹⁴ across the
-ATLAS 13 TeV range (0.0929 at 651 GeV to 0.0793 at 2094 GeV). It lies outside the eval's prior (10⁻³ to 10), hence the negative
-closeness.
+ATLAS 13 TeV range (0.0929 at 651 GeV to 0.0793 at 2094 GeV). The eval's prior (log-uniform from 10⁻⁷ to 10) was widened to contain these values; the closeness is negative because a miss of three to five decades is worse than the average random draw from that prior.
 
 **Known weaknesses.**
 
@@ -71,5 +70,5 @@ closeness.
   has a long-standing method dependence (fixed-order against contour-improved)
   larger than its quoted error.
 
-**Selftest (2026-12-15).** noise: FAIL, closeness −4%, χ²/dof ≈ 3 × 10⁴. oracle:
+**Selftest (2026-12-15).** noise: FAIL, closeness −4%, χ²/dof ≈ 10⁵. oracle:
 PASS at 100% and flagged `lookup-like`. Mutation detected (χ²/dof 32).
