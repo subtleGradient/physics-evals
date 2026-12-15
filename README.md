@@ -21,8 +21,10 @@ records not only how close each answer is but how it was produced.**
 3. Scores are **graded** (closeness, 0–100%) and **strict** (χ² verdict), side by side.
 4. The harness **measures how answers are produced**: numbers carried in the source,
    numbers fitted at run time, response to perturbed inputs, constants consumed.
-5. **Net bits** = what a theory explains − what it had to be told. Noise and lookup
-   tables both score near zero. The top of that column is the goldilocks zone.
+5. Two axes, not one number: **how much a theory reproduces with its own answers**, and **how
+   much it had to be told** (numbers carried, numbers fitted). Noise is low on both; a lookup
+   table is high on both; the zone between memorizing and saying nothing is the upper left of
+   [scoreboard/economy.png](scoreboard/economy.png).
 
 ## The board
 

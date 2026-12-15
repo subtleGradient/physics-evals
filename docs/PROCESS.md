@@ -23,8 +23,8 @@ Not "does it pass everything". For each theory, per commit:
 - coverage: evals answered rather than abstained;
 - closeness, eval by eval (graded);
 - verdicts: FAIL → TENSION → PASS;
-- knob bits and measured degrees of freedom going down;
-- net bits going up.
+- knob bits and numbers fitted at run time going down;
+- cells moving from borrowed to the theory's own.
 
 A change that raises closeness by adding knobs is visible as such. So is a change
 that removes a knob at no cost.

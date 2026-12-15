@@ -105,17 +105,25 @@ length can, which is why everything readable is charged. A passed null test is
 weak evidence on its own; it is the cheapest guess. See [../redteam/](../redteam/)
 for the attempts that shaped these rules.
 
-## One number: net bits
+## Memorizing against saying nothing: two axes
 
-    net bits = gained bits − knob bits − 10 × numbers fitted at run time
+The owner's question is where a theory sits between memorizing results and being
+too loose to test. The board answers with two axes (`scoreboard/economy.png`):
 
-It is a crude description-length balance: what the theory explains minus what it
-had to be told. Noise is near zero because it explains nothing. The oracle is
-negative because it carries every digit it reproduces. A fit with a free number
-per data point is near zero. A short theory that reproduces many precise
-measurements is at the top. That maximum is the goldilocks zone between
-memorizing and saying nothing.
+- **vertical: closeness on the theory's own cells**, averaged over packs. A cell
+  answered by another theory's borrowed module is not the borrower's own. Noise is
+  at the bottom.
+- **horizontal: bits the theory had to be told**: knob bits plus ten bits per number
+  fitted at run time. A lookup table is far to the right.
 
-Its limits: literal counting is a heuristic; bits from different evals are added
-as if independent; 10 bits per fitted number is a convention. Read the columns,
-not only the total.
+The good corner is the upper left.
+
+**Net bits** (gained bits − knob bits − 10 × numbers fitted) is kept as a
+diagnostic. A negative value means a theory carries more than it explains, which
+is how a table shows up. A large positive value mostly means the theory answers an
+eval with many data points: bits are added per datum as if independent, so 2,500
+nuclear masses reproduced to a per cent outweigh every precise single number on
+the board, and a few hundred knob bits cannot offset that. It is not a ranking.
+(The first version of this document called the top of that column "the goldilocks
+zone". The independent review pointed out that it put a mass formula that fails
+every eval second and visible-matter Newton ninth.)
