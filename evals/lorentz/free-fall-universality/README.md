@@ -40,8 +40,9 @@ The honest statuses here are instructive. General relativity does not derive the
 free fall; it assumes it (all matter couples to one metric), and the status-quo manifest says
 `postulated`. Newton took it from pendulum experiments; his zero responds to nothing and is
 flagged `asserted-null`, correctly. A derivation exists only where gravity is built on something
-else: for a massless spin-2 field in a Lorentz-invariant theory, universal coupling follows from
-consistency. A continuum model that wants `derived` here has to show that the force on a defect
+else: for a massless spin-2 field in a Lorentz-invariant quantum theory, universal coupling to
+energy-momentum follows from consistency (Weinberg's theorem; see Jenkins, arXiv:0904.0453, Sec. II,
+who also explains why a gravity that emerges from a medium does not get this for free). A continuum model that wants `derived` here has to show that the force on a defect
 and the resistance of a defect to acceleration are both proportional to its energy, for every
 kind of energy.
 

@@ -73,8 +73,9 @@ interferometer of this kind.
   `nagel2015-cmb` the right ascension is treated as unknown: A is the mean over right ascension and
   the scatter is added to the error. At the printed direction A = (−0.7 ± 1.1) × 10⁻¹²; over all
   right ascensions |A|/σ never exceeds 0.8.
-- *C0 → A.* For a laboratory carried east at the rotation speed the anisotropy is fixed in the
-  laboratory: C = (A/2)(v/c)² at all times. The authors warn that C0 and S0 are the amplitudes "most
+- *C0 → A.* The rotation speed at the laboratory is 2πR sin χ / (sidereal day), with the IAU nominal
+  equatorial radius (from astropy) and the colatitude printed in the paper (37°): 0.280 km/s. For a
+  laboratory carried east at that speed the anisotropy is fixed in the laboratory: C = (A/2)(v/c)² at all times. The authors warn that C0 and S0 are the amplitudes "most
   prone to constant systematic effects"; we use their year-mean and standard error (−0.2 ± 11.7) × 10⁻¹⁸.
 - *Check.* Fitting the ten published year-mean amplitudes of arXiv:1002.1284 with our amplitude
   model gives (3 ± 7) × 10⁻¹² for the published (4 ± 8) × 10⁻¹² (in the paper's sign convention).

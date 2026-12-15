@@ -3,9 +3,10 @@
 Every file here was typed by hand on 2026-12-15 from a PDF supplied by the repository owner
 (`Uploads/35_reference-pdfs-3/` and `Uploads/38_reference-pdfs-4-invalidation-suite/`), read with
 `pdftotext -layout`. Each number carries the page, table or equation it came from as a comment or
-a `where:` field. Nothing here was typed from memory. The typing has been checked once against
-the extracted text by the same context that typed it and **has not yet been checked by a second
-person**, as docs/PROCESS.md requires.
+a `where:` field. Nothing here was typed from memory. The typing is checked by machine: `python3 evals/lorentz/check_typed_numbers.py` rebuilds each
+table row as the paper prints it from the YAML values and finds it in the text extracted from the
+PDF (93 of 93 entries). The YAML and the patterns were written by the same context; the files
+**have not yet been checked by a second reader**, as docs/PROCESS.md requires.
 
 | file | paper | what is taken |
 |---|---|---|

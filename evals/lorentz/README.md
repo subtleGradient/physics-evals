@@ -71,6 +71,10 @@ with page references; the polarization Bayes factors are vendored from the colla
 
     python3 evals/lorentz/check_typed_numbers.py    # every typed table row is found in the PDF as printed (93 of 93)
     python3 evals/lorentz/check_reductions.py       # published summary numbers are reproduced from the typed inputs
+    python3 -m unittest discover -s evals/lorentz/tests   # reductions, ranking of the reference theories, handle behaviour
+
+The builds need `astropy` (for the Earth's nominal radius) and its `erfa` (analytic ephemeris of the
+Earth, no data files) in addition to the harness requirements.
 
 Where an eval needs more than a published number, the reduction is in [`_shared.py`](_shared.py)
 and is described under `theory_laden` and in the eval's README. The places where a choice was made:
