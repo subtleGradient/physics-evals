@@ -1,10 +1,20 @@
 # Observable registry
 
-One row per observable kind. An eval binds an observable to a dataset; a theory
-implements an observable once and is then tested by every eval that uses it.
-Add a row in the same commit as the first eval that uses a new observable.
-Field names carry their units.
+An eval binds an **observable** (a named question with fixed input and output
+fields) to a dataset. A theory implements an observable once and is then tested by
+every eval that uses it. Field names carry their units.
 
-| observable | inputs (main) | outputs | evals |
-|---|---|---|---|
-| `galaxy.rotation_curve` | `radius_kpc[]`, `v_gas_kms[]`, `v_disk_kms[]`, `v_bulge_kms[]`, `upsilon_disk`, `upsilon_bulge`, surface brightnesses, distance, inclination, luminosity, scale length, HI mass | `v_circ_kms[]` | galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner |
+Each pack keeps its own registry; add a row there in the same commit as the first
+eval that uses a new observable.
+
+| pack | registry | what it asks |
+|---|---|---|
+| gravity | [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md) | orbits, light, clocks, gyroscopes and shadows around one body; gravitational-wave speed |
+| lorentz | [lorentz/OBSERVABLES.md](lorentz/OBSERVABLES.md) | the null tests: isotropy, time dilation, dispersion, free fall, wave polarization |
+| cosmology | [cosmology/OBSERVABLES.md](cosmology/OBSERVABLES.md) | distances and expansion rate against redshift |
+| galaxies | [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md) | rotation, acceleration and lensing from the visible matter |
+| atomic | [atomic/OBSERVABLES.md](atomic/OBSERVABLES.md) | levels and ionization energies of one- and two-electron atoms; constants asked as predictions |
+| nuclear | [nuclear/OBSERVABLES.md](nuclear/OBSERVABLES.md) | binding energies, radii, separation energies, nucleon scattering |
+| particle | [particle/OBSERVABLES.md](particle/OBSERVABLES.md) | cross sections, the running coupling, electroweak relations |
+
+`./pe list` prints every eval with its observable.
