@@ -1,0 +1,78 @@
+id: atomic/helium-ionization
+title: Ionization energy of the helium atom (4He ground level, measured)
+question: >
+  A nucleus of charge 2 and the mass of the alpha particle binds two electrons in the ground
+  level 1s2 1S0.  How much energy removes one of them, leaving He+ in its ground level?
+observable: atom.ionization_energy
+inputs:
+  nuclear_charge: charge number Z of the nucleus
+  nuclear_mass_u: mass of the bare nucleus, u
+  nuclear_charge_radius_fm: rms charge radius of the nucleus, fm
+  electrons: number of electrons bound before the ionization
+  n: principal quantum number of the outer electron in the level that is ionized (1 = ground level)
+  l: orbital angular momentum label of that electron (0)
+  multiplicity: 2S + 1 of the level (2 for one electron, 1 for the 1s2 ground level)
+  j: total electronic angular momentum J of the level
+outputs:
+  ionization_energy_ev:
+    unit: eV
+    meaning: energy that removes one electron from the stated level and leaves the ion in its ground level, eV
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+4}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number, 24.587389011(25) eV (1e-9), the only two-electron ionization energy in the ASD table
+    that is flagged as measured.  It is the simplest system in which two electrons interact, so a
+    one-particle picture has to be supplemented by a calculation of their correlation.
+probes:
+  jitter: {inputs: [nuclear_mass_u], rel: 0.001, cases: 1}
+probes_note: >
+  Off-grid questions: 3He, the negative hydrogen ion H- (Z = 1 with two electrons, the electron
+  affinity of hydrogen) and 6Li+.
+data:
+  - path: data/nist-asd/ionization/H-C_ionization_energies_eV.csv
+    sha256: f1a49308b9fd4f0d59e822041102930098f06fc04ca9ae1492d2a9e229c59983
+    source: NIST Atomic Spectra Database ver. 5.12, Ground States and Ionization Energies, H to C (retrieved 2026-12-15)
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024), doi:10.18434/T4W30F"
+  - path: data/nist-asd/ionization/H-C_total_binding_energies_eV.csv
+    sha256: 4f4209a5f941cc971c17b4bb67e30700d1da19b15b1f106cedf61d95f9427d94
+    source: same query, total electronic binding energies (used only to turn atomic masses into nuclear masses)
+    cite: NIST ASD ver. 5.12
+  - path: data/nist-asd/NOTES.md
+    sha256: 27902349dafcf01ff50921a4ce59ab56e2609c0383bd642978d3b5f4efd27637
+    source: notes printed by ASD above the level tables (isotope of each spectrum; which limits are theoretical)
+    cite: NIST ASD ver. 5.12
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (proton and alpha-particle mass and radius, electron mass in u; deuteron and helion for probes)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic masses of 6,7Li, 9Be, 10,11B, 12C)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (rms charge radii of 3He, 6,7Li, 9Be, 10,11B, 12C)
+    cite: "Angeli and Marinova, At. Data Nucl. Data Tables 99, 69 (2013)"
+theory_laden:
+  - "ASD lists the value without brackets and attributes it (ref. L17714; He I note in data/nist-asd/NOTES.md)
+    to Kandula et al. 2010, an extreme-ultraviolet frequency-comb measurement.  An ionization threshold is not
+    observed directly: such a value is a measured transition frequency from the ground level to an excited
+    level plus the binding energy of that excited level, and the latter is taken from calculation or from
+    Rydberg-series data.  The paper is not on this machine, so the size of that added term's theoretical
+    content is not quantified here; excited-level binding energies are far less sensitive to two-electron
+    correlation and QED than the ground level is."
+  - "The measurement was corrected by its authors for Doppler, ac-Stark and ionization-induced shifts and
+    phase errors of the comb amplification, using standard theory."
+  - "Hyperfine structure is absent (4He has no nuclear spin); the value refers to the isotope 4He."
+  - "Inputs.  Nuclear masses: proton and alpha particle from CODATA 2022; for 7Li, 9Be, 11B, 12C the AME2020
+    atomic mass minus Z electron masses plus the total electronic binding energy (NIST) over c^2, which uses
+    E = m c^2.  Rms charge radii: CODATA 2022 for the proton and the alpha particle (from muonic atoms read
+    through QED), Angeli and Marinova 2013 for the others (electron scattering and muonic X-rays).  The
+    isotope to which each ASD value refers (1H, 4He, 7Li, 9Be, 11B, 12C) is taken from the notes ASD prints
+    with the level tables of the same elements."
+status_quo_note: >
+  The standard calculation (non-relativistic variational energy, finite nuclear mass, relativistic and QED
+  corrections through alpha^5 and beyond) agrees with the measurement within its uncertainty.  What the
+  status-quo theory of this repository does and how close it gets is in the README.

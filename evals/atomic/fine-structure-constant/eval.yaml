@@ -1,0 +1,48 @@
+id: atomic/fine-structure-constant
+title: The fine-structure constant, asked as a prediction (CODATA 2022)
+question: >
+  What is the value of the fine-structure constant, the dimensionless strength of the
+  electromagnetic interaction at low energy?  No input is given: the number has to come out of
+  the theory.
+observable: constants.alpha
+inputs: {}
+outputs:
+  alpha:
+    unit: "1"
+    meaning: fine-structure constant alpha = e^2 / (4 pi epsilon_0 hbar c), about 1/137
+    prior: {kind: loguniform, lo: 1.0e-4, hi: 1.0}
+forbidden_constants: [alpha, epsilon_0, mu_0, R_inf, a_0]
+forbidden_note: >
+  A theory that takes alpha from experiment cannot be said to predict it; the harness refuses it as
+  circular (harness/run.py checks the theory's whole list of consumed constants, across all its modules).
+  Four other harness constants are alpha in disguise, given the exact h, c and e of the SI and the measured
+  electron mass: epsilon_0 = e^2 / (2 alpha h c), mu_0 = 2 alpha h / (e^2 c), R_inf = alpha^2 m_e c / (2 h),
+  a_0 = hbar / (alpha m_e c).  They are forbidden for the same reason.
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number, 7.2973525643(11)e-3 (1.6e-10).  The logarithmic prior spans four decades: knowing only
+    that alpha is a small coupling, a guess is worth nothing; three correct digits are worth about a
+    third of the scale.
+data:
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt
+    cite: "Mohr, Newell, Taylor and Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The CODATA value is the output of a least-squares adjustment, not one measurement.  It rests mainly on
+    (a) atom-recoil measurements of h/m for Rb and Cs combined with the Rydberg constant and mass ratios, which
+    use only non-relativistic kinematics, photon momentum h/lambda and the QED-based value of R_inf, and
+    (b) the electron magnetic-moment anomaly combined with the QED series for a_e.  A theory that changes QED
+    at the 1e-10 level would change the value extracted in (b) and, through R_inf, slightly in (a)."
+  - "alpha is taken to be one universal number at zero momentum transfer.  A theory in which the coupling
+    differs between systems or runs differently has to say which quantity it predicts."
+  - "The prior is a convention.  With a linear prior on 1/alpha from 1 to 1000 the closeness of an answer of
+    exactly 1/137 would be about the same fraction; the verdict does not depend on the prior."
+status_quo_note: >
+  The Standard Model does not predict alpha; it is an input.  The status-quo theory therefore does not
+  implement this observable and shows as ABSTAIN.  Any theory that lists alpha (or an equivalent constant)
+  among the constants it consumes is refused as circular.  No accepted theory passes; the eval exists so
+  that a claimed derivation of alpha has a place where it is checked structurally (is it circular?) and
+  numerically (to 1.6e-10).

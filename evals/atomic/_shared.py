@@ -205,3 +205,26 @@ def light_nucleus(ctx, name):
     if name == "helion":
         return {"mass_u": constants["helion mass in u"][0], "radius_fm": iaea_charge_radius_fm(ctx, 2, 3)[0]}
     raise KeyError(name)
+
+
+def ionization_inputs(nuc, z, electrons, n, l, multiplicity, j):
+    """Inputs of atom.ionization_energy; (n, l) label the outer electron, (multiplicity, j) the level."""
+    return {
+        "nuclear_charge": z, "nuclear_mass_u": nuc["mass_u"], "nuclear_charge_radius_fm": nuc["radius_fm"],
+        "electrons": electrons, "n": n, "l": l, "multiplicity": multiplicity, "j": j,
+    }
+
+
+def ground_ionization_case(ctx, z, electrons, table):
+    """Case for the ground level of a one- or two-electron ion from the ASD ionization table."""
+    row = table[(z, electrons)]
+    nuc = nucleus(ctx, z)
+    labels = (1, 0, 2, 0.5) if electrons == 1 else (1, 0, 1, 0)
+    return {
+        "id": row["spectrum"].replace(" ", "-"),
+        "inputs": ionization_inputs(nuc, z, electrons, *labels),
+        "targets": {"ionization_energy_ev": row["ionization_energy_ev"]},
+        "sigma": {"ionization_energy_ev": row["unc_ev"]},
+        "meta": {"flag": row["flag"], "reference": row["reference"], "isotope": nuc["isotope"],
+                 "mass_source": nuc["mass_source"], "radius_source": nuc["radius_source"]},
+    }
