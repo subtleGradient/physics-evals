@@ -1,0 +1,65 @@
+id: cosmology/desi-dr1-bao
+title: Baryon acoustic oscillation distances, shape (DESI DR1)
+question: >
+  The acoustic feature in the clustering of galaxies, quasars and intergalactic gas is a ruler of one comoving
+  length, seen across and along the line of sight at seven redshifts from 0.3 to 2.33.  How do its angular
+  size and its extent in redshift change with redshift?  The first year of DESI; the length of the ruler is
+  not asked.
+counts: false
+counts_note: >
+  Shown but not summed: the DR1 sample is contained in DR2, which cosmology/desi-dr2-bao counts.  Kept
+  because DR1 is the data set the asymmetric-tensor manuscripts quote, and to show how a verdict moves
+  when the same survey triples its data.
+observable: cosmo.bao
+inputs:
+  z_eff: effective redshift of each measurement (array)
+  quantity: >
+    which distance each element asks for (array of strings): DM_over_rd, the transverse comoving distance
+    (angle subtended by the ruler); DH_over_rd, the radial distance per unit redshift, c/H (redshift extent of the
+    ruler); DV_over_rd, the volume average (z DM^2 DH)^(1/3)
+outputs:
+  distance_over_rd:
+    unit: "1"
+    meaning: >
+      the requested distance divided by the length of the ruler, or in any unit of the theory's choice: one
+      common factor for the whole survey is profiled by the scorer
+    prior: {kind: loguniform, lo: 1.0, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 in log10 with the published covariance after profiling one common scale: 12 numbers, 11 degrees of
+    freedom.  Flat Lambda-CDM with its one shape parameter fitted to these data gives 12.66 (DESI Collaboration
+    2024, Sec. 3.2), which this eval reproduces.
+probes:
+  jitter: {inputs: [z_eff], rel: 0.001, cases: 1}
+data:
+  - path: data/desi-bao/dr1/desi_2024_gaussian_bao_ALL_GCcomb_mean.txt
+    sha256: dd2873a0b88459a491af3c0c0307ba059f62df9211d5b976760f310565a1be68
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "DESI Collaboration 2024, arXiv:2404.03002, Table 1"
+  - path: data/desi-bao/dr1/desi_2024_gaussian_bao_ALL_GCcomb_cov.txt
+    sha256: bbafa9074b51cf1a45e0d10e4f37db8c0e80a5d1d1788857abb7fc49fb21abcc
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "DESI Collaboration 2024, arXiv:2404.03002, Table 1 (correlation coefficients)"
+theory_laden:
+  - "The ruler is free.  The data are distances in units of the sound horizon r_d; the scorer profiles one
+    common multiplicative factor (an additive constant in log10, which is why the prior is loguniform), so no
+    theory has to compute r_d or H0 and none is tested on them.  What is tested: the shape of the distance-
+    redshift relation and the ratio of transverse to radial distance at each redshift (Alcock-Paczynski)."
+  - "A standard ruler is assumed to exist: a feature of one fixed comoving length at every redshift, the same
+    along and across the line of sight.  A theory without such a feature, or with a ruler that evolves, has no
+    natural answer."
+  - "Fiducial cosmology.  Redshifts and angles are turned into comoving separations with a fiducial flat
+    Lambda-CDM model, and the acoustic feature is located by dilating a template computed in that model (a
+    linear power spectrum with its own sound horizon).  The measured numbers are the two dilation factors times
+    the fiducial distances.  The collaboration tests that the result does not depend on the fiducial model for
+    models near it and assigns 0.1-0.2% for that; a theory far from Lambda-CDM is outside what was tested."
+  - "Reconstruction.  Before the fit the galaxy field is moved back along displacements computed with a
+    fiducial growth rate and galaxy bias (linear theory of structure growth in general relativity)."
+  - "The covariance is a Gaussian summary of the posteriors, built from mock catalogues generated in the
+    fiducial model, with systematic errors added.  It is linearised in log10 by the scorer; with errors of 0.7-4%
+    this changes the chi2 of a good fit by a few percent (DESI DR2: 10.79 against 10.83 with the exact
+    linear-space profile; DR1: 12.79 against 13.21) and that of a badly failing fit by up to a third."
+  - "The highest-redshift point is from the Lyman-alpha forest (z = 2.33), a different technique: absorption in
+    quasar spectra with fitted continua, modelled metal lines and damped systems, and no reconstruction."
