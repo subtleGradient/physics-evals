@@ -101,3 +101,10 @@ def lensing_acceleration(inputs, ctx):
     g_bar = np.asarray(inputs["g_bar_m_s2"], dtype=float)
     x = 1.0 / np.sqrt(g_bar / ctx.parameters["a0_m_s2"])
     return {"g_lens_m_s2": g_bar * lensing_ratio(x, lambda r: nu(1.0 / r ** 2))}
+
+
+@observable("lensing.mass_ratio")
+def lensing_mass_ratio(inputs, ctx):
+    """By the assumption stated at the top, light follows the potential of g as in general relativity,
+    so the lensing mass equals the dynamical mass whatever the value of g."""
+    return {"lensing_to_dynamical_mass_ratio": np.ones(len(inputs["sigma_star_kms"]))}

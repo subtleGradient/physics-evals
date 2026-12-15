@@ -33,3 +33,9 @@ observables:
     note: >
       Two assumptions are added to evaluate the stated integral for a stacked sample: the index is integrated
       as if spherical, and all lenses are randomly oriented rotating discs (mean sin I = pi/4).
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    from:
+      - "n_iso = (1 - 2 G M_bar/(r c^2))^-1 gives the deflection 4 G M/(b c^2); no anomalous term for dispersion-supported systems"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1760

@@ -101,3 +101,12 @@ def lensing_acceleration(inputs, ctx):
     ring = np.arccos(safe) + safe / np.sqrt(1.0 - safe ** 2)
     anomalous = np.where(inside, (math.pi / 4.0) * (2.0 * v_squared / (math.pi * radius)) * ring, 0.0)
     return {"g_lens_m_s2": (4.0 / math.pi) * g_bar + anomalous}
+
+
+@observable("lensing.mass_ratio")
+def lensing_mass_ratio(inputs, ctx):
+    """The isotropic index n_iso = (1 - 2 G M / (r c^2))^-1 (P#L1741-L1744) bends a ray of impact parameter b
+    by Int grad_perp(n) dl = 4 G M / (b c^2), the general-relativistic value, for the same M that attracts
+    matter in the Newtonian zone.  A dispersion-supported galaxy has no polarised shear (step 10, P#L1759),
+    so no anomalous term enters: the ratio is 1."""
+    return {"lensing_to_dynamical_mass_ratio": np.ones(len(inputs["sigma_star_kms"]))}

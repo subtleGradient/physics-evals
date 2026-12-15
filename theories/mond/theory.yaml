@@ -43,6 +43,10 @@ observables:
     status: postulated
     module: modules/galaxies.py
     from: [g = nu(g_N/a0) g_N for a point mass, "light follows the same potential as in general relativity (assumed)"]
+  lensing.mass_ratio:
+    status: postulated
+    module: modules/galaxies.py
+    from: ["light follows the same potential as in general relativity (assumed, not derived)"]
 references:
   - Milgrom 1983, ApJ 270, 365
   - McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the interpolating function)

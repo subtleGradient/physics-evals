@@ -92,3 +92,8 @@ observables:
     module: modules/galaxies.py
     from: [general-relativistic thin lens, baryonic point mass plus one NFW halo per lens]
     note: one-halo term only; the contribution of neighbours and of the mean matter density is not modelled
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    from: [general relativity, gamma = 1]
+    note: no number enters; dark matter drops out of the ratio

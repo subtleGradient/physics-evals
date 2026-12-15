@@ -44,3 +44,9 @@ def lensing_acceleration(inputs, ctx):
     """
     g_bar = np.asarray(inputs["g_bar_m_s2"], dtype=float)
     return {"g_lens_m_s2": 0.5 * (4.0 / math.pi) * g_bar}
+
+
+@observable("lensing.mass_ratio")
+def lensing_mass_ratio(inputs, ctx):
+    """Corpuscular light falls like matter: half the relativistic deflection for the same mass, at any scale."""
+    return {"lensing_to_dynamical_mass_ratio": np.full(len(inputs["sigma_star_kms"]), 0.5)}

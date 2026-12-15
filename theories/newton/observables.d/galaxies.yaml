@@ -15,3 +15,7 @@ observables:
     status: derived
     module: modules/galaxies.py
     note: corpuscular light (Soldner), half the relativistic deflection, by the visible matter taken as a point mass
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    note: corpuscular light (Soldner) is deflected half as much as in general relativity by the same mass

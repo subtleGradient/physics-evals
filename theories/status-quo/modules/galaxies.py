@@ -169,3 +169,11 @@ def lensing_acceleration(inputs, ctx):
             c = 10.0 ** log_conc
             store[chosen] = g_bar[chosen] * lensing_ratio(radius, lambda r, c=c: 1.0 + (gm_halo / gm_baryon) * mu(c * r / r200) / mu(c))
     return {"g_lens_m_s2": central}, {"sigma": {"g_lens_m_s2": 0.5 * np.abs(high - low)}}
+
+
+@observable("lensing.mass_ratio")
+def lensing_mass_ratio(inputs, ctx):
+    """Light is deflected by the sum of the two metric potentials, which are equal for slowly moving
+    matter (post-Newtonian gamma = 1), so the mass that bends light is the mass that binds the stars.
+    Dark matter contributes equally to both and drops out of the ratio."""
+    return {"lensing_to_dynamical_mass_ratio": np.ones(len(inputs["sigma_star_kms"]))}
