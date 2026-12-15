@@ -1,0 +1,33 @@
+name: eds
+version: "0.1"
+kind: historical
+summary: >
+  Einstein-de Sitter: general relativity on a spatially flat universe that contains only pressureless
+  matter at the critical density, with no cosmological constant.  The standard cosmological model from the
+  1930s until 1998; it has no free shape parameter.  Kept as a calibrated failure: the supernova Hubble
+  diagram excluded it.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: H0_km_s_mpc
+    value: 48.0
+    status: fitted
+    fitted_on: [cosmology/cosmic-chronometers]
+    note: >
+      Hubble constant, km/s/Mpc; the theory's only number, used only by cosmo.hubble_rate.  Generalised
+      least squares on the whole eval (derivations/fit_h0.py): 47.5 +- 2.8.
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    note: no parameter; the supernova absolute magnitude is profiled by the eval
+  cosmo.bao:
+    status: derived
+    module: modules/cosmology.py
+    note: no parameter; the ruler length is profiled by the eval
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0 fitted
+references:
+  - Einstein & de Sitter 1932, Proc. Natl. Acad. Sci. 18, 213
