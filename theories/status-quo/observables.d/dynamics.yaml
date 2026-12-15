@@ -1,6 +1,6 @@
 # Dynamics pack (evals/dynamics): general relativity where gravity moves.  Owner: pk-dynamics.
 # No parameters of its own; orbit.anomalous_acceleration reads Omega_m and H0_km_s_mpc from _shared.yaml.
-constants: [c, pc]
+constants: [c, pc, day, julian_year]
 observables:
   gw.speed:
     status: derived
@@ -12,3 +12,16 @@ observables:
     module: modules/dynamics.py
     from: ["Schwarzschild-de Sitter metric in the Newtonian limit", "flat Lambda-CDM parameters of _shared.yaml (fitted to the cosmology pack)"]
     note: a push Omega_Lambda H0^2 r, nine orders of magnitude below the planetary bounds
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["first post-Newtonian two-body problem: masses from the periastron advance and the Einstein delay or the Shapiro shape",
+           "Einstein's quadrupole formula, averaged over the Kepler orbit by Fourier series"]
+    note: >
+      Leading order on both counts.  The second post-Newtonian and spin-orbit parts of the advance and the
+      next order of the radiation reaction, each about 2k = 2e-5 of the answer, are returned as sigma.
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Kepler's third law for the masses", "first post-Newtonian timing formula (Damour & Deruelle)"]
+    note: periastron advance, Einstein delay and Shapiro range of a binary; truncation stated as sigma
