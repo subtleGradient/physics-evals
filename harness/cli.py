@@ -2,6 +2,7 @@
 import argparse
 import fnmatch
 import json
+import os
 import sys
 import time
 
@@ -70,7 +71,9 @@ def command_run(arguments):
             if result["score"]["all"]["n"] and result["score"]["all"]["n"] <= 200:
                 # Small evals keep what the theory actually answered, next to the score.
                 slim["answers"] = {case_id: answer.get("outputs") for case_id, answer in answers.items() if "outputs" in answer}
-            path.write_text(json.dumps(slim, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            temporary = path.with_suffix(f".tmp{os.getpid()}")
+            temporary.write_text(json.dumps(slim, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            os.replace(temporary, path)         # atomic: a scoreboard built meanwhile never reads half a file
             score = result["score"]["all"]
             flags = f"  [{', '.join(result['flags'])}]" if result["flags"] else ""
             if score["verdict"] in ("ABSTAIN", "ERROR"):
