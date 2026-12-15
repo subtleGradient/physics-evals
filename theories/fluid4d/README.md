@@ -139,11 +139,16 @@ the independent review ([../../review/](../../review/)).
    The weak-lensing relation passes at 1.55, where the status quo's halo recipe
    fails; that recipe is flagged `approximate` and the source paper finds that a full
    ΛCDM mock reproduces the measurement.
-4. **It inherits the Hubble tension** (3.9σ against the Cepheid distance ladder)
+4. **Galaxy clusters are expected to kill P6, and no eval here asks.** A universal
+   response ν(g_N/a₀) is known from the literature to fall short of the measured
+   accelerations in clusters by about a factor of two. No cluster profile data are on
+   this machine, so the board cannot show it; it is the cheapest missing test of this
+   model and the first dataset to ask for.
+5. **It inherits the Hubble tension** (3.9σ against the Cepheid distance ladder)
    with the ΛCDM background.
-5. **Hydrogen to five digits of ten; nothing on fine structure, the Lamb shift,
+6. **Hydrogen to five digits of ten; nothing on fine structure, the Lamb shift,
    helium, nuclei, charges or the particle spectrum.**
-6. **The primordial tilt** passes (0.9650 ± 0.0032 against 0.9649 ± 0.0042), for any
+7. **The primordial tilt** passes (0.9650 ± 0.0032 against 0.9649 ± 0.0042), for any
    N between 50 and 60. The module first used the leading-order 1 − 2/N (0.9636) and
    was refined to the full slow-roll expression after its first score; both pass.
 
