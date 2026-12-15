@@ -3,8 +3,8 @@ title: Two-nucleon gaps, the second differences of the mass surface (AME2020)
 question: >
   Take two neutrons away from a nucleus, then add two to it: how much more does
   the first cost than the second returns?  And the same for protons.  On a smooth
-  mass surface this second difference is small and featureless; nature shows
-  peaks of 4 to 8 MeV at particular numbers.  The theory is told Z and N.
+  mass surface this second difference varies slowly and has no features; nature
+  shows peaks of several MeV at particular numbers.  The theory is told Z and N.
 observable: nucleus.shell_gaps
 inputs:
   Z: number of protons
@@ -51,6 +51,6 @@ theory_laden:
     alpha-conjugate nuclei, the N = Z line); calling it a 'shell gap' is an interpretation, the number is not."
   - Cases that share a mass are not statistically independent.
 status_quo_note: >
-  Any smooth mass formula predicts 0.5 to 2 MeV everywhere, falling slowly with A.  Reproducing the peaks
-  requires shell structure: single-particle levels in a mean field with a strong spin-orbit term, or a
+  A smooth mass formula predicts a slowly varying value (several MeV in light nuclei, about 0.6 MeV near
+  lead) with no peaks.  Reproducing the peaks requires shell structure: single-particle levels in a mean field with a strong spin-orbit term, or a
   mass formula with magic numbers put in by hand.

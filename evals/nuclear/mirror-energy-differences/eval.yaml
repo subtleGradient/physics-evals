@@ -40,8 +40,8 @@ data:
     cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
 theory_laden:
   - "Atomic masses: B(Z,N) - B(N,Z) = M(N,Z) - M(Z,N) + (N - Z) [M(n) - M(1H)], so the neutron-hydrogen mass
-    difference has been taken out and the electron-binding difference of the two atoms is left in (below 1 keV
-    for A = 3, a few keV at A = 60)."
+    difference has been taken out and the electron-binding difference of the two atoms is left in (about 0.05 keV
+    for A = 3, a few keV per unit of N - Z at A = 60)."
   - Masses from the AME least-squares adjustment (relativistic kinematics, E = mc^2).
   - All 112 pairs with both members experimental are used (A = 3 to 75, N - Z = 1 to 5), including pairs
     whose proton-rich member is unbound to proton emission, where the mass is a resonance energy

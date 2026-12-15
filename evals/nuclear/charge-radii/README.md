@@ -28,6 +28,17 @@ the dev split of another nuclear eval.
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
 
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | rms residual, dev / holdout | within its own ± (χ²/dof all / holdout), vagueness | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` (r₀ only) | FAIL | 64.6% (65.7%) | 0.125 / 0.102 fm | PASS (0.94 / 0.68), 52% | 907 |
+| `status-quo` (4 fitted numbers, A ≥ 17) | FAIL | 82.4% (83.9%) | 0.027 / 0.027 fm | PASS (0.69 / 0.57), 27% | 884 of 907 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 1.6% overall; 63% on the 22 it answers | 0.071 fm on those 22 | – | 22, flagged lookup-like |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
+Selftest: noise FAIL (closeness 0%), oracle PASS and flagged lookup-like, mutation detected.
+
 **Known weaknesses.**
 
 - "Measured radius" is the end of a long reduction (see `theory_laden`): QED in a

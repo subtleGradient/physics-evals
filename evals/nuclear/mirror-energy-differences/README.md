@@ -31,6 +31,18 @@ the dev split of another nuclear eval.
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
 
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | rms residual, dev / holdout | within its own ± (χ²/dof all / holdout), vagueness | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` (Coulomb term derived from r₀, classical Z²) | FAIL | 22.5% (22.3%) | 2.58 / 2.58 MeV | PASS (0.98 / 0.99), 82% | 112 |
+| `status-quo` (fitted Z(Z−1) and exchange terms, A ≥ 17) | FAIL | 31.6% (31.4%) | 0.61 / 0.59 MeV | PASS (0.97 / 0.94), 48% | 86 of 112 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 1.4% | +0.005 MeV (³H–³He), +0.143 MeV (⁷Li–⁷Be) | – | 2, flagged lookup-like |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
+For ³H–³He (0.7638 MeV) the classical drop gives 1.46 MeV. Selftest: noise FAIL
+(closeness −2%), oracle PASS and flagged lookup-like, mutation detected.
+
 **Known weaknesses.**
 
 - The proton-rich member is often unbound; its "mass" is a resonance energy and is

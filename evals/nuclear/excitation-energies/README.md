@@ -31,6 +31,15 @@ every state a factor of 2 off would score 6%, 10% off 26%, 1% off 49%.
 **Probes.** Integer inputs, so no jitter; twelve off-grid questions (the lowest 2⁺ of
 even–even nuclei that are not in this eval's files).
 
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | how far off | within its own ± | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` (harmonic surface phonons, no number fitted to spectra) | FAIL | 2.4% (4.6%) | median ratio to experiment 2.7; rms of ln ratio 1.12 dev, 0.97 holdout | PASS (χ²/dof 0.96), vagueness 99% | 47 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 1.8% | ⁸Be 2⁺ +9.6%, ¹²C 2⁺ −6.4%, ¹²C 0⁺₂ +9.4% | – | 3, flagged lookup-like |
+| `status-quo` | ABSTAIN (shell model not implemented) | | | | |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
 **Known weaknesses.**
 
 - Fifteen nuclei chosen because their level files were supplied and because they

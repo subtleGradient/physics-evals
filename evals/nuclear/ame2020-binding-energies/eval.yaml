@@ -45,8 +45,8 @@ data:
     cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
 theory_laden:
   - "Atomic, not nuclear, masses: B as defined by AME uses the masses of neutral atoms, so it contains the
-    difference between the electron binding energy of the atom and of Z hydrogen atoms (about 14.4 Z^2.39 eV:
-    0.03 MeV at Z = 20, 0.7 MeV at Z = 92).  It is not removed here, because removing it needs an atomic
+    difference between the electron binding energy of the atom and of Z hydrogen atoms (roughly 14.4 Z^2.39 eV,
+    the estimate AME itself uses, quoted here from memory: about 0.02 MeV at Z = 20 and 0.7 MeV at Z = 92).  It is not removed here, because removing it needs an atomic
     calculation; a theory that aims below 1 MeV in heavy nuclei must add it."
   - The masses are the output of the AME least-squares adjustment of mass links (Penning-trap frequency
     ratios, reaction and decay energies), which assumes special-relativistic kinematics, energy conservation

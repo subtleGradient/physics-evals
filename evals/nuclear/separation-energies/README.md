@@ -33,6 +33,19 @@ of measured values cannot.
 
 Because a case involves two nuclides, half of the cases (2363 of 4736) are held out.
 
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | rms residual, dev / holdout | within its own ± (χ²/dof all / holdout), vagueness | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` | FAIL | 44.8% (45.1%) | 1.55 / 1.23 MeV | PASS (0.86 / 0.66), 73% | 4736 |
+| `status-quo` | FAIL | 52.1% (52.6%) | 0.49 / 0.44 MeV | PASS (0.86 / 0.79), 56% | 4601 of 4736 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 0.2% | 1.36 MeV on its 20 values | – | 20, flagged lookup-like |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
+The drop loses 6 points of closeness going from total binding energies (50.6%) to
+their first differences (44.8%); the formula with shell terms loses 8 (60.0% to 52.1%).
+Selftest: noise FAIL (closeness 0%), oracle PASS and flagged lookup-like, mutation detected.
+
 **Known weaknesses.**
 
 - AME's own separation-energy table (rct2.mas20) uses the full covariance and is

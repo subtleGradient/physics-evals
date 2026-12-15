@@ -29,6 +29,19 @@ the dev split of another nuclear eval.
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
 
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | rms residual, dev / holdout | within its own ± (χ²/dof all / holdout), vagueness | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` | FAIL | 20.9% (20.3%) | 11.3 / 11.9 MeV | **FAIL** (12 / 13), 78% | 71 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 9.3% overall; 29% on the 15 it answers | 1.22 MeV on those 15 (the drop: 2.87 MeV on the same) | – | 15, flagged lookup-like |
+| `status-quo` | ABSTAIN (few-body calculation not implemented) | | | | |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
+The drop formula fails here even by its own stated error, which is the point of keeping
+the eval separate. Selftest: noise FAIL (closeness 4% in one draw, −1% in another; 71
+cases), oracle PASS and flagged, mutation detected.
+
 **Known weaknesses.**
 
 - 71 cases, 17 of them held out: the holdout is small.

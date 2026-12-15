@@ -5,7 +5,7 @@ The theory is told Z and N and nothing else, and returns the total binding energ
 
 **Why this eval.** It is the oldest quantitative success of continuum mechanics in
 subatomic physics: an incompressible charged drop with surface tension, plus two
-quantum terms, reproduces 2477 numbers spanning 100 to 2000 MeV to about 3 MeV with
+quantum terms, reproduces 2477 numbers spanning 87 to 1959 MeV to about 3 MeV with
 five coefficients. It is also where every later refinement was paid for in fitted
 numbers, so it is the place to count them.
 
@@ -43,6 +43,21 @@ the dev split of another nuclear eval.
 **Probes.** The inputs are integers, so the jitter probe does not apply. `build.py` returns
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
+
+**What the theories score (2026-12-15).**
+
+| theory | strict verdict | closeness (holdout) | rms residual, dev / holdout | within its own ± (χ²/dof all / holdout), vagueness | answered |
+|---|---|---|---|---|---|
+| `liquid-drop` (5 fitted numbers) | FAIL | 50.6% (50.8%) | 3.34 / 3.19 MeV | PASS (0.99 / 0.93), 56% | 2477 |
+| `status-quo` (11 fitted + 8 magic numbers) | FAIL | 60.0% (60.4%) | 1.12 / 1.03 MeV | PASS (0.98 / 0.88), 47% | 2477 |
+| `asymmetric-tensor-tables` (lookup) | FAIL | 0.1% | 14.0 MeV on its 8 nuclides | – | 8, flagged lookup-like |
+| `asymmetric-tensor`, `newton` | ABSTAIN | | | | |
+
+The eval ranks the drop below the drop-plus-shells formula by 9 points of closeness, on
+the holdout as on the dev split, and both stated errors survive the holdout. The
+published state of the art (rms 0.3 to 0.6 MeV with 15 to 30 fitted numbers) is not
+implemented and would score higher than either. Selftest: noise FAIL (closeness 0%), oracle PASS and
+flagged lookup-like, mutation detected.
 
 **Known weaknesses.**
 

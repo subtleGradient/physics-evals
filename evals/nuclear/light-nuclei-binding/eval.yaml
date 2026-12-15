@@ -37,7 +37,7 @@ data:
     cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
 theory_laden:
   - "Atomic masses: B contains the electron-binding difference between the atom and Z hydrogen atoms
-    (65 eV for helium, 1.9 keV for oxygen).  Far below any theory's accuracy here, but far above the
+    (about 50 eV for helium, about 2 keV for oxygen).  Far below any theory's accuracy here, but far above the
     experimental error."
   - The masses are the output of the AME least-squares adjustment (Penning-trap ratios, reaction and decay
     energies), which assumes relativistic kinematics and E = mc^2.
