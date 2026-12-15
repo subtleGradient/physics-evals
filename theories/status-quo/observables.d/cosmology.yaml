@@ -1,0 +1,16 @@
+# Flat Lambda-CDM background.  Parameters Omega_m and H0_km_s_mpc are declared in _shared.yaml.
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: [general relativity, Friedmann equation for matter + Lambda, flatness]
+    note: shape fixed by Omega_m (fitted); the absolute magnitude of a supernova is not predicted
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from: [general relativity, Friedmann equation for matter + Lambda, flatness]
+    note: shape fixed by Omega_m (fitted); the sound horizon r_d is not computed, the eval profiles the scale
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0 and Omega_m fitted

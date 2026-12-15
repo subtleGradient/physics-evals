@@ -1,14 +1,20 @@
 # Parameters of the status-quo theory that more than one pack reads.
-# Owner: pk-cosmo.  Values are fitted by theories/status-quo/derivations/fit_cosmology.py;
-# the numbers below are PROVISIONAL until that script's output is recorded here.
+# Owner: pk-cosmo.  Fitted by theories/status-quo/derivations/cosmology_fit.py (output in cosmology_fit.md);
+# values are rounded to the coarsest decimal place whose rounding error is below a fifth of the 1-sigma
+# uncertainty of the fit.
 parameters:
   - name: Omega_m
-    value: 0.31
+    value: 0.304
     status: fitted
-    fitted_on: [provisional]
-    note: matter density parameter of flat Lambda-CDM today (Omega_Lambda = 1 - Omega_m)
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/desi-dr2-bao, cosmology/cosmic-chronometers]
+    note: >
+      matter density parameter of flat Lambda-CDM today (Omega_Lambda = 1 - Omega_m); joint fit 0.3044 +- 0.0079.
+      The supernovae alone prefer 0.331 +- 0.018 and DESI DR2 BAO alone 0.298 +- 0.009; one value has to serve both.
   - name: H0_km_s_mpc
     value: 68.0
     status: fitted
-    fitted_on: [provisional]
-    note: Hubble constant, km/s/Mpc
+    fitted_on: [cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/desi-dr2-bao]
+    note: >
+      Hubble constant, km/s/Mpc; joint fit 68.4 +- 4.0.  Only the cosmic chronometers constrain it here (the
+      supernova and BAO evals profile their absolute scales), so this is neither the distance-ladder value
+      (about 73) nor the CMB value (about 67), and its uncertainty covers both.
