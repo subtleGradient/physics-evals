@@ -56,6 +56,13 @@ Pantheon+ supernovae an empty universe passes absolutely and loses to ΛCDM by
 **Holdout.** Scores are also reported on a fixed pseudo-random share of cases
 that parameter fits must not use (`./pe dev-data EVAL` prints the rest).
 
+**Marginal.** A verdict is marked marginal, and a marginal PASS is not counted as
+a pass, when the held-out cases give a different verdict, or when a
+median-over-cases statistic has a bootstrap interval that straddles its band
+edge. (The independent review found fluid4d at PASS and the status quo at TENSION
+on rotation curves with medians of 1.83 and 2.11 against an edge of 2.0, and all
+three contenders at TENSION on the holdout.)
+
 **Counted and uncounted evals.** An eval marked `counts: false` is shown but not
 summed into a theory's totals, because another eval already counts its data.
 

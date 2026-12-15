@@ -38,7 +38,7 @@ observables:
   galaxy.tully_fisher:
     status: derived
     module: modules/galaxies.py
-    from: [deep limit of the law for an isolated mass, V^4 = a0 G M]
+    from: ["g = nu(g_N/a0) g_N at the outermost measured radius (tends to V^4 = a0 G M far outside an isolated mass)"]
   lensing.galaxy_acceleration:
     status: postulated
     module: modules/galaxies.py

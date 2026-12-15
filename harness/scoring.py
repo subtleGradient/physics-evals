@@ -144,6 +144,17 @@ def noise_floor(position, width, sigma):
     return np.clip(expected, 0.0, np.maximum(0.0, np.log2(width / sigma)))
 
 
+def median_interval(values, draws=400):
+    """Central 68% bootstrap interval of the median over cases (fixed seed): how firmly a
+    median-over-cases verdict sits on one side of its band edge."""
+    if len(values) < 5:
+        return None
+    rng = np.random.default_rng(20261215)
+    values = np.asarray(values, dtype=float)
+    medians = np.median(values[rng.integers(0, values.size, (draws, values.size))], axis=1)
+    return [float(np.quantile(medians, 0.16)), float(np.quantile(medians, 0.84))]
+
+
 def sigma_equivalent(chi2, dof):
     """(p-value, two-sided Gaussian sigma) of a chi-squared; stable for tiny p."""
     if dof <= 0:
@@ -259,6 +270,7 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
             "chi2_per_dof": chi2 / dof if dof > 0 else float("nan"),
             "p_value": p, "sigma": sigma,
             "median_case_chi2_per_n": float(np.median(per_case)) if per_case else float("nan"),
+            "median_case_interval": median_interval(per_case),
             "rms_z": float(np.sqrt(np.mean(zs ** 2))) if zs.size else float("nan"),
             "max_abs_z": float(np.max(np.abs(zs))) if zs.size else float("nan"),
             "matched_bits": matched, "available_bits": total_available,
@@ -287,4 +299,19 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         rows = per_case if split == "all" else [row for row in per_case if row["split"] == split]
         if rows:
             result[split] = summarize(rows)
+    # A verdict is marginal when it would read differently on the cases no fit or choice has seen,
+    # or when a median-over-cases statistic does not sit clearly on one side of its band edge.
+    overall, reasons = result["all"], []
+    if overall["verdict"] in ("PASS", "TENSION", "FAIL"):
+        holdout = result.get("holdout")
+        if holdout and holdout["verdict"] in ("PASS", "TENSION", "FAIL") and holdout["verdict"] != overall["verdict"]:
+            reasons.append(f"holdout: {holdout['verdict']}")
+        interval = overall.get("median_case_interval")
+        if rule.get("statistic") == "median_case" and interval:
+            limit = rule["chi2_per_dof_max"]
+            for edge in (limit, 2 * limit):
+                if interval[0] <= edge <= interval[1]:
+                    reasons.append(f"median {overall['median_case_chi2_per_n']:.2f} in [{interval[0]:.2f}, {interval[1]:.2f}] straddles {edge:g}")
+        if reasons:
+            overall["marginal"] = reasons
     return result

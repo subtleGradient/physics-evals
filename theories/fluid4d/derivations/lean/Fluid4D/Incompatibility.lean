@@ -59,10 +59,28 @@ derivatives `D k m l n = ∂_k ∂_m e_ln`. -/
 def inc (D : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
   ∑ k, ∑ l, ∑ m, ∑ n, leviCivita i k l * leviCivita j m n * D k m l n
 
+/-- Contraction with the Levi-Civita symbol: `Σ_kl ε_ikl F_kl = F_{i+1,i+2} - F_{i+2,i+1}`, indices
+modulo 3. -/
+theorem leviCivita_contract (i : Fin 3) (F : Fin 3 → Fin 3 → ℝ) :
+    ∑ k, ∑ l, leviCivita i k l * F k l = F (i + 1) (i + 2) - F (i + 2) (i + 1) := by
+  fin_cases i <;> simp [Fin.sum_univ_three, leviCivita] <;> ring
+
+/-- The incompatibility written out: four terms (indices modulo 3). -/
+theorem inc_eq (D : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) :
+    inc D i j = D (i + 1) (j + 1) (i + 2) (j + 2) - D (i + 1) (j + 2) (i + 2) (j + 1)
+      - D (i + 2) (j + 1) (i + 1) (j + 2) + D (i + 2) (j + 2) (i + 1) (j + 1) := by
+  have h : inc D i j
+      = ∑ k, ∑ l, leviCivita i k l * ∑ m, ∑ n, leviCivita j m n * D k m l n := by
+    unfold inc
+    simp only [Finset.mul_sum, mul_assoc]
+  rw [h]
+  simp only [leviCivita_contract]
+  ring
+
 /-- Linearized Ricci tensor of the metric `δ + h` in Cartesian coordinates, on the array
 `H k m l n = ∂_k ∂_m h_ln`:
 `R⁽¹⁾_ij = ½ Σ_k (∂_k∂_i h_jk + ∂_k∂_j h_ik - ∂_k∂_k h_ij - ∂_i∂_j h_kk)`. -/
-def linRicci (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
+noncomputable def linRicci (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
   1 / 2 * ∑ k, (H k i j k + H k j i k - H k k i j - H i j k k)
 
 /-- Linearized scalar curvature: `R⁽¹⁾ = Σ_kl (∂_k∂_l h_kl - ∂_k∂_k h_ll)`. -/
@@ -70,24 +88,20 @@ def linScalar (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) : ℝ :=
   ∑ k, ∑ l, (H k l k l - H k k l l)
 
 /-- Linearized Einstein tensor: `G⁽¹⁾_ij = R⁽¹⁾_ij - ½ δ_ij R⁽¹⁾`. -/
-def linEinstein (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
+noncomputable def linEinstein (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
   linRicci H i j - (if i = j then 1 else 0) * linScalar H / 2
 
 /-- The linearized scalar curvature is the trace of the linearized Ricci tensor (a check that the
 two definitions above belong together). -/
 theorem linScalar_eq_trace (H : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
-    (hkm : ∀ k m l n, H k m l n = H m k l n) (hln : ∀ k m l n, H k m l n = H k m n l) :
+    (hkm : ∀ k m l n, H k m l n = H m k l n) :
     linScalar H = ∑ i, linRicci H i i := by
+  have hH : H = fun k m l n => (H k m l n + H m k l n) / 2 := by
+    funext k m l n
+    linarith [hkm k m l n]
+  rw [hH]
   simp only [linScalar, linRicci, Fin.sum_univ_three]
-  linarith [
-    hkm 0 1 0 0, hkm 0 1 0 1, hkm 0 1 0 2, hkm 0 1 1 0, hkm 0 1 1 1, hkm 0 1 1 2, hkm 0 1 2 0,
-    hkm 0 1 2 1, hkm 0 1 2 2, hkm 0 2 0 0, hkm 0 2 0 1, hkm 0 2 0 2, hkm 0 2 1 0, hkm 0 2 1 1,
-    hkm 0 2 1 2, hkm 0 2 2 0, hkm 0 2 2 1, hkm 0 2 2 2, hkm 1 2 0 0, hkm 1 2 0 1, hkm 1 2 0 2,
-    hkm 1 2 1 0, hkm 1 2 1 1, hkm 1 2 1 2, hkm 1 2 2 0, hkm 1 2 2 1, hkm 1 2 2 2, hln 0 0 0 1,
-    hln 0 0 0 2, hln 0 0 1 2, hln 0 1 0 1, hln 0 1 0 2, hln 0 1 1 2, hln 0 2 0 1, hln 0 2 0 2,
-    hln 0 2 1 2, hln 1 0 0 1, hln 1 0 0 2, hln 1 0 1 2, hln 1 1 0 1, hln 1 1 0 2, hln 1 1 1 2,
-    hln 1 2 0 1, hln 1 2 0 2, hln 1 2 1 2, hln 2 0 0 1, hln 2 0 0 2, hln 2 0 1 2, hln 2 1 0 1,
-    hln 2 1 0 2, hln 2 1 1 2, hln 2 2 0 1, hln 2 2 0 2, hln 2 2 1 2]
+  ring
 
 /-- **Incompatibility is linearized curvature** (script
 `derivations/01_incompatibility_is_curvature.py`; fluid4d README, "Runnable checks").  For every
@@ -98,39 +112,30 @@ theorem incompatibility_eq_linearized_einstein (D : Fin 3 → Fin 3 → Fin 3 �
     (hkm : ∀ k m l n, D k m l n = D m k l n) (hln : ∀ k m l n, D k m l n = D k m n l)
     (i j : Fin 3) :
     inc D i j = linEinstein (fun k m l n => 2 * D k m l n) i j := by
+  -- replace D by its manifest symmetrization, after which the identity is one of polynomials
+  have hD : D = fun k m l n => (D k m l n + D m k l n + D k m n l + D m k n l) / 4 := by
+    funext k m l n
+    linarith [hkm k m l n, hln k m l n, hln m k l n]
+  rw [inc_eq, hD]
   fin_cases i <;> fin_cases j <;>
-    simp [inc, linEinstein, linRicci, linScalar, Fin.sum_univ_three, leviCivita] <;>
-    linarith [
-    hkm 0 1 0 0, hkm 0 1 0 1, hkm 0 1 0 2, hkm 0 1 1 0, hkm 0 1 1 1, hkm 0 1 1 2, hkm 0 1 2 0,
-    hkm 0 1 2 1, hkm 0 1 2 2, hkm 0 2 0 0, hkm 0 2 0 1, hkm 0 2 0 2, hkm 0 2 1 0, hkm 0 2 1 1,
-    hkm 0 2 1 2, hkm 0 2 2 0, hkm 0 2 2 1, hkm 0 2 2 2, hkm 1 2 0 0, hkm 1 2 0 1, hkm 1 2 0 2,
-    hkm 1 2 1 0, hkm 1 2 1 1, hkm 1 2 1 2, hkm 1 2 2 0, hkm 1 2 2 1, hkm 1 2 2 2, hln 0 0 0 1,
-    hln 0 0 0 2, hln 0 0 1 2, hln 0 1 0 1, hln 0 1 0 2, hln 0 1 1 2, hln 0 2 0 1, hln 0 2 0 2,
-    hln 0 2 1 2, hln 1 0 0 1, hln 1 0 0 2, hln 1 0 1 2, hln 1 1 0 1, hln 1 1 0 2, hln 1 1 1 2,
-    hln 1 2 0 1, hln 1 2 0 2, hln 1 2 1 2, hln 2 0 0 1, hln 2 0 0 2, hln 2 0 1 2, hln 2 1 0 1,
-    hln 2 1 0 2, hln 2 1 1 2, hln 2 2 0 1, hln 2 2 0 2, hln 2 2 1 2]
+    simp [linEinstein, linRicci, linScalar, Fin.sum_univ_three] <;> ring
 
 /-- **A strain that derives from a displacement has no defects.**  If
 `e_ln = ½ (∂_l u_n + ∂_n u_l)` then `∂_k∂_m e_ln = ½ (T k m l n + T k m n l)` with
 `T k m l n = ∂_k∂_m∂_l u_n` symmetric in its first three indices, and the incompatibility
-vanishes.  (The script's docstring states the converse direction, "a strain that does not derive
-from a displacement has a non-zero incompatibility"; that direction needs a simply connected
-region and is not formalized.) -/
+vanishes.  (The script's docstring states the converse direction, "a strain field that does not
+derive from a displacement has a non-zero incompatibility tensor"; that direction needs a simply
+connected region and is not formalized.) -/
 theorem incompatibility_of_compatible_strain (T : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (h12 : ∀ k m l n, T k m l n = T m k l n) (h23 : ∀ k m l n, T k m l n = T k l m n)
     (i j : Fin 3) :
     inc (fun k m l n => (T k m l n + T k m n l) / 2) i j = 0 := by
-  fin_cases i <;> fin_cases j <;>
-    simp [inc, Fin.sum_univ_three, leviCivita] <;>
-    linarith [
-    h12 0 1 0 0, h12 0 1 0 1, h12 0 1 0 2, h12 0 1 1 0, h12 0 1 1 1, h12 0 1 1 2, h12 0 1 2 0,
-    h12 0 1 2 1, h12 0 1 2 2, h12 0 2 0 0, h12 0 2 0 1, h12 0 2 0 2, h12 0 2 1 0, h12 0 2 1 1,
-    h12 0 2 1 2, h12 0 2 2 0, h12 0 2 2 1, h12 0 2 2 2, h12 1 2 0 0, h12 1 2 0 1, h12 1 2 0 2,
-    h12 1 2 1 0, h12 1 2 1 1, h12 1 2 1 2, h12 1 2 2 0, h12 1 2 2 1, h12 1 2 2 2, h23 0 0 1 0,
-    h23 0 0 1 1, h23 0 0 1 2, h23 0 0 2 0, h23 0 0 2 1, h23 0 0 2 2, h23 0 1 2 0, h23 0 1 2 1,
-    h23 0 1 2 2, h23 1 0 1 0, h23 1 0 1 1, h23 1 0 1 2, h23 1 0 2 0, h23 1 0 2 1, h23 1 0 2 2,
-    h23 1 1 2 0, h23 1 1 2 1, h23 1 1 2 2, h23 2 0 1 0, h23 2 0 1 1, h23 2 0 1 2, h23 2 0 2 0,
-    h23 2 0 2 1, h23 2 0 2 2, h23 2 1 2 0, h23 2 1 2 1, h23 2 1 2 2]
+  have hT : T = fun k m l n =>
+      (T k m l n + T m k l n + T k l m n + T l k m n + T m l k n + T l m k n) / 6 := by
+    funext k m l n
+    linarith [h12 k m l n, h23 k m l n, h12 l k m n, h23 m l k n, h23 l m k n]
+  rw [inc_eq, hT]
+  fin_cases i <;> fin_cases j <;> simp <;> ring
 
 /-- **The defect density is conserved identically** (the linearized contracted Bianchi identity;
 it is why the source on the other side of `G = κ T` must be conserved).  With
@@ -138,23 +143,12 @@ it is why the source on the other side of `G = κ T` must be conserved).  With
 theorem incompatibility_divergence_free (J : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hik : ∀ i k m l n, J i k m l n = J k i m l n) (j : Fin 3) :
     ∑ i, inc (fun k m l n => J i k m l n) i j = 0 := by
-  fin_cases j <;>
-    simp [inc, Fin.sum_univ_three, leviCivita] <;>
-    linarith [
-    hik 0 1 0 0 0, hik 0 1 0 0 1, hik 0 1 0 0 2, hik 0 1 0 1 0, hik 0 1 0 1 1, hik 0 1 0 1 2,
-    hik 0 1 0 2 0, hik 0 1 0 2 1, hik 0 1 0 2 2, hik 0 1 1 0 0, hik 0 1 1 0 1, hik 0 1 1 0 2,
-    hik 0 1 1 1 0, hik 0 1 1 1 1, hik 0 1 1 1 2, hik 0 1 1 2 0, hik 0 1 1 2 1, hik 0 1 1 2 2,
-    hik 0 1 2 0 0, hik 0 1 2 0 1, hik 0 1 2 0 2, hik 0 1 2 1 0, hik 0 1 2 1 1, hik 0 1 2 1 2,
-    hik 0 1 2 2 0, hik 0 1 2 2 1, hik 0 1 2 2 2, hik 0 2 0 0 0, hik 0 2 0 0 1, hik 0 2 0 0 2,
-    hik 0 2 0 1 0, hik 0 2 0 1 1, hik 0 2 0 1 2, hik 0 2 0 2 0, hik 0 2 0 2 1, hik 0 2 0 2 2,
-    hik 0 2 1 0 0, hik 0 2 1 0 1, hik 0 2 1 0 2, hik 0 2 1 1 0, hik 0 2 1 1 1, hik 0 2 1 1 2,
-    hik 0 2 1 2 0, hik 0 2 1 2 1, hik 0 2 1 2 2, hik 0 2 2 0 0, hik 0 2 2 0 1, hik 0 2 2 0 2,
-    hik 0 2 2 1 0, hik 0 2 2 1 1, hik 0 2 2 1 2, hik 0 2 2 2 0, hik 0 2 2 2 1, hik 0 2 2 2 2,
-    hik 1 2 0 0 0, hik 1 2 0 0 1, hik 1 2 0 0 2, hik 1 2 0 1 0, hik 1 2 0 1 1, hik 1 2 0 1 2,
-    hik 1 2 0 2 0, hik 1 2 0 2 1, hik 1 2 0 2 2, hik 1 2 1 0 0, hik 1 2 1 0 1, hik 1 2 1 0 2,
-    hik 1 2 1 1 0, hik 1 2 1 1 1, hik 1 2 1 1 2, hik 1 2 1 2 0, hik 1 2 1 2 1, hik 1 2 1 2 2,
-    hik 1 2 2 0 0, hik 1 2 2 0 1, hik 1 2 2 0 2, hik 1 2 2 1 0, hik 1 2 2 1 1, hik 1 2 2 1 2,
-    hik 1 2 2 2 0, hik 1 2 2 2 1, hik 1 2 2 2 2]
+  have hJ : J = fun i k m l n => (J i k m l n + J k i m l n) / 2 := by
+    funext i k m l n
+    linarith [hik i k m l n]
+  simp only [inc_eq]
+  rw [hJ]
+  fin_cases j <;> simp [Fin.sum_univ_three] <;> ring
 
 /-! ## The same statement for fields on ℝ³ -/
 
@@ -178,7 +172,7 @@ theorem partial2_const_mul (f : (Fin 3 → ℝ) → ℝ) (hf : ContDiff ℝ 2 f)
   have hd2 : DifferentiableAt ℝ (fderiv ℝ f) x :=
     ((hf.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num)) x
   unfold partial2
-  rw [h1, fderiv_const_smul hd2 c]
+  rw [h1, fderiv_fun_const_smul hd2 c]
   simp
 
 /-- **Incompatibility is linearized curvature, for fields.**  Let `e` be a symmetric strain field

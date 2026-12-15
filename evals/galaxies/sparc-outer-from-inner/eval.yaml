@@ -6,6 +6,7 @@ question: >
   orbit in the outer half?  The theory may fit anything it likes to the inner
   half; the harness measures how much it fitted.
 observable: galaxy.rotation_curve
+counts: false
 inputs:
   radius_kpc: galactocentric radius of each point to predict, kpc (array; the outer half)
   v_gas_kms: Newtonian circular speed due to the gas alone, km/s (array; negative means a net outward pull; includes helium)

@@ -1,6 +1,10 @@
-# The draft has no equation for a changing or a two-centre inflow: it answers the speed of its waves
-# and the field of one mass, and nothing about radiating binaries.
+# The draft has no equation for a changing or a two-centre inflow: it answers the speed of its waves,
+# the field of one mass, free fall, the constancy of G and the shape of a moving source's potential,
+# and nothing about radiating binaries.
 constants: []
 observables:
   gw.speed: {status: derived, module: modules/dynamics.py, note: gravitational disturbances and light are waves of the same fluid}
   orbit.anomalous_acceleration: {status: derived, module: modules/dynamics.py, note: "the inflow gives exactly GM/r^2 in the slow-motion limit"}
+  freefall.self_gravity: {status: derived, module: modules/dynamics.py, note: everything is moved by the flow alike}
+  gravity.constant_drift: {status: postulated, module: modules/dynamics.py, note: the strength of a sink is constant}
+  gravity.preferred_frame: {status: derived, module: modules/dynamics.py, note: "alpha_2 from the retarded potential of a moving sink and the contraction of rods made of the same waves; abstains on alpha_1 and xi"}

@@ -33,10 +33,11 @@ def matrix(board, path):
             else:
                 closeness = cell["closeness"] if cell["closeness"] is not None and not math.isnan(cell["closeness"]) else 0.0
                 colour = colours(min(1.0, max(0.0, closeness)))
-                text = f"{VERDICT_MARK[cell['verdict']]}\n{100 * closeness:.0f}%"
+                mark = VERDICT_MARK[cell['verdict']] + ("?" if cell.get("marginal") else "")
+                text = f"{mark}\n{100 * closeness:.0f}%"
             axis.add_patch(plt.Rectangle((column, row), 1, 1, facecolor=colour, edgecolor="white", linewidth=1.5))
             if text:
-                weight = "bold" if cell["verdict"] == "PASS" else "normal"
+                weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") else "normal"
                 axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5, fontweight=weight, color="#111111")
     axis.set_xlim(0, len(names))
     axis.set_ylim(len(evals), 0)
@@ -54,7 +55,7 @@ def matrix(board, path):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; grey = abstains", fontsize=9, loc="left", pad=14)
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
     plt.close(figure)

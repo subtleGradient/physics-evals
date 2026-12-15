@@ -71,9 +71,12 @@ def radial_acceleration(inputs, ctx):
 
 @observable("galaxy.tully_fisher")
 def tully_fisher(inputs, ctx):
-    """Far outside an isolated mass g = sqrt(a0 G M) / r, so V^4 = a0 G M exactly (no dependence on radius)."""
-    gm = ctx.constants["GM_sun"] * (inputs["stellar_mass_msun"] + inputs["gas_mass_msun"])
-    return {"v_flat_kms": math.sqrt(math.sqrt(ctx.parameters["a0_m_s2"] * gm)) / 1e3}
+    """The law g = nu(g_N / a0) g_N at the outermost measured radius, from the Newtonian pull of the
+    visible matter there.  Far outside an isolated mass this tends to V^4 = a0 G M; real curves are
+    measured at a finite radius of a disk, where that limit is some ten per cent off in speed."""
+    radius = inputs["radius_outer_kpc"] * kpc_m(ctx)
+    squared = (inputs["v_baryon_outer_kms"] * 1e3) ** 2
+    return {"v_flat_kms": math.sqrt(float(nu(squared / radius / ctx.parameters["a0_m_s2"])) * squared) / 1e3}
 
 
 def lensing_ratio(x, enclosed):
