@@ -1,0 +1,9 @@
+id: lookup
+name: A table that memorised the answers
+kind: control
+summary: >
+  Reproduces results without deriving anything: every answer was copied from
+  the reference theory's output for the exact questions the evals ask
+  (tools/make_lookup.py).  It passes on score.  It exists to prove that the
+  integrity columns catch it: it fails the unit-covariance and continuity
+  probes, and it needs more typed digits than the data it reproduces.

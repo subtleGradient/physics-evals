@@ -37,7 +37,8 @@ def summarise(results):
                 no_holdout.append(eval_id)
         static = t.get("static", {})
         params = t.get("parameters", {})
-        k_free = sum(1 for p in params.values() if p.get("free"))
+        used = set(t.get("parameters_used", []))
+        k_free = sum(1 for name, p in params.items() if p.get("free") and name in used)
         description_bits = 8 * static.get("gzip_bytes", 0) + 32 * (k_free + k_local)
         attempted = counts["pass"] + counts["fail"]
         probes = t.get("probes") or {}

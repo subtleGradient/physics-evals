@@ -19,6 +19,10 @@ class Capability:
         self.assumes = raw.get("assumes")
         for quantity in list(self.inputs.values()) + list(self.outputs.values()):
             quantity["dims"] = units.parse_dims(quantity.get("dims"))
+            if isinstance(quantity.get("noise"), dict):     # YAML reads 1e-14 (no dot) as a string
+                for bound in ("lo", "hi"):
+                    if bound in quantity["noise"]:
+                        quantity["noise"][bound] = float(quantity["noise"][bound])
         if not self.outputs:
             raise ValueError(f"capability {name} declares no outputs")
 

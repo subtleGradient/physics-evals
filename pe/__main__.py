@@ -1,4 +1,4 @@
-"""Command line:  python3 -m pe {list,run,report,check}"""
+"""Command line:  python3 -m pe {list,run,report,check,explain,diff}"""
 from __future__ import annotations
 
 import argparse
@@ -25,7 +25,34 @@ def main(argv=None):
     sub.add_parser("report", help="regenerate LEADERBOARD.md from results/latest.json")
     k = sub.add_parser("check", help="verify the controls: noise fails everywhere, references pass, the table is flagged")
     k.add_argument("--results", help="check this results JSON instead of results/latest.json")
+    x = sub.add_parser("explain", help="why a theory gets its verdict on an eval: route, parameters, largest pulls")
+    x.add_argument("theory")
+    x.add_argument("eval")
+    d = sub.add_parser("diff", help="what changed between two results files (default: git HEAD version vs working copy)")
+    d.add_argument("old", nargs="?")
+    d.add_argument("new", nargs="?")
     args = parser.parse_args(argv)
+
+    if args.command == "explain":
+        from . import explain
+        explain.explain(args.theory, args.eval)
+        return 0
+
+    if args.command == "diff":
+        import subprocess
+        from . import history
+        latest = run_module.RESULTS / "latest.json"
+        new = json.loads(open(args.new or latest).read())
+        if args.old:
+            old = json.loads(open(args.old).read())
+        else:
+            shown = subprocess.run(["git", "-C", str(run_module.ROOT), "show", "HEAD:results/latest.json"],
+                                   capture_output=True, text=True)
+            if shown.returncode != 0:
+                print("no committed results/latest.json to compare with")
+                return 2
+            old = json.loads(shown.stdout)
+        return 1 if history.diff(old, new) else 0
 
     if args.command == "list":
         catalogue = spec.load()
@@ -58,6 +85,9 @@ def main(argv=None):
                 results = run_module.merge(previous, results) if args.theory else results
                 run_module.save(results)
                 report.write(results)
+                if not args.theory:
+                    from . import history
+                    history.append(results)
         _print(results)
         return 0
 

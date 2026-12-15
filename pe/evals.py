@@ -121,6 +121,7 @@ class Eval:
         if m.shape != self.y.shape:
             raise ValueError(f"{self.id}: model() returned shape {m.shape}, data have {self.y.shape}")
         idx, whiten = self._solver(which)
+        self.last_model, self.last_index = m, idx          # for 'pe explain'
         if not np.all(np.isfinite(m[idx])):
             return Score(float("inf"), idx.size, info={"reason": "non-finite prediction"})
         r = whiten(self.y[idx] - m[idx])
