@@ -37,7 +37,7 @@ def command_run(arguments):
     eval_ids = _select(evalspec.discover(), arguments.eval)
     names = _select(theory_module.discover(), arguments.theory)
     if any(name == "_oracle" for name in names):
-        write_oracle()
+        write_oracle(eval_ids)
     started = time.time()
     for eval_id in eval_ids:
         try:

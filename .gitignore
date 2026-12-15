@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 tools/landrun
 theories/_oracle/answers.json
+theories/_oracle/answers.d/
+theories/_tmp_*/

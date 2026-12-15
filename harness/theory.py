@@ -155,7 +155,10 @@ class TheoryProcess:
         self._selector = selectors.DefaultSelector()
         self._selector.register(self.process.stdout, selectors.EVENT_READ)
         try:
-            wanted = constants.select(self.manifest["constants"])
+            try:
+                wanted = constants.select(self.manifest["constants"])
+            except KeyError as error:
+                raise TheoryError(str(error).strip('"')) from None
             declared = {parameter["name"]: parameter["value"] for parameter in self.manifest["parameters"] if "value" in parameter}
             self._send({"type": "hello", "protocol": PROTOCOL_VERSION, "constants": wanted, "parameters": declared})
             ready = self._receive(self.startup_timeout)

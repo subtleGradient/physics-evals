@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Oracle fixture: answers from answers.json, keyed by a hash of the question."""
+"""Oracle fixture: answers from answers.d/*.json, keyed by a hash of the question."""
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-table = json.loads((Path(__file__).parent / "answers.json").read_text())
+table = {}
+for path in sorted((Path(__file__).parent / "answers.d").glob("*.json")):
+    table.update(json.loads(path.read_text()))
 
 
 def key(observable, inputs, outputs):

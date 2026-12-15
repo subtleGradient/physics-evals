@@ -222,8 +222,9 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
 
     def summarize(rows):
         total_available = 0.0
+        ids = {row["id"] for row in rows}
         for case in evaluation.cases:
-            if not any(row["id"] == case["id"] for row in rows):
+            if case["id"] not in ids:
                 continue
             for name, target in case["targets"].items():
                 target = _vector(target)
