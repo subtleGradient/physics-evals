@@ -172,10 +172,14 @@ def probe_gdf(process, evaluation, settings):
             per_case.append({"id": case["id"], "points": int(sigma.size), "gdf": float(np.mean(estimates))})
     if not per_case:
         return None
+    probed_points = sum(row["points"] for row in per_case)
+    all_points = sum(sum(np.atleast_1d(case["calibration"]["targets"][name]).size for name in case["calibration"]["targets"]) for case in cases)
     return {"cases_probed": len(per_case),
             "gdf_per_case": float(np.mean([row["gdf"] for row in per_case])),
             "points_per_case": float(np.mean([row["points"] for row in per_case])),
-            "gdf_total_estimate": float(np.mean([row["gdf"] for row in per_case]) * len(cases)),
+            # Scaled by points, not by cases: the probed cases need not be of typical size.
+            "gdf_total_estimate": float(sum(row["gdf"] for row in per_case) / probed_points * all_points),
+            "calibration_points": int(all_points),
             "per_case": per_case}
 
 
