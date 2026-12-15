@@ -13,6 +13,13 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": 0.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """Where K is not 1, light travels at c/K and so do small disturbances of K (the same local speed
+    enters both wave equations): a potential delays the two alike."""
+    return {"gw_minus_light_delay_s": 0.0}
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """The Newtonian limit of a test particle in K = exp(2GM/rc^2) is -GM/r^2 exactly: the model has

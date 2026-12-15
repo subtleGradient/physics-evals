@@ -42,6 +42,10 @@ observables:
     status: derived
     module: modules/dynamics.py
     from: ["wave equation of K with the local light speed c/K (form of the field equation quoted from memory)"]
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["light and waves of K share the local speed c/K (form of the field equation quoted from memory)"]
   orbit.anomalous_acceleration:
     status: derived
     module: modules/dynamics.py

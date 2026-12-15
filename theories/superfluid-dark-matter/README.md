@@ -42,7 +42,7 @@ hence no phonon force, close to a star.
 | `lensing.galaxy_acceleration` | postulated | S3: baryons + condensate mass, no phonon term |
 | `lensing.mass_ratio` | abstains | see below |
 | `orbit.anomalous_acceleration` | postulated | S4: the paper's argument that the phonon force is absent in the solar system; then general relativity with Λ (borrowed) |
-| cosmology (8 observables), Lorentz pack (6), gravity pack (6), `gw.speed`, binary pulsars | **borrowed from `status-quo`** | S4: the model is general relativity plus cold dark matter there. These rows are status-quo's rows; they are on the board to show coverage, not as successes of this model |
+| cosmology (8 observables), Lorentz pack (6), gravity pack (6), the rest of the dynamics pack (`gw.speed`, binary pulsars, self-gravity, constancy of G, preferred frames) | **borrowed from `status-quo`** | S4: the model is general relativity plus cold dark matter there. These rows are status-quo's rows; they are on the board to show coverage, not as successes of this model |
 
 **Choices the source does not make, or that had to be made for want of the source:**
 
@@ -91,7 +91,7 @@ None of the three numbers of the medium is fitted to anything in this repository
 | galaxies/sparc-btfr (uncounted) | TENSION | 85.7% | 2.80 | 1.42 | 2.89 |
 | dynamics/solar-system-extra-acceleration | PASS (postulated; borrowed value) | 100% | 0 | | |
 | cosmology/* (borrowed) | as status-quo: all PASS except shoes-distance-ladder, TENSION 3.9σ | | | | |
-| gravity/* (6), lorentz/* (6), dynamics/gw170817-speed, binary pulsars (borrowed) | as status-quo: PASS | | | | |
+| gravity/* (6), lorentz/* (6), dynamics/gw170817-speed, binary pulsars, llr-nordtvedt, g-dot, preferred-frame-gravity (borrowed) | as status-quo: PASS | | | | |
 
 Fitted degrees of freedom on outer-from-inner: declared 1 per galaxy, measured 0.88.
 
@@ -115,7 +115,7 @@ Fitted degrees of freedom on outer-from-inner: declared 1 per galaxy, measured 0
   would be 9 × 10⁻⁸ m/s². The model passes `dynamics/solar-system-extra-acceleration` only by S4, the
   argument that the condensate is destroyed near a star, which is recalled, not derived, here. Whether
   the same argument removes the force inside the Einstein radius of an elliptical decides the SLACS eval.
-- Every pass outside the galaxies pack is borrowed.
+- Every pass outside the galaxies pack is borrowed, and the borrowing is charged: the scoreboard adds status-quo's 581 literal bits to this theory's knob bits (761 in all).
 
 ## References
 

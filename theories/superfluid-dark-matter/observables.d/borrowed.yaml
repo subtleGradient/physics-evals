@@ -46,6 +46,11 @@ observables:
     module: modules/relativity.py
     borrows: status-quo
     note: "borrowed unchanged from theories/status-quo (modules/dynamics.py)"
+  gw.potential_delay:
+    status: derived
+    module: modules/relativity.py
+    borrows: status-quo
+    note: "borrowed unchanged from theories/status-quo (modules/dynamics.py)"
   binary.orbital_decay:
     status: derived
     module: modules/relativity.py

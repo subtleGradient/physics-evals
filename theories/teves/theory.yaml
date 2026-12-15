@@ -99,6 +99,12 @@ observables:
     module: modules/dynamics.py
     from: ["gravitational waves on the null cone of the Einstein metric, light on that of the physical metric (Will 2014, Eq. 48 and the text after it)", "the scalar potential of the Galaxy from its flat rotation curve", "path model: three declared numbers"]
     note: light lags the wave by about a year over 26 Mpc; an order-of-magnitude prediction (the path model is crude), seven orders above the bound
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    borrows: mond
+    from: ["gravitational waves on the Einstein metric (potential of the visible matter), light on the physical metric (that potential plus the scalar's)", "visible mass from the MOND law at the inner radius (interpolating function borrowed)"]
+    note: the wave leads the light by about 150 days on the eval's path
   orbit.anomalous_acceleration:
     status: postulated
     module: modules/dynamics.py

@@ -39,7 +39,7 @@ post-Newtonian expansion.
 | `gyro.precession`, frame dragging | abstains | a static scalar has no gravitomagnetic part, and the sources do not treat a rotating mass |
 | `bh.shadow_diameter` | derived (P1–P3, continued to r ~ GM/c²) | no horizon (1/K > 0 everywhere); circular light orbit at r = 2GM/c², critical impact parameter 2e GM/c² = 5.437 against √27 = 5.196: a shadow 4.6% larger than Schwarzschild's |
 | `orbit.anomalous_acceleration` | derived | 0: the Newtonian limit is GM/r² exactly, the model has no second scale |
-| `gw.speed` | derived (P3) | waves of K travel at the local light speed: 0 |
+| `gw.speed`, `gw.potential_delay` | derived (P3) | waves of K travel at the local light speed c/K, in vacuum and in a potential alike: 0 and 0 |
 | `gw.polarization_content` | derived (P1) | **scalar only.** The single gravitational degree of freedom is K; a wave of K has no transverse-traceless part |
 | `binary.orbital_decay`, `binary.post_keplerian` | abstains | the sources give the field of one static mass; the two-body problem with strongly self-gravitating bodies and the power radiated in K-waves are not worked out. (A scalar theory generically radiates at monopole and dipole order and at a different quadrupole rate; see `theories/nordstrom` for a scalar theory where that was computed) |
 | `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | abstains | each needs something the sources do not give: the post-Newtonian field of a moving self-gravitating body, the cosmic value of K, the field of a mass moving through the vacuum's rest frame. The last is a real question for the model: the metric is K η + (K − 1/K) u u with u the time direction of the frame in which the vacuum rests, so a preferred frame is built in, and only its gravitational effects (α₁, α₂) could reveal it |
@@ -57,7 +57,7 @@ post-Newtonian expansion.
 | gravity/gravitational-redshift | PASS | 99.9% | 0.35 |
 | gravity/gyroscope-precession | PARTIAL (2 of 3: abstains on frame dragging) | 84.8% | 0.07 |
 | gravity/black-hole-shadows | PASS (0.9σ) | 97.2% | 0.98 |
-| dynamics/gw170817-speed | PASS | 99.6% | 1.28 |
+| dynamics/gw170817-speed, gw170817-shapiro-delay (uncounted) | PASS | 99.6%, 99.2% | 1.28 |
 | dynamics/solar-system-extra-acceleration | PASS | 100% | 0 |
 | dynamics/binary-pulsar-orbital-decay, double-pulsar-post-keplerian, llr-nordtvedt, g-dot, preferred-frame-gravity | abstain | | |
 | **lorentz/gw-polarization** | **FAIL (9.0σ)** | 36.8% | 29.9 |

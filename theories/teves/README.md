@@ -43,6 +43,7 @@ g₀₀ = −e^{2φ}(1 + 2V) and g_ij = e^{−2φ}(1 − 2V) δ_ij (three lines,
 | `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession` (geodetic) | derived (T4) | the post-Newtonian metric with γ = β = 1, truncated at that order, through `pe_geodesics` |
 | `gyro.precession` (frame dragging), `bh.shadow_diameter` | abstains | α₁ is free; the strong-field solution is not in a source on this machine |
 | **`gw.speed`** | derived (T1, T2) + a path model | see below |
+| **`gw.potential_delay`** | derived (T1, T2) + the borrowed MOND law | light is delayed by the dynamical potential, the wave by the visible matter's only; the visible mass is what the MOND law needs at the inner radius (3% of the dynamical mass the eval gives) |
 | `orbit.anomalous_acceleration` | postulated | g_N(ν − 1) with the borrowed ν: zero to every digit at the planets. With another interpolating function it is not (see `mond-simple-mu`) |
 | `gravity.preferred_frame` | derived for ξ (= 0, T4); abstains for α₁, α₂ | free couplings |
 | `binary.*`, `freefall.self_gravity`, `gravity.constant_drift` | abstains | free couplings. Kramer et al. (Sect. VII B) compute the binary case: no dipole radiation, but a modified Einstein delay and quadrupole damping that "clearly falsify that theory" for a natural scalar coupling, leaving \|α₀\| < 9 × 10⁻³ |
@@ -70,6 +71,11 @@ This is the argument of Boran, Desai, Kahya & Woodard (2018), "GW170817 falsifie
 (from memory; not on this machine); Kramer et al. state the conclusion: "Bekenstein's TeVeS has
 recently been falsified by the multi-messenger observation of the LIGO/Virgo merger event GW170817".
 
+The same physics is asked per potential by `dynamics/gw170817-shapiro-delay` (observable
+`gw.potential_delay`; not counted, it is the same arrival lag). There the path model is the eval's (a point
+mass of 2.5 × 10¹¹ M☉ outside 100 kpc) and needs none of this theory's three path numbers: the answer is
+−1.33 × 10⁷ s, the wave 154 days ahead of the light, against a measured (+3.3 ± 2.9) s.
+
 ## Numbers
 
 | name | value | status | source |
@@ -85,6 +91,7 @@ recently been falsified by the multi-messenger observation of the LIGO/Virgo mer
 | eval | verdict | closeness | χ²/dof |
 |---|---|---|---|
 | **dynamics/gw170817-speed** | **FAIL (10⁷ σ)** | 51% | 1.4 × 10¹⁴ |
+| **dynamics/gw170817-shapiro-delay** (uncounted) | **FAIL (5 × 10⁶ σ)** | −1% | 2.1 × 10¹³ |
 | galaxies/kids-lensing-rar | PASS (2.0σ) | 93.8% | 1.47 |
 | galaxies/slacs-light-vs-matter | PASS | 100% | 0.40 |
 | galaxies/sparc-rotation-curves | PASS (median galaxy 1.87) | 93.7% | 4.44 |

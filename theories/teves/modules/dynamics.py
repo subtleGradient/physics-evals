@@ -44,6 +44,31 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": lag / (inputs["distance_mpc"] * kiloparsec_per_megaparsec)}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """The same statement asked per potential: light is delayed by the whole potential that orbits respond
+    to, the wave only by the part of it that belongs to the Einstein metric, the Newtonian potential of the
+    visible matter.  The eval gives the dynamical mass as a point mass M_dyn and a radial path from the
+    distance D in to the radius r; both delays are then 2 (G M / c^3) ln(D / r) with their own M, and
+
+        t_gw - t_light = -2 (G M_dyn - G M_vis) ln(D / r) / c^3 .
+
+    The visible mass is what the MOND law needs to produce the same acceleration at r:
+    G M_dyn / r^2 = nu(g_N / a0) g_N with g_N = G M_vis / r^2, solved for g_N (the interpolating function
+    and a0 are the borrowed ones; far below a0 this is G M_vis = (G M_dyn / r)^2 / a0).
+    """
+    from scipy.optimize import brentq
+    kiloparsec = 1e3 * ctx.constants["pc"]
+    radius = inputs["inner_radius_kpc"] * kiloparsec
+    total, scale = inputs["gm_m3_s2"], ctx.parameters["a0_m_s2"]
+    felt = total / radius ** 2 / scale                                    # g / a0 at the inner radius
+    tiny = 1e-30
+    log_y = brentq(lambda u: math.exp(u) * float(mond.nu(math.exp(u))) - felt, math.log(tiny), math.log(felt))
+    visible = math.exp(log_y) * scale * radius ** 2
+    path = math.log(inputs["distance_mpc"] * 1e3 * kiloparsec / radius)
+    return {"gw_minus_light_delay_s": -2.0 * (total - visible) * path / ctx.constants["c"] ** 3}
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """The MOND law with the borrowed interpolating function, in the Newtonian regime: g_N (nu - 1).  With
