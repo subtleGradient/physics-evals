@@ -26,8 +26,9 @@ group and energy, 169 points in eleven cases.
 
 **The holdout is by energy, not by hash.** A parametrization fitted below 1 TeV
 is judged on what it says at the Tevatron, the LHC and beyond: an extrapolation
-over a factor of fourteen in √s. This is the historical situation of 2002, when
-the fits that the PDG still uses were made before the LHC ran.
+over a factor of fourteen in √s. This is close to the historical situation: the
+COMPETE fits from which the PDG form descends were made before the LHC ran
+(they did use the Tevatron points, which are held out here).
 
 **What was left out.**
 

@@ -31,7 +31,7 @@ window:
 | 3.60–5.0 GeV (221 points) | ψ(2S), ψ(3770), the open-charm threshold and the broad ψ(4040), ψ(4160), ψ(4415) |
 | 9.3–12 GeV (21 points) | the Υ family and the open-bottom threshold |
 | 88–95 GeV (74 points) | the Z peak: a resonance line shape, a different observable |
-| 130–189 GeV (19 points) | LEP2 points are cross sections with experiment-specific cuts on the energy left after initial-state radiation (ALEPH and L3 differ by 14% at 183 GeV for that reason); not one observable |
+| 130–189 GeV (19 points) | LEP2 cross sections are defined with a cut on the energy left after initial-state radiation; the file does not record the cuts, and two experiments at 183 GeV differ by 14% against quoted errors of 3–4%. Not usable as one observable without the papers |
 
 The window edges are round numbers chosen before any theory was run, at least
 50 MeV (charmonium) or 150 MeV (bottomonium) from the nearest narrow state.

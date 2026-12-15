@@ -51,7 +51,7 @@ theory_laden:
     not yet do."
   - The scale Q attached to each value is a convention of the extraction (the mean transverse momentum sum of
     the two leading jets for ATLAS, the tau or Z mass), not a measured quantity.
-  - The ATLAS extractions use parton distribution functions (MMHT 2014) that were themselves fitted with QCD
+  - The ATLAS extractions use parton distribution functions (MMHT 2014 for the 13 TeV table used here) that were themselves fitted with QCD
     evolution and an assumed alpha_s(M_Z), hadronization corrections from parton-shower Monte Carlo, and
     five-flavour running to quote alpha_s(Q) from the fitted alpha_s(M_Z).  The running between bins is
     therefore partly built in; what is independent from bin to bin is the fitted alpha_s(M_Z).

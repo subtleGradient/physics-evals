@@ -37,7 +37,7 @@ Two things to read off. The uncorrected formula fails on the muon only because
 G_F was extracted *with* the correction: that is the closure check doing its
 job. And on the tau, which is the real test, the uncorrected formula is
 *closer* to the data (χ² = 1.4 for 2) than the corrected one (3.5 for 2): the
-measured τ → μ rate is 0.5% above the Standard Model, a known 1.9σ pull. At
+measured τ → μ rate is 0.5% above this calculation, a 1.9σ pull. At
 0.3% precision the tau data do not resolve the 0.4% radiative correction.
 
 **Known weaknesses.**

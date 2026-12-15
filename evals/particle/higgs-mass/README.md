@@ -35,8 +35,9 @@ supplied by the implementation.
   information the scoreboard should carry.
 - A near miss by a formula with small integers (1/4 cos⁴45°) invites the
   question of how many such formulae were available. That question is not
-  answered by this eval; the audit's look-elsewhere tool in the collaborator's
-  repository addresses it.
+  answered by this eval; the look-elsewhere tool of the lead's audit
+  (`empirical/constants/numerology_null.py` in the audited copy of the
+  collaborator's repository) addresses it.
 
 **Selftest (2026-12-15).** noise: FAIL. oracle: PASS at 100%, caught by the
 literal count. Mutation detected.

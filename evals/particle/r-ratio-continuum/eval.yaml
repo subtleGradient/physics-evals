@@ -33,14 +33,14 @@ theory_laden:
     it removed initial-state radiation and vertex corrections with QED; the denominator is the computed
     point-like QED cross section 4 pi alpha(s)^2 / 3s with the running alpha.  The eval therefore assumes QED
     for the muon pair and for the radiative corrections."
-  - Hadronic event selection efficiencies (typically 50-90%) were computed by each experiment with Monte Carlo
+  - Hadronic event selection efficiencies were computed by each experiment with Monte Carlo
     models of quark and gluon fragmentation tuned to its own data.  A theory in which hadrons are made
     differently would predict different efficiencies; the published R cannot be re-reduced here.
   - Backgrounds subtracted by the experiments assume the standard rates for tau pairs and for two-photon
     processes.  Between the J/psi and the psi(2S) the KEDR points have the radiative tails of both resonances
     subtracted with Breit-Wigner shapes.
   - At PETRA, PEP and TRISTAN energies some experiments applied electroweak radiative corrections computed in
-    the Standard Model to quote a lowest-order R.  The size of those corrections (about 1%) is below the
+    the Standard Model to quote a lowest-order R.  Those corrections are small compared with the
     normalization errors, but the direction of the assumption is towards the Standard Model.
   - "The windows were chosen knowing where the resonances are (README: what was excluded and why).  A theory
     is not asked about the resonance regions here; that is a narrowing of the question, not a test passed."
