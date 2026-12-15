@@ -30,7 +30,7 @@ from 1959 to 2008. Prior: log-uniform, 1 eV to 10 keV. 30% holdout.
 | theory | verdict | closeness | χ²/dof | note |
 |---|---|---|---|---|
 | bohr | FAIL | 57.8% | 1.1 × 10⁹ | outer electron on a Bohr orbit around a fully screened nucleus: (Z − 1)² Ry/n² for every l and spin |
-| status-quo | FAIL | 74.0% | 8.2 × 10⁶ | answers all 130 by four methods of decreasing rigour; within its stated errors: TENSION (χ²/dof 2.1), vagueness 34% |
+| status-quo | FAIL | 74.0% | 8.2 × 10⁶ | answers all 130 by five methods of decreasing rigour; within its stated errors: TENSION (χ²/dof 2.1), vagueness 34% |
 | asymmetric-tensor | ABSTAIN | | | closure stated for the ground shell at Z = 2 only |
 | dirac, newton | ABSTAIN | | | |
 
