@@ -76,6 +76,22 @@ def _symmetric(matrix):
 
 # ---- supernova compilations -------------------------------------------------------------------
 
+def _pantheonplus_table(ctx):
+    """(columns as float arrays by name, names, full 1701 x 1701 STAT+SYS covariance)."""
+    table = ctx.uploads(f"{PANTHEONPLUS}/Pantheon+SH0ES.dat")
+    with open(table, encoding="ascii") as handle:
+        header = handle.readline().split()
+        rows = [line.split() for line in handle if line.strip()]
+    column = {name: index for index, name in enumerate(header)}
+    wanted = ("zHD", "zHEL", "m_b_corr", "IS_CALIBRATOR", "USED_IN_SH0ES_HF", "CEPH_DIST")
+    columns = {name: np.array([float(row[column[name]]) for row in rows]) for name in wanted}
+    names = [row[column["CID"]] for row in rows]
+    cov = cached_matrix(ctx.uploads(f"{PANTHEONPLUS}/Pantheon+SH0ES_STAT+SYS.cov"), "pantheonplus-statsys", _square_from_column)
+    if cov.shape[0] != len(rows):
+        raise ValueError("Pantheon+ table and covariance disagree in length")
+    return columns, names, cov
+
+
 def pantheonplus(ctx):
     """Pantheon+ as its authors fit cosmology without the SH0ES calibrators.
 
@@ -86,21 +102,13 @@ def pantheonplus(ctx):
     curves; the ten light curves of Cepheid-host supernovae above the cut stay in as ordinary
     Hubble-flow objects, as in the public likelihood.
     """
-    table = ctx.uploads(f"{PANTHEONPLUS}/Pantheon+SH0ES.dat")
-    with open(table, encoding="ascii") as handle:
-        header = handle.readline().split()
-        rows = [line.split() for line in handle if line.strip()]
-    column = {name: index for index, name in enumerate(header)}
-    number = lambda name: np.array([float(row[column[name]]) for row in rows])  # noqa: E731
-    z_cmb, z_hel, magnitude = number("zHD"), number("zHEL"), number("m_b_corr")
-    cov = cached_matrix(ctx.uploads(f"{PANTHEONPLUS}/Pantheon+SH0ES_STAT+SYS.cov"), "pantheonplus-statsys", _square_from_column)
-    if cov.shape[0] != len(rows):
-        raise ValueError("Pantheon+ table and covariance disagree in length")
+    columns, names, cov = _pantheonplus_table(ctx)
+    z_cmb, z_hel, magnitude = columns["zHD"], columns["zHEL"], columns["m_b_corr"]
     keep = z_cmb > PANTHEONPLUS_Z_MIN
     return {"name": "Pantheon+", "z_cmb": z_cmb[keep], "z_hel": z_hel[keep], "mu": magnitude[keep],
-            "cov": _symmetric(cov[np.ix_(keep, keep)]), "rows_total": len(rows),
-            "calibrators_kept": int(np.sum(number("IS_CALIBRATOR")[keep] > 0)),
-            "unique_sne": len({row[column["CID"]] for row, kept in zip(rows, keep) if kept})}
+            "cov": _symmetric(cov[np.ix_(keep, keep)]), "rows_total": len(names),
+            "calibrators_kept": int(np.sum(columns["IS_CALIBRATOR"][keep] > 0)),
+            "unique_sne": len({name for name, kept in zip(names, keep) if kept})}
 
 
 def des_sn5yr(ctx):
@@ -202,19 +210,17 @@ def union3_style_nodes(z, first):
     supernovae would lie between them.
     """
     z = np.sort(np.asarray(z, dtype=float))
+    top = float(z[-1])
     nodes = [float(first)]
     steps = int(round(NODE_SWITCH / NODE_STEP_LOW))
-    nodes += [round(NODE_STEP_LOW * k, 10) for k in range(1, steps + 1) if NODE_STEP_LOW * k > first + 1e-9]
-    top = float(z[-1])
-    if top <= nodes[-1]:
-        raise ValueError("compilation ends below the fixed part of the node grid")
-    while True:
+    nodes += [round(NODE_STEP_LOW * k, 10) for k in range(1, steps + 1) if first + 1e-9 < NODE_STEP_LOW * k < top]
+    while top > NODE_SWITCH:
         above = z[z > nodes[-1]]
         candidate = max(nodes[-1] + NODE_STEP_HIGH, float(above[min(NODE_MIN_COUNT, above.size) - 1]))
         if candidate >= top:
             break
         nodes.append(candidate)
-    if np.sum(z > nodes[-1]) < NODE_MIN_COUNT:
+    if np.sum(z > nodes[-1]) < NODE_MIN_COUNT and len(nodes) > 1:
         nodes.pop()
     nodes.append(top)
     return np.array(nodes)
@@ -263,6 +269,57 @@ def compress_to_nodes(sample, first_node):
             "mu": estimate + 5.0 * np.log10(nodes), "cov": cov,
             "chi2_min": float(residual @ linalg.cho_solve(factor, residual)),
             "counts": np.histogram(z, nodes)[0].tolist(), "points_compressed": int(z.size)}
+
+
+SHOES_Z_MIN = 0.023            # Brout et al. 2022, Sec. 1 and 4.2: the SH0ES Hubble-flow sample is 0.023 < z < 0.15
+
+
+def distance_ladder_nodes(ctx):
+    """Cepheid-calibrated absolute distance moduli of the SH0ES Hubble-flow supernovae, at nodes.
+
+    The likelihood is the one of Brout et al. 2022, Eq. 14-15: for a supernova in a Cepheid host
+    the residual is m - M - mu_Cepheid, for a Hubble-flow supernova m - M - mu_model(z), with
+    one absolute magnitude M and the STAT+SYS covariance, which extends to the calibrators and
+    contains the covariance of the Cepheid host distances.  Rows: the 277 light curves flagged
+    USED_IN_SH0ES_HF (0.023 < z < 0.15) and the 77 flagged IS_CALIBRATOR.
+
+    The Hubble-flow part is reduced to nodes exactly as in compress_to_nodes, now with M as one
+    more unknown tied down by the calibrators:
+
+        Hubble flow:  m_i - 5 log10[(1 + z_hel,i)/(1 + z_i)] - 5 log10(z_i) = M + sum_k A_ik d_k
+        calibrators:  m_c - mu_Cepheid,c                                    = M
+
+    Generalised least squares for (M, d); the node moduli mu_k = d_k + 5 log10(z_k) are absolute,
+    5 log10(d_L / 10 pc), and their covariance (M marginalised) carries the calibration
+    uncertainty as a common mode.
+    """
+    columns, _, cov = _pantheonplus_table(ctx)
+    flow, calibrator = columns["USED_IN_SH0ES_HF"] > 0, columns["IS_CALIBRATOR"] > 0
+    if np.any(flow & calibrator):
+        raise ValueError("a light curve is flagged both Hubble-flow and calibrator")
+    rows = np.concatenate([np.flatnonzero(flow), np.flatnonzero(calibrator)])
+    covariance = _symmetric(cov[np.ix_(rows, rows)])
+    z, z_hel = columns["zHD"][flow], columns["zHEL"][flow]
+    nodes = union3_style_nodes(z, SHOES_Z_MIN)
+    n_flow, n_cal = int(flow.sum()), int(calibrator.sum())
+    design = np.zeros((n_flow + n_cal, 1 + nodes.size))
+    design[:, 0] = 1.0
+    design[:n_flow, 1:] = interpolation_matrix(z, nodes)
+    data = np.concatenate([columns["m_b_corr"][flow] - 5.0 * np.log10((1.0 + z_hel) / (1.0 + z)) - 5.0 * np.log10(z),
+                           columns["m_b_corr"][calibrator] - columns["CEPH_DIST"][calibrator]])
+    factor = linalg.cho_factor(covariance)
+    weighted = linalg.cho_solve(factor, design)
+    normal_factor = linalg.cho_factor(_symmetric(design.T @ weighted))
+    estimate = linalg.cho_solve(normal_factor, weighted.T @ data)
+    full = _symmetric(linalg.cho_solve(normal_factor, np.eye(1 + nodes.size)))
+    residual = data - design @ estimate
+    return {"name": "SH0ES distance ladder nodes", "z_cmb": nodes, "z_hel": nodes.copy(),
+            "mu": estimate[1:] + 5.0 * np.log10(nodes), "cov": full[1:, 1:],
+            "absolute_magnitude": float(estimate[0]), "absolute_magnitude_sigma": float(np.sqrt(full[0, 0])),
+            "chi2_min": float(residual @ linalg.cho_solve(factor, residual)),
+            "counts": np.histogram(z, nodes)[0].tolist(), "hubble_flow": n_flow, "calibrators": n_cal,
+            "rows": {"z_cmb": z, "z_hel": z_hel, "m_flow": columns["m_b_corr"][flow],
+                     "calibrator_offset": columns["m_b_corr"][calibrator] - columns["CEPH_DIST"][calibrator], "cov": covariance}}
 
 
 def compress_to_nodes_cached(sample, first_node):

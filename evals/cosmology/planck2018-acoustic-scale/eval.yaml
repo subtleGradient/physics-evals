@@ -1,0 +1,51 @@
+id: cosmology/planck2018-acoustic-scale
+title: Angular size of the sound horizon at last scattering (Planck 2018)
+question: >
+  The peaks of the cosmic microwave background are evenly spaced: they mark the distance sound had travelled
+  in the primordial plasma by the time it became transparent, seen today at one angle.  What is that angle,
+  theta_* = r_s(z_*) / D_M(z_*)?  It is the most precisely measured number in cosmology (0.03%).
+observable: cosmo.cmb_acoustic_scale
+inputs:
+  z_star: redshift at which the plasma became transparent (photon decoupling), from the same Planck analysis
+  omega_b_h2: physical baryon density Omega_b h^2 from the same Planck analysis (sets the sound speed of the plasma)
+outputs:
+  theta_star_100:
+    unit: "0.01 rad"
+    meaning: 100 times the ratio of the comoving sound horizon at z_star to the transverse comoving distance to z_star
+    prior: {kind: loguniform, lo: 0.1, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number with its published error.  The two inputs carry errors of their own that the eval does not
+    propagate (see theory_laden); a theory should return its own sigma for them.
+probes:
+  jitter: {inputs: [z_star, omega_b_h2], rel: 0.001, cases: 1}
+data:
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: typed from arXiv:1807.06209
+    cite: "Planck Collaboration 2020, A&A 641, A6 (arXiv:1807.06209), Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+theory_laden:
+  - "theta_* is a parameter of the base Lambda-CDM fit to the Planck spectra, not a direct observation.  It is
+    the best determined combination because the positions of the acoustic peaks fix it almost independently of
+    the rest of the model, but turning peak positions into r_s/D_M uses the model's perturbation theory (phase
+    shifts from neutrinos, driving by the decaying potentials, projection, lensing)."
+  - "The definition presupposes a hot early universe with a tightly coupled photon-baryon plasma and a
+    moment of last scattering.  A theory without these has no natural answer and should abstain."
+  - "The inputs are results of the same fit and are uncertain: Omega_b h^2 = 0.02237 +- 0.00015 and
+    z_* = 1089.92 +- 0.25.  In the standard calculation the baryon error alone moves theta_* by 0.065%, twice
+    the quoted error of theta_*, and the error of z_* by 0.015%; in the Planck posterior these are correlated
+    with theta_*, which the eval ignores.  The strict verdict therefore overstates the precision with which a theory that takes the
+    inputs at face value can be tested; 0.1% is the honest scale."
+  - "Planck's own r_s includes details that a short calculation leaves out: the mass of the neutrinos
+    (one of 0.06 eV assumed), N_eff = 3.046, and the exact visibility-weighted definition of z_*.  At Planck's
+    own parameters a calculation with massless neutrinos gives a sound horizon 0.11% and a theta_* 0.07% below
+    Planck's (tests/test_pe_cosmology.py, AgainstPlanckTable)."
+  - "The compressed 'distance priors' of Chen, Huang & Wang (arXiv:1808.05724: R, l_A, Omega_b h^2) are not
+    used as targets: their l_A = 301.471 is defined with an approximate sound-horizon formula and differs
+    from pi/theta_* = 301.757 by 0.095%, three times its error.  They are recorded in the data file."
+status_quo_note: >
+  In the standard model this number is an input, not a prediction: theta_* is one of the six fitted
+  parameters, and the Hubble constant quoted 'from the CMB' is what comes out when it is imposed.  The
+  status-quo theory accordingly fits H0 to this eval and declares it.

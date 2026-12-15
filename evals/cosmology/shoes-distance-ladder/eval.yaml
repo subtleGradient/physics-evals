@@ -1,0 +1,55 @@
+id: cosmology/shoes-distance-ladder
+title: Absolute distances to nearby supernovae from the Cepheid distance ladder (SH0ES + Pantheon+)
+question: >
+  How far away, in megaparsecs, is a Type Ia supernova at redshift 0.023 to 0.15?  The distances are absolute:
+  the luminosity of the supernovae is calibrated with Cepheid variable stars in 37 nearby host galaxies, whose
+  own distances rest on parallaxes, eclipsing binaries and a water maser.  No offset is profiled, so the
+  theory's Hubble constant is tested.
+observable: cosmo.distance_modulus_absolute
+inputs:
+  z_cmb: cosmological redshift, CMB frame, corrected for peculiar velocity (array)
+  z_hel: heliocentric redshift; it enters only the (1 + z) factor of the luminosity distance (array)
+outputs:
+  mu_mag:
+    unit: mag
+    meaning: distance modulus 5 log10(d_L / 10 pc), absolute
+    prior: {kind: uniform, lo: 25.0, hi: 45.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the covariance of four node values, nothing profiled: 4 degrees of freedom.  The covariance
+    has a common mode of 0.030 mag, the uncertainty of the Cepheid calibration (1.4% in distance).
+probes:
+  jitter: {inputs: [z_cmb], rel: 0.001, cases: 1}
+data:
+  - path: 16_datasets-cosmology-galaxies/cosmology/pantheonplus/Pantheon+SH0ES.dat
+    root: uploads
+    sha256: 1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8
+    source: https://github.com/PantheonPlusSH0ES/DataRelease (Pantheon+_Data/4_DISTANCES_AND_COVAR)
+    cite: "Scolnic et al. 2022, ApJ 938, 113; Brout et al. 2022, ApJ 938, 110 (arXiv:2202.04077)"
+  - path: 16_datasets-cosmology-galaxies/cosmology/pantheonplus/Pantheon+SH0ES_STAT+SYS.cov
+    root: uploads
+    sha256: abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc
+    source: https://github.com/PantheonPlusSH0ES/DataRelease (Pantheon+_Data/4_DISTANCES_AND_COVAR)
+    cite: "Brout et al. 2022, ApJ 938, 110 (arXiv:2202.04077), Eq. 7-9"
+theory_laden:
+  - "The distance ladder.  Cepheid distances to the host galaxies (column CEPH_DIST, from Riess et al. 2022)
+    rest on a period-luminosity relation calibrated geometrically and assumed to be the same, after a
+    metallicity correction, in the anchors and in the hosts; on photometry of Cepheids in crowded fields; and
+    on the assumption that supernovae in those young, star-forming hosts have the same standardised
+    luminosity as supernovae in the Hubble flow.  The Riess et al. paper is not on this machine; what is
+    used here is the likelihood of Brout et al. 2022 (Eq. 14-15) and the released table and covariance."
+  - "Rows: the 277 light curves flagged USED_IN_SH0ES_HF (0.023 < z < 0.15) and the 77 flagged IS_CALIBRATOR,
+    with the STAT+SYS covariance, which extends to the calibrators and contains the Cepheid host-distance
+    covariance.  One absolute magnitude is fitted jointly with the node values and marginalised."
+  - "Compression to four nodes (0.023, 0.05, 0.10, 0.149) by the same rule and algebra as
+    cosmology/pantheonplus-nodes; for a smooth theory chi2 against the 354 rows equals chi2 against the nodes
+    plus 297.5.  Smoothness of mu(z) - 5 log10(z) on a scale of 0.05 in redshift is assumed."
+  - "At these redshifts the answer is (c z / H0)(1 + (1 - q0) z / 2 + ...): mostly the Hubble constant, with a
+    small dependence on the deceleration.  Peculiar-velocity corrections (2M++ flow model) matter at the lower
+    end and are part of the covariance."
+  - "The supernova standardisation, bias corrections and error floor are those of Pantheon+ (see
+    cosmology/pantheonplus)."
+  - "The three lower nodes overlap in redshift with cosmology/pantheonplus-nodes and use the same light
+    curves; what this eval adds is the absolute scale."

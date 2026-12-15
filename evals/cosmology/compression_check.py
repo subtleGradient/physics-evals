@@ -48,6 +48,28 @@ def main():
             reduced = shared.profiled_chi2(nodes["mu"] - model.distance_modulus(nodes["z_cmb"]), nodes["cov"])
             print(f"  {name:34s} {full:10.2f} {reduced:11.2f} {reduced + nodes['chi2_min'] - full:19.2f}")
 
+    # The distance ladder: absolute moduli, nothing profiled on the node side; on the full side the
+    # absolute magnitude is profiled over Hubble-flow and calibrator rows together.
+    ladder = shared.distance_ladder_nodes(ctx)
+    rows = ladder["rows"]
+    print(f"\nSH0ES distance ladder: {ladder['hubble_flow']} Hubble-flow + {ladder['calibrators']} calibrator light curves -> {ladder['mu'].size} nodes")
+    print("  nodes z:", " ".join(f"{value:.4g}" for value in ladder["z_cmb"]))
+    print("  light curves per interval:", " ".join(str(count) for count in ladder["counts"]))
+    print("  node sigma (mag):", " ".join(f"{value:.3f}" for value in np.sqrt(np.diag(ladder["cov"]))))
+    print(f"  absolute magnitude M = {ladder['absolute_magnitude']:.4f} +- {ladder['absolute_magnitude_sigma']:.4f}")
+    print(f"  chi2_min of the interpolant: {ladder['chi2_min']:.2f}")
+    print(f"  {'reference curve':34s} {'chi2 full':>10s} {'chi2 nodes':>11s} {'nodes + min - full':>19s}")
+    speed_of_light = 299792.458
+    for label, expansion, curvature in (("flat LCDM 0.3", lambda z: np.sqrt(0.3 * (1 + z) ** 3 + 0.7), 0.0),
+                                        ("Einstein-de Sitter", lambda z: (1 + z) ** 1.5, 0.0), ("Milne", lambda z: 1 + z, 1.0)):
+        for h0 in (65.0, 70.0, 75.0):
+            model = Background(expansion, omega_k=curvature, h0_km_s_mpc=h0, c_km_s=speed_of_light)
+            stacked = np.concatenate([rows["m_flow"] - model.absolute_distance_modulus(rows["z_cmb"], rows["z_hel"]), rows["calibrator_offset"]])
+            full = shared.profiled_chi2(stacked, rows["cov"])
+            difference = ladder["mu"] - model.absolute_distance_modulus(ladder["z_cmb"])
+            reduced = float(difference @ np.linalg.solve(ladder["cov"], difference))
+            print(f"  {label + ', H0 = ' + format(h0, '.0f'):34s} {full:10.2f} {reduced:11.2f} {reduced + ladder['chi2_min'] - full:19.2f}")
+
 
 if __name__ == "__main__":
     main()
