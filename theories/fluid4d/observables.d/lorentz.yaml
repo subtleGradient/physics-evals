@@ -2,6 +2,7 @@
 # no rest frame; P4 gives every excitation the same light cone.  The calculations are then those of
 # special and general relativity and are borrowed from status-quo's module, not rewritten.
 constants: [c, m_p, m_n, m_e, m_u]
+borrows: {status-quo: [modules/lorentz.py]}
 observables:
   lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
   lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}

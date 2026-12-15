@@ -107,12 +107,12 @@ def economy(board, path):
             continue
         told = row["knob_bits"] + row["runtime_fit_bits"]
         x = max(told, 1.0)
-        y = 100 * row.get("own_breadth", 0.0)
+        y = 100 * row.get("breadth", 0.0)
         axis.scatter([x], [y], s=36, color=colours.get(row["kind"], "#444444"), zorder=3)
         axis.annotate(row["theory"], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=6.5)
     axis.set_xscale("log")
     axis.set_xlabel("bits the theory had to be told: literals, declared parameters, numbers fitted at run time (log scale; 1 = none)")
-    axis.set_ylabel("closeness, mean over packs, own cells (%)")
+    axis.set_ylabel("closeness, mean over packs (%)")
     axis.set_title("reproduces much, told little: the upper left.  Noise sits bottom left, a lookup table top right.", fontsize=9, loc="left")
     axis.grid(alpha=0.25)
     for kind, colour in colours.items():

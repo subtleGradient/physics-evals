@@ -29,6 +29,7 @@ parameters:
     value: 5
     status: postulated
     note: half-width of that range, returned as the theory's own uncertainty
+borrows: {status-quo: [modules/cosmology.py]}
 observables:
   cosmo.distance_modulus: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
   cosmo.distance_modulus_absolute: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}

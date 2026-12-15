@@ -47,6 +47,42 @@ def discover(include_fixtures=True, valid_only=True):
     return good
 
 
+def _merge_borrows(manifest, declared):
+    """Record what a theory borrows.
+
+    'borrows' is a list of theory names (all their run-time files) or a mapping
+    {theory: [relative paths]} (those files only).  The narrower form is
+    better: the borrower can read, and is charged for, only what it names.
+    """
+    files = manifest.setdefault("_borrowed_files", {})
+    if not declared:
+        return
+    items = declared.items() if isinstance(declared, dict) else [(name, None) for name in declared]
+    for other, wanted in items:
+        if wanted is None:
+            files.setdefault(other, None)          # a bare name: everything, unless files are named elsewhere
+        else:
+            files[other] = sorted(set(files.get(other) or []) | set(wanted))
+
+
+def borrowed_files(manifest, other):
+    """Paths of the lender's run-time files that this theory may read."""
+    wanted = (manifest.get("_borrowed_files") or {}).get(other)
+    lender = load_manifest(other)
+    entries = runtime_entries(lender)
+    if not wanted:
+        return entries
+    directory = Path(lender["directory"])
+    allowed = []
+    for relative in wanted:
+        path = (directory / relative).resolve()
+        if any(path == entry or entry in path.parents for entry in entries) and path.exists():
+            allowed.append(path)
+        else:
+            raise TheoryError(f"{manifest['name']}: cannot borrow {relative} from {other}: not one of its run-time files")
+    return allowed
+
+
 def load_manifest(name):
     directory = paths.THEORIES / name
     path = directory / "theory.yaml"
@@ -66,10 +102,7 @@ def load_manifest(name):
             if observable in manifest["observables"]:
                 raise TheoryError(f"{name}: observable {observable} declared twice ({fragment.name})")
             manifest["observables"][observable] = entry
-        for other in extra.get("borrows", []):
-            manifest.setdefault("borrows", [])
-            if other not in manifest["borrows"]:
-                manifest["borrows"].append(other)
+        _merge_borrows(manifest, extra.get("borrows"))
     for key in ("name", "version", "command", "summary"):
         if key not in manifest:
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
@@ -91,12 +124,14 @@ def load_manifest(name):
         raise TheoryError(f"{name}: only fixtures (names starting with '_') may receive the evals' priors")
     if "sandbox_read" in manifest:
         raise TheoryError(f"{name}: 'sandbox_read' is not supported; a theory reads its own run-time files and declared borrows only")
-    manifest.setdefault("borrows", [])
+    top = manifest.pop("borrows", None)
+    files = manifest.pop("_borrowed_files", {})
+    manifest["_borrowed_files"] = files
+    _merge_borrows(manifest, top)
     for observable, entry in manifest["observables"].items():
         borrowed = entry.get("borrows") or []
-        for other in ([borrowed] if isinstance(borrowed, str) else borrowed):
-            if other not in manifest["borrows"]:
-                manifest["borrows"].append(other)
+        _merge_borrows(manifest, [borrowed] if isinstance(borrowed, str) else borrowed)
+    manifest["borrows"] = sorted(manifest["_borrowed_files"])
     for other in manifest["borrows"]:
         if not (paths.THEORIES / other / "theory.yaml").exists():
             raise TheoryError(f"{name}: borrows from unknown theory {other}")
@@ -189,7 +224,7 @@ def sandbox_command(manifest, scratch):
     if product is not None:
         read.append(product)
     for other in manifest.get("borrows", []):
-        read += runtime_entries(load_manifest(other))
+        read += borrowed_files(manifest, other)
     prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
     return None if prefix is None else mask_command() + prefix
 

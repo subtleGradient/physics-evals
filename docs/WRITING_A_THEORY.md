@@ -72,9 +72,13 @@ Status words, used consistently:
 4. **State your uncertainty** when the calculation is approximate (return `sigma`).
 5. **One mechanism, many observables.** Put shared physics in one module and
    import it; the scoreboard shows how many observables each number has to serve.
-6. **Composition is allowed and visible.** A theory may import another theory's
-   module (for example a continuum model reusing the status-quo atomic physics);
-   declare it under `borrows` in the manifest so that nobody mistakes it for a derivation.
+6. **Composition is allowed and visible.** A theory may reuse another theory's
+   module with `pe_theory.borrow`. Declare it on the observable (`borrows: other`)
+   so that its cells are flagged, and in the manifest or a fragment as
+   `borrows: {other: [modules/file.py]}` so that the sandbox shows you, and the
+   scoreboard charges you for, only the files you name (a bare list of theory
+   names borrows and pays for everything). The first table of the scoreboard
+   counts how many of a theory's answers are identical to the status quo's.
 
 ## Workflow
 

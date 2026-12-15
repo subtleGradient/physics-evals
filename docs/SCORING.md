@@ -110,13 +110,20 @@ for the attempts that shaped these rules.
 The owner's question is where a theory sits between memorizing results and being
 too loose to test. The board answers with two axes (`scoreboard/economy.png`):
 
-- **vertical: closeness on the theory's own cells**, averaged over packs. A cell
-  answered by another theory's borrowed module is not the borrower's own. Noise is
-  at the bottom.
+- **vertical: closeness**, averaged over packs. Noise is at the bottom.
 - **horizontal: bits the theory had to be told**: knob bits plus ten bits per number
   fitted at run time. A lookup table is far to the right.
 
 The good corner is the upper left.
+
+**What an alternative adds.** Many answers of an alternative theory are identical
+to the status quo's (a modified gravity that reduces to Schwarzschild near the
+Sun gives Einstein's perihelion). Such a cell cannot favour either. The first
+table of the scoreboard therefore counts, for each theory, how many of its
+answers are identical to the status quo's and, of those that differ, how many
+get a better, the same or a worse verdict. The comparison is made on the answers
+(same χ² against the data), not on who wrote the code: whether a module was
+borrowed or retyped does not matter.
 
 **Net bits** (gained bits − knob bits − 10 × numbers fitted) is kept as a
 diagnostic. A negative value means a theory carries more than it explains, which

@@ -112,9 +112,22 @@ class Metadata(unittest.TestCase):
         for text, expected in cases.items():
             self.assertEqual(metadata.significant_digits(text), expected, text)
 
-    def test_python_literals_ignore_comments_and_strings(self):
+    def test_python_literals_ignore_comments(self):
         found = metadata.python_literals("x = 3.25  # 1.234567\ny = 'see 9.87654'\n")
         self.assertEqual(found, ["3.25"])
+
+    def test_numbers_and_blobs_inside_strings_are_charged_and_prose_is_not(self):
+        import base64
+        import os
+        blob = base64.b85encode(os.urandom(3000)).decode().replace('"', "x").replace("\\", "y")
+        lines = ['def f():', '    """Docstring quoting 42.98 arcsec is free."""', '    a = float("7.2973525643e-3")',
+                 '    raise ValueError("a plain sentence explaining why the theory abstains here")', 'TABLE = "' + blob + '"', '']
+        language, numbers, blob_bits = metadata.file_literals(Path("x.py"), "\n".join(lines).encode())
+        self.assertIn("7.2973525643e-3", numbers)
+        self.assertNotIn("42.98", numbers)
+        self.assertGreater(blob_bits, 8 * 2500)            # the table is charged at about its information content
+        clean = "\n".join(lines[:2] + lines[3:4] + [""])
+        self.assertEqual(metadata.file_literals(Path("y.py"), clean.encode())[1:], ([], 0.0))
 
 
 class Constants(unittest.TestCase):

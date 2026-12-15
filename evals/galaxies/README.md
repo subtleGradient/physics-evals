@@ -195,3 +195,19 @@ The interpolating function ν(y) = 1/(1 − e^(−√y)) used by `mond` and `flu
 McGaugh, Lelli & Schombert (2016) to all of these galaxies, the held-out ones included. The
 holdout split is therefore clean for the value of a₀ fitted here and for the halo relations,
 but not for the shape of that function. Both theories carry a ten-bit charge for it.
+
+## What separates the status quo from the one-function laws here (independent review, F13)
+
+- **Rotation curves.** Give the status quo's halo recipe what `mond` has, one number fitted on the
+  dev split (the normalisation of the halo mass), and its median galaxy χ²/n goes from 2.11
+  (TENSION) to 1.91 (PASS; holdout 2.07), the same as `mond` (1.87) and `fluid4d` (1.82). The
+  difference on the board between the status quo and the one-function laws on this eval is the
+  price of one fitted number that one side was allowed and the other was not.
+- **The fitted shift is −0.5 dex, and it makes the weak-lensing eval worse** (10.7σ): the one-halo
+  recipe cannot satisfy both. That is a real statement about the recipe, not about ΛCDM: the source
+  paper of the lensing eval finds that a full ΛCDM mock reproduces the measurement. The status
+  quo's cells on these evals are flagged `approximate`.
+- The status quo's failure on the lensing eval is robust to its recipe's two numbers (5.8σ to 9.4σ
+  for concentrations 7 to 10.9 and a halo mass 0.3 dex lower).
+
+Scripts: `review/status_quo_one_number_fit.py`, `review/status_quo_halo_sensitivity.py`.

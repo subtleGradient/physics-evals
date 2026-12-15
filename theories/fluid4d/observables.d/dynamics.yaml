@@ -3,7 +3,7 @@
 # calculations are borrowed from status-quo's module.  The anomalous acceleration is the model's own
 # statement: the tension Lambda pushes, the response of P6 pulls.
 constants: [c, pc, day, julian_year]
-borrows: [status-quo]
+borrows: {status-quo: [modules/dynamics.py]}
 observables:
   gw.speed: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo}
   orbit.anomalous_acceleration: {status: postulated, module: modules/dynamics.py, from: [P3, P6], borrows: status-quo}

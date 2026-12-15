@@ -13,6 +13,8 @@ knob_bits                   3.32 bits per significant decimal digit of every
                           + 8 bits per gzip byte of every file that is not
                             readable source ("opaque": binaries, pickles,
                             unknown extensions)
+                          + numbers spelled inside string constants, and 8 bits
+                            per gzip byte of dense strings (base-64 and the like)
                           + the literals of modules borrowed from other theories
 languages                   by file extension
 
@@ -20,9 +22,11 @@ The literal scan is a heuristic.  For Python it uses the tokenizer (comments
 and strings are not counted); for other languages it strips line comments and
 uses a regular expression.  Numbers with one significant digit (2, 4, 10, 0.5)
 are free; everything else is counted, including exact mathematical constants
-written as decimals -- use math.pi.  Numbers assembled at run time from
-strings or arithmetic escape the scan; the description length of the source
-(gzip_bytes) is reported next to it for that reason.
+written as decimals -- use math.pi.  Known gaps: numbers assembled by
+arithmetic on small integers, and data hidden in comments, docstrings or prose
+and read back from the theory's own source file, escape the scan.  The
+description length of the whole source (gzip_bytes) is reported next to knob
+bits for that reason: it bounds what the files can carry.
 """
 import gzip
 import io
@@ -66,6 +70,58 @@ def python_literals(source):
     return found
 
 
+BLOB_TOKEN = re.compile(r"[^\s]{24,}")
+
+
+def string_charges(strings):
+    """(numbers written inside strings, bits of dense blobs) for a list of string constants.
+
+    A number can be spelled in a string and parsed at run time, and a table can be packed
+    into one base-64 or base-85 string; both are data.  Numbers inside strings count as
+    literals.  Any run of 24 or more non-blank characters that is not ordinary text (fewer
+    than 70% letters) is charged 8 bits per byte of its gzip size.
+    """
+    numbers, blob_bits = [], 0.0
+    for text in strings:
+        dense = []
+        for token in BLOB_TOKEN.findall(text):
+            letters = sum(character.isalpha() for character in token)
+            if letters < 0.7 * len(token) or len(token) >= 200:
+                dense.append(token)
+        if dense:
+            blob_bits += 8.0 * len(gzip.compress("".join(dense).encode("utf-8", "replace"), 9))
+            for token in dense:
+                text = text.replace(token, " ")
+        numbers += NUMBER.findall(text)
+    return numbers, blob_bits
+
+
+def python_strings(source):
+    """String constants of a Python file that are not docstrings (one entry per constant, adjacent literals joined)."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return []
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                docstrings.add(id(first.value))
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and id(node) not in docstrings:
+            if isinstance(node.value, str):
+                found.append(node.value)
+            elif isinstance(node.value, bytes):
+                found.append(node.value.decode("latin-1"))
+    return found
+
+
+QUOTED = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
+
+
 def runtime_files(manifest):
     """Every file the running theory can read in its own directory (see harness.theory.runtime_entries)."""
     from .theory import runtime_entries
@@ -77,16 +133,20 @@ def runtime_files(manifest):
 
 
 def file_literals(path, data):
-    """(language, numeric literals) of a source file, or (None, None) for a file that is not readable source."""
+    """(language, numeric literals, blob bits) of a source file, or (None, None, 0) for a file that is not readable source."""
     language = SOURCE_EXTENSIONS.get(path.suffix)
     if language is None:
-        return None, None
+        return None, None, 0.0
     text = data.decode("utf-8", "replace")
     if path.suffix == ".py":
-        return language, python_literals(text)
+        in_strings, blob_bits = string_charges(python_strings(text))
+        return language, python_literals(text) + in_strings, blob_bits
     if language == "data":
-        return language, NUMBER.findall(text)
-    return language, NUMBER.findall(LINE_COMMENT.sub("", text))
+        return language, NUMBER.findall(text), 0.0
+    code = LINE_COMMENT.sub("", text)
+    strings = ["".join(groups) for groups in QUOTED.findall(code)]
+    in_strings, blob_bits = string_charges(strings)
+    return language, NUMBER.findall(QUOTED.sub(" ", code)) + in_strings, blob_bits
 
 
 def analyse(manifest):
@@ -99,10 +159,11 @@ def analyse(manifest):
     borrowed from another theory are charged to the borrower as well.
     """
     from .theory import load_manifest
-    total_bytes, blob, literals, languages, files, opaque_bits, opaque_files = 0, [], [], {}, 0, 0.0, 0
+    total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
-        language, found = file_literals(path, data)
+        language, found, dense_bits = file_literals(path, data)
+        string_bits += dense_bits
         files += 1
         total_bytes += len(data)
         if language is None:
@@ -114,15 +175,18 @@ def analyse(manifest):
         blob.append(data)
         literals += found
     borrowed_bits = 0.0
+    from .theory import borrowed_files
     for other in manifest.get("borrows", []):
         try:
-            lender = load_manifest(other)
+            entries = borrowed_files(manifest, other)
         except Exception:
             continue
-        for path, relative in runtime_files(lender):
+        lent = [path for entry in entries for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
+                if path.is_file() and "__pycache__" not in path.parts]
+        for path in lent:
             data = path.read_bytes()
-            language, found = file_literals(path, data)
-            borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found)
+            language, found, dense_bits = file_literals(path, data)
+            borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
     code_bits = sum(literal_bits(text) for text in literals)
     parameter_bits = 0.0
     by_status = {}
@@ -141,8 +205,8 @@ def analyse(manifest):
         "literals": len(literals),
         "literals_counted": sum(1 for text in literals if significant_digits(text) >= 2),
         "literal_bits": code_bits, "parameter_bits": parameter_bits,
-        "opaque_files": opaque_files, "opaque_bits": opaque_bits, "borrowed_bits": borrowed_bits,
-        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits,
+        "opaque_files": opaque_files, "opaque_bits": opaque_bits, "borrowed_bits": borrowed_bits, "string_bits": string_bits,
+        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits + string_bits,
         "parameters": by_status, "parameters_total": len(manifest["parameters"]),
         "constants_consumed": list(manifest["constants"]),
         "observables": {name: entry["status"] for name, entry in manifest["observables"].items()},
