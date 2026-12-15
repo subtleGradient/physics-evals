@@ -13,6 +13,9 @@ records not only how close each answer is but how it was produced.**
     ./pe run                       # every theory against every eval -> scoreboard/SCOREBOARD.md
     ./pe run -t newton -e 'galaxies/*' --no-probes
 
+The committed [scoreboard/](scoreboard/) is the last full run. Per-case results go to `results/`,
+which is not tracked (about 100 MB for a full run); `./pe run` regenerates it.
+
 ## The idea in five lines
 
 1. An **eval** asks: *given these inputs, what is measured?* The theory never sees the answer.

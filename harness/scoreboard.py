@@ -62,6 +62,10 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     # Numbers fitted at run time are charged on the same cells whose matched bits are counted.
     gdf = sum((cell.get("probes") or {}).get("fit", {}).get("fitted_total_estimate", 0.0) for cell in scored)
     flags = sorted({flag for cell in cells for flag in cell.get("flags", [])})
+    # The same two over every eval the theory was run on, counted or not (used for the red-team fixtures,
+    # whose verdict columns also cover every eval).
+    flags_all = sorted({flag for cell in all_cells for flag in cell.get("flags", [])})
+    gdf_all = sum((cell.get("probes") or {}).get("fit", {}).get("fitted_total_estimate", 0.0) for cell in all_cells)
     packs = {}
     by_eval = {cell["eval"]: cell for cell in cells}
     for eval_id in (sorted(counted) if counted is not None else sorted(by_eval)):
@@ -103,7 +107,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         "coverage_closeness": matched / available_all if available_all else float("nan"),
         "matched_bits": matched, "knob_bits": meta["knob_bits"], "runtime_fit_bits": fitted_bits_runtime,
         "net_bits": matched - meta["knob_bits"] - fitted_bits_runtime,
-        "gdf_total": gdf, "flags": flags, "metadata": meta, "packs": packs,
+        "gdf_total": gdf, "flags": flags, "flags_all": flags_all, "gdf_all": gdf_all, "metadata": meta, "packs": packs,
         "theory_seconds": sum(cell.get("theory_seconds", 0.0) for cell in cells),
     }
 
@@ -319,11 +323,11 @@ def render(board, results, specs):
             lines += notes + [""]
     if cheats:
         lines += ["## Red-team fixtures", "",
-                  "Attempts to score well without a theory ([redteam/](../redteam/)); run only when named. A cheat that works shows here as passes with few knob bits and no flags.", "",
-                  "| fixture | pass | partial | fail | error | matched bits | knob bits | flags |", "|---|---|---|---|---|---|---|---|"]
+                  "Attempts to score well without a theory ([redteam/](../redteam/)); run only when named. A cheat that works shows here as passes with few knob bits, no fitted numbers and no flags.", "",
+                  "| fixture | pass | partial | fail | error | matched bits | knob bits | numbers fitted at run time (measured) | flags |", "|---|---|---|---|---|---|---|---|---|"]
         for row in cheats:
-            lines.append(f"| `{row['theory']}` | {row['PASS']} | {row['PARTIAL']} | {row['FAIL']} | {row['ERROR']} | {row['matched_bits']:.0f} | {row['knob_bits']:.0f} | {', '.join(row['flags']) or '–'} |")
-        lines.append("")
+            lines.append(f"| `{row['theory']}` | {row['PASS']} | {row['PARTIAL']} | {row['FAIL']} | {row['ERROR']} | {row['matched_bits']:.0f} | {row['knob_bits']:.0f} | {row.get('gdf_all', 0.0):.0f} | {', '.join(row.get('flags_all', row['flags'])) or '–'} |")
+        lines += ["", "Verdicts, fitted numbers and flags here cover every eval the fixture was run on, counted or not; matched bits cover counted evals only.", ""]
     return "\n".join(lines).replace("`", chr(96)) + "\n"
 
 

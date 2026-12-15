@@ -126,11 +126,15 @@ the independent review ([../../review/](../../review/)).
    halo's gravity, fails the lensing eval for it. So `fluid4d` passes cosmology as
    ΛCDM and galaxies as MOND, and no single set of equations in this repository does
    both. Until one does, the two sectors are two models sharing a name.
-2. **On its own cells the model is small.** Every gravity, dynamics and Lorentz cell
-   and all but one cosmology cell is general relativity's or ΛCDM's calculation,
-   borrowed. Its own cells are the galaxy pack, the primordial tilt, the hydrogen
-   levels and the solar-system acceleration: 13% mean closeness over packs against
-   63% with the borrowed cells (first table of the scoreboard).
+2. **Most of what the model says is the status quo's answer.** Every gravity, dynamics
+   and Lorentz cell and all but one cosmology cell is general relativity's or ΛCDM's
+   calculation, borrowed. Of its 31 answers on counted evals, 27 are identical to the
+   status quo's to one part in 10⁴ of χ² and cannot favour either. Four differ: the
+   weak-lensing relation and the rotation curves (both marginal passes, against a
+   status-quo recipe flagged `approximate`), the primordial tilt (a firm pass with a
+   derived value, where the status quo restates its fitted one), and the hydrogen
+   levels, where both fail strictly and this model is the further off (47% closeness
+   against 87%). The scoreboard's first table counts this as 3 better, 1 same, 0 worse.
 3. **The galaxy verdicts are marginal.** Rotation curves: median χ²/n 1.82 against a
    band edge of 2, and TENSION on the held-out galaxies. The binned acceleration
    relation passes at 1.85 with the distance ladder in the cosmology fit and is in

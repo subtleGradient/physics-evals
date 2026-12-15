@@ -110,7 +110,9 @@ The reviewer's findings on this model, all accepted (details in `review/REPORT.m
   the cosmology cells and exerts no gravity in the galaxy cells. The model passes
   cosmology as ΛCDM and galaxies as MOND, and no single set of equations does both.
 - The first table of the scoreboard counted borrowed cells as the model's own. It now
-  prints both: 63% over all cells, 13% on its own cells, and sorts by the second.
+  compares answers with the status quo's: 27 of the model's 31 answers are identical to
+  it, and of the four that differ three do better (two of them marginally) and one the
+  same. The 63% closeness is printed next to that.
 - The response law is `fitted`, not `postulated` (it was selected with the data), and
   carries the same ten-bit charge as in `mond`. The tie to Λ shares its coincidence and
   its unexplained 1/2π with the Asymmetric Metric-Tensor model's a₀.
