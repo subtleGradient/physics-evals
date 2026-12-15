@@ -179,17 +179,6 @@ class Eval:
         Report how many were fitted through Score(k_local=...)."""
         return self.evaluate(theory.call, which)
 
-    def null_distance(self):
-        """Distance of the prediction 'zero everywhere' from the data, or None if that is
-        meaningless for this eval (override and return None when y is not a physical amount)."""
-        if type(self).evaluate is not Eval.evaluate or type(self).evaluate_theory is not Eval.evaluate_theory:
-            return None            # custom scoring: self.y need not be the scored quantity
-        saved = getattr(self, "last_model", None), getattr(self, "last_index", None)
-        try:
-            return self.chi2(np.zeros_like(self.y)).distance
-        finally:
-            self.last_model, self.last_index = saved
-
     def capabilities(self):
         return sorted({q.capability for q in self.requests()})
 

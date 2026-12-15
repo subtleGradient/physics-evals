@@ -35,10 +35,11 @@ def register(T):
     @T.capability("binary.post_keplerian")
     def post_keplerian(ctx, Pb, e, x, mu1, mu2):
         """Two point masses.  elastic and capillary reduce to Einstein's equations here, so these
-        are the standard first-post-Newtonian results (Damour and Deruelle 1986) and the
-        quadrupole formula (Peters 1964).  river: the conservative terms are taken over from the
-        one-body solution with the total mass, which is not a derivation for comparable masses;
-        what the law does say is that there is no radiation."""
+        are that theory's standard results, quoted at the same truncation as theories/standard
+        uses (Damour and Deruelle 1986; second-order periastron advance, Damour and Schaefer
+        1988; quadrupole formula, Peters 1964).  river: the conservative terms are taken over
+        from the one-body solution with the total mass at first order, which is not a derivation
+        for comparable masses; what the law does say is that there is no radiation."""
         if medium.law(ctx) == "river":
             ctx.assume("conservative two-body terms taken over from the one-body solution with the total mass")
         else:
@@ -51,17 +52,22 @@ def register(T):
         beta2 = (total * n) ** (2.0 / 3.0) / (c * c)          # (orbital speed / c)^2
         beta = np.sqrt(beta2)
         one = 1.0 - e * e
+        x1, x2 = mu1 / total, mu2 / total
         if medium.law(ctx) == "river":
             decay = 0.0 * beta
+            second_order, mass_function = 0.0, 0.0
         else:
+            second_order = beta2 * ((39.0 / 4.0 * x1 ** 2 + 27.0 / 4.0 * x2 ** 2 + 15.0 * x1 * x2) / one
+                                    - (13.0 / 4.0 * x1 ** 2 + 1.0 / 4.0 * x2 ** 2 + 13.0 / 3.0 * x1 * x2))
+            mass_function = beta2 * (3.0 - x1 * x2 / 3.0)
             decay = (-192.0 * math.pi / 5.0 * beta ** 5 * mu1 * mu2 / total ** 2
                      * (1.0 + 73.0 / 24.0 * e ** 2 + 37.0 / 96.0 * e ** 4) / one ** 3.5)
         return {
-            "omega_dot": 3.0 * n * beta2 / one,
+            "omega_dot": 3.0 * n * beta2 / one * (1.0 + second_order),
             "gamma": e / n * beta2 * mu2 * (mu1 + 2.0 * mu2) / total ** 2,
             "pb_dot": decay,
             "shapiro_r": mu2 / c ** 3,
-            "shapiro_s": x * n * total / (mu2 * beta),
+            "shapiro_s": x * n * total / (mu2 * beta) * (1.0 + mass_function),
             "delta_theta": beta2 * (3.5 * mu1 ** 2 + 6.0 * mu1 * mu2 + 2.0 * mu2 ** 2) / total ** 2,
             "spin_precession_1": n * beta2 / one * mu2 * (4.0 * mu1 + 3.0 * mu2) / (2.0 * total ** 2),
             "spin_precession_2": n * beta2 / one * mu1 * (4.0 * mu2 + 3.0 * mu1) / (2.0 * total ** 2),

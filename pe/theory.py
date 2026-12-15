@@ -317,14 +317,29 @@ class Theory:
         self._resolving = set()
 
     # -- what can it answer --------------------------------------------------
-    def routes(self, capability, _seen=()):
+    def routes(self, capability, _seen=(), adapters_only=False):
         """Every way to answer: [('direct', None)] or [('adapter', Adapter), ...] in registration order."""
-        if capability in self.direct:
+        if capability in self.direct and not adapters_only:
             return [("direct", None)]
         if capability in _seen:
             return []
         return [("adapter", candidate) for candidate in self.adapters.get(capability, [])
                 if all(self.routes(r, _seen + (capability,)) for r in candidate.requires)]
+
+    def _adapt(self, capability, inputs, extra_params, adapters_only=False):
+        """Answer through the adapters.  One that declines at run time (its assumption does not
+        hold for this theory) hands over to the next."""
+        ask = lambda name, **kw: self.call(name, kw, extra_params)
+        declined = TheoryDeclined(f"{self.label} does not provide {capability}")
+        for _, chosen in self.routes(capability, adapters_only=adapters_only):
+            try:
+                outputs = chosen.function(ask, constants.in_system(units.SI), **inputs)
+            except TheoryDeclined as reason:
+                declined = reason
+                continue
+            self.stats["routes"][capability] = f"adapter:{chosen.name}"
+            return {k: np.asarray(v, dtype=float) if not np.isscalar(v) else float(v) for k, v in outputs.items()}
+        raise declined
 
     def route(self, capability, _seen=()):
         """The first way to answer, or None."""
@@ -355,20 +370,7 @@ class Theory:
         if missing or extra:
             raise KeyError(f"{capability}: missing inputs {sorted(missing)}, unexpected {sorted(extra)}")
         if route[0] == "adapter":
-            # Try each applicable adapter in turn: one that declines at run time (its assumption
-            # does not hold for this theory) hands over to the next.
-            ask = lambda name, **kw: self.call(name, kw, extra_params)
-            declined = None
-            for _, chosen in self.routes(capability):
-                try:
-                    outputs = chosen.function(ask, constants.in_system(units.SI), **inputs)
-                except TheoryDeclined as reason:
-                    declined = reason
-                    continue
-                self.stats["routes"][capability] = f"adapter:{chosen.name}"
-                return {k: np.asarray(v, dtype=float) if not np.isscalar(v) else float(v)
-                        for k, v in outputs.items()}
-            raise declined
+            return self._adapt(capability, inputs, extra_params)
         self.stats["routes"][capability] = "direct"
         params = dict(self.params)
         if extra_params:
@@ -390,6 +392,8 @@ class Theory:
         self.stats["seconds"] += time.perf_counter() - started
         self.stats["calls"] += 1
         if not reply.get("ok"):
+            if reply.get("kind") == "defer":
+                return self._adapt(capability, inputs, extra_params, adapters_only=True)
             if reply.get("kind") == "declined":
                 raise TheoryDeclined(reply.get("error", "declined"))
             raise TheoryError(f"{self.label}: {capability}: {reply.get('error')}\n{reply.get('trace', '')}")

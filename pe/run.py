@@ -53,6 +53,10 @@ def _score_one(theory, ev, fit_report):
     if widened is not None and p_raw < ev.pass_p and slack <= SLACK_LIMIT and ev.meta.get("slack", True):
         p = widened.p_value(k)
         via_slack = p >= ev.pass_p
+    # A pass whose predictive width exceeds the slack limit is no sharper than the theory's own
+    # parameter uncertainty: it is marked like a pass within slack.
+    if p >= ev.pass_p and slack > SLACK_LIMIT:
+        via_slack = True
     # Distance, for skill: a prediction is charged its misfit and its own width.
     distance = math.sqrt(score.distance ** 2 + slack ** 2) if math.isfinite(score.distance) else score.distance
     routes = {c: theory.stats["routes"].get(c, "?") for c in needs}
@@ -149,6 +153,49 @@ def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print)
         }
 
 
+class ZeroTheory:
+    """Answers every capability with zeros of the right shape: the prediction 'no effect, no
+    amount'.  Used to find out which evals are null tests (this passes them) and as the second
+    contentless baseline for skill (where it is closer to the data than noise)."""
+
+    label = "zero"
+
+    def __init__(self, catalogue):
+        self.catalogue, self.params, self.stats = catalogue, {}, {"routes": {}}
+
+    def can(self, capability):
+        return capability in self.catalogue
+
+    def route(self, capability):
+        return ("direct", None)
+
+    def object_parameters(self, prefix=""):
+        return []
+
+    def free_parameters(self):
+        return []
+
+    def call(self, capability, inputs, extra_params=None):
+        cap = self.catalogue[capability]
+        out = {}
+        for name, quantity in cap.outputs.items():
+            like = quantity.get("shape_like")
+            out[name] = np.zeros(np.shape(inputs[like])) if like else 0.0
+        return out
+
+
+def _null(ev, catalogue):
+    """(distance of the all-zero answer, does it pass).  (None, False) when zero is not a
+    meaningful answer for this eval (logarithms of amounts, say)."""
+    try:
+        score = ev.evaluate_theory(ZeroTheory(catalogue), "all")
+    except Exception:
+        return None, False
+    if not math.isfinite(score.chi2):
+        return None, False
+    return score.distance, bool(score.p_value() >= ev.pass_p)
+
+
 def _sigmas(fit_report):
     """One-sigma uncertainties of fitted parameters (relative for log-scale parameters)."""
     out = {}
@@ -177,18 +224,15 @@ def noise_baseline(evs, seeds=15, sandbox=True, log=print):
             if distances:
                 finite = [d for d in distances if math.isfinite(d)]
                 median = float(np.median(finite)) if finite else float("inf")
-                # The other way to know nothing: predict zero everywhere.  Where the data are far
-                # from zero this is a better "no content" baseline than noise for a theory that
-                # undershoots, so skill is anchored on whichever of the two is closer to the data.
-                try:
-                    null = ev.null_distance()
-                except Exception:
-                    null = None
+                # The other way to know nothing: answer zero to every question.  Where that fails
+                # it is a second contentless baseline, better than noise for judging a theory
+                # that undershoots; skill is anchored on whichever is closer to the data.  Where
+                # it passes, the eval is a null test.
+                null, null_passes = _null(ev, theory.catalogue)
                 anchor = median
-                if null is not None and math.isfinite(null) and null > 3.0:
+                if null is not None and not null_passes and null > 1.0:
                     anchor = min(anchor, null)
-                out[ev.id] = {"median": median, "null": null, "anchor": anchor,
-                              "null_test": bool(null is not None and math.isfinite(null) and null <= 3.0),
+                out[ev.id] = {"median": median, "null": null, "anchor": anchor, "null_test": null_passes,
                               "min": float(min(distances)), "seeds": len(distances),
                               "fingerprint": ev.fingerprint()}
     return out

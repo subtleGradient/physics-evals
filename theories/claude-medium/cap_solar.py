@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from pe.sdk import Declined
+from pe.sdk import Declined, Defer
 
 import medium
 
@@ -31,10 +31,16 @@ def register(T):
 
     @T.capability("gravity.orbit.periapsis_advance")
     def periapsis_advance(ctx, mu, a, e):
+        if medium.law(ctx) != "capillary":
+            raise Defer("follows from the static line element; let the harness integrate its geodesics")
         c = ctx.const["c"]
-        # Geodesics of the static line element above, first order in mu / (c^2 a).
+        # Geodesics of the static line element, first order in mu / (c^2 a) (the standard result
+        # for that line element, typed here because the weak-gradient term has to be added to it).
+        ctx.assume("first post-Newtonian advance of the static line element typed, not integrated")
+        ctx.assume("isolated Sun: the external field of the Galaxy, which for this class of law "
+                   "induces an anomalous quadrupole in the solar system, is neglected")
         advance = 6.0 * math.pi * mu / (c * c * a * (1.0 - e * e))
-        if medium.law(ctx) == "capillary":
+        if True:
             # The weak-gradient energy adds a central pull g - g_bar.  First-order perturbation
             # of the ellipse by a radial acceleration R (Gauss's planetary equation), per orbit:
             #   d(periapsis) = -(1 / (n^2 a^3 e)) * integral_0^2pi R(r) r^2 cos f df,  R = -(g - g_bar).

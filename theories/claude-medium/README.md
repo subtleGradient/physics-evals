@@ -9,9 +9,18 @@ a time, let a failed eval choose the next step. The variants are the versions.
 - It is a **closed** model: one action, from which every equation follows.
 - Its gravity sector is **not new physics**. Each variant, rewritten in covariant
   language, is a theory already in the literature (table below). What is new
-  here is the continuum reading that orders them on one ladder, a single code
-  core (`medium.py`) that answers every capability, and the fact that it is
-  scored next to the standard theories on the same tests.
+  here is the continuum reading that orders them on one ladder, and the fact
+  that it is scored next to the standard theories on the same tests.
+- **What the code derives and what it quotes.** `medium.py` answers the static,
+  homogeneous and weak-field questions from the laws stated there: the line
+  element of a point mass (from which the harness computes orbits, light
+  deflection, time delay, redshift, geodetic precession and the shadow), the
+  expansion rate, the weak-field response and its effect on a planetary orbit.
+  Answers about moving sources and radiation (frame dragging, post-Keplerian
+  parameters, wave speed and polarisation, the post-Newtonian parameters of the
+  elastic variant) are general relativity's results, quoted under the
+  equivalence stated for each variant. Every quoted answer is marked with
+  `ctx.assume` and listed in `results/DETAILS.md`.
 - It says **nothing** about atoms, nuclei or particles. It makes no prediction
   there and earns nothing there.
 - It does not derive any constant of nature.
@@ -96,9 +105,20 @@ with v⁴ = G M a₀.
   μ(x) = x/(1+x), leaves a constant extra pull ≈ a₀ at high acceleration.
   **It fails the Mercury eval** (the perihelion regresses by about 1.3″ per
   century for a₀ = 10⁻¹⁰ m/s²). That is v3a.
-- v3b uses a crossover whose correction dies as exp(−√(g/a₀)), invisible in
-  the solar system and the form that the galaxy data themselves suggest
-  (McGaugh, Lelli and Schombert 2016).
+- v3b uses a crossover whose correction to the field of an isolated Sun dies
+  as exp(−√(g/a₀)). This is the empirical function that McGaugh, Lelli and
+  Schombert (2016) fitted to the SPARC galaxies. **Passing the SPARC evals with
+  it is therefore a fit, not a prediction**: on the galaxy evals this variant
+  is the `mond@rar` baseline to twelve digits. Only the lensing evals are
+  independent of that fit (it passes one and fails the one declared open).
+- **The solar system is not settled for v3b.** The Sun is not isolated. For
+  laws of this class the Galaxy's field (about 2 a₀ here) induces an anomalous
+  quadrupole in the inner solar system that does not vanish for fast
+  crossovers, and published analyses of Cassini ranging constrain it tightly
+  (Milgrom 2009; Blanchet and Novak 2011; Hees et al. 2014, 2016; cited from
+  memory, none of them is in the uploaded data, so no eval tests it). The
+  code's perihelion answer neglects the external field and says so. Until that
+  eval exists, assume v3b is in trouble there.
 - There is no cold component. On cosmological scales the only thing that
   dilutes as volume is ordinary matter, so Ω_b is confined to the
   nucleosynthesis range. **This variant is expected to fail the supernova and
@@ -109,14 +129,15 @@ with v⁴ = G M a₀.
 | variant | covariant statement | prior art |
 |---|---|---|
 | river | Schwarzschild in Painlevé–Gullstrand coordinates; Newtonian cosmology | Painlevé 1921; Gullstrand 1922; Hamilton & Lisle 2008 |
-| elastic | general relativity with unit lapse: Einstein's equations plus irrotational dust | Arnowitt, Deser & Misner 1962; Mukohyama 2009 (projectable Hořava gravity at λ = 1); Chamseddine & Mukhanov 2013 (mimetic dark matter) |
+| elastic | general relativity with unit lapse: Einstein's equations plus irrotational dust | the canonical variables are those of Arnowitt, Deser & Misner 1962; dust as the integration constant of the missing constraint is Mukohyama 2009 (projectable Hořava gravity at λ = 1) and Chamseddine & Mukhanov 2013 (mimetic dark matter) |
 | capillary | general relativity plus a function of the acceleration of a preferred foliation | Bekenstein & Milgrom 1984 (AQUAL); Blanchet & Marsat 2011 (khronon MOND) |
 | Postulate 2 | curvature as incompatibility of strain | Kröner 1981; Kleinert 1989 |
 
 ## How the decisions differ from Binyamin's model
 
-Described from the audit of his sources at upstream commit 1e07bee; see
-`theories/binyamin-at` for permalinks.
+Described from the earlier audit of his sources at upstream commit 1e07bee
+(its wording is used for the first row); see `theories/binyamin-at` for
+permalinks.
 
 | question | Asymmetric Metric-Tensor | this model |
 |---|---|---|
@@ -124,13 +145,17 @@ Described from the audit of his sources at upstream commit 1e07bee; see
 | Field variables | One asymmetric 4×4 tensor: symmetric part for gravity and stress, antisymmetric part for electromagnetism, a scalar α_s | Flow, strain and signal-speed factor of one medium; electromagnetism not included |
 | Field of a point mass | Two inequivalent forms in the sources (isotropic in the Preprint and Lean; areal in the Cheat Sheet) | The inflow v² = 2GM/r; one form; equals his areal form |
 | Gravitational waves | Longitudinal pressure waves | Transverse-traceless ripples of the strain, at c |
-| Why no ether drift? | Not addressed by a postulate | Postulate 1 |
-| Dark sector | a₀ = cH₀/2π asserted | Either an integration constant (elastic) or a free a₀ (capillary). Not both, and neither derived |
+| Why no ether drift? | A contraction mechanism: rods shrink by α_s and interferometry inside the medium cannot see the drift (Preprint L2240) | Postulate 1 |
+| Dark sector | a₀ = c²/(2π R_h0), argued from a yield condition, with no free number: a stronger commitment than a fitted a₀ | Either an integration constant (elastic) or a fitted a₀ (capillary). Not both, and neither derived |
 | Constants, particle masses, nuclei | Claimed derivations | No prediction |
 | Cosmology | A distance law not derived from its metric | The homogeneous solution of the same action |
 
 ## Open problems, in the order I would attack them
 
+0. **The external-field quadrupole (capillary).** See above. It is the known
+   solar-system test of this class of law, it is not in the suite, and the
+   crossover used here is one that published analyses disfavour. The first job
+   is the eval; the second is a crossover, or a law, that survives it.
 1. **One variant with both.** Elastic has the cold component that cosmology
    needs and no account of galaxies without fitted halos. Capillary has the
    galaxy regularity and no cold component. A single constitutive law with
@@ -151,8 +176,18 @@ Described from the audit of his sources at upstream commit 1e07bee; see
    only transverse-traceless waves at accelerations far above a₀. That is
    asserted in the literature for this class of theory and is not derived here.
    The double-pulsar eval is where it would show.
-5. **a₀ from Λ.** Numerically a₀ ≈ c²√(Λ/3)/2π to within the systematic
-   uncertainty of a₀. The model treats a₀ as free. Deriving the relation, or
-   showing that the medium cannot produce it, would each be progress.
-6. **Matter.** Nothing here derives a particle. The suite's atomic, nuclear and
+5. **a₀ from Λ.** Numerically a₀ agrees with c²√(Λ/3)/2π to about 30 %. The
+   model treats a₀ as free. Deriving the relation, or showing that the medium
+   cannot produce it, would each be progress.
+6. **Recombination.** The model has no account of the early plasma, so it does
+   not predict the BAO ruler or the acoustic scale of the CMB. That is also why
+   the elastic variant is not exposed to the Hubble tension: it fits H₀ where
+   the standard theory predicts it. For the capillary variant the CMB, the
+   growth of structure and galaxy clusters are further tests it is expected to
+   fail without a cold component.
+7. **Initial conditions of the integration constant (elastic).** Its amount and
+   its perturbations are free functions of the initial data. A theory of them
+   is needed before "dark matter is a constant of integration" says more than
+   "dark matter is whatever it needs to be".
+8. **Matter.** Nothing here derives a particle. The suite's atomic, nuclear and
    particle evals are the scoreboard for any attempt.

@@ -19,14 +19,16 @@ def summarise(results):
     for label, t in results["theories"].items():
         cells, skills, bits = {}, [], 0.0
         counts = {"pass": 0, "fail": 0, "declined": 0, "error": 0}
-        null_passes = 0
+        null_passes = dagger_passes = slack_passes = 0
         k_local = 0
         no_holdout = []
         for eval_id in evals:
             r = t.get("results", {}).get(eval_id, {"status": "declined"})
             counts[r["status"]] += 1
-            if r["status"] == "pass" and noise.get(eval_id, {}).get("null_test"):
-                null_passes += 1
+            if r["status"] == "pass":
+                null_passes += bool(noise.get(eval_id, {}).get("null_test"))
+                dagger_passes += bool(r.get("no_holdout"))
+                slack_passes += bool(r.get("via_slack"))
             d_noise = (noise.get(eval_id, {}).get("anchor") or noise.get(eval_id, {}).get("median"))
             s = skill(r.get("distance"), d_noise) if r["status"] in ("pass", "fail") else 0.0
             if r["status"] in ("pass", "fail") and s is None:
@@ -55,7 +57,7 @@ def summarise(results):
         probes = t.get("probes") or {}
         rows.append({
             "label": label, "kind": t.get("kind", "?"), "name": t.get("name", label), "counts": counts,
-            "null_passes": null_passes,
+            "null_passes": null_passes, "dagger_passes": dagger_passes, "slack_passes": slack_passes,
             "attempted": attempted, "overall_skill": sum(skills) / max(len(skills), 1),
             "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in ("pass", "fail"))
                                 / attempted) if attempted else None,
@@ -71,6 +73,12 @@ def summarise(results):
         })
     rows.sort(key=lambda r: (KIND_ORDER.get(r["kind"], 9), -r["overall_skill"], r["label"]))
     return rows
+
+
+def _qualify(r):
+    parts = [f"{r[key]} {name}" for key, name in (("null_passes", "null"), ("dagger_passes", "†"), ("slack_passes", "‡"))
+             if r[key]]
+    return f" ({', '.join(parts)})" if parts else ""
 
 
 def _flag(value):
@@ -92,16 +100,17 @@ def markdown(results):
         comp = f"{r['compression']:.2f}" if r["compression"] is not None else "n/a"
         att = f"{r['attempted_skill']:.2f}" if r["attempted_skill"] is not None else "n/a"
         st = r["static"]
-        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{' (' + str(r['null_passes']) + ' null)' if r['null_passes'] else ''} | {c['fail'] + c['error']} | {c['declined']} | "
+        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{_qualify(r)} | {c['fail'] + c['error']} | {c['declined']} | "
                    f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | {st.get('fixed_parameters', 0)} | "
                    f"{len(r['constants'])} ({', '.join(r['constants']) or 'none'}) | {st.get('loc', 0)} | "
                    f"{r['typed_digits']} | {st.get('gzip_bytes', 0)} | {comp} | "
                    f"{_flag(r['probes']['determinism'])} / {_flag(r['probes']['unit_covariance'])} / "
                    f"{_flag(r['probes']['continuity'])} |")
     out += ["", "Reading the columns:", "",
-            "- **pass** counts verdicts; \"(n null)\" says how many of them are null tests, where the measurement "
-            "is consistent with zero and a theory that predicts no effect passes without saying anything "
-            "specific.",
+            "- **pass** counts verdicts. In brackets, how many of them carry less weight than they seem to: "
+            "*null* tests, where answering zero to every question passes; † passes, where a parameter was "
+            "fitted on the eval's own data; ‡ passes, which depend on or are no sharper than the uncertainty "
+            "of the theory's own fitted parameters.",
             "- **skill** is the fraction of the distance from knowing nothing (0) to the data's own precision (1) "
             "that a theory covers, measured in decades of root-mean-square misfit. A missing prediction counts as 0 "
             "in *all evals* and is left out of *attempted*. FAIL with high skill means close, but not at the "
@@ -122,9 +131,10 @@ def markdown(results):
     out += ["## Results by eval", "",
             "Each cell: verdict and skill. `–` means the theory makes no prediction. † means a parameter of "
             "the theory was fitted on this eval's own data because no train eval constrains it: the verdict "
-            "then tests less than it appears to. ‡ means the theory fails as a point prediction and passes "
-            "only when the uncertainty of its own fitted parameters is allowed for (at most three times the "
-            "data's uncertainty is honoured, and skill is charged for it).", ""]
+            "then tests less than it appears to. ‡ means the verdict depends on the uncertainty of "
+            "the theory's own fitted parameters: either it fails as a point prediction and passes only when "
+            "that uncertainty is allowed for (at most three times the data's uncertainty is honoured), or its "
+            "prediction is more than three times vaguer than the data. Skill is charged for the width.", ""]
     labels = [r["label"] for r in rows]
     by_label = {r["label"]: r for r in rows}
     for domain in domains:

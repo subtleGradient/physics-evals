@@ -36,6 +36,11 @@ class Declined(Exception):
     """Raise inside a capability to say: this theory makes no prediction here."""
 
 
+class Defer(Exception):
+    """Raise inside a capability to say: do not take my direct answer here; derive it from my
+    lower-level answers with the harness's adapters (for one variant of a theory, say)."""
+
+
 class _Recording(dict):
     def __init__(self, data, used):
         super().__init__(data)
@@ -113,6 +118,8 @@ class Theory:
                 outputs = self._caps[name](ctx, **inputs)
             except Declined as reason:
                 return {"ok": False, "kind": "declined", "error": str(reason) or "declined"}
+            except Defer as reason:
+                return {"ok": False, "kind": "defer", "error": str(reason) or "deferred to adapters"}
             except Exception as error:  # the harness reports it; the theory process keeps serving
                 return {"ok": False, "kind": "error", "error": f"{type(error).__name__}: {error}",
                         "trace": traceback.format_exc(limit=6)}
