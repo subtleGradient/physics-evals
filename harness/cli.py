@@ -115,6 +115,13 @@ def command_doctor(arguments):
     return 0
 
 
+def command_report(arguments):
+    from . import report
+    scoreboard.build()
+    print("wrote " + ", ".join("scoreboard/" + name for name in report.build()))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="pe", description="Theory-agnostic physics evals.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -138,6 +145,7 @@ def main(argv=None):
     dev.set_defaults(function=command_dev_data)
     commands.add_parser("oracle", help="regenerate the oracle fixture").set_defaults(function=lambda arguments: print(f"{write_oracle()} answers") or 0)
     commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
+    commands.add_parser("report", help="draw scoreboard/matrix.png, net_bits.png and progress.png").set_defaults(function=command_report)
     arguments = parser.parse_args(argv)
     return arguments.function(arguments)
 
