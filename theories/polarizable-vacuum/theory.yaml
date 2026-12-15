@@ -54,6 +54,18 @@ observables:
     status: derived
     module: modules/dynamics.py
     note: abstains, for the same reason
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; needs the full post-Newtonian metric of a moving, self-gravitating body
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; the cosmic value of K is not modelled
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; the field of a mass moving through the vacuum's rest frame is not given by the sources
   gw.polarization_content:
     status: derived
     module: modules/lorentz.py

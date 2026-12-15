@@ -27,6 +27,7 @@ against 531), and both fail both.
 | `cosmo.bao` | derived | D_M = ln(1 + z), D_H = 1/(1 + z), D_V from both; the evals profile the ruler |
 | `cosmo.hubble_rate` | fitted | H0 (1 + z) with the one fitted number |
 | `cosmo.distance_modulus_absolute` | fitted | the same distances with H0 |
+| `cosmo.cmb_temperature` | derived | T_cmb (1 + z), as in any Robertson–Walker expansion that conserves photons |
 | `cosmo.cmb_acoustic_scale`, `cosmo.bao_absolute` | abstains | with a ∝ t from t = 0 the comoving sound horizon ∫ c_s dt/a diverges logarithmically; the standard ruler does not exist in this model. Melia's papers treat the acoustic scale differently; that treatment is not on this machine and is not implemented |
 | `cosmo.primordial_spectrum` | abstains | no statement implemented |
 
@@ -43,6 +44,7 @@ It enters only the two absolute evals; every shape answer is parameter-free.
 | des-dovekie-nodes | FAIL (9.5σ) | 87% | 7.61 |
 | desi-dr2-bao | FAIL (11.5σ) | 91% | 14.4 |
 | cosmic-chronometers | PASS | 86% | 1.06 |
+| cmb-temperature | PASS | 99% | 0.56 |
 | shoes-distance-ladder | PASS | 97% | 1.48 |
 | planck2018-acoustic-scale, desi-dr2-bao-absolute, planck2018-primordial | abstain | | |
 | (uncounted) pantheonplus, des-sn5yr, des-dovekie: PASS at χ²/dof 0.95–0.97; des-sn5yr-nodes FAIL; desi-dr1-bao FAIL; sdss-eboss-bao TENSION; union3-nodes TENSION | | | |
