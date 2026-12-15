@@ -4,7 +4,8 @@ parameters:
   - name: R_h0_mpc
     value: 4200.4
     status: fitted
-    fitted_on: ["Pantheon+SH0ES, all 1701 light curves, MU_SH0ES against zHD, unweighted least squares in the author's inversion pipeline"]
+    fitted_on: ["Pantheon+SH0ES, all 1701 light curves, MU_SH0ES against zHD, unweighted least squares in the author's inversion pipeline",
+                "which makes these evals in-sample for it: cosmology/shoes-distance-ladder, cosmology/pantheonplus, cosmology/pantheonplus-nodes"]
     note: >
       The scale radius K of the exponential potential v0(r) = c (1 - exp(-r/K)), which the manuscripts
       identify with the Hubble radius R_h0 (H0 = c/K = 71.4 km/s/Mpc).  "The process converged ... to a

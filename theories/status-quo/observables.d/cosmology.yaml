@@ -52,5 +52,6 @@ observables:
     note: "H0 is fitted to this number (given Omega_m): the standard model does not predict theta_*, it uses it"
   cosmo.primordial_spectrum:
     status: fitted
+    restates: [cosmology/planck2018-primordial]
     module: modules/cosmology.py
     note: "n_s is a fitted parameter of the model, fitted to the data the eval quotes; r = 0 is assumed"

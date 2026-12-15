@@ -109,3 +109,15 @@ Each loader, fed to a flat-ΛCDM fit, reproduces the published single-data-set r
     compression_check.py     is the node reduction lossless? (prints the tables quoted in the READMEs)
     fit_tools.py             the common fitting rule, used by theories/*/derivations/
     OBSERVABLES.md           the pack's rows of the observable registry
+
+## Two cautions from the independent review
+
+- **"Excluded by supernovae" is a statement about one compilation.** The CLE distance law of the
+  asymmetric-tensor model and the empty (Milne) universe FAIL on the Pantheon+ nodes (5.3σ and 5.7σ)
+  and are in TENSION (3.4σ to 3.8σ) on the DES and Union3 nodes. The FAIL is within ten per cent in
+  errors of the 5σ line and is marked marginal.
+- **Some passes could not have failed.** The CMB acoustic scale is one number, and every theory that
+  fits H₀ to it passes by construction; the status quo's primordial tilt is a fitted parameter. Such
+  cells are flagged `restated` and are not counted as firm passes. The asymmetric-tensor model's pass
+  on the distance ladder is in-sample by its author's own fit (its R_h0 was fitted to Pantheon+ with
+  the SH0ES calibration).

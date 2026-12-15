@@ -93,6 +93,8 @@ Flags on a cell:
 | `fits-many-numbers` | draws at least as many independent numbers from the calibration data as the probe can count |
 | `rough-response`, `nondeterministic` | response not proportional to the step; different answers to the same question |
 | `borrows:X` | the calculation is theory X's module, reused |
+| `in-sample` | a parameter of the theory was fitted to this eval (its `fitted_on` names it); read the holdout column |
+| `restated` | as many numbers were fitted to this eval as it has data, or the manifest says the answer restates it: the cell cannot fail and is not counted as a firm pass |
 | `implied` | the answer is a consequence worked out in this repository; the theory's author never printed it (manifest: `stated: false`) |
 | `circular`, `unsandboxed` | consumes what it is asked to predict; ran without the sandbox |
 

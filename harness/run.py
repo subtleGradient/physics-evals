@@ -273,9 +273,25 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     if fitted:
         result["fitted_reported"] = float(sum(fitted))
     result["score"] = scoring.score_eval(evaluation, answers)
+    # In-sample answers: parameters of the theory whose 'fitted_on' names this eval.  With as many
+    # fitted numbers as data the answer is a restatement and cannot fail; so is an observable whose
+    # manifest entry says it restates the eval.
+    fitted_here = [parameter["name"] for parameter in manifest.get("parameters", [])
+                   if parameter.get("status") == "fitted" and any(evaluation.id in str(item) for item in _as_list(parameter.get("fitted_on")))]
+    if declared is not None and result["score"]["all"]["answered"]:
+        restates = evaluation.id in _as_list((declared or {}).get("restates"))
+        if fitted_here or restates:
+            result["in_sample"] = {"parameters": fitted_here,
+                                   "restated": bool(restates or len(fitted_here) >= max(1, result["score"]["all"]["n"]))}
+            if result["in_sample"]["restated"] and result["score"]["all"]["verdict"] == "PASS":
+                result["score"]["all"].setdefault("marginal", []).append("restated: as many numbers fitted to this eval as it has data")
     result["flags"] = flags_of(result, evaluation)
     result["wall_seconds"] = time.time() - started
     return result, answers
+
+
+def _as_list(value):
+    return [] if value is None else value if isinstance(value, (list, tuple)) else [value]
 
 
 def flags_of(result, evaluation):
@@ -320,4 +336,6 @@ def flags_of(result, evaluation):
         flags.append("unsandboxed")
     if result.get("circular"):
         flags.append("circular")
+    if result.get("in_sample"):
+        flags.append("restated" if result["in_sample"]["restated"] else "in-sample")
     return flags + (["approximate"] if result.get("approximation") else []) + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])]
