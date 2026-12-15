@@ -55,7 +55,7 @@ def command_run(arguments):
                 manifest = theory_module.load_manifest(name)
             except Exception as error:  # a manifest being edited while we run
                 return f"BROKEN   {name:22s} {eval_id:44s} manifest does not load: {type(error).__name__}: {str(error)[:80]}"
-            result, _ = run_cell(manifest, evaluation, sandbox=not arguments.no_sandbox, probes=not arguments.no_probes)
+            result, answers = run_cell(manifest, evaluation, sandbox=not arguments.no_sandbox, probes=not arguments.no_probes)
             path = scoreboard.result_path(name, eval_id)
             path.parent.mkdir(parents=True, exist_ok=True)
             slim = dict(result)
@@ -67,6 +67,9 @@ def command_run(arguments):
             for key in ("started", "wall_seconds"):
                 slim.pop(key, None)
             slim["theory_seconds"] = round(slim.get("theory_seconds", 0.0), 2)
+            if result["score"]["all"]["n"] and result["score"]["all"]["n"] <= 200:
+                # Small evals keep what the theory actually answered, next to the score.
+                slim["answers"] = {case_id: answer.get("outputs") for case_id, answer in answers.items() if "outputs" in answer}
             path.write_text(json.dumps(slim, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             score = result["score"]["all"]
             flags = f"  [{', '.join(result['flags'])}]" if result["flags"] else ""

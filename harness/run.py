@@ -112,8 +112,11 @@ def probe_offgrid(process, evaluation):
     asked = answered = 0
     for probe in evaluation.probe_inputs:
         outputs = {}
+        wanted = probe.get("n") or {}
         for name, declared in evaluation.spec["outputs"].items():
-            count = int((probe.get("n") or {}).get(name, 1))
+            if wanted and name not in wanted:
+                continue                     # a probe that names its outputs asks for those only
+            count = int(wanted.get(name, 1))
             outputs[name] = {"unit": declared.get("unit", ""), "n": count, "prior": declared["prior"]}
         reply = process.ask(evaluation.observable, evalspec.canonical(probe["inputs"]), outputs)
         asked += 1
