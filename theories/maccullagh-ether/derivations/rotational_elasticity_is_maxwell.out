@@ -1,0 +1,12 @@
+ok   Euler-Lagrange equations are  rho u_tt + kappa curl curl u = 0
+ok   Faraday:  dB/dt + curl E  is the equation of motion
+ok   Ampere-Maxwell without current:  dD/dt - curl H = 0  identically
+ok   div D = 0 identically
+ok   d(div B)/dt = div(equation of motion): zero on solutions
+ok   plane wave: residual is  -rho w^2 a + kappa (k^2 a - k (k.a))
+ok   transverse wave solves it with  w^2 = (kappa / rho) k^2  for every k
+ok   longitudinal amplitude: residual is -rho w^2 k, so w = 0 (no compression wave)
+ok   energy density = (B.H + E.D)/2
+ok   d(energy)/dt + div(E x H) = u_t . (equation of motion): zero on solutions
+
+MacCullagh's medium with  1/epsilon = kappa,  mu = rho,  c^2 = kappa/rho  obeys Maxwell's vacuum equations.
