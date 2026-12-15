@@ -1,0 +1,90 @@
+# Numbers typed from two papers, each with its table or equation and the page of the arXiv PDF.
+# Typed 2026-12-15 by pk-cosmo from pdftotext output of the PDFs in the owner's uploads
+# (35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf and
+#  35_reference-pdfs-3/1808.05724_Chen-Huang-Wang-Planck2018-distance-priors.pdf).
+# To be checked by a second reader.
+
+planck_2018_vi:
+  source: "Planck Collaboration 2020, 'Planck 2018 results. VI. Cosmological parameters', arXiv:1807.06209"
+  baseline: "base Lambda-CDM, Planck TT,TE,EE+lowE+lensing, 68% limits"
+  n_s:
+    value: 0.9649
+    sigma: 0.0042
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16); also Eq. (21), Sec. 3.4 (page 18)"
+  n_s_pivot_per_mpc:
+    value: 0.05
+    where: "Sec. 7.2.1: 'n_s is defined by default at k = 0.05 Mpc^-1' (page 38)"
+  n_s_with_bao:
+    value: 0.9665
+    sigma: 0.0038
+    where: "Eq. (39) (page 38), TT,TE,EE+lowE+lensing+BAO"
+  n_s_in_extensions:
+    where: "Table 5 (page 40), TT,TE,EE+lowE+lensing, one or two parameters added to base Lambda-CDM"
+    rows:
+      - {extension: "r", value: 0.9659, sigma: 0.0041}
+      - {extension: "dn_s/dlnk", value: 0.9641, sigma: 0.0044}
+      - {extension: "N_eff", value: 0.9589, sigma: 0.0084}
+      - {extension: "N_eff, dn_s/dlnk", value: 0.950, sigma: 0.011}
+      - {extension: "sum m_nu", value: 0.9647, sigma: 0.0043}
+  r_002_planck_alone:
+    upper_95: 0.10
+    where: "Eq. (42) (page 39), TT,TE,EE+lowE+lensing"
+  r_002_with_bk15_bao:
+    upper_95: 0.058
+    where: "Eq. (44) (page 40), TT,TE,EE+lowE+lensing+BK15+BAO"
+  r_pivot_per_mpc:
+    value: 0.002
+    where: "Sec. 7.2.2: r_0.002, 'pivot scale 0.002 Mpc^-1' (page 39)"
+  theta_star_100:
+    value: 1.04110
+    sigma: 0.00031
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  z_star:
+    value: 1089.92
+    sigma: 0.25
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  omega_b_h2:
+    value: 0.02237
+    sigma: 0.00015
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  z_drag:
+    value: 1059.94
+    sigma: 0.30
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  r_star_mpc:
+    value: 144.43
+    sigma: 0.26
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  r_drag_mpc:
+    value: 147.09
+    sigma: 0.26
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  H0_km_s_mpc:
+    value: 67.36
+    sigma: 0.54
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  Omega_m:
+    value: 0.3153
+    sigma: 0.0073
+    where: "Table 2, column TT,TE,EE+lowE+lensing (page 16)"
+  T_cmb_K:
+    value: 2.7255
+    where: "Sec. 3.1, footnote 14: 'We take T0 = 2.7255 K (Fixsen 2009), with the +-0.0006 K error having negligible impact on results' (page 14)"
+
+chen_huang_wang_2018:
+  source: "Chen, Huang & Wang 2019, 'Distance priors from Planck final release', arXiv:1808.05724"
+  where: "Table I, block 'Lambda-CDM', Planck TT,TE,EE+lowE (page 3); definitions Eq. (1)-(6) (page 2)"
+  order: [R, l_A, omega_b_h2, n_s]
+  value: [1.7502, 301.471, 0.02236, 0.9649]
+  sigma: [0.0046, 0.0895, 0.00015, 0.0043]
+  sigma_note: "l_A is printed as 301.471 +0.089 -0.090; the mean of the two is typed"
+  correlation:
+    - [1.0, 0.46, -0.66, -0.74]
+    - [0.46, 1.0, -0.33, -0.35]
+    - [-0.66, -0.33, 1.0, 0.46]
+    - [-0.74, -0.35, 0.46, 1.0]
+  note: >
+    l_A and R are computed by the authors from the Planck chains with their own approximate formula for
+    the sound horizon (Eq. 3: 3/(4 Omega_gamma h^2) = 31500 (T_CMB/2.7 K)^-4, radiation through z_eq).
+    Their l_A = 301.471 therefore differs from pi/theta_* = 301.757 of Planck's Table 2 by 0.095%, three
+    times its quoted error.  The priors are self-consistent only with those formulas.
