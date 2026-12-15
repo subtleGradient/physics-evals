@@ -57,5 +57,20 @@ the error model is invented, the verdict is a band: PASS χ²/dof ≤ 2, TENSION
   spin observables would make a sharper eval and need the phase shifts or the
   database itself (Nijmegen NN-OnLine, SAID, or the Granada 2013 database).
 
+**What the theories score (2026-12-15).**
+
+| theory | verdict | closeness | χ²/dof | answered |
+|---|---|---|---|---|
+| `status-quo` (effective range, 4 fitted numbers, valid to 20 MeV) | PASS | 47% (100% on the 11 it answers) | 0.006 | 11 of 24 |
+| `nn-spin-independent` (Wigner 1933: deuteron binding energy only) | FAIL | 42% (31% on the same 11) | 3417 | 24 of 24 |
+| `liquid-drop`, `asymmetric-tensor`, `newton` | ABSTAIN | | | |
+
+The famous wrong theory fails by a factor of two where the accepted one passes. Note
+what the table also shows: above 20 MeV the accepted theory as implemented here says
+nothing, and over the whole range the two closeness values are close, because a
+one-number formula that is within 35% everywhere reproduces many bits of a quantity
+that spans two decades. The verdict and the common-subset closeness rank them; the
+overall closeness alone would not.
+
 **Selftest (2026-12-15).** noise FAIL (closeness −2%, χ²/dof 4 × 10⁵); oracle PASS at
 100% and flagged lookup-like; mutation detected.
