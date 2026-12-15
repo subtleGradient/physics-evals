@@ -78,9 +78,10 @@ The scoreboard entry for `regge-simple-pole` is that specific form.
   Glauber theory and shower Monte Carlo (`theory_laden`).
 - The holdout is internally inconsistent at the 2–3σ level: CDF against E710 and
   E811 at 1.8 TeV (80.0 ± 2.2 against 72.8 ± 3.1 and 71.4 ± 2.4 mb), TOTEM
-  against ATLAS-ALFA at 8 TeV (102.9 ± 2.3 against 96.1 ± 0.9 mb). No smooth
-  curve gets χ² below about 15 on those 9 points; the reference fit's 22.7 for
-  18 is close to the floor.
+  against ATLAS-ALFA at 8 TeV (102.9 ± 2.3 against 96.1 ± 0.9 mb). No
+  single-valued curve can get χ² below 17 on the seven points at 1.8, 7 and
+  8 TeV (7.7 + 1.5 + 7.9 from the three disagreements alone); the reference
+  fit's 22.7 for all 18 holdout points is close to that floor.
 - The PDG file is the 2022 edition: the ATLAS-ALFA measurement at 13 TeV is not
   in it.
 - Uncorrelated errors overstate the weight of the precise fixed-target series,

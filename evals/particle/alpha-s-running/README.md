@@ -37,7 +37,7 @@ mean of the two sides.
 
 | theory | verdict | closeness | χ² (dev, 8 points) | χ² (holdout, 12 points) | response d ln α_s / d ln Q |
 |---|---|---|---|---|---|
-| status-quo (two-loop running, α_s(M_Z) = 0.1206 fitted on dev) | PASS | 99.4% | 2.2 | 7.0 | −0.33 to −0.08, falling with Q |
+| status-quo (two-loop running, α_s(M_Z) = 0.1206 fitted on dev) | PASS | 99.4% | 2.2 | 7.0 | about −0.6 at the charm scale, −0.10 at 2 TeV (probe median −0.33) |
 | sm-lowest-order (one-loop running, 0.1204 fitted on dev) | PASS | 98.7% | 2.4 | 8.1 | similar |
 | asymmetric-tensor (α_s = mₑc²/Q, no free number) | FAIL | −40% | 3.7 × 10⁵ | 8.5 × 10⁵ | −1 exactly |
 | newton, quark-model-no-colour | ABSTAIN | | | | |
@@ -45,7 +45,7 @@ mean of the two sides.
 The Cheat Sheet's formula gives 3.7 × 10⁻⁴ at the charm scale (measured 0.45)
 and 2.4 × 10⁻⁷ at 2.1 TeV (measured 0.079): low by three to five orders of
 magnitude, and falling as 1/Q where the data fall as about Q⁻⁰·¹⁴ across the
-ATLAS range. It lies outside the eval's prior (10⁻³ to 10), hence the negative
+ATLAS 13 TeV range (0.0929 at 651 GeV to 0.0793 at 2094 GeV). It lies outside the eval's prior (10⁻³ to 10), hence the negative
 closeness.
 
 **Known weaknesses.**
