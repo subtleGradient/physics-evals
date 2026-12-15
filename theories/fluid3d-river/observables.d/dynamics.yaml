@@ -1,0 +1,6 @@
+# The draft has no equation for a changing or a two-centre inflow: it answers the speed of its waves
+# and the field of one mass, and nothing about radiating binaries.
+constants: []
+observables:
+  gw.speed: {status: derived, module: modules/dynamics.py, note: gravitational disturbances and light are waves of the same fluid}
+  orbit.anomalous_acceleration: {status: derived, module: modules/dynamics.py, note: "the inflow gives exactly GM/r^2 in the slow-motion limit"}

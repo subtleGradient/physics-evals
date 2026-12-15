@@ -41,10 +41,12 @@ moves at `b c` takes `ℓ/(c - b c)` out and `ℓ/(c + b c)` back, in total `2�
 `ℓ = L √(1 - b²/r²)` this is the docstring's `T_par`. -/
 theorem round_trip_parallel (c ℓ b : ℝ) (hc : 0 < c) (hb : b ^ 2 < 1) :
     ℓ / (c - b * c) + ℓ / (c + b * c) = 2 * ℓ / (c * (1 - b ^ 2)) := by
-  have hb' := abs_lt_one_of_sq_lt_one hb
-  have h1 : c - b * c ≠ 0 := by nlinarith [abs_lt.mp hb']
-  have h2 : c + b * c ≠ 0 := by nlinarith [abs_lt.mp hb']
-  have h3 : 1 - b ^ 2 ≠ 0 := by linarith
+  have hb1 : b < 1 := by nlinarith
+  have hb2 : -1 < b := by nlinarith
+  have h1 : 1 - b ≠ 0 := (by linarith : (0 : ℝ) < 1 - b).ne'
+  have h2 : 1 + b ≠ 0 := (by linarith : (0 : ℝ) < 1 + b).ne'
+  rw [show c - b * c = c * (1 - b) by ring, show c + b * c = c * (1 + b) by ring,
+    show 1 - b ^ 2 = (1 - b) * (1 + b) by ring]
   field_simp
   ring
 
@@ -86,7 +88,7 @@ theorem two_way_speeds (c L b r : ℝ) (hc : 0 < c) (hL : 0 < L) (hb : b ^ 2 < 1
   have hs : 0 < √(1 - b ^ 2) := Real.sqrt_pos.mpr hs0
   unfold qSq
   constructor
-  · rw [← hk2]
+  · conv_rhs => rw [← hk2]
     field_simp
   · rw [Real.sqrt_div hs0.le]
     field_simp

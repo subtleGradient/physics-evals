@@ -9,14 +9,7 @@ import medium
 projection = borrow("mond", "modules/galaxies.py", only=[])
 
 
-def response(y):
-    """nu(y) = 1 / (1 - exp(-sqrt(y))):  1 for y >> 1 (Newton), y^-1/2 for y << 1 (scale-free)."""
-    return 1.0 / -np.expm1(-np.sqrt(np.maximum(y, np.finfo(float).tiny)))
-
-
-def boosted(g_newton, ctx):
-    g_newton = np.asarray(g_newton, dtype=float)
-    return g_newton * response(np.abs(g_newton) / medium.critical_acceleration(ctx))
+response, boosted = medium.response, medium.boosted
 
 
 @observable("galaxy.radial_acceleration")
