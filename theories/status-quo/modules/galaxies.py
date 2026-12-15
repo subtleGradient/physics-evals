@@ -24,8 +24,8 @@ from pe_theory import Abstain, observable
 from scipy.optimize import least_squares
 
 THETA, WEIGHT = np.polynomial.legendre.leggauss(64)
-THETA = 0.25 * math.pi * (THETA + 1.0)          # nodes on (0, pi/2)
-WEIGHT = 0.25 * math.pi * WEIGHT
+THETA = math.pi * (THETA + 1.0) / 4.0           # nodes on (0, pi/2)
+WEIGHT = math.pi * WEIGHT / 4.0
 
 
 def mu(y):

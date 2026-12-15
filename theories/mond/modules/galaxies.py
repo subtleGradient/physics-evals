@@ -18,8 +18,8 @@ from pe_theory import observable
 from scipy.optimize import minimize_scalar
 
 THETA, WEIGHT = np.polynomial.legendre.leggauss(64)
-THETA = 0.25 * math.pi * (THETA + 1.0)          # nodes on (0, pi/2)
-WEIGHT = 0.25 * math.pi * WEIGHT
+THETA = math.pi * (THETA + 1.0) / 4.0           # nodes on (0, pi/2)
+WEIGHT = math.pi * WEIGHT / 4.0
 
 
 def nu(y):
@@ -73,7 +73,7 @@ def radial_acceleration(inputs, ctx):
 def tully_fisher(inputs, ctx):
     """Far outside an isolated mass g = sqrt(a0 G M) / r, so V^4 = a0 G M exactly (no dependence on radius)."""
     gm = ctx.constants["GM_sun"] * (inputs["stellar_mass_msun"] + inputs["gas_mass_msun"])
-    return {"v_flat_kms": (ctx.parameters["a0_m_s2"] * gm) ** 0.25 / 1e3}
+    return {"v_flat_kms": math.sqrt(math.sqrt(ctx.parameters["a0_m_s2"] * gm)) / 1e3}
 
 
 def lensing_ratio(x, enclosed):

@@ -51,7 +51,7 @@ def rotation_curve(inputs, ctx):
     gm = ctx.constants["GM_sun"] * 1e9 * (stars + inputs["helium_factor"] * inputs["hi_mass_1e9msun"])
     a0 = yield_acceleration(ctx)
     transition_kpc = math.sqrt(gm / a0) / (1e3 * ctx.constants["pc"])
-    plateau = (a0 * gm) ** 0.25 / 1e3
+    plateau = math.sqrt(math.sqrt(a0 * gm)) / 1e3
     radius = np.asarray(inputs["radius_kpc"], dtype=float)
     inner = np.sqrt(np.maximum(newtonian_speed_squared(inputs), 1.0))
     return {"v_circ_kms": np.where(radius < transition_kpc, inner, plateau)}
@@ -70,7 +70,7 @@ def radial_acceleration(inputs, ctx):
 def tully_fisher(inputs, ctx):
     """v_rot^4 = a0(z) G M_bar (P#L1715), with a0(z) = a0 / (1 + z)."""
     gm = ctx.constants["GM_sun"] * (inputs["stellar_mass_msun"] + inputs["gas_mass_msun"])
-    return {"v_flat_kms": (yield_acceleration(ctx, inputs["redshift"]) * gm) ** 0.25 / 1e3}
+    return {"v_flat_kms": math.sqrt(math.sqrt(yield_acceleration(ctx, inputs["redshift"]) * gm)) / 1e3}
 
 
 @observable("lensing.galaxy_acceleration")
