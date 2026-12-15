@@ -1,0 +1,141 @@
+name: teves
+version: "0.1"
+kind: alternative
+summary: >
+  Bekenstein's tensor-vector-scalar theory (2004), the first relativistic completion of MOND, as far as
+  Will's review (arXiv:1403.7377, Sect. 3.3.5) states it: gravity is the Einstein-Hilbert action of an
+  "Einstein" metric; matter and light couple to a physical metric built from it, a unit timelike vector
+  and a scalar; the scalar reproduces MOND in galaxies.  Light is bent by the same potential that holds
+  the stars (gamma = 1), so galaxy lensing is derived.  Gravitational waves follow the Einstein metric and
+  are not delayed by the scalar: the theory is excluded by GW170817.
+command: [python3, main.py]
+constants: [c, pc, GM_sun, m_p, m_n, m_e, m_u]
+borrows: [mond, status-quo]
+parameters:
+  - name: a0_m_s2
+    value: 1.1e-10
+    status: fitted
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split, 104 galaxies), by theories/mond/derivations/fit_a0.py"]
+    note: >
+      MOND acceleration scale, m/s^2.  Copied from theories/mond, whose module and interpolating function are
+      borrowed; not refitted here.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2"
+    note: prior width of the one stellar mass-to-light scale fitted per galaxy when calibration data are offered (as in theories/mond)
+  - name: galactic_circular_speed_kms
+    value: 240
+    status: measured
+    source: "Reid et al. 2014 as quoted by Weisberg & Huang 2016 (arXiv:1606.02744, Sect. 4.1, on this machine): Theta0 = 240 +- 8 km/s"
+    note: circular speed of the Galaxy at the Sun, taken as the flat speed of its rotation curve; enters gw.speed only
+  - name: sun_galactocentric_radius_kpc
+    value: 8.34
+    status: measured
+    source: "the same sentence: R0 = 8.34 +- 0.16 kpc"
+    note: where the signal's path through the Galaxy's scalar field ends; enters gw.speed only
+  - name: galactic_field_extent_kpc
+    value: 300
+    status: postulated
+    note: >
+      radius at which the Galaxy's scalar field is taken to end (where the fields of its neighbours take over).
+      A round number of the implementer, of the order of half the distance to the nearest large galaxy; the
+      answer to gw.speed is nearly proportional to it and stays above the GW170817 bound for any value more
+      than about 30 pc beyond the Sun.  Enters gw.speed only.
+observables:
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["quasi-static limit of the scalar equation: the MOND law", "interpolating function of theories/mond (the source leaves F free)"]
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["as galaxy.rotation_curve"]
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["the MOND law at the outermost measured radius (interpolating function borrowed); V^4 = a0 G M far outside"]
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["physical metric g = exp(-2 phi) gt - 2 u u sinh(2 phi): light sees the same potential V + phi as matter, in both g_00 and g_ij", "the MOND law for that potential (interpolating function borrowed)"]
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["the same: gamma = 1 for the sum of the Newtonian and the scalar potential"]
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from: ["gamma = beta = 1 (Will 2014, Sect. 3.3.5)", "post-Newtonian metric, truncated"]
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from: ["gamma = 1"]
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from: ["gamma = 1"]
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: ["metric coupling of matter"]
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from: ["gamma = 1, parallel transport in the physical metric"]
+    note: geodetic case; abstains on frame dragging (alpha_1 is left free by the source)
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    note: abstains; the strong-field solution is not in a source on this machine
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["gravitational waves on the null cone of the Einstein metric, light on that of the physical metric (Will 2014, Eq. 48 and the text after it)", "the scalar potential of the Galaxy from its flat rotation curve", "path model: three declared numbers"]
+    note: light lags the wave by about a year over 26 Mpc; an order-of-magnitude prediction (the path model is crude), seven orders above the bound
+  orbit.anomalous_acceleration:
+    status: postulated
+    module: modules/dynamics.py
+    borrows: mond
+    from: ["the MOND law with the borrowed interpolating function in the Newtonian regime"]
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: ["xi = 0 (Will 2014, Sect. 3.3.5)"]
+    note: answers xi; abstains on alpha_1 and alpha_2, which depend on couplings the source leaves free
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains (free couplings)
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains (free couplings)
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains (free couplings)
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains (needs the free function F)
+  gw.polarization_content:
+    status: derived
+    module: modules/lorentz.py
+    from: ["Einstein-Hilbert action for the Einstein metric: tensor modes are present"]
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["all matter and light couple to one physical metric"]}
+  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, borrows: status-quo, from: ["light on the null cone of the physical metric at every frequency"]}
+  freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, borrows: status-quo, from: ["universal coupling of matter to the physical metric (assumed by the theory)"]}
+references:
+  - "C. M. Will, Living Rev. Relativity 17, 4 (2014), arXiv:1403.7377, Sect. 3.3.5, Eqs. 48-55 (on this machine)"
+  - "M. Kramer et al., Phys. Rev. X 11, 041050 (2021), arXiv:2112.06795, Sects. I and VII B (on this machine): falsified by GW170817 and by the double pulsar"
+  - "J. D. Bekenstein, Phys. Rev. D 70, 083509 (2004) (not on this machine; known here through Will's review)"
+  - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, Phys. Rev. D 97, 041501 (2018), 'GW170817 falsifies dark matter emulators' (not on this machine; from memory)"
