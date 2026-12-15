@@ -23,6 +23,8 @@ def build(ctx):
             "targets": {output: result["e"] * beta2},
             "sigma": {output: result["sigma_e"] * beta2},
             "meta": {"e": result["e"], "sigma_e": result["sigma_e"], "reduction": result["how"],
-                     "maxwell_ether_z": (1.0 - result["e"]) / result["sigma_e"]},
+                     "maxwell_ether_z": (1.0 - result["e"]) / result["sigma_e"],
+                     # d(output)/d ln(handle) at handle = 1:  b^2 (1 - 1/r^2)  ->  2 b^2.  Checked by the harness.
+                     "null_response": 2.0 * beta2},
         })
     return {"cases": cases}

@@ -22,6 +22,9 @@ def build(ctx):
             "targets": {output: result["A"] * beta2},
             "sigma": {output: result["sigma_A"] * beta2},
             "meta": {"A": result["A"], "sigma_A": result["sigma_A"], "reduction": result["how"],
-                     "rigid_ether_z": (0.5 - result["A"]) / result["sigma_A"]},
+                     "rigid_ether_z": (0.5 - result["A"]) / result["sigma_A"],
+                     # d(output)/d ln(handle) at handle = 1 for any theory in which the rod is held together by
+                     # matter with limiting speed r c:  (b^2/2)(1 - 1/r^2)  ->  b^2.  Checked by the harness.
+                     "null_response": beta2},
         })
     return {"cases": cases}

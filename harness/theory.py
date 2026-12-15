@@ -87,6 +87,10 @@ def load_manifest(name):
     for observable, entry in manifest["observables"].items():
         if (entry or {}).get("status") not in ("derived", "postulated", "fitted", "lookup", "noise"):
             raise TheoryError(f"{name}: observable {observable}: status must be derived, postulated, fitted, lookup or noise")
+    if manifest.get("receives_priors") and not name.startswith("_"):
+        raise TheoryError(f"{name}: only fixtures (names starting with '_') may receive the evals' priors")
+    if "sandbox_read" in manifest:
+        raise TheoryError(f"{name}: 'sandbox_read' is not supported; a theory reads its own run-time files and declared borrows only")
     manifest.setdefault("borrows", [])
     for observable, entry in manifest["observables"].items():
         borrowed = entry.get("borrows") or []
@@ -100,57 +104,101 @@ def load_manifest(name):
     return manifest
 
 
-RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc", "/sys/devices/system/cpu", "/opt", "/dev/null", "/dev/urandom"]
+RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc/self", "/proc/cpuinfo", "/proc/meminfo",
+                "/sys/devices/system/cpu", "/opt", "/dev/null", "/dev/urandom"]
+
+# Entries of a theory directory that are not part of the running theory: notes, tests, manifests,
+# build recipes.  The sandbox does not let the theory read them and the scoreboard does not charge them.
+NOT_RUNTIME = {"derivations", "tests", "docs", "__pycache__", "README.md", "theory.yaml", "observables.d",
+               "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain", "Cargo.toml", "Cargo.lock", "Makefile"}
 
 
-def sandbox_command(manifest, scratch):
-    """argv prefix that confines the theory, or None when no sandbox is available."""
+def runtime_entries(manifest):
+    """Files and directories of a theory that exist for it at run time.
+
+    Everything in its directory except NOT_RUNTIME and hidden entries, plus a
+    declared build product.  One rule serves two purposes: the sandbox lets
+    the theory read exactly these, and harness/metadata.py charges exactly
+    these.  What a theory can read, it pays for.
+    """
+    directory = Path(manifest["directory"])
+    entries = [path for path in sorted(directory.iterdir())
+               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()]
+    return entries
+
+
+def build_product(manifest):
+    build = manifest.get("build")
+    return Path(manifest["directory"]) / build["creates"] if build else None
+
+
+def _landrun_prefix(read, write, environment_keys):
     landrun = paths.landrun_binary()
     if landrun is None:
         return None
     argv = [landrun, "--ignore-missing"]
-    for path in RUNTIME_READ:
-        argv += ["--rox", path]
-    for path in manifest.get("sandbox_read", []):
-        argv += ["--rox", os.path.expanduser(path)]
-    for other in manifest.get("borrows", []):
-        argv += ["--rox", str(paths.THEORIES / other)]
-    argv += ["--rox", str(paths.SDK), "--rox", manifest["directory"], "--rw", scratch]
-    for key in ("PATH", "HOME", "LANG", "PYTHONPATH", "TMPDIR", "PE_SDK", "PYTHONDONTWRITEBYTECODE",
-                "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MPLCONFIGDIR", "PE_THEORIES"):
+    for path in read:
+        argv += ["--rox", str(path)]
+    for path in write:
+        argv += ["--rwx", str(path)]
+    for key in environment_keys:
         argv += ["--env", key]
     return argv + ["--"]
 
 
-def toolchain_path():
-    """PATH for build steps: the caller's PATH plus toolchains referenced under the uploads root or PE_TOOLCHAINS."""
+ENVIRONMENT_KEYS = ("PATH", "HOME", "LANG", "PYTHONPATH", "TMPDIR", "PE_SDK", "PYTHONDONTWRITEBYTECODE",
+                    "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MPLCONFIGDIR", "PE_THEORIES")
+
+
+def sandbox_command(manifest, scratch):
+    """argv prefix that confines the theory, or None when no sandbox is available."""
+    read = list(RUNTIME_READ) + [paths.SDK] + runtime_entries(manifest)
+    product = build_product(manifest)
+    if product is not None:
+        read.append(product)
+    for other in manifest.get("borrows", []):
+        read += runtime_entries(load_manifest(other))
+    return _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
+
+
+def toolchain_directories():
+    """Compiler toolchains a build step may use: PE_TOOLCHAINS and those referenced under the uploads root."""
     extra = [entry for entry in os.environ.get("PE_TOOLCHAINS", "").split(os.pathsep) if entry]
     extra += [str(path) for path in sorted(paths.uploads_root().glob("01_lean-toolchain-*/lean-*/bin"))]
-    return os.pathsep.join([os.environ.get("PATH", "")] + extra)
+    return extra
 
 
 def ensure_built(manifest):
     """Run the theory's declared build step if its product is missing or older than its sources.
 
     theory.yaml:   build: {command: [lake, build], creates: .lake/build/bin/name}
-    The build runs outside the sandbox, in the theory directory; only the
-    product runs inside it.  Interpreted theories need no build step.
+
+    The build is sandboxed too: it can read the system, the toolchains and the
+    theory's own directory, write only inside that directory, and reach neither
+    data/, evals/, results/ nor the network, so a build step cannot bake
+    answers into the product.  Interpreted theories need no build step.
     """
     build = manifest.get("build")
     if not build:
         return
     directory = Path(manifest["directory"])
-    product = directory / build["creates"]
-    from . import metadata
-    newest = max((path.stat().st_mtime for path, _ in metadata.source_files(directory)), default=0.0)
+    product = build_product(manifest)
+    sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else entry.rglob("*")) if path.is_file()]
+    newest = max((path.stat().st_mtime for path in sources), default=0.0)
     if product.exists() and product.stat().st_mtime >= newest:
         return
     command = build["command"] if isinstance(build["command"], list) else build["command"].split()
-    environment = dict(os.environ, PATH=toolchain_path())
-    try:
-        done = subprocess.run(command, cwd=directory, env=environment, capture_output=True, text=True, timeout=float(build.get("timeout_s", 900)))
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise TheoryError(f"build step {' '.join(command)} could not run: {error}") from None
+    toolchains = toolchain_directories()
+    environment = dict(os.environ, PATH=os.pathsep.join([os.environ.get("PATH", "")] + toolchains))
+    with tempfile.TemporaryDirectory(prefix="pe-build-") as scratch:
+        environment.update({"HOME": scratch, "TMPDIR": scratch})
+        read = list(RUNTIME_READ) + ["/proc"] + [str(Path(entry).parent) for entry in toolchains]
+        prefix = _landrun_prefix(read, [directory, scratch], ("PATH", "HOME", "LANG", "TMPDIR")) or []
+        try:
+            done = subprocess.run(prefix + command, cwd=directory, env=environment, capture_output=True, text=True,
+                                  timeout=float(build.get("timeout_s", 900)))
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise TheoryError(f"build step {' '.join(command)} could not run: {error}") from None
     if done.returncode != 0 or not product.exists():
         raise TheoryError(f"build step {' '.join(command)} failed: {(done.stdout + done.stderr)[-600:]}")
 
@@ -265,6 +313,10 @@ class TheoryProcess:
     def ask(self, observable, inputs, outputs, calibration=None):
         """One question.  Returns {"outputs": ...} | {"abstain": reason} | {"error": text}."""
         self._counter += 1
+        if not self.manifest.get("receives_priors"):
+            # The eval's ignorance prior would give away the answer to a null test (zero sits at its
+            # centre).  Only the noise fixture, which has to sample it, is sent the prior.
+            outputs = {name: {key: value for key, value in spec.items() if key != "prior"} for name, spec in outputs.items()}
         request = {"type": "predict", "id": f"q{self._counter}", "observable": observable,
                    "inputs": inputs, "outputs": outputs}
         if calibration is not None:

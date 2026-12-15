@@ -9,4 +9,5 @@ command: [python3, main.py]
 constants: []
 parameters: []
 answers_everything: true
+receives_priors: true
 observables: {}

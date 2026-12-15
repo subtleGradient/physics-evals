@@ -8,7 +8,7 @@ speaks the [protocol](PROTOCOL.md). The language is free.
     theories/<name>/main.py               entry point (or any command)
     theories/<name>/modules/*.py          one module per domain, loaded automatically by the Python SDK
     theories/<name>/README.md             postulates, derivations, known failures
-    theories/<name>/derivations/          notes, notebooks, Lean; not counted as source
+    theories/<name>/derivations/          notes, fit scripts, Lean; not readable at run time, not charged
 
 ## Manifest
 
@@ -55,8 +55,12 @@ Status words, used consistently:
 1. **No peeking.** The implementation sees requests only. Fit parameters offline
    with `./pe dev-data EVAL` (dev split), write them into `theory.yaml` with
    `status: fitted`, and read them from `ctx.parameters`.
-2. **No magic numbers.** Every literal with two or more significant digits costs
-   knob bits. Measured constants come from `ctx.constants`; exact mathematics from
+2. **What a theory can read, it pays for.** At run time the sandbox shows a theory
+   its own files except `derivations/`, `tests/`, `docs/`, hidden entries and the
+   manifest. Every numeric literal with two or more significant digits in those
+   files costs knob bits; every declared parameter value costs its digits
+   whatever its status; a file that is not readable source costs 8 bits per
+   compressed byte; literals in borrowed modules are charged to the borrower. Measured constants come from `ctx.constants`; exact mathematics from
    the language (`math.pi`).
 3. **Abstain rather than guess.** `raise Abstain("reason")`. Abstentions show as
    gaps in coverage; wrong confident answers show as failures.

@@ -72,7 +72,7 @@ def probe_jitter(process, evaluation, answers, settings):
     chosen = answered[:: max(1, len(answered) // int(settings.get("cases", 4)))][: int(settings.get("cases", 4))]
     report = {}
     for name in names:
-        kinds, elasticities = [], []
+        kinds, elasticities, absolute = [], [], {}
         for case in chosen:
             if name not in case["inputs"]:
                 continue
@@ -87,6 +87,7 @@ def probe_jitter(process, evaluation, answers, settings):
                 kinds.append("brittle")
                 continue
             norm = float(np.linalg.norm(base)) or 1.0
+            absolute[case["id"]] = float(np.linalg.norm(responses[0] - base)) / eps      # |d output / d ln input|
             d1 = float(np.linalg.norm(responses[0] - base)) / norm / eps
             d2 = float(np.linalg.norm(responses[1] - base)) / norm / (2.0 * eps)
             if d1 == 0.0 and d2 == 0.0:
@@ -100,7 +101,7 @@ def probe_jitter(process, evaluation, answers, settings):
                 elasticities.append(float(np.nanmedian(ratio[np.isfinite(ratio)])) if np.any(np.isfinite(ratio)) else d1)
         if kinds:
             majority = max(set(kinds), key=kinds.count)
-            report[name] = {"kind": majority, "kinds": kinds,
+            report[name] = {"kind": majority, "kinds": kinds, "absolute": absolute,
                             "elasticity": float(np.median(elasticities)) if elasticities else None}
     return report
 
@@ -264,14 +265,28 @@ def flags_of(result, evaluation):
     kinds = [entry["kind"] for entry in jitter.values()]
     silent_offgrid = bool(offgrid.get("asked")) and offgrid.get("answered") == 0
     unresponsive = bool(kinds) and all(kind in ("dead", "brittle") for kind in kinds)
+    null_handle = (evaluation.spec.get("probes") or {}).get("null_handle")
+    handle_report = jitter.get(null_handle) if null_handle else None
+    derived_null = None
+    if handle_report is not None:
+        # A derivation of a null responds to the symmetry-breaking handle by the amount kinematics
+        # dictates (the eval states it per case in meta.null_response).  No response, or a response
+        # of the wrong size, is an assertion.
+        expected = {case["id"]: case["meta"].get("null_response") for case in evaluation.cases}
+        ratios = [handle_report["absolute"][case_id] / expected[case_id] for case_id in handle_report.get("absolute", {})
+                  if expected.get(case_id)]
+        handle_report["response_ratio"] = float(np.median(ratios)) if ratios else None
+        derived_null = (0.5 <= float(np.median(ratios)) <= 2.0) if ratios else handle_report["kind"] == "smooth"
+    passes = ((result.get("score") or {}).get("all") or {}).get("verdict") == "PASS"
     if silent_offgrid or (unresponsive and "brittle" in kinds):
         # Answers the measured questions and not their neighbours: a table.
         flags.append("lookup-like")
+    elif derived_null is False and passes:
+        # Agrees with a null result without the response to the handle that a derivation would show.
+        flags.append("asserted-null")
     elif unresponsive:
-        # Responds to nothing.  On a null test with a symmetry-breaking handle that is an assertion,
-        # not a derivation; elsewhere it may be an honest constant, so it gets its own word.
-        null_handle = (evaluation.spec.get("probes") or {}).get("null_handle")
-        flags.append("asserted-null" if null_handle else "insensitive")
+        # Responds to nothing.  It may be an honest constant, so it gets its own word.
+        flags.append("asserted-null" if null_handle and passes else "insensitive")
     elif any(kind == "rough" for kind in kinds):
         flags.append("rough-response")
     gdf = probes.get("gdf")

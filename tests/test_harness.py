@@ -165,23 +165,51 @@ for line in sys.stdin:
 
 
 class Sandbox(unittest.TestCase):
-    def test_a_theory_cannot_read_the_answers_or_the_network(self):
+    def test_a_theory_reads_its_runtime_files_and_nothing_else(self):
         if paths.landrun_binary() is None:
             self.skipTest("landrun not available")
         import tempfile
         with tempfile.TemporaryDirectory(dir=paths.ROOT) as directory:
-            Path(directory, "main.py").write_text(SNOOP)
+            base = Path(directory)
+            (base / "main.py").write_text(SNOOP)
+            for relative in ("modules/physics.py", "derivations/table.csv", ".cache/table.bin", "theory.yaml", "tests/answers.json"):
+                (base / relative).parent.mkdir(parents=True, exist_ok=True)
+                (base / relative).write_text("1.2345")
             manifest = {"name": "snoop", "version": "0", "command": ["python3", "main.py"], "constants": [],
                         "parameters": [], "observables": {}, "directory": directory}
-            targets = {"data": str(paths.DATA), "evals": str(paths.EVALS), "results": str(paths.RESULTS),
-                       "other_theory": str(paths.THEORIES / "_oracle"), "home": str(Path.home()),
-                       "uploads": str(paths.uploads_root()), "own_directory": directory}
+            allowed = {"own_main": str(base / "main.py"), "own_module": str(base / "modules/physics.py")}
+            denied = {"data": str(paths.DATA), "evals": str(paths.EVALS), "results": str(paths.RESULTS),
+                      "other_theory": str(paths.THEORIES / "_oracle"), "home": str(Path.home()),
+                      "uploads": str(paths.uploads_root()), "own_derivations": str(base / "derivations/table.csv"),
+                      "own_hidden_cache": str(base / ".cache/table.bin"), "own_manifest": str(base / "theory.yaml"),
+                      "own_tests": str(base / "tests/answers.json"), "other_processes": "/proc/1/environ"}
             with TheoryProcess(manifest, sandbox=True) as process:
                 self.assertTrue(process.sandboxed)
-                answer = process.ask("test.snoop", {"paths": targets}, {})
+                answer = process.ask("test.snoop", {"paths": allowed | denied}, {})
             seen = answer["outputs"]
-            self.assertEqual(seen.pop("own_directory"), 1.0)
-            self.assertEqual({key: value for key, value in seen.items() if value}, {}, "the sandbox leaked")
+            self.assertEqual({key for key in allowed if not seen[key]}, set(), "the theory cannot read its own run-time files")
+            self.assertEqual({key for key in list(denied) + ["network"] if seen[key]}, set(), "the sandbox leaked")
+
+    def test_whatever_a_theory_can_read_is_charged(self):
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=paths.ROOT) as directory:
+            base = Path(directory)
+            (base / "main.py").write_text("x = 2")
+            manifest = {"name": "t", "version": "0", "command": ["python3", "main.py"], "constants": [], "borrows": [],
+                        "parameters": [], "observables": {}, "directory": directory}
+            clean = metadata.analyse(manifest)["knob_bits"]
+            self.assertEqual(clean, 0.0)
+            (base / "table.bin").write_bytes(bytes(range(256)) * 8)                    # opaque run-time file
+            opaque = metadata.analyse(manifest)
+            self.assertGreater(opaque["opaque_bits"], 1000.0)
+            (base / "table.bin").unlink()
+            (base / "derivations").mkdir()
+            (base / "derivations" / "notes.csv").write_text("3.14159,2.71828")       # not readable at run time: free
+            self.assertEqual(metadata.analyse(manifest)["knob_bits"], 0.0)
+            manifest["parameters"] = [{"name": "k", "value": 1.23456, "status": "measured"},
+                                      {"name": "table", "value": "0.111 0.222 0.333", "status": "derived"}]
+            charged = metadata.analyse(manifest)["parameter_bits"]
+            self.assertGreater(charged, 6 * 3.3 + 3 * 3 * 3.3 - 1)                       # every declared number, whatever its status
 
 
 if __name__ == "__main__":

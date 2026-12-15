@@ -13,7 +13,7 @@
 
 ctx.constants    the measured constants listed in theory.yaml, and only those
 ctx.parameters   the parameter values declared in theory.yaml
-ctx.outputs      {name: {"unit", "n", "prior"}} for the requested outputs
+ctx.outputs      {name: {"unit", "n"}} for the requested outputs
 ctx.calibration  None, or {"inputs", "targets", "sigma"} data the theory may fit
 
 To reuse another theory's module (declared under 'borrows' in the manifest):

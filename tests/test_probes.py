@@ -79,15 +79,22 @@ class Jitter(unittest.TestCase):
         self.assertIn("insensitive", result["flags"])
 
     def test_an_asserted_zero_is_told_from_a_derived_zero(self):
-        cases = [{"id": f"c{index}", "inputs": {"speed": 100.0 * (index + 1), "handle": 1.0},
-                  "targets": {"y": [0.0]}, "sigma": {"y": [0.01]}} for index in range(4)]
+        def cases():
+            # The true response to the handle is 2 * speed per unit of ln(handle); the eval says so.
+            return [{"id": f"c{index}", "inputs": {"speed": 100.0 * (index + 1), "handle": 1.0}, "targets": {"y": [0.0]},
+                     "sigma": {"y": [0.01]}, "meta": {"null_response": 200.0 * (index + 1)}} for index in range(4)]
         spec = {"probes": {"null_handle": "handle", "jitter": {"inputs": ["speed", "handle"], "rel": 1e-3}}}
-        asserted = run(lambda inputs, outputs, calibration: {"y": [0.0]}, make_eval(cases, spec))
-        derived = run(lambda inputs, outputs, calibration: {"y": [inputs["speed"] * (1.0 - 1.0 / inputs["handle"] ** 2)]}, make_eval(cases, spec))
-        self.assertEqual(asserted["score"]["all"]["verdict"], "PASS")
-        self.assertEqual(derived["score"]["all"]["verdict"], "PASS")
+        asserted = run(lambda inputs, outputs, calibration: {"y": [0.0]}, make_eval(cases(), spec))
+        derived = run(lambda inputs, outputs, calibration: {"y": [inputs["speed"] * (1.0 - 1.0 / inputs["handle"] ** 2)]}, make_eval(cases(), spec))
+        # The red team's cheat: zero plus a token response to everything, so that nothing looks dead.
+        import math
+        token = run(lambda inputs, outputs, calibration: {"y": [1e-15 * (math.log(inputs["speed"]) + math.log(inputs["handle"]))]}, make_eval(cases(), spec))
+        for result in (asserted, derived, token):
+            self.assertEqual(result["score"]["all"]["verdict"], "PASS")
         self.assertIn("asserted-null", asserted["flags"])
+        self.assertIn("asserted-null", token["flags"])
         self.assertEqual(derived["flags"], [])
+        self.assertAlmostEqual(derived["probes"]["jitter"]["handle"]["response_ratio"], 1.0, places=2)
 
 
 class OffGrid(unittest.TestCase):

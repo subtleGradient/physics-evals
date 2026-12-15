@@ -61,9 +61,16 @@ zero looks exactly like a lookup table to the jitter probe. So a null eval carri
 a **symmetry-breaking handle**: one input whose real-world value is the symmetric
 one (for light-speed isotropy, the ratio of the limiting speed of matter to the
 speed of light, measured to be 1) and to which any theory that *derives* the null
-must respond. Declare it as `probes: {null_handle: <input>}` and list it under
-`probes.jitter.inputs`. A theory that is dead in every input including the handle
-is flagged `asserted-null`.
+must respond. Declare it as `probes: {null_handle: <input>}`, list it under
+`probes.jitter.inputs`, and give each case `meta.null_response`: the size of
+d(output)/d ln(handle) at the symmetric value that kinematics dictates. A theory
+whose response to the handle is absent, or is not within a factor of two of that
+size, is flagged `asserted-null`. (A theory that answers every null with zero and
+a token response was the first thing the red team built.)
+
+The ignorance prior is not sent to theories, because zero sits at its centre.
+A passed null test is weak evidence on its own in any case: it is the cheapest
+guess. What it does well is kill the theories that predict an effect.
 
 ## What makes an eval good
 
