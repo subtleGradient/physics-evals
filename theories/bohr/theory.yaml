@@ -1,0 +1,11 @@
+id: bohr
+name: "Bohr atom (1913), with reduced mass"
+kind: baseline
+summary: >
+  The old quantum theory of one-electron atoms: circular orbits with angular
+  momentum n hbar around the common centre of mass.  Levels depend on n only.
+  No fine structure, no Lamb shift, nothing for atoms with two or more
+  electrons.  Kept as the yardstick for how much of atomic spectroscopy is
+  already in the Rydberg formula.
+sources:
+  - cite: "N. Bohr, On the Constitution of Atoms and Molecules, Phil. Mag. 26 (1913) 1, 476"

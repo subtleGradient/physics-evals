@@ -1,0 +1,19 @@
+id: hydrogen-lamb-shift
+title: "Hydrogen: Lamb shifts to 1e-2"
+question: >
+  By how much does the level (n, l, j) of atomic hydrogen lie above the level
+  (n, l + 1, j) with the same n and j, which the Dirac equation leaves
+  degenerate with it (2s1/2 - 2p1/2 and its analogues), to one per cent?
+split: test
+reference: standard
+floor_relative: 1.0e-2
+floor_doc: >
+  sigma = max(combined ASD uncertainty, 1e-2 x interval).  Any theory in which
+  the level depends on n and j only predicts zero and misses by 100 sigma.
+  The lowest-order radiative shift (Bethe logarithm, vacuum polarization,
+  anomalous moment) is good to about 0.7 per cent for 2s-2p, so one per cent is
+  the natural first rung.  Intervals that are measured to worse than one per
+  cent (3p3/2-3d3/2 and the like) enter with their measured uncertainty.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, H I levels (Kramida 2010 compilation)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/levels/H_I_levels_cm-1.csv"

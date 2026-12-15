@@ -1,0 +1,23 @@
+id: hydrogenlike-ions-ground-state
+title: "One-electron ions H I ... C VI: ground-level ionization energy to 1e-4"
+question: >
+  Given the charge, mass and charge radius of the nuclei 1H, 4He, 7Li, 9Be,
+  11B and 12C, what energy removes the single electron of the one-electron
+  ion from its ground level, to one part in 10^4?
+split: test
+reference: standard
+status: provisional
+floor_relative: 1.0e-4
+floor_doc: >
+  sigma = max(ASD uncertainty, 1e-4 x ionization energy).  CAUTION: all six
+  values are marked by ASD as calculated (bound-state QED), not measured; see
+  SOURCES.md.  The floor is set three orders of magnitude above the accuracy
+  of those calculations, where the data no longer depend on which modern
+  theory computed them.  What this rung tests is the scaling with nuclear
+  charge: the Rydberg formula with reduced mass misses C VI by 4.3e-4
+  (relativity grows as Z^2), so it fails here although it passes for hydrogen.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, ionization energies H-C (H I: NIST hydrogen and deuterium energy levels database; He II ... C VI: ASD reference L19200)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/ionization/H-C_ionization_energies_eV.csv"
+  - cite: "CODATA 2022; IAEA LiveChart ground states (atomic masses, charge radii)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

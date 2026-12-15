@@ -1,0 +1,3 @@
+# bare nuclear mass and rms charge radius; written by evals/atomic/_tools/extract.py
+Z,A,symbol,m_nucleus_kg,r_charge_m,mass_source,radius_source
+1,1,H,1.67262192595e-27,8.40750e-16,CODATA2022 'proton mass',CODATA2022 'proton rms charge radius'

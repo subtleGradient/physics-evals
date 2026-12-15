@@ -1,0 +1,28 @@
+id: helium-like-n2-levels
+title: "Two-electron atoms He I ... B IV: the 1s2s and 1s2p levels to 1e-3"
+question: >
+  Given the charge and mass of the nuclei 4He, 7Li, 9Be and 11B, what energy
+  removes the outer electron from each of the six levels 1s2s 3S1, 1s2s 1S0,
+  1s2p 3P0,1,2 and 1s2p 1P1 of the two-electron atom or ion, to one part in
+  10^3?
+split: test
+reference: standard
+partial: true
+floor_relative: 1.0e-3
+floor_doc: >
+  sigma = max(ASD uncertainty, 1e-3 x ionization energy of the level).  A
+  screened one-electron picture (outer electron sees charge Z - 1) misses these
+  levels by 1 to 30 per cent, because exchange and correlation between the two
+  electrons are large for n = 2; a nonrelativistic two-electron calculation is
+  good to about (Z alpha)^2 = 5e-5 (He) ... 4e-4 (B IV).  The floor sits just
+  above that.  The fine structure of 1s2p 3P (up to 1.2e-4 of the level's
+  ionization energy, B IV) is below the floor: this rung does not test it.
+caveat: >
+  The 18 points for Li II, Be III and B IV are experimental term values.  The 6
+  helium points are the calculated ionization energies that ASD adopts for
+  He I (Drake 2023); see SOURCES.md.  No verdict depends on them.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, levels of He I, Li II, Be III, B IV (see SOURCES.md for what is measured)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/levels/"
+  - cite: "CODATA 2022; IAEA LiveChart ground states (atomic masses)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

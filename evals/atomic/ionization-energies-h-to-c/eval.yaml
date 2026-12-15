@@ -1,0 +1,26 @@
+id: ionization-energies-h-to-c
+title: "Ionization energies of all atoms and ions from H to C, to 5 per cent"
+question: >
+  For each of the 21 atoms and ions with nuclear charge 1 ... 6 and 1 ... Z
+  electrons, what is the least energy that removes one electron from the
+  ground level, to five per cent?
+split: test
+reference: standard
+partial: true
+floor_relative: 5.0e-2
+floor_doc: >
+  sigma = max(ASD uncertainty, 5e-2 x ionization energy).  The values span a
+  factor of 90 (5.4 eV for Li I to 490 eV for C VI) and are known to 1e-5 or
+  better, so the floor decides everything.  Five per cent is about the size of
+  electron correlation in these numbers: a mean-field (Hartree-Fock)
+  calculation is right to 0.2 ... 1.3 per cent for seven of the ten
+  many-electron species, to 4 ... 7 per cent for B I, B II, C I and C III, and
+  to 14 per cent for Be I.  So this rung asks for the shell structure (which
+  electron is removed, and how well the others screen the nucleus), not for
+  correlation.  A rung at 1e-3 would ask for correlation; no theory in the
+  repository computes that yet for three or more electrons.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, ionization energies H-C"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/ionization/H-C_ionization_energies_eV.csv"
+  - cite: "CODATA 2022; IAEA LiveChart ground states (atomic masses, charge radii)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

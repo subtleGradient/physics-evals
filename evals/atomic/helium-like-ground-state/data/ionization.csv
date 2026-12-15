@@ -1,0 +1,9 @@
+# ground-level ionization energies, NIST ASD 5.12, file ionization/H-C_ionization_energies_eV.csv
+# asd_flag: measured = no brackets in ASD; interpolated = [ ] (semi-empirical); calculated = ( ) (theoretical)
+# written by evals/atomic/_tools/extract.py
+Z,N_electrons,spectrum,ionization_energy_eV,unc_eV,asd_flag,asd_reference
+2,2,He_I,24.587389011,0.000000025,measured,L17714
+3,2,Li_II,75.6400970,0.0000012,calculated,L10054
+4,2,Be_III,153.896205,0.000004,calculated,L10054
+5,2,B_IV,259.374379,0.000009,calculated,L10054
+6,2,C_V,392.09056,0.00004,calculated,L21139

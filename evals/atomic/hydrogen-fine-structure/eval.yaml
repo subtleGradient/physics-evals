@@ -1,0 +1,16 @@
+id: hydrogen-fine-structure
+title: "Hydrogen: fine-structure intervals to 1e-2"
+question: >
+  By how much does the level (n, l, j = l + 1/2) of atomic hydrogen lie above
+  the level (n, l, j = l - 1/2), to one per cent?
+split: test
+reference: standard
+floor_relative: 1.0e-2
+floor_doc: >
+  sigma = max(combined ASD uncertainty, 1e-2 x interval).  A theory with no
+  spin-orbit structure predicts zero and misses by 100 sigma.  The Dirac
+  equation gives the intervals to 2.3e-3 (the rest is the electron's anomalous
+  magnetic moment), so it passes; the floor is set one step above that.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, H I levels (Kramida 2010 compilation)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/levels/H_I_levels_cm-1.csv"

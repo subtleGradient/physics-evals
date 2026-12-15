@@ -1,0 +1,19 @@
+id: hydrogen-gross-structure
+title: "Hydrogen: level energies to 1e-4"
+question: >
+  Given the charge and mass of the proton, what are the energies of the measured
+  levels (n = 2 ... 12) of atomic hydrogen above the 1s ground level, to one part in
+  10^4?
+split: test
+reference: standard
+floor_relative: 1.0e-4
+floor_doc: >
+  sigma = max(ASD uncertainty, 1e-4 x level energy).  The floor lies between
+  the two largest effects beyond the Bohr/Rydberg formula: the finite proton
+  mass (5.4e-4) and relativity (1.3e-5).  A theory passes this rung when it has
+  the Rydberg series with the right reduced mass.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, H I levels (Kramida 2010 compilation)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/levels/H_I_levels_cm-1.csv"
+  - cite: "CODATA 2022 (proton mass and charge radius)"
+    file: "Uploads/05_particle-physics-datasets/data/constants/codata_allascii.txt"

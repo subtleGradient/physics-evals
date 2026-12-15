@@ -56,10 +56,8 @@ def python_literals(source):
     try:
         for token in tokenize.generate_tokens(io.StringIO(source).readline):
             if token.type == tokenize.STRING:
-                if token.start[1] == 0 and token.string.startswith(('"""', "'''", 'r"""', "r'''")):
-                    continue          # module docstrings and bare block strings: prose
                 c, d = _count_numbers(token.string)
-                if c >= 4:            # a few numbers in a message are prose; many are data
+                if c >= 8:            # a few numbers in a docstring or message are prose; many are data
                     count += c
                     digits += d
                 continue

@@ -112,7 +112,10 @@ def probe(theory, evals, seed=0, per_eval=3):
                 if np.any(responds & (moves[1.0e-3] == 0.0)):
                     return False
                 finite = a[np.isfinite(a)]
-                varies = finite.size > 3 and np.ptp(finite) > 1.0e-6 * scale
+                # variation that a discrete input (a quantum number) can explain is not a stair
+                discrete_varies = any(np.size(q.inputs[k]) > 1 and np.ptp(np.asarray(q.inputs[k], dtype=float)) > 0
+                                      for k in q.inputs if cap.inputs[k].get("discrete"))
+                varies = (not discrete_varies) and finite.size > 3 and np.ptp(finite) > 1.0e-6 * scale
                 if varies and np.all(moves[3.0e-2] == 0.0):
                     return False
                 return True

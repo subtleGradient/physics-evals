@@ -1,0 +1,65 @@
+# Atomic spectra: one-electron ions, two-electron ions, ground-state ionization energies.
+#
+# Conventions shared by the three capabilities:
+#   * every input is an array (or a scalar) of one common shape; each element is one question;
+#   * energies are for the centroid of the hyperfine structure (nuclear spin is not an input);
+#   * the nucleus is described by what one measures about it without atomic theory:
+#     its charge number Z, its mass (mass spectrometry) and its rms charge radius
+#     (electron scattering); a theory is free to ignore the radius;
+#   * level labels (n, l, j) and (n, L, S, J) are the spectroscopists' names for the observed
+#     levels (they order the levels of given parity and angular momentum); using them does not
+#     presuppose how a theory computes the level;
+#   * a theory that covers only some of the elements asked for answers NaN for the others (evals
+#     with 'partial: true' score the rest); if it covers none, it declines.
+
+atom.hydrogenic.level_energy:
+  doc: |
+    Binding energy of a level of a one-electron atom or ion (H I, He II, Li III, ...):
+    the energy needed to take the electron from the level (n, l, j) to rest at
+    infinity, with the nucleus finally at rest too.  Positive for bound levels.
+    Differences of binding energies are the transition energies h*nu that
+    spectroscopy measures; the binding energy of the lowest level is the
+    ionization energy.
+  inputs:
+    Z:         {dims: "", discrete: true, doc: "nuclear charge number"}
+    m_nucleus: {dims: "M", doc: "mass of the bare nucleus"}
+    r_nucleus: {dims: "L", doc: "rms charge radius of the nucleus"}
+    n:         {dims: "", discrete: true, doc: "principal quantum number, 1, 2, ..."}
+    l:         {dims: "", discrete: true, doc: "orbital label: 0 = s, 1 = p, 2 = d, ..."}
+    j:         {dims: "", discrete: true, doc: "total electronic angular momentum, l - 1/2 or l + 1/2 (0.5, 1.5, ...)"}
+  outputs:
+    binding_energy: {dims: "M L^2 T^-2", shape_like: n, doc: "energy to remove the electron from this level",
+                     noise: {lo: 1.0e-21, hi: 1.0e-15, log: true}}
+
+atom.two_electron.level_energy:
+  doc: |
+    Ionization energy of a level 1s nl (2S+1)L_J of a two-electron atom or ion
+    (He I, Li II, Be III, ...): the energy needed to remove one electron to rest
+    at infinity, leaving the one-electron ion in its 1s ground level.  Positive
+    for levels below the first ionization limit.  The ground level 1s^2 1S_0 is
+    n=1, L=0, S=0, J=0.  Differences are the measured transition energies.
+  inputs:
+    Z:         {dims: "", discrete: true, doc: "nuclear charge number"}
+    m_nucleus: {dims: "M", doc: "mass of the bare nucleus"}
+    r_nucleus: {dims: "L", doc: "rms charge radius of the nucleus"}
+    n:         {dims: "", discrete: true, doc: "principal quantum number of the outer electron in 1s nl"}
+    L:         {dims: "", discrete: true, doc: "total orbital angular momentum: 0 = S, 1 = P, 2 = D"}
+    S:         {dims: "", discrete: true, doc: "total spin: 0 = singlet (para), 1 = triplet (ortho)"}
+    J:         {dims: "", discrete: true, doc: "total electronic angular momentum"}
+  outputs:
+    ionization_energy: {dims: "M L^2 T^-2", shape_like: n, doc: "energy to remove one electron from this level",
+                        noise: {lo: 1.0e-21, hi: 1.0e-15, log: true}}
+
+atom.ionization_energy:
+  doc: |
+    Ionization energy of the ground level of an atom or ion with nuclear charge
+    Z and N electrons: the least energy that removes one electron, leaving the
+    ion with N-1 electrons in its ground level.  N = Z is the neutral atom.
+  inputs:
+    Z:           {dims: "", discrete: true, doc: "nuclear charge number"}
+    N_electrons: {dims: "", discrete: true, doc: "number of electrons before ionization, 1 <= N <= Z"}
+    m_nucleus:   {dims: "M", doc: "mass of the bare nucleus"}
+    r_nucleus:   {dims: "L", doc: "rms charge radius of the nucleus"}
+  outputs:
+    ionization_energy: {dims: "M L^2 T^-2", shape_like: Z, doc: "ground-level ionization energy",
+                        noise: {lo: 1.0e-21, hi: 1.0e-15, log: true}}

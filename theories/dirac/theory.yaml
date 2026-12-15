@@ -1,0 +1,12 @@
+id: dirac
+name: "Dirac equation in a Coulomb field (1928), with reduced mass"
+kind: baseline
+summary: >
+  Relativistic quantum mechanics of one electron bound to a point charge, with
+  the electron mass replaced by the reduced mass.  Exact fine structure in
+  Z alpha; no radiative corrections (no Lamb shift, no anomalous magnetic
+  moment), no nuclear size, no recoil beyond the reduced mass.  Nothing for
+  atoms with two or more electrons.  The yardstick between the Bohr atom and
+  quantum electrodynamics.
+sources:
+  - cite: "P. A. M. Dirac, The Quantum Theory of the Electron, Proc. R. Soc. A 117 (1928) 610; C. G. Darwin, ibid. 118 (1928) 654; W. Gordon, Z. Phys. 48 (1928) 11"

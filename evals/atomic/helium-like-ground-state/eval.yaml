@@ -1,0 +1,27 @@
+id: helium-like-ground-state
+title: "Two-electron atoms He I ... C V: ground-level ionization energy"
+question: >
+  Given the charge, mass and charge radius of the nuclei 4He, 7Li, 9Be, 11B
+  and 12C, what energy removes one electron from the 1s^2 ground level of the
+  two-electron atom or ion, leaving the one-electron ion in its ground level?
+  Helium to one part in 10^6, the ions to one part in 10^4.
+split: test
+reference: standard
+partial: true
+status: provisional
+floor_relative: 1.0e-6
+floor_relative_calculated: 1.0e-4
+floor_doc: >
+  sigma = max(ASD uncertainty, floor x ionization energy).  Helium is measured
+  (ASD gives 1e-9); its floor of 1e-6 is where a nonrelativistic variational
+  calculation with finite nuclear mass stops (it misses by 1e-5: relativity and
+  the Lamb shift) and the first relativistic and radiative corrections are
+  needed.  Li II ... C V are marked by ASD as calculated, not measured; they
+  are kept with a floor of 1e-4, which checks the dependence on nuclear charge
+  (a nonrelativistic calculation misses C V by 2.4e-4) without pretending that a
+  comparison of two calculations is a measurement.  See SOURCES.md.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, ionization energies H-C (He I: Kandula et al. 2010, measured; Li II, Be III, B IV: Drake 1988, calculated; C V: Yerokhin and Surzhykov 2019, calculated)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/ionization/H-C_ionization_energies_eV.csv"
+  - cite: "CODATA 2022; IAEA LiveChart ground states (atomic masses, charge radii)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

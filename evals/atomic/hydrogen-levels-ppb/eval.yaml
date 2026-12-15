@@ -1,0 +1,24 @@
+id: hydrogen-levels-ppb
+title: "Hydrogen: level energies to 1e-9"
+question: >
+  Given the charge, mass and charge radius of the proton, what are the
+  energies of the measured levels (n = 2 ... 12) of atomic hydrogen above the 1s ground
+  level, to one part in 10^9?
+split: test
+reference: standard
+floor_relative: 1.0e-9
+floor_doc: >
+  sigma = max(ASD uncertainty, 1e-9 x level energy), i.e. about 2.5 MHz on
+  1S-2S.  The Dirac energy with recoil misses by 3e-6 (the 1S Lamb shift, 8172
+  MHz); the leading-order Lamb shift misses by about 2e-8; one needs the
+  radiative corrections through alpha (Z alpha)^5 and the leading logarithms of
+  the next order to reach 1e-9.  The measurements themselves are better by up
+  to six more orders of magnitude (1S-2S: 4e-15); the constants the harness
+  hands to theories (alpha, m_e of CODATA 2018, as quoted) reproduce the
+  Rydberg constant only to about 2e-11, which bounds how far this ladder could
+  be extended.
+sources:
+  - cite: "NIST Atomic Spectra Database 5.12, H I levels (Kramida 2010 compilation)"
+    file: "Uploads/28_nist-asd-atomic-levels-ionization/levels/H_I_levels_cm-1.csv"
+  - cite: "CODATA 2022 (proton mass and charge radius)"
+    file: "Uploads/05_particle-physics-datasets/data/constants/codata_allascii.txt"

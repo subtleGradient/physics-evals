@@ -1,0 +1,7 @@
+# bare nuclear mass and rms charge radius; written by evals/atomic/_tools/extract.py
+Z,A,symbol,m_nucleus_kg,r_charge_m,mass_source,radius_source
+2,4,He,6.64465734500e-27,1.67550e-15,CODATA2022 'alpha particle mass',IAEA radius (fm)
+3,7,Li,1.16476153579e-26,2.44400e-15,IAEA atomic_mass - Z m_e + ASD total electron binding energy,IAEA radius (fm)
+4,9,Be,1.49614390288e-26,2.51900e-15,IAEA atomic_mass - Z m_e + ASD total electron binding energy,IAEA radius (fm)
+5,11,B,1.82768278541e-26,2.40600e-15,IAEA atomic_mass - Z m_e + ASD total electron binding energy,IAEA radius (fm)
+6,12,C,1.99210050331e-26,2.47020e-15,IAEA atomic_mass - Z m_e + ASD total electron binding energy,IAEA radius (fm)

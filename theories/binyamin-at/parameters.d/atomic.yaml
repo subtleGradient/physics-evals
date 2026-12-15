@@ -1,0 +1,6 @@
+# Atomic sector: no adjustable parameters.  The rational numbers I_0 = 5/16 and I_1 = 3/16 are the
+# source's shell integrals (Cheat Sheet, derivation item 8); they are typed in cap_atomic.py.
+parameters: []
+sources:
+  - cite: "Binyamin, Continuum Mechanics Cheat Sheet (Condensed), Coulomb's Law & Orbital Shells: eqs. kelvin_orbitals, heavy_ion_compliance, lyman_isochoric, helium_shell_closure"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4027"
