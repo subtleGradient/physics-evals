@@ -25,6 +25,17 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": 0.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """For light the manuscripts give a refractive index in a potential, n_iso = (1 - 2GM/(r c^2))^-1, and
+    around a rotating galaxy a second, 'cylindrical' index n_cyl = (1 - 2 (v_rot/c)^2 ln(R_max/r))^-1 out
+    to R_max = v_rot/H0 (P#L1736-L1755, implemented by the galactic module).  For gravitational waves
+    they give the source-free wave equation with the speed c (P#L839-L844) and nothing about
+    propagation through a potential: whether the longitudinal wave shares either index is not stated."""
+    raise Abstain("the manuscripts give light a refractive index in a gravitational potential and say nothing about "
+                  "gravitational waves crossing one")
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """Where the Newtonian acceleration exceeds the yield acceleration a0 the manuscripts state

@@ -10,6 +10,18 @@ observables:
     note: >
       Zero.  The manuscripts state one d'Alembert operator with the speed c for the gravitational (symmetric,
       longitudinal) and the electromagnetic (antisymmetric, transverse) sector.
+  gw.potential_delay:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      abstains: light is given two refractive indices near a galaxy (the isotropic one of the baryons and a
+      cylindrical one that stands in for dark matter); gravitational waves are given a speed in vacuum and
+      no index.  What would decide it: a statement that the longitudinal wave is refracted by the same two
+      indices (then zero, a pass), or by the isotropic one only (then the wave arrives earlier than the
+      light by the whole delay of the cylindrical index, which this eval bounds at a few seconds).
   orbit.anomalous_acceleration:
     status: postulated
     module: modules/dynamics.py

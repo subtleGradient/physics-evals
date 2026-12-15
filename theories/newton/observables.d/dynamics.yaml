@@ -1,11 +1,16 @@
 # Dynamics pack (evals/dynamics): instantaneous action at a distance.  Owner: pk-dynamics.  No parameters.
-constants: [day]
+constants: [c, pc, day]
 observables:
   gw.speed:
     status: derived
     module: modules/dynamics.py
     from: [instantaneous action at a distance]
     note: c/v - 1 = -1; there is no wave, but a change of the source is felt at once
+  gw.potential_delay:
+    status: postulated
+    module: modules/dynamics.py
+    from: [instantaneous action at a distance, "light as corpuscles that fall like matter (as in modules/gravity.py)"]
+    note: the light is advanced by (GM/c^3) ln(D/r), the gravitational signal is not affected
   orbit.anomalous_acceleration:
     status: derived
     module: modules/dynamics.py

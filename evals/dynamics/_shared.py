@@ -69,6 +69,13 @@ def slowness_window(arrival_delay_s, emission_lags_s, distance_mpc):
     return [(lag - arrival_delay_s) / light_time for lag in emission_lags_s]
 
 
+def keplerian_delay_per_unit_coupling_s(gm_m3_s2, inner_radius_m, distance_m):
+    """-(1/c^3) Int U dl for U = -GM/r along a radial path from 'distance' in to 'inner_radius':
+    (GM/c^3) ln(distance / inner_radius).  The Shapiro delay of a signal is (1 + gamma) times this
+    (arXiv:1710.05834, Eq. 3); general relativity has gamma = 1 for light and for gravitational waves."""
+    return gm_m3_s2 / C ** 3 * math.log(distance_m / inner_radius_m)
+
+
 def box_as_gaussian(lo, hi, extra_sigma=0.0):
     """Mean and standard deviation of a flat distribution on [lo, hi], with an independent Gaussian error added."""
     return 0.5 * (lo + hi), math.sqrt((hi - lo) ** 2 / 12.0 + extra_sigma ** 2)

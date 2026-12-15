@@ -16,6 +16,18 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": -1.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """The gravitational signal is not delayed by anything: it takes no time.  Light, on the
+    corpuscular hypothesis this theory uses elsewhere, moves at c (1 + GM/(r c^2)) in the potential
+    and gains (GM/c^3) ln(D/r) on a radial path.  The difference of the two 'delays' is therefore
+    +(GM/c^3) ln(D/r): the light is advanced, the gravitational signal is not.  (The time the light
+    needs to cover the distance at all is the subject of gw.speed.)"""
+    metres = {"kpc": 1e3 * ctx.constants["pc"], "mpc": 1e6 * ctx.constants["pc"]}
+    ratio = inputs["distance_mpc"] * metres["mpc"] / (inputs["inner_radius_kpc"] * metres["kpc"])
+    return {"gw_minus_light_delay_s": inputs["gm_m3_s2"] / ctx.constants["c"] ** 3 * math.log(ratio)}
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """The law is the inverse square and nothing else (Principia III, Props. 1-8)."""

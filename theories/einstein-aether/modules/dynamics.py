@@ -13,7 +13,7 @@ returned with an uncertainty of the relative size of the largest coupling.
 """
 import math
 
-from pe_theory import borrow, observable
+from pe_theory import Abstain, borrow, observable
 
 relativity = borrow("status-quo", "modules/dynamics.py", only=[])        # two-body timing formulas; nothing is registered
 
@@ -52,6 +52,18 @@ def gw_speed(inputs, ctx):
     speeds; the signal compared with the gamma rays was the tensor one.)  The motion of the source
     and of the Earth through the aether changes the answer at relative order v/c times c13."""
     return {"c_over_vgw_minus_1": math.sqrt(1.0 - couplings(ctx)["c13"]) - 1.0}
+
+
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """Matter and light couple to the metric alone, with gamma = 1: light has the general-relativistic
+    Shapiro delay.  The tensor wave travels at 1/sqrt(1 - c13) relative to the aether; for c13 = 0 its
+    cone is the metric's and it is delayed like light.  For c13 != 0 the delay of the wave in a
+    potential (where the aether is tilted and its own perturbation enters) is not given in a source
+    on this machine."""
+    if couplings(ctx)["c13"] != 0.0:
+        raise Abstain("for c13 != 0 the propagation of the tensor mode through a static potential is not worked out in a source on this machine")
+    return {"gw_minus_light_delay_s": 0.0}
 
 
 @observable("orbit.anomalous_acceleration")

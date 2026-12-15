@@ -6,6 +6,11 @@ observables:
     module: modules/dynamics.py
     from: ["vacuum field equation box(phi) = 0", "null cones of a conformally flat metric are those of Minkowski space"]
     note: zero; the waves are scalar (the Lorentz pack's gw-polarization eval asks about that)
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["linearity of the field equation for point masses", "null cones of a conformally flat metric"]
+    note: zero, because neither signal is delayed
   orbit.anomalous_acceleration:
     status: derived
     module: modules/dynamics.py

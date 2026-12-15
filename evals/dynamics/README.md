@@ -10,9 +10,9 @@ which gravity is a medium with a state of rest, a scalar field, or Newton's
 law with a patch.
 
     ./pe selftest -e 'dynamics/*'
-    ./pe run -e 'dynamics/*' -t status-quo -t newton -t nordstrom -t einstein-aether -t einstein-aether-2008 -t brans-dicke -t mond-simple-mu -t asymmetric-tensor
-    python3 -m unittest discover -s evals/dynamics/tests        # 23 tests, half a minute
-    python3 evals/dynamics/check_typed_numbers.py               # 64 typed entries against the PDFs
+    ./pe run -e 'dynamics/*' -t status-quo -t newton -t nordstrom -t einstein-aether -t einstein-aether-2008 -t brans-dicke -t mond-simple-mu -t dark-matter-emulator -t asymmetric-tensor
+    python3 -m unittest discover -s evals/dynamics/tests        # 25 tests, half a minute
+    python3 evals/dynamics/check_typed_numbers.py               # 68 typed entries against the PDFs
     python3 evals/dynamics/score_table.py --answers             # the tables below
 
 ## The evals
@@ -20,6 +20,7 @@ law with a patch.
 | eval | observable | cases / points | data | kills |
 |---|---|---|---|---|
 | [gw170817-speed](gw170817-speed/) | `gw.speed` | 1 / 1 | arrival lag of GRB 170817A after GW170817 (arXiv:1710.05834) | instantaneous action; any medium whose tensor-wave speed is not tied to the light cone |
+| [gw170817-shapiro-delay](gw170817-shapiro-delay/) | `gw.potential_delay` | 1 / 1 (not counted) | the same lag, read as a difference of Shapiro delays in the Milky Way's halo (Sec. 4.3 of the same paper) | theories that remove dark matter by letting light, and not gravitational waves, feel an enhanced potential |
 | [binary-pulsar-orbital-decay](binary-pulsar-orbital-decay/) | `binary.orbital_decay` | 2 / 2 | PSR B1913+16 (arXiv:1606.02744), PSR J0737−3039A (arXiv:2112.06795) | no radiation; scalar radiation; dipole radiation |
 | [double-pulsar-post-keplerian](double-pulsar-post-keplerian/) | `binary.post_keplerian` | 3 / 3 | PSR J0737−3039A/B, Table IV of arXiv:2112.06795 | no periastron advance; retreat; no propagation delay |
 | [solar-system-extra-acceleration](solar-system-extra-acceleration/) | `orbit.anomalous_acceleration` | 6 / 6 (+2 unscored) | bounds on supplementary perihelion advances, Table 10 of arXiv:2303.01821 | modified-gravity laws that approach Newton slowly |
@@ -27,7 +28,8 @@ law with a patch.
 | [g-dot](g-dot/) | `gravity.constant_drift` | 2 / 2 | lunar laser ranging (arXiv:2012.12032), Mars ranging (Table 5 of arXiv:1403.7377) | G tied to the expansion |
 | [preferred-frame-gravity](preferred-frame-gravity/) | `gravity.preferred_frame` | 5 / 5 | limits on α₁, α₂, ξ (Table 4 of arXiv:1403.7377; arXiv:0801.1547) | a gravitational rest frame at couplings above 10⁻⁹ to 10⁻⁴ |
 
-Twenty numbers in all. Every one was typed from a paper on this machine into
+Twenty numbers in seven counted evals, and one eval that re-reads a number
+already counted. Every one was typed from a paper on this machine into
 `data/gravity-tests/` (by the gravity pack) or `data/dynamics-tests/` (by this
 pack), with its page, and is checked against the PDF by a script. Observable
 signatures are in [OBSERVABLES.md](OBSERVABLES.md).
@@ -35,22 +37,24 @@ signatures are in [OBSERVABLES.md](OBSERVABLES.md).
 ## Scores
 
 Verdict, closeness and χ² per degree of freedom of the reference theories, with
-probes (`score_table.py`; the answers case by case are in `score_table.out`):
+probes (`score_table.py`; the answers case by case are in `score_table.out`; a dash means
+the theory does not implement the observable):
 
-| theory | gw170817-speed | binary-pulsar-orbital-decay | double-pulsar-post-keplerian | solar-system-extra-acceleration | llr-nordtvedt | g-dot | preferred-frame-gravity |
-|---|---|---|---|---|---|---|---|
-| status-quo | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 4.84e-20 | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
-| einstein-aether | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0.0101 [asserted-null] |
-| einstein-aether-2008 | FAIL 13%, χ²/dof 2.16e+25 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 6.12e-17 [asserted-null] |
-| brans-dicke | PASS 100%, χ²/dof 1.27 [insensitive] | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | FAIL 16%, χ²/dof 1e+05 | FAIL 24%, χ²/dof 8.42e+05 | PASS 100%, χ²/dof 0 |
-| nordstrom | PASS 100%, χ²/dof 1.27 [insensitive] | FAIL 7% (1/2), χ²/dof 1.73e+08 | FAIL 50%, χ²/dof 4.28e+05 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
-| newton | FAIL -3%, χ²/dof 8.59e+29 [insensitive] | FAIL 9%, χ²/dof 1.25e+08 [insensitive] | FAIL 18%, χ²/dof 2.12e+06 [insensitive] | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 [asserted-null] | PASS 100%, χ²/dof 0.138 [insensitive] | PARTIAL 48% (2/5), χ²/dof 0 [insensitive] |
-| mond-simple-mu | — | — | — | FAIL 13%, χ²/dof 8.88e+07 | — | — | — |
-| asymmetric-tensor | PASS 100%, χ²/dof 1.27 [insensitive] | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | abstains | abstains | abstains |
+| theory | gw170817-speed | gw170817-shapiro-delay | binary-pulsar-orbital-decay | double-pulsar-post-keplerian | solar-system-extra-acceleration | llr-nordtvedt | g-dot | preferred-frame-gravity |
+|---|---|---|---|---|---|---|---|---|
+| status-quo | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 4.84e-20 | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
+| einstein-aether | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0.0101 [asserted-null] |
+| einstein-aether-2008 | FAIL 13%, χ²/dof 2.16e+25 [insensitive] | abstains | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 6.12e-17 [asserted-null] |
+| brans-dicke | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 1.27 [insensitive] | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | FAIL 16%, χ²/dof 1e+05 | FAIL 24%, χ²/dof 8.42e+05 | PASS 100%, χ²/dof 0 |
+| nordstrom | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 1.27 [insensitive] | FAIL 7% (1/2), χ²/dof 1.73e+08 | FAIL 50%, χ²/dof 4.28e+05 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
+| newton | FAIL -3%, χ²/dof 8.59e+29 [insensitive] | FAIL 3%, χ²/dof 5.62e+12 | FAIL 9%, χ²/dof 1.25e+08 [insensitive] | FAIL 18%, χ²/dof 2.12e+06 [insensitive] | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 [asserted-null] | PASS 100%, χ²/dof 0.138 [insensitive] | PARTIAL 48% (2/5), χ²/dof 0 [insensitive] |
+| mond-simple-mu | — | — | — | — | FAIL 13%, χ²/dof 8.88e+07 | — | — | — |
+| dark-matter-emulator | — | FAIL -1%, χ²/dof 2.11e+13 | — | — | — | — | — | — |
+| asymmetric-tensor | PASS 100%, χ²/dof 1.27 [insensitive] | abstains | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | abstains | abstains | abstains |
 
 Reading the table:
 
-- **General relativity passes all seven**, with the truncation of its
+- **General relativity passes all eight**, with the truncation of its
   leading-order binary-pulsar calculation stated as its own uncertainty.
 - **Newton** fails wherever something has to propagate or radiate.
 - **Nordström's scalar theory**, which passes the wave speed, the Nordtvedt
@@ -66,9 +70,13 @@ Reading the table:
   evals of the gravity pack).
 - **mond-simple-mu** shows what the planets do to an interpolating function
   that approaches Newton as a₀/g.
+- **dark-matter-emulator** (light on the enhanced potential, gravitational
+  waves on the visible matter's) is the class that GW170817 removed through
+  the Shapiro delay: the wave would have arrived five months early.
 - **asymmetric-tensor** is implemented from its manuscripts only: they state
   the wave speed and Newtonian motion above a₀ (two passes) and are silent on
-  the other five (abstentions, each with the lines that were searched).
+  the other six (abstentions, each with the lines that were searched and, for
+  radiation and for the Shapiro delay, the statement that would decide it).
 
 ## Choices a reader should know about
 

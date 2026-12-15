@@ -77,6 +77,18 @@ class GravitationalWaveSpeed(unittest.TestCase):
         self.assertGreater(wide_hi / hi, 100)
 
 
+class PotentialDelay(unittest.TestCase):
+    def test_window_is_the_published_one(self):
+        case = cases("gw170817-shapiro-delay")["gw170817-milky-way"]
+        for ours, published in zip(case["meta"]["gamma_difference_window"], case["meta"]["published_gamma_difference_window"]):
+            self.assertAlmostEqual(ours / published, 1.0, delta=0.03)          # the paper prints two digits
+        self.assertAlmostEqual(case["meta"]["relativistic_delay_of_either_signal_s"] / 86400.0, 158.5, delta=0.5)
+
+    def test_emulator_fails_and_relativity_passes(self):
+        self.assertEqual(verdict("dark-matter-emulator", "gw170817-shapiro-delay"), "FAIL")
+        self.assertEqual(verdict("status-quo", "gw170817-shapiro-delay"), "PASS")
+
+
 class Perihelion(unittest.TestCase):
     A, E = 1.4e12, 0.0555
     N = 2.0 * math.pi / (10760 * 86400.0)

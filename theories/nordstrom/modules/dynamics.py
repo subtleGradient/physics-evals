@@ -48,6 +48,15 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": 0.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """Scalar waves obey the flat wave equation (*) whatever static field is present (the equation is
+    linear), and light follows the null cones of phi^2 eta, which are those of eta.  Neither signal is
+    delayed by a potential, so the difference is zero.  (That neither is delayed at all is what
+    light.shapiro_delay and binary.post_keplerian test.)"""
+    return {"gw_minus_light_delay_s": 0.0}
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """Static vacuum solution phi = 1 - GM/(r c^2), exactly; a slow test body feels

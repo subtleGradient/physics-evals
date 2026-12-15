@@ -28,6 +28,12 @@ observables:
     borrows: einstein-aether
     from: ["spin-2 wave speed 1/sqrt(1 - c13) (Jacobson 2008, Eq. 4.1; Oost et al. 2018, Eq. 3.4)"]
     note: c/v - 1 = sqrt(1 - c13) - 1; -0.005 at these couplings
+  gw.potential_delay:
+    status: derived
+    module: main.py
+    borrows: einstein-aether
+    from: ["matter and light couple to the metric with gamma = 1; the tensor cone is the metric cone when c13 = 0"]
+    note: zero at c13 = 0; abstains otherwise (not worked out in the sources)
   orbit.anomalous_acceleration:
     status: derived
     module: main.py

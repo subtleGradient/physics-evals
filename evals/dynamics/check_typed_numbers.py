@@ -71,6 +71,10 @@ def checks():
         ("gw", 4, f"({c['host_distance_mpc'][0]} {c['host_distance_mpc'][1]}) Mpc", "host distance"),
         ("gw", 4, f"+{c['gw_distance_mpc'][1]} consistent with the distance of {c['gw_distance_mpc'][0]}{c['gw_distance_mpc'][2]} Mpc", "GW distance"),
         ("gw", 5, f"= {mantissa(c['chance_coincidence_probability'], -8, 1)} ´ 10-8", "chance coincidence"),
+        ("gw", 7, f"a mass of {mantissa(c['shapiro_delay_test']['milky_way_mass_msun'], 11)} ´ 1011 M", "Milky Way mass"),
+        ("gw", 7, f"outside a sphere of {c['shapiro_delay_test']['inner_radius_kpc']} kpc", "inner radius"),
+        ("gw", 7, f"- {mantissa(-c['shapiro_delay_test']['gamma_gw_minus_gamma_em'][0], -7)} ´ 10-7", "gamma difference, lower"),
+        ("gw", 7, f"{mantissa(c['shapiro_delay_test']['gamma_gw_minus_gamma_em'][1], -6)} ´ 10-", "gamma difference, upper"),
     ]
     b = load("binary_pulsars_extra")
     h, j = b["b1913+16"], b["j0737-3039a"]

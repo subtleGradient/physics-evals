@@ -18,6 +18,14 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": 0.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """In the geometric-optics limit a gravitational wave follows null geodesics of the background
+    metric, as light does (Isaacson 1968): both are delayed by 2 (GM/c^3) ln(D/r) on this path, and
+    the difference vanishes for any potential."""
+    return {"gw_minus_light_delay_s": 0.0}
+
+
 def hubble_rate_per_s(ctx):
     return ctx.parameters["H0_km_s_mpc"] * 1e3 / (1e6 * ctx.constants["pc"])
 

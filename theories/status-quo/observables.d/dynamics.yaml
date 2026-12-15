@@ -7,6 +7,11 @@ observables:
     module: modules/dynamics.py
     from: ["linearized Einstein equations in vacuum: the wave operator of the metric that light follows"]
     note: zero, at every frequency
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["geometric optics of gravitational waves: null geodesics of the background metric"]
+    note: zero; both signals suffer the same Shapiro delay
   orbit.anomalous_acceleration:
     status: derived
     module: modules/dynamics.py

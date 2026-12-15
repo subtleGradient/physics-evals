@@ -28,7 +28,7 @@ data:
     source: typed from arXiv:1710.05834 (pages in the file); checked by evals/gravity/check_typed_numbers.py
     cite: LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL, Astrophys. J. Lett. 848, L13 (2017)
   - path: data/dynamics-tests/gw170817_context.yaml
-    sha256: aaedc18c8624ecf136cc10ca9b9ee69c60ea6571c9916a2716583dd7e820963b
+    sha256: 4fde2387a9beca5b488394d379a4475cac8d61b28ba254fea707d808ad2c290b
     source: typed from arXiv:1710.05834 pp.1, 4, 5 (context only, no target); checked by evals/dynamics/check_typed_numbers.py
     cite: the same paper
   - path: data/dynamics-tests/will2014_dynamics.yaml

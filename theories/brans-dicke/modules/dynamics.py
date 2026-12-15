@@ -21,6 +21,13 @@ def gw_speed(inputs, ctx):
     return {"c_over_vgw_minus_1": 0.0}
 
 
+@observable("gw.potential_delay")
+def potential_delay(inputs, ctx):
+    """The tensor wave and light both follow null paths of the one metric that matter couples to;
+    each is delayed by (1 + gamma) (GM/c^3) ln(D/r) with the same gamma = (1 + omega)/(2 + omega)."""
+    return {"gw_minus_light_delay_s": 0.0}
+
+
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     """The scalar is massless: its contribution to the force between two bodies falls as 1/r^2 and is

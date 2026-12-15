@@ -6,6 +6,11 @@ observables:
     module: modules/dynamics.py
     from: ["linearized field equations: the tensor and the massless scalar perturbation both obey the wave equation of the metric"]
     note: zero
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["tensor waves and light on null paths of the same metric"]
+    note: zero
   orbit.anomalous_acceleration:
     status: derived
     module: modules/dynamics.py

@@ -17,8 +17,8 @@ sys.path.insert(0, str(ROOT))
 from harness import evalspec, run, scoring, theory as theory_module  # noqa: E402
 
 THEORIES = ["status-quo", "einstein-aether", "einstein-aether-2008", "brans-dicke", "nordstrom", "newton",
-            "mond-simple-mu", "asymmetric-tensor"]
-EVALS = ["gw170817-speed", "binary-pulsar-orbital-decay", "double-pulsar-post-keplerian", "solar-system-extra-acceleration",
+            "mond-simple-mu", "dark-matter-emulator", "asymmetric-tensor"]
+EVALS = ["gw170817-speed", "gw170817-shapiro-delay", "binary-pulsar-orbital-decay", "double-pulsar-post-keplerian", "solar-system-extra-acceleration",
          "llr-nordtvedt", "g-dot", "preferred-frame-gravity"]
 
 
