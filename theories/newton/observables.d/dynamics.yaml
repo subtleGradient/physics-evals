@@ -1,0 +1,12 @@
+# Dynamics pack (evals/dynamics): instantaneous action at a distance.  Owner: pk-dynamics.  No parameters.
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: [instantaneous action at a distance]
+    note: c/v - 1 = -1; there is no wave, but a change of the source is felt at once
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: [inverse-square law]
+    note: zero

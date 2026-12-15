@@ -1,0 +1,14 @@
+# Dynamics pack (evals/dynamics): general relativity where gravity moves.  Owner: pk-dynamics.
+# No parameters of its own; orbit.anomalous_acceleration reads Omega_m and H0_km_s_mpc from _shared.yaml.
+constants: [c, pc]
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["linearized Einstein equations in vacuum: the wave operator of the metric that light follows"]
+    note: zero, at every frequency
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Schwarzschild-de Sitter metric in the Newtonian limit", "flat Lambda-CDM parameters of _shared.yaml (fitted to the cosmology pack)"]
+    note: a push Omega_Lambda H0^2 r, nine orders of magnitude below the planetary bounds

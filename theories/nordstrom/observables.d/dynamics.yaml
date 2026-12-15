@@ -1,0 +1,12 @@
+# Dynamics pack (evals/dynamics): scalar gravity where gravity moves.  Owner: pk-dynamics.  No parameters.
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["vacuum field equation box(phi) = 0", "null cones of a conformally flat metric are those of Minkowski space"]
+    note: zero; the waves are scalar (the Lorentz pack's gw-polarization eval asks about that)
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["static solution phi = 1 - GM/(r c^2)"]
+    note: zero in the Newtonian limit

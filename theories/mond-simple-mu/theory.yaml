@@ -1,0 +1,29 @@
+name: mond-simple-mu
+version: "0.1"
+kind: alternative
+summary: >
+  Milgrom's modified dynamics with the "simple" interpolating function mu(x) = x/(1 + x):
+  mu(g/a0) g = g_N for an isolated spherical mass.  It is the law that fits the rotation curves of
+  bright galaxies best among the one-parameter forms, and it approaches the Newtonian regime only as
+  a0/g: the true acceleration exceeds the Newtonian one by a0 however strong the field.  It is here as
+  the known-wrong comparator of dynamics/solar-system-extra-acceleration and answers nothing else;
+  theories/mond (exponential interpolating function) is the version that answers the galaxy pack.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: a0_m_s2
+    value: 1.1e-10
+    status: postulated
+    note: >
+      Milgrom's acceleration scale, m/s^2.  Not fitted here: it is the value theories/mond fitted to
+      galaxies/sparc-rotation-curves (dev split) with a different interpolating function; the simple
+      function would prefer a value within some tens of percent of it, which changes nothing at the planets.
+observables:
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["mu(g/a0) g = g_N with mu(x) = x/(1+x), spherical symmetry, no external field"]
+    note: g - g_N = [sqrt(g_N^2 + 4 a0 g_N) - g_N]/2, which tends to a0 for g_N >> a0
+references:
+  - "Milgrom 1983, ApJ 270, 365 (the modified dynamics)"
+  - "Fienga & Minazzoli, arXiv:2303.01821, Sec. 4.7, Eq. (163): mu g = g_N, with mu a function of g/a0"

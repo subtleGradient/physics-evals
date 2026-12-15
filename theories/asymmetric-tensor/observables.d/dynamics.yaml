@@ -1,0 +1,23 @@
+# Dynamics pack (evals/dynamics): what the manuscripts state about gravity that moves.  Owner: pk-dynamics.
+# No parameters of its own; R_h0_mpc is declared in _shared.yaml.
+constants: [c, pc]
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      Zero.  The manuscripts state one d'Alembert operator with the speed c for the gravitational (symmetric,
+      longitudinal) and the electromagnetic (antisymmetric, transverse) sector.
+  orbit.anomalous_acceleration:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1356-L1362
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1681-L1682
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
+    note: >
+      Zero wherever g_N > a0 = c^2/(2 pi R_h0): the text switches abruptly from Newtonian motion to the
+      plateau v^4 = a0 G M and prints no interpolating function.  Postulated, because the text calls the
+      matching a constitutive model whose derivation is open (Preprint L1717).
