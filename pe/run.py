@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime
 import json
 import math
+import os
 import platform
 import subprocess
 import time
@@ -250,7 +251,27 @@ def _git_head():
         return None
 
 
-def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, noise_seeds=15, log=print):
+_worker_evals = {}
+
+
+def _worker(directory, variant, eval_filter, sandbox, do_probes):
+    """Run one theory variant in a worker process (evals are loaded once per worker)."""
+    key = tuple(eval_filter or ())
+    if key not in _worker_evals:
+        _worker_evals[key] = evals_module.load_all(only=eval_filter)
+    lines = []
+    manifest = Manifest(directory)
+    label = manifest.id if variant == "default" else f"{manifest.id}@{variant}"
+    try:
+        row = run_theory(directory, variant, _worker_evals[key], sandbox, do_probes, lines.append)
+    except TheoryError as error:
+        lines.append(f"  {label}: ERROR {error}")
+        row = {"label": label, "id": manifest.id, "variant": variant, "name": manifest.name,
+               "kind": manifest.kind, "fatal": str(error), "results": {}}
+    return label, row, lines
+
+
+def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, noise_seeds=15, log=print, jobs=None):
     evs = evals_module.load_all(only=eval_filter)
     log(f"{len(evs)} evals")
     catalogue = spec.load()
@@ -267,6 +288,7 @@ def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, nois
     out["capabilities"] = {name: {"doc": cap.doc.splitlines()[0] if cap.doc else ""} for name, cap in catalogue.items()}
     log("noise baseline")
     out["noise"] = noise_baseline(evs, noise_seeds, sandbox, log)
+    todo = []
     for directory in discover():
         # theories/zz-*: scratch and red-team directories; run only when asked for by name
         if directory.name.startswith("zz-") and not (theory_filter and any(t in directory.name for t in theory_filter)):
@@ -276,13 +298,28 @@ def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, nois
             label = manifest.id if variant == "default" else f"{manifest.id}@{variant}"
             if theory_filter and not any(token in label for token in theory_filter):
                 continue
-            try:
-                out["theories"][label] = run_theory(directory, variant, evs, sandbox, do_probes, log)
-            except TheoryError as error:
-                log(f"  {label}: ERROR {error}")
-                out["theories"][label] = {"label": label, "id": manifest.id, "variant": variant,
-                                          "name": manifest.name, "kind": manifest.kind, "fatal": str(error),
-                                          "results": {}}
+            todo.append((directory, variant, label))
+    jobs = jobs or min(4, os.cpu_count() or 1)
+    if jobs <= 1 or len(todo) <= 1:
+        for directory, variant, label in todo:
+            _worker_evals[tuple(eval_filter or ())] = evs
+            label, row, lines = _worker(directory, variant, eval_filter, sandbox, do_probes)
+            for line in lines:
+                log(line)
+            out["theories"][label] = row
+        return out
+    from concurrent.futures import ProcessPoolExecutor
+    rows = {}
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        futures = [pool.submit(_worker, directory, variant, eval_filter, sandbox, do_probes)
+                   for directory, variant, _ in todo]
+        for future in futures:
+            label, row, lines = future.result()
+            for line in lines:
+                log(line)
+            rows[label] = row
+    for _, _, label in todo:                  # keep the order of discovery
+        out["theories"][label] = rows[label]
     return out
 
 

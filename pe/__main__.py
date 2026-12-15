@@ -20,6 +20,7 @@ def main(argv=None):
     r.add_argument("--no-sandbox", action="store_true")
     r.add_argument("--no-probes", action="store_true")
     r.add_argument("--noise-seeds", type=int, default=15)
+    r.add_argument("-j", "--jobs", type=int, default=None, help="theories run in parallel (default: up to 4)")
     r.add_argument("--no-save", action="store_true", help="print the table, leave results/ alone")
     r.add_argument("--out", help="write the results JSON here instead of results/latest.json (no leaderboard)")
     sub.add_parser("report", help="regenerate LEADERBOARD.md from results/latest.json")
@@ -71,7 +72,7 @@ def main(argv=None):
 
     if args.command == "run":
         results = run_module.run(args.theory, args.eval, sandbox=not args.no_sandbox,
-                                 do_probes=not args.no_probes, noise_seeds=args.noise_seeds)
+                                 do_probes=not args.no_probes, noise_seeds=args.noise_seeds, jobs=args.jobs)
         if args.out:
             run_module.save(results, args.out)
         elif not args.no_save:
