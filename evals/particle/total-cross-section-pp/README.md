@@ -40,6 +40,12 @@ COMPETE fits from which the PDG form descends were made before the LHC ran
   values at 7 TeV, one of two at 8 TeV, and the second of two TOTEM values at
   13 TeV (110.6 mb is kept, 109.5 mb dropped; same paper, same error).
 
+**Cross-check against a primary source.** TOTEM's own HEPData record for 7 TeV
+(INSPIRE 1220862, Table 5, in the owner's upload `26_hepdata-extra-2/`, not
+vendored) gives σ_tot = 98.58 mb with systematic components 0.84, 0.59, 1.98 and
+0.10 mb, 2.23 mb in quadrature. The PDG row kept here reads 98.58 mb ± 2.3%.
+They agree. No other row was checked against its paper.
+
 **Scoring.** χ² in log₁₀ σ with statistical and systematic errors in quadrature
 and no correlations, which is the convention of the PDG's own fits and is only
 indicative: the verdict is a band (PASS χ²/point ≤ 2, TENSION ≤ 4).
