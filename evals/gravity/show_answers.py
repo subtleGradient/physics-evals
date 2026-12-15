@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from harness import evalspec, run, theory as theory_module  # noqa: E402
 
-THEORIES = ["newton", "nordstrom", "asymmetric-tensor", "asymmetric-tensor-areal", "status-quo"]
+THEORIES = ["newton", "nordstrom", "asymmetric-tensor-isotropic", "asymmetric-tensor", "status-quo"]
 
 
 def main():

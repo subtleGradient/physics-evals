@@ -43,8 +43,8 @@ theory_laden:
     dynamics 2.05 (+0.48 -0.16) uas.  The collaboration compares with the stellar value and calls the
     gaseous one inconsistent with its image at 99%; using the image to choose the mass would make the
     test circular.  The eval gives the midpoint, 2.84 uas, and an error that spans both (31%).  With the
-    stellar value alone general relativity would be 0.3 sigma from the measurement and the isotropic
-    Asymmetric Tensor metric 2.7 sigma; with the gaseous value alone, 2.4 sigma and 0.9 sigma.  As asked,
+    stellar value alone general relativity would be 0.3 sigma from the measurement and the isotropic matrix
+    of the Asymmetric Tensor Preprint 2.7 sigma; with the gaseous value alone, 2.4 sigma and 0.9 sigma.  As asked,
     M87* decides nothing between them, and says so; Sgr A* carries the eval."
   - "Errors of the inputs are moved into the error of the target, as a fraction of the measured diameter;
     this is exact for theories in which the shadow is proportional to GM/(c^2 D)."

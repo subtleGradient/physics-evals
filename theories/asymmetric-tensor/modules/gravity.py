@@ -4,29 +4,39 @@ What the manuscripts state, and what this module takes from them:
 
   scalar admittance   alpha_s^2 = 1 - P_dyn/P_c with P_dyn = rho_tau GM/r and P_c = rho_tau c^2/2, that is
                       alpha_s^2 = 1 - 2GM/(r c^2), run by the author down to alpha_s = 0
-                      (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L750-L754)
-  symmetric sector    U_00 = -alpha_s^2 and U_11 = U_22 = U_33 = 1/alpha_s^2 in Cartesian coordinates:
-                      "A single scalar constant occupies all three spatial directions simultaneously"
-                      (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186, matrix at #L199-L204)
-  motion of bodies    "governed by the geodesic equation" of that metric (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584)
-  motion of light     "the null geodesic constraint of the asymmetric metric" (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2152), bending as
-                      refraction (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L978), Shapiro delay from ds^2 = 0 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2241)
+                      (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L750-L754;
+                      alpha_s(r) = (1 - r_c/r)^(1/2) at https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2738-L2740)
+  line element        ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2, printed in four of the
+                      five documents:
+                      https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761 and #L4092-L4100,
+                      https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1165,
+                      https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
+                      ("intrinsically anisotropic between radial motion ... and tangential motion"),
+                      https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L652
+  motion of bodies    "governed by the geodesic equation" of the metric (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584)
+  motion of light     "the null geodesic constraint" (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2152), bending as refraction
+                      (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L978), "the standard gravitational deflection angle" and "the full
+                      relativistic time delay and deflection angle" (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L104, #L141),
+                      Shapiro delay from ds^2 = 0 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2241)
   clocks              d tau = dt sqrt(1 - Delta P/P_c) = alpha_s dt (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L239-L240);
-                      1 + z = alpha_observer/alpha_emitter (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2143-L2146)
+                      1 + z(r) = (1 - r_c/r)^(-1/2) (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2742-L2745)
 
-The manuscripts draw no post-Newtonian consequence from these statements.  The
-numbers returned here are the exact geodesics of the stated metric, computed by
-sdk/python/pe_geodesics.py; they are consequences, not quotations.
+Two inequivalent static metrics appear in the manuscripts.  This theory
+implements the line element above, in which r is the areal radius; with
+alpha_s^2 = 1 - 2GM/(r c^2) it is the Schwarzschild solution.  The other form,
+the Cartesian matrix diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2)
+of the Preprint's Section 3.1 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186, matrix at #L199-L204) and of
+the Lean library, is theories/asymmetric-tensor-isotropic, which borrows
+isotropic_metric from this file.
 
-Two inequivalent static metrics appear in the author's manuscripts.  This
-theory implements the isotropic one above, which is the one in the Preprint
-and in the Lean library.  The areal form of the Cheat Sheet is
-theories/asymmetric-tensor-areal, which borrows areal_metric from this file.
-
-Not stated anywhere: how the axis of a gyroscope is transported.  The geodetic
-answer assumes parallel transport along the geodesic and is declared
-'postulated'.  Frame dragging is named (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate:
-the module abstains.
+The author draws no perihelion advance, no shadow size, no delay for a ray
+passing a mass and no gyroscope precession from either form.  The numbers
+returned for those are the exact geodesics of the printed metric, computed by
+sdk/python/pe_geodesics.py: consequences worked out in this repository, declared
+'stated: false' in the manifest.  Nothing is stated about how the axis of a
+gyroscope is transported; the geodetic answer assumes parallel transport along
+the geodesic and is declared 'postulated'.  Frame dragging is named
+(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the module abstains.
 """
 from pe_geodesics import StaticMetric
 from pe_gravity import register
@@ -38,16 +48,16 @@ def alpha_s_squared(gm, c):
     return lambda r: 1 - rs / r
 
 
-def isotropic_metric(gm, c):
-    """diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2) in Cartesian coordinates, r = |x|."""
-    admittance = alpha_s_squared(gm, c)
-    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic form")
-
-
 def areal_metric(gm, c):
-    """diag(-alpha_s^2, alpha_s^-2, r^2, r^2 sin^2 theta), the Cheat Sheet's 'Rosetta' form (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761, #L4092-L4099)."""
+    """ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2, the line element the manuscripts print."""
     admittance = alpha_s_squared(gm, c)
-    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r, "asymmetric tensor, areal form")
+    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r, "asymmetric tensor, areal line element")
+
+
+def isotropic_metric(gm, c):
+    """diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2) in Cartesian coordinates, r = |x| (Preprint Sec. 3.1, Lean)."""
+    admittance = alpha_s_squared(gm, c)
+    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
 
 
 def frame_dragging(inputs, ctx):
@@ -55,4 +65,4 @@ def frame_dragging(inputs, ctx):
                   "(Preprint Sec. 16.1) and give no rate and no field of a rotating body")
 
 
-register(isotropic_metric, frame_dragging=frame_dragging)
+register(areal_metric, frame_dragging=frame_dragging)

@@ -12,8 +12,9 @@ Rules for this theory:
 - Implement what is written, with its stated inputs. Do not repair, extend or
   reinterpret. Where the manuscripts give no statement, abstain with the reason.
 - Where the manuscripts give two inequivalent statements of one thing, this theory
-  implements the one in the main Preprint and the Lean library; a variant theory
-  (its own directory, `borrows: [asymmetric-tensor]`) implements the other.
+  implements the one the author writes out in most of his documents (for the static
+  metric: the line element printed in four of the five); a variant theory (its own
+  directory, `borrows: [asymmetric-tensor]`) implements the other.
 - Numbers that the manuscripts adjust to data are declared `fitted`, with the data
   named. Numbers the manuscripts assert are `postulated`.
 - A constant that a manuscript claims to derive must not be requested from the

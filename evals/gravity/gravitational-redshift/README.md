@@ -46,8 +46,8 @@ height) and 12 km to 100 km around a solar mass, where the metric theories here 
 |---|---|---|
 | newton | FAIL (0) | absolute time |
 | nordstrom | PASS (χ²/dof 0.35) | clocks read the proper time of φ²η; same first order |
-| asymmetric-tensor | PASS (0.35) | dτ = αs dt as stated in the manuscripts |
-| asymmetric-tensor-areal | PASS (0.35) | the same |
+| asymmetric-tensor | PASS (0.35) | dτ = αs dt and 1 + z = (1 − r_c/r)^(−1/2), as printed in the manuscripts |
+| asymmetric-tensor-isotropic | PASS (0.35) | the same |
 | status-quo | PASS (0.35) | √(g_tt(upper)/g_tt(lower)) − 1 |
 
 All four passing theories give the same eleven digits. The −1.0σ on the second case is that analysis's

@@ -53,8 +53,8 @@ theory_laden:
     impact parameter, IAU nominal solar radius.  The answer depends on the two station distances only at
     the level of (b/R)^2 GM/c^3."
   - "First order against exact.  For this geometry the exact Schwarzschild value exceeds the first-order
-    formula by 2.4e-6 (terms of order (GM)^2/(c^5 b)); the isotropic metric of the Asymmetric Tensor
-    manuscripts exceeds it by 4.3e-6.  3e-6 is added in quadrature to the published 1.15e-5, so the eval
+    formula by 2.4e-6 (terms of order (GM)^2/(c^5 b)); the isotropic matrix of the Asymmetric Tensor
+    Preprint exceeds it by 4.3e-6.  3e-6 is added in quadrature to the published 1.15e-5, so the eval
     does not resolve these second-order differences."
   - "Plasma.  The solar corona delays radio waves by an amount that depends on frequency; it was removed by
     combining X-band and Ka-band links.  A theory in which the gravitational delay itself depended on

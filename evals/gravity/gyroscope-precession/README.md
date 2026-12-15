@@ -60,13 +60,14 @@ include the spread over modelling choices.
 |---|---|---|---|---|
 | newton | 0 | 0 | 0 | FAIL: absolute space |
 | nordstrom | −2202.0 | 0 | −6.396 | FAIL: −1/3 of Einstein's geodetic rate; a conformally flat metric has no gravitomagnetism |
-| asymmetric-tensor | 6606.1 | abstains | 19.188 | PARTIAL: passes what it answers (γ = 1); the manuscripts name frame dragging and give no rate |
-| asymmetric-tensor-areal | 6606.1 | abstains | 19.188 | PARTIAL, the same |
+| asymmetric-tensor | 6606.1 | abstains | 19.188 | PARTIAL, implied: passes what it answers (γ = 1); the manuscripts name frame dragging and give no rate |
+| asymmetric-tensor-isotropic | 6606.1 | abstains | 19.188 | PARTIAL, implied: the same |
 | status-quo | 6606.1 | 39.2 | 19.188 | PASS (χ²/dof 0.07) |
 
-The geodetic answers of the two Asymmetric Tensor variants assume that a gyroscope axis is
+The geodetic answers of the two Asymmetric Tensor theories assume that a gyroscope axis is
 parallel-transported along its geodesic. The manuscripts state geodesic motion for bodies and light and
-nothing about spin; the assumption is declared in the theories' manifests (`status: postulated`).
+nothing about spin; the assumption is declared in the theories' manifests (`status: postulated`,
+`stated: false`) and the cells are flagged `implied`.
 
 Frame dragging is compared linearly: zero is 5.2σ from the measurement, which is what a 19% measurement
 can say, and is enough for FAIL. The geodetic cases use a logarithmic prior (they differ by a factor 340),

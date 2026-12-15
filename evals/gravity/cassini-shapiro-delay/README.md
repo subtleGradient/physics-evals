@@ -43,7 +43,8 @@ question says it with quantities that do not depend on coordinates: the **areal 
   the second term is below 10⁻⁸ and the target is unaffected; a theory far from γ = 1 is shifted by a few
   parts in 10⁴ of its own answer, which changes no verdict;
 - the exact Schwarzschild value is 90.73112 μs, 2.4 × 10⁻⁶ above the formula (second-order terms);
-- the isotropic metric of the Asymmetric Tensor manuscripts gives 90.73128 μs, 4.3 × 10⁻⁶ above.
+- the isotropic matrix of the Asymmetric Tensor Preprint (`theories/asymmetric-tensor-isotropic`) gives
+  90.73128 μs, 4.3 × 10⁻⁶ above.
 
 In the convention of orbit-determination programs (isotropic coordinates, straight chord between the
 stations, delay 2(1+γ)GM/c³ · ln[(r1+r2+r12)/(r1+r2−r12)]) the same physics is split differently: for
@@ -57,12 +58,14 @@ one that uses `sdk/python/pe_geodesics.py` does so automatically, whatever its r
 |---|---|---|---|
 | newton | −45.407 | FAIL | corpuscles fall faster near the Sun and arrive early |
 | nordstrom | −0.027 | FAIL | light rays are straight lines at coordinate speed c; the remainder is the areal-radius convention |
-| asymmetric-tensor | 90.73128 | PASS (−0.5σ) | γ = 1 |
-| asymmetric-tensor-areal | 90.73112 | PASS (−0.7σ) | Schwarzschild |
+| asymmetric-tensor-isotropic | 90.73128 | PASS (−0.5σ), implied | γ = 1 |
+| asymmetric-tensor | 90.73112 | PASS (−0.7σ), implied | the printed line element is Schwarzschild |
 | status-quo | 90.73112 | PASS (−0.7σ) | Schwarzschild |
 
 The two forms of the Asymmetric Tensor metric differ here by 1.8 × 10⁻⁶, a sixth of the error. A delay
-experiment ten times better than Cassini would separate them.
+experiment ten times better than Cassini would separate them. The manuscripts print the radial speed of
+light and say that its integral is the Shapiro delay; they print no delay for a ray passing a mass, so
+both cells are flagged `implied`.
 
 ## Known weaknesses
 

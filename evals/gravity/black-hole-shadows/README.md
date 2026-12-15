@@ -10,8 +10,8 @@ where b_c is the impact parameter below which light from infinity is captured.
 **Why it is here.** It is the only test in the pack where the field is not weak. Every solar-system test
 sees the first two terms of an expansion in GM/(rc²); the shadow sees the whole function down to the
 circular light orbit. Two metrics with identical perihelion advance can differ here (the exponential
-metric is 4.6% larger than Schwarzschild), and the isotropic metric of the Asymmetric Tensor Preprint,
-which already fails Mercury, is 54% larger.
+metric is 4.6% larger than Schwarzschild), and the isotropic matrix of the Asymmetric Tensor Preprint
+(the variant `asymmetric-tensor-isotropic`), which already fails Mercury, is 54% larger.
 
 ## Data
 
@@ -32,7 +32,7 @@ thousand gravitational radii. Two groups differ by 4% on it; half of that is in 
 - the far-field mass is disputed by a factor 1.8 between stellar and gas dynamics. The collaboration
   compares with the stellar value. Choosing the mass by whether the image then fits would be circular,
   so the eval gives the midpoint with an error that spans both. As a result **M87\* decides nothing
-  here**: general relativity is −0.8σ and the isotropic Asymmetric Tensor metric +0.5σ. (Stars alone:
+  here**: general relativity is −0.8σ and the isotropic Asymmetric Tensor matrix +0.5σ. (Stars alone:
   −0.3σ and +2.7σ. Gas alone: −2.4σ and −0.9σ.)
 
 **What a telescope that "sees a shadow" actually measures** is listed under `theory_laden`: visibilities,
@@ -49,18 +49,22 @@ shadow by up to 7.5%; half of that range is added to the error of both cases.
 |---|---|---|---|
 | newton | — | — | ABSTAIN: a point mass captures no corpuscle; a dark star's disc is the size of the star, which the theory does not fix |
 | nordstrom | — | — | ABSTAIN: no circular light orbit and no horizon in a conformally flat metric |
-| asymmetric-tensor | 82.0 (+6.0σ) | 45.4 (+0.5σ) | **FAIL**, 5.6σ: b_c = 8 GM/c² in the isotropic form |
-| asymmetric-tensor-areal | 53.26 (+0.8σ) | 29.46 (−0.8σ) | PASS |
+| asymmetric-tensor-isotropic | 82.0 (+6.0σ) | 45.4 (+0.5σ) | **FAIL**, 5.6σ, implied: b_c = 8 GM/c² for the Cartesian matrix of the Preprint |
+| asymmetric-tensor | 53.26 (+0.8σ) | 29.46 (−0.8σ) | PASS, implied: the printed line element is Schwarzschild |
 | status-quo | 53.26 (+0.8σ) | 29.46 (−0.8σ) | PASS (χ²/dof 0.60) |
 
-### How firm is the verdict on the isotropic metric
+Neither Asymmetric Tensor number was printed by the author: the manuscripts give the coordinate radius
+r_c = 2GM/c² of the horizon and no shadow size. Both are the critical impact parameters of the printed
+metrics, worked out here.
 
-It rests on Sgr A* alone, and 5.6σ is close enough to the harness's FAIL threshold of 5σ that the
+### How firm is the verdict on the isotropic matrix
+
+It concerns the variant, not the main extraction. It rests on Sgr A* alone, and 5.6σ is close enough to the harness's FAIL threshold of 5σ that the
 choices made here matter. They were fixed before the theories were run, except the first, which was
 changed from logarithmic to linear after the first run showed the two disagree; the published interval
 (+5.2 −5.1) is symmetric in the diameter, which is the reason for linear.
 
-| choice | Sgr A* pull of the isotropic metric |
+| choice | Sgr A* pull of the isotropic matrix |
 |---|---|
 | as scored (image error of one algorithm and calibration, plus input and rotation errors, linear) | +6.0σ |
 | image error alone, as in the collaboration's δ = −0.08 ± 0.09 | +6.4σ |
@@ -68,7 +72,7 @@ changed from logarithmic to linear after the first run showed the two disagree; 
 | envelope of all nine algorithm/calibration combinations, 41.7–55.6 μas | +4.6σ |
 | comparison in log₁₀ of the diameter | +4.5σ |
 
-So: excluded at between 4.5σ and 6.4σ depending on defensible choices. The same metric fails Mercury's
+So: excluded at between 4.5σ and 6.4σ depending on defensible choices. The same matrix fails Mercury's
 perihelion by 14″ per century, which does not depend on any of this.
 
 ## Known weaknesses

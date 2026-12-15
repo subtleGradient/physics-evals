@@ -1,59 +1,82 @@
-# Gravity pack (evals/gravity): the static symmetric sector around one body, isotropic form.  Owner: pk-gravity.
-# No parameters.  The metric is diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2) in Cartesian coordinates
-# (Preprint Sec. 3.1, Lean U_isotropic_diag); the areal form of the Cheat Sheet is theories/asymmetric-tensor-areal.
+# Gravity pack (evals/gravity): the static field of one body.  Owner: pk-gravity.  No parameters.
+# The metric is the line element ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2 that the Cheat Sheet,
+# Cavitation Mechanics, Nuclear Geometry and the CLE Preprint print; the Cartesian matrix of the Preprint's
+# Section 3.1 and of the Lean library is theories/asymmetric-tensor-isotropic.
+# 'stated: false' marks the observables for which the manuscripts print no number and no formula: those
+# answers are consequences drawn in this repository from the printed metric.
 constants: [c]
 observables:
   orbit.perihelion_advance:
     status: derived
+    stated: false
     module: modules/gravity.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L750-L754
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584
     note: >
-      Exact bound geodesic of the stated metric with alpha_s^2 = 1 - 2GM/(r c^2).  The manuscripts state the
-      metric and geodesic motion and print no perihelion advance: the number is a consequence drawn here.
-      In this isotropic form the second-order term differs from Schwarzschild (PPN beta = 0): 4/3 of the Einstein advance.
+      Exact bound geodesic of the printed metric with alpha_s^2 = 1 - 2GM/(r c^2).  The manuscripts state the
+      metric and geodesic motion and print no perihelion advance: the number is a consequence drawn in this
+      repository.  With the areal line element the metric is the Schwarzschild solution and the advance is the Einstein value.
   light.deflection:
     status: derived
     module: modules/gravity.py
     from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L104
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L141
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2152
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L978
-    note: null geodesic of the stated metric; equal to the Einstein value at first order in both forms of the metric
+    note: >
+      The manuscripts print the deflection angle, alpha = (2/c^2) integral of the transverse gradient of Phi,
+      "the full relativistic ... deflection angle rather than the classical Soldner half-deflection".  The
+      module computes the null geodesic of the printed metric, which gives that value at first order in both
+      forms of the metric.
   light.shapiro_delay:
     status: derived
+    stated: false
     module: modules/gravity.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2241
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2152
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2191-L2196
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L104
     note: >
-      The manuscripts state dr/dt = c alpha_s^2 for a radial ray and list the Shapiro delay among roadmap
-      items; the module integrates ds^2 = 0 along the actual ray.
+      The manuscripts print the radial transit speed dr/dt = c alpha_s^2 and the optical path as the integral
+      of n, and say that this recovers the Shapiro delay; they print no delay for a ray passing a mass.  The
+      module integrates ds^2 = 0 along the actual ray.
   clock.gravitational_redshift:
     status: derived
     module: modules/gravity.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L239-L240
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2742-L2745
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2143-L2146
-    note: alpha_s(upper)/alpha_s(lower) - 1, as stated (d tau = alpha_s dt)
+    note: alpha_s(upper)/alpha_s(lower) - 1, as printed (d tau = alpha_s dt; 1 + z(r) = (1 - r_c/r)^(-1/2))
   gyro.precession:
     status: postulated
+    stated: false
     module: modules/gravity.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
       - "parallel transport of a gyroscope axis along its geodesic: not in the manuscripts (assumption of this module)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262
     note: >
-      Geodetic case: computed from the stated metric under an assumption the manuscripts do not make.
+      Geodetic case: computed from the printed metric under an assumption the manuscripts do not make.
       Frame-dragging case: abstains; the Preprint names frame dragging as metric vorticity among its roadmap
       items and gives no rate.
   bh.shadow_diameter:
     status: derived
+    stated: false
     module: modules/gravity.py
     from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L966
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2152
     note: >
-      Critical impact parameter of the null geodesics of the stated metric.  The manuscripts assert the
-      coordinate value r_c = 2GM/c^2 of the horizon and no shadow size.  In this form the areal radius is r/alpha_s and the critical impact parameter is 8 GM/c^2, against 3 sqrt(3) GM/c^2 for Schwarzschild.
+      Critical impact parameter of the null geodesics of the printed metric.  The manuscripts assert the
+      coordinate value r_c = 2GM/c^2 of the horizon and no shadow size.  With the areal line element the locus alpha_s = 0 is the Schwarzschild horizon and the critical impact parameter is 3 sqrt(3) GM/c^2.

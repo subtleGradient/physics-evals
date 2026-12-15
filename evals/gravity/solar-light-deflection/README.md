@@ -49,13 +49,13 @@ that angle at 1 au).
 |---|---|---|---|---|
 | newton | 2.0360 | 0.87559 | FAIL | a corpuscle falling past the Sun: exactly the "1/2" |
 | nordstrom | 0 | 0 | FAIL | conformally flat: light does not bend |
-| asymmetric-tensor | 4.07193 | 1.75120 | PASS | γ = 1 follows from g_tt g_rr = −1 at first order |
-| asymmetric-tensor-areal | 4.07193 | 1.75119 | PASS | Schwarzschild |
+| asymmetric-tensor-isotropic | 4.07193 | 1.75120 | PASS | γ = 1 follows from g_tt g_rr = −1 at first order |
+| asymmetric-tensor | 4.07193 | 1.75119 | PASS | the printed line element is Schwarzschild; the manuscripts also print the full deflection formula |
 | status-quo | 4.07193 | 1.75119 | PASS (χ²/dof 0.82) | Schwarzschild null geodesic |
 
 The three metric theories differ in the sixth digit at the limb (second-order terms); the data stop at
-the fourth. This eval does not separate the two forms of the Asymmetric Tensor metric; the perihelion
-and the shadow do.
+the fourth. This eval does not separate the two forms of the Asymmetric Tensor metric (the line element of the
+main extraction and the Cartesian matrix of the variant); the perihelion and the shadow do.
 
 ## Scoring
 

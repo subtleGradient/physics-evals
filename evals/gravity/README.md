@@ -21,13 +21,15 @@ ranging of the equivalence principle, anomalous accelerations) is in `evals/dyna
 |---|---|---|---|---|---|---|
 | newton | FAIL (0) | FAIL (½) | FAIL (−½) | FAIL (0) | FAIL (0, 0) | abstains |
 | nordstrom | FAIL (−⅙) | FAIL (0) | FAIL (0) | PASS | FAIL (−⅓, 0) | abstains |
-| asymmetric-tensor (isotropic form) | **FAIL (4⁄3)** | PASS | PASS | PASS | PARTIAL (abstains on frame dragging) | **FAIL (+54%, 5.6σ)** |
-| asymmetric-tensor-areal | PASS | PASS | PASS | PASS | PARTIAL (abstains on frame dragging) | PASS |
+| asymmetric-tensor (the printed line element) | PASS* | PASS | PASS* | PASS | PARTIAL* (abstains on frame dragging) | PASS* |
+| asymmetric-tensor-isotropic (the Preprint's Cartesian matrix) | **FAIL* (4⁄3)** | PASS | PASS* | PASS | PARTIAL* (abstains on frame dragging) | **FAIL* (+54%, 5.6σ)** |
 | status-quo (general relativity) | PASS | PASS | PASS | PASS | PASS | PASS |
 
-Numbers in brackets are the theory's answer in units of general relativity's. Post-Newtonian
-parameters read off the four metrics by `pe_gravity.post_newtonian_parameters`: Schwarzschild and the
-areal form (γ, β) = (1, 1); isotropic form (1, 0); Nordström (−1, ½).
+Numbers in brackets are the theory's answer in units of general relativity's. An asterisk marks an
+answer that the theory's author never printed and that was worked out here from the metric he did print
+(flag `implied`): a failure there is a failure of our inference from one reading of the manuscripts.
+Post-Newtonian parameters read off the four metrics by `pe_gravity.post_newtonian_parameters`:
+Schwarzschild and the areal line element (γ, β) = (1, 1); isotropic matrix (1, 0); Nordström (−1, ½).
 
 `python3 evals/gravity/show_answers.py` prints every theory's answer to every case next to the measurement.
 

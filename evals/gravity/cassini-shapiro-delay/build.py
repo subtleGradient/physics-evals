@@ -4,7 +4,7 @@ import math
 FAR_OVER_NEAR = 10.0          # our choice of the second geometry: ten times the impact parameter of closest approach
 EARTH_DISTANCE_AU = 1.0       # nominal; the review does not give the Earth's distance on the day
 # |exact general-relativistic value / first-order formula - 1| for this geometry is 2.4e-6, and the
-# isotropic Asymmetric Tensor metric differs from the formula by 4.3e-6 (pe_geodesics; see the README).
+# isotropic matrix of the Asymmetric Tensor Preprint differs from the formula by 4.3e-6 (pe_geodesics; see the README).
 # The target is built from the formula, so that much is not known about it.
 TRUNCATION = 3.0e-6
 

@@ -74,9 +74,15 @@ answers them, a table cannot.
 |---|---|---|---|
 | newton | 0 | FAIL | closed ellipses |
 | nordstrom | −7.1634 | FAIL | −1/6 of Einstein: the scalar theory's second-order term has the wrong sign and size |
-| asymmetric-tensor | 57.3076 | FAIL (+14.3″) | isotropic diagonal of the Preprint: 4/3 of Einstein (PPN β = 0) |
-| asymmetric-tensor-areal | 42.9807 | PASS (−0.15σ) | the Cheat Sheet's areal form is the Schwarzschild metric |
+| asymmetric-tensor-isotropic | 57.3076 | FAIL (+14.3″), implied | Cartesian matrix of the Preprint's Sec. 3.1 and of Lean: 4/3 of Einstein (PPN β = 0) |
+| asymmetric-tensor | 42.9807 | PASS (−0.15σ), implied | the line element printed in four of the author's five documents is the Schwarzschild metric |
 | status-quo | 42.9807 | PASS (−0.15σ) | Schwarzschild geodesic, no adjustable number |
+
+**The two Asymmetric Tensor numbers are not the author's.** 57.3″ for the isotropic matrix and 42.98″
+for the areal line element are both consequences drawn in this repository. The manuscripts print the
+static metric in two inequivalent forms, and state that bodies follow its geodesics; they print no
+perihelion advance and make no post-Newtonian statement. Both cells are flagged `implied` on the scoreboard.
+The failure of the variant is a failure of one reading of the metric, not of a printed prediction.
 
 Every metric theory's number is the exact apsidal angle of a bound geodesic, computed by
 [sdk/python/pe_geodesics.py](../../../sdk/python/pe_geodesics.py) from the theory's metric; the theories
