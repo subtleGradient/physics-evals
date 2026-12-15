@@ -1,0 +1,42 @@
+# Flat LambdaCDM (cap_cosmology.py).  SI: rates in s^-1 (100 km/s/Mpc = 3.2407793e-18 s^-1 with the IAU parsec),
+# lengths in metres (1 Mpc = 3.0856775814913673e22 m).
+parameters:
+  - name: cosmo_Omega_m
+    dims: ""
+    prior: {lo: 0.05, hi: 0.95}
+    init: 0.3
+    doc: "present matter density (baryons + cold dark matter) in units of the critical density"
+  - name: cosmo_H0
+    dims: "T^-1"
+    prior: {lo: 1.3e-18, hi: 3.3e-18}
+    init: 2.2e-18
+    doc: "Hubble constant (prior 40 to 102 km/s/Mpc)"
+  - name: cosmo_omega_b
+    dims: ""
+    fixed: 0.02218
+    doc: "physical baryon density Omega_b h^2 from primordial deuterium and BBN (DESI 2024 VI, Eq. 2.8: 0.02218 +- 0.00055); an external measured input, not fitted"
+  - name: cosmo_T_cmb
+    dims: "K"
+    fixed: 2.7255
+    doc: "CMB temperature today (Fixsen 2009, as adopted in Planck 2018 VI, footnote 14)"
+  - name: cosmo_N_eff
+    dims: ""
+    fixed: 3.044
+    doc: "effective number of neutrino species in the Standard Model (value quoted in DESI 2024 VI, Sec. 2.3)"
+  - name: cosmo_H100
+    dims: "T^-1"
+    fixed: 3.240779289444365e-18
+    doc: "100 km/s/Mpc: the unit in which the r_d fitting formula expresses densities (h = H0/H100)"
+  - name: cosmo_rd_fid
+    dims: "L"
+    fixed: 4.537488883583056e24
+    doc: "147.05 Mpc: normalisation of the r_d fitting formula (DESI 2024 VI, Eq. 2.5)"
+  - name: cosmo_z_star
+    dims: ""
+    fixed: 1089.92
+    doc: "redshift of photon decoupling, from Planck 2018 VI Table 2 (TT,TE,EE+lowE+lensing: 1089.92 +- 0.25); recombination is not computed in this theory"
+sources:
+  - cite: "DESI Collaboration, DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations, arXiv:2404.03002, Eqs. (2.5) and (2.8)"
+    file: "Uploads/35_reference-pdfs-3/2404.03002_DESI-2024-VI-BAO-cosmology.pdf"
+  - cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, arXiv:1807.06209 (T_0 = 2.7255 K, footnote 14; z_* = 1089.92, Table 2)"
+    file: "Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf"

@@ -1,0 +1,113 @@
+# Cosmology: the expansion history, as seen in standard candles, standard rulers and clocks.
+#
+# Two levels.  Low level: the expansion rate and three numbers (H0, curvature,
+# sound horizon).  Observable level: what supernova, BAO, chronometer and CMB
+# surveys actually report.  pe/adapters/cosmology.py derives the observable
+# level from the low level for any theory with an FLRW metric and conserved
+# photon number; a theory with another distance law answers the observable
+# capabilities directly.
+#
+# Redshift z is the measured fractional wavelength shift (lambda_obs/lambda_emit - 1),
+# dimensionless.  All outputs are dimensionless ratios except where dims say otherwise.
+
+cosmology.expansion_rate:
+  doc: |
+    Expansion rate at redshift z in units of its present value: E(z) = H(z)/H0,
+    where H is the local rate of change of the logarithm of proper distance
+    between comoving observers, per unit of their proper time.  E(0) = 1.
+  assumes: "the theory has a homogeneous, isotropic expansion with a cosmic time"
+  inputs:
+    z: {dims: "", doc: "redshift (array)"}
+  outputs:
+    E: {dims: "", shape_like: z, doc: "H(z)/H0", noise: {lo: 0.3, hi: 30.0, log: true}}
+
+cosmology.hubble_constant:
+  doc: |
+    Present expansion rate H0: recession velocity per unit proper distance for
+    nearby comoving galaxies, as a rate (inverse time).
+  inputs: {}
+  outputs:
+    H0: {dims: "T^-1", doc: "present Hubble rate", noise: {lo: 1.0e-18, hi: 1.0e-17, log: true}}
+
+cosmology.curvature:
+  doc: |
+    Spatial curvature of the homogeneous background as the dimensionless
+    Omega_k = -K c^2 / H0^2, with K the Gaussian curvature of constant-time
+    slices today (positive Omega_k: open, hyperbolic space; zero: flat).
+  assumes: "an FLRW (homogeneous, isotropic) spatial geometry"
+  inputs: {}
+  outputs:
+    Omega_k: {dims: "", noise: {lo: -1.0, hi: 1.0}}
+
+cosmology.sound_horizon:
+  doc: |
+    Comoving length r_d of the standard ruler imprinted on the galaxy
+    distribution by baryon acoustic oscillations (the sound horizon at the
+    baryon drag epoch, in theories where that is what the ruler is), in today's
+    proper length.
+  inputs: {}
+  outputs:
+    r_d: {dims: "L", doc: "comoving BAO ruler length", noise: {lo: 1.0e24, hi: 1.0e25, log: true}}
+
+cosmology.bao_ruler:
+  doc: |
+    The BAO ruler in units of the Hubble distance: H0 r_d / c.  This single
+    dimensionless number is all that BAO surveys need besides the shape of the
+    expansion history, so a theory that does not predict r_d and H0 separately
+    can declare it as one free parameter.  An adapter forms it from
+    cosmology.hubble_constant and cosmology.sound_horizon.
+  inputs: {}
+  outputs:
+    H0_rd_over_c: {dims: "", doc: "r_d / (c/H0)", noise: {lo: 0.003, hi: 0.3, log: true}}
+
+cosmology.distance_modulus:
+  doc: |
+    Shape of the standard-candle Hubble diagram: the distance modulus of a
+    source of fixed luminosity, up to an additive constant common to all
+    sources.  Convention: mu = 5 log10(d_L H0 / c), with d_L the luminosity
+    distance (flux = luminosity / (4 pi d_L^2)) and c/H0 the Hubble distance, so
+    that mu -> 5 log10(z) as z -> 0.  The eval adds the unknown constant
+    (absolute magnitude and H0) as a nuisance, so H0 is not needed.
+  inputs:
+    z_cmb: {dims: "", doc: "cosmological redshift of the source: CMB rest frame, corrected for peculiar velocity (array)"}
+    z_hel: {dims: "", doc: "redshift observed in the heliocentric frame (array); governs time dilation and photon energy loss"}
+  outputs:
+    mu: {dims: "", shape_like: z_cmb, doc: "5 log10(d_L H0 / c)", noise: {lo: -12.0, hi: 6.0}}
+
+cosmology.bao:
+  doc: |
+    Size of the BAO feature in the clustering of tracers at redshift z, as
+    surveys report it: across the line of sight as an angle, Delta theta =
+    r_d / D_M; along it as a redshift interval, Delta z = r_d / D_H; and the
+    angle-averaged combination D_V = (z D_M^2 D_H)^(1/3).  D_M is the
+    transverse comoving distance and D_H = c/H(z).
+  inputs:
+    z: {dims: "", doc: "effective redshift of the tracer sample (array)"}
+  outputs:
+    DM_over_rd: {dims: "", shape_like: z, noise: {lo: 1.0, hi: 100.0, log: true}}
+    DH_over_rd: {dims: "", shape_like: z, noise: {lo: 1.0, hi: 100.0, log: true}}
+    DV_over_rd: {dims: "", shape_like: z, noise: {lo: 1.0, hi: 100.0, log: true}}
+
+cosmology.hubble_rate:
+  doc: |
+    Expansion rate H(z) = -(1+z)^-1 dz/dt in absolute units: the rate at which
+    the redshift of comoving sources changes with the age of the universe, as
+    measured from the differential ages of passively evolving galaxies
+    (cosmic chronometers).
+  inputs:
+    z: {dims: "", doc: "redshift (array)"}
+  outputs:
+    H: {dims: "T^-1", shape_like: z, noise: {lo: 1.0e-18, hi: 1.0e-16, log: true}}
+
+cosmology.cmb_acoustic_scale:
+  doc: |
+    Angular size of the acoustic scale of the cosmic microwave background:
+    theta_* = r_* / D_M(z_*), the angle (radians) subtended today by the
+    comoving distance r_* that sound travelled in the photon-baryon plasma up
+    to photon decoupling at redshift z_*.  It sets the spacing of the acoustic
+    peaks in the CMB temperature and polarisation spectra.  No adapter derives
+    it: it needs the theory's own account of the early universe.
+  assumes: "a hot early universe with a photon-baryon plasma and a last-scattering surface"
+  inputs: {}
+  outputs:
+    theta_star: {dims: "", doc: "radians", noise: {lo: 1.0e-3, hi: 1.0e-1, log: true}}

@@ -1,0 +1,13 @@
+id: sn-pantheon-plus
+title: "Pantheon+ supernova Hubble diagram (1590 SNe Ia, 0.01 < z < 2.26)"
+question: >
+  Given the redshifts of 1590 Type Ia supernova light curves, how does their
+  standardised apparent magnitude vary with redshift?  Only the shape is asked:
+  one additive constant (absolute magnitude plus Hubble constant) is free for
+  every theory.
+split: train
+reference: standard
+sources:
+  - cite: "D. Scolnic et al., The Pantheon+ Analysis: The Full Data Set and Light-curve Release, ApJ 938 (2022) 113, arXiv:2112.03863"
+  - cite: "D. Brout et al., The Pantheon+ Analysis: Cosmological Constraints, ApJ 938 (2022) 110, arXiv:2202.04077"
+    file: "Uploads/21_cobaya-sn-data-union3-desy5-jla/sn_data/PantheonPlus/Pantheon+SH0ES.dat"

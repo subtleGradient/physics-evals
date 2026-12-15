@@ -1,0 +1,12 @@
+id: sn-union3
+title: "Union3 supernova compilation: 22 distance-modulus nodes (0.05 <= z <= 2.26)"
+question: >
+  How does the distance modulus of Type Ia supernovae vary with redshift at the
+  22 nodes to which the Union3 compilation (2087 SNe, UNITY1.5 hierarchical
+  model) was compressed by its authors?  Only the shape is asked (one free
+  additive constant).  Parameters are frozen from the train evals.
+split: test
+reference: standard
+sources:
+  - cite: "D. Rubin et al., Union Through UNITY: Cosmology with 2,000 SNe Using a Unified Bayesian Framework, arXiv:2311.12098"
+    file: "Uploads/21_cobaya-sn-data-union3-desy5-jla/sn_data/Union3/lcparam_full.txt"

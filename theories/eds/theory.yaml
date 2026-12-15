@@ -1,0 +1,18 @@
+id: eds
+name: "Einstein-de Sitter universe"
+kind: baseline
+summary: >
+  Flat, matter-only Friedmann universe: E(z) = (1+z)^(3/2).  The standard cosmology of 1932 to about 1995, kept as a yardstick: it has no shape parameter, so supernova and BAO evals measure how much the data require beyond it.  H0 and the BAO ruler in Hubble units are free numbers (the model as used here does not predict them).
+sources:
+  - cite: "A. Einstein and W. de Sitter, Proc. Natl. Acad. Sci. 18 (1932) 213"
+parameters:
+  - name: cosmo_H0
+    dims: "T^-1"
+    prior: {lo: 1.3e-18, hi: 3.3e-18}
+    init: 2.2e-18
+    doc: "Hubble constant (prior 40 to 102 km/s/Mpc); not predicted"
+  - name: cosmo_H0_rd_over_c
+    dims: ""
+    prior: {lo: 0.01, hi: 0.1, log: true}
+    init: 0.033
+    doc: "BAO ruler in units of the Hubble distance, r_d H0 / c; not predicted"

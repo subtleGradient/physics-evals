@@ -1,0 +1,15 @@
+# Cosmological Lensing Effect (cap_cosmology.py).  SI: lengths in metres (1 Mpc = 3.0856775814913673e22 m).
+parameters:
+  - name: cle_K
+    dims: "L"
+    prior: {lo: 9.0e25, hi: 2.3e26}
+    init: 1.2961080e26
+    doc: "scale radius K of the exponential velocity profile, H0 = c/K; the manuscript's one free parameter (it quotes 4200.4 Mpc, the starting value here; prior 2900 to 7450 Mpc)"
+  - name: cle_K_over_rd
+    dims: ""
+    prior: {lo: 10.0, hi: 100.0, log: true}
+    init: 30.24
+    doc: "K in units of the BAO ruler r_d; the manuscript does not predict r_d and adopts K/r_d = 30.24 (the starting value here)"
+sources:
+  - cite: "Binyamin, Cosmological Lensing Effect (CLE Preprint.tex), Secs. 3.3-3.5 and Appendices C-D, upstream commit 1e07bee"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex"

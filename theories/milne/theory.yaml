@@ -1,0 +1,18 @@
+id: milne
+name: "Milne universe (empty, coasting)"
+kind: baseline
+summary: >
+  Empty Friedmann universe with hyperbolic space: E(z) = 1 + z, Omega_k = 1, so that D_M = sinh(ln(1+z)) in Hubble units.  Kept as the zero-acceleration yardstick: no shape parameter.  H0 and the BAO ruler in Hubble units are free numbers.
+sources:
+  - cite: "E. A. Milne, Relativity, Gravitation and World-Structure (Oxford, 1935)"
+parameters:
+  - name: cosmo_H0
+    dims: "T^-1"
+    prior: {lo: 1.3e-18, hi: 3.3e-18}
+    init: 2.2e-18
+    doc: "Hubble constant (prior 40 to 102 km/s/Mpc); not predicted"
+  - name: cosmo_H0_rd_over_c
+    dims: ""
+    prior: {lo: 0.01, hi: 0.1, log: true}
+    init: 0.033
+    doc: "BAO ruler in units of the Hubble distance, r_d H0 / c; not predicted"

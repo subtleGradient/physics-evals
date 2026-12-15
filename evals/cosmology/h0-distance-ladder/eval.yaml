@@ -1,0 +1,21 @@
+id: h0-distance-ladder
+title: "Local distance ladder (SH0ES): Cepheid-calibrated SNe Ia against the Hubble flow at 0.023 < z < 0.15"
+question: >
+  Type Ia supernovae in 37 nearby galaxies with Cepheid distances fix the
+  absolute magnitude of the standard candle; 277 supernovae in the Hubble flow
+  then give distances in metres at known redshifts.  Is the theory's Hubble
+  constant, with its own distance-redshift shape, consistent with them?  One
+  number is tested.  For a theory whose H0 is already fixed by the train evals
+  this is the Hubble tension.
+split: test
+reference: null
+open_problem: >
+  Flat LambdaCDM with H0 fixed by BAO and the BBN baryon density (bao-sdss)
+  misses this by more than four standard deviations (its own parameter
+  uncertainty included).  No accepted theory or
+  identified systematic error resolves the discrepancy; a theory that leaves H0
+  free passes only by being calibrated here (flagged 'fitted on test').
+sources:
+  - cite: "A. G. Riess et al., A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km/s/Mpc Uncertainty from the Hubble Space Telescope and the SH0ES Team, ApJL 934 (2022) L7, arXiv:2112.04510"
+  - cite: "D. Brout et al., The Pantheon+ Analysis: Cosmological Constraints, ApJ 938 (2022) 110, arXiv:2202.04077"
+    file: "Uploads/21_cobaya-sn-data-union3-desy5-jla/sn_data/PantheonPlus/Pantheon+SH0ES.dat"

@@ -1,0 +1,14 @@
+id: cosmic-chronometers
+title: "Cosmic chronometers: H(z) at 15 redshifts (0.18 <= z <= 1.97) with systematic covariance"
+question: >
+  How fast does redshift change with the age of the universe, H(z) =
+  -(1+z)^-1 dz/dt, at 15 redshifts where it has been measured from the
+  differential ages of passively evolving galaxies?  Absolute units: this is
+  the only eval here that tests the Hubble constant itself.  Parameters are
+  frozen from the train evals.
+split: test
+reference: standard
+sources:
+  - cite: "M. Moresco et al., JCAP 08 (2012) 006; M. Moresco, MNRAS 450 (2015) L16; M. Moresco et al., JCAP 05 (2016) 014 (measurements)"
+  - cite: "M. Moresco et al., Setting the Stage for Cosmic Chronometers. II. Impact of Stellar Population Synthesis Models Systematics and Full Covariance Matrix, ApJ 898 (2020) 82, arXiv:2003.07362 (covariance)"
+    file: "Uploads/22_cosmic-chronometers-covariance/CCcovariance/data/HzTable_MM_BC03.dat"

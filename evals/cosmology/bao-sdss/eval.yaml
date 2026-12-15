@@ -1,0 +1,13 @@
+id: bao-sdss
+title: "SDSS BAO: MGS + BOSS DR12 + eBOSS DR16 (13 distance ratios, 0.15 <= z <= 2.33)"
+question: >
+  At the effective redshifts of six SDSS tracer samples, what are the sizes of
+  the baryon acoustic feature across and along the line of sight, expressed as
+  D_M/r_d, D_H/r_d (or their average D_V/r_d)?
+split: train
+reference: standard
+sources:
+  - cite: "S. Alam et al. (eBOSS), Completed SDSS-IV eBOSS: cosmological implications from two decades of spectroscopic surveys, Phys. Rev. D 103 (2021) 083533, arXiv:2007.08991, Table III"
+    file: "Uploads/35_reference-pdfs-3/2007.08991_eBOSS-DR16-cosmology.pdf"
+  - cite: "eBOSS DR16 and BOSS DR12 BAO likelihood files as distributed with CosmoMC/cobaya"
+    file: "Uploads/20_cobaya-bao-data-sdss-eboss-desi/bao_data"

@@ -1,0 +1,53 @@
+id: wcdm
+name: "Flat wCDM (constant dark-energy equation of state)"
+kind: baseline
+summary: >
+  Flat LambdaCDM with one more free number: the dark energy has pressure
+  p = w rho c^2 with constant w instead of w = -1.  Kept as the yardstick for
+  "does one more shape parameter buy anything": compare its rows with the
+  standard theory's on the same evals.  Everything else (radiation, sound
+  horizon, fixed inputs) is as in theories/standard/cap_cosmology.py.
+sources:
+  - cite: "M. S. Turner and M. White, CDM models with a smooth component, Phys. Rev. D 56 (1997) R4439"
+  - cite: "DESI Collaboration, DESI 2024 VI, arXiv:2404.03002, Eqs. (2.5) and (2.8) (sound-horizon fit, BBN baryon density)"
+    file: "Uploads/35_reference-pdfs-3/2404.03002_DESI-2024-VI-BAO-cosmology.pdf"
+parameters:
+  - name: cosmo_Omega_m
+    dims: ""
+    prior: {lo: 0.05, hi: 0.95}
+    init: 0.3
+    doc: "present matter density in units of the critical density"
+  - name: cosmo_H0
+    dims: "T^-1"
+    prior: {lo: 1.3e-18, hi: 3.3e-18}
+    init: 2.2e-18
+    doc: "Hubble constant (prior 40 to 102 km/s/Mpc)"
+  - name: cosmo_w
+    dims: ""
+    prior: {lo: -2.0, hi: -0.3}
+    init: -1.0
+    doc: "dark-energy equation of state, constant in time"
+  - name: cosmo_omega_b
+    dims: ""
+    fixed: 0.02218
+    doc: "physical baryon density Omega_b h^2 from primordial deuterium and BBN (DESI 2024 VI, Eq. 2.8); external input, not fitted"
+  - name: cosmo_T_cmb
+    dims: "K"
+    fixed: 2.7255
+    doc: "CMB temperature today (Fixsen 2009, as adopted in Planck 2018 VI, footnote 14)"
+  - name: cosmo_N_eff
+    dims: ""
+    fixed: 3.044
+    doc: "effective number of neutrino species in the Standard Model"
+  - name: cosmo_H100
+    dims: "T^-1"
+    fixed: 3.240779289444365e-18
+    doc: "100 km/s/Mpc: the unit in which the r_d fitting formula expresses densities"
+  - name: cosmo_rd_fid
+    dims: "L"
+    fixed: 4.537488883583056e24
+    doc: "147.05 Mpc: normalisation of the r_d fitting formula (DESI 2024 VI, Eq. 2.5)"
+  - name: cosmo_z_star
+    dims: ""
+    fixed: 1089.92
+    doc: "redshift of photon decoupling, from Planck 2018 VI Table 2 (TT,TE,EE+lowE+lensing: 1089.92 +- 0.25); recombination is not computed in this theory"

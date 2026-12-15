@@ -1,0 +1,12 @@
+id: cmb-acoustic-scale
+title: "CMB acoustic angular scale theta_* (Planck 2018, 0.03%)"
+question: >
+  What angle does the sound horizon at photon decoupling subtend on the sky
+  today?  Parameters are frozen from the supernova and BAO train evals (their
+  uncertainty is propagated by the harness), so this asks whether a theory
+  fitted to the universe at z < 2.5 predicts the acoustic scale at z = 1090.
+split: test
+reference: standard
+sources:
+  - cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, A&A 641 (2020) A6, arXiv:1807.06209, Eq. (9)"
+    file: "Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf"

@@ -1,0 +1,12 @@
+id: bao-desi-dr2
+title: "DESI DR2 BAO (13 distance ratios, 7 tracers, 0.295 <= z <= 2.33)"
+question: >
+  At the effective redshifts of the seven DESI DR2 tracer samples, what are the
+  sizes of the baryon acoustic feature across and along the line of sight,
+  expressed as D_M/r_d and D_H/r_d (D_V/r_d for the lowest-redshift sample)?
+  Parameters are frozen from the train evals.
+split: test
+reference: standard
+sources:
+  - cite: "DESI Collaboration, DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, arXiv:2503.14738"
+    file: "Uploads/20_cobaya-bao-data-sdss-eboss-desi/bao_data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt"
