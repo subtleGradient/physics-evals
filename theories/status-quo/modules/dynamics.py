@@ -173,3 +173,39 @@ def post_keplerian_parameters(inputs, ctx):
     values, k = post_keplerian(inputs, ctx)
     wanted = {name: values[name] for name in ctx.outputs}
     return wanted, {"sigma": {name: 2.0 * k * abs(value) for name, value in wanted.items()}}
+
+
+# --- self-gravitating bodies, the constancy of G, frames ---------------------------------------------
+
+@observable("freefall.self_gravity")
+def self_gravity(inputs, ctx):
+    """Strong equivalence principle.  In general relativity the post-Newtonian equations of motion
+    of self-gravitating bodies contain their total masses and nothing else about their interiors
+    (Nordtvedt 1968; eta = 4 beta - gamma - 3 = 0 with beta = gamma = 1): gravitational binding energy
+    falls like any other energy.  If it weighed r times what it resists acceleration, a body with
+    self-energy fraction U/Mc^2 would fall with (1 + (r - 1) U/Mc^2) g."""
+    excess = inputs["self_energy_weight_ratio"] - 1.0
+    return {"acceleration_difference": excess * inputs["self_energy_fraction_difference"]}
+
+
+@observable("gravity.constant_drift")
+def constant_drift(inputs, ctx):
+    """G is a coupling constant of the field equations; there is no field whose cosmic evolution
+    could change it.  (The Sun's GM does fall, by mass loss: that is not a change of G.)"""
+    return {"gdot_over_g_per_yr": 0.0}
+
+
+@observable("gravity.preferred_frame")
+def preferred_frame(inputs, ctx):
+    """The field equations contain the metric and nothing else: no background field that could
+    define a state of rest (alpha_1 = alpha_2 = 0) and no potential of distant matter beyond the
+    metric itself (xi = 0), for weak fields and for neutron stars alike.
+    alpha_2 is computed for a world with one more number, r = (limiting speed of the gravitational
+    field)/(speed of light): the potential of a body moving at b c through the frame where both
+    speeds are isotropic is the static potential boosted with the field's own speed, and in the
+    body's coordinates (rods and clocks boosted with c) it is 1/sqrt(x^2 + q^2 rho^2) with
+    q^2 = (1 - b^2/r^2)/(1 - b^2): weaker along the motion by the fraction (b^2/2)(1 - 1/r^2), which
+    is the PPN term -alpha_2 w_i w_j U_ij with alpha_2 = 1/r^2 - 1.  Relativity is r = 1."""
+    ratio = inputs.get("gravity_to_light_speed_ratio", 1.0)
+    values = {"alpha_1": 0.0, "alpha_2": 1.0 / ratio ** 2 - 1.0, "xi": 0.0}
+    return {name: values[name] for name in ctx.outputs}

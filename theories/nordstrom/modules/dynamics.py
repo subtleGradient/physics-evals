@@ -128,3 +128,34 @@ def post_keplerian(inputs, ctx):
         "shapiro_range_s": (1 + GAMMA) / 2 * m_b,
     }
     return {name: values[name] for name in ctx.outputs}
+
+
+# --- self-gravitating bodies, the constancy of G, frames ---------------------------------------------
+
+@observable("freefall.self_gravity")
+def self_gravity(inputs, ctx):
+    """Nordtvedt parameter from the PPN parameters of the static solution (Will, arXiv:1403.7377,
+    Eq. 66, with no preferred-frame or conservation-law terms): eta = 4 BETA - GAMMA - 3 = 0.
+    The theory is the standard example of a wrong theory that obeys the strong equivalence
+    principle (Will, p.29).  The handle adds (r - 1) as in the definition of the eval."""
+    eta = 4 * BETA - GAMMA - 3
+    return {"acceleration_difference": (inputs["self_energy_weight_ratio"] - 1.0 + eta) * inputs["self_energy_fraction_difference"]}
+
+
+@observable("gravity.constant_drift")
+def constant_drift(inputs, ctx):
+    """The coupling in (*) is a constant and the strong equivalence principle holds: the locally
+    measured G does not depend on where or when the experiment is done."""
+    return {"gdot_over_g_per_yr": 0.0}
+
+
+@observable("gravity.preferred_frame")
+def preferred_frame(inputs, ctx):
+    """Equation (*) is Lorentz covariant with the same invariant speed as matter, and its source is a
+    Lorentz scalar: no frame (alpha_1 = alpha_2 = 0), and no preferred-location term (xi = 0; the
+    theory satisfies the strong equivalence principle).  If the d'Alembertian of (*) had the limiting
+    speed r c instead, the potential of a body moving at b c would be, in the body's own
+    coordinates, 1/sqrt(x^2 + q^2 rho^2) with q^2 = (1 - b^2/r^2)/(1 - b^2): alpha_2 = 1/r^2 - 1."""
+    ratio = inputs.get("gravity_to_light_speed_ratio", 1.0)
+    values = {"alpha_1": 0.0, "alpha_2": 1.0 / ratio ** 2 - 1.0, "xi": 0.0}
+    return {name: values[name] for name in ctx.outputs}

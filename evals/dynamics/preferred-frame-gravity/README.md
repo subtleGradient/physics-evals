@@ -46,7 +46,7 @@ matter. A theory that derives the null therefore answers 1/r² − 1 and respond
 to the handle with |dα₂/d ln r| = 2, which is what the harness checks on the
 two α₂ cases. No comparable kinematic statement exists for α₁ (it depends on
 how the velocity-dependent part of the field is built) or for ξ; those cases
-are scored but carry no expected response.
+are scored but are not given the handle.
 
 **Known weaknesses.**
 

@@ -25,3 +25,18 @@ observables:
     module: modules/dynamics.py
     from: ["PPN gamma = -1, beta = 1/2 of the static solution", "Will 2014 Eq. (64) for the two-body advance", "null cones of flat spacetime"]
     note: periastron retreats at one sixth of the Einstein rate; Einstein delay as in general relativity; no Shapiro delay
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from: ["eta = 4 beta - gamma - 3 (Will 2014, Eq. 66) with beta = 1/2, gamma = -1"]
+    note: zero; scalar gravity obeys the strong equivalence principle
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    from: ["constant coupling, strong equivalence principle"]
+    note: zero
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Lorentz covariance of the field equation for point masses with the invariant speed of matter"]
+    note: alpha_1 = alpha_2 = xi = 0; alpha_2 = 1/r^2 - 1 if the scalar field had its own limiting speed

@@ -21,11 +21,15 @@ def build(ctx):
         for key in path:
             limit = limit[key]
         meta = {"limit_as_published": limit, "source": path[0]}
+        inputs = {"regime": regime}
         if response is not None:
+            # The handle is offered only where kinematics dictates the response to it (the harness
+            # probes an input only on the cases that carry it).
+            inputs["gravity_to_light_speed_ratio"] = HANDLE
             meta["null_response"] = response
         cases.append({
             "id": case_id,
-            "inputs": {"regime": regime, "gravity_to_light_speed_ratio": HANDLE},
+            "inputs": inputs,
             "targets": {output: 0.0},
             "sigma": {output: float(limit)},
             "meta": meta,

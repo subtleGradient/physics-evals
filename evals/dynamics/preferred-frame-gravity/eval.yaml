@@ -11,7 +11,7 @@ inputs:
     "weak field" (bodies of the solar system) or "neutron star" (the bound comes from pulsars, whose strong
     internal gravity can change the effective coefficient in some theories).  A label.
   gravity_to_light_speed_ratio: >
-    symmetry-breaking handle; 1 in the real world (dynamics/gw170817-speed measures it to 1e-15).  Limiting
+    (alpha_2 cases only) symmetry-breaking handle; 1 in the real world (dynamics/gw170817-speed measures it to 1e-15).  Limiting
     speed of the gravitational field divided by the speed of light, both reckoned in the frame where each is
     isotropic.  If the field of a moving body is the field of a body at rest boosted with the field's own
     invariant speed r c, while rods and clocks are boosted with c, the potential of a body moving at w is
@@ -69,7 +69,7 @@ theory_laden:
     couplings (sensitivities) should answer with its strong-field value there or abstain."
   - "The handle's kinematic response, |d alpha_2 / d ln r| = 2, is derived for a field whose static potential
     is boosted with its own invariant speed (eval.yaml, inputs; README).  No such statement exists for alpha_1
-    or xi, so those cases carry no expected response."
+    or xi, so those cases do not carry the handle."
 status_quo_note: >
   General relativity: all three vanish, because the field equations contain no frame and no length scale,
   and the field of a moving body is the Lorentz transform of the field of a body at rest.  Einstein-aether

@@ -21,3 +21,18 @@ observables:
     module: modules/dynamics.py
     from: ["closed Kepler ellipse", absolute time, "light as corpuscles that fall like matter (for the propagation delay only; as in modules/gravity.py)"]
     note: no periastron advance, no clock term; the propagation term has the opposite sign and half the size of the relativistic one
+  freefall.self_gravity:
+    status: postulated
+    module: modules/dynamics.py
+    from: ["weight proportional to quantity of matter (Principia III, Prop. VI)"]
+    note: zero by assumption; does not respond to the handle and is flagged for it
+  gravity.constant_drift:
+    status: postulated
+    module: modules/dynamics.py
+    from: [the constant of the law of gravitation is a constant]
+    note: zero
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: [Galilean invariance of an instantaneous central force]
+    note: alpha_2 = 0 (no anisotropy of the field of a moving body); abstains on alpha_1 and xi, which multiply terms the theory does not have
