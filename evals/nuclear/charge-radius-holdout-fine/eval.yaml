@@ -1,0 +1,9 @@
+id: charge-radius-holdout-fine
+title: "Nuclear charge radii, A < 150: held-out half, 0.02 fm"
+question: >
+  The same held-out nuclides as charge-radius-holdout, asked to 0.02 fm: the level at which shell effects, deformation and odd-even staggering show.
+split: test
+reference: null
+sources:
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

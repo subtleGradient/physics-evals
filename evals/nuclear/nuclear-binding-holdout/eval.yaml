@@ -1,0 +1,9 @@
+id: nuclear-binding-holdout
+title: "Nuclear binding energies, A < 150: held-out half, 3 MeV"
+question: >
+  With parameters frozen on the training half, what are the total binding energies of the other half of the nuclides with Z, N >= 8 and A < 150, to 3 MeV (the accuracy of a liquid-drop description)?
+split: test
+reference: standard
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

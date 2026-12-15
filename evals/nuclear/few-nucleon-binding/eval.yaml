@@ -1,0 +1,9 @@
+id: few-nucleon-binding
+title: "Binding energies of the few-nucleon systems 2H, 3H, 3He, 4He"
+question: >
+  What are the binding energies of the deuteron, triton, helion and alpha particle, to 0.5 MeV?
+split: test
+reference: null
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

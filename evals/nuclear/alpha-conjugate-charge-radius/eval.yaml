@@ -1,0 +1,9 @@
+id: alpha-conjugate-charge-radius
+title: "Charge radii of the alpha-conjugate nuclei 4He to 40Ca"
+question: >
+  What are the rms charge radii of the nuclei with N = Z = 2k from 4He to 40Ca (8Be, which is unbound, has none), to 0.1 fm?
+split: test
+reference: standard
+sources:
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

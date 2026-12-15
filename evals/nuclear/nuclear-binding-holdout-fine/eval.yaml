@@ -1,0 +1,9 @@
+id: nuclear-binding-holdout-fine
+title: "Nuclear binding energies, A < 150: held-out half, 0.5 MeV"
+question: >
+  The same held-out nuclides as nuclear-binding-holdout, asked to 0.5 MeV: the accuracy of the best global mass models, where shell structure, deformation and pairing must all be right.
+split: test
+reference: null
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

@@ -1,0 +1,13 @@
+# rms charge radius, IAEA LiveChart ground-state export (columns radius, unc_r), fm
+# built by evals/nuclear/_tools/extract.py; do not edit by hand
+# selection: N = Z = 2k, k = 1..10 (4He to 40Ca) with a measured radius (8Be is unbound and has none)
+Z,N,symbol,r_fm,unc_fm
+2,2,He,1.6755,0.0028
+6,6,C,2.4702,0.0022
+8,8,O,2.6991,0.0052
+10,10,Ne,3.0055,0.0021
+12,12,Mg,3.0570,0.0016
+14,14,Si,3.1224,0.0024
+16,16,S,3.2611,0.0018
+18,18,Ar,3.3905,0.0023
+20,20,Ca,3.4776,0.0019

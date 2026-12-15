@@ -1,0 +1,9 @@
+id: charge-radius-train
+title: "Nuclear charge radii, A < 150: training half"
+question: >
+  Given only the proton and neutron numbers, what is the rms charge radius of each nuclide with Z, N >= 8 and A < 150? This half of the nuclides (chosen by a hash) is the one theories may fit their declared parameters on; uncertainty floor 0.1 fm.
+split: train
+reference: standard
+sources:
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

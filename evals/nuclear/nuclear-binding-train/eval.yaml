@@ -1,0 +1,9 @@
+id: nuclear-binding-train
+title: "Nuclear binding energies, A < 150: training half"
+question: >
+  Given only the proton and neutron numbers, what is the total binding energy of each nuclide with Z, N >= 8 and A < 150? This half of the nuclides (chosen by a hash) is the one theories may fit their declared parameters on; uncertainty floor 3 MeV.
+split: train
+reference: standard
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

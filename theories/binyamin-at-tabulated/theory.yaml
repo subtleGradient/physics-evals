@@ -1,0 +1,36 @@
+id: binyamin-at-tabulated
+name: "Asymmetric Metric-Tensor, Nuclear Geometry: published per-nuclide outputs (a table)"
+kind: baseline
+summary: >
+  The ground-state energies and charge radii that the Nuclear Geometry
+  manuscript prints for 25 nuclides, copied into a table.  The manuscript's
+  nuclear model is a set of numerical scripts in which every nuclide is built
+  by hand (its own basis, geometry and scale grid); the sources state no
+  function of (Z, N), so there is no formula to extract and 'binyamin-at'
+  itself makes no nuclear prediction.  This row exists so that the published
+  numbers are scored on the same tests as everything else.  It is a lookup
+  table and the typed-digits column says so; it declines any question that
+  includes a nuclide the manuscript does not list.  Where the manuscript's
+  table gives more than one energy for a nucleus, each reading is a variant.
+sources:
+  - cite: "Nuclear Geometry.tex, Tables 'unified_a2_a5_ledger', 'z3_to_z7_quantum_ledger', 'macro_core_tournament_ladder'; upstream commit 1e07bee"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex"
+parameters:
+  - name: MeV
+    dims: "M L^2 T^-2"
+    fixed: 1.602176634e-13
+    doc: "the unit in which the manuscript prints energies (not a fit: 1e6 e volt)"
+  - name: fm
+    dims: "L"
+    fixed: 1.0e-15
+    doc: "the unit in which the manuscript prints radii"
+variants:
+  headline:
+    note: "For the cores 16O to 56Ni: the energy printed in bold in each row of the tournament table (E_C3 for 16O, E_LOCV4 otherwise; the Kramers spin-orbit rows for 24Mg and 28Si)."
+    options: {column: headline}
+  locv4:
+    note: "For the cores 16O to 56Ni: the E_LOCV4 column of the alpha-cluster rows throughout."
+    options: {column: locv4}
+  c3:
+    note: "For the cores 16O to 56Ni: the E_C3 column of the alpha-cluster rows throughout."
+    options: {column: c3}

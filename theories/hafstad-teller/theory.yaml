@@ -1,0 +1,19 @@
+id: hafstad-teller
+name: "Alpha-cluster bond counting (Hafstad-Teller 1938)"
+kind: baseline
+summary: >
+  Nuclei with N = Z = 2k are k alpha particles; each pair of touching alphas
+  contributes one bond of fixed energy: B = k B_alpha + eps * bonds(k).  Two
+  parameters.  It speaks only about alpha-conjugate nuclei and declines every
+  other nuclide.  A yardstick for any cluster model of light nuclei.
+sources:
+  - cite: "L. R. Hafstad and E. Teller, Phys. Rev. 54 (1938) 681 (cited from memory)"
+parameters:     # SI: 1 MeV = 1.602e-13 J
+  - name: B_alpha
+    dims: "M L^2 T^-2"
+    prior: {lo: 3.2e-12, hi: 5.6e-12}
+    doc: "binding energy of one alpha particle (20 to 35 MeV)"
+  - name: bond_energy
+    dims: "M L^2 T^-2"
+    prior: {lo: 0.0, hi: 1.6e-12}
+    doc: "energy of one alpha-alpha bond (0 to 10 MeV)"

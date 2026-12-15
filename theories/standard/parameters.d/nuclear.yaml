@@ -1,0 +1,63 @@
+# Liquid drop with shell term (cap_nuclear.py).  SI: lengths in metres, energies in joules
+# (1 MeV = 1.602e-13 J, 1 fm = 1e-15 m).  Starting values are round textbook numbers.
+parameters:
+  - name: nuc_r0
+    dims: "L"
+    prior: {lo: 0.9e-15, hi: 1.4e-15}
+    init: 1.1e-15
+    doc: "half-density radius constant of the charge distribution, c = r0 A^(1/3)"
+  - name: nuc_diffuseness
+    dims: "L"
+    prior: {lo: 0.2e-15, hi: 0.8e-15}
+    init: 0.5e-15
+    doc: "surface diffuseness a of the Fermi charge distribution"
+  - name: nuc_a_volume
+    dims: "M L^2 T^-2"
+    prior: {lo: 1.9e-12, hi: 3.0e-12}
+    init: 2.5e-12
+    doc: "volume energy per nucleon (12 to 19 MeV)"
+  - name: nuc_a_surface
+    dims: "M L^2 T^-2"
+    prior: {lo: 1.9e-12, hi: 4.0e-12}
+    init: 2.9e-12
+    doc: "surface energy coefficient (12 to 25 MeV)"
+  - name: nuc_a_symmetry
+    dims: "M L^2 T^-2"
+    prior: {lo: 2.4e-12, hi: 5.6e-12}
+    init: 3.7e-12
+    doc: "symmetry energy coefficient of (N - Z)^2 / A (15 to 35 MeV)"
+  - name: nuc_a_pairing
+    dims: "M L^2 T^-2"
+    prior: {lo: 0.0, hi: 4.0e-12}
+    init: 1.9e-12
+    doc: "pairing coefficient of delta / A^(1/2) (0 to 25 MeV)"
+  - name: nuc_shell_1
+    dims: "M L^2 T^-2"
+    prior: {lo: -4.0e-13, hi: 4.0e-13}
+    init: 0.0
+    doc: "shell term linear in the number of valence nucleons (-2.5 to 2.5 MeV)"
+  - name: nuc_shell_2
+    dims: "M L^2 T^-2"
+    prior: {lo: -1.6e-14, hi: 1.6e-14}
+    init: 0.0
+    doc: "shell term quadratic in the number of valence nucleons (-0.1 to 0.1 MeV)"
+  - name: np_a_triplet
+    dims: "L"
+    prior: {lo: 3.0e-15, hi: 8.0e-15}
+    doc: "neutron-proton triplet (3S1) scattering length (3 to 8 fm)"
+  - name: np_r_triplet
+    dims: "L"
+    prior: {lo: 0.5e-15, hi: 3.0e-15}
+    doc: "triplet effective range (0.5 to 3 fm)"
+  - name: np_a_singlet
+    dims: "L"
+    prior: {lo: -40.0e-15, hi: -10.0e-15}
+    doc: "neutron-proton singlet (1S0) scattering length (-40 to -10 fm; negative: no bound state)"
+  - name: np_r_singlet
+    dims: "L"
+    prior: {lo: 1.0e-15, hi: 4.0e-15}
+    doc: "singlet effective range (1 to 4 fm)"
+sources:
+  - cite: "H. A. Bethe, Phys. Rev. 76 (1949) 38 (effective-range theory)"
+  - cite: "C. F. von Weizsaecker, Z. Phys. 96 (1935) 431; H. A. Bethe and R. F. Bacher, Rev. Mod. Phys. 8 (1936) 82 (semi-empirical mass formula)"
+  - cite: "A. E. L. Dieperink and P. Van Isacker, Eur. Phys. J. A 42 (2009) 269 (valence-nucleon shell term; cited from memory)"

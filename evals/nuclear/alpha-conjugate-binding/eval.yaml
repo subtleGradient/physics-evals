@@ -1,0 +1,9 @@
+id: alpha-conjugate-binding
+title: "Binding energies of the alpha-conjugate nuclei 4He to 40Ca"
+question: >
+  What are the total binding energies of the nuclei with N = Z = 2k, from 4He to 40Ca, to 3 MeV? Parameters may be fitted on 4He, 8Be, 12C and 16O; the score is on 20Ne to 40Ca.
+split: test
+reference: hafstad-teller
+sources:
+  - cite: "W. J. Huang et al., M. Wang et al., The AME 2020 atomic mass evaluation (I), (II), Chin. Phys. C 45 (2021) 030002, 030003; file mass.mas20"
+    file: "Uploads/05_particle-physics-datasets/data/nuclear/mass_1.mas20.txt"

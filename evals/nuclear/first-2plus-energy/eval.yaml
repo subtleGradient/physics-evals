@@ -1,0 +1,12 @@
+id: first-2plus-energy
+title: "Energy of the first 2+ state of even-even nuclei"
+question: >
+  Given only the proton and neutron numbers, what is the excitation energy of
+  the first 2+ state of each even-even nuclide with Z, N >= 8, to 0.1 dex (a
+  factor 1.26)?  Parameters may be fitted on one half of the nuclides (chosen
+  by a hash); the score is on the other half.
+split: test
+reference: null
+sources:
+  - cite: "B. Pritychenko, M. Birch, B. Singh, M. Horoi, Tables of E2 transition probabilities from the first 2+ states in even-even nuclei, arXiv:1312.5975 (At. Data Nucl. Data Tables 107 (2016) 1), Table 3"
+    file: "Uploads/35_reference-pdfs-3/1312.5975_Pritychenko-BE2-evaluation.pdf"

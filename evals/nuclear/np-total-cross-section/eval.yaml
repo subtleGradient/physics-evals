@@ -1,0 +1,13 @@
+id: np-total-cross-section
+title: "Neutron-proton total cross section, 1 to 30 MeV"
+question: >
+  What is the total cross section for neutrons of laboratory kinetic energy 11
+  to 30 MeV on free protons, to one per cent?  Parameters may be fitted on 1 to
+  10 MeV.  The values are those of the Nijmegen partial-wave analysis of the
+  world neutron-proton scattering data (PWA93), not raw measurements.
+split: test
+reference: standard
+sources:
+  - cite: "V. G. J. Stoks, R. A. M. Klomp, M. C. M. Rentmeester, J. J. de Swart, Phys. Rev. C 48 (1993) 792 (PWA93); V. G. J. Stoks et al., Phys. Rev. C 49 (1994) 2950 (Nijm I, Nijm II, Reid93); values as distributed by NN-OnLine and re-packaged by the BUQEYE collaboration"
+    file: "Uploads/30_buqeye-nn-scattering-observables-pwa93/buqeyebox/nn_scattering/NN-online-Observables.h5"
+caveat: "analysis product: the cross sections come from a partial-wave fit to scattering data, not from a table of measurements"

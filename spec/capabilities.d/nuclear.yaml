@@ -1,0 +1,53 @@
+# Nuclear ground states and the two-nucleon system.
+#
+# A nuclide is identified by its proton number Z and neutron number N, both
+# counted (discrete).  Energies are joules, lengths metres, cross sections m^2.
+
+nucleus.binding_energy:
+  doc: |
+    Total binding energy of the ground state of the nuclide with Z protons and
+    N neutrons, as obtained from mass spectrometry and reaction energies:
+    B = (Z m(1H) + N m_n - m_atom(Z, N)) c^2, positive for a bound system.
+    (Atomic masses are used on both sides, as in the Atomic Mass Evaluation, so
+    the electrons cancel except for their binding, which is below 1e-3 of B.)
+  inputs:
+    Z: {dims: "", discrete: true, doc: "number of protons"}
+    N: {dims: "", discrete: true, doc: "number of neutrons, same shape as Z"}
+  outputs:
+    B: {dims: "M L^2 T^-2", shape_like: Z, doc: "total binding energy",
+        noise: {lo: 1.0e-14, hi: 1.0e-9, log: true}}
+
+nucleus.charge_radius:
+  doc: |
+    Root-mean-square radius of the charge distribution of the ground state of
+    the nuclide (Z, N), as measured by elastic electron scattering, muonic-atom
+    X rays and optical isotope shifts: sqrt(<r^2>_charge).
+  inputs:
+    Z: {dims: "", discrete: true, doc: "number of protons"}
+    N: {dims: "", discrete: true, doc: "number of neutrons, same shape as Z"}
+  outputs:
+    r_rms: {dims: "L", shape_like: Z, doc: "rms charge radius",
+            noise: {lo: 1.0e-16, hi: 1.0e-13, log: true}}
+
+nucleus.first_2plus_energy:
+  doc: |
+    Excitation energy of the lowest state with spin-parity 2+ of an even-even
+    nuclide (Z and N both even), as measured by gamma-ray spectroscopy.  In
+    nearly every even-even nuclide this is the first excited state.
+  inputs:
+    Z: {dims: "", discrete: true, doc: "number of protons (even)"}
+    N: {dims: "", discrete: true, doc: "number of neutrons (even), same shape as Z"}
+  outputs:
+    E: {dims: "M L^2 T^-2", shape_like: Z, doc: "excitation energy of the first 2+ state",
+        noise: {lo: 1.0e-15, hi: 2.0e-12, log: true}}
+
+nucleon.np_total_cross_section:
+  doc: |
+    Total cross section for an unpolarised neutron beam of laboratory kinetic
+    energy T_lab on free protons at rest (elastic scattering plus radiative
+    capture; below the pion threshold the former is all but the whole).
+  inputs:
+    T_lab: {dims: "M L^2 T^-2", doc: "neutron kinetic energy in the proton rest frame"}
+  outputs:
+    sigma: {dims: "L^2", shape_like: T_lab, doc: "total cross section",
+            noise: {lo: 1.0e-31, hi: 1.0e-26, log: true}}

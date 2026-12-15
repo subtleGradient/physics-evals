@@ -1,0 +1,15 @@
+# total binding energy B = (Z m(1H) + N m_n - m_atom) c^2, AME2020 (mass_1.mas20.txt), measured values only
+# B_keV = (binding energy per nucleon, cols 55-67) * A;  unc_keV = (cols 69-78) * A
+# built by evals/nuclear/_tools/extract.py; do not edit by hand
+# selection: N = Z = 2k, k = 1..10 (4He to 40Ca)
+Z,N,symbol,B_keV,unc_keV
+2,2,He,28295.6624,0.0008
+4,4,Be,56499.4848,0.0352
+6,6,C,92161.7352,0.0024
+8,8,O,127619.3152,0.0032
+10,10,Ne,160644.8240,0.0040
+12,12,Mg,198257.0472,0.0144
+14,14,Si,236536.8460,0.0056
+16,16,S,271780.1632,0.0064
+18,18,Ar,306716.7456,0.0288
+20,20,Ca,342052.1840,0.0240

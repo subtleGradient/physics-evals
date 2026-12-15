@@ -1,0 +1,9 @@
+# total binding energy B = (Z m(1H) + N m_n - m_atom) c^2, AME2020 (mass_1.mas20.txt), measured values only
+# B_keV = (binding energy per nucleon, cols 55-67) * A;  unc_keV = (cols 69-78) * A
+# built by evals/nuclear/_tools/extract.py; do not edit by hand
+# selection: every particle-stable nuclide with 2 <= A <= 4
+Z,N,symbol,B_keV,unc_keV
+1,1,H,2224.5662,0.0004
+1,2,H,8481.7962,0.0009
+2,1,He,7718.0413,0.0004
+2,2,He,28295.6624,0.0008

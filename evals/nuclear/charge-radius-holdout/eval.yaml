@@ -1,0 +1,9 @@
+id: charge-radius-holdout
+title: "Nuclear charge radii, A < 150: held-out half, 0.1 fm"
+question: >
+  With parameters frozen on the training half, what are the rms charge radii of the other half of the nuclides with Z, N >= 8 and A < 150, to 0.1 fm (two to three per cent)?
+split: test
+reference: standard
+sources:
+  - cite: "IAEA Nuclear Data Section, LiveChart of Nuclides, ground-state export (charge radii column)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

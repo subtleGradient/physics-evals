@@ -1,0 +1,8 @@
+# rms charge radius, IAEA LiveChart ground-state export (columns radius, unc_r), fm
+# built by evals/nuclear/_tools/extract.py; do not edit by hand
+# selection: every particle-stable nuclide with 2 <= A <= 4
+Z,N,symbol,r_fm,unc_fm
+1,1,H,2.1421,0.0088
+1,2,H,1.7591,0.0363
+2,1,He,1.9661,0.0030
+2,2,He,1.6755,0.0028
