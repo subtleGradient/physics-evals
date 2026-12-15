@@ -1,0 +1,75 @@
+id: lorentz/light-speed-isotropy
+title: Isotropy of the two-way speed of light in a moving laboratory (rotating cavities)
+question: >
+  A laboratory moves at a given speed through the frame in which the theory's medium, if it has
+  one, is at rest.  Light runs back and forth along a solid length standard.  By what fraction
+  does the two-way speed across the motion exceed the two-way speed along it?
+observable: lorentz.light_speed_anisotropy
+inputs:
+  frame: which frame is hypothesised to be the rest frame - "cmb" (the Sun moves at 370 km/s), "sun" (the Earth orbits at 29.7 km/s) or "earth" (the laboratory is carried east by the Earth's rotation).  A label; the physics is in lab_speed_kms.
+  lab_speed_kms: speed of the laboratory through that frame, km/s
+  cavity: what the light travels in - "vacuum" (Fabry-Perot between mirrors on a fused-silica block) or "sapphire" (whispering-gallery modes inside a sapphire crystal)
+  matter_to_light_speed_ratio: >
+    symmetry-breaking handle; 1 in the real world.  The limiting speed of the matter the length standard is
+    made of, divided by the speed of light, both reckoned in the rest frame.  A theory in which rods are held
+    together by fields that obey the same wave equation as light derives the null at 1 and a definite
+    non-zero answer elsewhere.
+outputs:
+  dc_over_c_cmb:
+    unit: "1"
+    meaning: "[c2(perpendicular) - c2(parallel)] / c for frame = cmb; c2 is the round-trip speed measured with the co-moving length standard"
+    prior: {kind: uniform, lo: -3.0e-6, hi: 3.0e-6}
+  dc_over_c_sun:
+    unit: "1"
+    meaning: the same quantity for frame = sun
+    prior: {kind: uniform, lo: -2.0e-8, hi: 2.0e-8}
+  dc_over_c_earth:
+    unit: "1"
+    meaning: the same quantity for frame = earth
+    prior: {kind: uniform, lo: -2.0e-12, hi: 2.0e-12}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One output per case, named after the frame, because the ignorance prior is twice the naive
+    expectation (v/c)^2 of that frame.  A theory answers every requested name with one function.
+probes:
+  null_handle: matter_to_light_speed_ratio
+  jitter: {inputs: [lab_speed_kms, matter_to_light_speed_ratio], rel: 0.001, cases: 4}
+data:
+  - path: data/lorentz-tests/herrmann2009.yaml
+    sha256: b748b74f7a8497ec01282ba73fc98fa7403b7e446a009cf7d0a7a0d73e5b7863
+    source: typed from arXiv:1002.1284v1 (pages in the file)
+    cite: Herrmann, Senger, Moehle, Nagel, Kovalchuk & Peters, Phys. Rev. D 80, 105011 (2009)
+  - path: data/lorentz-tests/nagel2015.yaml
+    sha256: 3aff9858be967d97781ff258d2a0070c4cbf2d83d89ae56e687c9f0a3ab0fb4c
+    source: typed from arXiv:1412.6954v2 (pages in the file)
+    cite: Nagel, Parker, Kovalchuk, Stanwix, Hartnett, Ivanov, Peters & Tobar, arXiv:1412.6954
+theory_laden:
+  - "Test theory.  Each target is a published coefficient of a kinematic test theory multiplied by (v/c)^2: the
+    Robertson-Mansouri-Sexl combination (beta + delta - 1/2) for herrmann2009-cmb, the isotropic photon
+    coefficient kappa_tr of the Standard-Model Extension for nagel2015-sun.  Both assume that the anisotropy
+    is quadratic in the velocity and has the form sin^2(angle to the velocity)."
+  - "Rest frame.  The experiments look for a signal fixed in the sidereal frame; a rest frame has to be assumed
+    to turn amplitudes into a coefficient.  'cmb' uses 370 km/s as printed in 1002.1284.  The direction of the
+    CMB dipole is not in any file on this machine and the right ascension printed in 1002.1284 (100 deg) is a
+    suspected misprint, so nagel2015-cmb treats the right ascension as unknown (mean over right ascension,
+    scatter added to the error); herrmann2009-cmb is the authors' own fit with whatever direction they used."
+  - "Our reductions.  nagel2015-cmb is our projection of the five published kappa_e- components on the velocity
+    tensor, with the published errors taken as uncorrelated (no covariance is published).  herrmann2009-earth
+    is our reading of the year-mean lab-fixed amplitude C0 as (A/2)(v/c)^2; the authors call C0 and S0 the
+    amplitudes 'most prone to constant systematic effects'.  Both reductions are in evals/lorentz/_shared.py."
+  - "Sign.  1002.1284 defines its parameter so that the Galilean transformation gives -1/2, while its formula
+    for dc/c read literally gives the opposite sign; we follow the parameter.  The measured values are within
+    one sigma of zero, so this cannot change the score of a null prediction."
+  - "Matter.  The length standard is assumed to be the same in all orientations except for what the theory
+    says about moving matter.  Both papers assume the electrons of the spacer are Lorentz invariant; for
+    sapphire 1412.6954 notes that kappa_e- stands for kappa_e- - 2.25 c and kappa_tr for kappa_tr + 1.5 c_00
+    (c: electron coefficients).  In the sapphire resonators the light travels inside a dielectric: the
+    published photon-sector coefficients are taken at face value as vacuum anisotropies.  A theory in which a
+    dielectric changes the answer must use the input 'cavity'."
+  - "Same data, two hypotheses.  The cmb and sun cases of one experiment are different linear combinations of
+    the same year of data (annual mean and semi-annual modulation for Nagel), treated as independent."
+status_quo_note: >
+  Special relativity: zero, exactly, in every frame, because rods and light obey one symmetry.  With the
+  handle r the round-trip times give (v/c)^2 (1 - 1/r^2)/2 to leading order.

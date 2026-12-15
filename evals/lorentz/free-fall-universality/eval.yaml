@@ -1,0 +1,57 @@
+id: lorentz/free-fall-universality
+title: Universality of free fall for bodies of different composition (Eot-Wash torsion balance, MICROSCOPE)
+question: >
+  Two bodies of different composition fall towards the Earth.  By what fraction do their accelerations
+  differ?
+observable: freefall.eotvos_parameter
+inputs:
+  z_a: mean number of protons per atom of body A
+  n_a: mean number of neutrons per atom of body A (natural isotopic composition)
+  mass_a_u: mean atomic mass of body A, in atomic mass units (electrons and all binding energies included)
+  z_b: the same for body B
+  n_b: the same for body B
+  mass_b_u: the same for body B
+  source: the attracting body ("earth")
+  binding_energy_weight_ratio: >
+    symmetry-breaking handle; 1 in the real world.  The weight of nuclear binding energy divided by its
+    inertia.  A theory that computes weight and inertia from the constituents of a body responds to it.
+outputs:
+  eotvos_parameter:
+    unit: "1"
+    meaning: "eta(A, B) = 2 (a_A - a_B) / (a_A + a_B), accelerations towards the source"
+    prior: {kind: uniform, lo: -0.01, hi: 0.01}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  null_handle: binding_energy_weight_ratio
+  jitter: {inputs: [mass_a_u, mass_b_u, binding_energy_weight_ratio], rel: 0.001, cases: 2}
+data:
+  - path: data/lorentz-tests/free_fall.yaml
+    sha256: f925cb4b95db69e280abd15ed7bcf94366f14f3ff35ca5774e3503b89eec30f0
+    source: typed from arXiv:0712.0607v1 (abstract) and arXiv:2209.15487v1 (Eq. 5); pages in the file
+    cite: Schlamminger, Choi, Wagner, Gundlach & Adelberger, arXiv:0712.0607; Touboul et al. (MICROSCOPE), arXiv:2209.15487
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (see data/iaea-livechart/PROVENANCE.md); natural abundances and AME2020 atomic masses
+    cite: IAEA Nuclear Data Section, LiveChart of Nuclides; Wang et al., Chinese Physics C 45, 030003 (2021)
+theory_laden:
+  - "Composition.  The bodies are described by mean proton number, neutron number and atomic mass, computed
+    from natural isotopic abundances; the alloys (Ti 90 / Al 6 / V 4 and Pt 90 / Rh 10) are read as mass
+    fractions, which the MICROSCOPE paper does not state.  Our Be and Ti values reproduce the baryon numbers
+    per atomic mass unit printed in the torsion-balance paper (0.99868 and 1.001077)."
+  - "What is compared.  The torsion balance compares horizontal accelerations towards the Earth's mass
+    distribution at a latitude where a centrifugal term makes the balance sensitive; the satellite compares
+    the forces needed to keep two concentric cylinders on one orbit.  Both are reported by the authors as the
+    Eotvos parameter for the Earth as source; a composition-dependent force of short range would act
+    differently in the two and is not what is asked here."
+  - "Errors.  MICROSCOPE: statistical 2.3e-15 and systematic 1.5e-15 added in quadrature.  The systematic is
+    an upper bound from thermal modelling, not a Gaussian width."
+  - "Newtonian reduction.  Both analyses model everything except the sought signal (gravity gradients, tides,
+    tilt, thermal and magnetic couplings) with Newtonian gravity and classical mechanics."
+  - "The handle is a parametrization, not a measurement: it asks what the theory would say if binding energy
+    weighed more or less than it resists acceleration."
+status_quo_note: >
+  General relativity takes the universality of free fall as its starting point (all matter couples to one
+  metric), so the status-quo answer is zero and its status is 'postulated'.  With the handle r the standard
+  parametrization gives (r - 1) times the difference of the bodies' binding-energy fractions.

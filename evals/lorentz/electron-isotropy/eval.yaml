@@ -1,0 +1,65 @@
+id: lorentz/electron-isotropy
+title: Isotropy of the electron's kinetic energy in a moving laboratory (trapped-ion Michelson-Morley)
+question: >
+  A laboratory moves at a given speed through the frame in which the theory's medium, if it has one,
+  is at rest.  An electron bound in an atom has a given magnitude of momentum.  By what fraction does
+  its kinetic energy differ when the momentum points along the motion rather than across it?
+observable: lorentz.electron_kinetic_anisotropy
+inputs:
+  frame: hypothesised rest frame - "cmb" (370 km/s) or "sun" (the Earth's orbital velocity on the day of the measurement).  A label.
+  lab_speed_kms: speed of the laboratory through that frame, km/s
+  atom: the state whose anisotropic electron cloud is the probe - "Ca+ 3d 2D5/2" or "Yb+ 4f13 6s2 2F7/2"
+  matter_to_light_speed_ratio: >
+    symmetry-breaking handle; 1 in the real world.  The limiting speed of electrons divided by the speed of
+    light, both reckoned in the rest frame.
+outputs:
+  kinetic_anisotropy_cmb:
+    unit: "1"
+    meaning: "[E_kin(p along v) - E_kin(p across v)] / E_kin at fixed |p| for frame = cmb, in laboratory coordinates in which the Coulomb force between charges at rest is isotropic"
+    prior: {kind: uniform, lo: -3.0e-6, hi: 3.0e-6}
+  kinetic_anisotropy_sun:
+    unit: "1"
+    meaning: the same quantity for frame = sun
+    prior: {kind: uniform, lo: -2.0e-8, hi: 2.0e-8}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: One output per case, named after the frame; the prior is twice (v/c)^2 of that frame.
+probes:
+  null_handle: matter_to_light_speed_ratio
+  jitter: {inputs: [lab_speed_kms, matter_to_light_speed_ratio], rel: 0.001, cases: 3}
+data:
+  - path: data/lorentz-tests/pruttivarasin2015.yaml
+    sha256: e88ef35261e1fe4c7a7343b057617b38827c02fdbcb977d9ede566e13cf686d3
+    source: typed from arXiv:1412.2194v2, Table I (pages in the file)
+    cite: Pruttivarasin, Ramm, Porsev, Tupitsyn, Safronova, Hohensee & Haeffner, arXiv:1412.2194
+  - path: data/lorentz-tests/sanner2019.yaml
+    sha256: 54ef655b020e9f6d8dd0e23bc728f613dcd5a3374b10794858281f53343bc182
+    source: typed from arXiv:1809.10742v1, Table 2 (pages in the file)
+    cite: Sanner, Huntemann, Lange, Tamm, Peik, Safronova & Porsev, arXiv:1809.10742
+  - path: data/lorentz-tests/herrmann2009.yaml
+    sha256: b748b74f7a8497ec01282ba73fc98fa7403b7e446a009cf7d0a7a0d73e5b7863
+    source: typed from arXiv:1002.1284v1; used only for the Sun's speed relative to the CMB and the declination of the apex
+    cite: Herrmann et al., Phys. Rev. D 80, 105011 (2009)
+theory_laden:
+  - "Test theory.  Both papers fit the sidereal modulation of an energy difference with the electron tensor
+    c_MN of the Standard-Model Extension, taken constant in the Sun-centred frame.  We project the published
+    uncorrelated combinations of (c_XX - c_YY, c_XY, c_XZ, c_YZ) on the tensor v v^T/c^2 of the hypothesised
+    motion: c_jk = -(e/2) v_j v_k / c^2 (evals/lorentz/_shared.py, project_electron)."
+  - "Atomic structure.  Turning a frequency into c_MN uses a many-body calculation of the quadrupole moment of
+    the electron momentum distribution in the probe state (2% stated for Ca+)."
+  - "Electron or photon.  Only the difference between the electron tensor and half the photon tensor is
+    observable (both papers say so).  The output is defined in coordinates that make the Coulomb force
+    isotropic, so an anisotropic Coulomb law with isotropic kinetic energy counts with the opposite sign
+    and twice the size: e = (kinetic anisotropy) - 2 x (Coulomb anisotropy)."
+  - "Rest frame.  370 km/s for the CMB as printed in 1002.1284; the right ascension of the apex is treated as
+    unknown (mean over right ascension, scatter added to the error), the declination is -7 deg."
+  - "Motion during the run.  The Ca+ run lasted 23 hours on 19 April 2014: the Earth's orbital velocity of that
+    day (analytic ephemeris) is exact to the purpose.  The Yb+ run lasted half a year: only the Sun's velocity
+    is used and the cross term with the orbital velocity (up to 16% of the pattern) is neglected, as in the
+    paper's model."
+  - "Same data, two hypotheses.  pruttivarasin2015-cmb and pruttivarasin2015-sun are two projections of the
+    same four numbers and are scored as independent."
+status_quo_note: >
+  Special relativity and quantum electrodynamics: zero, because the electron's dispersion relation and the
+  Coulomb law are invariant under the same transformations.  With the handle r: (v/c)^2 (1 - 1/r^2).

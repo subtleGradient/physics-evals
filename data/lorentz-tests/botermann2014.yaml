@@ -1,0 +1,39 @@
+# Numbers typed from B. Botermann et al., "Test of time dilation using stored Li+ ions as clocks at
+# relativistic speed", Phys. Rev. Lett. 113, 120405 (2014), arXiv:1409.7951v1.
+# PDF: Uploads/35_reference-pdfs-3/1409.7951_Botermann-Ives-Stilwell-time-dilation.pdf
+source: arXiv:1409.7951v1
+experiment:
+  ion: 7Li+, Lambda system in the hyperfine structure of 3S1 -> 3P2      # p.3
+  storage_ring: ESR, GSI Darmstadt
+  beta_nominal: 0.338            # abstract and p.2 ("58.6 MeV/u, which corresponds to a velocity of beta = 0.338")
+  transition_1: 3S1 (F=3/2) -> 3P2 (F=5/2), driven by the parallel (co-propagating) laser    # p.3
+  transition_2: 3S1 (F=5/2) -> 3P2 (F=5/2), driven by the antiparallel laser                 # p.3
+
+# Table I, p.4: "Frequencies with 1 sigma uncertainty budget used to determine epsilon by Eq. (3) (in MHz)."
+frequencies_mhz:
+  where: Table I, p.4
+  nu_1: {value: 546455143.0, sigma: 0.43}          # rest frame, refs [21, 22] of the paper
+  nu_2: {value: 546474960.7, sigma: 0.43}          # rest frame
+  nu_a: {value: 384225534.98, sigma: 1.6}          # antiparallel laser at resonance (total of the budget below)
+  nu_p: {value: 777210326.98, sigma: 1.25}         # parallel laser (total of the budget below)
+budget_mhz:
+  antiparallel:
+    lambda_fit_weighted_average_of_40_spectra: 0.6
+    rb87_frequency_reference: 0.05
+    frequency_stabilization_diode_laser: 0.64
+    residual_background_linearization: 0.5
+    gouy_phase_shift: 1.0
+    angular_laser_and_ion_beam_alignment: 0.6
+    ion_beam_divergence: 0.4
+  parallel:
+    i2_frequency_reference: 0.06
+    frequency_stabilization_ti_sa: 0.12
+    gouy_phase_shift: 1.0
+    angular_laser_and_ion_beam_alignment: 0.6
+    ion_beam_divergence: 0.4
+
+# Eq. (4), p.4: epsilon = sqrt(nu_a nu_p / (nu_1 nu_2)) - 1 = (1.5 +- 2.3) x 10^-9 at beta = 0.338.
+published_result:
+  epsilon: 1.5e-9
+  sigma: 2.3e-9
+  where: Eq. (4), p.4
