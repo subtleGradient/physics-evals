@@ -73,6 +73,51 @@ class AgainstIndependentCodes(unittest.TestCase):
         np.testing.assert_allclose(model.transverse_distance(z) * unit, curved.comoving_transverse_distance(z).value, rtol=1e-7)
 
 
+class SoundHorizon(unittest.TestCase):
+    def test_matter_only_closed_form(self):
+        # E = (1+z)^(3/2), no baryons: r_s = (1/sqrt(3)) * 2 / sqrt(1+z)
+        model = pc.Background(lambda z: (1 + z) ** 1.5)
+        z = np.array([10.0, 1000.0, 1089.9])
+        np.testing.assert_allclose(model.sound_horizon(z, 0.0), 2 / np.sqrt(3 * (1 + z)), rtol=1e-12)
+
+    def test_radiation_only_closed_form(self):
+        # E = sqrt(Or) (1+z)^2, no baryons: r_s = 1 / [sqrt(3 Or) (1+z)]
+        omega_r = 1e-4
+        model = pc.Background(lambda z: math.sqrt(omega_r) * (1 + z) ** 2)
+        z = np.array([500.0, 2000.0])
+        np.testing.assert_allclose(model.sound_horizon(z, 0.0), 1 / (math.sqrt(3 * omega_r) * (1 + z)), rtol=1e-12)
+
+    def test_against_quad_with_baryons(self):
+        from scipy import integrate
+        omega_m, omega_r, ratio = 0.31, 9.1e-5, 680.0
+        E = lambda z: np.sqrt(omega_m * (1 + z) ** 3 + omega_r * (1 + z) ** 4 + 1 - omega_m - omega_r)  # noqa: E731
+        model = pc.Background(E)
+        for z in (1059.9, 1089.9):
+            upper = 1 / (1 + z)
+            expected = integrate.quad(lambda a: 1 / (a * a * E(1 / a - 1) * math.sqrt(3 * (1 + ratio * a))), 0, upper, epsabs=0, epsrel=1e-12)[0]
+            self.assertAlmostEqual(float(model.sound_horizon(z, ratio)[0]) / expected, 1.0, places=10)
+        self.assertAlmostEqual(float(model.acoustic_angle(1089.9, ratio)[0]),
+                               float(model.sound_horizon(1089.9, ratio)[0] / model.transverse_distance(1089.9)[0]), places=15)
+
+
+class ThermalHistory(unittest.TestCase):
+    CONSTANTS = {"k_B": 1.380649e-23, "hbar": 1.054571817646156e-34, "c": 299792458.0, "G": 6.67430e-11,
+                 "pc": 3.0856775814913673e16}
+
+    def test_photon_density(self):
+        # independent route: Stefan-Boltzmann constant sigma = 5.670374419e-8 W m^-2 K^-4 (CODATA), rho c^2 = 4 sigma T^4 / c
+        temperature = 2.7255
+        energy = 4 * 5.670374419e-8 * temperature ** 4 / 299792458.0
+        hundred = 1e5 / 3.0856775814913673e22
+        expected = energy / 299792458.0 ** 2 / (3 * hundred ** 2 / (8 * math.pi * 6.67430e-11))
+        self.assertAlmostEqual(pc.blackbody_density_parameter(temperature, self.CONSTANTS) / expected, 1.0, places=8)
+        self.assertAlmostEqual(expected, 2.473e-5, delta=2e-8)
+
+    def test_neutrino_factor(self):
+        self.assertAlmostEqual(pc.neutrino_to_photon_density(1.0), (7 / 8) * (4 / 11) ** (4 / 3), places=15)
+        self.assertAlmostEqual(pc.neutrino_to_photon_density(3.0), 0.6813, places=4)
+
+
 class Observables(unittest.TestCase):
     def test_heliocentric_factor(self):
         model = flat_lcdm(0.3)
@@ -106,6 +151,15 @@ class Observables(unittest.TestCase):
         np.testing.assert_allclose(model.distance_modulus([0.1], [0.2]), 5 * np.log10(1.2 * 0.1))
         with self.assertRaises(NotImplementedError):
             model.hubble_rate([0.1], 70.0)
+
+    def test_absolute_modulus_needs_a_unit(self):
+        with self.assertRaises(NotImplementedError):
+            flat_lcdm(0.3).absolute_distance_modulus([0.1])
+        model = pc.Background(lambda z: np.sqrt(0.3 * (1 + z) ** 3 + 0.7), h0_km_s_mpc=70.0, c_km_s=299792.458)
+        self.assertAlmostEqual(model.unit_mpc, 299792.458 / 70.0)
+        relative = model.distance_modulus([0.1, 1.0])
+        np.testing.assert_allclose(model.absolute_distance_modulus([0.1, 1.0]),
+                                   relative + 5 * math.log10(299792.458 / 70.0) + 25, rtol=1e-14)
 
     def test_rejects_bad_redshifts(self):
         with self.assertRaises(ValueError):

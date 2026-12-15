@@ -45,8 +45,15 @@ def command_run(arguments):
         except evalspec.DataMissing as error:
             print(f"SKIP {eval_id}: {error}")
             continue
+        except Exception as error:  # a half-written eval must not stop the run
+            print(f"BROKEN {eval_id}: {type(error).__name__}: {error}")
+            continue
         for name in names:
-            manifest = theory_module.load_manifest(name)
+            try:
+                manifest = theory_module.load_manifest(name)
+            except Exception as error:  # a manifest being edited while we run
+                print(f"BROKEN   {name:22s} {eval_id:44s} manifest does not load: {type(error).__name__}: {str(error)[:80]}")
+                continue
             result, _ = run_cell(manifest, evaluation, sandbox=not arguments.no_sandbox, probes=not arguments.no_probes)
             path = scoreboard.result_path(name, eval_id)
             path.parent.mkdir(parents=True, exist_ok=True)

@@ -41,7 +41,7 @@ def discover(include_fixtures=True, valid_only=True):
         try:
             load_manifest(name)
             good.append(name)
-        except (TheoryError, yaml.YAMLError, OSError) as error:
+        except Exception as error:
             import sys
             print(f"warning: skipping theory {name}: {error}", file=sys.stderr)
     return good

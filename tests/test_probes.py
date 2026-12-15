@@ -73,10 +73,10 @@ class Jitter(unittest.TestCase):
         self.assertEqual(result["score"]["all"]["verdict"], "PASS")
         self.assertIn("lookup-like", result["flags"])
 
-    def test_a_nearest_neighbour_table_is_flagged_too(self):
+    def test_a_nearest_neighbour_table_is_flagged_as_insensitive(self):
         evaluation = make_eval(self.cases, {"probes": {"jitter": {"inputs": ["x"], "rel": 1e-3}}})
         result = run(lambda inputs, outputs, calibration: {"y": [2.0 * round(inputs["x"])]}, evaluation)
-        self.assertIn("lookup-like", result["flags"])
+        self.assertIn("insensitive", result["flags"])
 
     def test_an_asserted_zero_is_told_from_a_derived_zero(self):
         cases = [{"id": f"c{index}", "inputs": {"speed": 100.0 * (index + 1), "handle": 1.0},

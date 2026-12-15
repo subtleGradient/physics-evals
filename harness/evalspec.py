@@ -119,6 +119,8 @@ def load_spec(eval_id):
         raise EvalError(f"{eval_id}/eval.yaml declares id {spec['id']!r}")
     for name, output in spec["outputs"].items():
         prior = output.get("prior")
+        if prior and not all(isinstance(prior.get(key), (int, float)) for key in ("lo", "hi")):
+            raise EvalError(f"{eval_id}: output {name}: prior lo/hi must be numbers (YAML reads 1.0e15 as text; write 1.0e+15)")
         if not prior or prior.get("kind") not in ("uniform", "loguniform") or not prior["hi"] > prior["lo"]:
             raise EvalError(f"{eval_id}: output {name} needs prior: {{kind: uniform|loguniform, lo, hi}}")
         if prior["kind"] == "loguniform" and prior["lo"] <= 0:

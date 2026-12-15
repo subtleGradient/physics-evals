@@ -18,7 +18,8 @@ random draw from the prior would reproduce on average. Then
 - it ignores correlations and the theory's stated uncertainty. It is a progress
   bar, not a verdict.
 
-A `loguniform` prior means residuals are taken in log10.
+A `loguniform` prior means residuals, and χ², are taken in log10. For a theory
+that is off by a large factor the χ² is then not the linear one.
 
 ## 2. Is it excluded? — tension
 
