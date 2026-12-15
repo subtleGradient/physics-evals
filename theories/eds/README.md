@@ -10,5 +10,8 @@ H0, declared fitted to the cosmic chronometers (the only cosmology eval that ask
 **Why it is here.** It was the standard model until the supernova Hubble diagrams of 1998. An eval of the
 distance–redshift relation that cannot fail it is not measuring much.
 
-**Known failures.** Supernova distances (too little dimming at z ≈ 0.5 by about 0.25 mag); the
+**Initial conditions.** With this model went the scale-invariant spectrum of Harrison and Zel'dovich: n_s = 1
+exactly, no tensor modes. Declared `postulated`.
+
+**Known failures.** A scale-invariant spectrum (Planck finds n_s = 0.965, eight standard errors from 1); Supernova distances (too little dimming at z ≈ 0.5 by about 0.25 mag); the
 Alcock–Paczynski shape of the BAO; an age of 2/(3 H0) that is shorter than the oldest stars unless H0 is near 50.

@@ -29,5 +29,10 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: H0 fitted
+  cosmo.primordial_spectrum:
+    status: postulated
+    module: modules/cosmology.py
+    note: the scale-invariant Harrison-Zel'dovich spectrum that was assumed with this model, n_s = 1, r = 0
 references:
+  - Harrison 1970, Phys. Rev. D 1, 2726; Zel'dovich 1972, MNRAS 160, 1P (scale-invariant spectrum)
   - Einstein & de Sitter 1932, Proc. Natl. Acad. Sci. 18, 213

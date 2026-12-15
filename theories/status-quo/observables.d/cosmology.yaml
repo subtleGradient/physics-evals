@@ -1,4 +1,12 @@
 # Flat Lambda-CDM background.  Parameters Omega_m and H0_km_s_mpc are declared in _shared.yaml.
+parameters:
+  - name: n_s
+    value: 0.965
+    status: fitted
+    fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing (the number cosmology/planck2018-primordial quotes)"]
+    note: >
+      scalar spectral index of base Lambda-CDM, one of its six fitted parameters (0.9649 +- 0.0042, rounded to
+      the coarsest place with rounding error below a fifth of the error).  The theory does not predict it.
 observables:
   cosmo.distance_modulus:
     status: fitted
@@ -14,3 +22,7 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: H0 and Omega_m fitted
+  cosmo.primordial_spectrum:
+    status: fitted
+    module: modules/cosmology.py
+    note: n_s is a fitted parameter of the model, fitted to the data the eval quotes; r = 0 is assumed

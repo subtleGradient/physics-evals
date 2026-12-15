@@ -17,6 +17,7 @@ pack.  The module must not be used for the CMB without adding it.
 """
 import numpy as np
 from pe_cosmology import Background, register
+from pe_theory import observable
 
 
 def background(ctx):
@@ -26,3 +27,14 @@ def background(ctx):
 
 
 register(background)
+
+
+@observable("cosmo.primordial_spectrum")
+def primordial_spectrum(inputs, ctx):
+    """Base Lambda-CDM initial conditions: a power law with a fitted tilt, and no tensor modes.
+
+    n_s is one of the model's six fitted numbers; nothing in the model predicts it.  r = 0 is an
+    assumption of the base model.  The same answer at every pivot scale (no running).
+    """
+    answer = {"n_s": ctx.parameters["n_s"], "r": 0}
+    return {name: answer[name] for name in ctx.outputs}
