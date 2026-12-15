@@ -12,15 +12,23 @@ def _load():
     return json.loads((paths.SCOREBOARD / "scoreboard.json").read_text(encoding="utf-8"))
 
 
-def matrix(board, path):
+# The columns of the small picture: the status quo, the continuum models and their drafts, and the
+# two references every eval is calibrated against.  Names that do not exist are skipped.
+HEADLINE = ["status-quo", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
+            "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
+
+
+def matrix(board, path, only=None, counted_only=False):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
 
     theories = sorted(board["theories"], key=lambda row: (KIND_ORDER.index(row["kind"]) if row["kind"] in KIND_ORDER else 2, -row["net_bits"]))
-    names = [row["theory"] for row in theories]
-    evals = [entry["id"] for entry in board["evals"]]
+    names = [row["theory"] for row in theories if not row["theory"].startswith("_cheat_")]
+    if only:
+        names = [name for name in only if name in names]
+    evals = [entry["id"] for entry in board["evals"] if not counted_only or entry.get("counts", True)]
     colours = LinearSegmentedColormap.from_list("closeness", ["#b2182b", "#f4a582", "#fddbc7", "#d9f0d3", "#5aae61", "#1b7837"])
     figure, axis = plt.subplots(figsize=(1.6 + 0.95 * len(names), 1.2 + 0.36 * len(evals)))
     for row, eval_id in enumerate(evals):
@@ -66,7 +74,7 @@ def net_bits(board, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    rows = sorted(board["theories"], key=lambda row: row["net_bits"])
+    rows = sorted((row for row in board["theories"] if not row["theory"].startswith("_cheat_")), key=lambda row: row["net_bits"])
     figure, axis = plt.subplots(figsize=(8.5, 0.8 + 0.42 * len(rows)))
     positions = range(len(rows))
     axis.barh(positions, [row["matched_bits"] for row in rows], color="#5aae61", label="bits of the measurements reproduced")
@@ -114,6 +122,7 @@ def progress(path):
 def build():
     board = _load()
     matrix(board, paths.SCOREBOARD / "matrix.png")
+    matrix(board, paths.SCOREBOARD / "matrix_headline.png", only=HEADLINE, counted_only=True)
     net_bits(board, paths.SCOREBOARD / "net_bits.png")
     progress(paths.SCOREBOARD / "progress.png")
-    return ["matrix.png", "net_bits.png", "progress.png"]
+    return ["matrix.png", "matrix_headline.png", "net_bits.png", "progress.png"]

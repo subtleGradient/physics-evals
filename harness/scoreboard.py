@@ -127,7 +127,8 @@ def build(record=False):
     order = {"fixture": 2}
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names,
-             "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"]} for eval_id in eval_ids],
+             "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
+                        "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
              "theories": summaries,
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
                                                 "marginal": cell["score"]["all"].get("marginal"),
