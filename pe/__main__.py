@@ -21,8 +21,10 @@ def main(argv=None):
     r.add_argument("--no-probes", action="store_true")
     r.add_argument("--noise-seeds", type=int, default=15)
     r.add_argument("--no-save", action="store_true", help="print the table, leave results/ alone")
+    r.add_argument("--out", help="write the results JSON here instead of results/latest.json (no leaderboard)")
     sub.add_parser("report", help="regenerate LEADERBOARD.md from results/latest.json")
-    sub.add_parser("check", help="verify the controls: noise fails everywhere, references pass, the table is flagged")
+    k = sub.add_parser("check", help="verify the controls: noise fails everywhere, references pass, the table is flagged")
+    k.add_argument("--results", help="check this results JSON instead of results/latest.json")
     args = parser.parse_args(argv)
 
     if args.command == "list":
@@ -43,7 +45,9 @@ def main(argv=None):
     if args.command == "run":
         results = run_module.run(args.theory, args.eval, sandbox=not args.no_sandbox,
                                  do_probes=not args.no_probes, noise_seeds=args.noise_seeds)
-        if not args.no_save:
+        if args.out:
+            run_module.save(results, args.out)
+        elif not args.no_save:
             previous = None
             latest = run_module.RESULTS / "latest.json"
             if (args.theory or args.eval) and latest.is_file():
@@ -63,7 +67,7 @@ def main(argv=None):
 
     if args.command == "check":
         from . import controls
-        problems = controls.check()
+        problems = controls.check(json.loads(open(args.results).read()) if args.results else None)
         for problem in problems:
             print("CONTROL FAILED:", problem)
         print("CONTROLS_OK" if not problems else f"{len(problems)} control failure(s)")
