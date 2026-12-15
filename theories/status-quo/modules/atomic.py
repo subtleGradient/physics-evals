@@ -132,5 +132,5 @@ def ionization_energy(inputs, ctx):
         return {"ionization_energy_ev": -energy * scale}, {"sigma": {"ionization_energy_ev": sigma * scale}}
     if electrons == 2:
         import atomic_twoelectron
-        return atomic_twoelectron.ionization_energy(inputs, ctx, level)
+        return atomic_twoelectron.ionization_energy(inputs, ctx, level, atomic_bethe.bethe_logarithm)
     raise Abstain("atoms with more than two electrons are not implemented in the atomic module")
