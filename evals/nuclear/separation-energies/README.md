@@ -13,7 +13,8 @@ the measure of what it does not contain.
 
 **Data.** AME2020 masses differenced in `build.py`: S_n = B(Z,N) − B(Z,N−1) and
 S_p = B(Z,N) − B(Z−1,N) for every nuclide (A ≥ 2) whose neighbour is also
-experimental: 2527 cases, 2393 S_n and 2343 S_p values, from −3.4 to +32 MeV.
+experimental: 4736 cases (2393 S_n and 2343 S_p), from −3.4 to +32 MeV. Each case asks
+for one output, so a theory that knows one and not the other can answer the one.
 
 **Scoring.** σ is the quadrature sum of the two mass errors (median 10 keV); band
 χ²/dof ≤ 2; strict FAIL expected of every present model. Closeness (prior −10 to
@@ -30,7 +31,7 @@ the dev split of another nuclear eval.
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
 
-Because a case involves up to three nuclides, 63% of the cases are held out.
+Because a case involves two nuclides, half of the cases (2363 of 4736) are held out.
 
 **Known weaknesses.**
 

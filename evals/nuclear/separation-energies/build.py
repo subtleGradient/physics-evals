@@ -1,4 +1,8 @@
-"""One case per nuclide: S_n and S_p wherever the neighbouring mass is experimental."""
+"""One case per nuclide and nucleon species: S_n or S_p wherever the neighbouring mass is experimental.
+
+A case asks for exactly one output, so that a theory which knows the neutron
+separation energy of a nuclide and not the proton one can answer the first.
+"""
 
 
 def build(ctx):
@@ -9,22 +13,18 @@ def build(ctx):
     lookup[(1, 0)] = lookup[(0, 1)] = nucleon
     cases = []
     for (z, n), nuclide in table.items():
-        targets, sigma, involved = {}, {}, [(z, n)]
-        for output, neighbour in (("s_n_mev", (z, n - 1)), ("s_p_mev", (z - 1, n))):
+        for output, tag, neighbour in (("s_n_mev", "n", (z, n - 1)), ("s_p_mev", "p", (z - 1, n))):
             other = lookup.get(neighbour)
             if other is None:
                 continue
-            targets[output] = round(nuclide.binding_mev - other.binding_mev, 9)
-            sigma[output] = shared.quadrature(nuclide.sigma_mev, other.sigma_mev)
-            if sum(neighbour) >= 2:
-                involved.append(neighbour)
-        if not targets:
-            continue
-        cases.append({
-            "id": shared.name(z, n, nuclide.symbol),
-            "inputs": {"Z": z, "N": n},
-            "targets": targets, "sigma": sigma,
-            "split": shared.split_of(*involved),
-            "meta": {"A": nuclide.a},
-        })
-    return {"cases": cases, "probe_inputs": shared.probes(shared.spread(shared.estimated_only(ctx), 40))}
+            involved = [(z, n)] + ([neighbour] if sum(neighbour) >= 2 else [])
+            cases.append({
+                "id": f"{shared.name(z, n, nuclide.symbol)}:{tag}",
+                "inputs": {"Z": z, "N": n},
+                "targets": {output: round(nuclide.binding_mev - other.binding_mev, 9)},
+                "sigma": {output: shared.quadrature(nuclide.sigma_mev, other.sigma_mev)},
+                "split": shared.split_of(*involved),
+                "meta": {"A": nuclide.a},
+            })
+    probes = [{"inputs": {"Z": z, "N": n}, "n": {"s_n_mev": 1, "s_p_mev": 1}} for z, n in shared.spread(shared.estimated_only(ctx), 40)]
+    return {"cases": cases, "probe_inputs": probes}

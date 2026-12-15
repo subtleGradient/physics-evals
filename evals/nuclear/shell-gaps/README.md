@@ -11,7 +11,7 @@ what is left is curvature and shell structure. The eval asks every nuclide whose
 three masses are measured, not a hand-picked list of magic ones: where the peaks
 are is part of the question, and a theory is not told.
 
-**Data.** AME2020: 2139 cases, 2085 gap_2n and 1893 gap_2p values, from −1.1 to
+**Data.** AME2020: 3978 cases (2085 gap_2n and 1893 gap_2p, one output per case), from −1.1 to
 +23.4 MeV (the largest are the light α-conjugate nuclei, ⁸Be and ¹²C).
 
 **Scoring.** σ = sqrt(4σ₀² + σ₋² + σ₊²) from the three mass errors (median 20 keV);
@@ -29,8 +29,8 @@ the dev split of another nuclear eval.
 off-grid questions instead (nuclides with no measured answer); a formula answers them, a table
 of measured values cannot.
 
-Because a case involves up to five nuclides, 81% of the cases are held out; the
-dev split has 412 cases.
+Because a case involves three nuclides, 66% of the cases are held out; the dev split
+has 1369 cases.
 
 **Known weaknesses.**
 

@@ -49,9 +49,9 @@ theory_laden:
     separation-energy table (rct2.mas20), which uses the full covariance and is often more precise because
     many masses are measured as links to their neighbours, is not on this machine.  Where it matters the
     error used here is too large, never too small."
-  - "A case asks for S_n when the (Z, N-1) mass is experimental and for S_p when the (Z-1, N) mass is; 2393
-    and 2343 values over 2548 nuclides (A >= 2).  Cases that share a mass are not statistically
-    independent; at the accuracy of any present theory this does not matter."
+  - "One case per nuclide and species, each asking one output: S_n when the (Z, N-1) mass is experimental
+    (2393 cases) and S_p when the (Z-1, N) mass is (2343 cases), over 2548 nuclides with A >= 2.  Cases that
+    share a mass are not statistically independent; at the accuracy of any present theory this does not matter."
   - Negative values are kept: they are measured energies of nuclei unbound to nucleon emission.
 status_quo_note: >
   The liquid drop reproduces the smooth trend and the odd-even staggering and misses the jumps at closed
