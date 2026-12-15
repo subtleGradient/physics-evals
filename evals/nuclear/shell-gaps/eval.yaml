@@ -1,0 +1,56 @@
+id: nuclear/shell-gaps
+title: Two-nucleon gaps, the second differences of the mass surface (AME2020)
+question: >
+  Take two neutrons away from a nucleus, then add two to it: how much more does
+  the first cost than the second returns?  And the same for protons.  On a smooth
+  mass surface this second difference varies slowly and has no features; nature
+  shows peaks of several MeV at particular numbers.  The theory is told Z and N.
+observable: nucleus.shell_gaps
+inputs:
+  Z: number of protons
+  N: number of neutrons
+outputs:
+  gap_2n_mev:
+    unit: MeV
+    meaning: 2 B(Z, N) - B(Z, N-2) - B(Z, N+2), i.e. S_2n(Z, N) - S_2n(Z, N+2), MeV
+    prior: {kind: uniform, lo: -10.0, hi: 30.0}
+  gap_2p_mev:
+    unit: MeV
+    meaning: 2 B(Z, N) - B(Z-2, N) - B(Z+2, N), i.e. S_2p(Z, N) - S_2p(Z+2, N), MeV
+    prior: {kind: uniform, lo: -10.0, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Experimental errors only (median about 20 keV).  Strict FAIL is expected of every
+    present model; closeness ranks accuracy (constant residuals of 1 MeV would give
+    34%, 0.3 MeV 53%, 0.1 MeV 70%).  Every nuclide with the three masses measured is a case, not
+    only those at "magic" numbers: where the peaks are is part of the question.
+counts: false
+counts_note: >
+  Second differences of masses that the two binding-energy evals already count; shown because this is
+  where a bulk formula fails outright, not summed into the totals.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw for every
+  eval of the pack; a case that involves several nuclides is held out if any of them is.
+probes_note: >
+  No jitter probe (integer inputs).  Off-grid questions: 40 nuclides with only an estimated mass in AME.
+data:
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: https://www-nds.iaea.org/amdc/ (mass_1.mas20.txt)
+    cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
+theory_laden:
+  - Second differences of AME atomic binding energies; the electron-binding contribution to gap_2p is a
+    second difference of a smooth function of Z and is below 1 keV.
+  - Masses from the AME least-squares adjustment (relativistic kinematics, E = mc^2).
+  - The uncertainty is sqrt(4 s0^2 + s-^2 + s+^2) from the three mass uncertainties, as if independent.
+  - "Steps of two nucleons are used so that the odd-even staggering cancels.  The quantity is then large at
+    closed shells, but also wherever the shape of the nucleus changes quickly (N = 88 to 90, the light
+    alpha-conjugate nuclei, the N = Z line); calling it a 'shell gap' is an interpretation, the number is not."
+  - Cases that share a mass are not statistically independent.
+status_quo_note: >
+  A smooth mass formula predicts a slowly varying value (several MeV in light nuclei, about 0.6 MeV near
+  lead) with no peaks.  Reproducing the peaks requires shell structure: single-particle levels in a mean field with a strong spin-orbit term, or a
+  mass formula with magic numbers put in by hand.

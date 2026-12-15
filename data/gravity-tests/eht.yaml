@@ -1,0 +1,50 @@
+# Black-hole shadow sizes and mass-to-distance ratios, typed from three papers.  (PDF pages.)
+#
+# (1) Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results. VI. The Shadow
+#     and Mass of the Central Black Hole", arXiv:1906.11243 (Astrophys. J. Lett. 875, L6).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1906.11243_EHT-M87-paper-VI-shadow-mass.pdf
+# (2) Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. VI.
+#     Testing the Black Hole Metric", arXiv:2311.09484 (Astrophys. J. Lett. 930, L17).
+#     PDF: Uploads/35_reference-pdfs-3/2311.09484_EHT-SgrA-paper-VI-black-hole-metric.pdf
+# (3) D. Psaltis et al. (EHT Collaboration), "Gravitational Test Beyond the First Post-Newtonian Order
+#     with the Shadow of the M87 Black Hole", arXiv:2010.01055 (Phys. Rev. Lett. 125, 141104).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/2010.01055_Psaltis-M87-shadow-GR-test.pdf
+m87:
+  source: arXiv:1906.11243
+  ring_diameter_uas: 42.0                   # abstract p.1 and Sec. 10 p.23: 'combined range of 42 +- 3 uas'
+  ring_diameter_sigma_uas: 3.0
+  theta_g_eht_uas: 3.8                      # Table 7, p.21, 'Combined measurements from this work': theta_g = 3.8 +- 0.4 uas
+  theta_g_eht_sigma_uas: 0.4
+  theta_g_eht_methods_uas:                  # Table 7, p.21: median, +, -
+    geometric_crescent: [3.77, 0.45, 0.40]
+    grmhd_fitting: [3.80, 0.39, 0.31]
+    image_domain: [3.83, 0.42, 0.36]
+  theta_g_prior_uas:                        # Table 7, p.21, 'from the literature': median, +, -
+    stellar_dynamics: [3.62, 0.60, 0.34]    # Gebhardt et al. 2011
+    gas_dynamics: [2.05, 0.48, 0.16]        # Walsh et al. 2013
+  distance_mpc: 16.8                        # Table 7 note: 16.8 +- 0.8 Mpc
+  remarks:
+    - "p.22: 'All of the individual theta_g estimates use the GRMHD simulation library, either through directly fitting GRMHD snapshots to the data or through calibration of diameters resulting from geometric models or reconstructed images.'"
+    - "p.22: 'Our mass measurement is inconsistent with the gas dynamics measurement of Walsh et al. (2013) at the ~99% confidence level.'"
+    - "p.23, caption of Figure 21: 'maximum +-4% discrepancy ... due to the weak dependence of the black hole shadow on the spin magnitude and orientation of a Kerr black hole'"
+  psaltis2020: "arXiv:2010.01055 p.4: the inferred shadow size 'was found to be consistent (to within ~17% at the 68-percentile level) with the predicted size based on the Kerr metric and the mass-to-distance ratio of the black hole derived using stellar dynamics'"
+sgr_a:
+  source: arXiv:2311.09484
+  definition: "d_m = alpha_c (1 + delta) 6 sqrt(3) theta_g ;  delta = d_sh / d_sh,Sch - 1 ,  d_sh,Sch = 6 sqrt(3) theta_g"     # Eq. (1) and text, p.6
+  theta_g_prior_uas:                        # Sec. 2.1, p.4: value, statistical, systematic
+    vlti: [5.125, 0.009, 0.020]
+    keck: [4.92, 0.03, 0.01]
+  delta:                                    # Table 2, p.12, eht-imaging, GRMHD calibration; repeated in Sec. 5 p.22: value, +, -
+    vlti: [-0.08, 0.09, 0.09]
+    keck: [-0.04, 0.09, 0.10]
+  shadow_diameter_uas:                      # Table 1, p.11, 'The Inferred Shadow Diameter of Sgr A* in uas': value, +, -
+    eht_imaging: {grmhd: [48.9, 5.2, 5.1], analytic_kerr: [50.0, 5.6, 5.6], analytic_non_kerr: [49.9, 5.2, 4.9]}
+    smili: {grmhd: [48.1, 6.3, 5.2], analytic_kerr: [49.1, 6.5, 5.7], analytic_non_kerr: [49.2, 6.2, 5.4]}
+    difmap: {grmhd: [46.9, 4.9, 5.2], analytic_kerr: [47.8, 5.1, 5.7], analytic_non_kerr: [47.8, 4.9, 5.2]}
+  shadow_diameter_range_uas:                # Sec. 3.4, p.12
+    most_likely: [46.9, 50.0]
+    envelope_68: [41.7, 55.6]
+  kerr_range_delta: [-0.075, 0.0]           # p.6: 'Black holes with non-zero spin observed at different inclinations can have shadow sizes that are smaller by up to ~7.5% from this limit'
+  remarks:
+    - "p.4: 'The discrepancy between the values of the two studies is about 4%.'"
+    - "p.4: the VLTI posterior used assumes 'General Relativity to be true' for the stellar orbit of S0-2"

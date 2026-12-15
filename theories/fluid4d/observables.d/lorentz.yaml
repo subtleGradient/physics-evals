@@ -1,0 +1,22 @@
+# The null tests.  P2 makes the ground state's stress proportional to its metric, so the medium has
+# no rest frame; P4 gives every excitation the same light cone.  The calculations are then those of
+# special and general relativity and are borrowed from status-quo's module, not rewritten.
+constants: [c, m_p, m_n, m_e, m_u]
+borrows: {status-quo: [modules/lorentz.py]}
+observables:
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/lorentz.py
+    from: [P2, P3]
+    borrows: status-quo
+    note: at second-gradient order the medium has no length scale, so its waves have no dispersion
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from: [P4]
+    borrows: status-quo
+    note: universal coupling is assumed (P4), as the equivalence principle is in general relativity
+  gw.polarization_content: {status: derived, module: modules/lorentz.py, from: [P1, P2, P3], borrows: status-quo}

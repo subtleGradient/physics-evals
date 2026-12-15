@@ -1,0 +1,35 @@
+name: ether-lorentz
+version: "0.1"
+kind: historical
+summary: >
+  Lorentz's ether (1904): light is a wave with speed c in one frame, and matter is held together
+  by forces that propagate in the same ether, so that moving rods contract and moving clocks run
+  slow.  Empirically equivalent to special relativity in kinematic tests; kept to show that the
+  Lorentz pack punishes a medium that is detectable, not the idea of a medium.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: ["light at c in the ether frame", "matter in equilibrium under forces with characteristic speed r c: contraction sqrt(1 - b^2/r^2) along the motion, clock rate sqrt(1 - b^2/r^2)"]
+    note: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); zero when the forces in matter propagate at the speed of light (r = 1).
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: ["convection potential in the ether frame", "electron inertia with limiting speed r c"]
+    note: 1/q^2 - 1; zero for r = 1
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/lorentz.py
+    from: [Doppler shift of a wave in the ether, "clock rate sqrt(1 - b^2) of moving matter"]
+    note: nu_a = nu_2 k with k = nu_1/nu_p; equal to the relativistic answer
+  lorentz.photon_time_of_flight:
+    status: postulated
+    module: modules/lorentz.py
+    from: [an ether without microscopic structure]
+    note: zero
+references:
+  - "H. A. Lorentz, Electromagnetic phenomena in a system moving with any velocity smaller than that of light (1904)"
+  - "J. S. Bell, How to teach special relativity (1976), cited as bell1976teach in the asymmetric-tensor Preprint"

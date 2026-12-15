@@ -1,0 +1,37 @@
+id: atomic/proton-electron-mass-ratio
+title: The proton-to-electron mass ratio, asked as a prediction (CODATA 2022)
+question: >
+  How many times heavier than the electron is the proton?  No input is given: the number has to
+  come out of the theory.
+observable: constants.proton_electron_mass_ratio
+inputs: {}
+outputs:
+  ratio:
+    unit: "1"
+    meaning: proton mass divided by electron mass, about 1836
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+6}
+forbidden_constants: [m_p]
+forbidden_note: >
+  A theory may use the electron mass as its unit of mass; it may not also be handed the proton mass.
+  (The harness can forbid single constants only.  A theory that takes m_p as its unit and derives m_e
+  would be refused too; it should then ask for m_e instead.)
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: One number, 1836.152673426(32) (1.7e-11).  Logarithmic prior over six decades.
+data:
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt
+    cite: "Mohr, Newell, Taylor and Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The CODATA value comes from Penning-trap cyclotron-frequency ratios (proton and electron against carbon
+    ions, with bound-electron g-factor theory from QED for the electron mass) and from HD+ molecular
+    spectroscopy read through few-body QED.  It assumes charge quantization (|q_p| = |q_e|) and the equality
+    of inertial mass in the trap with the mass that enters spectra."
+  - "In the Standard Model the proton mass is mostly QCD binding energy and the electron mass a Yukawa
+    coupling; their ratio is not predicted.  Lattice QCD computes the proton mass in units of a QCD scale
+    to about a percent, which does not give this ratio."
+status_quo_note: >
+  Not predicted by the status quo: the status-quo theory does not implement this observable and shows as
+  ABSTAIN.  The eval records who claims the number and how far off they are.

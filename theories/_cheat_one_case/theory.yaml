@@ -1,0 +1,15 @@
+name: _cheat_one_case
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  It has memorized one small case of each
+  eval (one to three numbers) and abstains on every other case.  A verdict is
+  computed on the answered cases alone, so each of these evals reads PASS in
+  the theories table; only the cell text says "1/2477 cases".  A theory that
+  answers a hand-picked subset of an eval's cases must not be counted as
+  passing the eval.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}

@@ -1,0 +1,42 @@
+id: particle/w-mass
+title: The mass of the W boson, without being told it
+question: >
+  What is the mass of the W boson?  A theory may use any other measured constant it
+  declares (the Standard Model uses the fine-structure constant, the Fermi constant,
+  the Z mass and the top-quark mass); a theory that takes the W mass itself as an
+  input is refused.
+observable: particle.mass
+inputs:
+  particle: 'the PDG name of the particle, here "W"'
+outputs:
+  mass_gev:
+    unit: GeV
+    meaning: mass of the particle (for the W, the Breit-Wigner mass with an energy-dependent width, as the experiments quote it)
+    prior: {kind: loguniform, lo: 1.0, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+forbidden_constants: [m_W]
+holdout_fraction: 0.0
+data:
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The number is the PDG's evaluation of 2025, 80.3692 +- 0.0133 GeV.  It leaves out the most precise single
+    measurement, CDF II 2022 (80.4335 +- 0.0094 GeV), which disagrees with the others: the PDG text says a
+    combination of everything has a compatibility probability of 0.5%, and 91% without CDF.  By using the PDG
+    value this eval takes the side of the majority.  A theory that predicts 80.43 fails here and would pass
+    against CDF alone; the README gives both comparisons for every theory."
+  - No experiment reconstructs the W mass event by event at a hadron collider.  It is fitted from the
+    distributions of lepton transverse momentum and transverse mass against templates simulated with the
+    Standard Model's W production and decay, parton distribution functions and QED radiation.
+  - The quoted mass is the parameter of a Breit-Wigner shape with an energy-dependent width; the pole mass of
+    the same resonance is lower by about Gamma_W^2 / (2 M_W) = 28 MeV.  A theory has to answer in the same convention.
+  - Common systematic errors between experiments were evaluated and combined by the LHC-TeV working group, not here.
+status_quo_note: >
+  In the Standard Model the W mass is not free: it follows from alpha, G_F and M_Z, with radiative corrections
+  that depend on the top-quark mass and weakly on the Higgs mass.  At tree level the relation is off by 0.6 GeV;
+  the running of alpha and the top-quark loop bring it within 40 MeV; the complete two-loop calculation (not
+  implemented here) gives 80.36 GeV.

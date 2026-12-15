@@ -1,0 +1,51 @@
+id: cosmology/desi-dr2-bao-absolute
+title: Baryon acoustic oscillation distances in units of the computed sound horizon (DESI DR2)
+question: >
+  The same thirteen DESI DR2 measurements as cosmology/desi-dr2-bao, with nothing profiled: how large are the
+  transverse and radial distances to seven redshifts in units of the sound horizon at the drag epoch, when the
+  theory has to compute that ruler itself?
+observable: cosmo.bao_absolute
+counts: false
+counts_note: >
+  Shown but not summed: twelve of its thirteen degrees of freedom are those of cosmology/desi-dr2-bao.  The
+  one it adds is the absolute scale c/(H0 r_d), which ties the late universe to the early one.
+inputs:
+  z_eff: effective redshift of each measurement (array)
+  quantity: which distance each element asks for (array of strings) -- DM_over_rd, DH_over_rd or DV_over_rd, as in cosmo.bao
+  z_drag: redshift at which the baryons were released from the photons (end of the drag epoch), from the Planck 2018 analysis
+  omega_b_h2: physical baryon density Omega_b h^2 from the Planck 2018 analysis
+outputs:
+  distance_over_rd:
+    unit: "1"
+    meaning: the requested distance divided by the comoving sound horizon at z_drag, both computed by the theory
+    prior: {kind: uniform, lo: 0.0, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the published covariance in linear space, nothing profiled: 13 degrees of freedom.  A theory
+    that cannot compute the sound horizon abstains here and is tested on shape by cosmology/desi-dr2-bao.
+probes:
+  jitter: {inputs: [z_eff, z_drag, omega_b_h2], rel: 0.001, cases: 1}
+data:
+  - path: data/desi-bao/dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt
+    sha256: 9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585
+    source: https://github.com/CobayaSampler/bao_data (desi_bao_dr2/)
+    cite: "DESI Collaboration 2025, arXiv:2503.14738, Table IV (page 14)"
+  - path: data/desi-bao/dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt
+    sha256: 252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509
+    source: https://github.com/CobayaSampler/bao_data (desi_bao_dr2/)
+    cite: "DESI Collaboration 2025, arXiv:2503.14738, Table IV"
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: typed from arXiv:1807.06209
+    cite: "Planck Collaboration 2020 (arXiv:1807.06209), Table 2: z_drag and Omega_b h^2"
+theory_laden:
+  - "Everything listed for cosmology/desi-dr2-bao (fiducial cosmology, template, reconstruction, Gaussian
+    summary) applies."
+  - "The ruler is the sound horizon of a photon-baryon plasma at the end of the drag epoch.  The inputs that fix
+    it, z_drag = 1059.94 +- 0.30 and Omega_b h^2 = 0.02237 +- 0.00015, come from the base Lambda-CDM fit to the
+    Planck spectra; the baryon error alone is worth 0.07% in r_d.  A theory with a different early universe has
+    to say what its ruler is, or abstain."
+  - "Identifying the feature in galaxy clustering with the sound horizon at z_drag to better than its
+    measurement error rests on the standard theory of how the feature evolves after the drag epoch."

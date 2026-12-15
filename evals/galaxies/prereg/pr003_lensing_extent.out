@@ -1,0 +1,17 @@
+PR-003  extent of the anomalous lensing signal (Brouwer et al. 2021, Fig. 3)
+  mass bin 1 (log M_gal = 10.14): lensing speed inside 0.3 Mpc 137 km/s; R_max = 1.92 Mpc; data reach 2.60 Mpc
+      0.3 Mpc to 0.5 R_max (4 points): v^2 = 16301 +- 2326 (km/s)^2, 7.0 sigma, 0.86 +- 0.12 of the inner level; 3-sigma upper limit 1.23 of the inner level
+      points beyond 1.5 R_max = 2.89 Mpc: 0
+  mass bin 2 (log M_gal = 10.57): lensing speed inside 0.3 Mpc 170 km/s; R_max = 2.38 Mpc; data reach 2.60 Mpc
+      0.3 Mpc to 0.5 R_max (5 points): v^2 = 41029 +- 2830 (km/s)^2, 14.5 sigma, 1.42 +- 0.10 of the inner level; 3-sigma upper limit 1.72 of the inner level
+      points beyond 1.5 R_max = 3.57 Mpc: 0
+  mass bin 3 (log M_gal = 10.78): lensing speed inside 0.3 Mpc 183 km/s [in 200 +- 30]; R_max = 2.57 Mpc; data reach 2.60 Mpc
+      0.3 Mpc to 0.5 R_max (5 points): v^2 = 48348 +- 3014 (km/s)^2, 16.0 sigma, 1.44 +- 0.09 of the inner level; 3-sigma upper limit 1.71 of the inner level
+      points beyond 1.5 R_max = 3.85 Mpc: 0
+  mass bin 4 (log M_gal = 10.96): lensing speed inside 0.3 Mpc 215 km/s [in 200 +- 30]; R_max = 3.02 Mpc; data reach 2.60 Mpc
+      0.3 Mpc to 0.5 R_max (6 points): v^2 = 54699 +- 2803 (km/s)^2, 19.5 sigma, 1.18 +- 0.06 of the inner level; 3-sigma upper limit 1.36 of the inner level
+      points beyond 1.5 R_max = 4.53 Mpc: 0
+clause 'already consistent with zero inside 0.5 R_max': not triggered
+clause 'continues at >= 3 sigma beyond 1.5 R_max': NOT DECIDABLE, the data end at 2.6 Mpc
+OUTCOME: UNDECIDED (no failure in the part that can be tested)
+Caveat: beyond 0.3 Mpc the authors estimate that missed satellites raise the signal by about 30%.

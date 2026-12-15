@@ -1,0 +1,60 @@
+id: galaxies/sparc-rar-binned
+title: Radial acceleration relation, binned (SPARC, Lelli et al. 2017)
+question: >
+  At a place in a disk galaxy where the visible matter alone would produce the
+  Newtonian acceleration g_bar, what centripetal acceleration is observed?
+observable: galaxy.radial_acceleration
+counts: false
+inputs:
+  g_bar_m_s2: Newtonian acceleration of the visible matter, V_bar^2 / R, m/s^2 (array; bin centres)
+outputs:
+  g_obs_m_s2:
+    unit: m/s^2
+    meaning: mean observed centripetal acceleration V_obs^2 / R of the points in each bin
+    prior: {kind: loguniform, lo: 1.0e-13, hi: 1.0e-7}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Indicative error model (see theory_laden): PASS up to chi2/dof 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [g_bar_m_s2], rel: 0.001, cases: 1}
+data:
+  - path: data/sparc/RARbins.mrt
+    sha256: d543cab7b720a4f14152ccc8158f7823072ce65a9c5b403d7c401b3f039a79d7
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh, Schombert & Pawlowski 2017, ApJ 836, 152, data behind Fig. 2
+  - path: data/sparc/Rotmod_LTG.zip
+    sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016 (used to count the galaxies in each bin)
+  - path: data/sparc/SPARC_Lelli2016c.mrt
+    sha256: 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, Table 1
+  - path: data/sparc/Bulges.mrt
+    sha256: 5af4fb0706df8cd097eded2ca7749fe3fb3240314afed333f84ab8c00b662a84
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016
+  - path: data/sparc/adopted.yaml
+    sha256: c2ebcb0116d98e87cad66c925a35444f1b7486b314edc2763f49bb489a6fbc95
+    source: typed from arXiv:1606.09251 with page references
+    cite: Lelli, McGaugh & Schombert 2016
+theory_laden:
+  - g_bar is computed with Newtonian gravity from the 3.6 micron light at mass-to-light 0.5 (disk) and 0.7
+    (bulge) and from 1.33 x HI.  A different stellar-mass scale moves every bin along the relation; this is
+    represented by one fully correlated mode of 0.088 dex in g_bar (half the log range of the population-
+    synthesis values 0.4-0.6 quoted by the SPARC paper, read as one sigma) times the local slope of the data.
+  - "The error of a bin mean is sd / sqrt(number of GALAXIES in the bin), with the galaxies counted by us from
+    the rotation curves under the same cuts (our recount reproduces the published means to 0.01 dex and the
+    published point counts to within 7).  The published table gives the number of points; points of one
+    galaxy share its distance, inclination and mass-to-light ratio and are not independent."
+  - Means are means of log10(g_obs) in bins of log10(g_bar); a theory is asked for g_obs at the bin centre,
+    which ignores the curvature of the relation inside a bin 0.21 dex wide.
+  - Binning by g_bar assumes that g_obs depends on nothing else.  A theory in which it also depends on the
+    galaxy (halo mass, external field, surface density) is being asked for a population mean it may not
+    be able to give without a model of the sample; it may abstain.
+  - "counts: false -- these are the points of galaxies/sparc-rotation-curves, binned."
+status_quo_note: >
+  Lambda-CDM has no law g_obs(g_bar); the relation is a population average over halos.  The status-quo theory
+  abstains here rather than invent a galaxy population, and is tested galaxy by galaxy in the rotation-curve evals.

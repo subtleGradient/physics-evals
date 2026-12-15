@@ -1,0 +1,17 @@
+name: defect-count-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Gravity that counts particles: every nucleon is pulled with the same force, whatever it is
+  bound into, while inertia is the body's measured mass, binding energy included.  The simplest
+  way in which a theory of particles-as-defects gets free fall wrong.  Kept as the known-wrong
+  theory of lorentz/free-fall-universality.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/freefall.py
+    from: ["weight proportional to the number of nucleons Z + N", "inertia equal to the atomic mass"]
+    note: eta(A, B) = 2 (b_A - b_B)/(b_A + b_B), b = (Z + N)/mass

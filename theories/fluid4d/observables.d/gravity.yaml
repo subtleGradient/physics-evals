@@ -1,0 +1,12 @@
+# P1-P3 give Einstein's equations (Lovelock); outside one body their solution is the Schwarzschild
+# geometry, and a slowly rotating body drags frames as Lense and Thirring found.  The calculation is
+# general relativity's and is borrowed from status-quo's module, not rewritten.
+constants: [c]
+borrows: {status-quo: [modules/gravity.py]}
+observables:
+  orbit.perihelion_advance: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  light.deflection: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  light.shapiro_delay: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  clock.gravitational_redshift: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  gyro.precession: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  bh.shadow_diameter: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}

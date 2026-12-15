@@ -1,0 +1,13 @@
+name: fluid3d-sink
+version: "1"
+kind: continuum
+superseded_by: fluid3d-river
+summary: >
+  First draft of the continuum model, kept as it failed.  A classical ideal
+  fluid in absolute space and time.  A mass is a sink; the fluid flows in at the
+  speed of free fall from infinity.  Bodies are carried by the flow (so all fall
+  alike and feel Newton's force); light is a wave of the fluid with speed c
+  relative to it.  Nothing is fitted.
+command: [python3, main.py]
+constants: []
+parameters: []

@@ -1,0 +1,28 @@
+name: quark-model-no-colour
+version: "0.1"
+kind: historical
+summary: >
+  The quark model as first proposed (Gell-Mann and Zweig, 1964): hadrons are made of
+  point-like spin-1/2 quarks with charges 2/3 and -1/3, each existing in a single
+  copy, with no colour.  In electron-positron annihilation every quark flavour light
+  enough to be pair-produced contributes its squared charge.  Kept as a known-wrong
+  baseline: the measured rate is three times larger.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: open_charm_threshold_gev
+    value: 3.72968
+    status: measured
+    note: twice the D0 mass (PDG 2025); above it charm is pair-produced
+  - name: open_bottom_threshold_gev
+    value: 10.55882
+    status: measured
+    note: twice the B+ mass (PDG 2025); above it bottom is pair-produced
+observables:
+  collider.r_ratio:
+    status: derived
+    module: modules/particle.py
+    note: sum of squared quark charges, one colour, no strong or weak corrections
+references:
+  - M. Gell-Mann, Phys. Lett. 8, 214 (1964)
+  - G. Zweig, CERN-TH-401 and CERN-TH-412 (1964)

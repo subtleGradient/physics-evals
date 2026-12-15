@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.cache/
+.venv/
+tools/landrun
+theories/_oracle/answers.json
+theories/_oracle/answers.d/
+theories/_tmp_*/
+results/

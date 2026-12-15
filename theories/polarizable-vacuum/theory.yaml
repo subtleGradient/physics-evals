@@ -1,0 +1,106 @@
+name: polarizable-vacuum
+version: "0.1"
+kind: continuum
+summary: >
+  The Dicke / Puthoff picture: gravity is a variable refractive index K of the vacuum, which slows light to
+  c/K, shrinks rods and slows clocks by 1/sqrt(K).  Around a static mass K = exp(2GM/rc^2), which gives the
+  exponential metric ds^2 = -exp(-2U) c^2 dt^2 + exp(2U) dx^2, U = GM/rc^2.  The weak-field tests come out as in
+  general relativity; there is no horizon, the shadow of a compact mass is 4.6% larger, and the model's
+  waves are scalar.  No parameter.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+borrows: [ether-lorentz]
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from: ["K = exp(2GM/rc^2)", "test-particle Lagrangian -(m c^2/sqrt K) sqrt(1 - K^2 v^2/c^2): timelike geodesics of the exponential metric"]
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from: ["K = exp(2GM/rc^2)", "light at c/K: null curves of the exponential metric"]
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from: ["K = exp(2GM/rc^2)", "light at c/K"]
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: ["K = exp(2GM/rc^2)", "clock rates scale as 1/sqrt(K)"]
+  gyro.precession:
+    status: postulated
+    module: modules/gravity.py
+    from: ["exponential metric", "the spin of a body made of such test particles is parallel-transported (assumed)"]
+    note: geodetic case only; abstains on frame dragging (a static scalar field has no gravitomagnetic part, and the sources do not treat a rotating body)
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    from: ["exponential metric continued to r of order GM/c^2", "light at c/K"]
+    note: "circular light orbit at r = 2GM/c^2, critical impact parameter 2e GM/c^2 (4.6% above sqrt(27)); no horizon"
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["wave equation of K with the local light speed c/K (form of the field equation quoted from memory)"]
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["light and waves of K share the local speed c/K (form of the field equation quoted from memory)"]
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Newtonian limit of the test-particle Lagrangian in K = exp(2GM/rc^2)"]
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; the two-body problem and the radiation of K are not worked out in the sources
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains, for the same reason
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; needs the full post-Newtonian metric of a moving, self-gravitating body
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; the cosmic value of K is not modelled
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    note: abstains; the field of a mass moving through the vacuum's rest frame is not given by the sources
+  gw.polarization_content:
+    status: derived
+    module: modules/lorentz.py
+    from: ["the only gravitational field is the scalar K"]
+    note: scalar waves only
+  lorentz.light_speed_anisotropy:
+    status: postulated
+    module: modules/lorentz.py
+    borrows: ether-lorentz
+    from: ["a uniform scalar K rescales permittivity and permeability alike and singles out no frame", "matter is electromagnetic and rescales with them (assumed by the model)"]
+  lorentz.electron_kinetic_anisotropy:
+    status: postulated
+    module: modules/lorentz.py
+    borrows: ether-lorentz
+    from: ["as lorentz.light_speed_anisotropy"]
+  lorentz.doppler_two_laser_resonance:
+    status: postulated
+    module: modules/lorentz.py
+    borrows: ether-lorentz
+    from: ["as lorentz.light_speed_anisotropy"]
+  lorentz.photon_time_of_flight:
+    status: postulated
+    module: modules/lorentz.py
+    borrows: ether-lorentz
+    from: ["K does not depend on frequency: the polarizable vacuum is taken to be dispersionless (assumed; a medium with structure would not be)"]
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from: ["every mass scales with the same power of K (the model's assumption), so all bodies fall alike"]
+    note: zero by assumption; does not respond to the eval's handle
+references:
+  - "R. H. Dicke, Rev. Mod. Phys. 29, 363 (1957), 'Gravitation without a principle of equivalence' (not on this machine; cited from memory)"
+  - "H. E. Puthoff, Found. Phys. 32, 927 (2002), 'Polarizable-vacuum (PV) approach to general relativity' (not on this machine; cited from memory)"
+  - "P. Boonserm, T. Ngampitipan, A. Simpson and M. Visser, Phys. Rev. D 98, 084048 (2018), 'Exponential metric represents a traversable wormhole' (listed in the bibliography of Barcelo, Liberati and Visser, gr-qc/0505065 v3, which is on this machine; the paper itself is not)"

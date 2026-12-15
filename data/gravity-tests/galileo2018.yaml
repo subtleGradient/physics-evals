@@ -1,0 +1,36 @@
+# Gravitational redshift with the eccentric Galileo satellites GSAT-0201 and GSAT-0202: two analyses
+# of the same satellites by two groups, and what they quote for Gravity Probe A.  (PDF pages.)
+#
+# (1) P. Delva et al., "A gravitational redshift test using eccentric Galileo satellites",
+#     arXiv:1812.03711v1 (Phys. Rev. Lett. 121, 231101).
+#     PDF: Uploads/35_reference-pdfs-3/1812.03711_Delva-Galileo-gravitational-redshift.pdf
+# (2) S. Herrmann et al., "Test of the Gravitational Redshift with Galileo Satellites in an Eccentric
+#     Orbit", arXiv:1812.09161v1 (Phys. Rev. Lett. 121, 231102).
+#     PDF: Uploads/35_reference-pdfs-3/1812.09161_Herrmann-Galileo-gravitational-redshift.pdf
+delva2018:
+  source: arXiv:1812.03711v1
+  definition: "z = Delta nu / nu = (1 + alpha) Delta U / c^2"      # Eq. (1), p.1
+  alpha: 0.19e-5
+  sigma: 2.48e-5
+  where: "abstract p.1 and p.5: 'alpha = (0.19 +- 2.48) x 10^-5'"
+  per_satellite:                            # p.5, with systematics
+    gsat0201: {alpha: -0.77e-5, sigma: 2.73e-5}
+    gsat0202: {alpha: 6.75e-5, sigma: 5.62e-5}
+  eccentricity: 0.162                       # p.2: 'large eccentricity (e = 0.162)'
+  height_variation_km: 8500                 # p.2: 'each satellite climbing and falling some 8500 km twice per day'
+  orbital_period_hours: 13                  # p.2: 'at orbital period (around 13 hours)'
+  days_of_data: 1008                        # abstract
+  gravity_probe_a_limit: 1.4e-4             # p.1: GP-A 'reached an uncertainty of |alpha| <= 1.4 x 10^-4 [14]'
+herrmann2018:
+  source: arXiv:1812.09161v1
+  definition: "Delta f / f = (1 + alpha_rs) Delta U / c^2"         # Eq. (4), p.3
+  alpha_redshift_only: 4.5e-5
+  sigma_redshift_only: 3.1e-5
+  where: "p.5: 'If we restrict our violation model only to the gravitational redshift part as in equation (4) we obtain a combined result of alpha_rs = (4.5 +- 3.1) x 10^-5'"
+  alpha_redshift_and_doppler: 2.2e-5        # p.4-5: final result from clock 5 only, combined redshift + relativistic Doppler
+  sigma_redshift_and_doppler: 1.6e-5
+  eccentricity: 0.16                        # p.1: 'Today the eccentricity of the orbits is 0.16'
+  gravity_probe_a:
+    altitude_km: 10000                      # p.1: 'a sounding rocket to a height of 10 000 km above ground'
+    agreement: 7.0e-5                       # p.1: 'The total relativistic frequency shift was found to be within 7 x 10^-5 of the value predicted by general relativity [5]'
+    alpha_rs_limit: 1.4e-4                  # p.5: 'alpha_rs < 1.4 x 10^-4 as given for GPA in [19]'

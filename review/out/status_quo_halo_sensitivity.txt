@@ -1,0 +1,13 @@
+ conc_z0  halo mass shift (dex)             kids-lensing-rar                   sparc-btfr        sparc-rotation-curves
+    10.9                   0.00       FAIL   4.57 (   7.9 sigma)       FAIL   4.37 (  15.4 sigma)    TENSION   2.11 ( 112.8 sigma)
+    10.9                  -0.15       FAIL   5.08 (   8.6 sigma)    TENSION   2.54 (   8.8 sigma)       PASS   1.87 (  99.9 sigma)
+    10.9                  -0.30       FAIL   5.71 (   9.4 sigma)       PASS   1.83 (   5.4 sigma)       PASS   1.77 (  90.8 sigma)
+     9.0                   0.00       FAIL   3.96 (   7.0 sigma)    TENSION   3.00 (  10.6 sigma)       PASS   1.96 ( 109.8 sigma)
+     9.0                  -0.15       FAIL   4.47 (   7.7 sigma)       PASS   1.96 (   6.1 sigma)       PASS   1.88 (  98.2 sigma)
+     9.0                  -0.30       FAIL   5.09 (   8.6 sigma)       PASS   1.90 (   5.8 sigma)       PASS   1.73 (  90.4 sigma)
+     7.0                   0.00       FAIL   3.24 (   5.8 sigma)    TENSION   2.03 (   6.5 sigma)    TENSION   2.01 ( 106.1 sigma)
+     7.0                  -0.15       FAIL   3.72 (   6.6 sigma)       PASS   1.90 (   5.8 sigma)       PASS   1.81 (  96.9 sigma)
+     7.0                  -0.30       FAIL   4.33 (   7.5 sigma)    TENSION   2.58 (   8.9 sigma)       PASS   1.91 (  91.2 sigma)
+     5.0                   0.00    TENSION   2.46 (   4.3 sigma)    TENSION   2.24 (   7.4 sigma)       PASS   1.86 ( 103.4 sigma)
+     5.0                  -0.15       FAIL   2.87 (   5.1 sigma)    TENSION   3.07 (  10.9 sigma)    TENSION   2.02 (  97.9 sigma)
+     5.0                  -0.30       FAIL   3.42 (   6.1 sigma)       FAIL   4.50 (  15.7 sigma)    TENSION   2.04 (  95.4 sigma)

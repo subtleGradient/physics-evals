@@ -1,0 +1,23 @@
+# Lunar laser ranging, typed from two papers.  (PDF pages.)
+#
+# (1) J. G. Williams, S. G. Turyshev and D. H. Boggs, "Progress in Lunar Laser Ranging Tests of
+#     Relativistic Gravity", arXiv:gr-qc/0411113v2 (Phys. Rev. Lett. 93, 261101).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/gr-qc_0411113_Williams-Turyshev-Boggs-lunar-laser-ranging.pdf
+# (2) L. Biskupek, J. Mueller and J.-M. Torre, "Benefit of New High-Precision LLR Data for the
+#     Determination of Relativistic Parameters", arXiv:2012.12032v1 (Universe 7, 34).
+#     PDF: Uploads/35_reference-pdfs-3/2012.12032_Biskupek-lunar-laser-ranging-relativistic-parameters.pdf
+williams2004:
+  source: arXiv:gr-qc/0411113v2
+  geodetic_precession_kgp: -0.0019          # abstract p.1: 'The geodetic precession test, expressed as a relative deviation from general relativity, is K_gp = -0.0019 +- 0.0064'
+  geodetic_precession_kgp_sigma: 0.0064
+  equivalence_principle: [-1.0e-13, 1.4e-13]        # abstract: Delta(M_G/M_I)_EP
+  strong_equivalence_principle: [-2.0e-13, 2.0e-13] # abstract and Eq. (6): Delta(M_G/M_I)_SEP
+  self_energy_difference: -4.45e-10         # Eq. (3), p.3: [(M_G/M_I)_e - (M_G/M_I)_m]_SEP = -4.45e-10 eta
+  nordtvedt_eta: [4.4e-4, 4.5e-4]           # abstract and Eq. (7)
+  gdot_over_g_per_yr: [4.0e-13, 9.0e-13]    # abstract
+biskupek2021:
+  source: arXiv:2012.12032v1
+  gdot_over_g_per_yr: [-5.0e-15, 9.6e-15]   # abstract p.1
+  equivalence_principle: [-2.1e-14, 2.4e-14]        # abstract: Delta(m_g/m_i)_EM
+  beta_minus_1: [6.2e-5, 7.2e-5]            # abstract
+  gamma_minus_1: [1.7e-4, 1.6e-4]           # abstract

@@ -1,0 +1,56 @@
+id: lorentz/vacuum-dispersion-grb
+title: Energy dependence of the speed of light over cosmological distances (Fermi-LAT gamma-ray bursts)
+question: >
+  Photons of different energies leave a source at a given redshift together.  How much later does a
+  photon arrive per GeV of its energy (if the theory's vacuum dispersion is linear in energy) and per
+  GeV squared (if it is quadratic)?
+observable: lorentz.photon_time_of_flight
+inputs:
+  redshift: redshift of the source
+  kappa_1: "distance measure for a delay linear in energy, dimensionless: integral from 0 to z of (1+z') / sqrt(Omega_L + Omega_M (1+z')^3) dz' with Omega_M = 0.272, Omega_L = 0.728"
+  kappa_2: the same with (1+z')^2 in the numerator, for a delay quadratic in energy
+  hubble_constant_km_s_mpc: Hubble constant that turns kappa into a light-travel time (73.8, as used in the analysis)
+outputs:
+  lag_linear_s_per_gev:
+    unit: s/GeV
+    meaning: coefficient of E in the arrival delay of a photon of observed energy E; positive when high energies arrive late
+    prior: {kind: uniform, lo: -10.0, hi: 10.0}
+  lag_quadratic_s_per_gev2:
+    unit: s/GeV^2
+    meaning: coefficient of E^2 in the arrival delay
+    prior: {kind: uniform, lo: -10.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The Gaussian errors are ours (built from published one-sided limits, see theory_laden), so the
+    verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [kappa_1, kappa_2, hubble_constant_km_s_mpc], rel: 0.001, cases: 4}
+data:
+  - path: data/lorentz-tests/vasileiou2013.yaml
+    sha256: 3f5dea9f076006336db15d52248dc0c79cab5b9252306547469a9da78a9b2bdc
+    source: typed from arXiv:1305.3463v1, Tables I, III and V (pages in the file)
+    cite: Vasileiou, Jacholkowska, Piron, Bolmont, Couturier, Granot, Stecker, Cohen-Tanugi & Longo, arXiv:1305.3463
+theory_laden:
+  - "Emission.  The photons are assumed to leave the source together up to an intrinsic energy-dependent lag
+    that the analysis bounds with a 'maximally conservative' model; the numbers used here are the ones that
+    include that allowance (Table V of the paper), not the tighter total-dispersion intervals (Table III)."
+  - "Error model (ours).  The paper gives, per burst and per order, one-sided 95% lower limits on the energy
+    scale for each sign of the effect.  We turn each pair into an interval for the lag coefficient with the
+    paper's Eq. (3), read it as the central 90% interval of a Gaussian, and score the midpoint with
+    sigma = half-width / 1.645.  For GRB 090926A the midpoint is 1.1 sigma below zero; the paper attributes
+    the offset to spectral evolution of the source."
+  - "Cosmology.  Distance enters through kappa_n, computed by the authors in flat LCDM with Omega_M = 0.272,
+    H0 = 73.8 km/s/Mpc; both are handed to the theory as inputs.  A theory with another expansion history
+    has to rescale them; the redshift is given for that purpose."
+  - "Form of the effect.  The analysis assumes a deterministic delay proportional to E or to E^2, the same for
+    both polarizations.  The two outputs come from two fits of the same photons, one per assumed power; they
+    are scored as independent, which double-counts for a theory in which both terms matter."
+  - "Redshifts are spectroscopic (afterglow or host); photon energies are reconstructed with the LAT response
+    (about 10% at these energies)."
+status_quo_note: >
+  Lorentz invariance gives a massless photon one speed at all energies: both coefficients are zero.  There
+  is no symmetry-breaking handle for this null (an invariant vacuum has no scale to vary), so the eval asks
+  off-grid questions at other redshifts instead; a theory with a microscopic length shows it in its
+  parameter list and in its response to kappa.

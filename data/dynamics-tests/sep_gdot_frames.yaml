@@ -1,0 +1,64 @@
+# Strong equivalence principle, constancy of G, preferred frames: numbers typed from four papers, in addition to
+# data/gravity-tests/llr.yaml and will2014.yaml.  (PDF pages; Will's are also the printed page numbers.)
+# (1) C. M. Will, arXiv:1403.7377v1.              PDF: Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf
+# (2) Williams, Turyshev & Boggs, arXiv:gr-qc/0411113v2.   PDF: Uploads/38_reference-pdfs-4-invalidation-suite/gr-qc_0411113_Williams-Turyshev-Boggs-lunar-laser-ranging.pdf
+# (3) Biskupek, Mueller & Torre, arXiv:2012.12032v1.       PDF: Uploads/35_reference-pdfs-3/2012.12032_Biskupek-lunar-laser-ranging-relativistic-parameters.pdf
+# (4) Oost, Mukohyama & Wang, arXiv:1802.04303v3.           PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf
+# (5) T. Jacobson, arXiv:0801.1547v2.                       PDF: Uploads/38_reference-pdfs-4-invalidation-suite/0801.1547_Jacobson-Einstein-aether-status-report.pdf
+# Nothing here was typed from memory.  Machine check: python3 evals/dynamics/check_typed_numbers.py
+will2014:
+  source: arXiv:1403.7377v1
+  ppn_limits_table_4:                         # Table 4, p.44, 'Current limits on the PPN parameters' (limits only, no central values, no confidence level stated)
+    xi: {limit: 4.0e-9, effect: spin precession, remarks: millisecond pulsars}
+    alpha_1_llr: {limit: 1.0e-4, effect: orbital polarization, remarks: Lunar laser ranging}
+    alpha_1_psr: {limit: 7.0e-5, effect: orbital polarization, remarks: PSR J1738+0333}
+    alpha_2: {limit: 2.0e-9, effect: spin precession, remarks: millisecond pulsars}
+    alpha_3: {limit: 4.0e-20, effect: pulsar acceleration, remarks: pulsar P-dot statistics}
+  strong_field_remark: "p.48: 'Because these later bounds involve systems with strong internal gravity of the neutron stars, they should strictly speaking be regarded as bounds on strong field analogues of the PPN parameters. Here we will treat them as bounds on the standard PPN parameters, as shown in Table 4.'"
+  moving_frame_metric: "Box 2, p.31: g00 contains -(alpha1 - alpha2 - alpha3) w^2 U - alpha2 w^i w^j U_ij + (2 alpha3 - alpha1) w^i V_i; g0i contains -(1/2)(alpha1 - 2 alpha2) w^i U - alpha2 w^j U_ij; w is the velocity of the coordinate system relative to the mean rest frame of the universe"
+  nordtvedt:
+    formula: "eta_N = 4 beta - gamma - 3 - (10/3) xi - alpha1 + (2/3) alpha2 - (2/3) zeta1 - (1/3) zeta2"    # Eq. (66), p.46
+    scalar_tensor: "eta_N = 1/(2 + omega) + 4 lambda"            # p.46
+    self_energy_over_mass: {sun: 3.6e-6, jupiter: 1.0e-8, earth: 4.6e-10, moon: 0.2e-10}     # p.46: E_g/m, E_g the negative of the gravitational self-energy
+    range_amplitude_m_per_eta: 13.1           # Eq. (67), p.46: delta r = 13.1 eta_N cos(omega_0 - omega_s) t [m]
+    eta_bound: [4.4e-4, 4.5e-4]               # p.47: '|eta_N| = (4.4 +- 4.5) x 10^-4'
+  gdot_table_5_1e-13_per_yr:                  # Table 5, p.48: G-dot/G in units of 1e-13 per year
+    mars_ephemeris: [0.1, 1.6]
+    lunar_laser_ranging: [4, 9]
+    binary_and_millisecond_pulsars: [-7, 33]
+    helioseismology: [0, 16]
+    big_bang_nucleosynthesis: [0, 4]
+  gdot_caveats:
+    - "Table 5 caption, p.48: 'For binary pulsar data, the bounds are dependent upon the theory of gravity in the strong-field regime and on neutron star equation of state. Big-bang nucleosynthesis bounds assume specific form for time dependence of G.'"
+    - "p.48: 'Since the bound is actually on variations of GM_sun, any future improvements in G-dot/G beyond a part in 10^13 will have to take into account models of the actual mass loss from the Sun'"
+  solar_mass_loss_per_yr: {radiation_and_neutrinos: 0.7e-13, solar_wind: 0.2e-13}       # p.48
+  hubble_constant_km_s_mpc: [73, 3]           # p.48: 'H0 = 73 +- 3 km s^-1 Mpc^-1 = 7.4 x 10^-11 yr^-1'
+  hubble_rate_per_yr: 7.4e-11                 # same sentence
+  mars_ephemeris_data: "p.48: range and Doppler data from Mars Global Surveyor (1998-2006), Mars Odyssey (2002-2008) and Mars Reconnaissance Orbiter (2006-2008)"
+williams2004:
+  source: arXiv:gr-qc/0411113v2
+  laboratory_composition_test: [1.0e-13, 1.4e-13]     # p.3: University of Washington experiment 'designed to simulate the compositional differences of the Earth and Moon'
+  range_signature_mm: [2.8, 4.1]                      # p.3: Delta r = (2.8 +- 4.1) mm cos D, synodic period 29.53 days
+  range_per_unit_eta_m: 13                            # p.2: 'a unit value would cause a 13 meter monthly range modulation'
+  data_span: "p.2: March 1970 to April 2004, 15,553 normal points"
+biskupek2021:
+  source: arXiv:2012.12032v1
+  table_1_previous_analysis:                          # Table 1, p.7: Hofmann and Mueller [13]
+    equivalence_principle: [-3.0e-14, 5.0e-14]
+    gdot_over_g_per_yr: [7.1e-14, 7.6e-14]
+  gdot_joint_with_gddot_per_yr: [0.2e-14, 1.3e-14]    # p.9: linear and quadratic parts fitted together, 70 % correlated
+  correlations: "p.9: correlations of G-dot 'with parts of the core rotation vector ... were up to 70 % ... therefore they were fixed to their estimated standard solution values'; p.8: the EP parameter is correlated up to 40 % with GM of the Earth-Moon system and with reflector coordinates"
+  microscope_quoted: [4.0e-15, 12.0e-15]              # p.7: MICROSCOPE, as quoted there
+oost2018:
+  source: arXiv:1802.04303v3
+  weak_field_limits: {alpha_1: 1.0e-4, alpha_2: 1.0e-7}       # Eq. (1.2), p.1: 'using lunar laser ranging and solar alignment with the ecliptic'
+  strong_field_limits_95: {alpha_1: 1.0e-5, alpha_2: 1.0e-9}   # Eq. (3.8), p.3: isolated millisecond pulsars PSR B1937+21 and PSR J1744-1134, 'at 95% confidence'
+  gw_speed_constraint_on_c13: 1.0e-15                  # Eq. (1.4), p.2: |c13| < 10^-15
+  allowed_region: "Eq. (3.23), p.4, with c13 = 0: (i) 0 < c14 <= 2e-7, c14 <~ c2 <~ 0.095; (ii) 2e-6 <~ c14 <~ 2.5e-5, 0 <~ c2 - c14 <~ 2e-7; and Eq. (3.13): 0 < c14 <= 2.5e-5, c14 <~ c1"
+jacobson2008:
+  source: arXiv:0801.1547
+  weak_field_limits: {alpha_1: 1.0e-4, alpha_2: 4.0e-7}       # Sec. 2, p.4: 'Observations currently impose the strong constraints alpha1 <~ 10^-4 and alpha2 <~ 4 x 10^-7 [19]' (his ref. [19] is Will's 2006 review)
+  radiation: "Sec. 6.1, p.8: net power (G_N A / 5) (d^3 Q_ij/dt^3)^2 with A[c_i] 'a function of the coupling parameters c_i that reduces to unity in the case of GR'; the function itself is not printed"
+  sensitivities: "Sec. 6.2, p.9: sigma = (alpha1 - 2 alpha2/3)(Omega/m) + O(f[c_i] (G_N m/d)^2), 'where f[c_i] scales as c_i for c_i << 1'; constraints 'are met provided the sensitivities are less than ~0.001, which will certainly be the case if c_i <~ 0.01'"
+  alpha_zero_conditions: "Eqs. (2.4)-(2.5), p.4: c2 = (-2 c1^2 - c1 c3 + c3^2)/(3 c1), c4 = -c3^2/c1"
+  stable_region: "Eqs. (4.10)-(4.11), p.6: 0 <= c+ <= 1, 0 <= c- <= c+/(3 (1 - c+)), c+- = c1 +- c3"

@@ -1,0 +1,16 @@
+# Numbers typed from C. M. Will, "The Confrontation between General Relativity and Experiment",
+# arXiv:1403.7377v1 (Living Rev. Relativity 17, 4, 2014), that the dynamics pack needs and that
+# data/gravity-tests/will2014.yaml does not already hold.
+# PDF: Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf
+# Page numbers are those printed in the PDF.  Nothing here was typed from memory.
+# Machine check: python3 evals/dynamics/check_typed_numbers.py
+source: arXiv:1403.7377v1
+
+ground_based_interferometers:
+  band_hz: [10, 500]                        # p.77: 'a frequency band between about 10 Hz (the seismic noise cutoff) and 500 Hz (the photon counting noise cutoff)'
+  most_sensitive_hz: 100                    # p.77: 'with a maximum sensitivity to strain at around 100 Hz'
+
+pioneer_anomaly:
+  acceleration_order_m_s2: 1.0e-9           # p.24: 'the acceleration, of order 10^-9 m/s^2, when divided by the speed of light, was strangely close to the inverse of the Hubble time'
+  distance_range_au: [20, 70]               # p.24: 'at distances between 20 and 70 astronomical units from the Sun'
+  resolution: "p.25: 'Several independent analyses now confirm that the anomaly is almost entirely due to the recoil of the spacecraft from the anisotropic emission of residual thermal radiation'"

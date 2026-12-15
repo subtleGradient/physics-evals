@@ -1,0 +1,67 @@
+id: cosmology/pantheonplus-nodes
+title: Type Ia supernova Hubble diagram, shape (Pantheon+ reduced to 20 redshift nodes)
+question: >
+  How does the apparent brightness of Type Ia supernovae change with redshift between z = 0.01 and 2.26?
+  The 1590 Pantheon+ light curves and their full covariance, reduced linearly to the distance modulus at 20
+  redshifts.  The absolute brightness is not asked.
+observable: cosmo.distance_modulus
+inputs:
+  z_cmb: cosmological redshift of each supernova, CMB frame, corrected for peculiar velocity (array)
+  z_hel: heliocentric redshift of the same supernova, as observed; it enters only the (1 + z) factor of the luminosity distance (array)
+outputs:
+  mu_mag:
+    unit: mag
+    meaning: distance modulus 5 log10(d_L) of each supernova, up to one additive constant common to all (the scorer profiles it)
+    prior: {kind: uniform, lo: 10.0, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the covariance of the node values after profiling one additive constant: 19 degrees of freedom.
+    For a smooth theory this chi2 is its chi2 against all 1590 light curves minus a constant (1375.8), so
+    the whole difference between two theories lands on 19 degrees of freedom instead of 1589.
+probes:
+  jitter: {inputs: [z_cmb], rel: 0.001, cases: 1}
+data:
+  - path: 16_datasets-cosmology-galaxies/cosmology/pantheonplus/Pantheon+SH0ES.dat
+    root: uploads
+    sha256: 1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8
+    source: https://github.com/PantheonPlusSH0ES/DataRelease (Pantheon+_Data/4_DISTANCES_AND_COVAR)
+    cite: "Scolnic et al. 2022, ApJ 938, 113; Brout et al. 2022, ApJ 938, 110 (arXiv:2202.04077)"
+  - path: 16_datasets-cosmology-galaxies/cosmology/pantheonplus/Pantheon+SH0ES_STAT+SYS.cov
+    root: uploads
+    sha256: abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc
+    source: https://github.com/PantheonPlusSH0ES/DataRelease (Pantheon+_Data/4_DISTANCES_AND_COVAR)
+    cite: "Brout et al. 2022, ApJ 938, 110 (arXiv:2202.04077), Eq. 7-9"
+theory_laden:
+  - "Compression (ours; evals/cosmology/_shared.py, compress_to_nodes).  The compilation is modelled as
+    mu(z) = 5 log10(z) + a function that is piecewise linear in z between nodes, and the node values are the
+    generalised-least-squares estimate with the STAT+SYS covariance.  No cosmological model enters.  What is
+    assumed is smoothness: a theory whose mu(z) - 5 log10(z) has structure finer than the node spacing (0.05
+    below z = 0.8) is scored on its node values only.  cosmology/pantheonplus is the check without this assumption."
+  - "Node positions follow the published rule of Union3 (Rubin et al. 2023, Sec. 5.1): steps of 0.05 to z = 0.8,
+    then steps of 0.1 or ten supernovae, whichever is further; first node at the compilation's redshift cut
+    (0.01), last node at the most distant supernova.  The rule was fixed before any theory was scored."
+  - "The heliocentric factor is removed from the data before compression, 5 log10[(1 + z_hel)/(1 + z_cmb)], so
+    that the node values are a function of one redshift.  The theory is asked with z_hel = z_cmb."
+  - "Standardisation.  m_b_corr is the SALT2 peak magnitude corrected with the Tripp relation (stretch, colour,
+    host-mass step) whose coefficients were fitted to the same Hubble diagram, 'cosmology-independent' only in the
+    sense that the fit is done in redshift bins (Brout et al. 2022, Sec. 2).  A theory in which the intrinsic
+    luminosity of a supernova evolves with redshift contests this step; the eval cannot see such evolution."
+  - "Selection-bias corrections (BBC) come from simulations run in flat Lambda-CDM with Omega_M = 0.3, w = -1
+    (Sec. 3.3.1).  The authors call the sensitivity to the input cosmology 'relatively weak' and assign it no
+    systematic.  The redshift-systematics terms of the covariance also use mu_ref of flat Lambda-CDM (0.3, 0.7) (Eq. 6)."
+  - "Error model.  The per-supernova variance contains an intrinsic-scatter term sigma_scat(z, c, M*) and a floor
+    sigma_gray set 'to bring the Hubble diagram reduced chi2 to unity' (Sec. 2, Appendix A).  The absolute size of
+    chi2 is therefore calibrated, not measured: chi2/dof near 1 (here 0.88 for the best flat Lambda-CDM) says
+    nothing in favour of any theory.  Only differences of chi2 between theories carry information."
+  - "Redshifts.  z_cmb is the compilation's zHD: heliocentric redshift moved to the CMB frame with the CMB dipole
+    and corrected for peculiar motion with the 2M++ density reconstruction and group assignments (Sec. 3.1.3),
+    which uses linear-theory flows with a fitted growth parameter.  At z < 0.05 this matters; the covariance
+    carries 240 km/s per object plus correlated terms."
+  - "The luminosity distance is taken as (1 + z_hel) x [transverse distance at z_cmb].  A theory without
+    distance duality has to say what it does with the two redshifts."
+  - "The absolute magnitude (equivalently H0) is profiled by the scorer for every theory.  Nothing here tests H0."
+  - "Ten light curves of Cepheid-host supernovae with zHD > 0.01 remain in the sample as ordinary Hubble-flow
+    objects, as in the authors' likelihood without SH0ES.  Light curves of the same supernova from two surveys
+    are separate rows, correlated through the covariance (1590 rows, 1473 distinct supernovae above the cut)."

@@ -1,0 +1,39 @@
+name: asymmetric-tensor-tables
+version: "0.1"
+kind: continuum
+summary: >
+  The result tables of the "Nuclear Geometry" monograph of the Asymmetric
+  Metric-Tensor model, as committed at 1e07bee: 24 binding energies, 24 charge
+  radii, 8 separation energies and one mirror splitting, printed by the author's
+  numerical modules for hand-built nuclides.  A lookup table, declared as one;
+  it is here to show what the committed numbers score and what a table costs.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  nucleus.binding_energy:
+    status: lookup
+    module: modules/nuclear.py
+    note: 24 nuclides from 3H to 56Ni; the deuteron energy is the model's calibration input and is not stored
+  nucleus.charge_radius:
+    status: lookup
+    module: modules/nuclear.py
+    note: 24 nuclides from 2H to 56Ni
+  nucleus.excitation_energy:
+    status: lookup
+    module: modules/nuclear.py
+    note: three printed level energies (8Be 2+, 12C 2+, 12C second 0+)
+  nucleus.mirror_binding_difference:
+    status: lookup
+    module: modules/nuclear.py
+    note: the printed 3H-3He splitting; 7Li-7Be as the difference of two table entries
+  nucleus.separation_energies:
+    status: lookup
+    module: modules/nuclear.py
+    note: 8 printed values around 16O and 40Ca; otherwise differences of two table entries
+references:
+  - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1398-L1406
+  - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L901-L930
+  - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1294-L1328
+  - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1461-L1485
+  - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1519-L1541

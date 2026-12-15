@@ -1,0 +1,60 @@
+id: nuclear/charge-radii
+title: Nuclear rms charge radii (IAEA LiveChart / Angeli-Marinova 2013)
+question: >
+  How large is a nucleus with Z protons and N neutrons, as seen by an electric
+  probe: what is the root-mean-square radius of its charge distribution?
+observable: nucleus.charge_radius
+inputs:
+  Z: number of protons
+  N: number of neutrons
+outputs:
+  charge_radius_fm:
+    unit: fm
+    meaning: root-mean-square radius of the ground-state charge distribution, fm
+    prior: {kind: uniform, lo: 0.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Published errors (median 0.005 fm).  Global formulae reach 0.02 to 0.06 fm, so the
+    strict verdict of a formula is expected to be FAIL; closeness ranks accuracy
+    (constant residuals of 0.05 fm would give 64%, 0.02 fm 78%), and a theory that returns its
+    own model error gets the "stated" verdict.  The band rule is used because the
+    errors within an isotopic chain are correlated in a way the table does not give.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw for every
+  eval of the pack; a case that involves several nuclides is held out if any of them is.
+probes_note: >
+  No jitter probe (integer inputs).  Off-grid questions: 40 nuclides with a measured mass and no
+  measured charge radius.
+data:
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides data API (ground_states, all nuclides), extracted 2023-10-18
+    cite: I. Angeli and K.P. Marinova, At. Data Nucl. Data Tables 99, 69 (2013), as served by IAEA LiveChart
+theory_laden:
+  - "A charge radius is not read off an instrument.  The compilation combines four methods, each with theory
+    inside: elastic electron scattering (a model or Fourier-Bessel charge density fitted to cross sections
+    computed with QED in the static Coulomb field), muonic-atom X-rays (Dirac energy levels of a bound muon,
+    with calculated vacuum-polarization and nuclear-polarization corrections, giving a Barrett moment that is
+    converted to an rms radius with a shape from electron scattering), K-alpha X-ray isotope shifts, and
+    optical isotope shifts (which give only differences of <r^2> along an isotopic chain, through atomic
+    field-shift and mass-shift factors that are calculated or calibrated)."
+  - All four assume that the lepton-nucleus interaction is pure QED on a static charge distribution, and that
+    the muon and the electron see the same charge radius.
+  - "Radii along an isotopic chain measured by optical isotope shift share the reference isotope's absolute
+    radius and the atomic factors, so their errors are strongly correlated.  The table gives one number per
+    nuclide; the eval treats the errors as independent.  This overstates the information in long chains."
+  - The radius is that of the charge distribution, including the finite size of the proton, the neutron's
+    charge distribution and relativistic (Darwin-Foldy, spin-orbit) contributions.  A theory of point-nucleon
+    positions has to add them.
+  - "The neutron and the proton rows of the file are left out: they are not nuclei, and the file's proton
+    radius (0.8783 fm) predates the muonic-hydrogen measurements.  The deuteron (2.1421 fm) and the other light
+    nuclei are kept as published, although muonic-atom results of 2016-2025 have since shifted several of them
+    by more than the quoted error."
+  - Deformation is not an input.  The rms radius of a deformed nucleus is larger than that of a sphere of the
+    same volume; a theory has to know or predict the shape.
+status_quo_note: >
+  Standard practice: R = r0 A^(1/3) to 1 to 2 percent with one fitted number; self-consistent mean-field
+  models with about 10 fitted numbers reach 0.02 fm.  Ab initio radii exist for light and some medium nuclei.

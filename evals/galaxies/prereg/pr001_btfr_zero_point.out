@@ -1,0 +1,7 @@
+PR-001  BTFR zero-point at slope 4, 123 SPARC galaxies (Lelli et al. 2019)
+predicted A = 68.2 Msun (km/s)^-4; FAIL if |log10(A_obs/68.2)| > 0.11
+  unweighted mean      A_obs =  48.5   log10(A_obs/68.2) = -0.148 +- 0.023   FAIL
+  error-weighted mean  A_obs =  46.7   log10(A_obs/68.2) = -0.165 +- 0.017   FAIL
+  median               A_obs =  49.1   log10(A_obs/68.2) = -0.143 +- 0.029   FAIL
+scatter of log A about its mean: 0.256 dex
+OUTCOME: FAIL

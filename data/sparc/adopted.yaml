@@ -1,0 +1,53 @@
+# Numbers typed from the SPARC data paper and used by evals/galaxies/_shared.py.
+# Source: Lelli, McGaugh & Schombert 2016, AJ 152, 157 = arXiv:1606.09251
+# (PDF page numbers of the arXiv version; checked with pdftotext on 2026-12-15).
+# Nothing here was typed from memory.  Each entry: value, where it is printed, and what it is used for.
+source: arXiv:1606.09251
+values:
+  upsilon_disk:
+    value: 0.5
+    unit: Msun/Lsun at 3.6 micron
+    where: "p. 8, Sect. 5.1: 'A value of Upsilon_* ~= 0.5 Msun/Lsun minimizes the scatter around the BTFR'; fiducial value of the paper's Figs. 4-7"
+    use: input 'upsilon_disk' given to every theory
+  upsilon_bulge_over_disk:
+    value: 1.4
+    unit: ratio
+    where: "p. 8, Eq. (7): Upsilon_bul = 1.4 Upsilon_disk"
+    use: input 'upsilon_bulge' = 1.4 x upsilon_disk = 0.7
+  upsilon_scatter_dex:
+    value: 0.1
+    unit: dex
+    where: "p. 10, Sect. 5.3.2: 'We expect some intrinsic scatter around the mean value of Upsilon_* (of ~0.1 dex, see Meidt et al. 2014; Lelli et al. 2016)'; also p. 8 'nearly constant in the NIR (within ~0.1 dex)'"
+    use: per-galaxy correlated error mode for the stellar disk and, independently, for the bulge
+  helium_factor:
+    value: 1.33
+    unit: ratio M_gas / M_HI
+    where: "p. 6, Sect. 3.3: 'M_gas = 1.33 M_HI, where the factor 1.33 considers the contribution of helium'"
+    use: input 'helium_factor'; already included in v_gas_kms by the SPARC team
+  hi_mass_fractional_error:
+    value: 0.10
+    unit: fraction
+    where: "p. 7, Sect. 4.2: 'typical errors of 10% on M_HI and R_HI due to flux calibration'"
+    use: per-galaxy correlated error mode for the gas
+  distance_error_scheme:
+    value: "Hubble flow: 30% (D <= 20 Mpc), 25% (20-40), 20% (40-60), 15% (60-80), 10% (> 80 Mpc); other methods as tabulated"
+    where: "p. 3, Sect. 2.2 item III; the per-galaxy e_D column of Table 1 (SPARC_Lelli2016c.mrt) is what the evals read"
+    use: per-galaxy correlated error mode for distance (taken from the table, not from this entry)
+  velocity_error_definition:
+    value: "dV^2 = dV_fit^2 + ((V_app - V_rec)/4)^2; does not include the systematic error of the assumed inclination"
+    where: "p. 5, Sect. 3.2.2, Eq. (1) and the following paragraph; Table 1 gives e_Inc"
+    use: per-point sigma; the inclination enters as a separate per-galaxy mode dV/V = d(inc)/tan(inc)
+  science_sample:
+    value: "quality flag Q = 1 or 2 and inclination >= 30 deg: 153 galaxies"
+    where: "p. 5, Sect. 3.2.2, last paragraph"
+    use: galaxy selection
+  upsilon_normalization_range:
+    value: [0.4, 0.6]
+    unit: Msun/Lsun at 3.6 micron
+    where: "p. 8, Sect. 5.1: stellar population synthesis models 'find mean values between ~0.6 and ~0.8 Msun/Lsun in the K-band (~0.4 to ~0.6 Msun/Lsun at [3.6]) depending on the model and IMF'"
+    use: "systematic error of the overall stellar-mass scale, common to all galaxies: half the log range, (log10 0.6 - log10 0.4)/2 = 0.088 dex, read as one sigma (galaxies/sparc-rar-binned)"
+selection_not_from_this_paper:
+  velocity_error_cut:
+    value: 0.10
+    unit: maximum errV / Vobs of a retained point
+    where: "Convention of the radial-acceleration-relation papers (McGaugh, Lelli & Schombert 2016; Lelli et al. 2017, arXiv:1610.08981).  Those papers are NOT on this machine; the cut is recorded here as a convention of this suite, inherited from the first version of the eval, and is listed under theory_laden."

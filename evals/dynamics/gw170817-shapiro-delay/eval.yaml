@@ -1,0 +1,61 @@
+id: dynamics/gw170817-shapiro-delay
+title: Are gravitational waves and light delayed alike by a galaxy's gravity?  (GW170817 through the Milky Way)
+question: >
+  A gravitational wave and a flash of light travel the same path into a galaxy whose mass is known
+  from the motions of its satellites.  The potential of that mass delays signals that cross it.  By
+  how many seconds is the gravitational wave delayed more than the light?
+observable: gw.potential_delay
+counts: false
+inputs:
+  gm_m3_s2: GM of the galaxy's total mass as the motions of bodies in its outskirts give it, m^3/s^2 (2.5e11 solar masses, taken as a point mass)
+  inner_radius_kpc: the path is followed down to this distance from the galaxy's centre, kpc (100); nothing inside is counted
+  distance_mpc: distance of the source from the galaxy, megaparsecs (26); the path is radial
+outputs:
+  gw_minus_light_delay_s:
+    unit: s
+    meaning: >
+      (delay of the gravitational wave caused by the potential) minus (delay of light caused by the same
+      potential), seconds, over that path.  Zero if both respond to the potential in the same way,
+      whatever that way is.  Negative if the wave is held back less than the light.
+    prior: {kind: uniform, lo: -3.0e+7, hi: 3.0e+7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Not counted in totals: the measured number is the arrival lag already used by
+    dynamics/gw170817-speed, here attributed to the potential instead of the vacuum speed.
+probes:
+  jitter: {inputs: [gm_m3_s2, distance_mpc, inner_radius_kpc], rel: 0.001, cases: 1}
+data:
+  - path: data/gravity-tests/gw170817.yaml
+    sha256: bef23a9c7a601ac0e661e847a5f2ba7676b17e1957ac6595e961d5ae804e6353
+    source: typed from arXiv:1710.05834 (pages in the file); checked by evals/gravity/check_typed_numbers.py
+    cite: LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL, Astrophys. J. Lett. 848, L13 (2017)
+  - path: data/dynamics-tests/gw170817_context.yaml
+    sha256: 4fde2387a9beca5b488394d379a4475cac8d61b28ba254fea707d808ad2c290b
+    source: typed from arXiv:1710.05834 Sec. 4.3, p.7 (mass and radius of the Milky Way model, published bound); checked by evals/dynamics/check_typed_numbers.py
+    cite: the same paper
+theory_laden:
+  - "Same measurement, other reading.  The gamma rays arrived 1.74 s after the gravitational wave; with the
+    assumed emission lag of 0 to 10 s the wave took between 1.74 s less and 8.26 s more than the light.
+    dynamics/gw170817-speed attributes that to the speed in empty space; this eval attributes all of it to a
+    different response to the Milky Way's potential.  Target: mean and standard deviation of a flat
+    distribution over the window, (+3.3 +- 2.9) s.  The emission window is astrophysics, as there."
+  - "The mass.  2.5e11 solar masses within 100 kpc is 'the lowest total mass within a sphere of radius 100 kpc'
+    in the literature the paper cites, a 95% lower bound, from the kinematics of halo tracers interpreted
+    with Newtonian gravity.  Most of it is dark.  For a theory without dark matter the number stands for the
+    potential that orbits (and, by the lensing evals of the galaxy pack, light) respond to; the question is
+    whether gravitational waves respond to the same one."
+  - "The path.  Only the part of the path outside 100 kpc is counted and the potential there is that of a
+    point mass: (1 + gamma) (GM/c^3) ln(26 Mpc / 100 kpc) = 1.37e7 s (159 days) for gamma = 1.  The inner
+    Galaxy, the host galaxy and everything in between would add to the delay of both signals; leaving them
+    out makes the test weaker, which is why the paper calls its bound conservative."
+  - "Parametrization.  The paper states its result as -2.6e-7 <= gamma_GW - gamma_EM <= 1.2e-6 for a delay
+    -(1 + gamma)/c^3 Int U dl with separate gamma for the two signals.  The eval asks for the difference of
+    the delays in seconds instead, so that a theory in which the two signals see different potentials, not
+    the same potential with different couplings, can answer."
+status_quo_note: >
+  General relativity: zero.  Both signals follow null paths of one metric and are each delayed by 159 days
+  by this potential.  A theory that removes dark matter by letting matter and light respond to an
+  enhanced potential, while gravitational waves follow the field of the visible matter alone, predicts
+  that the wave arrives months before the light.

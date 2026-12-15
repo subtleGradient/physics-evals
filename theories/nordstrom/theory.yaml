@@ -1,0 +1,46 @@
+name: nordstrom
+version: "0.1"
+kind: historical
+summary: >
+  Nordstrom's scalar theory of gravitation of 1913, in the geometric form given by Einstein and Fokker
+  (1914): spacetime is conformally flat, g = phi^2 eta, and the Ricci scalar is proportional to the trace
+  of the stress-energy tensor.  It is a consistent relativistic metric theory that satisfies the
+  equivalence principle in its strong form, and it is wrong: light is not deflected, and the perihelion
+  of Mercury retreats by one sixth of the Einstein advance.  It is here to calibrate the gravity evals.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from: ["vacuum field equation box(phi) = 0: phi = 1 - GM/(r c^2)", "test bodies on geodesics of phi^2 eta"]
+    note: minus one sixth of the Einstein value at first order (PPN gamma = -1, beta = 1/2)
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from: ["null geodesics of a conformally flat metric are straight lines"]
+    note: zero
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from: ["null geodesics of a conformally flat metric are straight lines"]
+    note: no logarithmic delay; what remains comes from stating positions as areal radii and is of relative order (b/R)^2
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: ["ideal clocks read proper time of phi^2 eta"]
+    note: phi(upper)/phi(lower) - 1, the same as Einstein's at first order
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from: ["parallel transport in phi^2 eta (geodetic case)", "a conformally flat metric has no gravitomagnetic part whatever the source does (frame-dragging case)"]
+    note: geodetic precession minus one third of the Einstein value; frame dragging zero
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    from: ["null geodesics of a conformally flat metric are straight lines"]
+    note: abstains - there is no circular light orbit and no horizon; a dark body would hide a disc of its own size, which the theory does not fix
+references:
+  - "G. Nordstrom, Ann. Phys. (Leipzig) 42, 533 (1913), as cited by Will, arXiv:1403.7377, ref. [278]"
+  - "Will, arXiv:1403.7377, Sec. 3.1.2, p.29: 'Nordstrom's 1913 conformally-flat scalar theory, which can be written purely in terms of the metric; the theory satisfies SEP, but unfortunately violates experiment by predicting no deflection of light.'"

@@ -1,0 +1,15 @@
+dependent_variables:
+- header: {name: ALPHAS}
+  qualifiers:
+  - {name: RE, value: E+ E- --> HADRONS}
+  - {name: SQRT(S), units: GeV, value: '91.0'}
+  values:
+  - errors:
+    - {label: stat, symerror: 0.002}
+    - {label: sys, symerror: 0.003}
+    - {label: sys, symerror: 0.007}
+    value: 0.121
+independent_variables:
+- header: {name: SQRT(S), units: GEV}
+  values:
+  - {high: 91.5, low: 91.0}

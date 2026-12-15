@@ -1,0 +1,61 @@
+id: gravity/gravitational-redshift
+title: Gravitational redshift of clocks (eccentric Galileo satellites, Gravity Probe A)
+question: >
+  Two identical clocks are at rest at different distances from a spherical mass and compare their rates
+  by exchanging signals.  By what fraction does the upper clock run faster than the lower one?
+observable: clock.gravitational_redshift
+inputs:
+  gm_m3_s2: gravitational parameter GM of the body, m^3/s^2 (the nominal terrestrial value)
+  lower_radius_m: distance of the lower clock from the centre, metres (areal radius)
+  upper_radius_m: distance of the upper clock from the centre, metres
+outputs:
+  fractional_frequency_shift:
+    unit: "1"
+    meaning: nu_upper / nu_lower - 1, the frequency of the upper clock as received at the lower one against an identical local clock; positive when the upper clock runs fast
+    prior: {kind: loguniform, lo: 1.0e-13, hi: 1.0e-7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: logarithmic prior (the cases differ by a factor 8); an answer of zero or of the wrong sign is placed at the bottom of the scale.
+probes:
+  jitter: {inputs: [gm_m3_s2, lower_radius_m, upper_radius_m], rel: 0.001, cases: 3}
+data:
+  - path: data/gravity-tests/galileo2018.yaml
+    sha256: 890618597bf83d9a4006174901ed69b20037858834342a048c25ccb2f1a1e158
+    source: typed from arXiv:1812.03711v1 (abstract, pp.1-2, p.5) and arXiv:1812.09161v1 (p.1, p.5); pages in the file
+    cite: Delva et al., Phys. Rev. Lett. 121, 231101 (2018); Herrmann et al., Phys. Rev. Lett. 121, 231102 (2018)
+  - path: data/gravity-tests/will2014.yaml
+    sha256: 0f5985a703b9a4b24477fb7aaa144a75113d844d477ea34f1f3cb7cd122d92de
+    source: typed from arXiv:1403.7377v1, Sec. 2.1.3, pp.13-14 (altitude of Gravity Probe A)
+    cite: C. M. Will, Living Rev. Relativity 17, 4 (2014), quoting Vessot et al. (1980) [370]
+theory_laden:
+  - "The published results are not frequency shifts.  Each analysis fits a multiplier (1 + alpha) of the
+    first-order formula z = Delta U / c^2 (Delva et al., Eq. 1) to the clock data of a satellite whose
+    distance from the Earth changes by thousands of kilometres twice a day.  The targets are that formula
+    times the fitted multiplier, for static clocks at the perigee and apogee radii."
+  - "The clocks were not static.  A satellite clock is also slowed by its speed; over an eccentric orbit that
+    term varies in step with the potential and is as large.  Both analyses remove it with special
+    relativity, using velocities from an orbit determination that does not use the clocks, and quote alpha
+    for the gravitational part alone (Herrmann et al. also quote (2.2 +- 1.6)e-5 for the sum, not used).
+    A theory in which moving clocks do not obey special relativity is not tested cleanly here."
+  - "Delta U is the Newtonian potential difference along the fitted orbit, including the Earth's quadrupole
+    and the tides of Sun and Moon, which the authors model and remove; the question keeps the monopole."
+  - "Two analyses, one experiment.  Delva et al. and Herrmann et al. analyse the same two satellites and
+    largely the same clock data with different methods: alpha = (0.19 +- 2.48)e-5 and (4.5 +- 3.1)e-5.
+    They are not independent, and their correlation is not published.  Both are kept, each with its error
+    multiplied by sqrt(2), so that together they weigh as much as one of them."
+  - "Orbit is nominal.  The papers give the eccentricity (0.162 and 0.16) and a period of 'around 13 hours';
+    the radii follow from Kepler's law.  The predicted-to-target ratio does not depend on them for a
+    potential that falls as 1/r; a theory with another radial dependence is tested at these radii only."
+  - "Gravity Probe A is a bound, not a value.  The three sources here quote |alpha| < 2e-4 (Will),
+    |alpha| <= 1.4e-4 (Delva et al.) and 'within 7e-5' (Herrmann et al.); none prints a central value.  The
+    case takes alpha = 0 +- 1.4e-4, that is, the general-relativistic value as the centre.  It can show a
+    theory wrong; it cannot show general relativity wrong.  The rocket was not static either; its flight
+    reached about 10,000 km, and the question compares the ground with the top."
+  - "First order against exact: the formula differs from sqrt(g_tt(upper)/g_tt(lower)) - 1 by GM/(c^2 r),
+    7e-10 of the answer."
+status_quo_note: >
+  In general relativity, and in any theory in which clocks read the proper time of a metric with the
+  Newtonian limit, the answer is GM/c^2 (1/r_lower - 1/r_upper) to first order.  This eval does not
+  distinguish such theories from each other; it distinguishes them from theories in which gravity does
+  not act on clocks.

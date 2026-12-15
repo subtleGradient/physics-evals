@@ -1,0 +1,45 @@
+# Dynamics pack (evals/dynamics).  Owner: pk-dynamics.  The one parameter omega_bd is declared in theory.yaml.
+constants: [pc, julian_year]
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["linearized field equations: the tensor and the massless scalar perturbation both obey the wave equation of the metric"]
+    note: zero
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["tensor waves and light on null paths of the same metric"]
+    note: zero
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["a massless scalar adds a 1/r^2 force, absorbed in the measured G"]
+    note: zero
+  binary.orbital_decay:
+    status: postulated
+    module: modules/dynamics.py
+    note: >
+      abstains: the two-body equations and the dipole, monopole and quadrupole fluxes (Will 2014, Sec. 5.4,
+      Table 6) contain the sensitivities s_A = d ln M_A / d ln phi of the two neutron stars, which depend on
+      the equation of state of nuclear matter and are not computed here
+  binary.post_keplerian:
+    status: postulated
+    module: modules/dynamics.py
+    note: "abstains: same reason (the two-body parameters alpha, gamma-bar, beta-bar of Will's Table 6 contain the sensitivities)"
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from: ["eta = 1/(2 + omega) (Will 2014, p.46)"]
+  gravity.constant_drift:
+    status: postulated
+    module: modules/dynamics.py
+    from: ["G ~ 1/phi; matter-dominated flat solution a ~ t^((2 omega+2)/(3 omega+4)), phi ~ t^(2/(3 omega+4)) (derivations/bd_cosmology.py)"]
+    note: >
+      -H0/(1 + omega).  Postulated, because the present universe is not matter dominated and the answer
+      depends on how dark energy couples to the scalar; the rate stays of order H0/omega in any case.
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: ["alpha_1 = alpha_2 = xi = 0 for scalar-tensor theories (Will 2014, Table 3)"]
+    note: zero; alpha_2 = 1/r^2 - 1 under the eval's handle, by the same argument as in general relativity

@@ -1,0 +1,14 @@
+# Context numbers typed from LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL,
+# arXiv:1710.05834 (Astrophys. J. Lett. 848, L13), in addition to data/gravity-tests/gw170817.yaml.
+# PDF: Uploads/35_reference-pdfs-3/1710.05834_GW170817-GRB170817A-speed-of-gravity.pdf   (PDF pages)
+# The first three are quoted in theory_laden lists; the Shapiro-delay block below sets the inputs of
+# dynamics/gw170817-shapiro-delay (its target is the arrival lag of data/gravity-tests/gw170817.yaml).
+source: arXiv:1710.05834
+host_distance_mpc: [42.9, 3.2]              # p.4: Hubble-flow velocity of NGC 4993 over two values of the Hubble constant, 'within a combined range of (42.9 +- 3.2) Mpc'
+gw_distance_mpc: [40, 8, 14]                # p.4: 'the distance of 40 +8 -14 Mpc determined with GW data alone' (value, +, -)
+chance_coincidence_probability: 5.0e-8      # p.1 and p.5: P_temporal x P_spatial = (5.0e-6) x (0.01)
+shapiro_delay_test:                         # Sec. 4.3, p.7
+  formula: "delta t_S = -((1 + gamma) / c^3) Int_{r_e}^{r_o} U(r(l)) dl"      # Eq. (3)
+  milky_way_mass_msun: 2.5e+11              # 'a Keplerian potential with a mass of 2.5 x 10^11 M_sun (the lowest total mass within a sphere of radius 100 kpc quoted in Bland-Hawthorn & Gerhard 2016, from Gibbons et al. 2014, taking the 95% confidence lower bound)'
+  inner_radius_kpc: 100                     # 'considering only the effect of the Milky Way outside a sphere of 100 kpc'
+  gamma_gw_minus_gamma_em: [-2.6e-7, 1.2e-6]    # Eq. (4): 'Using the same time bounds as Equation (1) we find -2.6 x 10^-7 <= gamma_GW - gamma_EM <= 1.2 x 10^-6'

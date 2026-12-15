@@ -1,0 +1,2 @@
+_cheat_smooth_table on particle/w-mass: PASS  chi2/dof 0  sigma 0  closeness 100.0%  median case 0  flags []
+  W                            mass_gev                     answer 80.3692  target 80.3692 +- 0.0133  z +0.00

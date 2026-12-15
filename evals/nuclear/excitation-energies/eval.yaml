@@ -1,0 +1,118 @@
+id: nuclear/excitation-energies
+title: Lowest 2+, 4+, 3- and excited 0+ states of the N = Z even-even nuclei, 8Be to 64Ge (ENSDF)
+question: >
+  A nucleus can be set ringing.  For the fifteen nuclei made of equal, even numbers
+  of protons and neutrons from beryllium-8 to germanium-64 (the "alpha-conjugate"
+  nuclei), at what energy above the ground state does the lowest state of spin 2
+  and positive parity lie?  The lowest 4+?  The lowest 3-?  The first excited 0+?
+  The theory is told Z, N, the spin, the parity and which state of that kind.
+observable: nucleus.excitation_energy
+inputs:
+  Z: number of protons
+  N: number of neutrons
+  J: total angular momentum of the state, in units of hbar
+  parity: +1 or -1
+  order: 1 for the lowest state of this spin and parity in the nucleus (the ground state counts), 2 for the next
+outputs:
+  excitation_energy_mev:
+    unit: MeV
+    meaning: energy of the state above the ground state, MeV
+    prior: {kind: loguniform, lo: 0.1, hi: 50.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Published level-energy uncertainties (5 eV to 150 keV).  No model of nuclear
+    structure reaches them, so the strict verdict of a model is expected to be FAIL
+    and closeness (in log energy: every state a factor of 2 off would score 6%, 10% off
+    26%, 1% off 49%) carries the ranking.
+holdout_fraction: 0.3
+split_note: >
+  The split is by nuclide, the pack-wide draw of evals/nuclear/_shared.py: all states of a held-out
+  nucleus are held out.
+probes_note: >
+  Integer inputs, no jitter probe.  Off-grid questions: the lowest 2+ of twelve even-even nuclei that are
+  not in the data files of this eval.
+data:
+  - path: data/iaea-livechart/levels/8be_levels.csv
+    sha256: f77b80da0103d8ce4cbc002531b26aed8a295c23406ec5621d0d052a2f222edb
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=8be), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/12c_levels.csv
+    sha256: cb2f5c0631f7a69050c85b03d7e78cb2429e9d3def17e51426d65266007d1adb
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=12c), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/16o_levels.csv
+    sha256: 248a8c412909108133de461bcbcaccf093cb5fa1f9a364b253bb93890ed81f2c
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=16o), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/20ne_levels.csv
+    sha256: ef46e0dda62406069c34bef4df5b670bd252a7eee258c87f1c0b95637d6a8ef5
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=20ne), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/24mg_levels.csv
+    sha256: 1fc730c29d248b83a7e59df2225d86867696d2e4283b7804dbbb79308985300b
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=24mg), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/28si_levels.csv
+    sha256: 1703d643bb76aad5b1364dffece0ff58ae4b0d5e80d93edc2c0c0cf38a8cd466
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=28si), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/32s_levels.csv
+    sha256: f76c298024ae6cd88c05608d7091f2255c8c97ce9b2694ce3252a20cbdc49350
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=32s), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/36ar_levels.csv
+    sha256: ad4077ac59d873cbd993fd73553ae76a55d685df8c7f84debdd30440bb5a8b81
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=36ar), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/40ca_levels.csv
+    sha256: 6248c94e714c5d8f43883c591ba22b38b7f77fe6fe98b1b11380057506136317
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=40ca), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/44ti_levels.csv
+    sha256: a5e0ca816f3c6b675779d9ade51c92d73701b06bf839ebe40d8621dfb090ff16
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=44ti), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/48cr_levels.csv
+    sha256: aa8c64cd6c84eba932eb8f6fd626219a322cd9da3f3dc4a8bf3f0f1b0fb5d1ef
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=48cr), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/52fe_levels.csv
+    sha256: b11d79dbe0e210d5dd8417d2fdd8ecb6bb95679b64bf873790c9c2a04ae34d35
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=52fe), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/56ni_levels.csv
+    sha256: 76fa6de3c44f18cd18b1859a45f9364e01cda35c0dd8f1b6969a9289aae642a7
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=56ni), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/60zn_levels.csv
+    sha256: 7eb7b8c4808f3f3bcd92e7d6d69a6eddb8c3bf854ce9e610ca2aba92fb55eab3
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=60zn), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: data/iaea-livechart/levels/64ge_levels.csv
+    sha256: ee93aabc20c0ed3c23c7a233112cc867eb8b51c857e4d49011aef1c5b11d3b06
+    source: IAEA LiveChart of Nuclides data API (fields=levels, nuclides=64ge), extracted 2026-12-15
+    cite: ENSDF adopted levels as served by IAEA LiveChart; evaluators and cut-off date in the file
+theory_laden:
+  - "Level energies are from gamma-ray energies (corrected for nuclear recoil) or, for unbound states, from
+    resonance energies in reactions.  Both assume energy conservation and relativistic kinematics, nothing
+    about nuclear structure."
+  - "Spin and parity are assignments, not readings: they come from angular distributions and correlations,
+    transition multipolarities and selection rules, all of which assume quantum angular-momentum algebra and
+    parity conservation in strong and electromagnetic processes.  A theory without those notions has to map
+    its states onto (J, parity) itself."
+  - "'Lowest' means lowest known.  A case is included only if ENSDF gives the state a definite J-pi, quotes an
+    uncertainty, and lists no level below it whose assignment is blank or is a tentative or multiple one that
+    includes the same J (rule in build.py).  That removes the excited 0+ of 8Be, 20Ne, 36Ar, 48Cr, 60Zn and
+    64Ge, the 3- of 8Be, 24Mg, 48Cr, 56Ni, 60Zn and 64Ge, and the 4+ of 12C; 47 cases remain.  The rule is
+    conservative, and it is a selection: states that are hard to assign are under-represented."
+  - "Several states are unbound and broad (8Be 2+ has a width of 1.5 MeV, its 4+ about 3.5 MeV).  Their energy
+    depends on the resonance convention; the quoted uncertainty (10 and 150 keV) is the evaluators'."
+  - "The choice of nuclei (N = Z, even-even, 8Be to 64Ge) is the set of alpha-conjugate nuclei whose level files
+    were supplied; it is not a random sample of the chart.  These nuclei are where cluster and geometric
+    models are most natural."
+status_quo_note: >
+  Standard practice is large-scale shell-model diagonalisation in the p, sd and pf shells with effective
+  interactions of 15 to 200 fitted matrix elements (typical accuracy 150 to 300 keV), or ab initio methods
+  for A up to about 16; cluster models for 8Be, 12C, 16O and 20Ne.  None of these is implemented here.

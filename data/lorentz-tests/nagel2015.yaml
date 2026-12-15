@@ -1,0 +1,41 @@
+# Numbers typed from M. Nagel et al., "Direct terrestrial test of Lorentz symmetry in electrodynamics
+# to 10^-18", Nature Communications 6, 8174 (2015), arXiv:1412.6954v2.
+# PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1412.6954_Nagel-Lorentz-symmetry-electrodynamics-1e-18.pdf
+source: arXiv:1412.6954v2
+experiment:
+  cavities: two orthogonal cryogenic sapphire whispering-gallery resonators (12.97 GHz), fields mostly inside the sapphire   # p.2, p.7
+  latitude_deg: 52.4             # p.2, "Berlin (latitude 52.4 deg)"
+  colatitude_deg: 38             # p.17, caption of Supplementary Table 3 ("~38 deg")
+  obliquity_deg: 23.4            # p.17, caption of Supplementary Table 3
+  earth_orbital_beta: 9.9e-5     # p.17, caption of Supplementary Table 3 ("beta_earth ... (9.9E-5)")
+  turntable_period_s: 100        # p.3
+  data_span: June 2012 to June 2013   # p.4, Fig. 3 caption
+
+# Table 1, p.5: "Bounds on non-birefringent photon-sector coefficients of the minimal SME.  Errors are
+# standard 1 sigma of statistical origin.  Values for kappa_e- are given in 10^-18, kappa_o+ in 10^-14
+# and kappa_tr in 10^-10."  Sun-centred celestial equatorial frame.  No covariance is published.
+kappa_e_minus_1e-18:
+  where: Table 1, p.5
+  XY: [-0.7, 1.6]
+  XZ: [-5.5, 4.0]
+  YZ: [-1.9, 3.2]
+  XX-YY: [-1.5, 3.4]
+  ZZ: [-286.0, 279.0]
+kappa_o_plus_1e-14:
+  where: Table 1, p.5
+  XY: [-3.0, 3.4]
+  XZ: [0.2, 1.7]
+  YZ: [-2.0, 1.6]
+kappa_tr_1e-10:
+  where: Table 1, p.5
+  value: -6.0
+  sigma: 4.0
+notes:
+  - "p.6: for sapphire 'the orientation coefficients kappa_e-^jk and the isotropic deviation kappa_tr should be
+    replaced with kappa_e-^jk - 2.25 c^jk and kappa_tr + 1.5 c_00' (c: electron coefficients); the table assumes
+    the electron sector is Lorentz invariant."
+  - "p.8 and Supplementary Table 3 (p.17): kappa_e- comes from the annual-mean (offset) part of each sidereal
+    amplitude, kappa_o+ from the terms at the orbital frequency, kappa_tr from the terms at twice the orbital
+    frequency (second order in the orbital boost)."
+  - "p.8: kappa_e-^ZZ is set by the mean and standard deviation of the amplitude at twice the turntable
+    frequency, which is dominated by a magnetic systematic."

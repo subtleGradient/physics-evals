@@ -1,0 +1,9 @@
+as declared (nothing fitted to SPARC)        all: TENSION  median 2.11 pooled 7.76 | dev pooled 8.79 | holdout: median 2.22 pooled 5.28
+halo-mass shift fitted on dev: -0.50 dex     all: PASS     median 1.91 pooled 5.44 | dev pooled 5.92 | holdout: median 2.07 pooled 4.29
+shift and concentration fitted: -0.50 dex, c = 13.0 all: TENSION  median 2.03 pooled 5.47 | dev pooled 5.91 | holdout: median 1.95 pooled 4.39
+   galaxies/sparc-btfr          declared     FAIL     chi2/dof 4.37 (15.4 sigma)
+   galaxies/sparc-btfr          one number   TENSION  chi2/dof 2.54 (8.8 sigma)
+   galaxies/sparc-btfr          two numbers  TENSION  chi2/dof 2.14 (7.0 sigma)
+   galaxies/kids-lensing-rar    declared     FAIL     chi2/dof 4.57 (7.9 sigma)
+   galaxies/kids-lensing-rar    one number   FAIL     chi2/dof 6.73 (10.7 sigma)
+   galaxies/kids-lensing-rar    two numbers  FAIL     chi2/dof 7.29 (11.3 sigma)

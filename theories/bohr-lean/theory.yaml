@@ -1,0 +1,24 @@
+name: bohr-lean
+version: "0.1"
+kind: historical
+summary: >
+  The same physics as theories/bohr, implemented a second time in Lean 4.  It is
+  here to show that the interface does not care about the language: the two must
+  score identically, and the scoreboard compares the two implementations.
+build:
+  command: [lake, build]
+  creates: .lake/build/bin/bohr
+command: [.lake/build/bin/bohr]
+constants: [alpha, m_e, m_u, c, h, e]
+parameters: []
+observables:
+  atom.level_energy:
+    status: derived
+    module: Main.lean
+    from: [Coulomb attraction, quantized angular momentum L = n h/2pi, frequency condition, reduced mass]
+  atom.ionization_energy:
+    status: postulated
+    module: Main.lean
+    from: [as above for one electron; for two electrons the 1913 ring model]
+references:
+  - "N. Bohr, Philosophical Magazine 26, 1-25 and 476-502 (1913)"

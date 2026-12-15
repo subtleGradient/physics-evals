@@ -1,0 +1,32 @@
+# Numbers typed from C. Sanner et al., "Optical clock comparison for Lorentz symmetry testing",
+# Nature 567, 204 (2019), arXiv:1809.10742v1.
+# PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1809.10742_Sanner-optical-clock-Lorentz-symmetry.pdf
+source: arXiv:1809.10742v1
+experiment:
+  atom: "Yb+ 4f13 6s2 2F7/2"      # two 171Yb+ single-ion clocks on the E3 transition, quantization axes not parallel, p.4
+  colatitude_deg: 37.7            # p.12 (PTB Braunschweig)
+  data_span: April to September 2017, 3.9e6 s of data     # Fig. 2, p.8-9
+  sensitivity_hz: 2.6e+16          # p.4: <T0^(2)>/6m = h x 2.6e16 Hz
+
+# Table 2, p.11, lower part: "Uncorrelated linear combinations of parameters", column "New limits".
+# Coefficients multiply (c_X-Y, c_XY, c_XZ, c_YZ); the printed admixtures of c_TX, c_TY, c_TZ
+# (below 1e-4) are dropped.  One-sigma errors; reduced chi-squared of the fit 1.05 (p.10).
+combinations:
+  where: Table 2, p.11 (lower part, first four rows)
+  rows:
+    - {coefficients: [0.84, -0.01, 0.50, 0.19], value: -0.0e-20, sigma: 1.1e-20}
+    - {coefficients: [-0.09, 0.10, -0.21, 0.97], value: 3.8e-21, sigma: 9.7e-21}
+    - {coefficients: [0.53, 0.03, -0.84, -0.14], value: -2.2e-21, sigma: 9.3e-21}
+    - {coefficients: [-0.00, 0.99, 0.05, -0.09], value: -7.9e-21, sigma: 5.1e-21}
+# Table 2, upper part, column "New limits" (correlated; not used for scoring, kept for the record).
+components:
+  where: Table 2, p.11 (upper part)
+  XX-YY: [0.9e-20, 1.6e-20]
+  XY: [-6.9e-21, 8.0e-21]
+  XZ: [1.3e-20, 1.3e-20]
+  YZ: [1.7e-20, 1.3e-20]
+notes:
+  - "p.3, Eq. (1)-(2): dH = -C0^(2) (p^2 - 3 p_z^2)/(6m), C0^(2) = c_xx + c_yy - 2 c_zz; the coefficients are the
+    electron-photon combination c' = c + k/2."
+  - "p.9: the fit keeps time-dependent terms to first order in the orbital boost and neglects the rotational boost;
+    c_MN is assumed constant in the Sun-centred frame."

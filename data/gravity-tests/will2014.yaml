@@ -1,0 +1,83 @@
+# Numbers typed from C. M. Will, "The Confrontation between General Relativity and Experiment",
+# arXiv:1403.7377v1 (Living Rev. Relativity 17, 4, 2014).
+# PDF: Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf
+# (the lead's brief calls this file 1403.4658; the PDF with that number on this machine is a
+# different paper).  Page numbers are those printed in the PDF.  "where" gives section,
+# equation or table.  Nothing here was typed from memory.
+source: arXiv:1403.7377v1
+
+light_deflection:
+  grazing_coefficient_arcsec: 1.7505        # Eq. (60), p.40: delta theta ~ (1/2)(1+gamma) 1.''7505 for a grazing ray
+  formula: "delta theta = (1/2)(1+gamma) (4 M_sun / d) (1 + cos Phi)/2"      # Eq. (59), p.40
+  measurements:                             # Sec. 4.1.1, p.41; all quoted as gamma - 1 (or (1+gamma)/2)
+    vlbi_3c273_3c279_1995:
+      gamma_minus_1: -8.0e-4
+      sigma: 34.0e-4
+      where: "p.41: 'A 1995 VLBI measurement using 3C273 and 3C279 yielded gamma - 1 = (-8 +- 34) x 10^-4 [224]'"
+    vlba_2009:
+      gamma_minus_1: -2.0e-4
+      sigma: 3.0e-4
+      where: "p.41: 'a 2009 measurement using the VLBA targeting the same two quasars plus two other nearby radio sources yielded gamma - 1 = (-2 +- 3) x 10^-4 [147]'"
+    vlbi_global_2004:
+      half_one_plus_gamma: 0.99992
+      sigma: 0.00023
+      where: "p.41: 'A 2004 analysis of almost 2 million VLBI observations of 541 radio sources, made by 87 VLBI sites yielded (1+gamma)/2 = 0.99992 +- 0.00023' [335]"
+    vlbi_global_2009:
+      gamma_minus_1: -1.6e-4
+      sigma: 1.5e-4
+      where: "p.41: 'A 2009 analysis that incorporated data through 2008 yielded gamma - 1 = (-1.6 +- 1.5) x 10^-4 [219]'"
+  remarks:
+    - "p.41: global VLBI 'measurements are sensitive to the deflection of light over almost the entire celestial sphere (at 90 deg from the Sun, the deflection is still 4 milliarcseconds)'"
+    - "p.42: Hipparcos 'yielded a test at the level of 0.3 percent [150]' (no central value printed; not used)"
+
+shapiro_delay:
+  formula: "delta t = 2 (1+gamma) M_sun ln[(r_earth + x_earth.n)(r_e - x_e.n) / d^2]"     # Eq. (62), p.43 (round trip)
+  cassini_2003:
+    gamma_minus_1: 2.1e-5
+    sigma: 2.3e-5
+    spacecraft_distance_au: 8.43
+    closest_approach_solar_radii: 1.6
+    where: "Sec. 4.1.2, p.43: 'a result gamma - 1 = (2.1 +- 2.3) x 10^-5 ... with the spacecraft at 8.43 astronomical units from the Sun, the distance of closest approach of the radar signals to the Sun was only 1.6 R_sun' [38]"
+    bands_mhz: [7175, 34316]                # p.43: X-band and Ka-band
+
+perihelion:
+  formula: "Delta omega = (6 pi m / p) [ (1/3)(2 + 2 gamma - beta) + (1/6)(2 alpha1 - alpha2 + alpha3 + 2 zeta2) eta + J2 R^2 / (2 m p) ]"   # Eq. (64), p.45
+  mercury:
+    coefficient_arcsec_per_century: 42.98   # Eq. (65), p.45: omega-dot = 42.''98 [ (1/3)(2 + 2 gamma - beta) + 3e-4 J2/1e-7 ]
+    j2_coefficient_per_1e-7: 3.0e-4         # same equation
+    where: "Eq. (65), p.45, 'Substituting standard orbital elements and physical constants for Mercury and the Sun'"
+    modern_discrepancy_arcsec_per_century: 43      # p.45: 'The modern value for this discrepancy is 43 arcseconds per century'
+  solar_j2:
+    value: 2.2e-7
+    sigma: 0.1e-7
+    where: "p.45: 'the latest inversions of helioseismology data give J2 = (2.2 +- 0.1) x 10^-7 [252, 15]'"
+  beta_from_ephemerides:
+    beta_minus_1: -4.1e-5
+    sigma: 7.8e-5
+    where: "p.45: fits to planetary data including Messenger, 'Adopting the Cassini bound on gamma a priori, these analyses yield a bound on beta given by beta - 1 = (-4.1 +- 7.8) x 10^-5' [137, 369]"
+  beta_from_mars:
+    beta_minus_1: 0.4e-4
+    sigma: 2.4e-4
+    where: "p.45: 'A slightly weaker bound beta - 1 = (0.4 +- 2.4) x 10^-4 from the perihelion advance of Mars (again adopting the Cassini bound on gamma)' [202]; not used"
+
+redshift:
+  gravity_probe_a:
+    altitude_km: 10000                      # p.14: 'flown on a rocket to an altitude of about 10,000 km'
+    alpha_limit: 2.0e-4                     # p.14: 'Analysis of the data yielded a limit |alpha| < 2 x 10^-4'
+    where: "Sec. 2.1.3 (tests of local position invariance), pp.13-14 [370]"
+
+gyroscopes:
+  lense_thirring_formula: "Omega_LT = -(1/2)(1 + gamma + alpha1/4) [J - 3 n (n.J)] / r^3"     # Eq. (69), p.49
+  geodetic_formula: "Omega_G = (gamma + 1/2) v x grad U"                                       # Eq. (70), p.51
+  gravity_probe_b:
+    altitude_km: 642                        # p.50: 'an almost perfectly circular polar orbit at an altitude of 642 km'
+    guide_star_declination_deg: 16          # p.50: 'the guide star, which was at a declination of 16 deg relative to the Earth's equatorial plane'
+    gr_geodetic_mas_per_yr: 6630            # p.50 (rounded; the experiment's own paper gives 6606.1, see gpb2011.yaml)
+    gr_frame_dragging_mas_per_yr: 38        # p.50
+  earth_moon_de_sitter: "p.51: 'The predicted precession is about 2 arcseconds per century ... measured to about 0.6 percent using LLR data'"
+
+ppn_limits_table_4:                         # Table 4, p.44
+  gamma_minus_1_time_delay: 2.3e-5
+  gamma_minus_1_light_deflection: 2.0e-4
+  beta_minus_1_perihelion: 8.0e-5
+  beta_minus_1_nordtvedt: 2.3e-4

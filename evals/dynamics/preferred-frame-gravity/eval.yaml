@@ -1,0 +1,80 @@
+id: dynamics/preferred-frame-gravity
+title: Does gravity single out a rest frame or a location?  (post-Newtonian coefficients alpha_1, alpha_2, xi)
+question: >
+  A gravitating system moves at velocity w through the frame in which the theory's medium or
+  background field, if it has one, is at rest.  In that system's own coordinates, by which
+  coefficients does the weak-field metric depend on w (alpha_1, alpha_2), and on the direction
+  to other masses (xi)?
+observable: gravity.preferred_frame
+inputs:
+  regime: >
+    "weak field" (bodies of the solar system) or "neutron star" (the bound comes from pulsars, whose strong
+    internal gravity can change the effective coefficient in some theories).  A label.
+  gravity_to_light_speed_ratio: >
+    (alpha_2 cases only) symmetry-breaking handle; 1 in the real world (dynamics/gw170817-speed measures it to 1e-15).  Limiting
+    speed of the gravitational field divided by the speed of light, both reckoned in the frame where each is
+    isotropic.  If the field of a moving body is the field of a body at rest boosted with the field's own
+    invariant speed r c, while rods and clocks are boosted with c, the potential of a body moving at w is
+    U [1 + (w^2/2c^2)(1 - 1/r^2) cos^2(angle to w) + isotropic], that is alpha_2 = 1/r^2 - 1.
+outputs:
+  alpha_1:
+    unit: "1"
+    meaning: "PPN coefficient alpha_1: the metric of a body at rest in the moving system has g_0i = -(1/2)(alpha_1 - 2 alpha_2) w_i U - alpha_2 w_j U_ij (Will 2014, Box 2; G = c = 1)"
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  alpha_2:
+    unit: "1"
+    meaning: "PPN coefficient alpha_2: g_00 contains -alpha_2 w_i w_j U_ij, so the Newtonian potential of a body is weaker by the fraction alpha_2 w^2 / (2 c^2) along its motion through the frame than across it"
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  xi:
+    unit: "1"
+    meaning: "PPN coefficient xi (preferred-location, 'Whitehead' term -2 xi Phi_W in g_00): anisotropy of local gravity induced by the potential of distant matter"
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Null test on fitted parameters.  The sources give limits, not values with errors: targets are
+    zero and the published limit is used as one standard deviation, which is lenient (theory_laden).
+probes:
+  null_handle: gravity_to_light_speed_ratio
+  jitter: {inputs: [gravity_to_light_speed_ratio], rel: 0.001, cases: 5}
+data:
+  - path: data/dynamics-tests/sep_gdot_frames.yaml
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
+    source: typed from arXiv:1403.7377v1 (Table 4, p.44; Box 2, p.31; p.48), arXiv:0801.1547 (p.4) and arXiv:1802.04303v3 (Eqs. 1.2, 3.8); checked by evals/dynamics/check_typed_numbers.py
+    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014); T. Jacobson, PoS QG-Ph 020 (2007), arXiv:0801.1547; Oost, Mukohyama & Wang, Phys. Rev. D 97, 124023 (2018)"
+theory_laden:
+  - "The outputs are parameters of a framework, not measurements.  Every source on this machine states these
+    bounds as limits on coefficients of the parametrized post-Newtonian (PPN) metric: a metric theory, slow
+    motion, weak fields, and a list of ten allowed potentials.  A theory that is not a metric theory, or
+    whose frame effects are not of that form, cannot be asked this question and should abstain."
+  - "Which frame.  The coefficients multiply the velocity of the system 'relative to the mean rest frame of the
+    universe' (Will, p.47); turning an observed absence of an effect into a limit on a coefficient needs that
+    velocity, and the analyses take the frame of the cosmic microwave background (the solar system moves
+    through it at 370 km/s according to the paper used by lorentz/light-speed-isotropy).  A theory whose
+    medium rests in another frame (say, that of the Galaxy or of the Sun) is bound more weakly, by the
+    square of the ratio of speeds for alpha_2 and by the ratio for alpha_1."
+  - "Limits as standard deviations.  Will's Table 4 prints a 'limit' per parameter with no central value and no
+    confidence level; Oost et al. quote the pulsar limits on alpha_1 and alpha_2 'at 95% confidence' (1e-5 and
+    1e-9, against Will's 7e-5 and 2e-9 from earlier analyses).  For the weak-field alpha_2 (the Sun's spin axis) Will's 2014
+    table has no row; Jacobson's status report quotes 4e-7 from Will's earlier review and Oost et al. round
+    it to 1e-7.  We use Will's numbers and Jacobson's 4e-7, each as one standard deviation around zero.  A theory is therefore failed only
+    beyond five times a published limit."
+  - "How each limit was obtained (Will, Table 4 and pp.47-48).  alpha_1: 'orbital polarization' of the lunar
+    orbit and of the pulsar-white-dwarf binary PSR J1738+0333.  alpha_2 and xi: 'bounding torques on the
+    solitary millisecond pulsars B1937+21 and J1744-1134' (spin precession).  alpha_2 in the weak field:
+    'limiting the effects of any anomalous torque on the spinning Sun over the age of the solar system',
+    which presupposes how the Sun's axis was oriented at the start.  Each rests on a model of the system in
+    which everything else is general relativity."
+  - "Neutron stars.  'Because these later bounds involve systems with strong internal gravity of the neutron
+    stars, they should strictly speaking be regarded as bounds on strong field analogues of the PPN
+    parameters' (Will, p.48).  The input 'regime' says which cases these are; a theory with body-dependent
+    couplings (sensitivities) should answer with its strong-field value there or abstain."
+  - "The handle's kinematic response, |d alpha_2 / d ln r| = 2, is derived for a field whose static potential
+    is boosted with its own invariant speed (eval.yaml, inputs; README).  No such statement exists for alpha_1
+    or xi, so those cases do not carry the handle."
+status_quo_note: >
+  General relativity: all three vanish, because the field equations contain no frame and no length scale,
+  and the field of a moving body is the Lorentz transform of the field of a body at rest.  Einstein-aether
+  theory: alpha_1 = -8(c3^2 + c1 c4)/(2 c1 - c1^2 + c3^2) and a longer expression for alpha_2; with couplings of
+  order 0.1 both are of order 0.1 to 1 unless two combinations are tuned to zero.

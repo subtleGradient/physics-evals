@@ -1,0 +1,15 @@
+# Numbers typed from LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL,
+# "Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A",
+# arXiv:1710.05834 (Astrophys. J. Lett. 848, L13).
+# PDF: Uploads/35_reference-pdfs-3/1710.05834_GW170817-GRB170817A-speed-of-gravity.pdf   (PDF pages)
+source: arXiv:1710.05834
+
+arrival_delay_s: 1.74                       # abstract p.1 and Sec. 4.1 p.6: gamma rays arrive (+1.74 +- 0.05) s after the merger time
+arrival_delay_sigma_s: 0.05
+distance_used_mpc: 26                       # p.6: 'we conservatively use here D = 26 Mpc, the lower bound of the 90% credible interval on luminosity distance derived from the GW signal'
+emission_lag_assumed_s: [0, 10]             # p.6: simultaneous emission for the upper bound; gamma rays emitted 10 s after the GW peak for the lower bound
+speed_difference_fraction:                  # Eq. (1), p.6: -3e-15 <= (v_GW - v_EM)/v_EM <= +7e-16
+  lower: -3.0e-15
+  upper: 7.0e-16
+exotic_emission_window_s: [-100, 1000]      # p.6: 'certain exotic scenarios can extend this time difference window to (-100 s, 1000 s), yielding a 2 orders of magnitude broadening of the allowed velocity range on either side'
+formula: "Delta v / v_EM ~ v_EM Delta t / D"    # p.6

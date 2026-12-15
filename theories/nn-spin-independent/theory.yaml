@@ -1,0 +1,26 @@
+name: nn-spin-independent
+version: "0.1"
+kind: historical
+summary: >
+  The 1933-35 estimate of neutron-proton scattering (Wigner; Bethe and Peierls): a
+  short-range force that does not depend on spin, whose strength is fixed by the
+  binding energy of the deuteron and by nothing else.  It predicts the low-energy
+  cross section with no free number, and is too small by a factor of about two at
+  1 MeV and eight at thermal energies.  The discrepancy is how the spin
+  dependence of the nuclear force (the unbound singlet state) was found.
+command: [python3, main.py]
+constants: [c, hbar, eV, m_p, m_n]
+parameters:
+  - name: deuteron_binding_mev
+    value: 2.224566
+    status: measured
+    note: "binding energy of the deuteron, AME2020 (data/ame2020/mass_1.mas20.txt, line 39: B/A = 1112.2831(2) keV); it is a dev-split case of nuclear/light-nuclei-binding"
+observables:
+  nn.np_total_cross_section:
+    status: derived
+    module: modules/nuclear.py
+    from: [zero-range spin-independent force, bound state at the deuteron energy]
+    note: "sigma = 4 pi / (k^2 + gamma^2), gamma^2 = 2 mu B_d / hbar^2; nothing fitted"
+references:
+  - E. Wigner, Z. Phys. 83, 253 (1933)
+  - H.A. Bethe and R. Peierls, Proc. R. Soc. A 149, 176 (1935)

@@ -1,0 +1,11 @@
+# Rods are rigid and clocks absolute (S1, S4): motion through the fluid shows at order (v/c)^2,
+# exactly as in a rigid ether, whose module is borrowed.
+constants: [c]
+borrows: [ether-rigid]
+observables:
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, from: [S1, S4], borrows: ether-rigid}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, from: [S1, S4], borrows: ether-rigid}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, from: [S1, S4], borrows: ether-rigid}
+  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, from: [S4], borrows: ether-rigid, note: an ideal fluid has no length scale}
+  freefall.eotvos_parameter: {status: derived, module: modules/lorentz.py, from: [S3], note: every body is carried by the same flow}
+  gw.polarization_content: {status: derived, module: modules/lorentz.py, from: [S1], note: a fluid carries longitudinal waves only}

@@ -1,0 +1,67 @@
+id: gravity/cassini-shapiro-delay
+title: Time delay of radio signals passing the Sun (Cassini, 2002)
+question: >
+  Two static stations on opposite sides of a spherical mass exchange a light signal, there and back.
+  When the line of sight moves in from a far impact parameter to a near one, by how much does the
+  round-trip time grow beyond what Euclidean geometry gives for the same stations and the same rays?
+observable: light.shapiro_delay
+inputs:
+  gm_m3_s2: gravitational parameter GM of the body, m^3/s^2
+  emitter_distance_m: distance of the first station from the centre of the body, metres (areal radius R1)
+  reflector_distance_m: distance of the second station, on the other side, metres (areal radius R2)
+  impact_parameter_near_m: impact parameter b of the ray in the near geometry, metres (angular momentum over energy, times c)
+  impact_parameter_far_m: impact parameter of the ray in the far geometry, metres
+outputs:
+  delay_change_us:
+    unit: microseconds
+    meaning: >
+      [T(near) - E(near)] - [T(far) - E(far)], where T is the round-trip time of the signal on a distant
+      static clock and E = 2 [sqrt(R1^2 - b^2) + sqrt(R2^2 - b^2)] / c.  Positive when the signal is delayed.
+    prior: {kind: uniform, lo: -500.0, hi: 500.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [gm_m3_s2, impact_parameter_near_m, impact_parameter_far_m], rel: 0.001, cases: 1}
+data:
+  - path: data/gravity-tests/will2014.yaml
+    sha256: 0f5985a703b9a4b24477fb7aaa144a75113d844d477ea34f1f3cb7cd122d92de
+    source: typed from arXiv:1403.7377v1, Sec. 4.1.2, p.43; pages in the file
+    cite: C. M. Will, Living Rev. Relativity 17, 4 (2014), quoting Bertotti, Iess & Tortora (2003) [38]
+theory_laden:
+  - "The published result is not a delay.  The experiment recorded the Doppler shift of a two-way radio link
+    (the rate of change of the round-trip time) for about a month around the conjunction, and fitted the
+    coefficient (1+gamma) of the logarithmic term of the first-order light-time formula (Will 2014, Eq. 62)
+    inside an orbit determination of the spacecraft: gamma - 1 = (2.1 +- 2.3)e-5.  The target here is that
+    formula's change between two impact parameters, 8 GM/c^3 ln(b_far/b_near) = 90.73 microseconds, times
+    the fitted (1+gamma)/2."
+  - "No absolute delay exists to be measured: 'one does not have access to a Newtonian signal against which
+    to compare the round-trip travel time' (Will, p.43).  Only the change with geometry is observable, and
+    to isolate it the trajectories of the Earth and of the spacecraft must be known from data taken away
+    from conjunction and from equations of motion, which the analysis took from general relativity."
+  - "Convention.  Splitting a light time into a Euclidean part and an excess needs a convention for the
+    positions.  Here: stations by areal radius, rays by impact parameter.  In this convention a post-Newtonian
+    metric with parameter gamma gives [(1+gamma)/2 + 1.5e-4 (gamma - 1)] times the formula for this geometry,
+    plus second-order terms of a few parts in a million (pe_geodesics, gamma = 0, 1/2, 1, 2).  For the
+    measured gamma, within 2e-5 of 1, the extra term is below 1e-8, so the target is unaffected; a theory
+    far from gamma = 1 is shifted by a few parts in 1e4 of its own answer.  In the convention of the orbit-determination programs (isotropic coordinates and the straight
+    chord between the stations) the same physics is split differently, by 3e-4 of the answer for these
+    impact parameters.  A theory must answer in the convention of the question; sdk/python/pe_geodesics.py
+    does so for any static metric."
+  - "Geometry is partly ours.  From the review: spacecraft at 8.43 au, closest approach 1.6 solar radii.
+    Ours: the Earth at 1 au (the date's distance is not given), the far geometry at ten times the near
+    impact parameter, IAU nominal solar radius.  The answer depends on the two station distances only at
+    the level of (b/R)^2 GM/c^3."
+  - "First order against exact.  For this geometry the exact Schwarzschild value exceeds the first-order
+    formula by 2.4e-6 (terms of order (GM)^2/(c^5 b)); the isotropic matrix of the Asymmetric Tensor
+    Preprint exceeds it by 4.3e-6.  3e-6 is added in quadrature to the published 1.15e-5, so the eval
+    does not resolve these second-order differences."
+  - "Plasma.  The solar corona delays radio waves by an amount that depends on frequency; it was removed by
+    combining X-band and Ka-band links.  A theory in which the gravitational delay itself depended on
+    frequency would have been partly absorbed by that correction."
+  - "Motion.  Stations and Sun are taken as static.  The Sun's motion about the barycentre and the velocities
+    of Earth and spacecraft enter the real analysis at first order in v/c."
+status_quo_note: >
+  General relativity gives 8 GM/c^3 ln(b_far/b_near) plus second-order terms: 90.731 microseconds for the
+  geometry asked.  Half of the coefficient comes from the time-time part of the metric and half from the
+  curvature of space; a Newtonian corpuscle, which speeds up near the Sun, arrives early instead.

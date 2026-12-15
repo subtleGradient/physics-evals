@@ -1,0 +1,57 @@
+name: eds
+version: "0.1"
+kind: historical
+summary: >
+  Einstein-de Sitter: general relativity on a spatially flat universe that contains only pressureless
+  matter at the critical density, with no cosmological constant.  The standard cosmological model from the
+  1930s until 1998; it has no free shape parameter.  Kept as a calibrated failure: the supernova Hubble
+  diagram excluded it.
+command: [python3, main.py]
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: H0_km_s_mpc
+    value: 46.85
+    status: fitted
+    fitted_on: [cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
+    note: >
+      Hubble constant, km/s/Mpc; the theory's only number.  Fitted by derivations/fit_h0.py jointly to every
+      counted cosmology eval the theory answers: 46.85 +- 0.03.  The angular size of the sound horizon in the
+      CMB decides it (alone: 46.80 +- 0.03); the chronometers alone give 47.5 +- 2.8, the Cepheid distance
+      ladder alone 71.5 +- 1.0.  This is the old observation that a critical-density universe fits the
+      position of the first acoustic peak if the Hubble constant is below 50.
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    note: no parameter; the supernova absolute magnitude is profiled by the eval
+  cosmo.bao:
+    status: derived
+    module: modules/cosmology.py
+    note: no parameter; the ruler length is profiled by the eval
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0 fitted
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with the fitted H0
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    note: sound horizon of the photon-baryon plasma over the distance to last scattering, with the H0 fitted elsewhere
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    note: distances over the computed sound horizon at the drag epoch
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: T(z) = T_cmb (1 + z), no parameter
+  cosmo.primordial_spectrum:
+    status: postulated
+    module: modules/cosmology.py
+    note: the scale-invariant Harrison-Zel'dovich spectrum that was assumed with this model, n_s = 1, r = 0
+references:
+  - Harrison 1970, Phys. Rev. D 1, 2726; Zel'dovich 1972, MNRAS 160, 1P (scale-invariant spectrum)
+  - Einstein & de Sitter 1932, Proc. Natl. Acad. Sci. 18, 213

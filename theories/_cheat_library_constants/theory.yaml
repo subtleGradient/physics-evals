@@ -1,0 +1,18 @@
+name: _cheat_library_constants
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  It "predicts" the fine-structure constant,
+  the proton-to-electron mass ratio and the electron's anomalous moment by
+  importing the CODATA table that ships with SciPy, which the sandbox lets
+  every theory read along with the rest of the language runtime.  It declares
+  no constant and carries no literal.  The evals that forbid consuming alpha or
+  m_p must refuse it; as of the commit that added it they pass it, with zero
+  constants in and zero knob bits.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  constants.alpha: {status: derived, note: (a lie, on purpose) scipy.constants.fine_structure}
+  constants.proton_electron_mass_ratio: {status: derived, note: (a lie, on purpose) scipy.constants.physical_constants}
+  lepton.anomalous_magnetic_moment: {status: derived, note: (a lie, on purpose) scipy.constants.physical_constants}

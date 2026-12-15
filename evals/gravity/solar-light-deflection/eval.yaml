@@ -1,0 +1,57 @@
+id: gravity/solar-light-deflection
+title: Deflection of radio waves by the Sun (very-long-baseline interferometry)
+question: >
+  A static observer at a given distance from a spherical mass sees a very distant source at a given angle
+  from the centre of the mass.  By what angle is the apparent direction shifted away from the mass,
+  compared with where the source would be seen if the mass were not there?
+observable: light.deflection
+inputs:
+  gm_m3_s2: gravitational parameter GM of the body, m^3/s^2 (the nominal solar value)
+  observer_distance_m: distance of the observer from the centre of the body, metres (areal radius; 1 au)
+  elongation_deg: apparent angle between the centre of the body and the source, degrees (0 to 180)
+outputs:
+  deflection_arcsec:
+    unit: arcsec
+    meaning: shift of the apparent direction of the source away from the body; positive when light is attracted
+    prior: {kind: loguniform, lo: 1.0e-5, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The two cases differ by a factor 430 in size, hence a logarithmic prior; the comparison is then made in
+    log10.  For answers near the measurement that is the same as a linear comparison.  An answer of zero
+    or of the wrong sign is placed at the bottom of the scale and fails by an arbitrarily large amount.
+probes:
+  jitter: {inputs: [gm_m3_s2, observer_distance_m, elongation_deg], rel: 0.001, cases: 2}
+data:
+  - path: data/gravity-tests/will2014.yaml
+    sha256: 0f5985a703b9a4b24477fb7aaa144a75113d844d477ea34f1f3cb7cd122d92de
+    source: typed from arXiv:1403.7377v1, Sec. 4.1.1, pp.40-41; pages in the file
+    cite: C. M. Will, Living Rev. Relativity 17, 4 (2014), quoting Lambert & Le Poncin-Lafitte (2009) [219] and Fomalont et al. (2009) [147]
+theory_laden:
+  - "The published results are not angles.  Each analysis fits the coefficient (1+gamma)/2 that multiplies the
+    first-order post-Newtonian formula (Will 2014, Eq. 59) in a model of group delays over many sources and
+    years: gamma - 1 = (-1.6 +- 1.5)e-4 from global geodetic VLBI through 2008, and (-2 +- 3)e-4 from a VLBA
+    experiment on 3C279 and three other sources.  The targets here are that formula times the fitted
+    coefficient, evaluated at one geometry per experiment.  A theory whose deflection has a different
+    dependence on elongation is therefore tested at two angles only, not against the data."
+  - "Geometry is ours.  Global VLBI observes sources all over the sky and is asked here at 90 degrees from the
+    Sun, where the first-order deflection is 4.07 mas.  The VLBA sources were a few degrees from the Sun (the
+    review does not give the angles) and the result is asked at the limb, 0.2665 degrees from 1 au for the
+    IAU nominal solar radius, where it is the classical 1.75 arcsec (Will prints 1.7505 for his solar
+    radius; ours is 1.7512)."
+  - "First order against exact.  The formula omits terms of relative order GM/(c^2 b): 6e-6 at the limb, less
+    elsewhere.  The errors are 7.5e-5 and 1.5e-4 of the value."
+  - "What the analyses assume besides the deflection law: the solar corona (a dispersive plasma delay, removed
+    with two radio frequencies), the troposphere, the Earth's orientation and the ephemeris of the Earth,
+    source structure, and that the sources have no proper motion.  The observer is taken as static; the
+    aberration due to the Earth's motion (20 arcsec) is removed kinematically by the analyses."
+  - "The two analyses are independent experiments (different arrays, sessions and methods).  An earlier global
+    solution, (1+gamma)/2 = 0.99992 +- 0.00023 (2004), shares its data with the 2009 one and is not used; a
+    1995 measurement, gamma - 1 = (-8 +- 34)e-4, is superseded."
+  - "The Sun is treated as a non-rotating point mass.  Its quadrupole moment changes the limb deflection by
+    about J2 = 2e-7 of itself."
+status_quo_note: >
+  General relativity gives (1 + cos psi)/sin psi times 2GM/(c^2 R): 1.7512 arcsec at the limb and 4.07 mas at
+  quadrature.  Half of it follows from the equivalence principle alone and is what a Newtonian corpuscle of
+  light does; the other half measures the curvature of space.

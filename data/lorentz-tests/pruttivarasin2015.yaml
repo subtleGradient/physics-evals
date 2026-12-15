@@ -1,0 +1,25 @@
+# Numbers typed from T. Pruttivarasin et al., "A Michelson-Morley test of Lorentz symmetry for
+# electrons", Nature 517, 592 (2015), arXiv:1412.2194v2.
+# PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1412.2194_Pruttivarasin-Michelson-Morley-electrons.pdf
+source: arXiv:1412.2194v2
+experiment:
+  atom: "Ca+ 3d 2D5/2"            # pair of 40Ca+ ions, energy difference between |mJ| = 5/2 and 1/2, p.4
+  colatitude_deg: 52.1            # caption of Fig. 1, p.7 (Berkeley)
+  start_utc: [2014, 4, 19, 3.0]   # p.5: "for 23 hours starting from 3:00 AM UTC on 19th April, 2014"
+  duration_h: 23
+  sensitivity_hz_per_C0: -8.9e+15  # Eq. (17), p.20: E(5/2) - E(1/2) = -8.9(2)e15 Hz x C0^(2), for the pair
+
+# Table I, p.11: "uncorrelated combinations" of c_MN in the Sun-centred frame, obtained by
+# diagonalising the covariance matrix of the fit; one-sigma errors scaled by sqrt(chi2_red) = sqrt(1.3).
+# Coefficients multiply (c_X-Y, c_XY, c_XZ, c_YZ) with c_X-Y = c_XX - c_YY.  Column "New limits".
+combinations:
+  where: Table I, p.11
+  rows:
+    - {coefficients: [-0.16, 0.33, -0.92, -0.16], value: 0.1e-18, sigma: 1.0e-18}
+    - {coefficients: [-0.04, -0.32, -0.35, 0.88], value: 2.4e-19, sigma: 7.4e-19}
+    - {coefficients: [0.29, -0.38, -0.73, -0.48], value: 5.9e-19, sigma: 9.5e-19}
+    - {coefficients: [-0.31, -0.65, 0.07, -0.69], value: 0.7e-18, sigma: 1.2e-18}
+notes:
+  - "Eq. (2), p.3: dH = -C0^(2) (p^2 - 3 p_z^2)/(6 m_e); Supplementary p.21: C0^(2) = c_jj - 3 c_33 in the laboratory."
+  - "Methods p.14: the coefficients are differential between electrons and photons, c_jk = kappa_e-^jk / 2 (Eqs. 8-11)."
+  - "Table III, p.23: contributions of the boost-dependent coefficients c_TJ are negligible for a 23-hour measurement."

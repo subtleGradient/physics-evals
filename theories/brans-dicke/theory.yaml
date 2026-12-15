@@ -1,0 +1,25 @@
+name: brans-dicke
+version: "0.1"
+kind: alternative
+summary: >
+  The scalar-tensor theory of Jordan, Fierz, Brans and Dicke: the metric of general relativity plus
+  one massless scalar field that sets the local value of the gravitational constant, with one coupling
+  omega.  Matter couples to the metric alone, so all laboratory physics is as in general relativity; the
+  scalar shows up as a weaker bending of light, a Nordtvedt effect, a drifting G and dipole radiation.
+  As omega goes to infinity the theory becomes general relativity.  It is declared here at omega = 5, a
+  coupling of order one where the scalar matters, as the classic rival of general relativity and a
+  known-wrong comparator: the solar system requires omega > 40,000.
+command: [python3, main.py]
+borrows: [status-quo]
+constants: [c]
+parameters:
+  - name: omega_bd
+    value: 5
+    status: postulated
+    note: >
+      The Brans-Dicke coupling.  Not fitted: chosen of order one on purpose.  gravity/cassini-shapiro-delay
+      bounds it from below (gamma - 1 = -1/(2 + omega), measured (2.1 +- 2.3)e-5: omega > 40,000, Will 2014
+      p.42); dynamics/llr-nordtvedt gives omega > 1/(9e-4) ~ 1,100 at two sigma; dynamics/g-dot a few thousand.
+references:
+  - "C. M. Will, arXiv:1403.7377: Sec. 3.3.2 and Table 3 (PPN parameters), p.46 (Nordtvedt parameter), Sec. 5.4 and Table 6 (binaries)"
+  - "The original papers are not on this machine and are not used: every formula implemented is from Will's review or derived in derivations/."

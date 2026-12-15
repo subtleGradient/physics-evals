@@ -1,0 +1,100 @@
+id: cosmology/sdss-eboss-bao
+title: Baryon acoustic oscillation distances, shape (SDSS, BOSS and eBOSS)
+question: >
+  The acoustic feature in the clustering of galaxies, quasars and intergalactic gas is a ruler of one comoving
+  length, seen across and along the line of sight at six redshifts from 0.15 to 2.33.  How do its angular
+  size and its extent in redshift change with redshift?  Two decades of the Sloan surveys; the length of the
+  ruler is not asked.
+counts: false
+counts_note: >
+  Shown but not summed: the Sloan surveys and DESI map overlapping volumes of the same sky, so their
+  measurements are correlated by an amount nobody has published as a covariance, and DESI DR2 is now the
+  more precise at every redshift.  Kept as an independent instrument and pipeline.
+observable: cosmo.bao
+inputs:
+  z_eff: effective redshift of each measurement (array)
+  quantity: >
+    which distance each element asks for (array of strings): DM_over_rd, the transverse comoving distance
+    (angle subtended by the ruler); DH_over_rd, the radial distance per unit redshift, c/H (redshift extent of the
+    ruler); DV_over_rd, the volume average (z DM^2 DH)^(1/3)
+outputs:
+  distance_over_rd:
+    unit: "1"
+    meaning: >
+      the requested distance divided by the length of the ruler, or in any unit of the theory's choice: one
+      common factor for the whole survey is profiled by the scorer
+    prior: {kind: loguniform, lo: 1.0, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 in log10 after profiling one common scale: 13 numbers, 12 degrees of freedom.  Gaussian
+    approximations throughout, as in the collaboration's own summary test (arXiv:2007.08991, Sec. VI).
+probes:
+  jitter: {inputs: [z_eff], rel: 0.001, cases: 1}
+data:
+  - path: data/sdss-bao/eboss_dr16_table3.yaml
+    sha256: b14914106962d0ca4f7a848401e8cea5c388f8560ac7d23f15a8025d2c50bf96
+    source: typed from arXiv:2007.08991
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991, Table III (page 13)"
+  - path: data/sdss-bao/sdss_DR12_LRG_BAO_DMDH.dat
+    sha256: ccdbe5ad44016ea09e10e30f0178eb75b756417730b7b53c611ac896623c5f81
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR12_LRG_BAO_DMDH_covtot.txt
+    sha256: fd2a67856f0ffa7267cff5245b579dcdb4b5cd461849377a2f8e9582a7679544
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_LRG_BAO_DMDH.dat
+    sha256: b3317e7590799fad71a9a707023d0743c14d87399d6bb4129965d6a5732d91be
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_LRG_BAO_DMDH_covtot.txt
+    sha256: 1a45e106f8e2bbf8742a6c3d4a9c11bdc288801fc6824e0db8cfbab4290f6160
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_QSO_BAO_DMDH.txt
+    sha256: 9d3a43515d009d5c836728d4af1f1d02887fcdd874aba098c597f1f47693bbe6
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_QSO_BAO_DMDH_covtot.txt
+    sha256: c0d8bab47132045139c5bbd0ebfd8464434e1354371ceeeca70bb90ecbcee383
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt
+    sha256: 40cee3a1c9dc58616ba7151ab9d020b0014238249409cd1ace71af14674e37e0
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+  - path: data/sdss-bao/sdss_DR16_LYxQSO_BAO_DMDHgrid.txt
+    sha256: 653e2cea43a742d12090e9b7eacaf74dc7af7d7f6153a1a4c696d6303a7fb952
+    source: https://github.com/CobayaSampler/bao_data
+    cite: "eBOSS Collaboration 2021, arXiv:2007.08991"
+theory_laden:
+  - "The ruler is free.  The data are distances in units of the sound horizon r_d; the scorer profiles one
+    common multiplicative factor (an additive constant in log10, which is why the prior is loguniform), so no
+    theory has to compute r_d or H0 and none is tested on them.  What is tested: the shape of the distance-
+    redshift relation and the ratio of transverse to radial distance at each redshift (Alcock-Paczynski)."
+  - "A standard ruler is assumed to exist: a feature of one fixed comoving length at every redshift, the same
+    along and across the line of sight.  A theory without such a feature, or with a ruler that evolves, has no
+    natural answer."
+  - "Fiducial cosmology.  Redshifts and angles are turned into comoving separations with a fiducial flat
+    Lambda-CDM model, and the acoustic feature is located by dilating a template computed in that model (a
+    linear power spectrum with its own sound horizon).  The measured numbers are the two dilation factors times
+    the fiducial distances.  The collaboration tests that the result does not depend on the fiducial model for
+    models near it and assigns 0.1-0.2% for that; a theory far from Lambda-CDM is outside what was tested."
+  - "Reconstruction.  Before the fit the galaxy field is moved back along displacements computed with a
+    fiducial growth rate and galaxy bias (linear theory of structure growth in general relativity)."
+  - "The covariance is a Gaussian summary of the posteriors, built from mock catalogues generated in the
+    fiducial model, with systematic errors added.  It is linearised in log10 by the scorer; with errors of 0.7-4%
+    this changes the chi2 of a good fit by a few percent (DESI DR2: 10.79 against 10.83 with the exact
+    linear-space profile; DR1: 12.79 against 13.21) and that of a badly failing fit by up to a third."
+  - "Error model, partly ours.  Four blocks (BOSS DR12 at 0.38 and 0.51, eBOSS LRG, eBOSS quasars) use the
+    distributed Gaussian means and covariances.  The Main Galaxy Sample and the two Lyman-alpha measurements
+    use the Gaussian approximations printed in Table III of the collaboration paper, with the D_M-D_H
+    correlation of each Lyman-alpha measurement (-0.48, -0.44) taken from its published likelihood grid.  The
+    collaboration's own fits use the non-Gaussian likelihoods; far from the best fit the two differ."
+  - "The emission-line galaxies (z = 0.85) are left out: their likelihood is 'not well-described by a Gaussian
+    distribution' (arXiv:2007.08991, Sec. III) and is still at 19% of its maximum at the edge of the published
+    table.  A theory that predicts a small D_V there is neither helped nor hurt."
+  - "The two Lyman-alpha measurements (auto-correlation, and cross-correlation with quasars) are treated as
+    independent, as the collaboration's likelihoods do; they share the same forests."

@@ -1,0 +1,71 @@
+id: dynamics/double-pulsar-post-keplerian
+title: Relativistic timing parameters of the double pulsar from its Keplerian orbit (PSR J0737-3039A/B)
+question: >
+  Both neutron stars of this binary were timed as pulsars, so the sizes of both orbits are known,
+  and the orbit is seen almost edge-on.  Kepler's third law then gives both masses without any
+  relativistic effect.  Given that, how fast does the periastron advance, how large is the periodic
+  clock term (time dilation plus gravitational redshift), and how large is the delay of the pulses
+  that pass the companion?
+observable: binary.post_keplerian
+inputs:
+  orbital_period_d: orbital period P_b, days (of 86400 s, barycentric time)
+  eccentricity: orbital eccentricity
+  projected_semi_major_axis_s: x_A = a_A sin(i) / c of pulsar A's orbit, seconds
+  mass_ratio: R = m_A/m_B = x_B/x_A, from the projected orbits of the two pulsars
+  shapiro_shape: s, used here as sin(i) (see theory_laden)
+outputs:
+  periastron_advance_deg_per_yr:
+    unit: deg/yr
+    meaning: secular advance of the longitude of periastron, degrees per Julian year; negative for a retreat
+    prior: {kind: uniform, lo: -100.0, hi: 100.0}
+  einstein_delay_s:
+    unit: s
+    meaning: amplitude gamma of the term gamma sin(u) in the arrival times of pulsar A (u the eccentric anomaly) - the varying part of time dilation plus gravitational redshift of the pulsar clock in the field of B
+    prior: {kind: uniform, lo: -1.0e-2, hi: 1.0e-2}
+  shapiro_range_s:
+    unit: s
+    meaning: range r of the propagation delay -2 r ln(1 - e cos u - s [sin w (cos u - e) + sqrt(1 - e^2) cos w sin u]) of pulsar A's signal in the field of B; G m_B / c^3 in general relativity
+    prior: {kind: uniform, lo: -1.0e-4, hi: 1.0e-4}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One output per case.  The errors are dominated by the inputs (the mass ratio is known to 1e-3),
+    moved to the data side with the response of general relativity; see theory_laden.
+probes:
+  jitter: {inputs: [orbital_period_d, projected_semi_major_axis_s, mass_ratio], rel: 0.001, cases: 3}
+data:
+  - path: data/gravity-tests/binary_pulsars.yaml
+    sha256: 721c8181af3552b3d213e8d2954adf66032b24020846a7cd77706f5a08618de2
+    source: typed from arXiv:2112.06795 (Table IV, p.20; p.22); checked by evals/gravity/check_typed_numbers.py
+    cite: "Kramer et al., Phys. Rev. X 11, 041050 (2021)"
+  - path: data/dynamics-tests/binary_pulsars_extra.yaml
+    sha256: be6e7d023ffe9f1ca5f071992b0cb0ca1c0eeacdd6aad77088a53414ba857393
+    source: typed from the same paper (cross-checks quoted below and used by the unit tests, no target); checked by evals/dynamics/check_typed_numbers.py
+    cite: the same paper
+theory_laden:
+  - "sin(i).  The inclination is taken from the shape parameter of the Shapiro delay, s = 0.999936(+9/-10),
+    which presupposes that the propagation delay exists and is logarithmic in the impact parameter.  A theory
+    without such a delay (scalar gravity, Newton) is being handed an inclination measured with an effect it
+    denies; it may still use the number as geometry.  Independent values in the same paper: 89.3(1) deg from
+    the eclipses of A by B's magnetosphere (sin i = 0.99993), 88.1(5) deg from scintillation (sin i = 0.9994,
+    in tension with s).  Using the scintillation value would raise all masses by 0.15%."
+  - "Mass ratio.  R = x_B/x_A is the ratio of inertial masses 'at least up to 1PN order for boost-invariant
+    gravity theories' (footnote 5 of the paper).  R = 1.0714(11) is from the 2006 analysis; pulsar B has not
+    been visible since 2008."
+  - "Input errors dominate and are moved to the data side with the response of general relativity to each
+    input.  Total errors: periastron advance 0.018 deg/yr (measured: 0.000013); Einstein delay 0.17 microsecond
+    (measured: 0.094); Shapiro range 0.022 microsecond (measured: 0.021).  The three cases share the error of
+    R and are scored as independent; for a theory that matches all three this overstates the information by
+    less than one degree of freedom."
+  - "Timing model.  The three targets are parameters of the Damour-Deruelle timing model fitted to 16 years of
+    arrival times, referred to the solar-system barycentre with a general-relativistic ephemeris.  The
+    Einstein delay is separable from the Roemer delay only because the periastron advances; the measured
+    advance contains second-order and spin-orbit parts at 3e-5, far below the errors used here."
+  - "Neutron stars are strongly self-gravitating.  The question treats them as point masses whose inertial
+    masses are what Kepler's law gives."
+status_quo_note: >
+  General relativity at first post-Newtonian order with the Kepler masses (1.3378, 1.2487 solar masses):
+  16.897 deg/yr, 0.38397 ms, 6.150 microseconds, against 16.899323, 0.384045 and 6.162 measured.
+  Newtonian gravity with absolute time: no advance, no clock term; scalar gravity: a retreat of one sixth
+  and no propagation delay.

@@ -1,0 +1,47 @@
+# Dynamics pack (evals/dynamics): scalar gravity where gravity moves.  Owner: pk-dynamics.  No parameters.
+constants: [day, julian_year]
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from: ["vacuum field equation box(phi) = 0", "null cones of a conformally flat metric are those of Minkowski space"]
+    note: zero; the waves are scalar (the Lorentz pack's gw-polarization eval asks about that)
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["linearity of the field equation for point masses", "null cones of a conformally flat metric"]
+    note: zero, because neither signal is delayed
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["static solution phi = 1 - GM/(r c^2)"]
+    note: zero in the Newtonian limit
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["point masses in g = phi^2 eta: box(phi) = 4 pi G sum m sqrt(1 - v^2) delta^3, a linear massless scalar field",
+           "monopole-plus-quadrupole radiation formula derived in the module docstring (no source on this machine prints it)"]
+    note: >
+      One sixth of the Einstein rate for a circular orbit.  Answers only where the mass ratio and the
+      inclination are given (the double pulsar); abstains for PSR B1913+16, whose measured periastron advance
+      has the wrong sign for this theory.
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    from: ["PPN gamma = -1, beta = 1/2 of the static solution", "Will 2014 Eq. (64) for the two-body advance", "null cones of flat spacetime"]
+    note: periastron retreats at one sixth of the Einstein rate; Einstein delay as in general relativity; no Shapiro delay
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from: ["eta = 4 beta - gamma - 3 (Will 2014, Eq. 66) with beta = 1/2, gamma = -1"]
+    note: zero; scalar gravity obeys the strong equivalence principle
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    from: ["constant coupling, strong equivalence principle"]
+    note: zero
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from: ["Lorentz covariance of the field equation for point masses with the invariant speed of matter"]
+    note: alpha_1 = alpha_2 = xi = 0; alpha_2 = 1/r^2 - 1 if the scalar field had its own limiting speed

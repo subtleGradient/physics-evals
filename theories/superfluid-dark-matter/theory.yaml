@@ -1,0 +1,133 @@
+name: superfluid-dark-matter
+version: "0.1"
+kind: continuum
+summary: >
+  Berezhiani and Khoury's superfluid dark matter (2015): dark matter is a light boson that condenses into a
+  superfluid inside galaxies.  The condensate's phonons couple to baryons and mediate an extra force
+  sqrt(a0 g_N) on them; its equation of state P ~ rho^3 gives halos a finite radius and a flat core.
+  Photons do not couple to the phonons.  On cosmological scales and in clusters the particles behave as cold
+  dark matter, and gravity is general relativity throughout: those sectors are borrowed from status-quo.
+command: [python3, main.py]
+constants: [c, G, hbar, eV, pc, GM_sun, k_B, T_cmb, m_p, m_n, m_e, m_u, day, julian_year]
+borrows: [status-quo]
+parameters:
+  - name: m_eV
+    value: 0.6
+    status: postulated
+    note: >
+      mass of the dark-matter particle, eV.  The fiducial value of Berezhiani & Khoury 2015 AS RECALLED FROM MEMORY;
+      the paper is not on this machine and the value needs checking.  Enters the condensate's equation of state.
+  - name: Lambda_meV
+    value: 0.2
+    status: postulated
+    note: >
+      scale of the phonon Lagrangian, meV.  Fiducial value of the paper AS RECALLED FROM MEMORY; needs checking.
+  - name: a0_m_s2
+    value: 1.2e-10
+    status: postulated
+    note: >
+      critical acceleration a0 = alpha^3 Lambda^2 / M_Pl of the phonon force, m/s^2.  The paper fixes its coupling
+      alpha so that this equals the canonical MOND value (1.2e-10, quoted in Brouwer et al. 2021, Sect. 2.3, which is
+      on this machine); that the paper does so is recalled from memory.  With Lambda = 0.2 meV it means alpha = 2.5.
+      Not fitted to any data here.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: width of the prior on the per-galaxy stellar mass-to-light scale, used only when an eval offers calibration data
+  - name: Omega_m
+    value: 0.295
+    status: fitted
+    fitted_on: ["as in theories/status-quo/observables.d/_shared.yaml"]
+    note: "flat Lambda-CDM matter density; copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: H0_km_s_mpc
+    value: 68.85
+    status: fitted
+    fitted_on: ["as in theories/status-quo/observables.d/_shared.yaml"]
+    note: "Hubble constant, km/s/Mpc; copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: "effective number of neutrino species; copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: n_s
+    value: 0.965
+    status: fitted
+    fitted_on: ["as in theories/status-quo/observables.d/cosmology.yaml"]
+    note: "scalar spectral index; copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_pivot_mstar_msun
+    value: 3.981e+10
+    status: fitted
+    fitted_on: ["abundance matching (Moster et al. 2018) as refitted by Genzel et al. 2020, Eq. A13"]
+    note: "stellar-to-halo mass relation, pivot stellar mass; copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_norm
+    value: 1.507
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_norm_z
+    value: -0.124
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_slope_low
+    value: -0.621
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_slope_low_z
+    value: -0.059
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_slope_high
+    value: 1.055
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_slope_high_z
+    value: 0.838
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+  - name: smhm_slope_high_zz
+    value: -3.083
+    status: fitted
+    fitted_on: ["as smhm_pivot_mstar_msun"]
+    note: "copied from theories/status-quo (value as of 2026-12-15; derivations/check_borrowed_numbers.py fails if the two differ)"
+observables:
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: status-quo
+    from: ["phonon force sqrt(a0 g_N) on baryons inside the condensate", "condensate: Lane-Emden sphere of index 1/2 from P = rho^3/(12 Lambda^2 m^6)", "halo mass from abundance matching (choice of this implementation)"]
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from: ["phonon force sqrt(a0 g_N) added to the Newtonian pull of the baryons", "the condensate's own gravity neglected"]
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: status-quo
+    from: ["as galaxy.rotation_curve, at the outermost measured radius"]
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: status-quo
+    from: ["photons do not couple to the phonons", "lens = baryonic point mass + zero-temperature condensate of the abundance-matching halo mass", "thin-lens projection (routine borrowed)"]
+    note: no normal-phase envelope beyond the condensate's edge and no neighbours are modelled
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    note: abstains; the ratio depends on the baryonic acceleration at the Einstein radius, which the question does not give
+  orbit.anomalous_acceleration:
+    status: postulated
+    module: modules/relativity.py
+    borrows: status-quo
+    from: ["the paper's argument that the condensate loses coherence near a star, so that no phonon force acts in the solar system (recalled from memory, criterion not re-derived)", "general relativity with a cosmological constant otherwise"]
+references:
+  - "L. Berezhiani and J. Khoury, Phys. Rev. D 92, 103510 (2015), arXiv:1507.01019, 'Theory of dark matter superfluidity' (not on this machine; everything attributed to it here is from memory)"
+  - "L. Berezhiani, B. Famaey and J. Khoury, JCAP 09 (2018) 021, arXiv:1711.05748 (finite-temperature model and other fiducial values; not on this machine, not implemented)"
+  - "T. Mistele, S. McGaugh and S. Hossenfelder, JCAP 2023, 004, arXiv:2303.08560, 'Superfluid dark matter in tension with weak gravitational lensing data' (reference [35] of arXiv:2310.15248, which is on this machine; the paper itself is not)"
+  - "M. M. Brouwer et al., Astron. Astrophys. 650, A113 (2021), arXiv:2106.11677 (on this machine): the canonical a0"
+  - "R. Genzel et al., arXiv:2006.03046, Eq. A13 (on this machine): the stellar-to-halo mass relation, through theories/status-quo"

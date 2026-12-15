@@ -1,0 +1,57 @@
+id: particle/r-ratio-continuum
+title: Hadron production in electron-positron annihilation, away from resonances (PDG compilation of R)
+question: >
+  An electron and a positron annihilate at a given centre-of-mass energy.  How often
+  do they make hadrons, in units of the rate at which point-like QED would make a
+  muon pair?  Asked in four energy windows between 2 and 64 GeV that contain no
+  narrow resonance and no flavour threshold.
+observable: collider.r_ratio
+inputs:
+  sqrt_s_gev: centre-of-mass energies of the points of one window, GeV (array; repeated values are different experiments)
+outputs:
+  r_hadrons:
+    unit: "1"
+    meaning: R = sigma(e+ e- -> hadrons) / (4 pi alpha(s)^2 / 3 s) at each sqrt_s_gev, radiatively corrected as in the PDG compilation
+    prior: {kind: loguniform, lo: 0.1, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published errors at face value, so the verdict is the default p-value rule.
+    The correlation model is ours (see theory_laden and README); the README gives
+    the chi-squared of the reference calculation under the alternative reading.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [sqrt_s_gev], rel: 0.001, cases: 4}
+data:
+  - path: data/pdg-hadronic-2022/rpp2022-hadronicrpp_page1001.dat
+    sha256: 536fb5084d344b27fc58994ddc4b98fa7be0942668a87ed149a6cb27bbb93b12
+    source: https://pdg.lbl.gov/2022/hadronic-xsections/
+    cite: "Particle Data Group (R. L. Workman et al.), PTEP 2022, 083C01, 'Plots of cross sections and related quantities'; compilation described in Ezhela, Lugovsky & Zenin, arXiv:hep-ph/0312114"
+theory_laden:
+  - "R is not a ratio of two measured rates.  The numerator is each experiment's hadronic cross section after
+    it removed initial-state radiation and vertex corrections with QED; the denominator is the computed
+    point-like QED cross section 4 pi alpha(s)^2 / 3s with the running alpha.  The eval therefore assumes QED
+    for the muon pair and for the radiative corrections."
+  - Hadronic event selection efficiencies were computed by each experiment with Monte Carlo
+    models of quark and gluon fragmentation tuned to its own data.  A theory in which hadrons are made
+    differently would predict different efficiencies; the published R cannot be re-reduced here.
+  - Backgrounds subtracted by the experiments assume the standard rates for tau pairs and for two-photon
+    processes.  Between the J/psi and the psi(2S) the KEDR points have the radiative tails of both resonances
+    subtracted with Breit-Wigner shapes.
+  - At PETRA, PEP and TRISTAN energies some experiments applied electroweak radiative corrections computed in
+    the Standard Model to quote a lowest-order R.  Those corrections are small compared with the
+    normalization errors, but the direction of the assumption is towards the Standard Model.
+  - "The windows were chosen knowing where the resonances are (README: what was excluded and why).  A theory
+    is not asked about the resonance regions here; that is a narrowing of the question, not a test passed."
+  - "Error model v1.  Statistical errors uncorrelated.  The file's normalization error fully correlated within
+    a publication.  The file's 'point-to-point' systematic error treated as fully correlated within a
+    publication that quotes no separate normalization error (the file's header says that varying normalization
+    errors were put in that column) and as uncorrelated otherwise.  No correlation between publications, or
+    between the windows, although several experiments shared luminosity methods and fragmentation models."
+  - For the publication coded ANASHIN 18A (KEDR) the file's 'sys(ptp,%)' column is read as an absolute error
+    (data/pdg-hadronic-2022/PROVENANCE.md); the paper itself was not available to check.
+status_quo_note: >
+  Quarks with three colours and fractional charges give a step function, 3 x (sum of squared charges), which
+  perturbative QCD raises by about alpha_s/pi and Z exchange raises further above 40 GeV.  One number, alpha_s(M_Z),
+  is adjusted, and not on these data.  The same quark model with one colour is low by a factor of three.

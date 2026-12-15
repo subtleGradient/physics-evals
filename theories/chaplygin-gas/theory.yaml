@@ -1,0 +1,88 @@
+name: chaplygin-gas
+version: "0.1"
+kind: continuum
+summary: >
+  The generalized Chaplygin gas as a single dark fluid: besides baryons and radiation the universe holds one
+  perfect fluid with p = -A / rho^alpha, which dilutes like pressureless matter early and tends to a
+  cosmological constant late.  General relativity on a flat homogeneous background.  Two numbers for the
+  fluid (A_s, alpha) and H0; alpha = 0 is exactly the background of flat Lambda-CDM.  Background only.
+command: [python3, main.py]
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: A_s
+    value: 0.706
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      A / rho_0^(1 + alpha): minus the fluid's pressure over its density today, and the weight of its constant
+      part.  Joint fit (derivations/fit_cosmology.py, output in fit_cosmology.out) 0.706 +- 0.015, correlated
+      +0.92 with alpha.  At alpha = 0 the same data give 0.740, which is Lambda-CDM's Omega_Lambda / (1 - Omega_b - Omega_r).
+  - name: alpha
+    value: -0.13
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      exponent of the equation of state p = -A / rho^alpha.  Joint fit -0.13 +- 0.05: the data prefer a
+      negative value over alpha = 0 (flat Lambda-CDM) by Delta chi2 = 5.5 for the one extra number, and exclude
+      the original Chaplygin gas (alpha = 1) by Delta chi2 = 216.
+  - name: H0_km_s_mpc
+    value: 68.62
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      Hubble constant, km/s/Mpc; joint fit 68.63 +- 0.44.  As in Lambda-CDM the CMB acoustic angle ties it
+      to the shape parameters, and the Cepheid distance ladder (which alone wants about 73) is misfitted.
+  - name: omega_b_h2
+    value: 0.02237
+    status: measured
+    source: "Planck Collaboration 2020 (arXiv:1807.06209), Table 2, TT,TE,EE+lowE+lensing: Omega_b h^2 = 0.02237 +- 0.00015"
+    note: >
+      physical baryon density.  Baryons are not part of the dark fluid and dilute as a^-3.  This is the value the
+      evals cosmology/planck2018-acoustic-scale and cosmology/desi-dr2-bao-absolute hand out as an input; where
+      an eval supplies it, the input is used instead.  It was obtained by Planck within Lambda-CDM.
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: >
+      effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes
+      (arXiv:1807.06209, abstract); the same number as in theories/status-quo.
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["p = -A / rho^alpha", energy conservation, Friedmann equation, flatness]
+    note: shape fixed by A_s and alpha (fitted); the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["p = -A / rho^alpha", energy conservation, Friedmann equation, flatness]
+    note: shape fixed by A_s and alpha (fitted); the eval profiles the scale
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: [sound horizon of the photon-baryon plasma at the drag epoch]
+    note: the ruler is computed from T_cmb, N_eff, the early matter-like density of the fluid, H0 and the baryon density and drag redshift given by the eval
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0, A_s and alpha fitted
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: one of the numbers the three parameters are fitted to
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, "photon number conserved (the fluid does not couple to light)"]
+    note: T(z) = T_cmb (1 + z), no parameter
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+references:
+  - "A. Kamenshchik, U. Moschella and V. Pasquier, Phys. Lett. B 511, 265 (2001) (the Chaplygin gas as dark energy; not on this machine, cited from memory)"
+  - "M. C. Bento, O. Bertolami and A. A. Sen, Phys. Rev. D 66, 043507 (2002) (the generalized gas, p = -A/rho^alpha; not on this machine, cited from memory)"

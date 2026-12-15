@@ -1,0 +1,10 @@
+# Owner: pk-atomic.
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    note: abstains with the reason; a classical Kepler atom has a continuum of energies and is unstable against radiation
+  atom.ionization_energy:
+    status: derived
+    module: modules/atomic.py
+    note: abstains with the reason, as above

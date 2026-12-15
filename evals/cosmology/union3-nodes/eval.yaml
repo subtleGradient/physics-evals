@@ -1,0 +1,54 @@
+id: cosmology/union3-nodes
+title: Type Ia supernova Hubble diagram, shape (Union3, 22 published redshift nodes)
+question: >
+  How does the apparent brightness of Type Ia supernovae change with redshift between z = 0.05 and 2.26?
+  The Union3 compilation (2087 supernovae) as its authors publish it: distance moduli at 22 redshift nodes
+  with their covariance.  The absolute brightness is not asked.
+observable: cosmo.distance_modulus
+counts: false
+counts_note: >
+  Shown but not summed: most of its supernovae are already counted in cosmology/pantheonplus-nodes (about 97%
+  of Pantheon+ was considered for Union3).  Kept because it is an independent analysis framework (Bayesian
+  hierarchical model instead of BBC) whose compression is the authors' own.
+inputs:
+  z_cmb: cosmological redshift of each supernova, CMB frame, corrected for peculiar velocity (array)
+  z_hel: heliocentric redshift of the same supernova, as observed; it enters only the (1 + z) factor of the luminosity distance (array)
+outputs:
+  mu_mag:
+    unit: mag
+    meaning: distance modulus 5 log10(d_L) of each supernova, up to one additive constant common to all (the scorer profiles it)
+    prior: {kind: uniform, lo: 30.0, hi: 50.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the published 22 x 22 covariance after profiling one additive constant: 21 degrees of freedom,
+    as in Table 9 of the paper (SN DoF = 22 - N_fit).
+probes:
+  jitter: {inputs: [z_cmb], rel: 0.001, cases: 1}
+data:
+  - path: data/union3/lcparam_full.txt
+    sha256: a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7
+    source: https://github.com/CobayaSampler/sn_data (Union3/), as distributed by the Union3 authors
+    cite: "Rubin et al. 2023 (arXiv:2311.12098), Sec. 5.1 and Fig. 25"
+  - path: data/union3/mag_covmat.txt
+    sha256: 64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146
+    source: https://github.com/CobayaSampler/sn_data (Union3/)
+    cite: "Rubin et al. 2023 (arXiv:2311.12098), Sec. 5.1"
+theory_laden:
+  - "Compression (the authors').  The nodes are the posterior median and covariance of 'additive, interpolated
+    perturbations as a function of redshift from a flat Lambda-CDM model with Omega_m = 0.3', interpolated
+    with 'a second-order spline that is fixed to zero at z = 0' (Rubin et al. 2023, Sec. 5.1).  The standard
+    model is the expansion point: a theory far from it is represented less exactly than one near it, and
+    below the first node (z = 0.05) the shape is that of the reference.  The authors verify the compression
+    only for wCDM models."
+  - "The node values come from a Bayesian hierarchical model (UNITY1.5) with priors on standardisation,
+    selection, host-mass and calibration parameters; the covariance is a posterior covariance, treated here as Gaussian."
+  - "Standardisation of each supernova (SALT3 light-curve parameters, colour and stretch relations that may
+    differ by sample and host mass) is fitted simultaneously with the node values.  Luminosity evolution with
+    redshift beyond those terms is not allowed for."
+  - "The absolute magnitude (equivalently H0) is profiled by the scorer: the published node covariance has
+    a common mode of 0.09 mag, which makes every node look uncertain although the shape is known to 0.01-0.03 mag.
+    The closeness score, which ignores correlations, therefore understates what this eval measures."
+  - "About 97% of the Pantheon+ supernovae were also considered for Union3 (Rubin et al. 2023, caption of Fig. 26):
+    the two compilations are different analyses of largely the same objects."

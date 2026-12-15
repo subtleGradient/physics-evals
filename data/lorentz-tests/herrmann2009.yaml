@@ -1,0 +1,70 @@
+# Numbers typed from S. Herrmann et al., "Rotating optical cavity experiment testing Lorentz
+# invariance at the 10^-17 level", Phys. Rev. D 80, 105011 (2009), arXiv:1002.1284v1.
+# PDF: Uploads/35_reference-pdfs-3/1002.1284_Herrmann-rotating-optical-cavity-Lorentz.pdf
+# Page numbers are those of the arXiv PDF.
+source: arXiv:1002.1284v1
+experiment:
+  cavities: two crossed vacuum Fabry-Perot resonators in one block of fused silica   # p.1, Sec. I
+  wavelength_nm: 1064            # p.1
+  turntable_period_s: 45         # p.2
+  data_span: May 2007 to June 2008, 64 sidereal days of data, more than 130 000 rotations   # p.2, p.4
+  colatitude_deg: 37             # p.8, caption of Table III ("chi = 37 deg ... Berlin laboratory")
+  obliquity_deg: 23              # p.8, caption of Table III ("eta = 23 deg")
+
+# Robertson-Mansouri-Sexl fit, Sec. II B, p.7: "(beta + delta - 1/2) = (4 +- 8) x 10^-12".
+# The preferred frame is the CMB; the laboratory velocity is the Sun's 370 km/s plus the Earth's
+# orbital 30 km/s (annual modulation fitted).  In this notation Lorentz invariance is 0 and the
+# Galilean transformation (beta = delta = 0) is -1/2.
+rms_fit:
+  parameter: beta + delta - 1/2
+  value: 4.0e-12
+  sigma: 8.0e-12
+  where: Sec. II B, p.7
+  sun_speed_cmb_kms: 370.0        # p.7
+  apex_right_ascension_deg: 100.0 # p.7 and p.8 (Table III caption) "psi = 100 deg right ascension"
+  apex_declination_deg: -7.0      # p.7 and p.8 "phi = -7 deg declination"
+  earth_orbital_speed_kms: 30.0   # p.7
+  note: >
+    The printed right ascension (100 deg) is suspected to be a misprint: the declination agrees with
+    the CMB dipole apex, the right ascension does not (the apex lies near 11 h).  No file on this
+    machine gives the dipole direction, so evals that need the direction treat the right ascension
+    as unknown (see evals/lorentz/_shared.py, cmb_direction_scan).
+
+# Mean values and standard errors of the sidereal modulation amplitudes of the 2 omega_tt beat
+# signal, Eqs. (6)-(7); caption of Fig. 4, p.5; "all values x 10^-18".  64 one-day values each.
+# The caption prints "Cc1 = -9, 9 +- 7.2" and "Sc1 = -2, 7 +- 8.1" with decimal commas.
+modulation_amplitudes_1e-18:
+  where: caption of Fig. 4, p.5
+  C0:  [-0.2, 11.7]
+  Cs1: [15.5, 6.0]
+  Cc1: [-9.9, 7.2]
+  Cs2: [-1.5, 6.6]
+  Cc2: [4.0, 6.6]
+  S0:  [-10.2, 14.4]
+  Ss1: [-3.1, 6.4]
+  Sc1: [-2.7, 8.1]
+  Ss2: [-5.0, 6.2]
+  Sc2: [-5.5, 6.7]
+
+# Table I, p.7: photon-sector coefficients of the minimal SME, one-sigma errors, "all values x 10^-17".
+# Not used for scoring (no covariance is published and the errors are about 1.6 times smaller than
+# the amplitude table above implies); kept for the cross-check in evals/lorentz/README.md.
+sme_kappa_e_minus_1e-17:
+  where: Table I, p.7
+  XY: [-0.31, 0.73]
+  XZ: [0.54, 0.70]
+  YZ: [-0.97, 0.74]
+  XX-YY: [0.80, 1.27]
+  ZZ: [-0.04, 1.73]
+
+# Table III, p.8: amplitudes in the Robertson-Mansouri-Sexl model, in units of
+# (beta + delta - 1/2) v_c^2/c^2, for a velocity of right ascension psi and declination phi:
+#   C0  = (1/2) g0 (-1 + 3 cos 2phi)        g0 = (1/4) sin^2 chi
+#   Cs1 = -g1 sin psi sin 2phi              g1 = (1/2) sin chi cos chi
+#   Cc1 = -g1 cos psi sin 2phi              g2 = (1/4)(1 + cos^2 chi)
+#   Cs2 = -g2 sin 2psi cos^2 phi            g3 = -(1/2) sin chi
+#   Cc2 = -g2 cos 2psi cos^2 phi            g4 = (1/2) cos chi
+#   S0 = 0, Ss1 = (g3/g1) Cc1, Sc1 = -(g3/g1) Cs1, Ss2 = -(g4/g2) Cc2, Sc2 = (g4/g2) Cs2
+# (the annual terms of the table, of relative size v_orbit/v_c, are not transcribed).
+# evals/lorentz/_shared.py reproduces these ten expressions from C = -(P/2)(n.M.n - e.M.e),
+# S = -P n.M.e with M = v v^T/c^2, n and e the local north and east unit vectors.

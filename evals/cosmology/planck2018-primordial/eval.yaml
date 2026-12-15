@@ -1,0 +1,51 @@
+id: cosmology/planck2018-primordial
+title: Tilt of the primordial spectrum and the limit on tensor modes (Planck 2018)
+question: >
+  The density fluctuations the universe started with were nearly, but not exactly, the same on all scales.
+  By how much does their power change with scale (the spectral index n_s, where 1 means no change), and how
+  strong are primordial gravitational waves relative to them (the tensor-to-scalar ratio r)?
+observable: cosmo.primordial_spectrum
+inputs:
+  pivot_k_per_mpc: comoving wavenumber at which the quantity is defined, 1/Mpc
+outputs:
+  n_s:
+    unit: "1"
+    meaning: scalar spectral index, 1 + d ln P_R / d ln k of the primordial curvature power spectrum at the pivot
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+  r:
+    unit: "1"
+    meaning: ratio of the primordial tensor to scalar power at the pivot; zero if the theory has no primordial gravitational waves
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Two cases, one number each.  n_s has a published Gaussian error.  The limit on r is turned into a
+    Gaussian centred on zero (see theory_laden); it matters only to theories that predict tensor modes.
+probes: {}
+data:
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: typed from arXiv:1807.06209
+    cite: "Planck Collaboration 2020, A&A 641, A6 (arXiv:1807.06209): Table 2 and Eq. (21) for n_s, Eq. (44) for r"
+theory_laden:
+  - "n_s is not observed.  It is one of the six parameters of the base Lambda-CDM model fitted to the Planck
+    temperature, polarisation and lensing spectra.  The fit assumes a power-law primordial spectrum, adiabatic
+    Gaussian initial conditions, general relativity with cold dark matter, three neutrino species (one of
+    0.06 eV), standard recombination and a flat universe, and it transfers the primordial spectrum to the
+    sky with the linear perturbation theory of that model.  A theory with different transfer physics cannot
+    take this number as a measurement of its own primordial tilt."
+  - "The value moves when the model is extended (Planck 2018 VI, Table 5): 0.9659 +- 0.0041 with tensors,
+    0.9641 +- 0.0044 with running, 0.9589 +- 0.0084 with a free number of relativistic species, 0.950 +- 0.011
+    with both of the last two; 0.9665 +- 0.0038 when BAO data are added.  The error used here (0.0042) is the
+    base-model one and understates the model dependence by about a factor of two."
+  - "Error model for r, ours.  Planck with BICEP2/Keck 2015 and BAO gives r_0.002 < 0.058 at 95% (Eq. 44).  The
+    eval scores it as a measurement r = 0 +- 0.0296, the Gaussian centred on zero whose positive half has 95%
+    of its weight below 0.058 (0.058/1.96).  The true posterior is not on this machine; it is not centred
+    exactly on zero and its tail is not Gaussian.  The tensor limit comes from B-mode polarisation and
+    assumes the standard tensor transfer function and the inflationary consistency relation for the tensor tilt."
+  - "Pivot scales differ: n_s at k = 0.05/Mpc, r at k = 0.002/Mpc, as published."
+status_quo_note: >
+  In the standard model n_s is a fitted parameter, fitted to the very data this eval quotes, and r = 0 is an
+  assumption of the base model.  A status-quo answer is a restatement, and the scoreboard should show it as
+  fitted.  The eval exists for theories that derive these numbers.

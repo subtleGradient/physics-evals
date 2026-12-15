@@ -1,0 +1,68 @@
+id: lorentz/gw-polarization
+title: Polarization content of gravitational waves from compact binaries (LIGO-Virgo-KAGRA null-stream test)
+question: >
+  Which polarizations do the gravitational waves of a coalescing compact binary carry - tensor
+  (transverse, helicity 2), vector, scalar (breathing or longitudinal)?  Asked as: if your waves have
+  no tensor part, which of the three tensor-less classes are they in?
+observable: gw.polarization_content
+inputs:
+  source_class: kind of source ("compact binary coalescence" for the scored case)
+outputs:
+  no_tensor_scalar_only:
+    unit: "1"
+    meaning: 1 if the theory's waves are purely scalar (breathing and/or longitudinal), else 0
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  no_tensor_vector_only:
+    unit: "1"
+    meaning: 1 if they are purely vector, else 0
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  no_tensor_vector_and_scalar:
+    unit: "1"
+    meaning: 1 if they are vector plus scalar with no tensor part, else 0
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    A one-hot answer.  All three zero means "tensor modes are present" (alone or mixed), which the released
+    products cannot tell from pure tensor.  sigma of each output is 1/sqrt(-2 ln B) of that hypothesis
+    against pure tensor, so a theory in a tensor-less class gets exactly chi2 = -2 ln B.  Answers other
+    than 0 or 1 have no meaning.  See the README for the categorical scoring this stands in for.
+selftest:
+  noise: expected
+  reason: >
+    The data choose among seven discrete hypotheses and carry under three bits; one random draw from the
+    prior is not excluded at five sigma a third of the time.  The expected chi-squared of a draw (49 for
+    3 numbers) is.
+data:
+  - path: data/lvk-gwtc5-tgr-pol/pre_o4a_pol_log_bayes_factor.json
+    sha256: e4ec6d55c7261564d8b31af4a95da599d01672a32190e948ee91f2b544b610d5
+    source: "POL.tar.gz of the data release of 'GWTC-5.0: Tests of General Relativity' (Zenodo record 21454847), Uploads/33_lvk-tests-of-gr-polarization/"
+    cite: LIGO Scientific, Virgo and KAGRA Collaborations, GWTC-5.0 tests of general relativity, data release
+  - path: data/lvk-gwtc5-tgr-pol/o4a_pol_log_bayes_factor.json
+    sha256: 7aa09fda0d692b6f17f4a26f7659ff1531b0ed7f04660b27c7ac23830423004b
+    source: same archive
+    cite: same
+  - path: data/lvk-gwtc5-tgr-pol/o4b_pol_log_bayes_factor.json
+    sha256: ae2ffc0ed000eb4adefd648d8e06ea3f5e297f6a3b2c9c7042115bb2c5c7f553
+    source: same archive
+    cite: same
+theory_laden:
+  - "The numbers are Bayes factors from the collaboration's null-stream analysis: for each event the detector
+    network's antenna patterns for an assumed polarization class are projected out and the evidence for what
+    remains is compared.  Sky position and time of each event come from the standard (tensor, general-
+    relativistic template) analysis."
+  - "Waveform-independent but not prior-independent: each Bayes factor depends on the priors of the analysis
+    for the unmodelled polarization amplitudes; the release gives no way to vary them."
+  - "Waves of every polarization are assumed to travel at the speed of light and to arrive with the delays
+    between detectors that follow from that."
+  - "Summed over events as independent.  The released file gives totals for three blocks of observing time
+    and a numerical error of about 0.4 on each log10 Bayes factor (0.7 on the sum), which we do not
+    propagate: with it the vector-plus-scalar class lies between 4.9 and 5.6 sigma."
+  - "Mixtures that contain tensor modes (tensor+scalar, tensor+vector, all three) have Bayes factors of order
+    one against pure tensor (log10: +0.01, +0.91, +0.35) because they contain pure tensor as a limit.  They
+    are not scored; a theory with a definite non-tensor admixture is not tested by these products."
+  - "The released macros mark the numbers as not yet reviewed by the collaboration."
+status_quo_note: >
+  Linearized general relativity: two transverse-traceless tensor polarizations and nothing else; all three
+  outputs zero.

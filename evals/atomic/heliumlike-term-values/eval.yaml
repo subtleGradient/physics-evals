@@ -1,0 +1,103 @@
+id: atomic/heliumlike-term-values
+title: Binding energies of the excited levels 1s.nl of Li+, Be2+ and B3+ (measured term values, NIST ASD)
+question: >
+  A nucleus of charge Z = 3, 4 or 5 binds two electrons, one in 1s and one excited to the level
+  labelled (n, l, 2S+1, J).  How much energy removes the excited electron and leaves the
+  one-electron ion in its ground level?
+observable: atom.ionization_energy
+inputs:
+  nuclear_charge: charge number Z of the nucleus
+  nuclear_mass_u: mass of the bare nucleus, u
+  nuclear_charge_radius_fm: rms charge radius of the nucleus, fm
+  electrons: number of electrons bound before the ionization
+  n: principal quantum number of the excited electron
+  l: orbital angular momentum label of that electron (0 = s ... 6 = i)
+  multiplicity: 2S + 1 of the level (1 or 3)
+  j: total electronic angular momentum J of the level
+outputs:
+  ionization_energy_ev:
+    unit: eV
+    meaning: energy that removes one electron from the stated level and leaves the ion in its ground level, eV
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+4}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    130 levels with the uncertainties ASD assigns to the separation from the ionization limit
+    (7e-7 to 3e-3 of the binding energy, median 2e-5).  The verdict is a band in chi-squared per degree of
+    freedom (PASS up to 2, TENSION up to 4) and not a p-value, because the uncertainties are a later
+    evaluation of measurements made between 1959 and 2008, some of them corrected after the fact
+    (see theory_laden).
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [nuclear_mass_u], rel: 0.001, cases: 4}
+probes_note: >
+  Off-grid questions: the levels 1s2s 3S1, 1s2s 1S0 and 1s2p 3P2 of helium (which ASD lists only as
+  calculations) and 1s5g of C4+.
+data:
+  - path: data/nist-asd/levels/Li_II_levels_cm-1.csv
+    sha256: 6fd7b9f5614285eadde98bdc74af59826a238e73659efcbb49f87b9759e6d273
+    source: NIST Atomic Spectra Database ver. 5.12, Levels, Li II (retrieved 2026-12-15)
+    cite: "Herzberg and Moore 1959 and later sources as evaluated in ASD (journal references are in ASD's bibliography, not on this machine); Kramida, Ralchenko, Reader and NIST ASD Team (2024), doi:10.18434/T4W30F"
+  - path: data/nist-asd/levels/Be_III_levels_cm-1.csv
+    sha256: 8364073c0f493143368c7acf2e4bf37455ecae25c92d9f429ccfecc98b2dffcc
+    source: NIST Atomic Spectra Database ver. 5.12, Levels, Be III
+    cite: "Jupen et al. 2001 as evaluated in ASD"
+  - path: data/nist-asd/levels/B_IV_levels_cm-1.csv
+    sha256: 2c54c70d4e43658d3ae0844068cba662c6114c23c15fcdca05a7a136fd1fb7d1
+    source: NIST Atomic Spectra Database ver. 5.12, Levels, B IV
+    cite: "Kramida et al. 2008 as evaluated in ASD"
+  - path: data/nist-asd/ionization/H-C_total_binding_energies_eV.csv
+    sha256: 4f4209a5f941cc971c17b4bb67e30700d1da19b15b1f106cedf61d95f9427d94
+    source: same query, total electronic binding energies (used only to turn atomic masses into nuclear masses)
+    cite: NIST ASD ver. 5.12
+  - path: data/nist-asd/NOTES.md
+    sha256: 27902349dafcf01ff50921a4ce59ab56e2609c0383bd642978d3b5f4efd27637
+    source: notes printed by ASD above the level tables (isotope of each spectrum; which limits are theoretical)
+    cite: NIST ASD ver. 5.12
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (proton and alpha-particle mass and radius, electron mass in u; deuteron and helion for probes)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic masses of 6,7Li, 9Be, 10,11B, 12C)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (rms charge radii of 3He, 6,7Li, 9Be, 10,11B, 12C)
+    cite: "Angeli and Marinova, At. Data Nucl. Data Tables 99, 69 (2013)"
+theory_laden:
+  - "What is measured.  ASD tabulates each level as (theoretical ionization limit, Drake 1988) minus
+    (experimental term value), and says so (data/nist-asd/NOTES.md); its brackets on these rows mark the
+    theoretical limit in the excitation energy.  The eval undoes the subtraction with the same limit, so the
+    target is the experimental term value and the theoretical limit drops out.  Only rows whose reference is a
+    published measurement are used (Li II: Herzberg and Moore 1959 and later sources; Be III: Jupen et
+    al. 2001; B IV: Kramida et al. 2008); rows referenced to unpublished extrapolations are left out."
+  - "A term value is itself reduced from wavelengths.  The spectra give transitions between excited levels; the
+    position of each level below the limit comes from fitting series of such levels with a Ritz quantum-defect
+    or core-polarization formula and extrapolating to n = infinity.  That step assumes that highly excited
+    levels approach hydrogenic ones in the way those formulas describe."
+  - "Uncertainties are ASD's (A. Kramida, 2023) evaluation.  For Li II the note says that the source 'is riddled
+    with errors' which 'have been corrected here'.  Errors of levels derived from one series share the error of
+    its limit; the table gives no covariance and the eval treats the levels as independent."
+  - "Li II: ASD warns that for 7Li (nuclear spin 3/2) the hyperfine interaction is as large as the spin-orbit
+    interaction, so that J has no meaning for triplet terms above 1s3p 3P other than 3S and for all levels with
+    l >= 3.  Those rows are left out (see build.py)."
+  - "Rows of one configuration with the same tabulated value (an unresolved multiplet, or an unresolved
+    singlet-triplet pair at high l) are one case, labelled with the row of highest J.  A theory is asked for
+    the level with that label."
+  - "Term labels are the database's LS labels.  At high l singlet and triplet mix (ASD gives 70% / 30% for
+    1s4f in B IV); the label is then nominal."
+  - "Inputs.  Nuclear masses: proton and alpha particle from CODATA 2022; for 7Li, 9Be, 11B, 12C the AME2020
+    atomic mass minus Z electron masses plus the total electronic binding energy (NIST) over c^2, which uses
+    E = m c^2.  Rms charge radii: CODATA 2022 for the proton and the alpha particle (from muonic atoms read
+    through QED), Angeli and Marinova 2013 for the others (electron scattering and muonic X-rays).  The
+    isotope to which each ASD value refers (1H, 4He, 7Li, 9Be, 11B, 12C) is taken from the notes ASD prints
+    with the level tables of the same elements."
+status_quo_note: >
+  The standard calculation is the same as for the ground level: variational wave functions with explicit
+  correlation, relativistic and QED corrections.  It reproduces such term values well within these
+  uncertainties (it is what ASD uses for helium itself and for C4+).  The status-quo theory of this
+  repository covers part of the table: the 2s levels by the Hylleraas calculation, levels with l >= 3 by
+  the core-polarization model; it abstains elsewhere and says what it would take.

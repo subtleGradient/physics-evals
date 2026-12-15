@@ -1,0 +1,75 @@
+id: gravity/gyroscope-precession
+title: Precession of gyroscopes in orbit (Gravity Probe B; the Earth-Moon system around the Sun)
+question: >
+  A gyroscope free of torques moves on a circular orbit around a spherical body.  Relative to the distant
+  stars, how fast does its axis turn (a) in the plane of the orbit, because it moves through the static
+  field of the body, and (b) out of the plane of a polar orbit, because the body rotates?
+observable: gyro.precession
+inputs:
+  gm_m3_s2: gravitational parameter GM of the central body, m^3/s^2
+  orbit_radius_m: radius of the circular orbit, metres (areal radius)
+  gyro_declination_deg: frame-dragging case only - angle of the gyroscope axis above the equatorial plane of the body; the orbit is polar and the axis lies in its plane
+  spin_angular_momentum_per_mass_m2_s: frame-dragging case only - angular momentum of the central body divided by its mass, m^2/s
+outputs:
+  geodetic_mas_per_yr:
+    unit: milliarcsec per Julian year
+    meaning: rate at which the axis turns in the orbital plane, in the sense of the orbital motion (cases gpb-geodetic and earth-moon-de-sitter)
+    prior: {kind: loguniform, lo: 0.1, hi: 1.0e+6}
+  frame_dragging_mas_per_yr:
+    unit: milliarcsec per Julian year
+    meaning: rate at which the axis turns out of the orbital plane, in the sense of the rotation of the body (case gpb-frame-dragging)
+    prior: {kind: uniform, lo: -200.0, hi: 200.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Each case asks for one output; a theory may answer the geodetic cases and abstain on frame dragging.
+    The geodetic rates differ by a factor 340 between the cases, hence a logarithmic prior there (zero or a
+    wrong sign is placed at the bottom of the scale).  Frame dragging is a 5-sigma detection and is
+    compared linearly, so that an answer of zero is wrong by 5.2 sigma and not by more.
+probes:
+  jitter: {inputs: [gm_m3_s2, orbit_radius_m, spin_angular_momentum_per_mass_m2_s, gyro_declination_deg], rel: 0.001, cases: 3}
+data:
+  - path: data/gravity-tests/gpb2011.yaml
+    sha256: b91d886f920127167274ec6c80869ff5bc93614afa9d87d0df2d2b538109c67a
+    source: typed from arXiv:1105.3456v1 (abstract, Table II, p.4); pages in the file
+    cite: Everitt et al., Phys. Rev. Lett. 106, 221101 (2011)
+  - path: data/gravity-tests/will2014.yaml
+    sha256: 0f5985a703b9a4b24477fb7aaa144a75113d844d477ea34f1f3cb7cd122d92de
+    source: typed from arXiv:1403.7377v1, Sec. 4.4.1, pp.49-50 (declination of the guide star, formulas)
+    cite: C. M. Will, Living Rev. Relativity 17, 4 (2014)
+  - path: data/gravity-tests/llr.yaml
+    sha256: ea04e38872867b461f64342bb02622b17f569581b4f6762426dae6b2be973471
+    source: typed from arXiv:gr-qc/0411113v2 (abstract); pages in the file
+    cite: Williams, Turyshev & Boggs, Phys. Rev. Lett. 93, 261101 (2004)
+theory_laden:
+  - "Inputs recovered through general relativity.  No file on this machine gives the radius of the Gravity
+    Probe B orbit or the angular momentum of the Earth.  The paper gives the team's general-relativistic
+    predictions, 6606.1 and 39.2 mas/yr.  The eval inverts the first-order formulas, (3/2)(GM)^(3/2)/(c^2
+    r^(5/2)) and GM j cos(delta)/(2 c^2 r^3), to obtain r = 7026.45 km and j = 9.801e8 m^2/s, and hands those
+    to every theory.  General relativity therefore reproduces the team's predictions by construction, and
+    every other theory is compared with the measurement through its ratio to general relativity.  The
+    recovered radius absorbs what the team's prediction contains and a point mass does not (the oblateness
+    of the Earth, the small eccentricity): the stated altitude of 642 km above the IAU equatorial radius
+    would be 7020.1 km and would give 6621 mas/yr for a point mass, 1.0 sigma above the measurement."
+  - "The guide-star declination is printed to two digits (16 degrees).  Since j is recovered with the same
+    angle, the general-relativistic answer does not depend on it; a theory with another dependence on the
+    angle would."
+  - "What was removed from the gyroscope signal before the two numbers were quoted: the proper motion of the
+    guide star (27.3 and -20.0 mas/yr, from VLBI), the geodetic precession due to the Sun (7.3 and -16.2
+    mas/yr, computed with general relativity), and classical torques from patch potentials on the rotors,
+    modelled with fitted parameters.  The last dominated the analysis; the quoted errors include the
+    spread over model choices (Table III of the paper)."
+  - "Signs.  The paper's axes make both rates negative; the question asks for magnitudes in the stated
+    sense, for which general relativity's answers are positive."
+  - "Earth-Moon system.  Lunar laser ranging fits a factor (1 + K_gp) on the general-relativistic geodetic
+    precession of the lunar orbit in a full model of the Earth-Moon-Sun dynamics: K_gp = -0.0019 +- 0.0064.
+    The target is the first-order formula for a circular orbit at 1 au (19.19 mas/yr) times that factor.
+    The Earth-Moon system is treated as a gyroscope and the Earth's orbit as circular (the eccentricity
+    changes the mean rate by 3e-4)."
+  - "The two Gravity Probe B numbers come from one fit; their correlation is not used here."
+status_quo_note: >
+  General relativity: geodetic precession 2 pi [1 - sqrt(1 - 3GM/(r c^2))] per orbit (6606.1 mas/yr for the
+  recovered radius, 19.19 mas/yr for the Earth-Moon system), frame dragging GM j cos(delta)/(2 c^2 r^3)
+  (39.2 mas/yr).  A theory whose field is a static metric answers the first and has to say something else,
+  or nothing, about the second.

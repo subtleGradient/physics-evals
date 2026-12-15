@@ -1,0 +1,41 @@
+# P5: the conserved excitations of the medium near equilibrium are Lambda plus pressureless matter
+# (derivations/02_one_fluid_lambda_plus_matter.py), so the expansion history is that of flat Lambda-CDM
+# and carries the same two fitted numbers; the calculations are borrowed from status-quo's module.
+# P7 (the next gradient order) replaces Lambda-CDM's fitted tilt by a derived one.
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: Omega_m
+    value: 0.295
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    fit: the values of theories/status-quo/observables.d/_shared.yaml, the expansion law being identical
+    note: today's share of the matter-like excitation (visible matter included) in the total density
+  - name: H0_km_s_mpc
+    value: 68.85
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: expansion rate today, km/s/Mpc
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: effective number of neutrino species, as in status-quo (a Standard-Model number; this model says nothing about neutrinos)
+  - name: efolds
+    value: 55
+    status: postulated
+    note: >
+      e-folds of inflation between the exit of the scale 0.05/Mpc and the end of inflation.  Fixed by the
+      reheating history, which the model does not compute; 50 to 60 is the range any such history allows.
+  - name: efolds_spread
+    value: 5
+    status: postulated
+    note: half-width of that range, returned as the theory's own uncertainty
+borrows: {status-quo: [modules/cosmology.py]}
+observables:
+  cosmo.distance_modulus: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
+  cosmo.distance_modulus_absolute: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
+  cosmo.bao: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
+  cosmo.bao_absolute: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
+  cosmo.hubble_rate: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
+  cosmo.cmb_temperature: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  cosmo.cmb_acoustic_scale: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo, note: H0 is fitted to this number, as in Lambda-CDM}
+  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, from: [P7], note: "slow roll on the R^2 potential with N e-folds, N postulated in 50..60 (to leading order n_s = 1 - 2/N, r = 12/N^2)"}

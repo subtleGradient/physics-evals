@@ -1,0 +1,38 @@
+# Numbers about electroweak inputs typed from the PDG 2024 review "Electroweak Model and
+# Constraints on New Physics" (Sec. 10), which is on the owner's machine as PDF.
+# Typed 2026-12-15 by pk-particle from pdftotext output; page = PDF page = printed page.
+source:
+  file: 12_reference-pdfs-papers-books/reference-pdfs/books-and-reviews/pdg_RPP2024_PhysRevD.110.030001.pdf
+  sha256: c008923136013458e907c1a3aebf91c01ec2662b9e4b997f1dc1fe8b0a1d93d9
+  cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10"
+values:
+  alpha_inverse_rubidium:
+    value: 137.035999206
+    error: 0.000000011
+    page: 186
+    where: "Sec. 10.2.2: 'Applied to 87Rb [28] and 133Cs [29], this method implies the results alpha^-1 = 137.035999206(11) and alpha^-1 = 137.035999046(27)'"
+    what: fine-structure constant from the recoil of rubidium atoms (with the Rydberg constant and atomic masses); independent of the electron anomaly
+  alpha_inverse_caesium:
+    value: 137.035999046
+    error: 0.000000027
+    page: 186
+    where: same sentence
+    what: the same from caesium atoms; the two differ by 5.5 standard deviations (the review's words)
+  alpha_inverse_from_electron_anomaly:
+    value: 137.035999166
+    error: 0.000000015
+    page: 186
+    where: "Sec. 10.2.2: 'Application of QED corrections up to five loop order [25-27] allows to extract the value alpha^-1 = 137.035999166(15)'"
+    what: what five-loop QED needs alpha to be in order to reproduce the measured electron anomaly; NOT independent of it
+  delta_alpha_had5_mz:
+    value: 0.02783
+    error: 0.00006
+    page: 186
+    where: "Sec. 10.2.2, after Eq. (10.12): 'Delta alpha_had^(5)(M_Z) = 0.02783 +- 0.00006'"
+    what: five-flavour hadronic contribution to the running of alpha at the Z mass, from a dispersion integral over e+e- -> hadrons data
+  delta_r_full:
+    value: 0.03685
+    error: 0.00021
+    page: 188
+    where: "Sec. 10.2.4 (i): 'One has Delta r = 0.03685 -+ 0.00020 +- 0.00006'"
+    what: the full Standard Model radiative correction in M_W^2 sin^2(theta_W) = A0^2 / (1 - Delta r); quoted for comparison only

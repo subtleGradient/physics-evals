@@ -1,0 +1,17 @@
+PR-002  baryonic Tully-Fisher zero-point shift at fixed velocity
+(a) published: Uebler et al. 2017, against Lelli et al. 2016 at slope 3.75
+    z09: measured -0.440 +- 0.050 dex, predicted +0.279 +- 0.15: difference -0.719 dex -> FAIL
+    z23: measured -0.270 +- 0.050 dex, predicted +0.519 +- 0.20: difference -0.789 dex -> FAIL
+    same, without the authors' pressure-support correction:
+    z09: measured -0.330 +- 0.050 dex, predicted +0.279 +- 0.15: difference -0.609 dex -> FAIL
+    z23: measured -0.090 +- 0.050 dex, predicted +0.519 +- 0.20: difference -0.609 dex -> FAIL
+(b) recomputed: 135 KMOS3D galaxies (65 at z < 1.1, mean z 0.88; 46 at z > 2, mean z 2.27); local: 67 SPARC galaxies with v_flat >= 112 km/s
+  slope 4.0:
+    z09: measured -0.463 +- 0.052 dex, predicted +0.279 +- 0.15: difference -0.742 dex -> FAIL
+    z23: measured -0.295 +- 0.061 dex, predicted +0.519 +- 0.20: difference -0.814 dex -> FAIL
+  slope 3.75:
+    z09: measured -0.439 +- 0.049 dex, predicted +0.279 +- 0.15: difference -0.718 dex -> FAIL
+    z23: measured -0.264 +- 0.057 dex, predicted +0.519 +- 0.20: difference -0.783 dex -> FAIL
+OUTCOME: FAIL
+Caveats: KMOS3D velocities are maximum modelled circular velocities including a pressure-support term, not
+flat velocities; gas masses come from scaling relations; the samples are massive star-forming discs.

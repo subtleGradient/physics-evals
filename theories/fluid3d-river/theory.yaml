@@ -1,0 +1,13 @@
+name: fluid3d-river
+version: "2"
+kind: continuum
+supersedes: fluid3d-sink
+superseded_by: fluid4d
+summary: >
+  Second draft, kept as it failed.  The same inflow as fluid3d-sink, but all
+  matter is made of waves of the fluid with one characteristic speed, so rods
+  contract, clocks slow and everything follows the acoustic metric of the flow,
+  which is the Schwarzschild geometry.  Nothing is fitted.
+command: [python3, main.py]
+constants: []
+parameters: []

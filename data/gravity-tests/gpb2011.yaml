@@ -1,0 +1,39 @@
+# Numbers typed from C. W. F. Everitt et al., "Gravity Probe B: Final Results of a Space Experiment to
+# Test General Relativity", arXiv:1105.3456v1 (Phys. Rev. Lett. 106, 221101).
+# PDF: Uploads/35_reference-pdfs-3/1105.3456_Gravity-Probe-B-final-results.pdf   (PDF pages)
+source: arXiv:1105.3456v1
+
+orbit: {altitude_km: 642, kind: polar}      # p.1: 'In the 642 km polar orbit of Gravity Probe B, the two effects are at right angles'
+
+# Abstract and Table II, p.4.  NS = in the orbital plane (geodetic), WE = perpendicular to it
+# (frame dragging).  The signs are those of the paper's axes (note [5] of the paper).
+joint_result:
+  geodetic_mas_per_yr: -6601.8
+  geodetic_sigma: 18.3
+  frame_dragging_mas_per_yr: -37.2
+  frame_dragging_sigma: 7.2
+gr_prediction:
+  geodetic_mas_per_yr: -6606.1
+  frame_dragging_mas_per_yr: -39.2
+gyroscopes:                                 # Table II, p.4: r_NS, r_WE (mas/yr)
+  1: {ns: -6588.6, ns_sigma: 31.7, we: -41.3, we_sigma: 24.6}
+  2: {ns: -6707.0, ns_sigma: 64.1, we: -16.1, we_sigma: 29.7}
+  3: {ns: -6610.5, ns_sigma: 43.2, we: -25.0, we_sigma: 12.1}
+  4: {ns: -6588.7, ns_sigma: 33.2, we: -49.3, we_sigma: 11.4}
+
+corrections_applied:                        # p.4, 'Results and conclusions'
+  guide_star_proper_motion_mas_per_yr: {ns: 27.3, ns_sigma: 0.1, we: -20.0, we_sigma: 0.1}
+  solar_geodetic_mas_per_yr: {ns: 7.3, ns_sigma: 0.3, we: -16.2, we_sigma: 0.6}
+  where: "p.4: 'The values are referenced to inertial space by correcting for guide star proper motion, 27.3 +- 0.1 mas/yr NS and -20.0 +- 0.1 mas/yr WE [14], and the solar geodetic contribution of 7.3 +- 0.3 mas/yr NS and -16.2 +- 0.6 mas/yr WE.'"
+
+error_budget_mas_per_yr:                    # Table III, p.5
+  statistical: {ns: 16.8, we: 5.9}
+  parameter_sensitivity: {ns: 7.1, we: 4.0}
+  total: {ns: 18.3, we: 7.2}
+
+light_deflection_check:                     # p.5: a by-product of the experiment, not one of its two results
+  guide_star_ecliptic_latitude_deg: 22.1
+  gr_maximum_deflection_mas: 21.7
+  observed_mas: 21
+  observed_sigma_mas: 7
+  where: "p.5: 'IM Pegasi's closest approach to the Sun occurs on March 11th, with ecliptic latitude 22.1 deg ... The maximum deflection predicted by GR is 21.7 mas; the observed 21 +- 7 mas serves as a neat structural confirmation of Gravity Probe B.'"

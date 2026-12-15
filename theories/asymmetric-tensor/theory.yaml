@@ -1,0 +1,13 @@
+name: asymmetric-tensor
+version: "0.1"
+kind: continuum
+summary: >
+  Minimal extraction of the Asymmetric Metric-Tensor continuum model
+  (github.com/lilalittle/asymmetric-tensor at commit 1e07bee).  Each observable
+  implements one statement of the manuscripts, cited by permalink, and nothing
+  that the manuscripts do not state.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010

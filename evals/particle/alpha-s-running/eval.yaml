@@ -1,0 +1,68 @@
+id: particle/alpha-s-running
+title: The strong coupling against energy scale, 1.4 GeV to 2.1 TeV
+question: >
+  How strong is the coupling between quarks and gluons when it is probed at a given
+  energy scale?  Twenty extractions from charm decays, the tau lifetime, the Z pole
+  and jet correlations at the LHC; the middle of the range may be used to fix a
+  free number, the two ends are held out.
+observable: qcd.alpha_s_running
+inputs:
+  scale_gev: energy scale Q at which each extraction quotes the coupling, GeV (array)
+outputs:
+  alpha_s:
+    unit: "1"
+    meaning: >
+      strong coupling alpha_s(Q) as the experiments quote it: modified-minimal-subtraction scheme, with the
+      quarks lighter than Q active except the top quark (five flavours at every scale above the bottom mass)
+    prior: {kind: loguniform, lo: 1.0e-7, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published errors; within one ATLAS analysis the scale-variation and parton-distribution errors are taken
+    as common to all points (see theory_laden).  The held-out cases are set by build.py (case["split"]),
+    not by hash: charm and tau at the bottom, ATLAS 13 TeV at the top.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [scale_gev], rel: 0.001, cases: 4}
+data:
+  - path: data/hepdata-alphas/ins1609253_atlas_teec_8tev_alphaQ_teec.yaml
+    sha256: 77f3eb9243551312191de1538eb3008797bc7a5e45d1343f702d2ef7a70be163
+    source: HEPData record ins1609253, Table 14
+    cite: ATLAS Collaboration, transverse energy-energy correlations in multijet events at 8 TeV (INSPIRE 1609253)
+  - path: data/hepdata-alphas/ins2625697_atlas_teec_13tev_table_mmht_teec.yaml
+    sha256: 904a287304f1f7b16e8df02c45dd6384aa58d55a302e702a875db8c2b125e2cf
+    source: HEPData doi:10.17182/hepdata.135073.v1/t51
+    cite: ATLAS Collaboration, transverse energy-energy correlations at 13 TeV (INSPIRE 2625697)
+  - path: data/hepdata-alphas/ins301661_aleph_1990_Table1.yaml
+    sha256: e95cf9607d5b1316e3a53f78d8f0518f63416fc5f45c6aed98adab4f8762a186
+    source: HEPData record ins301661, Table 1
+    cite: ALEPH Collaboration, alpha_s from event shapes in hadronic Z decays, 1989/90 data (INSPIRE 301661)
+  - path: data/pdg-rpp-typed/alpha_s_points.yaml
+    sha256: 10e0036eaf8d38fa0368966792fabc43a6f160ae23ce8406f945611a10f6e41a
+    source: typed from PDG review PDFs on the owner's machine (file, page and equation per number inside)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Secs. 9 and 10; 2025 update of Sec. 9"
+theory_laden:
+  - "Nobody measures alpha_s.  Every number here is the value of one parameter of perturbative QCD that makes
+    a QCD calculation (next-to-leading order for ATLAS 8 TeV and ALEPH, next-to-next-to-leading for ATLAS
+    13 TeV, fourth order for the tau) agree with a measured rate or shape.  The eval asks: does your theory
+    reproduce the parameter that QCD needs?  A theory with no such parameter can only be tested on the
+    underlying distributions (jet correlations, the tau lifetime, the Z hadronic width), which this eval does
+    not yet do."
+  - The scale Q attached to each value is a convention of the extraction (the mean transverse momentum sum of
+    the two leading jets for ATLAS, the tau or Z mass), not a measured quantity.
+  - The ATLAS extractions use parton distribution functions (MMHT 2014 for the 13 TeV table used here) that were themselves fitted with QCD
+    evolution and an assumed alpha_s(M_Z), hadronization corrections from parton-shower Monte Carlo, and
+    five-flavour running to quote alpha_s(Q) from the fitted alpha_s(M_Z).  The running between bins is
+    therefore partly built in; what is independent from bin to bin is the fitted alpha_s(M_Z).
+  - The Z-pole value assumes the exact validity of the Standard Model for the Z couplings (the review says so).
+  - "Error model v1.  All published error components in quadrature; an asymmetric error enters as the mean of
+    its two sides, without moving the central value.  Within one ATLAS analysis the scale-variation and PDF
+    errors are fully correlated between scales and the rest uncorrelated.  Nothing is correlated between
+    analyses, although the two ATLAS analyses share a detector and a method."
+  - The tau value is the one in the PDG electroweak review (fixed-order perturbation theory).  Contour-improved
+    treatments of the same data give values higher by more than the quoted error.
+status_quo_note: >
+  QCD predicts the dependence on Q (two-loop running with flavour thresholds here) but not the value: one
+  number, alpha_s(M_Z), is fitted on the dev split (Z pole, ALEPH, ATLAS 8 TeV) and declared.  The test is
+  the held-out charm and tau points below and the ATLAS 13 TeV points above.

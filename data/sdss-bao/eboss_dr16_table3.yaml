@@ -1,0 +1,39 @@
+# Numbers typed from eBOSS Collaboration (Alam et al.) 2021, "Completed SDSS-IV extended Baryon Oscillation
+# Spectroscopic Survey: cosmological implications from two decades of spectroscopic surveys at the Apache
+# Point Observatory", arXiv:2007.08991, Table III (page 13 of the arXiv PDF), block "BAO-Only Measurements".
+# Footnote a of the table: "Uncertainties are Gaussian approximations to the likelihoods for each tracer
+# ignoring the correlations between measurements".
+# Typed 2026-12-15 by pk-cosmo from pdftotext output; only the entries for which no Gaussian
+# mean/covariance file was distributed are typed.  To be checked by a second reader.
+source: arXiv:2007.08991
+table: "Table III, BAO-Only Measurements"
+page: 13
+measurements:
+  - tracer: MGS
+    z_eff: 0.15
+    quantity: DV_over_rd
+    value: 4.47
+    sigma: 0.17
+  - tracer: Lya-Lya
+    z_eff: 2.33
+    quantity: DM_over_rd
+    value: 37.6
+    sigma: 1.9
+  - tracer: Lya-Lya
+    z_eff: 2.33
+    quantity: DH_over_rd
+    value: 8.93
+    sigma: 0.28
+  - tracer: Lya-Quasar
+    z_eff: 2.33
+    quantity: DM_over_rd
+    value: 37.3
+    sigma: 1.7
+  - tracer: Lya-Quasar
+    z_eff: 2.33
+    quantity: DH_over_rd
+    value: 9.08
+    sigma: 0.34
+# Not used, recorded for the reader: eBOSS ELG, z_eff 0.85, DV/rd = 18.33 +0.57 -0.62.  The paper states that
+# its likelihood is "not well-described by a Gaussian distribution" (Sec. III); the published likelihood
+# table (sdss_DR16_ELG_BAO_DVtable.txt) is still at 19% of its maximum at the lower edge of the table.

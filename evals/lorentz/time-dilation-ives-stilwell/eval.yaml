@@ -1,0 +1,47 @@
+id: lorentz/time-dilation-ives-stilwell
+title: Time dilation of a fast ion from two Doppler-shifted lasers (Ives-Stilwell, lithium at a third of c)
+question: >
+  An ion has two transitions with known frequencies at rest.  It moves fast along a straight section.
+  A laser running with the ions is resonant with the first transition at a measured laboratory
+  frequency.  At what laboratory frequency is a laser running against the same ions resonant with the
+  second transition?
+observable: lorentz.doppler_two_laser_resonance
+inputs:
+  rest_frequency_parallel_mhz: frequency, for the ion at rest, of the transition driven by the co-propagating (parallel) laser, MHz
+  rest_frequency_antiparallel_mhz: frequency, for the ion at rest, of the transition driven by the counter-propagating laser, MHz
+  parallel_laser_frequency_mhz: laboratory frequency of the co-propagating laser at resonance, MHz
+outputs:
+  antiparallel_laser_frequency_mhz:
+    unit: MHz
+    meaning: laboratory frequency of the counter-propagating laser at resonance for the same velocity class
+    prior: {kind: uniform, lo: 3.0e+8, hi: 5.0e+8}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [rest_frequency_parallel_mhz, rest_frequency_antiparallel_mhz, parallel_laser_frequency_mhz], rel: 0.001, cases: 1}
+data:
+  - path: data/lorentz-tests/botermann2014.yaml
+    sha256: 097001a60f3834172ed8a9fbb11778e700c13c83eb2a08a062d9c2c6dd310531
+    source: typed from arXiv:1409.7951v1, Table I (pages in the file)
+    cite: Botermann et al., arXiv:1409.7951
+theory_laden:
+  - "The ion speed is not an input: the question is posed so that it cancels.  The theory has to infer the
+    speed from the first resonance with its own Doppler law and apply it to the second.  The nominal speed
+    (0.338 c from the beam energy) is in the case meta and is not used."
+  - "The laboratory (a storage ring on the Earth) is taken to be at rest in whatever frame the theory needs.
+    For a theory with a medium and no time dilation the Earth's 370 km/s changes the answer by a few 1e-4
+    (ion speed times laboratory speed over c^2), which matters for the size of a failure and not for its
+    existence."
+  - "Error model.  The published 1-sigma errors of the two rest frequencies and of the parallel laser are
+    propagated into the error of the answer with the logarithmic derivatives of the special-relativistic
+    relation (1, 1, -1) and added in quadrature to the error of the antiparallel laser, as independent
+    (the paper's own combination, which we reproduce: 2.3e-9 on epsilon).  A theory with other derivatives
+    is treated with the same error."
+  - "The rest frequencies come from earlier experiments (the paper's refs. 21, 22) on slow ions."
+  - "The Gouy-phase and alignment corrections of the lasers (1.0 and 0.6 MHz each) are modelled by the authors
+    with Gaussian-beam optics and classical ion trajectories."
+status_quo_note: >
+  Special relativity: the product of the two laboratory frequencies equals the product of the two rest
+  frequencies, whatever the speed.  Without time dilation the answer is 10% higher, twenty million standard
+  errors away.

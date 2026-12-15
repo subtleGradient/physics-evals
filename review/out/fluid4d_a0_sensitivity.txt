@@ -1,0 +1,6 @@
+H0, Omega_m from                                            a0   sparc-rotation-curves  sparc-outer-from-inner        sparc-rar-binned              sparc-btfr        kids-lensing-rar
+joint fit with the distance ladder (declared)        8.939e-11      PASS   1.82 ( 73.0s)      PASS   1.97 ( 66.0s)      PASS   1.85 (  2.2s)      PASS   1.20 (  1.9s)      PASS   1.54 (  2.2s)
+joint fit without the ladder (cosmology_fit.md)      8.711e-11      PASS   1.84 ( 73.1s)      PASS   1.94 ( 66.4s)   TENSION   2.08 (  2.6s)      PASS   1.23 (  2.1s)      PASS   1.55 (  2.2s)
+Planck 2018 Table 2                                  8.619e-11      PASS   1.87 ( 73.2s)      PASS   1.94 ( 66.6s)   TENSION   2.19 (  2.7s)      PASS   1.25 (  2.1s)      PASS   1.56 (  2.2s)
+provisional values of 03_choose_constitutive_law.py  8.772e-11      PASS   1.84 ( 73.1s)      PASS   1.93 ( 66.3s)   TENSION   2.02 (  2.5s)      PASS   1.23 (  2.0s)      PASS   1.55 (  2.2s)
+distance ladder H0, DESI Omega_m                     9.529e-11      PASS   1.82 ( 72.7s)      PASS   1.82 ( 65.3s)      PASS   1.37 (  1.4s)      PASS   1.14 (  1.5s)      PASS   1.52 (  2.1s)

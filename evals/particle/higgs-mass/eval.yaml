@@ -1,0 +1,36 @@
+id: particle/higgs-mass
+title: The mass of the Higgs boson, without being told it
+question: >
+  What is the mass of the spin-zero boson found at the LHC in 2012?  A theory may use
+  any other measured constant it declares; one that takes this mass as an input is
+  refused.
+observable: particle.mass
+inputs:
+  particle: 'the PDG name of the particle, here "H"'
+outputs:
+  mass_gev:
+    unit: GeV
+    meaning: mass of the particle
+    prior: {kind: loguniform, lo: 1.0, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+forbidden_constants: [m_H]
+holdout_fraction: 0.0
+data:
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - The mass is reconstructed from the invariant mass of two photons or four leptons, with the lepton and
+    photon energy scales calibrated on the Z boson and the J/psi.  This part is close to model-independent.
+  - "The PDG error of 0.11 GeV is inflated by a scale factor of 1.36 because the ATLAS and CMS inputs scatter
+    more than their quoted errors allow."
+  - The identification of the particle as 'the Higgs boson' is not used; the eval asks only for the mass of the
+    resonance listed by the PDG under that name.
+status_quo_note: >
+  The Standard Model does not predict this number: it is one of its free parameters (the quartic coupling of
+  the scalar potential).  The status-quo theory therefore abstains, which is the honest entry.  Indirectly,
+  electroweak precision data preferred a light Higgs before it was found, but that is a fit, with an error
+  of tens of GeV.

@@ -1,0 +1,49 @@
+id: cosmology/cosmic-chronometers
+title: Expansion rate from the ageing of passive galaxies (cosmic chronometers)
+question: >
+  How fast was the universe expanding at fifteen redshifts between 0.18 and 1.97?  The rate is read off the
+  difference in age of the oldest galaxies at neighbouring redshifts, H = -(1 + z)^-1 dz/dt, with no distance
+  and no cosmological model in the measurement.  Absolute: the Hubble constant is part of the answer.
+observable: cosmo.hubble_rate
+inputs:
+  z: redshift of each measurement (array)
+outputs:
+  H_km_s_Mpc:
+    unit: km/s/Mpc
+    meaning: expansion rate H(z) = -(1 + z)^-1 dz/dt, with t the proper time of clocks at rest in the expanding matter
+    prior: {kind: uniform, lo: 0.0, hi: 500.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the covariance recommended by the authors (statistical + metallicity on the diagonal, IMF and
+    stellar-population-model terms fully correlated across redshift).  15 numbers, nothing profiled.
+probes:
+  jitter: {inputs: [z], rel: 0.001, cases: 1}
+data:
+  - path: data/cosmic-chronometers/HzTable_MM_BC03.dat
+    sha256: 32ce92caf251cb60a7a837c71f1856bea2b44fa5c1041f85410d11cb8164da98
+    source: https://gitlab.com/mmoresco/CCcovariance (data/)
+    cite: "Moresco et al. 2012; Moresco 2015; Moresco et al. 2016 (as compiled by the author)"
+  - path: data/cosmic-chronometers/data_MM20.dat
+    sha256: 577ac2f346e346fe7cf94daa7b7000c05d04ebc8a029cda31e0d8643b956a485
+    source: https://gitlab.com/mmoresco/CCcovariance (data/)
+    cite: "Moresco et al. 2020, arXiv:2003.07362"
+theory_laden:
+  - "Stellar physics is the clock.  Ages (in practice the 4000 Angstrom break of passively evolving galaxies and
+    its calibration against age) come from stellar population synthesis; the values used are those obtained
+    with the BC03 models.  The same spectra reduced with the M11 models give H(z) higher by 5-8% at twelve redshifts and
+    lower by 16% and 26% at two (z = 0.78 and 1.04; data/cosmic-chronometers/HzTable_MM_M11.dat).  The covariance's
+    'SPS odd one out' term is the authors' estimate of this model dependence excluding the most discrepant
+    model; their 'extra-conservative' alternative is larger."
+  - "The method assumes that the chosen galaxies at neighbouring redshifts are one population seen at two ages
+    (no later star formation, no progenitor bias), and that stellar evolution runs on the same proper time as
+    atomic clocks at every epoch.  A theory in which these differ has to say so."
+  - "Covariance as in the authors' notebook: Cov = diag(errHz^2) + Cov_IMF + Cov_SPS(odd one out), each systematic
+    term fully correlated across redshift, with fractional sizes interpolated in redshift from Moresco et al.
+    2020 and held constant above z = 1.475 (the last point, z = 1.965, lies beyond the tabulated range)."
+  - "H = -(1 + z)^-1 dz/dt is the relation between time and redshift of a Robertson-Walker metric (Moresco et al.
+    2020, Sec. 1).  No distance and no expansion history enters the measurement itself; the sizes of the
+    systematic terms were estimated from simulated galaxy spectra built around a fiducial Lambda-CDM H(z)."
+  - "Only Moresco's 15 measurements are used, because only they come with a published systematic covariance.
+    The wider 32-point compilation in the literature mixes methods and has no common covariance."

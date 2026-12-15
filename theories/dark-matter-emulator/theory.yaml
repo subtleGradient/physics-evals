@@ -1,0 +1,31 @@
+name: dark-matter-emulator
+version: "0.1"
+kind: alternative
+summary: >
+  A class of theories rather than one: no dark matter; matter and light respond to a potential enhanced
+  at low acceleration exactly as if the missing mass were there (so rotation curves and lensing come out
+  as in a dark-matter model); gravitational waves propagate in the field of the visible matter alone.
+  Which published theories are exactly of this kind is not documented by a source on this machine; the two
+  postulates are stated as postulates.  It is here as the known-wrong comparator of dynamics/gw170817-shapiro-delay, which is the measurement that removed the class, and
+  answers nothing else.  The enhancement law is borrowed from theories/mond.
+command: [python3, main.py]
+borrows: [mond]
+constants: [c, pc]
+parameters:
+  - name: a0_m_s2
+    value: 1.1e-10
+    status: postulated
+    note: "acceleration scale of the enhancement, the value theories/mond fitted to galaxies/sparc-rotation-curves (dev split)"
+observables:
+  gw.potential_delay:
+    status: postulated
+    module: modules/dynamics.py
+    borrows: mond
+    from: ["P1: dynamics and light follow g = nu(g_N/a0) g_N of the visible matter (theories/mond)",
+           "P2: gravitational waves follow the potential of the visible matter alone"]
+    note: >
+      The visible mass is what the borrowed law needs to produce the given dynamical mass at the inner
+      radius.  The wave is then delayed less than the light by 2 G (M_dynamical - M_visible)/c^3 ln(D/r).
+references:
+  - "the enhancement function is that of theories/mond"
+  - "LIGO, Virgo, Fermi GBM, INTEGRAL, arXiv:1710.05834, Sec. 4.3 (the test)"

@@ -1,0 +1,67 @@
+id: nuclear/ame2020-binding-energies
+title: Nuclear binding energies, A >= 17 (AME2020)
+question: >
+  A nucleus has Z protons and N neutrons.  How much energy is released when it is
+  assembled from Z hydrogen atoms and N free neutrons?  The theory is told Z and N
+  and nothing else.
+observable: nucleus.binding_energy
+inputs:
+  Z: number of protons
+  N: number of neutrons
+outputs:
+  binding_energy_mev:
+    unit: MeV
+    meaning: total binding energy B = Z*M(1H) + N*M(n) - M(atom), in MeV (positive for a bound system)
+    prior: {kind: uniform, lo: 0.0, hi: 2500.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are the experimental ones (median 6 keV).  No theory of nuclei is
+    accurate to that, so the strict verdict of every present model is FAIL with an
+    astronomical chi-squared; that is expected and correct, and it is not where
+    this eval discriminates.  Two other columns do.  Closeness ranks accuracy:
+    constant residuals of 3 MeV would give 45%, 1 MeV 54%, 0.3 MeV 65%, 10 keV 90%.  And a
+    theory that returns its own 1-sigma model error gets a second, "stated" verdict
+    with that error added in quadrature: there PASS (chi2/dof <= 2) means that
+    the declared model error covers the actual residuals, and the vagueness
+    column shows how much was given away to get it.  The band rule rather than a
+    p-value is used because the stated verdict would otherwise hinge on model
+    residuals being Gaussian and independent between neighbouring nuclides,
+    which they never are.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same
+  draw for every eval of the pack, so that a mass held out here cannot be recovered
+  from the dev split of the separation-energy, gap or mirror evals.
+probes_note: >
+  Z and N are integers, so there is no jitter probe.  build.py returns 40 off-grid questions instead:
+  nuclides that AME2020 lists only with a value estimated from systematics, spread over the chart.
+  They are asked and not scored; a formula answers them, a table of measured masses cannot.
+data:
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: https://www-nds.iaea.org/amdc/ (mass_1.mas20.txt)
+    cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
+theory_laden:
+  - "Atomic, not nuclear, masses: B as defined by AME uses the masses of neutral atoms, so it contains the
+    difference between the electron binding energy of the atom and of Z hydrogen atoms (roughly 14.4 Z^2.39 eV,
+    the estimate AME itself uses, quoted here from memory: about 0.02 MeV at Z = 20 and 0.7 MeV at Z = 92).  It is not removed here, because removing it needs an atomic
+    calculation; a theory that aims below 1 MeV in heavy nuclei must add it."
+  - The masses are the output of the AME least-squares adjustment of mass links (Penning-trap frequency
+    ratios, reaction and decay energies), which assumes special-relativistic kinematics, energy conservation
+    in reactions and E = mc^2 to convert between mass and energy.
+  - Only entries that AME marks as experimental are used (2477 nuclides with A >= 17); the 1000-odd values
+    AME extrapolates from mass-surface systematics ('#') are excluded, because they are themselves the
+    output of a smooth-trend model.
+  - Ground states are as assigned by AME/NUBASE; for a few nuclides the ground state and a low isomer are
+    not resolved, and some are particle-unbound resonances whose mass depends on the resonance convention.
+  - Errors are treated as uncorrelated between nuclides.  AME masses are correlated (shared reference masses,
+    shared neutron mass); the covariance is not in the published table.  At the accuracy of any present
+    theory this does not matter.
+  - "The eval covers A >= 17.  Lighter nuclei are asked, with the same observable, in
+    nuclear/light-nuclei-binding; the cut was fixed before any theory was run."
+status_quo_note: >
+  There is no first-principles calculation of all nuclear masses.  Standard practice is a
+  macroscopic-microscopic or self-consistent mean-field mass formula with 10 to 30 numbers fitted to these
+  very data (rms 0.3 to 0.8 MeV); the five-term liquid drop gives about 3 MeV.

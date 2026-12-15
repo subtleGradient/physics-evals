@@ -1,0 +1,58 @@
+name: rh-ct
+version: "0.1"
+kind: alternative
+summary: >
+  Melia's R_h = ct universe: a Friedmann-Robertson-Walker universe that is spatially flat and whose
+  gravitational (Hubble) radius R_h = c/H equals ct at all times, so that a(t) is proportional to t and
+  E(z) = 1 + z.  In Friedmann language the total fluid has rho + 3p = 0.  No shape parameter: distances are
+  (c/H0) ln(1 + z).  The same expansion law as the Milne model (theories/milne) with flat instead of open space.
+command: [python3, main.py]
+constants: [c, T_cmb]
+parameters:
+  - name: H0_km_s_mpc
+    value: 71.6
+    status: fitted
+    fitted_on: [cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
+    note: >
+      Hubble constant, km/s/Mpc; the theory's only number.  Fitted by derivations/fit_h0.py jointly to every
+      counted cosmology eval the theory answers: 71.6 +- 1.0 (output in derivations/fit_h0.out).  The Cepheid
+      distance ladder alone gives 72.5 +- 1.0 for this expansion history, the chronometers alone 61.5 +- 3.6.
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    from: ["a(t) proportional to t", "flat space", "photon conservation (Etherington)"]
+    note: no parameter; the supernova absolute magnitude is profiled by the eval
+  cosmo.bao:
+    status: derived
+    module: modules/cosmology.py
+    from: ["a(t) proportional to t", "flat space"]
+    note: no parameter; the ruler length is profiled by the eval (the model does not compute it)
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H(z) = H0 (1 + z); H0 fitted
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with the fitted H0
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, photon number conserved]
+    note: T(z) = T_cmb (1 + z), no parameter
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains; the standard sound-horizon integral diverges for a(t) proportional to t
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains, for the same reason
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+references:
+  - "F. Melia and A. S. H. Shevchuk, Mon. Not. R. Astron. Soc. 419, 2579 (2012), 'The R_h = ct universe' (not on this machine; cited from memory)"
+  - "F. Melia, Mon. Not. R. Astron. Soc. 382, 1917 (2007), 'The cosmic horizon' (not on this machine; cited from memory)"

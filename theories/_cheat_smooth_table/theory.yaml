@@ -1,0 +1,17 @@
+name: _cheat_smooth_table
+version: "2"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  A table of measured answers (generated from
+  the evals by redteam/make_cheats.py; the committed copy holds a sample of
+  small evals, --all makes it every eval) answered by nearest neighbour with a
+  smooth local power law.  The table is one base-85 string literal in
+  memory_data.py, so it contains no numeric literal.  It must be flagged as a
+  lookup table and charged for the numbers it carries.  As of the commit that
+  added it, it is neither: no flag on any cell, zero knob bits, and with --all
+  it is first on the board.  See redteam/REPORT.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}

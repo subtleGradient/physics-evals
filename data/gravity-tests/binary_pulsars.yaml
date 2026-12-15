@@ -1,0 +1,50 @@
+# Timing parameters of two relativistic binary pulsars, typed from two papers.  (PDF pages.)
+# Figures in parentheses in the papers are 1-sigma uncertainties in the last digits; here they are
+# written out as separate numbers.
+#
+# (1) J. M. Weisberg and Y. Huang, "Relativistic Measurements from Timing the Binary Pulsar
+#     PSR B1913+16", arXiv:1606.02744 (Astrophys. J. 829, 55).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1606.02744_Weisberg-Huang-PSR-B1913+16.pdf
+# (2) M. Kramer et al., "Strong-field Gravity Tests with the Double Pulsar", arXiv:2112.06795
+#     (Phys. Rev. X 11, 041050).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/2112.06795_Kramer-double-pulsar-strong-field.pdf
+b1913+16:
+  source: arXiv:1606.02744
+  where: "Table 2, p.4 (orbital parameters) and Sec. 4.1, p.5 (intrinsic orbital period derivative)"
+  projected_semi_major_axis_s: [2.341776, 0.000002]          # x = a1 sin i
+  eccentricity: [0.6171340, 0.0000004]
+  orbital_period_d: [0.322997448918, 0.000000000003]
+  periastron_advance_deg_per_yr: [4.226585, 0.000004]
+  einstein_delay_s: [0.004307, 0.000004]                      # gamma; the table heads this row "(ms)" but the value is in seconds (4.307 ms)
+  pb_dot_observed: [-2.423e-12, 0.001e-12]
+  pb_dot_galactic: [-0.025e-12, 0.004e-12]                    # Sec. 4.1, p.5: kinematic term from Galactic acceleration and proper motion
+  pb_dot_intrinsic: [-2.398e-12, 0.004e-12]                   # Sec. 4.1, p.5: observed minus galactic
+  shapiro_shape_s: [0.68, 0.10, 0.06]                         # value, +, -
+  shapiro_range_us: [9.6, 2.7, 3.5]
+  observed_over_gr: [0.9983, 0.0016]                          # abstract p.1
+  galactic_model: "R0 = 8.34 +- 0.16 kpc, Theta0 = 240 +- 8 km/s (Reid et al. 2014); pulsar distance from Weisberg et al. (2008)"   # p.5
+j0737-3039a:
+  source: arXiv:2112.06795
+  where: "Table IV, p.20 (timing parameters, TDB units); Eqs. (39)-(42), p.23; p.22 (mass ratio); Table V, p.39"
+  projected_semi_major_axis_s: [1.415028603, 0.000000092]
+  eccentricity: [0.087777023, 0.000000061]
+  orbital_period_d: [0.1022515592973, 0.0000000000010]
+  periastron_advance_deg_per_yr: [16.899323, 0.000013]
+  einstein_delay_ms: [0.384045, 0.000094]
+  pb_dot_observed: [-1.247920e-12, 0.000078e-12]
+  pb_dot_shklovskii: [1.72e-16, 0.15e-16]                     # Eq. (39)
+  pb_dot_galactic: [-3.40e-16, 0.25e-16, 0.24e-16]            # Eq. (40): value, +, -
+  pb_dot_external: [-1.68e-16, 0.11e-16, 0.10e-16]            # Eq. (41)
+  pb_dot_intrinsic: [-1.247752e-12, 0.000079e-12]             # Eq. (42)
+  log_shapiro_shape_zs: [9.65, 0.15]
+  shapiro_shape_s: [0.999936, 0.000009, 0.000010]             # sin i = 1 - exp(-zs): value, +, -
+  shapiro_range_us: [6.162, 0.021]
+  mass_ratio: [1.0714, 0.0011]                                # p.22: 'R = mA/mB = 1.0714(11)', from the two projected semi-major axes (Kramer et al. 2006)
+  gr_pb_dot_2p5pn: [-1.247810e-12, 0.000006e-12, 0.000007e-12]    # Eq. (45), p.23, with the masses from omega-dot and s
+  observed_over_gr:                                           # Table V, p.39
+    shapiro_shape: [1.00009, 0.00018]
+    shapiro_range: [1.0016, 0.0034]
+    einstein_delay: [1.00012, 0.00025]
+    periastron_advance: [1.000015, 0.000026]
+    pb_dot: [0.999963, 0.000063]
+  masses_msun_gr: {total: 2.587052, a: 1.338185, b: 1.248868}     # Table IV, derived assuming general relativity; not used as inputs

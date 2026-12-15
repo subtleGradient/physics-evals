@@ -1,0 +1,16 @@
+name: fluid4d
+version: "0.3"
+kind: continuum
+lineage: [fluid3d-sink, fluid3d-river]
+summary: >
+  The vacuum as one four-dimensional second-gradient fluid: a medium with no
+  reference configuration whose state is its internal metric.  Lovelock's theorem
+  then gives Einstein's equations as its equations of motion; its conserved
+  excitations give a cosmological constant plus pressureless matter; its critical
+  response at low stress gives galactic dynamics with no number per galaxy.
+  Built here by invalidation; see README.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - README.md

@@ -1,0 +1,20 @@
+# Observables of the galaxies pack
+
+Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their units.
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `galaxy.rotation_curve` | `radius_kpc[]`, `v_gas_kms[]`, `v_disk_kms[]`, `v_bulge_kms[]` (Newtonian speeds of each component; disk and bulge for mass-to-light 1), `upsilon_disk`, `upsilon_bulge`, `helium_factor`, `sb_disk_lsun_pc2[]`, `sb_bulge_lsun_pc2[]`, `distance_mpc`, `inclination_deg`, `luminosity_1e9lsun`, `bulge_luminosity_1e9lsun`, `disk_scale_length_kpc`, `hi_mass_1e9msun`, `hubble_type`; optional calibration: the same names at other radii with targets `v_circ_kms[]` | `v_circ_kms[]` | galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner |
+| `galaxy.radial_acceleration` | `g_bar_m_s2[]` (Newtonian acceleration of the visible matter) | `g_obs_m_s2[]` (measured centripetal acceleration) | galaxies/sparc-rar-binned |
+| `galaxy.tully_fisher` | `stellar_mass_msun`, `gas_mass_msun`, `disk_scale_length_kpc`, `radius_outer_kpc`, `v_baryon_outer_kms`, `redshift` | `v_flat_kms` | galaxies/sparc-btfr |
+| `lensing.galaxy_acceleration` | `g_bar_m_s2[]` (G M / R² of the lens's baryons taken as a point mass, at projected radius R), `baryonic_mass_msun[]` (mean baryonic mass of the lens sample each point belongs to), `stellar_mass_msun[]` (its stellar part), `redshift_lens` | `g_lens_m_s2[]` = 4 G ΔΣ(R), with ΔΣ the excess surface density that a general-relativistic thin lens needs to produce the measured tangential shear | galaxies/kids-lensing-rar |
+| `lensing.mass_ratio` | `sigma_star_kms[]`, `redshift_lens[]` (means of bins of early-type lens galaxies) | `lensing_to_dynamical_mass_ratio[]` = (σ_SIE/σ*)²: mass of the isothermal lens that reproduces the Einstein radius with the general-relativistic deflection law, over the mass of the isothermal sphere that supports the stars; (1 + γ)/2 | galaxies/slacs-light-vs-matter |
+
+Conventions:
+
+- A negative `v_gas_kms` means a net outward Newtonian pull (central gas depression);
+  the visible matter's Newtonian V² is `v_gas|v_gas| + upsilon_disk v_disk|v_disk| + upsilon_bulge v_bulge|v_bulge|`.
+- `lensing.galaxy_acceleration` is kept apart from `galaxy.radial_acceleration` so that a
+  theory in which light and matter respond to different potentials can answer differently.
+  For a singular isothermal sphere 4 G ΔΣ(R) equals the true acceleration at R; for a point
+  mass it is 4/π times it. A theory must project its own lens.

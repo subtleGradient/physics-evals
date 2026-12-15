@@ -1,0 +1,53 @@
+id: dynamics/g-dot
+title: Is the gravitational constant changing?  (lunar laser ranging, Mars ranging)
+question: >
+  Orbits are tracked for decades.  If the strength of gravity between two bodies were drifting with
+  the age of the universe, the orbits would spiral.  At what fractional rate per year does the
+  locally measured gravitational constant change today?
+observable: gravity.constant_drift
+inputs:
+  system: which orbit was tracked - "earth-moon orbit" (laser ranging to the Moon) or "planetary orbits" (radio ranging to Mars orbiters; what is bounded there is the Sun's GM).  A label.
+  hubble_constant_km_s_mpc: present expansion rate of the universe, km/s/Mpc (73 +- 3 as quoted by the source; 7.4e-11 per year), the natural scale of any cosmological drift.  A theory with its own value may use that instead.
+outputs:
+  gdot_over_g_per_yr:
+    unit: 1/yr
+    meaning: (dG/dt)/G today, per Julian year, for the G that governs the named orbit
+    prior: {kind: uniform, lo: -2.0e-10, hi: 2.0e-10}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: The prior spans about three Hubble rates either way.
+probes:
+  jitter: {inputs: [hubble_constant_km_s_mpc], rel: 0.001, cases: 2}
+data:
+  - path: data/gravity-tests/llr.yaml
+    sha256: ea04e38872867b461f64342bb02622b17f569581b4f6762426dae6b2be973471
+    source: typed from arXiv:2012.12032v1 (abstract, Table 1); checked by evals/gravity/check_typed_numbers.py
+    cite: "Biskupek, Mueller & Torre, Universe 7, 34 (2021)"
+  - path: data/dynamics-tests/sep_gdot_frames.yaml
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
+    source: typed from arXiv:1403.7377v1, Table 5 and p.48; arXiv:2012.12032v1 p.9 (pages in the file); checked by evals/dynamics/check_typed_numbers.py
+    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014), Table 5 (Mars ephemeris: his ref. [202]); Biskupek et al. as above"
+theory_laden:
+  - "Lunar laser ranging, (-5.0 +- 9.6)e-15 per year: G(t) = G0 (1 + (G-dot/G) t) is put into the numerical
+    integration of the Earth-Moon-Sun system (post-Newtonian equations, tides, lunar interior) and fitted to
+    50 years of ranges.  G-dot is up to 70% correlated with the rotation of the lunar core, which the authors
+    therefore hold fixed at its standard-solution value; fitted together with a quadratic term the result is
+    (0.2 +- 1.3)e-14.  The previous analysis of the same group gave (7.1 +- 7.6)e-14."
+  - "Mars ephemeris, (0.1 +- 1.6)e-13 per year (Will's Table 5): the bound 'is actually on variations of
+    GM_sun'.  The Sun loses mass, about 0.9e-13 per year by radiation, neutrinos and wind according to the same
+    page, more than half the quoted error; whether the number was corrected for it is not stated in the
+    review, and the original analysis is not on this machine.  Asteroid masses are fitted in the same solution."
+  - "Both methods replace G by a linear function of time inside a general-relativistic model and keep
+    everything else.  A theory in which masses, or the units of the clocks and rods used, drift together with
+    G predicts a different observable drift from its nominal G-dot; it should answer with the drift of the
+    quantity that governs the orbit, which is what the question asks."
+  - "Only present-day rates on the scale of the solar system are scored.  Bounds over cosmic time
+    (helioseismology 0 +- 16, nucleosynthesis 0 +- 4, in units of 1e-13 per year) assume a form of G(t) and a
+    stellar or cosmological model; binary-pulsar bounds (-7 +- 33) depend on neutron-star structure.  Not used."
+  - "The two cases are independent techniques and data; an earlier ranging result, (4 +- 9)e-13 (Williams et al.
+    2004), is superseded by the first case and not used."
+status_quo_note: >
+  General relativity: zero, G is a constant of the field equations.  A theory in which G follows the
+  expansion, G-dot/G of order H0 = 7e-11 per year (Dirac's large numbers; Brans-Dicke with omega of order one,
+  -H0/(1 + omega) in a matter-dominated universe), fails by three to four orders of magnitude.

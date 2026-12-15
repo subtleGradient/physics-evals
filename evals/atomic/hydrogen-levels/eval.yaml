@@ -1,0 +1,85 @@
+id: atomic/hydrogen-levels
+title: Energy levels of atomic hydrogen above the ground level (NIST ASD, experimental levels)
+question: >
+  A nucleus of charge Z = 1 and the mass of the proton binds one electron.  How far above the
+  ground level 1s1/2 does the level labelled (n, l, j) lie?
+observable: atom.level_energy
+inputs:
+  nuclear_charge: charge number Z of the nucleus (1)
+  nuclear_mass_u: mass of the bare nucleus, u
+  nuclear_charge_radius_fm: rms charge radius of the nucleus, fm
+  n: principal quantum number of the level
+  l: orbital angular momentum label of the level (0 = s, 1 = p, ...)
+  j: total electronic angular momentum of the level (0.5, 1.5, ...)
+  ref_n: n of the reference level (1 here)
+  ref_l: l of the reference level (0 here)
+  ref_j: j of the reference level (0.5 here)
+outputs:
+  energy_cm1:
+    unit: cm^-1
+    meaning: "[E(n, l, j) - E(ref_n, ref_l, ref_j)] / (h c), hyperfine centroids, in cm^-1"
+    prior: {kind: loguniform, lo: 1.0e+3, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published one-sigma uncertainties of the level values (3e-10 to 5e-5 cm^-1, that is 1e-14 to 5e-10 of the
+    level).  The excitation energy above the ground level is asked, not the binding energy: the measured
+    quantities are transition frequencies, and the ionization limit of hydrogen in the database is itself
+    a QED value.  Closeness is in log space, so it reads as the share of the measured digits reproduced:
+    the 1913 formula with reduced mass gives about 45%.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [nuclear_mass_u], rel: 0.001, cases: 4}
+probes_note: >
+  Z, n, l, j are integers or half-integers and are not jittered.  Off-grid questions: three levels of
+  hydrogen that are not among the measured ones (7p3/2, 9s1/2, 15d5/2) and the 2s level of deuterium.
+data:
+  - path: data/nist-asd/levels/H_I_levels_cm-1.csv
+    sha256: 1a633fd7bd5aa1183aae652d2f75a45ef2bc29ccf3262f2261098ad1083dad7a
+    source: NIST Atomic Spectra Database ver. 5.12, Levels, H I (retrieved 2026-12-15)
+    cite: "A. E. Kramida, At. Data Nucl. Data Tables 96, 586 (2010); Kramida, Ralchenko, Reader and NIST ASD Team (2024), doi:10.18434/T4W30F"
+  - path: data/nist-asd/NOTES.md
+    sha256: 27902349dafcf01ff50921a4ce59ab56e2609c0383bd642978d3b5f4efd27637
+    source: the note printed by ASD above the H I table (which values are measured)
+    cite: NIST ASD ver. 5.12
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (proton mass in u, proton rms charge radius; deuteron for a probe)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The level values are not raw readings.  They are the output of a least-squares level fit (A. E. Kramida,
+    At. Data Nucl. Data Tables 96, 586 (2010), ASD reference L15291) to measured optical transition frequencies
+    and radio-frequency intervals.  NIST calls the unbracketed values 'essentially experimental'
+    (data/nist-asd/NOTES.md); only those are used.  Bracketed (interpolated, Ritz-formula) and parenthesised
+    (QED) values and the n-only rows derived from solar-corona line series are left out."
+  - "The fit correlates the levels (several are tied to the 2s level by one measured interval each); ASD gives
+    one uncertainty per level and no covariance, and the eval treats them as independent."
+  - "Each level is a hyperfine centroid: the measured hyperfine components were combined, using measured
+    1s and 2s hyperfine intervals and calculated (Fermi contact) splittings for the other levels.  A theory
+    is asked for the centroid."
+  - "Every underlying measurement was corrected by its authors for Stark, Zeeman, ac-Stark, pressure and
+    second-order Doppler (special-relativistic time dilation) shifts, using standard theory, before it
+    entered the fit."
+  - "Frequencies were converted to wavenumbers with the defined speed of light; the SI second (caesium
+    hyperfine frequency) is the unit of time."
+  - "Levels are identified by the labels (n, l, j) of the standard classification.  A theory with other labels
+    has to map them; l is the label the database prints, not a claim that l is conserved."
+  - "Inputs: the proton mass in u (Penning-trap mass ratios, CODATA 2022) and the proton rms charge radius
+    (CODATA 2022, 0.84075(64) fm), which is itself obtained mainly from the Lamb shift of muonic hydrogen
+    read through bound-state QED.  A theory is free to ignore the radius."
+  - "Circularity of the scale.  The harness constants R_inf and m_e (in kg) were obtained by CODATA from
+    these same hydrogen frequencies (the 1s-2s interval fixes the Rydberg constant once the proton radius
+    is given; m_e in kg is then 2 h R_inf / (c alpha^2)).  A theory that consumes R_inf, or m_e together
+    with alpha, therefore reproduces the overall scale of the spectrum by construction beyond about 1e-10,
+    the accuracy of the determinations of alpha and of m_e in u that do not use hydrogen.  What such a theory
+    is tested on at full precision is the pattern: the ratios and differences of levels.  The constants a
+    theory consumed are listed on the scoreboard."
+status_quo_note: >
+  Bound-state QED reproduces every level within its uncertainty when all known terms are summed (that is
+  how CODATA extracts R_inf and the proton radius, so the agreement of the scale is partly by
+  construction, see theory_laden).  The status-quo theory in this repository stops at the order it
+  evaluates itself (Dirac, recoil, one-loop self-energy and vacuum polarization through alpha (Z alpha)^5
+  and the alpha (Z alpha)^6 logarithms, two-loop (Z alpha)^4, finite size, Bethe logarithms computed at
+  run time) and misses the levels by about 5e-5 cm^-1 (5e-10), which is many experimental sigma.  It says
+  so through its stated uncertainty.

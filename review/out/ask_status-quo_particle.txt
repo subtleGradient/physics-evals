@@ -1,0 +1,6 @@
+status-quo on particle/w-mass: PASS  chi2/dof 7.536  sigma 2.75  closeness 89.1%  median case 7.54  flags []
+  within its own +-: PASS vagueness 13%
+  W                            mass_gev                     answer 80.4057190033  target 80.3692 +- 0.0133  z +2.75  own sigma 0.0420654
+status-quo on particle/electron-anomaly: PASS  chi2/dof 6.826  sigma 2.61  closeness 95.7%  median case 6.83  flags []
+  within its own +-: PASS vagueness 6%
+  electron                     anomaly                      answer 0.00115965217883  target 0.00115965218062 +- 6.872e-13  z -2.61  own sigma 2.80447e-12

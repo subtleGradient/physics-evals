@@ -1,0 +1,53 @@
+id: particle/hadron-mass-relations
+title: "The Lambda, the Omega and the eta from the other members of their multiplets"
+question: >
+  Hadrons come in families whose members differ in strangeness and isospin.  Given
+  the masses of the other members of a family, what is the mass of the remaining
+  one?  Asked for the Lambda (spin-1/2 baryons), the Omega-minus (spin-3/2 baryons:
+  the particle predicted this way in 1962) and the eta (spin-0 mesons).
+observable: hadron.multiplet_mass
+inputs:
+  particle: PDG name of the particle asked for (a label; the quantum numbers below define it)
+  baryon_number: 1 for the baryon families, 0 for the meson family
+  spin: spin of every member of the family
+  strangeness: strangeness of the particle asked for
+  isospin: its isospin
+  known_strangeness: strangeness of each known member (array)
+  known_isospin: isospin of each known member (array)
+  known_mass_mev: mass of each known member, averaged over its charge states, MeV (array)
+outputs:
+  mass_mev:
+    unit: MeV
+    meaning: mass of the particle asked for
+    prior: {kind: loguniform, lo: 10.0, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The masses are measured to a few parts in 10^6 to 10^4.  No theory on the board, and no calculation in
+    the literature, reaches that; the verdict column will say FAIL for everyone and the information is in the
+    closeness column and in each theory's own stated uncertainty.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [known_mass_mev], rel: 0.001, cases: 3}
+data:
+  - path: data/pdg-2025/mass_width_2025.txt
+    sha256: 24df41d7db48d8be875dbc8f69aab95fdf26a0512cd8c033cef2d73cc92c24ef
+    source: PDG 2025 mass and width table for Monte Carlo programs (https://pdg.lbl.gov)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The question is posed in the language of flavour SU(3): that these particles form families labelled by
+    strangeness and isospin is the quark model's classification.  The quantum numbers themselves are measured
+    (from production and decay selection rules), but calling N, Lambda, Sigma, Xi 'one family' is a choice that
+    a rival theory may not share.  Such a theory is free to ignore the known masses and predict from scratch."
+  - Masses of charge states are averaged within an isospin multiplet (simple mean).  The splittings that this
+    hides (1 to 8 MeV, partly electromagnetic) are as large as the accuracy of the first-order relations.
+  - "The Delta(1232), Sigma(1385) and Xi(1530) are resonances.  The table gives Breit-Wigner masses; pole
+    positions are lower (by about 20 MeV for the Delta).  The decuplet case inherits that convention."
+  - The error of each target includes the errors of the input masses carried through the first-order relation
+    (linear in the masses for baryons, in the squared masses for the mesons).  For the Lambda this raises the
+    error from 0.006 to 0.07 MeV.
+status_quo_note: >
+  QCD has an approximate flavour symmetry broken by the strange-quark mass.  To first order in the breaking the
+  masses obey the Gell-Mann-Okubo formula (equal spacing in the decuplet), good to about 1% for baryons and 3%
+  for the eta.  Calculating the masses themselves to a per cent takes lattice QCD, which is not run here.

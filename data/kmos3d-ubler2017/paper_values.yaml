@@ -1,0 +1,22 @@
+# Numbers typed from Uebler et al. 2017, ApJ 842, 121 = arXiv:1703.04321 (PDF pages of the arXiv version,
+# checked with pdftotext -layout on 2026-12-15).  Nothing here was typed from memory.
+source: arXiv:1703.04321
+values:
+  btfr_fixed_slope:
+    value: 3.75
+    where: "p. 9, Table 2: bTFR fits use the local slope a = 3.75 (Lelli et al. 2016) and reference velocity v_ref = 242 km/s"
+  btfr_zero_point_log_msun:
+    value: {all: [10.75, 0.03, 135], z09: [10.68, 0.04, 65], z23: [10.85, 0.05, 46]}
+    where: "p. 9, Table 2: zero-point b (error), number of galaxies, at v_circ = v_ref, for 0.6 < z < 2.6, z ~ 0.9 and z ~ 2.3"
+  btfr_shift_vs_local_dex:
+    value: {z09: -0.44, z23: -0.27}
+    where: "p. 10, caption of Fig. 4, and p. 13, Sect. 4.2: 'Comparing to the local relation by Lelli et al. (2016) we find Delta b = -0.44 and -0.27 dex at z ~ 0.9 and z ~ 2.3'; Delta b is the KMOS3D fixed-slope zero-point minus the local one, in log mass at fixed circular velocity (p. 11)"
+  btfr_shift_without_pressure_support_dex:
+    value: {z09: -0.33, z23: -0.09}
+    where: "p. 15, Sect. 4.3.2: 'neglecting the effect of pressure support, we would find ... Delta b_bTFR,z~0.9 = -0.33 and Delta b_bTFR,z~2.3 = -0.09'"
+  zero_point_fit_uncertainty_dex:
+    value: 0.05
+    where: "p. 11, Sect. 3.4: 'the typical zero-point uncertainty of our fits of delta b ~ 0.05 dex'"
+  mass_uncertainties_dex:
+    value: {stellar: 0.15, gas: 0.20, baryonic: 0.15}
+    where: "p. 4, Sect. 2.2: 'uncertainties of 0.15 dex for stellar masses, and 0.20 dex for gas masses ... ~0.15 dex for baryonic masses'"

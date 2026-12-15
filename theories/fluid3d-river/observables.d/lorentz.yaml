@@ -1,0 +1,11 @@
+# All matter is waves of the fluid with one speed (R2): rods contract and clocks slow by calculation,
+# as in Lorentz's ether, whose module is borrowed.
+constants: [c]
+borrows: [ether-lorentz]
+observables:
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, from: [R2], borrows: ether-lorentz}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, from: [R2], borrows: ether-lorentz}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, from: [R2], borrows: ether-lorentz}
+  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, from: [R1], borrows: ether-lorentz, note: an ideal fluid has no length scale}
+  freefall.eotvos_parameter: {status: derived, module: modules/lorentz.py, from: [R2], note: every excitation follows the same acoustic metric}
+  gw.polarization_content: {status: derived, module: modules/lorentz.py, from: [R1], note: a fluid carries longitudinal waves only}

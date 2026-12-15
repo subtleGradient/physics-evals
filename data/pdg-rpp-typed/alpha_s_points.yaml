@@ -1,0 +1,47 @@
+# Values of the strong coupling at a stated scale, typed from PDG review articles
+# that are on the owner's machine as PDF.  Each entry gives the file, the PDF page
+# (equal to the printed page number), the equation or the sentence, and what the
+# number rests on.  Typed 2026-12-15 by pk-particle from pdftotext output; to be
+# checked against the PDFs by someone else (docs/PROCESS.md).
+sources:
+  rpp2024:
+    file: 12_reference-pdfs-papers-books/reference-pdfs/books-and-reviews/pdg_RPP2024_PhysRevD.110.030001.pdf
+    sha256: c008923136013458e907c1a3aebf91c01ec2662b9e4b997f1dc1fe8b0a1d93d9
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)"
+  qcd2025:
+    file: 12_reference-pdfs-papers-books/reference-pdfs/books-and-reviews/pdg_rpp2025_qcd.pdf
+    sha256: 7cbb5c5ef1d217fd0a13544db36d031e600f4e4df7309af6c859a0b988ed6ada
+    cite: "Particle Data Group, 'Quantum Chromodynamics' review, 2025 update"
+points:
+  - id: charm-semileptonic
+    scale_gev: 1.37
+    alpha_s: 0.445
+    plus: 0.114
+    minus: 0.114
+    source: qcd2025
+    page: 33
+    where: "Sec. 9.4.2, sentence 'resulting in alpha_s(Q = 1.37 GeV) = 0.445 +- 0.114 [822]'"
+    rests_on: inclusive semileptonic decays of charmed mesons, compared with a perturbative QCD rate
+  - id: tau-lifetime
+    scale_gev: 1.77693
+    alpha_s: 0.312
+    plus: 0.016
+    minus: 0.013
+    source: rpp2024
+    page: 192
+    where: "Sec. 10.4.1, Eq. (10.45), alpha_s^(4)(m_tau)"
+    rests_on: >
+      the tau lifetime and leptonic branching ratios compared with the fixed-order QCD series of Eq. (10.44)
+      through order alpha_s^4 and a non-perturbative term fixed from spectral functions; the scale is the tau
+      mass (PDG 2025 mass table, 1.77693 GeV)
+  - id: z-pole-fit
+    scale_gev: 91.1880
+    alpha_s: 0.1221
+    plus: 0.0027
+    minus: 0.0027
+    source: rpp2024
+    page: 200
+    where: "Sec. 10.6, sentence 'The extracted Z pole value of alpha_s(M_Z) ... 0.1221 +- 0.0027'"
+    rests_on: >
+      the Z line shape and hadronic-to-leptonic width ratio at LEP and SLC, "with negligible theoretical
+      uncertainty if one assumes the exact validity of the SM" (the review's words); the scale is the Z mass
