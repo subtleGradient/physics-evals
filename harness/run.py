@@ -260,7 +260,10 @@ def flags_of(result, evaluation):
     kinds = [entry["kind"] for entry in jitter.values()]
     silent_offgrid = bool(offgrid.get("asked")) and offgrid.get("answered") == 0
     if (kinds and all(kind in ("dead", "brittle") for kind in kinds) and (silent_offgrid or not offgrid.get("asked")))             or (silent_offgrid and not kinds):
-        flags.append("lookup-like")
+        # A null test answered with a constant that responds to nothing, not even to the
+        # eval's symmetry-breaking handle, is an assertion, not a derivation.
+        null_handle = (evaluation.spec.get("probes") or {}).get("null_handle")
+        flags.append("asserted-null" if null_handle and all(kind == "dead" for kind in kinds) else "lookup-like")
     elif any(kind == "rough" for kind in kinds):
         flags.append("rough-response")
     gdf = probes.get("gdf")

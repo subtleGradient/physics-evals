@@ -54,8 +54,16 @@ compilation with its covariance matrix.
 For a measurement of "no effect" (an anisotropy, a violation parameter), the
 target is the measured value (usually consistent with zero), the error its
 uncertainty, and the prior a `uniform` range as wide as a naive theory might
-predict. The theory must output the size of the effect it predicts, and zero is a
-legitimate, checkable answer only if it follows from the theory.
+predict. The theory outputs the size of the effect it predicts.
+
+Zero is a legitimate answer only if it follows from the theory, and a constant
+zero looks exactly like a lookup table to the jitter probe. So a null eval carries
+a **symmetry-breaking handle**: one input whose real-world value is the symmetric
+one (for light-speed isotropy, the ratio of the limiting speed of matter to the
+speed of light, measured to be 1) and to which any theory that *derives* the null
+must respond. Declare it as `probes: {null_handle: <input>}` and list it under
+`probes.jitter.inputs`. A theory that is dead in every input including the handle
+is flagged `asserted-null`.
 
 ## What makes an eval good
 
