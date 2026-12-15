@@ -1,0 +1,14 @@
+# Parameters of the status-quo theory that more than one pack reads.
+# Owner: pk-cosmo.  Values are fitted by theories/status-quo/derivations/fit_cosmology.py;
+# the numbers below are PROVISIONAL until that script's output is recorded here.
+parameters:
+  - name: Omega_m
+    value: 0.31
+    status: fitted
+    fitted_on: [provisional]
+    note: matter density parameter of flat Lambda-CDM today (Omega_Lambda = 1 - Omega_m)
+  - name: H0_km_s_mpc
+    value: 68.0
+    status: fitted
+    fitted_on: [provisional]
+    note: Hubble constant, km/s/Mpc
