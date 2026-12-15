@@ -280,3 +280,33 @@ decides nothing by the eval's own account. None of this is wrong; the "identical
 | in_sample_passes.py | passes on evals that a theory's own fitted_on names |
 | readme_vs_board.py | score tables of evals/galaxies/README.md against the last run |
 | literals.py, ask.py, direct.py, board.py | tools: list literals; ask one cell without writing results; call a theory in-process with parameters overridden; compact view of the board |
+
+## Status at c4584e9
+
+Checked against the commit: the two pictures (looked at matrix_headline.png), the first table of
+SCOREBOARD.md, README.md, docs/PROCESS.md, evals/galaxies/README.md (review/readme_vs_board.py: 0 rows
+disagree), theories/fluid4d/README.md, theories/asymmetric-tensor/README.md, journal/0004.
+
+| | status |
+|---|---|
+| O1 picture | **closed.** Identical cells are blue-grey "= pass"; fluid4d's column now shows four coloured cells (hydrogen levels, primordial tilt, kids-lensing, rotation curves), asymmetric-tensor's fourteen. README caption says what "=" means. |
+| O2 order of columns | **closed.** Comparison columns come first, with "firm passes among those that differ" (fluid4d 1 of 4, asymmetric-tensor 2 of 13, superfluid-dark-matter 0 of 2). Still sorted by closeness; the caption says the order carries no meaning. |
+| O3 qualified "better" | **closed.** "better (unqualified)": 0 for every theory on the board. |
+| O4 stale prose | **closed.** All ten lines now agree with the run (1.54; ± 0.0031; e^(−850); "passing no galaxy eval"; galaxies tables regenerated; mond paragraph rewritten). |
+| O5 particle error models committed with the answers | **open**, by its nature. |
+| O6 | PROCESS.md exception and the asymmetric-tensor README line: **closed.** superfluid-dark-matter's 588 borrowed knob bits: **open** (diagnostic column only). |
+
+New, both minor:
+
+- **N1. In the pictures green still reads as good on cells that fail.** Colour is closeness, so
+  asymmetric-tensor's FAIL on sparc-rotation-curves (86%, 200σ) and on pantheonplus-nodes (92%) and
+  status-quo's FAIL on kids-lensing-rar (90%) are mid to dark green. The caption says colour is closeness;
+  the eye does not read captions. A border or hatch by verdict would fix it.
+- **N2. "Differ" is decided at 10⁻⁴ of χ², which is finer than the data.** Answers that differ from the
+  status quo's only by truncation or at second post-Newtonian order count as differing and, when they
+  pass, as "firm passes among those that differ" (teves 4 of 8 and polarizable-vacuum 3 of 5 are mostly
+  the classical tests; asymmetric-tensor-isotropic's Cassini cell). A tolerance tied to each eval's error
+  (say a tenth of a σ per datum) would class them as identical, which is what they are at the precision of
+  the measurement. It does not change the rows of status-quo, fluid4d or asymmetric-tensor.
+
+Nothing else in the first screen of the scoreboard or in the README misleads, as far as I can see.
