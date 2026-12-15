@@ -1,6 +1,6 @@
 # asymmetric-tensor
 
-A minimal extraction of the Asymmetric Metric-Tensor model by its author, pinned to
+A minimal extraction of Binyamin's Asymmetric Metric-Tensor model, made for this repository by Claude and not by the model's author, pinned to
 commit [`1e07bee`](https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010).
 
 Rules for this theory:

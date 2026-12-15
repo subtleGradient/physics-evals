@@ -23,7 +23,8 @@ def band(value):
 
 
 def main():
-    names = ORDER + sorted(p.name for p in (ROOT / "results").iterdir() if p.is_dir() and p.name not in ORDER)
+    names = ORDER + sorted(p.name for p in (ROOT / "results").iterdir()
+                           if p.is_dir() and p.name not in ORDER and not p.name.startswith("_cheat_"))
     for eval_id in EVALS:
         spec = evalspec.load_spec(eval_id)[1]
         rule = spec["scoring"].get("pass", {})
@@ -43,14 +44,14 @@ def main():
                     print(f"| {name} | {score['verdict'].lower()} |" + " |" * (header.count("|") - 3))
                 continue
             median = score.get("median_case_chi2_per_n") if score["cases"] > 1 else None
-            gdf = (result.get("probes") or {}).get("gdf")
+            gdf = (result.get("probes") or {}).get("fit")
             holdout = result["score"].get("holdout", {})
-            row = [name, f"**{score['verdict']}**", f"{100 * score['closeness']:.1f}%", f"{score['chi2_per_dof']:.3g}",
+            row = [name, f"**{score['verdict']}{' (marginal)' if score.get('marginal') else ''}**", f"{100 * score['closeness']:.1f}%", f"{score['chi2_per_dof']:.3g}",
                    "" if median is None else f"{median:.3g}"]
             if both:
                 row += [band(score["chi2_per_dof"]), band(median)]
             row += [f"{holdout['chi2_per_dof']:.3g}" if holdout.get("chi2_per_dof") == holdout.get("chi2_per_dof") and holdout else "",
-                    f"{gdf['gdf_per_case']:.2f} of {gdf['points_per_case']:.1f} points" if gdf else "",
+                    f"{gdf['rank_per_case']:.2f} of {gdf['points_per_case']:.1f} points" if gdf else "",
                     ", ".join(result.get("flags", []))]
             print("| " + " | ".join(row) + " |")
         print()

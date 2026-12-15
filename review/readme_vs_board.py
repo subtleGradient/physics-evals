@@ -30,7 +30,7 @@ for i, line in enumerate(lines, 1):
         if d is None: continue
         s = d["score"]["all"]
         row = dict(zip(header, cells))
-        verdict = row.get("verdict", "").strip("*").upper() or "ABSTAIN"
+        verdict = row.get("verdict", "").strip("*").upper().replace(" (MARGINAL)", "") or "ABSTAIN"   # the table now marks marginal verdicts
         actual = s["verdict"]
         msgs = []
         if verdict.lower() != actual.lower(): msgs.append(f"verdict {verdict} -> run {actual}{' (marginal)' if s.get('marginal') else ''}")

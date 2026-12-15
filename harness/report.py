@@ -34,6 +34,7 @@ def matrix(board, path, only=None, counted_only=False):
     for row, eval_id in enumerate(evals):
         for column, name in enumerate(names):
             cell = board["cells"].get(f"{name}::{eval_id}")
+            identical = False
             if cell is None or cell["verdict"] in ("ABSTAIN",):
                 colour, text = "#eeeeee", ""
             elif cell["verdict"] == "ERROR":
@@ -45,9 +46,12 @@ def matrix(board, path, only=None, counted_only=False):
                 text = f"{mark}\n{100 * closeness:.0f}%"
                 if cell.get("n") and cell["n"] <= 3 and cell.get("sigma") is not None and not math.isnan(cell["sigma"]) and cell["sigma"] < 1e4:
                     text += f" {cell['sigma']:.1f}σ"            # few numbers: say how many sigma
+                if cell.get("versus_reference") == "identical":
+                    # The status quo's own answer (borrowed or re-derived): it cannot favour either theory, so it gets no colour.
+                    colour, text, identical = "#dbe3ee", f"=\n{mark.lower()}", True
             axis.add_patch(plt.Rectangle((column, row), 1, 1, facecolor=colour, edgecolor="white", linewidth=1.5))
             if text:
-                weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") else "normal"
+                weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") and not identical else "normal"
                 axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5, fontweight=weight, color="#111111")
     axis.set_xlim(0, len(names))
     axis.set_ylim(len(evals), 0)
@@ -65,7 +69,8 @@ def matrix(board, path, only=None, counted_only=False):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains", fontsize=9, loc="left", pad=14)
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains\n"
+                   "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
     plt.close(figure)

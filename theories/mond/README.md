@@ -49,6 +49,6 @@ to SPARC (printed as Eq. 11 of Brouwer et al. 2021). It contains no number.
 
 **Known failures and tensions** (see `evals/galaxies/README.md` for the table):
 pooled χ²/dof of 4.4 on the rotation curves (the ceiling for any smooth model is
-about 3, see that eval's README); a zero-point offset on the Tully-Fisher
-relation, where the same data prefer a larger a0 (about 1.6 × 10⁻¹⁰) than the
-rotation curves do.
+about 3, see that eval's README); the asymptotic formula V⁴ = a0 G M alone is 8% low
+on the Tully-Fisher relation (χ²/dof 1.94); evaluated at the outermost measured radius,
+as the theory now answers, the law passes there at 1.13.

@@ -140,7 +140,7 @@ the independent review ([../../review/](../../review/)).
    relation passes at 1.85 with the distance ladder in the cosmology fit and is in
    tension (2.08 to 2.19) without it, because a₀ moves with H₀ and Ω_m. On the
    Tully–Fisher eval MOND with a fitted a₀ is slightly ahead (1.13 against 1.20).
-   The weak-lensing relation passes at 1.55, where the status quo's halo recipe
+   The weak-lensing relation passes at 1.54, where the status quo's halo recipe
    fails; that recipe is flagged `approximate` and the source paper finds that a full
    ΛCDM mock reproduces the measurement.
 4. **Galaxy clusters are expected to kill P6, and no eval here asks.** A universal
@@ -152,7 +152,7 @@ the independent review ([../../review/](../../review/)).
    with the ΛCDM background.
 6. **Hydrogen to five digits of ten; nothing on fine structure, the Lamb shift,
    helium, nuclei, charges or the particle spectrum.**
-7. **The primordial tilt** passes (0.9650 ± 0.0032 against 0.9649 ± 0.0042), for any
+7. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any
    N between 50 and 60. The module first used the leading-order 1 − 2/N (0.9636) and
    was refined to the full slow-roll expression after its first score; both pass.
 

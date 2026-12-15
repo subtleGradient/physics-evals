@@ -51,13 +51,16 @@ median rule, for the reasons and with the cautions given in
 |---|---|---|---|---|---|---|---|---|---|
 | newton | **FAIL** | 52.8% | 20.8 | 9.97 | FAIL | FAIL | 14.1 |  |  |
 | asymmetric-tensor | **FAIL** | 85.8% | 18.7 | 7.52 | FAIL | FAIL | 21.5 |  |  |
-| status-quo | **TENSION** | 87.0% | 7.73 | 2.11 | FAIL | TENSION | 5.26 |  |  |
-| mond | **PASS** | 93.7% | 4.44 | 1.87 | FAIL | PASS | 3.83 |  |  |
+| status-quo | **TENSION (marginal)** | 86.7% | 7.76 | 2.11 | FAIL | TENSION | 5.28 |  | approximate |
+| mond | **PASS (marginal)** | 93.7% | 4.44 | 1.87 | FAIL | PASS | 3.83 |  | in-sample |
 | _spline | abstain | | | | | | | | |
 | _halofit | **PASS** | 99.6% | 3.01 | 0.735 | TENSION | PASS | 2.22 |  |  |
-| _noise | **FAIL** | 0.8% | 1.55e+04 | 2.18e+03 | FAIL | FAIL | 8.52e+03 |  | nondeterministic, rough-response |
+| _noise | **FAIL** | -0.1% | 1.46e+04 | 2.19e+03 | FAIL | FAIL | 6.74e+03 |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 | 0 | PASS | PASS | 0 |  | lookup-like |
-| fluid4d | **PASS** | 92.9% | 4.48 | 1.84 | FAIL | PASS | 3.82 |  |  |
+| fluid4d | **PASS (marginal)** | 93.0% | 4.47 | 1.82 | FAIL | PASS | 3.82 |  | in-sample |
+| superfluid-dark-matter | **TENSION (marginal)** | 90.3% | 5.76 | 2.26 | FAIL | TENSION | 4.28 |  | borrows:status-quo |
+| teves | **PASS (marginal)** | 93.7% | 4.44 | 1.87 | FAIL | PASS | 3.83 |  | in-sample, borrows:mond |
+| verlinde-emergent | **FAIL (marginal)** | 85.0% | 11.3 | 4.23 | FAIL | FAIL | 12.5 |  |  |
 
 ### galaxies/sparc-outer-from-inner
 
@@ -65,27 +68,33 @@ median rule, for the reasons and with the cautions given in
 |---|---|---|---|---|---|---|---|---|---|
 | newton | **FAIL** | 25.9% | 232 | 106 | FAIL | FAIL | 255 | 0.00 of 7.6 points |  |
 | asymmetric-tensor | **FAIL** | 65.5% | 29.9 | 5.34 | FAIL | FAIL | 17.4 | 0.00 of 7.6 points |  |
-| status-quo | **PASS** | 80.2% | 13.1 | 1.9 | FAIL | PASS | 4.13 | 1.32 of 7.6 points |  |
-| mond | **TENSION** | 82.5% | 6.26 | 2.13 | FAIL | TENSION | 5.8 | 0.63 of 7.6 points |  |
-| _spline | **PASS** | 84.2% | 6.25 | 1.55 | FAIL | PASS | 3.34 | 7.62 of 7.6 points | insensitive, interpolates-calibration |
+| status-quo | **PASS (marginal)** | 80.2% | 13 | 1.93 | FAIL | PASS | 4.12 | 1.75 of 7.6 points | in-sample, approximate |
+| mond | **TENSION (marginal)** | 82.5% | 6.26 | 2.13 | FAIL | TENSION | 5.8 | 0.75 of 7.6 points |  |
+| _spline | **PASS** | 84.2% | 6.25 | 1.55 | FAIL | PASS | 3.34 | 1.00 of 7.6 points | insensitive |
 | _halofit | abstain | | | | | | | | |
-| _noise | **FAIL** | 0.9% | 2.37e+04 | 3.84e+03 | FAIL | FAIL | 1.27e+04 | -42.66 of 7.6 points | nondeterministic, rough-response |
-| _oracle | **PASS** | 100.0% | 0 | 0 | PASS | PASS | 0 |  | lookup-like |
-| fluid4d | **TENSION** | 73.6% | 13 | 3.69 | FAIL | TENSION | 7.01 | 0.00 of 7.6 points |  |
+| _noise | **FAIL** | -1.1% | 3.18e+04 | 4.5e+03 | FAIL | FAIL | 1.58e+04 | 3.75 of 7.6 points | nondeterministic, rough-response, fits-many-numbers |
+| _oracle | **PASS** | 100.0% | 0 | 0 | PASS | PASS | 0 | 0.00 of 7.6 points | lookup-like |
+| fluid4d | **PASS (marginal)** | 81.6% | 6.34 | 1.97 | FAIL | PASS | 5.22 | 0.88 of 7.6 points |  |
+| superfluid-dark-matter | **TENSION** | 79.4% | 10.2 | 2.78 | FAIL | TENSION | 9.75 | 0.88 of 7.6 points | borrows:status-quo |
+| teves | **TENSION (marginal)** | 82.5% | 6.26 | 2.13 | FAIL | TENSION | 5.8 | 0.75 of 7.6 points | borrows:mond |
+| verlinde-emergent | **FAIL** | 76.0% | 22.1 | 5.91 | FAIL | FAIL | 28.3 | 0.75 of 7.6 points |  |
 
 ### galaxies/sparc-btfr
 
 | theory | verdict | closeness | pooled χ²/dof | median galaxy χ²/n | holdout χ²/dof | fitted dof per galaxy (measured) | flags |
 |---|---|---|---|---|---|---|---|
 | newton | **FAIL** | 30.3% | 51.8 | 29.8 | 54 |  |  |
-| asymmetric-tensor | **PASS** | 90.2% | 1.93 | 0.661 | 1.77 |  |  |
-| status-quo | **FAIL** | 83.0% | 4.28 | 1.36 | 4.35 |  |  |
-| mond | **PASS** | 90.2% | 1.94 | 0.668 | 1.78 |  |  |
+| asymmetric-tensor | **PASS (marginal)** | 90.2% | 1.93 | 0.661 | 1.77 |  |  |
+| status-quo | **FAIL (marginal)** | 82.6% | 4.37 | 1.45 | 4.45 |  | approximate |
+| mond | **PASS** | 94.1% | 1.13 | 0.541 | 1.01 |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -0.5% | 415 | 163 | 449 |  | nondeterministic, rough-response |
+| _noise | **FAIL** | 2.6% | 477 | 178 | 649 |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 | 0 | 0 |  | lookup-like |
-| fluid4d | **PASS** | 93.7% | 1.23 | 0.347 | 0.903 |  |  |
+| fluid4d | **PASS** | 93.8% | 1.2 | 0.342 | 0.896 |  |  |
+| superfluid-dark-matter | **TENSION** | 85.7% | 2.8 | 1.41 | 2.89 |  | borrows:status-quo |
+| teves | **PASS** | 94.1% | 1.13 | 0.541 | 1.01 |  | borrows:mond |
+| verlinde-emergent | **PASS** | 91.6% | 1.56 | 0.778 | 1.72 |  |  |
 
 ### galaxies/sparc-rar-binned
 
@@ -97,23 +106,29 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 99.9% | 0.694 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -0.9% | 8.51e+03 |  |  |  | nondeterministic, rough-response |
+| _noise | **FAIL** | -6.6% | 7.6e+03 |  |  |  | nondeterministic |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  | lookup-like |
-| fluid4d | **TENSION** | 97.8% | 2.02 |  |  |  |  |
+| fluid4d | **PASS (marginal)** | 98.0% | 1.85 |  |  |  |  |
+| superfluid-dark-matter | **PASS** | 91.5% | 1.1 |  |  |  |  |
+| teves | **PASS** | 99.9% | 0.694 |  |  |  | borrows:mond |
+| verlinde-emergent | **PASS** | 93.3% | 1.32 |  |  |  |  |
 
 ### galaxies/kids-lensing-rar
 
 | theory | verdict | closeness | pooled χ²/dof | median galaxy χ²/n | holdout χ²/dof | fitted dof per galaxy (measured) | flags |
 |---|---|---|---|---|---|---|---|
 | newton | **FAIL** | -7.4% | 25 |  |  |  |  |
-| asymmetric-tensor | **TENSION** | 78.9% | 2.07 |  |  |  |  |
-| status-quo | **FAIL** | 89.8% | 4.56 |  |  |  |  |
+| asymmetric-tensor | **TENSION (marginal)** | 78.9% | 2.07 |  |  |  |  |
+| status-quo | **FAIL** | 89.8% | 4.57 |  |  |  | approximate |
 | mond | **PASS** | 93.8% | 1.47 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -21.8% | 471 |  |  |  | nondeterministic, rough-response |
+| _noise | **FAIL** | -6.6% | 711 |  |  |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  | lookup-like |
-| fluid4d | **PASS** | 89.8% | 1.55 |  |  |  | borrows:mond |
+| fluid4d | **PASS (marginal)** | 90.3% | 1.54 |  |  |  |  |
+| superfluid-dark-matter | **FAIL** | 69.4% | 13.2 |  |  |  | borrows:status-quo |
+| teves | **PASS** | 93.8% | 1.47 |  |  |  | borrows:mond |
+| verlinde-emergent | **PASS (marginal)** | 94.8% | 1.68 |  |  |  |  |
 
 ### galaxies/slacs-light-vs-matter
 
@@ -125,8 +140,11 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 100.0% | 0.399 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | 17.3% | 712 |  |  |  | nondeterministic |
+| _noise | **FAIL** | -15.1% | 1.02e+03 |  |  |  | nondeterministic |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  |  |
+| fluid4d | **PASS** | 100.0% | 0.399 |  |  |  |  |
+| teves | **PASS** | 100.0% | 0.399 |  |  |  | borrows:mond |
+| verlinde-emergent | **PASS** | 100.0% | 0.399 |  |  |  |  |
 
 ## What the pack shows
 
@@ -136,14 +154,15 @@ median rule, for the reasons and with the cautions given in
 - **One function of the Newtonian acceleration with one fitted number (mond)**
   is within the ceiling of the rotation-curve data (median galaxy 1.9; the
   ceiling with three fitted numbers per galaxy is 0.7–1.0), passes the binned
-  relation and the Tully-Fisher relation, and passes lensing two decades
-  further out (2.0σ). Its pooled χ² on rotation curves is 4.4, near the ceiling
-  of 3 that a per-galaxy fit reaches. Its Tully-Fisher speeds are 8% low at all
-  masses: the flat velocities want a larger a0 (about 1.6 × 10⁻¹⁰) than the
-  rotation curves do (1.1 × 10⁻¹⁰).
+  relation and the Tully-Fisher relation (χ²/dof 1.13), and passes lensing two
+  decades further out (2.0σ). Its pooled χ² on rotation curves is 4.4, near the
+  ceiling of 3 that a per-galaxy fit reaches. (An earlier version of this theory
+  answered the Tully-Fisher eval with the asymptotic speed (a0 G M)^¼, which is 8%
+  low at all masses and gave 1.94; it now evaluates its function at the radius
+  where the flat speed is measured.)
 - **The standard model without per-galaxy numbers** (abundance-matched NFW
-  halos) is close behind on rotation curves (median 2.1, pooled 7.7), fails the
-  Tully-Fisher relation (χ²/dof 4.3: its flat speeds are 19% too high on
+  halos) is close behind on rotation curves (median 2.1, pooled 7.8), fails the
+  Tully-Fisher relation (χ²/dof 4.4: its flat speeds are 19% too high on
   average and 45% too high above 10¹¹ M☉, where the abundance-matching relation
   assigns very massive halos) and fails the lensing eval (7.9σ)
   by overshooting the inner profile of the heaviest lenses. **With three numbers
@@ -153,7 +172,7 @@ median rule, for the reasons and with the cautions given in
   (`_spline`), does better on both statistics (1.55, 6.3), which says how little
   the outer-from-inner question discriminates by itself.
 - **The asymmetric-tensor law** has the right Tully-Fisher scaling (χ²/dof 1.93,
-  the same formula as deep MOND) but its abrupt switch from Newtonian to flat
+  a marginal pass; the same formula as deep MOND) but its abrupt switch from Newtonian to flat
   fails the rotation curves (median 7.5) and the binned relation (10σ); its
   lensing prediction is 3.4σ low because of the sin(inclination) factor. One prediction drawn from its manuscripts fails decisively (the
   high-redshift Tully–Fisher shift: opposite sign, 0.6 to 0.8 dex off); one zero-point is 0.15 dex

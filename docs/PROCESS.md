@@ -47,7 +47,12 @@ that removes a knob at no cost.
 
 ## Rules that keep it honest
 
-- Fit on the dev split only. Report the holdout.
+- Fit on the dev split only. Report the holdout. One stated exception: the cosmological
+  parameters of `status-quo` (and of every theory that borrows its cosmology) are fitted to
+  all of the supernova, BAO, chronometer and distance-ladder data at once, because the
+  published compressed data come with one covariance and no split; every cell that uses
+  them is flagged `in-sample`, and a pass there says the model can be fitted, not that it
+  predicted.
 - Numbers typed from papers carry page references and are checked by someone
   other than the person who typed them.
 - The eval author does not tune the eval so that a favourite passes. Error models
