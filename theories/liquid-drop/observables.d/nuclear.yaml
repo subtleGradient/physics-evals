@@ -1,0 +1,78 @@
+# Fitted by derivations/fit.py on dev splits only; rerun it to reproduce every number below.
+constants: [e, epsilon_0, eV]
+parameters:
+  - name: r0_fm
+    value: 1.228
+    status: fitted
+    fitted_on: [nuclear/charge-radii (dev split)]
+    note: radius constant of the drop, R = r0 A^(1/3); also fixes the Coulomb coefficient (3/5) e^2/(4 pi eps0 r0) = 0.7036 MeV
+  - name: a_volume_mev
+    value: 15.529
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: binding energy per nucleon of the bulk medium
+  - name: a_surface_mev
+    value: 16.879
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: surface tension times 4 pi r0^2
+  - name: a_asymmetry_mev
+    value: 22.948
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: cost of unequal proton and neutron numbers; not continuum mechanics (Fermi gas of two species)
+  - name: a_pairing_mev
+    value: 11.555
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: odd-even staggering, +a_p/sqrt(A) even-even, -a_p/sqrt(A) odd-odd; not continuum mechanics
+  - name: sigma_binding_mev
+    value: 3.3
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: stated 1-sigma model error of a binding energy = rms residual on the dev split
+  - name: sigma_radius_fm
+    value: 0.12
+    status: fitted
+    fitted_on: [nuclear/charge-radii (dev split)]
+    note: stated model error of a charge radius
+  - name: sigma_mirror_mev
+    value: 2.6
+    status: fitted
+    fitted_on: [nuclear/mirror-energy-differences (dev split)]
+    note: stated model error of a mirror difference
+  - name: sigma_separation_mev
+    value: 1.7
+    status: fitted
+    fitted_on: [nuclear/separation-energies (dev split)]
+    note: stated model error of a one-nucleon separation energy
+  - name: sigma_gap_mev
+    value: 2.0
+    status: fitted
+    fitted_on: [nuclear/shell-gaps (dev split)]
+    note: stated model error of a two-nucleon gap
+observables:
+  nucleus.binding_energy:
+    status: fitted
+    module: modules/nuclear.py
+    from: [incompressible charged drop with surface tension, asymmetry and pairing terms added]
+    note: four coefficients fitted to masses; the Coulomb term is derived from r0
+  nucleus.charge_radius:
+    status: fitted
+    module: modules/nuclear.py
+    from: [uniform sphere of radius r0 A^(1/3)]
+    note: one fitted length
+  nucleus.mirror_binding_difference:
+    status: derived
+    module: modules/nuclear.py
+    from: [Coulomb energy of the drop]
+    note: uses r0 only; no number was fitted to mirror pairs except the stated error
+  nucleus.separation_energies:
+    status: derived
+    module: modules/nuclear.py
+    from: [first differences of nucleus.binding_energy]
+  nucleus.shell_gaps:
+    status: derived
+    module: modules/nuclear.py
+    from: [second differences of nucleus.binding_energy]
+    note: a smooth surface has no shells; this is the eval the drop is expected to fail

@@ -1,0 +1,14 @@
+name: liquid-drop
+version: "0.1"
+kind: continuum
+summary: >
+  The nucleus as a drop of incompressible, uniformly charged liquid with surface
+  tension (Weizsaecker 1935, Bethe and Bacher 1936), plus the two terms that are
+  not continuum mechanics: asymmetry and pairing.  One length, r0, fixes both the
+  radius and the Coulomb energy.  Four energy coefficients and r0 are fitted.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - C.F. von Weizsaecker, Z. Phys. 96, 431 (1935)
+  - H.A. Bethe and R.F. Bacher, Rev. Mod. Phys. 8, 82 (1936)
