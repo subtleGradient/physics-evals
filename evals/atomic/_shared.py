@@ -228,3 +228,33 @@ def ground_ionization_case(ctx, z, electrons, table):
         "meta": {"flag": row["flag"], "reference": row["reference"], "isotope": nuc["isotope"],
                  "mass_source": nuc["mass_source"], "radius_source": nuc["radius_source"]},
     }
+
+
+def heliumlike_term_values(ctx, spectrum):
+    """Measured binding energies of excited 1s.nl levels of a two-electron ion, from its ASD level table.
+
+    ASD tabulates level = (theoretical ionization limit) - (experimental term value); the term value, the
+    measured quantity, is recovered as limit - level with the uncertainty ASD states "for the separation
+    from the ionization limit".  Kept: bound levels of configuration 1s.nl whose reference is a published
+    experimental source (code starting with L; codes starting with u are unpublished extrapolations).
+    Rows of one configuration that share one tabulated value (an unresolved multiplet, or an unresolved
+    singlet-triplet pair) make one case, labelled by the row of highest J among them.
+    Returns [(n, l, multiplicity, j, term_value_cm1, uncertainty_cm1, rows merged, reference)].
+    """
+    rows = asd_levels(ctx, spectrum)
+    limit = next(row for row in rows if row["term"] == "Limit")
+    groups = {}
+    for row in rows:
+        match = re.fullmatch(r"1s\.(\d+)([a-z])", row["configuration"])
+        if not match or row["level_cm1"] >= limit["level_cm1"] or not row["reference"].startswith("L"):
+            continue
+        if row["flag"] != "interpolated" or not re.fullmatch(r"[13][A-Z]\*?", row["term"]) or not row["j"].isdigit():
+            continue
+        n, l = int(match.group(1)), L_LETTERS.index(match.group(2))
+        groups.setdefault((n, l, row["level_text"]), []).append(row)
+    cases = []
+    for (n, l, _), members in sorted(groups.items(), key=lambda item: item[1][0]["level_cm1"]):
+        label = max(members, key=lambda row: int(row["j"]))
+        cases.append((n, l, int(label["term"][0]), int(label["j"]), limit["level_cm1"] - label["level_cm1"],
+                      max(row["unc_cm1"] for row in members), len(members), label["reference"]))
+    return cases
