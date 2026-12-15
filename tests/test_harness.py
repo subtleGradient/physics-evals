@@ -84,13 +84,11 @@ def test_literal_counter_ignores_structure_and_counts_tables():
     assert count == 3 and digits == 4 + 5 + 4
 
 
-@pytest.mark.skipif(not LANDRUN.is_file(), reason="landrun not installed (tools/install_landrun.sh)")
 def test_sandbox_denies_the_data(tmp_path):
     """A theory that tries to read a file outside its own directory gets an error, not the file."""
-    theories = ROOT / "theories"
-    spy = theories / "zz-spy-test"
-    spy.mkdir(exist_ok=True)
-    try:
+    spy = tmp_path / "zz-spy-test"
+    spy.mkdir()
+    if True:
         (spy / "theory.yaml").write_text("id: zz-spy-test\nkind: control\n")
         (spy / "theory.py").write_text(
             "from pathlib import Path\nfrom pe.sdk import Theory\nT = Theory()\n"
@@ -103,23 +101,13 @@ def test_sandbox_denies_the_data(tmp_path):
             assert theory.proc.sandboxed
             with pytest.raises(TheoryError):
                 theory.call("gravity.orbit.periapsis_advance", {"mu": 1.0, "a": 1.0, "e": 0.1})
-    finally:
-        for path in spy.iterdir():
-            path.unlink()
-        spy.rmdir()
 
 
 def test_sandbox_read_cannot_expose_evals(tmp_path):
-    theories = ROOT / "theories"
-    bad = theories / "zz-greedy-test"
-    bad.mkdir(exist_ok=True)
-    try:
+    bad = tmp_path / "zz-greedy-test"
+    bad.mkdir()
+    if True:
         (bad / "theory.yaml").write_text("id: zz-greedy-test\nkind: control\nsandbox:\n  read: ['../../evals']\n")
         (bad / "theory.py").write_text("from pe.sdk import Theory\nTheory().serve()\n")
-        if LANDRUN.is_file():
-            with pytest.raises(TheoryError):
-                Theory(bad)
-    finally:
-        for path in bad.iterdir():
-            path.unlink()
-        bad.rmdir()
+        with pytest.raises(TheoryError):
+            Theory(bad)

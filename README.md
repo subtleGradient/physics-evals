@@ -13,7 +13,65 @@ It exists to support one way of working: improve a theory in small steps, each
 one checked against nature, with a number that moves before anything turns
 green. See [docs/PROCESS.md](docs/PROCESS.md).
 
-RESULTS_SUMMARY
+## Where things stand
+
+75 evals in nine domains (solar system, strong gravity, preferred-frame tests,
+cosmology, galaxies, atoms, nuclei, particles, laboratory continuum physics),
+all built from measured data with provenance. 15 of them are declared open
+problems that the reference does not pass. 29 theory variants.
+
+![skill matrix](results/skill-matrix.png)
+
+| theory | pass | partial | fail | no prediction | skill, all evals | fitted parameters |
+|---|---|---|---|---|---|---|
+| `noise` (control) | 0 | 0 | 75 | 0 | 0.02 | 0 |
+| `standard`: GR + ΛCDM + Standard Model | 57 | 0 | 13 | 5 | 0.86 | 25, plus 134 per galaxy |
+| `claude-medium@elastic` | 31 | 0 | 0 | 44 | 0.41 | 3 |
+| `claude-medium@capillary` | 23 | 0 | 7 | 45 | 0.36 | 4 |
+| `binyamin-at@areal` | 15 | 1 | 18 | 41 | 0.32 | 2 |
+| `binyamin-at@isotropic` | 12 | 1 | 21 | 41 | 0.28 | 2 |
+| `lookup-smart` (control: a careful table) | 55 | 0 | 12 | 8 | 0.83 | 0, and 263,293 typed digits |
+
+The full table, with the qualifiers on each pass count, is
+[LEADERBOARD.md](LEADERBOARD.md); every number behind it is in
+[results/DETAILS.md](results/DETAILS.md).
+
+What the first run says:
+
+- **The controls hold.** Noise fails all 75. The standard stack passes every
+  eval that names it as reference; its 13 failures are all declared open
+  problems (the distance-ladder value of H₀, rotation curves at the data's own
+  smoothness, glass aging, nuclear masses at 0.5 MeV, light nuclei, and others).
+- **The standard stack's weak spot is galaxies.** It answers rotation curves
+  with two fitted numbers per galaxy and makes no parameter-free prediction
+  for the acceleration relation, the Tully–Fisher relation or the lensing
+  relation. A single acceleration scale (`mond`, `claude-medium@capillary`)
+  passes three of the five galaxy evals, and the one such theory here that
+  also answers cosmology fails it for lack of a cold component. No theory here
+  passes both sets without per-galaxy fits. That is the open ground.
+- **Binyamin's model, extracted with permalinks and nothing added**, passes the
+  solar-system tests that depend only on the static field, with one metric
+  form (the other fails Mercury by a factor 4/3 and the black-hole shadow); it
+  fails where the sources commit to a formula that the data contradict (the
+  strong coupling, the supernova distance law, hydrogen levels without the
+  reduced mass, longitudinal gravitational waves) and makes no prediction on
+  41 evals. See [theories/binyamin-at](theories/binyamin-at/README.md).
+- **A continuum model can pass every gravity eval**, and
+  `claude-medium@elastic` does: 31 passes, no failures. It does so by being
+  general relativity in other variables plus a dust component, which is worth
+  knowing and is not a discovery. See
+  [theories/claude-medium](theories/claude-medium/README.md) for what it
+  derives, what it quotes, and what it cannot do.
+- **Passing is cheap; passing with less is the game.** A table that memorised
+  the reference's answers passes 55 evals and every integrity probe. Only its
+  size gives it away. The columns that count parameters, fixed inputs, typed
+  digits and description length are the part of the leaderboard to read first.
+
+Two independent reviews and a Lean track shaped these numbers:
+[docs/REVIEW.md](docs/REVIEW.md) (fairness and correctness of evals and
+theories), [docs/REDTEAM.md](docs/REDTEAM.md) (attacks on the harness, and what
+cannot be closed), [formal/](formal/README.md) (machine-checked claims,
+cross-checked against the code).
 
 ## The idea in one example
 
@@ -75,7 +133,8 @@ python3 -m pe check
 ```
 
 Python 3.12 with numpy, scipy, pyyaml, mpmath; matplotlib for the figure;
-Node.js for the one theory written in JavaScript.
+Node.js for the one theory written in JavaScript. A full run takes about three
+minutes on four cores.
 
 ## Layout
 
@@ -87,7 +146,9 @@ Node.js for the one theory written in JavaScript.
 | `theories/<id>/` | implementations; one directory each |
 | `pe/` | the harness; `pe/adapters/` derive observables from lower-level answers |
 | [LEADERBOARD.md](LEADERBOARD.md), `results/` | generated |
-| [docs/](docs/) | process, integrity, datasets, what to build next |
+| [docs/](docs/) | process, integrity, the two reviews, datasets, what to build next |
+| [formal/](formal/README.md) | Lean statements about theories, judged by the Lean comparator and cross-checked against the implementations |
+| `tests/` | harness self-tests, a regression test per review finding, the Lean cross-check |
 | [AGENTS.md](AGENTS.md) | working rules for AI assistants |
 
 ## Adding a theory

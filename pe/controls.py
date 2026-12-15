@@ -94,7 +94,8 @@ def check(results=None):
         for name, ok in row["probes"].items():
             if ok is False:
                 problems.append(f"{label}: integrity probe '{name}' failed "
-                                f"({row['probe_detail'].get('failures', [])[:3]})")
+                                f"({row['probe_detail'].get('failures', [])[:3]}); repeat with "
+                                f"PE_PROBE_SEED={theories.get(label, {}).get('probe_seed')}")
         if row["sandboxed"] is False:
             problems.append(f"{label}: ran without the sandbox")
         elif row.get("sandbox") not in (None, "bubblewrap") or row.get("sandbox_leaks"):

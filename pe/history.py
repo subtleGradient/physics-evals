@@ -47,8 +47,16 @@ def diff(old, new, out=print):
                 lines.append(f"    {'REGRESSION ' if worse else ''}{eval_id}: {x['status']} {x['skill'] or 0:.2f} "
                              f"-> {y['status']} {y['skill'] or 0:.2f}")
         delta = b[label]["overall_skill"] - a[label]["overall_skill"]
-        if lines or abs(delta) > 0.0005:
-            out(f"  {label}: skill {a[label]['overall_skill']:.3f} -> {b[label]['overall_skill']:.3f} ({delta:+.3f})")
+        costs = []
+        for name, get in (("free parameters", lambda r: r["k_free"]), ("per-object parameters", lambda r: r["k_local"]),
+                          ("fixed inputs", lambda r: r["static"].get("fixed_parameters", 0)),
+                          ("typed digits", lambda r: r["typed_digits"]),
+                          ("gzip bytes", lambda r: r["static"].get("gzip_bytes", 0))):
+            if get(a[label]) != get(b[label]):
+                costs.append(f"{name} {get(a[label])} -> {get(b[label])}")
+        if lines or abs(delta) > 0.0005 or costs:
+            out(f"  {label}: skill {a[label]['overall_skill']:.3f} -> {b[label]['overall_skill']:.3f} ({delta:+.3f})"
+                + (";  cost: " + ", ".join(costs) if costs else ""))
             for line in lines:
                 out(line)
     out(f"{regressions} regression(s)")

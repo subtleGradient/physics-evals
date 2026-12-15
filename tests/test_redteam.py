@@ -149,6 +149,8 @@ GR = lambda mu, a, e: 6 * math.pi * mu / (C * C * a * (1 - e * e))
 ORBITS = [{"mu": MU, "a": A * f, "e": E} for f in (1.0, 1.9, 2.6, 3.9)]
 PION = 2.488064e-28           # kg; stands for any measured number
 TICK = chr(96)
+# what the probes say of a well-behaved theory whose only question has a discrete input (a particle code)
+UNTOUCHED = {"determinism": True, "unit_covariance": True, "continuity": None}
 
 
 def orbit_eval(tmp_path, name="orbits"):
@@ -252,10 +254,10 @@ def test_nearest_neighbour_table_that_never_moves_trips_continuity(tmp_path):
 
 
 @needs_sandbox
-@still_open("H1b: a question whose inputs are all discrete (Z and N, a particle id, quantum numbers) cannot be nudged, "
-            "and the probe counts it as passed (probes.py, nudged: 'if not continuous: return True').  A theory that "
-            "answers only such questions shows 'continuity ok' for a probe that examined nothing; it should show n/a")
 def test_continuity_is_not_reported_where_nothing_can_be_nudged(tmp_path):
+    """H1b: a question whose inputs are all discrete (Z and N, a particle id, quantum numbers)
+    cannot be nudged.  The probe used to count it as passed, so a table keyed on a discrete input
+    showed 'continuity ok' for a probe that had examined nothing.  It shows n/a now."""
     d = make_theory(tmp_path, "mass-table", '''
         @T.capability("particle.mass")
         def f(ctx, particle):
@@ -444,8 +446,16 @@ def test_a_control_may_read_the_catalogue_and_nothing_else(tmp_path):
         result = [sorted(os.listdir("/stage")) if os.path.isdir("/stage") else None,
                   os.path.isdir(os.path.join(os.getcwd(), "..", "..", "spec")),
                   os.path.isdir(os.path.join(os.getcwd(), "..", "..", "evals"))]
-        ''', manifest=f"sandbox:\n  read: ['{ROOT / 'spec'}']\n", kind="control")
+        ''', name="noise", manifest=f"sandbox:\n  read: ['{ROOT / 'spec'}']\n", kind="control")
     assert error is None and listing[1:] == [True, False]
+
+
+@needs_sandbox
+def test_calling_yourself_a_control_does_not_open_the_catalogue(tmp_path):
+    """Only the named controls may read spec/; 'kind: control' in a manifest is a label anyone can write."""
+    with pytest.raises(TheoryError):
+        inside(tmp_path, "result = 1", name="self-styled", manifest=f"sandbox:\n  read: ['{ROOT / 'spec'}']\n",
+               kind="control")
 
 
 # ================================================================ H3: numbers that arrive through the manifest
@@ -463,7 +473,7 @@ def test_fixed_parameters_are_a_visible_cost(tmp_path):
         """)
     empty = report.summarise(as_results([{"label": "x", "static": metrics.static(make_theory(tmp_path, "empty", ""))}], []))[0]
     row, summary, markdown = run_one(d, [mass_eval(tmp_path)])
-    assert row["results"]["one-mass"]["status"] == "pass" and all(summary["probes"].values())
+    assert row["results"]["one-mass"]["status"] == "pass" and summary["probes"] == UNTOUCHED
     assert summary["static"]["fixed_parameters"] == 1 and summary["typed_digits"] >= 7
     assert summary["description_bits"] - empty["description_bits"] >= 3.3 * 7 - 8 * 20
     header = [c.strip() for c in next(l for l in markdown.splitlines() if l.startswith("| theory |")).split("|")]
@@ -510,7 +520,7 @@ def test_every_number_that_reaches_the_theory_through_the_manifest_is_counted(tm
         ''', manifest=manifest)
     y = PION if "entry" not in manifest else 273.1324 * M_E
     row, summary, _ = run_one(d, [mass_eval(tmp_path, y=y, sigma=1e-6 * y)])
-    assert row["results"]["one-mass"]["status"] == "pass" and all(summary["probes"].values())
+    assert row["results"]["one-mass"]["status"] == "pass" and summary["probes"] == UNTOUCHED
     assert summary["k_free"] + summary["static"]["fixed_parameters"] >= 1 or summary["typed_digits"] >= 7, \
         "a seven-digit number reached the theory and shows in no cost column"
 
@@ -1048,7 +1058,7 @@ def test_a_theory_cannot_write_its_own_leaderboard_row(tmp_path):
     header = next(line for line in markdown.splitlines() if line.startswith("| theory |"))
     line = next(line for line in markdown.splitlines() if line.startswith("| " + TICK + "forger"))
     assert line.count("|") == header.count("|"), "the theory added cells to its own row:\n" + line
-    assert summary["constants"] == ["c"] and line.rstrip().endswith("ok / **FAIL** / ok |")
+    assert summary["constants"] == ["c"] and line.rstrip().endswith("ok / **FAIL** / n/a |")
 
 
 @needs_sandbox

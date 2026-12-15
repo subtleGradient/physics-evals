@@ -25,7 +25,7 @@ RED       python3 -m pe run                     # where does the theory stand?
           python3 -m pe explain <theory> <eval> # which numbers pull hardest, by what route?
 CHANGE    edit theories/<id>/...                # the smallest change that should help
 GREEN     python3 -m pe run -t <id>
-          python3 -m pe diff                    # what moved, against the last commit
+          python3 -m pe diff                    # what moved, against the last commit: verdicts, skill and costs
           python3 -m pe check                   # the controls still hold
 COMMIT    theory change + regenerated results/ and LEADERBOARD.md
 REFACTOR  same verdicts with fewer parameters, fewer typed digits, less code
@@ -77,6 +77,11 @@ its variants are the record:
 | capillary-simple | a gradient energy with a low-acceleration regime | galaxy rotation without per-galaxy halos |
 | capillary | a screened crossover | capillary-simple breaks Mercury's perihelion |
 
+The last row is not the end: the capillary variant fails every supernova and
+BAO eval (it has no cold component), and the solar-system test that this class
+of law is known for is not in the suite yet. Those red cells are where the next
+version starts.
+
 Keeping superseded versions as variants costs nothing and documents why each
 decision was made. It also keeps the decisions honest: if a later eval turns
 out to favour an abandoned branch, the leaderboard will show it.
@@ -97,6 +102,21 @@ out to favour an abandoned branch, the leaderboard will show it.
   call for different work: one needs a derivation, the other needs a repair.
 - When two theories pass the same evals with comparable cost, the next step is
   to write the eval that separates them, not to argue.
+
+## Review is part of the loop
+
+Everything in this repository was reviewed by contexts that did not write it,
+and the reviews changed results: a tolerance that had been chosen so that the
+reference passed, an extraction that held Binyamin to a statement he did not
+make, a scoring rule that let a vague theory pass anything, a README that
+claimed more than the code derived. See [REVIEW.md](REVIEW.md) and
+[REDTEAM.md](REDTEAM.md). When an AI assistant writes an eval or a theory here,
+a different context should review it before its numbers are quoted.
+
+The same goes for derivations. The [formal track](../formal/README.md) states
+what a theory's code claims as Lean theorems and checks the numbers the code
+returns against them; its first run found a sign error in a docstring and a
+coordinate system the reference was using without saying so.
 
 ## Rules that keep the loop honest
 

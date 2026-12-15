@@ -51,7 +51,7 @@ deviation in units of the data's. A theory that fails as a point prediction
 and is consistent within a width of at most 3 passes, marked ‡. A pass from a
 prediction wider than 3 is marked ‡ as well: it is no sharper than the
 theory's own uncertainty. A parameter whose training fit failed earns no
-slack. An eval can refuse slack (`slack: false`; the extrapolation evals do).
+slack (nor is its width charged: the failed training eval is its penalty). An eval can refuse slack (`slack: false`; the extrapolation evals do).
 Where a width can be computed it is added in quadrature to the misfit before
 skill is computed. It cannot be computed for evals with their own scoring
 (eight at present) or when a fit ends on a prior bound, and a value typed in

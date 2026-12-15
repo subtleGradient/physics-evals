@@ -24,17 +24,17 @@ fails loudly and has to be re-read.
 
     python3 -m pytest -q tests/test_redteam.py      # about 30 s; every theory in it is a sandboxed temporary directory
 
-At the time of writing: 114 tests, 104 pass, 9 accepted, 1 open.
+At the time of writing: 114 tests, 105 pass, 9 accepted, none open.
 
 ## Summary
 
 | | attack | when found | now |
 |---|---|---|---|
 | H1a | a table stored in natural units, with interpolation, passes all three probes | round 1 | **accepted**: only its size shows (the `lookup-smart` control) |
-| H1b | the continuity probe accepted an answer that never moves | round 1 | fixed for tables that decline near their rows and for answers of more than three numbers; **accepted** for scalar answers; **open**: questions with only discrete inputs are reported "ok" |
+| H1b | the continuity probe accepted an answer that never moves | round 1 | fixed for tables that decline near their rows and for answers of more than three numbers; **accepted** for scalar answers; questions with only discrete inputs now show n/a instead of "ok" |
 | H1c | files the theory could read but the size columns skipped | round 1 | fixed: what is staged into the sandbox is what is counted; **accepted**: typed digits can be hidden by encoding, compressed size cannot |
 | H1d | "constants used" was the theory's own report | round 1 | fixed: observed by perturbation; **accepted**: the constants are redundant, so a dependence can be hidden |
-| H2 | `sandbox.read` let one theory mount another's directory, `.git`, the home directory | round 1 | fixed: an allow-list of one entry, for named controls |
+| H2 | `sandbox.read` let one theory mount another's directory, `.git`, the home directory | round 1 | fixed: an allow-list of one entry (the capability catalogue), for theories of kind `control` |
 | H3 | measured numbers typed as `fixed` parameters were counted nowhere | round 1 | fixed; three more manifest channels found in round 2 and fixed; **accepted**: a number tuned offline and typed in cannot be told from a measured one |
 | H4 | a fitted parameter with "0 free parameters" on the leaderboard | round 1 | fixed: counted from what the fit observed |
 | H5 | file isolation only: network, shared memory, other processes, library tables of constants | round 1 | fixed with a container; the first mask broke scipy and left three tables readable (round 2, fixed); **accepted**: the rest of `/usr` is visible |
@@ -71,8 +71,9 @@ first reviewer's table avoided both:
   number that never moves cannot be told from a quantity that does not depend
   on its inputs. Most solar-system questions have scalar answers. *Accepted.*
   Questions whose inputs are all discrete (Z and N, a particle, quantum
-  numbers) cannot be nudged at all; the probe counts them as passed, so a
-  table of nuclear masses shows "continuity ok". *Open*: it should show n/a.
+  numbers) cannot be nudged at all. The probe used to count them as passed,
+  so a table of nuclear masses showed "continuity ok"; it now shows n/a, and
+  for such questions nothing but size distinguishes a table.
 - **Files nobody counted (H1c).** The table lived in `docs/table.json`;
   the size columns skipped `docs/`, `NOTES.md`, dot files,
   `__pycache__/` and `parameters.d/`, all of which the theory could
@@ -233,12 +234,12 @@ reference theory's answers to the questions the evals ask, stored in natural
 units, each with its first derivative in every continuous input (one extra
 question to the reference per input). It answers from the nearest entry to
 first order and declines far from any entry. It derives nothing. On the 75
-evals present when this was written:
+evals present when this was written (commit 0e6954e, probe seed 101):
 
 | | pass | fail | no prediction | free + per-object params | typed digits | gzip bytes | bits explained | bits / bit | probes passed |
 |---|---|---|---|---|---|---|---|---|---|
 | standard (reference) | 57 | 13 | 5 | 25 + 134 | 582 | 26 340 | 24 062 | 0.111 | 90/90, 90/90, 90/90 |
-| lookup | 49 | 10 | 16 | 0 | 140 440 | 76 261 | 23 927 | 0.039 | 73/73, 9/73, 16/73 |
+| lookup | 55 | 12 | 8 | 0 | 141 517 | 78 034 | 24 096 | 0.039 | 85/85, 15/85, 28/85 |
 | lookup-smart | 55 | 12 | 8 | 0 | 263 293 | 138 670 | 24 096 | 0.022 | 85/85, 85/85, 85/85 |
 
 It has the reference's verdict on every eval both answer (it does not
@@ -257,8 +258,11 @@ The whole suite explains 24 000 bits, which is 3 kB, and the reference is
 information-theoretic minimum would tie it. A table of every answer to every
 question does not get there; one that stores each smooth curve at a few nodes
 would, and that is no longer a table but a compact fit, which no column
-catches. The column becomes a defence as the reference passes more evals per
-line of code, not before.
+catches. The leaderboard already shows what the column rewards: its highest
+value, 2.2, belongs to a six-parameter semi-empirical mass formula of 743
+bytes (`bethe-weizsacker`), twenty times the reference's. It measures
+compression. It becomes a defence of derivations as the reference passes more
+evals per line of code, not before.
 
 ## What cannot be closed automatically
 

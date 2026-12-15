@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import select
 import shutil
 import subprocess
 import sys
@@ -92,7 +93,9 @@ def discover(root=None):
 # What a theory cannot see is not counted, and everything it can see is counted (pe/metrics.py
 # uses the same rule): documentation and the manifest stay outside the sandbox.
 UNSTAGED = {"README.md", "NOTES.md", "theory.yaml", "parameters.d", "docs", "__pycache__"}
-ALLOWED_EXTRA_READS = {"spec"}        # and only for kind: control (the noise theory reads the catalogue)
+ALLOWED_EXTRA_READS = {"spec"}        # and only for the named controls (the noise theory reads the catalogue)
+CONTROL_IDS = {"noise", "lookup", "lookup-smart"}
+REPLY_TIMEOUT = float(os.environ.get("PE_REPLY_TIMEOUT", "900"))    # seconds a theory may take per question
 
 CODATA_STUB = '''"""Masked by the physics-evals sandbox: theories get measured constants from ctx.const only."""
 physical_constants = {}
@@ -197,8 +200,8 @@ class Process:
             shutil.copy(ROOT / "pe" / name, lib / name)
         for extra in (manifest.raw.get("sandbox") or {}).get("read", []):
             path = (manifest.dir / extra).resolve()
-            if manifest.kind != "control" or path.parent != ROOT or path.name not in ALLOWED_EXTRA_READS:
-                raise TheoryError(f"{manifest.id}: sandbox.read may only name ../../spec, and only for kind: control")
+            if manifest.id not in CONTROL_IDS or path.parent != ROOT or path.name not in ALLOWED_EXTRA_READS:
+                raise TheoryError(f"{manifest.id}: sandbox.read may only name ../../spec, and only for the controls")
             shutil.copytree(path, stage / path.name)
         stub = Path(self.tmp) / "codata_stub.py"
         stub.write_text(CODATA_STUB)
@@ -278,6 +281,10 @@ class Process:
         try:
             self.proc.stdin.write(json.dumps(message) + "\n")
             self.proc.stdin.flush()
+            ready, _, _ = select.select([self.proc.stdout], [], [], REPLY_TIMEOUT)
+            if not ready:
+                self.proc.kill()
+                raise TheoryError(f"{self.manifest.id}: no reply within {REPLY_TIMEOUT:g} s; theory stopped")
             line = self.proc.stdout.readline()
         except (BrokenPipeError, OSError) as error:
             line = ""
