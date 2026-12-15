@@ -28,14 +28,14 @@ outputs:
     prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
 scoring:
   kind: gaussian
-  pass: {chi2_per_dof_max: 2.0}
+  pass: {statistic: median_case, chi2_per_dof_max: 2.0}
   note: >
     The per-galaxy part of the error model is ours (see theory_laden and the
     README), so the verdict is a band in chi-squared per degree of freedom
     rather than a p-value: PASS up to 2, TENSION up to 4, FAIL beyond.
 holdout_fraction: 0.3
 probes:
-  jitter: {inputs: [v_disk_kms, v_gas_kms, radius_kpc], rel: 0.001, cases: 4}
+  jitter: {inputs: [v_disk_kms, v_gas_kms, radius_kpc, luminosity_1e9lsun, hi_mass_1e9msun], rel: 0.001, cases: 4}
 data:
   - path: data/sparc/Rotmod_LTG.zip
     sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588

@@ -1,0 +1,19 @@
+name: _spline
+version: "1"
+kind: fixture
+summary: >
+  Calibration fixture, not a theory.  Where an eval offers calibration data it
+  interpolates them (piecewise linearly along the first shared array input,
+  end values held outside the range); elsewhere it abstains.  It is the
+  reference for "a fitted number per data point": the generalized-degrees-of-
+  freedom probe must count about as many as there are calibration points, and
+  the flag interpolates-calibration must be raised.  On
+  galaxies/sparc-outer-from-inner it answers "the rotation curve stays at its
+  last measured value", which is also the simplest extrapolation there is.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  galaxy.rotation_curve:
+    status: lookup
+    note: interpolates the calibration targets in radius; abstains without calibration data
