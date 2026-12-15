@@ -38,8 +38,8 @@ theory_laden:
     elements' (Will's words).  The observational content is therefore: the data agree with that formula
     to a fraction (2.8 +- 3.0)e-5, inside a model in which every other body also obeys the post-Newtonian
     (Einstein-Infeld-Hoffmann) equations of motion and light obeys the Shapiro delay."
-  - "What was subtracted, and with which theory.  (1) The pull of the other planets, several hundred
-    arcsec per century, by Newtonian N-body integration with fitted masses.  (2) The precession of the
+  - "What was subtracted, and with which theory.  (1) The pull of the other planets, much larger
+    than the anomaly, by Newtonian N-body integration with fitted masses.  (2) The precession of the
     reference frame, by tying it to quasars.  (3) The Sun's quadrupole moment, 0.028 arcsec/cy for the
     helioseismic J2 = (2.2 +- 0.1)e-7; the helioseismic inversion assumes a standard solar model.  A theory
     that predicted 57 arcsec/cy could not hide the difference in J2: it would need J2 ~ 1e-4, and the
@@ -60,8 +60,8 @@ theory_laden:
     them gives 42.9807, inside the rounding of the printed 42.98.  'Semi-major axis' is a coordinate
     quantity; the ambiguity is GM/(c^2 a) = 2.5e-8 of the answer."
   - "The question idealizes Mercury as a test body and the Sun as a non-rotating sphere.  The mass of
-    Mercury enters through Kepler's law at 1.7e-7; the Sun's rotation (Lense-Thirring) contributes about
-    -0.002 arcsec/cy in general relativity and is included in modern ephemerides, not here."
+    Mercury enters through Kepler's law at 1.7e-7; the Sun's rotation (Lense-Thirring) is included in
+    modern ephemerides (Fienga & Minazzoli, Sec. 3.3.3), not here."
 status_quo_note: >
   General relativity gives 42.98 arcsec per century from the geodesics of the Schwarzschild metric, with no
   adjustable number.  Newtonian gravity gives zero; Nordstrom's scalar theory gives minus one sixth of the

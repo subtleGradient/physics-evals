@@ -17,7 +17,7 @@ in the Asymmetric Metric-Tensor manuscripts on the first morning of this reposit
 ## What "observed" means, exactly
 
 Nobody measures 43″ per century. Radar and spacecraft ranging give the positions of Mercury; an
-ephemeris, a numerical model of the whole solar system with some hundreds of fitted parameters, is
+ephemeris, a numerical model of the whole solar system with many fitted parameters, is
 adjusted to them. The published result is not an angle but a statement about parameters of that
 model.
 
