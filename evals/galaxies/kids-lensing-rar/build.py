@@ -23,10 +23,14 @@ def build(ctx):
     cov = kids.read_covariance(ctx.data("kids-brouwer2021/Fig-9_RAR-KiDS-isolated_Massbins_covmatrix.txt"), N_BINS, N_POINTS)
     cov = cov * (4.0 * kids.GM_SUN / kids.PC_M ** 2) ** 2
 
-    # Keep the points inside the radius where the isolation criterion is reliable: R < 0.3 Mpc,
-    # i.e. g_bar > G M_gal / R^2 for the mean galaxy mass of each bin.
-    limit_m = paper["isolation_reliable_radius_mpc"] * 1e6 * kids.PC_M
-    keep = (g_bar > kids.GM_SUN * 10.0 ** log_mass / limit_m ** 2) & (g_lens > 0)
+    # Keep the points between the authors' inner limit (30 kpc, inside which the baryons are not a point
+    # mass) and the radius out to which their isolation criterion is reliable (0.3 Mpc).  The radius of a
+    # point is sqrt(G M_gal / g_bar) for the mean galaxy mass of its bin.  The cut is on radius only,
+    # never on the measured value.
+    radius_mpc = np.sqrt(kids.GM_SUN * 10.0 ** log_mass / g_bar) / (1e6 * kids.PC_M)
+    keep = (radius_mpc >= paper["inner_radius_mpc"]) & (radius_mpc <= paper["isolation_reliable_radius_mpc"])
+    if np.any(g_lens[keep] <= 0):
+        raise ValueError("a retained lensing point is not positive; the eval scores log residuals")
     g_bar, g_lens, log_mass, log_star, cov = g_bar[keep], g_lens[keep], log_mass[keep], log_star[keep], cov[np.ix_(keep, keep)]
 
     # Systematic stellar-mass scale, common to all lenses: the points move along the abscissa by

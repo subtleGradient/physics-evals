@@ -2,7 +2,7 @@ id: galaxies/kids-lensing-rar
 title: Weak-lensing radial acceleration relation of isolated galaxies (KiDS-1000, Brouwer et al. 2021)
 question: >
   How strongly do isolated galaxies bend the light of background galaxies, at
-  projected radii of 30 to 300 kpc where the Newtonian pull of their stars and
+  projected radii of 36 to 285 kpc where the Newtonian pull of their stars and
   gas is 100 to 10,000 times weaker than in the outer parts of rotation curves?
 observable: lensing.galaxy_acceleration
 inputs:
@@ -23,7 +23,9 @@ scoring:
   pass: {p_min: 0.0027}
   note: >
     Published covariance of the stacked profiles (60 x 60 before the cut), plus one common mode for the
-    stellar-mass scale.  PASS if p >= 0.0027 (3 sigma), TENSION to 5 sigma, FAIL beyond.
+    stellar-mass scale.  Residuals are taken in log10, because that mode is a scale error (a linear
+    version would excuse a prediction of zero signal for a chi-squared of only 1/0.21^2 = 23).
+    PASS if p >= 0.0027 (3 sigma), TENSION to 5 sigma, FAIL beyond.
 probes:
   jitter: {inputs: [g_bar_m_s2, baryonic_mass_msun, stellar_mass_msun], rel: 0.001, cases: 1}
 data:
@@ -48,7 +50,7 @@ data:
     source: http://kids.strw.leidenuniv.nl/sciencedata.php
     cite: Brouwer et al. 2021, analytical covariance (Viola et al. 2015, Sect. 3.4)
   - path: data/kids-brouwer2021/paper_values.yaml
-    sha256: 2a252d1ecc3bbce4227ccc72470e8556beb9902af75287513a4971b409dd37d0
+    sha256: 67758498d18a5ccae62b8e29462f4b43aa9e43d71defb68e1e5317601d49ba57
     source: typed from arXiv:2106.11677 with page references
     cite: Brouwer et al. 2021
 theory_laden:
@@ -68,12 +70,14 @@ theory_laden:
     stellar mass given to the theory is obtained by inverting the gas-fraction relation at that mean mass."
   - "Isolation.  Lenses have no neighbour with more than 10% of their stellar mass within 3 Mpc (projected,
     photometric redshifts).  The authors find with mock catalogues that beyond R = 0.3 Mpc missed satellites
-    raise DeltaSigma by about 30%; we keep only points inside that radius (30 of 60), as the paper's own
-    chi-squared tests do.  The isolated sample is not representative of all galaxies, and the lenses are a
+    raise DeltaSigma by about 30%; we keep only points inside that radius, as the paper's own chi-squared
+    tests do, and outside the authors' inner limit of 30 kpc, inside which the baryons are not a point mass:
+    29 of 60 points, at 36 to 285 kpc.  The cut is made on radius (from the mean mass of each bin), never on the
+    measured value; it happens to remove the one negative point of the inner region (22 kpc, lightest bin).  The isolated sample is not representative of all galaxies, and the lenses are a
     mixture of discs and spheroids."
   - "Stellar-mass scale.  The paper quotes a possible systematic shift of +-0.2 dex in stellar mass.  We read it
-    as one sigma of a mode common to all 30 points: a shift of the abscissa by 0.2 dex, seen from a relation
-    with the logarithmic slope of these data (0.46), i.e. 0.09 dex in g_lens."
+    as one sigma of a mode common to all 29 points: a shift of the abscissa by 0.2 dex, seen from a relation
+    with the logarithmic slope of these data, i.e. about 0.09 dex (23%) of each measured g_lens."
   - The covariance is the authors' analytical shape-noise covariance; it does not include sample variance.
   - The multiplicative shear calibration (1 + K = 0.985) is applied as the release README prescribes.
 status_quo_note: >
