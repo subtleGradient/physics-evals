@@ -15,6 +15,11 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
    not get worse. Commit `refactor: ...`.
 4. **Record.** `./pe run --record` appends the state to `scoreboard/history.jsonl`;
    a short note goes in `journal/`.
+5. **Review.** Someone who built none of it reads the numbers typed from papers
+   against their sources, the evals for undeclared assumptions, the theories for
+   undeclared fits, and the scoreboard as a stranger would. Every finding is
+   answered in the repository. The first review changed the first table three
+   times ([journal/0005](../journal/0005-independent-review.md)).
 
 ## What counts as progress
 
