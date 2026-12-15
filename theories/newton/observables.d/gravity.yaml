@@ -1,0 +1,35 @@
+# Gravity pack (evals/gravity): a point mass, absolute space and time.  Owner: pk-gravity.  No parameters.
+# The two answers for light are the corpuscular hypothesis, which is not part of Newton's theory of
+# gravitation and is declared as a postulate.
+constants: [c]
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from: ["inverse-square force: bound orbits are closed ellipses (Principia I, Props. 11 and 45)"]
+    note: zero
+  light.deflection:
+    status: postulated
+    module: modules/gravity.py
+    from: ["light as corpuscles of speed c at infinity that fall like matter (Cavendish 1784, Soldner 1801; Will 2014 p.40)"]
+    note: exact hyperbola; half of the Einstein value at first order
+  light.shapiro_delay:
+    status: postulated
+    module: modules/gravity.py
+    from: ["light as corpuscles that fall like matter"]
+    note: a corpuscle speeds up near the body, so the change has the opposite sign and half the size
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: [absolute time]
+    note: zero
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from: [absolute space, no torque on a spherical gyroscope]
+    note: zero for both the geodetic and the frame-dragging case
+  bh.shadow_diameter:
+    status: postulated
+    module: modules/gravity.py
+    from: ["light as corpuscles"]
+    note: abstains - a point mass captures nothing, and the size of a dark star is not fixed by the theory
