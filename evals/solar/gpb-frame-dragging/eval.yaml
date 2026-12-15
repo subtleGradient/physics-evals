@@ -10,3 +10,4 @@ units: "milliarcseconds per year (west-east drift, experiment's sign convention)
 sources:
   - cite: "C. W. F. Everitt et al., Phys. Rev. Lett. 106, 221101 (2011), arXiv:1105.3456"
     file: "Uploads/35_reference-pdfs-3/1105.3456_Gravity-Probe-B-final-results.pdf"
+weak: true    # one measurement, five sigma from zero: about one random guess in twenty passes it

@@ -3,10 +3,12 @@ name: "Asymmetric Metric-Tensor (Binyamin), minimal extraction"
 kind: candidate
 summary: >
   The formulas that Binyamin's manuscripts and Lean library state, extracted
-  with permalinks and nothing added.  Where the sources contain more than one
-  inequivalent statement of the same object, each is a variant, so the
-  leaderboard shows what each choice costs.  Where the sources give no formula,
-  this theory makes no prediction.
+  with permalinks and nothing added.  The sources state the static metric of
+  a point mass in two inequivalent forms; each is a variant, so the leaderboard
+  shows what that choice costs.  Other second readings (a second clock law, a
+  second ground-state formula, a second deuteron radius) are listed in
+  README.md and are not variants yet.  Where the sources give no formula, this
+  theory makes no prediction.
 sources:
   - cite: "Asymmetric Metric-Tensor repository, upstream commit 1e07bee"
     url: "https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010"

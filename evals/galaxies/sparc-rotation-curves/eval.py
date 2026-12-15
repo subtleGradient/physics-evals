@@ -54,7 +54,7 @@ class Galaxy:
 
 class Eval(Base):
     UPS_DISK, UPS_BULGE, HELIUM = 0.5, 0.7, 1.33
-    FLOOR = 0.05                      # fractional velocity error added in quadrature (see SOURCES.md)
+    FLOOR = 0.03                      # fractional velocity error added in quadrature (see SOURCES.md)
     SIGMA_LN_UPS = 0.1 * math.log(10.0)   # 0.1 dex galaxy-to-galaxy scatter of the stellar mass-to-light ratio
     SIGMA_LN_UPS_COMMON = 0.1 * math.log(10.0)   # 0.1 dex on the common normalisation of the stellar mass scale
     SIGMA_LN_GAS = 0.1                # 10 % HI flux calibration

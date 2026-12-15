@@ -6,9 +6,14 @@ question: >
   velocity there?  1299 points in 67 galaxies (the SPARC galaxies not used by
   sparc-rar), with distance, inclination, stellar mass-to-light ratios and gas
   calibration of each galaxy profiled within their stated uncertainties, and a
-  5 per cent velocity error floor.
+  3 per cent velocity error floor (the level at which a smooth, theory-free
+  curve through each galaxy's points is consistent with them).
 split: test
-reference: standard
+reference: null
+open_problem: >
+  At the error floor set by the data's own smoothness no implemented theory
+  passes: neither a fitted halo per galaxy (chi2 per point 1.06) nor a law
+  without per-galaxy freedom (about 2).  Read the distance and the skill.
 sources:
   - cite: "F. Lelli, S. S. McGaugh, J. M. Schombert, SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves, Astron. J. 152 (2016) 157, arXiv:1606.09251"
     file: "Uploads/16_datasets-cosmology-galaxies/cosmology/sparc/{SPARC_Lelli2016c.mrt,Rotmod_LTG.zip,Bulges.mrt}"

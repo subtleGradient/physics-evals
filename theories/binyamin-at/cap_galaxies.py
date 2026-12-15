@@ -63,9 +63,14 @@ def register(T):
 
     @T.capability("gravity.weak_field.acceleration_relation")
     def acceleration_relation(ctx, g_bar):
-        g_bar = np.asarray(g_bar, dtype=float)
-        a0 = _a0(ctx)
-        return {"g_obs": np.where(g_bar > a0, g_bar, np.sqrt(a0 * g_bar))}   # [3], [5]
+        # The sources state the law in terms of a galaxy's TOTAL baryonic mass and a transition
+        # radius, not as a function of the local Newtonian acceleration, and the capability asks
+        # theories of that kind not to answer.  (For a point mass the zones reduce to
+        # g_obs = g_bar above a_0 and sqrt(a_0 g_bar) below; an independent review judged that
+        # scoring that restatement on binned data was a reading he did not make.)  His law is
+        # asked in its own variables by galaxy.rotation_curve and galaxy.outer_circular_velocity.
+        raise Declined("the sources state the law per galaxy (total mass, transition radius), "
+                       "not as a relation between local accelerations")
 
     @T.capability("galaxy.rotation_curve")
     def rotation_curve(ctx, r, g_gas, g_disk, g_bulge, M_bar):

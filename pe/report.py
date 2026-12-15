@@ -132,7 +132,9 @@ def markdown(results):
             "- **probes** are described in docs/INTEGRITY.md.", ""]
     domains = sorted({e["domain"] for e in evals.values()})
     out += ["## Results by eval", "",
-            "Each cell: verdict and skill. `–` means the theory makes no prediction. † means a parameter of "
+            "Each cell: verdict and skill. `–` means the theory makes no prediction. (open) marks a declared "
+            "open problem that the reference does not pass; (weak) marks an eval that random numbers pass "
+            "about one time in twenty. † means a parameter of "
             "the theory was fitted on this eval's own data because no train eval constrains it: the verdict "
             "then tests less than it appears to. ‡ means the verdict depends on the uncertainty of "
             "the theory's own fitted parameters: either it fails as a point prediction and passes only when "
@@ -156,6 +158,8 @@ def markdown(results):
                 else:
                     cells.append(MARK[cell["status"]])
             null = " (null test)" if results.get("noise", {}).get(eval_id, {}).get("null_test") else ""
+            null += " (weak)" if e.get("weak") else ""
+            null += " (open)" if not e.get("reference") else ""
             out.append(f"| `{eval_id}`{null} | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")
         out.append("")
     notes = []

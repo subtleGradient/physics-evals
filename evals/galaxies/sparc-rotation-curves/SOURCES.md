@@ -48,30 +48,34 @@ per galaxy followed by an exact evaluation, so the reported chi-squared is an up
 profiled one; for theories close to the data the bound is tight (three iterations change the total by
 about 1 per cent for MOND).  For theories far from the data (Newton) it is loose, and they fail anyway.
 
-## The 5 per cent floor: a judgment call that decides pass or fail
+## The error floor: 3 per cent, set without reference to any theory
 
 No theory fits these curves within errV alone, and errV alone is too small by the data's own
 standard: a cubic polynomial in ln R fitted to each galaxy's Vobs (four free coefficients per galaxy,
 no physics) has chi2/dof = 3.8 with errV only; it needs a floor of about 2 per cent to reach 1, a
 quadratic needs 3 per cent.  On top of that come effects that are smooth in radius and that no theory
 of gravity is responsible for: non-circular motions, warps, disc thickness, radial gradients of M/L,
-pressure support.  I adopt 5 per cent.  The sensitivity, on these 67 galaxies (MOND with
-a0 = 1.2e-10 m/s^2; chi2 per point):
+pressure support.  Their size cannot be read off the data without a theory, so they are NOT put into
+the floor: the floor is 3 per cent, the larger of the two theory-free numbers above.  The sensitivity,
+on these 67 galaxies (MOND with a0 = 1.2e-10 m/s^2; chi2 per point):
 
 | floor | NFW halo, 2 parameters per galaxy | MOND (rar) | MOND (simple) | Newton, baryons only |
 |---|---|---|---|---|
 | 0 | 4.0 | 9.6 | 10.6 | 288 |
 | 2 % | 1.46 | 3.4 | 3.7 | 48 |
-| 3 % | 1.06 (p = 1e-5 with 1165 dof) | 2.1 | 2.3 | 27 |
-| **5 %** | **0.62** (passes) | **1.17** (p = 1e-5, fails) | 1.20 | 12.5 |
+| **3 %** | **1.06** (p = 1e-5 with 1165 dof, fails) | **2.1** (fails) | 2.3 | 27 |
+| 5 % | 0.62 (passes) | 1.17 (p = 1e-5, fails) | 1.20 | 12.5 |
 | 7 % | 0.41 | 0.79 (passes) | 0.80 | 7.8 |
 | 10 % | 0.24 | 0.51 | 0.51 | 4.4 |
 
-So: 5 per cent is the smallest round value at which the reference (two fitted numbers per galaxy)
-passes; it was chosen knowing this table.  MOND, with no per-galaxy freedom, fails at 5 and passes at
-7 per cent; its misfit is concentrated in a few dwarfs (IC 2574, UGC 731, DDO 168, D631-7) while the
-median galaxy has chi2 per point 0.8.  Read this eval through the distance D and the skill, not
-through pass/fail alone.
+History of this choice: the first version of this eval used 5 per cent, the smallest round value at
+which the halo fit passes, "chosen knowing this table".  An independent review pointed out that a
+tolerance chosen so that one theory passes and another fails is not a test of either.  At 3 per cent
+nothing implemented passes, and the eval is declared an open problem (reference: null).  A fitted
+halo per galaxy is about twice as close to the data as a law with no per-galaxy freedom; MOND's
+misfit is concentrated in a few dwarfs (IC 2574, UGC 731, DDO 168, D631-7) while its median galaxy has
+chi2 per point near the halo fit's.  Both would pass at 7 per cent.  Read this eval through the
+distance D and the skill.
 
 ## Other judgment calls
 

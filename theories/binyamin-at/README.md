@@ -37,11 +37,33 @@ Rules the extraction followed:
 
 ## Known second readings that are not variants (yet)
 
-- A second clock law (frequency ∝ α_s², Cheat Sheet L2153–L2155) that would
-  double the gravitational redshift.
+- A second clock law (frequency ∝ α_s², Cheat Sheet L2153–L2155). By its
+  formula it would double the gravitational redshift and fail the redshift and
+  Ives–Stilwell evals; leaving it out favours the theory.
 - A second ground-state formula for one-electron ions (Cheat Sheet L4031),
   available through the option `hydrogenic_ground_state: compliance`.
 - One length K for both cosmology and galaxies, instead of the quoted R_h0.
+- Two deuteron radii (2.208 fm from the Nuclear Geometry output, 2.1750 fm in
+  Cavitation Mechanics L1126); the few-nucleon radius verdict is marginal and
+  depends on which is used.
+
+## Two results worth knowing before reading the leaderboard
+
+- **Hydrogen gross structure fails for one reason**: the level formula is
+  written with the electron mass, not the reduced mass (his own 1.6349 × 10⁻¹⁸ J
+  for the 1→2 interval confirms it). With the reduced-mass factor he already
+  uses for helium (Cheat Sheet L4064) the formula is Bohr's, which passes.
+- **FAIL with high skill means close**: the pion-mass and Higgs-mass relations
+  are offered in the sources as agreements at 0.3 % and 1.7 %; the evals score
+  them at the precision of the measurements (parts per million and per mille),
+  which they do not reach.
+
+## Statements in the sources that no eval asks yet
+
+g_A/g_V, the neutron lifetime, the neutron–proton mass difference, the
+³He–³H binding difference, the electron's anomalous moment a_e = α/2π, and
+the redshift dependence of a₀. Each needs a capability and a sourced
+measurement.
 
 Each would add rows to the leaderboard. They are listed so that the author can
 say which readings are his.

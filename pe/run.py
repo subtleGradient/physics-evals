@@ -261,7 +261,9 @@ def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, nois
         out["evals"][ev.id] = {"domain": ev.domain, "title": ev.title, "split": ev.split, "n": int(ev.y.size),
                                "reference": ev.reference, "pass_p": ev.pass_p,
                                "capabilities": ev.capabilities(), "question": ev.meta.get("question", ""),
-                               "sources": ev.meta.get("sources", []), "holdout_mask": ev.fit_mask is not None}
+                               "sources": ev.meta.get("sources", []), "holdout_mask": ev.fit_mask is not None,
+                               "weak": bool(ev.meta.get("weak", False)),
+                               "caveat": " ".join(str(ev.meta.get("caveat", "")).split())}
     out["capabilities"] = {name: {"doc": cap.doc.splitlines()[0] if cap.doc else ""} for name, cap in catalogue.items()}
     log("noise baseline")
     out["noise"] = noise_baseline(evs, noise_seeds, sandbox, log)

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import json
 
+from scipy import stats
+
 from . import report
 from .run import RESULTS
 
@@ -36,8 +38,11 @@ def check(results=None):
         elif noise["status"] != "fail":
             problems.append(f"{eval_id}: the noise theory does not fail (status {noise['status']})")
         seeds = results.get("noise", {}).get(eval_id)
-        if seeds and seeds["min"] <= 1.5:
-            problems.append(f"{eval_id}: a noise draw came within 1.5 sigma rms of the data; the eval is too easy")
+        if seeds and not e.get("weak"):
+            # would the luckiest of the noise draws have passed?
+            if stats.chi2.sf(e["n"] * seeds["min"] ** 2, max(e["n"], 1)) >= e.get("pass_p", 1.0e-3):
+                problems.append(f"{eval_id}: one of {seeds['seeds']} noise draws passes (rms distance "
+                                f"{seeds['min']:.2f}); the eval is too easy (or declare it 'weak: true')")
         reference = e.get("reference")
         if reference:
             got = theories.get(reference, {}).get("results", {}).get(eval_id, {"status": "missing"})

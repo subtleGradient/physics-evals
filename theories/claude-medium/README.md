@@ -154,7 +154,8 @@ permalinks.
 
 0. **The external-field quadrupole (capillary).** See above. It is the known
    solar-system test of this class of law, it is not in the suite, and the
-   crossover used here is one that published analyses disfavour. The first job
+   crossover used here may be one that published analyses disfavour (from
+   memory, unverified here). The first job
    is the eval; the second is a crossover, or a law, that survives it.
 1. **One variant with both.** Elastic has the cold component that cosmology
    needs and no account of galaxies without fitted halos. Capillary has the
