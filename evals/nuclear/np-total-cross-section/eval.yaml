@@ -1,0 +1,73 @@
+id: nuclear/np-total-cross-section
+title: Neutron-proton total cross section, 1-350 MeV (Nijmegen PWA93 summary of the data)
+question: >
+  A neutron of laboratory kinetic energy T hits a proton at rest.  What is the
+  total cross section?  From 4.3 barn at 1 MeV it falls by a factor of 130 to
+  34 millibarn at 350 MeV; the shape encodes the range, depth and spin
+  dependence of the force between two nucleons.
+observable: nn.np_total_cross_section
+inputs:
+  t_lab_mev: kinetic energy of the neutron in the frame where the proton is at rest, MeV
+outputs:
+  sigma_tot_mb:
+    unit: mb
+    meaning: total (elastic, angle-integrated, unpolarised) neutron-proton cross section, millibarn
+    prior: {kind: loguniform, lo: 1.0, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error model is ours (see theory_laden): per energy, 0.5% of the value in
+    quadrature with the largest difference between PWA93 and the three potentials
+    fitted to the same data to the same quality.  It is indicative, so the verdict
+    is a band in chi-squared per degree of freedom.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [t_lab_mev], rel: 0.001, cases: 6}
+data:
+  - path: data/buqeye-nn/pwa93_SGT.csv
+    sha256: 4f45411ce6023d586fd72a1c7cc31c394196d495e0021bf58a7ba271c47726c1
+    source: https://github.com/buqeye/buqeyebox commit edaec4b (nn_scattering/NN-online-Observables.h5, group pwa93/SGT)
+    cite: Stoks, Klomp, Rentmeester and de Swart, Phys. Rev. C 48, 792 (1993)
+  - path: data/buqeye-nn/nijm1_SGT.csv
+    sha256: 197e3802d147f399b545eb4d7c6a8eb65dc13780a4a27b0d9e954dd01b8aebca
+    source: same file, group nijm1/SGT (used for the error model only)
+    cite: Stoks, Klomp, Terheggen and de Swart, Phys. Rev. C 49, 2950 (1994)
+  - path: data/buqeye-nn/nijm2_SGT.csv
+    sha256: c2958d31e9d7941e59845d84326114bcf0c2ec9ce45bb529524496737f2fd87e
+    source: same file, group nijm2/SGT (used for the error model only)
+    cite: Stoks, Klomp, Terheggen and de Swart, Phys. Rev. C 49, 2950 (1994)
+  - path: data/buqeye-nn/reid93_SGT.csv
+    sha256: 139ffc68b8462f648a1a9a3fea9057a444a438d538fcd0e73dc989e0f3d80f7d
+    source: same file, group reid93/SGT (used for the error model only)
+    cite: Stoks, Klomp, Terheggen and de Swart, Phys. Rev. C 49, 2950 (1994)
+theory_laden:
+  - "THE TARGETS ARE NOT MEASUREMENTS.  They are the output of the Nijmegen partial-wave analysis PWA93, a
+    parametrised S-matrix fitted to the np and pp scattering data below 350 MeV.  The eval treats it as a
+    faithful summary of those data for this one observable, because the np total cross section is measured
+    directly and precisely by transmission at all these energies and any acceptable fit must pass through
+    those measurements.  The raw transmission data are not on this machine."
+  - "What PWA93 assumes: non-relativistic quantum scattering theory with relativistic kinematics, a unitary
+    S-matrix decomposed in partial waves, rotational invariance, parity and time-reversal invariance; the
+    long-range interaction (beyond 1.4 fm) is taken from theory (one-pion exchange with the measured pion
+    masses, heavier-boson exchange, and for np the magnetic-moment interaction), and only the short-range part
+    is parametrised and fitted; isospin breaking beyond those terms is neglected; data sets that disagree with
+    the rest of the database by more than three standard deviations were removed before the final fit."
+  - "A theory that is not a quantum scattering theory can still be compared, because the total cross section is
+    defined operationally (attenuation of a neutron beam in hydrogen); but where the database is thin the
+    number is an interpolation by the assumptions above."
+  - "Error model v1 (invented here, not published).  sigma = sqrt[(0.005 x value)^2 + d^2], with d the largest
+    absolute difference between PWA93 and the Nijm I, Nijm II and Reid93 potentials at that energy.  The four
+    agree to 0.1-0.3% below 40 MeV and to about 1% above 100 MeV; the two potentials with fewer parameters
+    (Nijm93, ESC96) differ by up to 6% and are not used.  The 0.5% floor stands for what the four share: the
+    same database and its normalisation errors.  It is a choice."
+  - "24 energies, chosen before any theory was run, roughly evenly spaced in log T: 1, 2, 3, 4, 5, 6, 8, 10, 12,
+    15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 350 MeV.  The source has all integer energies;
+    using all 350 would count one smooth curve 350 times.  Even so the 24 points are not independent (a few
+    dozen fit parameters produce them), and the eval treats them as if they were."
+  - Unpolarised, nuclear plus magnetic-moment interaction as included by the analysis; no atomic or molecular
+    binding effects of the hydrogen target (negligible above 1 eV).
+status_quo_note: >
+  Standard practice is a nucleon-nucleon potential with about 40 fitted numbers (Nijmegen, AV18, CD-Bonn)
+  or chiral effective field theory with 20 to 30, solved partial wave by partial wave; below about
+  10 MeV the two S-wave scattering lengths and effective ranges suffice (4 numbers).

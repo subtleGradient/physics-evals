@@ -10,4 +10,5 @@ B(Z, N) = Z·M(¹H) + N·M(n) − M(atom).
 | `nucleus.charge_radius` | `Z`, `N` | `charge_radius_fm` (rms radius of the charge distribution) | nuclear/charge-radii |
 | `nucleus.mirror_binding_difference` | `Z`, `N` of the neutron-rich partner (Z < N) | `mirror_difference_mev` = B(Z,N) − B(N,Z) | nuclear/mirror-energy-differences |
 | `nucleus.separation_energies` | `Z`, `N` | `s_n_mev` = B(Z,N) − B(Z,N−1), `s_p_mev` = B(Z,N) − B(Z−1,N); a case may ask for one or both | nuclear/separation-energies |
+| `nn.np_total_cross_section` | `t_lab_mev` (neutron kinetic energy, proton at rest) | `sigma_tot_mb` | nuclear/np-total-cross-section |
 | `nucleus.shell_gaps` | `Z`, `N` | `gap_2n_mev` = 2B(Z,N) − B(Z,N−2) − B(Z,N+2), `gap_2p_mev` = 2B(Z,N) − B(Z−2,N) − B(Z+2,N); a case may ask for one or both | nuclear/shell-gaps |
