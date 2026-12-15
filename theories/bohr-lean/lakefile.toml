@@ -1,0 +1,6 @@
+name = "bohr"
+defaultTargets = ["bohr"]
+
+[[lean_exe]]
+name = "bohr"
+root = "Main"

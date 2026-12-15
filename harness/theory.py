@@ -122,6 +122,39 @@ def sandbox_command(manifest, scratch):
     return argv + ["--"]
 
 
+def toolchain_path():
+    """PATH for build steps: the caller's PATH plus toolchains referenced under the uploads root or PE_TOOLCHAINS."""
+    extra = [entry for entry in os.environ.get("PE_TOOLCHAINS", "").split(os.pathsep) if entry]
+    extra += [str(path) for path in sorted(paths.uploads_root().glob("01_lean-toolchain-*/lean-*/bin"))]
+    return os.pathsep.join([os.environ.get("PATH", "")] + extra)
+
+
+def ensure_built(manifest):
+    """Run the theory's declared build step if its product is missing or older than its sources.
+
+    theory.yaml:   build: {command: [lake, build], creates: .lake/build/bin/name}
+    The build runs outside the sandbox, in the theory directory; only the
+    product runs inside it.  Interpreted theories need no build step.
+    """
+    build = manifest.get("build")
+    if not build:
+        return
+    directory = Path(manifest["directory"])
+    product = directory / build["creates"]
+    from . import metadata
+    newest = max((path.stat().st_mtime for path, _ in metadata.source_files(directory)), default=0.0)
+    if product.exists() and product.stat().st_mtime >= newest:
+        return
+    command = build["command"] if isinstance(build["command"], list) else build["command"].split()
+    environment = dict(os.environ, PATH=toolchain_path())
+    try:
+        done = subprocess.run(command, cwd=directory, env=environment, capture_output=True, text=True, timeout=float(build.get("timeout_s", 900)))
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise TheoryError(f"build step {' '.join(command)} could not run: {error}") from None
+    if done.returncode != 0 or not product.exists():
+        raise TheoryError(f"build step {' '.join(command)} failed: {(done.stdout + done.stderr)[-600:]}")
+
+
 class TheoryProcess:
     """One running theory.  Use as a context manager."""
 
@@ -137,6 +170,7 @@ class TheoryProcess:
         self._counter = 0
 
     def __enter__(self):
+        ensure_built(self.manifest)
         self.scratch = tempfile.TemporaryDirectory(prefix="pe-theory-")
         self.stderr_file = tempfile.TemporaryFile()
         command = self.manifest["command"]

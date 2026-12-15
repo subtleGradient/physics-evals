@@ -34,6 +34,15 @@ references:
   - https://github.com/owner/repo/blob/<commit>/path#L10-L40
 ```
 
+A compiled theory adds a build step, which the harness runs outside the sandbox
+when the product is missing or older than the sources
+(see [theories/bohr-lean](../theories/bohr-lean/), Lean 4):
+
+    build:
+      command: [lake, build]
+      creates: .lake/build/bin/bohr
+    command: [.lake/build/bin/bohr]
+
 Status words, used consistently:
 
 - **derived**: follows from the theory's stated postulates by calculation in this repository.
