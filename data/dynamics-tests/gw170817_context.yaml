@@ -1,0 +1,8 @@
+# Context numbers typed from LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL,
+# arXiv:1710.05834 (Astrophys. J. Lett. 848, L13), in addition to data/gravity-tests/gw170817.yaml.
+# PDF: Uploads/35_reference-pdfs-3/1710.05834_GW170817-GRB170817A-speed-of-gravity.pdf   (PDF pages)
+# None of these enters a target; they are quoted in the eval's theory_laden list and README.
+source: arXiv:1710.05834
+host_distance_mpc: [42.9, 3.2]              # p.4: Hubble-flow velocity of NGC 4993 over two values of the Hubble constant, 'within a combined range of (42.9 +- 3.2) Mpc'
+gw_distance_mpc: [40, 8, 14]                # p.4: 'the distance of 40 +8 -14 Mpc determined with GW data alone' (value, +, -)
+chance_coincidence_probability: 5.0e-8      # p.1 and p.5: P_temporal x P_spatial = (5.0e-6) x (0.01)

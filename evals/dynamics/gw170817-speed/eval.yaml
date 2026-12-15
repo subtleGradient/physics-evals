@@ -1,0 +1,72 @@
+id: dynamics/gw170817-speed
+title: Speed of gravitational waves against light (GW170817 and GRB 170817A)
+question: >
+  A pair of neutron stars merges at a known distance.  The gravitational waves of the last orbits
+  and a burst of gamma rays are both recorded on Earth.  By what fraction does the travel time of
+  the gravitational wave per unit distance exceed that of light in vacuum?
+observable: gw.speed
+inputs:
+  frequency_hz: frequency of the gravitational wave, Hz (100, the frequency at which ground-based interferometers are most sensitive; the signal sweeps upward through the band)
+  distance_mpc: distance travelled, megaparsecs (26, the value the source paper uses; see theory_laden)
+outputs:
+  c_over_vgw_minus_1:
+    unit: "1"
+    meaning: c / v_gw - 1, with c the speed of light in vacuum and v_gw the speed at which the wave carries the signal over that distance.  Zero for equal speeds, positive if gravity is slower, -1 for instantaneous action
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The publication gives an interval, not a value with an error: the target is the mean of a flat
+    distribution over that interval and the error its standard deviation (theory_laden, first
+    entry).  Equal speeds sit 1.1 sigma below the target for that reason and for no other.
+probes:
+  jitter: {inputs: [frequency_hz, distance_mpc], rel: 0.001, cases: 1}
+data:
+  - path: data/gravity-tests/gw170817.yaml
+    sha256: bef23a9c7a601ac0e661e847a5f2ba7676b17e1957ac6595e961d5ae804e6353
+    source: typed from arXiv:1710.05834 (pages in the file); checked by evals/gravity/check_typed_numbers.py
+    cite: LIGO Scientific Collaboration, Virgo Collaboration, Fermi GBM and INTEGRAL, Astrophys. J. Lett. 848, L13 (2017)
+  - path: data/dynamics-tests/gw170817_context.yaml
+    sha256: aaedc18c8624ecf136cc10ca9b9ee69c60ea6571c9916a2716583dd7e820963b
+    source: typed from arXiv:1710.05834 pp.1, 4, 5 (context only, no target); checked by evals/dynamics/check_typed_numbers.py
+    cite: the same paper
+  - path: data/dynamics-tests/will2014_dynamics.yaml
+    sha256: 424d3e5b61d031bf6557d535be77a209e1abd08413b6762263873f572fafbd1d
+    source: typed from arXiv:1403.7377v1 p.77 (the frequency only); checked by evals/dynamics/check_typed_numbers.py
+    cite: C. M. Will, Living Rev. Relativity 17, 4 (2014)
+theory_laden:
+  - "Emission times.  What is measured is that the gamma rays arrived (1.74 +- 0.05) s after the merger time
+    read off the gravitational waveform.  To turn that into a speed one must say when each signal left.  The
+    source paper assumes the gamma rays left between 0 and 10 s after the peak of the gravitational wave
+    ('a conservative bound relative to the few second delays' of burst models) and gets
+    -3e-15 <= (v_gw - c)/c <= +7e-16.  We score against a Gaussian with the mean and the standard deviation of
+    a flat distribution of the emission lag over that window: (+1.22 +- 1.08)e-15 in c/v_gw - 1.  A 3-sigma
+    pass therefore spans (-2.0, +4.5)e-15, somewhat wider than the published window (-0.65, +3.1)e-15."
+  - "The window is a model of the source, not a measurement.  The paper itself notes that 'certain exotic
+    scenarios can extend this time difference window to (-100 s, 1000 s)', which widens the allowed range a
+    hundredfold on either side, to (-3.8e-14, +3.7e-13).  A theory that needs the gamma rays to leave hours
+    before or after the merger is not tested by this eval; one that predicts a fractional difference above
+    1e-12 is excluded under every scenario the paper mentions."
+  - "Merger time.  The zero of time is the coalescence time of a waveform template of general relativity
+    fitted to the data.  A theory with a different waveform would place it differently by a small fraction
+    of the last cycles (milliseconds), far below the 10 s window."
+  - "Distance.  26 Mpc is the lower end of the 90% credible interval of the luminosity distance inferred from
+    the amplitude of the gravitational wave under general relativity; the paper uses it because a smaller
+    distance gives a weaker bound.  The distance of the host galaxy from its recession velocity,
+    (42.9 +- 3.2) Mpc in the same paper, would tighten everything by 40% and assumes a Hubble constant.  No expansion of space is allowed for over this distance."
+  - "Both signals crossed the same gravitational potentials (of the host, of the Milky Way).  The formula
+    attributes the whole difference in travel time to a difference in speed in empty space; a theory in
+    which gravitational waves and light are delayed differently by matter on the way (the paper's Sec. 4.3
+    bounds that separately) must add it to its answer.  Dispersion of gamma rays by intergalactic plasma is
+    many orders of magnitude below the error."
+  - "Frequency.  The paper prints no frequency; 100 Hz is where Will's review (p.77) puts the best
+    sensitivity of the interferometers.  A theory whose wave speed depends on frequency is asked about one
+    frequency only, although the measured arrival time belongs to the end of a signal that swept the band."
+  - "Association.  That the burst and the merger are one event rests on the paper's chance-coincidence
+    probability of 5.0e-8 (p.5)."
+status_quo_note: >
+  General relativity: zero.  Gravitational waves are disturbances of the metric whose light cones also
+  guide light.  Instantaneous action at a distance is -1.  A theory with a rest frame in which the
+  spin-2 wave speed differs from c by a coupling constant (Einstein-aether: c/v - 1 = sqrt(1 - c13) - 1)
+  must set that coupling below 1e-15 to survive.
