@@ -1,4 +1,5 @@
 # Dynamics pack (evals/dynamics): scalar gravity where gravity moves.  Owner: pk-dynamics.  No parameters.
+constants: [day, julian_year]
 observables:
   gw.speed:
     status: derived
@@ -10,3 +11,17 @@ observables:
     module: modules/dynamics.py
     from: ["static solution phi = 1 - GM/(r c^2)"]
     note: zero in the Newtonian limit
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from: ["point masses in g = phi^2 eta: box(phi) = 4 pi G sum m sqrt(1 - v^2) delta^3, a linear massless scalar field",
+           "monopole-plus-quadrupole radiation formula derived in the module docstring (no source on this machine prints it)"]
+    note: >
+      One sixth of the Einstein rate for a circular orbit.  Answers only where the mass ratio and the
+      inclination are given (the double pulsar); abstains for PSR B1913+16, whose measured periastron advance
+      has the wrong sign for this theory.
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    from: ["PPN gamma = -1, beta = 1/2 of the static solution", "Will 2014 Eq. (64) for the two-body advance", "null cones of flat spacetime"]
+    note: periastron retreats at one sixth of the Einstein rate; Einstein delay as in general relativity; no Shapiro delay

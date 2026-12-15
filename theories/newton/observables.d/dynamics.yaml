@@ -1,4 +1,5 @@
 # Dynamics pack (evals/dynamics): instantaneous action at a distance.  Owner: pk-dynamics.  No parameters.
+constants: [day]
 observables:
   gw.speed:
     status: derived
@@ -10,3 +11,13 @@ observables:
     module: modules/dynamics.py
     from: [inverse-square law]
     note: zero
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from: [conservation of energy in the two-body problem, no radiation]
+    note: zero
+  binary.post_keplerian:
+    status: postulated
+    module: modules/dynamics.py
+    from: ["closed Kepler ellipse", absolute time, "light as corpuscles that fall like matter (for the propagation delay only; as in modules/gravity.py)"]
+    note: no periastron advance, no clock term; the propagation term has the opposite sign and half the size of the relativistic one
