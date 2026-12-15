@@ -13,6 +13,16 @@ What is computed, and what is not:
 
   sigma_tot      not calculable from QCD: the PDG/COMPETE parametrization, six
                  fitted numbers for pp and pbar-p, declared as a fit.
+  M_W            from alpha, G_F and M_Z with the two largest radiative
+                 corrections: the running of alpha to M_Z and the top-quark loop
+                 (PDG 2024, Eqs. 10.22-10.23).  The remaining bosonic loops are
+                 left out and stated as the uncertainty.
+  M_H            not predicted: a free parameter of the Standard Model.
+  a_e            QED through five loops (two and three loops from their closed
+                 forms, four and five from published numerical coefficients),
+                 plus the muon loop.  Hadronic and weak loops are left out.
+  l -> l' nu nu  Fermi theory with phase space, QED corrections to two loops
+                 and the W propagator (PDG 2024, Eqs. 10.9-10.10 and 10.44).
 
 Stated uncertainties are truncation estimates: the size of the last term kept or
 of the first effect left out, named where they are computed.
@@ -35,7 +45,7 @@ ELECTRON = (-1, -1 / 2)
 
 def lepton_masses_gev(ctx):
     to_gev = ctx.constants["c"] ** 2 / ctx.constants["eV"] / 1e9
-    return [ctx.constants["m_e"] * to_gev, ctx.constants["m_mu"] * to_gev, ctx.parameters["m_tau_gev"]]
+    return [ctx.constants["m_e"] * to_gev, ctx.constants["m_mu"] * to_gev, ctx.constants["m_tau"]]
 
 
 def alpha_running(s, ctx):
@@ -162,3 +172,101 @@ def total_cross_section(inputs, ctx):
     if inputs["target"] != "p" or inputs["projectile"] not in ("p", "pbar"):
         raise Abstain("the parametrization is fitted for pp and pbar-p only")
     return {"sigma_tot_mb": total_cross_section_mb(inputs["sqrt_s_gev"], inputs["projectile"] == "pbar", ctx)}
+
+
+# ---------------------------------------------------------------- W and Higgs masses
+
+def w_mass(ctx):
+    """(M_W, uncertainty) in GeV.
+
+    M_W^2 (1 - M_W^2/M_Z^2) = pi alpha / (sqrt(2) G_F (1 - Delta r)),
+    Delta r = Delta alpha-hat(M_Z) - rho_t cos^2/sin^2,
+    rho_t = 3 G_F m_t^2 / (8 sqrt(2) pi^2),
+    with the MS-bar shift of alpha at the Z: the on-shell leptonic (one loop)
+    and hadronic (measured) shifts plus (alpha/pi)(100/27 - 1/6 - (7/4) ln(M_Z^2/M_W^2))
+    (PDG 2024, Eqs. 10.12, 10.22, 10.23).  Solved by iteration.
+    """
+    c = ctx.constants
+    alpha, m_z = c["alpha"], c["m_Z"]
+    born = math.pi * alpha / (math.sqrt(2) * c["G_F"] * m_z ** 2)
+    on_shell = sum(alpha / (3 * math.pi) * (math.log(m_z ** 2 / mass ** 2) - 5 / 3) for mass in lepton_masses_gev(ctx)) \
+        + ctx.parameters["delta_alpha_had5_mz"]
+    rho_top = 3 * c["G_F"] * c["m_t"] ** 2 / (8 * math.sqrt(2) * math.pi ** 2)
+    cos2 = (1 + math.sqrt(1 - 4 * born)) / 2
+    for _ in range(50):
+        ms_bar = on_shell + alpha / math.pi * (100 / 27 - 1 / 6 + 7 / 4 * math.log(cos2))
+        delta_r = ms_bar - rho_top * cos2 / (1 - cos2)
+        cos2 = (1 + math.sqrt(1 - 4 * born / (1 - delta_r))) / 2
+    mass = m_z * math.sqrt(cos2)
+    # Left out: the rest of the one-loop bosonic correction, of order alpha / (4 pi sin^2).
+    # d M_W / d Delta r = -(M_W / 2) sin^2 / (cos^2 - sin^2).
+    sin2 = 1 - cos2
+    return mass, mass / 2 * sin2 / (cos2 - sin2) * alpha / (4 * math.pi * sin2)
+
+
+@observable("particle.mass")
+def particle_mass(inputs, ctx):
+    if inputs["particle"] == "W":
+        mass, sigma = w_mass(ctx)
+        return {"mass_gev": mass}, {"sigma": {"mass_gev": sigma}}
+    if inputs["particle"] == "H":
+        raise Abstain("the Higgs mass is a free parameter of the Standard Model (the quartic coupling is not predicted)")
+    raise Abstain("this mass is an input of the Standard Model as implemented here")
+
+
+# ---------------------------------------------------------------- lepton anomaly
+
+def qed_universal_coefficients(ctx):
+    """Coefficients of (alpha/pi)^n, n = 1..5, of the mass-independent QED anomaly."""
+    pi, ln2 = math.pi, math.log(2)
+    z3, z5 = zeta(3), zeta(5)
+    polylog4_half = sum(1 / (2 ** n * n ** 4) for n in range(1, 60))
+    two_loop = 197 / 144 + pi ** 2 / 12 + 3 / 4 * z3 - pi ** 2 / 2 * ln2                       # Petermann; Sommerfield 1957
+    three_loop = 83 / 72 * pi ** 2 * z3 - 215 / 24 * z5 \
+        + 100 / 3 * (polylog4_half + ln2 ** 4 / 24 - pi ** 2 * ln2 ** 2 / 24) \
+        - 239 / 2160 * pi ** 4 + 139 / 18 * z3 - 298 / 9 * pi ** 2 * ln2 + 17101 / 810 * pi ** 2 + 28259 / 5184   # Laporta, Remiddi 1996
+    return [1 / 2, two_loop, three_loop, ctx.parameters["qed_anomaly_four_loop"], ctx.parameters["qed_anomaly_five_loop"]]
+
+
+@observable("lepton.anomalous_magnetic_moment")
+def anomaly(inputs, ctx):
+    if inputs["lepton"] != "e":
+        raise Abstain("only the electron is implemented: the muon needs the hadronic vacuum polarization, which is not calculated here")
+    a = ctx.constants["alpha"] / math.pi
+    universal = sum(coefficient * a ** (order + 1) for order, coefficient in enumerate(qed_universal_coefficients(ctx)))
+    # A muon loop in the photon propagator: (1/45)(m_e/m_mu)^2 at leading order in the mass ratio.
+    muon_loop = (ctx.constants["m_e"] / ctx.constants["m_mu"]) ** 2 / 45 * a ** 2
+    # Left out: hadronic, tau and weak loops.  Hadrons are about as heavy as the muon, so the
+    # muon loop itself is taken as the size of what is missing.
+    return {"anomaly": universal + muon_loop}, {"sigma": {"anomaly": muon_loop}}
+
+
+# ---------------------------------------------------------------- leptonic decays
+
+@observable("decay.leptonic_rate")
+def leptonic_rate(inputs, ctx):
+    """Gamma(l -> l' nu nubar (gamma)) in 1/s.
+
+    Gamma = G_F^2 m^5 / (192 pi^3) F(rho) [1 + H1(rho) a + H2(rho) a^2] [1 + (3/5)(m^2 - m_mu^2)/M_W^2],
+    rho = (m'/m)^2, a = alpha-hat(m)/pi  (PDG 2024, Eqs. 10.9, 10.10 and 10.44).
+    G_F is defined from the muon lifetime by this formula with the muon's own
+    propagator factor absorbed, hence the difference of squared masses.
+    """
+    c, pi = ctx.constants, math.pi
+    gev = c["eV"] * 1e9
+    muon = c["m_mu"] * c["c"] ** 2 / gev
+    parent = inputs["parent_mass_mev"] / 1e3
+    daughters = np.atleast_1d(np.asarray(inputs["daughter_mass_mev"], dtype=float)) / 1e3
+    rho = (daughters / parent) ** 2
+    phase_space = 1 - 8 * rho + 8 * rho ** 3 - rho ** 4 - 12 * rho ** 2 * np.log(rho)
+    # alpha at the scale of the decaying lepton: one-loop running through the lighter charged leptons
+    lighter = [mass for mass in lepton_masses_gev(ctx) if mass < parent]
+    a = 1 / (1 / c["alpha"] - sum(2 / (3 * pi) * math.log(parent / mass) for mass in lighter)) / pi
+    h1 = 25 / 8 - pi ** 2 / 2 - (9 + 4 * pi ** 2 + 12 * np.log(rho)) * rho + 16 * pi ** 2 * rho ** 1.5
+    h2 = 156815 / 5184 - 518 / 81 * pi ** 2 - 895 / 36 * zeta(3) + 67 / 720 * pi ** 4 + 53 / 6 * pi ** 2 * math.log(2) \
+        - 5 / 4 * pi ** 2 * np.sqrt(rho)
+    propagator = 1 + 3 / 5 * (parent ** 2 - muon ** 2) / w_mass(ctx)[0] ** 2
+    width_gev = c["G_F"] ** 2 * parent ** 5 / (192 * pi ** 3) * phase_space * (1 + h1 * a + h2 * a ** 2) * propagator
+    rate = width_gev * gev / c["hbar"]
+    # Left out: three-loop QED and the hadronic part of the two-loop term; taken as the two-loop term times a.
+    return {"rate_per_s": rate}, {"sigma": {"rate_per_s": rate * np.abs(h2) * a ** 3}}

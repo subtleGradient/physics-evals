@@ -40,6 +40,8 @@ def dev_cases(eval_id):
 
 
 def module(theory, name):
+    import pe_theory
+    pe_theory._REGISTRY.clear()          # several theories may be loaded in one fitting session
     path = ROOT / "theories" / theory / "modules" / f"{name}.py"
     spec = importlib.util.spec_from_file_location(f"fit_{theory.replace('-', '_')}_{name}", path)
     loaded = importlib.util.module_from_spec(spec)
