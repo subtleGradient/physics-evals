@@ -11,6 +11,9 @@ What is computed, and what is not:
   alpha(s)       one-loop leptonic running plus the hadronic shift at the Z, which
                  is an input obtained by others from low-energy hadron data.
 
+  sigma_tot      not calculable from QCD: the PDG/COMPETE parametrization, six
+                 fitted numbers for pp and pbar-p, declared as a fit.
+
 Stated uncertainties are truncation estimates: the size of the last term kept or
 of the first effect left out, named where they are computed.
 """
@@ -19,7 +22,7 @@ import math
 import numpy as np
 from scipy.special import zeta
 
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 COLOURS = 3
 C_A, C_F, T_F = 3, 4 / 3, 1 / 2                      # SU(3) invariants
@@ -133,3 +136,29 @@ def r_ratio(inputs, ctx):
                 mass_effect += COLOURS * charge ** 2 * 3 / 8 * (threshold / sqrt_s) ** 4
         sigmas.append(math.hypot(born * abs(second), mass_effect))
     return {"r_hadrons": values}, {"sigma": {"r_hadrons": sigmas}}
+
+
+# ---------------------------------------------------------------- total hadronic cross sections
+
+def total_cross_section_mb(sqrt_s, antiproton, ctx):
+    """sigma = H ln^2(s/s_M) + P + R1 (s/s_M)^-eta1 -+ R2 (s/s_M)^-eta2   (- for pp, + for pbar p)
+
+    with H = pi (hbar c)^2 / M^2 and s_M = (2 m_p + M)^2: the form of the PDG
+    fits to total cross sections (COMPETE).  M, P, R1, eta1, R2, eta2 are fitted.
+    """
+    p = ctx.parameters
+    gev = ctx.constants["eV"] * 1e9
+    proton = ctx.constants["m_p"] * ctx.constants["c"] ** 2 / gev
+    hbar_c_squared_mb = (ctx.constants["hbar"] * ctx.constants["c"] / gev) ** 2 * 1e31      # GeV^2 mb
+    scale = p["sigma_tot_m_gev"]
+    x = np.asarray(sqrt_s, dtype=float) ** 2 / (2 * proton + scale) ** 2
+    sign = 1 if antiproton else -1
+    return math.pi * hbar_c_squared_mb / scale ** 2 * np.log(x) ** 2 + p["sigma_tot_p_mb"] \
+        + p["sigma_tot_r1_mb"] * x ** -p["sigma_tot_eta1"] + sign * p["sigma_tot_r2_mb"] * x ** -p["sigma_tot_eta2"]
+
+
+@observable("collider.total_cross_section")
+def total_cross_section(inputs, ctx):
+    if inputs["target"] != "p" or inputs["projectile"] not in ("p", "pbar"):
+        raise Abstain("the parametrization is fitted for pp and pbar-p only")
+    return {"sigma_tot_mb": total_cross_section_mb(inputs["sqrt_s_gev"], inputs["projectile"] == "pbar", ctx)}

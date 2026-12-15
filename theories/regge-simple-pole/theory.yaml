@@ -1,0 +1,27 @@
+name: regge-simple-pole
+version: "0.1"
+kind: alternative
+summary: >
+  Total hadronic cross sections from the exchange of simple Regge poles, in the
+  form of Donnachie and Landshoff (1992): one pomeron pole with intercept slightly
+  above one, which makes the cross section rise as a small power of s, and one
+  effective meson trajectory that makes it fall at low energy, with the same
+  exponent for pp and pbar-p.  Five fitted numbers.  A power law eventually
+  violates the unitarity bound, but not at any energy reached so far; the question
+  for the data is whether the rise is a power or a squared logarithm.
+command: [python3, main.py]
+constants: []
+parameters:
+  - {name: pomeron_x_mb, value: 23.22, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: "pomeron coupling, mb (s in GeV^2); derivations/README.md"}
+  - {name: pomeron_epsilon, value: 0.07345, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: pomeron intercept minus one}
+  - {name: reggeon_eta, value: 0.4806, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: one minus the intercept of the effective meson trajectory}
+  - {name: reggeon_y_pp_mb, value: 51.47, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: meson-exchange coupling for pp}
+  - {name: reggeon_y_pbarp_mb, value: 102.7, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: meson-exchange coupling for pbar-p}
+observables:
+  collider.total_cross_section:
+    status: fitted
+    module: modules/particle.py
+    note: sigma = X s^epsilon + Y s^-eta, with Y different for pp and pbar-p
+references:
+  - "A. Donnachie and P. V. Landshoff, Phys. Lett. B 296, 227 (1992)"
+  - "Particle Data Group, Phys. Rev. D 110, 030001 (2024), Sec. 20.2, Eqs. (20.5)-(20.7)"

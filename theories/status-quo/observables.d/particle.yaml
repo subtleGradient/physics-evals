@@ -1,5 +1,5 @@
 # Standard Model pieces used by the particle-physics evals (evals/particle/).  Owner: pk-particle.
-constants: [alpha, G_F, m_Z, Gamma_Z, m_t, m_e, m_mu, c, eV, hbar]
+constants: [alpha, G_F, m_Z, Gamma_Z, m_t, m_e, m_mu, m_p, c, eV, hbar]
 parameters:
   - name: alpha_s_mz
     value: 0.1206
@@ -32,6 +32,12 @@ parameters:
     value: 10.55882
     status: measured
     note: twice the B+ mass (PDG 2025, 5.27941 GeV); above it bottom counts in R
+  - {name: sigma_tot_m_gev, value: 2.119, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: "mass scale M of the log^2 term: H = pi (hbar c)^2/M^2, s_M = (2 m_p + M)^2; derivations/fit_total_cross_section.py"}
+  - {name: sigma_tot_p_mb, value: 34.83, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: constant term for pp and pbar-p}
+  - {name: sigma_tot_r1_mb, value: 13.39, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: even-signature Regge term}
+  - {name: sigma_tot_eta1, value: 0.5027, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: its exponent}
+  - {name: sigma_tot_r2_mb, value: 7.380, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: "odd-signature Regge term (sign - for pp, + for pbar-p)"}
+  - {name: sigma_tot_eta2, value: 0.5368, status: fitted, fitted_on: ["particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)"], note: its exponent}
 observables:
   qcd.alpha_s_running:
     status: fitted
@@ -43,3 +49,9 @@ observables:
     note: >
       quark-parton model with colour, tree-level photon and Z exchange, QCD correction to order alpha_s^2;
       alpha_s(M_Z) comes from the alpha_s eval, nothing is fitted to R
+  collider.total_cross_section:
+    status: fitted
+    module: modules/particle.py
+    note: >
+      PDG/COMPETE parametrization (log^2 s plus a constant plus two Regge powers), six fitted numbers; there
+      is no first-principles calculation
