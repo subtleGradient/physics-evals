@@ -1,0 +1,20 @@
+name: evals
+on: [push, pull_request]
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy pyyaml mpmath pandas astropy h5py matplotlib
+      - name: harness self-checks
+        run: python3 -m unittest discover -s tests
+      - name: every eval is a test (noise fails, a lookup table is caught)
+        # Evals whose large datasets are not vendored are skipped; without the landrun binary
+        # theories run unsandboxed and every result is flagged.
+        run: ./pe selftest
+      - name: every theory against every eval
+        run: ./pe run --no-probes
+      - uses: actions/upload-artifact@v4
+        with: {name: scoreboard, path: scoreboard/}
