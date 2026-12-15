@@ -1,0 +1,46 @@
+# Numbers typed from A. Fienga and O. Minazzoli, "Testing theories of gravity with planetary
+# ephemerides", arXiv:2303.01821v2 (Living Rev. Relativity 27, 1, 2024).
+# PDF: Uploads/38_reference-pdfs-4-invalidation-suite/2303.01821_Fienga-Minazzoli-gravity-tests-planetary-ephemerides.pdf
+# Page numbers are PDF pages (they coincide with the printed ones).
+source: arXiv:2303.01821
+
+perihelion_formula: "Delta varpi-dot = 6 pi G (m1 + m2) / (a (1 - e^2) c^2)"     # Eq. (68), p.35, two-body, per orbit
+
+# Table 10, p.117: "1-sigma uncertainties (mas/yr) on the perihelion advance per orbit as extracted
+# from (Pitjeva and Pitjev, 2013) using a full fit of the advances and of the associated ephemeris,
+# from (Fienga et al., 2018) and (Fienga et al., 2011b) with fixed values of the maximum advances and
+# from (Park et al., 2017)."
+# The header prints the unit as mas/yr.  The table gives uncertainties only; the fitted central
+# values of the supplementary advances are not printed anywhere on this machine.
+supplementary_perihelion_advance_sigma_mas_per_yr:
+  pitjeva_pitjev_2013:
+    mercury: 0.03
+    venus: 0.016
+    earth: 0.0019
+    mars: 0.00037
+    jupiter: 0.28
+    saturn: 0.0047
+  fienga_2011b:
+    mercury: 0.006
+    venus: 0.015
+    earth: 0.009
+    mars: 0.0015
+    jupiter: 0.42
+    saturn: 0.0065
+  fienga_2018: {mercury: 0.02}
+  park_2017: {mercury: 0.015}
+
+warnings:                                   # Sec. 5.2-5.4, pp.114-120; quoted so that the evals can repeat them
+  - "p.115: 'the direct interpretation of these quantities, Delta varpi or Delta Omega, in terms of possible violation of general relativity is strongly discouraged.'"
+  - "p.114: 'the fit of such derived quantities is affected by strong correlations between various parameters of the ephemeris, such that the results are plagued with biases and underestimated uncertainties.'"
+  - "p.118: 'derived quantities are obtained assuming a specific theoretical framework, and ... there is no guarantee that the adjusted parameters of the ephemeris (masses, initial conditions etc.) would be the same in another theoretical framework.'"
+
+mond_external_field:                        # Sec. 4.7, pp.110-112
+  q2_fit_s-2: 3.0e-27                       # p.112: 'Hees et al. (2014b) obtained a constraint on Q2 of about (3 +- 3) x 10^-27 s^-2'
+  q2_sigma_s-2: 3.0e-27
+  q2_predicted_range_s-2: [3.8e-26, 4.1e-26]    # p.111: Blanchet and Novak (2011), as printed
+  saturn_extra_perihelion_mas_per_cy: 5.81      # p.111: 'additional advances of perihelia up to 5.81 mas.cy^-1 for Saturn'
+
+dark_matter_at_saturn:                      # p.116
+  density_limit_g_cm3: 1.1e-20
+  mass_limit_msun: 7.1e-11
