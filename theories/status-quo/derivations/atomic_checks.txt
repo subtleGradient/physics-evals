@@ -52,11 +52,7 @@
       orbit_orbit  -2.267923299
       one_over_r3  -71.572497180
       breit_pauli  -240.634469746
-Traceback (most recent call last):
-  File "/home/model/physics-evals/theories/status-quo/derivations/atomic_checks.py", line 59, in <module>
-    value, extra = atomic_twoelectron.ionization_energy(helium, Context, atomic.level, atomic_bethe.bethe_logarithm)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/model/physics-evals/theories/status-quo/modules/atomic_twoelectron.py", line 373, in ionization_energy
-    log_term = 4 * z / 3 * (19 / 30 - 2 * math.log(alpha) - bethe.bethe_logarithm(1, 0) - 2 * math.log(z))
-                                                            ^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'function' object has no attribute 'bethe_logarithm'
+   helium ionization energy: 24.587388496 eV, stated uncertainty 3.0e-06 eV
+   helium 1s2s 3S: E = -2.175228875 hartree (OMEGA - 1: +4.2e-07 higher)
+   helium 1s2s 1S: E = -2.145971836 hartree (OMEGA - 1: +1.7e-05 higher)
+   core polarizabilities of hydrogen 1s (dipole, quadrupole, non-adiabatic): 4.500000000 15.000000000 5.375000000

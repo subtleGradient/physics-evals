@@ -56,5 +56,9 @@ class Context:
 
 
 Context.constants = constants
-value, extra = atomic_twoelectron.ionization_energy(helium, Context, atomic.level, atomic_bethe.bethe_logarithm)
+value, extra = atomic_twoelectron.ionization_energy(helium, Context, atomic.level, atomic_bethe)
 print("   helium ionization energy: %.9f eV, stated uncertainty %.1e eV" % (value["ionization_energy_ev"], extra["sigma"]["ionization_energy_ev"]))
+for label, parity, root in (("1s2s 3S", 1, 0), ("1s2s 1S", 0, 1)):
+    excited = atomic_twoelectron.state(2, parity, root)
+    print("   helium %s: E = %.9f hartree (OMEGA - 1: %+.1e higher)" % (label, excited["energy"], excited["energy_smaller_basis"] - excited["energy"]))
+print("   core polarizabilities of hydrogen 1s (dipole, quadrupole, non-adiabatic): %.9f %.9f %.9f" % atomic_twoelectron.core_polarizabilities(atomic_bethe))
