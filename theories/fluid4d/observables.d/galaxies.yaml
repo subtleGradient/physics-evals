@@ -15,3 +15,4 @@ observables:
   galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}
+  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], borrows: mond, note: only the thin-lens projection routine is borrowed}
