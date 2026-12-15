@@ -1,0 +1,12 @@
+name: status-quo
+version: "0.1"
+kind: status-quo
+summary: >
+  The working consensus, as it is actually used: general relativity for gravity,
+  flat Lambda-CDM for cosmology, the Standard Model (QED, QCD, electroweak) for
+  particles, and the standard phenomenological models where first-principles
+  calculation is not practical (dark halos, nuclear mass formulae).  Every fitted
+  number is declared, including those the consensus tends not to count.
+command: [python3, main.py]
+constants: []
+parameters: []
