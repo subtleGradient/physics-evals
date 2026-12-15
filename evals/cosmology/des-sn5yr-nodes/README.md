@@ -32,16 +32,16 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 96.2% | 31.7 / 19 | +0.0 | 2.1 |
-| milne | TENSION | 94.8% | 48.2 / 19 | +16.4 | 3.7 |
-| asymmetric-tensor | TENSION | 94.9% | 50.0 / 19 | +18.3 | 3.8 |
-| eds | FAIL | 70.2% | 777.8 / 19 | +746.1 | 26.3 |
-| newton | FAIL | 60.6% | 2008.7 / 19 | +1976.9 | 43.7 |
+| status-quo | PASS | 95.8% | 35.4 / 19 | +0.0 | 2.5 |
+| milne | TENSION | 94.8% | 48.2 / 19 | +12.8 | 3.7 |
+| asymmetric-tensor | TENSION | 94.9% | 50.0 / 19 | +14.6 | 3.8 |
+| eds | FAIL | 70.2% | 778.1 / 19 | +742.6 | 26.3 |
+| newton | FAIL | 60.6% | 2008.7 / 19 | +1973.3 | 43.7 |
 
-(2026-12-15.) This eval is out of sample for the status-quo Ω_m = 0.304 (fitted on Pantheon+ nodes, DESI DR2
-and chronometers): χ² = 31.7 on 19 (p = 0.03), against 23.0 at this eval's own best Ω_m = 0.352 ± 0.017. The
-two lowest nodes (z = 0.025 and 0.05, the external low-redshift sample) sit 0.05 mag fainter than the model
-relative to the DES supernovae and carry much of it. The recalibrated release reduces this (19.2). The empty
+(2026-12-15.) This eval is out of sample for the status-quo Ω_m = 0.295 (a joint fit to the counted evals):
+χ² = 35.4 on 19 (p = 0.012), against 23.0 at this eval's own best Ω_m = 0.352 ± 0.017. The two lowest nodes
+(z = 0.025 and 0.05, the external low-redshift sample) sit 0.05 mag fainter than the model relative to the
+DES supernovae and carry much of it. The recalibrated release reduces this (21.7). The empty
 universe and the CLE law are in tension at 3.7–3.8σ, not excluded.
 
 **Known weaknesses.**

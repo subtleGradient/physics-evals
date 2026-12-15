@@ -29,17 +29,17 @@ far more than the data do. Rather than invent an error model, the point is omitt
 ruler or in any other unit: one common factor is profiled.
 
 **Scoring.** log10, one common scale profiled (see the DR2 README for why), 12 degrees of freedom. Literature
-check: flat ΛCDM fitted to this eval gives Ω_m = 0.300 ± 0.017 and χ² = 10.0.
+check: flat ΛCDM fitted to this eval gives Ω_m = 0.299 ± 0.017 and χ² = 10.0.
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 97.4% | 10.1 / 12 | +0.0 | 0.5 |
+| status-quo | PASS | 97.2% | 10.1 / 12 | +0.0 | 0.5 |
 | milne | FAIL | 82.0% | 116.9 / 12 | +106.8 | 9.0 |
 | asymmetric-tensor | FAIL | 79.4% | 151.9 / 12 | +141.8 | 10.6 |
-| eds | FAIL | 67.9% | 402.0 / 12 | +391.9 | 18.8 |
+| eds | FAIL | 67.8% | 402.3 / 12 | +392.2 | 18.8 |
 | newton | FAIL | 42.1% | 2809.5 / 12 | +2799.4 | 52.3 |
 
-(2026-12-15.) Exact linear-space values: 10.1 (status-quo), 132 (Milne), 176 (CLE), 343 (EdS). Out of sample
+(2026-12-15.) Exact linear-space values: 10.2 (status-quo), 132 (Milne), 176 (CLE), 343 (EdS). Out of sample
 for the status-quo Ω_m.
 
 **Known weaknesses.**

@@ -21,13 +21,13 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 99.4% | 28.0 / 21 | +0.0 | 1.5 |
-| milne | PASS | 99.0% | 39.3 / 21 | +11.4 | 2.6 |
-| asymmetric-tensor | TENSION | 96.9% | 49.7 / 21 | +21.7 | 3.5 |
-| eds | FAIL | 78.5% | 295.5 / 21 | +267.5 | 14.9 |
-| newton | FAIL | 66.3% | 767.8 / 21 | +739.8 | 26.0 |
+| status-quo | PASS | 99.2% | 29.6 / 21 | +0.0 | 1.6 |
+| milne | PASS | 99.0% | 39.3 / 21 | +9.8 | 2.6 |
+| asymmetric-tensor | TENSION | 96.9% | 49.7 / 21 | +20.1 | 3.5 |
+| eds | FAIL | 78.5% | 295.6 / 21 | +266.1 | 14.9 |
+| newton | FAIL | 66.3% | 767.8 / 21 | +738.3 | 26.0 |
 
-(2026-12-15.) Out of sample for the status-quo Ω_m = 0.304 (28.0, against 24.0 at its own best 0.356). Union3
+(2026-12-15.) Out of sample for the status-quo Ω_m = 0.295 (29.6, against 24.0 at its own best 0.356). Union3
 alone does not exclude the empty universe (2.6σ); its errors are about twice those of the Pantheon+ nodes.
 
 **Known weaknesses.**
@@ -39,7 +39,7 @@ alone does not exclude the empty universe (2.6σ); its errors are about twice th
 - The covariance is a posterior covariance from a Bayesian model with priors; it is treated as Gaussian.
 - The closeness column is misleading here: the published covariance has a common mode of 0.09 mag (the
   unknown absolute magnitude), so every node looks uncertain by 0.09–0.12 mag although relative values are
-  known to 0.01–0.03 mag. Closeness ignores correlations, so Milne scores 99.0% and is nevertheless 11 units
+  known to 0.01–0.03 mag. Closeness ignores correlations, so Milne scores 99.0% and is nevertheless 10 units
   of χ² worse. Read χ².
 - No holdout within the eval.
 

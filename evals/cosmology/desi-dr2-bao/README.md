@@ -23,21 +23,23 @@ shape of the distance–redshift relation over 0.3 < z < 2.3 and the ratio D_M/D
 (Alcock–Paczynski), which needs neither r_d nor H0. The price: ΛCDM's own prediction of r_d is not tested
 here, and a theory is not rewarded for having one.
 
-**Scoring.** χ² in log10 with the covariance linearised (for a good fit this changes χ² by under 1% here:
-10.79 against 10.83 with the exact linear-space profile), one scale profiled: 12 degrees of freedom. Literature check: flat ΛCDM with Ω_m fitted
-to this eval gives Ω_m = 0.298 ± 0.009 and χ² = 10.25; the paper has χ²/dof = 10.2/(13 − 2) and 0.2975 ± 0.0086.
+**Scoring.** χ² in log10 with the covariance linearised (for a good fit this changes χ² by well under 1%
+here), one scale profiled: 12 degrees of freedom. Literature check: flat ΛCDM with Ω_m fitted to this eval
+gives Ω_m = 0.297 ± 0.009 and χ² = 10.26; the paper has χ²/dof = 10.2/(13 − 2) and 0.2975 ± 0.0086.
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 97.5% | 10.8 / 12 | +0.0 | 0.6 |
-| milne | FAIL | 70.8% | 530.7 / 12 | +519.9 | 21.9 |
-| asymmetric-tensor | FAIL | 65.1% | 700.0 / 12 | +689.2 | 25.4 |
-| eds | FAIL | 58.1% | 1522.9 / 12 | +1512.1 | 38.2 |
-| newton | FAIL | 41.5% | 10696.6 / 12 | +10685.8 | 103.0 |
+| status-quo | PASS | 97.1% | 10.3 / 12 | +0.0 | 0.5 |
+| milne | FAIL | 70.8% | 530.7 / 12 | +520.4 | 21.9 |
+| asymmetric-tensor | FAIL | 65.1% | 700.0 / 12 | +689.6 | 25.4 |
+| eds | FAIL | 58.1% | 1524.2 / 12 | +1513.8 | 38.2 |
+| newton | FAIL | 41.5% | 10696.6 / 12 | +10686.3 | 103.0 |
 
-(2026-12-15.) With the exact linear-space profile of the scale the numbers are 10.8 (status-quo), 569
+(2026-12-15.) With the exact linear-space profile of the scale the numbers are 10.35 (status-quo), 569
 (Milne), 757 (CLE), 1420 (EdS): the log-space score changes badly failing fits by 7–8% and no verdict.
-Profiled scales c/(H0 r_d): 29.7 (status-quo), 30.6 (Milne), 30.0 (CLE), 40.7 (EdS).
+Profiled scales c/(H0 r_d): 29.47 ± 0.08 (status-quo), 30.6 (Milne), 30.0 (CLE), 40.7 (EdS). For status-quo
+the ruler it computes from the early universe gives 29.47:
+[cosmology/desi-dr2-bao-absolute](../desi-dr2-bao-absolute/README.md) tests that without the free scale.
 
 This is the sharpest eval of the pack. The three coasting or decelerating models fail by more than 20σ on 13
 numbers, and mostly through the Alcock–Paczynski ratios, which have no free constant at all. The CLE
@@ -52,7 +54,7 @@ ln(2z + 1)/4] is too large at every redshift above 0.51.
   For those, the numbers should be read as "ΛCDM-template BAO"; the failures are far larger than any
   plausible template effect, but that is an argument, not a measurement.
 - A theory without a standard ruler has no natural answer and should abstain.
-- One case, no holdout. The status-quo Ω_m was fitted on this eval (jointly with supernovae);
+- One case, no holdout. The status-quo Ω_m was fitted on this eval (jointly with the other counted evals);
   [cosmology/sdss-eboss-bao](../sdss-eboss-bao/README.md) and
   [cosmology/desi-dr1-bao](../desi-dr1-bao/README.md) are the nearest out-of-sample tests, neither independent.
 

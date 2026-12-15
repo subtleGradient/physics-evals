@@ -23,13 +23,13 @@ Flat ΛCDM fitted to this eval gives Ω_m = 0.330 ± 0.015 (the original calibra
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 96.7% | 1634.5 / 1819 | +0.0 | 0.0 |
-| milne | PASS | 96.6% | 1664.8 / 1819 | +30.3 | 0.0 |
-| asymmetric-tensor | PASS | 96.6% | 1662.4 / 1819 | +27.9 | 0.0 |
-| eds | FAIL | 92.9% | 2558.5 / 1819 | +924.0 | 11.0 |
-| newton | FAIL | 88.4% | 4009.1 / 1819 | +2374.6 | 27.5 |
+| status-quo | PASS | 96.7% | 1637.0 / 1819 | +0.0 | 0.0 |
+| milne | PASS | 96.6% | 1664.8 / 1819 | +27.8 | 0.0 |
+| asymmetric-tensor | PASS | 96.6% | 1662.4 / 1819 | +25.4 | 0.0 |
+| eds | FAIL | 92.9% | 2558.8 / 1819 | +921.8 | 11.0 |
+| newton | FAIL | 88.4% | 4009.1 / 1819 | +2372.1 | 27.5 |
 
-(2026-12-15.) The verdict cannot see a Δχ² of 28–30 on 1819 degrees of freedom; see the node eval.
+(2026-12-15.) The verdict cannot see a Δχ² of 25–28 on 1819 degrees of freedom; see the node eval.
 
 **Known weaknesses.**
 

@@ -16,18 +16,19 @@ ruler or in any other unit: one common factor is profiled.
 
 **Scoring.** As for DR2: log10, one common scale profiled, 11 degrees of freedom. Errors are 1.3–3% here,
 so the log-space linearisation matters slightly more. Literature check: flat ΛCDM fitted to this eval
-gives Ω_m = 0.294 ± 0.015 and χ² = 12.38 (exact linear-space profile: 12.7); the paper has 12.66 for 12 points
-and 2 parameters, Ω_m = 0.295 ± 0.015.
+gives Ω_m = 0.294 ± 0.015 and χ² = 12.37 in log space; the paper has 12.66 for 12 points and 2 parameters,
+Ω_m = 0.295 ± 0.015.
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 95.7% | 12.8 / 11 | +0.0 | 1.0 |
-| milne | FAIL | 80.5% | 185.4 / 11 | +172.6 | 12.1 |
-| asymmetric-tensor | FAIL | 72.2% | 241.4 / 11 | +228.6 | 14.2 |
-| eds | FAIL | 60.8% | 520.7 / 11 | +507.9 | 21.7 |
-| newton | FAIL | 46.6% | 3729.5 / 11 | +3716.7 | 60.5 |
+| status-quo | PASS | 95.9% | 12.4 / 11 | +0.0 | 1.0 |
+| milne | FAIL | 80.5% | 185.4 / 11 | +173.0 | 12.1 |
+| asymmetric-tensor | FAIL | 72.2% | 241.4 / 11 | +229.0 | 14.2 |
+| eds | FAIL | 60.8% | 521.1 / 11 | +508.8 | 21.7 |
+| newton | FAIL | 46.6% | 3729.5 / 11 | +3717.1 | 60.5 |
 
-(2026-12-15.) Exact linear-space values: 13.2 (status-quo), 194 (Milne), 257 (CLE), 495 (EdS).
+(2026-12-15.) Exact linear-space values: 12.75 (status-quo, whose Ω_m = 0.295 happens to be DR1's own best
+value), 194 (Milne), 257 (CLE), 495 (EdS).
 
 **On the manuscript's DR1 claim.** The CLE Preprint reports χ²_DM = 24.7 for the transverse D_M/r_d measurements
 at z ≤ 1.5 with K/r_d fixed to 30.24, and presents it as reproducing the transverse BAO scale. This eval uses all twelve DR1

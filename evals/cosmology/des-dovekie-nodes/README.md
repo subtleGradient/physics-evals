@@ -30,15 +30,15 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 97.9% | 19.2 / 19 | +0.0 | 0.8 |
-| milne | TENSION | 94.7% | 49.5 / 19 | +30.3 | 3.8 |
-| asymmetric-tensor | TENSION | 95.1% | 45.4 / 19 | +26.2 | 3.4 |
-| eds | FAIL | 69.2% | 943.2 / 19 | +924.0 | 29.2 |
-| newton | FAIL | 60.2% | 2382.5 / 19 | +2363.3 | 47.7 |
+| status-quo | PASS | 97.6% | 21.7 / 19 | +0.0 | 1.0 |
+| milne | TENSION | 94.7% | 49.5 / 19 | +27.8 | 3.8 |
+| asymmetric-tensor | TENSION | 95.1% | 45.4 / 19 | +23.6 | 3.4 |
+| eds | FAIL | 69.1% | 943.5 / 19 | +921.8 | 29.2 |
+| newton | FAIL | 60.2% | 2382.5 / 19 | +2360.8 | 47.7 |
 
-(2026-12-15.) Out of sample for the status-quo Ω_m = 0.304: χ² = 19.2 on 19, against 16.1 at this eval's own
-best Ω_m = 0.330 ± 0.015. The empty universe and the CLE law are in tension at 3.4–3.8σ (Δχ² = 26–30), not
-excluded at 5σ by this compilation alone.
+(2026-12-15.) χ² = 21.7 on 19 at the status-quo Ω_m = 0.295 (a joint fit that includes this eval), against
+16.1 at this eval's own best Ω_m = 0.330 ± 0.015. The empty universe and the CLE law are in tension at
+3.4–3.8σ (Δχ² = 24–28), not excluded at 5σ by this compilation alone.
 
 **Known weaknesses.**
 

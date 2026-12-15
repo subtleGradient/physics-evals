@@ -27,21 +27,21 @@ errors are used as they are.
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
 | status-quo | PASS | 98.7% | 6.3 / 15 | +0.0 | 0.0 |
-| milne | PASS | 98.4% | 7.8 / 15 | +1.5 | 0.1 |
-| asymmetric-tensor | PASS | 86.0% | 15.6 / 15 | +9.3 | 0.8 |
-| eds | PASS | 93.8% | 20.3 / 15 | +14.0 | 1.4 |
+| milne | PASS | 85.4% | 16.1 / 15 | +9.8 | 0.9 |
+| asymmetric-tensor | PASS | 86.0% | 15.6 / 15 | +9.2 | 0.8 |
+| eds | PASS | 94.2% | 20.3 / 15 | +14.0 | 1.4 |
 | newton | ABSTAIN | | | | |
 
-(2026-12-15.) Each of status-quo, milne and eds fitted its Hubble constant on this eval (68, 61 and 48
-km/s/Mpc), so each has 14 degrees of freedom, not the 15 the harness counts. The asymmetric-tensor value
-(c/K = 71.4) was fitted by its author to supernovae with the SH0ES calibration and is tested here out of
-sample.
+(2026-12-15.) The Hubble constants are each theory's joint fit to all counted cosmology evals it answers
+(status-quo 68.85, milne 71.7, eds 46.85 km/s/Mpc); this eval is one of them but decides none: alone it
+gives 68 ± 4 for flat ΛCDM, 61.5 ± 3.6 for Milne and 47.5 ± 2.8 for Einstein–de Sitter. The asymmetric-tensor
+value (c/K = 71.4) was fitted by its author to supernovae with the SH0ES calibration.
 
 **What this eval can and cannot do.** With these errors it cannot separate the expansion histories: a
-linear H0(1 + z), ΛCDM and even (1 + z)^(3/2) all fit once H0 is free. It ranks them (6.3, 7.8, 20.3) and it
+linear H0(1 + z), ΛCDM and even (1 + z)^(3/2) all fit once H0 is free. It ranks them, and it
 pins H0 to ±4 km/s/Mpc independently of both the distance ladder and the CMB. Its value in the suite is as
-the anchor of the absolute scale and as a test of any theory that states H0: Einstein–de Sitter needs
-H0 = 48 here, which is its well-known age problem in another guise.
+an independent check of the absolute scale of any theory that states H0: it sits between the CMB-anchored
+and the ladder-anchored values and excludes neither.
 
 **Known weaknesses.**
 
@@ -50,7 +50,7 @@ H0 = 48 here, which is its well-known age problem in another guise.
   most discrepant model by construction. The authors' "extra-conservative" covariance is larger.
 - Only 15 points from one group, because only they have a published covariance. The 32-point compilation
   common in the literature is not on this machine and has no common covariance.
-- One case, no holdout; parameters fitted here have nothing else in the pack to be tested on.
+- One case, no holdout.
 - The closeness of a theory with a wrong H0 but the right shape is penalised at every redshift.
 
 **Selftest (2026-12-15).** noise: FAIL, closeness 14%, χ²/dof ≈ 160. oracle: PASS at 100%, flagged

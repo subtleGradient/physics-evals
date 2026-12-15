@@ -32,15 +32,15 @@ and a theory that is worse by Δχ² = 50 still "passes". That is what happens t
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 97.0% | 1405.3 / 1589 | +0.0 | 0.0 |
-| milne | PASS | 96.9% | 1451.4 / 1589 | +46.1 | 0.0 |
-| asymmetric-tensor | PASS | 96.9% | 1449.0 / 1589 | +43.7 | 0.0 |
-| eds | FAIL | 93.4% | 2101.1 / 1589 | +695.8 | 8.4 |
-| newton | FAIL | 88.6% | 3169.0 / 1589 | +1763.7 | 22.0 |
+| status-quo | PASS | 97.0% | 1407.1 / 1589 | +0.0 | 0.0 |
+| milne | PASS | 96.9% | 1451.4 / 1589 | +44.3 | 0.0 |
+| asymmetric-tensor | PASS | 96.9% | 1449.0 / 1589 | +41.8 | 0.0 |
+| eds | FAIL | 93.4% | 2101.3 / 1589 | +694.2 | 8.4 |
+| newton | FAIL | 88.6% | 3169.0 / 1589 | +1761.8 | 22.0 |
 
-(2026-12-15; status-quo at its declared Ω_m = 0.304, which was fitted jointly with BAO, hence 1405.3 rather
-than 1402.9.) The difference of 46 between Milne and ΛCDM is a 6–7σ statement as a likelihood ratio and
-invisible as a goodness of fit. The scoreboard prints Δχ² next to the verdict for this reason, and the node
+(2026-12-15; status-quo at its declared Ω_m = 0.295, a joint fit to all counted cosmology evals, hence
+1407.1 rather than the 1402.9 of this eval's own best Ω_m.) The difference of 44–48 between Milne and ΛCDM
+is a 6–7σ statement as a likelihood ratio and invisible as a goodness of fit. The scoreboard prints Δχ² next to the verdict for this reason, and the node
 eval turns it into a verdict.
 
 **Known weaknesses.**
@@ -48,8 +48,8 @@ eval turns it into a verdict.
 - Everything under `theory_laden` in [eval.yaml](eval.yaml): standardisation coefficients fitted on the same
   Hubble diagram, bias corrections simulated in flat ΛCDM (Ω_M = 0.3), peculiar-velocity corrections from a
   linear-theory flow model, an error floor tuned to χ²/dof = 1.
-- No holdout: the compilation is one correlated block. Parameters fitted here are tested out of sample by the
-  DES and Union3 evals, which share only part of the low-redshift anchor sample.
+- No holdout: the compilation is one correlated block. The status-quo parameters are fitted on the node
+  form of these same data (among others), so this eval is not an independent test of them.
 - The closeness score treats the 1590 magnitudes as independent and is dominated by the trivial part of the
   answer (distant things are fainter): even the Euclidean Hubble law scores 89%. Read χ².
 

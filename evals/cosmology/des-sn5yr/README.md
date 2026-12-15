@@ -23,14 +23,14 @@ Literature check: flat ΛCDM fitted to this eval gives Ω_m = 0.352 ± 0.017, th
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 96.7% | 1648.8 / 1828 | +0.0 | 0.0 |
-| milne | PASS | 96.7% | 1665.1 / 1828 | +16.4 | 0.0 |
-| asymmetric-tensor | PASS | 96.7% | 1668.4 / 1828 | +19.6 | 0.0 |
-| eds | FAIL | 93.3% | 2394.8 / 1828 | +746.0 | 8.6 |
-| newton | FAIL | 88.9% | 3637.6 / 1828 | +1988.9 | 23.5 |
+| status-quo | PASS | 96.7% | 1652.4 / 1828 | +0.0 | 0.0 |
+| milne | PASS | 96.7% | 1665.1 / 1828 | +12.7 | 0.0 |
+| asymmetric-tensor | PASS | 96.7% | 1668.4 / 1828 | +15.9 | 0.0 |
+| eds | FAIL | 93.3% | 2395.0 / 1828 | +742.6 | 8.6 |
+| newton | FAIL | 88.9% | 3637.6 / 1828 | +1985.2 | 23.5 |
 
 (2026-12-15.) As with Pantheon+, the error floor is tuned to χ²/dof = 1 and the verdict cannot see a
-Δχ² of 16–20; see the node eval.
+Δχ² of 13–16; see the node eval.
 
 **Known weaknesses.**
 
@@ -38,8 +38,8 @@ Literature check: flat ΛCDM fitted to this eval gives Ω_m = 0.352 ± 0.017, th
   rows that the classifier thinks are probably not Type Ia have errors inflated up to hundreds of
   magnitudes. They stay in the vector and carry no weight.
 - The 194 low-redshift supernovae are also in Pantheon+: the two compilations are not independent.
-- The status-quo Ω_m = 0.304 was not fitted here; this eval is out of sample for it, and costs it
-  Δχ² = 8.7 relative to its own best Ω_m.
+- The status-quo Ω_m = 0.295 was not fitted here; this eval is out of sample for it, and costs it
+  Δχ² = 12.4 relative to this eval's own best Ω_m (0.352 ± 0.017).
 
 **Selftest (2026-12-15).** noise: FAIL, closeness 0%, χ²/dof ≈ 1.5 × 10³. oracle: PASS at 100%, flagged
 `lookup-like`. Mutation: FAIL, χ²/dof 6.9.

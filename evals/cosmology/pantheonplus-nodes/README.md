@@ -49,25 +49,25 @@ corrected for peculiar motion), and `z_hel`, the heliocentric redshift as observ
 
 | theory | verdict | closeness | χ² / dof | Δχ² vs best | σ |
 |---|---|---|---|---|---|
-| status-quo | PASS | 95.2% | 29.3 / 19 | +0.0 | 1.9 |
-| milne | FAIL | 91.2% | 74.9 / 19 | +45.5 | 5.7 |
-| asymmetric-tensor | FAIL | 92.3% | 70.1 / 19 | +40.8 | 5.3 |
-| eds | FAIL | 66.9% | 725.8 / 19 | +696.5 | 25.3 |
-| newton | FAIL | 57.4% | 1787.3 / 19 | +1757.9 | 41.1 |
+| status-quo | PASS | 94.8% | 31.1 / 19 | +0.0 | 2.1 |
+| milne | FAIL | 91.2% | 74.9 / 19 | +43.7 | 5.7 |
+| asymmetric-tensor | FAIL | 92.3% | 70.1 / 19 | +39.0 | 5.3 |
+| eds | FAIL | 66.9% | 726.0 / 19 | +694.9 | 25.3 |
+| newton | FAIL | 57.4% | 1787.3 / 19 | +1756.1 | 41.1 |
 
 (2026-12-15.) Flat ΛCDM with Ω_m fitted to this eval alone gives 0.331 ± 0.018 and χ² = 27.0; the declared
-status-quo value, 0.304, is a joint fit with BAO and costs 2.3. The empty universe and the CLE distance law
+status-quo value, 0.295, is a joint fit to all counted cosmology evals and costs 4.1. The empty universe and the CLE distance law
 are excluded at more than 5σ; both passed the unreduced eval.
 
 **Known weaknesses.**
 
 - Smoothness is assumed. A theory with structure in μ(z) finer than Δz = 0.05 is tested on its node values
   only; the unreduced eval is the check.
-- The status-quo χ² of 29.3 on 19 is on the high side (p = 0.06). The node at z = 1.05, where the
+- The status-quo χ² of 31.1 on 19 is on the high side (p = 0.04). The node at z = 1.05, where the
   supernovae are 0.28 ± 0.09 mag fainter than the model, and the node at z = 0.55 carry most of it. The
   reduction exposes this; the unreduced χ² hides it under conservative errors.
 - Everything the unreduced eval lists under `theory_laden` is inherited.
-- No holdout within the eval; DES and Union3 are the out-of-sample tests.
+- No holdout within the eval; the uncounted DES-SN5YR and Union3 evals are the nearest out-of-sample tests.
 - Closeness treats the strongly correlated nodes as independent (the common mode is the free constant).
 
 **Selftest (2026-12-15).** noise: FAIL, closeness 2%, χ²/dof ≈ 5 × 10⁴. oracle: PASS at 100%, flagged
