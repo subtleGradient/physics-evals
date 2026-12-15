@@ -18,3 +18,29 @@ Rules for this theory:
   named. Numbers the manuscripts assert are `postulated`.
 - A constant that a manuscript claims to derive must not be requested from the
   harness by the module that derives it.
+
+## Readings that matter (from the independent review, [../../review/](../../review/))
+
+- **Static metric.** The manuscripts give two inequivalent forms. This theory uses the
+  areal line element that the Cheat Sheet, the CLE Preprint, Cavitation Mechanics and
+  Nuclear Geometry print; the Cartesian matrix of the main Preprint (Section 3.1) and of
+  the Lean library is the variant [`asymmetric-tensor-isotropic`](../asymmetric-tensor-isotropic/).
+  The author computes neither a perihelion nor a shadow from either form: those cells are
+  consequences drawn in this repository and are flagged `implied`.
+- **Galaxies.** One statement of the manuscripts ("Newtonian, then flat beyond
+  r_t = √(GM/a₀)") is read in two ways by this theory's own module: with the total
+  baryonic mass for `galaxy.rotation_curve`, point by point for
+  `galaxy.radial_acceleration`. On SPARC rotation curves (median galaxy χ²/n; PASS ≤ 2):
+
+  | reading | median χ²/n |
+  |---|---|
+  | global transition, as implemented | 7.52 |
+  | local transition, flat at v² = a₀ r_t | 6.34 |
+  | local transition, flat at (a₀GM)^¼ | 5.02 |
+  | pointwise g = max(g_N, √(a₀ g_N)) | 2.28 |
+
+  Every reading that keeps "Newtonian, then flat" fails; only the pointwise one, which
+  is not flat, comes near. The failing verdict does not depend on the choice.
+- **Answers the author never printed** carry `stated: false` in the manifest and the flag
+  `implied` on the board (the Higgs mass from the printed μ_EW; the classical tests of
+  the static metric).
