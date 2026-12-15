@@ -1,0 +1,61 @@
+id: galaxies/slacs-light-vs-matter
+title: Lensing mass against dynamical mass in early-type galaxies (SLACS)
+question: >
+  In an elliptical galaxy that acts as a strong gravitational lens, the Einstein
+  radius measures the mass that bends light and the stellar velocity dispersion
+  measures the mass that holds the stars.  What is the ratio of the two?
+observable: lensing.mass_ratio
+inputs:
+  sigma_star_kms: mean central stellar velocity dispersion of the lenses in each bin, km/s (array)
+  redshift_lens: mean lens redshift of each bin (array)
+outputs:
+  lensing_to_dynamical_mass_ratio:
+    unit: "1"
+    meaning: >
+      (sigma_SIE / sigma_*)^2, the mass of the isothermal lens model that reproduces the Einstein radius under
+      the general-relativistic deflection law, divided by the mass of the isothermal sphere that supports the
+      stellar motions under Newtonian dynamics.  1 if light and matter respond to the same potential as in
+      general relativity; (1 + gamma)/2 in the language of the post-Newtonian parameter gamma.
+    prior: {kind: loguniform, lo: 0.05, hi: 20.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Five bin means with their statistical errors and one systematic mode common to all bins (see theory_laden).
+    PASS if p >= 0.0027 (3 sigma), TENSION to 5 sigma, FAIL beyond.
+probes: {}
+data:
+  - path: data/slacs/Treu2009_SLACS-VIII.tsv
+    sha256: 9e4ff7af1a581dcbddf3100e40a9279b11cbac8644a4f3bd2e4a80a42bd4ba0f
+    source: https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/690/670
+    cite: Treu et al. 2009, ApJ 690, 670 (SLACS VIII), table 1; dispersions from Bolton et al. 2008 (SLACS V)
+  - path: data/slacs/Bolton2008_SLACS-V.tsv
+    sha256: aa87c524f173c78eb9e0f2460af6708d53bf50bcbc2f8806ea0e71ec92be6cf6
+    source: https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/682/964
+    cite: Bolton et al. 2008, ApJ 682, 964 (SLACS V), table 4 (uncorrected velocity dispersions)
+theory_laden:
+  - "sigma_SIE is computed by the authors from the Einstein radius with the general-relativistic deflection of a
+    singular isothermal ellipsoid, b = 4 pi (sigma_SIE/c)^2 D_ls/D_s, and with angular-diameter distances of a
+    Lambda-CDM model.  The ratio D_ls/D_s changes by about a per cent between reasonable cosmologies at these
+    redshifts (lenses at 0.06-0.5, sources at 0.2-1.2); a theory with very different distances is not tested
+    fairly here."
+  - "sigma_* is the dispersion measured in the 3-arcsecond SDSS fibre, corrected by the authors to a standard
+    central aperture.  Equating it with the dispersion of an isothermal sphere assumes that the total density
+    falls as r^-2, that stellar orbits are isotropic, and that the stars trace the potential like an isothermal
+    population.  None of this is exact for a real elliptical."
+  - "Scatter.  The ratio varies from lens to lens by more than the measurement errors (0.17 in ln, against
+    0.12 expected).  That excess is attributed to the structural assumptions above and is added to each lens
+    before the bin means are formed."
+  - "Systematic of the mean.  How well the AVERAGE elliptical obeys those assumptions is not known from these
+    tables.  We take it to be as uncertain as the authors' aperture correction is large: 2 <ln(sigma_*/sigma_SDSS)>
+    = 0.14 in ln of the mass ratio, one mode common to all bins.  This is our choice; it limits the test to
+    about 14%.  The literature constrains the mean structure with Jeans models (from memory to roughly 5%; those papers
+    are not on this machine, so that figure is unverified and unused)."
+  - Strong lenses are selected by lensing cross-section (massive, concentrated galaxies); 71 of the 84 lenses
+    of the table have a measured dispersion.
+  - "Binning: five bins of equal occupation in lens redshift; a theory is asked for the ratio at the bin's mean
+    redshift and mean dispersion.  Bins of sigma_* are not used because the measurement error of sigma_* enters the
+    ratio, which produces a spurious trend (1.19 to 0.82) by regression to the mean."
+status_quo_note: >
+  General relativity predicts 1, because light responds to the sum of the two metric potentials and these are
+  equal for non-relativistic matter.  Dark matter does not enter: it contributes equally to both masses.
