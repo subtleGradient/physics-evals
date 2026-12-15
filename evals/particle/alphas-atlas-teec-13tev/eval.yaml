@@ -1,0 +1,14 @@
+id: alphas-atlas-teec-13tev
+title: Strong coupling at 0.65-2.1 TeV (ATLAS TEEC, 13 TeV)
+question: >
+  How strong is the strong interaction at momentum transfers between 0.65 and 2.1 TeV?  Ten values of alpha_s(Q) extracted from transverse energy-energy correlations in multijet events.  Train: a theory with a free coupling normalisation fixes it here.
+split: train
+reference: standard
+sources:
+  - cite: "ATLAS Collaboration, JHEP 07 (2023) 085, arXiv:2301.09351; HEPData ins2625697, table 'Strong Coupling at scale Q TEEC (MMHT 2014)'"
+    file: "Uploads/26_hepdata-extra-2/ins2625697_ATLAS_TEEC_13TeV_alphas_running.zip"
+caveat: >
+  alpha_s is an extraction, not a direct measurement: the experiment fitted
+  perturbative-QCD predictions (MS-bar convention) to jet observables.  See
+  SOURCES.md for what that assumes and for the treatment of correlated
+  uncertainties, which the HEPData record does not specify.

@@ -1,0 +1,12 @@
+id: sigma-tot-pbarp-colliders
+title: pbar p total cross-section at the SppS and the Tevatron
+question: >
+  How large is the antiproton-proton total cross-section at 0.54, 0.9 and
+  1.8 TeV?  Nine collider measurements, a factor 9 to 29 in energy above the
+  data on which parameters may be fitted.
+split: test
+reference: standard
+sources:
+  - cite: "Particle Data Group, R. L. Workman et al., PTEP 2022, 083C01: total cross-section data files (COMPAS group, IHEP Protvino)"
+    file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pp_total.dat"
+  - file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pbarp_total.dat"

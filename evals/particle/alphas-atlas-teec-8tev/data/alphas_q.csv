@@ -1,0 +1,10 @@
+# ATLAS TEEC 8 TeV, alpha_s(Q) (HEPData 'Table 14', paper Table 3).  Source: ins1609253_ATLAS_TEEC_8TeV_alphas_running.zip : alphaQ_teec.yaml
+# Q is the centre of the +-0.01 GeV interval HEPData uses to encode a point value.
+# columns: Q_GeV, alpha_s, exp, scale_plus, scale_minus, pdf, nonpert  (absolute uncertainties)
+Q_GeV,alpha_s,exp,scale_plus,scale_minus,pdf,nonpert
+412.0,0.0966,0.0014,0.0054,0.0015,0.0009,0.0001
+437.0,0.0964,0.0012,0.0048,0.0011,0.0009,0.0002
+472.0,0.0955,0.0011,0.0051,0.0015,0.0009,0.0001
+522.0,0.0936,0.0011,0.0043,0.001,0.001,0.0001
+604.0,0.0933,0.0011,0.005,0.0014,0.0011,0.0003
+810.0,0.0907,0.0013,0.0049,0.002,0.0011,0.0002

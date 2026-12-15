@@ -1,0 +1,10 @@
+# Particle domain: no parameters.  The three formulas in cap_particle.py use only measured constants
+# (m_e, alpha, c, hbar, G) and the capability inputs.
+sources:
+  - cite: "Cheat Sheet - Condensed, 'The Cosmological Deborah Number' steps 3-5: alpha_s = m_e c^2 / E; m_pi+- c^2 = 2 m_e c^2 / alpha"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1853-L1905"
+  - cite: "Cheat Sheet - Condensed, 'Continuum Constants' step 5: v from G_F, lambda_EW = 1/8, mu_EW = v/(2 sqrt 2)"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821"
+  - cite: "Cavitation Mechanics, Lecture 7: mu_EW = 87.05 GeV compared with 'exp 88.6 GeV' (= m_H / sqrt 2)"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1061-L1064"
+parameters: []

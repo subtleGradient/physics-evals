@@ -1,0 +1,14 @@
+id: alphas-aleph-lep
+title: Strong coupling at 91-206 GeV (ALEPH event shapes)
+question: >
+  How strong is the strong interaction at 91 to 206 GeV?  Eight values of alpha_s from hadronic event shapes in e+e- annihilation at LEP: a different process, an order of magnitude below the LHC scales where the coupling normalisation is trained.
+split: test
+reference: standard
+sources:
+  - cite: "ALEPH Collaboration, A. Heister et al., Eur. Phys. J. C 35 (2004) 457; HEPData ins636645, Table 52"
+    file: "Uploads/05_particle-physics-datasets/data/hepdata/HEPData-ins636645-v1.zip"
+caveat: >
+  alpha_s is an extraction, not a direct measurement: the experiment fitted
+  perturbative-QCD predictions (MS-bar convention) to jet observables.  See
+  SOURCES.md for what that assumes and for the treatment of correlated
+  uncertainties, which the HEPData record does not specify.

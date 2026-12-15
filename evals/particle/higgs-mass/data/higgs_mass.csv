@@ -1,0 +1,6 @@
+# Higgs boson mass: the measurements PDG 2025 uses in its average (pdgid S126M, used_in_average = 1).
+# sigma_GeV: total uncertainty as stored by PDG (statistical and systematic in quadrature where both are given).
+m_GeV,sigma_GeV,experiment,reference,comment
+125.1,0.11,ATLS,"AAD 2023BP, PRL 131 251802","p p, 13 TeV, gamma gamma, Z Z^* --> 4 lepton"
+125.46,0.16,CMS,"SIRUNYAN 2020L, PL B805 135425","p p, 13 TeV, gamma gamma, Z Z^* --> 4 lepton"
+125.09,0.237065,LHC,"AAD 2015B, PRL 114 191803","p p, 7, 8 TeV"

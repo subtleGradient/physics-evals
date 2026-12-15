@@ -1,0 +1,34 @@
+id: regge-pole
+name: "Regge poles: soft Pomeron power law (Donnachie-Landshoff 1992)"
+kind: baseline
+summary: >
+  Total hadronic cross-sections as the sum of two Regge-pole exchanges, each a
+  power of s: a rising Pomeron term common to p p and pbar p and a falling
+  Reggeon term that differs between them.  The yardstick for the ln^2 s
+  (Froissart-saturating) form of the standard description: both fit the data
+  below 100 GeV, and they part company at collider energies.  The power-law
+  rise eventually violates the Froissart unitarity bound; the authors regarded
+  it as an effective description.
+sources:
+  - cite: "A. Donnachie and P. V. Landshoff, Total cross sections, Phys. Lett. B 296 (1992) 227, arXiv:hep-ph/9209205 (functional form quoted from memory; no coefficient is typed, all five are fitted by the harness)"
+parameters:
+  - name: pomeron_X
+    dims: "L^2"
+    prior: {lo: 5.0e-31, hi: 5.0e-30}
+    doc: "coefficient of the rising term at s = (m_p c^2)^2; prior 5-50 mb"
+  - name: pomeron_epsilon
+    dims: ""
+    prior: {lo: 0.0, hi: 0.3}
+    doc: "Pomeron intercept minus one: sigma rises as s^epsilon"
+  - name: reggeon_Y_pp
+    dims: "L^2"
+    prior: {lo: 0.0, hi: 2.0e-29}
+    doc: "coefficient of the falling term for p p; prior 0-200 mb"
+  - name: reggeon_Y_pbarp
+    dims: "L^2"
+    prior: {lo: 0.0, hi: 3.0e-29}
+    doc: "coefficient of the falling term for pbar p; prior 0-300 mb"
+  - name: reggeon_eta
+    dims: ""
+    prior: {lo: 0.1, hi: 1.0}
+    doc: "one minus the Reggeon intercept: the falling term goes as s^-eta"

@@ -1,0 +1,73 @@
+# Particle physics.  Energies cross the boundary in joules (coherent SI); evals convert from GeV.
+
+qcd.alpha_s:
+  doc: |
+    Strength of the strong interaction between quarks and gluons probed at
+    momentum transfer Q, expressed as the dimensionless coupling alpha_s(Q)
+    (normalised like the fine-structure constant: the one-gluon-exchange
+    potential at short distance is -(4/3) alpha_s hbar c / r).  Experiments
+    obtain it by comparing jet rates, event shapes and energy correlators
+    measured at scale Q with the rates expected for a quark-gluon coupling of
+    that strength.
+  assumes: >
+    The measured values are extractions: each experiment compared hadronic
+    observables with fixed-order perturbative-QCD matrix elements in the MS-bar
+    convention.  A theory without quarks and gluons can still answer (how
+    strong is the strong interaction at scale Q, in units where QED is
+    alpha), but the comparison then carries that convention.  In that
+    convention the coupling counts as active every quark flavour lighter than
+    Q (six above the top-quark mass).
+  inputs:
+    Q: {dims: "M L^2 T^-2", doc: "momentum-transfer scale of the hard process, as an energy (Q c)"}
+  outputs:
+    alpha_s: {dims: "", shape_like: Q, doc: "strong coupling at scale Q", noise: {lo: 1.0e-3, hi: 10.0, log: true}}
+
+ee.hadron_ratio:
+  doc: |
+    R = sigma(e+ e- -> hadrons) / sigma_pt at centre-of-mass energy sqrt_s,
+    where sigma_pt = 4 pi alpha^2 (hbar c)^2 / (3 s) is the lowest-order QED
+    cross-section for e+ e- -> mu+ mu- with point-like massless muons.  The
+    numerator is the measured inclusive hadronic annihilation cross-section
+    with initial-state radiation removed; the denominator is a fixed function
+    of s, so R is the measured hadronic cross-section in convenient units.
+  inputs:
+    sqrt_s: {dims: "M L^2 T^-2", doc: "centre-of-mass energy"}
+  outputs:
+    R: {dims: "", shape_like: sqrt_s, doc: "hadronic cross-section in units of the point-like muon-pair cross-section", noise: {lo: 0.1, hi: 100.0, log: true}}
+
+hadron.total_cross_section:
+  doc: |
+    Total (elastic plus inelastic) hadronic cross-section for a projectile
+    hadron on a target hadron at centre-of-mass energy sqrt_s, Coulomb
+    scattering excluded.  Projectile and target are named by their Particle
+    Data Group Monte Carlo numbers (labels, not physics): 2212 proton, -2212
+    antiproton, 2112 neutron, 211 pi+, -211 pi-, 321 K+, -321 K-.
+    A theory declines the pairs it says nothing about.
+  inputs:
+    sqrt_s: {dims: "M L^2 T^-2", doc: "centre-of-mass energy"}
+    projectile: {dims: "", discrete: true, doc: "PDG Monte Carlo number of the projectile (2212 p, -2212 pbar, ...)"}
+    target: {dims: "", discrete: true, doc: "PDG Monte Carlo number of the target (2212 p)"}
+  outputs:
+    sigma_tot: {dims: "L^2", shape_like: sqrt_s, doc: "total hadronic cross-section", noise: {lo: 1.0e-31, hi: 1.0e-28, log: true}}
+
+electroweak.higgs_mass:
+  doc: |
+    Mass of the neutral scalar boson observed at the LHC in 2012 (the narrow
+    resonance in the two-photon and four-lepton invariant-mass spectra near
+    125 GeV), given the strength of the weak interaction at low energy.
+  inputs:
+    G_F: {dims: "M L^5 T^-2", doc: "Fermi coupling constant from the muon lifetime, as energy times volume (the tabulated G_F/(hbar c)^3 times (hbar c)^3)"}
+  outputs:
+    m_H: {dims: "M", doc: "mass of the scalar boson", noise: {lo: 1.0e-27, hi: 1.0e-23, log: true}}
+
+particle.mass:
+  doc: |
+    Rest mass of a particle, named by its Particle Data Group Monte Carlo
+    number (a label: 211 charged pion, 111 neutral pion, 2212 proton, ...),
+    from the measured constants the harness offers (electron mass,
+    fine-structure constant, ...) and the theory's own declared parameters.
+    A theory declines the particles whose mass it does not predict.
+  inputs:
+    particle: {dims: "", discrete: true, doc: "PDG Monte Carlo number (211 pi+, 111 pi0, ...)"}
+  outputs:
+    mass: {dims: "M", doc: "rest mass", noise: {lo: 1.0e-31, hi: 1.0e-24, log: true}}

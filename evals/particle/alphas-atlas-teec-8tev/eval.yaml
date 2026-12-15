@@ -1,0 +1,14 @@
+id: alphas-atlas-teec-8tev
+title: Strong coupling at 0.41-0.81 TeV (ATLAS TEEC, 8 TeV)
+question: >
+  How strong is the strong interaction at momentum transfers between 0.41 and 0.81 TeV?  Six values of alpha_s(Q) from transverse energy-energy correlations at 8 TeV, an analysis independent of the 13 TeV one (different data, next-to-leading-order theory).
+split: test
+reference: standard
+sources:
+  - cite: "ATLAS Collaboration, Eur. Phys. J. C 77 (2017) 872, arXiv:1707.02562; HEPData ins1609253, Table 14 (paper Table 3)"
+    file: "Uploads/26_hepdata-extra-2/ins1609253_ATLAS_TEEC_8TeV_alphas_running.zip"
+caveat: >
+  alpha_s is an extraction, not a direct measurement: the experiment fitted
+  perturbative-QCD predictions (MS-bar convention) to jet observables.  See
+  SOURCES.md for what that assumes and for the treatment of correlated
+  uncertainties, which the HEPData record does not specify.

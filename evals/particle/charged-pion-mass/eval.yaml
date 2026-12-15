@@ -1,0 +1,17 @@
+id: charged-pion-mass
+title: Mass of the charged pion
+question: >
+  What is the rest mass of the charged pion, the lightest hadron, in terms of
+  measured constants?  One number, known to 1.3 parts per million.
+split: test
+reference: null
+open_problem: >
+  No reference theory.  In the Standard Model the pion mass is not predicted
+  from other constants: lattice QCD computes hadron masses only after the
+  light-quark masses have been fixed, and those are fixed by the measured pion
+  and kaon masses.  The standard theory therefore declines, and the eval is
+  open to any theory that states a value.  With a single point it tests a
+  number, not a function: read a pass as necessary, never as sufficient.
+sources:
+  - cite: "Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024) and 2025 update: pi+- MASS (S008M)"
+    file: "Uploads/05_particle-physics-datasets/data/pdg/pdgall-2025-v0.2.0.sqlite"

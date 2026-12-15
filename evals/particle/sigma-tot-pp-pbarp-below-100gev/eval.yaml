@@ -1,0 +1,13 @@
+id: sigma-tot-pp-pbarp-below-100gev
+title: p p and pbar p total cross-sections, 5-63 GeV
+question: >
+  How large are the total hadronic cross-sections of protons and antiprotons on
+  protons at centre-of-mass energies from 5 to 63 GeV (fixed-target beams and
+  the CERN ISR)?  154 measurements.  Train: a theory whose description has free
+  coefficients fixes them here and is then asked to predict the colliders.
+split: train
+reference: standard
+sources:
+  - cite: "Particle Data Group, R. L. Workman et al., PTEP 2022, 083C01: total cross-section data files (COMPAS group, IHEP Protvino)"
+    file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pp_total.dat"
+  - file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pbarp_total.dat"

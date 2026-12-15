@@ -1,0 +1,13 @@
+id: r-ratio-continuum
+title: e+e- annihilation into hadrons between the resonances (R ratio)
+question: >
+  How large is the inclusive cross-section for e+ e- -> hadrons, in units of
+  the point-like muon-pair cross-section, at 175 energies in three windows
+  away from resonances: 2-3 GeV, 5-9.3 GeV and 12-65 GeV?  The level of each
+  plateau counts the charged constituents that can be pair-produced; the rise
+  above 40 GeV is the onset of Z exchange.
+split: test
+reference: standard
+sources:
+  - cite: "Particle Data Group, R. L. Workman et al., PTEP 2022, 083C01: compilation of R measurements (COMPAS group, IHEP Protvino), data file rpp2022-hadronicrpp_page1001.dat"
+    file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-hadronicrpp_page1001.dat"

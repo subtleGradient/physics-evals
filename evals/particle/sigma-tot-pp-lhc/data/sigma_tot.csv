@@ -1,0 +1,15 @@
+# Total cross-sections from the PDG 2022 data files; selection: p 2000.0 <= sqrt(s)/GeV < 20000.0
+# projectile: PDG Monte Carlo number (2212 p, -2212 pbar); target is the proton.
+# sigma_mb, stat_mb: millibarn; sys_pct: systematic uncertainty in percent of sigma.
+# Where the file gives unequal +/- uncertainties the larger is kept.
+projectile,sqrt_s_GeV,sigma_mb,stat_mb,sys_pct,reference,source_line
+2212,2760.01,84.7,3.3,0.0,"TOTEM 19 EPJ C79, 103 W",277
+2212,7000.02,98.3,0.2,2.8,"TOTEM 11 EPL 96, 21002",284
+2212,7000.02,98.58,0.0,2.3,"TOTEM 13 EPL 101, 21002",285
+2212,7000.02,98.0,0.0,2.6,"TOTEM 13 EPL 101, 21004",286
+2212,7000.02,95.35,0.38,1.4,"ATLAS 14 NP B889, 486",287
+2212,7999.85,101.7,0.0,2.9,"TOTEM 13 PRL 111, 012001",288
+2212,7999.85,96.07,0.18,0.9,"ATLAS 16 PL B761, 158",289
+2212,7999.85,102.9,0.0,2.2,"TOTEM 16 EPJ C76, 661",290
+2212,12999,110.6,0.0,3.07,"TOTEM 19 EPJ C79, 103 W",293
+2212,12999,109.5,0.0,3.07,"TOTEM 19 EPJ C79, 103 W",294

@@ -1,0 +1,12 @@
+# ALEPH event shapes, 'Combined results for ALPHAS' (HEPData Table 52).  Source: HEPData-ins636645-v1.zip : Table_52.yaml
+# The record labels the uncertainties stat, sys, sys, sys; the three 'sys' are kept in the record's order.
+# columns: sqrt_s_GeV, alpha_s, stat, sys1, sys2, sys3  (absolute uncertainties)
+sqrt_s_GeV,alpha_s,stat,sys1,sys2,sys3
+91.2,0.1201,0.0001,0.0008,0.005,0.0016
+133.0,0.1161,0.0025,0.001,0.0045,0.0011
+161.0,0.1175,0.0037,0.001,0.0044,0.0009
+172.0,0.1088,0.0046,0.001,0.0043,0.0009
+183.0,0.109,0.0022,0.001,0.0039,0.0008
+189.0,0.1101,0.0015,0.001,0.0038,0.0008
+200.0,0.1081,0.0016,0.001,0.0037,0.0007
+206.0,0.1054,0.0016,0.001,0.0037,0.0007

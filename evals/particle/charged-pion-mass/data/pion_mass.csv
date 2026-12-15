@@ -1,0 +1,3 @@
+# Charged pion mass, PDG 2025 summary-table value (pdgid S008M, value_type FC, uncertainty includes the PDG scale factor 1.76094).
+pdg_mc_number,mass_MeV,sigma_MeV
+211,139.57039098,0.00018201

@@ -1,0 +1,14 @@
+# Total cross-sections from the PDG 2022 data files; selection: pbar 100.0 <= sqrt(s)/GeV < 2000.0
+# projectile: PDG Monte Carlo number (2212 p, -2212 pbar); target is the proton.
+# sigma_mb, stat_mb: millibarn; sys_pct: systematic uncertainty in percent of sigma.
+# Where the file gives unequal +/- uncertainties the larger is kept.
+projectile,sqrt_s_GeV,sigma_mb,stat_mb,sys_pct,reference,source_line
+-2212,539.998,66.8,5.9,4.0,"ARNISON 83 PL 128B, 336",447
+-2212,539.998,66.0,7.0,5.0,"BATTISTON 82 PL 117B, 126",448
+-2212,541.004,63.0,2.1,0.0,"AUGIER 94 PL 344B, 451",449
+-2212,545.994,61.26,0.93,0.0,"ABE 93S PR D50, 5550",450
+-2212,547.006,61.9,1.5,1.0,"BOZZO 84B PL 147B, 392",451
+-2212,899.995,65.3,0.7,2.3,"ALNER 86 ZP C32, 153",452
+-2212,1800.01,71.42,1.55,2.6,"AVILA 02 PL 537B, 41 W",453
+-2212,1800.01,80.03,2.24,0.0,"ABE 93S PR D50, 5550",454
+-2212,1800.01,72.8,3.1,0.0,"AMOS 91B PRL 68, 2433",455

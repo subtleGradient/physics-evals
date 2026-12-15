@@ -1,0 +1,16 @@
+id: higgs-mass
+title: Mass of the Higgs boson
+question: >
+  What is the mass of the scalar boson discovered at the LHC in 2012, given the
+  Fermi constant?  Three independent measurements (ATLAS Run 2, CMS Run 2, the
+  ATLAS+CMS Run 1 combination).  Train: in the Standard Model this mass is a
+  free parameter, so the reference theory fits it here and the eval then only
+  checks that the three measurements agree; a theory that predicts the mass is
+  tested outright.
+split: train
+reference: standard
+sources:
+  - cite: "Particle Data Group, S. Navas et al., Phys. Rev. D 110, 030001 (2024) and 2025 update: H MASS (S126M); measurements AAD 2023BP (PRL 131 251802), SIRUNYAN 2020L (PL B805 135425), AAD 2015B (PRL 114 191803)"
+    file: "Uploads/05_particle-physics-datasets/data/pdg/pdgall-2025-v0.2.0.sqlite"
+  - cite: "CODATA 2022 recommended values: Fermi coupling constant"
+    file: "Uploads/05_particle-physics-datasets/data/constants/codata_allascii.txt"

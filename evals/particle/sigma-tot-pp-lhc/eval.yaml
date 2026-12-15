@@ -1,0 +1,12 @@
+id: sigma-tot-pp-lhc
+title: p p total cross-section at the LHC
+question: >
+  How large is the proton-proton total cross-section at 2.76, 7, 8 and 13 TeV?
+  Ten measurements by TOTEM and ATLAS-ALFA, a factor 44 to 206 in energy above
+  the data on which parameters may be fitted.
+split: test
+reference: standard
+sources:
+  - cite: "Particle Data Group, R. L. Workman et al., PTEP 2022, 083C01: total cross-section data files (COMPAS group, IHEP Protvino)"
+    file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pp_total.dat"
+  - file: "Uploads/27_pdg-hadronic-cross-sections-rratio/hadronic-xsections/rpp2022-pbarp_total.dat"

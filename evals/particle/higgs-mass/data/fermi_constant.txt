@@ -1,0 +1,4 @@
+# Fermi coupling constant G_F/(hbar c)^3, CODATA 2022 (codata_allascii.txt)
+value 1.1663787e-5
+uncertainty 0.0000006e-5
+unit GeV^-2
