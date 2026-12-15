@@ -1,0 +1,17 @@
+id: alpha2-millisecond-pulsars
+title: "Preferred-frame parameter alpha2 from the spin axes of two solitary millisecond pulsars"
+question: >
+  A non-zero alpha2 exerts a torque on a spinning body that moves through the preferred frame, so
+  that its spin axis precesses.  Observations of the solitary millisecond pulsars PSR B1937+21 and
+  PSR J1744-1134 bound any such torque.  How large is the theory's alpha2?
+split: test
+reference: standard
+null_test: true
+units: "dimensionless (the post-Newtonian parameter itself)"
+confidence_level: "95 per cent, stated by Oost et al. for this measurement"
+sources:
+  - cite: "C. M. Will, The Confrontation between General Relativity and Experiment, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Table 4 (p. 44) and Sec. 4.3.2 (pp. 47-48)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+  - cite: "J. Oost, S. Mukohyama, A. Wang, Constraints on Einstein-aether theory after GW170817, arXiv:1802.04303v3 (2018), Eqs. (1.2) and (3.8)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf"
+status: final

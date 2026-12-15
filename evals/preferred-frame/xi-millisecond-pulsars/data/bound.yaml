@@ -1,0 +1,6 @@
+# Preferred-location (Whitehead) parameter xi from the spin axes of two solitary millisecond pulsars.  See ../SOURCES.md.
+# Will 2014 (arXiv:1403.7377), Table 4, p. 44, row "xi | spin precession | 4 x 10^-9 | millisecond pulsars".
+parameter: xi
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 4.0e-9
+confidence: 0.95      # NOT stated by Will; assumed (see SOURCES.md)

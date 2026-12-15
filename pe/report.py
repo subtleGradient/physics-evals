@@ -102,9 +102,10 @@ def markdown(results):
             "- **pass** counts verdicts; \"(n null)\" says how many of them are null tests, where the measurement "
             "is consistent with zero and a theory that predicts no effect passes without saying anything "
             "specific.",
-            "- **skill** is the fraction of the distance from random noise (0) to the data's own precision (1) "
+            "- **skill** is the fraction of the distance from knowing nothing (0) to the data's own precision (1) "
             "that a theory covers, measured in decades of root-mean-square misfit. A missing prediction counts as 0 "
-            "in *all evals* and is left out of *attempted*.",
+            "in *all evals* and is left out of *attempted*. FAIL with high skill means close, but not at the "
+            "precision of the measurement.",
             "- **free params** are fitted by the harness on train evals only; **per-object params** are fitted "
             "inside an eval (one set per galaxy, for example).",
             "- **fixed inputs** are numbers the theory declares and does not fit (measured masses, chosen "
@@ -166,15 +167,18 @@ def details(results):
     rows = summarise(results)
     out = ["# Results in detail", "",
            f"Generated {results['generated']}. One section per eval. D is the root-mean-square pull "
-           "(1 = as good as the data). The last column is chi-squared minus the reference theory's.", ""]
+           "(1 = as good as the data), including the theory's own predictive width where parameters fitted "
+           "elsewhere are uncertain. † a parameter was fitted on this eval's own data. ‡ fails as a point "
+           "prediction, passes within the uncertainty of its fitted parameters. The last column is "
+           "chi-squared minus the reference theory's.", ""]
     for eval_id, e in results["evals"].items():
         noise = results.get("noise", {}).get(eval_id, {})
         out += [f"## {e['domain']}/{eval_id}", "", e["title"] + ".  " + " ".join(str(e.get("question", "")).split()), "",
                 f"{e['n']} points; split: {e['split']}; reference: {e['reference'] or 'none (open problem)'}; "
                 f"passes at p >= {e['pass_p']:g}; noise D (median over seeds) = {noise.get('median', float('nan')):.3g}; "
                 f"zero-prediction D = {noise.get('null') if noise.get('null') is None else format(noise['null'], '.3g')}.", "",
-                "| theory | verdict | chi2 | N | p | D | skill | route | parameters fitted here | chi2 - reference |",
-                "|---|---|---|---|---|---|---|---|---|---|"]
+                "| theory | verdict | chi2 | N | p | p as a point prediction | D | skill | route | parameters fitted here | chi2 - reference |",
+                "|---|---|---|---|---|---|---|---|---|---|---|"]
         reference = results["theories"].get(e["reference"] or "", {}).get("results", {}).get(eval_id, {})
         for r in rows:
             t = results["theories"][r["label"]]
@@ -182,7 +186,7 @@ def details(results):
             if x["status"] == "declined":
                 continue
             if x["status"] == "error":
-                out.append(f"| `{r['label']}` | ERROR | | | | | | | {x.get('reason', '')[:80]} | |")
+                out.append(f"| `{r['label']}` | ERROR | | | | | | | | {x.get('reason', '')[:80]} | |")
                 continue
             route = "; ".join(sorted({v.split(":")[0] if v == "direct" else v for v in x.get("routes", {}).values()}))
             delta = ""
@@ -193,10 +197,23 @@ def details(results):
                 flags += f" +{x['k_local']} per-object"
             cov = f" ({x['coverage']:.0%} of points)" if x.get("coverage", 1.0) < 1.0 else ""
             chi2 = f"{x['chi2']:.5g}" if math.isfinite(x["chi2"]) else "inf"
-            out.append(f"| `{r['label']}` | {MARK[x['status']]}{cov} | {chi2} | {x['n']} | {x['p']:.3g} | "
+            marks = ("†" if x.get("no_holdout") else "") + ("‡" if x.get("via_slack") else "")
+            raw = f"{x['p_raw']:.3g}" if x.get("p_raw") is not None and x.get("via_slack") else ""
+            out.append(f"| `{r['label']}` | {MARK[x['status']]}{marks}{cov} | {chi2} | {x['n']} | {x['p']:.3g} | {raw} | "
                        f"{x['distance']:.3g} | {r['cells'][eval_id]['skill']:.2f} | {route} | {flags} | {delta} |")
         silent = [r["label"] for r in rows
                   if results["theories"][r["label"]].get("results", {}).get(eval_id, {"status": "declined"})["status"] == "declined"]
+        declared = []
+        for r in rows:
+            t = results["theories"][r["label"]]
+            x = t.get("results", {}).get(eval_id, {})
+            if x.get("status") not in ("pass", "fail"):
+                continue
+            for capability, statements in (t.get("assumptions") or {}).items():
+                if capability in e["capabilities"] or any(capability in str(v) for v in x.get("routes", {}).values()):
+                    declared += [f"- `{r['label']}`, {capability}: {s}" for s in statements]
+        if declared:
+            out += ["", "Assumptions declared by theories (answers that rest on something their code does not derive):", ""] + declared
         if silent:
             out += ["", "No prediction: " + ", ".join(f"`{s}`" for s in silent) + "."]
         out.append("")

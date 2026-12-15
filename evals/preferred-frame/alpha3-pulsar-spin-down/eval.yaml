@@ -1,0 +1,15 @@
+id: alpha3-pulsar-spin-down
+title: "Preferred-frame and momentum-conservation parameter alpha3 from the period derivatives of millisecond pulsars"
+question: >
+  A non-zero alpha3 makes a spinning, self-gravitating body moving through the preferred frame
+  accelerate itself; seen from Earth this changes a pulsar's observed period derivative.  The period derivatives of 21 millisecond pulsars show no such
+  contribution.  How large is the theory's alpha3?
+split: test
+reference: standard
+null_test: true
+units: "dimensionless (the post-Newtonian parameter itself)"
+confidence_level: "not stated by Will; 95 per cent is assumed; see SOURCES.md"
+sources:
+  - cite: "C. M. Will, The Confrontation between General Relativity and Experiment, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Table 4 (p. 44) and Sec. 4.3.2 (pp. 47-48)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+status: final

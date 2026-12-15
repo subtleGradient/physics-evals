@@ -28,6 +28,8 @@ def register(T):
         # integration-constant component is pressureless, so it carries no wave of its own:
         # two transverse-traceless modes.  capillary: the same tensor sector; the mode of N is
         # assumed not to be radiated by binaries at accelerations far above a0 (README, open item 4).
+        if medium.law(ctx) == "capillary":
+            ctx.assume("binaries at accelerations far above a0 do not radiate the N mode; not derived here")
         return {"tensor": 1.0, "vector": 0.0, "scalar": 0.0}
 
     @T.capability("binary.post_keplerian")
@@ -37,6 +39,11 @@ def register(T):
         quadrupole formula (Peters 1964).  river: the conservative terms are taken over from the
         one-body solution with the total mass, which is not a derivation for comparable masses;
         what the law does say is that there is no radiation."""
+        if medium.law(ctx) == "river":
+            ctx.assume("conservative two-body terms taken over from the one-body solution with the total mass")
+        else:
+            ctx.assume("post-Keplerian formulas quoted from the Einstein equations this law reduces to"
+                       + ("; no radiation of the N mode" if medium.law(ctx) == "capillary" else ""))
         c = ctx.const["c"]
         mu1, mu2 = np.asarray(mu1, dtype=float), np.asarray(mu2, dtype=float)
         n = 2.0 * math.pi / Pb

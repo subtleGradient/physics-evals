@@ -50,7 +50,7 @@ def _score_one(theory, ev, fit_report):
     # own parameters is added, it passes "within slack".  The slack honoured is limited to
     # three times the data's own uncertainty, and it always costs skill (see distance below).
     via_slack = False
-    if widened is not None and p_raw < ev.pass_p and slack <= SLACK_LIMIT:
+    if widened is not None and p_raw < ev.pass_p and slack <= SLACK_LIMIT and ev.meta.get("slack", True):
         p = widened.p_value(k)
         via_slack = p >= ev.pass_p
     # Distance, for skill: a prediction is charged its misfit and its own width.
@@ -144,6 +144,7 @@ def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print)
             "parameters_used": sorted(theory.stats["params"]),
             "calls": score_stats["calls"], "theory_seconds": round(score_stats["seconds"], 4),
             "static": metrics.static(manifest.dir), "probes": probe_report, "results": results,
+            "assumptions": theory.stats["assumptions"],
             "sandbox_reads": (manifest.raw.get("sandbox") or {}).get("read", []),
         }
 

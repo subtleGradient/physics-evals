@@ -64,6 +64,9 @@ with every output.
 - `ctx.params["Omega_m"]`: the theory's declared parameters; the harness chooses the values.
 - `ctx.options`: the options of the variant being run.
 - `raise Declined("reason")`: no prediction for this question.
+- `ctx.assume("statement")`: this answer rests on something the code does not
+  derive (a limit taken from the literature, a regime assumed). Declared
+  assumptions are printed next to the result in `results/DETAILS.md`.
 
 Rules, all of them checked:
 
@@ -146,6 +149,9 @@ class Eval(Base):
   the masked points, the score uses the rest.
 - `reference`: the theory expected to pass (normally `standard`). `null`
   declares an open problem that nothing yet passes.
+- `slack: false` in `eval.yaml` scores frozen parameters as point values, with no
+  allowance for their uncertainty. Use it where carrying parameters over is the
+  question (extrapolation evals).
 - `partial: true` in `eval.yaml` lets a theory answer NaN for points it does not
   cover. It is scored on the rest and its skill is multiplied by the fraction
   covered, so declining the hard points is never free.

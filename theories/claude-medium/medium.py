@@ -49,8 +49,9 @@ def inflow_speed_squared(mu, r):
 def static_line_element(mu, r, c):
     """Deviations (dA, dB, dC) of the line element of a point mass from flat space.
 
-    With N = 1 and h flat, ds^2 = -c^2 dt^2 + (dr + v dt)^2 + r^2 dOmega^2.  The time
-    T = t + integral v dr / (c^2 - v^2) removes the cross term:
+    With N = 1 and h flat, ds^2 = -c^2 dt^2 + (dr + v dt)^2 + r^2 dOmega^2 for inflow speed v.
+    The time T = t - integral v dr / (c^2 - v^2) removes the cross term (machine-checked in
+    formal/Theories/ClaudeMedium, which caught a sign slip in an earlier version of this line):
         ds^2 = -(1 - w) c^2 dT^2 + dr^2 / (1 - w) + r^2 dOmega^2,   w = v^2 / c^2.
     r is the areal radius.  Written as deviations so that no precision is lost at small w.
     """

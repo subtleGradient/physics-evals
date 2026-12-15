@@ -17,12 +17,16 @@ def register(T):
 
     @T.capability("gravity.ppn")
     def ppn(ctx):
-        if medium.law(ctx) == "river":
-            # gamma and beta follow from the static line element (the harness derives them);
-            # the response to a moving source has not been worked out for this law.
-            raise Declined("river law: preferred-frame parameters not derived")
-        # elastic: Einstein's equations wherever the integration-constant component is negligible.
-        # capillary: Einstein's equations at accelerations far above a0 (README, open item 4).
+        if medium.law(ctx) != "elastic":
+            # gamma and beta follow from the static line element (the harness derives them).
+            # river: the response to a moving source has not been worked out.
+            # capillary: the medium has a physical rest frame through grad N; that its
+            # preferred-frame parameters vanish at high acceleration is claimed in the
+            # literature for this class of theory and is not derived here.
+            raise Declined("preferred-frame parameters not derived for this law")
+        # elastic: the equations are Einstein's with a pressureless component added, so where
+        # that component is negligible the post-Newtonian limit is general relativity's.
+        ctx.assume("the integration-constant component is negligible in the solar system")
         return {"gamma": 1.0, "beta": 1.0, "alpha1": 0.0, "alpha2": 0.0, "alpha3": 0.0, "xi": 0.0}
 
     @T.capability("gravity.orbit.periapsis_advance")
@@ -52,6 +56,9 @@ def register(T):
         if medium.law(ctx) == "river":
             raise Declined("river law: how a body's own inflow falls in another body's flow is not derived")
         # Einstein's equations: gravitational self-energy falls like everything else.
+        if medium.law(ctx) == "capillary":
+            ctx.assume("at accelerations far above a0 the capillary law reduces to Einstein's equations "
+                       "(Blanchet and Marsat 2011); not derived here")
         return {"eotvos": 0.0 * np.asarray(s1, dtype=float)}
 
     @T.capability("gravity.gyroscope.frame_dragging")
@@ -61,6 +68,8 @@ def register(T):
             return {"rate": 0.0 * mu * j / r ** 3}
         # elastic, capillary: gravitomagnetic field of a spinning body (Lense-Thirring), averaged
         # over a circular polar orbit with the gyroscope axis perpendicular to the body's spin.
+        # This is the standard result of Einstein's equations, quoted, not re-derived from the action.
+        ctx.assume("Lense-Thirring rate quoted from the Einstein equations this law reduces to")
         c = ctx.const["c"]
         return {"rate": mu * j / (2.0 * c * c * r ** 3)}
 

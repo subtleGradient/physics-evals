@@ -1,0 +1,7 @@
+# Preferred-frame parameter alpha1 from the Moon's orbit (lunar laser ranging).  See ../SOURCES.md.
+# Will 2014 (arXiv:1403.7377), Table 4, p. 44, row "alpha1 | orbital polarization | 10^-4 | Lunar laser ranging".
+# Same number: Jacobson 2008 (arXiv:0801.1547) p. 4, "alpha1 <~ 10^-4"; Oost et al. 2018 (arXiv:1802.04303) Eq. (1.2), "|alpha1| <= 10^-4".
+parameter: alpha1
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 1.0e-4
+confidence: 0.95      # NOT stated in any of the three sources; assumed (see SOURCES.md)

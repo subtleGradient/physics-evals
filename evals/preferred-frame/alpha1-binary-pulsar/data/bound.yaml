@@ -1,0 +1,7 @@
+# Preferred-frame parameter alpha1 from the orbit of the pulsar-white-dwarf binary PSR J1738+0333.  See ../SOURCES.md.
+# Will 2014 (arXiv:1403.7377), Table 4, p. 44, second alpha1 row: "7 x 10^-5 | PSR J1738+0333".
+# Oost et al. 2018 (arXiv:1802.04303) Eq. (3.8) quotes the same class of bound as |alpha1_hat| <= 10^-5 "at 95% confidence" (not used; see SOURCES.md).
+parameter: alpha1
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 7.0e-5
+confidence: 0.95      # NOT stated by Will; Oost et al. say 95% for their rounded version; assumed (see SOURCES.md)

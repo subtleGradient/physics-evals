@@ -310,7 +310,8 @@ class Theory:
         self.params = {p.name: p.start() for p in self.manifest.parameters}
         self.seed = 0
         self.system = units.SI
-        self.stats = {"calls": 0, "seconds": 0.0, "const": set(), "params": set(), "routes": {}}
+        self.stats = {"calls": 0, "seconds": 0.0, "const": set(), "params": set(), "routes": {},
+                      "assumptions": {}}
         self.const_scale = {}         # probe hook: multiply named constants (pe/probes.py dependencies)
         self._cache = {}
         self._resolving = set()
@@ -392,6 +393,10 @@ class Theory:
             if reply.get("kind") == "declined":
                 raise TheoryDeclined(reply.get("error", "declined"))
             raise TheoryError(f"{self.label}: {capability}: {reply.get('error')}\n{reply.get('trace', '')}")
+        for statement in reply.get("assumptions") or []:
+            self.stats["assumptions"].setdefault(capability, [])
+            if statement not in self.stats["assumptions"][capability]:
+                self.stats["assumptions"][capability].append(str(statement)[:300])
         self.stats["const"].update(reply.get("used_const", []))
         self.stats["params"].update(reply.get("used_params", []))
         raw = reply["outputs"]

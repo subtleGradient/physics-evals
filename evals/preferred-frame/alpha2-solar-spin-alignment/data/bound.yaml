@@ -1,0 +1,7 @@
+# Preferred-frame parameter alpha2 from the alignment of the Sun's spin with the planetary orbits.  See ../SOURCES.md.
+# Jacobson 2008 (arXiv:0801.1547), Sec. 2, p. 4: "alpha2 <~ 4 x 10^-7 [19]" (his [19] is Will's 2006 review).
+# Oost et al. 2018 (arXiv:1802.04303) Eq. (1.2) round the same bound to |alpha2| <= 10^-7 (not used; see SOURCES.md).
+parameter: alpha2
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 4.0e-7
+confidence: 0.95      # NOT stated in the sources; assumed (see SOURCES.md)

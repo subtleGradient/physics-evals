@@ -1,0 +1,6 @@
+# Preferred-frame and momentum-conservation parameter alpha3 from the period derivatives of millisecond pulsars.  See ../SOURCES.md.
+# Will 2014 (arXiv:1403.7377), Table 4, p. 44, row "alpha3 | pulsar acceleration | 4 x 10^-20 | pulsar Pdot statistics".
+parameter: alpha3
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 4.0e-20
+confidence: 0.95      # NOT stated by Will; assumed (see SOURCES.md)

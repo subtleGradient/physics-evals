@@ -1,0 +1,18 @@
+id: alpha1-lunar-laser-ranging
+title: "Preferred-frame parameter alpha1 from the Moon's orbit (lunar laser ranging)"
+question: >
+  If the solar system moves through a preferred frame, a non-zero alpha1 polarizes the
+  Moon's orbit (an extra oscillation of the Earth-Moon distance).  How large is the theory's alpha1?
+split: test
+reference: standard
+null_test: true
+units: "dimensionless (the post-Newtonian parameter itself)"
+confidence_level: "not stated in the sources for this bound; 95 per cent is assumed; see SOURCES.md"
+sources:
+  - cite: "C. M. Will, The Confrontation between General Relativity and Experiment, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Table 4 (p. 44) and Sec. 4.3.2 (pp. 47-48)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+  - cite: "T. Jacobson, Einstein-aether gravity: a status report, arXiv:0801.1547v2 (proceedings of 'From Quantum to Emergent Gravity', Trieste, June 2007), Sec. 2 (p. 4)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/0801.1547_Jacobson-Einstein-aether-status-report.pdf"
+  - cite: "J. Oost, S. Mukohyama, A. Wang, Constraints on Einstein-aether theory after GW170817, arXiv:1802.04303v3 (2018), Eqs. (1.2) and (3.8)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf"
+status: final

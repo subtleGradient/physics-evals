@@ -1,0 +1,52 @@
+id: einstein-aether
+name: "Einstein-aether theory (general relativity plus a dynamical unit timelike vector field)"
+kind: baseline
+summary: >
+  General relativity coupled to a unit timelike vector field u, the "aether": a
+  4-velocity defined at every point of space-time, that is, a medium with a
+  local rest frame and nothing else.  The action is the most general one with
+  two derivatives of u; it has four dimensionless coupling constants c1..c4.
+  Matter couples to the metric only.  The worked example of what a gravitating
+  medium with a rest frame is allowed to do: its post-Newtonian limit is that of
+  general relativity except for the preferred-frame parameters alpha1 and alpha2,
+  and its tensor gravitational waves travel at c / sqrt(1 - c13).  Supplied here
+  through exactly those published closed forms; everything else is declined.
+  The parameters have no train eval, so the harness fits them on the test evals
+  (flagged): the point of this baseline is where the fit drives them and how
+  much freedom is left (README.md).
+sources:
+  - cite: "T. Jacobson, Einstein-aether gravity: a status report, arXiv:0801.1547v2, Eqs. (2.1)-(2.3), (4.1)-(4.6), Secs. 1.1 and 6"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/0801.1547_Jacobson-Einstein-aether-status-report.pdf"
+  - cite: "T. Jacobson and D. Mattingly, Einstein-aether waves, arXiv:gr-qc/0402005v2, Table I"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/gr-qc_0402005_Jacobson-Mattingly-Einstein-aether-waves.pdf"
+  - cite: "J. Oost, S. Mukohyama, A. Wang, Constraints on Einstein-aether theory after GW170817, arXiv:1802.04303v3, Eqs. (1.1), (2.3)-(2.6), (3.1)-(3.5)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf"
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 3.3.4, Eqs. (43)-(47)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+# The four couplings are declared in the combinations the observables depend on:
+#     c13 = c1 + c3,   c14 = c1 + c4,   c1,   c2        (so c3 = c13 - c1, c4 = c14 - c1, c123 = c2 + c13).
+# This is a change of variables, not a restriction: the data constrain c13 at the 1e-15 level,
+# which a sum of two order-one numbers fitted separately could not express.
+# Priors cover only the region the papers call physical:
+#     c13 >= 0   no vacuum gravitational Cherenkov radiation from the spin-2 mode (Oost Eq. 3.5; Jacobson Sec. 4)
+#     c14 > 0    positive energy of the spin-1 mode (Oost Eq. 3.1, q_V = c14; Will p. 37) and c14 < 2 (attractive gravity, Jacobson Eq. 2.1)
+#     c1 > 0, c123 > 0   positive energy (Will p. 37: "c1 > 0, c14 > 0 and c123 > 0")
+# and are logarithmic, because general relativity is the limit in which all four go to zero and
+# nothing sets their scale.  The opposite signs are not explored.
+parameters:
+  - name: c13
+    dims: ""
+    prior: {lo: 1.0e-20, hi: 0.5, log: true}
+    doc: "c1 + c3: sets the speed of the spin-2 (tensor) waves, c_T^2 = c^2 / (1 - c13)"
+  - name: c14
+    dims: ""
+    prior: {lo: 1.0e-20, hi: 1.0, log: true}
+    doc: "c1 + c4: sets Newton's constant, G_N = G / (1 - c14/2), and (with c13 = 0) alpha1 = -4 c14"
+  - name: c1
+    dims: ""
+    prior: {lo: 1.0e-10, hi: 1.0, log: true}
+    doc: "c1: coefficient of (grad_a u_b)(grad^a u^b)"
+  - name: c2
+    dims: ""
+    prior: {lo: 1.0e-10, hi: 1.0, log: true}
+    doc: "c2: coefficient of (div u)^2"

@@ -1,0 +1,6 @@
+# Preferred-frame parameter alpha2 from the spin axes of two solitary millisecond pulsars.  See ../SOURCES.md.
+# Will 2014 (arXiv:1403.7377), Table 4, p. 44, row "alpha2 | spin precession | 2 x 10^-9 | millisecond pulsars".
+parameter: alpha2
+central: 0.0          # the sources give a limit on the absolute value, no central value
+limit: 2.0e-9
+confidence: 0.95      # Oost et al. 2018 (arXiv:1802.04303), p. 3, after Eq. (3.8): "at 95% confidence" (same measurement, rounded there to 10^-9)

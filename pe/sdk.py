@@ -60,6 +60,13 @@ class Ctx:
         self.params = _Recording(params, self.used_params)
         self.options = dict(options or {})
         self.seed = seed
+        self.assumptions = []
+
+    def assume(self, statement):
+        """Declare that this answer rests on something the theory's code does not derive
+        (a limit taken from the literature, a regime assumed).  Shown next to the result."""
+        if statement not in self.assumptions:
+            self.assumptions.append(statement)
 
 
 def _decode(value):
@@ -112,7 +119,7 @@ class Theory:
             if not isinstance(outputs, dict):
                 return {"ok": False, "kind": "error", "error": "a capability must return a dict of outputs"}
             return {"ok": True, "outputs": _encode(outputs), "used_const": sorted(ctx.used_const),
-                    "used_params": sorted(ctx.used_params)}
+                    "used_params": sorted(ctx.used_params), "assumptions": ctx.assumptions}
         if op == "bye":
             return None
         return {"ok": False, "kind": "error", "error": f"unknown op {op!r}"}

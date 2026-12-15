@@ -1,0 +1,16 @@
+id: alpha1-binary-pulsar
+title: "Preferred-frame parameter alpha1 from the orbit of the pulsar-white-dwarf binary PSR J1738+0333"
+question: >
+  A non-zero alpha1 forces an eccentricity on a nearly circular binary that moves through the
+  preferred frame.  The 8.5-hour orbit of PSR J1738+0333 shows none.  How large is the theory's alpha1?
+split: test
+reference: standard
+null_test: true
+units: "dimensionless (the post-Newtonian parameter itself)"
+confidence_level: "not stated by Will for this number; 95 per cent is assumed; see SOURCES.md"
+sources:
+  - cite: "C. M. Will, The Confrontation between General Relativity and Experiment, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Table 4 (p. 44) and Sec. 4.3.2 (pp. 47-48)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+  - cite: "J. Oost, S. Mukohyama, A. Wang, Constraints on Einstein-aether theory after GW170817, arXiv:1802.04303v3 (2018), Eqs. (1.2) and (3.8)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1802.04303_Oost-Mukohyama-Wang-Einstein-aether-GW170817.pdf"
+status: final
