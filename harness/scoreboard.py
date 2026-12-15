@@ -252,7 +252,7 @@ def render(board, results, specs):
              "## What each theory says, and how it fares", "",
              f"Counted evals only. The first columns compare each theory's answers with those of `{board['reference']}`, by the answers themselves and not by who wrote the code: "
              "how many are **identical** (same χ² to one part in 10⁴), and of those that **differ**, how many get a better, the same or a worse verdict, "
-             "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. "
+             "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from the status quo's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
              "lookup-like or fits-many-numbers; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "

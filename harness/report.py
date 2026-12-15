@@ -50,6 +50,10 @@ def matrix(board, path, only=None, counted_only=False):
                     # The status quo's own answer (borrowed or re-derived): it cannot favour either theory, so it gets no colour.
                     colour, text, identical = "#dbe3ee", f"=\n{mark.lower()}", True
             axis.add_patch(plt.Rectangle((column, row), 1, 1, facecolor=colour, edgecolor="white", linewidth=1.5))
+            if cell is not None and not identical and cell["verdict"] in ("FAIL", "TENSION"):
+                # Colour is closeness, and a close miss is green: the frame says that the strict verdict is not a pass.
+                frame = "#8b0000" if cell["verdict"] == "FAIL" else "#d98200"
+                axis.add_patch(plt.Rectangle((column + 0.06, row + 0.09), 0.88, 0.82, fill=False, edgecolor=frame, linewidth=1.6))
             if text:
                 weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") and not identical else "normal"
                 axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5, fontweight=weight, color="#111111")
@@ -69,7 +73,7 @@ def matrix(board, path, only=None, counted_only=False):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains\n"
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains; dark-red frame = FAIL, orange frame = tension\n"
                    "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)

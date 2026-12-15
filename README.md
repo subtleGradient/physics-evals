@@ -34,7 +34,8 @@ which is not tracked (about 100 MB for a full run); `./pe run` regenerates it.
 ![closeness and verdict of the status quo, the continuum models and the references on every counted eval](scoreboard/matrix_headline.png)
 
 Colour is closeness (how much of each measurement a theory reproduces, 0 to 100%); the word is the
-strict verdict; grey is an abstention. A blue-grey cell marked "=" is an answer identical to the
+strict verdict, framed in dark red for FAIL and orange for tension because a close miss is still green;
+grey is an abstention. A blue-grey cell marked "=" is an answer identical to the
 status quo's (borrowed or re-derived): it shows consistency with the status quo and cannot favour
 either theory. What an alternative adds, or loses, is in its coloured cells. The full board, every theory and every eval, with how each
 answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) and
