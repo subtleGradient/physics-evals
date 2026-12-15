@@ -22,3 +22,4 @@ observables:
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}
   lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], borrows: mond, note: only the thin-lens projection routine is borrowed}
+  lensing.mass_ratio: {status: derived, module: modules/galaxies.py, from: [P1, P2, P3, P4], note: "one metric with equal potentials: the ratio is 1"}

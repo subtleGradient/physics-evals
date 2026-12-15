@@ -72,3 +72,10 @@ def lensing_acceleration(inputs, ctx):
     g_bar = np.asarray(inputs["g_bar_m_s2"], dtype=float)
     x = 1.0 / np.sqrt(g_bar / medium.critical_acceleration(ctx))
     return {"g_lens_m_s2": g_bar * projection.lensing_ratio(x, lambda r: response(1.0 / r ** 2))}
+
+
+@observable("lensing.mass_ratio")
+def lensing_mass_ratio(inputs, ctx):
+    # P4: light and matter move on one metric whose two potentials are equal, so the mass that bends
+    # light is the mass that holds the stars, whatever produces it (visible matter or the medium's response).
+    return {"lensing_to_dynamical_mass_ratio": np.ones(len(inputs["sigma_star_kms"]))}
