@@ -134,3 +134,59 @@ def alpha_s_block(values, errors, correlated_labels):
         else:
             cov += np.diag(size ** 2)
     return cov
+
+
+# ---------------------------------------------------------------------------
+# PDG compilations of total hadronic cross sections (pp, pbar p)
+# ---------------------------------------------------------------------------
+
+def read_total_cross_section(path):
+    """Rows of a PDG total cross-section file, with sqrt(s) added.
+
+    Columns (from the file's header): point number, laboratory momentum of the
+    beam in GeV/c (value, low, high), cross section in mb, statistical error up
+    and down in mb, systematic error up and down in per cent, reference, flag.
+    sqrt(s) is computed from the laboratory momentum with the two masses given
+    in the file's header: s = m_b^2 + m_t^2 + 2 m_t sqrt(p^2 + m_b^2).
+    Collider and cosmic-ray points are listed in the file at the equivalent
+    laboratory momentum and are converted back in the same way.
+    """
+    lines = path.read_text().splitlines()
+    start = next(index for index, line in enumerate(lines) if line.startswith(" ----"))
+    beam_mass, target_mass = (float(field) for field in lines[start + 3].split()[:2])
+    rows = []
+    for line in lines[start + 5:]:
+        fields = line.split()
+        if len(fields) < 10:
+            continue
+        momentum = float(fields[1])
+        sigma, stat_up, stat_down, sys_up, sys_down = (float(field) for field in fields[4:9])
+        rest = fields[9:]
+        flag = rest.pop() if rest[-1] == "W" else ""
+        code = " ".join(rest[:2])
+        stat = 0.5 * (abs(stat_up) + abs(stat_down))
+        systematic = 0.5 * (abs(sys_up) + abs(sys_down)) / 100.0 * sigma
+        rows.append({
+            "number": int(fields[0]), "p_lab_gev": momentum,
+            "sqrt_s_gev": math.sqrt(beam_mass ** 2 + target_mass ** 2 + 2 * target_mass * math.sqrt(momentum ** 2 + beam_mass ** 2)),
+            "sigma_mb": sigma, "stat_mb": stat, "sys_mb": systematic, "error_mb": math.hypot(stat, systematic),
+            "code": code, "group": rest[0], "reference": " ".join(rest[2:]), "flag": flag,
+        })
+    return rows
+
+
+def one_per_group_and_energy(rows, tolerance=2e-3):
+    """Keep, for each first-author or collaboration name and each energy, the row with the smallest relative error.
+
+    Several groups published the same measurement more than once (CERN-Rome at
+    the ISR in 1973, 1976 and 1978; TOTEM at 7 TeV three times from overlapping
+    data with different methods, and at 13 TeV twice in one paper).  Those are
+    not independent and the file gives no correlation, so only the most precise
+    is kept; on a tie, the first listed.  Returns (kept, dropped).
+    """
+    kept, dropped = [], []
+    for row in sorted(rows, key=lambda row: (round(row["error_mb"] / row["sigma_mb"], 6), row["number"])):
+        rival = next((other for other in kept if other["group"] == row["group"]
+                      and abs(other["sqrt_s_gev"] - row["sqrt_s_gev"]) <= tolerance * row["sqrt_s_gev"]), None)
+        (dropped if rival else kept).append(row)
+    return sorted(kept, key=lambda row: row["number"]), sorted(dropped, key=lambda row: row["number"])

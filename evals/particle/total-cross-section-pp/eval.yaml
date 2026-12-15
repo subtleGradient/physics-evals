@@ -1,0 +1,59 @@
+id: particle/total-cross-section-pp
+title: Total proton-proton and antiproton-proton cross sections, 5 GeV to 95 TeV (PDG compilation)
+question: >
+  How likely are two protons, or a proton and an antiproton, to interact at all when they
+  collide at a given centre-of-mass energy?  Everything measured below 1 TeV may be used
+  to fix free numbers; the Tevatron, the LHC and the cosmic-ray points are held out.
+observable: collider.total_cross_section
+inputs:
+  projectile: '"p" or "pbar"'
+  target: '"p"'
+  sqrt_s_gev: centre-of-mass energies of the points of one energy band, GeV (array; repeated values are different experiments)
+outputs:
+  sigma_tot_mb:
+    unit: mb
+    meaning: total hadronic cross section (elastic plus inelastic, Coulomb scattering removed) at each sqrt_s_gev
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Statistical and systematic errors in quadrature, uncorrelated: the convention of the PDG's own fits to
+    this file, and known to be indicative (systematic errors of one experiment are common to its points, and
+    some data sets disagree by more than their errors).  Hence a band in chi-squared per point rather than a
+    p-value.  The split is set by build.py (case["split"]): dev below 1 TeV, holdout above.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [sqrt_s_gev], rel: 0.001, cases: 4}
+data:
+  - path: data/pdg-hadronic-2022/rpp2022-pp_total.dat
+    sha256: 8ca37d0fec1db53c9c731dfa819be1a74f4112c60f1b3c69da20ae3f08df687e
+    source: https://pdg.lbl.gov/2022/hadronic-xsections/
+    cite: "Particle Data Group (R. L. Workman et al.), PTEP 2022, 083C01; data files courtesy of the COMPAS group, IHEP Protvino"
+  - path: data/pdg-hadronic-2022/rpp2022-pbarp_total.dat
+    sha256: e48a2e6fbcf7c04588a108b21be6247defb35cb548feea17dedb06adf7cc338b
+    source: https://pdg.lbl.gov/2022/hadronic-xsections/
+    cite: same
+theory_laden:
+  - "A total cross section is not counted directly at a collider.  TOTEM, ATLAS-ALFA, the SppS and Tevatron
+    experiments measure elastic scattering at small angles, extrapolate it to zero angle, and apply the optical
+    theorem (unitarity of quantum scattering) with a value of rho, the ratio of the real to the imaginary part
+    of the forward amplitude, that is measured in some cases and assumed in others."
+  - Fixed-target values come from beam attenuation, extrapolated to zero solid angle and corrected for Coulomb
+    scattering and Coulomb-nuclear interference with an assumed form of the nuclear amplitude.
+  - "The cosmic-ray points (ARGO-YBJ, Akeno, Fly's Eye, Auger, Telescope Array) are proton-air production cross
+    sections inferred from air showers with hadronic-interaction Monte Carlo, then converted to proton-proton
+    with Glauber theory.  They are the most model-dependent numbers in the eval; they have their own cases so
+    that a reader can discount them."
+  - sqrt(s) is computed from the tabulated laboratory momentum with relativistic kinematics.
+  - "Only sqrt(s) >= 5 GeV is asked, the lower limit of the PDG's own fits: below it the cross sections have
+    resonance structure, which is a different question."
+  - "One value per group and energy: where a first author or collaboration appears more than once at the same
+    energy, only the entry with the smallest relative error is kept (18 rows dropped; README).  The file gives
+    no correlations between such entries."
+  - "Error model as in scoring.note.  The file's flag 'W' (six pp rows, one pbar-p row, among them TOTEM at 2.76
+    and 13 TeV, Auger, Telescope Array and E811) is not explained in any file on this machine and is ignored."
+status_quo_note: >
+  There is no calculation of this quantity from QCD.  The consensus is a parametrization: a squared logarithm
+  (the fastest growth unitarity allows) plus a constant plus two falling Regge powers, six fitted numbers for
+  this pair of reactions.  It is implemented as a fit, on the dev split, and judged on the holdout.
