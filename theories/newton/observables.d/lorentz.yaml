@@ -1,0 +1,30 @@
+# Lorentz pack: Galilean kinematics, light as a wave in a medium at rest in the declared frame.
+# Owner: pk-lorentz.  No parameters.  gw.polarization_content is not implemented: gravity acts
+# instantaneously and does not radiate.
+constants: [c]
+observables:
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: [Galilean addition of velocities, rigid rods, light at c in the rest frame of the medium]
+    note: sqrt(1 - b^2) - (1 - b^2), about b^2/2.  Abstains for light inside matter.
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: ["Maxwell's equations in the rest frame of the medium (convection potential)", Newtonian kinetic energy]
+    note: b^2/(1 - b^2)
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/lorentz.py
+    from: [absolute time, Doppler shift of a wave in a medium]
+    note: nu_a = nu_2/(2 - nu_1/nu_p)
+  lorentz.photon_time_of_flight:
+    status: postulated
+    module: modules/lorentz.py
+    from: [a medium without microscopic structure]
+    note: zero
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from: ["weight proportional to quantity of matter (Principia III, Prop. VI)"]
+    note: zero by assumption; responds to nothing, and is flagged asserted-null for it
