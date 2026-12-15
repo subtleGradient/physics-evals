@@ -30,3 +30,10 @@ error_budget_mas_per_yr:                    # Table III, p.5
   statistical: {ns: 16.8, we: 5.9}
   parameter_sensitivity: {ns: 7.1, we: 4.0}
   total: {ns: 18.3, we: 7.2}
+
+light_deflection_check:                     # p.5: a by-product of the experiment, not one of its two results
+  guide_star_ecliptic_latitude_deg: 22.1
+  gr_maximum_deflection_mas: 21.7
+  observed_mas: 21
+  observed_sigma_mas: 7
+  where: "p.5: 'IM Pegasi's closest approach to the Sun occurs on March 11th, with ecliptic latitude 22.1 deg ... The maximum deflection predicted by GR is 21.7 mas; the observed 21 +- 7 mas serves as a neat structural confirmation of Gravity Probe B.'"

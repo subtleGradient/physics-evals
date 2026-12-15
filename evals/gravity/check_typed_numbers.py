@@ -97,6 +97,8 @@ def checks():
         ("gpb", 1, f"{r['geodetic_mas_per_yr']:,.1f} mas/yr and {r['frame_dragging_mas_per_yr']} mas/yr".replace(",", ", "), "GP-B GR predictions"),
         ("gpb", 1, f"{g['orbit']['altitude_km']} km polar orbit", "GP-B orbit"),
         ("gpb", 4, f"{g['corrections_applied']['solar_geodetic_mas_per_yr']['ns']} ± {g['corrections_applied']['solar_geodetic_mas_per_yr']['ns_sigma']} mas/yr", "solar geodetic"),
+        ("gpb", 5, f"ecliptic latitude {g['light_deflection_check']['guide_star_ecliptic_latitude_deg']}", "GP-B guide star latitude"),
+        ("gpb", 5, f"GR is {g['light_deflection_check']['gr_maximum_deflection_mas']} mas; the observed {g['light_deflection_check']['observed_mas']}±{g['light_deflection_check']['observed_sigma_mas']} mas", "GP-B light deflection"),
     ]
     q = load("galileo2018")
     rows += [

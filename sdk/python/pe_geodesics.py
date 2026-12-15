@@ -137,10 +137,11 @@ def _refine(rule, reference, floor=0, first=16, limit=2048):
     The rule integrates a departure from a flat or Newtonian 'reference' value.
     Converged means: two successive orders agree to TOLERANCE relative to the
     departure (or to 'floor' when the departure is one small part of a larger
-    effect), or the departure is zero to the working precision.
+    effect), or the departure is zero to the working precision, taken as
+    1e-30 of the reference at the default 50 digits.
     """
     previous, order = None, first
-    nothing = abs(reference) * mp.mpf(10) ** (15 - mp.mp.dps)
+    nothing = abs(reference) * mp.mpf(10) ** (20 - mp.mp.dps)
     while order <= limit:
         value = rule(order)
         if previous is not None and abs(value - previous) <= max(TOLERANCE * max(abs(value), abs(previous), floor), nothing):
@@ -209,8 +210,8 @@ def _periapsis(metric, b, guess):
 
 def _excess_angle(metric, b, r0, s_end, floor=0):
     """Azimuth swept between the turning point r0 and r = r0 / cos(s_end), minus its flat value s_end."""
-    if s_end == 0:
-        return mp.mpf(0)
+    if s_end < mp.mpf(10) ** -15:
+        return mp.mpf(0)            # the observer sits at the turning point; the leg is empty
 
     def integrand(s):
         cosine = mp.cos(s)
@@ -218,7 +219,7 @@ def _excess_angle(metric, b, r0, s_end, floor=0):
         A, B, C = metric.A(r), metric.B(r), metric.C(r)
         return mp.sqrt(B / C / (C / (A * b * b) - 1)) * r0 * mp.sin(s) / (cosine * cosine) - 1
 
-    return _refine(lambda order: _gauss_legendre(integrand, mp.mpf(0), s_end, order), s_end, floor)
+    return _refine(lambda order: _gauss_legendre(integrand, mp.mpf(0), s_end, order), mp.pi / 2, floor)
 
 
 @_precise
