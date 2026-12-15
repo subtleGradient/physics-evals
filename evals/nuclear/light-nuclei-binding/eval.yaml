@@ -1,0 +1,54 @@
+id: nuclear/light-nuclei-binding
+title: Binding energies of the light nuclei, A <= 16 (AME2020)
+question: >
+  The same question as for heavy nuclei, where no bulk argument helps: how much
+  energy binds the deuteron, the triton, helium-3, the alpha particle and every
+  other nucleus up to oxygen-16?  The theory is told Z and N.
+observable: nucleus.binding_energy
+inputs:
+  Z: number of protons
+  N: number of neutrons
+outputs:
+  binding_energy_mev:
+    unit: MeV
+    meaning: total binding energy B = Z*M(1H) + N*M(n) - M(atom), in MeV (positive for a bound system)
+    prior: {kind: uniform, lo: 0.0, hi: 150.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Experimental errors only (0.4 eV for the deuteron, 0.9 eV for helium-4, up to
+    0.5 MeV for the broadest resonances).  As in nuclear/ame2020-binding-energies
+    the strict verdict of every model is expected to be FAIL; closeness ranks
+    accuracy (constant residuals of 1 MeV would give 33%, 0.1 MeV 55%, 1 keV 84%), and the
+    "stated" verdict says whether a theory's own declared error covers its
+    residuals.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw for every
+  eval of the pack; a case that involves several nuclides is held out if any of them is.
+probes_note: >
+  No jitter probe (integer inputs).  Off-grid questions: the five A <= 16 nuclides that AME lists
+  only with an estimated mass, and three (Z, N) that are in no table.
+data:
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: https://www-nds.iaea.org/amdc/ (mass_1.mas20.txt)
+    cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
+theory_laden:
+  - "Atomic masses: B contains the electron-binding difference between the atom and Z hydrogen atoms
+    (65 eV for helium, 1.9 keV for oxygen).  Far below any theory's accuracy here, but far above the
+    experimental error."
+  - The masses are the output of the AME least-squares adjustment (Penning-trap ratios, reaction and decay
+    energies), which assumes relativistic kinematics and E = mc^2.
+  - "All 71 experimental entries with 2 <= A <= 16 are used, including 30 ground states that are unbound
+    to particle emission (4H, 5He, 5Li, 8Be, 9B, ...).  For a broad resonance the 'mass' depends on the
+    convention used to define the resonance energy; AME's uncertainty (up to 0.5 MeV) reflects the
+    measurement, not that ambiguity."
+  - Errors are treated as uncorrelated between nuclides; in AME the light masses are strongly linked
+    through a few precisely measured reactions.
+  - "The boundary A <= 16 is a convention of this suite (p-shell and below), fixed before any theory was run."
+status_quo_note: >
+  Ab initio few-body calculations with two- and three-nucleon forces fitted to NN scattering and to the
+  A = 3, 4 binding energies reproduce these to about 1%; they are too heavy to run here.  A mass formula
+  is outside its domain.

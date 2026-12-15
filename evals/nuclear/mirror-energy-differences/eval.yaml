@@ -1,0 +1,53 @@
+id: nuclear/mirror-energy-differences
+title: Binding-energy differences of mirror nuclei (AME2020)
+question: >
+  Exchange the protons and neutrons of a nucleus.  By how much does the binding
+  energy change?  The first case is the triton against helium-3 (0.764 MeV).
+  The theory is told Z and N of the neutron-rich partner.
+observable: nucleus.mirror_binding_difference
+inputs:
+  Z: number of protons of the neutron-rich partner (Z < N)
+  N: number of neutrons of the neutron-rich partner
+outputs:
+  mirror_difference_mev:
+    unit: MeV
+    meaning: B(Z, N) - B(N, Z) in MeV, with B the AME binding energy; positive when the neutron-rich partner is more bound
+    prior: {kind: uniform, lo: 0.0, hi: 50.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Experimental errors only (1 eV for A = 3, median 5 keV).  The strong
+    interaction nearly cancels in this difference, which is why it is sharp: what is
+    left is the electrostatic energy and whatever breaks charge symmetry.  Strict FAIL
+    is expected of every model at keV precision; closeness ranks them (constant residuals of
+    1 MeV would give 30%, 0.3 MeV 45%, 0.1 MeV 59%).
+counts: false
+counts_note: >
+  Differences of masses that nuclear/ame2020-binding-energies and nuclear/light-nuclei-binding already
+  count; shown for what it isolates, not summed into the totals.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw for every
+  eval of the pack; a case that involves several nuclides is held out if any of them is.
+probes_note: >
+  No jitter probe (integer inputs).  Off-grid questions: mirror pairs of which at least one member has
+  no experimental mass.
+data:
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: https://www-nds.iaea.org/amdc/ (mass_1.mas20.txt)
+    cite: Huang et al., Chin. Phys. C 45, 030002 (2021); Wang et al., Chin. Phys. C 45, 030003 (2021)
+theory_laden:
+  - "Atomic masses: B(Z,N) - B(N,Z) = M(N,Z) - M(Z,N) + (N - Z) [M(n) - M(1H)], so the neutron-hydrogen mass
+    difference has been taken out and the electron-binding difference of the two atoms is left in (below 1 keV
+    for A = 3, a few keV at A = 60)."
+  - Masses from the AME least-squares adjustment (relativistic kinematics, E = mc^2).
+  - All 112 pairs with both members experimental are used (A = 3 to 75, N - Z = 1 to 5), including pairs
+    whose proton-rich member is unbound to proton emission, where the mass is a resonance energy
+    (Thomas-Ehrman shifts of several hundred keV are real physics, not an artefact).
+  - Errors of the two masses are added in quadrature as if independent.
+status_quo_note: >
+  Standard practice: the Coulomb energy of a uniformly charged sphere with exchange and finite-size
+  corrections leaves the Nolen-Schiffer anomaly of 5 to 10 percent, attributed to charge-symmetry
+  breaking in the nuclear force and fitted by one or two extra numbers.

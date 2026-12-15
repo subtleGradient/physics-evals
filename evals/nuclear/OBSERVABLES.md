@@ -1,0 +1,13 @@
+# Observable registry — nuclear pack
+
+Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Z and N are plain counts (integers);
+energies in MeV, lengths in fm. "B" is the AME binding energy defined with atomic masses,
+B(Z, N) = Z·M(¹H) + N·M(n) − M(atom).
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `nucleus.binding_energy` | `Z`, `N` | `binding_energy_mev` (total B, positive when bound) | nuclear/ame2020-binding-energies (A ≥ 17), nuclear/light-nuclei-binding (A ≤ 16) |
+| `nucleus.charge_radius` | `Z`, `N` | `charge_radius_fm` (rms radius of the charge distribution) | nuclear/charge-radii |
+| `nucleus.mirror_binding_difference` | `Z`, `N` of the neutron-rich partner (Z < N) | `mirror_difference_mev` = B(Z,N) − B(N,Z) | nuclear/mirror-energy-differences |
+| `nucleus.separation_energies` | `Z`, `N` | `s_n_mev` = B(Z,N) − B(Z,N−1), `s_p_mev` = B(Z,N) − B(Z−1,N); a case may ask for one or both | nuclear/separation-energies |
+| `nucleus.shell_gaps` | `Z`, `N` | `gap_2n_mev` = 2B(Z,N) − B(Z,N−2) − B(Z,N+2), `gap_2p_mev` = 2B(Z,N) − B(Z−2,N) − B(Z+2,N); a case may ask for one or both | nuclear/shell-gaps |
