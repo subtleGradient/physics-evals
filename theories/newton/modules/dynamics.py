@@ -11,8 +11,7 @@ from pe_theory import Abstain, observable
 @observable("gw.speed")
 def gw_speed(inputs, ctx):
     """Action at a distance: a change in the source is felt everywhere at the same absolute time.
-    The signal takes no time, so c/v - 1 = -1 exactly (Laplace's bound from the Moon's motion
-    was already v > 7e6 c)."""
+    The signal takes no time, so c/v - 1 = -1 exactly."""
     return {"c_over_vgw_minus_1": -1.0}
 
 

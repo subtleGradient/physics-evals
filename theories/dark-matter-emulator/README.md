@@ -10,8 +10,9 @@ Not one theory but the common core of a class. Two postulates:
   alone.
 
 P1 is what a relativistic completion of modified dynamics has to achieve to
-pass lensing. P2 is what such completions did when the enhanced potential
-lives in an extra metric or field that only matter couples to. Together they
+pass lensing. P2 is what follows if the enhanced potential lives in an extra
+metric or field that matter and light couple to and gravitational waves do
+not. Together they
 make a sharp prediction: a gravitational wave and a flash of light that cross
 a galaxy together do not stay together.
 

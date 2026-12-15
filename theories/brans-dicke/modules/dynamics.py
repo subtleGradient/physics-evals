@@ -57,8 +57,8 @@ def self_gravity(inputs, ctx):
 
 @observable("gravity.constant_drift")
 def constant_drift(inputs, ctx):
-    """Matter-dominated, spatially flat solution of the Brans-Dicke cosmological equations (Brans &
-    Dicke 1961; verified symbolically in derivations/bd_cosmology.py):
+    """Matter-dominated, spatially flat power-law solution of the Brans-Dicke cosmological equations
+    (verified symbolically in derivations/bd_cosmology.py; no source on this machine prints it):
         a ~ t^p, phi ~ t^q, p = (2 omega + 2)/(3 omega + 4), q = 2/(3 omega + 4),
     so G-dot/G = -phi-dot/phi = -q/t = -(q/p) H = -H/(1 + omega).  The sensitivity of the Sun and of the
     Earth to phi is 1e-6 and below, so the same rate governs both orbits.  With a cosmological

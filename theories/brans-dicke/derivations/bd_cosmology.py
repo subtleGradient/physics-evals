@@ -2,7 +2,9 @@
 """Check of the power-law cosmological solution used for gravity.constant_drift.
 
 Brans-Dicke equations for a spatially flat Friedmann universe filled with pressureless matter
-(units 8 pi = c = 1 absorbed in rho):
+(units 8 pi = c = 1 absorbed in rho).  They are written here from memory of their standard form;
+no source on this machine prints them, and the gravity.constant_drift observable that rests on
+them is declared 'postulated':
 
     (1)  phi'' + 3 H phi' = rho / (2 omega + 3)
     (2)  H^2 = rho / (3 phi) - H phi'/phi + (omega/6) (phi'/phi)^2

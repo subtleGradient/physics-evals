@@ -32,8 +32,10 @@ in ω = 5.
   library. The exact static solution of the theory is not in a source on this
   machine, so nothing is claimed for strong fields except the black-hole
   statement Will quotes.
-- Ġ/G is the textbook power-law solution for pressureless matter, checked
-  symbolically in `derivations/bd_cosmology.py`. The real universe has a
+- Ġ/G is the power-law solution for pressureless matter, derived and checked
+  symbolically in `derivations/bd_cosmology.py` (the field equations used there
+  are written from memory of the standard form; no source on this machine
+  prints them). The real universe has a
   cosmological constant, and the present rate then depends on how vacuum
   energy is coupled to the scalar; it stays of order H₀/ω. The observable is
   declared `postulated` for that reason. Even a rate seven times smaller fails

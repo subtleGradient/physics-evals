@@ -21,7 +21,7 @@ def gw_speed(inputs, ctx):
 @observable("gw.potential_delay")
 def potential_delay(inputs, ctx):
     """In the geometric-optics limit a gravitational wave follows null geodesics of the background
-    metric, as light does (Isaacson 1968): both are delayed by 2 (GM/c^3) ln(D/r) on this path, and
+    metric, as light does: both are delayed by 2 (GM/c^3) ln(D/r) on this path, and
     the difference vanishes for any potential."""
     return {"gw_minus_light_delay_s": 0.0}
 
@@ -58,14 +58,14 @@ def advance_per_radian(inputs, ctx):
 
 
 def total_mass_from_advance(n, e, k):
-    """First post-Newtonian two-body problem (Robertson 1938; Damour & Deruelle 1985):
+    """First post-Newtonian two-body problem (Damour & Deruelle 1986, as used by Weisberg & Huang 2016, Eq. 16):
     k = 3 (M n)^(2/3) / (1 - e^2), solved for M."""
     return (k * (1.0 - e * e) / 3.0) ** (3.0 / 2.0) / n
 
 
 def companion_from_einstein_delay(n, e, total, gamma):
     """gamma = e n^(-1/3) M^(-4/3) m_c (m_p + 2 m_c): time dilation plus redshift of the pulsar clock in
-    the field of the companion (Blandford & Teukolsky 1976).  With m_p + 2 m_c = M + m_c this is a
+    the field of the companion (Blandford & Teukolsky 1976; Weisberg & Huang 2016, Eq. 17).  With m_p + 2 m_c = M + m_c this is a
     quadratic for m_c."""
     product = gamma * total ** (4.0 / 3.0) * n ** (1.0 / 3.0) / e
     return (math.sqrt(total ** 2 + 4.0 * product) - total) / 2.0

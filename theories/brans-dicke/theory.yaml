@@ -2,7 +2,7 @@ name: brans-dicke
 version: "0.1"
 kind: alternative
 summary: >
-  The scalar-tensor theory of Jordan, Fierz, Brans and Dicke (1961): the metric of general relativity plus
+  The scalar-tensor theory of Jordan, Fierz, Brans and Dicke: the metric of general relativity plus
   one massless scalar field that sets the local value of the gravitational constant, with one coupling
   omega.  Matter couples to the metric alone, so all laboratory physics is as in general relativity; the
   scalar shows up as a weaker bending of light, a Nordtvedt effect, a drifting G and dipole radiation.
@@ -22,4 +22,4 @@ parameters:
       p.42); dynamics/llr-nordtvedt gives omega > 1/(9e-4) ~ 1,100 at two sigma; dynamics/g-dot a few thousand.
 references:
   - "C. M. Will, arXiv:1403.7377: Sec. 3.3.2 and Table 3 (PPN parameters), p.46 (Nordtvedt parameter), Sec. 5.4 and Table 6 (binaries)"
-  - "C. Brans and R. H. Dicke, Phys. Rev. 124, 925 (1961), as cited there"
+  - "The original papers are not on this machine and are not used: every formula implemented is from Will's review or derived in derivations/."
