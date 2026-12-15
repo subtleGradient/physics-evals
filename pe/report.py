@@ -70,7 +70,8 @@ def summarise(results):
                        for k in ("determinism", "unit_covariance", "continuity")},
             "probe_detail": probes, "seconds": t.get("theory_seconds"), "cells": cells,
             "no_holdout": no_holdout, "fitted_on_test": t.get("fitted_on_test", []),
-            "sandboxed": t.get("sandboxed"), "fatal": t.get("fatal"),
+            "sandboxed": t.get("sandboxed"), "sandbox": t.get("sandbox"), "sandbox_leaks": t.get("sandbox_leaks") or [],
+            "fatal": t.get("fatal"),
         })
     rows.sort(key=lambda r: (KIND_ORDER.get(r["kind"], 9), -r["overall_skill"], r["label"]))
     return rows
@@ -171,6 +172,10 @@ def markdown(results):
                          f"test data that score {', '.join(r['no_holdout'])} (no holdout there).")
         if r["sandboxed"] is False:
             notes.append(f"- `{r['label']}` ran without the sandbox.")
+        elif r["sandbox"] not in (None, "bubblewrap") or r["sandbox_leaks"]:
+            notes.append(f"- `{r['label']}` ran under the weaker sandbox ({r['sandbox']}): files are confined, "
+                         f"but the network, other processes and system tables of constants are not hidden"
+                         + (f"; canary: {', '.join(r['sandbox_leaks'])}" if r["sandbox_leaks"] else "") + ".")
         libraries = r["static"].get("constant_libraries")
         if libraries:
             notes.append(f"- `{r['label']}` refers to a library of tabulated constants ({', '.join(libraries)}).")

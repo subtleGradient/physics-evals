@@ -22,13 +22,38 @@ import numpy as np
 from . import adapter
 
 
-def _h(ask, mu, r, rg):
+def _h(ask, mu, r, rg, with_gtt=False):
     m = ask("gravity.static_metric", mu=mu, r=r)
     A = 1.0 + np.asarray(m["dA"], dtype=float)
     C = 1.0 + np.asarray(m["dC"], dtype=float)
     with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
         h = np.where((A > 0) & (C > 0), C * r * r / A, np.nan) / (rg * rg)
-    return h
+    return (h, A) if with_gtt else h
+
+
+def _touching_zero(ask, mu, r, A, rg):
+    """Index of the first grid point at or inside a radius where g_tt touches zero without
+    changing sign (a degenerate point the grid would otherwise step over, so that whether it
+    is seen would depend on where the samples happen to fall).  None if there is none."""
+    finite = np.where(np.isfinite(A), A, np.inf)
+    k = int(np.argmin(finite))
+    if not (0 < k < A.size - 1) or finite[k] > 1.0e-2:
+        return None
+    if not np.isfinite(A[k]) or A[k] <= 0.0:
+        return None                                       # the grid itself sees the boundary
+    lo, hi = float(r[k + 1]), float(r[k - 1])            # r decreases with index
+    for _ in range(60):                                   # ternary search for the minimum of g_tt
+        a, b = lo + (hi - lo) / 3.0, hi - (hi - lo) / 3.0
+        ga, gb = (_h(ask, mu, np.array([a, b]), rg, with_gtt=True)[1]).tolist()
+        if not (np.isfinite(ga) and np.isfinite(gb)):
+            return k, (a if not np.isfinite(ga) else b)
+        if ga < gb:
+            hi = b
+        else:
+            lo = a
+    middle = 0.5 * (lo + hi)
+    smallest = float(_h(ask, mu, np.array([middle]), rg, with_gtt=True)[1][0])
+    return (k, middle) if (not np.isfinite(smallest) or smallest < 1.0e-10) else None
 
 
 @adapter(provides="gravity.shadow.diameter", requires=["gravity.static_metric"],
@@ -41,7 +66,13 @@ def shadow_from_static_metric(ask, const, mu):
     # Scan inwards from 1000 r_g; stop at the first radius where the metric is no longer static
     # (g_tt >= 0) or not finite.  The outermost local minimum of h is the photon sphere.
     r = rg * np.logspace(3.0, -3.0, 2401)
-    h = _h(ask, mu, r, rg)
+    h, gtt = _h(ask, mu, r, rg, with_gtt=True)
+    touch = _touching_zero(ask, mu, r, gtt, rg)
+    edge = None
+    if touch is not None:
+        k, r_zero = touch
+        h[k if r[k] <= r_zero else k + 1:] = np.nan      # the metric is degenerate at r_zero: a boundary
+        edge = float(_h(ask, mu, np.array([r_zero * (1.0 + 1.0e-7)]), rg)[0])   # h just outside it
     bad = np.flatnonzero(~np.isfinite(h))
     stop = bad[0] if bad.size else h.size
     hv = h[:stop]
@@ -52,6 +83,8 @@ def shadow_from_static_metric(ask, const, mu):
         if stop < h.size:
             # The metric stops being static (or finite) at a boundary and h only falls towards it:
             # a ray with b^2 below h(boundary) has no turning point outside and ends on the boundary.
+            if edge is not None and np.isfinite(edge):
+                return {"diameter_rg": 2.0 * float(np.sqrt(min(edge, hv[-1])))}
             lo, hi, value = r[stop], r[stop - 1], hv[-1]          # bracket the boundary, then close in
             for _ in range(3):
                 fine = np.linspace(hi, lo, 201)

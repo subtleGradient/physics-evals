@@ -97,4 +97,7 @@ def check(results=None):
                                 f"({row['probe_detail'].get('failures', [])[:3]})")
         if row["sandboxed"] is False:
             problems.append(f"{label}: ran without the sandbox")
+        elif row.get("sandbox") not in (None, "bubblewrap") or row.get("sandbox_leaks"):
+            problems.append(f"{label}: ran under the weaker sandbox ({row.get('sandbox')}; "
+                            f"canary: {row.get('sandbox_leaks')})")
     return problems

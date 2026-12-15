@@ -171,7 +171,15 @@ def fit(theory, evals, seed=0, log=lambda *_: None):
         covariance = _covariance(objective, np.array(best.x, dtype=float), bounds, best.fun)
         n_fit = sum(ev.y.size if ev.fit_mask is None else int(np.sum(ev.fit_mask)) for ev in evs)
         from scipy import stats as _stats
-        train_passed = bool(_stats.chi2.sf(best.fun, max(n_fit - k, 1)) >= min(ev.pass_p for ev in evs))
+        # judged on the covered points' own chi2, not on the objective (which penalises coverage)
+        plain = 0.0
+        for ev in evs:
+            try:
+                plain += ev.evaluate_theory(theory, "fit").chi2
+            except (TheoryDeclined, TheoryError, ValueError):
+                plain = float("inf")
+        train_passed = bool(math.isfinite(plain)
+                            and _stats.chi2.sf(plain, max(n_fit - k, 1)) >= min(ev.pass_p for ev in evs))
         for p, xi in zip(group, best.x):                 # the Hessian probe moved the parameters
             theory.params[p.name] = _from_x(p, float(xi))
         if covariance is not None:

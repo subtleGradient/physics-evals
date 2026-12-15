@@ -429,13 +429,19 @@ class Theory:
             raise TheoryError(f"{self.label}: {capability}: {reply.get('error')}\n{reply.get('trace', '')}")
         # Everything a theory reports about itself is text from an untrusted program that ends
         # up in published tables: keep only known names, and flatten free text.
-        for statement in reply.get("assumptions") or []:
-            statement = " ".join(str(statement).split()).replace("|", "/").replace("`", "'")[:300]
-            self.stats["assumptions"].setdefault(capability, [])
-            if statement not in self.stats["assumptions"][capability] and len(self.stats["assumptions"][capability]) < 8:
-                self.stats["assumptions"][capability].append(statement)
-        self.stats["const"].update(n for n in reply.get("used_const") or [] if n in constants.CODATA)
-        self.stats["params"].update(n for n in reply.get("used_params") or [] if n in self.params)
+        try:
+            for statement in list(reply.get("assumptions") or []):
+                statement = " ".join(str(statement).split()).replace("|", "/").replace("`", "'")[:300]
+                self.stats["assumptions"].setdefault(capability, [])
+                if statement not in self.stats["assumptions"][capability] \
+                        and len(self.stats["assumptions"][capability]) < 8:
+                    self.stats["assumptions"][capability].append(statement)
+            self.stats["const"].update(n for n in reply.get("used_const") or []
+                                       if isinstance(n, str) and n in constants.CODATA)
+            self.stats["params"].update(n for n in reply.get("used_params") or []
+                                        if isinstance(n, str) and n in self.params)
+        except (TypeError, AttributeError) as error:
+            raise TheoryError(f"{self.label}: {capability}: malformed reply: {error}")
         raw = reply.get("outputs")
         if not isinstance(raw, dict):
             raise TheoryError(f"{self.label}: {capability}: reply has no outputs object")

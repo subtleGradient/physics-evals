@@ -138,12 +138,15 @@ def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print)
         for ev in evs:
             results[ev.id] = _score_one(theory, ev, fit_report)
         score_stats = {"calls": theory.stats["calls"], "seconds": theory.stats["seconds"]}
-        probe_report = probes.probe(theory, covered) if do_probes else None
+        # Which questions get probed must not be knowable in advance; the seed is recorded so
+        # that a run can be repeated (PE_PROBE_SEED).
+        probe_seed = int(os.environ.get("PE_PROBE_SEED") or int.from_bytes(os.urandom(4), "little"))
+        probe_report = probes.probe(theory, covered, seed=probe_seed) if do_probes else None
         manifest = theory.manifest
         return {
             "label": theory.label, "id": manifest.id, "variant": variant, "name": manifest.name,
             "kind": manifest.kind, "summary": manifest.summary, "sandboxed": theory.proc.sandboxed,
-            "sandbox": theory.proc.sandbox, "sandbox_leaks": theory.proc.leaks,
+            "sandbox": theory.proc.sandbox, "sandbox_leaks": theory.proc.leaks, "probe_seed": probe_seed,
             "capabilities": sorted(theory.direct), "parameters": fit_report["parameters"],
             "fitted_on": fit_report["fitted_on"], "fitted_on_test": fit_report["fitted_on_test"],
             "fit_evaluations": fit_report["evaluations"], "fit_seconds": round(fit_seconds, 3),
