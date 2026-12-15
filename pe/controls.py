@@ -6,8 +6,10 @@
    can pass is not a test either (evals with 'reference: null' are declared
    open problems and are exempt).
 3. The lookup theory, which has memorised the answers, passes on score and is
-   caught by the integrity columns.  If it were not caught, neither would a
-   subtler table be.
+   caught by the probes and by its size.  The lookup-smart theory, a careful
+   table built to pass every probe, passes on score and is caught by its size
+   alone: more typed digits than the reference by orders of magnitude, and
+   fewer bits explained per bit.
 4. No other theory trips an integrity probe.
 """
 from __future__ import annotations
@@ -28,7 +30,7 @@ def check(results=None):
     theories = results["theories"]
     if not results.get("evals"):
         return ["no evals were run"]
-    for required in ("noise", "lookup", "standard"):
+    for required in ("noise", "lookup", "lookup-smart", "standard"):
         if required not in rows:
             problems.append(f"the {required} theory is missing from the results; the controls cannot be checked")
     for eval_id, e in results["evals"].items():
@@ -61,13 +63,28 @@ def check(results=None):
                             f"reference's {reference_rows['counts']['pass']}; regenerate it (tools/make_lookup*.py)")
         if reference_rows:
             for eval_id, cell in table["cells"].items():
-                if cell["status"] in ("fail", "error") and reference_rows["cells"][eval_id]["status"] == "pass":
+                reference_cell = reference_rows["cells"][eval_id]
+                # a pass within the reference's own parameter uncertainty is not a pass for its
+                # table, which has the central values and no parameters
+                if cell["status"] in ("fail", "error") and reference_cell["status"] == "pass"                         and not reference_cell.get("via_slack"):
                     problems.append(f"{name}: fails {eval_id}, which the reference passes; the table is stale")
         tripped = [k for k, ok in table["probes"].items() if ok is False]
         if name == "lookup" and not tripped:
             problems.append("lookup: no integrity probe caught the plain memorised table")
-        if table["compression"] is not None and table["compression"] >= 1.0:
+        if name == "lookup-smart":
+            for probe_name, ok in table["probes"].items():
+                if ok is not True:
+                    problems.append(f"lookup-smart: the careful table must pass every probe and '{probe_name}' "
+                                    f"{'failed' if ok is False else 'did not run'} "
+                                    f"({table['probe_detail'].get('failures', [])[:3]}); regenerate it "
+                                    "(tools/make_lookup_smart.py)")
+        if table["compression"] is None or table["compression"] >= 1.0:
             problems.append(f"{name}: the memorised table compresses the data; the description-length column is broken")
+        if reference_rows and table["compression"] is not None and reference_rows["compression"] is not None \
+                and table["compression"] >= reference_rows["compression"]:
+            problems.append(f"{name}: bits explained per bit ({table['compression']:.3f}) is not below the "
+                            f"reference's ({reference_rows['compression']:.3f}); the column does not separate "
+                            "a table from a derivation")
         if reference_rows and table["typed_digits"] <= 10 * max(reference_rows["typed_digits"], 1):
             problems.append(f"{name}: typed digits ({table['typed_digits']}) do not stand out against the "
                             f"reference ({reference_rows['typed_digits']}); the size columns are not catching it")

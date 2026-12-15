@@ -1,0 +1,10 @@
+id: lookup-smart
+name: A table that memorised the answers and was written to pass the probes
+kind: control
+summary: >
+  The reference theory's answers to the questions the evals ask, stored in
+  natural units (so the units probe passes) with first derivatives (so the
+  continuity probe passes).  Written by the red team (tools/make_lookup_smart.py,
+  docs/REDTEAM.md).  It passes on score wherever the reference does and passes
+  all three probes.  It exists to show what then remains: it needs thousands of
+  typed digits and explains less than one bit of data per bit of itself.

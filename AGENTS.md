@@ -16,8 +16,8 @@ anything. Then:
    unit system; the units probe will re-ask in another.
 5. **Every new eval must hold the controls**: noise fails it, the reference
    passes it (or `reference: null` with the reason). `python3 -m pe check`.
-6. **After an eval changes**, regenerate the lookup control:
-   `python3 tools/make_lookup.py`.
+6. **After an eval changes**, regenerate both lookup controls:
+   `python3 tools/make_lookup.py && python3 tools/make_lookup_smart.py`.
 7. **Commit results with the change that produced them**: `results/latest.json`,
    `results/history.jsonl`, `LEADERBOARD.md`, `results/skill-matrix.png`.
    `python3 -m pe diff` before committing; explain any regression in the

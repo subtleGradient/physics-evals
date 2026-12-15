@@ -74,10 +74,10 @@ trend, not on the value.
 |---|---|---|
 | `noise` | right shape, random content | fails every eval |
 | `lookup` | the reference's answers keyed on the exact questions | units and continuity probes; size |
-| `lookup-smart` | the same table in natural units with interpolation (written by the red team to pass every probe) | size only: typed digits and bits per bit |
+| `lookup-smart` | the same table in natural units, answering from the nearest entry to first order in each input (written by the reviewers to pass every probe) | size only: typed digits, and bits per bit below the reference's |
 
 `python3 -m pe check` fails if any of these stops holding. The tables are
-regenerated when evals change (`tools/make_lookup.py`).
+regenerated when evals change (`tools/make_lookup.py`, `tools/make_lookup_smart.py`).
 
 ## What none of this catches
 
