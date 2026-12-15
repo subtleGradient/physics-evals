@@ -98,12 +98,26 @@ def fewest_decimals(value, rise, tolerance):
     return float(value)
 
 
-def report(theory, loaded, fitted_on, **values):
+def depends_on(theory, evaluation, values, shifted):
+    """Does the chi2 of this eval change noticeably (by 0.01 and by a thousandth of itself) when the
+    fitted numbers move to 'shifted'?"""
+    here, there = theory.chi2(evaluation, **values), theory.chi2(evaluation, **shifted)
+    return here is not None and abs(here[0] - there[0]) > max(1e-2, 1e-3 * abs(here[0]))
+
+
+def report(theory, loaded, fitted_on, shifted, **values):
+    """chi2 of every eval at the declared values; 'shifted' is another parameter point, used to tell
+    which evals the fitted numbers actually enter."""
     print("\nchi2 of every cosmology eval at the declared values:")
     for eval_id, evaluation in loaded.items():
         score = theory.chi2(evaluation, **values)
         if score is None:
             print(f"  {eval_id:38s} not answered")
             continue
-        role = "fitted on this" if eval_id in fitted_on else ("counted, but no free parameter enters" if evaluation.spec.get("counts", True) else "out of sample (uncounted)")
+        if not depends_on(theory, evaluation, values, shifted):
+            role = "no fitted number enters" + ("" if evaluation.spec.get("counts", True) else " (uncounted)")
+        elif eval_id in fitted_on:
+            role = "fitted on this"
+        else:
+            role = "out of sample (uncounted)"
         print(f"  {eval_id:38s} chi2 = {score[0]:9.2f}  dof = {score[1]:5d}   {role}")

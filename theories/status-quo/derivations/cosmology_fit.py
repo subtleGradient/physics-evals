@@ -73,7 +73,8 @@ def main():
     print(f"  distance-ladder chi2 at that point: {theory.chi2(ladder, Omega_m=other['Omega_m'], H0_km_s_mpc=other['H0'])[0]:.2f};"
           f" at the joint fit: {theory.chi2(ladder, Omega_m=result['Omega_m'], H0_km_s_mpc=result['H0'])[0]:.2f}")
 
-    fit_tools.report(theory, loaded, fitted_on, Omega_m=declared_m, H0_km_s_mpc=declared_h)
+    fit_tools.report(theory, loaded, fitted_on, {"Omega_m": declared_m + 0.01, "H0_km_s_mpc": declared_h + 1.0},
+                     Omega_m=declared_m, H0_km_s_mpc=declared_h)
 
     print("\nfor the record, Omega_m preferred by each shape eval alone (scale profiled, H0 irrelevant):")
     for eval_id, evaluation in loaded.items():

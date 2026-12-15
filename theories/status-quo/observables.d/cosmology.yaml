@@ -41,6 +41,11 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: H0 and Omega_m fitted
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [expansion of a black body with photon number conserved]
+    note: T(z) = T_cmb (1 + z), no parameter
   cosmo.cmb_acoustic_scale:
     status: fitted
     module: modules/cosmology.py

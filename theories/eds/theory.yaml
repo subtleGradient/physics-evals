@@ -44,6 +44,10 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: distances over the computed sound horizon at the drag epoch
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: T(z) = T_cmb (1 + z), no parameter
   cosmo.primordial_spectrum:
     status: postulated
     module: modules/cosmology.py

@@ -3,16 +3,17 @@
 Run on 2026-12-15 against the evals as committed with this file.
 
 ```
-joint fit on cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
-  Omega_m = 0.2950 +- 0.0061      H0 = 68.846 +- 0.437 km/s/Mpc      chi2 = 93.33
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
+  Omega_m = 0.2950 +- 0.0061      H0 = 68.846 +- 0.437 km/s/Mpc      chi2 = 117.97
   (H0 moves by -0.71 for +0.01 in Omega_m; at fixed Omega_m it is fixed to +- 0.041)
   declared (rounded): Omega_m = 0.295, H0_km_s_mpc = 68.85   (chi2 rises by 0.002)
 
 the same fit without cosmology/shoes-distance-ladder:
-  Omega_m = 0.3099 +- 0.0071      H0 = 67.816 +- 0.472      chi2 = 64.88
+  Omega_m = 0.3099 +- 0.0071      H0 = 67.816 +- 0.472      chi2 = 89.51
   distance-ladder chi2 at that point: 34.12; at the joint fit: 23.79
 
 chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
   cosmology/cosmic-chronometers          chi2 =      6.33  dof =    15   fitted on this
   cosmology/des-dovekie                  chi2 =   1637.03  dof =  1819   out of sample (uncounted)
   cosmology/des-dovekie-nodes            chi2 =     21.72  dof =    19   fitted on this

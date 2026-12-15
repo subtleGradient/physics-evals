@@ -1,0 +1,39 @@
+name: tired-light
+version: "0.1"
+kind: historical
+summary: >
+  Tired light in a static Euclidean universe (Zwicky 1929): space does not expand, the universe looks the same
+  at all times, and the redshift is a loss of photon energy in proportion to the distance travelled,
+  1 + z = exp(H0 d / c).  Kept as a calibrated failure: it is the simplest way to have a redshift without
+  expansion, and it is excluded by the dimming and time dilation of supernovae and by the temperature of the
+  microwave background in the past.
+command: [python3, main.py]
+constants: [c, T_cmb]
+parameters:
+  - name: H0_km_s_mpc
+    value: 70.6
+    status: fitted
+    fitted_on: [cosmology/shoes-distance-ladder]
+    note: >
+      rate of energy loss per unit distance, expressed as a Hubble constant in km/s/Mpc; the theory's only
+      number.  Fitted by derivations/fit_h0.py under the pack's common rule (every counted cosmology eval the
+      theory answers); only the Cepheid distance ladder constrains it: 70.6 +- 1.0.
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    note: d_L = (c/H0) ln(1 + z) sqrt(1 + z); no parameter, the absolute magnitude is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with the fitted H0
+  cosmo.bao:
+    status: derived
+    module: modules/cosmology.py
+    note: transverse distance (c/H0) ln(1 + z), radial distance per unit redshift (c/H0)/(1 + z); the ruler is profiled by the eval
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: a universe that is the same at all times has the same radiation temperature at all redshifts
+references:
+  - Zwicky 1929, Proc. Natl. Acad. Sci. 15, 773 ("On the red shift of spectral lines through interstellar space")

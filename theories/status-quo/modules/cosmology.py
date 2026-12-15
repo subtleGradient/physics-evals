@@ -65,6 +65,13 @@ def bao_absolute(inputs, ctx):
     return outputs, {"sigma": {"distance_over_rd": EARLY_ACCURACY * outputs["distance_over_rd"]}}
 
 
+@observable("cosmo.cmb_temperature")
+def cmb_temperature(inputs, ctx):
+    """Black-body radiation in an expanding universe with photon number conserved cools adiabatically:
+    every wavelength stretches with the scale factor, so T(z) = T0 (1 + z).  No parameter."""
+    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
+
+
 @observable("cosmo.primordial_spectrum")
 def primordial_spectrum(inputs, ctx):
     """Base Lambda-CDM initial conditions: a power law with a fitted tilt, and no tensor modes.

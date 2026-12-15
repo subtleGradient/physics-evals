@@ -7,7 +7,7 @@ summary: >
   curvature parameter Omega_k = 1.  No shape parameter.  Kept as a calibrated failure: the zero-acceleration
   baseline that supernovae reject at several sigma.
 command: [python3, main.py]
-constants: [c]
+constants: [c, T_cmb]
 parameters:
   - name: H0_km_s_mpc
     value: 71.7
@@ -30,6 +30,10 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: H0 fitted
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: T(z) = T_cmb (1 + z), no parameter; the origin of the radiation is outside the model
   cosmo.distance_modulus_absolute:
     status: fitted
     module: modules/cosmology.py

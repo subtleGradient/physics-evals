@@ -43,6 +43,12 @@ def bao_absolute(inputs, ctx):
     return answer_bao_absolute(background(ctx), inputs, baryon_photon_ratio(inputs, ctx))
 
 
+@observable("cosmo.cmb_temperature")
+def cmb_temperature(inputs, ctx):
+    """Adiabatic cooling of a black body in an expanding universe: T(z) = T0 (1 + z)."""
+    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
+
+
 @observable("cosmo.primordial_spectrum")
 def primordial_spectrum(inputs, ctx):
     """Scale-invariant initial fluctuations (Harrison 1970; Zel'dovich 1972), the assumption that went
