@@ -50,7 +50,7 @@ data:
     source: http://astroweb.cwru.edu/SPARC/
     cite: Lelli, McGaugh & Schombert 2016, bulge luminosities from the non-parametric decompositions
   - path: data/sparc/adopted.yaml
-    sha256: d8051280c38a031ecd61fd50cb139cd2109ff472e32cb2204c2343bfcbbffe1e
+    sha256: c2ebcb0116d98e87cad66c925a35444f1b7486b314edc2763f49bb489a6fbc95
     source: typed from arXiv:1606.09251 with page references
     cite: Lelli, McGaugh & Schombert 2016
 theory_laden:

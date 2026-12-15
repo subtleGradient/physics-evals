@@ -1,0 +1,71 @@
+id: galaxies/sparc-btfr
+title: Baryonic Tully-Fisher relation (SPARC, Lelli et al. 2019)
+question: >
+  Given the mass of stars and gas in a disk galaxy, how fast does its outer,
+  flat part rotate?
+observable: galaxy.tully_fisher
+counts: false
+inputs:
+  stellar_mass_msun: stellar mass (3.6 micron luminosity at mass-to-light 0.5 for disks, 0.7 for bulges), Msun
+  gas_mass_msun: gas mass, 1.33 x atomic hydrogen, Msun
+  disk_scale_length_kpc: exponential scale length of the stellar disk, kpc
+  radius_outer_kpc: radius of the outermost measured point of the rotation curve, kpc
+  v_baryon_outer_kms: Newtonian circular speed of all visible matter at radius_outer_kpc, at the adopted mass-to-light ratios, km/s
+  redshift: 0 for this eval
+outputs:
+  v_flat_kms:
+    unit: km/s
+    meaning: rotation speed of the flat outer part of the rotation curve
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error on each speed combines the published error with the published
+    mass error moved to the speed axis (see theory_laden); the verdict is a
+    band: PASS up to chi2/dof 2, TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [stellar_mass_msun, gas_mass_msun, v_baryon_outer_kms], rel: 0.001, cases: 4}
+data:
+  - path: data/sparc/BTFR_Lelli2019.mrt
+    sha256: a9b5776f6812398abcec32c21c6c53e5d0bd88c22a708c9f875e49bd12a3a66f
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh, Schombert, Desmond & Katz 2019, MNRAS 484, 3267
+  - path: data/sparc/SPARC_Lelli2016c.mrt
+    sha256: 5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016, AJ 152, 157, Table 1
+  - path: data/sparc/Rotmod_LTG.zip
+    sha256: 0a80cc90714828cc28b7dd57923576714d209f2490328c087c4a4ad607faf588
+    source: http://astroweb.cwru.edu/SPARC/
+    cite: Lelli, McGaugh & Schombert 2016 (only the outermost radius of each curve is used)
+  - path: data/sparc/adopted.yaml
+    sha256: c2ebcb0116d98e87cad66c925a35444f1b7486b314edc2763f49bb489a6fbc95
+    source: typed from arXiv:1606.09251 with page references
+    cite: Lelli, McGaugh & Schombert 2016
+theory_laden:
+  - Baryonic masses assume a 3.6 micron mass-to-light ratio of 0.5 (0.7 for bulges) and gas = 1.33 x HI,
+    with distances from the Hubble flow (H0 = 73 km/s/Mpc) for about half of the galaxies.  The published
+    mass error (0.04 to 0.28 dex) contains the distance error, 0.1 dex of mass-to-light scatter and 10% on the
+    HI flux; we checked that this decomposition reproduces the tabulated e_log(Mb).
+  - "The flat speed is the authors' own summary of each rotation curve (their algorithm is described in
+    Lelli et al. 2016b and 2019, which are not on this machine).  30 of the 153 galaxies of the science sample
+    have no flat speed in the table (Vf = 0) and are absent: rotation curves that are still rising at the last
+    point, mostly dwarfs, are not tested here."
+  - "The mass error acts on an INPUT.  It is moved to the speed with the slope of the observed relation itself
+    (least squares of log V on log M over these 123 galaxies, about 0.27): sigma_logV^2 = (eV / V ln10)^2 +
+    (slope x e_logM)^2.  A theory with a steeper response to mass (Newton: 1/2) is entitled to more, one with
+    a flatter response to less."
+  - The published error on the flat speed includes the inclination error.
+  - "v_baryon_outer_kms comes from the same SPARC Newtonian mass models as galaxies/sparc-rotation-curves (last row
+    of each galaxy's table).  The baryonic masses come from Lelli et al. 2019 and differ from the mass-model
+    totals by up to 0.12 dex for 26 galaxies with bulges; the three mass-like inputs are therefore not exactly
+    consistent with one another."
+  - No intrinsic scatter is added.  A theory that predicts a relation with zero scatter is tested on that.
+  - "counts: false -- the flat speeds are a compression of the same rotation curves that
+    galaxies/sparc-rotation-curves scores point by point."
+status_quo_note: >
+  In Lambda-CDM the relation is not a law but the outcome of galaxy formation: halo mass from abundance
+  matching, halo speed from the virial relation, and a baryonic contribution.  The status-quo theory computes
+  the circular speed of its predicted halo plus the baryons at the outermost measured radius.
