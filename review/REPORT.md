@@ -310,3 +310,9 @@ New, both minor:
   the measurement. It does not change the rows of status-quo, fluid4d or asymmetric-tensor.
 
 Nothing else in the first screen of the scoreboard or in the README misleads, as far as I can see.
+
+---
+
+*Note added by the lead, not by the reviewer (commit 3bd4291, after the reviewer had finished): N1 is
+acted on, the two board pictures frame FAIL cells in dark red and tension cells in orange. N2 is stated
+in the caption of the first table and otherwise unchanged. Neither was re-checked by the reviewer.*
