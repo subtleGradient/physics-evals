@@ -1,0 +1,71 @@
+id: dynamics/binary-pulsar-orbital-decay
+title: Orbital decay of two binary pulsars (PSR B1913+16, PSR J0737-3039A)
+question: >
+  Two neutron stars orbit each other.  Pulse timing gives the period, the eccentricity and the
+  projected size of the orbit, the rate at which the periastron turns, and one more relativistic
+  timing parameter.  At what rate does the orbital period change because of gravity alone?
+observable: binary.orbital_decay
+inputs:
+  orbital_period_d: orbital period P_b, days (of 86400 s, barycentric time)
+  eccentricity: orbital eccentricity (the 'time eccentricity' of the timing model)
+  projected_semi_major_axis_s: x = a_1 sin(i) / c of the timed pulsar's orbit, seconds
+  periastron_advance_deg_per_yr: secular advance of the longitude of periastron, degrees per Julian year (positive in the direction of motion)
+  einstein_delay_s: (PSR B1913+16 only) amplitude gamma of the periodic delay from time dilation and gravitational redshift of the pulsar clock, seconds
+  shapiro_shape: (PSR J0737-3039A only) shape parameter s of the Shapiro delay; in any theory where the delay is logarithmic in the impact parameter it is sin(i)
+  mass_ratio: (PSR J0737-3039A only) R = m_A/m_B = x_B/x_A from the projected orbits of the two pulsars.  Redundant once the two masses are known; offered so that a theory that cannot turn the periastron advance into a mass still has enough (Kepler's law with x, R and sin i)
+outputs:
+  orbital_period_derivative:
+    unit: "1"
+    meaning: dP_b/dt (seconds per second) of the orbit in its own centre-of-mass frame, caused by the gravitational interaction of the two bodies
+    prior: {kind: uniform, lo: -1.0e-11, hi: 1.0e-11}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [orbital_period_d, periastron_advance_deg_per_yr, eccentricity], rel: 0.001, cases: 2}
+data:
+  - path: data/gravity-tests/binary_pulsars.yaml
+    sha256: 721c8181af3552b3d213e8d2954adf66032b24020846a7cd77706f5a08618de2
+    source: typed from arXiv:1606.02744 (Table 2, Sec. 4.1) and arXiv:2112.06795 (Table IV, Eqs. 39-42); checked by evals/gravity/check_typed_numbers.py
+    cite: "Weisberg & Huang, Astrophys. J. 829, 55 (2016); Kramer et al., Phys. Rev. X 11, 041050 (2021)"
+  - path: data/dynamics-tests/binary_pulsars_extra.yaml
+    sha256: c3cabc7f474a626a6fda23c1d347e0f6f95734d47d76773a9158c6650aee148d
+    source: typed from the same two papers (pages in the file); checked by evals/dynamics/check_typed_numbers.py
+    cite: the same two papers
+theory_laden:
+  - "The observed period derivative is not the target.  An accelerating source changes its apparent period
+    (Doppler).  Two kinematic terms were subtracted by the authors: the Shklovskii term from the transverse
+    motion, Pb d mu^2 / c, and the difference of the Galactic accelerations of the pulsar and of the Sun
+    along the line of sight.  Both come from astrometry and a model of the Galaxy, not from a theory of
+    gravitational radiation.  B1913+16: -0.025(4)e-12 (1% of the effect; R0 = 8.34(16) kpc,
+    Theta0 = 240(8) km/s, a dispersion-based pulsar distance), which is what limits that test to 0.16%.
+    J0737-3039A: +1.72(15)e-16 and -3.40(25)e-16, net -1.68(11)e-16 (1.3e-4 of the effect; distance 735(60) pc
+    from a weighted mean of VLBI and timing parallaxes that disagree by 1.5 sigma).  The Galactic term uses
+    a Newtonian potential fitted to stellar kinematics with dark matter; a theory with a different Galactic
+    field at those places would correct differently, by amounts of the order of the correction itself."
+  - "For J0737-3039A the authors also subtract 2.9(2)e-17 (0.4 sigma) for the mass the pulsar loses as it
+    spins down, using a neutron-star radius range and a radius to moment-of-inertia relation.  The target
+    is their 'change in the orbital period due to GW emission' (Eq. 44)."
+  - "Timing model.  All inputs are parameters of the Damour-Deruelle timing model (a quasi-Keplerian orbit
+    with separate post-Keplerian parameters), which is valid for a wide class of theories but not for all:
+    it assumes that the orbit is a precessing ellipse, that the periodic clock term has the Einstein form
+    and that the propagation delay is logarithmic.  Times of arrival were referred to the solar-system
+    barycentre with a general-relativistic ephemeris (DE436 for J0737) and corrected for dispersion."
+  - "The inputs carry errors too.  They are moved to the data side with the response of general relativity
+    (masses from the periastron advance at first post-Newtonian order and from gamma or s; quadrupole
+    formula): 5e-17 for B1913+16 (the Einstein delay), 2e-18 for J0737-3039A.  A theory that uses
+    the mass ratio instead responds to its 1e-3 uncertainty by about 3e-3 of the answer and should say so
+    in its own sigma."
+  - "What 'sin i' and 'mass ratio' assume.  s is identified with sin(i) through the shape of the Shapiro delay
+    (the paper also quotes 89.3(1) deg from eclipse modelling and 88.1(5) deg from scintillation, the latter
+    in tension with s).  R = x_B/x_A equals the ratio of inertial masses 'at least up to 1PN order for
+    boost-invariant gravity theories' (Kramer et al., footnote 5)."
+  - "The measured periastron advance contains, in general relativity, a second post-Newtonian part (2.6e-5)
+    and a spin-orbit part of opposite sign that depends on the pulsar's moment of inertia; the paper's test
+    at 6e-5 includes both.  A theory answering at leading order should state the truncation as its sigma."
+  - "Neutron stars are strongly self-gravitating.  In theories other than general relativity their effective
+    coupling depends on internal structure (sensitivities); the inputs say nothing about that."
+status_quo_note: >
+  General relativity: masses from the periastron advance and one more parameter, then the quadrupole
+  formula averaged over the orbit.  The papers find observed/predicted = 0.9983(16) and 0.999963(63).
+  Newtonian gravity does not radiate: zero, and fails by 600 and 16,000 sigma.

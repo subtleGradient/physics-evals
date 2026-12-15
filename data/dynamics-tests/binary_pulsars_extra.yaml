@@ -1,0 +1,26 @@
+# Numbers typed from the two binary-pulsar papers in addition to data/gravity-tests/binary_pulsars.yaml.
+# (1) J. M. Weisberg and Y. Huang, arXiv:1606.02744 (Astrophys. J. 829, 55).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/1606.02744_Weisberg-Huang-PSR-B1913+16.pdf
+# (2) M. Kramer et al., arXiv:2112.06795 (Phys. Rev. X 11, 041050).
+#     PDF: Uploads/38_reference-pdfs-4-invalidation-suite/2112.06795_Kramer-double-pulsar-strong-field.pdf
+# PDF pages.  Figures in parentheses in the papers are 1-sigma uncertainties in the last digits.
+# Machine check: python3 evals/dynamics/check_typed_numbers.py
+b1913+16:
+  source: arXiv:1606.02744
+  gr_pb_dot: [-2.40263e-12, 0.00005e-12]       # p.7, after Eq. (22): the quadrupole formula with the masses from <omega-dot> and gamma
+  masses_msun_gr: {pulsar: [1.438, 0.001], companion: [1.390, 0.001]}     # p.6, Sec. 4.3; not used as inputs
+  sin_i_gr: [0.7327, 0.0004]                   # p.6: from the masses and the mass function, not from the Shapiro delay
+  galactic_inputs: "p.5: 'Using galactic parameters of R0 = 8.34 +- 0.16 kpc and Theta0 = 240 +- 8 km/s from Reid et al. (2014), a pulsar distance estimate from Weisberg et al. (2008), and the pulsar proper motion from Table 1'"
+  galactic_error_source: "p.5: 'The uncertainty in this result is dominated by the error in Pb-dot-gal, which in turn is set principally by the pulsar distance uncertainty.'"
+j0737-3039a:
+  source: arXiv:2112.06795
+  pb_dot_mass_loss: [2.9e-17, 0.2e-17]         # Eq. (43), p.23: spin-down mass loss of pulsar A, from the radius limits of their ref. [101] and a radius-moment-of-inertia relation
+  pb_dot_gw: [-1.247782e-12, 0.000079e-12]     # Eq. (44), p.23: intrinsic minus mass loss, 'the measured change in the orbital period due to GW emission'
+  gr_pb_dot_3p5pn: -1.75e-17                   # Eq. (46), p.23 (and p.16): next order of the radiation reaction
+  gr_pb_dot_total: [-1.247827e-12, 0.000006e-12, 0.000007e-12]    # Eq. (47), p.23: value, +, -
+  omega_dot_2pn_deg_per_yr: 4.39e-4            # p.15: second post-Newtonian part of the periastron advance in general relativity
+  masses_msun_from_s_and_r: {a: [1.3379, 0.0029], b: [1.2487, 0.0014]}     # p.22: from the Shapiro shape and the mass ratio R alone (no other post-Keplerian parameter)
+  inclination_deg:                             # p.21: determinations that do not use the Shapiro delay
+    eclipse_modelling: [89.3, 0.1]
+    scintillation: [88.1, 0.5]
+  mass_ratio_note: "p.6, footnote 5: the mass ratio is theory-independent 'at least up to 1PN order for boost-invariant gravity theories'"
