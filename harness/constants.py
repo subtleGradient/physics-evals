@@ -5,8 +5,9 @@ no others, so "what this theory takes as input from experiment" is measured
 rather than promised.  A theory that claims to derive a constant must not
 request it; evals that ask for a constant refuse theories that consume it.
 
-Values: CODATA 2022 (exact where SI defines them), IAU 2015 nominal solar and
-astronomical values.  Sources are recorded in data/constants/PROVENANCE.md.
+Values: CODATA 2022 (exact where SI defines them; data/codata-2022/, checked by
+tests/test_harness.py), PDG 2025 for the electroweak masses and widths
+(data/pdg-2025/), IAU 2015 nominal solar and astronomical values.
 """
 
 CONSTANTS = {

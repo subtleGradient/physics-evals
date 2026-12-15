@@ -18,14 +18,6 @@ parameters:
     note: >
       Milgrom's acceleration scale, m/s^2.  Fitted by derivations/fit_a0.py (chi-squared of the eval,
       dev split only); the fit and its uncertainty are recorded in derivations/fit_a0.out.
-  - name: response_shape_bits
-    value: 1024
-    status: fitted
-    fitted_on: ["the SPARC rotation curves, by McGaugh, Lelli and Schombert (2016), holdout included"]
-    note: >
-      bookkeeping, not used by the code: the interpolating function nu(y) = 1/(1 - exp(-sqrt(y))) was fitted
-      to these same galaxies by its authors; one continuous shape parameter (ten bits) is charged for it, the
-      same charge theories/fluid4d carries for the same function
   - name: upsilon_scatter_dex
     value: 0.1
     status: measured
@@ -33,6 +25,11 @@ parameters:
     note: >
       Width of the prior on the per-galaxy stellar mass-to-light scale.  Used only when an eval offers
       calibration data (galaxies/sparc-outer-from-inner), where that one scale is fitted per galaxy.
+charges:
+  - bits: 10
+    reason: >
+      the interpolating function nu(y) = 1/(1 - exp(-sqrt(y))) was fitted to these same galaxies by McGaugh,
+      Lelli and Schombert (2016), holdout included: one continuous shape parameter
 observables:
   galaxy.rotation_curve:
     status: derived

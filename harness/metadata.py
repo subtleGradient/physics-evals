@@ -188,6 +188,9 @@ def analyse(manifest):
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
     code_bits = sum(literal_bits(text) for text in literals)
+    # Choices made with data that no literal records (a functional form selected among candidates):
+    # the manifest states them as 'charges: [{bits, reason}]'.
+    declared_charge = float(sum(float(charge.get("bits", 0)) for charge in manifest.get("charges", [])))
     parameter_bits = 0.0
     by_status = {}
     for parameter in manifest["parameters"]:
@@ -206,7 +209,8 @@ def analyse(manifest):
         "literals_counted": sum(1 for text in literals if significant_digits(text) >= 2),
         "literal_bits": code_bits, "parameter_bits": parameter_bits,
         "opaque_files": opaque_files, "opaque_bits": opaque_bits, "borrowed_bits": borrowed_bits, "string_bits": string_bits,
-        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits + string_bits,
+        "declared_charge_bits": declared_charge,
+        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits + string_bits + declared_charge,
         "parameters": by_status, "parameters_total": len(manifest["parameters"]),
         "constants_consumed": list(manifest["constants"]),
         "observables": {name: entry["status"] for name, entry in manifest["observables"].items()},

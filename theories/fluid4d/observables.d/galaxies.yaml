@@ -14,18 +14,17 @@ parameters:
       best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
       is the function McGaugh, Lelli and Schombert (2016) fitted to these same galaxies, holdout included, so
       the holdout of the SPARC evals is not clean for this law.  The selection is charged as a fitted shape.
-  - name: response_shape_bits
-    value: 1024
-    status: fitted
-    note: >
-      bookkeeping, not used by the code: the charge for one continuous shape parameter (ten bits), which is what
-      a fitting function chosen on the data is worth, plus two bits for the choice among four candidates
   - name: upsilon_scatter_dex
     value: 0.1
     status: measured
     note: >
       galaxy-to-galaxy scatter of stellar mass-to-light ratios at 3.6 micron (Lelli, McGaugh & Schombert 2016,
       Sec. 5.3); used only as the prior on the one stellar scale fitted per galaxy when part of a rotation curve is offered
+charges:
+  - bits: 12
+    reason: >
+      the response law was selected with data: two bits for the choice among four candidates, ten for one
+      continuous shape parameter, which is what a fitting function chosen on these galaxies is worth
 observables:
   galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}

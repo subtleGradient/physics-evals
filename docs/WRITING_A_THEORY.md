@@ -48,6 +48,14 @@ its author never printed, and which was worked out here as a consequence of what
 the author did state, carries `stated: false`. Its cells are flagged `implied`, so
 that a failure on our inference does not read as a failure of a printed prediction.
 
+A choice made with data that no number records (a functional form selected among
+candidates on the dev split) is declared as a charge,
+
+    charges:
+      - {bits: 12, reason: "response law selected among four candidates on the dev split"}
+
+and is added to the theory's knob bits.
+
 Status words, used consistently:
 
 - **derived**: follows from the theory's stated postulates by calculation in this repository.

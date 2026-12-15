@@ -308,7 +308,7 @@ def flags_of(result, evaluation):
     elif derived_null is False and passes:
         # Agrees with a null result without the response to the handle that a derivation would show.
         flags.append("asserted-null")
-    elif unresponsive:
+    elif unresponsive and derived_null is not True:
         # Responds to nothing.  It may be an honest constant, so it gets its own word.
         flags.append("asserted-null" if null_handle and passes else "insensitive")
     elif any(kind == "rough" for kind in kinds):

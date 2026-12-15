@@ -189,7 +189,7 @@ def build(record=False):
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
     paths.SCOREBOARD.mkdir(exist_ok=True)
-    (paths.SCOREBOARD / "scoreboard.json").write_text(json.dumps(board, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    (paths.SCOREBOARD / "scoreboard.json").write_text(json.dumps(_strict(board), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
@@ -198,6 +198,17 @@ def build(record=False):
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
     return board
+
+
+def _strict(value):
+    """A copy with NaN and infinities replaced by null, so that the file is valid JSON for any parser."""
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {key: _strict(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_strict(item) for item in value]
+    return value
 
 
 def _commit():

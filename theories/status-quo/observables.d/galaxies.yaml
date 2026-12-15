@@ -59,11 +59,13 @@ parameters:
     note: "used only for the stated uncertainty of halo predictions; it is the spread between published relations, not the halo-to-halo scatter (for which no value is recorded on this machine)"
   - name: halo_mass_prior_dex
     value: 0.3
-    status: postulated
+    status: fitted
+    fitted_on: ["galaxies/sparc-outer-from-inner (dev split): the fit mode with both priors was selected among four (derivations/galaxies_halo_fit_modes.py)"]
     note: "width of the prior on log M200 around the abundance-matching value when a halo is fitted to calibration data.  Chosen by the implementer (round number); not taken from a paper."
   - name: halo_conc_prior_dex
     value: 0.1
-    status: postulated
+    status: fitted
+    fitted_on: ["galaxies/sparc-outer-from-inner (dev split): the fit mode with both priors was selected among four (derivations/galaxies_halo_fit_modes.py)"]
     note: "width of the prior on log c around conc_z0 when a halo is fitted to calibration data.  Chosen by the implementer (round number); not taken from a paper."
   - name: upsilon_scatter_dex
     value: 0.1

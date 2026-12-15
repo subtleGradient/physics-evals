@@ -91,6 +91,7 @@ def load_manifest(name):
     manifest = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     manifest.setdefault("constants", [])
     manifest.setdefault("parameters", [])
+    manifest["charges"] = list(manifest.get("charges") or [])
     manifest.setdefault("observables", {})
     for fragment in sorted((directory / "observables.d").glob("*.yaml")):
         extra = yaml.safe_load(fragment.read_text(encoding="utf-8")) or {}
@@ -103,6 +104,8 @@ def load_manifest(name):
                 raise TheoryError(f"{name}: observable {observable} declared twice ({fragment.name})")
             manifest["observables"][observable] = entry
         _merge_borrows(manifest, extra.get("borrows"))
+        manifest.setdefault("charges", [])
+        manifest["charges"] += list(extra.get("charges") or [])
     for key in ("name", "version", "command", "summary"):
         if key not in manifest:
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")

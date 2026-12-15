@@ -1,6 +1,9 @@
-# Preregistered galactic predictions of the asymmetric-tensor model: outcomes
+# Galactic predictions drawn from the asymmetric-tensor manuscripts: outcomes
 
-The predictions were registered in the author's repository on the morning of
+**Who registered these.** Not the author of the model. The predictions were extracted from
+the manuscripts and registered, with decision rules and tolerances, by an auditor (Claude,
+working for the repository owner) in the audited copy of the author's repository; the author
+has not confirmed them. They were registered on the morning of
 2026-12-15, before the datasets below were on this machine
 (`empirical/prereg/registry.jsonl` at commit `a22fe63` of the audited copy; the
 registry is hash-chained and is not modified here). Each one is evaluated **as
@@ -11,12 +14,27 @@ every reasonable choice is reported. The scripts read only vendored files under
 
 | id | quantity | predicted | measured | rule | outcome |
 |---|---|---|---|---|---|
-| PR-001 | BTFR zero-point A at slope 4 | 68.2 M☉ (km/s)⁻⁴ | 46.7–49.1 (log₁₀ A_obs/68.2 = −0.14 to −0.17) | FAIL if \|log₁₀(A_obs/68.2)\| > 0.11 | **FAIL** |
+| PR-001 | BTFR zero-point A at slope 4 | 68.2 M☉ (km/s)⁻⁴ | 46.7–49.1 (log₁₀ A_obs/68.2 = −0.14 to −0.17) | FAIL if \|log₁₀(A_obs/68.2)\| > 0.11 | **not blind; for information only**: outside the registered 0.11 dex band, inside 0.2 dex (see below) |
 | PR-002 | BTFR zero-point shift in log M_bar at fixed v, z = 0.9 and 2.3 | +0.279, +0.519 dex | −0.44, −0.27 dex (published); −0.46, −0.30 (recomputed, slope 4) | FAIL if off by more than 0.15 (z = 0.9) or 0.20 dex (z = 2.3) | **FAIL** |
 | PR-003 | radius where the anomalous lensing of a 200 km/s galaxy ends | R_max = 2.8 Mpc | signal present at 16–20σ between 0.3 Mpc and 0.5 R_max; data end at 2.6 Mpc | FAIL if signal continues ≥ 3σ beyond 4.2 Mpc, or is already consistent with zero inside 1.4 Mpc | **undecided** (no failure in the testable clause) |
 | PR-004 | face-on / edge-on ratio of anomalous lensing | 0.35 | — | FAIL if ratio > 0.70 at ≥ 3σ | **not decidable** with data on this machine |
 
 ## PR-001 — zero-point of the baryonic Tully-Fisher relation
+
+**This is not a failed preregistered prediction, and must not be quoted as one** (independent
+review, F15). Three reasons:
+
+1. *It was not blind.* The registrant wrote in the registration itself that he recalled the
+   published zero-point ("about 47 ± 6 for flattened discs"); log₁₀(47/68.2) = −0.16 is outside
+   the band he then set.
+2. *The band is the registrant's.* 0.11 dex combines 0.10 dex of mass-to-light with a range of H₀.
+   With the 0.2 dex stellar-mass systematic that `galaxies/kids-lensing-rar` uses, the same
+   measurement is inside the band, and `galaxies/sparc-btfr` scores the same formula PASS (χ²/dof 1.93).
+3. *The rule fails standard MOND too.* a₀ = 1.2 × 10⁻¹⁰ m/s² gives A = 62.5, which is −0.11 dex
+   from the data: for a disc the deep-limit zero-point carries a geometric factor of about 0.8
+   that the point-mass form drops.
+
+What can be said: the formula's zero-point is 0.15 dex from the SPARC value.
 
 **Registered statement.** "Baryonic Tully-Fisher relation with slope exactly 4
 and zero-point fixed by a_0 = c H0/(2 pi): M_bar = A v_flat^4 with A = 1/(G a_0).

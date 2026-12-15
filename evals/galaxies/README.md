@@ -155,8 +155,10 @@ median rule, for the reasons and with the cautions given in
 - **The asymmetric-tensor law** has the right Tully-Fisher scaling (χ²/dof 1.93,
   the same formula as deep MOND) but its abrupt switch from Newtonian to flat
   fails the rotation curves (median 7.5) and the binned relation (10σ); its
-  lensing prediction is 3.4σ low because of the sin(inclination) factor. Two of
-  its preregistered predictions fail and one is undecided ([prereg/](prereg/README.md)).
+  lensing prediction is 3.4σ low because of the sin(inclination) factor. One prediction drawn from its manuscripts fails decisively (the
+  high-redshift Tully–Fisher shift: opposite sign, 0.6 to 0.8 dex off); one zero-point is 0.15 dex
+  from the data; one is undecided. They were extracted and registered by an auditor, not by the
+  model's author ([prereg/](prereg/README.md)).
 
 ## Conventions and choices made in this pack (all stated where they are used)
 
