@@ -1,0 +1,35 @@
+# Galactic sector of the asymmetric-tensor theory.  Owner: pk-galaxy.
+# R_h0_mpc (the manuscripts' Hubble radius, fitted by the author to supernovae) is declared in _shared.yaml.
+constants: [c, pc, GM_sun]
+observables:
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "Preprint Sect. 11.6 step 7: a0 = c^2/(2 pi R_h0), Newtonian inside r_t = sqrt(G M_bar/a0), plug flow v^4 = a0 G M_bar outside"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
+    note: >
+      The text calls the matching at r_t a "constitutive boundary-matching model" whose derivation "remains an open
+      analytical and computational problem" (L1717), hence postulated rather than derived.  No free number
+      beyond R_h0.  Calibration data are ignored.
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "point-mass reading of the same statement: g = g_bar above a0, sqrt(a0 g_bar) below"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1355-L1394
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "v_rot^4 = a0(z) G M_bar with a0(z) = a0/(1+z)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "Preprint Sect. 11.6 step 9: n_iso, n_cyl, deflection ~ Int (grad n_iso + sin(I) grad n_cyl) dl, zero anomalous part beyond R_max = v_rot/H0"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
+    note: >
+      Two assumptions are added to evaluate the stated integral for a stacked sample: the index is integrated
+      as if spherical, and all lenses are randomly oriented rotating discs (mean sin I = pi/4).
