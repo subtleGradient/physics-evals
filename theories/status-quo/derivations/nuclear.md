@@ -51,12 +51,13 @@ Pomorski (1994) plus a deformation proxy; four coefficients fitted on the dev sp
 | + S₃, S_np | 11 | 1.38 | 1.30 |
 | + Coulomb exchange | 12 | 1.18 | 1.09 |
 | **T(T+1) form instead of (N−Z)² and Wigner (adopted)** | **11** | **1.12** | **1.03** |
-| adopted + S₂/A^(1/3), S_np/A^(1/3) | 14 | 0.95 | 0.90 |
-| adopted with an extra sub-shell closure at N = 14 | 11 (+1 closure) | 1.03 | 0.94 |
+| the 12-coefficient row + S₂/A^(1/3), S_np/A^(1/3) | 14 | 0.95 | 0.90 |
+| the 12-coefficient row with an extra neutron sub-shell closure at 14 | 12 (+1 closure) | 1.03 | 0.94 |
 
 The 11-coefficient form was adopted because each term has a name in the literature; the
-last two rows were left out as curve-fitting without one. The holdout was looked at only
-in this table, after the forms were written down.
+last two rows were left out as curve-fitting without one. Dev and holdout rms were printed
+side by side during this exploration, so the holdout was not blind to the choice of form;
+the coefficients themselves were fitted on the dev split only.
 
 ## Domain
 

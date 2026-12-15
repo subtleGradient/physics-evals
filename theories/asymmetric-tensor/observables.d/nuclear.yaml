@@ -1,0 +1,22 @@
+# Nuclear sector: declared so that the scoreboard shows a reasoned abstention rather than "not implemented".
+observables:
+  nucleus.binding_energy:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: the manuscripts give per-nuclide numerical outputs, no formula in Z and N"
+  nucleus.charge_radius:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: same reason"
+  nucleus.mirror_binding_difference:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: the 3H-3He splitting of 769.2 keV is a printed output of trefoil_03"
+  nucleus.separation_energies:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: same reason"
+  nucleus.shell_gaps:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: same reason"
