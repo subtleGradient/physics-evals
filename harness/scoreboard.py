@@ -45,7 +45,7 @@ def cell_text(result):
     return text
 
 
-def theory_summary(name, manifest, results, eval_ids, counted=None):
+def theory_summary(name, manifest, results, eval_ids, counted=None, available_bits=None):
     meta = metadata.analyse(manifest)
     cells = [results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results]
     all_cells = cells
@@ -59,11 +59,20 @@ def theory_summary(name, manifest, results, eval_ids, counted=None):
     gdf = sum((cell.get("probes") or {}).get("gdf", {}).get("gdf_total_estimate", 0.0) for cell in cells)
     flags = sorted({flag for cell in cells for flag in cell.get("flags", [])})
     packs = {}
-    for cell in cells:
-        pack = packs.setdefault(cell["eval"].split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0})
-        score = cell["score"]["all"]
+    by_eval = {cell["eval"]: cell for cell in cells}
+    for eval_id in (sorted(counted) if counted is not None else sorted(by_eval)):
+        # Every counted eval is in the denominator, whether or not this theory was run on it:
+        # the bits a measurement carries do not depend on the theory.
+        available = (available_bits or {}).get(eval_id)
+        cell = by_eval.get(eval_id)
+        if available is None and cell is None:
+            continue
+        pack = packs.setdefault(eval_id.split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0})
         pack["evals"] += 1
-        pack["available"] += score["available_bits"]
+        pack["available"] += available if available is not None else cell["score"]["all"]["available_bits"]
+        if cell is None:
+            continue
+        score = cell["score"]["all"]
         if score["verdict"] in ("PASS", "TENSION", "FAIL"):
             pack["matched"] += score["matched_bits"]
             pack["answered"] += 1
@@ -98,12 +107,17 @@ def build(record=False):
         except Exception:
             eval_ids.remove(eval_id)
     counted = {eval_id for eval_id in eval_ids if specs[eval_id].get("counts", True)}
+    available_bits = {}
+    for (_, eval_id), cell in results.items():
+        score = cell["score"]["all"]
+        if score["cases"] and score["available_bits"] > 0:
+            available_bits[eval_id] = max(available_bits.get(eval_id, 0.0), score["available_bits"])
     for name in names:
         try:
             manifest = theory_module.load_manifest(name)
         except Exception:
             continue
-        summaries.append(theory_summary(name, manifest, results, eval_ids, counted))
+        summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     for row in summaries:
         values = [max(0.0, row["packs"].get(pack, {}).get("closeness", 0.0) or 0.0) for pack in pack_names]
