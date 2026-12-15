@@ -44,7 +44,7 @@ def light_deflection(inputs, ctx):
         theta_inf = mp.acos(-1 / e)
         theta_obs = mp.acos(min(mp.mpf(1), (b * b / (m * R) - 1) / e))
         swept = theta_inf + (theta_obs if psi < mp.pi / 2 else -theta_obs)
-        return {"deflection_arcsec": float(mp.degrees(psi + swept - mp.pi) * 3600)}
+        return {"deflection_arcsec": float(mp.degrees(psi + swept - mp.pi) * 60 * 60)}
 
 
 def flight_excess(m, R, b):
