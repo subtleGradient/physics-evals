@@ -1,0 +1,49 @@
+name: mond
+version: "0.1"
+kind: alternative
+summary: >
+  Milgrom's modified Newtonian dynamics as an algebraic law: the true
+  acceleration is a universal function of the Newtonian acceleration of the
+  visible matter, g = nu(g_N/a0) g_N with nu(y) = 1/(1 - exp(-sqrt(y))), and
+  one acceleration scale a0.  No dark matter.  Not a relativistic theory; for
+  lensing it assumes that light follows the same potential as in general
+  relativity.
+command: [python3, main.py]
+constants: [pc, GM_sun]
+parameters:
+  - name: a0_m_s2
+    value: 1.1e-10
+    status: fitted
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split, 104 galaxies)"]
+    note: >
+      Milgrom's acceleration scale, m/s^2.  Fitted by derivations/fit_a0.py (chi-squared of the eval,
+      dev split only); the fit and its uncertainty are recorded in derivations/fit_a0.out.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: >
+      Width of the prior on the per-galaxy stellar mass-to-light scale.  Used only when an eval offers
+      calibration data (galaxies/sparc-outer-from-inner), where that one scale is fitted per galaxy.
+observables:
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/galaxies.py
+    from: [g = nu(g_N/a0) g_N]
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    from: [g = nu(g_N/a0) g_N]
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/galaxies.py
+    from: [deep limit of the law for an isolated mass, V^4 = a0 G M]
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from: [g = nu(g_N/a0) g_N for a point mass, "light follows the same potential as in general relativity (assumed)"]
+references:
+  - Milgrom 1983, ApJ 270, 365
+  - McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the interpolating function)
+  - Brouwer et al. 2021, A&A 650, A113 (arXiv:2106.11677), Eq. 11

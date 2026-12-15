@@ -1,0 +1,8 @@
+dev cases: 104, points: 1910
+a0 (best fit, dev)          = 1.1070e-10 m/s^2
+chi2/n at best fit (dev)    = 4.688
+Delta chi2 = 1 interval     = [1.088e-10, 1.126e-10]
+Delta chi2 = chi2/n interval = [1.039e-10, 1.186e-10]
+value recorded in theory.yaml (fewest digits inside the Delta chi2 = 1 interval): 1.10e-10
+chi2/n with 1.10e-10 on dev     = 4.688  (1910 points)
+chi2/n with 1.10e-10 on holdout = 3.827  (790 points)
