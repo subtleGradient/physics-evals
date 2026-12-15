@@ -15,8 +15,10 @@ other   the sum over a complete pseudo-spectrum: the radial Hamiltonian of
         the same as for 1s up to terms that fall off two powers faster, so
         ln k0(n s) = ln k0(1s, closed form) + [basis(n s) - basis(1s)].
 
-Checked against the published values for n <= 4 (all l) and n = 8 to better
-than 1e-9 (derivations/atomic_checks.py); the Lamb shift needs 1e-6.
+Checks (evals/atomic/tests, derivations/atomic_checks.py): the Lyman oscillator
+strengths sum to 1 to 1e-12; the pseudo-spectrum obeys the momentum sum rule
+(2 Z^4/n^3 for s states, 0 otherwise) to 1e-7; values are stable to 1e-8 under a change
+of box; the Lamb shift needs 1e-6.
 """
 import math
 

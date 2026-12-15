@@ -1,0 +1,224 @@
+"""Checks of the atomic pack: what the data are, how the harness treats circular answers, and
+that the ladder of theories is ranked as the physics says.
+
+    python3 -m unittest discover -s evals/atomic/tests
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "sdk" / "python"))
+
+from harness import evalspec, run  # noqa: E402
+from harness import theory as theory_module  # noqa: E402
+
+
+def manifest(constants, observables=("constants.alpha",)):
+    return {"name": "fake", "version": "0", "constants": list(constants), "parameters": [], "directory": str(ROOT),
+            "observables": {name: {"status": "derived"} for name in observables}}
+
+
+class Answers:
+    """Stands in for harness.theory.TheoryProcess: answers every question with one number."""
+    sandboxed, requests, seconds = True, 0, 0.0
+
+    def __init__(self, value):
+        self.value = value
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def ask(self, observable, inputs, outputs, calibration=None):
+        self.requests += 1
+        return {"outputs": {name: [self.value] * spec["n"] for name, spec in outputs.items()}}
+
+
+class Refuses(Answers):
+    def __enter__(self):
+        raise AssertionError("a circular theory must not be started")
+
+
+class ForbiddenConstants(unittest.TestCase):
+    """eval.yaml 'forbidden_constants': a theory that consumes the constant it is asked for is refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.alpha = evalspec.load("atomic/fine-structure-constant")
+        cls.target = cls.alpha.cases[0]["targets"]["alpha"]
+
+    def test_consuming_alpha_is_circular_and_the_theory_is_never_asked(self):
+        result, answers = run.run_cell(manifest(["c", "alpha"]), self.alpha, process_factory=lambda: Refuses(0.0))
+        self.assertEqual(result["circular"], ["alpha"])
+        self.assertIn("circular", result["flags"])
+        self.assertEqual(result["score"]["all"]["verdict"], "ERROR")
+        self.assertEqual(result["requests"], 0)
+        self.assertIn("circular", answers["alpha"]["error"])
+
+    def test_every_disguise_of_alpha_is_refused(self):
+        for name in ("epsilon_0", "mu_0", "R_inf", "a_0"):
+            result, _ = run.run_cell(manifest(["h", "c", "e", "m_e", name]), self.alpha, process_factory=lambda: Refuses(0.0))
+            self.assertEqual(result["circular"], [name], name)
+
+    def test_the_disguises_really_are_alpha(self):
+        from harness.constants import CONSTANTS
+        import math
+        value = {name: entry[0] for name, entry in CONSTANTS.items()}
+        h, c, e, m_e = value["h"], value["c"], value["e"], value["m_e"]
+        routes = {
+            "epsilon_0": e ** 2 / (2 * value["epsilon_0"] * h * c),
+            "mu_0": value["mu_0"] * e ** 2 * c / (2 * h),
+            "R_inf": math.sqrt(2 * h * value["R_inf"] / (m_e * c)),
+            "a_0": h / (2 * math.pi * value["a_0"] * m_e * c),
+        }
+        for name, alpha in routes.items():
+            self.assertAlmostEqual(alpha / self.target, 1.0, delta=1e-9, msg=name)
+
+    def test_a_theory_that_consumes_no_forbidden_constant_is_asked_and_scored(self):
+        result, _ = run.run_cell(manifest(["h", "c", "e", "m_e"]), self.alpha, process_factory=lambda: Answers(1 / 137))
+        self.assertNotIn("circular", result)
+        score = result["score"]["all"]
+        self.assertEqual(score["verdict"], "FAIL")
+        self.assertTrue(0.3 < score["closeness"] < 0.45, score["closeness"])
+        exact, _ = run.run_cell(manifest([]), self.alpha, process_factory=lambda: Answers(self.target))
+        self.assertEqual(exact["score"]["all"]["verdict"], "PASS")
+
+    def test_the_shared_theories(self):
+        tensor = theory_module.load_manifest("asymmetric-tensor")
+        result, _ = run.run_cell(tensor, self.alpha, process_factory=lambda: Refuses(0.0))
+        self.assertIn("alpha", result["circular"])
+        self.assertIn("epsilon_0", result["circular"])
+        status_quo = theory_module.load_manifest("status-quo")
+        self.assertIn("alpha", status_quo["constants"])
+        self.assertNotIn("constants.alpha", status_quo["observables"])     # the Standard Model does not claim alpha
+        result, _ = run.run_cell(status_quo, self.alpha)
+        self.assertEqual(result["score"]["all"]["verdict"], "ABSTAIN")
+
+    def test_mass_ratio_forbids_the_proton_mass(self):
+        ratio = evalspec.load("atomic/proton-electron-mass-ratio")
+        result, _ = run.run_cell(manifest(["m_e", "m_p"], ["constants.proton_electron_mass_ratio"]), ratio,
+                                 process_factory=lambda: Refuses(0.0))
+        self.assertEqual(result["circular"], ["m_p"])
+
+
+class WhatTheDataAre(unittest.TestCase):
+    """The evals say which targets are measurements; these tests pin that to the flags in the files."""
+
+    def test_hydrogen_levels_are_the_unbracketed_fine_structure_levels(self):
+        levels = evalspec.load("atomic/hydrogen-levels")
+        self.assertEqual(len(levels.cases), 27)
+        ids = {case["id"] for case in levels.cases}
+        self.assertIn("H-2s1/2", ids)
+        self.assertNotIn("H-5s1/2", ids)          # bracketed in ASD (interpolated)
+        self.assertNotIn("H-5g9/2", ids)          # parenthesised in ASD (calculated)
+        for case in levels.cases:
+            self.assertEqual((case["inputs"]["ref_n"], case["inputs"]["ref_l"], case["inputs"]["ref_j"]), (1, 0, 0.5))
+
+    def test_lamb_shift_of_n2_is_the_radio_frequency_interval(self):
+        lamb = {case["id"]: case for case in evalspec.load("atomic/hydrogen-lamb-shift").cases}
+        self.assertEqual(sorted(lamb), ["H-2s1/2-2p1/2", "H-3s1/2-3p1/2", "H-4s1/2-4p1/2"])
+        n2 = lamb["H-2s1/2-2p1/2"]["meta"]
+        self.assertAlmostEqual(n2["interval_mhz"], 1057.847, delta=0.001)
+        self.assertAlmostEqual(n2["sigma_mhz"], 0.009, delta=0.001)
+
+    def test_reference_calculations_are_kept_apart_from_measurements(self):
+        measured = evalspec.load("atomic/helium-ionization")
+        self.assertEqual([case["meta"]["flag"] for case in measured.cases], ["measured"])
+        self.assertNotEqual(measured.spec.get("counts"), False)
+        for name, expected in (("atomic/hydrogenlike-ionization", 6), ("atomic/heliumlike-ionization", 4)):
+            evaluation = evalspec.load(name)
+            self.assertEqual(len(evaluation.cases), expected)
+            self.assertTrue(all(case["meta"]["flag"] == "calculated" for case in evaluation.cases))
+            self.assertIs(evaluation.spec["counts"], False)
+            self.assertIn("not measurements", evaluation.spec["title"])
+
+    def test_nuclear_masses(self):
+        shared = evalspec.BuildContext(ROOT / "evals" / "atomic" / "helium-ionization").pack_module()
+        ctx = evalspec.BuildContext(ROOT / "evals" / "atomic" / "helium-ionization")
+        carbon = shared.nucleus(ctx, 6)
+        # 12 u minus six electrons plus their binding energy (1030 eV is 1.1e-6 u)
+        self.assertAlmostEqual(carbon["mass_u"], 12 - 6 * 5.485799e-4 + 1.106e-6, delta=2e-9)
+        self.assertEqual(shared.nucleus(ctx, 2)["isotope"], "4He")
+
+
+class Ladder(unittest.TestCase):
+    """bohr < dirac < status-quo on hydrogen; each fails where its physics stops."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.scores = {}
+        for theory in ("bohr", "dirac", "status-quo", "asymmetric-tensor"):
+            for name in ("hydrogen-levels", "hydrogen-lamb-shift", "hydrogen-fine-structure", "helium-ionization"):
+                result, _ = run.run_cell(theory_module.load_manifest(theory), evalspec.load(f"atomic/{name}"), probes=False)
+                cls.scores[(theory, name)] = result["score"]["all"]
+
+    def closeness(self, theory, name):
+        return self.scores[(theory, name)]["closeness"]
+
+    def test_levels_are_graded(self):
+        self.assertLess(self.closeness("asymmetric-tensor", "hydrogen-levels"), self.closeness("bohr", "hydrogen-levels"))
+        self.assertLess(self.closeness("bohr", "hydrogen-levels"), self.closeness("dirac", "hydrogen-levels"))
+        self.assertLess(self.closeness("dirac", "hydrogen-levels") + 0.2, self.closeness("status-quo", "hydrogen-levels"))
+        self.assertTrue(0.4 < self.closeness("bohr", "hydrogen-levels") < 0.5)
+        for theory in ("bohr", "dirac", "status-quo"):
+            self.assertEqual(self.scores[(theory, "hydrogen-levels")]["verdict"], "FAIL")
+        self.assertEqual(self.scores[("status-quo", "hydrogen-levels")]["stated"]["verdict"], "PASS")
+
+    def test_fine_structure_needs_dirac_and_the_lamb_shift_needs_qed(self):
+        self.assertLess(self.closeness("bohr", "hydrogen-fine-structure"), 0)
+        self.assertGreater(self.closeness("dirac", "hydrogen-fine-structure"), 0.7)
+        self.assertEqual(self.scores[("dirac", "hydrogen-fine-structure")]["verdict"], "FAIL")
+        self.assertEqual(self.scores[("status-quo", "hydrogen-fine-structure")]["verdict"], "PASS")
+        self.assertLess(self.closeness("dirac", "hydrogen-lamb-shift"), 0)
+        self.assertGreater(self.closeness("status-quo", "hydrogen-lamb-shift"), 0.8)
+
+    def test_helium(self):
+        self.assertEqual(self.scores[("dirac", "helium-ionization")]["verdict"], "ABSTAIN")
+        self.assertLess(self.closeness("bohr", "helium-ionization"), self.closeness("asymmetric-tensor", "helium-ionization"))
+        self.assertLess(self.closeness("asymmetric-tensor", "helium-ionization") + 0.3, self.closeness("status-quo", "helium-ionization"))
+        self.assertEqual(self.scores[("status-quo", "helium-ionization")]["stated"]["verdict"], "PASS")
+
+
+class BetheLogarithm(unittest.TestCase):
+    """The status-quo theory computes its Bethe logarithms; the same sums must obey the oscillator sum rules."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "theories" / "status-quo" / "modules"))
+        import atomic_bethe
+        cls.bethe = atomic_bethe
+
+    def test_lyman_oscillator_strengths_sum_to_one(self):
+        self.assertAlmostEqual(self.bethe._lyman_sum(lambda w: 1.0 + 0 * w), 1.0, delta=1e-9)
+
+    def test_momentum_sum_rule_in_the_pseudo_spectrum(self):
+        import numpy as np
+        box = self.bethe._Box(50 + 8 * 16)
+        for n, l, expected in ((1, 0, 1.0), (2, 0, 1.0), (2, 1, 0.0), (4, 2, 0.0)):
+            u, du = self.bethe._radial(n, l, box.r)
+            total = 0.0
+            for l_mid, weight, source in ((l + 1, (l + 1) / (2 * l + 1), du - (l + 1) * u / box.r),
+                                          (l - 1, l / (2 * l + 1), du + l * u / box.r)):
+                if l_mid < 0:
+                    continue
+                energies, vectors = box.spectrum(l_mid)
+                amplitude = vectors.T @ (box.basis @ (box.w * source))
+                total += weight * float(np.sum(amplitude ** 2 * (energies + 1 / (2 * n * n))))
+            self.assertAlmostEqual(total * n ** 3 / 2, expected, delta=1e-7, msg=f"n={n} l={l}")
+
+    def test_values_are_stable_and_ordered(self):
+        ground = self.bethe.bethe_logarithm(1, 0)
+        self.assertTrue(2.98 < ground < 2.99)
+        self.assertTrue(self.bethe.bethe_logarithm(2, 0) < ground)
+        self.assertTrue(-0.05 < self.bethe.bethe_logarithm(2, 1) < 0)
+        # the same level through two different boxes
+        small, large = self.bethe._Box(50 + 8 * 16), self.bethe._Box(50 + 8 * 64)
+        self.assertAlmostEqual(small.log_sum(3, 1), large.log_sum(3, 1), delta=1e-8)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -109,7 +109,7 @@ def codata(ctx):
     """{quantity name: (value, uncertainty, unit)} from the CODATA 2022 ASCII table; exact -> uncertainty 0."""
     table = {}
     started = False
-    for line in open(ctx.data("codata-2022/codata_allascii.txt"), encoding="utf-8"):
+    for line in ctx.data("codata-2022/codata_allascii.txt").read_text(encoding="utf-8").splitlines():
         if line.startswith("-----"):
             started = True
             continue
@@ -124,7 +124,7 @@ def codata(ctx):
 
 def ame_atomic_mass_u(ctx, z, a):
     """Atomic mass (u) and uncertainty of the neutral atom from AME2020 (mass.mas20, fixed width)."""
-    for line in open(ctx.data("ame2020/mass_1.mas20.txt")):
+    for line in ctx.data("ame2020/mass_1.mas20.txt").read_text().splitlines():
         if len(line) < 120 or not line[9:19].strip().replace(" ", "").isdigit():
             continue
         try:
