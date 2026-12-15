@@ -30,6 +30,12 @@ prediction as exact. The rule is per eval:
 |---|---|---|---|
 | `p_min: 0.0027` (default) | p ≥ 0.0027 (3σ) | 3σ – 5σ | > 5σ |
 | `chi2_per_dof_max: x` (indicative error models) | χ²/dof ≤ x | ≤ 2x | > 2x |
+| the same with `statistic: median_case` | median over cases of χ²/n ≤ x | ≤ 2x | > 2x |
+
+The median-over-cases band is for datasets whose case-level errors have a heavy
+tail (a fifth of the SPARC galaxies carry two thirds of the pooled χ², and no
+smooth model of any kind reaches a pooled χ²/dof of 2 there). The pooled χ² is
+still reported and still ranks theories.
 
 ABSTAIN: the theory declined. ERROR: malformed, late or circular answers.
 

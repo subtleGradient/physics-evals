@@ -149,7 +149,7 @@ def render(board, results, specs):
     for entry in board["evals"]:
         spec = specs[entry["id"]]
         lines += [f"### {entry['id']}", "", f"**{spec['title']}** — {' '.join(str(spec['question']).split())}", "",
-                  "| theory | verdict | closeness | χ² | dof | χ²/dof | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | GDF/case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                  "| theory | verdict | closeness | χ² | dof | χ²/dof | median case χ²/n | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | GDF/case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         complete = [results[(name, entry["id"])]["score"]["all"] for name in names
                     if (name, entry["id"]) in results and not name.startswith("_")]
         complete = [score for score in complete if score["verdict"] in ("PASS", "TENSION", "FAIL") and not score.get("partial")]
@@ -170,7 +170,7 @@ def render(board, results, specs):
             gdf = probes.get("gdf")
             holdout = result["score"].get("holdout")
             stated = score.get("stated")
-            lines.append(f"| `{name}` | {score['verdict']} | {_pct(score['closeness'])} | {_fmt(score['chi2'])} | {score['dof']} | {_fmt(score['chi2_per_dof'])} "
+            lines.append(f"| `{name}` | {score['verdict']} | {_pct(score['closeness'])} | {_fmt(score['chi2'])} | {score['dof']} | {_fmt(score['chi2_per_dof'])} | {_fmt(score.get('median_case_chi2_per_n'))} "
                          f"| {_fmt(score['sigma'], 1)} | {_fmt(score['chi2'] - best) if best is not None and not score.get('partial') and not name.startswith('_') else '–'} "
                          f"| {stated['verdict'] + ', vagueness ' + _pct(stated['vagueness']) if stated else '–'} "
                          f"| {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "

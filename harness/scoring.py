@@ -168,7 +168,10 @@ def verdict_of(summary, rule):
 
     rule: {p_min: 0.0027} (default; TENSION down to the 5-sigma p-value) or
           {chi2_per_dof_max: x} for data sets whose error model is indicative
-          (TENSION up to twice x).
+          (TENSION up to twice x).  With {statistic: median_case} the band is
+          applied to the median over cases of chi2_case / n_case instead of
+          the pooled ratio: the robust summary when the case-level error
+          model has a heavy tail.  The pooled chi2 is reported either way.
     """
     if summary["answered"] == 0:
         return ERROR if summary["errors"] else ABSTAIN
@@ -176,7 +179,7 @@ def verdict_of(summary, rule):
         return "UNSCORED"
     if "chi2_per_dof_max" in rule:
         limit = rule["chi2_per_dof_max"]
-        ratio = summary["chi2_per_dof"]
+        ratio = summary["median_case_chi2_per_n"] if rule.get("statistic") == "median_case" else summary["chi2_per_dof"]
         return "PASS" if ratio <= limit else "TENSION" if ratio <= 2 * limit else "FAIL"
     p_min = rule.get("p_min", 0.0027)
     if summary["p_value"] >= p_min:
@@ -242,6 +245,8 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         chi2_stated = sum(block["chi2_stated"] for block in blocks)
         states_sigma = any(block["states_sigma"] for block in blocks)
         zs = np.array([z for block in blocks for z in block["z"]]) if blocks else np.array([])
+        per_case = [sum(block["chi2"] for block in row["blocks"].values()) / max(1, sum(block["n"] for block in row["blocks"].values()))
+                    for row in ok if row["blocks"]]
         p, sigma = sigma_equivalent(chi2, dof) if dof > 0 else (float("nan"), float("nan"))
         matched = sum(block["matched_bits"] for block in blocks)
         summary = {
@@ -251,6 +256,7 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
             "n": n, "dof": dof, "chi2": chi2,
             "chi2_per_dof": chi2 / dof if dof > 0 else float("nan"),
             "p_value": p, "sigma": sigma,
+            "median_case_chi2_per_n": float(np.median(per_case)) if per_case else float("nan"),
             "rms_z": float(np.sqrt(np.mean(zs ** 2))) if zs.size else float("nan"),
             "max_abs_z": float(np.max(np.abs(zs))) if zs.size else float("nan"),
             "matched_bits": matched, "available_bits": total_available,

@@ -92,6 +92,20 @@ class Scoring(unittest.TestCase):
                 scoring.validate_prediction(bad, 1)
 
 
+class Verdicts(unittest.TestCase):
+    def test_median_case_rule_is_robust_to_one_bad_case(self):
+        summary = {"answered": 3, "errors": 0, "dof": 30, "chi2_per_dof": 9.0, "median_case_chi2_per_n": 1.1, "p_value": 0.0, "sigma": 9.0}
+        self.assertEqual(scoring.verdict_of(summary, {"chi2_per_dof_max": 2.0}), "FAIL")
+        self.assertEqual(scoring.verdict_of(summary, {"chi2_per_dof_max": 2.0, "statistic": "median_case"}), "PASS")
+
+    def test_default_rule_uses_the_p_value(self):
+        base = {"answered": 1, "errors": 0, "dof": 1}
+        self.assertEqual(scoring.verdict_of(base | {"p_value": 0.5, "sigma": 0.7}, {}), "PASS")
+        self.assertEqual(scoring.verdict_of(base | {"p_value": 1e-4, "sigma": 3.9}, {}), "TENSION")
+        self.assertEqual(scoring.verdict_of(base | {"p_value": 1e-9, "sigma": 6.1}, {}), "FAIL")
+        self.assertEqual(scoring.verdict_of({"answered": 0, "errors": 0, "dof": 0}, {}), "ABSTAIN")
+
+
 class Metadata(unittest.TestCase):
     def test_significant_digits(self):
         cases = {"1": 1, "2.0": 1, "0.5": 1, "10": 1, "1e-3": 1, "42.98": 4, "1.2e-10": 2, "0.007297": 4, "137": 3, "6.67430e-11": 5}
