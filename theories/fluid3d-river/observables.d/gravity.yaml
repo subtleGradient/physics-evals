@@ -1,0 +1,11 @@
+# Everything (R2) moves on the acoustic metric of the inflow v = sqrt(2GM/r) (R1):
+#   -c^2 dT^2 + (dr + v dT)^2 + r^2 dOmega^2,
+# which in the time t that makes it diagonal is -(1 - v^2/c^2) c^2 dt^2 + dr^2/(1 - v^2/c^2) + r^2 dOmega^2.
+constants: [c]
+observables:
+  orbit.perihelion_advance: {status: derived, module: modules/gravity.py, from: [R1, R2]}
+  light.deflection: {status: derived, module: modules/gravity.py, from: [R1, R2]}
+  light.shapiro_delay: {status: derived, module: modules/gravity.py, from: [R1, R2]}
+  clock.gravitational_redshift: {status: derived, module: modules/gravity.py, from: [R1, R2]}
+  gyro.precession: {status: derived, module: modules/gravity.py, from: [R1, R2], note: geodetic case only; the draft has no equation for the inflow of a rotating body}
+  bh.shadow_diameter: {status: derived, module: modules/gravity.py, from: [R1, R2]}

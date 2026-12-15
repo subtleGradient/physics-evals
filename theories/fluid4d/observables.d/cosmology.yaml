@@ -4,15 +4,15 @@
 constants: [c, pc]
 parameters:
   - name: Omega_m
-    value: 0.304
+    value: 0.295
     status: fitted
-    fitted_on: [cosmology/pantheonplus-nodes, cosmology/desi-dr2-bao, cosmology/cosmic-chronometers]
-    fit: the joint fit of theories/status-quo/derivations/fit_cosmology.py, the expansion law being identical
+    fitted_on: [every counted cosmology eval, jointly (evals/cosmology/fit_tools.py)]
+    fit: the values of theories/status-quo/observables.d/_shared.yaml, the expansion law being identical
     note: today's share of the matter-like excitation (visible matter included) in the total density
   - name: H0_km_s_mpc
-    value: 68.0
+    value: 68.85
     status: fitted
-    fitted_on: [cosmology/cosmic-chronometers]
+    fitted_on: [every counted cosmology eval, jointly (evals/cosmology/fit_tools.py)]
     note: expansion rate today, km/s/Mpc
 observables:
   cosmo.distance_modulus: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P5]}

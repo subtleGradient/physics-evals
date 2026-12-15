@@ -1,0 +1,14 @@
+name = "fluid4d_derivations"
+version = "0.1.0"
+defaultTargets = ["Fluid4D"]
+
+# Same Mathlib revision as /home/model/Uploads/02_asymmetric-tensor-repo/asymmetric-tensor
+# (the owner's repository), so that its offline build can be reused; see README.md.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "aa35a481e5f0cdb3b04a899ead15d6ca7305a624"
+
+[[lean_lib]]
+name = "Fluid4D"

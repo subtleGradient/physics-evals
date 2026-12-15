@@ -1,0 +1,10 @@
+# Light is a wave carried by the inflow (S2, S4) and follows its acoustic metric; bodies, clocks and
+# gyroscopes are Newtonian objects in absolute space and time (S1, S3).
+constants: [c]
+observables:
+  light.deflection: {status: derived, module: modules/gravity.py, from: [S2, S4]}
+  light.shapiro_delay: {status: derived, module: modules/gravity.py, from: [S2, S4]}
+  bh.shadow_diameter: {status: derived, module: modules/gravity.py, from: [S2, S4]}
+  orbit.perihelion_advance: {status: derived, module: modules/gravity.py, from: [S3], note: "S3 is exactly the inverse-square law: closed ellipses"}
+  clock.gravitational_redshift: {status: derived, module: modules/gravity.py, from: [S1], note: clocks tick absolute time and a steady flow does not change a wave's frequency}
+  gyro.precession: {status: derived, module: modules/gravity.py, from: [S1], note: a spin axis keeps its direction in absolute space; no statement about a rotating sink}
