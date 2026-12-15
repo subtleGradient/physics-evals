@@ -1,0 +1,65 @@
+id: cosmology/des-sn5yr-nodes
+title: Type Ia supernova Hubble diagram, shape (DES-SN5YR release 1.3 reduced to 20 redshift nodes)
+question: >
+  How does the apparent brightness of Type Ia supernovae change with redshift between z = 0.025 and 1.12?
+  The 1829 supernovae of DES-SN5YR (original calibration) and their full covariance, reduced linearly to the
+  distance modulus at 20 redshifts.  The absolute brightness is not asked.
+observable: cosmo.distance_modulus
+counts: false
+counts_note: >
+  Shown but not summed: the same supernovae with the collaboration's later calibration are counted in
+  cosmology/des-dovekie-nodes.  Kept because the original release is the published, refereed result, and the
+  difference between the two is itself information about calibration systematics.
+inputs:
+  z_cmb: cosmological redshift of each supernova, CMB frame, corrected for peculiar velocity (array)
+  z_hel: heliocentric redshift of the same supernova, as observed; it enters only the (1 + z) factor of the luminosity distance (array)
+outputs:
+  mu_mag:
+    unit: mag
+    meaning: distance modulus 5 log10(d_L) of each supernova, up to one additive constant common to all (the scorer profiles it)
+    prior: {kind: uniform, lo: 30.0, hi: 50.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    chi2 with the covariance of the node values after profiling one additive constant: 19 degrees of freedom.
+    For a smooth theory this chi2 is its chi2 against all 1829 supernovae minus a constant (1616.9).
+probes:
+  jitter: {inputs: [z_cmb], rel: 0.001, cases: 1}
+data:
+  - path: 18_datasets-cosmology-addendum/cosmology-addendum/des-sn5yr/original-1.3/DES-SN5YR_HD.csv
+    root: uploads
+    sha256: 95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c
+    source: https://github.com/des-science/DES-SN5YR (release 1.3, 4_DISTANCES_COVMAT)
+    cite: "Vincenzi et al. 2024 (arXiv:2401.02945)"
+  - path: 18_datasets-cosmology-addendum/cosmology-addendum/des-sn5yr/original-1.3/STAT+SYS.txt.gz
+    root: uploads
+    sha256: 20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2
+    source: https://github.com/des-science/DES-SN5YR (release 1.3, 4_DISTANCES_COVMAT)
+    cite: "Vincenzi et al. 2024 (arXiv:2401.02945), Sec. 3.6"
+theory_laden:
+  - "Compression (ours; evals/cosmology/_shared.py, compress_to_nodes).  The compilation is modelled as
+    mu(z) = 5 log10(z) + a function that is piecewise linear in z between nodes, and the node values are the
+    generalised-least-squares estimate with the full covariance.  No cosmological model enters.  What is
+    assumed is smoothness: a theory whose mu(z) - 5 log10(z) has structure finer than the node spacing (0.05
+    below z = 0.8) is scored on its node values only.  cosmology/des-sn5yr is the check without this assumption."
+  - "Node positions follow the published rule of Union3 (Rubin et al. 2023, Sec. 5.1): steps of 0.05 to z = 0.8,
+    then steps of 0.1 or ten supernovae, whichever is further; first node at the compilation's redshift cut
+    (0.025), last node at the most distant supernova.  The rule was fixed before any theory was scored."
+  - "The heliocentric factor is removed from the data before compression, 5 log10[(1 + z_hel)/(1 + z_cmb)], so
+    that the node values are a function of one redshift.  The theory is asked with z_hel = z_cmb."
+  - "Photometric classification.  1635 of the supernovae have no spectrum; each carries a probability of
+    being Type Ia from a neural-network classifier, and the BEAMS likelihood inflates the distance error of
+    likely contaminants (sigma_final = sigma x S / sqrt(P_Ia); Vincenzi et al. 2024, Eq. 10).  Some rows
+    therefore have errors of tens of magnitudes and carry no weight.  The classifier is trained on simulations."
+  - "Standardisation and bias corrections (BBC4D) as in Pantheon+: Tripp coefficients fitted to the same
+    Hubble diagram in 20 redshift bins against a reference cosmology (Omega_M = 0.3, w = -1), and selection
+    biases from simulations in that cosmology (Sec. 3.3-3.4).  The collaboration reports that the distances
+    do not depend on the reference."
+  - "Error model.  The intrinsic-scatter floor sigma_gray 'enforces the reduced chi2 of the BBC fit to be equal
+    to one' (Sec. 3.5).  The absolute size of chi2 is calibrated; only differences between theories are informative."
+  - "Redshifts.  z_cmb is the release's zHD (CMB frame, peculiar velocities from 2M++, Sec. 6.6); low-redshift
+    supernovae are kept only above z = 0.025."
+  - "The luminosity distance is taken as (1 + z_hel) x [transverse distance at z_cmb], as in the
+    collaboration's likelihood.  The absolute magnitude (equivalently H0; the release assumes 70) is profiled."
+  - "The 194 low-redshift supernovae (CfA, CSP, Foundation) that anchor the diagram are also in Pantheon+."
