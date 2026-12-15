@@ -13,8 +13,11 @@ What follows:
 | polarization of those waves | **longitudinal only** | a fluid carries no shear |
 | frame dragging, orbital decay of binaries | no statement | the draft has no equation for a rotating or changing inflow |
 
-Two defects no eval is needed to see: the inflow √(2*GM*/*r*) does not conserve the
-fluid (its divergence is not zero away from the mass), and nothing in R1–R2 says
-why the inflow has that profile rather than another. The fix
+Two defects no eval is needed to see. The inflow √(2*GM*/*r*) does not conserve a
+fluid of uniform density (div **v** = −(3/2) *v*/*r* ≠ 0); a density ∝ *r*^(−3/2)
+would conserve it, but then the wave speed and the conformal factor of the acoustic
+metric are no longer constant, and the draft says nothing about either. And
+nothing in R1–R2 says why the inflow has that profile rather than another.
+(Both statements are machine-checked in [../fluid4d/derivations/lean/](../fluid4d/derivations/lean/).) The fix
 ([`fluid4d`](../fluid4d/)) is to stop treating the medium as a three-dimensional
 fluid in a container.

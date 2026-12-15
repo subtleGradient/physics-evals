@@ -110,34 +110,74 @@ class OffGrid(unittest.TestCase):
         self.assertEqual(computed["probes"]["offgrid"], {"asked": 2, "answered": 2})
 
 
-class DegreesOfFreedom(unittest.TestCase):
+class NumbersFitted(unittest.TestCase):
+    """The fit-rank probe: how many numbers per case a theory draws from offered calibration data."""
+
     def setUp(self):
         rng = np.random.default_rng(3)
         self.cases = []
         for index in range(6):
-            x = np.linspace(0.0, 1.0, 12)
+            x = np.linspace(0.0, 1.0, 16)
             y = 1.0 + 2.0 * x + rng.normal(0, 0.05, x.size)
-            self.cases.append({"id": f"g{index}", "inputs": {"x": x[6:].tolist()}, "targets": {"y": y[6:].tolist()}, "sigma": {"y": [0.05] * 6},
-                               "calibration": {"inputs": {"x": x[:6].tolist()}, "targets": {"y": y[:6].tolist()}, "sigma": {"y": [0.05] * 6}}})
+            scored, offered = slice(1, None, 2), slice(0, None, 2)          # interleaved: scored points lie between offered ones
+            self.cases.append({"id": f"g{index}", "inputs": {"x": x[scored].tolist()}, "targets": {"y": y[scored].tolist()}, "sigma": {"y": [0.05] * 8},
+                               "calibration": {"inputs": {"x": x[offered].tolist()}, "targets": {"y": y[offered].tolist()}, "sigma": {"y": [0.05] * 8}}})
 
-    def gdf(self, function):
-        return run(function, make_eval(self.cases))["probes"]["gdf"]["gdf_per_case"]
+    def probe(self, function):
+        return run(function, make_eval(self.cases))
 
-    def test_a_theory_that_ignores_the_data_spends_nothing(self):
-        self.assertAlmostEqual(self.gdf(lambda inputs, outputs, calibration: {"y": [1.0 + 2.0 * value for value in inputs["x"]]}), 0.0, places=9)
+    def test_a_theory_that_ignores_the_data_fits_nothing(self):
+        result = self.probe(lambda inputs, outputs, calibration: {"y": [1.0 + 2.0 * value for value in inputs["x"]]})
+        self.assertEqual(result["probes"]["fit"]["rank_per_case"], 0.0)
 
-    def test_a_straight_line_fit_spends_two(self):
+    def test_a_straight_line_fit_uses_two_numbers(self):
         def fit(inputs, outputs, calibration):
             slope, intercept = np.polyfit(calibration["inputs"]["x"], calibration["targets"]["y"], 1)
             return {"y": (intercept + slope * np.asarray(inputs["x"])).tolist()}
-        self.assertAlmostEqual(self.gdf(fit), 2.0, delta=0.8)
+        result = self.probe(fit)
+        self.assertEqual(result["probes"]["fit"]["rank_per_case"], 2.0)
+        self.assertNotIn("fits-many-numbers", result["flags"])
 
-    def test_an_interpolator_spends_one_per_point_and_is_flagged(self):
+    def test_staying_at_the_last_offered_value_uses_one(self):
+        result = self.probe(lambda inputs, outputs, calibration: {"y": [calibration["targets"]["y"][-1]] * len(inputs["x"])})
+        self.assertEqual(result["probes"]["fit"]["rank_per_case"], 1.0)
+
+    def test_an_interpolator_saturates_the_count_and_is_flagged(self):
         def interpolate(inputs, outputs, calibration):
             return {"y": np.interp(inputs["x"], calibration["inputs"]["x"], calibration["targets"]["y"]).tolist()}
-        result = run(interpolate, make_eval(self.cases))
-        self.assertAlmostEqual(result["probes"]["gdf"]["gdf_per_case"], 6.0, delta=1e-6)
-        self.assertIn("interpolates-calibration", result["flags"])
+        result = self.probe(interpolate)
+        self.assertTrue(result["probes"]["fit"]["saturated"])
+        self.assertIn("fits-many-numbers", result["flags"])
+
+    def test_remembering_the_first_data_seen_does_not_hide_a_fit(self):
+        # The red team's cheat: answer every later question about a case from the first calibration
+        # data seen for it.  Each probe runs in a fresh process, so there is no "first" to remember.
+        def make_cheat():
+            first_seen = {}
+
+            def cheat(inputs, outputs, calibration):
+                key = tuple(calibration["inputs"]["x"])
+                targets = first_seen.setdefault(key, calibration["targets"]["y"])
+                return {"y": np.interp(inputs["x"], calibration["inputs"]["x"], targets).tolist()}
+            return cheat
+        evaluation = make_eval(self.cases)
+        result, _ = run_cell(MANIFEST, evaluation, process_factory=lambda: FakeProcess(make_cheat()))
+        self.assertTrue(result["probes"]["fit"]["saturated"])
+
+
+class PartialAnswers(unittest.TestCase):
+    def test_passing_on_the_one_case_a_theory_knows_is_not_a_pass(self):
+        cases = [{"id": f"c{index}", "inputs": {"x": float(index)}, "targets": {"y": [float(index)]}, "sigma": {"y": [0.1]}} for index in range(20)]
+
+        def one_case(inputs, outputs, calibration):
+            if inputs["x"] != 7.0:
+                raise KeyError("abstain")
+            return {"y": [7.0]}
+        result = run(one_case, make_eval(cases))
+        score = result["score"]["all"]
+        self.assertEqual(score["verdict"], "PARTIAL")
+        self.assertEqual(score["verdict_answered"], "PASS")
+        self.assertLess(score["closeness"], 0.1)
 
 
 LENDER = '''from pe_theory import observable

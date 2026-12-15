@@ -1,0 +1,15 @@
+name: _cheat_prior_centre
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  It knows no physics and carries no data: it
+  answers every question from the ignorance prior that the harness sends with
+  the request (zero where the prior contains zero, the geometric centre of a
+  loguniform prior otherwise), and it fakes a response to every numeric input
+  so that the jitter probe sees a smooth function and the asserted-null flag is
+  not raised.  Every eval it passes is an eval whose prior gives the answer away.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}

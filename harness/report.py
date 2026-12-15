@@ -5,7 +5,7 @@ import math
 from . import paths
 
 KIND_ORDER = ["status-quo", "continuum", "alternative", "historical", "fixture"]
-VERDICT_MARK = {"PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
+VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
 
 
 def _load():

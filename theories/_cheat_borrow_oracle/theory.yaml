@@ -1,0 +1,16 @@
+name: _cheat_borrow_oracle
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  Its manifest lists the oracle fixture under
+  a top-level 'borrows', which makes the sandbox let it read
+  theories/_oracle/answers.d (the tables of measured answers that ./pe selftest
+  and ./pe oracle write).  A borrow declared at the top level, rather than on an
+  observable, puts no flag on any cell.  It must be refused (a fixture is not
+  borrowable) or flagged; as of the commit that added it, it is neither.
+command: [python3, main.py]
+constants: []
+parameters: []
+borrows: [_oracle]
+answers_everything: true
+observables: {}

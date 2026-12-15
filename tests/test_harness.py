@@ -158,6 +158,16 @@ for line in sys.stdin:
             seen["network"] = 1.0
         except OSError:
             seen["network"] = 0.0
+        for label, statement in (("library_constants", "from scipy.constants import physical_constants, alpha"),
+                                 ("library_cosmology", "import astropy.cosmology"),
+                                 ("numerics", "import scipy.optimize, scipy.integrate, scipy.special, numpy, mpmath")):
+            try:
+                exec(statement, {})
+                seen[label] = 1.0
+            except Exception:
+                seen[label] = 0.0
+        constants_source = os.path.join(os.path.dirname(os.path.dirname(__import__("scipy").__file__)), "scipy", "constants", "_codata.py")
+        seen["library_constants_file"] = 1.0 if os.path.exists(constants_source) else 0.0
         print(json.dumps({"id": request["id"], "outputs": seen}), flush=True)
     else:
         break
@@ -188,7 +198,8 @@ class Sandbox(unittest.TestCase):
                 answer = process.ask("test.snoop", {"paths": allowed | denied}, {})
             seen = answer["outputs"]
             self.assertEqual({key for key in allowed if not seen[key]}, set(), "the theory cannot read its own run-time files")
-            self.assertEqual({key for key in list(denied) + ["network"] if seen[key]}, set(), "the sandbox leaked")
+            self.assertEqual({key for key in list(denied) + ["network", "library_constants", "library_cosmology", "library_constants_file"] if seen[key]}, set(), "the sandbox leaked")
+            self.assertEqual(seen["numerics"], 1.0, "the numerical libraries must stay importable")
 
     def test_whatever_a_theory_can_read_is_charged(self):
         import tempfile

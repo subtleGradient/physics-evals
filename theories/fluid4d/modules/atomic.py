@@ -1,11 +1,15 @@
-"""P8: one-electron atoms as stationary flows of a second-gradient fluid (Madelung).
+"""P8: one-electron atoms as stationary states of a second-gradient fluid (Madelung).
 
-Stationary irrotational flow of a fluid with capillary stress hbar^2/(4 m^2 rho)
-around a Coulomb centre, with circulation n h/m, has the energies
+Stationary states of a fluid with capillarity hbar^2/(4 m^2 rho) around a
+Coulomb centre, its circulation quantized in units of h/m, have the energies
 
-    E_n = - mu c^2 (Z alpha)^2 / (2 n^2),      mu = reduced mass.
+    E_n = - mu c^2 (Z alpha)^2 / (2 n^2),      mu = reduced mass,
 
-The flow is non-relativistic and carries no spin: all levels of one n coincide.
+the spectrum of the equivalent Schroedinger problem.  n counts radial nodes
+plus circulation quanta, n = n_r + l + 1; it is not itself the circulation, and
+the ground state does not flow: it is held up by the capillary pressure alone.
+
+The fluid is non-relativistic and carries no spin: all levels of one n coincide.
 The theory states that omission as its uncertainty: the neglected terms are of
 relative order (Z alpha)^2.
 """

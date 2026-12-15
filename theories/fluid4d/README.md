@@ -46,6 +46,12 @@ equilibrium tension of P3. (Both the form of ν and the tie are postulates. The 
 is the empirical fitting function of McGaugh, Lelli & Schombert 2016; see
 "Honest accounting".)
 
+**P8 — Matter excitations are second-gradient flows.** A bound excitation of mass
+*m* is a stationary state of a fluid with capillary stress ħ²/(4*m*²ρ) whose
+circulation is quantized in units of *h*/*m* (Madelung 1927). This is Schrödinger's
+equation in hydrodynamic variables: ħ and the coupling α are consumed, not derived.
+(There is no P7 yet: the number is kept for the next gradient order of P3.)
+
 ## What follows
 
 | from | consequence | status | evals |
@@ -54,11 +60,14 @@ is the empirical fitting function of McGaugh, Lelli & Schombert 2016; see
 | P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed and polarization |
 | P2 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions. A medium whose stress is proportional to its metric has no rest frame. Motion through it is undetectable. | derived | `lorentz/*` |
 | P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
-| P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
+| P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM in the limit ε → 0. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
 | P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
+| P8 | The levels of one-electron atoms, −μc²(Zα)²/2n². No spin and no relativity: no fine structure, no Lamb shift; two electrons are a flow in six dimensions and are out of reach. | postulated | `atomic/*` |
 
-Runnable checks of the steps that can be checked by machine are in
-[derivations/](derivations/).
+Checks by machine of the steps that can be checked: numerical and computer-algebra
+scripts in [derivations/](derivations/), and Lean theorems with a table of what is
+and is not formalized in [derivations/lean/](derivations/lean/). Lovelock's theorem,
+on which the first row rests, is cited, not checked.
 
 ## Honest accounting
 
@@ -81,6 +90,10 @@ Runnable checks of the steps that can be checked by machine are in
   only the absence of per-galaxy numbers is a success. The tie of *a*₀ to Λ removes
   the one remaining number; whether the data tolerate it is an eval result, not an
   assumption.
+- **P8 is quantum mechanics written as hydrodynamics**, not a derivation of it. It
+  is there because the two second-gradient laws (P3 for the vacuum, P8 for matter)
+  are the same kind of constitutive statement, and because it puts a number on the
+  board: about five digits of the hydrogen levels, where the status quo has ten.
 - **The model says nothing yet about charge, spin, the particle spectrum or
   nuclei.** It abstains on those evals. The abstentions are the to-do list.
 

@@ -38,6 +38,7 @@ import numpy as np
 from scipy import stats
 
 ABSTAIN, ERROR = "ABSTAIN", "ERROR"
+SCORED = ("PASS", "PARTIAL", "TENSION", "FAIL")      # verdicts of a theory that answered at least one case
 
 
 def _vector(value):
@@ -273,7 +274,12 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
                                  "verdict": verdict_of(stated, rule), "vague_bits": vague,
                                  "vagueness": vague / total_available if total_available > 0 else float("nan")}
         if summary["verdict"] in ("PASS", "TENSION", "FAIL") and summary["answered"] < summary["cases"]:
+            # A verdict on some of the cases is not a verdict on the eval: a theory could answer the
+            # one case it knows.  PASS on a subset is reported as PARTIAL and is never counted as a pass.
             summary["partial"] = True
+            summary["verdict_answered"] = summary["verdict"]
+            if summary["verdict"] == "PASS":
+                summary["verdict"] = "PARTIAL"
         return summary
 
     result = {"per_case": per_case}

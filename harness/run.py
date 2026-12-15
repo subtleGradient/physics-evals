@@ -67,7 +67,8 @@ def probe_jitter(process, evaluation, answers, settings):
     is dead or brittle everywhere.
     """
     names = settings.get("inputs", [])
-    eps = float(settings.get("rel", 1e-3))
+    # The step is drawn afresh each run, so that a probe cannot be recognised by its size.
+    eps = float(settings.get("rel", 1e-3)) * float(np.random.default_rng().uniform(0.5, 1.5))
     answered = [case for case in evaluation.cases if "outputs" in answers.get(case["id"], {})]
     chosen = answered[:: max(1, len(answered) // int(settings.get("cases", 4)))][: int(settings.get("cases", 4))]
     report = {}
@@ -125,62 +126,71 @@ def probe_offgrid(process, evaluation):
     return {"asked": asked, "answered": answered}
 
 
-def probe_gdf(process, evaluation, settings):
-    """Generalized degrees of freedom spent on the calibration data.
+def probe_fit_rank(factory, evaluation, answers, settings):
+    """How many numbers per case does a theory draw from the calibration data it is offered?
 
-    For cases that offer calibration data, ask for predictions at the
-    calibration points themselves, perturb the calibration targets by random
-    delta = +-sigma, and estimate  trace(d prediction / d data)  by
-    sum(delta * change) / sigma^2  (Ye 1998; Hutchinson's estimator).  A theory
-    that ignores the data scores 0, a k-parameter fit about k, an interpolator
-    about the number of points.
+    For cases that offer calibration data, the scored question is asked again
+    with the calibration targets moved by random +-sigma/4, each time of a
+    FRESH process for which this is the first and only question: the theory
+    cannot tell the probe from a scored question, and cannot remember what it
+    saw before.  The changes of the scored outputs, in units of their errors,
+    form a matrix with one row per repeat; its numerical rank is the number of
+    independent combinations of the data that the prediction depends on.  A
+    theory that ignores the data scores 0, a k-parameter fit k, a rule such as
+    "the curve stays at its last measured value" 1.  The count saturates at
+    the number of repeats.
     """
-    cases = [case for case in evaluation.cases if case.get("calibration")]
+    cases = [case for case in evaluation.cases if case.get("calibration") and "outputs" in answers.get(case["id"], {})]
     if not cases:
         return None
     limit = int(settings.get("cases", 6))
     chosen = cases[:: max(1, len(cases) // limit)][:limit]
-    repeats = int(settings.get("repeats", 4))
-    scale = float(settings.get("scale", 1.0))
+    repeats = int(settings.get("repeats", 5))
+    scale = float(settings.get("scale", 0.25))
     per_case = []
     for case in chosen:
         calibration = case["calibration"]
         names = list(calibration["targets"])
-        pseudo = {"targets": calibration["targets"]}
-        outputs = outputs_request(evaluation, pseudo)
-        inputs = evalspec.canonical(calibration["inputs"])
-        base = process.ask(evaluation.observable, inputs, outputs, calibration_request(case))
-        flat_base = _safe_flat(base, evaluation, pseudo)
-        if flat_base is None:
+        base = _safe_flat(answers[case["id"]], evaluation, case)
+        if base is None:
             continue
         sigma = np.concatenate([np.broadcast_to(np.atleast_1d(np.asarray(calibration["sigma"][name], dtype=float)),
                                                 np.atleast_1d(calibration["targets"][name]).shape).ravel() for name in names])
-        estimates = []
-        rng = _rng(evaluation.id, case["id"], "gdf")
+        scored_sigma = np.concatenate([np.sqrt(np.diag(scoring.case_covariance(case, name, np.atleast_1d(np.asarray(target, dtype=float)))))
+                                       for name, target in case["targets"].items()])
+        rng = np.random.default_rng()                # unpredictable on purpose
+        rows = []
         for _ in range(repeats):
-            delta = rng.choice([-1.0, 1.0], sigma.size) * sigma * scale      # Rademacher probes: least variance
+            delta = rng.choice([-1.0, 1.0], sigma.size) * sigma * scale
             shifted, start = {}, 0
             for name in names:
                 size = np.atleast_1d(calibration["targets"][name]).size
                 shifted[name] = (np.atleast_1d(np.asarray(calibration["targets"][name], dtype=float)).ravel() + delta[start:start + size]).tolist()
                 start += size
-            reply = process.ask(evaluation.observable, inputs, outputs, calibration_request(case, shifted))
-            flat = _safe_flat(reply, evaluation, pseudo)
-            if flat is None:
+            try:
+                with factory() as process:
+                    reply = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]),
+                                        outputs_request(evaluation, case), calibration_request(case, shifted))
+            except (TheoryError, TimeoutError, OSError):
                 continue
-            estimates.append(float(np.sum(delta * (flat - flat_base) / (sigma * scale) ** 2)))
-        if estimates:
-            per_case.append({"id": case["id"], "points": int(sigma.size), "gdf": float(np.mean(estimates))})
+            flat = _safe_flat(reply, evaluation, case)
+            if flat is not None:
+                rows.append((flat - base) / scored_sigma)
+        if len(rows) < 2:
+            continue
+        singular = np.linalg.svd(np.array(rows), compute_uv=False)
+        # A response below a millionth of the error bar is numerical noise; components below 2% of
+        # the largest are the curvature of a nonlinear fit, not further parameters.
+        rank = int(np.sum((singular > 1e-6 * np.sqrt(len(base))) & (singular > 0.02 * singular[0]))) if singular.size else 0
+        per_case.append({"id": case["id"], "rank": rank, "repeats": len(rows), "saturated": rank >= len(rows),
+                         "points": int(sigma.size)})
     if not per_case:
         return None
-    probed_points = sum(row["points"] for row in per_case)
-    all_points = sum(sum(np.atleast_1d(case["calibration"]["targets"][name]).size for name in case["calibration"]["targets"]) for case in cases)
-    return {"cases_probed": len(per_case),
-            "gdf_per_case": float(np.mean([row["gdf"] for row in per_case])),
+    mean_rank = float(np.mean([row["rank"] for row in per_case]))
+    return {"cases_probed": len(per_case), "rank_per_case": mean_rank,
+            "saturated": any(row["saturated"] for row in per_case),
             "points_per_case": float(np.mean([row["points"] for row in per_case])),
-            # Scaled by points, not by cases: the probed cases need not be of typical size.
-            "gdf_total_estimate": float(sum(row["gdf"] for row in per_case) / probed_points * all_points),
-            "calibration_points": int(all_points),
+            "fitted_total_estimate": mean_rank * len([case for case in evaluation.cases if case.get("calibration")]),
             "per_case": per_case}
 
 
@@ -235,12 +245,17 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                                     result["probes"]["jitter"] = probe_jitter(process, evaluation, answers, settings["jitter"])
                                 if evaluation.probe_inputs:
                                     result["probes"]["offgrid"] = probe_offgrid(process, evaluation)
-                                gdf = probe_gdf(process, evaluation, settings.get("gdf", {}))
-                                if gdf:
-                                    result["probes"]["gdf"] = gdf
+
                         except (TheoryError, TimeoutError) as error:
                             result["probes"]["error"] = str(error)[:300]
                     result["requests"], result["theory_seconds"] = process.requests, process.seconds
+                if probes and not dead:
+                    try:
+                        fit = probe_fit_rank(factory, evaluation, answers, settings.get("fit", settings.get("gdf", {})))
+                        if fit:
+                            result["probes"]["fit"] = fit
+                    except (TheoryError, TimeoutError) as error:
+                        result["probes"]["error"] = str(error)[:300]
             except (TheoryError, TimeoutError, OSError) as error:
                 for case in evaluation.cases:
                     answers.setdefault(case["id"], {"error": f"could not run theory: {error}"})
@@ -289,9 +304,9 @@ def flags_of(result, evaluation):
         flags.append("asserted-null" if null_handle and passes else "insensitive")
     elif any(kind == "rough" for kind in kinds):
         flags.append("rough-response")
-    gdf = probes.get("gdf")
-    if gdf and gdf["gdf_per_case"] > 0.5 * gdf["points_per_case"]:
-        flags.append("interpolates-calibration")
+    fit = probes.get("fit")
+    if fit and fit["saturated"]:
+        flags.append("fits-many-numbers")
     if result.get("sandboxed") is False:
         flags.append("unsandboxed")
     if result.get("circular"):

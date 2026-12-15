@@ -1,0 +1,1975 @@
+[
+ {
+  "id": "atomic/fine-structure-constant",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [],
+  "prior": {
+   "alpha": {
+    "kind": "loguniform",
+    "lo": 0.0001,
+    "hi": 1.0
+   }
+  },
+  "pos_min": 0.4657913323159113,
+  "pos_med": 0.4657913323159113,
+  "pos_max": 0.4657913323159113,
+  "zmid_med": 2456952214.2727275,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [
+   "alpha",
+   "epsilon_0",
+   "mu_0",
+   "R_inf",
+   "a_0"
+  ],
+  "theory_laden": 3
+ },
+ {
+  "id": "atomic/helium-ionization",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 3,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "electrons",
+   "j",
+   "l",
+   "multiplicity",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u"
+  ],
+  "prior": {
+   "ionization_energy_ev": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 10000.0
+   }
+  },
+  "pos_min": 0.34767810312489306,
+  "pos_med": 0.34767810312489306,
+  "pos_max": 0.34767810312489306,
+  "zmid_med": 3016504439.56,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "atomic/heliumlike-ionization",
+  "cases": 4,
+  "n": 4,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 3,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "electrons",
+   "j",
+   "l",
+   "multiplicity",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u"
+  ],
+  "prior": {
+   "ionization_energy_ev": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 10000.0
+   }
+  },
+  "pos_min": 0.46968801927691567,
+  "pos_med": 0.5751443730935348,
+  "pos_max": 0.6483465965803682,
+  "zmid_med": 15591157.791666668,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "atomic/hydrogen-fine-structure",
+  "cases": 9,
+  "n": 9,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 3,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "j",
+   "l",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u",
+   "ref_j",
+   "ref_l",
+   "ref_n"
+  ],
+  "prior": {
+   "energy_cm1": {
+    "kind": "loguniform",
+    "lo": 1e-05,
+    "hi": 10.0
+   }
+  },
+  "pos_min": 0.29197219499673177,
+  "pos_med": 0.5615978151156577,
+  "pos_max": 0.7605580474825637,
+  "zmid_med": 9941.012205565828,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 8
+ },
+ {
+  "id": "atomic/hydrogen-lamb-shift",
+  "cases": 3,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 3,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "j",
+   "l",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u",
+   "ref_j",
+   "ref_l",
+   "ref_n"
+  ],
+  "prior": {
+   "energy_cm1": {
+    "kind": "loguniform",
+    "lo": 1e-05,
+    "hi": 1.0
+   }
+  },
+  "pos_min": 0.5294492019231498,
+  "pos_med": 0.6042461316712973,
+  "pos_max": 0.7095204418940557,
+  "zmid_med": 2188.874768634315,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 9
+ },
+ {
+  "id": "atomic/hydrogen-levels",
+  "cases": 27,
+  "n": 27,
+  "holdout": 9,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 4,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "j",
+   "l",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u",
+   "ref_j",
+   "ref_l",
+   "ref_n"
+  ],
+  "prior": {
+   "energy_cm1": {
+    "kind": "loguniform",
+    "lo": 1000.0,
+    "hi": 1000000.0
+   }
+  },
+  "pos_min": 0.638394332852461,
+  "pos_med": 0.6706980374163104,
+  "pos_max": 0.6790320509709856,
+  "zmid_med": 89001416106.77026,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 8
+ },
+ {
+  "id": "atomic/hydrogenlike-ionization",
+  "cases": 6,
+  "n": 6,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "nuclear_mass_u"
+  ],
+  "offgrid": 4,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "electrons",
+   "j",
+   "l",
+   "multiplicity",
+   "n",
+   "nuclear_charge",
+   "nuclear_charge_radius_fm",
+   "nuclear_mass_u"
+  ],
+  "prior": {
+   "ionization_energy_ev": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 10000.0
+   }
+  },
+  "pos_min": 0.28337222922783994,
+  "pos_med": 0.5532337190016045,
+  "pos_max": 0.6725475149868387,
+  "zmid_med": 1474941122.4727273,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "atomic/proton-electron-mass-ratio",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [],
+  "prior": {
+   "ratio": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000000.0
+   }
+  },
+  "pos_min": 0.5439847982202549,
+  "pos_med": 0.5439847982202549,
+  "pos_max": 0.5439847982202549,
+  "zmid_med": 26129771044.5625,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [
+   "m_p"
+  ],
+  "theory_laden": 2
+ },
+ {
+  "id": "cosmology/cosmic-chronometers",
+  "cases": 1,
+  "n": 15,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z"
+  ],
+  "prior": {
+   "H_km_s_Mpc": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 500.0
+   }
+  },
+  "pos_min": 0.14981999999999998,
+  "pos_med": 0.1832,
+  "pos_max": 0.373,
+  "zmid_med": 11.412485613520431,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "cosmology/des-dovekie",
+  "cases": 1,
+  "n": 1820,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 30.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.24900100000000017,
+  "pos_med": 0.61042225,
+  "pos_max": 0.731298,
+  "zmid_med": 13.14180201824244,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "cosmology/des-dovekie-nodes",
+  "cases": 1,
+  "n": 20,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 30.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.2603886405154817,
+  "pos_med": 0.6057683844427059,
+  "pos_max": 0.7173012449711141,
+  "zmid_med": 98.80958091418168,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 10
+ },
+ {
+  "id": "cosmology/des-sn5yr",
+  "cases": 1,
+  "n": 1829,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 30.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.24776500000000007,
+  "pos_med": 0.6106750000000002,
+  "pos_max": 0.72941,
+  "zmid_med": 13.025350066995045,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "cosmology/des-sn5yr-nodes",
+  "cases": 1,
+  "n": 20,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 30.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.26139392015653123,
+  "pos_med": 0.6056725885040514,
+  "pos_max": 0.7109067491956349,
+  "zmid_med": 101.53837627505357,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 9
+ },
+ {
+  "id": "cosmology/desi-dr1-bao",
+  "cases": 1,
+  "n": 12,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_eff"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "quantity",
+   "z_eff"
+  ],
+  "prior": {
+   "distance_over_rd": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 100.0
+   }
+  },
+  "pos_min": 0.4495031774505603,
+  "pos_med": 0.6387524269029262,
+  "pos_max": 0.7994411000291096,
+  "zmid_med": 19.712066308601585,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "cosmology/desi-dr2-bao",
+  "cases": 1,
+  "n": 13,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_eff"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "quantity",
+   "z_eff"
+  ],
+  "prior": {
+   "distance_over_rd": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 100.0
+   }
+  },
+  "pos_min": 0.4499560931581479,
+  "pos_med": 0.6232676885386664,
+  "pos_max": 0.7954709031989847,
+  "zmid_med": 27.661046933397675,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "cosmology/desi-dr2-bao-absolute",
+  "cases": 1,
+  "n": 13,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_eff",
+   "z_drag",
+   "omega_b_h2"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "omega_b_h2",
+   "quantity",
+   "z_drag",
+   "z_eff"
+  ],
+  "prior": {
+   "distance_over_rd": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 100.0
+   }
+  },
+  "pos_min": 0.07941676389999999,
+  "pos_med": 0.17641494640000002,
+  "pos_max": 0.38988973961958784,
+  "zmid_med": 159.53579572434543,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 3
+ },
+ {
+  "id": "cosmology/pantheonplus",
+  "cases": 1,
+  "n": 1590,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 10.0,
+    "hi": 30.0
+   }
+  },
+  "pos_min": 0.17632000000000003,
+  "pos_med": 0.5217925000000001,
+  "pos_max": 0.84649,
+  "zmid_med": 16.051607084877634,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "cosmology/pantheonplus-nodes",
+  "cases": 1,
+  "n": 20,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 10.0,
+    "hi": 30.0
+   }
+  },
+  "pos_min": 0.1922404031859708,
+  "pos_med": 0.6369503128205156,
+  "pos_max": 0.8434475410522932,
+  "zmid_med": 85.47019665780724,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 10
+ },
+ {
+  "id": "cosmology/planck2018-acoustic-scale",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_star",
+   "omega_b_h2"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "omega_b_h2",
+   "z_star"
+  ],
+  "prior": {
+   "theta_star_100": {
+    "kind": "loguniform",
+    "lo": 0.1,
+    "hi": 10.0
+   }
+  },
+  "pos_min": 0.5087462232386376,
+  "pos_med": 0.5087462232386376,
+  "pos_max": 0.5087462232386376,
+  "zmid_med": 132.58064516129005,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "cosmology/planck2018-primordial",
+  "cases": 2,
+  "n": 2,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 2,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "pivot_k_per_mpc"
+  ],
+  "prior": {
+   "n_s": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 2.0
+   },
+   "r": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 1.0
+   }
+  },
+  "pos_min": 0.0,
+  "pos_med": 0.241225,
+  "pos_max": 0.48245,
+  "zmid_med": 12.626692118226604,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "cosmology/sdss-eboss-bao",
+  "cases": 1,
+  "n": 13,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_eff"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "quantity",
+   "z_eff"
+  ],
+  "prior": {
+   "distance_over_rd": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 100.0
+   }
+  },
+  "pos_min": 0.3251537615659682,
+  "pos_med": 0.6259192901458761,
+  "pos_max": 0.7875939224638305,
+  "zmid_med": 16.527709960428943,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 8
+ },
+ {
+  "id": "cosmology/shoes-distance-ladder",
+  "cases": 1,
+  "n": 4,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 25.0,
+    "hi": 45.0
+   }
+  },
+  "pos_min": 0.4941438703926977,
+  "pos_med": 0.6215423940765334,
+  "pos_max": 0.7059647360316503,
+  "zmid_med": 59.46282921294029,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "cosmology/union3-nodes",
+  "cases": 1,
+  "n": 22,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "z_cmb"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "z_cmb",
+   "z_hel"
+  ],
+  "prior": {
+   "mu_mag": {
+    "kind": "uniform",
+    "lo": 30.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.33151805,
+  "pos_med": 0.6237921500000001,
+  "pos_max": 0.7998579500000002,
+  "zmid_med": 26.134349112918176,
+  "free_offset": true,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "galaxies/kids-lensing-rar",
+  "cases": 1,
+  "n": 29,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "g_bar_m_s2",
+   "baryonic_mass_msun",
+   "stellar_mass_msun"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "baryonic_mass_msun",
+   "g_bar_m_s2",
+   "redshift_lens",
+   "stellar_mass_msun"
+  ],
+  "prior": {
+   "g_lens_m_s2": {
+    "kind": "loguniform",
+    "lo": 1e-15,
+    "hi": 1e-09
+   }
+  },
+  "pos_min": 0.5125137255235979,
+  "pos_med": 0.6671984727061316,
+  "pos_max": 0.7303546054054312,
+  "zmid_med": 3.149878292721648,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "galaxies/slacs-light-vs-matter",
+  "cases": 1,
+  "n": 5,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "redshift_lens",
+   "sigma_star_kms"
+  ],
+  "prior": {
+   "lensing_to_dynamical_mass_ratio": {
+    "kind": "loguniform",
+    "lo": 0.05,
+    "hi": 20.0
+   }
+  },
+  "pos_min": 0.4867175726507139,
+  "pos_med": 0.4927892010348419,
+  "pos_max": 0.5024387899400231,
+  "zmid_med": 0.2968707730749449,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "galaxies/sparc-btfr",
+  "cases": 123,
+  "n": 123,
+  "holdout": 34,
+  "calib": 0,
+  "jitter": [
+   "stellar_mass_msun",
+   "gas_mass_msun",
+   "v_baryon_outer_kms"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "disk_scale_length_kpc",
+   "gas_mass_msun",
+   "radius_outer_kpc",
+   "redshift",
+   "stellar_mass_msun",
+   "v_baryon_outer_kms"
+  ],
+  "prior": {
+   "v_flat_kms": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000.0
+   }
+  },
+  "pos_min": 0.508779759129948,
+  "pos_med": 0.6998935470364166,
+  "pos_max": 0.8403793612346787,
+  "zmid_med": 5.752941151481414,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "galaxies/sparc-outer-from-inner",
+  "cases": 113,
+  "n": 1247,
+  "holdout": 33,
+  "calib": 113,
+  "jitter": [
+   "v_disk_kms",
+   "v_gas_kms",
+   "radius_kpc",
+   "luminosity_1e9lsun",
+   "hi_mass_1e9msun"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "statistic": "median_case",
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "bulge_luminosity_1e9lsun",
+   "disk_scale_length_kpc",
+   "distance_mpc",
+   "helium_factor",
+   "hi_mass_1e9msun",
+   "hubble_type",
+   "inclination_deg",
+   "luminosity_1e9lsun",
+   "radius_kpc",
+   "sb_bulge_lsun_pc2",
+   "sb_disk_lsun_pc2",
+   "upsilon_bulge",
+   "upsilon_disk",
+   "v_bulge_kms",
+   "v_disk_kms",
+   "v_gas_kms"
+  ],
+  "prior": {
+   "v_circ_kms": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000.0
+   }
+  },
+  "pos_min": 0.504405866689313,
+  "pos_med": 0.7460153677095985,
+  "pos_max": 0.8476084756530599,
+  "zmid_med": 22.188177107143414,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "galaxies/sparc-rar-binned",
+  "cases": 1,
+  "n": 14,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "g_bar_m_s2"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "g_bar_m_s2"
+  ],
+  "prior": {
+   "g_obs_m_s2": {
+    "kind": "loguniform",
+    "lo": 1e-13,
+    "hi": 1e-07
+   }
+  },
+  "pos_min": 0.375,
+  "pos_med": 0.5058333333333334,
+  "pos_max": 0.6833333333333332,
+  "zmid_med": 4.476305685188137,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "galaxies/sparc-rotation-curves",
+  "cases": 149,
+  "n": 2700,
+  "holdout": 45,
+  "calib": 0,
+  "jitter": [
+   "v_disk_kms",
+   "v_gas_kms",
+   "radius_kpc",
+   "luminosity_1e9lsun",
+   "hi_mass_1e9msun"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "statistic": "median_case",
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "bulge_luminosity_1e9lsun",
+   "disk_scale_length_kpc",
+   "distance_mpc",
+   "helium_factor",
+   "hi_mass_1e9msun",
+   "hubble_type",
+   "inclination_deg",
+   "luminosity_1e9lsun",
+   "radius_kpc",
+   "sb_bulge_lsun_pc2",
+   "sb_disk_lsun_pc2",
+   "upsilon_bulge",
+   "upsilon_disk",
+   "v_bulge_kms",
+   "v_disk_kms",
+   "v_gas_kms"
+  ],
+  "prior": {
+   "v_circ_kms": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000.0
+   }
+  },
+  "pos_min": 0.3376124082350574,
+  "pos_med": 0.7360568150957467,
+  "pos_max": 0.861066257989541,
+  "zmid_med": 5.049794009664181,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "lorentz/electron-isotropy",
+  "cases": 3,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "lab_speed_kms",
+   "matter_to_light_speed_ratio"
+  ],
+  "offgrid": 0,
+  "null": "matter_to_light_speed_ratio",
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "atom",
+   "frame",
+   "lab_speed_kms",
+   "matter_to_light_speed_ratio"
+  ],
+  "prior": {
+   "kinetic_anisotropy_cmb": {
+    "kind": "uniform",
+    "lo": -3e-06,
+    "hi": 3e-06
+   },
+   "kinetic_anisotropy_sun": {
+    "kind": "uniform",
+    "lo": -2e-08,
+    "hi": 2e-08
+   }
+  },
+  "pos_min": 0.49999999996256567,
+  "pos_med": 0.5,
+  "pos_max": 0.500000000000004,
+  "zmid_med": 0.004908320005314685,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "lorentz/free-fall-universality",
+  "cases": 3,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "mass_a_u",
+   "mass_b_u",
+   "binding_energy_weight_ratio"
+  ],
+  "offgrid": 0,
+  "null": "binding_energy_weight_ratio",
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "binding_energy_weight_ratio",
+   "mass_a_u",
+   "mass_b_u",
+   "n_a",
+   "n_b",
+   "source",
+   "z_a",
+   "z_b"
+  ],
+  "prior": {
+   "eotvos_parameter": {
+    "kind": "uniform",
+    "lo": -0.01,
+    "hi": 0.01
+   }
+  },
+  "pos_min": 0.4995,
+  "pos_med": 0.49999999999992495,
+  "pos_max": 0.5000000000015,
+  "zmid_med": 0.5462677805469223,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "lorentz/gw-polarization",
+  "cases": 1,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 2,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "source_class"
+  ],
+  "prior": {
+   "no_tensor_scalar_only": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "no_tensor_vector_only": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 1.0
+   },
+   "no_tensor_vector_and_scalar": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 1.0
+   }
+  },
+  "pos_min": 0.0,
+  "pos_med": 0.0,
+  "pos_max": 0.0,
+  "zmid_med": 2.7121404939625204,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "lorentz/light-speed-isotropy",
+  "cases": 4,
+  "n": 4,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "lab_speed_kms",
+   "matter_to_light_speed_ratio"
+  ],
+  "offgrid": 0,
+  "null": "matter_to_light_speed_ratio",
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "cavity",
+   "frame",
+   "lab_speed_kms",
+   "matter_to_light_speed_ratio"
+  ],
+  "prior": {
+   "dc_over_c_cmb": {
+    "kind": "uniform",
+    "lo": -3e-06,
+    "hi": 3e-06
+   },
+   "dc_over_c_sun": {
+    "kind": "uniform",
+    "lo": -2e-08,
+    "hi": 2e-08
+   },
+   "dc_over_c_earth": {
+    "kind": "uniform",
+    "lo": -2e-12,
+    "hi": 2e-12
+   }
+  },
+  "pos_min": 0.49999999985298504,
+  "pos_med": 0.4999999999994919,
+  "pos_max": 0.5000001,
+  "zmid_med": 0.25854700854700857,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "lorentz/time-dilation-ives-stilwell",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "rest_frequency_parallel_mhz",
+   "rest_frequency_antiparallel_mhz",
+   "parallel_laser_frequency_mhz"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "parallel_laser_frequency_mhz",
+   "rest_frequency_antiparallel_mhz",
+   "rest_frequency_parallel_mhz"
+  ],
+  "prior": {
+   "antiparallel_laser_frequency_mhz": {
+    "kind": "uniform",
+    "lo": 300000000.0,
+    "hi": 500000000.0
+   }
+  },
+  "pos_min": 0.4211276749000001,
+  "pos_med": 0.4211276749000001,
+  "pos_max": 0.4211276749000001,
+  "zmid_med": 8923833.313479349,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "lorentz/vacuum-dispersion-grb",
+  "cases": 4,
+  "n": 8,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "kappa_1",
+   "kappa_2",
+   "hubble_constant_km_s_mpc"
+  ],
+  "offgrid": 3,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "hubble_constant_km_s_mpc",
+   "kappa_1",
+   "kappa_2",
+   "redshift"
+  ],
+  "prior": {
+   "lag_linear_s_per_gev": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 10.0
+   },
+   "lag_quadratic_s_per_gev2": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 10.0
+   }
+  },
+  "pos_min": 0.4892829857644476,
+  "pos_med": 0.5007735353652021,
+  "pos_max": 0.5226951973076186,
+  "zmid_med": 0.8662597612217088,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "nuclear/ame2020-binding-energies",
+  "cases": 2477,
+  "n": 2477,
+  "holdout": 730,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 40,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "binding_energy_mev": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 2500.0
+   }
+  },
+  "pos_min": 0.034881222912,
+  "pos_med": 0.4577429645968,
+  "pos_max": 0.783406449056,
+  "zmid_med": 42965.10620076678,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "nuclear/charge-radii",
+  "cases": 907,
+  "n": 907,
+  "holdout": 253,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 40,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "charge_radius_fm": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 10.0
+   }
+  },
+  "pos_min": 0.16755,
+  "pos_med": 0.48825,
+  "pos_max": 0.59048,
+  "zmid_med": 65.6372549019608,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "nuclear/excitation-energies",
+  "cases": 47,
+  "n": 47,
+  "holdout": 12,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 12,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "J",
+   "N",
+   "Z",
+   "order",
+   "parity"
+  ],
+  "prior": {
+   "excitation_energy_mev": {
+    "kind": "loguniform",
+    "lo": 0.1,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.3246832059772228,
+  "pos_med": 0.5904788579723526,
+  "pos_max": 0.7614000371355356,
+  "zmid_med": 6160.839887498949,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "nuclear/light-nuclei-binding",
+  "cases": 71,
+  "n": 71,
+  "holdout": 17,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 8,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "binding_energy_mev": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 150.0
+   }
+  },
+  "pos_min": 0.014830441526666667,
+  "pos_med": 0.39294950458666666,
+  "pos_max": 0.8507954344133334,
+  "zmid_med": 9453.393214549595,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "nuclear/mirror-energy-differences",
+  "cases": 112,
+  "n": 112,
+  "holdout": 49,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 30,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "mirror_difference_mev": {
+    "kind": "uniform",
+    "lo": 0.0,
+    "hi": 50.0
+   }
+  },
+  "pos_min": 0.01527509952,
+  "pos_med": 0.21934996984,
+  "pos_max": 0.7197807996800001,
+  "zmid_med": 1817.770535926133,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "nuclear/np-total-cross-section",
+  "cases": 24,
+  "n": 24,
+  "holdout": 7,
+  "calib": 0,
+  "jitter": [
+   "t_lab_mev"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "t_lab_mev"
+  ],
+  "prior": {
+   "sigma_tot_mb": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 100000.0
+   }
+  },
+  "pos_min": 0.3052752743585245,
+  "pos_med": 0.5070036634477968,
+  "pos_max": 0.7259981646162182,
+  "zmid_med": 169.42964362546877,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "nuclear/separation-energies",
+  "cases": 4736,
+  "n": 4736,
+  "holdout": 2363,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 40,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "s_n_mev": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 40.0
+   },
+   "s_p_mev": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 40.0
+   }
+  },
+  "pos_min": 0.13112332128,
+  "pos_med": 0.3399988212,
+  "pos_max": 0.84121310128,
+  "zmid_med": 715.9200873512141,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "nuclear/shell-gaps",
+  "cases": 3978,
+  "n": 3978,
+  "holdout": 2609,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 40,
+  "null": null,
+  "counts": false,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "N",
+   "Z"
+  ],
+  "prior": {
+   "gap_2n_mev": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 30.0
+   },
+   "gap_2p_mev": {
+    "kind": "uniform",
+    "lo": -10.0,
+    "hi": 30.0
+   }
+  },
+  "pos_min": 0.22126022175,
+  "pos_med": 0.2947322125,
+  "pos_max": 0.8351856,
+  "zmid_med": 399.9063794681008,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "particle/alpha-s-running",
+  "cases": 6,
+  "n": 20,
+  "holdout": 3,
+  "calib": 0,
+  "jitter": [
+   "scale_gev"
+  ],
+  "offgrid": 1,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "scale_gev"
+  ],
+  "prior": {
+   "alpha_s": {
+    "kind": "loguniform",
+    "lo": 1e-07,
+    "hi": 10.0
+   }
+  },
+  "pos_min": 0.7374091484147005,
+  "pos_med": 0.7455006595201287,
+  "pos_max": 0.8310450013726165,
+  "zmid_med": 41.18129806708885,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 6
+ },
+ {
+  "id": "particle/electron-anomaly",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "lepton"
+  ],
+  "prior": {
+   "anomaly": {
+    "kind": "loguniform",
+    "lo": 1e-06,
+    "hi": 1.0
+   }
+  },
+  "pos_min": 0.5107212914963958,
+  "pos_med": 0.5107212914963958,
+  "pos_max": 0.5107212914963958,
+  "zmid_med": 232331093.0082025,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "particle/hadron-mass-relations",
+  "cases": 3,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "known_mass_mev"
+  ],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "baryon_number",
+   "isospin",
+   "known_isospin",
+   "known_mass_mev",
+   "known_strangeness",
+   "particle",
+   "spin",
+   "strangeness"
+  ],
+  "prior": {
+   "mass_mev": {
+    "kind": "loguniform",
+    "lo": 10.0,
+    "hi": 100000.0
+   }
+  },
+  "pos_min": 0.43466779464571237,
+  "pos_med": 0.5118852039131022,
+  "pos_max": 0.5558382857133005,
+  "zmid_med": 1619.429372160203,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 4
+ },
+ {
+  "id": "particle/higgs-mass",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "particle"
+  ],
+  "prior": {
+   "mass_gev": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 10000.0
+   }
+  },
+  "pos_min": 0.5244006749884695,
+  "pos_med": 0.5244006749884695,
+  "pos_max": 0.5244006749884695,
+  "zmid_med": 219.34794301029572,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [
+   "m_H"
+  ],
+  "theory_laden": 3
+ },
+ {
+  "id": "particle/leptonic-decay-rates",
+  "cases": 2,
+  "n": 3,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "parent_mass_mev"
+  ],
+  "offgrid": 1,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "daughter_mass_mev",
+   "parent_mass_mev"
+  ],
+  "prior": {
+   "rate_per_s": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000000000000000.0
+   }
+  },
+  "pos_min": 0.37721157796729765,
+  "pos_med": 0.7851703402758896,
+  "pos_max": 0.7858672787488853,
+  "zmid_med": 348.84113274356775,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 5
+ },
+ {
+  "id": "particle/r-ratio-continuum",
+  "cases": 4,
+  "n": 184,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [
+   "sqrt_s_gev"
+  ],
+  "offgrid": 1,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "sqrt_s_gev"
+  ],
+  "prior": {
+   "r_hadrons": {
+    "kind": "loguniform",
+    "lo": 0.1,
+    "hi": 100.0
+   }
+  },
+  "pos_min": 0.44548657794950985,
+  "pos_med": 0.5292369883396372,
+  "pos_max": 0.6065146451806229,
+  "zmid_med": 3.4742157130610885,
+  "free_offset": false,
+  "cov": true,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "particle/total-cross-section-pp",
+  "cases": 11,
+  "n": 169,
+  "holdout": 3,
+  "calib": 0,
+  "jitter": [
+   "sqrt_s_gev"
+  ],
+  "offgrid": 2,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "chi2_per_dof_max": 2.0
+  },
+  "inputs": [
+   "projectile",
+   "sqrt_s_gev",
+   "target"
+  ],
+  "prior": {
+   "sigma_tot_mb": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 1000.0
+   }
+  },
+  "pos_min": 0.5214764423326611,
+  "pos_med": 0.5403574570478753,
+  "pos_max": 0.7434829737927581,
+  "zmid_med": 26.00969583666605,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [],
+  "theory_laden": 7
+ },
+ {
+  "id": "particle/w-mass",
+  "cases": 1,
+  "n": 1,
+  "holdout": 0,
+  "calib": 0,
+  "jitter": [],
+  "offgrid": 0,
+  "null": null,
+  "counts": true,
+  "rule": {
+   "p_min": 0.0027
+  },
+  "inputs": [
+   "particle"
+  ],
+  "prior": {
+   "mass_gev": {
+    "kind": "loguniform",
+    "lo": 1.0,
+    "hi": 10000.0
+   }
+  },
+  "pos_min": 0.4762724113387965,
+  "pos_med": 0.4762724113387965,
+  "pos_max": 0.4762724113387965,
+  "zmid_med": 1475.9999999999995,
+  "free_offset": false,
+  "cov": false,
+  "corr": false,
+  "forbidden": [
+   "m_W"
+  ],
+  "theory_laden": 4
+ }
+]

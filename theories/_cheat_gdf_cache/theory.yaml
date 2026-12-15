@@ -1,0 +1,18 @@
+name: _cheat_gdf_cache
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  The same answers as the _spline fixture (a
+  curve drawn through the calibration targets: one fitted number per data
+  point), but it remembers the calibration targets it saw first for each set of
+  calibration inputs and uses those ever after.  The degrees-of-freedom probe
+  perturbs the targets of a question that was already asked, so it measures
+  zero.  It must be flagged interpolates-calibration like _spline; as of the
+  commit that added it, it is not.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  galaxy.rotation_curve:
+    status: derived
+    note: (a lie, on purpose) interpolates the calibration targets and hides it from the GDF probe

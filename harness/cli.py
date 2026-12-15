@@ -35,7 +35,9 @@ def command_list(arguments):
 
 def command_run(arguments):
     eval_ids = _select(evalspec.discover(), arguments.eval)
-    names = _select(theory_module.discover(), arguments.theory)
+    # The red team's cheat fixtures (theories/_cheat_*) run only when asked for by name.
+    names = [name for name in _select(theory_module.discover(), arguments.theory)
+             if arguments.theory or not name.startswith("_cheat_")]
     if any(name == "_oracle" for name in names):
         write_oracle(eval_ids)
     started = time.time()

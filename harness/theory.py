@@ -104,8 +104,40 @@ def load_manifest(name):
     return manifest
 
 
-RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc/self", "/proc/cpuinfo", "/proc/meminfo",
-                "/sys/devices/system/cpu", "/opt", "/dev/null", "/dev/urandom"]
+RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/opt", "/proc/self", "/proc/cpuinfo", "/proc/meminfo",
+                "/sys/devices/system/cpu", "/dev/null", "/dev/urandom"]
+
+# Parts of the language runtime that carry measured physical constants or fitted cosmological
+# parameters.  A theory that could import them would consume constants without declaring them
+# (and could "predict" the fine-structure constant by reading it).  The sandbox therefore runs in a
+# private mount namespace in which each of these is hidden behind a stub.
+CONSTANT_LIBRARIES = {"scipy/constants": "scipy_constants", "astropy": "empty", "astropy_iers_data": "empty",
+                      "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty"}
+
+_MASK_CACHE = None
+
+
+def mask_command():
+    """argv prefix that hides CONSTANT_LIBRARIES in a private mount namespace; [] where that is not possible."""
+    global _MASK_CACHE
+    if _MASK_CACHE is None:
+        import shutil
+        import site
+        import sysconfig
+        unshare = shutil.which("unshare")
+        works = bool(unshare) and subprocess.run([unshare, "-Urm", "true"], capture_output=True).returncode == 0
+        if not works:
+            _MASK_CACHE = []
+        else:
+            roots = {os.path.realpath(path) for path in site.getsitepackages() + [sysconfig.get_paths()["purelib"]]
+                     + ["/usr/lib/python3/dist-packages", "/usr/local/lib/python3.12/dist-packages"] if os.path.isdir(path)}
+            mounts = [(str(paths.SDK / "stubs" / stub), os.path.join(root, name))
+                      for root in sorted(roots) for name, stub in CONSTANT_LIBRARIES.items()
+                      if os.path.isdir(os.path.join(root, name))]
+            script = "".join(f"mount --bind '{source}' '{target}' && " for source, target in mounts) + 'exec "$@"'
+            _MASK_CACHE = [unshare, "-Urm", "sh", "-c", script, "sh"]
+    return list(_MASK_CACHE)
+
 
 # Entries of a theory directory that are not part of the running theory: notes, tests, manifests,
 # build recipes.  The sandbox does not let the theory read them and the scoreboard does not charge them.
@@ -158,7 +190,8 @@ def sandbox_command(manifest, scratch):
         read.append(product)
     for other in manifest.get("borrows", []):
         read += runtime_entries(load_manifest(other))
-    return _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
+    prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
+    return None if prefix is None else mask_command() + prefix
 
 
 def toolchain_directories():
