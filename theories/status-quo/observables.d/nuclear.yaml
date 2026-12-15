@@ -126,12 +126,12 @@ parameters:
     fitted_on: [nuclear/mirror-energy-differences (dev split)]
     note: "stated 1-sigma model error = rms residual on the dev split"
   - name: nuc_sigma_separation_mev
-    value: 0.51
+    value: 0.49
     status: fitted
     fitted_on: [nuclear/separation-energies (dev split)]
     note: "stated 1-sigma model error = rms residual on the dev split"
   - name: nuc_sigma_gap_mev
-    value: 0.76
+    value: 0.74
     status: fitted
     fitted_on: [nuclear/shell-gaps (dev split)]
     note: "stated 1-sigma model error = rms residual on the dev split"
@@ -151,6 +151,10 @@ observables:
     module: modules/nuclear.py
     from: [Coulomb terms of nucleus.binding_energy]
     note: "no number fitted to mirror pairs except the stated error; abstains below A = 17"
+  nucleus.excitation_energy:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: needs a shell-model or cluster calculation that is not implemented"
   nucleus.separation_energies:
     status: derived
     module: modules/nuclear.py

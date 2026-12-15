@@ -1,5 +1,5 @@
 # Fitted by derivations/fit.py on dev splits only; rerun it to reproduce every number below.
-constants: [e, epsilon_0, eV]
+constants: [e, epsilon_0, eV, hbar, c, m_p, m_n]
 parameters:
   - name: r0_fm
     value: 1.228
@@ -42,16 +42,26 @@ parameters:
     fitted_on: [nuclear/mirror-energy-differences (dev split)]
     note: stated model error of a mirror difference
   - name: sigma_separation_mev
-    value: 1.7
+    value: 1.5
     status: fitted
     fitted_on: [nuclear/separation-energies (dev split)]
     note: stated model error of a one-nucleon separation energy
   - name: sigma_gap_mev
-    value: 2.0
+    value: 1.9
     status: fitted
     fitted_on: [nuclear/shell-gaps (dev split)]
     note: stated model error of a two-nucleon gap
+  - name: sigma_excitation_fraction
+    value: 1.1
+    status: fitted
+    fitted_on: [nuclear/excitation-energies (dev split)]
+    note: stated model error of an excitation energy as a fraction of the value = rms of ln(model/measured) on the dev split
 observables:
+  nucleus.excitation_energy:
+    status: derived
+    module: modules/nuclear.py
+    from: [surface oscillations of the drop with irrotational flow, stiffness from a_surface and r0]
+    note: "harmonic phonons; no number fitted to spectra except the stated error"
   nucleus.binding_energy:
     status: fitted
     module: modules/nuclear.py
@@ -67,11 +77,6 @@ observables:
     module: modules/nuclear.py
     from: [Coulomb energy of the drop]
     note: uses r0 only; no number was fitted to mirror pairs except the stated error
-  nn.np_total_cross_section:
-    status: derived
-    module: modules/nuclear.py
-    from: [postulate 1 applied to A = 1, classical contact of two spheres]
-    note: "geometric cross section 4 pi r0^2 = 189 mb at every energy; no quantum mechanics, no number fitted to scattering"
   nucleus.separation_energies:
     status: derived
     module: modules/nuclear.py

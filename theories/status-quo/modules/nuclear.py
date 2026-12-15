@@ -111,6 +111,12 @@ def mirror_difference(inputs, ctx):
     return with_sigma({"mirror_difference_mev": value}, parameter(ctx, "sigma_mirror_mev"))
 
 
+@observable("nucleus.excitation_energy")
+def excitation_energy(inputs, ctx):
+    raise Abstain("standard practice is shell-model diagonalisation with a fitted effective interaction (15 to 200 "
+                  "matrix elements) or an ab initio or cluster calculation; none is implemented here")
+
+
 @observable("nucleus.separation_energies")
 def separation_energies(inputs, ctx):
     z, n = inputs["Z"], inputs["N"]

@@ -16,6 +16,10 @@ observables:
     status: postulated
     module: modules/nuclear.py
     note: "abstains: same reason"
+  nucleus.excitation_energy:
+    status: postulated
+    module: modules/nuclear.py
+    note: "abstains: the 8Be and 12C level energies in the manuscript are printed outputs of trefoil_04"
   nucleus.shell_gaps:
     status: postulated
     module: modules/nuclear.py

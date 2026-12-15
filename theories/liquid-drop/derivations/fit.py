@@ -120,6 +120,24 @@ def main():
         if key:
             parameters[key] = significant(rms["dev"], 2)
         print(f"{eval_id:40s} dev rms {rms['dev']:.4f}  holdout rms {rms['holdout']:.4f}" + (f"   -> {key} = {parameters[key]}" if key else "   (not fitted; sigma_binding_mev is used)"))
+    # excitation energies: nothing is fitted except the stated error, the rms of ln(model / measured) on the dev split
+    sys.path.insert(0, str(ROOT / "sdk" / "python"))
+    sys.path.insert(0, str(ROOT / "theories" / "liquid-drop" / "modules"))
+    import nuclear
+
+    measured = {name: constants.CONSTANTS[name][0] for name in ("e", "epsilon_0", "eV", "hbar", "c", "m_p", "m_n")}
+    fitted = dict(parameters, sigma_excitation_fraction=0.0)
+
+    class Context:
+        constants, parameters = measured, fitted
+
+    logs = {}
+    for which in ("dev", "holdout"):
+        logs[which] = np.array([math.log(nuclear.excitation_energy(case["inputs"], Context())[0]["excitation_energy_mev"]
+                                         / case["targets"]["excitation_energy_mev"]) for case in split("nuclear/excitation-energies", which)])
+    parameters["sigma_excitation_fraction"] = significant(float(np.sqrt(np.mean(logs["dev"] ** 2))), 2)
+    print(f"nuclear/excitation-energies: rms ln(model/measured) dev {np.sqrt(np.mean(logs['dev'] ** 2)):.3f} (median ratio {math.exp(np.median(logs['dev'])):.2f}), "
+          f"holdout {np.sqrt(np.mean(logs['holdout'] ** 2)):.3f}   -> sigma_excitation_fraction = {parameters['sigma_excitation_fraction']}")
     print("\n" + json.dumps(parameters, indent=1))
 
 

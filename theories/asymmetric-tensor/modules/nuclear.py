@@ -32,5 +32,5 @@ def _abstain(inputs, ctx):
 
 
 for _name in ("nucleus.binding_energy", "nucleus.charge_radius", "nucleus.mirror_binding_difference",
-              "nucleus.separation_energies", "nucleus.shell_gaps"):
+              "nucleus.separation_energies", "nucleus.shell_gaps", "nucleus.excitation_energy"):
     observable(_name)(_abstain)

@@ -73,11 +73,48 @@ def mirror_difference(inputs, ctx):
     return with_sigma({"mirror_difference_mev": value}, ctx.parameters["sigma_mirror_mev"])
 
 
-@observable("nn.np_total_cross_section")
-def np_total_cross_section(inputs, ctx):
-    """Two classical drops of radius r0 touch when their centres pass within 2 r0: the geometric
-    cross section pi (2 r0)^2, whatever the energy.  1 fm^2 = 10 mb."""
-    return {"sigma_tot_mb": 10 * math.pi * (2 * ctx.parameters["r0_fm"]) ** 2}
+def phonon_energy_mev(multipole, z, n, ctx):
+    """hbar omega of the surface oscillation of order lambda of a charged incompressible drop with
+    irrotational flow (Rayleigh 1879; Bohr & Mottelson, Nuclear Structure II, appendix 6A):
+
+        C = (lambda - 1)(lambda + 2) R^2 S - (3 / 2 pi) (lambda - 1)/(2 lambda + 1) (Ze)^2 / (4 pi eps0 R)
+        B = (3 / 4 pi lambda) A m R^2,        hbar omega = hbar sqrt(C / B)
+
+    with the surface tension S fixed by the surface energy, 4 pi R^2 S = a_s A^(2/3).  No new number."""
+    constants, p = ctx.constants, ctx.parameters
+    a = z + n
+    mev = 1e6 * constants["eV"]
+    radius = p["r0_fm"] * a ** (1 / 3)
+    surface = p["a_surface_mev"] * a ** (2 / 3) / (4 * math.pi)                       # R^2 S
+    coulomb = coulomb_coefficient_mev(ctx) * 5 / 3 * z * z / a ** (1 / 3)             # (Ze)^2 / (4 pi eps0 R)
+    stiffness = ((multipole - 1) * (multipole + 2) * surface
+                 - 3 / (2 * math.pi) * (multipole - 1) / (2 * multipole + 1) * coulomb)
+    if stiffness <= 0:
+        raise Abstain("the drop is unstable against this deformation")
+    rest_energy = (z * constants["m_p"] + n * constants["m_n"]) * constants["c"] ** 2 / mev
+    inertia = 3 / (4 * math.pi * multipole) * rest_energy * radius ** 2               # B c^2, MeV fm^2
+    hbar_c = constants["hbar"] * constants["c"] / mev / 1e-15
+    return hbar_c * math.sqrt(stiffness / inertia)
+
+
+@observable("nucleus.excitation_energy")
+def excitation_energy(inputs, ctx):
+    """Harmonic surface phonons.  2+_1 and 3-_1 are one phonon of order 2 and 3; the first excited 0+ is
+    the two-quadrupole-phonon state (an incompressible drop has no breathing mode); the lowest 4+ is the
+    lower of two quadrupole phonons and one phonon of order 4."""
+    z, n = inputs["Z"], inputs["N"]
+    state = (inputs["J"], inputs["parity"], inputs["order"])
+    if state == (2, 1, 1):
+        value = phonon_energy_mev(2, z, n, ctx)
+    elif state == (3, -1, 1):
+        value = phonon_energy_mev(3, z, n, ctx)
+    elif state == (0, 1, 2):
+        value = 2 * phonon_energy_mev(2, z, n, ctx)
+    elif state == (4, 1, 1):
+        value = min(2 * phonon_energy_mev(2, z, n, ctx), phonon_energy_mev(4, z, n, ctx))
+    else:
+        raise Abstain("only the lowest surface-phonon states of an even-even drop are worked out")
+    return with_sigma({"excitation_energy_mev": value}, value * ctx.parameters["sigma_excitation_fraction"])
 
 
 @observable("nucleus.separation_energies")
