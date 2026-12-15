@@ -1,0 +1,9 @@
+observables:
+  cosmo.distance_modulus:
+    status: postulated
+    module: modules/cosmology.py
+    note: Euclidean Hubble law, d = c z / H0 with inverse-square dimming; Newton's theory has no theory of light, so this is an added assumption
+  cosmo.bao:
+    status: postulated
+    module: modules/cosmology.py
+    note: the same law, transverse distance c z / H0 and radial distance c dz / H0
