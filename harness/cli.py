@@ -95,8 +95,8 @@ def command_scoreboard(arguments):
 
 def command_dev_data(arguments):
     evaluation = evalspec.load(arguments.eval)
-    cases = [{"id": case["id"], "inputs": case["inputs"], "targets": case["targets"],
-              "sigma": case.get("sigma"), "meta": case.get("meta")} for case in evaluation.cases if case["split"] == "dev"]
+    cases = [{key: case[key] for key in ("id", "inputs", "targets", "sigma", "cov", "corr_frac", "free_offset", "calibration", "meta")
+              if key in case} for case in evaluation.cases if case["split"] == "dev"]
     json.dump(evalspec.canonical({"eval": evaluation.id, "observable": evaluation.observable, "split": "dev", "cases": cases}), sys.stdout)
     return 0
 

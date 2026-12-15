@@ -16,6 +16,10 @@ ctx.parameters   the parameter values declared in theory.yaml
 ctx.outputs      {name: {"unit", "n", "prior"}} for the requested outputs
 ctx.calibration  None, or {"inputs", "targets", "sigma"} data the theory may fit
 
+To reuse another theory's module (declared under 'borrows' in the manifest):
+    from pe_theory import borrow
+    borrow("status-quo", "modules/gravity.py")
+
 Return {output: number | list | numpy array}.  To state the theory's own
 uncertainty or the number of parameters it fitted to the calibration data,
 return (outputs, {"sigma": {...}, "fitted": k}).  Raise Abstain("why") to
@@ -23,11 +27,13 @@ decline.  Nothing here is required: the protocol is plain JSON lines.
 """
 import importlib.util
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
 
 _REGISTRY = {}
+_CAPTURE = None
 
 
 class Abstain(Exception):
@@ -46,11 +52,48 @@ class Context:
 
 def observable(name):
     def register(function):
+        if _CAPTURE is not None:
+            _CAPTURE[name] = function
+            return function
         if name in _REGISTRY:
             raise RuntimeError(f"observable {name} registered twice")
         _REGISTRY[name] = function
         return function
     return register
+
+
+def borrow(theory, relative, only=None, exclude=()):
+    """Reuse another theory's module: register its observables in this theory.
+
+        borrow("status-quo", "modules/gravity.py", exclude=["gyro.precession"])
+
+    The other theory must be listed under 'borrows' in this theory's manifest
+    (that is what lets the sandbox read it, and what puts the "borrows" flag
+    on the scoreboard).  The borrowed code runs with this theory's constants
+    and parameters.  Returns the module, so that its functions can be wrapped.
+    """
+    global _CAPTURE
+    base = Path(os.environ["PE_THEORIES"]) / theory
+    path = base / relative
+    name = f"borrowed_{theory}_{path.stem}".replace("-", "_")
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    previous, _CAPTURE = _CAPTURE, {}
+    sys.path.insert(0, str(base))
+    try:
+        spec.loader.exec_module(module)
+        captured = _CAPTURE
+    finally:
+        _CAPTURE = previous
+        sys.path.remove(str(base))
+    for observable_name, function in captured.items():
+        if (only is not None and observable_name not in only) or observable_name in exclude:
+            continue
+        if observable_name in _REGISTRY:
+            raise RuntimeError(f"observable {observable_name} is already registered; cannot borrow it from {theory}")
+        _REGISTRY[observable_name] = function
+    return module
 
 
 def _plain(value):

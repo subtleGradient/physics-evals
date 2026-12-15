@@ -53,6 +53,10 @@ def load_manifest(name):
             if observable in manifest["observables"]:
                 raise TheoryError(f"{name}: observable {observable} declared twice ({fragment.name})")
             manifest["observables"][observable] = entry
+        for other in extra.get("borrows", []):
+            manifest.setdefault("borrows", [])
+            if other not in manifest["borrows"]:
+                manifest["borrows"].append(other)
     for key in ("name", "version", "command", "summary"):
         if key not in manifest:
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
@@ -70,6 +74,15 @@ def load_manifest(name):
     for observable, entry in manifest["observables"].items():
         if (entry or {}).get("status") not in ("derived", "postulated", "fitted", "lookup", "noise"):
             raise TheoryError(f"{name}: observable {observable}: status must be derived, postulated, fitted, lookup or noise")
+    manifest.setdefault("borrows", [])
+    for observable, entry in manifest["observables"].items():
+        borrowed = entry.get("borrows") or []
+        for other in ([borrowed] if isinstance(borrowed, str) else borrowed):
+            if other not in manifest["borrows"]:
+                manifest["borrows"].append(other)
+    for other in manifest["borrows"]:
+        if not (paths.THEORIES / other / "theory.yaml").exists():
+            raise TheoryError(f"{name}: borrows from unknown theory {other}")
     manifest["directory"] = str(directory)
     return manifest
 
