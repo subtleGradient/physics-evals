@@ -1,0 +1,10 @@
+# Gravity Probe B final results (Everitt et al. 2011, arXiv:1105.3456).  See ../SOURCES.md.
+mu_earth: 3.986004e+14     # m^3 s^-2, IAU 2015 Resolution B3 nominal (astropy.constants.GM_earth)
+r_earth: 6.3781e+6         # m, IAU 2015 Resolution B3 nominal equatorial radius (astropy.constants.R_earth)
+altitude: 6.42e+5          # m; "the 642 km polar orbit of Gravity Probe B" (p. 1)
+mas: 4.848e-9              # rad; "1 mas = 4.848 x 10^-9 rad" (abstract)
+year: 3.15576e+7           # s; Julian year (365.25 d), the unit of "mas/yr"
+# Table II, joint result of the four gyroscopes, and the general-relativity prediction for the
+# actual orbit and guide star (IM Pegasi); mas/yr, 1-sigma total (statistical + systematic, Table III)
+geodetic:       {measured: -6601.8, sigma: 18.3, gr_prediction: -6606.1}     # north-south drift
+frame_dragging: {measured: -37.2,   sigma: 7.2,  gr_prediction: -39.2}       # west-east drift

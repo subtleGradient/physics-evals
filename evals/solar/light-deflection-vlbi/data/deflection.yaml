@@ -1,0 +1,16 @@
+# Deflection of radio waves by the Sun measured with very-long-baseline interferometry.
+# Each analysis fits the whole pattern of deflections with one scale factor, (1 + gamma)/2,
+# multiplying the Einstein deflection 4 mu/(c^2 b); published as gamma - 1.
+# Source of all three: Will 2014 (arXiv:1403.7377), Sec. 4.1.1, p. 41.  See ../SOURCES.md.
+mu_sun: 1.3271244e+20      # m^3 s^-2, IAU 2015 Resolution B3 nominal (astropy.constants.GM_sun)
+r_sun: 6.957e+8            # m, IAU 2015 Resolution B3 nominal solar radius (astropy.constants.R_sun)
+measurements:
+  - name: "VLBI 1995, 3C273 and 3C279 (Lebach et al.)"
+    gamma_minus_1: -8.0e-4
+    sigma: 34.0e-4          # "gamma - 1 = (-8 +- 34) x 10^-4 [224]"
+  - name: "VLBA 2009, 3C279 and three other sources (Fomalont et al.)"
+    gamma_minus_1: -2.0e-4
+    sigma: 3.0e-4           # "gamma - 1 = (-2 +- 3) x 10^-4 [147]"
+  - name: "geodetic VLBI 1979-2008, whole sky (Lambert and Le Poncin-Lafitte)"
+    gamma_minus_1: -1.6e-4
+    sigma: 1.5e-4           # "gamma - 1 = (-1.6 +- 1.5) x 10^-4 [219]"

@@ -1,0 +1,12 @@
+id: light-deflection-vlbi
+title: Deflection of radio waves by the Sun (VLBI)
+question: >
+  By what angle does the Sun bend a radio ray from a distant quasar that passes
+  at the solar limb?  Three independent VLBI analyses, each reported as a scale
+  factor on the deflection pattern.
+split: test
+reference: standard
+units: "arcsec at the solar limb"
+sources:
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 4.1.1 (quoting Lebach et al. 1995, Fomalont et al. 2009, Lambert & Le Poncin-Lafitte 2009)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"

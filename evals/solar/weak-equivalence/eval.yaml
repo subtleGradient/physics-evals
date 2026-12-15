@@ -1,0 +1,16 @@
+id: weak-equivalence
+title: Universality of free fall for different materials (MICROSCOPE, Eot-Wash)
+question: >
+  Do test bodies of different chemical composition fall with the same
+  acceleration in the Earth's field?  Eotvos ratio for titanium against platinum
+  alloy (in orbit) and for beryllium against titanium (torsion balance).
+split: test
+reference: standard
+units: "Eotvos ratio in units of 1e-15"
+sources:
+  - cite: "P. Touboul et al. (MICROSCOPE), Phys. Rev. Lett. 129, 121102 (2022), arXiv:2209.15487"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/2209.15487_Touboul-MICROSCOPE-final-results.pdf"
+  - cite: "S. Schlamminger et al., Phys. Rev. Lett. 100, 041101 (2008), arXiv:0712.0607"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/0712.0607_Schlamminger-rotating-torsion-balance-EP.pdf"
+  - cite: "IAEA LiveChart of Nuclides ground-state table (isotopic abundances and atomic masses)"
+    file: "Uploads/29_iaea-livechart-levels-gammas-radii/ground_states_all_nuclides_incl_charge_radii.csv"

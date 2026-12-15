@@ -1,0 +1,194 @@
+# Weak-field gravity, the equivalence principle and local Lorentz invariance ("solar").
+#
+# Three levels.
+#   low level     gravity.static_metric   the line element outside a point mass
+#                 gravity.ppn             the post-Newtonian parameters of a metric theory
+#   observables   everything else: what VLBI, spacecraft tracking, clocks, torsion
+#                 balances, gyroscopes, resonators and gamma-ray telescopes report.
+# pe/adapters/solar.py derives the gravitational observables from either low
+# level under the assumption stated with each adapter ("test bodies and light
+# follow geodesics of the supplied metric").  A theory that rejects the
+# assumption answers the observable directly.  gravity.orbit.periapsis_advance
+# (spec/capabilities.yaml) is derived the same way.
+#
+# mu is always the gravitational parameter of the central body as measured from
+# the orbital periods of distant satellites (Kepler's third law: mu = 4 pi^2 a^3 / P^2).
+
+gravity.static_metric:
+  doc: |
+    The static, spherically symmetric line element outside a non-rotating point
+    mass, written as
+        ds^2 = -(1 + dA) c^2 dt^2 + (1 + dB) dr^2 + (1 + dC) r^2 (dtheta^2 + sin^2 theta dphi^2),
+    and returned as the DEVIATIONS dA, dB, dC from flat space at each radius r.
+    Deviations, not the metric functions themselves: in the solar system they are
+    of order 1e-8 and the physics sits in their second order, which "1 - 2.5e-8"
+    in double precision would lose.  Compute them without cancellation.
+    The radial coordinate r is the theory's own (areal, isotropic, harmonic, ...);
+    dC says which.  t is the time of static clocks at infinity.
+  assumes: "gravity is described by a metric; the exterior of a spherical body is static and spherically symmetric"
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the central body (Kepler, distant orbits)"}
+    r:  {dims: "L", doc: "radial coordinate values (array), in the theory's own radial coordinate"}
+  outputs:
+    dA: {dims: "", shape_like: r, doc: "-g_tt/c^2 - 1", noise: {lo: 1.0e-12, hi: 1.0e-2, log: true, signed: true}}
+    dB: {dims: "", shape_like: r, doc: "g_rr - 1", noise: {lo: 1.0e-12, hi: 1.0e-2, log: true, signed: true}}
+    dC: {dims: "", shape_like: r, doc: "g_theta_theta / r^2 - 1", noise: {lo: 1.0e-12, hi: 1.0e-2, log: true, signed: true}}
+
+gravity.ppn:
+  doc: |
+    The parametrized post-Newtonian parameters of the theory, in the notation of
+    Will (Living Rev. Relativ. 17 (2014) 4, Table 2): in the standard PPN gauge
+    g_00 = -1 + 2U - 2 beta U^2 + ..., g_ij = (1 + 2 gamma U) delta_ij, with the
+    preferred-frame parameters alpha1, alpha2, alpha3 and the preferred-location
+    parameter xi.  Raw values (general relativity: gamma = beta = 1, the rest 0).
+    Only for theories that have a metric post-Newtonian limit.
+  assumes: "a metric theory with a post-Newtonian limit and conserved total momentum (zeta_1..4 = 0)"
+  inputs: {}
+  outputs:
+    gamma:  {dims: "", doc: "space curvature per unit rest mass", noise: {lo: 0.0, hi: 2.0}}
+    beta:   {dims: "", doc: "nonlinearity in the superposition of gravity", noise: {lo: 0.0, hi: 2.0}}
+    alpha1: {dims: "", doc: "preferred-frame parameter", noise: {lo: -1.0, hi: 1.0}}
+    alpha2: {dims: "", doc: "preferred-frame parameter", noise: {lo: -1.0, hi: 1.0}}
+    alpha3: {dims: "", doc: "preferred-frame parameter", noise: {lo: -1.0, hi: 1.0}}
+    xi:     {dims: "", doc: "preferred-location (Whitehead) parameter", noise: {lo: -1.0, hi: 1.0}}
+
+gravity.light.deflection:
+  doc: |
+    Angle by which the direction of a light ray (or radio wave; the vacuum value,
+    plasma refraction removed by the eval) from a distant source is changed by a
+    central mass, for a ray whose undeflected path passes at distance b from the
+    centre; source and observer both far away compared with b.  Positive: bent
+    towards the mass.
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the deflecting body"}
+    b:  {dims: "L", doc: "impact parameter (array)"}
+  outputs:
+    angle: {dims: "", shape_like: b, doc: "total deflection, radians", noise: {lo: 1.0e-8, hi: 1.0e-3, log: true, signed: true}}
+
+gravity.light.time_delay:
+  doc: |
+    One-way light travel time between an emitter at distance r_emit and a
+    receiver at distance r_recv from a central mass, on opposite sides of it, for
+    a ray passing at impact parameter b, in excess of the travel time in the
+    absence of the mass (as read by a distant static clock).  Only the dependence
+    on b is observable (ranging and Doppler tracking through a conjunction);
+    a term independent of b depends on how the theory labels radii, and evals use
+    differences between impact parameters only.  b << r_emit, r_recv.
+  inputs:
+    mu:     {dims: "L^3 T^-2", doc: "gravitational parameter of the central body"}
+    r_emit: {dims: "L", doc: "distance of the emitter from the centre (scalar)"}
+    r_recv: {dims: "L", doc: "distance of the receiver from the centre (scalar)"}
+    b:      {dims: "L", doc: "impact parameter (array)"}
+  outputs:
+    delay: {dims: "T", shape_like: b, doc: "excess one-way light time", noise: {lo: 1.0e-7, hi: 1.0e-2, log: true, signed: true}}
+
+gravity.clock.redshift:
+  doc: |
+    Fractional rate difference between two identical clocks at rest at distances
+    r1 and r2 from a central mass, compared by exchanging electromagnetic
+    signals: (rate of the clock at r2 - rate of the clock at r1) / rate.
+    Positive when the clock at r2 runs fast.  Motion of the clocks (second-order
+    Doppler shift) is not included; evals add or remove it.
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the central body"}
+    r1: {dims: "L", doc: "distance of the first clock from the centre (array)"}
+    r2: {dims: "L", doc: "distance of the second clock from the centre (array like r1)"}
+  outputs:
+    rate_difference: {dims: "", shape_like: r1, doc: "(nu2 - nu1)/nu", noise: {lo: 1.0e-13, hi: 1.0e-7, log: true, signed: true}}
+
+gravity.free_fall.composition:
+  doc: |
+    Eotvos ratio 2 (a1 - a2) / (a1 + a2) of the free-fall accelerations of two
+    laboratory test bodies of different chemical composition in the field of a
+    distant body made of ordinary matter (the Earth or the Sun).  Each test body
+    is described by what is measured about its atoms: mean proton number Z, mean
+    neutron number N and mean mass per atom m (mass-weighted means for alloys).
+    Gravitational self-energy of the test bodies is negligible.
+  inputs:
+    Z1: {dims: "", doc: "protons per atom, body 1 (array)"}
+    N1: {dims: "", doc: "neutrons per atom, body 1"}
+    m1: {dims: "M", doc: "mass per neutral atom, body 1"}
+    Z2: {dims: "", doc: "protons per atom, body 2"}
+    N2: {dims: "", doc: "neutrons per atom, body 2"}
+    m2: {dims: "M", doc: "mass per neutral atom, body 2"}
+  outputs:
+    eotvos: {dims: "", shape_like: Z1, doc: "2 (a1 - a2)/(a1 + a2)", noise: {lo: 1.0e-11, hi: 1.0e-2, log: true, signed: true}}
+
+gravity.free_fall.self_gravity:
+  doc: |
+    Fractional difference (a1 - a2)/a of the free-fall accelerations, in the
+    field of a distant third body, of two bodies that differ in how much of
+    their mass is gravitational self-energy (the Nordtvedt effect; Earth and
+    Moon falling towards the Sun).  s = E_grav / (m c^2) is the (negative)
+    Newtonian gravitational self-energy of the body over its rest energy.
+    Composition differences are not included; evals remove them.
+  inputs:
+    s1: {dims: "", doc: "self-energy fraction of body 1 (array; Earth: about -4.6e-10)"}
+    s2: {dims: "", doc: "self-energy fraction of body 2 (array like s1)"}
+  outputs:
+    eotvos: {dims: "", shape_like: s1, doc: "(a1 - a2)/a", noise: {lo: 1.0e-12, hi: 1.0e-7, log: true, signed: true}}
+
+gravity.gyroscope.geodetic_precession:
+  doc: |
+    Orbit-averaged precession rate of the spin axis of a torque-free gyroscope
+    in a circular orbit of radius r around a central mass, for a spin axis lying
+    in the orbital plane, relative to the distant stars.  The part that is
+    independent of the rotation of the central body.  Positive in the sense of
+    the orbital motion.
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the central body"}
+    r:  {dims: "L", doc: "orbit radius"}
+  outputs:
+    rate: {dims: "T^-1", doc: "radians per unit time", noise: {lo: 1.0e-15, hi: 1.0e-9, log: true, signed: true}}
+
+gravity.gyroscope.frame_dragging:
+  doc: |
+    Orbit-averaged precession rate of the spin axis of a torque-free gyroscope
+    in a circular POLAR orbit of radius r around a rotating central body, for a
+    spin axis perpendicular to the body's rotation axis, relative to the distant
+    stars: the part proportional to the body's rotation.  Positive in the sense
+    of the body's rotation.  The body is described by mu and by its spin angular
+    momentum per unit mass j (moment of inertia factor times R^2 times rotation
+    rate: all measured without G).
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the central body"}
+    j:  {dims: "L^2 T^-1", doc: "spin angular momentum of the central body per unit mass"}
+    r:  {dims: "L", doc: "orbit radius"}
+  outputs:
+    rate: {dims: "T^-1", doc: "radians per unit time", noise: {lo: 1.0e-18, hi: 1.0e-11, log: true, signed: true}}
+
+relativity.light_speed_anisotropy:
+  doc: |
+    Fractional difference (c_par - c_perp)/c between the two-way (round-trip)
+    speeds of light, measured with co-moving rods and clocks in vacuum, along
+    the direction of the laboratory's velocity v and perpendicular to it, where
+    v is the laboratory's velocity relative to the frame in which the cosmic
+    microwave background is isotropic.  Zero in a theory without a preferred
+    frame.  (What an orthogonal pair of optical resonators on a turntable
+    measures as a modulation of their beat frequency.)
+  inputs:
+    v: {dims: "L T^-1", doc: "speed of the laboratory relative to the CMB rest frame (array)"}
+  outputs:
+    anisotropy: {dims: "", shape_like: v, doc: "(c_par - c_perp)/c, two-way", noise: {lo: 1.0e-14, hi: 1.0e-4, log: true, signed: true}}
+
+relativity.time_dilation:
+  doc: |
+    Rate of a clock moving uniformly at speed v through an inertial laboratory,
+    relative to identical clocks at rest in the laboratory, returned as the
+    deficit 1 - dtau/dt (special relativity: 1 - sqrt(1 - v^2/c^2); absolute
+    time: 0).  A deficit, so that small speeds keep their precision.
+  inputs:
+    v: {dims: "L T^-1", doc: "speed of the clock in the laboratory (array)"}
+  outputs:
+    deficit: {dims: "", shape_like: v, doc: "1 - (moving clock rate)/(rest clock rate)", noise: {lo: 0.0, hi: 1.0}}
+
+relativity.vacuum_dispersion:
+  doc: |
+    Energy dependence of the speed of light in vacuum: the extra travel time per
+    unit path length of a photon of energy E compared with a low-energy photon,
+    1/v(E) - 1/v(0), in flat space (evals supply the cosmological path factor).
+    Positive when high-energy photons arrive late.
+  inputs:
+    E: {dims: "M L^2 T^-2", doc: "photon energy (array)"}
+  outputs:
+    delay_per_length: {dims: "T L^-1", shape_like: E, doc: "1/v(E) - 1/v(0)", noise: {lo: 1.0e-27, hi: 1.0e-12, log: true, signed: true}}

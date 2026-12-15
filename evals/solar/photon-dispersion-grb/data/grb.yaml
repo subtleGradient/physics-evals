@@ -1,0 +1,13 @@
+# Energy dependence of photon arrival times in four gamma-ray bursts seen by Fermi-LAT.
+# Source: Vasileiou et al. 2013, arXiv:1305.3463.  See ../SOURCES.md.
+# tau_1 = (arrival-time difference)/(energy difference) for a dispersion linear in energy, s/GeV.
+cosmology: {H0_km_s_Mpc: 73.8, Omega_m: 0.272, Omega_Lambda: 0.728}    # Sec. II, p. 4: the values the paper uses for the path integral
+au: 1.495978707e+11          # m, IAU 2012 Resolution B2; parsec = 648000/pi au (IAU 2015 Resolution B2)
+energy_range_GeV: [0.1, 10.0]   # representative photon energies at which the eval forms the slope (judgment call, see SOURCES.md)
+bursts:
+  # redshift and kappa_1 from Table I; limits from Table III, n = 1, column "Likelihood (Calibrated)":
+  # two-sided 99 percent confidence interval on tau_1 in s/GeV
+  - {name: "GRB 080916C", z: 4.35,   kappa_1: 4.44, tau_lo: -0.85,   tau_hi: 0.77}
+  - {name: "GRB 090510",  z: 0.903,  kappa_1: 1.03, tau_lo: -9.8e-3, tau_hi: 8.6e-3}
+  - {name: "GRB 090902B", z: 1.822,  kappa_1: 2.07, tau_lo: -0.63,   tau_hi: 0.96}
+  - {name: "GRB 090926A", z: 2.1071, kappa_1: 2.37, tau_lo: -0.56,   tau_hi: 0.18}

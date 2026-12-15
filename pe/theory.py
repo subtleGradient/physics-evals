@@ -195,16 +195,19 @@ class Theory:
         self._resolving = set()
 
     # -- what can it answer --------------------------------------------------
-    def route(self, capability, _seen=()):
-        """('direct', None) | ('adapter', Adapter) | None."""
+    def routes(self, capability, _seen=()):
+        """Every way to answer: [('direct', None)] or [('adapter', Adapter), ...] in registration order."""
         if capability in self.direct:
-            return ("direct", None)
-        for candidate in self.adapters.get(capability, []):
-            if capability in _seen:
-                continue
-            if all(self.route(r, _seen + (capability,)) for r in candidate.requires):
-                return ("adapter", candidate)
-        return None
+            return [("direct", None)]
+        if capability in _seen:
+            return []
+        return [("adapter", candidate) for candidate in self.adapters.get(capability, [])
+                if all(self.routes(r, _seen + (capability,)) for r in candidate.requires)]
+
+    def route(self, capability, _seen=()):
+        """The first way to answer, or None."""
+        found = self.routes(capability, _seen)
+        return found[0] if found else None
 
     def can(self, capability):
         return self.route(capability) is not None
@@ -230,11 +233,20 @@ class Theory:
         if missing or extra:
             raise KeyError(f"{capability}: missing inputs {sorted(missing)}, unexpected {sorted(extra)}")
         if route[0] == "adapter":
-            chosen = route[1]
-            self.stats["routes"][capability] = f"adapter:{chosen.name}"
+            # Try each applicable adapter in turn: one that declines at run time (its assumption
+            # does not hold for this theory) hands over to the next.
             ask = lambda name, **kw: self.call(name, kw, extra_params)
-            outputs = chosen.function(ask, constants.in_system(units.SI), **inputs)
-            return {k: np.asarray(v, dtype=float) if not np.isscalar(v) else float(v) for k, v in outputs.items()}
+            declined = None
+            for _, chosen in self.routes(capability):
+                try:
+                    outputs = chosen.function(ask, constants.in_system(units.SI), **inputs)
+                except TheoryDeclined as reason:
+                    declined = reason
+                    continue
+                self.stats["routes"][capability] = f"adapter:{chosen.name}"
+                return {k: np.asarray(v, dtype=float) if not np.isscalar(v) else float(v)
+                        for k, v in outputs.items()}
+            raise declined
         self.stats["routes"][capability] = "direct"
         params = dict(self.params)
         if extra_params:

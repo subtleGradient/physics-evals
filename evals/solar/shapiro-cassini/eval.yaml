@@ -1,0 +1,12 @@
+id: shapiro-cassini
+title: Shapiro delay of radio signals passing the Sun (Cassini 2002)
+question: >
+  How does the light travel time between the Earth and a spacecraft beyond the
+  Sun depend on how close the ray passes to the Sun?  The coefficient of the
+  logarithmic dependence of the delay on the impact parameter.
+split: test
+reference: standard
+units: "microseconds of one-way delay per e-fold of impact parameter"
+sources:
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 4.1.2 (quoting Bertotti, Iess & Tortora, Nature 425, 374 (2003))"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"

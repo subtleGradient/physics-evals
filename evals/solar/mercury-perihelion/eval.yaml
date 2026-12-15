@@ -1,0 +1,15 @@
+id: mercury-perihelion
+title: Anomalous perihelion advance of Mercury
+question: >
+  Given the Sun's gravitational parameter and Mercury's semi-major axis and
+  eccentricity, by how much does the perihelion advance per century beyond what
+  the other planets' Newtonian pulls and the Sun's oblateness explain?
+split: test
+reference: standard
+units: "arcsec per Julian century"
+sources:
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 4.2 (Eqs. 64-65) and Sec. 4.1.2"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+  - cite: "A. Fienga and O. Minazzoli, Living Rev. Relativ. 27 (2024) 1, arXiv:2303.01821, Table 10 (cross-check of the uncertainty)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/2303.01821_Fienga-Minazzoli-gravity-tests-planetary-ephemerides.pdf"
+  - cite: "Orbital elements: ERFA plan94 (Simon et al. 1994) through extract.py"

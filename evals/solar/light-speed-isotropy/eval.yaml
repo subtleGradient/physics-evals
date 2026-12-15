@@ -1,0 +1,12 @@
+id: light-speed-isotropy
+title: Isotropy of the two-way speed of light (rotating resonators)
+question: >
+  The laboratory moves at 370 km/s relative to the frame in which the cosmic
+  microwave background is isotropic.  By what fraction does the round-trip speed
+  of light along that motion differ from the round-trip speed across it?
+split: test
+reference: standard
+units: "(c_par - c_perp)/c in units of 1e-18"
+sources:
+  - cite: "S. Herrmann et al., Phys. Rev. D 80, 105011 (2009), arXiv:1002.1284"
+    file: "Uploads/35_reference-pdfs-3/1002.1284_Herrmann-rotating-optical-cavity-Lorentz.pdf"

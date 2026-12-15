@@ -1,0 +1,14 @@
+id: photon-dispersion-grb
+title: Does the speed of light in vacuum depend on photon energy? (Fermi-LAT gamma-ray bursts)
+question: >
+  Photons of 0.1 to tens of GeV from four gamma-ray bursts travelled for billions
+  of years.  How much later (or earlier) do the more energetic ones arrive, per
+  GeV of energy difference?
+split: test
+reference: standard
+units: "seconds per GeV"
+sources:
+  - cite: "V. Vasileiou et al., Phys. Rev. D 87, 122001 (2013), arXiv:1305.3463, Tables I and III"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1305.3463_Vasileiou-Fermi-LAT-LIV-constraints.pdf"
+  - cite: "A. A. Abdo et al., Nature 462, 331 (2009), arXiv:0908.1832 (cross-check for GRB 090510)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/0908.1832_Abdo-GRB090510-Lorentz-invariance-limit.pdf"

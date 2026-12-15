@@ -1,0 +1,12 @@
+# Rotating-resonator tests of the isotropy of the two-way speed of light, analysed in the
+# Robertson-Mansouri-Sexl framework with the cosmic-microwave-background frame as preferred frame:
+#     Delta c / c = P (v^2/c^2) sin^2(theta),   theta = angle between light path and v.
+# Source: Herrmann et al. 2009, arXiv:1002.1284, Sec. II B, p. 7.  See ../SOURCES.md.
+v_cmb: 3.70e+5        # m/s; "the solar system's velocity v_c = 370 km/s" relative to the CMB
+measurements:
+  - name: "rotating optical Fabry-Perot resonators, Berlin 2007-2008 (Herrmann et al. 2009)"
+    P: 4.0e-12
+    sigma: 8.0e-12       # "(beta + delta - 1/2) = (4 +- 8) x 10^-12"
+  - name: "rotating cryogenic sapphire microwave oscillators, Perth (Stanwix et al. 2006)"
+    P: 9.4e-11
+    sigma: 8.1e-11       # "(9.4 +- 8.1) x 10^-11 given by Stanwix et al. [1]"

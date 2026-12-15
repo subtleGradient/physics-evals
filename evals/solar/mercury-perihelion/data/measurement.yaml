@@ -1,0 +1,10 @@
+# Anomalous perihelion advance of Mercury, as a fraction of the Einstein value.
+# Source: C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377 (see ../SOURCES.md).
+#
+# Will Eq. (65): the rate, after planetary perturbations and precession of the equinoxes are
+# removed, is  42.98 arcsec/century x [ (2 + 2 gamma - beta)/3 + 3e-4 J2/1e-7 ].
+# Planetary-ephemeris fits that include MESSENGER ranging measure this bracket; they are
+# published as a value of beta with gamma fixed to the Cassini value.
+einstein_value_quoted: 42.98            # arcsec per Julian century; Eq. (65), p. 45.  Cross-check only.
+gamma_minus_1: {value: 2.1e-5, sigma: 2.3e-5}     # Cassini, Sec. 4.1.2, p. 43: "gamma - 1 = (2.1 +- 2.3) x 10^-5"
+beta_minus_1:  {value: -4.1e-5, sigma: 7.8e-5}    # Sec. 4.2, p. 45: "beta - 1 = (-4.1 +- 7.8) x 10^-5" (MESSENGER-era fits, Cassini gamma adopted)

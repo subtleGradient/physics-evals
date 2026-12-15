@@ -1,0 +1,14 @@
+id: nordtvedt-llr
+title: Do Earth and Moon fall alike towards the Sun? (Nordtvedt effect, lunar laser ranging)
+question: >
+  The Earth carries 4.6e-10 of its mass as gravitational self-energy, the Moon
+  0.2e-10.  By what fraction do their accelerations towards the Sun differ
+  because of that?
+split: test
+reference: standard
+units: "fractional acceleration difference in units of 1e-13"
+sources:
+  - cite: "J. G. Williams, S. G. Turyshev, D. H. Boggs, Phys. Rev. Lett. 93, 261101 (2004), arXiv:gr-qc/0411113"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/gr-qc_0411113_Williams-Turyshev-Boggs-lunar-laser-ranging.pdf"
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 4.3.1"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"

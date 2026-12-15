@@ -1,0 +1,12 @@
+id: time-dilation-ives-stilwell
+title: Time dilation of fast ions (Ives-Stilwell experiments in storage rings)
+question: >
+  By how much does an atomic clock moving at a third of the speed of light run
+  slow?  Measured through the product of the Doppler-shifted laser frequencies
+  that excite lithium ions from ahead and from behind.
+split: test
+reference: standard
+units: "sqrt(nu_a nu_p/(nu_1 nu_2)) - 1 in units of 1e-9"
+sources:
+  - cite: "B. Botermann et al., Phys. Rev. Lett. 113, 120405 (2014), arXiv:1409.7951"
+    file: "Uploads/35_reference-pdfs-3/1409.7951_Botermann-Ives-Stilwell-time-dilation.pdf"

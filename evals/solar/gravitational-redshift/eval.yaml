@@ -1,0 +1,15 @@
+id: gravitational-redshift
+title: Gravitational redshift of clocks in the Earth's field (Galileo 5 and 6, Gravity Probe A)
+question: >
+  By what fraction does a clock higher in the Earth's gravitational field run
+  faster than an identical clock lower down?
+split: test
+reference: standard
+units: "fractional rate difference in units of 1e-10"
+sources:
+  - cite: "P. Delva et al., Phys. Rev. Lett. 121, 231101 (2018), arXiv:1812.03711"
+    file: "Uploads/35_reference-pdfs-3/1812.03711_Delva-Galileo-gravitational-redshift.pdf"
+  - cite: "S. Herrmann et al., Phys. Rev. Lett. 121, 231102 (2018), arXiv:1812.09161 (cross-check, same satellites)"
+    file: "Uploads/35_reference-pdfs-3/1812.09161_Herrmann-Galileo-gravitational-redshift.pdf"
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 2.1.3 (Gravity Probe A)"
+    file: "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"

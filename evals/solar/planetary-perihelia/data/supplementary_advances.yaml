@@ -1,0 +1,13 @@
+# 1-sigma uncertainties of the perihelion advances of the planets that remain unexplained after
+# a planetary ephemeris with general-relativistic (first post-Newtonian) dynamics has been fitted.
+# Source: Fienga & Minazzoli (arXiv:2303.01821), Table 10, p. 117, column "(Pitjeva and Pitjev, 2013)"
+# ("using a full fit of the advances and of the associated ephemeris"), in mas/yr.
+# The fitted central values are not in the source: each is taken as 0 (see ../SOURCES.md).
+unit: "mas/yr"
+sigma:
+  venus: 0.016
+  earth-moon-barycentre: 0.0019
+  mars: 0.00037
+  jupiter: 0.28
+  saturn: 0.0047
+# Not used here: mercury: 0.03 (Mercury has its own eval, mercury-perihelion).

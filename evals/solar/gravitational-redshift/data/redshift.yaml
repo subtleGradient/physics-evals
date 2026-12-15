@@ -1,0 +1,15 @@
+# Gravitational redshift of clocks in the Earth's field.  See ../SOURCES.md for every number.
+mu_earth: 3.986004e+14     # m^3 s^-2, IAU 2015 Resolution B3 nominal (astropy.constants.GM_earth)
+r_earth: 6.3781e+6         # m, IAU 2015 Resolution B3 nominal equatorial radius (astropy.constants.R_earth)
+measurements:
+  - name: "Galileo GSAT0201 + GSAT0202, 1008 days (Delva et al. 2018)"
+    # alpha = (0.19 +- 2.48) x 10^-5, arXiv:1812.03711 abstract and conclusion
+    alpha: 0.19e-5
+    sigma: 2.48e-5
+    eccentricity: 0.162            # "with their large eccentricity (e = 0.162)"
+    radial_excursion: 8.5e+6       # m; "each satellite climbing and falling some 8500 km twice per day"
+  - name: "Gravity Probe A rocket, 1976 (Vessot et al. 1980)"
+    # "|alpha| <= 1.4 x 10^-4 [14]" (Delva et al. 2018, introduction): taken as 0 +- 1.4e-4
+    alpha: 0.0
+    sigma: 1.4e-4
+    altitude: 1.0e+7               # m; "flown on a rocket to an altitude of about 10,000 km" (Will 2014, Sec. 2.1.3)

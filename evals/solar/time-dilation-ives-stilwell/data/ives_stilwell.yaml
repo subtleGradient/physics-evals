@@ -1,0 +1,12 @@
+# Ives-Stilwell experiments with 7Li+ ions in storage rings.  See ../SOURCES.md.
+# Observable: epsilon(beta) = sqrt(nu_a nu_p / (nu_1 nu_2)) - 1, with nu_p, nu_a the laboratory
+# frequencies of lasers parallel and antiparallel to the ion beam that are resonant with the
+# ion's transitions of rest frequencies nu_1, nu_2.
+measurements:
+  - name: "ESR Darmstadt, beta = 0.338 (Botermann et al. 2014)"
+    beta: 0.338
+    epsilon: 1.5e-9
+    sigma: 2.3e-9            # Eq. (4): epsilon(beta) = (1.5 +- 2.3) x 10^-9 at beta = 0.338
+  - name: "TSR Heidelberg, beta = 0.064 (Reinhardt et al. 2007, as quoted by Botermann et al.)"
+    beta: 0.064
+    alpha_limit: 8.4e-8      # "|alpha| <= 8.4 x 10^-8 [11]", alpha = epsilon/beta^2: taken as epsilon = 0 +- alpha_limit beta^2

@@ -19,11 +19,14 @@ def summarise(results):
     for label, t in results["theories"].items():
         cells, skills, bits = {}, [], 0.0
         counts = {"pass": 0, "fail": 0, "declined": 0, "error": 0}
+        null_passes = 0
         k_local = 0
         no_holdout = []
         for eval_id in evals:
             r = t.get("results", {}).get(eval_id, {"status": "declined"})
             counts[r["status"]] += 1
+            if r["status"] == "pass" and noise.get(eval_id, {}).get("null_test"):
+                null_passes += 1
             d_noise = (noise.get(eval_id, {}).get("anchor") or noise.get(eval_id, {}).get("median"))
             s = skill(r.get("distance"), d_noise) if r["status"] in ("pass", "fail") else 0.0
             if r["status"] in ("pass", "fail") and s is None:
@@ -49,6 +52,7 @@ def summarise(results):
         probes = t.get("probes") or {}
         rows.append({
             "label": label, "kind": t.get("kind", "?"), "name": t.get("name", label), "counts": counts,
+            "null_passes": null_passes,
             "attempted": attempted, "overall_skill": sum(skills) / max(len(skills), 1),
             "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in ("pass", "fail"))
                                 / attempted) if attempted else None,
@@ -84,13 +88,16 @@ def markdown(results):
         comp = f"{r['compression']:.2f}" if r["compression"] is not None else "n/a"
         att = f"{r['attempted_skill']:.2f}" if r["attempted_skill"] is not None else "n/a"
         st = r["static"]
-        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']} | {c['fail'] + c['error']} | {c['declined']} | "
+        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']}{' (' + str(r['null_passes']) + ' null)' if r['null_passes'] else ''} | {c['fail'] + c['error']} | {c['declined']} | "
                    f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | "
                    f"{len(r['constants'])} ({', '.join(r['constants']) or 'none'}) | {st.get('loc', 0)} | "
                    f"{st.get('literal_digits', 0)} | {st.get('gzip_bytes', 0)} | {comp} | "
                    f"{_flag(r['probes']['determinism'])} / {_flag(r['probes']['unit_covariance'])} / "
                    f"{_flag(r['probes']['continuity'])} |")
     out += ["", "Reading the columns:", "",
+            "- **pass** counts verdicts; \"(n null)\" says how many of them are null tests, where the measurement "
+            "is consistent with zero and a theory that predicts no effect passes without saying anything "
+            "specific.",
             "- **skill** is the fraction of the distance from random noise (0) to the data's own precision (1) "
             "that a theory covers, measured in decades of root-mean-square misfit. A missing prediction counts as 0 "
             "in *all evals* and is left out of *attempted*.",
@@ -125,7 +132,8 @@ def markdown(results):
                     cells.append(f"{MARK[cell['status']]}{dagger} {cell['skill']:.2f}{part}")
                 else:
                     cells.append(MARK[cell["status"]])
-            out.append(f"| `{eval_id}` | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")
+            null = " (null test)" if results.get("noise", {}).get(eval_id, {}).get("null_test") else ""
+            out.append(f"| `{eval_id}`{null} | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")
         out.append("")
     notes = []
     for r in rows:

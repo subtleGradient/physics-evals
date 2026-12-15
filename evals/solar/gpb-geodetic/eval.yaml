@@ -1,0 +1,12 @@
+id: gpb-geodetic
+title: Geodetic precession of a gyroscope in Earth orbit (Gravity Probe B)
+question: >
+  At what rate does the axis of a free gyroscope in a 642 km polar orbit turn in
+  the plane of the orbit, relative to a distant star, because it moves through
+  the Earth's gravitational field?
+split: test
+reference: standard
+units: "milliarcseconds per year (north-south drift, experiment's sign convention)"
+sources:
+  - cite: "C. W. F. Everitt et al., Phys. Rev. Lett. 106, 221101 (2011), arXiv:1105.3456"
+    file: "Uploads/35_reference-pdfs-3/1105.3456_Gravity-Probe-B-final-results.pdf"

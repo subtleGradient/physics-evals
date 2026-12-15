@@ -1,0 +1,18 @@
+id: brans-dicke
+name: "Brans-Dicke scalar-tensor gravity (one coupling)"
+kind: baseline
+summary: >
+  Jordan-Fierz-Brans-Dicke theory: general relativity plus a massless scalar
+  field coupled with strength 1/(2 omega + 3).  The textbook example of a metric
+  theory with one free parameter; general relativity is the limit omega to
+  infinity.  Supplied only through its post-Newtonian parameters, so every
+  observable comes from the harness's PPN adapters.  Kept as a yardstick for how
+  a parametrised alternative fares: the data push omega to the edge of its prior.
+sources:
+  - cite: "C. Brans and R. H. Dicke, Phys. Rev. 124, 925 (1961)"
+  - cite: "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 3.3.2 and Table 3 (PPN parameters of scalar-tensor theories)"
+parameters:
+  - name: omega_bd
+    dims: ""
+    prior: {lo: 1.0, hi: 1.0e+6, log: true}
+    doc: "Brans-Dicke coupling parameter omega; general relativity is omega -> infinity"

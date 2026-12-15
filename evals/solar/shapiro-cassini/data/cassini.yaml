@@ -1,0 +1,10 @@
+# Cassini 2002 solar-conjunction experiment (Bertotti, Iess, Tortora 2003), as quoted by
+# Will 2014 (arXiv:1403.7377), Sec. 4.1.2, p. 43.  See ../SOURCES.md.
+mu_sun: 1.3271244e+20      # m^3 s^-2, IAU 2015 Resolution B3 nominal (astropy.constants.GM_sun)
+r_sun: 6.957e+8            # m, IAU 2015 Resolution B3 nominal (astropy.constants.R_sun)
+au: 1.495978707e+11        # m, IAU 2012 Resolution B2 (astropy.constants.au)
+spacecraft_distance_au: 8.43     # "with the spacecraft at 8.43 astronomical units from the Sun"
+earth_distance_au: 1.0           # the ground station; the Earth's distance from the Sun (not in the source: judgment call, irrelevant to the result at the 1e-7 level)
+closest_approach_rsun: 1.6       # "the distance of closest approach of the radar signals to the Sun was only 1.6 R_sun"
+impact_parameter_doublings: 5    # the eval samples b = 1.6 R_sun x 2^k, k = 0..5 (judgment call, see SOURCES.md)
+gamma_minus_1: {value: 2.1e-5, sigma: 2.3e-5}   # "gamma - 1 = (2.1 +- 2.3) x 10^-5"

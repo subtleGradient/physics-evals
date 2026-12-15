@@ -1,0 +1,6 @@
+# Lunar laser ranging test of the strong equivalence principle.  See ../SOURCES.md.
+# Williams, Turyshev & Boggs 2004 (arXiv:gr-qc/0411113):
+self_energy_difference: -4.45e-10     # Eq. (3): (U/Mc^2)_Earth - (U/Mc^2)_Moon
+delta_mg_over_mi_sep: {value: -2.0e-13, sigma: 2.0e-13}   # Eq. (6): [(M_G/M_I)_Earth - (M_G/M_I)_Moon]_SEP
+# Will 2014 (arXiv:1403.7377), Sec. 4.3.1, p. 46: self-energy fractions "4.6 x 10^-10 for the Earth, 0.2 x 10^-10 for the Moon"
+self_energy_moon: -0.2e-10

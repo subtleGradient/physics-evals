@@ -1,0 +1,17 @@
+id: planetary-perihelia
+title: Perihelion advances of Venus, Earth, Mars, Jupiter and Saturn
+question: >
+  By how much does the perihelion of each planet advance per century beyond what
+  Newtonian perturbations explain?  Ephemeris fits find no advance beyond the
+  Einstein value, within the stated uncertainties, from 0.7 to 9.5 au.
+split: test
+reference: standard
+units: "milliarcseconds per Julian century"
+caveat: >
+  The central values are the Einstein values by construction (published
+  supplementary advances are consistent with zero; only their uncertainties are
+  in the source).  See SOURCES.md.
+sources:
+  - cite: "A. Fienga and O. Minazzoli, Living Rev. Relativ. 27 (2024) 1, arXiv:2303.01821, Table 10 (quoting Pitjeva & Pitjev, MNRAS 432, 3431 (2013))"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/2303.01821_Fienga-Minazzoli-gravity-tests-planetary-ephemerides.pdf"
+  - cite: "Orbital elements: ERFA plan94 (Simon et al. 1994), see ../mercury-perihelion/extract.py"

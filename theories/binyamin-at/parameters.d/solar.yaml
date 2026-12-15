@@ -1,0 +1,9 @@
+# Solar-system and relativity tests: no parameters.  Sources of the formulas in cap_solar.py.
+parameters: []
+sources:
+  - cite: "Asymmetric Tensor Preprint.tex: Sec. 2 (alpha_s), Sec. 3.1 and Eq. unified_matrix (isotropic diagonals), Sec. 5.3 (geodesic motion), Sec. 6.3 (Schwarzschild boundary), Sec. 16 (Michelson-Morley mapping)"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex"
+  - cite: "Cheat Sheet - Condensed.tex: eq:rosetta_metric_matrix (areal form), eq:scalar_time_dilation, eq:lorentz_zero_shear, eq:n_isotropic"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex"
+  - cite: "MatrixAlgebra.lean: U_isotropic_diag"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/MatrixAlgebra.lean"

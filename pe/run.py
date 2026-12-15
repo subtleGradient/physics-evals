@@ -163,6 +163,7 @@ def noise_baseline(evs, seeds=15, sandbox=True, log=print):
                 if null is not None and math.isfinite(null) and null > 3.0:
                     anchor = min(anchor, null)
                 out[ev.id] = {"median": median, "null": null, "anchor": anchor,
+                              "null_test": bool(null is not None and math.isfinite(null) and null <= 3.0),
                               "min": float(min(distances)), "seeds": len(distances),
                               "fingerprint": ev.fingerprint()}
     return out
