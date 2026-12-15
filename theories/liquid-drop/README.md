@@ -31,7 +31,9 @@ multipole order λ has
     C_λ = (λ−1)(λ+2) R²S − (3/2π) (λ−1)/(2λ+1) (Ze)²/(4πε₀R),    B_λ = (3/4πλ) A m R²,    ħω_λ = ħ √(C_λ/B_λ),
 
 with the surface tension S given by the fitted surface energy (4πR²S = a_s A^(2/3)) and R by
-r₀. So excitation energies are **derived, with no new number**: 2⁺₁ = ħω₂, 3⁻₁ = ħω₃,
+r₀. (The expressions for C_λ and B_λ are written from memory of the textbook, which is not on
+this machine; they satisfy the check C₂ = (E_surface − E_Coulomb/2)/π, the known fission
+limit, but should be compared with the source.) So excitation energies are **derived, with no new number**: 2⁺₁ = ħω₂, 3⁻₁ = ħω₃,
 the first excited 0⁺ = 2ħω₂ (an incompressible drop has no breathing mode), and the lowest
 4⁺ = min(2ħω₂, ħω₄).
 

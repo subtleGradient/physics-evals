@@ -47,7 +47,8 @@ theory_laden:
     faithful summary of those data for this one observable, because the np total cross section is measured
     directly and precisely by transmission at all these energies and any acceptable fit must pass through
     those measurements.  The raw transmission data are not on this machine."
-  - "What PWA93 assumes: non-relativistic quantum scattering theory with relativistic kinematics, a unitary
+  - "What PWA93 assumes (summarised from memory of the 1993 paper, which is not on this machine; to be checked
+    against it): non-relativistic quantum scattering theory with relativistic kinematics, a unitary
     S-matrix decomposed in partial waves, rotational invariance, parity and time-reversal invariance; the
     long-range interaction (beyond 1.4 fm) is taken from theory (one-pion exchange with the measured pion
     masses, heavier-boson exchange, and for np the magnetic-moment interaction), and only the short-range part

@@ -6,7 +6,7 @@
 
 | `levels/<nuclide>_levels.csv` (15 files: 8be, 12c, 16o, 20ne, 24mg, 28si, 32s, 36ar, 40ca, 44ti, 48cr, 52fe, 56ni, 60zn, 64ge) | adopted levels of one nuclide: energy (keV) and uncertainty, J^π as assigned by the evaluators, ordinal of the J^π, half-life or width, decay modes | IAEA LiveChart data API, `fields=levels&nuclides=<nuclide>`, extraction date 2026-12-15; the content is ENSDF (Evaluated Nuclear Structure Data File) adopted levels, with the evaluators and the literature cut-off date in the last columns of each file |
 
-The LiveChart API documentation attributes the `radius` column to the compilation of
+The LiveChart API documentation (as recalled; the guide is not on this machine) attributes the `radius` column to the compilation of
 I. Angeli and K.P. Marinova, "Table of experimental nuclear ground state charge radii: An update",
 Atomic Data and Nuclear Data Tables 99 (2013) 69. The compilation combines elastic electron
 scattering, muonic-atom X-rays, K-alpha isotope shifts and optical isotope shifts.
