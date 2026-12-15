@@ -18,9 +18,17 @@ closeness   How much of the information in the measurement does the prediction
             to 0.1% shows as progress.  It is a progress bar, not a verdict.
 
 tension     Is the prediction excluded at the precision of the data?
-            chi-squared with the eval's covariance (and the theory's own
-            stated uncertainty, if it gives one), its p-value, and the
-            equivalent number of Gaussian sigmas.
+            chi-squared with the eval's covariance, its p-value, and the
+            equivalent number of Gaussian sigmas.  This verdict is strict: it
+            takes the prediction as exact.
+
+stated      A theory may return its own 1-sigma uncertainty.  The verdict is
+            then computed a second time with that uncertainty added
+            ("stated"), together with the share of the measurement's bits that
+            the stated uncertainty declines to predict ("vagueness").  A theory
+            that is excluded strictly but consistent within a small stated
+            uncertainty is an honest approximation; one that is consistent
+            only with a large vagueness has said nothing.
 
 A loguniform prior means the comparison is made in log10 space.
 """
@@ -84,28 +92,40 @@ def score_block(target, cov, prediction, prior, theory_sigma=None, free_offset=F
     else:
         residual = prediction - target
         width = float(prior["hi"] - prior["lo"])
+    strict_cov = cov
     if theory_sigma is not None:
         cov = cov + np.diag(np.broadcast_to(_vector(theory_sigma), (n,)) ** 2)
-    nuisance = 0
-    if free_offset:
+
+    def profiled(matrix):
+        if not free_offset:
+            return residual, 0.0
         # Profile an additive constant: the generalized-least-squares mean of the residual.
         ones = np.ones(n)
-        solved = np.linalg.solve(cov, np.column_stack([residual, ones]))
-        offset = float(ones @ solved[:, 0]) / float(ones @ solved[:, 1])
-        residual = residual - offset
-        nuisance = 1
+        solved = np.linalg.solve(matrix, np.column_stack([residual, ones]))
+        shift = float(ones @ solved[:, 0]) / float(ones @ solved[:, 1])
+        return residual - shift, shift
+
+    strict_residual, offset = profiled(strict_cov)
+    chi2_strict = float(strict_residual @ np.linalg.solve(strict_cov, strict_residual))
+    if theory_sigma is not None:
+        stated_residual, _ = profiled(cov)
+        chi2_stated = float(stated_residual @ np.linalg.solve(cov, stated_residual))
     else:
-        offset = 0.0
-    sigma_total = np.sqrt(np.diag(cov))
-    chi2 = float(residual @ np.linalg.solve(cov, residual))
+        chi2_stated = chi2_strict
+    residual = strict_residual
+    nuisance = 1 if free_offset else 0
+    sigma_total = np.sqrt(np.diag(strict_cov))
     available = np.maximum(0.0, np.log2(width / sigma_total))
     with np.errstate(divide="ignore"):
         raw = np.where(residual == 0, np.inf, np.log2(width / np.abs(residual)))
     matched = np.clip(raw, 0.0, available)
     position = (np.log10(target) - math.log10(prior["lo"])) if log_space else (target - prior["lo"])
     floor = noise_floor(position, width, sigma_total)
-    return {"n": n, "nuisance": nuisance, "chi2": chi2, "offset": offset,
+    # Bits of the measurement that the theory's own stated uncertainty declines to predict.
+    vague = float(np.sum(np.minimum(available, np.log2(np.sqrt(np.diag(cov)) / sigma_total)))) if theory_sigma is not None else 0.0
+    return {"n": n, "nuisance": nuisance, "chi2": chi2_strict, "chi2_stated": chi2_stated, "offset": offset,
             "available_bits": float((available - floor).sum()), "matched_bits": float((matched - floor).sum()),
+            "vague_bits": vague, "states_sigma": theory_sigma is not None,
             "z": (residual / sigma_total).tolist(), "log_space": log_space}
 
 
@@ -219,6 +239,8 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         n = sum(block["n"] for block in blocks)
         dof = n - sum(block["nuisance"] for block in blocks)
         chi2 = sum(block["chi2"] for block in blocks)
+        chi2_stated = sum(block["chi2_stated"] for block in blocks)
+        states_sigma = any(block["states_sigma"] for block in blocks)
         zs = np.array([z for block in blocks for z in block["z"]]) if blocks else np.array([])
         p, sigma = sigma_equivalent(chi2, dof) if dof > 0 else (float("nan"), float("nan"))
         matched = sum(block["matched_bits"] for block in blocks)
@@ -235,6 +257,14 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
             "closeness": matched / total_available if total_available > 0 else float("nan"),
         }
         summary["verdict"] = verdict_of(summary, rule)
+        if states_sigma and dof > 0:
+            # The same rule applied with the theory's own stated uncertainty added.
+            p_stated, sigma_stated = sigma_equivalent(chi2_stated, dof)
+            stated = dict(summary, chi2=chi2_stated, chi2_per_dof=chi2_stated / dof, p_value=p_stated, sigma=sigma_stated)
+            vague = sum(block["vague_bits"] for block in blocks)
+            summary["stated"] = {"chi2": chi2_stated, "chi2_per_dof": chi2_stated / dof, "sigma": sigma_stated,
+                                 "verdict": verdict_of(stated, rule), "vague_bits": vague,
+                                 "vagueness": vague / total_available if total_available > 0 else float("nan")}
         if summary["verdict"] in ("PASS", "TENSION", "FAIL") and summary["answered"] < summary["cases"]:
             summary["partial"] = True
         return summary

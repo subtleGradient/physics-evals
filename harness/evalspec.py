@@ -20,6 +20,12 @@ A case is one statistically independent block of data:
                                                      may fit to; what it does with it is measured
   meta         anything for reports
 
+build() may also return "probe_inputs": [{"inputs": {...}, "n": {output: count}}],
+questions with no measured answer (a planet that does not exist, a nuclide that
+has not been measured).  They are asked but not scored: a theory answers them,
+a table of results cannot.  Use them where inputs are integers or categories
+and the jitter probe cannot scale them.
+
 The harness, not the theory, imports build.py.
 """
 import hashlib
@@ -78,6 +84,7 @@ class Eval:
     directory: Path
     spec: dict
     cases: list = field(default_factory=list)
+    probe_inputs: list = field(default_factory=list)
 
     @property
     def observable(self):
@@ -164,7 +171,7 @@ def load(eval_id):
                 sigma = np.broadcast_to(_as_array(case["sigma"][name]), target.shape)
                 if not np.all(sigma > 0):
                     raise EvalError(f"{eval_id}/{case['id']}: sigma must be positive for {name}")
-    return Eval(eval_id, directory, spec, cases)
+    return Eval(eval_id, directory, spec, cases, list(built.get("probe_inputs", [])))
 
 
 def canonical(value):

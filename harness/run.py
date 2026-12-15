@@ -105,6 +105,25 @@ def probe_jitter(process, evaluation, answers, settings):
     return report
 
 
+def probe_offgrid(process, evaluation):
+    """Ask the eval's unmeasured questions.  A theory answers; a table cannot."""
+    asked = answered = 0
+    for probe in evaluation.probe_inputs:
+        outputs = {}
+        for name, declared in evaluation.spec["outputs"].items():
+            count = int((probe.get("n") or {}).get(name, 1))
+            outputs[name] = {"unit": declared.get("unit", ""), "n": count, "prior": declared["prior"]}
+        reply = process.ask(evaluation.observable, evalspec.canonical(probe["inputs"]), outputs)
+        asked += 1
+        try:
+            for name, spec in outputs.items():
+                scoring.validate_prediction(reply["outputs"][name], spec["n"])
+            answered += 1
+        except (KeyError, ValueError, TypeError):
+            pass
+    return {"asked": asked, "answered": answered}
+
+
 def probe_gdf(process, evaluation, settings):
     """Generalized degrees of freedom spent on the calibration data.
 
@@ -209,6 +228,8 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                                 result["probes"]["deterministic"] = probe_determinism(process, evaluation, answered[0])
                                 if settings.get("jitter"):
                                     result["probes"]["jitter"] = probe_jitter(process, evaluation, answers, settings["jitter"])
+                                if evaluation.probe_inputs:
+                                    result["probes"]["offgrid"] = probe_offgrid(process, evaluation)
                                 gdf = probe_gdf(process, evaluation, settings.get("gdf", {}))
                                 if gdf:
                                     result["probes"]["gdf"] = gdf
@@ -235,12 +256,13 @@ def flags_of(result, evaluation):
     if probes.get("deterministic") is False:
         flags.append("nondeterministic")
     jitter = probes.get("jitter") or {}
-    if jitter:
-        kinds = [entry["kind"] for entry in jitter.values()]
-        if all(kind in ("dead", "brittle") for kind in kinds):
-            flags.append("lookup-like")
-        elif any(kind == "rough" for kind in kinds):
-            flags.append("rough-response")
+    offgrid = probes.get("offgrid") or {}
+    kinds = [entry["kind"] for entry in jitter.values()]
+    silent_offgrid = bool(offgrid.get("asked")) and offgrid.get("answered") == 0
+    if (kinds and all(kind in ("dead", "brittle") for kind in kinds) and (silent_offgrid or not offgrid.get("asked")))             or (silent_offgrid and not kinds):
+        flags.append("lookup-like")
+    elif any(kind == "rough" for kind in kinds):
+        flags.append("rough-response")
     gdf = probes.get("gdf")
     if gdf and gdf["gdf_per_case"] > 0.5 * gdf["points_per_case"]:
         flags.append("interpolates-calibration")

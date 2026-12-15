@@ -81,9 +81,9 @@ def selftest(eval_id, sandbox=True):
                    f"verdict {score['verdict']}, closeness {100 * score['closeness']:.1f}%, chi2 {score['chi2']:.3g}"))
     knob_bits = metadata.analyse(manifest)["knob_bits"]
     caught_by_probe = "lookup-like" in oracle["flags"]
-    has_jitter = bool(evaluation.spec.get("probes", {}).get("jitter"))
+    has_jitter = bool(evaluation.spec.get("probes", {}).get("jitter")) or bool(evaluation.probe_inputs)
     checks.append(("oracle is caught", (caught_by_probe or not has_jitter) and knob_bits >= score["matched_bits"],
-                   f"flags {oracle['flags'] or 'none'}{'' if has_jitter else ' (eval declares no jitter probe)'}; "
+                   f"flags {oracle['flags'] or 'none'}{'' if has_jitter else ' (eval declares no jitter or off-grid probe)'}; "
                    f"carries {knob_bits:.0f} bits to match {score['matched_bits']:.0f}"))
 
     bent = scoring.score_eval(mutated(evaluation), perfect_answers(evaluation))["all"]

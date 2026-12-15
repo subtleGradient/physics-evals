@@ -68,13 +68,16 @@ class Scoring(unittest.TestCase):
         self.assertLess(scaled["chi2"], 2.0)
         self.assertGreater(plain["chi2"], 1000.0)
 
-    def test_theory_sigma_relaxes_tension_but_not_closeness(self):
+    def test_theory_sigma_is_scored_separately_and_its_vagueness_recorded(self):
         target = np.array([10.0])
         cov = np.array([[1e-6]])
         bare = scoring.score_block(target, cov, [10.1], UNIFORM | {"hi": 100.0})
         stated = scoring.score_block(target, cov, [10.1], UNIFORM | {"hi": 100.0}, theory_sigma=[0.1])
         self.assertGreater(bare["chi2"], 1000.0)
-        self.assertLess(stated["chi2"], 1.5)
+        self.assertGreater(stated["chi2"], 1000.0)          # the strict verdict ignores the stated uncertainty
+        self.assertLess(stated["chi2_stated"], 1.5)
+        self.assertEqual(bare["matched_bits"], stated["matched_bits"])
+        self.assertGreater(stated["vague_bits"], 5.0)       # and what it costs is recorded
 
     def test_sigma_equivalent_matches_known_values_and_survives_underflow(self):
         p, sigma = scoring.sigma_equivalent(9.0, 1)

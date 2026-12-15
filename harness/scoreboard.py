@@ -37,15 +37,22 @@ def cell_text(result):
     text = f"**{verdict}** {100 * score['closeness']:.0f}% · χ²/dof {_fmt(score['chi2_per_dof'])}"
     if score.get("partial"):
         text += f" · {score['answered']}/{score['cases']} cases"
+    stated = score.get("stated")
+    if stated and stated["verdict"] != verdict:
+        text += f" · within its own ± : {stated['verdict']} (vagueness {100 * stated['vagueness']:.0f}%)"
     if result.get("flags"):
         text += " · ⚑ " + ", ".join(result["flags"])
     return text
 
 
-def theory_summary(name, manifest, results, eval_ids):
+def theory_summary(name, manifest, results, eval_ids, counted=None):
     meta = metadata.analyse(manifest)
     cells = [results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results]
-    verdicts = [cell["score"]["all"]["verdict"] for cell in cells]
+    all_cells = cells
+    if counted is not None:
+        # Evals marked "counts: false" are shown but not summed: they re-use data another eval already counts.
+        cells = [cell for cell in cells if cell["eval"] in counted]
+    verdicts = [cell["score"]["all"]["verdict"] for cell in all_cells]
     scored = [cell for cell in cells if cell["score"]["all"]["verdict"] in ("PASS", "TENSION", "FAIL")]
     matched = sum(cell["score"]["all"]["matched_bits"] for cell in scored)
     available_all = sum(cell["score"]["all"]["available_bits"] for cell in cells)
@@ -55,7 +62,7 @@ def theory_summary(name, manifest, results, eval_ids):
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
         "summary": " ".join(str(manifest["summary"]).split()),
-        "evals_run": len(cells), "evals_answered": len(scored),
+        "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
         "ABSTAIN": verdicts.count("ABSTAIN"), "ERROR": verdicts.count("ERROR"),
         "closeness_answered": (sum(cell["score"]["all"]["closeness"] for cell in scored) / len(scored)) if scored else float("nan"),
@@ -72,12 +79,13 @@ def build(record=False):
     eval_ids = evalspec.discover()
     names = theory_module.discover()
     summaries = []
+    specs = {eval_id: evalspec.load_spec(eval_id)[1] for eval_id in eval_ids}
+    counted = {eval_id for eval_id in eval_ids if specs[eval_id].get("counts", True)}
     for name in names:
         manifest = theory_module.load_manifest(name)
-        summaries.append(theory_summary(name, manifest, results, eval_ids))
+        summaries.append(theory_summary(name, manifest, results, eval_ids, counted))
     order = {"fixture": 2}
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["net_bits"] if not math.isnan(row["net_bits"]) else 0))
-    specs = {eval_id: evalspec.load_spec(eval_id)[1] for eval_id in eval_ids}
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(),
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"]} for eval_id in eval_ids],
              "theories": summaries,
@@ -135,12 +143,20 @@ def render(board, results, specs):
             result = results.get((name, entry["id"]))
             cells.append(cell_text(result) if result else "not run")
         lines.append(f"| [{entry['id']}](../evals/{entry['id']}/) | " + " | ".join(cells) + " |")
-    lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags. Verdict rules are per eval (see its `eval.yaml`).", "",
+    lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags. Verdict rules are per eval (see its `eval.yaml`). "
+              "A verdict is absolute goodness of fit; where two theories both pass, the per-eval tables give Δχ² against the best.", "",
               "## Per eval", ""]
     for entry in board["evals"]:
         spec = specs[entry["id"]]
         lines += [f"### {entry['id']}", "", f"**{spec['title']}** — {' '.join(str(spec['question']).split())}", "",
-                  "| theory | verdict | closeness | χ² | dof | χ²/dof | σ | holdout χ²/dof | elasticities | GDF/case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+                  "| theory | verdict | closeness | χ² | dof | χ²/dof | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | GDF/case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        complete = [results[(name, entry["id"])]["score"]["all"] for name in names
+                    if (name, entry["id"]) in results and not name.startswith("_")]
+        complete = [score for score in complete if score["verdict"] in ("PASS", "TENSION", "FAIL") and not score.get("partial")]
+        best = min((score["chi2"] for score in complete), default=None)
+        if not spec.get("counts", True):
+            lines.insert(len(lines) - 2, "*Shown for reference; not summed into the totals (its data are counted by another eval).*")
+            lines.insert(len(lines) - 2, "")
         for name in names:
             result = results.get((name, entry["id"]))
             if not result:
@@ -153,8 +169,11 @@ def render(board, results, specs):
             elastic = ", ".join(f"{key}: {_fmt(value['elasticity']) if value['kind'] == 'smooth' else value['kind']}" for key, value in jitter.items()) or "–"
             gdf = probes.get("gdf")
             holdout = result["score"].get("holdout")
+            stated = score.get("stated")
             lines.append(f"| `{name}` | {score['verdict']} | {_pct(score['closeness'])} | {_fmt(score['chi2'])} | {score['dof']} | {_fmt(score['chi2_per_dof'])} "
-                         f"| {_fmt(score['sigma'], 1)} | {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
+                         f"| {_fmt(score['sigma'], 1)} | {_fmt(score['chi2'] - best) if best is not None and not score.get('partial') and not name.startswith('_') else '–'} "
+                         f"| {stated['verdict'] + ', vagueness ' + _pct(stated['vagueness']) if stated else '–'} "
+                         f"| {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
                          f"| {_fmt(gdf['gdf_per_case']) + ' of ' + _fmt(gdf['points_per_case'], 0) if gdf else '–'} | {_fmt(result.get('theory_seconds', 0.0))} |")
         lines.append("")
     return "\n".join(lines).replace("`", chr(96)) + "\n"
