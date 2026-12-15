@@ -1,0 +1,68 @@
+# Writing a theory
+
+A theory is a directory under `theories/` with a manifest and an executable that
+speaks the [protocol](PROTOCOL.md). The language is free.
+
+    theories/<name>/theory.yaml           manifest
+    theories/<name>/observables.d/*.yaml  optional manifest fragments, one per domain
+    theories/<name>/main.py               entry point (or any command)
+    theories/<name>/modules/*.py          one module per domain, loaded automatically by the Python SDK
+    theories/<name>/README.md             postulates, derivations, known failures
+    theories/<name>/derivations/          notes, notebooks, Lean; not counted as source
+
+## Manifest
+
+```yaml
+name: my-theory
+version: "0.3"
+kind: continuum            # status-quo | historical | alternative | continuum | fixture
+summary: one paragraph
+command: [python3, main.py]
+constants: [c, G]          # measured constants consumed; you get these and no others
+parameters:
+  - name: a0_m_s2
+    value: 1.2e-10
+    status: fitted         # fitted | postulated | measured | derived
+    fitted_on: [galaxies/sparc-rotation-curves (dev split)]
+    note: acceleration scale of the phonon force
+observables:
+  galaxy.rotation_curve:
+    status: derived        # derived | postulated | fitted | lookup
+    module: modules/galaxies.py
+    from: [postulate P3]
+references:
+  - https://github.com/owner/repo/blob/<commit>/path#L10-L40
+```
+
+Status words, used consistently:
+
+- **derived**: follows from the theory's stated postulates by calculation in this repository.
+- **postulated**: an additional assumption made for this observable.
+- **fitted**: contains numbers adjusted to data. Say which data.
+- **lookup**: a table of results.
+
+## Rules of the game
+
+1. **No peeking.** The implementation sees requests only. Fit parameters offline
+   with `./pe dev-data EVAL` (dev split), write them into `theory.yaml` with
+   `status: fitted`, and read them from `ctx.parameters`.
+2. **No magic numbers.** Every literal with two or more significant digits costs
+   knob bits. Measured constants come from `ctx.constants`; exact mathematics from
+   the language (`math.pi`).
+3. **Abstain rather than guess.** `raise Abstain("reason")`. Abstentions show as
+   gaps in coverage; wrong confident answers show as failures.
+4. **State your uncertainty** when the calculation is approximate (return `sigma`).
+5. **One mechanism, many observables.** Put shared physics in one module and
+   import it; the scoreboard shows how many observables each number has to serve.
+6. **Composition is allowed and visible.** A theory may import another theory's
+   module (for example a continuum model reusing the status-quo atomic physics);
+   declare it under `borrows` in the manifest so that nobody mistakes it for a derivation.
+
+## Workflow
+
+    ./pe run -t my-theory                 # all evals, with probes
+    ./pe run -t my-theory -e 'gravity/*'  # one pack
+    ./pe run -t my-theory --no-probes     # fast inner loop
+
+Commit a failing state first (`red:`), then the change that improves it
+(`green:`), then the clean-up (`refactor:`). See [PROCESS.md](PROCESS.md).

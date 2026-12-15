@@ -1,0 +1,171 @@
+"""Harness self-checks.  Run:  python3 -m unittest discover -s tests"""
+import math
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from harness import constants, metadata, paths, scoring  # noqa: E402
+from harness.theory import TheoryProcess  # noqa: E402
+
+UNIFORM = {"kind": "uniform", "lo": -10.0, "hi": 10.0}
+LOG = {"kind": "loguniform", "lo": 1.0, "hi": 1000.0}
+
+
+class Scoring(unittest.TestCase):
+    def test_perfect_prediction_is_full_closeness(self):
+        target = np.array([1.0, 2.0, 3.0])
+        block = scoring.score_block(target, np.diag([0.01] * 3), target, UNIFORM)
+        self.assertAlmostEqual(block["matched_bits"], block["available_bits"])
+        self.assertEqual(block["chi2"], 0.0)
+
+    def test_noise_has_zero_expected_gain(self):
+        rng = np.random.default_rng(0)
+        for prior in (UNIFORM, LOG):
+            gains = []
+            for _ in range(400):
+                if prior["kind"] == "uniform":
+                    target = rng.uniform(-8, 8, 50)
+                    guess = rng.uniform(prior["lo"], prior["hi"], 50)
+                    cov = np.diag(np.full(50, 0.05 ** 2))
+                else:
+                    target = 10 ** rng.uniform(0.3, 2.7, 50)
+                    guess = 10 ** rng.uniform(0, 3, 50)
+                    cov = np.diag((0.05 * target) ** 2)
+                block = scoring.score_block(target, cov, guess, prior)
+                gains.append(block["matched_bits"] / block["available_bits"])
+            self.assertLess(abs(float(np.mean(gains))), 0.01, prior["kind"])
+
+    def test_closeness_is_graded(self):
+        target = np.array([100.0])
+        cov = np.array([[1e-12]])
+        previous = -1.0
+        for relative in (0.5, 0.1, 0.01, 1e-3, 1e-5):
+            block = scoring.score_block(target, cov, target * (1 + relative), LOG)
+            closeness = block["matched_bits"] / block["available_bits"]
+            self.assertGreater(closeness, previous)
+            previous = closeness
+        self.assertLess(previous, 1.0)
+
+    def test_free_offset_is_profiled(self):
+        target = np.linspace(1.0, 2.0, 20)
+        cov = np.diag(np.full(20, 0.01))
+        shifted = scoring.score_block(target, cov, target + 3.7, UNIFORM, free_offset=True)
+        self.assertAlmostEqual(shifted["chi2"], 0.0, places=8)
+        self.assertAlmostEqual(shifted["offset"], 3.7, places=8)
+        self.assertEqual(shifted["nuisance"], 1)
+
+    def test_correlated_fraction_absorbs_a_common_scale_error(self):
+        target = np.full(30, 100.0)
+        case = {"sigma": {"v": [1.0] * 30}, "corr_frac": {"v": 0.1}}
+        cov = scoring.case_covariance(case, "v", target)
+        scaled = scoring.score_block(target, cov, target * 1.1, UNIFORM | {"hi": 1000.0})
+        plain = scoring.score_block(target, np.diag([1.0] * 30), target * 1.1, UNIFORM | {"hi": 1000.0})
+        self.assertLess(scaled["chi2"], 2.0)
+        self.assertGreater(plain["chi2"], 1000.0)
+
+    def test_theory_sigma_relaxes_tension_but_not_closeness(self):
+        target = np.array([10.0])
+        cov = np.array([[1e-6]])
+        bare = scoring.score_block(target, cov, [10.1], UNIFORM | {"hi": 100.0})
+        stated = scoring.score_block(target, cov, [10.1], UNIFORM | {"hi": 100.0}, theory_sigma=[0.1])
+        self.assertGreater(bare["chi2"], 1000.0)
+        self.assertLess(stated["chi2"], 1.5)
+
+    def test_sigma_equivalent_matches_known_values_and_survives_underflow(self):
+        p, sigma = scoring.sigma_equivalent(9.0, 1)
+        self.assertAlmostEqual(sigma, 3.0, places=6)
+        self.assertAlmostEqual(p, 0.0026998, places=6)
+        _, huge = scoring.sigma_equivalent(1e7, 2000)
+        self.assertTrue(math.isfinite(huge) and huge > 1000)
+
+    def test_invalid_predictions_raise(self):
+        for bad in ([1.0, 2.0], [float("nan")], "x", None):
+            with self.assertRaises(ValueError):
+                scoring.validate_prediction(bad, 1)
+
+
+class Metadata(unittest.TestCase):
+    def test_significant_digits(self):
+        cases = {"1": 1, "2.0": 1, "0.5": 1, "10": 1, "1e-3": 1, "42.98": 4, "1.2e-10": 2, "0.007297": 4, "137": 3, "6.67430e-11": 5}
+        for text, expected in cases.items():
+            self.assertEqual(metadata.significant_digits(text), expected, text)
+
+    def test_python_literals_ignore_comments_and_strings(self):
+        found = metadata.python_literals("x = 3.25  # 1.234567\ny = 'see 9.87654'\n")
+        self.assertEqual(found, ["3.25"])
+
+
+class Constants(unittest.TestCase):
+    def test_only_requested_constants_are_given(self):
+        self.assertEqual(set(constants.select(["c", "G"])), {"c", "G"})
+        with self.assertRaises(KeyError):
+            constants.select(["speed_of_dark"])
+
+    def test_values_agree_with_the_codata_file_when_present(self):
+        path = paths.uploads_root() / "05_particle-physics-datasets/data/constants/codata_allascii.txt"
+        if not path.exists():
+            self.skipTest("CODATA file not present")
+        names = {"alpha": "fine-structure constant", "m_e": "electron mass", "m_p": "proton mass", "m_n": "neutron mass",
+                 "G": "Newtonian constant of gravitation", "R_inf": "Rydberg constant", "a_0": "Bohr radius",
+                 "m_u": "atomic mass constant", "m_mu": "muon mass", "epsilon_0": "vacuum electric permittivity",
+                 "mu_0": "vacuum mag. permeability", "MeV_per_u": "atomic mass constant energy equivalent in MeV"}
+        text = path.read_text()
+        for key, label in names.items():
+            line = next((line for line in text.splitlines() if line.startswith(label + "  ")), None)
+            self.assertIsNotNone(line, label)
+            value = float(line[60:85].replace(" ", "").replace("...", ""))
+            self.assertAlmostEqual(constants.CONSTANTS[key][0] / value, 1.0, places=9, msg=key)
+
+
+SNOOP = r'''
+import json, sys, os, socket
+for line in sys.stdin:
+    request = json.loads(line)
+    if request["type"] == "hello":
+        print(json.dumps({"type": "ready"}), flush=True)
+    elif request["type"] == "predict":
+        seen = {}
+        for label, path in request["inputs"]["paths"].items():
+            try:
+                os.listdir(path) if os.path.isdir(path) else open(path).read(1)
+                seen[label] = 1.0
+            except OSError:
+                seen[label] = 0.0
+        try:
+            socket.create_connection(("1.1.1.1", 53), timeout=1)
+            seen["network"] = 1.0
+        except OSError:
+            seen["network"] = 0.0
+        print(json.dumps({"id": request["id"], "outputs": seen}), flush=True)
+    else:
+        break
+'''
+
+
+class Sandbox(unittest.TestCase):
+    def test_a_theory_cannot_read_the_answers_or_the_network(self):
+        if paths.landrun_binary() is None:
+            self.skipTest("landrun not available")
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=paths.ROOT) as directory:
+            Path(directory, "main.py").write_text(SNOOP)
+            manifest = {"name": "snoop", "version": "0", "command": ["python3", "main.py"], "constants": [],
+                        "parameters": [], "observables": {}, "directory": directory}
+            targets = {"data": str(paths.DATA), "evals": str(paths.EVALS), "results": str(paths.RESULTS),
+                       "other_theory": str(paths.THEORIES / "_oracle"), "home": str(Path.home()),
+                       "uploads": str(paths.uploads_root()), "own_directory": directory}
+            with TheoryProcess(manifest, sandbox=True) as process:
+                self.assertTrue(process.sandboxed)
+                answer = process.ask("test.snoop", {"paths": targets}, {})
+            seen = answer["outputs"]
+            self.assertEqual(seen.pop("own_directory"), 1.0)
+            self.assertEqual({key: value for key, value in seen.items() if value}, {}, "the sandbox leaked")
+
+
+if __name__ == "__main__":
+    unittest.main()

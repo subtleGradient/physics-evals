@@ -1,0 +1,146 @@
+"""Command line:  ./pe <command>"""
+import argparse
+import fnmatch
+import json
+import sys
+import time
+
+from . import evalspec, paths, scoreboard, selftest as selftest_module
+from . import theory as theory_module
+from .oracle import write_oracle
+from .run import run_cell
+
+
+def _select(available, patterns):
+    if not patterns:
+        return available
+    chosen = [name for name in available if any(fnmatch.fnmatch(name, pattern) or name == pattern for pattern in patterns)]
+    missing = [pattern for pattern in patterns if not any(fnmatch.fnmatch(name, pattern) or name == pattern for name in available)]
+    if missing:
+        sys.exit(f"nothing matches: {', '.join(missing)}")
+    return chosen
+
+
+def command_list(arguments):
+    print("evals:")
+    for eval_id in evalspec.discover():
+        spec = evalspec.load_spec(eval_id)[1]
+        print(f"  {eval_id:44s} {spec['observable']:32s} {spec['title']}")
+    print("theories:")
+    for name in theory_module.discover():
+        manifest = theory_module.load_manifest(name)
+        print(f"  {name:24s} {manifest.get('kind', 'theory'):12s} {len(manifest['observables']):3d} observables, {len(manifest['parameters'])} parameters")
+    return 0
+
+
+def command_run(arguments):
+    eval_ids = _select(evalspec.discover(), arguments.eval)
+    names = _select(theory_module.discover(), arguments.theory)
+    if any(name == "_oracle" for name in names):
+        write_oracle()
+    started = time.time()
+    for eval_id in eval_ids:
+        try:
+            evaluation = evalspec.load(eval_id)
+        except evalspec.DataMissing as error:
+            print(f"SKIP {eval_id}: {error}")
+            continue
+        for name in names:
+            manifest = theory_module.load_manifest(name)
+            result, _ = run_cell(manifest, evaluation, sandbox=not arguments.no_sandbox, probes=not arguments.no_probes)
+            path = scoreboard.result_path(name, eval_id)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            slim = dict(result)
+            slim["score"] = {key: value for key, value in result["score"].items() if key != "per_case"}
+            slim["score"]["per_case"] = [{key: row[key] for key in ("id", "split", "status", "reason") if key in row} |
+                                         {"chi2": sum(block["chi2"] for block in row["blocks"].values()),
+                                          "n": sum(block["n"] for block in row["blocks"].values())}
+                                         for row in result["score"]["per_case"]]
+            for key in ("started", "wall_seconds"):
+                slim.pop(key, None)
+            slim["theory_seconds"] = round(slim.get("theory_seconds", 0.0), 2)
+            path.write_text(json.dumps(slim, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            score = result["score"]["all"]
+            flags = f"  [{', '.join(result['flags'])}]" if result["flags"] else ""
+            if score["verdict"] in ("ABSTAIN", "ERROR"):
+                reason = next((row.get("reason", "") for row in result["score"]["per_case"] if row["status"] != "ok"), "")
+                print(f"{score['verdict']:8s} {name:22s} {eval_id:44s} {reason[:90]}")
+            else:
+                print(f"{score['verdict']:8s} {name:22s} {eval_id:44s} closeness {100 * score['closeness']:5.1f}%  chi2/dof {score['chi2_per_dof']:10.4g}  ({score['sigma']:.1f} sigma){flags}")
+    scoreboard.build(record=arguments.record)
+    print(f"scoreboard written to scoreboard/SCOREBOARD.md ({time.time() - started:.1f} s)")
+    return 0
+
+
+def command_selftest(arguments):
+    failed = 0
+    for eval_id in _select(evalspec.discover(), arguments.eval):
+        try:
+            ok, checks = selftest_module.selftest(eval_id, sandbox=not arguments.no_sandbox)
+        except evalspec.DataMissing as error:
+            print(f"SKIP {eval_id}: {error}")
+            continue
+        print(f"{'ok  ' if ok else 'FAIL'} {eval_id}")
+        for label, passed, detail in checks:
+            print(f"     {'ok  ' if passed else 'FAIL'} {label:30s} {detail}")
+        failed += not ok
+    return 1 if failed else 0
+
+
+def command_scoreboard(arguments):
+    board = scoreboard.build(record=arguments.record)
+    print(f"{len(board['theories'])} theories x {len(board['evals'])} evals -> scoreboard/SCOREBOARD.md")
+    return 0
+
+
+def command_dev_data(arguments):
+    evaluation = evalspec.load(arguments.eval)
+    cases = [{"id": case["id"], "inputs": case["inputs"], "targets": case["targets"],
+              "sigma": case.get("sigma"), "meta": case.get("meta")} for case in evaluation.cases if case["split"] == "dev"]
+    json.dump(evalspec.canonical({"eval": evaluation.id, "observable": evaluation.observable, "split": "dev", "cases": cases}), sys.stdout)
+    return 0
+
+
+def command_doctor(arguments):
+    landrun = paths.landrun_binary()
+    print(f"sandbox (landrun): {landrun or 'NOT FOUND -- theories would run unsandboxed; see docs/SANDBOX.md'}")
+    print(f"uploads root:      {paths.uploads_root()} ({'present' if paths.uploads_root().exists() else 'absent'})")
+    for eval_id in evalspec.discover():
+        try:
+            evaluation = evalspec.load(eval_id)
+            problems = selftest_module.check_provenance(evaluation)
+            print(f"  {'ok  ' if not problems else 'WARN'} {eval_id}: {len(evaluation.cases)} cases{'; ' + '; '.join(problems) if problems else ''}")
+        except Exception as error:
+            print(f"  FAIL {eval_id}: {type(error).__name__}: {error}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="pe", description="Theory-agnostic physics evals.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="evals and theories").set_defaults(function=command_list)
+    run = commands.add_parser("run", help="run theories against evals and rebuild the scoreboard")
+    run.add_argument("--theory", "-t", action="append", help="name or glob; repeatable")
+    run.add_argument("--eval", "-e", action="append", help="id or glob; repeatable")
+    run.add_argument("--no-probes", action="store_true", help="skip jitter and GDF probes")
+    run.add_argument("--no-sandbox", action="store_true", help="run theories without Landlock (flagged)")
+    run.add_argument("--record", action="store_true", help="append a line to scoreboard/history.jsonl")
+    run.set_defaults(function=command_run)
+    test = commands.add_parser("selftest", help="prove that evals are tests: noise fails, the oracle is caught")
+    test.add_argument("--eval", "-e", action="append")
+    test.add_argument("--no-sandbox", action="store_true")
+    test.set_defaults(function=command_selftest)
+    board = commands.add_parser("scoreboard", help="rebuild scoreboard/ from results/")
+    board.add_argument("--record", action="store_true")
+    board.set_defaults(function=command_scoreboard)
+    dev = commands.add_parser("dev-data", help="print the dev split of an eval as JSON, for fitting parameters")
+    dev.add_argument("eval")
+    dev.set_defaults(function=command_dev_data)
+    commands.add_parser("oracle", help="regenerate the oracle fixture").set_defaults(function=lambda arguments: print(f"{write_oracle()} answers") or 0)
+    commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
+    arguments = parser.parse_args(argv)
+    return arguments.function(arguments)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

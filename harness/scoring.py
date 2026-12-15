@@ -1,0 +1,247 @@
+"""Scoring: how close, and how much tension.
+
+Two questions are asked of every prediction, and they are kept apart.
+
+closeness   How much of the information in the measurement does the prediction
+            reproduce, beyond what a random guess would?  Per datum, relative
+            to an ignorance prior of width W declared by the eval:
+
+                available = log2(W / sigma)            bits the measurement carries
+                matched   = clip(log2(W / |residual|), 0, available)
+                floor     = expected 'matched' of a value drawn from the prior
+
+            gained = matched - floor, and
+            closeness = sum(gained) / sum(available - floor).
+            Noise scores about 0, the data themselves score 1, and a confident
+            miss scores below 0.  It is graded: a theory that is right to 1% on
+            a quantity measured to 1e-9 gets partial credit, and improving it
+            to 0.1% shows as progress.  It is a progress bar, not a verdict.
+
+tension     Is the prediction excluded at the precision of the data?
+            chi-squared with the eval's covariance (and the theory's own
+            stated uncertainty, if it gives one), its p-value, and the
+            equivalent number of Gaussian sigmas.
+
+A loguniform prior means the comparison is made in log10 space.
+"""
+import math
+
+import numpy as np
+from scipy import stats
+
+ABSTAIN, ERROR = "ABSTAIN", "ERROR"
+
+
+def _vector(value):
+    return np.atleast_1d(np.asarray(value, dtype=float)).ravel()
+
+
+def case_covariance(case, name, target):
+    """Full covariance of one output block of a case."""
+    n = target.size
+    if name in case.get("cov", {}):
+        cov = np.array(case["cov"][name], dtype=float)
+    else:
+        sigma = np.broadcast_to(_vector(case["sigma"][name]), (n,))
+        cov = np.diag(sigma ** 2)
+    fraction = case.get("corr_frac", {}).get(name)
+    if fraction is not None:
+        u = np.broadcast_to(_vector(fraction), (n,)) * target
+        cov = cov + np.outer(u, u)
+    return cov
+
+
+def validate_prediction(value, n):
+    """The prediction as a float vector of length n, or raise ValueError."""
+    try:
+        vector = _vector(value)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"not numeric: {error}") from None
+    if vector.size != n:
+        raise ValueError(f"expected {n} value(s), got {vector.size}")
+    if not np.all(np.isfinite(vector)):
+        raise ValueError("non-finite value(s)")
+    return vector
+
+
+def score_block(target, cov, prediction, prior, theory_sigma=None, free_offset=False):
+    """Score one output block.  Returns a dict of plain numbers and arrays."""
+    target, prediction = _vector(target), _vector(prediction)
+    n = target.size
+    cov = np.array(cov, dtype=float)
+    log_space = prior["kind"] == "loguniform"
+    if log_space:
+        if np.any(prediction <= 0) or np.any(target <= 0):
+            # Wrong sign where the quantity is positive by definition: nothing matched.
+            bad = prediction <= 0
+            prediction = np.where(bad, prior["lo"] * 1e-30, prediction)
+        jac = 1.0 / (target * math.log(10.0))
+        cov = cov * np.outer(jac, jac)
+        if theory_sigma is not None:
+            theory_sigma = _vector(theory_sigma) / (np.abs(prediction) * math.log(10.0))
+        residual = np.log10(prediction) - np.log10(target)
+        width = math.log10(prior["hi"] / prior["lo"])
+    else:
+        residual = prediction - target
+        width = float(prior["hi"] - prior["lo"])
+    if theory_sigma is not None:
+        cov = cov + np.diag(np.broadcast_to(_vector(theory_sigma), (n,)) ** 2)
+    nuisance = 0
+    if free_offset:
+        # Profile an additive constant: the generalized-least-squares mean of the residual.
+        ones = np.ones(n)
+        solved = np.linalg.solve(cov, np.column_stack([residual, ones]))
+        offset = float(ones @ solved[:, 0]) / float(ones @ solved[:, 1])
+        residual = residual - offset
+        nuisance = 1
+    else:
+        offset = 0.0
+    sigma_total = np.sqrt(np.diag(cov))
+    chi2 = float(residual @ np.linalg.solve(cov, residual))
+    available = np.maximum(0.0, np.log2(width / sigma_total))
+    with np.errstate(divide="ignore"):
+        raw = np.where(residual == 0, np.inf, np.log2(width / np.abs(residual)))
+    matched = np.clip(raw, 0.0, available)
+    position = (np.log10(target) - math.log10(prior["lo"])) if log_space else (target - prior["lo"])
+    floor = noise_floor(position, width, sigma_total)
+    return {"n": n, "nuisance": nuisance, "chi2": chi2, "offset": offset,
+            "available_bits": float((available - floor).sum()), "matched_bits": float((matched - floor).sum()),
+            "z": (residual / sigma_total).tolist(), "log_space": log_space}
+
+
+def noise_floor(position, width, sigma):
+    """Expected matched bits of a guess drawn uniformly from the prior.
+
+    position: distance of the target from the lower edge of the prior (same
+    space as the residual).  With a = position, b = width - a:
+        E = [a log2(W/a) + b log2(W/b)] / W + 1/ln 2 - 2 sigma / (W ln 2)
+    where the last term is the clip at the measurement precision.
+    """
+    a = np.clip(position, 1e-12 * width, width * (1 - 1e-12))
+    b = width - a
+    expected = (a * np.log2(width / a) + b * np.log2(width / b)) / width + (1.0 - 2.0 * sigma / width) / math.log(2.0)
+    return np.clip(expected, 0.0, np.maximum(0.0, np.log2(width / sigma)))
+
+
+def sigma_equivalent(chi2, dof):
+    """(p-value, two-sided Gaussian sigma) of a chi-squared; stable for tiny p."""
+    if dof <= 0:
+        return float("nan"), float("nan")
+    log_p = float(stats.chi2.logsf(chi2, dof))
+    if not math.isfinite(log_p):
+        # logsf underflowed: leading term of the upper incomplete gamma function.
+        log_p = -chi2 / 2.0 + (dof / 2.0 - 1.0) * math.log(chi2 / 2.0) - math.lgamma(dof / 2.0)
+    p = math.exp(log_p) if log_p > -700 else 0.0
+    if log_p > -700:
+        sigma = float(stats.norm.isf(p / 2.0)) if p < 1.0 else 0.0
+    else:
+        # isf underflows; invert the Gaussian tail asymptotically: p/2 ~ phi(z)/z.
+        z = math.sqrt(-2.0 * log_p)
+        for _ in range(30):
+            z = math.sqrt(max(1e-9, -2.0 * (log_p - math.log(2.0) + math.log(z * math.sqrt(2.0 * math.pi)))))
+        sigma = z
+    return p, sigma
+
+
+def verdict_of(summary, rule):
+    """PASS / TENSION / FAIL from the eval's declared rule.
+
+    rule: {p_min: 0.0027} (default; TENSION down to the 5-sigma p-value) or
+          {chi2_per_dof_max: x} for data sets whose error model is indicative
+          (TENSION up to twice x).
+    """
+    if summary["answered"] == 0:
+        return ERROR if summary["errors"] else ABSTAIN
+    if summary["dof"] <= 0:
+        return "UNSCORED"
+    if "chi2_per_dof_max" in rule:
+        limit = rule["chi2_per_dof_max"]
+        ratio = summary["chi2_per_dof"]
+        return "PASS" if ratio <= limit else "TENSION" if ratio <= 2 * limit else "FAIL"
+    p_min = rule.get("p_min", 0.0027)
+    if summary["p_value"] >= p_min:
+        return "PASS"
+    return "TENSION" if summary["sigma"] < 5.0 else "FAIL"
+
+
+def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
+    """Score every case.  answers: {case_id: {"outputs": {...}} | {"abstain": reason} | {"error": text}}."""
+    spec = evaluation.spec
+    rule = spec["scoring"].get("pass", {})
+    per_case = []
+    for case in evaluation.cases:
+        answer = answers.get(case["id"], {"error": "no answer"})
+        row = {"id": case["id"], "split": case["split"], "status": "ok", "blocks": {}}
+        if "abstain" in answer:
+            row["status"], row["reason"] = "abstain", str(answer["abstain"])[:300]
+        elif "error" in answer:
+            row["status"], row["reason"] = "error", str(answer["error"])[:300]
+        else:
+            for name, target in case["targets"].items():
+                target = _vector(target)
+                try:
+                    if name not in answer["outputs"]:
+                        raise ValueError("output missing")
+                    prediction = validate_prediction(answer["outputs"][name], target.size)
+                    theory_sigma = answer.get("sigma", {}).get(name)
+                    if theory_sigma is not None:
+                        theory_sigma = np.broadcast_to(validate_prediction(theory_sigma, _vector(theory_sigma).size), (target.size,))
+                        if np.any(theory_sigma < 0):
+                            raise ValueError("negative theory sigma")
+                except ValueError as error:
+                    row["status"], row["reason"] = "error", f"{name}: {error}"
+                    row["blocks"] = {}
+                    break
+                row["blocks"][name] = score_block(
+                    target, case_covariance(case, name, target), prediction, spec["outputs"][name]["prior"],
+                    theory_sigma, bool(case.get("free_offset", {}).get(name)))
+        per_case.append(row)
+
+    def summarize(rows):
+        total_available = 0.0
+        for case in evaluation.cases:
+            if not any(row["id"] == case["id"] for row in rows):
+                continue
+            for name, target in case["targets"].items():
+                target = _vector(target)
+                cov = case_covariance(case, name, target)
+                prior = spec["outputs"][name]["prior"]
+                if prior["kind"] == "loguniform":
+                    sigma = np.sqrt(np.diag(cov)) / (np.abs(target) * math.log(10.0))
+                    width = math.log10(prior["hi"] / prior["lo"])
+                    position = np.log10(np.abs(target)) - math.log10(prior["lo"])
+                else:
+                    sigma, width = np.sqrt(np.diag(cov)), prior["hi"] - prior["lo"]
+                    position = target - prior["lo"]
+                total_available += float((np.maximum(0.0, np.log2(width / sigma)) - noise_floor(position, width, sigma)).sum())
+        ok = [row for row in rows if row["status"] == "ok"]
+        blocks = [block for row in ok for block in row["blocks"].values()]
+        n = sum(block["n"] for block in blocks)
+        dof = n - sum(block["nuisance"] for block in blocks)
+        chi2 = sum(block["chi2"] for block in blocks)
+        zs = np.array([z for block in blocks for z in block["z"]]) if blocks else np.array([])
+        p, sigma = sigma_equivalent(chi2, dof) if dof > 0 else (float("nan"), float("nan"))
+        matched = sum(block["matched_bits"] for block in blocks)
+        summary = {
+            "cases": len(rows), "answered": len(ok),
+            "abstained": sum(row["status"] == "abstain" for row in rows),
+            "errors": sum(row["status"] == "error" for row in rows),
+            "n": n, "dof": dof, "chi2": chi2,
+            "chi2_per_dof": chi2 / dof if dof > 0 else float("nan"),
+            "p_value": p, "sigma": sigma,
+            "rms_z": float(np.sqrt(np.mean(zs ** 2))) if zs.size else float("nan"),
+            "max_abs_z": float(np.max(np.abs(zs))) if zs.size else float("nan"),
+            "matched_bits": matched, "available_bits": total_available,
+            "closeness": matched / total_available if total_available > 0 else float("nan"),
+        }
+        summary["verdict"] = verdict_of(summary, rule)
+        if summary["verdict"] in ("PASS", "TENSION", "FAIL") and summary["answered"] < summary["cases"]:
+            summary["partial"] = True
+        return summary
+
+    result = {"per_case": per_case}
+    for split in splits:
+        rows = per_case if split == "all" else [row for row in per_case if row["split"] == split]
+        if rows:
+            result[split] = summarize(rows)
+    return result

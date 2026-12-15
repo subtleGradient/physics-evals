@@ -1,0 +1,164 @@
+"""The scoreboard: every theory against every eval, with how each answer was produced."""
+import json
+import math
+import subprocess
+import time
+
+from . import evalspec, metadata, paths, theory as theory_module
+
+
+def result_path(theory_name, eval_id):
+    return paths.RESULTS / theory_name / (eval_id.replace("/", "__") + ".json")
+
+
+def load_results():
+    results = {}
+    for path in sorted(paths.RESULTS.glob("*/*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        results[(data["theory"], data["eval"])] = data
+    return results
+
+
+def _fmt(value, digits=2):
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return "–"
+    if isinstance(value, float):
+        if value != 0 and (abs(value) >= 1e5 or abs(value) < 1e-3):
+            return f"{value:.{digits}e}"
+        return f"{value:.{digits}f}"
+    return str(value)
+
+
+def cell_text(result):
+    score = result["score"]["all"]
+    verdict = score["verdict"]
+    if verdict in ("ABSTAIN", "ERROR", "UNSCORED"):
+        return verdict.lower()
+    text = f"**{verdict}** {100 * score['closeness']:.0f}% · χ²/dof {_fmt(score['chi2_per_dof'])}"
+    if score.get("partial"):
+        text += f" · {score['answered']}/{score['cases']} cases"
+    if result.get("flags"):
+        text += " · ⚑ " + ", ".join(result["flags"])
+    return text
+
+
+def theory_summary(name, manifest, results, eval_ids):
+    meta = metadata.analyse(manifest)
+    cells = [results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results]
+    verdicts = [cell["score"]["all"]["verdict"] for cell in cells]
+    scored = [cell for cell in cells if cell["score"]["all"]["verdict"] in ("PASS", "TENSION", "FAIL")]
+    matched = sum(cell["score"]["all"]["matched_bits"] for cell in scored)
+    available_all = sum(cell["score"]["all"]["available_bits"] for cell in cells)
+    gdf = sum((cell.get("probes") or {}).get("gdf", {}).get("gdf_total_estimate", 0.0) for cell in cells)
+    flags = sorted({flag for cell in cells for flag in cell.get("flags", [])})
+    fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
+    return {
+        "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
+        "summary": " ".join(str(manifest["summary"]).split()),
+        "evals_run": len(cells), "evals_answered": len(scored),
+        "PASS": verdicts.count("PASS"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
+        "ABSTAIN": verdicts.count("ABSTAIN"), "ERROR": verdicts.count("ERROR"),
+        "closeness_answered": (sum(cell["score"]["all"]["closeness"] for cell in scored) / len(scored)) if scored else float("nan"),
+        "coverage_closeness": matched / available_all if available_all else float("nan"),
+        "matched_bits": matched, "knob_bits": meta["knob_bits"], "runtime_fit_bits": fitted_bits_runtime,
+        "net_bits": matched - meta["knob_bits"] - fitted_bits_runtime,
+        "gdf_total": gdf, "flags": flags, "metadata": meta,
+        "theory_seconds": sum(cell.get("theory_seconds", 0.0) for cell in cells),
+    }
+
+
+def build(record=False):
+    results = load_results()
+    eval_ids = evalspec.discover()
+    names = theory_module.discover()
+    summaries = []
+    for name in names:
+        manifest = theory_module.load_manifest(name)
+        summaries.append(theory_summary(name, manifest, results, eval_ids))
+    order = {"fixture": 2}
+    summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["net_bits"] if not math.isnan(row["net_bits"]) else 0))
+    specs = {eval_id: evalspec.load_spec(eval_id)[1] for eval_id in eval_ids}
+    board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(),
+             "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"]} for eval_id in eval_ids],
+             "theories": summaries,
+             "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
+                                                "closeness": cell["score"]["all"]["closeness"],
+                                                "chi2_per_dof": cell["score"]["all"]["chi2_per_dof"],
+                                                "sigma": cell["score"]["all"]["sigma"],
+                                                "n": cell["score"]["all"]["n"],
+                                                "holdout": cell["score"].get("holdout"),
+                                                "flags": cell.get("flags", []),
+                                                "probes": cell.get("probes", {})}
+                       for (theory, eval_id), cell in results.items()}}
+    paths.SCOREBOARD.mkdir(exist_ok=True)
+    (paths.SCOREBOARD / "scoreboard.json").write_text(json.dumps(board, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
+    if record:
+        line = {"time": board["generated"], "commit": board["commit"],
+                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness")} for row in summaries},
+                "evals": len(eval_ids)}
+        with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(line, sort_keys=True) + "\n")
+    return board
+
+
+def _commit():
+    try:
+        return subprocess.run(["git", "-C", str(paths.ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return None
+
+
+def render(board, results, specs):
+    lines = ["# Scoreboard", "",
+             "Generated by `./pe scoreboard`; do not edit. How to read it: [docs/SCORING.md](../docs/SCORING.md).", "",
+             "## Theories", "",
+             "| theory | kind | pass | tension | fail | abstain | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for row in board["theories"]:
+        meta = row["metadata"]
+        parameters = ", ".join(f"{count} {status}" for status, count in sorted(meta["parameters"].items())) or "0"
+        lines.append(
+            f"| `{row['theory']}` {row['version']} | {row['kind']} | {row['PASS']} | {row['TENSION']} | {row['FAIL']} | {row['ABSTAIN']} | {row['ERROR']} "
+            f"| {_pct(row['closeness_answered'])} | {_pct(row['coverage_closeness'])} | {row['matched_bits']:.0f} | {row['knob_bits']:.0f} | {row['runtime_fit_bits']:.0f} "
+            f"| **{row['net_bits']:.0f}** | {parameters} | {len(meta['constants_consumed'])} | {meta['gzip_bytes'] / 1000:.1f} kB | {', '.join(row['flags']) or '–'} |")
+    lines += ["", "*net bits* = bits of the measurements reproduced − bits of numbers the theory carries (literals and declared parameters) − bits fitted at run time. "
+              "Noise scores near zero because it reproduces nothing; a lookup table scores near zero or below because it carries every number it reproduces. "
+              "The goldilocks zone is the top of this column.", "",
+              "## Evals × theories", ""]
+    names = [row["theory"] for row in board["theories"]]
+    lines.append("| eval | " + " | ".join(f"`{name}`" for name in names) + " |")
+    lines.append("|---|" + "---|" * len(names))
+    for entry in board["evals"]:
+        cells = []
+        for name in names:
+            result = results.get((name, entry["id"]))
+            cells.append(cell_text(result) if result else "not run")
+        lines.append(f"| [{entry['id']}](../evals/{entry['id']}/) | " + " | ".join(cells) + " |")
+    lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags. Verdict rules are per eval (see its `eval.yaml`).", "",
+              "## Per eval", ""]
+    for entry in board["evals"]:
+        spec = specs[entry["id"]]
+        lines += [f"### {entry['id']}", "", f"**{spec['title']}** — {' '.join(str(spec['question']).split())}", "",
+                  "| theory | verdict | closeness | χ² | dof | χ²/dof | σ | holdout χ²/dof | elasticities | GDF/case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for name in names:
+            result = results.get((name, entry["id"]))
+            if not result:
+                continue
+            score = result["score"]["all"]
+            if score["verdict"] in ("ABSTAIN",):
+                continue
+            probes = result.get("probes") or {}
+            jitter = probes.get("jitter") or {}
+            elastic = ", ".join(f"{key}: {_fmt(value['elasticity']) if value['kind'] == 'smooth' else value['kind']}" for key, value in jitter.items()) or "–"
+            gdf = probes.get("gdf")
+            holdout = result["score"].get("holdout")
+            lines.append(f"| `{name}` | {score['verdict']} | {_pct(score['closeness'])} | {_fmt(score['chi2'])} | {score['dof']} | {_fmt(score['chi2_per_dof'])} "
+                         f"| {_fmt(score['sigma'], 1)} | {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
+                         f"| {_fmt(gdf['gdf_per_case']) + ' of ' + _fmt(gdf['points_per_case'], 0) if gdf else '–'} | {_fmt(result.get('theory_seconds', 0.0))} |")
+        lines.append("")
+    return "\n".join(lines).replace("`", chr(96)) + "\n"
+
+
+def _pct(value):
+    return "–" if value is None or (isinstance(value, float) and math.isnan(value)) else f"{100 * value:.0f}%"

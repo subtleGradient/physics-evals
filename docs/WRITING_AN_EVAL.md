@@ -1,0 +1,66 @@
+# Writing an eval
+
+An eval asks nature's question of any theory: *given these inputs, what is
+measured?* It must not care how the answer is produced.
+
+## Checklist
+
+1. **One observable, plainly named.** `domain.quantity`, e.g. `orbit.perihelion_advance`.
+   Reuse an existing observable when the question is the same with new data; then
+   every theory that implements it is tested for free. The registry is
+   [evals/OBSERVABLES.md](../evals/OBSERVABLES.md): add a row when you create one.
+2. **Inputs a theory-neutral observer could state.** Masses, distances, redshifts,
+   charge and mass numbers. Units in the field names (`_kg`, `_m`, `_kms`). No
+   redundant inputs: the jitter probe changes one input at a time.
+3. **Targets with honest errors.** Published uncertainties; full covariance when
+   published (`cov`); correlated systematics as `corr_frac`; additive nuisances as
+   `free_offset`. If you must invent an error model, say so under `theory_laden`
+   and use a `chi2_per_dof_max` verdict.
+4. **An ignorance prior per output** (`uniform` or `loguniform`, generous). It sets
+   the zero of the closeness scale and is what the noise fixture samples.
+5. **`theory_laden`: every assumption baked into the data reduction.** Most
+   "observations" were reduced with the standard theory. List what a rival would
+   contest. An eval with an empty list is suspect.
+6. **Provenance.** Each file with sha256, source and citation. Small files are
+   vendored under `data/`; large ones are referenced under the uploads root
+   (`root: uploads`) and the eval is skipped where they are absent. Numbers typed
+   from a paper go in a YAML or CSV under `data/` with page or table references,
+   never inline in `build.py`.
+7. **Probes.** List the inputs that any reasonable theory must respond to under
+   `probes.jitter.inputs`.
+8. **Selftest green, before any theory is tuned:**
+
+       ./pe selftest -e pack/name
+
+   noise must FAIL, the oracle must be perfect and caught, mutated data must be
+   detected. This is the red step; commit it as `red: pack/name`.
+9. **A README** next to `eval.yaml`: what is asked, why these data, what the status
+   quo scores and why, known weaknesses of the eval.
+
+## Layout
+
+    evals/<pack>/<name>/eval.yaml     specification (see evals/galaxies/sparc-rotation-curves)
+    evals/<pack>/<name>/build.py      build(ctx) -> {"cases": [...]}
+    evals/<pack>/<name>/README.md
+    evals/<pack>/_shared.py           optional code shared within the pack (ctx.pack_module())
+
+`build(ctx)` returns cases; see the docstring of
+[harness/evalspec.py](../harness/evalspec.py) for every field. A case is one
+statistically independent block: a galaxy, a planet, or a whole supernova
+compilation with its covariance matrix.
+
+## Null tests
+
+For a measurement of "no effect" (an anisotropy, a violation parameter), the
+target is the measured value (usually consistent with zero), the error its
+uncertainty, and the prior a `uniform` range as wide as a naive theory might
+predict. The theory must output the size of the effect it predicts, and zero is a
+legitimate, checkable answer only if it follows from the theory.
+
+## What makes an eval good
+
+- A famous wrong theory fails it, and the right one passes. Put both in
+  `theories/` if they are missing; an eval that cannot rank Newton below Einstein
+  is not measuring much.
+- It discriminates between live rivals, or it is cheap.
+- Its data were not used to build the theories it tests; or it has a holdout.

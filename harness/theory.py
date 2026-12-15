@@ -1,0 +1,234 @@
+"""Loading theories and talking to them.
+
+A theory is a directory  theories/<name>/  with
+
+  theory.yaml          name, version, command, constants consumed, parameters
+  observables.d/*.yaml optional fragments merged into theory.yaml (so that
+                       several people can extend one theory without conflicts)
+  anything else        the implementation, in any language
+
+The harness starts 'command' with the theory directory as working directory,
+inside a Landlock sandbox that can read the language runtime, the SDK and the
+theory directory, and nothing else: not data/, not evals/, not the network.
+It then speaks JSON lines over stdin/stdout (docs/PROTOCOL.md).
+"""
+import json
+import os
+import selectors
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import yaml
+
+from . import PROTOCOL_VERSION, constants, paths
+
+
+class TheoryError(Exception):
+    pass
+
+
+def discover(include_fixtures=True):
+    names = sorted(path.parent.name for path in paths.THEORIES.glob("*/theory.yaml"))
+    return [name for name in names if include_fixtures or not name.startswith("_")]
+
+
+def load_manifest(name):
+    directory = paths.THEORIES / name
+    path = directory / "theory.yaml"
+    if not path.exists():
+        raise TheoryError(f"no such theory: {name}")
+    manifest = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    manifest.setdefault("constants", [])
+    manifest.setdefault("parameters", [])
+    manifest.setdefault("observables", {})
+    for fragment in sorted((directory / "observables.d").glob("*.yaml")):
+        extra = yaml.safe_load(fragment.read_text(encoding="utf-8")) or {}
+        for constant in extra.get("constants", []):
+            if constant not in manifest["constants"]:
+                manifest["constants"].append(constant)
+        manifest["parameters"].extend(extra.get("parameters", []))
+        for observable, entry in (extra.get("observables") or {}).items():
+            if observable in manifest["observables"]:
+                raise TheoryError(f"{name}: observable {observable} declared twice ({fragment.name})")
+            manifest["observables"][observable] = entry
+    for key in ("name", "version", "command", "summary"):
+        if key not in manifest:
+            raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
+    if manifest["name"] != name:
+        raise TheoryError(f"{name}/theory.yaml declares name {manifest['name']!r}")
+    seen = set()
+    for parameter in manifest["parameters"]:
+        if "name" not in parameter or "status" not in parameter:
+            raise TheoryError(f"{name}: every parameter needs name and status")
+        if parameter["status"] not in ("fitted", "postulated", "measured", "derived"):
+            raise TheoryError(f"{name}: parameter {parameter['name']}: status must be fitted, postulated, measured or derived")
+        if parameter["name"] in seen:
+            raise TheoryError(f"{name}: parameter {parameter['name']} declared twice")
+        seen.add(parameter["name"])
+    for observable, entry in manifest["observables"].items():
+        if (entry or {}).get("status") not in ("derived", "postulated", "fitted", "lookup", "noise"):
+            raise TheoryError(f"{name}: observable {observable}: status must be derived, postulated, fitted, lookup or noise")
+    manifest["directory"] = str(directory)
+    return manifest
+
+
+RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc", "/sys/devices/system/cpu", "/opt", "/dev/null", "/dev/urandom"]
+
+
+def sandbox_command(manifest, scratch):
+    """argv prefix that confines the theory, or None when no sandbox is available."""
+    landrun = paths.landrun_binary()
+    if landrun is None:
+        return None
+    argv = [landrun, "--ignore-missing"]
+    for path in RUNTIME_READ:
+        argv += ["--rox", path]
+    for path in manifest.get("sandbox_read", []):
+        argv += ["--rox", os.path.expanduser(path)]
+    for other in manifest.get("borrows", []):
+        argv += ["--rox", str(paths.THEORIES / other)]
+    argv += ["--rox", str(paths.SDK), "--rox", manifest["directory"], "--rw", scratch]
+    for key in ("PATH", "HOME", "LANG", "PYTHONPATH", "TMPDIR", "PE_SDK", "PYTHONDONTWRITEBYTECODE",
+                "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MPLCONFIGDIR", "PE_THEORIES"):
+        argv += ["--env", key]
+    return argv + ["--"]
+
+
+class TheoryProcess:
+    """One running theory.  Use as a context manager."""
+
+    def __init__(self, manifest, sandbox=True, request_timeout=120.0, startup_timeout=60.0):
+        self.manifest = manifest
+        self.request_timeout = request_timeout
+        self.startup_timeout = startup_timeout
+        self.sandbox_requested = sandbox
+        self.sandboxed = False
+        self.process = None
+        self.requests = 0
+        self.seconds = 0.0
+        self._counter = 0
+
+    def __enter__(self):
+        self.scratch = tempfile.TemporaryDirectory(prefix="pe-theory-")
+        self.stderr_file = tempfile.TemporaryFile()
+        command = self.manifest["command"]
+        command = command if isinstance(command, list) else command.split()
+        environment = dict(os.environ)
+        environment.update({
+            "PE_SDK": str(paths.SDK), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": str(paths.SDK / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+            "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(paths.THEORIES)})
+        prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
+        self.sandboxed = prefix is not None
+        self.process = subprocess.Popen(
+            (prefix or []) + command, cwd=self.manifest["directory"], env=environment,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.stderr_file, bufsize=0)
+        self._buffer = b""
+        self._selector = selectors.DefaultSelector()
+        self._selector.register(self.process.stdout, selectors.EVENT_READ)
+        try:
+            wanted = constants.select(self.manifest["constants"])
+            declared = {parameter["name"]: parameter["value"] for parameter in self.manifest["parameters"] if "value" in parameter}
+            self._send({"type": "hello", "protocol": PROTOCOL_VERSION, "constants": wanted, "parameters": declared})
+            ready = self._receive(self.startup_timeout)
+            if ready.get("type") != "ready":
+                raise TheoryError(f"expected a 'ready' message, got {str(ready)[:200]}")
+        except Exception:
+            self.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        if self.process is not None:
+            try:
+                if self.process.poll() is None:
+                    try:
+                        self._send({"type": "bye"})
+                        self.process.stdin.close()
+                        self.process.wait(timeout=3)
+                    except Exception:
+                        pass
+                if self.process.poll() is None:
+                    self.process.kill()
+                    self.process.wait(timeout=5)
+            finally:
+                self._selector.close()
+                for stream in (self.process.stdout, self.process.stdin):
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
+                self.stderr_file.close()
+                self.scratch.cleanup()
+                self.process = None
+        return False
+
+    def _stderr_tail(self):
+        try:
+            self.stderr_file.seek(0)
+            text = self.stderr_file.read().decode("utf-8", "replace")
+            lines = [line for line in text.splitlines() if "[landrun:warn]" not in line]
+            return " | ".join(lines[-6:])[-600:]
+        except Exception:
+            return ""
+
+    def _send(self, message):
+        try:
+            self.process.stdin.write((json.dumps(message, separators=(",", ":")) + "\n").encode())
+            self.process.stdin.flush()
+        except (BrokenPipeError, OSError) as error:
+            raise TheoryError(f"theory process is gone ({error}); stderr: {self._stderr_tail()}") from None
+
+    def _receive(self, timeout):
+        deadline = time.monotonic() + timeout
+        while b"\n" not in self._buffer:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"no reply within {timeout:.0f} s")
+            if not self._selector.select(remaining):
+                continue
+            chunk = os.read(self.process.stdout.fileno(), 1 << 16)
+            if not chunk:
+                raise TheoryError(f"theory process exited (code {self.process.poll()}); stderr: {self._stderr_tail()}")
+            self._buffer += chunk
+        line, self._buffer = self._buffer.split(b"\n", 1)
+        try:
+            return json.loads(line)
+        except json.JSONDecodeError:
+            raise TheoryError(f"reply is not JSON: {line[:200]!r}") from None
+
+    def ask(self, observable, inputs, outputs, calibration=None):
+        """One question.  Returns {"outputs": ...} | {"abstain": reason} | {"error": text}."""
+        self._counter += 1
+        request = {"type": "predict", "id": f"q{self._counter}", "observable": observable,
+                   "inputs": inputs, "outputs": outputs}
+        if calibration is not None:
+            request["calibration"] = calibration
+        started = time.monotonic()
+        try:
+            self._send(request)
+            reply = self._receive(self.request_timeout)
+        except TimeoutError as error:
+            self.process.kill()
+            return {"error": f"timeout: {error}", "fatal": True}
+        except TheoryError as error:
+            return {"error": str(error), "fatal": True}
+        finally:
+            self.requests += 1
+            self.seconds += time.monotonic() - started
+        if reply.get("id") != request["id"]:
+            return {"error": f"reply id {reply.get('id')!r} does not match request {request['id']!r}"}
+        if "abstain" in reply:
+            return {"abstain": reply["abstain"] or "no reason given"}
+        if "error" in reply:
+            return {"error": f"theory reported: {reply['error']}"}
+        if not isinstance(reply.get("outputs"), dict):
+            return {"error": "reply has neither 'outputs' nor 'abstain'"}
+        answer = {"outputs": reply["outputs"]}
+        if isinstance(reply.get("sigma"), dict):
+            answer["sigma"] = reply["sigma"]
+        if "fitted" in reply:
+            answer["fitted"] = reply["fitted"]
+        return answer

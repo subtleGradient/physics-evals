@@ -1,0 +1,12 @@
+name: _noise
+version: "1"
+kind: fixture
+summary: >
+  Calibration fixture, not a theory.  Answers every question with values of the
+  right shape and unit drawn at random from the eval's own ignorance prior.  Its
+  score is the floor of every eval: an eval that noise can pass is not a test.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}
