@@ -55,6 +55,13 @@ its own sigma.
 for J0737 (the paper: −1.247810(+6/−7)×10⁻¹² at leading order). These are in
 the unit tests.
 
+**Scores** (full table in [../README.md](../README.md)). General relativity at leading order:
+−2.40263×10⁻¹² (−1.2 σ) and −1.247801×10⁻¹² (−0.24 σ), PASS, with its own truncation stated as 1.7×10⁻¹⁶ and
+1.1×10⁻¹⁶. Newton: 0 and 0, FAIL (600 σ and 16,000 σ). Nordström: −2.08×10⁻¹³ for the double pulsar
+(13,000 σ), no answer for B1913+16. Einstein-aether: the general-relativistic value with an uncertainty
+of the size of its couplings (the correction is not printed in a source on this machine). Brans–Dicke and
+the asymmetric-tensor manuscripts abstain, for different reasons given in their fragments.
+
 **Known weaknesses.**
 
 - Two data points.

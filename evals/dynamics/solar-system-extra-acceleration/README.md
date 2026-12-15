@@ -57,6 +57,12 @@ Mars is stricter for slowly falling tails (p < 0.15), Saturn for the rest.
 **Scoring.** Gaussian, targets 0, σ as above, six cases taken as independent,
 pass at p ≥ 0.0027. Prior ±10⁻⁹ m/s² (the size of the Pioneer anomaly).
 
+**Scores** (full table in [../README.md](../README.md)). General relativity with the cosmological
+constant of the cosmology pack: a push of 5×10⁻²⁴ m/s² at Saturn, PASS. Newton, Nordström, Brans–Dicke,
+Einstein-aether: zero, PASS, flagged `insensitive`. The asymmetric-tensor manuscripts state Newtonian
+motion wherever g > a₀: zero at the planets, PASS. `mond-simple-mu`: 1.1×10⁻¹⁰ m/s² everywhere, FAIL
+(20,000 σ at Mars, 11,000 σ at Saturn, 130 σ at Jupiter).
+
 **Known weaknesses.**
 
 - The authors of the table discourage exactly this use (third entry of

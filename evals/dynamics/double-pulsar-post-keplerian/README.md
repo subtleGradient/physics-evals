@@ -33,6 +33,11 @@ independent.
 m_B = 1.24868; the paper quotes 1.3379(29) and 1.2487(14) for the masses from s
 and R (p.22). In the unit tests.
 
+**Scores** (full table in [../README.md](../README.md)). General relativity: 16.897°/yr (−0.13 σ),
+0.38397 ms (−0.44 σ), 6.150 μs (−0.53 σ), PASS. Nordström: −2.816°/yr (1,100 σ), the same Einstein delay
+(passes that case), no Shapiro delay (280 σ). Newton: 0, 0 and a range of −3.08 μs from corpuscular light;
+fails all three.
+
 **Known weaknesses.**
 
 - "sin i" is the Shapiro shape parameter: a theory that has no Shapiro delay

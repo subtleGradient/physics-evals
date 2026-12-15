@@ -52,7 +52,11 @@ paper's "exotic" window the allowed range is (−3.8×10⁻¹⁴, +3.7×10⁻¹�
 on the board sits between the two windows. One frequency (100 Hz) and one
 distance are asked, so a frequency-dependent speed is sampled at one point.
 
-**Scores** (filled in by `python3 evals/dynamics/score_table.py`; see the pack README).
+**Scores** (`python3 evals/dynamics/score_table.py --answers`; full table in [../README.md](../README.md)).
+General relativity answers 0 and passes at −1.1 σ (the box-to-Gaussian artefact described above), as do
+Nordström's scalar theory, Brans–Dicke, the manuscripts of the asymmetric-tensor model (which state one
+wave operator with speed c for gravity and light) and Einstein-aether at c₁₃ = 0. Newton answers −1
+(9×10¹⁴ σ). Einstein-aether at its 2008 couplings answers −0.0050 (5×10¹² σ): this eval alone removes it.
 
 **Known weaknesses.** One datum. The target's centre depends on the assumed
 window; a hostile reader should replace it by any window they prefer and will

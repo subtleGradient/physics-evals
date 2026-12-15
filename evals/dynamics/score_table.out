@@ -1,0 +1,65 @@
+| theory | gw170817-speed | binary-pulsar-orbital-decay | double-pulsar-post-keplerian | solar-system-extra-acceleration | llr-nordtvedt | g-dot | preferred-frame-gravity |
+|---|---|---|---|---|---|---|---|
+| status-quo | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 4.84e-20 | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
+| einstein-aether | PASS 100%, χ²/dof 1.27 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0.0101 [asserted-null] |
+| einstein-aether-2008 | FAIL 13%, χ²/dof 2.16e+25 [insensitive] | PASS 99%, χ²/dof 0.698 | PASS 100%, χ²/dof 0.163 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 6.12e-17 [asserted-null] |
+| brans-dicke | PASS 100%, χ²/dof 1.27 [insensitive] | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | FAIL 16%, χ²/dof 1e+05 | FAIL 24%, χ²/dof 8.42e+05 | PASS 100%, χ²/dof 0 |
+| nordstrom | PASS 100%, χ²/dof 1.27 [insensitive] | FAIL 7% (1/2), χ²/dof 1.73e+08 | FAIL 50%, χ²/dof 4.28e+05 | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 | PASS 100%, χ²/dof 0.138 [insensitive] | PASS 100%, χ²/dof 0 |
+| newton | FAIL -3%, χ²/dof 8.59e+29 [insensitive] | FAIL 9%, χ²/dof 1.25e+08 [insensitive] | FAIL 18%, χ²/dof 2.12e+06 [insensitive] | PASS 100%, χ²/dof 0 [insensitive] | PASS 100%, χ²/dof 1 [asserted-null] | PASS 100%, χ²/dof 0.138 [insensitive] | PARTIAL 48% (2/5), χ²/dof 0 [insensitive] |
+| mond-simple-mu | — | — | — | FAIL 13%, χ²/dof 8.88e+07 | — | — | — |
+| asymmetric-tensor | PASS 100%, χ²/dof 1.27 [insensitive] | abstains | abstains | PASS 100%, χ²/dof 0 [insensitive] | abstains | abstains | abstains |
+
+### dynamics/gw170817-speed
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gw170817-grb170817a | c_over_vgw_minus_1 | 1.218188e-15 ± 1.1e-15 | 0 (-1.13σ) | 0 (-1.13σ) | -0.00501256 (-4.65e+12σ) | 0 (-1.13σ) | 0 (-1.13σ) | -1 (-9.27e+14σ) | abstains | 0 (-1.13σ) |
+
+### dynamics/binary-pulsar-orbital-decay
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| b1913+16 | orbital_period_derivative | -2.398e-12 ± 4e-15 | -2.40263e-12 (-1.16σ) | -2.40263e-12 (-1.16σ) | -2.40263e-12 (-1.16σ) | abstains | abstains | 0 (+599σ) | abstains | abstains |
+| j0737-3039a | orbital_period_derivative | -1.247782e-12 ± 7.9e-17 | -1.2478e-12 (-0.237σ) | -1.2478e-12 (-0.237σ) | -1.2478e-12 (-0.237σ) | abstains | -2.08223e-13 (+1.32e+04σ) | 0 (+1.58e+04σ) | abstains | abstains |
+
+### dynamics/double-pulsar-post-keplerian
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| periastron-advance | periastron_advance_deg_per_yr | 16.89932 ± 0.018 | 16.897 (-0.13σ) | 16.897 (-0.13σ) | 16.897 (-0.13σ) | abstains | -2.81617 (-1.1e+03σ) | 0 (-942σ) | abstains | abstains |
+| einstein-delay | einstein_delay_s | 0.000384045 ± 1.7e-07 | 0.000383972 (-0.438σ) | 0.000383972 (-0.438σ) | 0.000383972 (-0.438σ) | abstains | 0.000383972 (-0.438σ) | 0 (-2.3e+03σ) | abstains | abstains |
+| shapiro-range | shapiro_range_s | 6.162e-06 ± 2.2e-08 | 6.15034e-06 (-0.53σ) | 6.15034e-06 (-0.53σ) | 6.15034e-06 (-0.53σ) | abstains | 0 (-280σ) | -3.07517e-06 (-420σ) | abstains | abstains |
+
+### dynamics/solar-system-extra-acceleration
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mercury | extra_acceleration_m_s2 | 0 ± 4.5e-14 | -2.03256e-25 (-4.51e-12σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+2.44e+03σ) | 0 (+0σ) |
+| venus | extra_acceleration_m_s2 | 0 ± 8.1e-14 | -3.79802e-25 (-4.71e-12σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+1.36e+03σ) | 0 (+0σ) |
+| earth | extra_acceleration_m_s2 | 0 ± 4.1e-14 | -5.25075e-25 (-1.27e-11σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+2.67e+03σ) | 0 (+0σ) |
+| mars | extra_acceleration_m_s2 | 0 ± 5.6e-15 | -8.00046e-25 (-1.43e-10σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+1.97e+04σ) | 0 (+0σ) |
+| jupiter | extra_acceleration_m_s2 | 0 ± 8.4e-13 | -2.7319e-24 (-3.24e-12σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+130σ) | 0 (+0σ) |
+| saturn | extra_acceleration_m_s2 | 0 ± 9.6e-15 | -5.00953e-24 (-5.19e-10σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 1.1e-10 (+1.14e+04σ) | 0 (+0σ) |
+
+### dynamics/llr-nordtvedt
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| earth-moon-sun | acceleration_difference | -2e-13 ± 2e-13 | -0 (+1σ) | -1.6465e-18 (+1σ) | -6.82724e-27 (+1σ) | -6.35714e-11 (-317σ) | -0 (+1σ) | 0 (+1σ) | abstains | abstains |
+
+### dynamics/g-dot
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lunar-laser-ranging-2021 | gdot_over_g_per_yr | -5e-15 ± 9.6e-15 | 0 (+0.521σ) | 0 (+0.521σ) | 0 (+0.521σ) | -1.2443e-11 (-1.3e+03σ) | 0 (+0.521σ) | 0 (+0.521σ) | abstains | abstains |
+| mars-ephemeris | gdot_over_g_per_yr | 1e-14 ± 1.6e-13 | 0 (-0.0625σ) | 0 (-0.0625σ) | 0 (-0.0625σ) | -1.2443e-11 (-77.8σ) | 0 (-0.0625σ) | 0 (-0.0625σ) | abstains | abstains |
+
+### dynamics/preferred-frame-gravity
+
+| case | output | measured | status-quo | einstein-aether | einstein-aether-2008 | brans-dicke | nordstrom | newton | mond-simple-mu | asymmetric-tensor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| alpha1-lunar-ranging | alpha_1 | 0 ± 0.0001 | 0 (+0σ) | -4e-09 (-4e-05σ) | -3.86618e-17 (-3.87e-13σ) | 0 (+0σ) | 0 (+0σ) | abstains | abstains | abstains |
+| alpha1-psr-j1738+0333 | alpha_1 | 0 ± 7e-05 | 0 (+0σ) | -4e-09 (-5.71e-05σ) | -3.86618e-17 (-5.52e-13σ) | 0 (+0σ) | 0 (+0σ) | abstains | abstains | abstains |
+| alpha2-solar-spin-axis | alpha_2 | 0 ± 4e-07 | 0 (+0σ) | -4.5e-10 (-0.00112σ) | -3.49795e-17 (-8.74e-11σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | abstains | abstains |
+| alpha2-millisecond-pulsars | alpha_2 | 0 ± 2e-09 | 0 (+0σ) | -4.5e-10 (-0.225σ) | -3.49795e-17 (-1.75e-08σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | abstains | abstains |
+| xi-millisecond-pulsars | xi | 0 ± 4e-09 | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | 0 (+0σ) | abstains | abstains | abstains |

@@ -22,6 +22,10 @@ The errors are 1.3×10⁻⁴ and 2×10⁻³ of the Hubble rate.
 as quoted by Will on the same page), so that a theory whose drift is a fixed
 multiple of the expansion rate responds to an input.
 
+**Scores** (full table in [../README.md](../README.md)). General relativity, Newton, Nordström,
+Einstein-aether: zero, PASS (+0.5 σ and −0.1 σ). Brans–Dicke at ω = 5: −1.24×10⁻¹¹ per year, FAIL
+(1,300 σ against the lunar result, 78 σ against Mars). The asymmetric-tensor manuscripts are silent: abstains.
+
 **Known weaknesses.**
 
 - The Mars number bounds the Sun's GM. The Sun loses 0.9×10⁻¹³ of its mass per

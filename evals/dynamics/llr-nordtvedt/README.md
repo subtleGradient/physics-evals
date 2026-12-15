@@ -30,6 +30,11 @@ bare zero is flagged `asserted-null`. This is the same device as
 `lorentz/free-fall-universality`, applied to gravitational instead of nuclear
 binding energy.
 
+**Scores** (full table in [../README.md](../README.md)). General relativity, Nordström,
+Einstein-aether: zero (1 σ from the measured −2.0 ± 2.0), PASS, each with the kinematic response to the
+handle. Brans–Dicke at ω = 5: −6.4×10⁻¹¹, FAIL at 317 σ. Newton: zero, PASS, flagged `asserted-null`.
+The asymmetric-tensor manuscripts assert the weak principle only: abstains.
+
 **Known weaknesses.**
 
 - One datum, and it is a difference of two numbers of equal size and error,

@@ -48,6 +48,12 @@ two α₂ cases. No comparable kinematic statement exists for α₁ (it depends 
 how the velocity-dependent part of the field is built) or for ξ; those cases
 are scored but are not given the handle.
 
+**Scores** (full table in [../README.md](../README.md)). General relativity, Nordström, Brans–Dicke:
+zero on all five, with α₂ = 1/r² − 1 under the handle, PASS. Einstein-aether at its declared couplings:
+α₁ = −4×10⁻⁹, α₂ = −4.5×10⁻¹⁰ (0.2 σ on the pulsar case), PASS, flagged `asserted-null` (its README says
+why the flag is fair). Newton answers α₂ = 0 and abstains on the rest. The asymmetric-tensor manuscripts
+introduce a rest frame and do not say what it does to gravity: abstains.
+
 **Known weaknesses.**
 
 - Parameters of a framework, not observables. A non-metric theory has to
