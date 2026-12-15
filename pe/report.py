@@ -1,0 +1,175 @@
+"""Turn results/latest.json into LEADERBOARD.md and a skill-matrix image."""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+from .run import RESULTS, ROOT, skill
+
+KIND_ORDER = {"reference": 0, "candidate": 1, "baseline": 2, "control": 3}
+MARK = {"pass": "PASS", "fail": "FAIL", "declined": "–", "error": "ERR"}
+
+
+def summarise(results):
+    """Per-theory aggregates used by the leaderboard and the tests."""
+    noise = results.get("noise", {})
+    evals = results["evals"]
+    rows = []
+    for label, t in results["theories"].items():
+        cells, skills, bits = {}, [], 0.0
+        counts = {"pass": 0, "fail": 0, "declined": 0, "error": 0}
+        k_local = 0
+        no_holdout = []
+        for eval_id in evals:
+            r = t.get("results", {}).get(eval_id, {"status": "declined"})
+            counts[r["status"]] += 1
+            d_noise = noise.get(eval_id, {}).get("median")
+            s = skill(r.get("distance"), d_noise) if r["status"] in ("pass", "fail") else 0.0
+            if r["status"] in ("pass", "fail") and s is None:
+                s = 1.0 if r["status"] == "pass" else 0.0
+            cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p")}
+            skills.append(s or 0.0)
+            if r["status"] == "pass" and d_noise and math.isfinite(d_noise) and d_noise > 1:
+                bits += r["n"] * math.log2(d_noise / max(r["distance"], 1.0))
+            k_local += r.get("k_local", 0) or 0
+            if r.get("no_holdout"):
+                no_holdout.append(eval_id)
+        static = t.get("static", {})
+        params = t.get("parameters", {})
+        k_free = sum(1 for p in params.values() if p.get("free"))
+        description_bits = 8 * static.get("gzip_bytes", 0) + 32 * (k_free + k_local)
+        attempted = counts["pass"] + counts["fail"]
+        probes = t.get("probes") or {}
+        rows.append({
+            "label": label, "kind": t.get("kind", "?"), "name": t.get("name", label), "counts": counts,
+            "attempted": attempted, "overall_skill": sum(skills) / max(len(skills), 1),
+            "attempted_skill": (sum(s for s, e in zip(skills, evals) if cells[e]["status"] in ("pass", "fail"))
+                                / attempted) if attempted else None,
+            "k_free": k_free, "k_local": k_local, "constants": t.get("constants_used", []),
+            "static": static, "bits_explained": bits, "description_bits": description_bits,
+            "compression": bits / description_bits if description_bits else None,
+            "probes": {k: (probes.get(k, {}).get("ok") if probes.get(k, {}).get("total") else None)
+                       for k in ("determinism", "unit_covariance", "continuity")},
+            "probe_detail": probes, "seconds": t.get("theory_seconds"), "cells": cells,
+            "no_holdout": no_holdout, "fitted_on_test": t.get("fitted_on_test", []),
+            "sandboxed": t.get("sandboxed"), "fatal": t.get("fatal"),
+        })
+    rows.sort(key=lambda r: (KIND_ORDER.get(r["kind"], 9), -r["overall_skill"], r["label"]))
+    return rows
+
+
+def _flag(value):
+    return {True: "ok", False: "**FAIL**", None: "n/a"}[value]
+
+
+def markdown(results):
+    rows = summarise(results)
+    evals = results["evals"]
+    out = ["# Leaderboard", "",
+           f"Generated {results['generated']} from commit {results.get('commit') or '(uncommitted)'} by "
+           "`python3 -m pe run && python3 -m pe report`. Do not edit by hand.", "",
+           f"{len(evals)} evals, {len(rows)} theory variants.", "",
+           "## Theories", "",
+           "| theory | kind | pass | fail | no prediction | skill (all evals) | skill (attempted) | free params | per-object params | measured constants used | code lines | typed digits | gzip bytes | bits explained / bit of theory | probes: repeat / units / continuity |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        c = r["counts"]
+        comp = f"{r['compression']:.2f}" if r["compression"] is not None else "n/a"
+        att = f"{r['attempted_skill']:.2f}" if r["attempted_skill"] is not None else "n/a"
+        st = r["static"]
+        out.append(f"| `{r['label']}` | {r['kind']} | {c['pass']} | {c['fail'] + c['error']} | {c['declined']} | "
+                   f"{r['overall_skill']:.2f} | {att} | {r['k_free']} | {r['k_local']} | "
+                   f"{len(r['constants'])} ({', '.join(r['constants']) or 'none'}) | {st.get('loc', 0)} | "
+                   f"{st.get('literal_digits', 0)} | {st.get('gzip_bytes', 0)} | {comp} | "
+                   f"{_flag(r['probes']['determinism'])} / {_flag(r['probes']['unit_covariance'])} / "
+                   f"{_flag(r['probes']['continuity'])} |")
+    out += ["", "Reading the columns:", "",
+            "- **skill** is the fraction of the distance from random noise (0) to the data's own precision (1) "
+            "that a theory covers, measured in decades of root-mean-square misfit. A missing prediction counts as 0 "
+            "in *all evals* and is left out of *attempted*.",
+            "- **free params** are fitted by the harness on train evals only; **per-object params** are fitted "
+            "inside an eval (one set per galaxy, for example).",
+            "- **typed digits** counts the significant digits of numeric literals in the theory's source. A "
+            "memorised table needs about as many as the data it reproduces.",
+            "- **bits explained / bit of theory** divides the information in the data a theory reproduces "
+            "(passed evals only) by the compressed size of its source plus 32 bits per fitted parameter. It is "
+            "below 1 for a table and grows with every eval an honest theory passes without new code.",
+            "- **probes** are described in docs/INTEGRITY.md.", ""]
+    domains = sorted({e["domain"] for e in evals.values()})
+    out += ["## Results by eval", "",
+            "Each cell: verdict and skill. `–` means the theory makes no prediction.", ""]
+    labels = [r["label"] for r in rows]
+    by_label = {r["label"]: r for r in rows}
+    for domain in domains:
+        out += [f"### {domain}", "", "| eval | split | points | " + " | ".join(f"`{l}`" for l in labels) + " |",
+                "|---|---|---|" + "---|" * len(labels)]
+        for eval_id, e in evals.items():
+            if e["domain"] != domain:
+                continue
+            cells = []
+            for l in labels:
+                cell = by_label[l]["cells"][eval_id]
+                if cell["status"] in ("pass", "fail"):
+                    cells.append(f"{MARK[cell['status']]} {cell['skill']:.2f}")
+                else:
+                    cells.append(MARK[cell["status"]])
+            out.append(f"| `{eval_id}` | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")
+        out.append("")
+    notes = []
+    for r in rows:
+        if r["fatal"]:
+            notes.append(f"- `{r['label']}` could not be run: {r['fatal'].splitlines()[0]}")
+        if r["no_holdout"]:
+            notes.append(f"- `{r['label']}`: parameters were fitted on the same data that score "
+                         f"{', '.join(r['no_holdout'])} (no holdout).")
+        if r["sandboxed"] is False:
+            notes.append(f"- `{r['label']}` ran without the sandbox.")
+    if notes:
+        out += ["## Notes", ""] + notes + [""]
+    return "\n".join(out)
+
+
+def figure(results, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    rows = summarise(results)
+    evals = list(results["evals"])
+    grid = np.full((len(evals), len(rows)), np.nan)
+    for j, r in enumerate(rows):
+        for i, e in enumerate(evals):
+            cell = r["cells"][e]
+            if cell["status"] in ("pass", "fail"):
+                grid[i, j] = cell["skill"]
+    fig, ax = plt.subplots(figsize=(1.6 + 0.62 * len(rows), 1.4 + 0.27 * len(evals)), dpi=150)
+    cmap = plt.get_cmap("RdYlGn").copy()
+    cmap.set_bad("#e6e6e6")
+    image = ax.imshow(grid, cmap=cmap, vmin=0, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(rows)), [r["label"] for r in rows], rotation=60, ha="right", fontsize=7)
+    ax.set_yticks(range(len(evals)), evals, fontsize=7)
+    for j, r in enumerate(rows):
+        for i, e in enumerate(evals):
+            status = r["cells"][e]["status"]
+            if status == "pass":
+                ax.text(j, i, "✓", ha="center", va="center", fontsize=7, color="black")
+            elif status == "error":
+                ax.text(j, i, "!", ha="center", va="center", fontsize=7, color="black")
+    ax.set_title("skill: 0 = random noise, 1 = as good as the data; ✓ = passes; grey = no prediction", fontsize=8)
+    fig.colorbar(image, ax=ax, fraction=0.025, pad=0.02)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def write(results=None):
+    if results is None:
+        results = json.loads((RESULTS / "latest.json").read_text(encoding="utf-8"))
+    (ROOT / "LEADERBOARD.md").write_text(markdown(results) + "\n", encoding="utf-8")
+    try:
+        figure(results, RESULTS / "skill-matrix.png")
+    except Exception as error:    # a missing plotting backend must not block the table
+        print(f"(figure skipped: {error})")
+    return ROOT / "LEADERBOARD.md"

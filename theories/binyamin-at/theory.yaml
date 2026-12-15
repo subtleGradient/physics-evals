@@ -1,0 +1,19 @@
+id: binyamin-at
+name: "Asymmetric Metric-Tensor (Binyamin), minimal extraction"
+kind: candidate
+summary: >
+  The formulas that Binyamin's manuscripts and Lean library state, extracted
+  with permalinks and nothing added.  Where the sources contain more than one
+  inequivalent statement of the same object, each is a variant, so the
+  leaderboard shows what each choice costs.  Where the sources give no formula,
+  this theory makes no prediction.
+sources:
+  - cite: "Asymmetric Metric-Tensor repository, upstream commit 1e07bee"
+    url: "https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010"
+variants:
+  isotropic:
+    note: "Static metric as in the Preprint Sec. 3.1 and the Lean library: diag(-a^2, 1/a^2, 1/a^2, 1/a^2)."
+    options: {static_metric: isotropic}
+  areal:
+    note: "Static metric as in the Cheat Sheet 'Rosetta' section: diag(-a^2, 1/a^2, r^2, r^2 sin^2)."
+    options: {static_metric: areal}

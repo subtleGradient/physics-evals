@@ -1,0 +1,32 @@
+# The capability catalogue.
+#
+# A capability is a question about nature phrased without reference to any
+# theory: operational inputs in, observable outputs out.  Evals ask them;
+# theories answer them; neither knows about the other.
+#
+# All quantities are in a coherent unit system (SI by default); 'dims' gives the
+# exponents of mass M, length L, time T, current I, temperature K.  Angles are
+# radians and dimensionless.  Outputs with 'shape_like: x' have the shape of
+# input x; all other outputs are scalars.  Inputs marked 'discrete: true'
+# (quantum numbers, counts) are never nudged by the continuity probe.
+#
+# 'noise' is the range from which the noise theory draws that output (in SI):
+# the range a physicist would consider before knowing any theory.  Wide on
+# purpose.  'log: true' draws uniformly in the logarithm; 'signed: true' gives a
+# random sign as well.
+#
+# Domain files live in spec/capabilities.d/*.yaml.  This file holds the shared
+# conventions and the first capability ever written, kept as the worked example.
+
+gravity.orbit.periapsis_advance:
+  doc: |
+    Angle by which the periapsis of a bound two-body orbit advances per radial
+    period, in excess of a closed ellipse, for a test body around a central mass.
+    Only the central body's own gravity: perturbations by third bodies are
+    removed by the eval.
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the central body, as measured from distant orbital periods"}
+    a:  {dims: "L", doc: "semi-major axis"}
+    e:  {dims: "", doc: "eccentricity"}
+  outputs:
+    advance_per_orbit: {dims: "", doc: "radians per radial period", noise: {lo: 1.0e-10, hi: 1.0e-3, log: true, signed: true}}

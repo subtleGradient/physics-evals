@@ -1,0 +1,9 @@
+id: noise
+name: Random noise of the right shape
+kind: control
+summary: >
+  Answers every capability in the catalogue with numbers drawn from that
+  output's declared noise range.  It has the shape of a theory and none of the
+  content.  Every eval must fail it; its misfit defines skill = 0.
+sandbox:
+  read: ["../../spec"]

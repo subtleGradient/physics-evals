@@ -1,0 +1,9 @@
+id: newton
+name: Classical physics before 1900
+kind: baseline
+summary: >
+  Inverse-square gravity acting instantaneously in absolute space and time,
+  and classical mechanics for everything else.  Kept as the yardstick for how
+  much of each eval is already classical.
+sources:
+  - cite: "I. Newton, Philosophiae Naturalis Principia Mathematica (1687)"

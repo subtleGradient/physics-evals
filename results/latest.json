@@ -1,0 +1,381 @@
+{
+ "schema": 1,
+ "generated": "2026-12-15T21:25:01+00:00",
+ "commit": null,
+ "python": "3.12.3",
+ "evals": {
+  "mercury-perihelion": {
+   "domain": "gravity",
+   "title": "Anomalous perihelion advance of Mercury",
+   "split": "test",
+   "n": 1,
+   "reference": "standard",
+   "pass_p": 0.001,
+   "capabilities": [
+    "gravity.orbit.periapsis_advance"
+   ],
+   "question": "Given the Sun's gravitational parameter and Mercury's semi-major axis and eccentricity, by how much does the perihelion advance per century beyond what the other planets' Newtonian pulls explain?\n",
+   "sources": [
+    {
+     "cite": "C. M. Will, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377, Sec. 4.1.3: 42.98 arcsec per century",
+     "file": "Uploads/35_reference-pdfs-3/1403.7377_Will-confrontation-GR-experiment.pdf"
+    }
+   ],
+   "holdout_mask": false
+  }
+ },
+ "theories": {
+  "binyamin-at@isotropic": {
+   "label": "binyamin-at@isotropic",
+   "id": "binyamin-at",
+   "variant": "isotropic",
+   "name": "Asymmetric Metric-Tensor (Binyamin), minimal extraction",
+   "kind": "candidate",
+   "summary": "The formulas that Binyamin's manuscripts and Lean library state, extracted with permalinks and nothing added.  Where the sources contain more than one inequivalent statement of the same object, each is a variant, so the leaderboard shows what each choice costs.  Where the sources give no formula, this theory makes no prediction.",
+   "sandboxed": true,
+   "capabilities": [],
+   "parameters": {},
+   "fitted_on": {},
+   "fitted_on_test": [],
+   "fit_evaluations": 0,
+   "fit_seconds": 0.0,
+   "constants_used": [],
+   "parameters_used": [],
+   "calls": 0,
+   "theory_seconds": 0.0,
+   "static": {
+    "files": [
+     "theory.py"
+    ],
+    "code_bytes": 332,
+    "data_bytes": 0,
+    "loc": 8,
+    "ast_nodes": 29,
+    "literals": 0,
+    "literal_digits": 0,
+    "gzip_bytes": 237
+   },
+   "probes": {
+    "determinism": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "unit_covariance": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "continuity": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "failures": []
+   },
+   "results": {
+    "mercury-perihelion": {
+     "status": "declined",
+     "reason": "no gravity.orbit.periapsis_advance"
+    }
+   },
+   "sandbox_reads": []
+  },
+  "binyamin-at@areal": {
+   "label": "binyamin-at@areal",
+   "id": "binyamin-at",
+   "variant": "areal",
+   "name": "Asymmetric Metric-Tensor (Binyamin), minimal extraction",
+   "kind": "candidate",
+   "summary": "The formulas that Binyamin's manuscripts and Lean library state, extracted with permalinks and nothing added.  Where the sources contain more than one inequivalent statement of the same object, each is a variant, so the leaderboard shows what each choice costs.  Where the sources give no formula, this theory makes no prediction.",
+   "sandboxed": true,
+   "capabilities": [],
+   "parameters": {},
+   "fitted_on": {},
+   "fitted_on_test": [],
+   "fit_evaluations": 0,
+   "fit_seconds": 0.0,
+   "constants_used": [],
+   "parameters_used": [],
+   "calls": 0,
+   "theory_seconds": 0.0,
+   "static": {
+    "files": [
+     "theory.py"
+    ],
+    "code_bytes": 332,
+    "data_bytes": 0,
+    "loc": 8,
+    "ast_nodes": 29,
+    "literals": 0,
+    "literal_digits": 0,
+    "gzip_bytes": 237
+   },
+   "probes": {
+    "determinism": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "unit_covariance": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "continuity": {
+     "passed": 0,
+     "total": 0,
+     "ok": true
+    },
+    "failures": []
+   },
+   "results": {
+    "mercury-perihelion": {
+     "status": "declined",
+     "reason": "no gravity.orbit.periapsis_advance"
+    }
+   },
+   "sandbox_reads": []
+  },
+  "newton": {
+   "label": "newton",
+   "id": "newton",
+   "variant": "default",
+   "name": "Classical physics before 1900",
+   "kind": "baseline",
+   "summary": "Inverse-square gravity acting instantaneously in absolute space and time, and classical mechanics for everything else.  Kept as the yardstick for how much of each eval is already classical.",
+   "sandboxed": true,
+   "capabilities": [
+    "gravity.orbit.periapsis_advance"
+   ],
+   "parameters": {},
+   "fitted_on": {},
+   "fitted_on_test": [],
+   "fit_evaluations": 0,
+   "fit_seconds": 0.0,
+   "constants_used": [],
+   "parameters_used": [],
+   "calls": 1,
+   "theory_seconds": 0.0004,
+   "static": {
+    "files": [
+     "cap_gravity.py",
+     "theory.py"
+    ],
+    "code_bytes": 562,
+    "data_bytes": 0,
+    "loc": 13,
+    "ast_nodes": 51,
+    "literals": 0,
+    "literal_digits": 0,
+    "gzip_bytes": 351
+   },
+   "probes": {
+    "determinism": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "unit_covariance": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "continuity": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "failures": []
+   },
+   "results": {
+    "mercury-perihelion": {
+     "status": "fail",
+     "chi2": 1154550.25,
+     "n": 1,
+     "dof": 1,
+     "p": 0.0,
+     "distance": 1074.5,
+     "fitted_here": [],
+     "k_local": 0,
+     "no_holdout": false,
+     "routes": {
+      "gravity.orbit.periapsis_advance": "direct"
+     },
+     "seconds": 0.0007,
+     "info": {}
+    }
+   },
+   "sandbox_reads": []
+  },
+  "noise": {
+   "label": "noise",
+   "id": "noise",
+   "variant": "default",
+   "name": "Random noise of the right shape",
+   "kind": "control",
+   "summary": "Answers every capability in the catalogue with numbers drawn from that output's declared noise range.  It has the shape of a theory and none of the content.  Every eval must fail it; its misfit defines skill = 0.",
+   "sandboxed": true,
+   "capabilities": [
+    "gravity.orbit.periapsis_advance"
+   ],
+   "parameters": {},
+   "fitted_on": {},
+   "fitted_on_test": [],
+   "fit_evaluations": 0,
+   "fit_seconds": 0.0,
+   "constants_used": [],
+   "parameters_used": [],
+   "calls": 1,
+   "theory_seconds": 0.0092,
+   "static": {
+    "files": [
+     "theory.py"
+    ],
+    "code_bytes": 1889,
+    "data_bytes": 0,
+    "loc": 45,
+    "ast_nodes": 429,
+    "literals": 0,
+    "literal_digits": 0,
+    "gzip_bytes": 885
+   },
+   "probes": {
+    "determinism": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "unit_covariance": {
+     "passed": 0,
+     "total": 1,
+     "ok": false
+    },
+    "continuity": {
+     "passed": 0,
+     "total": 1,
+     "ok": false
+    },
+    "failures": [
+     {
+      "probe": "unit_covariance",
+      "eval": "mercury-perihelion",
+      "request": "mercury"
+     },
+     {
+      "probe": "continuity",
+      "eval": "mercury-perihelion",
+      "request": "mercury"
+     }
+    ]
+   },
+   "results": {
+    "mercury-perihelion": {
+     "status": "fail",
+     "chi2": 778562796994.8235,
+     "n": 1,
+     "dof": 1,
+     "p": 0.0,
+     "distance": 882362.055504895,
+     "fitted_here": [],
+     "k_local": 0,
+     "no_holdout": false,
+     "routes": {
+      "gravity.orbit.periapsis_advance": "direct"
+     },
+     "seconds": 0.0096,
+     "info": {}
+    }
+   },
+   "sandbox_reads": [
+    "../../spec"
+   ]
+  },
+  "standard": {
+   "label": "standard",
+   "id": "standard",
+   "variant": "default",
+   "name": "Standard stack: GR + LambdaCDM + Standard Model",
+   "kind": "reference",
+   "summary": "What a working physicist would use today: general relativity for gravity, flat LambdaCDM for the expansion history, the Standard Model (QED, QCD, electroweak) for particles, and textbook atomic and nuclear theory.  One row on the leaderboard, so that candidates are compared with the whole of it. Each cap_*.py file says which approximation of the standard theory it implements and to what accuracy.",
+   "sandboxed": true,
+   "capabilities": [
+    "gravity.orbit.periapsis_advance"
+   ],
+   "parameters": {},
+   "fitted_on": {},
+   "fitted_on_test": [],
+   "fit_evaluations": 0,
+   "fit_seconds": 0.0,
+   "constants_used": [
+    "c"
+   ],
+   "parameters_used": [],
+   "calls": 1,
+   "theory_seconds": 0.0003,
+   "static": {
+    "files": [
+     "cap_gravity.py",
+     "theory.py"
+    ],
+    "code_bytes": 746,
+    "data_bytes": 0,
+    "loc": 15,
+    "ast_nodes": 96,
+    "literals": 0,
+    "literal_digits": 0,
+    "gzip_bytes": 461
+   },
+   "probes": {
+    "determinism": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "unit_covariance": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "continuity": {
+     "passed": 1,
+     "total": 1,
+     "ok": true
+    },
+    "failures": []
+   },
+   "results": {
+    "mercury-perihelion": {
+     "status": "pass",
+     "chi2": 0.00019400071744942978,
+     "n": 1,
+     "dof": 1,
+     "p": 0.9888870928071455,
+     "distance": 0.013928414032093883,
+     "fitted_here": [],
+     "k_local": 0,
+     "no_holdout": false,
+     "routes": {
+      "gravity.orbit.periapsis_advance": "direct"
+     },
+     "seconds": 0.0006,
+     "info": {}
+    }
+   },
+   "sandbox_reads": []
+  }
+ },
+ "noise": {
+  "mercury-perihelion": {
+   "median": 1200.2308625844003,
+   "min": 971.107980440773,
+   "seeds": 15,
+   "fingerprint": "4680d569eab88734"
+  }
+ },
+ "capabilities": {
+  "gravity.orbit.periapsis_advance": {
+   "doc": "Angle by which the periapsis of a bound two-body orbit advances per radial"
+  }
+ }
+}

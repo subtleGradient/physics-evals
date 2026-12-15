@@ -1,0 +1,13 @@
+id: standard
+name: "Standard stack: GR + LambdaCDM + Standard Model"
+kind: reference
+summary: >
+  What a working physicist would use today: general relativity for gravity,
+  flat LambdaCDM for the expansion history, the Standard Model (QED, QCD,
+  electroweak) for particles, and textbook atomic and nuclear theory.  One row
+  on the leaderboard, so that candidates are compared with the whole of it.
+  Each cap_*.py file says which approximation of the standard theory it
+  implements and to what accuracy.
+sources:
+  - cite: "C. M. Will, The Confrontation between General Relativity and Experiment, Living Rev. Relativ. 17 (2014) 4, arXiv:1403.7377"
+  - cite: "Particle Data Group, Review of Particle Physics"
