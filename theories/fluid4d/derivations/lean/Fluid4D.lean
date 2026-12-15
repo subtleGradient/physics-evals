@@ -7,6 +7,7 @@ public import Fluid4D.Atom
 public import Fluid4D.Lorentz
 public import Fluid4D.Vacuum
 public import Fluid4D.Incompatibility
+public import Fluid4D.Inflation
 
 /-!
 # Machine-checked steps of the fluid4d derivations

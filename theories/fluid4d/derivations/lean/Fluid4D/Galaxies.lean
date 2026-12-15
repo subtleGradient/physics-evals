@@ -7,9 +7,10 @@ public import Mathlib
 
 Postulate P6 multiplies the Newtonian pull `g_N` of the visible matter by
 `ν(y) = 1/(1 - e^{-√y})`, `y = g_N/a₀`, and ties `a₀` to the equilibrium tension `Λ`.
-`modules/galaxies.py` implements `ν` (function `response`) and `g = g_N ν(g_N/a₀)` (function
-`boosted`); `modules/medium.py` implements the tie.  This file proves the properties of `ν` that
-the README and the docstring of `response` state, in a form that gives the size of the deviation
+`modules/medium.py` implements `ν` (function `response`), `g = g_N ν(g_N/a₀)` (function
+`boosted`), `g - g_N` (function `excess`) and the tie (`critical_acceleration`);
+`modules/galaxies.py` and `modules/dynamics.py` apply them.  This file proves the properties of
+`ν` that the README and those docstrings state, in a form that gives the size of the deviation
 from each limit and not only the limit.
 
 The form of `ν` and the tie are postulates of the model.  Nothing here derives them.
@@ -21,7 +22,7 @@ namespace Fluid4D.Galaxies
 
 open Real Filter Topology
 
-/-- The response function of postulate P6 (`response` in `modules/galaxies.py`):
+/-- The response function of postulate P6 (`response` in `modules/medium.py`):
 `ν(y) = 1/(1 - exp(-√y))`. -/
 noncomputable def nu (y : ℝ) : ℝ := 1 / (1 - exp (-√y))
 
@@ -104,7 +105,7 @@ theorem sqrt_mul_nu_tendsto_one : Tendsto (fun y : ℝ => √y * nu y) (𝓝[>] 
 
 /-! ## The acceleration law -/
 
-/-- **The acceleration law between its two limits** (`boosted` in `modules/galaxies.py`; README
+/-- **The acceleration law between its two limits** (`boosted` in `modules/medium.py`; README
 row P6).  With `g = g_N ν(g_N/a₀)`, for every `g_N > 0` and `a₀ > 0`:
 `g > g_N` (more than Newton), `g > √(g_N a₀)` (more than the deep-regime law), and
 `g < g_N + √(g_N a₀)` (less than their sum). -/
@@ -125,6 +126,36 @@ theorem boosted_bounds (gN a₀ : ℝ) (hg : 0 < gN) (ha : 0 < a₀) :
     calc √(gN * a₀) * (√(gN / a₀) * nu (gN / a₀)) < √(gN * a₀) * (1 + √(gN / a₀)) :=
           mul_lt_mul_of_pos_left b2 hs
       _ = gN + √(gN * a₀) := by rw [mul_add, key]; ring
+
+/-- **The excess over Newton where Newton is strong** (`excess` in `modules/medium.py`;
+`anomalous_acceleration` in `modules/dynamics.py`: "its critical response pulls, by
+g_N exp(-sqrt(g_N / a0)) well inside the crossover").  Exactly,
+`g - g_N = g_N e^{-√y}/(1 - e^{-√y})` with `y = g_N/a₀`, and this lies between `g_N e^{-√y}` and
+`g_N e^{-√y} (1 + 1/√y)`. -/
+theorem excess_over_newton (gN a₀ : ℝ) (hg : 0 < gN) (ha : 0 < a₀) :
+    gN * nu (gN / a₀) - gN = gN * exp (-√(gN / a₀)) / (1 - exp (-√(gN / a₀))) ∧
+      gN * exp (-√(gN / a₀)) < gN * nu (gN / a₀) - gN ∧
+      gN * nu (gN / a₀) - gN < gN * exp (-√(gN / a₀)) * (1 + 1 / √(gN / a₀)) := by
+  have hy : 0 < gN / a₀ := div_pos hg ha
+  obtain ⟨h1, -, -, h4⟩ := one_sub_exp_neg_bounds (√(gN / a₀)) (Real.sqrt_pos.mpr hy)
+  have ht := Real.sqrt_pos.mpr hy
+  unfold nu
+  generalize √(gN / a₀) = t at *
+  have he : 0 < exp (-t) := exp_pos _
+  generalize exp (-t) = e at *
+  have e1 : gN * (1 / (1 - e)) - gN = gN * e / (1 - e) := by
+    have := h1.ne'
+    field_simp
+    ring
+  have hge : 0 < gN * e := mul_pos hg he
+  refine ⟨e1, ?_, ?_⟩
+  · rw [e1, lt_div_iff₀ h1]
+    nlinarith
+  · rw [e1, div_lt_iff₀ h1]
+    have h5 : 1 < (1 + 1 / t) * (1 - e) := by
+      rw [show (1 + 1 / t) * (1 - e) = (1 + t) * (1 - e) / t by field_simp; ring, lt_div_iff₀ ht]
+      linarith
+    nlinarith
 
 /-- **Deep-regime law** (README P6, "critical response at low stress"): the ratio of the
 model's acceleration to `√(g_N a₀)` tends to `1` as `g_N → 0⁺` at fixed `a₀ > 0`. -/

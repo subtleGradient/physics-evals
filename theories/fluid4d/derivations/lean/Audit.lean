@@ -40,7 +40,7 @@ elab "#audit_fluid4d" : command => do
   if nDecl == 0 then
     throwError "AUDIT_FAIL: no declaration of a Fluid4D.* module was found"
   if declared.isEmpty && bad.isEmpty then
-    logInfo m!"AUDIT_OK: {nDecl} declarations ({nThm} theorems, generated ones included) in modules Fluid4D.*; no axiom is declared; none depends on sorryAx or on an axiom other than {allowed}"
+    logInfo m!"AUDIT_OK: {nDecl} declarations ({nThm} theorems, generated ones included) in modules Fluid4D.*; the library declares no axiom; every declaration rests on a subset of propext, Classical.choice, Quot.sound"
   else
     throwError "AUDIT_FAIL: axioms declared in Fluid4D.*: {declared}; declarations with forbidden dependencies: {bad}"
 
@@ -81,6 +81,7 @@ end Fluid4DAudit
 #print axioms Fluid4D.Galaxies.sqrt_mul_nu_bounds
 #print axioms Fluid4D.Galaxies.sqrt_mul_nu_tendsto_one
 #print axioms Fluid4D.Galaxies.boosted_bounds
+#print axioms Fluid4D.Galaxies.excess_over_newton
 #print axioms Fluid4D.Galaxies.boosted_deep_regime
 #print axioms Fluid4D.Galaxies.rotation_speed_bounds
 #print axioms Fluid4D.Galaxies.tully_fisher
@@ -108,6 +109,7 @@ end Fluid4DAudit
 #print axioms Fluid4D.Vacuum.metric_stress_invariant
 #print axioms Fluid4D.Vacuum.no_rest_frame_iff
 #print axioms Fluid4D.Vacuum.curvature_stiffness_value
+#print axioms Fluid4D.Vacuum.tension_pushes
 
 -- Incompatibility.lean
 #print axioms Fluid4D.Incompatibility.leviCivita_spec
@@ -115,3 +117,11 @@ end Fluid4DAudit
 #print axioms Fluid4D.Incompatibility.incompatibility_eq_linearized_einstein_field
 #print axioms Fluid4D.Incompatibility.incompatibility_of_compatible_strain
 #print axioms Fluid4D.Incompatibility.incompatibility_divergence_free
+
+-- Inflation.lean
+#print axioms Fluid4D.Inflation.slow_roll_parameters
+#print axioms Fluid4D.Inflation.tilt_and_tensor_ratio
+#print axioms Fluid4D.Inflation.tilt_and_tensor_ratio_in_efolds
+#print axioms Fluid4D.Inflation.tilt_and_tensor_ratio_limits
+#print axioms Fluid4D.Inflation.sensitivity_to_efolds
+#print axioms Fluid4D.Inflation.efolds_antiderivative

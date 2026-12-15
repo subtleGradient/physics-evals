@@ -16,7 +16,8 @@ Checked here, in special relativity with `c = 1` and signature `(-,+,+,+)`:
 * among perfect fluids `diag(ρ, p, p, p)` the converse holds: a boost leaves the tensor unchanged
   only if `p = -ρ`.  For any other equation of state the boosted observer sees a momentum density
   `γ² β (ρ + p)`, which tells him that he moves;
-* the number `4.8 × 10⁴²`.
+* the number `4.8 × 10⁴²`;
+* the sign and size of the pull that the equilibrium tension adds to the field of a point mass.
 
 **Not formalized**: that the ground state of the medium of P1–P3 has this stress (that is the
 `Λ` term of the Einstein equations, and rests on Lovelock's theorem, which is cited and not
@@ -111,5 +112,33 @@ theorem curvature_stiffness_value :
   · rw [div_lt_iff₀ hpos]
     norm_num at h1 ⊢
     linarith
+
+/-- **The equilibrium tension pushes** (`anomalous_acceleration` in `modules/dynamics.py`: "The
+equilibrium tension of the medium pushes (Schwarzschild–de Sitter)").  The Newtonian potential
+read off the Schwarzschild–de Sitter metric, `Φ = -GM/r - Λ c² r²/6`, gives the radial
+acceleration `-dΦ/dr = -GM/r² + (Λ c²/3) r`; with `Λ = 3 (1 - Ω_m) H₀²/c²` the second term is
+`(1 - Ω_m) H₀² r`, outward for `Ω_m < 1`.  That `-c² g_tt/2` of that metric is this potential, and
+that the metric solves Einstein's equations with `Λ`, are not formalized. -/
+theorem tension_pushes (μ Λ c H₀ Ωm r : ℝ) (hc : c ≠ 0) (hr : r ≠ 0)
+    (hΛ : Λ = 3 * (1 - Ωm) * H₀ ^ 2 / c ^ 2) :
+    HasDerivAt (fun s : ℝ => -(μ / s) - Λ * c ^ 2 * s ^ 2 / 6) (μ / r ^ 2 - Λ * c ^ 2 / 3 * r) r ∧
+      -(μ / r ^ 2 - Λ * c ^ 2 / 3 * r) = -(μ / r ^ 2) + (1 - Ωm) * H₀ ^ 2 * r := by
+  constructor
+  · have hinv : HasDerivAt (fun s : ℝ => s⁻¹) (-(r ^ 2)⁻¹) r := hasDerivAt_inv hr
+    have hsq : HasDerivAt (fun s : ℝ => s * s) (1 * r + r * 1) r :=
+      HasDerivAt.mul (hasDerivAt_id r) (hasDerivAt_id r)
+    have h := HasDerivAt.sub (HasDerivAt.neg (HasDerivAt.const_mul μ hinv))
+      (HasDerivAt.const_mul (Λ * c ^ 2 / 6) hsq)
+    have e : (fun s : ℝ => -(μ / s) - Λ * c ^ 2 * s ^ 2 / 6)
+        = fun s : ℝ => -(μ * s⁻¹) - Λ * c ^ 2 / 6 * (s * s) := by
+      funext s
+      ring
+    rw [e]
+    refine h.congr_deriv ?_
+    field_simp
+    ring
+  · rw [hΛ]
+    field_simp
+    ring
 
 end Fluid4D.Vacuum

@@ -46,9 +46,11 @@ equilibrium tension of P3. (Both the form of ν and the tie are postulates. The 
 is the empirical fitting function of McGaugh, Lelli & Schombert 2016; see
 "Honest accounting".)
 
-**P7 — The next gradient order.** P3 is the leading order at low curvature. The
-first correction that P2 allows is ℓ²R², which adds one massive scalar mode (the
-medium's breathing mode) and makes the early universe inflate (Starobinsky 1980).
+**P7 — The next gradient order.** P3 is the leading order at low curvature. The only
+correction at the next order that P2 allows and that keeps the medium stable is ℓ²R²
+(the other invariant, the square of the Weyl tensor, brings a ghost). It adds one
+massive scalar mode, the medium's breathing mode, and makes the early universe
+inflate (Starobinsky 1980).
 
 **P8 — Matter excitations are second-gradient flows.** A bound excitation of mass
 *m* is a stationary state of a fluid with capillary stress ħ²/(4*m*²ρ) whose
@@ -66,7 +68,7 @@ equation in hydrodynamic variables: ħ and the coupling α are consumed, not der
 | P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM in the limit ε → 0. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
 | P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
-| P7 | The fluctuations inflation leaves have tilt n_s = 1 − 2/N and tensor ratio r = 12/N², N the number of e-folds (50 to 60; not computed, postulated at 55 ± 5). ΛCDM fits n_s; here it follows. | derived, given N | `cosmology/planck2018-primordial` |
+| P7 | The fluctuations inflation leaves have a tilt and a tensor ratio fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. ΛCDM fits n_s; here it follows. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
 | P8 | The levels of one-electron atoms, −μc²(Zα)²/2n². No spin and no relativity: no fine structure, no Lamb shift; two electrons are a flow in six dimensions and are out of reach. | postulated | `atomic/*` |
 
 Checks by machine of the steps that can be checked: numerical and computer-algebra

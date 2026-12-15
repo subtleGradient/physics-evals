@@ -62,7 +62,7 @@ Where the medium adds something of its own:
 |---|---|---|
 | P5: the medium's elements are conserved, so it has an excitation pressure P(X) with an equilibrium | one fluid is both the cosmological constant and pressureless matter; the expansion is ΛCDM's | same scores as the status quo with the same two fitted numbers, **including its 3.9σ tension with the Cepheid distance ladder**. No gain. |
 | P6: critical response at low stress, ν(y) = 1/(1 − e^(−√y)), with a₀ = c²√(Λ/3)/2π | galaxy dynamics and lensing with no number per galaxy and no number of its own | rotation curves: same as MOND with a fitted a₀, ahead of the status quo's parameter-free halo, but the PASS is marginal (median 1.82 against an edge of 2; TENSION on the holdout). Weak-lensing acceleration relation: PASS at χ²/dof 1.55 where the status-quo halo fails at 4.6. Solar system: e^(−770) of extra pull at Saturn, PASS. |
-| P7: the next gradient order, ℓ²R² | inflation with n_s = 1 − 2/N | 0.9636 ± 0.0033 against 0.9649 ± 0.0042, where ΛCDM fits the number |
+| P7: the next gradient order, ℓ²R² | inflation with a tilt fixed by the number N of e-folds (1 − 2/N to leading order; N postulated at 55 ± 5) | 0.9650 ± 0.0032 against 0.9649 ± 0.0042, where ΛCDM fits the number |
 | P8: matter excitations are second-gradient (Madelung) flows | the levels of hydrogen | five digits of ten. No spin, no relativity: abstains on fine structure, the Lamb shift and helium. |
 
 ## What was chosen with the data, and what it cost

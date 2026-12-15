@@ -37,4 +37,4 @@ observables:
   cosmo.hubble_rate: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
   cosmo.cmb_temperature: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P4], borrows: status-quo}
   cosmo.cmb_acoustic_scale: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo, note: H0 is fitted to this number, as in Lambda-CDM}
-  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, from: [P7], note: "n_s = 1 - 2/N, r = 12/N^2 with N postulated in 50..60"}
+  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, from: [P7], note: "slow roll on the R^2 potential with N e-folds, N postulated in 50..60 (to leading order n_s = 1 - 2/N, r = 12/N^2)"}
