@@ -1,0 +1,34 @@
+name: ether-rigid
+version: "0.1"
+kind: historical
+summary: >
+  A stationary luminiferous ether: light is a wave with speed c in one frame, rods keep their
+  length and clocks their rate when they move through it (Fresnel, Maxwell; the expectation that
+  Michelson and Morley set out to measure).  Kept as the calibration failure of the Lorentz pack:
+  a medium whose motion is detectable.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: [light at c in the ether frame, Galilean addition of velocities, rigid rods, absolute time]
+    note: sqrt(1 - b^2) - (1 - b^2), about b^2/2.  Abstains for light inside matter (Fresnel drag is a first-order statement).
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from: ["Maxwell's equations in the ether frame (Heaviside's convection potential)", Newtonian kinetic energy]
+    note: b^2/(1 - b^2)
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/lorentz.py
+    from: [absolute time, Doppler shift of a wave in a medium]
+    note: nu_a = nu_2/(2 - nu_1/nu_p)
+  lorentz.photon_time_of_flight:
+    status: postulated
+    module: modules/lorentz.py
+    from: [an ether without microscopic structure]
+    note: zero; the variant with structure is theories/ether-lattice
+references:
+  - "A. A. Michelson and E. W. Morley, Am. J. Sci. 34, 333 (1887), as cited in arXiv:1412.6954"
