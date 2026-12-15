@@ -125,11 +125,12 @@ def markdown(results):
             "integers). They are visible in its manifest and their digits are counted.",
             "- **measured constants used** is observed by perturbing each constant and watching the answers.",
             "- **typed digits** counts the significant digits of numeric literals in everything the theory can "
-            "read (source, strings, bundled data files) plus its fixed inputs and variant options. A memorised "
-            "table needs about as many as the data it reproduces.",
+            "read of its own files, plus the numbers in its manifest. A memorised table needs about as many as "
+            "the data it reproduces, unless it encodes them; the next two columns catch that.",
             "- **bits explained / bit of theory** divides the information in the data a theory reproduces "
             "(passed evals only) by the compressed size of its source plus 32 bits per fitted parameter. It is "
-            "below 1 for a table and grows with every eval an honest theory passes without new code.",
+            "several times lower for a table than for the reference, and grows with every eval a theory "
+            "passes without new code.",
             "- **probes** are described in docs/INTEGRITY.md.", ""]
     domains = sorted({e["domain"] for e in evals.values()})
     out += ["## Results by eval", "",

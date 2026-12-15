@@ -43,6 +43,13 @@ def accepted(reason):
     return pytest.mark.xfail(strict=True, reason="ACCEPTED, not closable by an automatic check: " + reason)
 
 
+@pytest.fixture(autouse=True)
+def fixed_probe_seed(monkeypatch):
+    """In a real run the probes draw their sample with a seed chosen at run time.  The tests fix
+    it, so that a failure here can be repeated."""
+    monkeypatch.setenv("PE_PROBE_SEED", "20261215")
+
+
 # ---------------------------------------------------------------- helpers
 def make_theory(tmp_path, name, code, manifest="", files=None, kind="candidate"):
     d = tmp_path / name

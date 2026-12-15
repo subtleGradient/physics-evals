@@ -49,7 +49,9 @@ frozen for the rest.
 - **Cost**: free parameters, per-object parameters, measured constants consumed,
   typed digits, code size, and the bits of data explained per bit of theory.
 - **Integrity**: three probes (repeatability, unit covariance, continuity) that
-  a derivation passes and a table does not. See [docs/INTEGRITY.md](docs/INTEGRITY.md).
+  a derivation passes and a careless table does not; size columns for the
+  careful one. See [docs/INTEGRITY.md](docs/INTEGRITY.md) for what this does and
+  does not establish.
 - **Coverage**: "no prediction" is shown separately from "fail".
 
 ## Controls
@@ -59,12 +61,14 @@ The suite tests itself on every run (`python3 -m pe check`):
 - `noise`: the right shape with random content. It must fail every eval.
 - `standard`: the reference. It must pass every eval that names it.
 - `lookup`: a table that memorised the answers. It must pass on score and be
-  caught by the integrity columns.
+  caught by the probes and by its size.
+- `lookup-smart`: a careful table built to pass every probe. It must be caught
+  by its size alone.
 
 ## Quick start
 
 ```sh
-tools/install_landrun.sh          # once: the sandbox (Linux with Landlock)
+sudo apt install bubblewrap       # once: the sandbox (tools/install_landrun.sh is a weaker fallback)
 python3 -m pe run                 # every theory on every eval; writes LEADERBOARD.md
 python3 -m pe explain binyamin-at@isotropic mercury-perihelion
 python3 -m pe check

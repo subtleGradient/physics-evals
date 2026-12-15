@@ -85,6 +85,9 @@ def probe(theory, evals, seed=0, per_eval=3):
                     ok = function()
                 except (TheoryDeclined, TheoryError, KeyError, ValueError) as error:
                     ok = False
+                if ok is None:
+                    out[name][1] -= 1
+                    return
                 if ok:
                     out[name][0] += 1
                 elif len(out["failures"]) < 40:
@@ -105,7 +108,7 @@ def probe(theory, evals, seed=0, per_eval=3):
             def nudged():
                 continuous = [k for k in q.inputs if not cap.inputs[k].get("discrete")]
                 if not continuous:
-                    return True
+                    return None                    # nothing can be nudged: not probed
                 a = _flat(base)
                 scale = np.nanmax(np.abs(a)) if a.size and np.any(np.isfinite(a)) else 0.0
                 shape_factor = {k: rng.uniform(0.5, 1.0, np.shape(q.inputs[k])) for k in continuous}

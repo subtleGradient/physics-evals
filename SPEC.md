@@ -68,7 +68,8 @@ with every output.
   derive (a limit taken from the literature, a regime assumed). Declared
   assumptions are printed next to the result in `results/DETAILS.md`.
 
-Rules, all of them checked:
+Rules (the first is enforced; the second and fourth are probed on a sample of
+questions; the third is counted):
 
 1. **No data.** A theory may not read `evals/` or `results/`; the sandbox denies it.
 2. **No units.** Use the inputs and constants as given; never type a conversion
@@ -180,4 +181,6 @@ continuity; see `docs/INTEGRITY.md`).
 
 `python3 -m pe check` fails unless: the noise theory fails every eval; every
 eval's reference theory passes it; the lookup theory (a memorised table) passes
-on score and is caught by the integrity columns; no other theory trips a probe.
+on score and is caught by the probes and by its size; lookup-smart (a careful
+table) passes every probe and is caught by its size; no other theory trips a
+probe.

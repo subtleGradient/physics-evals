@@ -1,8 +1,9 @@
 """Measured constants the harness hands to theories.
 
-A theory reads them through ctx.const[...]; every read is recorded, so
-"which measured inputs does this theory consume" is an observed fact, not a
-declaration.  Values: CODATA 2018 (exact SI-defining constants are exact).
+A theory reads them through ctx.const[...].  The SDK records each read, and
+the harness also observes the dependence itself by perturbing each constant
+(pe/probes.py), so "which measured inputs does this theory consume" does not
+rest on the theory's word alone.  Values: CODATA 2018 (exact SI-defining constants are exact).
 Nothing derived is offered (no Rydberg constant, no Bohr radius, no solar mass):
 deriving those is the theory's job, and astronomical inputs belong to the eval
 that asks the question.
