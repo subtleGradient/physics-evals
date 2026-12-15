@@ -52,8 +52,9 @@ What the numbers mean for a theory:
 
 A Lorentz-invariant vacuum has no scale to vary, so there is no symmetry-breaking input to which
 an honest zero would respond. Instead the eval asks three off-grid questions (z = 0.5, 3, 8 with
-their κ's): a theory answers them, a table cannot. A theory with a length scale shows it as a
-declared parameter and as elasticity 1 in κ_n.
+their κ's): a theory answers them, a table cannot. A theory that answers zero everywhere gets the
+neutral flag `insensitive` (it responds to no input), not `asserted-null`. A theory with a length
+scale shows it as a declared parameter and as elasticity 1 in κ_n.
 
 ## Scores (2026-12-15)
 

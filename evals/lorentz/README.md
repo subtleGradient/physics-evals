@@ -32,7 +32,7 @@ theory that *derives* the null must respond.
 | light-speed-isotropy | `matter_to_light_speed_ratio` r | 1 | q − q² ≈ (β²/2)(1 − 1/r²) |
 | electron-isotropy | the same, for electrons | 1 | 1/q² − 1 ≈ β²(1 − 1/r²) |
 | free-fall-universality | `binding_energy_weight_ratio` | 1 | (1 − r) × difference of binding fractions |
-| vacuum-dispersion-grb | none: an invariant vacuum has no scale to vary | | off-grid probes instead |
+| vacuum-dispersion-grb | none: an invariant vacuum has no scale to vary | | off-grid probes instead; an exact zero is flagged `insensitive` |
 
 (q² = (1 − β²)/(1 − β²/r²).) A theory that responds to nothing is flagged `asserted-null` by the
 harness (`probes.null_handle` in eval.yaml). The handle for the two kinematic evals is physics,
