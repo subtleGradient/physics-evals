@@ -14,8 +14,8 @@ that passing it says nothing about the rest. Nordström's theory, which bends no
 
 | case | experiment | published | radii (km) | target |
 |---|---|---|---|---|
-| `galileo-delva2018` | Galileo GSAT-0201/0202, 1008 days | α = (0.19 ± 2.48) × 10⁻⁵ | 23 523 → 32 617 | 5.25737 × 10⁻¹¹ (± 3.5 × 10⁻⁵) |
-| `galileo-herrmann2018` | the same satellites, another analysis | α_rs = (4.5 ± 3.1) × 10⁻⁵ | 23 579 → 32 561 | 5.18926 × 10⁻¹¹ (± 4.4 × 10⁻⁵) |
+| `galileo-delva2018` | Galileo GSAT-0201/0202, 1008 days | α = (0.19 ± 2.48) × 10⁻⁵ | 23 522 → 32 616 | 5.25737 × 10⁻¹¹ (± 3.5 × 10⁻⁵) |
+| `galileo-herrmann2018` | the same satellites, another analysis | α_rs = (4.5 ± 3.1) × 10⁻⁵ | 23 578 → 32 560 | 5.18926 × 10⁻¹¹ (± 4.4 × 10⁻⁵) |
 | `gravity-probe-a-1976` | hydrogen maser on a rocket | \|α\| ≤ 1.4 × 10⁻⁴ | 6 378 → 16 378 | 4.24562 × 10⁻¹⁰ (± 1.4 × 10⁻⁴) |
 
 α is the fitted multiplier in z = (1 + α) ΔU/c² (Delva et al., Eq. 1); the target is that formula for the
