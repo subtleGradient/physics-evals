@@ -65,19 +65,41 @@ Accuracy alone cannot tell a theory from a table of answers. These can:
 
 | measure | how it is obtained | what it exposes |
 |---|---|---|
-| **knob bits** | 3.32 bits per significant digit of every numeric literal in the theory's files and of every declared parameter | hard-coded results, hidden fits |
-| **elasticities** (jitter probe) | the harness scales one input by 1.001 and 1.002 and watches the outputs | a lookup table is `dead` or `brittle`; a real theory is `smooth`, and its exponent (d ln v / d ln M = 0.5 or 0.25) is physics you can compare |
-| **GDF** (generalized degrees of freedom) | for evals with calibration data, the harness perturbs that data and measures trace(∂prediction/∂data) | how many numbers were fitted at run time, whatever the manifest says |
+| **knob bits** | The rule is *what a theory can read, it pays for*. The sandbox shows a theory only its run-time files. In those, every numeric literal costs 3.32 bits per significant digit (one-digit numbers are free); every declared parameter value costs its digits whatever its status; a file that is not readable source costs 8 bits per compressed byte; literals in borrowed modules are charged to the borrower. | hard-coded results, hidden fits, tables in odd places |
+| **elasticities** (jitter probe) | the harness scales one input by a small random step and twice that step, and watches the outputs | a table is `brittle`; a real theory is `smooth`, and its exponent (d ln v / d ln M = 0.5 or 0.25) is physics you can compare |
 | **off-grid questions** | the eval asks about objects that were never measured (unscored) | a table cannot answer them |
+| **numbers fitted** (fit-rank probe) | for evals that offer calibration data, the scored question is asked again with that data perturbed, each time as the only question of a fresh process; the rank of the response counts the independent numbers the prediction draws from the data | fitting at run time, whatever the manifest says |
+| **null handle** | a null eval has one input whose real value is the symmetric one; the eval states the response to it that kinematics dictates | a zero that is asserted rather than derived |
 | **determinism** | the same question twice | noise |
-| **constants in** | the harness hands out only the constants listed in `theory.yaml`; evals that ask for a constant refuse theories that consume it | circular "derivations" |
+| **constants in** | the harness hands out only the constants listed in `theory.yaml`; libraries of measured constants are hidden inside the sandbox; evals that ask for a constant refuse theories that consume it | circular "derivations" |
 | **declared parameters** | `theory.yaml`, each marked fitted / postulated / measured / derived | the theory's own account, to compare with the measured ones |
-| **source size** | bytes and gzip bytes, by language | complexity |
+| **source size** | bytes and gzip bytes, by language | complexity; also numbers assembled at run time, which the literal scan cannot see |
 | **time** | seconds inside the theory | performance |
+
+Flags on a cell:
+
+| flag | meaning |
+|---|---|
+| `lookup-like` | answers the measured questions but not their perturbed neighbours or the off-grid ones |
+| `insensitive` | responds to none of the probed inputs; may be an honest constant |
+| `asserted-null` | passes a null test without the response to the handle that a derivation would show |
+| `fits-many-numbers` | draws at least as many independent numbers from the calibration data as the probe can count |
+| `rough-response`, `nondeterministic` | response not proportional to the step; different answers to the same question |
+| `borrows:X` | the calculation is theory X's module, reused |
+| `circular`, `unsandboxed` | consumes what it is asked to predict; ran without the sandbox |
+
+A verdict of **PARTIAL** means the theory answered only some cases of the eval
+and passes on those. It is not counted as a pass: otherwise a theory could
+answer the one case it knows.
+
+What the probes cannot do: tell a smooth table from a theory. Only description
+length can, which is why everything readable is charged. A passed null test is
+weak evidence on its own; it is the cheapest guess. See [../redteam/](../redteam/)
+for the attempts that shaped these rules.
 
 ## One number: net bits
 
-    net bits = gained bits − knob bits − 10 × GDF
+    net bits = gained bits − knob bits − 10 × numbers fitted at run time
 
 It is a crude description-length balance: what the theory explains minus what it
 had to be told. Noise is near zero because it explains nothing. The oracle is
