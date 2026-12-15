@@ -39,7 +39,7 @@ def main():
         alone = optimize.minimize_scalar(lambda h0: theory.chi2(evaluation, H0_km_s_mpc=h0)[0], bounds=(30.0, 95.0), method="bounded", options={"xatol": 1e-7})
         bend = (theory.chi2(evaluation, H0_km_s_mpc=alone.x + step)[0] - 2 * alone.fun + theory.chi2(evaluation, H0_km_s_mpc=alone.x - step)[0]) / step ** 2
         print(f"  {eval_id:38s} H0 = {alone.x:.2f} +- {np.sqrt(2 / bend):.2f}   chi2 = {alone.fun:.2f}")
-    fit_tools.report(theory, loaded, fitted_on, H0_km_s_mpc=declared)
+    fit_tools.report(theory, loaded, fitted_on, {"H0_km_s_mpc": declared + 1.0}, H0_km_s_mpc=declared)
 
 
 if __name__ == "__main__":

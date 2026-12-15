@@ -13,7 +13,7 @@ D_H = (c/H0)/(1 + z). There is no shape parameter.
 **Is this the Milne model?** No, although the expansion law is the same. [`milne`](../milne/) is the
 *empty* universe, which the Friedmann equation makes *open* (Ω_k = 1): its transverse distance is
 (c/H0) sinh(ln(1 + z)). Here space is flat and the distance is (c/H0) ln(1 + z). The two agree to first
-order in z and differ by the factor sinh(x)/x, x = ln(1 + z): 2% at z = 0.4, 8% at z = 1, 22% at z = 2.3.
+order in z and differ by the factor sinh(x)/x, x = ln(1 + z): 2% at z = 0.4, 8% at z = 1, 26% at z = 2.3.
 Nothing but the curvature differs, so the pair of theories is a clean test of whether an eval can see
 curvature at fixed expansion history. It can: on the supernova shape evals the flat version is the worse
 of the two (Pantheon+ nodes χ² 133 against 75), on the BAO distances it is the better (DESI DR2 172

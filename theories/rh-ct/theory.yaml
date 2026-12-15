@@ -7,7 +7,7 @@ summary: >
   E(z) = 1 + z.  In Friedmann language the total fluid has rho + 3p = 0.  No shape parameter: distances are
   (c/H0) ln(1 + z).  The same expansion law as the Milne model (theories/milne) with flat instead of open space.
 command: [python3, main.py]
-constants: [c]
+constants: [c, T_cmb]
 parameters:
   - name: H0_km_s_mpc
     value: 71.6
@@ -36,6 +36,11 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: the same distances in megaparsecs, with the fitted H0
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, photon number conserved]
+    note: T(z) = T_cmb (1 + z), no parameter
   cosmo.cmb_acoustic_scale:
     status: derived
     module: modules/cosmology.py

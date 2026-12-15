@@ -8,6 +8,7 @@ The early universe.  With H = 1/t at all times the comoving distance a signal tr
 beginning, integral of dt/a, diverges logarithmically: there is no finite sound horizon computed
 the standard way.  The theory therefore declines the two questions that ask for one.
 """
+import numpy as np
 from pe_cosmology import Background, register
 from pe_theory import Abstain, observable
 
@@ -18,6 +19,13 @@ def background(ctx):
 
 
 register(background)
+
+@observable("cosmo.cmb_temperature")
+def cmb_temperature(inputs, ctx):
+    """A Robertson-Walker expansion with photon number conserved stretches every wavelength with the scale
+    factor, whatever a(t) is: a black body stays one and T(z) = T0 (1 + z).  No parameter."""
+    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
+
 
 NO_RULER = ("with a(t) proportional to t at all times the comoving sound horizon, the integral of c_s dt / a from t = 0, "
             "diverges; the model has no ruler computed from a photon-baryon plasma")

@@ -1,23 +1,27 @@
-joint fit on cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/shoes-distance-ladder
-  H0 = 71.638 +- 0.976 km/s/Mpc      chi2 = 471.19
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/shoes-distance-ladder
+  H0 = 71.638 +- 0.976 km/s/Mpc      chi2 = 495.83
   declared (rounded): H0_km_s_mpc = 71.6   (chi2 rises by 0.002)
 
 H0 preferred by each absolute eval alone:
+/home/model/physics-evals/theories/rh-ct/derivations/fit_h0.py:41: RuntimeWarning: divide by zero encountered in scalar divide
+  print(f"  {eval_id:38s} H0 = {alone.x:.2f} +- {np.sqrt(2 / bend):.2f}   chi2 = {alone.fun:.2f}")
+  cosmology/cmb-temperature              H0 = 95.00 +- inf   chi2 = 24.64
   cosmology/cosmic-chronometers          H0 = 61.45 +- 3.55   chi2 = 7.75
   cosmology/shoes-distance-ladder        H0 = 72.49 +- 1.03   chi2 = 5.15
 
 chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
   cosmology/cosmic-chronometers          chi2 =     15.93  dof =    15   fitted on this
-  cosmology/des-dovekie                  chi2 =   1759.79  dof =  1819   out of sample (uncounted)
-  cosmology/des-dovekie-nodes            chi2 =    144.49  dof =    19   fitted on this
-  cosmology/des-sn5yr                    chi2 =   1731.26  dof =  1828   out of sample (uncounted)
-  cosmology/des-sn5yr-nodes              chi2 =    114.27  dof =    19   out of sample (uncounted)
-  cosmology/desi-dr1-bao                 chi2 =     76.88  dof =    11   out of sample (uncounted)
-  cosmology/desi-dr2-bao                 chi2 =    172.25  dof =    12   fitted on this
+  cosmology/des-dovekie                  chi2 =   1759.79  dof =  1819   no fitted number enters (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =    144.49  dof =    19   no fitted number enters
+  cosmology/des-sn5yr                    chi2 =   1731.26  dof =  1828   no fitted number enters (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =    114.27  dof =    19   no fitted number enters (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     76.88  dof =    11   no fitted number enters (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =    172.25  dof =    12   no fitted number enters
   cosmology/desi-dr2-bao-absolute        not answered
-  cosmology/pantheonplus                 chi2 =   1508.39  dof =  1589   out of sample (uncounted)
-  cosmology/pantheonplus-nodes           chi2 =    132.63  dof =    19   fitted on this
+  cosmology/pantheonplus                 chi2 =   1508.39  dof =  1589   no fitted number enters (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =    132.63  dof =    19   no fitted number enters
   cosmology/planck2018-acoustic-scale    not answered
-  cosmology/sdss-eboss-bao               chi2 =     35.18  dof =    12   out of sample (uncounted)
+  cosmology/sdss-eboss-bao               chi2 =     35.18  dof =    12   no fitted number enters (uncounted)
   cosmology/shoes-distance-ladder        chi2 =      5.90  dof =     4   fitted on this
-  cosmology/union3-nodes                 chi2 =     49.34  dof =    21   out of sample (uncounted)
+  cosmology/union3-nodes                 chi2 =     49.34  dof =    21   no fitted number enters (uncounted)

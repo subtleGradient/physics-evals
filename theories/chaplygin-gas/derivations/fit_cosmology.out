@@ -1,0 +1,43 @@
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
+  alpha = 0 (flat Lambda-CDM):  A_s = 0.7399  H0 = 68.846   chi2 = 117.97
+  all three free:  A_s = 0.7056 +- 0.0153   alpha = -0.1317 +- 0.0517   H0_km_s_mpc = 68.6283 +- 0.4445   chi2 = 112.43
+  correlation A_s-alpha = +0.918,  alpha-H0 = +0.200
+  chi2(alpha = 0) - chi2(alpha free) = 5.53 for one extra parameter; alpha differs from 0 by -2.55 sigma
+  declared (rounded): A_s = 0.706, alpha = -0.13, H0_km_s_mpc = 68.62   (chi2 rises by 0.008)
+
+profile of chi2 along alpha (A_s and H0 re-fitted at each value):
+  alpha = -0.30   A_s = 0.6567  H0 = 68.279   chi2 =   123.29   (Delta = +10.85)
+  alpha = -0.20   A_s = 0.6865  H0 = 68.497   chi2 =   114.12   (Delta = +1.68)
+  alpha = -0.10   A_s = 0.7142  H0 = 68.685   chi2 =   112.78   (Delta = +0.34)
+  alpha = -0.05   A_s = 0.7273  H0 = 68.768   chi2 =   114.63   (Delta = +2.20)
+  alpha = +0.00   A_s = 0.7399  H0 = 68.846   chi2 =   117.97   (Delta = +5.53)
+  alpha = +0.05   A_s = 0.7519  H0 = 68.918   chi2 =   122.64   (Delta = +10.21)
+  alpha = +0.10   A_s = 0.7635  H0 = 68.985   chi2 =   128.51   (Delta = +16.08)
+  alpha = +0.20   A_s = 0.7851  H0 = 69.104   chi2 =   143.33   (Delta = +30.90)
+  alpha = +0.30   A_s = 0.8049  H0 = 69.206   chi2 =   161.50   (Delta = +49.07)
+  alpha = +0.50   A_s = 0.8393  H0 = 69.366   chi2 =   204.77   (Delta = +92.34)
+  alpha = +1.00   A_s = 0.9014  H0 = 69.599   chi2 =   328.86   (Delta = +216.43)
+
+the same fit without cosmology/planck2018-acoustic-scale (late universe only):
+  A_s = 0.6809   alpha = -0.1471   H0_km_s_mpc = 72.9911   chi2 = 86.69;   with alpha = 0: chi2 = 93.56  (Delta = 6.87)
+
+for the record, NOT used for the declared values: the same fit with the uncounted cosmology/desi-dr2-bao-absolute added
+  A_s = 0.7226   alpha = -0.0456   H0_km_s_mpc = 68.3568   chi2 = 126.02;   with alpha = 0: chi2 = 128.30  (Delta = 2.28)
+  chi2 of cosmology/desi-dr2-bao-absolute alone: 47.70 at the declared values, 10.35 at the alpha = 0 fit
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      6.45  dof =    15   fitted on this
+  cosmology/des-dovekie                  chi2 =   1632.40  dof =  1819   out of sample (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     17.08  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1645.40  dof =  1828   out of sample (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     28.36  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     13.26  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =     11.62  dof =    12   fitted on this
+  cosmology/desi-dr2-bao-absolute        chi2 =     47.70  dof =    13   out of sample (uncounted)
+  cosmology/pantheonplus                 chi2 =   1403.64  dof =  1589   out of sample (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     27.63  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    chi2 =      0.01  dof =     1   fitted on this
+  cosmology/sdss-eboss-bao               chi2 =      9.33  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =     25.01  dof =     4   fitted on this
+  cosmology/union3-nodes                 chi2 =     26.42  dof =    21   out of sample (uncounted)
