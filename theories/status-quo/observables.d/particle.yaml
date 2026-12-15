@@ -1,0 +1,45 @@
+# Standard Model pieces used by the particle-physics evals (evals/particle/).  Owner: pk-particle.
+constants: [alpha, G_F, m_Z, Gamma_Z, m_t, m_e, m_mu, c, eV, hbar]
+parameters:
+  - name: alpha_s_mz
+    value: 0.1206
+    status: fitted
+    fitted_on: [particle/alpha-s-running (dev split)]
+    note: strong coupling at the Z mass; derivations/fit_alpha_s.py
+  - name: delta_alpha_had5_mz
+    value: 0.02783
+    status: measured
+    note: >
+      five-flavour hadronic contribution to the running of alpha at M_Z, 0.02783(6), from a dispersion
+      integral over low-energy e+e- -> hadrons data; PDG 2024, Sec. 10.2.2, p. 186
+  - name: m_tau_gev
+    value: 1.77693
+    status: measured
+    note: tau mass, PDG 2025 (mass_width_2025.txt), +-0.00009
+  - name: m_c_msbar_gev
+    value: 1.273
+    status: measured
+    note: charm mass m_c(m_c), PDG 2025 (mass_width_2025.txt); flavour threshold of the alpha_s running
+  - name: m_b_msbar_gev
+    value: 4.183
+    status: measured
+    note: bottom mass m_b(m_b), PDG 2025 (mass_width_2025.txt); flavour threshold of the alpha_s running
+  - name: open_charm_threshold_gev
+    value: 3.72968
+    status: measured
+    note: twice the D0 mass (PDG 2025, 1.86484 GeV); above it charm counts in R
+  - name: open_bottom_threshold_gev
+    value: 10.55882
+    status: measured
+    note: twice the B+ mass (PDG 2025, 5.27941 GeV); above it bottom counts in R
+observables:
+  qcd.alpha_s_running:
+    status: fitted
+    module: modules/particle.py
+    note: the dependence on scale is derived (two-loop QCD); the value at M_Z is fitted
+  collider.r_ratio:
+    status: derived
+    module: modules/particle.py
+    note: >
+      quark-parton model with colour, tree-level photon and Z exchange, QCD correction to order alpha_s^2;
+      alpha_s(M_Z) comes from the alpha_s eval, nothing is fitted to R
