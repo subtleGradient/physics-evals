@@ -9,7 +9,8 @@ eval that uses a new observable.
 
 | pack | registry | what it asks |
 |---|---|---|
-| gravity | [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md) | orbits, light, clocks, gyroscopes and shadows around one body; gravitational-wave speed |
+| gravity | [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md) | orbits, light, clocks, gyroscopes and shadows around one body |
+| dynamics | [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md) | gravity that moves: wave speed, orbital decay of binaries, self-gravitating bodies, preferred frames, anomalous accelerations |
 | lorentz | [lorentz/OBSERVABLES.md](lorentz/OBSERVABLES.md) | the null tests: isotropy, time dilation, dispersion, free fall, wave polarization |
 | cosmology | [cosmology/OBSERVABLES.md](cosmology/OBSERVABLES.md) | distances and expansion rate against redshift |
 | galaxies | [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md) | rotation, acceleration and lensing from the visible matter |

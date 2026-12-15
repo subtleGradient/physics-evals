@@ -38,7 +38,8 @@ records not only how close each answer is but how it was produced.**
 
 ## Requirements
 
-Python 3.12 with numpy, scipy and PyYAML. For the sandbox, a Linux kernel with
+Python 3.12 with numpy, scipy and PyYAML; some evals also need mpmath, pandas, astropy (with
+pyerfa) or h5py to build their cases. For the sandbox, a Linux kernel with
 Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); without it
 theories run unsandboxed and every result is flagged. Large datasets are referenced
 under `PE_UPLOADS` (default `~/Uploads`); evals whose data are absent are skipped.
