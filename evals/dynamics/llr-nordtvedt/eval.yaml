@@ -1,0 +1,57 @@
+id: dynamics/llr-nordtvedt
+title: Do self-gravitating bodies fall like test bodies?  (Earth and Moon toward the Sun, lunar laser ranging)
+question: >
+  Two bodies fall in the field of a third.  A fraction of the mass of each is its own gravitational
+  binding energy, and the fractions differ.  By what fraction do their accelerations differ on
+  account of that self-energy alone?
+observable: freefall.self_gravity
+inputs:
+  self_energy_fraction_difference: (U/Mc^2) of body A minus that of body B, with U the (negative) gravitational self-energy; Earth minus Moon, -4.45e-10
+  self_energy_weight_ratio: >
+    symmetry-breaking handle; 1 in the real world as far as measured.  Weight of gravitational self-energy
+    divided by its inertia, over and above whatever the theory itself says.  A theory answers
+    (handle - 1 + its own Nordtvedt parameter) times the first input.
+outputs:
+  acceleration_difference:
+    unit: "1"
+    meaning: (a_A - a_B)/a toward the third body due to self-energy, equal to (M_G/M_I)_A - (M_G/M_I)_B; composition-dependent effects excluded
+    prior: {kind: uniform, lo: -5.0e-10, hi: 5.0e-10}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  null_handle: self_energy_weight_ratio
+  jitter: {inputs: [self_energy_fraction_difference, self_energy_weight_ratio], rel: 0.001, cases: 1}
+data:
+  - path: data/gravity-tests/llr.yaml
+    sha256: ea04e38872867b461f64342bb02622b17f569581b4f6762426dae6b2be973471
+    source: typed from arXiv:gr-qc/0411113v2 (abstract, Eqs. 3-7); checked by evals/gravity/check_typed_numbers.py
+    cite: "Williams, Turyshev & Boggs, Phys. Rev. Lett. 93, 261101 (2004)"
+  - path: data/dynamics-tests/sep_gdot_frames.yaml
+    sha256: 244ef3974693372d90ebc47420a11b5ecc4a543b14df0e3e6332e3372a05f0f0
+    source: typed from arXiv:gr-qc/0411113v2 p.3, arXiv:1403.7377v1 pp.46-47, arXiv:2012.12032v1 pp.7-8 (pages in the file); checked by evals/dynamics/check_typed_numbers.py
+    cite: "the same; C. M. Will, Living Rev. Relativity 17, 4 (2014); Biskupek, Mueller & Torre, Universe 7, 34 (2021)"
+theory_laden:
+  - "What ranging measures is the sum of two effects.  The fit to 34 years of laser ranges gives the total
+    difference of M_G/M_I between Earth and Moon, (-1.0 +- 1.4)e-13, whatever its cause.  The Earth has an iron
+    core and the Moon does not, so a composition-dependent force would show up in the same signal.  The
+    target, (-2.0 +- 2.0)e-13, is the authors' combination with a laboratory torsion-balance test on bodies
+    'designed to simulate the compositional differences of the Earth and Moon', (1.0 +- 1.4)e-13.  It assumes
+    that a composition effect on miniature bodies in the laboratory equals that on the real ones."
+  - "The signal is a 29.53-day term in the Earth-Moon distance of 13 m per unit of the Nordtvedt parameter,
+    here (2.8 +- 4.1) mm, extracted from a model of the lunar orbit that integrates the post-Newtonian
+    (Einstein-Infeld-Hoffmann) equations for Sun, planets and Moon, with tides, lunar librations, station
+    motions and a correction for solar radiation pressure.  In later analyses the parameter is correlated
+    up to 40-60% with the mass of the Earth-Moon system and with reflector coordinates (Biskupek et al. 2021)."
+  - "The self-energy fractions (4.6e-10 for the Earth, 0.2e-10 for the Moon; their difference as printed by
+    the ranging paper, -4.45e-10) come from models of the interior density of both bodies."
+  - "A newer ranging analysis gives a total difference of (-2.1 +- 2.4)e-14 (Biskupek et al. 2021) but no
+    separated self-energy result.  Combined with the same laboratory number it would give (-1.2 +- 1.4)e-13:
+    the test is now limited by the composition experiment, not by the ranging.  Not used: it is our
+    combination, not a published one."
+  - "Preferred-frame and preferred-location parameters also enter the Nordtvedt parameter
+    (eta = 4 beta - gamma - 3 - 10 xi/3 - alpha1 + 2 alpha2/3 - ...); the question does not separate them."
+status_quo_note: >
+  General relativity: zero; gravitational binding energy falls like everything else (eta = 4 beta - gamma - 3 = 0).
+  Brans-Dicke theory: eta = 1/(2 + omega), so the Earth would fall 6e-11 slower for omega = 5.  Nordstrom's
+  scalar theory also gives zero (beta = 1/2, gamma = -1).
