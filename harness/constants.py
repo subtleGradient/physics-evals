@@ -37,6 +37,7 @@ CONSTANTS = {
     "m_W": (80.369, "GeV", False, "W boson mass, PDG 2025 (+-0.013)"),
     "m_t": (172.56, "GeV", False, "top quark mass, PDG 2025 (+-0.31)"),
     "m_H": (125.20, "GeV", False, "Higgs boson mass, PDG 2025 (+-0.11)"),
+    "T_cmb": (2.7255, "K", False, "temperature of the cosmic microwave background (Fixsen 2009, as quoted by Planck 2018 VI)"),
     "GM_sun": (1.3271244e20, "m^3/s^2", True, "nominal solar mass parameter, IAU 2015 Resolution B3"),
     "GM_earth": (3.986004e14, "m^3/s^2", True, "nominal terrestrial mass parameter, IAU 2015 Resolution B3"),
     "R_sun": (6.957e8, "m", True, "nominal solar radius, IAU 2015 Resolution B3"),
