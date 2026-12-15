@@ -1,0 +1,64 @@
+id: claude-medium
+name: "One medium, three constitutive laws (Claude)"
+kind: candidate
+summary: >
+  A continuum model written for this suite.  The vacuum is a medium with a
+  flow v, a material strain h and a signal-speed factor N; rulers and clocks are
+  excitations of it and measure the line element
+  -N^2 c^2 dt^2 + h_ij (dx^i - v^i dt)(dx^j - v^j dt).  The model is defined by
+  an action, so its equations close.  Three candidate constitutive laws are
+  three variants; each was adopted because the previous one failed an eval.
+  README.md states the postulates, the derivations, the prior art each variant
+  reduces to, the open problems, and how every decision differs from
+  Binyamin's model.
+sources:
+  - cite: "theories/claude-medium/README.md (this repository)"
+  - cite: "P. Painleve (1921); A. Gullstrand (1922); A. J. S. Hamilton, J. P. Lisle, The river model of black holes, Am. J. Phys. 76 (2008) 519, arXiv:gr-qc/0411060"
+  - cite: "R. Arnowitt, S. Deser, C. W. Misner, The dynamics of general relativity (1962), arXiv:gr-qc/0405109"
+  - cite: "E. Kroner, Continuum theory of defects, Les Houches XXXV (1981)"
+  - cite: "S. Mukohyama, Dark matter as integration constant in Horava-Lifshitz gravity, Phys. Rev. D 80 (2009) 064005, arXiv:0905.3563"
+  - cite: "A. H. Chamseddine, V. Mukhanov, Mimetic dark matter, JHEP 11 (2013) 135, arXiv:1308.5410"
+  - cite: "L. Blanchet, S. Marsat, Modified gravity approach based on a preferred time foliation, Phys. Rev. D 84 (2011) 044056, arXiv:1107.5264"
+  - cite: "J. Bekenstein, M. Milgrom, Does the missing mass problem signal the breakdown of Newtonian gravity?, Astrophys. J. 286 (1984) 7"
+variants:
+  river:
+    note: "v1. Only the flow is dynamical (N = 1, h flat): pressureless potential flow falling under its own Newtonian gravity."
+    options: {law: river}
+  elastic:
+    note: "v2. Flow and strain are dynamical, N = 1 is rigid: kinetic energy in the strain rate seen by the flow, potential energy in the incompatibility of the strain. Einstein's equations plus a pressureless component that is a constant of integration."
+    options: {law: elastic}
+  capillary-simple:
+    note: "v3a. N is dynamical too; the energy stored in a gradient of N is quadratic at large gradients and cubic below a0, with the simplest crossover. Einstein's equations at high acceleration, a MOND regime below a0, no cold component."
+    options: {law: capillary, response: simple}
+  capillary:
+    note: "v3b. As v3a with a crossover that is exponentially screened at high acceleration, adopted because v3a fails the Mercury eval."
+    options: {law: capillary, response: screened}
+parameters:
+  - name: Omega_m
+    dims: ""
+    prior: {lo: 0.01, hi: 0.99}
+    doc: >
+      Everything that dilutes as volume, in units of the critical density today.
+      river: ordinary matter.  elastic: ordinary matter plus the
+      integration-constant component of the medium (an initial condition, not a
+      particle species).
+  - name: Omega_b
+    dims: ""
+    prior: {lo: 0.04, hi: 0.06}
+    doc: >
+      capillary only: the medium has no cold component, so the only thing that
+      dilutes as volume is ordinary matter, whose density is fixed by
+      nucleosynthesis to this range (for H0 between 60 and 75 km/s/Mpc).  The
+      narrow prior is the model's content, not a convenience.
+  - name: H0_rd_over_c
+    dims: ""
+    prior: {lo: 0.01, hi: 0.1, log: true}
+    doc: "BAO ruler in Hubble distances.  Not predicted: the model has no account of recombination yet."
+  - name: H0
+    dims: "T^-1"
+    prior: {lo: 1.6e-18, hi: 2.8e-18}
+    doc: "Present expansion rate.  Not predicted."
+  - name: a0
+    dims: "L T^-2"
+    prior: {lo: 1.0e-11, hi: 1.0e-9, log: true}
+    doc: "capillary only: the acceleration below which the gradient energy of the medium becomes cubic."
