@@ -56,7 +56,8 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     scored = [cell for cell in cells if cell["score"]["all"]["verdict"] in ("PASS", "PARTIAL", "TENSION", "FAIL")]
     matched = sum(cell["score"]["all"]["matched_bits"] for cell in scored)
     available_all = sum(cell["score"]["all"]["available_bits"] for cell in cells)
-    gdf = sum((cell.get("probes") or {}).get("fit", {}).get("fitted_total_estimate", 0.0) for cell in all_cells)
+    # Numbers fitted at run time are charged on the same cells whose matched bits are counted.
+    gdf = sum((cell.get("probes") or {}).get("fit", {}).get("fitted_total_estimate", 0.0) for cell in scored)
     flags = sorted({flag for cell in cells for flag in cell.get("flags", [])})
     packs = {}
     by_eval = {cell["eval"]: cell for cell in cells}
@@ -67,7 +68,8 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         cell = by_eval.get(eval_id)
         if available is None and cell is None:
             continue
-        pack = packs.setdefault(eval_id.split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0})
+        pack = packs.setdefault(eval_id.split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0,
+                                                        "own_matched": 0.0, "own_PASS": 0, "own_answered": 0, "marginal": 0})
         pack["evals"] += 1
         pack["available"] += available if available is not None else cell["score"]["all"]["available_bits"]
         if cell is None:
@@ -76,10 +78,17 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         if score["verdict"] in ("PASS", "PARTIAL", "TENSION", "FAIL"):
             pack["matched"] += score["matched_bits"]
             pack["answered"] += 1
-            pack["PASS"] += score["verdict"] == "PASS" and not score.get("marginal")
-            pack["marginal"] = pack.get("marginal", 0) + (score["verdict"] == "PASS" and bool(score.get("marginal")))
+            firm = score["verdict"] == "PASS" and not score.get("marginal")
+            pack["PASS"] += firm
+            pack["marginal"] += score["verdict"] == "PASS" and bool(score.get("marginal"))
+            if not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
+                # A borrowed cell is the lender's answer: it shows consistency with the lender, not a result of the borrower.
+                pack["own_matched"] += score["matched_bits"]
+                pack["own_answered"] += 1
+                pack["own_PASS"] += firm
     for pack in packs.values():
         pack["closeness"] = pack["matched"] / pack["available"] if pack["available"] > 0 else float("nan")
+        pack["own_closeness"] = pack["own_matched"] / pack["available"] if pack["available"] > 0 else float("nan")
     fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
@@ -120,12 +129,18 @@ def build(record=False):
             continue
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
-    for row in summaries:
-        values = [max(0.0, row["packs"].get(pack, {}).get("closeness", 0.0) or 0.0) for pack in pack_names]
+    def mean_over_packs(row, key):
+        values = [max(0.0, row["packs"].get(pack, {}).get(key, 0.0) or 0.0) for pack in pack_names]
         values = [0.0 if math.isnan(value) else value for value in values]
-        row["breadth"] = sum(values) / len(values) if values else float("nan")
+        return sum(values) / len(values) if values else float("nan")
+
+    for row in summaries:
+        row["breadth"] = mean_over_packs(row, "closeness")
+        row["own_breadth"] = mean_over_packs(row, "own_closeness")
+        row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
+        row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
     order = {"fixture": 2}
-    summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
+    summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["own_breadth"] if not math.isnan(row["own_breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
                         "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
@@ -145,7 +160,7 @@ def build(record=False):
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
-                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth")} for row in summaries},
+                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "own_PASS", "counted_PASS")} for row in summaries},
                 "evals": len(eval_ids)}
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
@@ -163,21 +178,29 @@ def render(board, results, specs):
     lines = ["# Scoreboard", "",
              "Generated by `./pe scoreboard`; do not edit. How to read it: [docs/SCORING.md](../docs/SCORING.md).", "",
              "## Closeness by pack", "",
-             "Closeness of each theory on the counted evals of each pack (an abstention counts as zero), the number of those evals it passes "
-             "(a pass is *marginal*, and not counted, when the held-out cases give another verdict or a median statistic straddles its band edge), "
-             "and the mean over packs, by which the table is sorted. This is the balanced summary: bits are dominated by data-rich domains, packs are not.", "",
-             "| theory | kind | **mean over packs** | " + " | ".join(board["packs"]) + " |",
-             "|---|---|---|" + "---|" * len(board["packs"])]
+             "For each theory: closeness on the counted evals of each pack (an abstention counts as zero) and how many of those evals it passes firmly. "
+             "Where a theory answers some cells with another theory's module, two numbers are given: all its cells, and in brackets **its own** cells only. "
+             "A borrowed cell is the lender's answer; it shows consistency with the lender, not a result of the borrower. "
+             "The table is sorted by the mean over packs of a theory's own cells.", "",
+             "A verdict is in one of three classes: a firm pass; *marginal* (it would change if the eval's errors were 10% smaller or larger, "
+             "or a median statistic straddles its band edge, or the held-out cases disagree); not a pass. Only firm passes are counted.", "",
+             "| theory | kind | **mean over packs, own cells** | mean, all cells | firm passes (own) | " + " | ".join(board["packs"]) + " |",
+             "|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in board["theories"]:
         cells = []
+        borrower = any(pack["own_answered"] < pack["answered"] for pack in row["packs"].values())
         for pack in board["packs"]:
             entry = row["packs"].get(pack)
             if not entry or entry["answered"] == 0:
                 cells.append("–")
-            else:
-                marginal = f", {entry['marginal']} marginal" if entry.get("marginal") else ""
-                cells.append(f"{_pct(entry['closeness'])} ({entry['PASS']}/{entry['evals']} pass{marginal})")
-        lines.append(f"| `{row['theory']}` | {row['kind']} | **{_pct(row['breadth'])}** | " + " | ".join(cells) + " |")
+                continue
+            marginal = f", {entry['marginal']} marginal" if entry.get("marginal") else ""
+            text = f"{_pct(entry['closeness'])} ({entry['PASS']}/{entry['evals']} pass{marginal})"
+            if entry["own_answered"] < entry["answered"]:
+                text += f" [own: {_pct(entry['own_closeness'])}, {entry['own_PASS']} pass]"
+            cells.append(text)
+        passes = f"{row['counted_PASS']}" + (f" ({row['own_PASS']})" if borrower else "")
+        lines.append(f"| `{row['theory']}` | {row['kind']} | **{_pct(row['own_breadth'])}** | {_pct(row['breadth'])} | {passes} | " + " | ".join(cells) + " |")
     lines += ["",
              "## Theories", "",
              "| theory | kind | pass | partial | tension | fail | abstain | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
@@ -189,10 +212,11 @@ def render(board, results, specs):
             f"| `{row['theory']}` {row['version']} | {row['kind']} | {row['PASS']} | {row['PARTIAL']} | {row['TENSION']} | {row['FAIL']} | {row['ABSTAIN']} | {row['ERROR']} "
             f"| {_pct(row['closeness_answered'])} | {_pct(row['coverage_closeness'])} | {row['matched_bits']:.0f} | {row['knob_bits']:.0f} | {row['runtime_fit_bits']:.0f} "
             f"| **{row['net_bits']:.0f}** | {parameters} | {len(meta['constants_consumed'])} | {meta['gzip_bytes'] / 1000:.1f} kB | {', '.join(row['flags']) or '–'} |")
-    lines += ["", "*net bits* = bits of the measurements reproduced − bits of numbers the theory carries (literals and declared parameters) − bits fitted at run time. "
-              "Noise scores near zero because it reproduces nothing; a lookup table scores near zero or below because it carries every number it reproduces. "
-              "The goldilocks zone is the top of this column. Bits from different evals are added as if independent, so a domain with thousands of data "
-              "(nuclear masses, supernovae) outweighs one with a single precise number; read net bits together with the table above.", "",
+    lines += ["", "*net bits* = bits of the measurements reproduced − bits of numbers the theory carries (literals and declared parameters) − 10 bits per number fitted at run time. "
+              "It is a diagnostic, not a ranking. A negative value means the theory carries more than it explains (a lookup table). "
+              "A large positive value mostly means the theory answers an eval with many data points: bits are added per datum as if independent, "
+              "so 2,500 nuclear masses reproduced to a per cent outweigh every precise single number on the board, and a few hundred knob bits cannot offset them. "
+              "To compare economy, read knob bits, fit bits and declared parameters against the closeness table above.", "",
               "## Evals × theories", ""]
     names = [row["theory"] for row in board["theories"]]
     lines.append("| eval | " + " | ".join(f"`{name}`" for name in names) + " |")
@@ -212,6 +236,7 @@ def render(board, results, specs):
                   "| theory | verdict | closeness | χ² | dof | χ²/dof | median case χ²/n | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | numbers fitted per case | time (s) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         complete = [results[(name, entry["id"])]["score"]["all"] for name in names
                     if (name, entry["id"]) in results and not name.startswith("_")]
+        notes = []
         complete = [score for score in complete if score["verdict"] in ("PASS", "TENSION", "FAIL") and not score.get("partial")]
         best = min((score["chi2"] for score in complete), default=None)
         if not spec.get("counts", True):
@@ -230,12 +255,16 @@ def render(board, results, specs):
             gdf = probes.get("fit")
             holdout = result["score"].get("holdout")
             stated = score.get("stated")
+            if result.get("approximation"):
+                notes.append(f"`{name}`: approximate — {result['approximation']}")
             lines.append(f"| `{name}` | {score['verdict']} | {_pct(score['closeness'])} | {_fmt(score['chi2'])} | {score['dof']} | {_fmt(score['chi2_per_dof'])} | {_fmt(score.get('median_case_chi2_per_n'))} "
                          f"| {_fmt(score['sigma'], 1)} | {_fmt(score['chi2'] - best) if best is not None and not score.get('partial') and not name.startswith('_') else '–'} "
                          f"| {stated['verdict'] + ', vagueness ' + _pct(stated['vagueness']) if stated else '–'} "
                          f"| {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
                          f"| {_fmt(gdf['rank_per_case'], 1) + ('+' if gdf['saturated'] else '') if gdf else '–'} | {_fmt(result.get('theory_seconds', 0.0))} |")
         lines.append("")
+        if notes:
+            lines += notes + [""]
     return "\n".join(lines).replace("`", chr(96)) + "\n"
 
 

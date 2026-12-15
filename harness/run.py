@@ -213,6 +213,9 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     else:
         result["implemented"] = True
         result["status_declared"] = declared["status"]
+        if declared.get("approximation"):
+            # The theory's implementer says this answer is a stand-in for the real calculation.
+            result["approximation"] = " ".join(str(declared["approximation"]).split())
         if declared.get("stated") is False:
             # An answer worked out here as a consequence of the theory's statements; its author never printed it.
             result["implied"] = True
@@ -317,4 +320,4 @@ def flags_of(result, evaluation):
         flags.append("unsandboxed")
     if result.get("circular"):
         flags.append("circular")
-    return flags + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])]
+    return flags + (["approximate"] if result.get("approximation") else []) + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])]

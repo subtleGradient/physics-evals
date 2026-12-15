@@ -43,6 +43,8 @@ def matrix(board, path, only=None, counted_only=False):
                 colour = colours(min(1.0, max(0.0, closeness)))
                 mark = VERDICT_MARK[cell['verdict']] + ("?" if cell.get("marginal") else "")
                 text = f"{mark}\n{100 * closeness:.0f}%"
+                if cell.get("n") and cell["n"] <= 3 and cell.get("sigma") is not None and not math.isnan(cell["sigma"]) and cell["sigma"] < 1e4:
+                    text += f" {cell['sigma']:.1f}σ"            # few numbers: say how many sigma
             axis.add_patch(plt.Rectangle((column, row), 1, 1, facecolor=colour, edgecolor="white", linewidth=1.5))
             if text:
                 weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") else "normal"
@@ -92,6 +94,35 @@ def net_bits(board, path):
     plt.close(figure)
 
 
+def economy(board, path):
+    """Two axes instead of one number: how much a theory reproduces with its own cells, against what it had to be told."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    colours = {"status-quo": "#1b7837", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
+    figure, axis = plt.subplots(figsize=(9.5, 6.2))
+    for row in board["theories"]:
+        if row["theory"].startswith("_cheat_") or row["theory"] in ("_spline", "_halofit"):
+            continue
+        told = row["knob_bits"] + row["runtime_fit_bits"]
+        x = max(told, 1.0)
+        y = 100 * row.get("own_breadth", 0.0)
+        axis.scatter([x], [y], s=36, color=colours.get(row["kind"], "#444444"), zorder=3)
+        axis.annotate(row["theory"], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=6.5)
+    axis.set_xscale("log")
+    axis.set_xlabel("bits the theory had to be told: literals, declared parameters, numbers fitted at run time (log scale; 1 = none)")
+    axis.set_ylabel("closeness, mean over packs, own cells (%)")
+    axis.set_title("reproduces much, told little: the upper left.  Noise sits bottom left, a lookup table top right.", fontsize=9, loc="left")
+    axis.grid(alpha=0.25)
+    for kind, colour in colours.items():
+        axis.scatter([], [], color=colour, label=kind, s=30)
+    axis.legend(fontsize=7, loc="center right")
+    figure.tight_layout()
+    figure.savefig(path, dpi=170)
+    plt.close(figure)
+
+
 def progress(path):
     import matplotlib
     matplotlib.use("Agg")
@@ -124,5 +155,6 @@ def build():
     matrix(board, paths.SCOREBOARD / "matrix.png")
     matrix(board, paths.SCOREBOARD / "matrix_headline.png", only=HEADLINE, counted_only=True)
     net_bits(board, paths.SCOREBOARD / "net_bits.png")
+    economy(board, paths.SCOREBOARD / "economy.png")
     progress(paths.SCOREBOARD / "progress.png")
-    return ["matrix.png", "matrix_headline.png", "net_bits.png", "progress.png"]
+    return ["matrix.png", "matrix_headline.png", "economy.png", "net_bits.png", "progress.png"]

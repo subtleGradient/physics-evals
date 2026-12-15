@@ -311,19 +311,30 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         rows = per_case if split == "all" else [row for row in per_case if row["split"] == split]
         if rows:
             result[split] = summarize(rows)
-    # A verdict is marginal when it would read differently on the cases no fit or choice has seen,
-    # or when a median-over-cases statistic does not sit clearly on one side of its band edge.
+    # A verdict is marginal when it does not sit firmly on one side of its threshold:
+    #   (a) it changes if every error of the eval is taken 10% smaller or larger (any rule);
+    #   (b) a median-over-cases statistic has a bootstrap interval that straddles a band edge;
+    #   (c) the held-out cases, where there are enough of them, give a different verdict.
     overall, reasons = result["all"], []
-    if overall["verdict"] in ("PASS", "TENSION", "FAIL"):
-        holdout = result.get("holdout")
-        if holdout and holdout["verdict"] in ("PASS", "TENSION", "FAIL") and holdout["verdict"] != overall["verdict"]:
-            reasons.append(f"holdout: {holdout['verdict']}")
+    if overall["verdict"] in ("PASS", "TENSION", "FAIL") and overall["dof"] > 0:
+        for label, factor in (("10% smaller", 1.0 / 0.81), ("10% larger", 1.0 / 1.21)):
+            scaled = dict(overall)
+            scaled["chi2"] = overall["chi2"] * factor
+            scaled["chi2_per_dof"] = overall["chi2_per_dof"] * factor
+            scaled["median_case_chi2_per_n"] = overall["median_case_chi2_per_n"] * factor
+            scaled["p_value"], scaled["sigma"] = sigma_equivalent(scaled["chi2"], overall["dof"])
+            other = verdict_of(scaled, rule)
+            if other != overall["verdict"]:
+                reasons.append(f"{other} if errors were {label}")
         interval = overall.get("median_case_interval")
         if rule.get("statistic") == "median_case" and interval:
             limit = rule["chi2_per_dof_max"]
             for edge in (limit, 2 * limit):
                 if interval[0] <= edge <= interval[1]:
                     reasons.append(f"median {overall['median_case_chi2_per_n']:.2f} in [{interval[0]:.2f}, {interval[1]:.2f}] straddles {edge:g}")
+        holdout = result.get("holdout")
+        if holdout and holdout["answered"] >= 20 and holdout["verdict"] in ("PASS", "TENSION", "FAIL") and holdout["verdict"] != overall["verdict"]:
+            reasons.append(f"holdout: {holdout['verdict']}")
         if reasons:
             overall["marginal"] = reasons
     return result
