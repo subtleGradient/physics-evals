@@ -11,6 +11,12 @@ parameters:
     note: >
       nu(y) = 1/(1 - exp(-sqrt(y))), chosen among {additive, simple, standard, bose}: it fits the dev split
       best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    note: >
+      galaxy-to-galaxy scatter of stellar mass-to-light ratios at 3.6 micron (Lelli, McGaugh & Schombert 2016,
+      Sec. 5.3); used only as the prior on the one stellar scale fitted per galaxy when part of a rotation curve is offered
 observables:
   galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}

@@ -1,6 +1,7 @@
 """P6: the condensed medium adds to the pull of visible matter by a Bose factor in sqrt(g_N / a0)."""
 import numpy as np
 from pe_theory import borrow, observable
+from scipy.optimize import minimize_scalar
 
 import medium
 
@@ -23,16 +24,36 @@ def radial_acceleration(inputs, ctx):
     return {"g_obs_m_s2": boosted(inputs["g_bar_m_s2"], ctx)}
 
 
-@observable("galaxy.rotation_curve")
-def rotation_curve(inputs, ctx):
+def speed_kms(inputs, ctx, stellar_scale=1.0):
+    """Circular speed at the radii of 'inputs'; stellar_scale multiplies both mass-to-light ratios."""
     kilometre = 1e3
     gas, disk, bulge = (np.asarray(inputs[key], dtype=float) * kilometre for key in ("v_gas_kms", "v_disk_kms", "v_bulge_kms"))
     # Newtonian v^2 of the visible matter; SPARC writes an outward pull as a negative speed.
-    squared = gas * np.abs(gas) + inputs["upsilon_disk"] * disk * np.abs(disk) + inputs["upsilon_bulge"] * bulge * np.abs(bulge)
+    stars = inputs["upsilon_disk"] * disk * np.abs(disk) + inputs["upsilon_bulge"] * bulge * np.abs(bulge)
+    squared = gas * np.abs(gas) + stellar_scale * stars
     radius = np.asarray(inputs["radius_kpc"], dtype=float) * kilometre * ctx.constants["pc"]
     speed_squared = boosted(squared / radius, ctx) * radius
     # Where the visible matter pulls outward there is no circular orbit; report a token 1 km/s.
-    return {"v_circ_kms": np.sqrt(np.maximum(speed_squared, kilometre ** 2)) / kilometre}
+    return np.sqrt(np.maximum(speed_squared, kilometre ** 2)) / kilometre
+
+
+@observable("galaxy.rotation_curve")
+def rotation_curve(inputs, ctx):
+    if not ctx.calibration:
+        return {"v_circ_kms": speed_kms(inputs, ctx)}
+    # Part of the curve is offered.  The medium has no number per galaxy, but the stars do: one
+    # common scale of the stellar mass-to-light ratios, within the scatter of population models.
+    calibration = ctx.calibration
+    target = np.asarray(calibration["targets"]["v_circ_kms"], dtype=float)
+    sigma = np.asarray(calibration["sigma"]["v_circ_kms"], dtype=float)
+    width = ctx.parameters["upsilon_scatter_dex"]
+
+    def cost(log_scale):
+        model = speed_kms(calibration["inputs"], ctx, 10.0 ** log_scale)
+        return float(np.sum(((model - target) / sigma) ** 2) + (log_scale / width) ** 2)
+
+    best = minimize_scalar(cost, bounds=(-5.0 * width, 5.0 * width), method="bounded", options={"xatol": 1e-6})
+    return {"v_circ_kms": speed_kms(inputs, ctx, 10.0 ** best.x)}, {"fitted": 1}
 
 
 @observable("galaxy.tully_fisher")
