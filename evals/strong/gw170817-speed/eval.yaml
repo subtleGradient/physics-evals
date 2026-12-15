@@ -1,0 +1,14 @@
+id: gw170817-speed
+title: Speed of gravitational waves from GW170817 and GRB 170817A
+question: >
+  A binary neutron star merger at least 26 Mpc away was recorded in
+  gravitational waves, and a gamma-ray burst from the same place began
+  1.74 +- 0.05 s after the merger time.  If the gamma rays left the source
+  between 0 and 10 s after the gravitational-wave peak, is the theory's
+  speed of gravitational waves compatible with that arrival delay?
+split: test
+reference: standard
+sources:
+  - cite: "B. P. Abbott et al. (LIGO, Virgo, Fermi-GBM, INTEGRAL), Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A, ApJL 848 (2017) L13, arXiv:1710.05834, Sec. 4.1 and Eq. (1)"
+    file: "Uploads/35_reference-pdfs-3/1710.05834_GW170817-GRB170817A-speed-of-gravity.pdf"
+status: final

@@ -1,0 +1,10 @@
+# GW170817 / GRB 170817A arrival times.  Provenance of every number: ../SOURCES.md
+# Source: Abbott et al., ApJL 848, L13 (2017), arXiv:1710.05834.
+arrival_delay_s: 1.74            # gamma-ray burst onset minus gravitational-wave merger time
+arrival_delay_sigma_s: 0.05
+distance_Mpc: 26.0               # conservative distance the paper uses (lower edge of the GW-only 90% interval)
+distance_host_Mpc: 42.9          # host-galaxy (Hubble-flow) distance, for the record; not used in the score
+distance_host_sigma_Mpc: 3.2
+emission_delay_window_s: [0.0, 10.0]   # ASSUMPTION of the paper: photons left between 0 and 10 s after the GW peak
+published_bound_dv_over_v: [-3.0e-15, 7.0e-16]   # the paper's Eq. (1), used only as a cross-check in check_sources.py
+request_frequencies_Hz: [30.0, 100.0, 300.0, 1000.0]   # eval's choice: the ground-based detector band (not a measurement)

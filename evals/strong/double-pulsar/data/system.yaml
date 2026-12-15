@@ -1,0 +1,21 @@
+# PSR J0737-3039A/B (the double pulsar).  Written by ../build_data.py; provenance in ../SOURCES.md.
+# Source: M. Kramer et al., Phys. Rev. X 11 (2021) 041050, arXiv:2112.06795, Table IV, Table V, Sec. V-VI.
+# Body 1 is pulsar A (the timed pulsar), body 2 is pulsar B.
+gm_sun_nominal_m3_s2: 1.3271244e+20     # IAU 2015 nominal value (paper, footnote to Eqs. 36-37); only sets the unit of the reported masses
+keplerian:
+  Pb_day: 0.1022515592973      # (10) in the last digits
+  e: 0.087777023                # (61); the time eccentricity e_T
+  x_s: 1.415028603              # (92)
+observables:
+  # observed 16.899323(13) minus the spin-orbit (Lense-Thirring) contribution of pulsar A, -4.83(+29/-35)e-4 (Eq. 35)
+  - {name: omega_dot, value: 16.899806, sigma_plus: 0.0000373, sigma_minus: 0.0000318, unit: "deg/yr"}
+  - {name: gamma, value: 0.384045, sigma_plus: 0.000094, sigma_minus: 0.000094, unit: "ms"}
+  # observed -1.247920(78)e-12 minus kinematic -1.68(+11/-10)e-16 minus mass loss +2.9(2)e-17: Eq. (44)
+  - {name: pb_dot, value: -1.247782e-12, sigma_plus: 0.000079e-12, sigma_minus: 0.000079e-12, unit: "s/s"}
+  - {name: shapiro_r, value: 6.162, sigma_plus: 0.021, sigma_minus: 0.021, unit: "us"}
+  - {name: shapiro_s, value: 0.999936, sigma_plus: 0.000009, sigma_minus: 0.000010, unit: "1"}
+  - {name: delta_theta, value: 13.0e-6, sigma_plus: 13.0e-6, sigma_minus: 13.0e-6, unit: "1"}
+  # 0.94(13) times the general-relativistic rate for the published masses (5.0740 deg/yr); see build_data.py
+  - {name: spin_precession_2, value: 4.770, sigma_plus: 0.660, sigma_minus: 0.660, unit: "deg/yr"}
+  # ratio of the projected semi-major axes x_B / x_A (Kramer et al. 2006, quoted in Sec. VI A)
+  - {name: mass_ratio, value: 1.0714, sigma_plus: 0.0011, sigma_minus: 0.0011, unit: "1"}

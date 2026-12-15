@@ -1,0 +1,121 @@
+# Strong-field gravity and gravitational waves.
+#
+# Conventions shared by these capabilities:
+#   * A body's "mass" always enters as its gravitational parameter mu = G m
+#     (L^3 T^-2), the quantity that orbital timing determines; G alone is never
+#     needed to ask these questions.
+#   * Angles are radians, rates are per second of coordinate time of a distant
+#     observer at rest with respect to the system's barycentre.  Kinematic
+#     (Doppler, Galactic-acceleration, proper-motion) contributions are removed
+#     by the eval, not by the theory.
+
+gw.propagation.lag:
+  doc: |
+    A gravitational wave of frequency f and a flash of light leave the same
+    place at the same time and cross the same (nearly empty, nearly flat,
+    intergalactic) space to a distant observer.  Return the fractional arrival
+    lag of the gravitational wave,
+        lag = (t_gw - t_light) / t_light  =  v_light / v_gw - 1,
+    so 0 means "gravity travels at the speed of light", a positive number means
+    the gravitational wave arrives later (slower), a negative number earlier,
+    and -1 means instantaneous action.  The difference from 1 is asked for
+    directly because the measurement resolves it at the 1e-15 level, which the
+    ratio v_gw / v_light itself cannot carry in double precision.
+    For a dispersive theory: the speed meant is the one that sets the arrival
+    time of the signal's frequency component f (a lag common to all frequencies
+    shifts the whole signal; a frequency-dependent lag distorts the chirp).
+    Effects of the gravitational potentials along the path (Shapiro delay) are
+    not part of the question: return the lag for propagation through empty space.
+    A theory in which gravity does not propagate as a wave should decline.
+  inputs:
+    f: {dims: "T^-1", doc: "gravitational-wave frequency; array"}
+  outputs:
+    lag: {dims: "", shape_like: f, doc: "v_light / v_gw - 1 at each frequency",
+          noise: {lo: 1.0e-9, hi: 1.0, log: true, signed: true}}
+
+gw.polarizations:
+  doc: |
+    A quasi-circular, inspiralling and merging binary of compact objects emits
+    a gravitational wave that distant free test masses feel as a time-varying
+    tidal strain transverse or parallel to the line of sight.  The strain can be
+    decomposed by its behaviour under rotations about the propagation direction
+    into tensor (helicity +-2: plus and cross), vector (helicity +-1: the two
+    transverse-longitudinal shear modes) and scalar (helicity 0: transverse
+    breathing and longitudinal) parts.  Return the fraction of the signal's
+    strain power (squared strain amplitude summed over the modes of each class
+    and averaged over emission directions) that each class carries, in the
+    far zone.  The three fractions are non-negative; the eval normalises their
+    sum to 1.  A theory with no gravitational radiation should decline.
+  inputs: {}
+  outputs:
+    tensor: {dims: "", doc: "fraction of strain power in helicity +-2 modes", noise: {lo: 0.0, hi: 1.0}}
+    vector: {dims: "", doc: "fraction of strain power in helicity +-1 modes", noise: {lo: 0.0, hi: 1.0}}
+    scalar: {dims: "", doc: "fraction of strain power in helicity 0 modes (breathing + longitudinal)", noise: {lo: 0.0, hi: 1.0}}
+
+binary.post_keplerian:
+  doc: |
+    Two compact, slowly rotating, self-gravitating bodies (neutron stars) orbit
+    each other.  Body 1 is a pulsar whose pulse arrival times are fitted with
+    the theory-independent Damour-Deruelle timing formula; the fit yields the
+    Keplerian elements (Pb, e, x) and a set of "post-Keplerian" observables,
+    each a separately measured number.  Given the Keplerian elements and the
+    two gravitational parameters, return what the theory predicts for each:
+      omega_dot          secular advance of periastron
+      gamma              amplitude of the combined time-dilation (second-order
+                         Doppler + gravitational redshift) delay of body 1's clock
+      pb_dot             intrinsic rate of change of the orbital period caused by
+                         the system's own gravitational radiation (negative =
+                         the orbit shrinks); 0 for a theory without radiation
+      shapiro_r          "range" of the logarithmic (Shapiro) delay of pulses
+                         passing body 2
+      shapiro_s          "shape" of that delay (in a metric theory with the
+                         usual light propagation, the sine of the inclination)
+      delta_theta        relativistic deformation of the orbit: the amount by
+                         which the angular eccentricity exceeds the time
+                         eccentricity, e_theta = e (1 + delta_theta)
+      spin_precession_1  secular precession rate of the spin axis of body 1
+      spin_precession_2  about the orbital angular momentum (body 2 likewise)
+    The gravitational parameters are the inertial masses times G; the eval does
+    not know them in advance and solves for them, identically for every theory.
+    Spin-induced and finite-size effects are not asked for: the bodies are to be
+    treated as non-rotating point masses whose internal structure matters only
+    where the theory says it must (strong-field self-gravity effects).  A
+    theory may return NaN for an output it does not predict; evals skip
+    nothing, so NaN fails that observable.
+    mu1 and mu2 are arrays of the same shape (the eval scans trial masses in
+    one request); every output has that shape.
+  inputs:
+    Pb:  {dims: "T", doc: "orbital period"}
+    e:   {dims: "", doc: "orbital eccentricity (the time eccentricity e_T of the timing model)"}
+    x:   {dims: "T", doc: "projected semi-major axis of body 1's orbit as a light travel time, a1 sin(i) / c (the Roemer-delay amplitude)"}
+    mu1: {dims: "L^3 T^-2", doc: "gravitational parameter G m1 of the timed pulsar; array"}
+    mu2: {dims: "L^3 T^-2", doc: "gravitational parameter G m2 of its companion; array, same shape as mu1"}
+  outputs:
+    omega_dot:         {shape_like: mu1, dims: "T^-1", doc: "radians per second", noise: {lo: 1.0e-12, hi: 1.0e-6, log: true, signed: true}}
+    gamma:             {shape_like: mu1, dims: "T", doc: "seconds", noise: {lo: 1.0e-6, hi: 1.0e-1, log: true, signed: true}}
+    pb_dot:            {shape_like: mu1, dims: "", doc: "seconds per second", noise: {lo: 1.0e-15, hi: 1.0e-9, log: true, signed: true}}
+    shapiro_r:         {shape_like: mu1, dims: "T", doc: "seconds", noise: {lo: 1.0e-8, hi: 1.0e-3, log: true}}
+    shapiro_s:         {shape_like: mu1, dims: "", doc: "dimensionless, between 0 and 1", noise: {lo: 0.0, hi: 1.0}}
+    delta_theta:       {shape_like: mu1, dims: "", doc: "dimensionless", noise: {lo: 1.0e-8, hi: 1.0e-3, log: true, signed: true}}
+    spin_precession_1: {shape_like: mu1, dims: "T^-1", doc: "radians per second", noise: {lo: 1.0e-12, hi: 1.0e-6, log: true, signed: true}}
+    spin_precession_2: {shape_like: mu1, dims: "T^-1", doc: "radians per second", noise: {lo: 1.0e-12, hi: 1.0e-6, log: true, signed: true}}
+
+gravity.shadow.diameter:
+  doc: |
+    A compact object of gravitational parameter mu, massive enough that nothing
+    shines from its surface (a black hole, if the theory has them), is
+    surrounded by hot, optically thin, radiating gas and watched from far away.
+    Light rays with impact parameter below a critical value b_c end on the
+    object; the image shows a dark "shadow" bounded by the critical curve.
+    Return the diameter of that curve, 2 b_c, in units of mu / c^2, for an
+    object with negligible spin (for a spinning object: the mean diameter; the
+    evals carry the spread due to unknown spin and inclination in their error
+    budget; in general relativity spin moves the mean diameter between 9.6 and
+    10.4).  General relativity answers 2 sqrt(27) = 10.39.  A theory in which
+    such an object casts no shadow should return 0; a theory that has no
+    description of light near compact masses should decline.
+  inputs:
+    mu: {dims: "L^3 T^-2", doc: "gravitational parameter of the object, as measured from orbits far outside it (stars, gas)"}
+  outputs:
+    diameter_rg: {dims: "", doc: "critical-curve diameter divided by mu / c^2",
+                  noise: {lo: 1.0e-2, hi: 1.0e4, log: true}}

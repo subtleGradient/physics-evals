@@ -1,0 +1,23 @@
+id: eht-shadows
+title: Shadow diameters of M87* and Sgr A* in units of their gravitational radii
+question: >
+  Two compact objects have gravitational parameters known from stellar
+  orbits far outside them.  How large, in units of G M / c^2, is the dark
+  shadow each casts on the glow of the surrounding gas?
+split: test
+reference: standard
+sources:
+  - cite: "Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Central Black Hole, ApJL 875 (2019) L6, arXiv:1906.11243"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1906.11243_EHT-M87-paper-VI-shadow-mass.pdf"
+  - cite: "Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric, ApJL 930 (2022) L17, arXiv:2311.09484"
+    file: "Uploads/35_reference-pdfs-3/2311.09484_EHT-SgrA-paper-VI-black-hole-metric.pdf"
+  - cite: "D. Psaltis et al. (EHT), Gravitational Test beyond the First Post-Newtonian Order with the Shadow of the M87 Black Hole, PRL 125 (2020) 141104, arXiv:2010.01055 (the reading of delta as a shadow-size deviation)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/2010.01055_Psaltis-M87-shadow-GR-test.pdf"
+status: final
+model_dependence: >
+  The shadow is not imaged directly: EHT measures the diameter of the bright ring and converts it
+  to a shadow diameter with calibration factors obtained from simulated images of accretion flows
+  (general-relativistic magnetohydrodynamics in the Kerr metric; for Sgr A* also analytic Kerr and
+  non-Kerr models, which change delta by 0.03 or less).  The quoted uncertainties include the spread
+  of that calibration.  M87* has two discrepant dynamical masses; the eval uses the stellar-dynamics
+  one, as the EHT test does (see SOURCES.md).

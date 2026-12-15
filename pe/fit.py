@@ -36,10 +36,57 @@ def _from_x(p, x):
     return math.exp(x) if p.log else x
 
 
+def _covariance(objective, x, bounds, f0, n_points):
+    """Covariance of the fitted parameters (in the fit's own coordinates: logarithms for scale
+    parameters) from the curvature of chi-squared at the minimum: 2 * inverse Hessian, scaled
+    by chi2/dof when the fit is poor.  None when the minimum sits on a bound or is not a bowl."""
+    k = len(x)
+    steps = []
+    for i in range(k):
+        lo, hi = bounds[i]
+        h = 1.0e-3 * (hi - lo)
+        for _ in range(12):                       # aim for a rise of order one in chi2
+            if x[i] - h < lo or x[i] + h > hi:
+                h *= 0.3
+                continue
+            e = np.zeros(k)
+            e[i] = h
+            rise = 0.5 * (objective(x + e) + objective(x - e)) - f0
+            if rise > 30.0:
+                h *= 0.3
+            elif rise < 0.3:
+                h *= 3.0
+            else:
+                break
+        if x[i] - h < lo or x[i] + h > hi or h <= 0:
+            return None
+        steps.append(h)
+    hessian = np.zeros((k, k))
+    for i in range(k):
+        ei = np.zeros(k)
+        ei[i] = steps[i]
+        hessian[i, i] = (objective(x + ei) - 2.0 * f0 + objective(x - ei)) / steps[i] ** 2
+        for j in range(i):
+            ej = np.zeros(k)
+            ej[j] = steps[j]
+            mixed = (objective(x + ei + ej) - objective(x + ei - ej) - objective(x - ei + ej)
+                     + objective(x - ei - ej)) / (4.0 * steps[i] * steps[j])
+            hessian[i, j] = hessian[j, i] = mixed
+    if not np.all(np.isfinite(hessian)):
+        return None
+    try:
+        if np.min(np.linalg.eigvalsh(hessian)) <= 0:
+            return None
+        covariance = 2.0 * np.linalg.inv(hessian)
+    except np.linalg.LinAlgError:
+        return None
+    return covariance * max(1.0, f0 / max(n_points - k, 1))
+
+
 def fit(theory, evals, seed=0, log=lambda *_: None):
     """Fit the theory's free global parameters.  Returns a report dict."""
     free = theory.free_parameters()
-    report = {"parameters": {}, "fitted_on": {}, "fitted_on_test": [], "evaluations": 0}
+    report = {"parameters": {}, "fitted_on": {}, "fitted_on_test": [], "evaluations": 0, "covariances": []}
     if not free or not evals:
         for p in theory.manifest.parameters:
             report["parameters"][p.name] = {"value": theory.params[p.name], "free": p.free and p.scope == "global",
@@ -116,6 +163,13 @@ def fit(theory, evals, seed=0, log=lambda *_: None):
             theory.params[p.name] = _from_x(p, float(xi))
         for name in names:
             report["fitted_on"][name] = [ev.id for ev in evs]
+        covariance = _covariance(objective, np.array(best.x, dtype=float), bounds, best.fun,
+                                 sum(ev.y.size if ev.fit_mask is None else int(np.sum(ev.fit_mask)) for ev in evs))
+        for p, xi in zip(group, best.x):                 # the Hessian probe moved the parameters
+            theory.params[p.name] = _from_x(p, float(xi))
+        if covariance is not None:
+            report["covariances"].append({"names": names, "log": [p.log for p in group],
+                                          "x": [float(v) for v in best.x], "cov": covariance.tolist()})
         log(f"    fitted {', '.join(f'{p.name}={theory.params[p.name]:.6g}' for p in group)} "
             f"on {', '.join(ev.id for ev in evs)} (chi2 {best.fun:.4g})")
 

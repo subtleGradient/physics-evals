@@ -1,0 +1,22 @@
+id: double-pulsar
+title: PSR J0737-3039A/B, seven post-Keplerian observables and the mass ratio
+question: >
+  Two pulsars in a 2.45 hour orbit, seen almost edge-on: given the orbital
+  period, eccentricity and projected semi-major axis, are the measured
+  periastron advance, Einstein delay, orbital decay, Shapiro range and shape,
+  orbital deformation, spin precession of pulsar B and the mass ratio all
+  reproduced by one pair of masses?
+split: test
+reference: standard
+sources:
+  - cite: "M. Kramer et al., Strong-Field Gravity Tests with the Double Pulsar, Phys. Rev. X 11 (2021) 041050, arXiv:2112.06795, Tables IV and V, Eqs. (35), (41)-(44)"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/2112.06795_Kramer-double-pulsar-strong-field.pdf"
+status: final
+model_dependence: >
+  The post-Keplerian numbers come from the theory-independent Damour-Deruelle timing model.  Three
+  entries carry corrections computed by the authors within general relativity and a neutron-star
+  equation of state: (1) the spin-orbit contribution of pulsar A is removed from the periastron
+  advance (29 ppm of it; its uncertainty, which comes from the moment of inertia, dominates the
+  error bar); (2) the kinematic and spin-down mass-loss terms are removed from the orbital period
+  derivative (0.013 and 0.002 per cent of it); (3) the spin precession rate of B is reconstructed
+  from the published ratio to the general-relativistic value.  See SOURCES.md.

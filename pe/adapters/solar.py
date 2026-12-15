@@ -21,9 +21,11 @@ the metric is scale-free: a function of mu/(r c^2) only, analytic at zero.  The
 adapter checks this and declines otherwise (a theory with its own length scale
 must answer the observables itself).
 
-From gravity.ppn (Will 2014, Living Rev. Relativ. 17, 4: Eqs. 59-66 and Sec. 4.4):
+From gravity.ppn (Will 2014, Living Rev. Relativ. 17, 4: Eqs. 61-69):
 the same observables plus frame dragging (needs alpha1) and the Nordtvedt effect
-(needs beta, gamma, xi, alpha1, alpha2).  The static metric alone does NOT give
+(needs beta, gamma, xi, alpha1, alpha2).  Where a theory supplies both levels, the clock and
+gyroscope adapters use the metric (exact, local) and the three post-Newtonian ones use the
+declared PPN parameters.  The static metric alone does NOT give
 those two: they involve the field of a rotating body and of a self-gravitating
 body, which a one-body static metric does not contain.
 
@@ -157,25 +159,9 @@ def geodetic_from_metric(ask, const, mu, r):
     return {"rate": math.sqrt(omega2) * -math.expm1(0.5 * log_q)}
 
 
-@adapter(provides="gravity.orbit.periapsis_advance", requires=["gravity.static_metric"], assumes=SCALE_FREE)
-def periapsis_from_metric(ask, const, mu, a, e):
-    p = _expansion(ask, const, mu)
-    return {"advance_per_orbit": _periapsis(const, mu, a, e, p["gamma"], p["beta"], p["kappa"])}
-
-
-@adapter(provides="gravity.light.deflection", requires=["gravity.static_metric"], assumes=SCALE_FREE)
-def deflection_from_metric(ask, const, mu, b):
-    p = _expansion(ask, const, mu)
-    return {"angle": _deflection(const, mu, b, p["gamma"], p["kappa"])}
-
-
-@adapter(provides="gravity.light.time_delay", requires=["gravity.static_metric"], assumes=SCALE_FREE)
-def time_delay_from_metric(ask, const, mu, r_emit, r_recv, b):
-    p = _expansion(ask, const, mu)
-    return {"delay": _time_delay(const, mu, r_emit, r_recv, b, p["gamma"], p["kappa"])}
-
-
-# -- from the PPN parameters --------------------------------------------------------------------
+# -- post-Newtonian observables: from declared PPN parameters first, else from the metric ---------
+# (Registration order is the order of preference.  A theory that states its PPN parameters is
+# taken at its word; one that gives only a static metric has gamma and beta read off it.)
 
 @adapter(provides="gravity.orbit.periapsis_advance", requires=["gravity.ppn"],
          assumes=PPN + "; test body (mass-ratio terms dropped)")
@@ -194,6 +180,26 @@ def time_delay_from_ppn(ask, const, mu, r_emit, r_recv, b):
     return {"delay": _time_delay(const, mu, r_emit, r_recv, b, ask("gravity.ppn")["gamma"])}
 
 
+@adapter(provides="gravity.orbit.periapsis_advance", requires=["gravity.static_metric"], assumes=SCALE_FREE)
+def periapsis_from_metric(ask, const, mu, a, e):
+    p = _expansion(ask, const, mu)
+    return {"advance_per_orbit": _periapsis(const, mu, a, e, p["gamma"], p["beta"], p["kappa"])}
+
+
+@adapter(provides="gravity.light.deflection", requires=["gravity.static_metric"], assumes=SCALE_FREE)
+def deflection_from_metric(ask, const, mu, b):
+    p = _expansion(ask, const, mu)
+    return {"angle": _deflection(const, mu, b, p["gamma"], p["kappa"])}
+
+
+@adapter(provides="gravity.light.time_delay", requires=["gravity.static_metric"], assumes=SCALE_FREE)
+def time_delay_from_metric(ask, const, mu, r_emit, r_recv, b):
+    p = _expansion(ask, const, mu)
+    return {"delay": _time_delay(const, mu, r_emit, r_recv, b, p["gamma"], p["kappa"])}
+
+
+# -- the rest from the PPN parameters ----------------------------------------------------------
+
 @adapter(provides="gravity.clock.redshift", requires=["gravity.ppn"],
          assumes="any metric theory: clocks tick proper time, g_tt = -(1 - 2 mu/(r c^2)) at first order")
 def redshift_from_ppn(ask, const, mu, r1, r2):
@@ -211,7 +217,7 @@ def geodetic_from_ppn(ask, const, mu, r):
 @adapter(provides="gravity.gyroscope.frame_dragging", requires=["gravity.ppn"], assumes=PPN)
 def frame_dragging_from_ppn(ask, const, mu, j, r):
     """Schiff precession averaged over a circular polar orbit, mu j/(2 c^2 r^3) in general relativity,
-    times (1 + gamma + alpha1/4)/2 (Will 2014 Sec. 4.4.1)."""
+    times (1 + gamma + alpha1/4)/2 (Will 2014 Eq. 69)."""
     p = ask("gravity.ppn")
     c = const["c"]
     return {"rate": 0.5 * (1.0 + p["gamma"] + 0.25 * p["alpha1"]) * mu * j / (2.0 * c * c * r ** 3)}

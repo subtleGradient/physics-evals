@@ -1,0 +1,9 @@
+# Strong-field gravity and gravitational waves: no adjustable parameters.
+parameters: []
+sources:
+  - cite: "T. Damour and N. Deruelle, General relativistic celestial mechanics of binary systems II. The post-Newtonian timing formula, Ann. Inst. H. Poincare A 44 (1986) 263 (post-Keplerian parameters)"
+  - cite: "T. Damour and G. Schaefer, Higher-order relativistic periastron advances and binary pulsars, Nuovo Cimento B 101 (1988) 127 (second post-Newtonian periastron advance)"
+  - cite: "P. C. Peters, Gravitational radiation and the motion of two point masses, Phys. Rev. 136 (1964) B1224 (orbital decay)"
+  - cite: "B. M. Barker and R. F. O'Connell, Gravitational two-body problem with arbitrary masses, spins, and quadrupole moments, Phys. Rev. D 12 (1975) 329 (geodetic spin precession)"
+  - cite: "M. Kramer et al., Strong-field gravity tests with the double pulsar, Phys. Rev. X 11 (2021) 041050, arXiv:2112.06795, Eqs. (9)-(12), (19), (23): the formulas as implemented"
+  - cite: "J. L. Synge, The escape of photons from gravitationally intense stars, MNRAS 131 (1966) 463 (critical impact parameter sqrt(27) GM/c^2)"

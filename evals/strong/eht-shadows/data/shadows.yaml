@@ -1,0 +1,36 @@
+# Black-hole shadow sizes from the Event Horizon Telescope.  Provenance of every number: ../SOURCES.md
+#
+# delta is the published fractional deviation of the inferred shadow diameter from
+# 6 sqrt(3) theta_dyn, where theta_dyn = G M / (c^2 D) comes from stellar orbits far outside the
+# shadow.  theta_dyn and D are used only to give the theory the object's gravitational parameter.
+objects:
+  - name: "M87*"
+    source: "EHT Collaboration 2019, Paper VI (arXiv:1906.11243), Sec. 9.5 / Fig. 21 and Table 9 (Appendix I)"
+    priors:
+      - label: stellar dynamics (Gebhardt et al. 2011)
+        delta: -0.01
+        delta_plus: 0.17
+        delta_minus: 0.17
+        theta_dyn_microarcsec: 3.62
+        distance_pc: 16800000.0
+    not_used:
+      - label: gas dynamics (Walsh et al. 2013)
+        delta: 0.78
+        delta_plus: 0.3
+        delta_minus: 0.3
+        theta_dyn_microarcsec: 2.05
+  - name: "Sgr A*"
+    source: "EHT Collaboration 2022, Paper VI (arXiv:2311.09484), Table 2, row eht-imaging, column GRMHD; Sec. 2 for the priors"
+    priors:
+      - label: VLTI (GRAVITY) stellar orbits
+        delta: -0.08
+        delta_plus: 0.09
+        delta_minus: 0.09
+        theta_dyn_microarcsec: 5.125
+        distance_pc: 8277.0
+      - label: Keck stellar orbits
+        delta: -0.04
+        delta_plus: 0.09
+        delta_minus: 0.10
+        theta_dyn_microarcsec: 4.92
+        distance_pc: 7935.0

@@ -1,0 +1,7 @@
+# Strong-field gravity and gravitational waves: no adjustable parameters.
+parameters: []
+sources:
+  - cite: "Asymmetric Tensor Preprint, Sec. 6.5 'The Unified Wave Operator & Phase Propagation' (gravitational radiation is the longitudinal symmetric wave; it propagates at c)"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L844"
+  - cite: "Cheat Sheet - Condensed, Sec. 31 'Continuous Wave Mechanics & Topological Phase States' (longitudinal P-waves are gravitational radiation, transverse S-waves are electromagnetic radiation)"
+    url: "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449"

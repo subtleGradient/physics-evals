@@ -28,14 +28,20 @@ def _score_one(theory, ev, fit_report):
         return {"status": "declined", "reason": "no " + ", ".join(lacking)}
     which = "holdout" if ev.fit_mask is not None else "all"
     started = time.perf_counter()
+    ev.last_model = None
     try:
         score = ev.evaluate_theory(theory, which)
     except TheoryDeclined as reason:
         return {"status": "declined", "reason": str(reason)}
     except TheoryError as error:
         return {"status": "error", "reason": str(error).strip().splitlines()[0][:300]}
-    seconds = time.perf_counter() - started
     fitted_here = [name for name, ids in fit_report["fitted_on"].items() if ev.id in ids]
+    propagated = []
+    try:
+        score, propagated = _propagate(theory, ev, which, score, fit_report, fitted_here)
+    except (TheoryDeclined, TheoryError, ValueError, np.linalg.LinAlgError):
+        pass
+    seconds = time.perf_counter() - started
     k = len(fitted_here) if ev.fit_mask is None else 0
     p = score.p_value(k)
     routes = {c: theory.stats["routes"].get(c, "?") for c in needs}
@@ -44,7 +50,50 @@ def _score_one(theory, ev, fit_report):
             "distance": score.distance, "coverage": score.info.get("coverage", 1.0),
             "fitted_here": fitted_here, "k_local": score.k_local,
             "no_holdout": bool(set(fitted_here) and ev.fit_mask is None and ev.split != "train"),
-            "routes": routes, "seconds": round(seconds, 4), "info": score.info}
+            "propagated": propagated, "routes": routes, "seconds": round(seconds, 4), "info": score.info}
+
+
+def _propagate(theory, ev, which, score, fit_report, fitted_here):
+    """Rescore a test eval with the uncertainty of parameters fitted elsewhere added to the data
+    covariance (linear propagation: J Sigma J^T).  A theory whose parameters are only known as
+    well as its training data allow must not fail a more precise test for that reason alone.
+    Only for evals that use the standard scoring path."""
+    from .evals import Eval
+    standard_path = type(ev).evaluate_theory is Eval.evaluate_theory and type(ev).evaluate is Eval.evaluate
+    if not standard_path or ev.last_model is None or not math.isfinite(score.chi2):
+        return score, []
+    base = np.array(ev.last_model, dtype=float)
+    extra = np.zeros((ev.y.size, ev.y.size))
+    used = []
+    for block in fit_report.get("covariances", []):
+        names = [n for n in block["names"]]
+        active = [i for i, n in enumerate(names)
+                  if n not in fitted_here and ev.id in fit_report["parameters"][n].get("responds", [])]
+        if not active:
+            continue
+        cov = np.array(block["cov"])
+        jac = np.zeros((ev.y.size, len(names)))
+        saved = {n: theory.params[n] for n in names}
+        for i in active:
+            h = 0.5 * math.sqrt(cov[i, i])
+            if not (h > 0 and math.isfinite(h)):
+                continue
+            sides = []
+            for sign in (+1.0, -1.0):
+                x = block["x"][i] + sign * h
+                theory.params[names[i]] = math.exp(x) if block["log"][i] else x
+                ev.evaluate_theory(theory, which)
+                sides.append(np.array(ev.last_model, dtype=float))
+            theory.params[names[i]] = saved[names[i]]
+            jac[:, i] = (sides[0] - sides[1]) / (2.0 * h)
+            used.append(names[i])
+        if not np.all(np.isfinite(jac)):
+            continue
+        extra += jac @ cov @ jac.T
+    ev.last_model = base
+    if not used:
+        return score, []
+    return ev.chi2(base, which, extra_cov=extra), used
 
 
 def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print):
@@ -67,11 +116,21 @@ def run_theory(directory, variant, evs, sandbox=True, do_probes=True, log=print)
             "capabilities": sorted(theory.direct), "parameters": fit_report["parameters"],
             "fitted_on": fit_report["fitted_on"], "fitted_on_test": fit_report["fitted_on_test"],
             "fit_evaluations": fit_report["evaluations"], "fit_seconds": round(fit_seconds, 3),
+            "parameter_sigma": _sigmas(fit_report),
             "constants_used": sorted(theory.stats["const"]), "parameters_used": sorted(theory.stats["params"]),
             "calls": score_stats["calls"], "theory_seconds": round(score_stats["seconds"], 4),
             "static": metrics.static(manifest.dir), "probes": probe_report, "results": results,
             "sandbox_reads": (manifest.raw.get("sandbox") or {}).get("read", []),
         }
+
+
+def _sigmas(fit_report):
+    """One-sigma uncertainties of fitted parameters (relative for log-scale parameters)."""
+    out = {}
+    for block in fit_report.get("covariances", []):
+        for i, name in enumerate(block["names"]):
+            out[name] = {"sigma": math.sqrt(block["cov"][i][i]), "relative": bool(block["log"][i])}
+    return out
 
 
 def noise_baseline(evs, seeds=15, sandbox=True, log=print):
@@ -133,6 +192,9 @@ def run(theory_filter=None, eval_filter=None, sandbox=True, do_probes=True, nois
     log("noise baseline")
     out["noise"] = noise_baseline(evs, noise_seeds, sandbox, log)
     for directory in discover():
+        # theories/zz-*: scratch and red-team directories; run only when asked for by name
+        if directory.name.startswith("zz-") and not (theory_filter and any(t in directory.name for t in theory_filter)):
+            continue
         manifest = Manifest(directory)
         for variant in manifest.variants:
             label = manifest.id if variant == "default" else f"{manifest.id}@{variant}"

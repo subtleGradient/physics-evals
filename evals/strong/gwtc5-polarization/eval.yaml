@@ -1,0 +1,20 @@
+id: gwtc5-polarization
+title: Polarization content of gravitational waves from compact binaries (GWTC-5.0 null-stream test)
+question: >
+  What fraction of the strain power of a compact-binary gravitational wave is
+  in tensor, vector and scalar polarization modes?  Scored against the
+  LIGO-Virgo-KAGRA null-stream Bayes factors of pure-scalar and pure-vector
+  signals relative to pure-tensor signals, summed over events through O4b.
+split: test
+reference: standard
+sources:
+  - cite: "LIGO-Virgo-KAGRA, GWTC-5.0: Tests of General Relativity, data release (Zenodo record 21454847), POL.tar.gz"
+    file: "Uploads/33_lvk-tests-of-gr-polarization/GWTC-5.0_TGR_zenodo21454847/POL.tar.gz"
+  - cite: "B. P. Abbott et al., GW170814: a three-detector observation of gravitational waves from a binary black hole coalescence, PRL 119 (2017) 141101, arXiv:1709.09660 (context only: the first such test)"
+    file: "Uploads/35_reference-pdfs-3/1709.09660_GW170814-three-detector-polarization.pdf"
+status: provisional
+status_note: >
+  The data are final, but the release marks its own numbers 'unreviewed', and the conversion
+  from Bayes factors of pure hypotheses to a score for a theory with a mixture is the eval's
+  own interpolation (see SOURCES.md).  Verdicts for pure-tensor, pure-vector and pure-scalar
+  theories do not depend on the interpolation.

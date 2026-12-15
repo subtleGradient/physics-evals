@@ -1,0 +1,18 @@
+id: hulse-taylor-pulsar
+title: PSR B1913+16, post-Keplerian timing observables
+question: >
+  A pulsar in a 7.75 hour eccentric orbit with another neutron star: given the
+  orbital period, eccentricity and projected semi-major axis, are the measured
+  periastron advance, Einstein delay, orbital decay and Shapiro delay all
+  reproduced by one pair of masses?
+split: test
+reference: standard
+sources:
+  - cite: "J. M. Weisberg and Y. Huang, Relativistic Measurements from Timing the Binary Pulsar PSR B1913+16, ApJ 829 (2016) 55, arXiv:1606.02744, Table 2 and Sec. 4.1"
+    file: "Uploads/38_reference-pdfs-4-invalidation-suite/1606.02744_Weisberg-Huang-PSR-B1913+16.pdf"
+status: final
+model_dependence: >
+  The post-Keplerian numbers come from the theory-independent Damour-Deruelle timing model.  The
+  intrinsic orbital period derivative is the observed one minus a kinematic correction computed by
+  the authors from a model of the Galaxy's rotation and the pulsar's distance and proper motion;
+  that correction (1 per cent of the effect) dominates its uncertainty.

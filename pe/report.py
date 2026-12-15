@@ -31,10 +31,12 @@ def summarise(results):
             coverage = r.get("coverage", 1.0) if r["status"] in ("pass", "fail") else 0.0
             s = (s or 0.0) * coverage
             cells[eval_id] = {"status": r["status"], "skill": s, "distance": r.get("distance"), "p": r.get("p"),
-                              "coverage": coverage}
+                              "coverage": coverage, "no_holdout": bool(r.get("no_holdout"))}
             skills.append(s or 0.0)
             if r["status"] == "pass" and d_noise and math.isfinite(d_noise) and d_noise > 1 and r.get("distance") is not None:
-                bits += r["n"] * math.log2(d_noise / max(r["distance"], 1.0))
+                # points used up by parameters fitted on this very eval explain nothing
+                free_here = len(r.get("fitted_here", [])) + (r.get("k_local", 0) or 0)
+                bits += max(r["n"] - free_here, 0) * math.log2(d_noise / max(r["distance"], 1.0))
             k_local += r.get("k_local", 0) or 0
             if r.get("no_holdout"):
                 no_holdout.append(eval_id)
@@ -102,7 +104,10 @@ def markdown(results):
             "- **probes** are described in docs/INTEGRITY.md.", ""]
     domains = sorted({e["domain"] for e in evals.values()})
     out += ["## Results by eval", "",
-            "Each cell: verdict and skill. `–` means the theory makes no prediction.", ""]
+            "Each cell: verdict and skill. `–` means the theory makes no prediction. † means a parameter of "
+            "the theory was fitted on this eval's own data because no train eval constrains it: the verdict "
+            "then tests less than it appears to. Test evals are scored with the uncertainty of the "
+            "parameters fitted on train evals included.", ""]
     labels = [r["label"] for r in rows]
     by_label = {r["label"]: r for r in rows}
     for domain in domains:
@@ -116,7 +121,8 @@ def markdown(results):
                 cell = by_label[l]["cells"][eval_id]
                 if cell["status"] in ("pass", "fail"):
                     part = f" ({cell['coverage']:.0%} of points)" if cell.get("coverage", 1.0) < 1.0 else ""
-                    cells.append(f"{MARK[cell['status']]} {cell['skill']:.2f}{part}")
+                    dagger = "†" if cell.get("no_holdout") else ""
+                    cells.append(f"{MARK[cell['status']]}{dagger} {cell['skill']:.2f}{part}")
                 else:
                     cells.append(MARK[cell["status"]])
             out.append(f"| `{eval_id}` | {e['split']} | {e['n']} | " + " | ".join(cells) + " |")

@@ -119,11 +119,17 @@ class Eval:
             self._solvers[mask_key] = (idx, whiten)
         return self._solvers[mask_key]
 
-    def chi2(self, m, which="all"):
+    def chi2(self, m, which="all", extra_cov=None):
+        """Chi-squared of predictions m.  extra_cov (full size) is added to the data covariance:
+        the harness uses it for the uncertainty of parameters that were fitted on other evals."""
         m = np.atleast_1d(np.asarray(m, dtype=float))
         if m.shape != self.y.shape:
             raise ValueError(f"{self.id}: model() returned shape {m.shape}, data have {self.y.shape}")
         idx, whiten = self._solver(which)
+        if extra_cov is not None:
+            base = self.cov[np.ix_(idx, idx)] if self.cov is not None else np.diag(self.sigma[idx] ** 2)
+            chol = linalg.cholesky(base + extra_cov[np.ix_(idx, idx)], lower=True)
+            whiten = lambda v, chol=chol: linalg.solve_triangular(chol, v, lower=True)
         self.last_model, self.last_index = m, idx          # for 'pe explain'
         finite = np.isfinite(m[idx])
         if not np.all(finite):

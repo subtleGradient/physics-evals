@@ -1,0 +1,22 @@
+# GWTC-3 bounds on dispersion of gravitational waves.  Provenance: ../SOURCES.md
+# Source: R. Abbott et al. (LIGO-Virgo-KAGRA), Tests of General Relativity with GWTC-3,
+# arXiv:2112.06861, Table VII, row "GWTC-3 (43 events)".
+#
+# The analysis lets the frequency component f of a signal travel at
+#     v(f)/c = 1 - A_alpha E^(alpha-2) / 2,   E = h f,
+# and bounds A_alpha separately for each sign.  Abar_alpha = A_alpha / eV^(2-alpha).
+# bound_positive: 90% upper bound on |Abar| given A > 0 (column "<")
+# bound_negative: 90% upper bound on |Abar| given A < 0 (column ">")
+# scale: the power of ten in the column header; q_gr_percent: P(A < 0), for the record.
+graviton_mass_bound_eV: 2.42e-23      # for the record; derived from alpha = 0 with a different prior; not used
+bounds:
+  - {alpha: 0.0, bound_positive: 1.88, bound_negative: 0.89, scale: 1.0e-45, q_gr_percent: 86}
+  - {alpha: 0.5, bound_positive: 0.51, bound_negative: 0.19, scale: 1.0e-38, q_gr_percent: 91}
+  - {alpha: 1.0, bound_positive: 1.16, bound_negative: 0.32, scale: 1.0e-32, q_gr_percent: 96}
+  - {alpha: 1.5, bound_positive: 3.69, bound_negative: 0.93, scale: 1.0e-26, q_gr_percent: 98}
+  - {alpha: 2.5, bound_positive: 1.16, bound_negative: 2.95, scale: 1.0e-14, q_gr_percent: 13}
+  - {alpha: 3.0, bound_positive: 0.66, bound_negative: 2.33, scale: 1.0e-8, q_gr_percent: 2}
+  - {alpha: 3.5, bound_positive: 0.45, bound_negative: 1.16, scale: 1.0e-2, q_gr_percent: 7}
+  - {alpha: 4.0, bound_positive: 0.30, bound_negative: 0.74, scale: 1.0e+4, q_gr_percent: 15}
+request_band_Hz: [20.0, 500.0]        # eval's choice: where the analysed binary black hole signals have their power
+request_points: 25
