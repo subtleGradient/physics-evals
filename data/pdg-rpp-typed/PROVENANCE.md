@@ -12,4 +12,4 @@ or equation it was read from. Page numbers are PDF pages, which equal the
 printed page numbers in these files.
 
 Typed on 2026-12-15 by pk-particle from `pdftotext` output. **Not yet checked by
-a second reader** (docs/PROCESS.md asks for one). Eleven numbers in all.
+a second reader** (docs/PROCESS.md asks for one). Eight quantities in all: three values of α_s, five electroweak numbers.

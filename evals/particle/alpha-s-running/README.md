@@ -38,7 +38,7 @@ mean of the two sides.
 | theory | verdict | closeness | χ² (dev, 8 points) | χ² (holdout, 12 points) | response d ln α_s / d ln Q |
 |---|---|---|---|---|---|
 | status-quo (two-loop running, α_s(M_Z) = 0.1206 fitted on dev) | PASS | 99.5% | 2.2 | 7.0 | about −0.6 at the charm scale, −0.10 at 2 TeV (probe median −0.33) |
-| sm-lowest-order (one-loop running, 0.1204 fitted on dev) | PASS | 99.0% | 2.4 | 8.1 | similar |
+| sm-lowest-order (one-loop running, 0.1204 fitted on dev) | PASS | 99.0% | 2.4 | 8.1 | −0.43 at the charm scale, −0.10 at 2 TeV |
 | asymmetric-tensor (α_s = mₑc²/Q, no free number) | FAIL | −21% | 3.7 × 10⁵ | 8.5 × 10⁵ | −1 exactly |
 | newton, quark-model-no-colour | ABSTAIN | | | | |
 
