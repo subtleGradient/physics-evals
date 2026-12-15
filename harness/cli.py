@@ -5,7 +5,7 @@ import json
 import sys
 import time
 
-from . import evalspec, paths, scoreboard, selftest as selftest_module
+from . import evalspec, paths, scoreboard, scoring as scoring_module, selftest as selftest_module
 from . import theory as theory_module
 from .oracle import write_oracle
 from .run import run_cell
@@ -50,12 +50,11 @@ def command_run(arguments):
         except Exception as error:  # a half-written eval must not stop the run
             print(f"BROKEN {eval_id}: {type(error).__name__}: {error}")
             continue
-        for name in names:
+        def one_cell(name):
             try:
                 manifest = theory_module.load_manifest(name)
             except Exception as error:  # a manifest being edited while we run
-                print(f"BROKEN   {name:22s} {eval_id:44s} manifest does not load: {type(error).__name__}: {str(error)[:80]}")
-                continue
+                return f"BROKEN   {name:22s} {eval_id:44s} manifest does not load: {type(error).__name__}: {str(error)[:80]}"
             result, _ = run_cell(manifest, evaluation, sandbox=not arguments.no_sandbox, probes=not arguments.no_probes)
             path = scoreboard.result_path(name, eval_id)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,10 +71,23 @@ def command_run(arguments):
             score = result["score"]["all"]
             flags = f"  [{', '.join(result['flags'])}]" if result["flags"] else ""
             if score["verdict"] in ("ABSTAIN", "ERROR"):
+                if score["verdict"] == "ABSTAIN" and arguments.quiet:
+                    return None
                 reason = next((row.get("reason", "") for row in result["score"]["per_case"] if row["status"] != "ok"), "")
-                print(f"{score['verdict']:8s} {name:22s} {eval_id:44s} {reason[:90]}")
-            else:
-                print(f"{score['verdict']:8s} {name:22s} {eval_id:44s} closeness {100 * score['closeness']:5.1f}%  chi2/dof {score['chi2_per_dof']:10.4g}  ({score['sigma']:.1f} sigma){flags}")
+                return f"{score['verdict']:8s} {name:22s} {eval_id:44s} {reason[:90]}"
+            return (f"{score['verdict']:8s} {name:22s} {eval_id:44s} closeness {100 * score['closeness']:5.1f}%  "
+                    f"chi2/dof {score['chi2_per_dof']:10.4g}  ({score['sigma']:.1f} sigma){flags}")
+
+        scoring_module.available_by_case(evaluation)        # computed once, before the cells share the eval
+        if arguments.jobs > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=arguments.jobs) as pool:
+                lines = list(pool.map(one_cell, names))
+        else:
+            lines = [one_cell(name) for name in names]
+        for line in lines:
+            if line:
+                print(line, flush=True)
     scoreboard.build(record=arguments.record)
     print(f"scoreboard written to scoreboard/SCOREBOARD.md ({time.time() - started:.1f} s)")
     return 0
@@ -141,6 +153,8 @@ def main(argv=None):
     run.add_argument("--no-probes", action="store_true", help="skip jitter and GDF probes")
     run.add_argument("--no-sandbox", action="store_true", help="run theories without Landlock (flagged)")
     run.add_argument("--record", action="store_true", help="append a line to scoreboard/history.jsonl")
+    run.add_argument("--jobs", "-j", type=int, default=1, help="theories run in parallel per eval")
+    run.add_argument("--quiet", "-q", action="store_true", help="do not list abstentions")
     run.set_defaults(function=command_run)
     test = commands.add_parser("selftest", help="prove that evals are tests: noise fails, the oracle is caught")
     test.add_argument("--eval", "-e", action="append")

@@ -199,6 +199,33 @@ def verdict_of(summary, rule):
     return "TENSION" if summary["sigma"] < 5.0 else "FAIL"
 
 
+def available_by_case(evaluation):
+    """Bits above the noise floor that each case's measurements carry; depends on the eval only, so cached on it."""
+    cached = getattr(evaluation, "_available_by_case", None)
+    if cached is None:
+        cached = {}
+        for case in evaluation.cases:
+            total = 0.0
+            for name, target in case["targets"].items():
+                target = _vector(target)
+                cov = case_covariance(case, name, target)
+                prior = evaluation.spec["outputs"][name]["prior"]
+                if prior["kind"] == "loguniform":
+                    sigma = np.sqrt(np.diag(cov)) / (np.abs(target) * math.log(10.0))
+                    width = math.log10(prior["hi"] / prior["lo"])
+                    position = np.log10(np.abs(target)) - math.log10(prior["lo"])
+                else:
+                    sigma, width = np.sqrt(np.diag(cov)), prior["hi"] - prior["lo"]
+                    position = target - prior["lo"]
+                total += float((np.maximum(0.0, np.log2(width / sigma)) - noise_floor(position, width, sigma)).sum())
+            cached[case["id"]] = total
+        try:
+            evaluation._available_by_case = cached
+        except AttributeError:
+            pass
+    return cached
+
+
 def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
     """Score every case.  answers: {case_id: {"outputs": {...}} | {"abstain": reason} | {"error": text}}."""
     spec = evaluation.spec
@@ -233,23 +260,8 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         per_case.append(row)
 
     def summarize(rows):
-        total_available = 0.0
         ids = {row["id"] for row in rows}
-        for case in evaluation.cases:
-            if case["id"] not in ids:
-                continue
-            for name, target in case["targets"].items():
-                target = _vector(target)
-                cov = case_covariance(case, name, target)
-                prior = spec["outputs"][name]["prior"]
-                if prior["kind"] == "loguniform":
-                    sigma = np.sqrt(np.diag(cov)) / (np.abs(target) * math.log(10.0))
-                    width = math.log10(prior["hi"] / prior["lo"])
-                    position = np.log10(np.abs(target)) - math.log10(prior["lo"])
-                else:
-                    sigma, width = np.sqrt(np.diag(cov)), prior["hi"] - prior["lo"]
-                    position = target - prior["lo"]
-                total_available += float((np.maximum(0.0, np.log2(width / sigma)) - noise_floor(position, width, sigma)).sum())
+        total_available = sum(value for case_id, value in available_by_case(evaluation).items() if case_id in ids)
         ok = [row for row in rows if row["status"] == "ok"]
         blocks = [block for row in ok for block in row["blocks"].values()]
         n = sum(block["n"] for block in blocks)
