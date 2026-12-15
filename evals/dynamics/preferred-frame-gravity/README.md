@@ -21,8 +21,8 @@ that table omits, Jacobson (arXiv:0801.1547), p.4:
 |---|---|---|---|---|
 | alpha1-lunar-ranging | α₁ | weak field | 10⁻⁴ | orbital polarization of the Moon's orbit |
 | alpha1-psr-j1738+0333 | α₁ | neutron star | 7×10⁻⁵ | orbital polarization of a pulsar–white-dwarf binary |
-| alpha2-solar-spin-axis | α₂ | weak field | 4×10⁻⁷ | the Sun's spin axis is still aligned with the planetary orbits |
-| alpha2-millisecond-pulsars | α₂ | neutron star | 2×10⁻⁹ | no precession of the spin of two solitary pulsars |
+| alpha2-solar-spin-axis | α₂ | weak field | 4×10⁻⁷ | no anomalous torque on the spinning Sun over the age of the solar system |
+| alpha2-millisecond-pulsars | α₂ | neutron star | 2×10⁻⁹ | bound on torques on two solitary millisecond pulsars |
 | xi-millisecond-pulsars | ξ | neutron star | 4×10⁻⁹ | the same |
 
 **What α₂ means physically.** In the coordinates of a system moving at w

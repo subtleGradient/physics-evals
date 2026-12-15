@@ -73,7 +73,7 @@ def kepler_masses(inputs, ctx):
     return total * ratio / (1.0 + ratio), total / (1.0 + ratio)
 
 
-def scalar_power(n, e, m1, m2, samples=2 ** 12):
+def scalar_power(n, e, m1, m2, samples=4 ** 6):
     """Orbit average of the monopole-plus-quadrupole formula of the module docstring, units c^5/G."""
     total = m1 + m2
     mu = m1 * m2 / total
@@ -108,7 +108,7 @@ def orbital_decay(inputs, ctx):
     n, e = orbital_frequency(inputs, ctx), inputs["eccentricity"]
     m1, m2 = kepler_masses(inputs, ctx)
     a = ((m1 + m2) / n ** 2) ** (1.0 / 3.0)
-    return {"orbital_period_derivative": -1.5 * (2.0 * math.pi / n) * scalar_power(n, e, m1, m2) * 2.0 * a / (m1 * m2)}
+    return {"orbital_period_derivative": -3.0 / 2.0 * (2.0 * math.pi / n) * scalar_power(n, e, m1, m2) * 2.0 * a / (m1 * m2)}
 
 
 @observable("binary.post_keplerian")

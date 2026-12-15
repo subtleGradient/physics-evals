@@ -7,7 +7,7 @@ was typed from memory. These files add to `data/gravity-tests/` (typed by the gr
 holds the primary numbers of the same papers; the evals of the dynamics pack read both.
 
 The typing is checked by machine: `python3 evals/dynamics/check_typed_numbers.py` rebuilds each
-value as the paper prints it and finds it on the stated page of the extracted text (61 of 61
+value as the paper prints it and finds it on the stated page of the extracted text (64 of 64
 entries). The YAML and the patterns were written by the same context; the files **have not yet
 been checked by a second reader**, as docs/PROCESS.md requires.
 

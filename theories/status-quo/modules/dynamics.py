@@ -52,7 +52,7 @@ def advance_per_radian(inputs, ctx):
 def total_mass_from_advance(n, e, k):
     """First post-Newtonian two-body problem (Robertson 1938; Damour & Deruelle 1985):
     k = 3 (M n)^(2/3) / (1 - e^2), solved for M."""
-    return (k * (1.0 - e * e) / 3.0) ** 1.5 / n
+    return (k * (1.0 - e * e) / 3.0) ** (3.0 / 2.0) / n
 
 
 def companion_from_einstein_delay(n, e, total, gamma):
@@ -74,7 +74,7 @@ def kepler_masses(n, x, ratio, sin_i):
     return total * ratio / (1.0 + ratio), total / (1.0 + ratio)
 
 
-def kepler_orbit(n, e, total, samples=2 ** 12):
+def kepler_orbit(n, e, total, samples=4 ** 6):
     """Relative orbit sampled uniformly in time over one period: (wavenumbers, x, y, r)."""
     mean = 2.0 * math.pi * np.arange(samples) / samples
     ecc = mean.copy()
@@ -111,7 +111,7 @@ def decay_rate(n, e, m1, m2, power):
     """dP_b/dt from an orbit-averaged energy loss: E = -m1 m2 / (2a) and P_b ~ a^(3/2) give
     (dP_b/dt) / P_b = -(3/2) power / |E|."""
     a = ((m1 + m2) / n ** 2) ** (1.0 / 3.0)
-    return -1.5 * (2.0 * math.pi / n) * power * 2.0 * a / (m1 * m2)
+    return -3.0 / 2.0 * (2.0 * math.pi / n) * power * 2.0 * a / (m1 * m2)
 
 
 def masses_from_timing(inputs, ctx, k):

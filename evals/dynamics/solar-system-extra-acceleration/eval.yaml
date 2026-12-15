@@ -50,7 +50,7 @@ theory_laden:
     imposed extra rotation and refitted, and 'the result is then the limit of possible rotations that one
     can add without degrading the planetary residuals ... what is obtained is only an upper bound' (p.115).
     The table calls these numbers 1-sigma uncertainties and we score them as such, centred on zero.  The
-    other column (Pitjeva & Pitjev 2013, a direct fit, two to four times tighter for Mars, Earth and Saturn)
+    other column (Pitjeva & Pitjev 2013, a direct fit, tighter by factors of 1.4, 4 and 5 for Saturn, Mars and the Earth)
     is not used: its fitted central values are not on this machine."
   - "The authors of the table warn against this use.  'The direct interpretation of these quantities ... in
     terms of possible violation of general relativity is strongly discouraged' (p.115); the fits are

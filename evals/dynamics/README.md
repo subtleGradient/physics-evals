@@ -12,7 +12,7 @@ law with a patch.
     ./pe selftest -e 'dynamics/*'
     ./pe run -e 'dynamics/*' -t status-quo -t newton -t nordstrom -t einstein-aether -t einstein-aether-2008 -t brans-dicke -t mond-simple-mu -t asymmetric-tensor
     python3 -m unittest discover -s evals/dynamics/tests        # 23 tests, half a minute
-    python3 evals/dynamics/check_typed_numbers.py               # 61 typed entries against the PDFs
+    python3 evals/dynamics/check_typed_numbers.py               # 64 typed entries against the PDFs
     python3 evals/dynamics/score_table.py --answers             # the tables below
 
 ## The evals

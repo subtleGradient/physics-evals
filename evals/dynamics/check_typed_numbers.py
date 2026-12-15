@@ -90,6 +90,9 @@ def checks():
         ("dp", 21, f"ieclipse = {int(j['inclination_deg']['eclipse_modelling'][0])}◦ .{round(j['inclination_deg']['eclipse_modelling'][0] % 1 * 10)}±0◦ .{round(j['inclination_deg']['eclipse_modelling'][1] * 10)}", "eclipse inclination"),
         ("dp", 21, f"iscint = {int(j['inclination_deg']['scintillation'][0])}◦ .{round(j['inclination_deg']['scintillation'][0] % 1 * 10)}±0◦ .{round(j['inclination_deg']['scintillation'][1] * 10)}", "scintillation inclination"),
         ("dp", 6, "At least up to 1PN order for boost-invariant gravity theories", "mass ratio footnote"),
+        ("dp", 12, f"({j['distance_pc']['adopted'][0]} ± {j['distance_pc']['adopted'][1]} pc)", "adopted distance"),
+        ("dp", 34, f"{j['distance_pc']['vlbi_parallax'][0]} ± {j['distance_pc']['vlbi_parallax'][1]} pc and {j['distance_pc']['timing_parallax'][0]}+{j['distance_pc']['timing_parallax'][1]} -{j['distance_pc']['timing_parallax'][2]} pc", "two parallax distances"),
+        ("dp", 10, "DE436", "ephemeris"),
     ]
     s = load("sep_gdot_frames")
     t4 = s["will2014"]["ppn_limits_table_4"]

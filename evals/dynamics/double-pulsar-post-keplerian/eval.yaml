@@ -40,7 +40,7 @@ data:
     source: typed from arXiv:2112.06795 (Table IV, p.20; p.22); checked by evals/gravity/check_typed_numbers.py
     cite: "Kramer et al., Phys. Rev. X 11, 041050 (2021)"
   - path: data/dynamics-tests/binary_pulsars_extra.yaml
-    sha256: c3cabc7f474a626a6fda23c1d347e0f6f95734d47d76773a9158c6650aee148d
+    sha256: be6e7d023ffe9f1ca5f071992b0cb0ca1c0eeacdd6aad77088a53414ba857393
     source: typed from the same paper (cross-checks quoted below and used by the unit tests, no target); checked by evals/dynamics/check_typed_numbers.py
     cite: the same paper
 theory_laden:

@@ -29,7 +29,7 @@ data:
     source: typed from arXiv:1606.02744 (Table 2, Sec. 4.1) and arXiv:2112.06795 (Table IV, Eqs. 39-42); checked by evals/gravity/check_typed_numbers.py
     cite: "Weisberg & Huang, Astrophys. J. 829, 55 (2016); Kramer et al., Phys. Rev. X 11, 041050 (2021)"
   - path: data/dynamics-tests/binary_pulsars_extra.yaml
-    sha256: c3cabc7f474a626a6fda23c1d347e0f6f95734d47d76773a9158c6650aee148d
+    sha256: be6e7d023ffe9f1ca5f071992b0cb0ca1c0eeacdd6aad77088a53414ba857393
     source: typed from the same two papers (pages in the file); checked by evals/dynamics/check_typed_numbers.py
     cite: the same two papers
 theory_laden:
@@ -38,11 +38,12 @@ theory_laden:
     motion, Pb d mu^2 / c, and the difference of the Galactic accelerations of the pulsar and of the Sun
     along the line of sight.  Both come from astrometry and a model of the Galaxy, not from a theory of
     gravitational radiation.  B1913+16: -0.025(4)e-12 (1% of the effect; R0 = 8.34(16) kpc,
-    Theta0 = 240(8) km/s, a dispersion-based pulsar distance), which is what limits that test to 0.16%.
-    J0737-3039A: +1.72(15)e-16 and -3.40(25)e-16, net -1.68(11)e-16 (1.3e-4 of the effect; distance 735(60) pc
-    from a weighted mean of VLBI and timing parallaxes that disagree by 1.5 sigma).  The Galactic term uses
-    a Newtonian potential fitted to stellar kinematics with dark matter; a theory with a different Galactic
-    field at those places would correct differently, by amounts of the order of the correction itself."
+    Theta0 = 240(8) km/s, a pulsar distance from an earlier paper), which is what limits that test to 0.16%.
+    J0737-3039A: +1.72(15)e-16 and -3.40(25)e-16, net -1.68(11)e-16 (1.3e-4 of the effect; distance 735(60) pc,
+    a weighted mean of a VLBI parallax, 770(70) pc, and a timing parallax, 465(+134/-85) pc).  The Galactic
+    term is Newtonian gravity in a published mass model of the Milky Way (McMillan 2017); a theory with a
+    different Galactic field at those places would correct differently, by amounts of the order of the
+    correction itself."
   - "For J0737-3039A the authors also subtract 2.9(2)e-17 (0.4 sigma) for the mass the pulsar loses as it
     spins down, using a neutron-star radius range and a radius to moment-of-inertia relation.  The target
     is their 'change in the orbital period due to GW emission' (Eq. 44)."

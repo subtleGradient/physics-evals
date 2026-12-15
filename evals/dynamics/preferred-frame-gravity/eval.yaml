@@ -48,22 +48,24 @@ theory_laden:
     bounds as limits on coefficients of the parametrized post-Newtonian (PPN) metric: a metric theory, slow
     motion, weak fields, and a list of ten allowed potentials.  A theory that is not a metric theory, or
     whose frame effects are not of that form, cannot be asked this question and should abstain."
-  - "Which frame.  The analyses assume that the preferred frame is that of the cosmic microwave background,
-    through which the solar system moves at about 370 km/s (nearby pulsars similarly).  A theory whose medium
-    rests in another frame (say, that of the Galaxy or of the Sun) is bound more weakly, by the square of
-    the ratio of speeds for alpha_2 and by the ratio for alpha_1."
+  - "Which frame.  The coefficients multiply the velocity of the system 'relative to the mean rest frame of the
+    universe' (Will, p.47); turning an observed absence of an effect into a limit on a coefficient needs that
+    velocity, and the analyses take the frame of the cosmic microwave background (the solar system moves
+    through it at 370 km/s according to the paper used by lorentz/light-speed-isotropy).  A theory whose
+    medium rests in another frame (say, that of the Galaxy or of the Sun) is bound more weakly, by the
+    square of the ratio of speeds for alpha_2 and by the ratio for alpha_1."
   - "Limits as standard deviations.  Will's Table 4 prints a 'limit' per parameter with no central value and no
     confidence level; Oost et al. quote the pulsar limits on alpha_1 and alpha_2 'at 95% confidence' (1e-5 and
     1e-9, against Will's 7e-5 and 2e-9 from earlier analyses).  For the weak-field alpha_2 (the Sun's spin axis) Will's 2014
     table has no row; Jacobson's status report quotes 4e-7 from Will's earlier review and Oost et al. round
     it to 1e-7.  We use Will's numbers and Jacobson's 4e-7, each as one standard deviation around zero.  A theory is therefore failed only
     beyond five times a published limit."
-  - "How each limit was obtained.  alpha_1: a forced eccentricity ('orbital polarization') of the lunar orbit and
-    of the pulsar-white-dwarf binary PSR J1738+0333.  alpha_2 and xi: the spin axes of two solitary millisecond
-    pulsars have not precessed (pulse profiles stable over 15 years); for alpha_2 in the weak field, the Sun's
-    spin axis is still within a few degrees of the pole of the planetary orbits after 4.6 billion years, which
-    assumes it started aligned.  Each rests on a model of the system in which everything else is general
-    relativity."
+  - "How each limit was obtained (Will, Table 4 and pp.47-48).  alpha_1: 'orbital polarization' of the lunar
+    orbit and of the pulsar-white-dwarf binary PSR J1738+0333.  alpha_2 and xi: 'bounding torques on the
+    solitary millisecond pulsars B1937+21 and J1744-1134' (spin precession).  alpha_2 in the weak field:
+    'limiting the effects of any anomalous torque on the spinning Sun over the age of the solar system',
+    which presupposes how the Sun's axis was oriented at the start.  Each rests on a model of the system in
+    which everything else is general relativity."
   - "Neutron stars.  'Because these later bounds involve systems with strong internal gravity of the neutron
     stars, they should strictly speaking be regarded as bounds on strong field analogues of the PPN
     parameters' (Will, p.48).  The input 'regime' says which cases these are; a theory with body-dependent

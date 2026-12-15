@@ -23,4 +23,10 @@ j0737-3039a:
   inclination_deg:                             # p.21: determinations that do not use the Shapiro delay
     eclipse_modelling: [89.3, 0.1]
     scintillation: [88.1, 0.5]
+  distance_pc:                                 # p.12 and p.34
+    adopted: [735, 60]                         # weighted mean of the two parallaxes
+    vlbi_parallax: [770, 70]
+    timing_parallax: [465, 134, 85]            # value, +, -
+  galactic_potential: "p.23 and ref. [117]: P. J. McMillan, 'The mass distribution and gravitational potential of the Milky Way', MNRAS 465, 76 (2017)"
+  ephemeris: "p.10: 'All analyses used the DE436 solar-system ephemeris to transfer ToAs to the SSB frame'"
   mass_ratio_note: "p.6, footnote 5: the mass ratio is theory-independent 'at least up to 1PN order for boost-invariant gravity theories'"
