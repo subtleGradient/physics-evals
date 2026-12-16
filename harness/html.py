@@ -556,6 +556,10 @@ Hover over a cell for χ²/dof, σ and the flags on how the answer was produced.
 <input type="checkbox" id="headline-only" class="ctl"><label for="headline-only"> headline theories only</label>
 <input type="checkbox" id="counted-only" class="ctl"><label for="counted-only"> counted evals only</label>
 {board_table(board, rows)}
+<div class="pin"><p class="meta" style="margin-top:18px">The same numbers as text, with how each answer was produced (numbers carried, numbers fitted, probes):
+<a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>. What the words mean: <a href="docs/SCORING.md">docs/SCORING.md</a>.
+This page is rewritten by <code>./pe run</code> and <code>./pe report</code>; <code>tools/screenshot.sh</code> redraws its picture in the README.
+The red team's cheating fixtures are left out here; they are in the text scoreboard.</p></div>
 <script>{JS}</script>
 </body></html>
 """]
@@ -601,16 +605,20 @@ def screenshot(index=None, top_height=1900, limit=1_400_000, folder=None):
     columns = text.split("</thead>", 2)[1].count('<th class="th') if text.count("</thead>") >= 2 else 40
     rows = text.count("<tr")
     width = max(1640, 262 + 29 * columns + 40)
-    height = 1500 + 27 * rows + 600                                   # generous: the blank tail is trimmed below
+    height = 2200 + 36 * rows                                         # generous: the blank tail is trimmed below
     full = folder / "index_full.png"
-    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                    f"--screenshot={full}", f"--window-size={width},{height}", index.as_uri() if hasattr(index, "as_uri") else "file://" + str(index)],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
-    image = Image.open(full).convert("RGB")
-    pixels = image.load()
-    bottom = image.height - 1
-    while bottom > 0 and all(pixels[x, bottom] == (255, 255, 255) for x in range(0, image.width, 7)):
-        bottom -= 1
+    for _ in range(3):
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        f"--screenshot={full}", f"--window-size={width},{height}", index.as_uri() if hasattr(index, "as_uri") else "file://" + str(index)],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        image = Image.open(full).convert("RGB")
+        pixels = image.load()
+        bottom = image.height - 1
+        while bottom > 0 and all(pixels[x, bottom] == (255, 255, 255) for x in range(0, image.width, 7)):
+            bottom -= 1
+        if bottom < image.height - 8:                                 # the page ends inside the window
+            break
+        height *= 2
     image = image.crop((0, 0, image.width, min(image.height, bottom + 24)))
     # The top picture ends a dozen rows into the full board: the second black band at the left edge is the board's first pack row.
     bands, run = [], 0
