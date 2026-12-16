@@ -28,9 +28,16 @@ Part E  The other one-body flows, w0^2 = m/(4r) + k, and the same obstruction fo
 
 Nothing is fitted and no measurement is used.  Run:
     PYTHONHASHSEED=0 python3 theories/asymmetric-tensor-fork/derivations/two_bodies_post_newtonian.py
-(about two minutes with that seed; sympy's simplification times depend on the hash seed, the results do not).
+About two minutes on an idle machine with that seed.  Nearly all of it is sympy simplifying the l = 2 case of
+part C; that step took six minutes with another hash seed and more than eight on a loaded machine (the results do
+not depend on either).  With --quick the l = 2 case of part C is skipped and the run takes under a minute; part E
+contains it (k = 0, without the body's own quadrupole q) and is fast because it reduces the expressions by hand.
 """
+import sys
+
 import sympy as sp
+
+QUICK = "--quick" in sys.argv
 
 e, t, m, q = sp.symbols("e t m q", positive=True)
 
@@ -166,7 +173,7 @@ def perturbed(l):
     return first, zeroth, (a, b, A), P
 
 
-for l in (1, 2):
+for l in ((1,) if QUICK else (1, 2)):
     print("C. l = %d: a body of mass m in the field t (r^%d + q/r^%d) P_%d of distant matter, first order in t" % (l, l, l + 1, l))
     first, zeroth, (a, b, A), P = perturbed(l)
     print("   order t^0 (must vanish by B):", zeroth)
