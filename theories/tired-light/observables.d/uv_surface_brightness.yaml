@@ -1,0 +1,12 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/tolman-uv-surface-brightness, not counted).
+observables:
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    stated: false
+    module: modules/uv_surface_brightness.py
+    from: ["P1, P2: surface brightness per unit frequency does not depend on redshift", "P3: no evolution",
+           "the row's distance (c/H0) ln(1 + z) against the c z / H0 with which the eval's samples were selected; restated with the eval's two sensitivities"]
+    note: >
+      Our inference.  The samples of the eval are not matched in this row's geometry; the correction uses the
+      source's sensitivities far outside the range where they were measured, and the answer carries a stated
+      uncertainty of half the correction for that.

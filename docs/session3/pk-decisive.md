@@ -1,7 +1,7 @@
 # pk-decisive, session 3: the decisive tests for static universes and for MOND's external field
 
 Helper pk-decisive, 2026-12-16 (UTC). Sources: `~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies` and
-`~/Uploads/02a_, 02b_arxiv-modified-gravity-dark-sector/mond-aqual`. Seven evals, four of them counted; every eval was
+`~/Uploads/02a_, 02b_arxiv-modified-gravity-dark-sector/mond-aqual`. Eight evals, four of them counted; every eval was
 committed red (spec, error model, theory-laden list, selftest) before any theory was run against it.
 
 ## What was added
@@ -15,6 +15,7 @@ committed red (spec, error model, theory-laden list, selftest) before any theory
 | `galaxies/wide-binaries-chae2023` | Chae 2023 (arXiv:2305.04613), Table 2 | 2 | no: disputed | `binary.internal_acceleration_ratio` |
 | `galaxies/wide-binaries-banik2024` | Banik et al. 2024 (arXiv:2311.03436), Table 3 and Eq. 39 | 1 | no: disputed | `binary.internal_acceleration_ratio` |
 | `cosmology/tolman-surface-brightness` | Lubin & Sandage 2001 (arXiv:astro-ph/0106566), Eq. 7 | 2 | no: the verdict is set by an evolution assumption (settled with audit-evals-a before any run) | `cosmo.surface_brightness_dimming` |
+| `cosmology/tolman-uv-surface-brightness` | Lerner, Falomo & Scarpa 2014 (arXiv:1405.0275), Table 5 | 8 | no: the static side's own reduction, the mirror of the line above (the lead's word) | `cosmo.surface_brightness_matched_pairs` |
 
 Data are vendored under `data/supernova-time-dilation`, `data/firas-monopole`, `data/cassini-quadrupole`,
 `data/wide-binaries`, `data/tolman-surface-brightness`, each with a PROVENANCE.md. The two tables (Blondin's Table 3, Fixsen's Table 4) were extracted
@@ -26,10 +27,10 @@ Answers, all as additive files (a new `modules/<x>.py` and `observables.d/<x>.ya
 
 | row | files added | status declared |
 |---|---|---|
-| `status-quo` | time_dilation, cmb_spectrum, wide_binaries, external_field_quadrupole, surface_brightness | derived, chains written in the modules; the Tolman answer takes its evolution term from the eval and says so |
+| `status-quo` | time_dilation, cmb_spectrum, wide_binaries, external_field_quadrupole, surface_brightness, uv_surface_brightness (declines, with the reason) | derived, chains written in the modules; the Tolman answer takes its evolution term from the eval and says so |
 | `tired-light` | time_dilation, surface_brightness (derived from its postulates), sky_spectrum (postulated, `stated: false`: our inference) | one new `measured` parameter, transparent_to_redshift = 6.34, with its file |
-| `lerner-static-euclidean` | time_dilation (derived, `stated: false`), surface_brightness (its source's law, distance and statement on evolution) | |
-| `milne`, `rh-ct` | time_dilation, surface_brightness | derived; evolution term from the eval |
+| `lerner-static-euclidean` | time_dilation (derived, `stated: false`), surface_brightness and uv_surface_brightness (its source's law, distance and statement on evolution) | |
+| `milne`, `rh-ct` | time_dilation, surface_brightness, uv_surface_brightness (declines, with the reason) | derived; evolution term from the eval |
 | `mond` | external_field (wide binaries), solar_quadrupole (Cassini) | postulated: Milgrom's QUMOND field equation is adopted for the external-field effect and named; two check scripts in derivations/ |
 | `wien-1896`, `rayleigh-jeans` | sky_spectrum | their laws at the given temperature |
 
@@ -48,6 +49,7 @@ the interpolating function of the radial acceleration relation) were rows alread
 | saturn-external-field-quadrupole | PASS, 1.0σ | mond: FAIL, 8.4σ (2.8 × 10⁻²⁶ s⁻² against (3 ± 3) × 10⁻²⁷) |
 | wide-binaries-chae2023 (not counted) | FAIL, 9.4σ | mond: TENSION, 3.5σ |
 | wide-binaries-banik2024 (not counted) | PASS, 0.4σ | mond: FAIL, 13.8σ |
+| tolman-uv-surface-brightness (not counted) | OUT OF SCOPE (needs a size evolution of galaxies no row computes) | lerner-static-euclidean: PASS, χ² 9.03 for 8, by construction of the reduction. tired-light: FAIL, 9.1σ (its own distance law). milne, rh-ct: out of scope |
 | tolman-surface-brightness (not counted) | PASS, 2.6σ | milne, rh-ct: PASS, 2.7σ (marginal). lerner-static-euclidean: TENSION, 4.5σ. tired-light: TENSION, 5.0σ. With the evolution systematic uncorrelated between the bands: 0.7 to 1.0σ, 1.9σ, 3.1σ |
 
 Flags from the probes: `insensitive` on every answer that is a constant by derivation (aging rate 1 of the static
@@ -79,6 +81,8 @@ the new evals until the lead's full run; by reading, no file added here contains
 
 - That the Tolman eval refutes a static universe. It does not, and its README says so in its first line; the
   time-dilation evals carry that conclusion.
+- That the ultraviolet Tolman eval refutes expansion, or that the static row's pass there is a success: it is the
+  static side's own reduction of its own samples, and the expanding rows are out of scope in it.
 
 - That tired light "predicts" the FIRAS answer given here. Zwicky's hypothesis predates the background; the answer
   is the row's postulates plus two statements added by us (thermal emitters; transparency to z = 6.34), declared
@@ -132,9 +136,8 @@ not only at a0.
 
 ## What I would do next
 
-1. The static side's own Tolman data: Lerner, Falomo & Scarpa (arXiv:1405.0275), Table 5, eight matched pairs of
-   ultraviolet surface brightnesses (HUDF against GALEX) reduced in the static geometry. Scorable, uncounted for
-   the mirror-image reasons of the Lubin & Sandage eval; not built without the lead's word.
+1. One Tolman eval instead of two one-sided ones: it needs per-galaxy photometry for both papers' samples and a
+   size and luminosity evolution from a source that does not assume the answer (see the data list).
 2. `milne`, `rh-ct`, `eds`, `w0wa-cdm`, `timescape` on cmb.monopole_spectrum and cosmo.time_dilation (their owners).
 3. The status quo's own y and μ (reionization, clusters, Silk damping), so that a future spectrometer eval has
    a row that computes them.
@@ -148,3 +151,6 @@ not only at a0.
   one selection and one error cut applied to both would turn a disputed pair into one counted eval.
 - Hees, Folkner, Jacobson & Park 2014 (Phys. Rev. D 89, 102002), the primary Cassini paper.
 - The FIRAS monopole spectrum file with the channel covariance, and the 2009 recalibration of its temperature.
+- For the Tolman test: the per-galaxy tables behind Lubin & Sandage (their Papers I to III) and behind Lerner,
+  Falomo & Scarpa (HUDF and GALEX magnitudes, radii, redshifts), and a measured size-luminosity relation of
+  galaxies against redshift.

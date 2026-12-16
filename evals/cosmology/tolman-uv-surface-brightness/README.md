@@ -43,4 +43,26 @@ Written down before any theory was run against this eval.
   over a few tenths of a magnitude to more than two magnitudes; the sign of the resolution term is our reading.
 - `status-quo`, `milne`, `rh-ct`: out of scope, with the reason above as the cell's note.
 
-RESULTS_PLACEHOLDER
+## The run (2026-12-16 UTC, with probes), beside the expectations
+
+| row | answer (mag/arcsec², eight pairs) | verdict as scored | as expected? |
+|---|---|---|---|
+| lerner-static-euclidean | 0 for every pair | PASS, χ² = 9.03 for 8 (flag `insensitive`: a constant) | yes: the paper's 9.04; a pass by construction of the reduction |
+| tired-light | +0.43 to +1.19 | FAIL, χ² = 107.7, 9.1σ (flag `implied`); its stated uncertainty of half the correction is not part of the strict verdict | yes |
+| status-quo, milne, rh-ct | none | OUT OF SCOPE: needs the size evolution of disc galaxies at fixed ultraviolet luminosity, and the pairs are not matched samples in an expanding geometry | yes |
+
+What this says, and no more:
+
+- The static Euclidean hypothesis with d = c z/H0 reproduces its authors' reduction of their own samples.
+  That was known when the eval was written and could not have come out otherwise in this reduction.
+- Tired light with d = (c/H0) ln(1 + z) does not, if the paper's sensitivities can be stretched as far as the
+  conversion needs. The two static rows are told apart here by their distance laws, which is the one thing
+  this eval adds to the board.
+- Nothing is said about expansion. The measured differences are 2 to 5 mag smaller than the (1 + z)³ dimming;
+  an expanding model needs galaxies of a given ultraviolet luminosity to have been smaller by about
+  (1 + z)^1.5 in radius. Whether they were is a measurement and a calculation that are not on this machine.
+
+Together with [tolman-surface-brightness](../tolman-surface-brightness/README.md): each side's reduction of the
+Tolman test is passed by that side and says little about the other. What would make one counted eval of the
+two: per-galaxy photometry (magnitude, angular radius, redshift, band) for both samples, so that one selection
+can be made in each geometry, and a size-luminosity evolution taken from a source that does not assume the answer.

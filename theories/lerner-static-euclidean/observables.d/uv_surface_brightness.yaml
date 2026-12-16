@@ -1,0 +1,9 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/tolman-uv-surface-brightness, not counted).
+observables:
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/uv_surface_brightness.py
+    from: ["[H2], [H3] and r = R/d: surface brightness in AB units does not depend on redshift (arXiv:1405.0275, p.3)", "no evolution in size or luminosity (p.8)"]
+    note: >
+      zero for every pair.  The eval is the source's own reduction of its own samples, selected with this
+      row's distance law: a pass here is by construction of the reduction and is not counted.
