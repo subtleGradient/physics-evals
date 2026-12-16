@@ -71,5 +71,8 @@ observables:
     note: >
       Responds to the eval's handle through c13, which is what sets the speed of the tensor waves in this
       theory.  Neutron-star cases: weak-field value, with the unknown sensitivity term as sigma.
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The same theory as theories/einstein-aether at other couplings: the same claim.
+scope: [gravity, dynamics, cosmology, lorentz/free-fall-universality, lorentz/gw-polarization]
 references:
   - "T. Jacobson, 'Einstein-aether gravity: a status report', arXiv:0801.1547, Secs. 2, 4, 6 and Fig. 1"

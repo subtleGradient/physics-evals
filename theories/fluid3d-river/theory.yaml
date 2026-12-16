@@ -11,3 +11,6 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A draft of the continuum model: an inflowing fluid as gravity and light as its waves claims the solar system, gravity that moves and the Lorentz pack (README.md).
+scope: [gravity, dynamics, lorentz]

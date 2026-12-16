@@ -100,6 +100,9 @@ observables:
     module: modules/lorentz.py
     from: ["every mass scales with the same power of K (the model's assumption), so all bodies fall alike"]
     note: zero by assumption; does not respond to the eval's handle
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A refractive-index picture of gravity claims the solar system, gravity that moves and cosmology, and, being a statement about light in the vacuum, the whole Lorentz pack (Dicke 1957; Puthoff 2002; README.md).
+scope: [gravity, dynamics, cosmology, lorentz]
 references:
   - "R. H. Dicke, Rev. Mod. Phys. 29, 363 (1957), 'Gravitation without a principle of equivalence' (not on this machine; cited from memory)"
   - "H. E. Puthoff, Found. Phys. 32, 927 (2002), 'Polarizable-vacuum (PV) approach to general relativity' (not on this machine; cited from memory)"

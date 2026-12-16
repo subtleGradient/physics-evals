@@ -20,6 +20,9 @@ parameters:
       The Brans-Dicke coupling.  Not fitted: chosen of order one on purpose.  gravity/cassini-shapiro-delay
       bounds it from below (gamma - 1 = -1/(2 + omega), measured (2.1 +- 2.3)e-5: omega > 40,000, Will 2014
       p.42); dynamics/llr-nordtvedt gives omega > 1/(9e-4) ~ 1,100 at two sigma; dynamics/g-dot a few thousand.
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A scalar-tensor theory of gravity claims what general relativity claims: the solar system, gravity that moves, cosmology, free fall and the polarization of its waves; matter physics is as in relativity and is not its claim (Brans & Dicke 1961; README.md).
+scope: [gravity, dynamics, cosmology, lorentz/free-fall-universality, lorentz/gw-polarization]
 references:
   - "C. M. Will, arXiv:1403.7377: Sec. 3.3.2 and Table 3 (PPN parameters), p.46 (Nordtvedt parameter), Sec. 5.4 and Table 6 (binaries)"
   - "The original papers are not on this machine and are not used: every formula implemented is from Will's review or derived in derivations/."

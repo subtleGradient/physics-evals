@@ -15,3 +15,6 @@ observables:
     module: modules/freefall.py
     from: ["weight proportional to the number of nucleons Z + N", "inertia equal to the atomic mass"]
     note: eta(A, B) = 2 (b_A - b_B)/(b_A + b_B), b = (Z + N)/mass
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A rule for the gravitational force on matter claims gravity and free fall; only the free-fall comparator is implemented, so the gravity pack reads as no answer (README.md).
+scope: [gravity, lorentz/free-fall-universality]

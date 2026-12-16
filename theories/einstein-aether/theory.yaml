@@ -75,6 +75,9 @@ observables:
     note: >
       Responds to the eval's handle through c13, which is what sets the speed of the tensor waves in this
       theory.  Neutron-star cases: weak-field value, with the unknown sensitivity term as sigma.
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A covariant theory of gravity with a preferred frame claims the solar system, gravity that moves, cosmology, free fall and the polarization of its waves (Jacobson & Mattingly 2001; README.md).
+scope: [gravity, dynamics, cosmology, lorentz/free-fall-universality, lorentz/gw-polarization]
 references:
   - "T. Jacobson, 'Einstein-aether gravity: a status report', arXiv:0801.1547"
   - "J. Oost, S. Mukohyama and A. Wang, 'Constraints on Einstein-aether theory after GW170817', arXiv:1802.04303"

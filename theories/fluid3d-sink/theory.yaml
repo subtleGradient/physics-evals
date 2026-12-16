@@ -11,3 +11,6 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The first draft of the continuum model claims the same: gravity and light (README.md).
+scope: [gravity, dynamics, lorentz]
