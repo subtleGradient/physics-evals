@@ -164,16 +164,22 @@ class PageWithDistinct(unittest.TestCase):
         cls.board = cls.page.split('<table class="board"', 1)[1]
         cls.summary = cls.page.split('<table class="summary"', 1)[1].split("</table>", 1)[0]
 
-    def test_order_is_by_what_differs_not_by_kind(self):
+    def test_order_never_flatters_by_position(self):
+        # The status quo, its parts, rows with a firm pass of their own, the other theories by closeness, rows built here,
+        # then the fixtures with the patchwork first.
         names = [row["theory"] for row in html.ordered_theories(self.data)]
-        self.assertEqual(names, ["status-quo", "general-relativity", "told-more-knows-less", "lean-rival", "_oracle", "_patchwork", "_noise"])
+        self.assertEqual(names, ["status-quo", "general-relativity", "lean-rival", "told-more-knows-less", "_patchwork", "_oracle", "_noise"])
+        built = dict(self.data, theories=[dict(row, built_here=row["theory"] == "lean-rival") for row in self.data["theories"]])
+        names = [row["theory"] for row in html.ordered_theories(built)]
+        self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))
 
     def test_frontier_runs_through_what_differs(self):
         rows = html.ordered_theories(self.data)
         # The rival only repeats the status quo and the part of the status quo is no candidate: neither is on the frontier.
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "closeness")], ["status-quo"])
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "firm")], ["status-quo"])
-        self.assertEqual(html.scores(rows[3], "status-quo", "closeness"), (50.0, 0.0))
+        by_name = {row["theory"]: row for row in rows}
+        self.assertEqual(html.scores(by_name["lean-rival"], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
         self.assertIn("solid</b> = what the theory adds", self.page)

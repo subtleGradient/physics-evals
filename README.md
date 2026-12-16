@@ -43,13 +43,16 @@ Both pictures are screenshots of [index.html](index.html), a single self-contain
 `./pe report --screenshot` (or `tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
 [scoreboard/index_full.png](scoreboard/index_full.png). From top to bottom:
 
+- **What this run shows**: a few sentences written by hand after the run, and the words the page uses.
 - **The Pareto frontiers.** What a theory scores against the bits it had to be told (numbers in its source, declared
-  parameters, numbers fitted at run time). Up and to the left is better. The first panel counts firm passes of the strict
-  test; the second is closeness, the share of the measured digits reproduced, an unanswered question counting as zero.
-  A solid marker is what a theory says that the status quo does not; the hollow marker joined to it includes the answers
-  that are identical to the status quo's, borrowed or re-derived. The dashed line runs through the solid markers.
-- **One row per theory**, with one heat-coloured cell per pack and the firm passes out of the evals of the pack. The
-  blue-grey columns count only the answers that differ from the status quo's, and the rows are ordered by them.
+  parameters, numbers fitted at run time; universal constants are free for every row). Up and to the left is better. The
+  first panel counts firm passes of the strict test; the second is closeness. A solid marker is what a theory adds: its
+  own answers that pass where the status quo is silent or does worse. The faint hollow marker above it counts every
+  answer, including those borrowed from or identical to the status quo's, which show consistency and are not a result of
+  the theory. The fixture `_patchwork` marks where a union of published theories with no idea behind it lands.
+- **One row per theory**, with one heat-coloured cell per pack and the firm passes out of the evals of the pack. Order: the
+  status quo, its parts, the rows with a firm pass of their own that the status quo lacks, the other published theories,
+  then the rows built in this repository next to the fixtures they are to be read against.
 - **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, yellow-green with
   "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in percent. A paler cell marked "=" is not the
   theory's own answer (identical to the status quo's, or borrowed from another theory): it shows consistency and cannot

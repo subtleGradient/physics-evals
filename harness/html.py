@@ -62,20 +62,25 @@ def _breadth(row):
 
 
 def ordered_theories(board):
-    """The status quo, then its parts, then every other real theory by the headline measure (firm passes on answers that differ
-    from the status quo's, ties by the closeness of those answers), then the fixtures.  Kind is a colour, not an order.
+    """The status quo; its parts; the rows with a firm pass of their own that the status quo lacks; every other published
+    theory by closeness; the rows built in this repository; the fixtures, the patchwork first.  Rows built here come last
+    among the theories, next to the fixture they are to be read against, so that position never flatters them.
     The red team's cheats are not on this page."""
     reference = board.get("reference")
     rows = [row for row in board.get("theories", []) if not row["theory"].startswith("_cheat_")]
 
     def key(row):
-        if row["theory"] == reference:
+        name = row["theory"]
+        if name == reference:
             return (0, 0.0, 0.0, "")
         if _kind(row) == "status-quo-part":
-            return (1, -_breadth(row), 0.0, row["theory"])
+            return (1, -_breadth(row), 0.0, name)
         if _kind(row) == "fixture":
-            return (3, -_breadth(row), 0.0, row["theory"])
-        return (2, -solid(row, reference, "firm"), -solid(row, reference, "closeness"), row["theory"])
+            return (5, 0.0 if name == "_patchwork" else 1.0, -_breadth(row), name)
+        own = solid(row, reference, "firm") or 0.0
+        if own > 0:
+            return (2, -own, -_breadth(row), name)
+        return (4 if row.get("built_here") else 3, -_breadth(row), 0.0, name)
 
     return sorted(rows, key=key)
 
@@ -170,7 +175,7 @@ def _marker(x, y, colour, filled, edge=False):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#fff" fill-opacity="0.7" stroke="{colour}" stroke-width="1.6"/>'
 
 
-def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit="%", axis="unified closeness: mean over packs, out of scope = 0",
+def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit="%", axis="closeness over all packs: mean over packs, out of scope = 0",
                width=770, height=610):
     """One panel: what a theory scores against the bits it had to be told.
 
@@ -300,7 +305,7 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         colour = KIND_COLOUR[kind]
         total, distinct = scores(row, reference, metric)
         versus = row.get("versus_reference") or {}
-        title = f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%, firm passes {row.get('counted_PASS', 0)} of {_counted(row)}, told {_bits(_told(row))} bits"
+        title = f"{name} ({row.get('kind')}): closeness over all packs {100 * _breadth(row):.1f}%, firm passes {row.get('counted_PASS', 0)} of {_counted(row)}, told {_bits(_told(row))} bits"
         if distinct is not None and kind != "status-quo-part":
             title += (f"; with only the answers that differ from the status quo's: {distinct:.1f}%" if metric == "closeness"
                       else f"; of them {distinct:.0f} on answers that differ from the status quo's")
@@ -316,10 +321,12 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
             y = y_hollow
             shapes.append(f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
         else:
+            # The hollow marker (every answer, borrowed ones included) is drawn faint: it is consistency, not a result.
+            faint = ' opacity="0.38"' if kind != "status-quo-part" else ' opacity="0.7"'
             if y_solid is not None and y_hollow is not None:
-                shapes.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y_solid:.1f}" y2="{y_hollow:.1f}" stroke="{colour}" stroke-width="1.1"/>')
+                shapes.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y_solid:.1f}" y2="{y_hollow:.1f}" stroke="{colour}" stroke-width="1.0" stroke-dasharray="2 3"{faint}/>')
             if y_hollow is not None:
-                shapes.append(_marker(x, y_hollow, colour, False))
+                shapes.append(f'<g{faint}>{_marker(x, y_hollow, colour, False)}</g>')
             if y_solid is not None:
                 shapes.append(_marker(x, y_solid, colour, True, name in on_edge))
         out.append(f'<g>{"".join(shapes)}<title>{_esc(title)}</title></g>')
@@ -328,7 +335,9 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         weight = ' font-weight="bold"' if name in on_edge or name == "_patchwork" else ""
         style = ' font-style="italic"' if _kind(row) == "fixture" else ""
         colour = "#111" if name == "_patchwork" else KIND_COLOUR[_kind(row)]
-        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{colour}"{weight}{style}>{_esc(text)}</text>')
+        strong = name in on_edge or name == "_patchwork" or name == reference or (solid(row, reference, metric) or 0.0) > 0.0
+        fade = "" if strong else ' fill-opacity="0.55"'
+        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{colour}"{weight}{style}{fade}>{_esc(text)}</text>')
     out.append("</svg>")
     key = "; ".join(f"{index + 1} {name}" for index, name in enumerate(numbered))
     return "\n".join(out), [row["theory"] for row in edge], key
@@ -371,7 +380,7 @@ def summary_table(board, rows):
     reference = board.get("reference")
     differ = "only the row&#39;s own counted answers on evals where the status quo is silent or gets a worse verdict (not identical, not borrowed, not flagged)"
     head = ['<th class="name" data-sort="text">theory</th>',
-            '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>',
+            '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">closeness over<br>all packs</th>',
             f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness<br>the row adds</th>',
             '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
@@ -468,7 +477,7 @@ def board_table(board, rows):
     head = ['<th class="corner">eval <span>↓</span> &nbsp; theory <span>→</span><small>cell: closeness in %, and σ when the eval has 3 numbers or fewer</small></th>']
     for row in rows:
         name, kind = row["theory"], _kind(row)
-        title = f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%. {row.get('summary', '')}"
+        title = f"{name} ({row.get('kind')}): closeness over all packs {100 * _breadth(row):.1f}%. {row.get('summary', '')}"
         head.append(f'<th class="th{hidden[name]}" style="border-bottom-color:{KIND_COLOUR[kind]}" title="{_esc(title)}"><div>{_esc(name)}</div></th>')
     body = []
     by_pack = {}
@@ -508,7 +517,7 @@ CSS = """
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
 .pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
-ul.findings{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:3px 0}
+ul.findings,ul.gloss{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0;font-size:13px;color:#222}
 h2{font-size:18px;margin:30px 0 6px;border-top:2px solid #111;padding-top:10px}
 p{margin:6px 0;max-width:1180px}
 .meta{color:#555;font-size:12.5px}
@@ -638,6 +647,7 @@ def findings():
 
     def inline(text):
         text = _esc(text)
+        text = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', text)
         text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
         return re.sub(chr(96) + r"(.+?)" + chr(96), r"<code>\1</code>", text)
 
@@ -685,18 +695,23 @@ def render(board):
 <p class="meta">Run of {_esc(board.get("generated", "?"))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
 {len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals, {counted} of them counted, in {len(packs)} packs ·
 generated by <code>./pe report</code>; this file fetches nothing.</p>
-<p>Every theory is asked the same questions through the same interface and never sees the answers. <b>Closeness</b> is the share of the
-measured bits an answer reproduces (0 to 100%). The <b>strict verdict</b> is a χ² test that takes the prediction as exact.
-A question a theory does not answer is <b>out of scope</b>: it is drawn dark and hatched, and it scores zero, so a theory that covers
-one corner of physics cannot look better than it is. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.
-A theory is also charged for what it had to be told: the numbers in its source, its declared parameters and the numbers it fits at run time.</p>
+<p>Every theory is asked the same questions through the same interface and never sees the answers. The words used on this page:</p>
+<ul class="gloss">
+<li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …). An eval is <b>counted</b> unless its data are already counted by another eval or its errors are not yet to be trusted; the others are shown dimmed.</li>
+<li><b>Firm pass</b>: a strict χ² test that takes the prediction as exact does not exclude the answer, and would not with errors 10% smaller. Read this number first.</li>
+<li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%, and an answer worse than a blind guess scores below zero. It is generous to wrong answers.</li>
+<li><b>Out of scope</b>: the theory gives no answer. Drawn dark and hatched; scores zero, so a theory that covers one corner of physics is shown as covering one corner. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.</li>
+<li><b>Bits told</b>: what a theory had to be told beyond the universal constants (G, c, ħ and the like are free for every row): 3.3 bits per digit of each number in its source and each declared parameter, ten bits per number it fits at run time. A row is charged only for what it uses.</li>
+<li><b>Fixture</b>: not a theory. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them.</li>
+</ul>
+<p class="meta">In full: <a href="docs/SCORING.md">docs/SCORING.md</a>. The same numbers as text: <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p>
 
 {findings()}
 <h2>Pareto frontiers: how much is reproduced against how much had to be told</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
 <div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
-<b>solid</b> = what the theory adds: its own answers that pass (or, for closeness, are at least in tension) where the status quo is silent or does worse, not borrowed, not fitted to the same data, not on an eval added because the answer was known; <b>hollow</b> = every answer, including those identical to the status quo's (borrowed or re-derived).
+<b>solid</b> = what the theory adds: its own answers that pass (or, for closeness, are at least in tension) where the status quo is silent or does worse, not borrowed, not fitted to the same data, not on an eval added because the answer was known. <b>Faint and hollow</b> = every answer, including those borrowed from or identical to the status quo's: consistency with the status quo, not a result of the theory. The status quo is the reference and is drawn at its total.
 The parts of the status quo are hollow only.</span></div>
 <div class="panels">
 <figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.

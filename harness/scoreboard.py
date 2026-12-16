@@ -111,6 +111,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
+        "built_here": bool(manifest.get("built_here")),
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
