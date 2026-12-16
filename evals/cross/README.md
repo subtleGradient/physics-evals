@@ -12,7 +12,7 @@ The pack has two evals with data and one slot that is skipped on every run until
 | eval | sectors needed in one formula | state |
 |---|---|---|
 | [big-g-matter-wave](big-g-matter-wave/) | the gravitational potential of a source inside the wave equation of one atom on two paths | counted; one case: the G read by the Florence rubidium gradiometer (2013) against the mean of 16 measurements with macroscopic bodies, error 193 ppm including the scatter of the macroscopic set |
-| [primordial-helium](primordial-helium/) | the expansion rate of a radiation-filled universe (gravity), the weak rates between neutrons and protons (particle), the binding of the deuteron (nuclear) | counted; one case: 4 n_He / n_b = 0.2449 ± 0.0040 (Aver et al. 2015 as quoted by Planck 2018) from the baryon density, the radiation temperature and the neutron lifetime |
+| [primordial-helium](primordial-helium/) | the expansion rate of a radiation-filled universe (gravity), the weak rates between neutrons and protons (particle), the binding of the deuteron (nuclear) | counted; one case: 4 n_He / n_b = 0.2486 ± 0.0039 (random-effects combination of the three analyses quoted by Planck 2018, which disagree) from the baryon density, the radiation temperature and the neutron lifetime |
 | [white-dwarf-mass-radius](white-dwarf-mass-radius/) | quantum statistics of electrons, special relativity, gravity | slot, skipped: no measured mass and radius on this machine |
 
 The observable is in [OBSERVABLES.md](OBSERVABLES.md). The checks of the status quo's calculation that need no

@@ -10,16 +10,21 @@ the weak interaction (particle). The temperature at which the deuteron survives,
 Change the law of any one and the number changes. General relativity alone, the Standard Model alone and a nuclear model
 alone each lack two of the three.
 
-**Data.** 4 n_He / n_b = 0.2449 ± 0.0040 (Aver et al. 2015), as quoted in Sec. 7.6.1 of Planck 2018 results VI
-(arXiv:1807.06209, PDF page 52). Typed in [data/primordial-abundances/planck2018_sec76.yaml](../../../data/primordial-abundances/planck2018_sec76.yaml),
+**Data.** Three analyses of the helium lines of metal-poor H II regions, as quoted in Sec. 7.6.1 of Planck 2018 results
+VI (arXiv:1807.06209, PDF page 52): Aver et al. (2015) 0.2449 ± 0.0040, Peimbert et al. (2016) 0.2446 ± 0.0029, Izotov et
+al. (2014) 0.2551 ± 0.0022. The target is their random-effects combination, **0.2486 ± 0.0039**. Typed in [data/primordial-abundances/planck2018_sec76.yaml](../../../data/primordial-abundances/planck2018_sec76.yaml),
 with the page and the sentences in [PROVENANCE.md](../../../data/primordial-abundances/PROVENANCE.md). The abundance papers
 themselves are not on this machine. Inputs: ω_b h² = 0.02237 (Planck 2018 Table 2) turned into 4.20 × 10⁻²⁸ kg/m³; T₀ =
 2.7255 K; τ_n = 880.2 s (the value the source uses); the deuteron's binding 2.2245662 MeV (AME2020).
 
-**The analyses disagree, and the eval says so instead of hiding it.** The same page quotes Peimbert et al. (0.2446 ±
-0.0029, consistent) and Izotov et al. (0.2551 ± 0.0022, "2.2 σ to 2.9 σ" from the other two, attributed to modelling).
-The eval scores the analysis the source takes as its baseline, with its published error and no floor; the table below
-gives each row's distance from all three.
+**The analyses disagree, and which one is scored would decide the verdict.** Izotov et al. is "2.2 σ to 2.9 σ" from the
+other two, and the source says the standard prediction is in "3.6–3.8 σ tension" with it. The first version of this eval
+(commit 289f85c) scored Aver et al. alone, because the source calls it the more conservative. The reviewer objected: that
+chooses the verdict by choosing the reduction. Before any theory was run through the harness the target was changed to
+the combination of all three by the rule already used for big G (DerSimonian and Laird, [../_shared.py](../_shared.py)):
+χ² about the weighted mean 10.4 for 2 degrees of freedom, between-analysis scatter τ = 0.0060, mean 0.2486, standard
+error 0.0039. The three are not independent (overlapping objects), so τ is a lower bound on what is unrecognized. The table
+below gives each row's distance from each analysis as well.
 
 **What the eval can and cannot show.**
 
@@ -28,11 +33,25 @@ gives each row's distance from all three.
 - It cannot distinguish theories that share the hot big bang with general relativity and the Standard Model.
 - The baryon density handed out is a product of a ΛCDM fit to the microwave background. A rival cosmology may contest it;
   a row that answers with a baryon density of its own is answering another question and should say so.
-- One number. No holdout. The error of the measurement is itself in dispute (Izotov et al.).
+- One number. No holdout. The wide error of the combination favours every row that lands between 0.237 and 0.260: the
+  eval separates "a quarter of the nucleons" from rows that give no helium or twice as much. It does not test the third
+  decimal.
+- Who can earn the cell: a row that borrows the status quo's calculation or gives its number is drawn as a twin and does
+  not count. A row with another expansion law or another weak interaction passes or fails on its own. Rows that should
+  decline: general relativity alone, the Standard Model alone, a nuclear model alone, a cosmology with no hot dense phase.
 - Deuterium (10⁵ D/H = 2.527 ± 0.030, Cooke et al. 2018, typed in the same file) is the sharper test of the baryon
   density and is not asked: it needs the network of nuclear reaction rates, which are measured cross sections that are
   not on this machine.
 
 **Theory-laden.** See `theory_laden` in [eval.yaml](eval.yaml).
 
-**Scores.** None yet: this is the red commit. No theory answers `cosmo.primordial_helium`.
+**Order of events, for the record.** The status quo's module ([nucleosynthesis.py](../../../theories/status-quo/modules/nucleosynthesis.py))
+states an uncertainty of its own, which enters the score, so it matters when its choices were made. The fusion rate is set
+to one tenth of the unitarity bound with the range from one hundredth to the bound propagated to the uncertainty; those
+three numbers were in the first run of the module and have not been changed since. That first run was a prototype outside
+the repository at 20:28 PST on 2026-12-15 and gave 0.2436, one minute before the reviewer asked for the target to be
+changed from Aver et al. (0.2449) to the combination (0.2486). The author therefore knew the module's number when the
+target was changed; the change moved the target away from the module's answer, not towards it. The module and the new
+target are committed together in the commit that contains this paragraph, before the module was run through the harness.
+
+**Scores.** None yet: no theory has been run through the harness.

@@ -1,5 +1,6 @@
-"""One case: the primordial helium nucleon fraction (Aver et al. 2015 as quoted by Planck 2018), from the baryon
-density today, the temperature of the microwave background, the neutron lifetime and the deuteron's binding."""
+"""One case: the primordial helium nucleon fraction, the random-effects combination of the three analyses quoted
+by Planck 2018, from the baryon density today, the temperature of the microwave background, the neutron lifetime
+and the deuteron's binding."""
 import csv
 import math
 
@@ -42,14 +43,16 @@ def build(ctx):
                 "neutron_lifetime_s": lifetime * lifetime_scale, "deuteron_binding_energy_mev": binding,
                 "neutrino_families": families}
 
-    scored = helium["aver2015"]
+    # The three analyses disagree; none is preferred.  DerSimonian and Laird's combination (../_shared.py).
+    mean, error, tau = ctx.pack_module().random_effects([m["value"] for m in helium.values()], [m["sigma"] for m in helium.values()])
     case = {
-        "id": "helium-aver2015",
+        "id": "helium-three-analyses-combined",
         "inputs": question(),
-        "targets": {"helium_nucleon_fraction": scored["value"]},
-        "sigma": {"helium_nucleon_fraction": scored["sigma"]},
+        "targets": {"helium_nucleon_fraction": mean},
+        "sigma": {"helium_nucleon_fraction": error},
         "meta": {"omega_b_h2": cmb["omega_b_h2"]["value"], "critical_density_h100_kg_m3": critical_density_h100(),
-                 "other_analyses_not_scored": {name: [m["value"], m["sigma"]] for name, m in helium.items() if name != "aver2015"},
+                 "random_effects_mean": mean, "random_effects_error": error, "tau": tau,
+                 "analyses": {name: [m["value"], m["sigma"]] for name, m in helium.items()},
                  "professional_codes": {p["code"]: p["value"] for p in source["helium"]["standard_predictions"]}},
     }
     probes = [{"inputs": question(*scales), "n": {"helium_nucleon_fraction": 1}} for scales in OFF_GRID]

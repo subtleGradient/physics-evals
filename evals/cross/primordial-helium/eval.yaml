@@ -1,5 +1,5 @@
 id: cross/primordial-helium
-title: The fraction of nucleons bound in helium-4 before the first stars, from the baryon density, the radiation temperature and the neutron lifetime (Aver et al. 2015, as quoted by Planck 2018)
+title: The fraction of nucleons bound in helium-4 before the first stars, from the baryon density, the radiation temperature and the neutron lifetime (three analyses of 2014 to 2016 as quoted by Planck 2018, combined)
 question: >
   The universe today holds the stated mass density of baryons and black-body radiation at the stated
   temperature.  A free neutron lives for the stated time, the deuteron is bound by the stated energy, and
@@ -21,8 +21,10 @@ scoring:
   kind: gaussian
   pass: {p_min: 0.0027}
   note: >
-    One number, 0.2449 +- 0.0040, the published error.  The prior runs from no helium to nothing but helium.
-    Two other analyses are carried in the case's meta and in the README and are not scored (see theory_laden).
+    One number: the random-effects combination of the three analyses the source quotes, 0.2486 +- 0.0039
+    (between-analysis scatter tau = 0.0060; see theory_laden).  The prior runs from no helium to nothing but
+    helium.  The three analyses are carried in the case's meta, and the README gives each row's distance from
+    each of them.
 holdout_fraction: 0.0
 probes:
   jitter: {inputs: [neutron_lifetime_s, baryon_density_kg_m3], rel: 0.02, cases: 1}
@@ -57,21 +59,28 @@ theory_laden:
     dwarf galaxies poor in heavy elements and extrapolated to zero heavy-element content, with models of the
     line emissivities, of collisional excitation, of underlying stellar absorption and of dust.  The assumption
     is that stars only add helium, in step with oxygen."
-  - "The analyses disagree.  The source quotes three: Aver et al. 0.2449 +- 0.0040, Peimbert et al. 0.2446 +-
-    0.0029 and Izotov et al. 0.2551 +- 0.0022, the last '2.2 sigma to 2.9 sigma' from the other two, and says
-    the differences are 'caused by modelling differences' and raise 'the issue ... of whether the systematic
-    errors are accurately incorporated in the quoted uncertainties'.  The eval scores the one the source adopts
-    as its baseline, Aver et al., with its published error, and no floor.  The README reports every row's
-    distance from the other two as well.  A row that passes against Aver et al. and lies 4 sigma from Izotov
-    et al. has passed a measurement whose error is itself in dispute: that is the state of the data."
+  - "The analyses disagree, and which one is scored would decide the verdict.  The source quotes three: Aver et
+    al. 0.2449 +- 0.0040, Peimbert et al. 0.2446 +- 0.0029 and Izotov et al. 0.2551 +- 0.0022, the last '2.2
+    sigma to 2.9 sigma' from the other two; it says the differences are 'caused by modelling differences' and
+    raise 'the issue ... of whether the systematic errors are accurately incorporated in the quoted
+    uncertainties', and that the standard prediction is in '3.6-3.8 sigma tension' with Izotov et al.  The
+    first version of this eval (commit 289f85c) scored Aver et al. alone because the source calls it the more
+    conservative; the reviewer (audit-evals-a) objected that this chooses the verdict by choosing the
+    reduction, and the eval was changed before any theory was run through the harness.  The target is now the
+    random-effects combination of the three printed values (DerSimonian and Laird, written out in
+    evals/cross/_shared.py, the same rule as cross/big-g-matter-wave): chi-squared about the weighted mean 10.4
+    for 2 degrees of freedom, tau = 0.0060, mean 0.2486, standard error 0.0039.  No analysis is preferred.  The
+    three are not independent (overlapping H II regions and, for two of them, largely the same spectra), so
+    tau is a lower bound on what is unrecognized."
   - "Second-hand.  The three abundance papers are not on this machine; the numbers are as the Planck paper
     prints them."
   - "The baryon density is not theory-free.  omega_b h^2 = 0.02237 comes from a fit of flat Lambda-CDM to the
     acoustic peaks of the microwave background (Planck 2018, Table 2), and is turned into kg/m^3 with the
     measured G (the critical density for H0 = 100 km/s/Mpc).  That fit itself takes the helium abundance from
     standard nucleosynthesis, a mild circularity (helium changes the damping tail).  A rival cosmology would
-    contest this input; it is handed to every row alike, and a row that needs another baryon density should
-    say so and is then answering a different question.  The answer depends on it weakly in the standard
+    contest this input; it is handed to every row alike as an input, a row with another expansion history may
+    contest it, and its note must say whether it answered with the density given or with one of its own (it is
+    then answering a different question).  The answer depends on it weakly in the standard
     calculation (about 0.04 per cent per per cent) and strongly in a coasting universe."
   - "Assumed between then and now: baryons are conserved, and the photons of today are those left after the
     electron-positron pairs annihilated, so that baryons per photon is the same today as when the nuclei formed."
@@ -88,7 +97,13 @@ theory_laden:
   - "Who is favoured by this eval existing: the hot big bang with general relativity and the Standard Model,
     which predicted a helium abundance near a quarter before it was measured well.  A theory without a hot
     dense phase has no answer.  A theory with another expansion law at a temperature of 1 MeV to 0.05 MeV gets
-    another number, and this is the only eval on the board that reaches that epoch."
+    another number, and this is the only eval on the board that reaches that epoch.  The combination's wide
+    error favours every row that lands between 0.237 and 0.260: the eval separates 'a quarter of the nucleons'
+    from rows that give no helium or twice as much, and does not test the third decimal.  Who can earn the
+    cell: a row whose answer is the status quo's calculation (borrowed, or the same number) is drawn as a twin
+    and does not count; a row with another expansion law or another weak interaction can pass or fail on its
+    own.  Rows that should decline: general relativity alone (no weak interaction, no nuclei), the Standard
+    Model alone (no expansion), a nuclear model alone, and any cosmology without a hot dense phase."
 status_quo_note: >
   Neutrons and protons are kept in balance by the weak interaction until the expansion outruns it near 0.8
   MeV; the neutrons left then decay until the deuteron survives the radiation, near 0.07 MeV, after which

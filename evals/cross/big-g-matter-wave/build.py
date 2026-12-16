@@ -1,8 +1,10 @@
 """One case: the constant of gravitation read by a cold-atom gravity gradiometer, given the constant read by
 macroscopic test bodies.  The reference value and the error floor come from the macroscopic set alone, by the
-random-effects estimate written out below; nothing here depends on any theory's answer."""
+random-effects estimate written out in ../_shared.py; nothing here depends on any theory's answer."""
 import csv
+import importlib.util
 import math
+from pathlib import Path
 
 import yaml
 
@@ -18,25 +20,16 @@ def independent_rows(table):
     return [row for row in table["rows"] if row[0] not in skip]
 
 
-def weighted_mean(values, sigmas):
-    weights = [1.0 / s ** 2 for s in sigmas]
-    mean = sum(w * v for w, v in zip(weights, values)) / sum(weights)
-    chi2 = sum(w * (v - mean) ** 2 for w, v in zip(weights, values))
-    return mean, math.sqrt(1.0 / sum(weights)), chi2
+def _pack_shared():
+    """evals/cross/_shared.py, loaded by path so that the tests can import this file without the harness."""
+    spec = importlib.util.spec_from_file_location("pe_pack_cross_shared", Path(__file__).resolve().parents[1] / "_shared.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def random_effects(values, sigmas):
-    """DerSimonian and Laird's moment estimate.  Each experiment is G + b_i + e_i, with e_i its stated error and
-    b_i an unrecognized error of variance tau^2 common in size to the kind of experiment.  Returns the mean, its
-    standard error, and tau."""
-    n = len(values)
-    mean, _, q = weighted_mean(values, sigmas)
-    weights = [1.0 / s ** 2 for s in sigmas]
-    c = sum(weights) - sum(w * w for w in weights) / sum(weights)
-    tau2 = max(0.0, (q - (n - 1)) / c)
-    star = [1.0 / (s ** 2 + tau2) for s in sigmas]
-    mean_star = sum(w * v for w, v in zip(star, values)) / sum(star)
-    return mean_star, math.sqrt(1.0 / sum(star)), math.sqrt(tau2)
+weighted_mean = _pack_shared().weighted_mean
+random_effects = _pack_shared().random_effects          # DerSimonian and Laird; written out in ../_shared.py
 
 
 def reference(data):
