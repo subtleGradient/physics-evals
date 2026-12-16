@@ -1,0 +1,25 @@
+name: newton-sound
+version: "0.1"
+kind: historical
+summary: >
+  Newton's theory of sound (Principia, Book II, Propositions 48 to 50): pulses travel through an elastic
+  fluid whose pressure is proportional to its density (Boyle's law) at the speed sqrt(pressure/density).
+  The compressions are taken to happen at constant temperature.  It gave 979 feet per second for air
+  against a measured 1142, and stood for over a century until Laplace made the compressions adiabatic.
+  Kept as the famous wrong answer that the sound-speed eval must rank below thermodynamics.  It says
+  nothing else.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  fluid.sound_speed:
+    status: derived
+    module: modules/sound.py
+    from: ["Newton's second law for a slab of fluid", "Boyle's law: the elastic force of the fluid is proportional to its density", "compressions at constant temperature (implicit in using Boyle's law)"]
+    note: >
+      w = sqrt(p / rho).  Low by sqrt(cp/cv) in a dilute gas.  In a liquid the premise fails (pressure is not
+      proportional to density) and the answer is two orders of magnitude too small; the theory has no way to
+      know, and answers.
+references:
+  - "I. Newton, Philosophiae Naturalis Principia Mathematica (1687), Book II, Section VIII, Propositions 48-50"
+  - "P. S. Laplace, Ann. Chim. Phys. 3 (1816) 238 (the correction)"
