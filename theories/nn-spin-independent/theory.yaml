@@ -21,6 +21,9 @@ observables:
     module: modules/nuclear.py
     from: [zero-range spin-independent force, bound state at the deuteron energy]
     note: "sigma = 4 pi / (k^2 + gamma^2), gamma^2 = 2 mu B_d / hbar^2; nothing fitted"
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A model of the neutron-proton force at low energy, fixed by the deuteron; it claims the n-p cross section and nothing else (Wigner 1933; Bethe & Peierls 1935; README.md).
+scope: [nuclear/np-total-cross-section]
 references:
   - E. Wigner, Z. Phys. 83, 253 (1933)
   - H.A. Bethe and R. Peierls, Proc. R. Soc. A 149, 176 (1935)

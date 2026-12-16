@@ -22,6 +22,9 @@ observables:
     status: fitted
     module: modules/particle.py
     note: sigma = X s^epsilon + Y s^-eta, with Y different for pp and pbar-p
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Regge-pole exchange claims high-energy hadronic cross sections; on this board, the total cross section eval (Donnachie & Landshoff 1992; README.md).
+scope: [particle/total-cross-section-pp]
 references:
   - "A. Donnachie and P. V. Landshoff, Phys. Lett. B 296, 227 (1992)"
   - "Particle Data Group, Phys. Rev. D 110, 030001 (2024), Sec. 20.2, Eqs. (20.5)-(20.7)"

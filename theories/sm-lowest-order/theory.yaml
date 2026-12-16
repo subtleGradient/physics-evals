@@ -59,6 +59,9 @@ observables:
     status: derived
     module: modules/particle.py
     note: zeroth order in flavour breaking, all members of a multiplet degenerate at the mean of the known masses
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The Standard Model at tree level claims particle physics; its atoms at lowest order are the Dirac equation, which theories/dirac answers, so the atomic pack is not claimed by this calibration theory (README.md).
+scope: [particle]
 references:
   - J. Schwinger, Phys. Rev. 73, 416 (1948)
   - S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967)

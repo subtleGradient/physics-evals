@@ -25,6 +25,9 @@ observables:
       E = -2 (Z - 1/4)^2 Ry (Bohr 1913, Part II); an added assumption about the configuration, hence
       'postulated'.  Excited two-electron levels: the outer electron on a Bohr orbit around the nucleus
       screened completely by the inner one, (Z - 1)^2 Ry / n^2 (also 'postulated').
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Bohr's 1913 model claims the spectra of one-electron atoms, and was applied to helium; nothing outside atoms (README.md).
+scope: [atomic]
 references:
   - "N. Bohr, On the Constitution of Atoms and Molecules, Philosophical Magazine 26, 1-25 (Part I) and 476-502 (Part II) (1913)"
   - "N. Bohr, The Spectra of Helium and Hydrogen, Nature 92, 231 (1913) (the reduced-mass correction)"

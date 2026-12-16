@@ -9,6 +9,9 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A model of the nucleus as a whole: binding energies, radii and their differences; nothing outside nuclei (Weizsaecker 1935; README.md).
+scope: [nuclear]
 references:
   - C.F. von Weizsaecker, Z. Phys. 96, 431 (1935)
   - H.A. Bethe and R.F. Bacher, Rev. Mod. Phys. 8, 82 (1936)

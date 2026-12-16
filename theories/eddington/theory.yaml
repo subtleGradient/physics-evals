@@ -22,6 +22,9 @@ observables:
     module: modules/constants.py
     from: [the quadratic 10 m^2 - 136 m m0 + m0^2 = 0 for the masses of proton and electron]
     note: ratio of the two roots, 1847.6
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Eddington's fundamental theory claims the pure numbers of physics, the two constants evals here, and nothing else on this board (README.md).
+scope: [atomic/fine-structure-constant, atomic/proton-electron-mass-ratio]
 references:
   - "A. S. Eddington, The Charge of an Electron, Proc. R. Soc. A 122, 358 (1929) (first 1/136, later 1/137)"
   - "A. S. Eddington, Relativity Theory of Protons and Electrons (Cambridge, 1936)"

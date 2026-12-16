@@ -23,6 +23,9 @@ observables:
     status: derived
     module: modules/particle.py
     note: sum of squared quark charges, one colour, no strong or weak corrections
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The 1964 quark model claims hadrons and their production; nothing outside particle physics (README.md).
+scope: [particle]
 references:
   - M. Gell-Mann, Phys. Lett. 8, 214 (1964)
   - G. Zweig, CERN-TH-401 and CERN-TH-412 (1964)

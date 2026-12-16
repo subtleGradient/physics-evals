@@ -20,5 +20,8 @@ observables:
     status: postulated
     module: Main.lean
     from: [as above for one electron; for two electrons the 1913 ring model]
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The same claim as theories/bohr, in Lean (README.md).
+scope: [atomic]
 references:
   - "N. Bohr, Philosophical Magazine 26, 1-25 and 476-502 (1913)"
