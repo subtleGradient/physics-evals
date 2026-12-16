@@ -99,4 +99,6 @@ theory_laden:
   - "The two Lyman-alpha measurements (auto-correlation, and cross-correlation with quasars) are treated as
     independent, as the collaboration's likelihoods do; they share the same forests."
 year: 2020
+discovered: 2005
+discovered_note: "the acoustic peak in galaxy clustering, Eisenstein et al. (SDSS) and Cole et al. (2dFGRS) (from memory)"
 sectors: [cosmology]

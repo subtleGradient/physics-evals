@@ -79,4 +79,6 @@ status_quo_note: >
   Standard Model (which is not defined up to that cutoff); it is kept as the historical row
   vacuum-zero-point-planck-cutoff, which this eval exists to place.
 year: 2018
+discovered: 1998
+discovered_note: "Riess et al. and Perlmutter et al. (1998-99), accelerating expansion from distant supernovae (from memory)"
 sectors: [cosmology, quantum]

@@ -93,4 +93,6 @@ status_quo_note: >
   adds its own angular-size distance.  Static space with tired light: (1 + z)^1.  Neither number is what is
   measured; the difference is attributed to the fading of stars.
 year: 2001
+discovered: 1991
+discovered_note: "Sandage and Perelmuter, the first Tolman surface-brightness test on cluster galaxies; Pahre, Djorgovski and de Carvalho 1996 (from memory)"
 sectors: [cosmology]

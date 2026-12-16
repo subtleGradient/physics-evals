@@ -61,4 +61,6 @@ status_quo_note: >
   pass is therefore a consistency check of the status quo's inputs, favoured by construction, since the
   measurement is made inside its model.
 year: 2018
+discovered: 2008
+discovered_note: "WMAP five-year data, first detection of relativistic species besides photons in the microwave background; a bound from primordial helium dates from 1977 (Steigman, Schramm and Gunn) (from memory)"
 sectors: [cosmology, thermal]

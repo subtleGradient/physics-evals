@@ -80,4 +80,6 @@ status_quo_note: >
   change in the sizes of galaxies at fixed ultraviolet luminosity, which the model implies through galaxy
   formation and which no row here computes; and in its geometry the pairs are not matched samples.
 year: 2014
+discovered: 2006
+discovered_note: "Lerner, ultraviolet surface brightness in the Hubble Ultra Deep Field against nearby galaxies; the optical Tolman test dates from 1991 (from memory)"
 sectors: [cosmology]

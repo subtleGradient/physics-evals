@@ -50,4 +50,6 @@ theory_laden:
   - "Identifying the feature in galaxy clustering with the sound horizon at z_drag to better than its
     measurement error rests on the standard theory of how the feature evolves after the drag epoch."
 year: 2025
+discovered: 2005
+discovered_note: "the acoustic peak in galaxy clustering, Eisenstein et al. (SDSS) and Cole et al. (2dFGRS) (from memory)"
 sectors: [cosmology]

@@ -62,4 +62,6 @@ status_quo_note: >
   1/(1 + z), no parameter.  Tired light (Zwicky 1929) changes the photon's energy and nothing else: aging
   rate 1.  The paper's own chi-squared values (Table 4): 27.0 for 35 points against 1/(1+z), 150.3 against 1.
 year: 2008
+discovered: 1997
+discovered_note: "Riess et al., the spectral age of SN 1996bj; the light-curve stretch was seen a year earlier (from memory)"
 sectors: [cosmology]

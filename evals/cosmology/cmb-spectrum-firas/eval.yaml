@@ -72,4 +72,6 @@ status_quo_note: >
   B_nu(T).  The standard model also predicts distortions from hot electrons along the line of sight and from
   damped sound waves, below this measurement's errors; the status-quo row does not compute them.
 year: 1996
+discovered: 1990
+discovered_note: "COBE/FIRAS first spectrum (Mather et al.) and the COBRA rocket (Gush, Halpern and Wishnow), both 1990 (from memory)"
 sectors: [thermal, quantum, cosmology]

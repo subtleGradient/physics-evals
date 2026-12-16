@@ -48,4 +48,6 @@ theory_laden:
   - "Only Moresco's 15 measurements are used, because only they come with a published systematic covariance.
     The wider 32-point compilation in the literature mixes methods and has no common covariance."
 year: 2020
+discovered: 2005
+discovered_note: "Simon, Verde and Jimenez, the first H(z) from differential galaxy ages; the expansion itself is Hubble 1929, a different quantity (today's rate) (from memory)"
 sectors: [cosmology]

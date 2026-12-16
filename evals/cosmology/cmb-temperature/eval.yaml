@@ -49,4 +49,6 @@ theory_laden:
   - "Today's temperature is not asked; it is the harness constant T_cmb (COBE/FIRAS).  The eval tests the change
     with redshift."
 year: 2022
+discovered: 1994
+discovered_note: "Songaila et al., carbon fine-structure excitation at z = 1.78, the first measured temperature above today's; upper limits earlier; firm by Srianand et al. 2000 (from memory)"
 sectors: [cosmology]

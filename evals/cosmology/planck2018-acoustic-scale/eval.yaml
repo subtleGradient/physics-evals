@@ -50,4 +50,6 @@ status_quo_note: >
   parameters, and the Hubble constant quoted 'from the CMB' is what comes out when it is imposed.  The
   status-quo theory accordingly fits H0 to this eval and declares it.
 year: 2018
+discovered: 2000
+discovered_note: "the first acoustic peak located by BOOMERanG and MAXIMA (TOCO saw it in 1999) (from memory)"
 sectors: [cosmology]

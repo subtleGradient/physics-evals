@@ -60,4 +60,6 @@ status_quo_note: >
   b = 1 exactly in any expanding Robertson-Walker metric (the same factor that stretches wavelengths), with
   no dependence on the expansion history.  A static universe with tired light: b = 0, 67 standard errors away.
 year: 2024
+discovered: 1996
+discovered_note: "Leibundgut et al. (SN 1995K) and Goldhaber et al., stretched light curves of distant supernovae (from memory)"
 sectors: [cosmology]

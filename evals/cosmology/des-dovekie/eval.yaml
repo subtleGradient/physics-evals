@@ -59,4 +59,6 @@ theory_laden:
     collaboration's likelihood.  The absolute magnitude (equivalently H0; the release assumes 70) is profiled."
   - "The 197 low-redshift supernovae (CfA, CSP, Foundation) that anchor the diagram are also in Pantheon+."
 year: 2025
+discovered: 1998
+discovered_note: "the curvature of the supernova Hubble diagram to z near 1 (Riess et al., Perlmutter et al.); the linear law is Hubble 1929 (from memory)"
 sectors: [cosmology]
