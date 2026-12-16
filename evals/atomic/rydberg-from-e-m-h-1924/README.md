@@ -8,8 +8,10 @@ constant of hydrogen's Balmer series? Measured by spectroscopy: N = 3.2888e15 pe
 Electron* (second edition, 1924, p. 214; the first edition of 1917 makes it with other numbers, see below): "If these constants come out right within the limits of experimental error, then the
 theory of non-radiating electronic orbits has been given the most crucial imaginable of tests." The hydrogen
 evals of this pack hand a theory today's constants, among which the Rydberg constant is the best known; this one
-asks for it from quantities measured in other kinds of experiment. It needs the quantum and the electric force
-in one formula (`sectors: [quantum, electromagnetism]`), and it could have failed.
+asks for it from quantities measured in other kinds of experiment. The inputs come from electrical
+experiments and the formula is quantum mechanics with the Coulomb force; by the convention of `evals/ERAS.md`, under
+which the Coulomb attraction inside an atom belongs to the quantum sector, it is tagged `quantum` alone, like the
+other hydrogen evals. It could have failed.
 
 **Error model, from the source, stated before any theory was run.** Millikan gives the accuracy of each input
 (e: 1 in 1,000; h: 1 in 700; e/m: 0.1 %). They enter the formula with powers 5, 3 and 1: 0.67 % on the

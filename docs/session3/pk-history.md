@@ -16,11 +16,12 @@ Written 2026-12-16 (UTC). Sources surveyed: `Uploads/19_gutenberg-history-of-phy
 | electromagnetism/inverse-square-maxwell-1879 | 1879 | electromagnetism | yes | as 1773, 430 times tighter | PASS, 0 |
 | electromagnetism/hertz-wave-speed-air | 1888 | electromagnetism | no (an exhibit; Hertz disowned the number) | Maxwell's field against action at a distance | PASS, 0.10 |
 | electromagnetism/blackbody-radiation-constants | 1912 | thermal, quantum, electromagnetism | no (error model widened after a run, on review) | Planck against Wien 1896 and Rayleigh-Jeans | PASS 1.30 under the adopted rule; TENSION 3.43 under the first |
+| atomic/rydberg-from-e-m-h-1924 | 1924 | quantum | yes | whether a theory gets the Rydberg constant from e, e/m and h measured without spectroscopy; errors as Millikan states them | PASS, 0.20 |
 
 Rows added: `descartes-vortex`, `inverse-distance-attraction`, `wien-1896`, `rayleigh-jeans`,
 `weber-action-at-a-distance`, `newton-earth-density-guess` (all historical); `maxwell-electrodynamics`
-(status-quo-part, borrows). Additive files in existing rows: `newton` (mechanics), `newton-sound` (air),
-`status-quo` (history_mechanics, history_radiation, history_em). Also: `year` and `sectors` on the 80 evals that
+(status-quo-part, borrows). Additive files in existing rows: `newton` (mechanics), `newton-sound` (air), `bohr`
+(rydberg), `status-quo` (history_mechanics, history_radiation, history_em, history_atomic). Also: `year` and `sectors` on the 80 evals that
 existed, with `evals/ERAS.md`.
 
 ## Data wish list
@@ -63,6 +64,8 @@ In order of what each would change.
 - **Pendulum lengths by latitude** (Principia, Book III, Prop. XX). The observers disagree by as much as the
   effect, and the rival predictions differ by less.
 - **Galileo, Two New Sciences.** Prose, no table of times.
+- **Millikan's oil drops and the photoelectric effect** are another helper's (pk-tabletop); only the Rydberg test
+  of *The Electron* was taken from that book here.
 - **Faraday's law of electrolysis** (*Experimental Researches*, Series VII, 1834, arts. 789-799 and 864-866, in the
   uploads). The numbers are there: electrochemical equivalents of tin 57.9 (one experiment) and 58.53 (mean of
   four) against a chemical 58; of lead 100.85 (mean of three, chloride) and 101.29 (borate) against 103.5, with
@@ -108,7 +111,13 @@ In order of what each would change.
 - **hertz-wave-speed-air.** Easy for any medium theory: disturbances travel at the wave speed. The test is against
   action at a distance, which a continuum model does not use. Gravity is the sector where the same question bites
   (`dynamics/gw170817-speed`).
-- **blackbody-radiation-constants.** The hardest of the nine for a classical continuum. A continuous medium has
+- **rydberg-from-e-m-h-1924.** A continuum model that pictures the electron as a vortex, a soliton or a defect of the
+  medium has three measured numbers to connect: the charge, the inertia and the quantum of action. The eval asks
+  whether the model's own dynamics of that object in the field of a proton gives the frequency 2 pi^2 m e^4 / h^3 to
+  0.7 %. Reproducing the Schroedinger equation as an effective description (as hydrodynamic formulations do) passes
+  and must be declared as the same physics as the status quo; a classical orbiting object radiates and has no
+  discrete frequency; anything else has to produce the factor 2 pi^2 and the powers 1, 4 and -3.
+- **blackbody-radiation-constants.** The hardest of the ten for a classical continuum. A continuous medium has
   infinitely many modes; classical statistics gives each kT; the emission is infinite (row `rayleigh-jeans`).
   To pass, the model needs one of: a physical cutoff of the modes at high frequency with exactly the Planck
   form (a lattice spacing gives a cutoff but the wrong spectrum, and shows up as dispersion in
@@ -119,11 +128,12 @@ In order of what each would change.
 
 ## What is honest to claim and what is not
 
-- Honest: the board now has measurements from 1726 to 1912, nine evals of which six are counted, and seven
-  historical rivals that fail where history says they failed. Every typed number was re-read in its source by the independent
+- Honest: the board now has measurements from 1726 to 1924, ten evals of which seven are counted, and six
+  historical rivals that fail where history says they failed (plus one guess that passes by the accident of a midpoint). Every typed number was re-read in its source by the independent
   reviewer (review/typed_numbers_checked_3.md); the quotations from Hertz's Introduction were compared with the OCR
   text only, not with the page image.
-- Honest: every error model in these evals is ours. The sources print errors in one case only (Hertz's bounds).
+- Honest: every error model in these evals is ours, with two exceptions: Hertz's bounds, and the accuracies Millikan
+  states for e, h and e/m in the Rydberg eval.
   Each rule was written down before the theories were run, except the black-body peak, which was widened on
   review after one run; that eval is not counted and its README gives both verdicts.
 - Not honest to claim: that the status quo "passes the history of physics". Its passes here were all known in
@@ -132,7 +142,12 @@ In order of what each would change.
   below it, and they are.
 - Not honest to claim: that the board now has a counted cross-sector eval from this work. The one three-sector
   eval is shown, not counted. `sound-speed-air` needs mechanics and heat but is tagged `thermal` alone under the
-  fixed list of sectors.
+  fixed list of sectors, and the Rydberg eval, whose inputs are electrical and whose formula is quantum, is tagged
+  `quantum` alone by the convention of `evals/ERAS.md` (the Coulomb force inside an atom belongs to that sector).
+  If the lead's convention differs, those two tags are the ones to change.
+- A second lesson of the Rydberg eval: it was typed as "1917" from a file that is the 1924 edition, and the
+  reviewer found the 1917 scan with different numbers. A Gutenberg text is an edition, and the edition has to be
+  read off its title page before a year is written down.
 - A pattern worth stating: wherever an old measurement could be compared with today's constants at the per cent
   level (Kurlbaum's radiation, the Lummer-Pringsheim peak, Mayer's route to Joule's equivalent, Michelson 1879),
   it was off by one to three of its own apparent errors. Evals on historical data are good for ranking rivals
