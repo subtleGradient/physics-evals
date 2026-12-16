@@ -96,3 +96,4 @@ registries only.
 | `binary.gravity_boost` (inputs `external_acceleration_m_s2`, `separation_max_kau`; output `gravity_boost`) | galaxies (not yet a row in [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md)) | galaxies/wide-binaries |
 | `orbit.external_field_quadrupole` (inputs `gm_m3_s2`, `external_acceleration_m_s2`; output `quadrupole_s2`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/solar-system-quadrupole |
 | `photon.pulse_train_interference` | [quantum](quantum/OBSERVABLES.md) | quantum/hom-quantum-dot (`bell.chsh` is also used by quantum/bell-innsbruck-raw) |
+| `photon.zero_delay_coincidences` | [quantum](quantum/OBSERVABLES.md) | quantum/photon-antibunching |

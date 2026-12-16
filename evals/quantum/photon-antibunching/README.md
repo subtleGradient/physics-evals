@@ -26,8 +26,9 @@ of hom-quantum-dot, fixed before any theory was run there and used unchanged her
 **What the rows say.**
 - `classical-wave-light`: at least 1, and at least the neighbouring fractions: 1.02 and 1.01. It is wrong by
   a factor of fifty; no choice of window or background changes that.
-- `classical-particle`: 0, one particle per pulse. It is 0.02 away, which at these errors is also a FAIL;
-  the closeness column is the honest summary (near 100 per cent against near 0 for the wave).
+- `classical-particle`: 0, one particle per pulse. It is 0.02 away, which at these errors is also a FAIL
+  (200 of them); the closeness column is the fairer summary (47 per cent, against 1 per cent for the wave,
+  which is 9340 of the errors away).
 - The status quo declines, with the reason: quantum optics allows any value from 0 up, gives 0 for an ideal
   emitter, and does not predict the residual of a real source, which is measured and then used as an input
   (in hom-quantum-dot). An answer of 0 from it would be the particle row's answer under another name.

@@ -78,7 +78,7 @@ The experiments of 1914 to 1923 that a classical particle and a classical wave c
 
 ## Raw records of quantum optics: upload folder 17 (owner: pk-zenodo)
 
-Eight Zenodo records in the owner's uploads. Two evals were built from the two records whose raw counts support
+Eight Zenodo records in the owner's uploads. Three evals were built from the two records whose raw counts support
 a measured number with an error of its own; the other records are described below with the reason nothing was
 built. Nothing is typed from these records: `build.py` reads their files directly (sha256 in each eval.yaml);
 the one number typed from a paper (the coincidence window of the Innsbruck experiment) is in
@@ -87,6 +87,7 @@ the one number typed from a paper (the coincidence window of the Innsbruck exper
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [hom-quantum-dot](hom-quantum-dot/README.md) | `photon.pulse_train_interference` | Zenodo 18234291: four coincidence histograms of a pulsed quantum-dot source, behind one beam splitter and in an interferometer with a one-period delay | 1, two numbers (+5) | no: one case; the upload has no description of the record and the layout is read off the histograms |
+| [photon-antibunching](photon-antibunching/README.md) | `photon.zero_delay_coincidences` | the same record: the two histograms behind one beam splitter | 2 (+5) | no: the status quo declines (the number is a property of the source); it ranks the two classical pictures only |
 | [bell-innsbruck-raw](bell-innsbruck-raw/README.md) | `bell.chsh` | Zenodo 7185335: the time tags of eight 10 s runs of the Innsbruck 1998 experiment; coincidences found here | 2 (two runs each) | no: the experiment behind one case of bell-chsh |
 
 **What they show.** *hom-quantum-dot* is the one place in the repository where the two classical pictures of
@@ -97,7 +98,10 @@ go below 50 per cent (`classical-wave-light`, at its bound), independent particl
 (`wave-or-particle-at-entry`, with a two-photon rule added here). Quantum mechanics, told what the same source
 did under the reference condition, predicts 0.0357 and 0.773 against 0.0364 ± 0.0012 and 0.767 ± 0.006. The
 light itself already contradicts a wave: behind a single beam splitter its zero-delay coincidences are 2.3 per
-cent of chance, where any wave gives at least 100. *bell-innsbruck-raw* shows that the printed S of the 1998
+cent of chance, where any wave gives at least 100. *photon-antibunching* asks for that number by itself: the
+wave row answers 1.02 and 1.01 against 0.0214 and 0.0233, one particle per pulse answers 0, and the status quo
+declines, because quantum optics allows any value from 0 up and takes the residual of a real source as
+measured. *bell-innsbruck-raw* shows that the printed S of the 1998
 paper follows from the public time tags (2.726 ± 0.024 for the paper's run with the experimenters' own window,
 against their 2.728 ± 0.024), that three more runs of the same afternoon agree, and how S depends on the
 coincidence window. `local-hidden-variables`, with fair sampling, fails by 32 standard deviations.
@@ -108,7 +112,7 @@ time: a local theory that rejects fair sampling is not excluded by it (bell-inns
 `theory_laden`); the experiments that close that door are Delft, NIST and Munich, in the section above.
 
 **Who is favoured.** Quantum mechanics; its answers were worked out before the error rules were fixed and the
-rows are named under `selected_for`. Neither eval is counted.
+rows are named under `selected_for`. None of the three evals is counted.
 
 **The records from which nothing was built.**
 - *HOM_hyperentangled-photons_18833943.* Coincidences of photon pairs from a down-conversion source on a beam

@@ -62,5 +62,6 @@ measurement), quantum/millikan-charge-quantization.
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `photon.pulse_train_interference` | `pulse_period_ns`; `hbt_zero_delay_fraction`, `hbt_one_period_fraction`, `hbt_two_period_fraction` (the light behind a single balanced beam splitter: coincidence peaks at 0, ±1, ±2 periods over the far peaks); the same three with the prefix `reference_` for the reference condition; `reference_zero_delay_fraction`, `reference_one_period_fraction` (this question's answer as measured under the reference condition) | `zero_delay_fraction`, `one_period_fraction`: coincidence peaks at 0 and at ±1 period over the far peaks, behind an interferometer whose arms differ by one pulse period | quantum/hom-quantum-dot |
+| `photon.zero_delay_coincidences` | `pulse_period_ns`; `one_period_fraction`, `two_period_fraction` (coincidence peaks at ±1 and ±2 periods over the far peaks, behind a single balanced beam splitter) | `zero_delay_fraction`: the coincidence peak at zero time difference over the far peaks (g2(0)) | quantum/photon-antibunching |
 
 `bell.chsh` (foundations section) is also used by quantum/bell-innsbruck-raw, with the same inputs and a label.
