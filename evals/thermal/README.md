@@ -29,6 +29,16 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Number
 | rayleigh-jeans (historical) | out of scope, with the reason: no finite total radiation and no maximum |
 | every other theory in the repository | out of scope |
 
+### Standings of the evals added in the second pass (2026-12-15, status quo; every other row out of scope unless named)
+
+| eval | counted | status-quo | other rows |
+|---|---|---|---|
+| hist-brownian-charge-per-mol | yes | PASS, 0.03 σ (the input returned: 2.8896 × 10¹⁴ against 2.8875 × 10¹⁴ ± 2.3 %) | none answers |
+| hist-ion-diffusion-charge | yes (same relation as the line above) | PASS, 0.3 σ (the input returned: 1.22 × 10¹⁰ against 1.247 × 10¹⁰ ± 6.3 %) | none answers |
+| hist-latent-heat-steam | no | PASS, 1.4 σ with Planck's calorie; 4.0 σ with the other printed one | `thermodynamics`, `_patchwork`: the same borrowed number; `lib-coolprop`, `lib-iapws`: PASS, 2.4 σ from their own equation of state |
+| hist-steam-specific-heat | no | PASS, 0.5 σ (0.455 against 0.48 ± 0.051) | none answers |
+| hist-mechanical-equivalent | no | TENSION, 3.6 σ (412 × 10⁵ erg against Joule's 419 × 10⁵; the error is the rounding of the printed digits only) | none answers |
+
 ## Who is favoured by this pack existing
 
 Thermodynamics and the quantum theory of radiation, and so the status quo. The evals are the historical
