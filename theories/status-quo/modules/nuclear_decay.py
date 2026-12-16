@@ -48,7 +48,8 @@ def parameter(ctx, name):
 
 def touching_radius_fm(z_daughter, n_daughter, ctx):
     """(R, its error) in fm: edge of the daughter plus edge of the alpha particle, both as uniform spheres."""
-    nuclear = sys.modules.get("theory_module_nuclear")
+    # modules/nuclear.py as loaded by this row, or as borrowed by a part of the status quo (pe_theory.borrow)
+    nuclear = sys.modules.get("theory_module_nuclear") or sys.modules.get("borrowed_status_quo_nuclear")
     if nuclear is None:
         raise Abstain("the charge-radius formula (modules/nuclear.py) is not part of this row")
     outputs, extras = nuclear.charge_radius({"Z": z_daughter, "N": n_daughter}, ctx)
