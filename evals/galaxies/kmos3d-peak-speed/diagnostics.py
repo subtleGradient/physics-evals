@@ -4,7 +4,9 @@
 The harness scores each galaxy with an independent error (eval.yaml, theory_laden item 8).  Errors common to
 all galaxies (item 9) cannot be expressed there.  This script prints, per theory:
 
-  as scored      chi2/dof with the per-galaxy errors, every galaxy independent (recomputed; equals the harness);
+  as scored      chi2/dof with the per-galaxy errors, every galaxy independent, in log10 of the speed as the
+                 harness does for a loguniform output (recomputed; equal to score.all.chi2_per_dof of the result
+                 file, which main() asserts);
   bands          mean of log10(v_measured / v_predicted) in the survey's three redshift bands (z < 1.2, 1.2-1.8,
                  > 1.8) with the standard error of the mean from the scatter of the residuals themselves;
   one offset     the common offset in log10 speed that the theory needs (weighted mean residual) and chi2/dof
@@ -49,8 +51,9 @@ def analyse(cases, answers):
             continue
         target, sigma = case["targets"]["v_flat_kms"], case["sigma"]["v_flat_kms"]
         predicted = float(answer["v_flat_kms"])
-        rows.append((case["inputs"]["redshift"], math.log10(target / predicted), sigma / (target * math.log(10.0)),
-                     (predicted - target) / sigma))
+        residual, sigma_log = math.log10(target / predicted), sigma / (target * math.log(10.0))
+        # The output's prior is loguniform, so the harness compares in log10 (harness/scoring.py, score_block).
+        rows.append((case["inputs"]["redshift"], residual, sigma_log, -residual / sigma_log))
     if not rows:
         return None
     z, residual, sigma_log, pull = np.array(rows).T
@@ -88,7 +91,11 @@ def main():
         path = ROOT / "results" / name / (EVAL.replace("/", "__") + ".json")
         if not path.exists():
             continue
-        result = analyse(cases, json.loads(path.read_text()).get("answers") or {})
+        stored = json.loads(path.read_text())
+        result = analyse(cases, stored.get("answers") or {})
+        if result is not None and result["n"] == len(cases):
+            harness_value = stored["score"]["all"]["chi2_per_dof"]
+            assert abs(result["chi2_per_dof"] - harness_value) < 1e-6 * max(1.0, harness_value), (name, result["chi2_per_dof"], harness_value)
         if result is None:
             print(f"| {name} | 0 | no answer |" + " |" * (len(header) - 3))
             continue
