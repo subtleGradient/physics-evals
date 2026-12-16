@@ -188,6 +188,53 @@ review/r3_second_round_evasions.py prints the three results.
   evals carry "selected". I add: a cell that is identical to, borrowed from, or declared same_physics_as or
   same_law_as a selected cell inherits the flag.
 
+### Third round, after 1b10061 and c3c0f1e (19:58)
+
+Done by the lead and checked: the trace is the first question of a fresh process and is dropped unless the
+traced answer equals the scored one (run.py probe_trace); lines of files that do not exist weigh nothing;
+theory.borrowed_files returns the files the row's source loads, so sandbox and charge are one set again; a
+line is shared only if it ran for own-code cells in two sectors (every row is at zero); unseen_share is
+None without an invokes key; own-code firm passes carry the count that is identical to the status quo's;
+"selected" is inherited through borrows, declarations and identical answers; ./pe skeleton re-asks every
+Python row from a copy without comments and docstrings, and a fixture (_cheat_docstring) that evades the
+word list is caught by it.
+
+- P3 (open). review/r3_third_round_bare_string.py. metadata.skeleton, which is what is charged, drops every
+  bare string statement; skeleton_check.skeleton_source, which is what is run, drops only docstrings. A
+  bare string in the middle of a module is free, is still in the copy, and is read back with pathlib: the
+  word list is silent, the run-time check passes, the description is 2,680 bits however many formulas it
+  holds. Fix: one skeleton; charge the text that was run. Also: lender files are charged stripped and run
+  unstripped (formulas can sit in a lender's docstrings); the check asks the first case of each eval (ask a
+  random one). The path of the copy does not matter: a row that recognises the copy has no prose to read.
+- P6 (open). einstein-aether-2008 is still charged all of status-quo: its borrow sits in its lender's file.
+
+### P1. What the page's leading measure is made of
+
+The lead's answer to S6 was to compute a mean over sectors and lead the page with it. On the board of
+03:55Z (77 counted evals, five sectors) review/r3_lead_measure.py gives:
+
+| row | sector mean as on the board | firm passes only | firm passes that are not a twin, a borrow or declared same physics | counted FAILs |
+|---|---|---|---|---|
+| status-quo | 0.765 | 0.360 | 0.360 | 8 |
+| _patchwork (fixture) | 0.557 | 0.215 | 0.000 | 7 |
+| asymmetric-tensor-fork | 0.465 | 0.241 | 0.001 | 12 |
+| superfluid-dark-matter | 0.379 | 0.213 | 0.000 | 1 |
+| lambda-cdm | 0.373 | 0.213 | 0.000 | 1 |
+| teves | 0.326 | 0.138 | 0.014 | 1 |
+| asymmetric-tensor | 0.304 | 0.123 | 0.001 | 9 |
+| fluid4d | 0.232 | 0.213 | 0.000 | 6 |
+| string-theory | 0.213 | 0.212 | 0.000 | 0 |
+| general-relativity | 0.186 | 0.186 | 0.000 | 0 |
+
+The lead's fork is first among all alternatives on the measure the page is to lead with, and none of that
+lead is its own. It is there because tonight it attached two sectors by postulate (the relativity
+principle, the Planck-Einstein relation, the Maxwell-Lorentz chain: Fizeau, Sagnac, the ratio of units,
+Compton, matter waves) and because a FAIL still earns closeness; it has more counted FAILs than any named
+row except newton. Lambda-CDM, string theory and general relativity presuppose Maxwell's theory and
+quantum mechanics as much as the fork does; nobody typed them in. Required: the sector mean is never shown
+without the part that is the row's own beside it; rows are not ordered by the total; FINDINGS says it in
+one sentence.
+
 ## 2. The lead's two rows
 
 ### asymmetric-tensor-fork (helper fork2)
@@ -233,7 +280,23 @@ are the first in which it lists results for new evals.
   not copies of status-quo modules (devices 0.56 to eras_devices, mechanics 0.51 to classic_mechanics,
   quantum 0.70, electromagnetism 0.70; a copy reads 0.03 to 0.25, as the fork's lineage files do against
   asymmetric-tensor). Same formulas, same input names, written separately.
-- theories/asymmetric-tensor: untouched (last commit c4584e9, first session) [19:47].
+- 19:47 to 19:53: fork 0.2 (9c0a6a1, dc6a2c6, ed85c2a). Run checked against the ledger: Bell family FAIL
+  (29.8, 65, 101 sigma), Stern-Gerlach FAIL 10.7, Barnett FAIL 9.0 (g' = 4/3), Lande FAIL, muon anomaly
+  FAIL, Faraday FAIL 335; circuits, cyclotron, Kepler, Moon test, Cavendish, cathode rays, photoelectric
+  and Franck-Hertz out of scope (the lead followed L7). Four new firm passes (cmb-temperature, flagged
+  changed-after-data; Fizeau, Sagnac, ratio of units, flagged selected), all identical to the status
+  quo's. Own-code firm passes 1 (the SH0ES ladder, in-sample), unqualified 0.
+- P2 (open, 19:58). ed85c2a moves binary.post_keplerian from a borrow to the fork's files by typing the
+  two-body result ("adopted from Robertson 1938", cited from memory and not marked so). Marked
+  same_physics_as, so not an own pass. It is the act fluid5's KNOBS.md refuses in writing, it lowers the
+  fork's imported share (0.28) without changing what is imported, and it came with a restructuring
+  (areal_metric and admittance moved to medium.py) of the kind SESSION3_CONVENTIONS forbids. Either the
+  page's imported share counts lines that ran for cells declared same physics or identical to a published
+  row (the fork is then near 0.9, like fluid4d), or the cell goes back to the borrow.
+- P4 (open). The fork's four galaxy observables are "MOND's with a0 computed from the Hubble radius" in its
+  own README: same_law_as mond. What stays the author's is the tie a0 = c^2/(2 pi R_h0).
+- The fork declares unseen share 1.0 (a vacuum with w = -1/3). rh-ct needs the same entry.
+- theories/asymmetric-tensor: untouched (last commit c4584e9, first session) [19:58].
 
 ### fluid4d (helper fluid5)
 
@@ -261,6 +324,22 @@ are the first in which it lists results for new evals.
   for them. Whatever is adopted: a charge of log2(variants) bits, changed_after_data on the galaxy and
   lensing cells, same_law_as superfluid-dark-matter, the full grid in derivations/ as run, and no temporary
   theory in the tree when the board runs.
+- 19:44: LEDGER.md (e572966), after F1. It calls the model "a local, deterministic, classical field theory"
+  and takes Bell, GHZ, Leggett, Stern-Gerlach (one beam), Lande (g = 1) and Barnett (g = 1) as expected
+  FAILs with kill conditions; "it will not postulate quantum mechanics whole in order to pass". It admits
+  that it was written after the removals.
+- FL1 (met, 8223440). The first ledger answered the photoelectric slope and the Compton shift as "P8 driven
+  by a classical wave", expected PASS, two minutes after 7da4f2b had removed the electromagnetic field (P9)
+  as "not a mode of this medium", and while declining cathode rays for want of charge. I wrote "an hour" in
+  my message to the lead; it was two minutes. fluid5 declined all three (with Kaufmann).
+- F4 (met, 75d9847, 12de09e, 301d805). The addendum fixed, before the galaxy scores of the grid were read,
+  which light coupling and halo share the postulates pick and that the tuned variants are not candidates;
+  both picks failed as predicted and P6, the galaxy law, was removed with its 16 charged bits. The grid is
+  committed as run (derivations/07_output.txt).
+- State at 19:55: version 0.5 is general relativity and flat Lambda-CDM borrowed, Starobinsky's tilt,
+  Bohr's levels, and the failures of a local classical medium. Firm passes 27, none its own; unseen share
+  0.953 declared (the same as Lambda-CDM's dark sector); description 43,871 bits of which 28,872 borrowed.
+  The row now says what it is.
 
 ## 3. New theory rows
 
