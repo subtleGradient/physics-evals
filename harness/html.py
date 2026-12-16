@@ -376,7 +376,7 @@ def summary_table(board, rows):
             '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
     head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
-             f'<th data-sort="num" class="dif" title="firm passes among {differ}, not counting a pass that is in-sample, restated, implied, approximate, selected (the eval was added knowing this theory&#39;s answer) or on a cell that carries the answer">own firm passes<br>that could have failed</th>',
+             f'<th data-sort="num" class="dif" title="firm passes among {differ}, on evals the status quo does not also pass firmly, not counting a pass that is borrowed, in-sample, restated, implied, approximate, selected (the eval was added knowing this theory&#39;s answer) or on a cell that carries the answer">own firm passes<br>the status quo lacks</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs:<br>better·same·worse</th>',
@@ -508,6 +508,7 @@ CSS = """
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
 .pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
+ul.findings{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:3px 0}
 h2{font-size:18px;margin:30px 0 6px;border-top:2px solid #111;padding-top:10px}
 p{margin:6px 0;max-width:1180px}
 .meta{color:#555;font-size:12.5px}
@@ -628,6 +629,30 @@ JS = """
 """
 
 
+def findings():
+    """The hand-written notes of the last run (scoreboard/FINDINGS.md), as HTML: what a reader must not have to find in a tooltip."""
+    import re
+    path = paths.SCOREBOARD / "FINDINGS.md"
+    if not path.is_file():
+        return ""
+
+    def inline(text):
+        text = _esc(text)
+        text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
+        return re.sub(chr(96) + r"(.+?)" + chr(96), r"<code>\1</code>", text)
+
+    items, head = [], []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            items.append(f"<li>{inline(line[2:])}</li>")
+        elif line and not line.startswith("#"):
+            head.append(inline(line))
+    if not items:
+        return ""
+    return ('<h2>What this run shows</h2><p class="meta">' + " ".join(head) + '</p><ul class="findings">' + "".join(items) + "</ul>")
+
+
 def render(board):
     rows = ordered_theories(board)
     evals = board.get("evals", [])
@@ -666,14 +691,16 @@ A question a theory does not answer is <b>out of scope</b>: it is drawn dark and
 one corner of physics cannot look better than it is. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.
 A theory is also charged for what it had to be told: the numbers in its source, its declared parameters and the numbers it fits at run time.</p>
 
+{findings()}
 <h2>Pareto frontiers: how much is reproduced against how much had to be told</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
 <div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
-<b>solid</b> = what the theory says that the status quo does not; <b>hollow</b> = including answers identical to the status quo's (borrowed or re-derived).
+<b>solid</b> = what the theory adds: its own answers where the status quo says something else or nothing, and the verdict is not worse; <b>hollow</b> = every answer, including those identical to the status quo's (borrowed or re-derived).
 The parts of the status quo are hollow only.</span></div>
 <div class="panels">
 <figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.
+The solid marker counts only own passes that could have failed and that the status quo does not also have: not borrowed, not fitted to the same data, not on an eval added because the answer was known.
 Frontier: {_esc(", ".join(edge_firm)) or "nobody"}.{key_firm}</figcaption></figure>
 <figure>{svg}<figcaption><b>Closeness.</b> Closeness is the share of digits reproduced, not agreement: a 1% mass formula that fails at a million sigma reads about 50%.
 Read the firm-pass panel first. Frontier: {_esc(", ".join(edge)) or "nobody"}.{key}</figcaption></figure>

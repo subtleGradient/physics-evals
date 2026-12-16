@@ -247,12 +247,17 @@ def build(record=False):
             reasons = not_its_own(row["theory"], eval_id, cell, relation)
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
-            if in_count and not reasons:
-                # What the theory says that the status quo does not (for the status quo itself: everything).
+            is_reference = row["theory"] == reference
+            if in_count and not reasons and (is_reference or relation != "worse"):
+                # What the theory adds to the status quo: answers that are its own and whose verdict is not worse
+                # (for the status quo itself: everything).  Differing by being wrong is not adding.
                 pack = eval_id.split("/")[0]
                 distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
-                # A pass that could not have failed, or was known when the eval was added, is not counted here.
-                versus["distinct_firm_pass"] += firm and not qualified(cell)
+                # Own firm passes that could have failed: not a pass the status quo also has (that is agreement,
+                # whatever the fourth decimal), not a borrowed cell, and none of the qualifying flags.
+                lent = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+                also = other_score is not None and other_score["verdict"] == "PASS" and not other_score.get("marginal")
+                versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or (not also and not lent))
         row["versus_reference"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
@@ -335,8 +340,9 @@ def render(board, results, specs):
              "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed. "
-             "**Closeness of the answers that differ** is the same mean taken only over answers that are not identical to the status quo's: "
-             "what the row says that the status quo does not. A row that borrows or re-derives the status quo everywhere scores zero there. "
+             "**Closeness of the answers that differ** is the same mean taken only over answers that are not identical to the status quo's "
+             "and whose verdict is not worse than the status quo's: what the row adds. Differing by being wrong is not adding, "
+             "and a row that borrows or re-derives the status quo everywhere scores zero there. "
              "An answer also does not count there if its manifest declares it the same calculation as the status quo's at lower order, or, "
              "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "

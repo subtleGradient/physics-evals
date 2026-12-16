@@ -176,7 +176,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.scores(rows[3], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
-        self.assertIn("solid</b> = what the theory says that the status quo does not", self.page)
+        self.assertIn("solid</b> = what the theory adds", self.page)
         self.assertLess(self.page.index("<b>Firm passes.</b>"), self.page.index("<b>Closeness.</b>"))      # the strict panel comes first
         self.assertIn("_patchwork</i> is such a union", self.page)
 
