@@ -112,7 +112,8 @@ for the attempts that shaped these rules.
 ## Memorizing against saying nothing: two axes
 
 The owner's question is where a theory sits between memorizing results and being
-too loose to test. The board answers with two axes (`scoreboard/economy.png`):
+too loose to test. The board answers with two axes (the Pareto panels at the top of
+[index.html](../index.html); `scoreboard/economy.png` is the older picture):
 
 - **vertical: closeness**, averaged over packs. Noise is at the bottom.
 - **horizontal: bits the theory had to be told**: knob bits plus ten bits per number
@@ -128,6 +129,29 @@ answers are identical to the status quo's and, of those that differ, how many
 get a better, the same or a worse verdict. The comparison is made on the answers
 (same χ² against the data), not on who wrote the code: whether a module was
 borrowed or retyped does not matter.
+
+**Out of scope.** An eval a theory does not answer scores zero in every mean and is drawn
+dark and hatched, never blank. A constant the theory consumes and the eval asks for is out
+of scope for it too (an input is not a prediction). The parts of the status quo are rows of
+their own (kind `status-quo-part`) so that the page shows which part earns which cells.
+
+**What a row adds, as two numbers.** `distinct_breadth` ("closeness of the answers that
+differ", the solid marker on the closeness panel) is the closeness over the row's own
+answers whose verdict is not worse than the status quo's. An answer is not the row's own if
+it is identical to the status quo's; if its manifest declares it the status quo's calculation
+at lower order (`same_physics_as`); or, for a row constructed in this repository
+(`built_here: true`), if it is identical to the answer of a published theory outside its
+lineage (each cell lists these twins). `distinct_firm_pass` ("own firm passes the status quo
+lacks", the solid marker on the firm-pass panel) counts firm passes of the row's own on evals
+that the status quo does not also pass firmly, on cells that are not borrowed and carry none
+of the qualifying flags (marginal, in-sample, restated, implied, approximate, selected,
+carries-answer, lookup-like, fits-many-numbers). Both were introduced by the second review,
+after the first versions rewarded, in turn, borrowing, differing in the fourth decimal, and
+differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
+
+**A union is cheap.** A row that takes each sector from a different published theory costs
+few bits and covers much. The fixture `_patchwork` does exactly that with no postulates; read
+any row's position on the Pareto panels against it.
 
 **Net bits** (gained bits − knob bits − 10 × numbers fitted) is kept as a
 diagnostic. A negative value means a theory carries more than it explains, which

@@ -26,6 +26,11 @@ measured?* It must not care how the answer is produced.
    (`root: uploads`) and the eval is skipped where they are absent. Numbers typed
    from a paper go in a YAML or CSV under `data/` with page or table references,
    never inline in `build.py`.
+   Say there who is favoured by the eval existing. If you knew a theory's answer when you
+   added the eval, name the theory under `selected_for: [...]`: its cell is then flagged
+   `selected` and is not counted among passes that could have failed. If the data are
+   already counted by another eval (the same survey in another reduction, a subset, a
+   rebinning), set `counts: false` with a `counts_note`: one survey is counted once.
 7. **Probes.** List the inputs that any reasonable theory must respond to under
    `probes.jitter.inputs`.
 8. **Selftest green, before any theory is tuned:**
