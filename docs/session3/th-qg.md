@@ -16,7 +16,7 @@ Eight rows, two evals (both shown, not counted), two additive abstaining/answeri
 | vacuum-zero-point-planck-cutoff | historical | cosmo.dark_energy_density | FAIL by 120 decades | none |
 | strained-spacetime | continuum | the cosmology pack (fitted), cosmo.relativistic_species | 15 PASS, all in-sample or sharing the fitted numbers; FAIL 7.3 sigma on the radiation-density eval (out of sample) | 9 PASS (four static tests, five lorentz) |
 | logarithmic-nonlinear-vacuum | continuum | lorentz.photon_time_of_flight | TENSION 3.0 sigma (implied) | 8 PASS (three lorentz, five quantum) |
-| superfluid-vacuum | continuum | cosmo.dark_energy_density, lorentz.photon_time_of_flight | FAIL 11.8 sigma strict (implied; no spread stated); PASS as a null (implied) | 8 PASS (three lorentz, five quantum) |
+| superfluid-vacuum | continuum | cosmo.dark_energy_density, lorentz.photon_time_of_flight | strict FAIL 11.8 sigma; PASS 0.3 sigma within a spread of 0.5 dex that is our reading of "of order", vagueness 46% (implied); PASS as a null (implied) | 8 PASS (three lorentz, five quantum) |
 | cosmic-fabric | continuum | none | | 5 PASS |
 
 Evals:
@@ -27,6 +27,12 @@ Evals:
   Its use is to place the zero-point estimate (120 decades off) and the order-of-magnitude claims.
 - `cosmology/planck2018-radiation-density`: N_eff = 2.99 +- 0.17 (Planck 2018 p.1, p.62).  Not
   counted.  Written to check the row built here that gained from early radiation-like energy.
+
+Borrowed cells carry the status `postulated` in the rows that only assert a reduction to general
+relativity or to quantum theory (causal-sets, strained-spacetime, cosmic-fabric,
+hayashi-shirafuji-teleparallel, logarithmic-nonlinear-vacuum, superfluid-vacuum), with one sentence
+saying on what the borrowing rests; in einstein-cartan they keep general relativity's `derived`,
+because there the field equations outside matter are Einstein's.
 
 ## What is honest to claim
 
@@ -53,7 +59,8 @@ Evals:
 - Weak points of my own work.  (1) The causal-sets coefficient (one) and the half-normal reading of
   "order of magnitude" are mine; the authors' simulation was not reproduced, and my closed-form
   estimate of its amplitude disagrees with what they report (theories/causal-sets/README.md).
-  (2) superfluid-vacuum's "of order the matter density" is scored as equality.  (3) The N_eff eval
+  (2) superfluid-vacuum's "of order the matter density" is scored as equality with a spread of half
+  a decade that is ours (set at the reviewer's request, to be even with causal-sets).  (3) The N_eff eval
   treats smooth elastic energy as if it were neutrinos; the expansion-rate effect is the larger
   part of the constraint, but not all of it.  (4) strained-spacetime's sound horizon uses z_* and
   z_drag from the Lambda-CDM analysis, as every cosmology row here does.

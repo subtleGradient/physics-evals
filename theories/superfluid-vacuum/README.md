@@ -21,10 +21,13 @@ about what the analogy does not give.  The row scores only the statements that c
 
 ## The two own cells
 
-- **Vacuum energy.**  Answer: half the critical density.  Measured: 0.685.  Strict verdict FAIL (27%
-  off against an error of 1-3%), closeness high on a 133-decade scale.  The review states no spread,
-  so none is returned; "of order" is right, and that is all that can be said.  The equality and the
-  flatness are ours (`stated: false`).  The eval names this row under `selected_for`.
+- **Vacuum energy.**  Answer: half the critical density.  Measured: 0.685.  Strict verdict **FAIL**,
+  11.8 sigma (27% off against an error of 1-3%).  The review states no spread.  Half a decade is
+  returned as our reading of "of order" (a declared parameter), at the reviewer's request, so that
+  this row and causal-sets, two order-of-magnitude statements on the same eval, are scored alike.
+  Within that spread: **PASS**, 0.3 sigma, vagueness 46%.  "Of order" is right, and that is all
+  that can be said.  The equality, the flatness and the spread are ours (`stated: false`).  The
+  eval names this row under `selected_for`.
 - **Dispersion.**  No linear term; a quadratic lead of about 1e-20 s/GeV^2, nineteen orders below
   what Fermi-LAT resolves.  A pass here is the null shared with special relativity.  What it does
   show: a medium whose first correction is quartic is not touched by the limits that put the
@@ -45,7 +48,7 @@ about what the analogy does not give.  The row scores only the statements that c
 ## Borrowed
 
 Three laboratory Lorentz tests and the five evals of the quantum pack, from status-quo, on the
-author's statement that the low-energy theory is relativistic quantum field theory.  Drawn as
-imported; they are not passes of this row.
+author's statement that the low-energy theory is relativistic quantum field theory.  Their status
+in this row is `postulated`.  Drawn as imported; they are not passes of this row.
 
 Generated files: `python3 theories/superfluid-vacuum/derivations/sync.py`.

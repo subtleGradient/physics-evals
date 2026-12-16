@@ -7,32 +7,36 @@ borrows:
 parameters: []
 observables:
   lorentz.light_speed_anisotropy:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of matter and of light with one invariant speed
     - round-trip times in the rest frame (docstring)
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. Computed for a general ratio r of the
-      limiting speed of matter to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); relativity is r = 1.'
+    note: 'Postulated on the review''s thesis that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107).  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. Computed for a general ratio r of
+      the limiting speed of matter to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); relativity is r =
+      1.'
   lorentz.electron_kinetic_anisotropy:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of the electron and of Maxwell's equations with one invariant speed
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. For general r, 1/q^2 - 1 (anisotropic
+    note: 'Postulated on the review''s thesis that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107).  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. For general r, 1/q^2 - 1 (anisotropic
       Coulomb field in the electron''s coordinates).'
   lorentz.doppler_two_laser_resonance:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - relativistic Doppler shift
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p, independent of the
-      speed.'
+    note: 'Postulated on the review''s thesis that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107).  borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p, independent of
+      the speed.'
   bell.correlations:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     approximation: 'the imperfect state is the ideal one mixed with white noise (one visibility), and the second station''s
@@ -42,11 +46,12 @@ observables:
     from:
     - 'Q1: the state of a pair is a density matrix on the tensor product of the two state spaces'
     - 'Q2: Born rule for projective measurements, tensor product of local projectors'
-    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): E(a,b) = V <psi| s(a) x s(b + eta)
-      |psi>, computed with 4x4 matrices. Without calibration the ideal value (V = 1, eta = 0). Two numbers per case are
-      drawn from the calibration; the stated sigma is the uncertainty of that fit.'
+    note: 'Postulated on the review''s thesis that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); these are quantum theory''s answers, not this theory''s.  borrowed unchanged from theories/status-quo (modules/quantum_foundations.py):
+      E(a,b) = V <psi| s(a) x s(b + eta) |psi>, computed with 4x4 matrices. Without calibration the ideal value (V = 1,
+      eta = 0). Two numbers per case are drawn from the calibration; the stated sigma is the uncertainty of that fit.'
   bell.ch_ratio:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     approximation: 'first order in the pair probability per pulse and in the background probability per window (no double
@@ -59,11 +64,12 @@ observables:
     - Q2
     - a photon that passes a polarizer is detected with the given efficiency, independently at the two stations
     - a background count is independent of the pair
-    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): click probabilities from the state
-      a|HH> + b|VV> with its coherence reduced to the given visibility; the stated sigma propagates the given uncertainties
-      of the efficiencies and of the backgrounds'
+    note: 'Postulated on the review''s thesis that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); these are quantum theory''s answers, not this theory''s.  borrowed unchanged from theories/status-quo (modules/quantum_foundations.py):
+      click probabilities from the state a|HH> + b|VV> with its coherence reduced to the given visibility; the stated sigma
+      propagates the given uncertainties of the efficiencies and of the backgrounds'
   bell.correlation_scan:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     approximation: 'one contrast per combination of switch positions (white noise); analyser rotation linear in the bias
@@ -73,10 +79,12 @@ observables:
     from:
     - Q1
     - Q2
-    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): four sinusoids of one period whose
-      phases are differences of one orientation per station and switch position; declines without a calibration sample'
+    note: 'Postulated on the review''s thesis that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); these are quantum theory''s answers, not this theory''s.  borrowed unchanged from theories/status-quo (modules/quantum_foundations.py):
+      four sinusoids of one period whose phases are differences of one orientation per station and switch position; declines
+      without a calibration sample'
   photon.delayed_choice_interferometer:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     approximation: 'an ideal single-photon source and ideal optics: no background light, perfect overlap of the two beams.
@@ -88,11 +96,12 @@ observables:
     - Q2
     - 'the source emits one photon per pulse (an input: ''single-emitter-pulsed'')'
     - a beam splitter acts as a unitary on the two path modes
-    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): one excitation in two modes: no
-      joint detections (alpha = 0), full interference when the paths are recombined, none when they are not; independent
-      of when the choice is made and of the path length'
+    note: 'Postulated on the review''s thesis that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); these are quantum theory''s answers, not this theory''s.  borrowed unchanged from theories/status-quo (modules/quantum_foundations.py):
+      one excitation in two modes: no joint detections (alpha = 0), full interference when the paths are recombined, none
+      when they are not; independent of when the choice is made and of the path length'
   ghz.fourth_correlation:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     approximation: 'the imperfect state is the ideal one mixed with white noise: one visibility for all four measurements,
@@ -102,6 +111,7 @@ observables:
     from:
     - Q1
     - Q2
-    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): expectation value of the asked
-      product of Pauli operators in the stated four-photon state, by 16x16 matrices, times the visibility; the stated sigma
-      is the uncertainty of that visibility'
+    note: 'Postulated on the review''s thesis that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); these are quantum theory''s answers, not this theory''s.  borrowed unchanged from theories/status-quo (modules/quantum_foundations.py):
+      expectation value of the asked product of Pauli operators in the stated four-photon state, by 16x16 matrices, times
+      the visibility; the stated sigma is the uncertainty of that visibility'

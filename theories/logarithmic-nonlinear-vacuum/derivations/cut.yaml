@@ -1,19 +1,37 @@
 # Read by derivations/sync.py.
 take:
-  - lender: status-quo
-    module: modules/lorentz.py
-    fragments: [lorentz]
-    constants: [c]
-    only: [lorentz.light_speed_anisotropy, lorentz.electron_kinetic_anisotropy, lorentz.doppler_two_laser_resonance]
-  - {lender: status-quo, module: modules/quantum_foundations.py, fragments: [quantum_foundations]}
+- lender: status-quo
+  module: modules/lorentz.py
+  fragments:
+  - lorentz
+  constants:
+  - c
+  only:
+  - lorentz.light_speed_anisotropy
+  - lorentz.electron_kinetic_anisotropy
+  - lorentz.doppler_two_laser_resonance
+  status: postulated
+  basis: Postulated on the author's statement that departures are of relative order E/E_QG (0906.4282 p.4), about 1e-28
+    for optical photons.
+- lender: status-quo
+  module: modules/quantum_foundations.py
+  fragments:
+  - quantum_foundations
+  status: postulated
+  basis: Postulated on the author's statement that the logarithmic terms are not observable in present quantum-mechanical
+    experiments (0906.4282 p.4); these are quantum theory's answers, not this theory's.
 observable_reasons:
-  freefall.eotvos_parameter: "out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of gravity or of free fall"
-  gw.polarization_content: "out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of gravity; it states nothing about gravitational waves"
+  freefall.eotvos_parameter: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of
+    gravity or of free fall'
+  gw.polarization_content: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of gravity;
+    it states nothing about gravitational waves'
 reasons:
-  gravity: "out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity"
-  dynamics: "out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves"
-  cosmology: "out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)"
-  galaxies: "out of scope: no theory of gravity or of a dark sector is stated"
-default_reason: >
-  out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
-  no calculation of atoms, nuclei or particle properties
+  gravity: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
+  dynamics: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity;
+    it states nothing about gravitational waves'
+  cosmology: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  galaxies: 'out of scope: no theory of gravity or of a dark sector is stated'
+default_reason: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper
+  gives no calculation of atoms, nuclei or particle properties
+
+  '

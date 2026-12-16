@@ -58,7 +58,7 @@ perfect, mutation detected).
 | row | answer as a fraction of the critical density | strict, 2.7% footing | strict, 1.07% footing | with the row's own stated spread |
 |---|---|---|---|---|
 | causal-sets | 0.225 (median of a zero-mean Gaussian of s.d. 1/3) | FAIL, 41.7 sigma | FAIL, 104 sigma | PASS, 1.1 sigma (spread 0.42 dex; vagueness 44%) |
-| superfluid-vacuum | 0.5 ("of order the matter density" read as equality, flat universe; implied) | FAIL, 11.8 sigma | FAIL, 29 sigma | states no spread |
+| superfluid-vacuum | 0.5 ("of order the matter density" read as equality, flat universe; implied) | FAIL, 11.8 sigma | FAIL, 29 sigma | PASS, 0.3 sigma (spread 0.5 dex, our reading of "of order"; vagueness 46%) |
 | vacuum-zero-point-planck-cutoff | 1.4e120 | FAIL, 10363 sigma (120 decades) | not applicable: does not use H0 | states no spread |
 | status-quo | declines: Lambda is an input | | | |
 

@@ -9,7 +9,8 @@
        rho_vacuum = ratio x rho_matter ,   ratio = 1 ,
 
    and in a flat universe rho_vacuum + rho_matter = 3 H0^2 / (8 pi G), so
-   rho_vacuum = ratio / (1 + ratio) of the critical density.  Flatness is our addition.
+   rho_vacuum = ratio / (1 + ratio) of the critical density.  Flatness is our addition.  The review
+   gives no spread; half a decade is returned as a declared reading of "of order".
 
 2. Dispersion (Eq. 260 and p.79; p.89).  E^2 = c^2 p^2 + gamma p^4 with gamma > 0: group velocity
    c (1 + (3/2) gamma p^2 / c^2).  With gamma = coefficient x c^2 / p_Planck^2 a photon of energy E
@@ -34,7 +35,10 @@ def dark_energy_density(inputs, ctx):
     ratio = ctx.parameters["vacuum_to_matter_ratio"]
     critical = 3 * hubble_per_s(inputs, ctx) ** 2 / (8 * math.pi * gravitation)
     planck_density = c ** 5 / (hbar * gravitation ** 2)
-    return {"vacuum_density_planck_units": ratio / (1 + ratio) * critical / planck_density}
+    answer = ratio / (1 + ratio) * critical / planck_density
+    # "of order": half a decade either way (a declared reading); the harness wants a linear sigma at the answer
+    spread = ctx.parameters["of_order_spread_dex"] * math.log(10) * answer
+    return {"vacuum_density_planck_units": answer}, {"sigma": {"vacuum_density_planck_units": spread}}
 
 
 @observable("lorentz.photon_time_of_flight")

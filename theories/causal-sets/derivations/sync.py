@@ -7,7 +7,10 @@
 The same script sits in each row th-qg added in session 3 (pattern of
 theories/general-relativity/derivations/sync_from_status_quo.py).  cut.yaml says which modules of
 which other theory this row answers with ('take'), and gives a one-line reason, by pack, for
-every observable the row does not answer ('reasons', 'default_reason').  Generated, never edited
+every observable the row does not answer ('reasons', 'default_reason').  A take may carry
+'status' (the status word the borrowed cells get in this row, when it is weaker than the lender's:
+an answer that is derived in general relativity is postulated in a theory that only asserts it
+reduces to general relativity) and 'basis' (one sentence saying on what the borrowing rests).  Generated, never edited
 by hand:
 
     observables.d/borrowed.yaml       constants, parameters (copied with their status words) and
@@ -66,12 +69,13 @@ def build():
                  if entry.get("module") == take["module"] and wanted(take, observable) and observable not in own_observables]
         for observable in names:
             entry = manifest["observables"][observable]
-            copied = {"status": entry["status"], "module": "modules/borrowed.py", "borrows": lender}
+            copied = {"status": take.get("status", entry["status"]), "module": "modules/borrowed.py", "borrows": lender}
             for key in ("approximation", "restates", "from"):
                 if key in entry:
                     copied[key] = entry[key]
             note = " ".join(str(entry.get("note", "")).split())
-            copied["note"] = f"borrowed unchanged from theories/{lender} ({take['module']})" + (f": {note}" if note else "")
+            basis = " ".join(str(take.get("basis", "")).split())
+            copied["note"] = (f"{basis}  " if basis else "") + f"borrowed unchanged from theories/{lender} ({take['module']})" + (f": {note}" if note else "")
             observables[observable] = copied
         everything = {o for o, entry in manifest["observables"].items() if entry.get("module") == take["module"]}
         if set(names) == everything:

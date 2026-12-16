@@ -11,79 +11,91 @@ borrows:
 parameters: []
 observables:
   orbit.perihelion_advance:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - 'Einstein''s vacuum field equations: Schwarzschild metric'
     - test bodies on timelike geodesics
-    note: 'borrowed unchanged from theories/status-quo (modules/gravity.py): apsidal angle of the bound geodesic, exact;
-      6 pi GM / (c^2 a (1 - e^2)) per orbit at first order'
+    note: 'Postulated on the authors'' assertion that the theory ''is indistinguishable from GR at the Solar system'' with
+      the fitted bulk modulus (0903.4096 p.21); not re-derived from the elastic term.  borrowed unchanged from theories/status-quo
+      (modules/gravity.py): apsidal angle of the bound geodesic, exact; 6 pi GM / (c^2 a (1 - e^2)) per orbit at first order'
   light.deflection:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Schwarzschild metric
     - light on null geodesics
-    note: 'borrowed unchanged from theories/status-quo (modules/gravity.py): (1 + cos psi)/sin psi times 2GM/(c^2 R) at
-      first order; 1.75 arcsec at the solar limb'
+    note: 'Postulated on the authors'' assertion that the theory ''is indistinguishable from GR at the Solar system'' with
+      the fitted bulk modulus (0903.4096 p.21); not re-derived from the elastic term.  borrowed unchanged from theories/status-quo
+      (modules/gravity.py): (1 + cos psi)/sin psi times 2GM/(c^2 R) at first order; 1.75 arcsec at the solar limb'
   light.shapiro_delay:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Schwarzschild metric
     - light on null geodesics
-    note: 'borrowed unchanged from theories/status-quo (modules/gravity.py): 8 GM/c^3 ln(b_far/b_near) for the round trip
-      at first order; second-order terms included'
+    note: 'Postulated on the authors'' assertion that the theory ''is indistinguishable from GR at the Solar system'' with
+      the fitted bulk modulus (0903.4096 p.21); not re-derived from the elastic term.  borrowed unchanged from theories/status-quo
+      (modules/gravity.py): 8 GM/c^3 ln(b_far/b_near) for the round trip at first order; second-order terms included'
   clock.gravitational_redshift:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Schwarzschild metric
     - ideal clocks read proper time
-    note: 'borrowed unchanged from theories/status-quo (modules/gravity.py): sqrt(g_tt(upper)/g_tt(lower)) - 1'
+    note: 'Postulated on the authors'' assertion that the theory ''is indistinguishable from GR at the Solar system'' with
+      the fitted bulk modulus (0903.4096 p.21); not re-derived from the elastic term.  borrowed unchanged from theories/status-quo
+      (modules/gravity.py): sqrt(g_tt(upper)/g_tt(lower)) - 1'
   lorentz.light_speed_anisotropy:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of matter and of light with one invariant speed
     - round-trip times in the rest frame (docstring)
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. Computed for a general ratio r of the
-      limiting speed of matter to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); relativity is r = 1.'
+    note: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+      the metric, as in general relativity.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. Computed
+      for a general ratio r of the limiting speed of matter to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2);
+      relativity is r = 1.'
   lorentz.electron_kinetic_anisotropy:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of the electron and of Maxwell's equations with one invariant speed
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. For general r, 1/q^2 - 1 (anisotropic
-      Coulomb field in the electron''s coordinates).'
+    note: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+      the metric, as in general relativity.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. For
+      general r, 1/q^2 - 1 (anisotropic Coulomb field in the electron''s coordinates).'
   lorentz.doppler_two_laser_resonance:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - relativistic Doppler shift
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p, independent of the
-      speed.'
+    note: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+      the metric, as in general relativity.  borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1
+      nu_2 / nu_p, independent of the speed.'
   lorentz.photon_time_of_flight:
-    status: derived
+    status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of the vacuum; massless photon
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero lag at every energy. The plasma of the
-      intergalactic medium delays low energies by an amount some thirty orders of magnitude below the data; it is not computed.'
+    note: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+      the metric, as in general relativity.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero lag
+      at every energy. The plasma of the intergalactic medium delays low energies by an amount some thirty orders of magnitude
+      below the data; it is not computed.'
   freefall.eotvos_parameter:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - 'Einstein equivalence principle: all matter couples to one metric'
-    note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero by the founding assumption of general
-      relativity, not by calculation. The response to the handle is the standard parametrization (weight of binding energy),
-      not a prediction.'
+    note: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+      the metric, as in general relativity.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero by the
+      founding assumption of general relativity, not by calculation. The response to the handle is the standard parametrization
+      (weight of binding energy), not a prediction.'

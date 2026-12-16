@@ -9,8 +9,8 @@ summary: >
   statements can be scored.  (1) Vacuum energy: a self-sustained liquid in equilibrium has zero pressure,
   so the gravitating vacuum energy is zero, not the zero-point sum, and out of equilibrium or at non-zero
   temperature it "must be of order of the energy density of matter" (p.11, p.107).  Read as equality in a
-  flat universe this is half the critical density; the review states no spread, so the cell is scored
-  strictly and is an order-of-magnitude statement.  (2) Lorentz invariance holds at low energy and the
+  flat universe this is half the critical density; the review states no spread, and half a decade is
+  returned as our reading of "of order", so the cell fails strictly and passes only within that spread.  (2) Lorentz invariance holds at low energy and the
   first correction is quartic, E^2 = c^2 p^2 + gamma p^4, superluminal in 3He-A (pp.79, 89): no lag linear
   in energy, and a quadratic one of Planck size, nineteen orders below the gamma-ray-burst data.
   Laboratory Lorentz tests and the Bell tests are those of the emergent relativistic quantum theory
@@ -25,6 +25,15 @@ parameters:
     note: >
       vacuum energy density over matter energy density today.  The review says "of order" (p.11); one is
       that statement read literally.  The implementer knew the measured ratio (about 2.2) when typing this.
+  - name: of_order_spread_dex
+    value: 0.5
+    status: postulated
+    note: >
+      the uncertainty returned with the vacuum energy density, in decades.  Our reading of "of order": a
+      factor of three either way.  The review states no spread; half a decade was set at the reviewer's
+      request (audit-evals-a, 2026-12-15) so that this row and causal-sets, both order-of-magnitude
+      statements on the same eval, are scored alike: strict verdict, then the verdict within the stated
+      spread with the vagueness printed.
   - name: quartic_dispersion_coefficient
     value: 1
     status: postulated
@@ -42,7 +51,8 @@ observables:
            "flat universe: vacuum plus matter make up the critical density (ours; the review does not say it)"]
     note: >
       vacuum density = matter density = half the critical density at the H0 given.  Implied: the equality
-      and the flatness are ours.  No uncertainty is returned because the review states none.
+      and the flatness are ours.  Returned with a spread of half a decade, our reading of "of order"
+      (parameter of_order_spread_dex).
   lorentz.photon_time_of_flight:
     status: postulated
     stated: false

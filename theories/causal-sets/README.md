@@ -9,7 +9,7 @@ Causal set theory as stated in the three papers of
 |---|---|---|
 | Spacetime is a locally finite partial order; order gives causal structure, number gives volume | Surya 1903.11544 p.1 | not scored (kinematics) |
 | Discreteness does not violate local Lorentz invariance | Surya p.1, p.3 (theorem of Bombelli, Henson and Sorkin) | lorentz pack, borrowed from status-quo: the answers are special relativity's |
-| The continuum approximation of a manifold-like causal set is a spacetime obeying general relativity | a conjecture: the Hauptvermutung has "no complete proof" (Surya p.25) | gravity and dynamics packs, **borrowed** under that assumption |
+| The continuum approximation of a manifold-like causal set is a spacetime obeying general relativity | a conjecture: the Hauptvermutung has "no complete proof" (Surya p.25) | gravity and dynamics packs, **borrowed** under that assumption; status `postulated` in this row |
 | Lambda fluctuates about zero with size 1/sqrt(V), of order H^2 today and at every epoch | Ahmed et al. astro-ph/0209274 Eqs. 1-2, p.3; Zwane et al. 1703.06265 Eq. 2.4 (printed p.3, PDF p.4) | `cosmology/dark-energy-density`, the row's one own cell |
 
 ## The one own cell
@@ -40,8 +40,16 @@ random walk has an amplitude alpha restricted to 0.01-0.02.  A closed-form estim
 matter-dominated light cone, V = (3 pi/55) t0^4 = 0.034 H0^-4, gives a standard deviation of
 Omega_Lambda of 1.8 alpha, that is 0.04 at alpha = 0.02, while the paper reports fluctuations
 "with an amplitude of order 0.5" for that alpha (p.5).  The difference was not resolved in the time
-available (feedback of Lambda on the expansion, or units, are the candidates), so the row uses the
-printed order-of-magnitude relation and not the simulation.
+available, so the row uses the printed order-of-magnitude relation and not the simulation.  One
+candidate: if the number of elements is counted with the Planck length built from G rather than
+from 8 pi G, the estimate grows by 8 pi to 45 alpha, that is 0.45 to 0.9 for alpha = 0.01 to 0.02,
+which would match; the papers' stated units (8 pi G = 1) do not say this, and it was not checked
+against their code.  Had the row used that amplitude, its median answer would be 0.3 to 0.6 of the
+critical density instead of 0.23: the same pair of verdicts.
+
+The other order-of-magnitude row on this eval, superfluid-vacuum, is scored the same way (strict,
+then within a stated spread).  Its spread is our reading of the words "of order"; this row's is the
+distribution the authors postulate.
 
 ## Lorentz invariance, gravitational waves, entanglement
 
