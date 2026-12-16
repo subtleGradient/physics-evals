@@ -7,22 +7,33 @@ is not endorsed by him.** The author's own statements, implemented as written an
 The fork asks one question: how far does the model get on this repository's evals if its failing
 formulas are repaired with the smallest changes that leave it recognisably the same theory?
 
+**Since version 0.2 this row carries the model's own answers only, pass or fail.** Nothing is borrowed from
+another theory. What general relativity would add if it were stapled in is a separate row,
+[`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
+[GAPS.md](GAPS.md) lists every eval on the board with what it would take to pass it;
+[derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
+about his own tensor; the changelog is at the end of this file.
+
 Departures from the manuscripts, in one list (details and costs in the table below):
 
 - **F1** A smooth yield law in galaxies replaces the abrupt switch from Newtonian to flat. Same a0, same two limits.
-- **F2** A new postulate, which is general relativity's and not the fork's: the symmetric part of the metric obeys
-  Einstein's equations, of which the author's printed static line element is already the solution. Gravitational radiation is then two transverse modes; the compressional
-  mode of the medium is a constraint and does not radiate. The manuscripts say the opposite about radiation.
+- **F2, withdrawn from this row in 0.2.** Version 0.1 postulated Einstein's equations for the symmetric part and borrowed
+  general relativity's answers for everything that moves. That is an import, and it is now the row
+  `asymmetric-tensor-fork-plus-gr`. This row answers with the manuscripts' own dynamics: the near zone from the author's
+  eq. 29, radiation as his scalar ("longitudinal") wave. The binary pulsar and the polarization test then FAIL.
 - **F3** Light is refracted by the one scalar admittance only. The second, "cylindrical" index around galaxies is dropped.
 - **F4** The reduced-mass factor that the author applies to helium is applied to every atom. Nothing else in the atom is changed.
 - **F5** The electron anomaly α/2π is kept and given an uncertainty of the size of the next order. It still fails.
 - **F6** For BAO the transverse distance is r_true, the one the manuscript's own D_V implies, not the listed r_opt.
   After this change the three BAO distances are the same functions as those of `rh-ct` and `tired-light`, and the
   fork's BAO cells equal theirs.
-- **An inference that fails**: the static law implies a background temperature T(z) = T0. The manuscripts do not
-  say so; the fork does, and takes the failure (53σ), as `tired-light` does.
+- **An inference withdrawn in 0.2**: version 0.1 answered T(z) = T0 "because the medium is static" and failed at 53σ.
+  The premise was the fork's and the manuscripts contradict it (their background expands linearly). The manuscripts
+  do not state T(z); the cell is out of scope, which scores zero.
 - **Kept, and failing off the board**: a0(z) = a0/(1+z). The registered test PR-002 (KMOS3D Tully–Fisher evolution,
-  registered by the lead, not by the author) fails for the original and the fork inherits it.
+  registered by the lead, not by the author) fails for the original and the fork inherits it. In 0.2 the factor stays,
+  on the reviewer's ruling; the manuscripts print a second form with the opposite sign, which is recorded below as a
+  finding for the author.
 - **Dropped**: α_s = m_e c²/E as the strong coupling; the scalar mass v/2 drawn from λ_EW = 1/8.
 - **Withdrawn after the independent review** (in the history, not in the code): a level formula with Dirac's
   assignment k = j + ½ (those answers were `dirac`'s, not the fork's); a postulate that gave T(z) = T0(1 + z) from
@@ -39,21 +50,55 @@ C = [Cheat Sheet](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e
 | K2 | Around a body the medium has a scalar admittance α_s² = 1 − 2GM/(rc²). Clocks run at dτ = α_s dt, the line element is ds² = −α_s²c²dt² + dr²/α_s² + r²dΩ², bodies follow its geodesics and light is refracted by it (index 1/α_s²). | [P#L750-L754](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L750-L754), [C#L761](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761), [C#L4092-L4100](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100), [P#L584](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584), [P#L978](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L978) |
 | K3 | Motion through the medium multiplies clock rates by α_s = √(1 − v²/c²) and is not detectable by interferometry; bodies of every composition fall alike. | [P#L1429-L1438](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438), [P#L2240](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240), [C#L2662](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2662) |
 | K4 | There is one acceleration scale, tied to the Hubble radius: a0 = c²/(2π R_h0). Far above it motion is Newtonian, far below it v⁴ = a0 G M. Nothing is fitted per galaxy and there is no dark matter. | [P#L1670-L1716](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716) |
-| K5 | The cosmological redshift comes from the exponential potential v0(r) = c(1 − e^(−r/K)) with K = R_h0, and distances from the optical path in the index it produces. One fitted number, K. | [CLE#L242-L272](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242-L272), [CLE#L377](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377), [CLE#L474](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474) |
+| K5 | The background expands linearly, R_h = ct ([C#L864](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L864), [CLE#L117-L135](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L117-L135)), and is mapped onto an effective static refractive metric for light. The cosmological redshift comes from the exponential potential v0(r) = c(1 − e^(−r/K)) with K = R_h0, and distances from the optical path in the index it produces. One fitted number, K. | [CLE#L242-L272](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242-L272), [CLE#L377](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377), [CLE#L474](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474) |
 | K6 | The atom: circulation m v r = nħ in the force α ħ c/r², with the relativistic binding energy m_e c²(1 − √(1 − (Zα)²)) of the ground level; α and m_e are inputs. | [C#L4026-L4031](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4031) |
 
 What I judge to be detachable, because each is a single formula or a single sentence that the rest of the
 model does not lean on: the abrupt matching at r_t (the author himself calls it a constitutive model whose
-derivation is open, [P#L1717](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1717)); the identification of gravitational radiation with the
-compressional wave ([P#L825-L830](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830)); the cylindrical index and its terminal ring
+derivation is open, [P#L1717](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1717)); the cylindrical index and its terminal ring
 ([P#L1736-L1755](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755)); the one-electron formulas without reduced mass; the listed D_M = r_opt; α_s = m_e c²/E
 ([C#L1863-L1867](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)); λ_EW = 1/8 ([C#L3817-L3821](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)).
 
 What the fork does **not** do: it adds no fitted number (the only fitted number is still the author's K = R_h0;
 the form of F1 is declared as a fitted choice made by its authors on SPARC, and charged), it
-does not touch the nuclear sector (out of scope, as in the extraction), and it does not derive F1 or F2 from
-a Lagrangian of the medium. F2 in particular is a postulate that imports general relativity for everything
-that moves; the cells it fills are borrowed from `status-quo` and are drawn as such.
+does not touch the nuclear sector (out of scope, as in the extraction), it does not derive F1 from
+a Lagrangian of the medium, and since 0.2 it borrows no other theory's calculation.
+
+## What the manuscripts give as dynamics
+
+Version 0.1 said that the manuscripts give the field of one static body and no equation for a field that changes.
+That was wrong. They give three, which do not agree
+([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), every step checked by
+[a script](derivations/linearised_field_equation.py) and independently by the reviewer,
+[review/fork_eq29_check.py](../../review/fork_eq29_check.py)):
+
+1. **Hooke's law**, T = P_c(U − η) ([P#L233](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L233)): algebraic.
+2. **The author's eq. 29 with eq. 32** ([P#L377](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L377), [P#L411](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L411)): G_lin = Inc(U − η) = (8πG/c⁴)T, where Inc is the
+   double-dual second-derivative operator. On the symmetric part it is −½ of the linearised Einstein tensor.
+   - On the **antisymmetric part** it is −¼ ∂_γ(dA)^{γμν}, which **vanishes identically for every A with dA = 0**,
+     the condition the author himself imposes on A ([P#L1860](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1860)). So the field equation contains no
+     electromagnetism: Maxwell's vacuum equations ([P#L1855-L1863](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1855-L1863)) and the Lorentz force
+     ([P#L2291](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2291)) are separate assertions, not consequences. This is the known fate of the
+     non-symmetric unified field theories (Einstein and Schrödinger; Moffat), obtained here directly for the
+     collaborator's equation. What eq. 29 does propagate in the antisymmetric sector is a Kalb–Ramond mode of
+     helicity zero, which is not light.
+   - On the **symmetric part as printed** (one scalar α_s and the velocity u) it has **no wave solution**: the
+     compression is a constraint (Poisson), and the printed tensor has no transverse-traceless components.
+   - On a **general ten-component symmetric strain** it is linearised general relativity: two transverse modes,
+     speed c, Einstein's quadrupole formula. That is an import and is the plus-gr row.
+3. **The scalar wave** of [P#L773-L830](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L773-L830): □Φ = 4πGρ far above the core radius, which the author calls the
+   longitudinal gravitational wave. Its quadrupole power is (G/60c⁵)⟨2 I⃛_ij I⃛_ij + (tr I⃛)²⟩: **one sixth of
+   Einstein's** for a circular orbit, 0.167 to 0.169 of it for eccentricities up to 0.7. One polarisation, no tensor part.
+
+Which one the cells carry, and why. Readings 2 and 3 agree in the near zone (Newton's potential, and in reading 2 a
+gravitomagnetic potential from the 0i component) and disagree about radiation: none under 2 with the printed tensor,
+a scalar wave under 3. The manuscripts state explicitly that gravitational radiation is the longitudinal wave, so
+the radiation cells carry reading 3. **Both readings fail** the binary pulsar (no decay, or a sixth of it) and the
+polarization test (no wave, or the wrong one); the choice moves the closeness, not the verdict, and is charged one
+bit because it was made knowing the data. Two things in the scalar-wave answer are not fixed by the manuscripts and
+are declared: the source is taken to be the rest-mass density (with the kinetic energy in the source the power
+changes by the stated uncertainty, 0.3% for the double pulsar and zero for a circular orbit), and the action is
+normalised by the Newtonian limit.
 
 ## The repairs, one by one
 
@@ -65,13 +110,13 @@ a pass.
 | | what | kept / changed / dropped | why | what it costs | before → after |
 |---|---|---|---|---|---|
 | F1 | galactic law | **changed**: g = g_N/(1 − e^(−√(g_N/a0))) at every point, in place of "Newtonian inside r_t = √(GM/a0), flat outside". a0 = c²/(2π R_h0) and both limits **kept**. | The abrupt switch fails on SPARC in every reading that keeps it (median galaxy χ²/n 7.5 as implemented). The author calls the matching a constitutive model whose derivation is open ([P#L1717](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1717)). | No new number, but the form is not mine and not derived: it is the function McGaugh, Lelli & Schombert (2016) fitted to SPARC. It is declared as a fitted choice, so the three SPARC cells are **in-sample**, and charged 10 bits; the asserted 1/(2π) is charged 3 bits. On the dev split three smooth candidates agree to 0.02 in the median ([derivations/compare_yield_laws.out](derivations/compare_yield_laws.out)). **After F1 the galaxy cells are `mond`'s**, with a0 = 1.1036 × 10⁻¹⁰ m/s² computed from K in place of mond's fitted 1.1 × 10⁻¹⁰ (pooled χ² on the rotation curves 11977.5 against mond's 11977.2); the board draws them "= mond". The model's own content in galaxies is the relation a0 = cH0/2π. | rotation curves FAIL 86% → PASS 94% (marginal, in-sample); RAR FAIL 84% → PASS 100% (in-sample); outer-from-inner FAIL 66% → TENSION 75% |
-| F2 | field equations and waves | **changed** (new postulate, and it is general relativity's): the symmetric part obeys Einstein's equations; two transverse radiating modes; the compression is a constraint. The manuscripts' statement that gravitational radiation is longitudinal ([P#L825-L830](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830)) is **dropped**. The static line element and the wave speed c are **kept**. | A compressional wave is a scalar wave; the null-stream test excludes it at 9σ. The printed static line element is already the Schwarzschild solution, so this is the smallest dynamics that agrees with what the author printed for one body. | One postulate, plus the sub-postulate that the continuum's rest frame u_μ does not enter. Neither is derived from the medium. Everything F2 implies is Einstein's result: the polarization answer equals the status quo's, and the rest is **borrowed** from `status-quo` and drawn as its answer. | GW polarization FAIL 37% → PASS 100% (= status quo); seven cells from no answer to borrowed PASS; gyroscope PARTIAL → PASS (frame dragging borrowed) |
+| F2 | field equations and waves | **0.1: changed** (Einstein's equations postulated for the symmetric part; the manuscripts' longitudinal radiation dropped). **0.2: withdrawn from this row**; the manuscripts' own dynamics is **kept** (section above). | The lead's ruling for 0.2: this row carries the model's own answers; an import is shown in a row of its own. | Eight cells that were borrowed general relativity are now the model's own: two FAIL, two are answered in part, four pass on the author's assertions. The import lives on in `asymmetric-tensor-fork-plus-gr`. | 0.1 → 0.2: GW polarization PASS 100% (= status quo) → FAIL 37% (9.0σ); binary-pulsar decay PASS 99% (borrowed) → FAIL 7% (1.3 × 10⁴σ; the double pulsar only); double-pulsar timing PASS 100% (borrowed) → PARTIAL 70% (Einstein delay and Shapiro range own, χ²/dof 0.24; periastron advance unanswered); preferred frame PASS (borrowed) → PARTIAL 12% (α₁ only) |
 | F3 | light near galaxies | **changed**: one index, 1/α_s², for the mass that F1 says attracts. The second, cylindrical index and its terminal ring at R_max = v_rot/H0 are **dropped**. | With two indices light and bodies see different fields, and the stacked weak-lensing relation comes out in tension. One admittance for clocks, bodies and light is postulate K2. That light follows the same potential as bodies is also what MOND's relativistic extensions assume. | Nothing new; it inherits F1's charge. | lensing RAR TENSION 79% m → PASS 90% |
 | F4 | atom | **changed**: the author's reduced-mass factor (printed for helium) multiplies every binding energy. Both printed one-electron formulas are **kept**; the helium closure is **kept** and also evaluated at other Z. | The printed one-electron numbers are infinite-nuclear-mass values. | Nothing. Every atomic cell still FAILS the strict verdict: these are Bohr's levels. | hydrogen levels FAIL 31% → FAIL 47%; one-electron ions FAIL 41% → FAIL 50%; two-electron ions no answer → FAIL 48% |
 | F5 | electron anomaly | **kept**, α/2π (Schwinger's first-order term, asserted in the manuscripts), now with a stated uncertainty (α/π)². | It is a first-order statement; saying so is more honest than silence about the other digits. | None. It is **not a pass**: the strict verdict is FAIL at 2.6 × 10⁶ σ, and the stated uncertainty covers the miss only by declining to predict 72% of the measured bits. | FAIL 33% → FAIL 33% |
 | F6 | BAO distances | **changed**: D_M = r_true, the transverse distance that the manuscript's own D_V implies, in place of the listed D_M = r_opt. d_L = (1+z) r_opt, D_H = K/(1+z), H = (c/K)(1+z) and the fitted K are **kept**. | The listed D_M, D_H and D_V are not mutually consistent; rays are radial and straight in an index centred on the observer. | 2 bits charged: the BAO distances are now the same functions as `rh-ct`'s and `tired-light`'s, the cells equal theirs, and I knew their score. The same argument applied to supernovae would give d_L = (1+z) K ln(1+z), which fits worse; I did not apply it, so BAO and supernovae are still not one geometry. | DESI DR2 FAIL 65% (25σ) → FAIL 91% (11.5σ); SDSS FAIL 79% → TENSION 91% |
-| — | epoch dependence of a0 | **kept**: a0(z) = a0/(1+z) ([P#L1670-L1677](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677)), used for the Tully–Fisher relation and for lensing at the lens redshift. | It is the author's printed formula (three places in Sec. 11.6) and it is the fork's only distinctive prediction: with a constant a0 the galaxy sector is MOND's with a computed a0 and nothing else. I did not know of the record in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md) when I made the fork, and the final run was committed with the factor in. | **The fork inherits a decisive failure.** PR-002 in that record: the Tully–Fisher zero point at fixed speed should rise by +0.28 dex at z = 0.9 and +0.52 dex at z = 2.3; KMOS3D (Übler et al. 2017) measures −0.44 and −0.27, the opposite sign, 0.6 to 0.8 dex away, four times the registered tolerance. The prediction was extracted and registered by the lead (Claude, auditing for the repository owner), not by the model's author, who has not confirmed it. The same factor costs 4.5% in speed at the lenses' redshift of 0.2. By the fork's own rule (repair or drop what fails by many σ) the factor belongs with the dropped claims; a next version should drop it and say that the choice was made after seeing these data. | not an eval on the board; FAIL as registered, for the original and for the fork alike |
-| — | background temperature | **inference, stated as one**: a static homogeneous medium has T(z) = T0. | The manuscripts are silent. A static law that is kept should own its best-known consequence. | A failure. | no answer → FAIL 46% (53σ), the same as `tired-light` |
+| — | epoch dependence of a0 | **kept**: a0(z) = a0/(1+z) ([P#L1670-L1677](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677)), used for the Tully–Fisher relation and for lensing at the lens redshift. | It is the author's printed formula (three places in Sec. 11.6) and it is the fork's only distinctive prediction: with a constant a0 the galaxy sector is MOND's with a computed a0 and nothing else. I did not know of the record in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md) when I made the fork, and the final run was committed with the factor in. | **The fork inherits a decisive failure.** PR-002 in that record: the Tully–Fisher zero point at fixed speed should rise by +0.28 dex at z = 0.9 and +0.52 dex at z = 2.3; KMOS3D (Übler et al. 2017) measures −0.44 and −0.27, the opposite sign, 0.6 to 0.8 dex away, four times the registered tolerance. The prediction was extracted and registered by the lead (Claude, auditing for the repository owner), not by the model's author, who has not confirmed it. The same factor costs 4.5% in speed at the lenses' redshift of 0.2. 0.2 keeps it (reviewer's ruling: the printed form is derived by the author, any replacement would be chosen after seeing the data it is scored on, and none passes). See "a0(z): two printed forms" below. | not an eval on the board; FAIL as registered, for the original and for the fork alike |
+| — | background temperature | **0.1: an inference of the fork** (static homogeneous medium, T(z) = T0). **0.2: withdrawn**; out of scope. | The premise is contradicted by the manuscripts: the background is a linear expansion of which the static metric is an "effective static mapping" ([CLE#L117-L135](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L117-L135), [C#L864](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L864)). They use the microwave background as a backlight at z ≈ 1100 ([CLE#L277](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L277)) and do not state T(z); the author's repository lists it as under-specified (`empirical/cosmology/REPORT.md` L264). | T0(1+z) is **not** claimed: it follows from photons conserved along the null rays of one metric, and that premise also gives distance duality, which the fork's own F6 breaks (r_opt/r_true = 1.12 at z = 1). The reviewer ruled out of scope; it scores zero, below the failed answer's closeness. | FAIL 46% (53σ) → no answer |
 | — | strong coupling | **dropped**: α_s = m_e c²/E ([C#L1863-L1867](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)). | Falls as 1/E where the data fall as 1/ln E; closeness −21%. The model has no colour charge and no scale near 0.2 GeV to repair it with. | The cell goes out of scope. | FAIL −21% → no answer |
 | — | Higgs mass | **dropped**: v/2 from the asserted λ_EW = 1/8 ([C#L3817-L3821](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)). | 1.7% low, 18σ; the value 1/8 is asserted and nothing in the fork would correct it. | The cell goes out of scope (the original had 61% closeness there; the fork gives that up). | FAIL 61% → no answer |
 
@@ -94,7 +139,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | atomic/hydrogen-levels | FAIL 31% (4e10σ) | FAIL 47% (8e8σ) | changed F4 |  | printed shell formula × the author's reduced-mass factor |
 | atomic/hydrogenlike-ionization (not counted) | FAIL 41% (6e8σ) | FAIL 50% (3e6σ) | changed F4 |  | printed ground-level formula × the reduced-mass factor |
 | atomic/proton-electron-mass-ratio | — | — | out of scope |  | no statement |
-| cosmology/cmb-temperature | — | FAIL 46% (53.4σ) | inference, fails | implied | static homogeneous medium ⇒ T(z) = T0; same answer as tired-light |
+| cosmology/cmb-temperature | — | — (0.1: FAIL 46%, 53.4σ) | withdrawn in 0.2: out of scope |  | the manuscripts do not state T(z); the 0.1 premise (static medium) was the fork's and is contradicted by the text |
 | cosmology/cosmic-chronometers | PASS 86% | PASS 86% | kept |  | H = (c/K)(1+z) |
 | cosmology/des-dovekie (not counted) | PASS 97% m | PASS 97% m | kept |  | d_L = (1+z) r_opt |
 | cosmology/des-dovekie-nodes | TENSION 95% m (3.4σ) | TENSION 95% m (3.4σ) | kept |  | d_L = (1+z) r_opt |
@@ -110,13 +155,13 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | cosmology/sdss-eboss-bao (not counted) | FAIL 79% (10.6σ) | TENSION 91% m (3.5σ) | changed F6 |  | D_M = r_true; now the same functions as rh-ct and tired-light |
 | cosmology/shoes-distance-ladder | PASS 96% | PASS 96% | kept | in-sample | K fitted by the author to these data; in-sample |
 | cosmology/union3-nodes (not counted) | TENSION 97% m (3.5σ) | TENSION 97% m (3.5σ) | kept |  | d_L = (1+z) r_opt |
-| dynamics/binary-pulsar-orbital-decay | — | PASS 99% | borrowed (F2) | borrows:status-quo | status-quo: quadrupole formula |
-| dynamics/double-pulsar-post-keplerian | — | PASS 100% | borrowed (F2) | borrows:status-quo | status-quo |
-| dynamics/g-dot | — | PASS 100% | borrowed (F2) | borrows:status-quo | status-quo |
-| dynamics/gw170817-shapiro-delay (not counted) | — | PASS 99% | borrowed (F2) | borrows:status-quo | status-quo |
+| dynamics/binary-pulsar-orbital-decay | — | FAIL 7% (1.3e4σ) (0.1: PASS 99%, borrowed) | own, 0.2 | implied | the scalar wave radiates a sixth of Einstein's power; the double pulsar only (B1913+16 needs the two-body periastron advance) |
+| dynamics/double-pulsar-post-keplerian | — | PARTIAL 70% (0.1: PASS 100%, borrowed) | own, 0.2 | implied | Einstein delay and Shapiro range from the one-body clock rate and index on a Newtonian orbit (χ²/dof 0.24); periastron advance unanswered |
+| dynamics/g-dot | — | PASS 100% | own, 0.2: the author's assertion |  | c⁴/G "an invariant geometric constant" (P#L294); the same answer as the status quo |
+| dynamics/gw170817-shapiro-delay (not counted) | — | PASS 99% | own, 0.2: the author's assertion |  | longitudinal perturbations bounded by the optical phase speed α_s²c (P#L424); asserted, not derived |
 | dynamics/gw170817-speed | PASS 100% | PASS 100% | kept |  | one wave operator, speed c |
-| dynamics/llr-nordtvedt | — | PASS 100% | borrowed (F2) | borrows:status-quo | status-quo |
-| dynamics/preferred-frame-gravity | — | PASS 100% | borrowed (F2) | borrows:status-quo | status-quo; needs the extra postulate that u_μ does not enter |
+| dynamics/llr-nordtvedt | — | PASS 100% | own, 0.2: the author's assertion |  | every defect is accelerated alike (P#L573); nothing derived about the weight of field energy |
+| dynamics/preferred-frame-gravity | — | PARTIAL 12% (0.1: PASS 100%, borrowed) | own, 0.2 | implied | α₁ = 0 in a weak field from the 0i component of eq. 29 (Einstein's linear equation: same physics as the status quo); α₂, ξ and neutron stars unanswered |
 | dynamics/solar-system-extra-acceleration | PASS 100% | PASS 100% | changed F1 |  | exponentially small excess instead of an abrupt zero |
 | galaxies/kids-lensing-rar | TENSION 79% m (3.4σ) | PASS 90% m | changed F1, F3 |  | own projection of the apparent mass |
 | galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | FAIL 78% m (4.0σ) | kept |  | v⁴ = a0(z) G M as printed, a0/(1+z) at the lens redshift 0.2; same answer as the original; mond 1.75 PASS; with the systematic as one common offset the fork reads 1.98 PASS |
@@ -130,12 +175,12 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | gravity/black-hole-shadows | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/cassini-shapiro-delay | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/gravitational-redshift | PASS 100% | PASS 100% | kept |  | dτ = α_s dt |
-| gravity/gyroscope-precession | PARTIAL 85% | PASS 100% | kept + borrowed (F2) | implied, borrows:status-quo | geodetic own; frame-dragging rate from status-quo |
+| gravity/gyroscope-precession | PARTIAL 85% | PASS 100% | kept + own, 0.2 | implied | geodetic own; frame dragging from the 0i component of the author's eq. 29 on his printed S_0i, which is Lense and Thirring's rate (same physics as the status quo; 0.1 borrowed it) |
 | gravity/mercury-perihelion | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/solar-light-deflection | PASS 100% | PASS 100% | kept |  | refraction in 1/α_s² |
-| lorentz/electron-isotropy | — | PASS 100% | borrowed (postulate, with F2) | borrows:status-quo | matter has the medium's one wave speed; status-quo's calculation |
+| lorentz/electron-isotropy | — | PASS 100% | own, 0.2: the author's assertion | asserted null | no finite force takes a defect past c (P#L573); the eval's handle is not used (0.1 borrowed the status quo's calculation) |
 | lorentz/free-fall-universality | PASS 100% | PASS 100% | kept | asserted-null |  |
-| lorentz/gw-polarization | FAIL 37% (9.0σ) | PASS 100% | changed F2 |  | two transverse modes; equals the status quo |
+| lorentz/gw-polarization | FAIL 37% (9.0σ) | FAIL 37% (9.0σ) (0.1: PASS 100% by F2) | kept, 0.2 |  | the manuscripts' own longitudinal wave: scalar only |
 | lorentz/light-speed-isotropy | PASS 100% | PASS 100% | kept | asserted-null |  |
 | lorentz/time-dilation-ives-stilwell | PASS 100% | PASS 100% | kept |  |  |
 | lorentz/vacuum-dispersion-grb | PASS 100% | PASS 100% | kept |  |  |
@@ -159,21 +204,27 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | particle/total-cross-section-pp | — | — | out of scope |  |  |
 | particle/w-mass | — | — | out of scope |  |  |
 
-## What is the fork's own, and what is borrowed
+## What is the fork's own (nothing is borrowed since 0.2)
 
 - **Kept from the author, unchanged**: the six static-gravity tests (geodetic part of the gyroscope included), the
-  four null tests, the speed of gravitational waves, supernovae, chronometers and the distance ladder (K was fitted
-  by the author to the same supernovae: those cells are in-sample), the strong-lensing ratio, the Tully–Fisher
-  relation, helium.
+  four null tests, the speed of gravitational waves, the scalar polarization of gravitational waves (FAILS),
+  supernovae, chronometers and the distance ladder (K was fitted by the author to the same supernovae: those
+  cells are in-sample), the strong-lensing ratio, the Tully–Fisher relation, helium.
+- **The author's assertions, answered as assertions** (0.2): the constancy of G, the equal fall of
+  self-gravitating bodies, the equal delay of gravitational waves and light in a potential, the one limiting
+  speed of matter and light. Each is a sentence of the manuscripts, not a calculation; each equals the status
+  quo's answer and adds nothing to it.
+- **Worked out here from the author's equations** (0.2; [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md)):
+  the orbital decay from his scalar wave (FAILS, a sixth of the observed rate); the Einstein delay and the Shapiro
+  range of the double pulsar from his one-body clock rate and index; frame dragging and α₁ = 0 from the 0i
+  component of his eq. 29. The last two are Einstein's linear equation under the author's name and are marked
+  `same_physics_as: status-quo`.
 - **The fork's departures**: the galaxies pack (F1, F3; the form of F1 is McGaugh, Lelli and Schombert's and the
   SPARC cells are in-sample for it), the solar-system excess (F1), hydrogen and the one- and two-electron ions
-  (F4), BAO (F6; equal to `rh-ct` and `tired-light`), the background temperature (an inference that fails).
-- **General relativity's, adopted by postulate F2**: the polarization of gravitational waves (own two lines, the
-  answer is the status quo's) and, **borrowed from `status-quo`** and flagged on the board: the orbital decay of
-  binary pulsars, the post-Keplerian parameters, the Nordtvedt effect, the constancy of G, the preferred-frame
-  coefficients, the delay of gravitational waves in a potential, the frame-dragging rate; also the response of a
-  trapped ion to a matter speed different from c. These cells show that the fork is consistent with the status
-  quo there. They are not evidence for the fork and not predictions of the medium.
+  (F4), BAO (F6; equal to `rh-ct` and `tired-light`).
+- **Not answered because the manuscripts give no equation for it**: the periastron advance of two comparable
+  masses and the masses of PSR B1913+16 that depend on it, the preferred-frame coefficients α₂ and ξ, the
+  temperature of the background radiation at redshift z.
 
 ## What a unified model buys here
 
@@ -192,21 +243,29 @@ with redshift, fails (PR-002, below).
 ## What fails, and what is not resolved
 
 - **The expansion law** is the part that does not survive. DESI BAO FAIL (11.5σ on DR2); Pantheon+ nodes FAIL
-  at 5.3σ (marginal, in-sample); the other supernova node evals are in TENSION; the background temperature FAILS
-  at 53σ. The law has no matter term and no sound horizon, so the acoustic scale and the absolute BAO evals are
+  at 5.3σ (marginal, in-sample); the other supernova node evals are in TENSION; the temperature of the background
+  radiation is not stated (0.1 answered T0 on a premise of its own and failed at 53σ). The law has no matter term and no sound horizon, so the acoustic scale and the absolute BAO evals are
   out of scope. I found no change inside the model that fixes this without a fitted matter density, which
-  would make the expansion law ΛCDM in all but name. BAO and supernovae use different distances (r_true, r_opt).
-- **K5 against F2.** The fork postulates Einstein's equations for the symmetric part and keeps a static
-  exponential potential for cosmology. I have not shown that the second is a solution of the first with any
-  source, and I do not believe it is. The two are held side by side, not unified.
+  would make the expansion law ΛCDM in all but name. BAO and supernovae use different distances (r_true, r_opt),
+  which breaks distance duality by r_opt/r_true (1.12 at z = 1); the author's own D_M = r_opt keeps duality and
+  fails BAO at 25σ.
+- **Gravity that moves** (0.2). The model's own radiation is a scalar wave: the orbit of the double pulsar
+  decays six times faster than it predicts (FAIL at 1.3 × 10⁴σ), and the null-stream test excludes a scalar wave
+  at 9σ. Under the other printed dynamics there is no wave at all. Passing either needs two transverse-traceless
+  modes, which the printed tensor does not have; with them, the author's eq. 29 is general relativity.
+- **The unification itself.** The field equation contains no electromagnetism (it vanishes identically on any
+  field strength that obeys the author's own Bianchi identity), and the expansion law is not shown to be a
+  solution of any of the three printed dynamics. Gravity, electromagnetism and cosmology are held side by
+  side, not unified.
+- **The printed tensor is too small for the printed equation.** Eq. 29 is ten equations; the symmetric part has
+  four functions. The 00 and 0i components can be satisfied; the rest cannot for moving sources.
 - **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
   inherits the outcome of PR-002 in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md): against the published KMOS3D
   Tully–Fisher evolution the predicted shift has the wrong sign and is off by 0.6 to 0.8 dex (FAIL as
   registered; registered by the lead, not by the model's author). It is not an eval on the board, so no cell
-  shows it. I kept the factor because it is the author's printed formula and the fork's only distinctive
-  prediction against `mond`, and because I had not read that record; it should be dropped in a next version.
+  shows it. The factor stays in 0.2 (see the next section).
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
-  it follows and no account of how it sits inside F2.
+  it follows.
 - **Weak lensing out of sample** (three reductions of the KiDS-1000 lenses by Mistele et al., none counted: the
   counted `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same lenses, a marginal PASS). The
   shape of the law holds to 1 Mpc; the zero point is low by 15% in speed (`mond`: 9–10%), which is 2.8 to 2.9
@@ -222,15 +281,49 @@ with redshift, fails (PR-002, below).
 - **The atom** is Bohr's with reduced mass: every atomic cell FAILS the strict verdict; fine structure and the
   Lamb shift are out of scope; the 9/160 term in the helium closure is asserted.
 - **The electron anomaly** FAILS.
-- **Asserted nulls.** The isotropy of light and the universality of free fall are the author's assertions; the
-  answers do not respond to the evals' handles and are flagged so.
+- **Asserted nulls.** The isotropy of light, the universality of free fall, the isotropy of the electron's inertia,
+  the constancy of G, the fall of self-gravitating bodies and the equal delay of waves and light are the author's
+  assertions. None is derived from the medium; GAPS.md states, for each, the equation that a derivation would
+  have to produce.
 - **Out of scope**: nuclei, hadrons, cross sections, decay rates, the W mass, α and m_p/m_e, the CMB acoustic
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
   now also α_s and the Higgs mass.
 
+## a0(z): two printed forms (a finding for the author)
+
+The manuscripts print the epoch dependence of the acceleration scale twice, and the two forms contradict each
+other.
+
+- The z-form, **a0(z) = a0/(1+z)**: [P#L1677](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1677), [P#L1698](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1698), [C#L1250-L1255](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1250-L1255). It is derived from an
+  "apparent Hubble parameter" H0(z) = c/(R_h0(1+z)), the slope dv0/dr of the velocity profile along our own line
+  of sight ([C#L1044-L1046](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1044-L1046)), and the author draws a conclusion from it: early galaxies never reach the yield
+  limit and rotate as Newton says ([P#L1698-L1702](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1698-L1702)).
+- The t-form, **ā_h(t) = c/(2πt)**, printed in the same box next to the z-form ([C#L187](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L187)). With the author's own
+  t(z) = τ0/(1+z) ([C#L889](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L889)) and "local scale radius at the epoch of emission" R_h(z) = R_h0/(1+z)
+  ([C#L897](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L897)) it is **a0·(1+z)**: the opposite sign.
+
+The fork is inconsistent here too, and 0.2 does not hide it: its chronometer answer uses the expansion rate
+(c/K)(1+z) of the galaxy's own epoch, while its a0 uses the author's apparent rate c/(K(1+z)).
+
+What each reading does (nothing was retuned; [derivations/a0_epoch_readings.py](derivations/a0_epoch_readings.py) runs the
+three in a scratch copy and leaves the row untouched; [output](derivations/a0_epoch_readings.out)):
+
+| reading | KMOS3D Tully–Fisher shift at z = 0.9, 2.3 (measured −0.44, −0.27 dex; tolerance 0.15, 0.20) | kids-lensing-rar | lensing-btfr | lensing-circular-velocity | lensing-rar-deprojected |
+|---|---|---|---|---|---|
+| **K**: a0/(1+z), printed; **the row carries this** | +0.28, +0.52: misses by 0.72, 0.79. FAIL | PASS marginal, χ²/dof 1.55 (90%) | FAIL 4.41 (4.0σ) | FAIL 4.97 (4.4σ) | PASS 0.57 |
+| C: a0 constant | 0, 0: misses by 0.44, 0.27. FAIL | PASS 1.47 (94%) | TENSION 2.40 | TENSION 2.79 | PASS 0.57 |
+| R: a0·(1+z), the t-form | −0.28, −0.52: misses by 0.16, 0.25. FAIL | PASS 1.41 (96%) | PASS 1.07 | PASS 1.34 | PASS 0.57 |
+
+All three fail the registered test. R would turn the two failing lensing cells into passes, and that is the reason
+it is not adopted: the row keeps K on the reviewer's ruling. K is the form the author derived and argued from; C and
+R would be chosen after seeing KMOS3D and the lensing zero point, would move only cells whose data I have seen,
+and would still fail PR-002. Under C the fork's answer on `kids-lensing-rar` is `mond`'s
+to 7 parts in 10⁴ (the two a0 differ by 0.3%), so a better cell there would be MOND's, not the model's. Which
+form the author means is a question for him.
+
 ## Cost
 
-From the last run with probes (the original's numbers are from the final run of the board):
+From the last run with probes **of version 0.1** (the original's numbers are from the final run of the second session's board). Version 0.2 borrows nothing, so its borrowed bits are zero; its own numbers will be in the board of the next full run, which the lead makes.
 
 | | original | fork |
 |---|---|---|
@@ -255,3 +348,42 @@ No number in the fork was fitted by me. The one fitted number is the author's K 
 [observables.d/_shared.yaml](observables.d/_shared.yaml)); the form of F1 is declared as a fitted choice
 (`yield_law`, [observables.d/galaxies.yaml](observables.d/galaxies.yaml)). The charges are in
 [theory.yaml](theory.yaml).
+
+## Changelog
+
+### 0.2 (2026-12-15, third session)
+
+The row now carries the model's own answers only. Numbers are from runs without probes on 2026-12-15;
+"0.1" is the final board of the second session.
+
+| change | cells | 0.1 → 0.2 |
+|---|---|---|
+| The import F2 (Einstein's equations by postulate, answers borrowed from `status-quo`) is removed from this row and lives in `asymmetric-tensor-fork-plus-gr` | dynamics/binary-pulsar-orbital-decay | PASS 99% (borrowed) → **FAIL 7%**, 1.3 × 10⁴σ: the model's scalar wave radiates a sixth of the observed rate (double pulsar; B1913+16 unanswered) |
+| | lorentz/gw-polarization | PASS 100% (= status quo) → **FAIL 37%**, 9.0σ: the manuscripts' longitudinal wave |
+| | dynamics/double-pulsar-post-keplerian | PASS 100% (borrowed) → PARTIAL 70%: Einstein delay and Shapiro range own (χ²/dof 0.24), periastron advance unanswered |
+| | dynamics/preferred-frame-gravity | PASS 100% (borrowed) → PARTIAL 12%: α₁ from eq. 29, the rest unanswered |
+| | dynamics/g-dot, dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay, lorentz/electron-isotropy | PASS (borrowed) → PASS on the author's assertions; the same answers as the status quo, nothing added |
+| | gravity/gyroscope-precession (frame dragging) | PASS (borrowed rate) → PASS (the rate from the 0i component of the author's eq. 29; same physics as the status quo) |
+| The inference T(z) = T0 is withdrawn (its premise, a static medium, contradicts the manuscripts); T0(1+z) is not claimed (reviewer's ruling) | cosmology/cmb-temperature | FAIL 46%, 53σ → out of scope |
+| a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
+| `claims:` block in the manifest; GAPS.md; derivations/FIELD_EQUATION.md | none | |
+
+What was found while doing it (details above): the author's field equation contains no electromagnetism; his
+printed symmetric part cannot radiate under it; his scalar wave radiates a sixth of Einstein's power; the
+manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms.
+
+Three numbers, on the counted evals answered by this row. Firm passes that are the fork's own derivations and
+that the status quo lacks: **0**. Firm passes that are imported: **0** in this row (in 0.1: six borrowed counted cells, the polarization answer
+and the frame-dragging rate; they are in the plus-gr row). Evals where the model's own answer fails: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
+ionization, the electron anomaly, the binary pulsar and the polarization of gravitational waves: **7** counted
+(the last two are new in 0.2), besides the uncounted BAO and ion evals and PR-002 off the board. The Bell tests
+follow in the next commit.
+
+One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
+place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.
+The reviewer caught it; the script now works in a scratch copy.
+
+### 0.1 (second session)
+
+The fork as first made: F1 to F6, the inference T(z) = T0, the withdrawals after the second review. See the
+history of this file.

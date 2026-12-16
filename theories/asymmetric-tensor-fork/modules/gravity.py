@@ -35,13 +35,15 @@ returned for those are the exact geodesics of the printed metric, computed by
 sdk/python/pe_geodesics.py: consequences worked out in this repository, declared
 'stated: false' in the manifest.  Nothing is stated about how the axis of a
 gyroscope is transported; the geodetic answer assumes parallel transport along
-the geodesic, which in the fork follows from F2.  Frame dragging is named
-(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the fork takes the rate
-of Einstein's equations (F2), borrowed from theories/status-quo.
+the geodesic in the Levi-Civita connection of the symmetric part, which is the connection the
+manuscripts give it (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1785).
+Frame dragging is named (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate.  Since 0.2 the rate is
+worked out from the author's own field equation (below) instead of being borrowed.
 """
+import math
+
 from pe_geodesics import StaticMetric
-from pe_gravity import register
-from pe_theory import borrow
+from pe_gravity import ARCSEC, JULIAN_YEAR_S, register
 
 
 def alpha_s_squared(gm, c):
@@ -61,9 +63,21 @@ def isotropic_metric(gm, c):
     return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
 
 
-# Departure F2 (see modules/dynamics.py): the symmetric part obeys Einstein's equations, whose solution outside
-# one static body is the areal line element above.  Outside a slowly rotating body the same equations give the
-# Lense-Thirring field; that rate is borrowed from theories/status-quo (declared in the manifest), not derived here.
-relativity = borrow("status-quo", "modules/gravity.py", only=[])
+def frame_dragging(inputs, ctx):
+    """Drift of a gyroscope on a circular polar orbit, mas per year, from the 0i component of the author's eq. 29.
 
-register(areal_metric, frame_dragging=relativity.frame_dragging)
+    The printed symmetric part has a time-space component, S_0i = (1/alpha_s^2 - alpha_s^2) u_0 u_i =: w_i
+    (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L167).
+    Eq. 29 with eq. 32 (#L377, #L411) is, for a stationary source, laplacian(w_i) = 16 pi G rho v_i / c^3
+    (derivations/FIELD_EQUATION.md, Result 2), so outside a rotating body w = 2 G (x cross J)/(c^3 r^3), and a
+    gyroscope, transported in the connection of S, turns at -(c/2) curl w = (G/c^2 r^3) [3 (J.n) n - J].
+    Averaged over a polar orbit that is G J/(2 c^2 r^3) along J; an axis in the orbital plane at declination
+    delta turns out of the plane at that rate times cos(delta).  With J = M j the prefactor is GM j.
+    This is Einstein's linear equation and Lense and Thirring's result: the author's eq. 29 is that equation.
+    It is the model's own statement and the status quo's physics (same_physics_as in the manifest)."""
+    c = ctx.constants["c"]
+    rate = inputs["gm_m3_s2"] * inputs["spin_angular_momentum_per_mass_m2_s"] / (2 * c ** 2 * inputs["orbit_radius_m"] ** 3)
+    return rate * math.cos(math.radians(inputs["gyro_declination_deg"])) / ARCSEC * 1e3 * JULIAN_YEAR_S
+
+
+register(areal_metric, frame_dragging=frame_dragging)

@@ -1,5 +1,5 @@
-"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below)
-and one inference that fails (the temperature of the background radiation, at the end).
+"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below).
+The temperature of the background radiation is not stated by the model and is out of scope (at the end).
 
 Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
@@ -29,7 +29,7 @@ including the (1 + z) factor of d_L (its scripts read the zHD column).
 """
 import numpy as np
 from pe_cosmology import Distances, answer_bao, answer_distance_modulus, answer_distance_modulus_absolute
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 def r_true(z):
@@ -103,13 +103,15 @@ def hubble_rate(inputs, ctx):
 
 @observable("cosmo.cmb_temperature")
 def cmb_temperature(inputs, ctx):
-    """What the static law implies (the manuscripts make no statement; this is the fork's inference, and it FAILS).
+    """Not stated by the model: out of scope since 0.2.
 
-    In the CLE nothing expands: the redshift of a source at coordinate distance r is exp(r/K) for whoever
-    observes it, and every observer is the centre of his own potential.  The medium is homogeneous and
-    static, so a thermometer placed in a cloud at redshift z is bathed in the same radiation as one placed
-    here: T(z) = T0.  The measured temperatures rise as 1 + z.  (A first version of this fork argued
-    T0 (1 + z) from Tolman's relation in a static potential; the independent review pointed out that this
-    needs a potential centred on us and nowhere else.  It was withdrawn.)  T0 is the measured temperature
-    today, an input.  The same answer, for the same reason, is theories/tired-light's."""
-    return {"T_K": ctx.constants["T_cmb"] * np.ones_like(np.asarray(inputs["z"], dtype=float))}
+    0.1 answered T(z) = T0 on the premise that the medium is static and homogeneous, and failed at 53 sigma.
+    The premise was the fork's and the manuscripts contradict it: the background is a linear expansion,
+    R_h = c t, of which the static refractive metric is an "effective static mapping" (CLE Preprint L117-L135;
+    Cheat Sheet L860-L897).  The manuscripts use the microwave background as a backlight at z ~ 1100 (CLE L277,
+    L734) and do not state its temperature at redshift z; the author's repository lists it as under-specified
+    (empirical/cosmology/REPORT.md L264).  T0 (1 + z) would follow from photons conserved along the null rays of
+    one metric, but that premise also implies d_L = (1 + z) D_M, which this fork breaks by its own F6
+    (d_L = (1 + z) r_opt with D_M = r_true).  So the fork cannot claim it, and does not."""
+    raise Abstain("out of scope: the manuscripts do not state T(z); the photon-conservation argument for T0 (1 + z) "
+                  "is closed to the fork by its own F6, which breaks distance duality")

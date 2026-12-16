@@ -1,14 +1,16 @@
-# Lorentz pack.  The four null statements are kept from the manuscripts; gw.polarization_content is changed (F2);
-# lorentz.electron_kinetic_anisotropy is added by postulate (matter has the medium's one wave speed) with the status quo's calculation, borrowed.
+# Lorentz pack.  The four null statements are kept from the manuscripts.  Since 0.2: gw.polarization_content is the
+# manuscripts' own scalar wave again (it FAILS), and lorentz.electron_kinetic_anisotropy is the author's assertion with
+# no borrowed calculation.  Nothing is borrowed.
 constants: [c, m_p, m_n, m_e, m_u]
-borrows: {status-quo: [modules/lorentz.py]}
 observables:
   lorentz.electron_kinetic_anisotropy:
     status: postulated
     module: modules/lorentz.py
-    borrows: status-quo
-    from: ["postulated with F2: the electron is a vortex of the medium (K6) and has the medium's one wave speed (K1) as its limiting speed"]
-    note: Zero. The manuscripts make no statement; the response to a different matter speed is the status quo's calculation.
+    from:
+      - "the author's assertion: no finite force takes a defect past the medium's wave speed, which is the speed of light"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L573
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: Zero.  Asserted; the model has no calculation of what a different matter speed would do, so the eval's handle is not used.
   lorentz.light_speed_anisotropy:
     status: postulated
     module: modules/lorentz.py
@@ -49,6 +51,10 @@ observables:
     status: postulated
     module: modules/lorentz.py
     from:
-      - "F2 (departure): Einstein's equations for the symmetric part; the compression is a constraint, the two radiating modes are transverse and traceless"
-      - "the manuscripts state the opposite (longitudinal): https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830"
-    note: Tensor only.  The answer equals the status quo's.
+      - "kept: gravitational radiation is the longitudinal (compressional) wave"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
+      - "derivations/FIELD_EQUATION.md: the printed symmetric part has no transverse-traceless components (Result 2); the scalar wave (Result 4)"
+    note: >
+      Scalar only.  FAILS the null-stream test, as the original row does.  0.1 answered with Einstein's two tensor
+      modes by postulate F2; that answer is now in asymmetric-tensor-fork-plus-gr.

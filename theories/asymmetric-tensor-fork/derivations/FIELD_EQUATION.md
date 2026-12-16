@@ -82,6 +82,15 @@ Putting this into Inc(h) = 0 in vacuum (script, B):
 > through a constraint, as the Coulomb potential is. With sources, the 00 and 0i components are Poisson
 > equations for Φ and for w_i (Newton's potential and a gravitomagnetic potential).
 
+**Frame dragging and α₁.** For a stationary source the 0i component of (c) with (32) is
+∇²w_i = 16πG ρ v_i/c³ (from G_0i = −½∇²h_0i + ½∂_i∂_j h_0j in the gauge ∂_j w_j = 0, and T_0i = −ρ c v_i). Outside a
+body of angular momentum J this gives w = 2G (x × J)/(c³r³), and a gyroscope whose axis is transported in the
+connection of S turns at −(c/2)∇×w = (G/c²r³)[3(J·n)n − J]: Lense and Thirring's rate. The equation contains η
+and no rest frame, so the gravitomagnetic field of a body is the same function of its velocity in every
+inertial frame: the preferred-frame coefficient α₁ is zero. Both are results of Einstein's linear equation,
+which is what (c) is; the numerical factors in this paragraph are the textbook ones, from memory, and the
+script checks the operator only.
+
 So the statement (f) that the symmetric wave is the longitudinal compression contradicts (c): under (c) the
 compression does not travel. And the printed tensor has no transverse-traceless components at all, so under
 (c) it radiates nothing. (The ij components of (c) are ten equations for four functions and are not all
@@ -121,9 +130,21 @@ radiating term is the quadrupole one. The energy flux of the field is (1/4πGc)(
 The wave is a scalar: one polarisation, a breathing of the transverse plane, no tensor part. So the model's
 own dynamics gives an orbital decay six times too slow and the wrong polarisation. Both are scored.
 
-Choices made here and not fixed by the manuscripts: the source is the rest-mass density (if it is the energy
-density, the monopole term varies for an eccentric orbit and adds at the same order); the field energy is
-the canonical one of the printed action with the sign that makes like masses attract.
+Choices made here and not fixed by the manuscripts, all declared in the manifest:
+
+- **The source.** It is taken to be the conserved rest-mass density. If the kinetic energy is part of the source,
+  the monopole varies: with K the kinetic energy of the relative orbit, tr Ï = 4K + 2W = 2K + 2E, so
+  d(δM)/dt = K̇/c² = tr I⃛/(2c²), and the power becomes (G/c⁵)⟨ I⃛_ij I⃛_ij/30 + (13/30)(tr I⃛)² ⟩. The difference
+  to the rest-mass answer, (5/12)(G/c⁵)⟨(tr I⃛)²⟩, vanishes for a circular orbit and is 0.3% of the answer at the
+  double pulsar's eccentricity (0.088); the module returns it as the answer's uncertainty. If the whole energy,
+  kinetic plus potential, is the source, the monopole is constant and the rest-mass answer stands.
+- **The normalisation.** The printed action is written with "∝"; the coefficient is fixed by the Newtonian
+  limit and the coupling −ρΦ, with the sign that makes like masses attract and gives the waves positive energy.
+- **The eccentric cases.** The cells use the orbit average of the scalar formula itself (the last column of
+  the script's table), not one sixth times Peters' factor.
+- **Which dynamics.** The cells carry the scalar wave because the manuscripts say that gravitational radiation
+  is the longitudinal wave. Under (c) with the printed tensor the answer is no radiation at all (Result 2).
+  Both fail; the choice was made knowing the data and is charged one bit.
 
 ## 5. What this means for the row
 

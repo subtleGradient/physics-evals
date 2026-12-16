@@ -1,9 +1,7 @@
-# Gravity that moves.  Departure F2: the symmetric part of the tensor obeys Einstein's equations (postulated;
-# the author's static line element is already their solution).  What follows from them is general relativity's
-# and is borrowed from status-quo's module, not rewritten and not claimed as derived by the fork.
-# Own statements: the wave speed (kept from the manuscripts) and the solar-system excess of the yield law F1.
+# Gravity that moves: the model's own answers (0.2).  Nothing is borrowed.  Until 0.1 this pack was general
+# relativity's, adopted by postulate F2 and borrowed from status-quo; that is now the row asymmetric-tensor-fork-plus-gr.
+# What the manuscripts give as dynamics, and what follows, is worked out in derivations/FIELD_EQUATION.md.
 constants: [c, pc, day, julian_year]
-borrows: {status-quo: [modules/dynamics.py]}
 observables:
   gw.speed:
     status: derived
@@ -18,9 +16,71 @@ observables:
       - "F1: g - g_N = g_N/(exp(sqrt(g_N/a0)) - 1), with a0 = c^2/(2 pi R_h0)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677
     note: exponentially small for every planet; no cosmological-constant term
-  gw.potential_delay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "waves of the symmetric part follow the null geodesics that light follows (F2, F3)"}
-  binary.orbital_decay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "quadrupole formula of Einstein's equations; the manuscripts name radiation and give no rate"}
-  binary.post_keplerian: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
-  freefall.self_gravity: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
-  gravity.constant_drift: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "G is a constant of the medium; the manuscripts let a0, not G, depend on epoch"}
-  gravity.preferred_frame: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "the rest frame u_mu of the continuum is postulated not to enter the field equations"}
+  gw.potential_delay:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - "the author's assertion: longitudinal perturbations on a loaded background are bounded by the optical phase speed alpha_s^2 c"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L424
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      Zero (equal delay).  Asserted by the manuscripts, not derived from a wave equation on a loaded background;
+      P#L820 read literally ("across the Minkowski baseline") would give the wave no delay at all.
+  binary.orbital_decay:
+    status: derived
+    stated: false
+    module: modules/dynamics.py
+    from:
+      - "the scalar ('longitudinal') wave of the manuscripts: box Phi = 4 pi G rho from the printed action"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L773-L830
+      - "derivations/FIELD_EQUATION.md, section 4: P = (G/60c^5) <2 I'''_ij I'''_ij + (tr I''')^2>, one sixth of Einstein's quadrupole power for a circular orbit"
+      - "masses from Kepler's third law with the two projected orbits (the near zone of the model is Newtonian)"
+    note: >
+      The model's own radiation.  It FAILS: the double pulsar's orbit decays six times faster than this.  The chain
+      from the printed action is written out and checked by a script; the manuscripts name the radiation and print
+      no rate, hence 'stated: false'.  Two choices are not fixed by the manuscripts and are declared: the source is
+      the rest-mass density (the difference to an energy-density source is the stated uncertainty; it vanishes for a
+      circular orbit), and the action is normalised by the Newtonian limit.  Under the other printed dynamics
+      (eq. 29 on the printed tensor) there is no radiation at all, which fails too.  PSR B1913+16 is not answered:
+      the eval gives its masses only through the periastron advance of two comparable bodies, which this model
+      cannot compute.  The coefficients 1/60, 1/30 and 13/30 are derived in that note.
+  binary.post_keplerian:
+    status: derived
+    stated: false
+    module: modules/dynamics.py
+    from:
+      - "clock rate d tau = alpha_s dt with gravity and motion depleting one budget additively"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L155
+      - "light delayed by the index 1/alpha_s^2 of the companion"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1007-L1009
+    note: >
+      Einstein delay and Shapiro range on a Newtonian orbit with Kepler masses; the formulas are the ones general
+      relativity has at this order, because they use only the one-body clock rate and index, which the model shares
+      with it.  The periastron advance is not answered: it needs the field of two comparable bodies at second order.
+  freefall.self_gravity:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - "the author's assertion: gravity accelerates every defect identically"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L573
+    note: Zero for the model's own Nordtvedt parameter, by assertion; the eval's handle is added as the eval prescribes.
+  gravity.constant_drift:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - "the author's assertion: c^4/G is an invariant geometric constant while the horizon grows"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L294
+    note: Zero.  The manuscripts let Lambda and a0 depend on epoch, not G.
+  gravity.preferred_frame:
+    status: postulated
+    same_physics_as: status-quo
+    stated: false
+    module: modules/dynamics.py
+    from:
+      - "the 0i component of the author's eq. 29, which contains the Minkowski metric and no rest frame"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L377
+      - "derivations/FIELD_EQUATION.md, Result 2"
+    note: >
+      alpha_1 = 0 in a weak field: eq. 29 is Einstein's linear equation (the author adopts it from Kroner's defect
+      theory), so this is the status quo's physics.  alpha_2, xi and the neutron-star regime are not answered
+      (second order, strong field); the tensor carries a rest frame u_mu and nothing says whether it enters there.

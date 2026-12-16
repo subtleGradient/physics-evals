@@ -1,5 +1,5 @@
 # Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
-constants: [c, T_cmb]
+constants: [c]
 observables:
   cosmo.distance_modulus:
     status: postulated
@@ -39,9 +39,9 @@ observables:
     note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
   cosmo.cmb_temperature:
     status: postulated
-    stated: false
     module: modules/cosmology.py
-    from:
-      - "inference of the fork from the static law: a homogeneous static medium has the same radiation temperature everywhere"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242
-    note: T(z) = T_cmb for every z; fails against the measured rise with 1 + z, as theories/tired-light does.  T_cmb is a measured input.
+    note: >
+      abstains: the manuscripts use the microwave background as a backlight at z ~ 1100 (CLE L277, L734) and do not
+      state T(z).  0.1 answered T0 on the premise of a static medium, which the text contradicts (linear expansion,
+      CLE L117-L135), and failed at 53 sigma; withdrawn.  T0 (1 + z) is not claimed either: the photon-conservation
+      argument for it implies distance duality, which F6 breaks.

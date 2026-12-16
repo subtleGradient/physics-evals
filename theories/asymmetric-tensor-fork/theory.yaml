@@ -1,22 +1,65 @@
 name: asymmetric-tensor-fork
-version: "0.1"
+version: "0.2"
 kind: continuum
 lineage: [asymmetric-tensor]
 built_here: true
 summary: >
   Claude's fork of the Asymmetric Metric-Tensor continuum model (extraction in
   theories/asymmetric-tensor, manuscripts at github.com/lilalittle/asymmetric-tensor,
-  commit 1e07bee).  Not endorsed by the model's author.  Kept: the continuum with a
-  non-symmetric metric, the scalar admittance and the areal static line element, light
-  as refraction, one acceleration scale a0 = c^2/(2 pi R_h0) and no number per galaxy,
-  the static expansion law.  Changed: a smooth yield law in galaxies (the galaxy cells
-  are then MOND's with a0 computed from the Hubble radius instead of fitted), Einstein's
-  equations adopted by postulate for the symmetric part (two transverse wave modes; the
-  rest of that sector is borrowed from status-quo), reduced mass in the atom, one BAO
-  distance.  Dropped: the strong-coupling and Higgs formulas.  See README.md.
+  commit 1e07bee).  Not endorsed by the model's author.  Since 0.2 the row carries the
+  model's own answers only, pass or fail: nothing is borrowed from another theory.
+  Kept: the continuum with a non-symmetric tensor, the scalar admittance and the areal
+  static line element, light as refraction, one acceleration scale a0 = c^2/(2 pi R_h0)
+  and no number per galaxy, the linear-expansion distance laws, the scalar ("longitudinal")
+  gravitational wave.  Changed: a smooth yield law in galaxies (the galaxy cells are then
+  MOND's with a0 computed from the Hubble radius), reduced mass in the atom, one BAO
+  distance.  Dropped: the strong-coupling and Higgs formulas.  What general relativity
+  would add if stapled in is the separate row asymmetric-tensor-fork-plus-gr.
+  See README.md and GAPS.md.
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: >
+    The manuscripts at commit 1e07bee, read by the fork's author; every entry is 'our reading' unless it quotes.
+    P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex (line numbers).
+  ftl: forbidden
+  ftl_note: >
+    One wave operator with the speed c for both parts of the tensor (P L839-L844); no finite force takes a defect
+    to c (P L573).  The phase velocity c/alpha of P L1311 carries no energy ("group velocity v_g < c", same line).
+  dimensions: {space: 3, time: 1}
+  dimensions_note: a 4 x 4 tensor on a Minkowski background; "the flat Euclidean background (delta_ij in R^3)" (P L107)
+  entanglement: denied
+  entanglement_note: >
+    Our reading of P L2267: the correlations of entangled pairs are attributed to one continuous classical
+    structure ("a continuous loop") with boundary-dependent integration space, and Bell's theorem is called "a
+    geometric category error".  The entry stands in a section its author labels a roadmap (P L2215) and gives no
+    formula that yields a number.  With a wave speed c and freely chosen settings the model is a local one and is
+    bound by the CHSH inequality; the fork answers the quantum pack on that basis.
+  unseen:
+    - name: >
+        the medium itself: a continuum of density c^5/(2 pi hbar G^2), the Planck density over 2 pi (P L287), which by
+        construction does not gravitate (stress is counted as the deviation from the unloaded state, P L233, L270)
+      share_of_energy_budget: null
+    - name: >
+        detached wakes: lensing structures of the medium that have left their baryons, invoked for the Bullet Cluster
+        (P L2294); the fork has no calculation of them and no eval here asks for one
+      share_of_energy_budget: null
+  unseen_note: >
+    No dark matter (P L1605, Sec. 11) and no dark energy (CLE L229-L238).  The acoustic peaks of the microwave background are not
+    addressed: with R_h = c t the sound horizon diverges and the manuscripts use the background only as a backlight
+    (CLE L277).  Clusters are not addressed beyond the wake sentence.  The share is null because the medium's own
+    rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120
+    orders of magnitude.
+  untested_predictions:
+    - "a0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t) with t = tau_0/(1+z) (C L187, L889), is a0 (1+z); decided by a baryonic Tully-Fisher zero point at z = 1 to 2.5 with measured gas masses (KMOS3D, off the board: the printed form misses by 0.7 to 0.8 dex, the time form by 0.16 to 0.25 dex)"
+    - "gravitational radiation is a scalar, longitudinal wave (P L825-L830): tested here and failed (lorentz/gw-polarization); it also implies monopole radiation from a pulsating spherical star, which a detection of a core collapse by several interferometers would show"
+    - "no white dwarf above M_P^3/(sqrt(2) m_n^2) = 1.31 solar masses (C L2002); decided by dynamical masses of the heaviest white dwarfs"
+    - "compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects"
+    - "proper age tau_0/(1+z): 913 Myr at z = 14 (C L906); decided by stellar ages of galaxies at z above 10"
+    - "a global refractive convergence of the microwave background, with a dipole if we are off centre (CLE L276-L281, L729-L763); decided by a lensing reconstruction without the low-multipole filter"
+    - "violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1; decided by supernova and BAO distances at one redshift (the author's own D_M = r_opt keeps duality and fails BAO)"
+    - "the vacuum refracts light in proportion to local field energy, n - 1 = u/P_c with P_c = c^7/(4 pi hbar G^2) (from P L155 and L233): about 3e-113 per J/m^3, far below anything measurable and far below the light-by-light scattering of quantum electrodynamics, which has been observed (from memory)"
 charges:
   - bits: 10
     reason: >
@@ -33,7 +76,13 @@ charges:
       departure F6: D_M = r_true for BAO is one of about three self-consistent readings of the manuscript's list of
       distances; it was chosen on a geometric argument, but the score of the same distance law (theories/rh-ct) on
       the same BAO data was known to me when I chose
+  - bits: 1
+    reason: >
+      0.2: of the two printed dynamics that disagree about radiation (eq. 29 on the printed tensor: none; the scalar
+      wave of P L773-L830: one sixth of Einstein's power) the cells carry the second.  Both fail; the choice was made
+      knowing the binary-pulsar data.
 references:
   - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
   - ../asymmetric-tensor/README.md
   - "McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the form of the smooth yield law)"
+  - derivations/FIELD_EQUATION.md

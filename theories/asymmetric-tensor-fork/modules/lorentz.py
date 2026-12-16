@@ -1,11 +1,12 @@
 """Motion through the medium, free fall and gravitational waves.
 
-The four null statements are kept from the manuscripts as the extraction has them.  The polarization of
-gravitational waves is changed (departure F2), and the isotropy of the electron's inertia is added.
+The four null statements are kept from the manuscripts as the extraction has them.  Since 0.2 the polarization of
+gravitational waves is the manuscripts' own again (scalar), and the isotropy of the electron's inertia is the
+author's assertion with no borrowed calculation.
 """
 import math
 
-from pe_theory import borrow, observable
+from pe_theory import observable
 
 
 @observable("lorentz.light_speed_anisotropy")
@@ -67,19 +68,28 @@ def eotvos_parameter(inputs, ctx):
 
 @observable("gw.polarization_content")
 def polarization_content(inputs, ctx):
-    """CHANGED (departure F2).  The manuscripts say gravitational radiation is the compressional wave:
-    "The Symmetric Wave (Longitudinal Propagation) ... drives the longitudinal geometric strain",
+    """The model's own statement, kept since 0.2 (0.1 replaced it by Einstein's two tensor modes, departure F2,
+    which is now the row asymmetric-tensor-fork-plus-gr):
+    "The Symmetric Wave (Longitudinal Propagation) ... drives the longitudinal geometric strain (metric
+    compression and expansion) through the continuum",
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    "Dynamic fluctuations in this compressive field propagate as Gravitational Radiation",
+    "Longitudinal: Operates as propagating P-waves ... Dynamic fluctuations in this compressive field
+    propagate as Gravitational Radiation",
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    That is a scalar wave, and the null-stream test excludes it.  In the fork the symmetric part obeys
-    Einstein's equations (F2): the compression alpha_s is fixed by the sources through a constraint, as the
-    Coulomb potential is in electrodynamics, and the two freely propagating modes of the symmetric part are
-    transverse and traceless, for every source.  No scalar and no vector part."""
+    A compressional wave of the one scalar alpha_s has no tensor part, for any source.  The other printed
+    dynamics, eq. 29 on the printed tensor, allows no wave at all (derivations/FIELD_EQUATION.md, Result 2);
+    neither has the two transverse modes that are observed."""
+    answer = {name: 0.0 for name in ctx.outputs}
+    answer["no_tensor_scalar_only"] = 1.0
+    return answer
+
+
+@observable("lorentz.electron_kinetic_anisotropy")
+def electron_kinetic_anisotropy(inputs, ctx):
+    """The author's assertion, not a derivation: a defect cannot be driven past the medium's wave speed ("finite
+    surface forces cannot accelerate a boundary at the kinematic phase limit (v -> c)",
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L573 ),
+    and that speed is the speed of light (one wave operator).  So matter and light have one limiting speed and the
+    electron's kinetic energy is isotropic in a moving laboratory.  The model has no calculation of what a
+    different matter speed would do, so the eval's handle is not used (0.1 borrowed the status quo's)."""
     return {name: 0.0 for name in ctx.outputs}
-
-
-# Postulated with F2: the electron is a vortex of the same medium (K6), so its limiting speed is the medium's one
-# wave speed (K1), that of light.  The manuscripts make no statement.  The calculation of what a trapped ion would
-# show if the two speeds differed is special relativity's, borrowed from theories/status-quo.
-borrow("status-quo", "modules/lorentz.py", only=["lorentz.electron_kinetic_anisotropy"])
