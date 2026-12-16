@@ -188,7 +188,7 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "insensitive"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
