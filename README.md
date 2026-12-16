@@ -36,7 +36,7 @@ The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the la
 
 ## The board
 
-![the top of the page: the words it uses, what the run shows, one chart of firm passes against description length, and the badges](scoreboard/index.png)
+![the top of the page: a table of five rows and what the run shows, the words the page uses, one chart of firm passes against description length, and the badges](scoreboard/index.png)
 
 ![the rest of the page as it opens: one row per main theory, what each theory claims about the untested, and every eval against the main theories, coloured by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
 
@@ -44,44 +44,61 @@ Both pictures are screenshots of [index.html](index.html), a single self-contain
 **open index.html for the live page** (double-click it; it fetches nothing). `./pe run` and `./pe report` rewrite it, and
 `./pe report --screenshot` (or `tools/screenshot.sh`) redraws the pictures. The first is the top of the page through the
 badges; the second is the rest as the page opens; [scoreboard/index_full.png](scoreboard/index_full.png) is
-everything, with both switches on. From top to bottom:
+everything, with both switches on.
 
-- **The words the page uses**, then **what this run shows**: a few sentences written by hand after the run.
-- **One chart**: firm passes (answers that the strict test does not exclude) against description length in
-  thousands of bits (kbit). Up and to the left is better. A solid marker is what a row adds: firm passes of its own
-  that could have failed and that the status quo (today's working theories, used together) lacks. The grey circle
-  above it counts all its firm passes, including answers borrowed from or identical to another theory's, which show
-  consistency and are not a result of the row. A row that incorporates another theory, by borrowing its code or by
-  retyping it, pays what that theory costs: it moves right, and its solid marker does not move up.
-- **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page. They
-  rank on what a row adds.
+The page and this file use five words for an answer, and no others. A **firm pass**: the measurement does not exclude
+the answer under a strict test. A **fail**: it does. **Neither**: a marginal pass, a tension or a partial answer.
+**Out of scope**: the theory gives no answer, and the cell scores zero. A firm pass is a row's **own** when it is not
+borrowed, not identical to a published row's answer, and on an eval that the status quo (today's working theories,
+used together) does not also pass. From top to bottom:
+
+- **What this run shows**: a table of five rows (the status quo; `fluid4d`, the continuum model built here;
+  `_patchwork`, its control; `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
+  answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Then a
+  few sentences written by hand after the run.
+- **The words used on this page.**
+- **The chart**: firm passes against the length of the description in kbit. Up and to the left is better. A solid
+  marker counts the firm passes that are a row's own. The grey circle above it counts all its firm passes, including
+  answers borrowed from or identical to another theory's, which show consistency and are not a result of the row. A
+  row that incorporates another theory, by borrowing its code or by retyping it, pays what that theory costs: it
+  moves right, and its solid marker does not move up. The rows built here are named at their solid markers with both
+  numbers ("fluid4d: 0 own, <<fluid4d_firm>> in all"); of the parts of the status quo only the three main ones are
+  named.
+- **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page.
 - **One row per main theory**: the status quo and its parts, the best-known programmes, every row with a firm pass
-  of its own, the rows built in this repository and a few calibration rows. A switch shows all <<rows_total>>. Each
-  row has one heat-coloured cell per pack (a group of evals: atoms, cosmology, ...), with the firm passes out of the
-  counted evals of the pack, and these columns:
+  of its own, the rows built in this repository and a few calibration rows. A switch shows all <<rows_total>>. The
+  columns, in order:
+  - **firm passes**, **of them its own**, **fails**, **neither**, **answers**, out of the counted evals;
+  - **one cell per pack** (a group of evals: atoms, cosmology, ...): the firm passes out of the counted evals of the
+    pack, coloured by that share, with the fails, the answers that are neither and the evals out of scope in small
+    print. An "=" chip means that every answer of the row in that pack is the status quo's or borrowed;
   - **five eras** (before 1800; 1800–1899; 1900–1929; 1930–1974; 1975 to today): firm passes out of the counted
     evals of each. An eval is filed under the year its effect was first established by measurement (its field
     `discovered`), not under the year of today's best number: a 2010 table of the hydrogen lines belongs to 1885.
+    Most of these years are from memory, and the eval says so;
   - **cross-sector**: firm passes on the evals that need two sectors of physics in one calculation. Each eval lists
     the sectors its answer needs; it is cross-sector when they span two of three domains: spacetime (gravity,
-    cosmology), fields (electromagnetism, quantum, nuclear, particle) and heat.
+    cosmology), fields (electromagnetism, quantum, nuclear, particle) and heat;
+  - **= status quo** and **differs: better · same · worse**: how many of the row's answers are identical to the
+    status quo's, and how the others compare with it;
+  - **description kbit**: the horizontal axis of the chart;
   - **imported (answers · code)**: the share of the row's answers that are someone else's (identical to the status
-    quo's or to a published row's, or run from borrowed code), then the share of its description that is borrowed.
-  - **description kbit**: the horizontal axis of the chart.
+    quo's or to a published row's, or run from borrowed code), then the share of its description that is borrowed;
+  - **closeness**, last, in two columns. Closeness is generous to wrong answers: read the firm passes first.
 - **What each theory claims about the untested**: whether anything travels faster than light, how many dimensions
   there are, whether entanglement is real, and what the theory needs to exist that nobody has seen, with its share of
   the energy budget of the universe. These are declarations from each theory's manifest (its `theory.yaml`). They
   are not scored.
 - **The board**, every eval against the main theories (a switch shows all), coloured by the strict verdict: green is
-  a firm PASS, yellow-green with "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in
-  percent. A paler cell marked "=" is not the theory's own answer (identical to the status quo's, or borrowed from
-  another theory): it shows consistency and cannot favour the theory. A magenta corner marks a cell where a measured
-  value of the eval was found in the theory's files.
+  a firm pass and red a fail; yellow-green with "?" (a marginal pass) and amber (a tension) are neither. The number
+  is the closeness in percent. A paler cell marked "=" is not the theory's own answer (identical to the status
+  quo's, or borrowed from another theory): it shows consistency and cannot favour the theory. A magenta corner marks
+  a cell where a measured value of the eval was found in the theory's files.
 
-A dark hatched cell is **out of scope**: the theory gives no answer there, and the cell scores zero. A theory that covers one
-corner of physics is shown as covering one corner. On the live page the header row, the eval names and the status quo's
-column stay in place while scrolling, and each cell has a tooltip with χ²/dof, σ and the flags on how the answer was
-produced. [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text.
+A dark hatched cell is out of scope. A theory that covers one corner of physics is shown as covering one corner. On
+the live page the header row, the eval names and the status quo's column stay in place while scrolling, and each cell
+has a tooltip with χ²/dof, σ and the flags on how the answer was produced.
+[scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text.
 
 What is on it:
 
@@ -126,7 +143,7 @@ What is on it:
   universe, the hydrino, E8, two collapse models (Diósi-Penrose and CSL), the pilot wave, the Wolfram model,
   Geometric Unity, timescape, MOG, AeST, a static plasma universe, Einstein-Cartan and teleparallel gravity, causal
   sets, causal dynamical triangulations, a superfluid vacuum. Each is scored on what it predicts for these evals and
-  is out of scope elsewhere. None of the added rows has a firm pass of its own that the status quo lacks.
+  is out of scope elsewhere. None of the added rows has a firm pass of its own.
 - **Engineering rows**: fifteen professional libraries as installed (among them CAMB, astropy, REBOUND, MuJoCo,
   QuTiP, PySCF, Pythia, CoolProp), each behind an adapter of 30 to 200 lines. They are implementations, not
   theories. They are here to check the status quo's code and to calibrate the evals from the other side, not to
@@ -135,7 +152,7 @@ What is on it:
   code for the early universe, puts the acoustic angle of the cosmic background 3.8σ from Planck's value, where the
   status quo's cell passes by construction; 2.8σ of that is the one neutrino of 0.06 eV that CAMB adds by default
   and the status quo's model does not have, and like for like the two codes differ by 0.7σ. With Planck's own
-  parameters (astropy) the distance ladder fails at 5.1σ; the status quo's cell reads 3.9σ because its Hubble
+  parameters, astropy fails the distance ladder at 5.1σ; the status quo's cell reads 3.9σ because its Hubble
   constant is a compromise fitted with the ladder among the data. A table of decay data used in radiation
   protection differs from the half-lives the eval scores by 52% for samarium-146 and by 31% for platinum-190.
 - **The continuum models**: a minimal extraction of the Asymmetric Metric-Tensor model with permalinks
@@ -144,48 +161,52 @@ What is on it:
   `fluid4d`, built here by invalidation, with its failed drafts kept on the board
   ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
 - **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
-  ceiling and the reference cheat), `_patchwork` (other theories' answers stapled together with no
-  idea behind them: where a union lands), and the red team's cheats (`theories/_cheat_*`,
+  ceiling and the reference cheat), `_patchwork` (published rows stapled together with no
+  idea behind them: the control for `fluid4d`, and where a union lands), and the red team's cheats (`theories/_cheat_*`,
   [redteam/](redteam/)).
 
 ## What the board says about unification
 
-No row is unified. The status quo has the most firm passes, <<sq_firm>> of the <<evals_counted>> counted evals, and is
-a patchwork by construction; each of its parts alone covers a corner. It passes the classics:
-<<sq_firm_before_1930>> of the <<counted_before_1930>> counted evals whose effect was established before 1930.
+No row is unified. The status quo passes <<sq_firm>> of the <<evals_counted>> counted evals firmly and fails
+<<sq_fails>>. It is a patchwork by construction, and each of its parts alone covers a corner. Most of its fails measure
+this repository's implementation: they are on atoms, nuclei and gamma rays, where its answers here are quantum
+electrodynamics cut off at a finite order, or fits, and the measurements are far more precise. That is also why it
+passes only <<sq_firm_before_1930>> of the <<counted_before_1930>> counted evals about effects discovered before 1930:
+the eval scores today's measurement of the old effect.
 
-Three counted evals now need two sectors in one calculation: the spectrum of the cosmic background (quanta, heat and
-an expanding universe), the gravitational constant read by a matter-wave interferometer (the pull of a source inside
-the wave equation of one atom), and primordial helium (the expansion rate, the weak interaction and nuclear binding).
-The status quo passes all three, and each of its parts alone is out of scope on them. None of the three can tell a
-unified theory from the status quo. The interferometer and helium are each one measurement, and any theory in which
-gravity couples to everything alike and the early universe was hot can pass them; no published rival fails the
-first. The black-body answer is two textbook results used together. And a union of sector theories can borrow the
-finished calculation, in which case the board draws the cell as the status quo's. What the three add is a place
-where a row must connect its sectors before it may answer at all.
+Three counted evals now need two sectors of physics in one calculation: the black-body spectrum of the cosmic
+background (quanta, heat and an expanding universe), Newton's constant read by a matter-wave interferometer (the pull
+of a source inside the wave equation of one atom), and primordial helium (the expansion rate, the weak interaction
+and nuclear binding). The status quo passes all three, helium with an approximation that is marked on the cell, and
+each of its parts alone is out of scope on them. None of the three can yet tell a unified theory from the status quo:
+any theory with universal gravity and a hot early universe passes them, and no published rival fails the
+interferometer. A union of sector theories can also borrow the finished calculation, in which case the board draws
+the cell as the status quo's. What the three add is a place where a row must connect its sectors before it may
+answer at all.
 
-Three Bell tests and a GHZ test fail every local model that answers them (a model in which nothing acts on a distant
-measurement faster than light), the two rows built here included. For a fluid model of space this is a result and
-not a gap: a local field on spacetime cannot pass those cells. The continuum theory that does is the pilot wave of
-de Broglie and Bohm, which is non-local and lives in configuration space.
+`fluid4d`, the continuum model built here, has no firm pass of its own and <<fluid4d_fails>> fails. Each of its
+<<fluid4d_firm>> firm passes is run from borrowed code or is identical to a published row's answer. The fails are
+three Bell tests and a GHZ test, which no local model passes, and `dynamics/saturn-external-field-quadrupole`: the
+one postulate that is the model's own gives the Sun a quadrupole 7.6σ above Cassini's bound, with no number left to
+adjust. The control `_patchwork`, published rows stapled together with no idea behind them, does slightly better on
+both axes: <<patchwork_firm>> firm passes for <<patchwork_kbit>> kbit against <<fluid4d_firm>> for <<fluid4d_kbit>>.
+The model now has 7 postulates (11 on the last board) and 6 parameters (18); that made it shorter to state and did
+not move its score. For any fluid model of space the Bell cells are a result and not a gap: a local field on
+spacetime cannot pass them. The continuum theory that does is the pilot wave of de Broglie and Bohm, which is
+non-local and lives in configuration space.
 
-`fluid4d` 0.5 is smaller than 0.4: seven postulates instead of eleven, six declared parameters instead of
-eighteen, nothing fitted at run time. It has no firm pass of its own. It has <<fluid4d_counted_fails>> counted
-failures: three Bell tests, the GHZ test, and Cassini's bound on the Sun's quadrupole, which the one postulate that is
-its own fails at 7.6σ with no free number. The fixture `_patchwork`, which staples the same published rows together
-with no postulates, answers the same evals, fails the same tests and has the shorter description: the board does
-not tell the two apart.
-
-The fork now carries only the model's own answers: what follows from the manuscripts and from the fork's declared
-departures. It has no firm pass of its own that the status quo lacks and <<fork_counted_fails>> counted failures. On
-Cassini's bound the author's printed law passes, by the calculation in the fork's README, where the fork's
-completion of it fails at 8.4σ.
+`asymmetric-tensor-fork` has no firm pass of its own and <<fork_fails>> fails. It answers only from what the
+manuscripts of the model it forks state, and from the fork's declared departures; the general relativity it used to
+borrow is a separate row. Its <<fork_firm>> firm passes are where those statements reduce to Newton's, Maxwell's,
+Lorentz's or Einstein's answers. Its fails include the binary pulsar, the polarization of gravitational waves, the
+Bell and GHZ tests, and the Saturn quadrupole at 8.4σ, where the author's printed law would pass and the fork's
+completion of it fails.
 
 What it would take for either row to answer more is written pack by pack in
 [WHAT_IT_WOULD_TAKE.md](theories/fluid4d/docs/WHAT_IT_WOULD_TAKE.md) and
 [GAPS.md](theories/asymmetric-tensor-fork/docs/GAPS.md); about half of the board cannot be reached by either
-without importing another theory whole. The seventeen places where the manuscripts of the fork's original contradict
-themselves or are silent are questions for their author, in
+without importing another theory whole. The seventeen places where the manuscripts contradict themselves or are
+silent are questions for their author, in
 [QUESTIONS_FOR_THE_AUTHOR.md](theories/asymmetric-tensor-fork/docs/QUESTIONS_FOR_THE_AUTHOR.md). The measurements
 that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md).
 
@@ -193,7 +214,7 @@ that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHL
 
 | | |
 |---|---|
-| [index.html](index.html) | the board: the chart, the badges, one row per theory, the claims, every eval against every theory |
+| [index.html](index.html) | the board: what the run shows, the chart, the badges, one row per theory, the claims, every eval against every theory |
 | [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) | the same standings as text, with how each answer was produced |
 | [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md), [docs/WISHLIST_alternatives.md](docs/WISHLIST_alternatives.md) | the data that would let the board say more |
 | [docs/SCORING.md](docs/SCORING.md) | closeness, tension, probes, description length, eras, cross-sector evals, badges |
@@ -214,7 +235,7 @@ that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHL
 Python 3.12 with numpy, scipy and PyYAML; some evals also need mpmath, pandas, astropy (with
 pyerfa) or h5py to build their cases. For the sandbox, a Linux kernel with
 Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); without it
-theories run unsandboxed and every result is flagged. Large datasets are referenced
+theories run unsandboxed and every result carries the flag `unsandboxed`. Large datasets are referenced
 under `PE_UPLOADS` (default `~/Uploads`); evals whose data are absent are skipped.
 
 The engineering rows need a second virtual environment, `.venv-eng`, at the root of the repository (about 4 GB, not
