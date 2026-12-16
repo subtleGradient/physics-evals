@@ -29,7 +29,7 @@ is F = m a in two dimensions and its time stepping. Every answer is read off a s
 | 16 000 | -23.9 |
 | limit of zero step (Richardson, from the last two) | -0.0008 |
 
-A game that steps Mercury 60 times per orbit gets a perihelion that regresses by ten turns per century, of
+A game that steps Mercury 60 times per orbit gets a perihelion that regresses by nearly three turns per century, of
 the wrong sign and 85 000 times the relativistic effect. The artefact equals the measured 43 arcsec in
 size near 12 000 steps per revolution. In the limit the engine's answer is Newton's: none. The row
 reports the limit, because the raw number is a statement about the step, not about the engine's physics.
