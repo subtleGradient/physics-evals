@@ -48,7 +48,7 @@ batch arrived four minutes later. All of it was accepted; every item was fixed w
 | A5, E1 | stated uncertainties covered effects the postulates do not contain, so "within its own ±" read PASS where the same calculation in another row read FAIL | one rule for every row (PROCESS.md); the cells now read FAIL |
 | A8 | the fork's and `fluid4d`'s galaxy cells used a function fitted to those galaxies without an in-sample flag | declared; `mond` and `teves` too |
 | A9 | the fork's hydrogen levels were Dirac's by assigning k = j + ½ to a model with no spin | withdrawn |
-| B1 | the fork passed the CMB temperature by a postulate the lead added, on which `tired-light`, the same kind of universe, is charged a FAIL | withdrawn; the fork answers T₀ and fails at 53σ |
+| B1 | the fork passed the CMB temperature by a postulate the lead added, on which `tired-light`, the same kind of universe, is charged a FAIL | withdrawn; the fork answers T₀ and fails at 53σ [note of 2026-12-15, third session: see the end of this page] |
 | B2, C2 | the Pareto chart's height counted borrowed and re-derived answers; the fork's "own" cells were `mond`'s, `dirac`'s and `tired-light`'s to the digit | solid marker = answers that differ from the status quo's; a row built here (`built_here`) is also denied any answer identical to a published theory's; each cell lists its twins |
 | M11 | after those changes the closeness panel still named Bohr's model and TeVeS on a frontier, for failing or passing exactly as the status quo does | both panels now use one rule: a cell adds only if it is the row's own, passes (or is at least in tension), and the status quo is silent or does worse there |
 | B4, B5 | uneven scope: general relativity was made to fail cosmology and galaxies with visible matter while string theory, whose classical limit it is, was out of scope there; string theory, loop quantum gravity and asymptotic safety lost the cosmology pack for declining to fit two numbers that the status quo and `fluid4d` fit | general relativity declines both; the three borrow ΛCDM's cosmology with its fitted inputs, drawn as the status quo's |
@@ -195,3 +195,10 @@ its borrowers restate (already flagged), and one coincidence across a unit prefi
   line by line; the reviewer re-read the ones listed in section 7 of `review/REPORT-2.md`.
 - The collaborator has not been asked whether T(z) = T₀ is what his static cosmology implies. The fork's
   FAIL on `cosmology/cmb-temperature` is the lead's reading; his own row abstains.
+
+**Note added in the third session (2026-12-15).** The reading in B1 and in the last item above was wrong, and
+it was the lead's. The collaborator's manuscripts describe a coasting expansion (R_h = ct), not a static
+universe; the third session's reviewer ruled that "static, T = T₀" was a misreading and that the 53σ failure
+had been charged to the model by it. The fork now answers T₀(1 + z), declared the status quo's statement,
+listed under `changed_after_data` and flagged on the board; it is not a pass that could have failed. The text
+above is left as it was written. [journal/0008](0008-ages-entanglement-codes-and-what-a-complexity-score-can-punish.md).
