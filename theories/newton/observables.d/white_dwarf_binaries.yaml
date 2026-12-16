@@ -1,0 +1,8 @@
+# Orbital decay of pulsar-white-dwarf binaries (eval dynamics/pulsar-white-dwarf-orbital-decay).
+# Additive fragment, helper pk-gravity2b, session 3 (added with the lead's permission; the row's owner is pk-dynamics).
+observables:
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/white_dwarf_binaries.py
+    from: [conservation of energy in the two-body problem, no radiation]
+    note: zero, as for binary.orbital_decay

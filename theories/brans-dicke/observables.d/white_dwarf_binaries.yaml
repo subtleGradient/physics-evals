@@ -1,0 +1,22 @@
+# Orbital decay of pulsar-white-dwarf binaries (eval dynamics/pulsar-white-dwarf-orbital-decay).
+# Additive fragment, helper pk-gravity2b, session 3 (added with the lead's permission; the row's owner is pk-dynamics).
+constants: [GM_sun, c, day]
+parameters:
+  - name: neutron_star_sensitivity
+    value: 0.2
+    status: postulated
+    note: >
+      s = d ln M / d ln phi of a neutron star: "depends on the mass and equation of state of the star and is
+      typically of order 0.2" (Will, arXiv:1403.7377, p.62).  Not computed; an order of magnitude taken from
+      the review.  The dipole term goes as its square.  Used only by binary.orbital_decay_from_masses.
+observables:
+  binary.orbital_decay_from_masses:
+    status: postulated
+    module: modules/white_dwarf_binaries.py
+    from: ["Will 2014, Eq. (112) with Table 6 and Eq. (102): period derivative of a compact binary in scalar-tensor theory (Mirshekari and Will; Damour and Esposito-Farese), adopted and not re-derived", "sensitivity of the white dwarf zero (Will p.74), of the neutron star 0.2 (Will p.62)"]
+    note: >
+      Dipole radiation dominates at omega = 5: about -1.2e-11 for J1738+0333 against a measured -2.6e-14.
+      The answer scales as the square of the neutron star's sensitivity, which is known to a factor of about
+      two; the verdict does not depend on it (the dipole term alone exceeds the measurement for any
+      sensitivity above 0.01).  The row abstains on binary.orbital_decay, where the answer depends on the
+      difference of two such numbers.
