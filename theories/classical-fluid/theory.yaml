@@ -1,0 +1,27 @@
+name: classical-fluid
+version: "0.1"
+kind: historical
+summary: >
+  Euler's ideal fluid (1757) with Helmholtz's and Kelvin's theorems on vortices: a continuum with a
+  density, a pressure and a velocity, no viscosity, and no constant of nature in it.  There is no hbar,
+  so circulation is conserved but takes any value, a vortex has no core of definite size, and nothing is
+  emitted spontaneously.  Kept as the classical half of the question "is a quantum fluid just a fluid":
+  it states what a fluid without quantum mechanics says about the quantum-fluid measurements, which for
+  the one measurement on the board is nothing definite.  It declines that question with the reason.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  superfluid.vortex_dipole:
+    status: derived
+    module: modules/vortices.py
+    from: ["Euler's equations for an ideal compressible fluid", "Helmholtz's and Kelvin's vortex theorems"]
+    note: >
+      Declines.  Two opposite line vortices in a non-uniform layer each drift round the centre at a rate
+      proportional to Gamma ln(size of the layer / core radius) and carry each other along at
+      Gamma / (2 pi distance).  The circulation Gamma cancels from the rest separation and from the
+      frequency ratio, but the core radius does not, and an ideal fluid has no length to give it: for a
+      point vortex the drift is infinite.  No definite answer follows from the postulates.
+references:
+  - "L. Euler, Principes generaux du mouvement des fluides, Mem. Acad. Sci. Berlin 11 (1757) 274"
+  - "H. Helmholtz, J. reine angew. Math. 55 (1858) 25; W. Thomson (Kelvin), Trans. R. Soc. Edinburgh 25 (1869) 217"

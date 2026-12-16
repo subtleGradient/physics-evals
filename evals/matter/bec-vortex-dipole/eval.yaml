@@ -8,6 +8,11 @@ question: >
   symmetrically from there, they circle about those points: at what frequency, in units of the frequency
   at which a single vortex near the centre of the same cloud would circle the centre?
 observable: superfluid.vortex_dipole
+counts: false
+counts_note: >
+  Shown but not summed into any total: the matter pack is a preview until it has at least three measured
+  evals with error models stated in advance.  This is the first such eval in the pack (two measured numbers
+  with the published errors); alone it would carry a whole pack's share of every theory's total.
 inputs:
   atom_mass_kg: mass of one atom, kg (rubidium-87)
   radial_trap_frequency_hz: trap frequency in the plane of the disk, Hz (frequency, not angular frequency)
@@ -66,5 +71,6 @@ theory_laden:
 status_quo_note: >
   Gross-Pitaevskii hydrodynamics reduces to point vortices with circulation h/m that precess in the
   inhomogeneous cloud and advect each other; the authors' version of it gives 0.436 and 1.52 with an
-  interaction factor b = 1.35 taken from a numerical study.  With b = 1 (the uniform-fluid interaction) the
-  same model gives about 0.38 and 1.49.  Two data points cannot be split; there is no holdout.
+  interaction factor b = 1.35 taken from a numerical study.  With the interaction of a uniform fluid
+  (velocity hbar/(m d), which is b = 2 in their Eq. 2) the same model gives about 0.52 and 1.57.  Two data
+  points cannot be split; there is no holdout.

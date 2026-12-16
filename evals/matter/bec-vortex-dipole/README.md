@@ -8,10 +8,13 @@ centre of the same cloud would circle the centre?
 
 **Why it is here.** It is a measurement on a real fluid in which quantum mechanics and a flowing
 continuum appear in one formula. A vortex pair in a uniform classical fluid never stands still: it
-travels at Γ/(2πd). In the trapped condensate each vortex also precesses about the centre because the
-density is not uniform, at a rate set by the quantum of circulation h/m and by the size of the vortex
-core, and there is one separation at which the two motions cancel. The rest separation therefore tests
-the ratio of two effects that both need ħ, and the answer depends on ħ/m only through a logarithm, ln(R²mω/ħ).
+travels at Γ/(2πd). In the trapped condensate each vortex also drifts round the centre because the
+density is not uniform, at a rate proportional to its circulation times the logarithm of the ratio of
+the cloud's size to the size of the vortex core, and there is one separation at which the two motions
+cancel. Both motions are proportional to the circulation, so the quantum h/m cancels in both answers;
+what remains of quantum mechanics is the core size inside the logarithm, ln(R²mω/ħ). The eval is
+therefore a weak test of the quantum of circulation itself and a test of whether a theory has a vortex
+core of definite size at all.
 
 ## Data
 
@@ -56,11 +59,25 @@ The full list is in [eval.yaml](eval.yaml). The points that matter most:
 ## What each kind of theory can say
 
 - A quantum fluid (Gross-Pitaevskii) answers both outputs from the inputs given.
-- An ideal classical fluid has no quantum of circulation and no core size. Point vortices of equal and
-  opposite arbitrary circulation Γ in a uniform fluid translate together and never rest; in a
-  non-uniform cloud the self-induced drift of a vortex of zero core size diverges logarithmically. A
-  classical fluid has no definite answer here and should abstain.
+- An ideal classical fluid has no quantum of circulation and no core size. The circulation would not
+  matter (it cancels), but the drift of a vortex in a non-uniform cloud grows as the logarithm of the
+  cloud size over the core size and is unbounded for a point vortex. A classical fluid has no definite
+  answer here and should abstain.
 - A theory with no fluid in it is out of scope.
+
+## Scores (2026-12-15, first run, after the error model above was committed)
+
+| theory | verdict | why |
+|---|---|---|
+| status-quo | PASS (χ²/dof 4.23, p = 0.014) | point-vortex reduction of Gross-Pitaevskii theory with b = 1.35: separation 0.4353 (+0.2σ), frequency ratio 1.521 (−2.9σ) |
+| quantum-hydrodynamics | PASS (the same numbers) | borrows the status quo's module |
+| classical-fluid | out of scope | no core size: declines |
+
+The frequency output has a logarithmic prior, and the harness then scores it in the logarithm: the pull
+is ln(1.521/1.66)/(0.05/1.66) = −2.90 rather than the linear −2.78. This was not foreseen when the prior
+was written; it was left as committed, and it is slightly to the disadvantage of the passing theories.
+The pass is marginal and rests on the authors' b = 1.35; with the uniform-fluid interaction the same
+model fails.
 
 ## Known weaknesses
 
@@ -68,12 +85,13 @@ The full list is in [eval.yaml](eval.yaml). The points that matter most:
   (arXiv:0912.3773) observe the same physics in another trap but print only approximate orbital periods
   ("∼ 1.2 s") with no errors and no separations, so nothing from that paper is scored.
 - The theoretical model on which the status quo's answer rests contains a factor b = 1.35 taken by the
-  authors from a numerical study (their Ref. 18); without it (b = 1) the separation comes out 0.377,
-  3.2σ from the measurement. The eval therefore tests the pair (point-vortex reduction, b), not
-  Gross-Pitaevskii theory solved in full.
-- Whether it should count toward totals is the lead's decision; it is left counted because both targets are
-  measured numbers with published errors and the error model was fixed in advance. If only one output
-  were to count, it should be the separation.
+  authors from a numerical study (their Ref. 18); with the interaction of a uniform fluid instead (b = 2
+  in their Eq. 2) the separation comes out 0.525, 5.4σ from the measurement. The eval therefore tests
+  the pair (point-vortex reduction, b), not Gross-Pitaevskii theory solved in full.
+- It is shown and not counted (`counts: false`). Both targets are measured numbers with published errors
+  and the error model was fixed in advance, but it is the only such eval in the matter pack, and two
+  numbers would carry a whole pack's share of every theory's total. The pack stays a preview until it
+  has at least three measured evals. If only one output were ever to count, it should be the separation.
 
 ## Not built: the temperature of analogue Hawking radiation
 

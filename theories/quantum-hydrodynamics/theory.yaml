@@ -1,0 +1,24 @@
+name: quantum-hydrodynamics
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The quantum theory of a dilute superfluid alone: the Gross-Pitaevskii equation for the condensate and
+  Bogoliubov's theory of its small oscillations.  The fluid velocity is (hbar/m) times the gradient of a
+  phase, so circulation comes in units of h/m, vortices have a core of the size of the healing length, and
+  sound waves are quanta (phonons).  One part of the patchwork that theories/status-quo is, with its one
+  answer borrowed from it unchanged.  It consumes one measured constant (hbar) and one number quoted from
+  the literature (an interaction factor for vortices in a trapped cloud).  Where the flow passes the speed
+  of sound the same theory gives spontaneous emission of phonon pairs at the temperature
+  hbar kappa / (2 pi k_B) (Hawking's formula with the flow's analogue of surface gravity); no eval asks
+  for that yet, because no paper on this machine prints a measured temperature next to a measured
+  surface gravity, so the theory declares no observable for it.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - "E. P. Gross, Nuovo Cimento 20 (1961) 454; L. P. Pitaevskii, Sov. Phys. JETP 13 (1961) 451"
+  - "N. N. Bogoliubov, J. Phys. (USSR) 11 (1947) 23"
+  - "A. L. Fetter and A. A. Svidzinsky, J. Phys.: Condens. Matter 13 (2001) R135"
+  - "S. Middelkamp et al., Phys. Rev. A 84 (2011) 011605(R), arXiv:1104.0092"
+  - "W. G. Unruh, Phys. Rev. Lett. 46 (1981) 1351 (sonic horizons); S. W. Hawking, Nature 248 (1974) 30"
+  - "theories/status-quo (module borrowed: quantumfluids)"
