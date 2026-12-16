@@ -25,6 +25,24 @@ observables:
     borrows: status-quo
     from: ["tensor-product state space of a composite system", "Born rule for a projective measurement along a direction", "imperfect readout as a classical flip of the outcome"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  bell.ch_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["tensor-product state space of a composite system", "Born rule for a photon at a linear polarizer", "detection loss and background as independent classical events"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  ghz.four_photon:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["tensor-product state space of a composite system", "Born rule"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  bell.leggett:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["tensor-product state space of a composite system", "Born rule"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
 references:
   - "J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

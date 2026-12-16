@@ -29,6 +29,27 @@ observables:
     same_physics_as: status-quo
     from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  bell.ch_ratio:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  ghz.four_photon:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  bell.leggett:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
 references:
   - "D. Bohm, Phys. Rev. 85, 166 and 180 (1952); L. de Broglie, Solvay Congress 1927 (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

@@ -15,6 +15,9 @@ combination of correlations or the ratio of counts that the experiment reports.
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [bell-chsh](bell-chsh/README.md) | `bell.chsh` | printed S of Innsbruck 1998, Delft 2015-2016 (both runs combined), Munich 2016 (three runs) | 5 (+8 off-grid) | yes |
+| [bell-nist-raw](bell-nist-raw/README.md) | `bell.ch_ratio` | NIST 2015: the experiment's own count tables for six runs, read directly | 6 (+4) | no (the published inputs are those of another dataset) |
+| [ghz-mermin](ghz-mermin/README.md) | `ghz.four_photon` | four-photon GHZ test, Zhao et al. 2003: the fourth correlation and the MABK value | 1, two numbers (+5) | yes |
+| [leggett-inequality](leggett-inequality/README.md) | `bell.leggett` | Gröblacher et al. 2007: Leggett's combination at 20° | 1 (+8) | yes |
 
 **What the evals can and cannot show.** They rank a theory that predicts the measured correlations above one
 that is bound by Bell's inequality; `local-hidden-variables` is in the repository to fail them. They do not

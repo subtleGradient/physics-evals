@@ -38,3 +38,34 @@ def chsh(inputs, ctx):
     zz, xx = inputs["correlation_zz"], inputs["correlation_xx"]
     e = [[local_correlation(math.radians(x), math.radians(y), zz, xx) for y in b] for x in a]
     return {"chsh_s": abs(e[0][0] + e[0][1] + e[1][0] - e[1][1])}
+
+
+@observable("bell.ch_ratio")
+def ch_ratio(inputs, ctx):
+    """Clauser and Horne (1974), in Eberhard's form: for outcomes 'click' and 'no click' fixed by lambda and the
+    local setting, every lambda that gives ++ at (a, b) gives +0 at (a, b'), or 0+ at (a', b), or ++ at (a', b').
+    So P(++|ab) <= P(+0|ab') + P(0+|a'b) + P(++|a'b'), whatever the efficiencies and the background, and the
+    ratio is at most 1.  The row answers 1, the most a local theory can say; the answer does not depend on the
+    source or the angles, and a probe that says so is right."""
+    return {"ch_ratio": 1.0}
+
+
+@observable("ghz.four_photon")
+def ghz_four_photon(inputs, ctx):
+    """Each photon carries values X_i, Y_i = +-1.  Then X1 Y2 Y3 X4 = (X1 X2 X3 X4)(X1 Y2 X3 Y4)(X1 X2 Y3 Y4),
+    and for numbers p1, p2, p3 = +-1 one has p1 + p2 + p3 - p1 p2 p3 <= 2.  Averaging over lambda:
+
+        <xyyx> >= <xxxx> + <xyxy> + <xxyy> - 2.
+
+    The row answers with that lower limit, the nearest a local model can come to the negative value quantum
+    mechanics predicts.  For the MABK combination the local bound is 2 (Mermin 1990; Ardehali; Belinskii and
+    Klyshko), and the row answers 2."""
+    total = inputs["correlation_xxxx"] + inputs["correlation_xyxy"] + inputs["correlation_xxyy"]
+    return {"correlation_xyyx": max(-1.0, total - 2.0), "mabk_value": 2.0}
+
+
+@observable("bell.leggett")
+def leggett(inputs, ctx):
+    raise Abstain("locality alone does not bound this combination: its three correlations (a1,b1), (a2,b2), (a2,b3) share "
+                  "no closed loop of settings, and a local model can make all three -1 (value 4).  Local realism is tested "
+                  "by the CHSH combination of the same data, not by Leggett's")

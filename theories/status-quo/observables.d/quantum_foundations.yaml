@@ -10,3 +10,30 @@ observables:
       E(a, b) = T_zz cos a cos b + T_xx sin a sin b for a two-qubit state with a diagonal correlation tensor
       (the inputs give T_zz and T_xx), times (2 F_a - 1)(2 F_b - 1).  For the singlet at the CHSH angles the
       combination is 2 sqrt 2.  Nothing is fitted; the off-diagonal correlations are assumed to vanish.
+  bell.ch_ratio:
+    status: derived
+    module: modules/quantum_foundations.py
+    from: ["tensor-product state space of a composite system", "Born rule for a photon at a linear polarizer",
+           "detection loss and background as independent classical events"]
+    approximation: >
+      the published nominal source, angles, efficiencies, pair rate and background are taken at their word;
+      double pairs and accidental coincidences enter to first order only; the measured singles of each run are
+      not used
+    note: >
+      P(++|ab) / [P(+0|ab') + P(0+|a'b) + P(++|a'b')] for sqrt(w_hh)|HH> + sqrt(w_vv)|VV> with reduced coherence,
+      lossy detectors and background.  1.10 for the published NIST parameters; the published dataset gives
+      1.109 +- 0.020, the six other runs 1.02 to 1.11.
+  ghz.four_photon:
+    status: derived
+    module: modules/quantum_foundations.py
+    from: ["tensor-product state space of four two-level systems", "Born rule", "the only coherence of the source is the one between the two terms of the GHZ state"]
+    note: >
+      all four GHZ correlations equal the coherence c in magnitude, the fourth with the opposite sign, and the
+      MABK combination is 4 sqrt 2 c; c is the mean of the three correlations given
+  bell.leggett:
+    status: derived
+    module: modules/quantum_foundations.py
+    from: ["tensor-product state space of a composite system", "Born rule", "singlet state with a visibility factor"]
+    note: >
+      2 V (1 + cos phi) with V the mean of the three visibilities given; 3.893 for
+      V = 1 at 18.8 degrees, as the paper prints

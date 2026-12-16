@@ -1,0 +1,34 @@
+name: leggett-nonlocal-realism
+version: "0.1"
+kind: alternative
+summary: >
+  Leggett's class of nonlocal hidden-variable theories (2003): realism is kept and locality is given up, but
+  each photon of a pair still has a definite polarization of its own, and averages over pairs with given
+  polarizations obey Malus' law.  The class is compatible with the violations of Bell's inequality seen in one
+  plane of the Poincare sphere and is bounded by one inequality for correlations in two orthogonal planes.
+  The row answers that question with the bound, the most the class allows, and declines everything else.
+  Its source here is the paper that tested it (Groeblacher et al. 2007), whose formula is typed with its page.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a definite polarization carried by each photon of an entangled pair", share_of_cosmic_energy: null, note: "not observed; the inequality tests it"}
+  - {what: "outcomes that depend on the distant measurement setting", share_of_cosmic_energy: null, note: "nonlocal influence, with no signalling at the level of averages"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the local averages obey Malus' law whatever the distant setting (Groeblacher et al. 2007, assumption 3 and Eq. 1-2), so no signal is carried although outcomes depend on the distant setting"}
+  entanglement: {value: real-nonlocal-correlations, because: "the correlations are produced by a nonlocal dependence of outcomes on the distant setting, not by a shared entangled state; the nearest of the allowed values (Leggett 2003)"}
+  determinism: {value: deterministic, because: "realism: outcomes are fixed by pre-existing properties and the settings (assumption 1)"}
+observables:
+  bell.leggett:
+    status: derived
+    module: modules/leggett.py
+    from: ["realism", "each photon of a pair has a definite polarization", "Malus' law for the local averages"]
+    note: >
+      4 - (4/pi)|sin(phi/2)|, the bound of inequality (9) of Groeblacher et al. 2007 (arXiv:0704.2529v2, p.3;
+      typed in data/quantum-foundations/bell_tests.yaml and checked against the printed value 3.792 at 18.8
+      degrees).  The derivation is the paper's Appendix II and is not repeated here: the bound is adopted,
+      and the row is the bound, not a model.
+    status_note: the formula is the published result of the class's own postulates; it was not re-derived in this repository
+references:
+  - "A. J. Leggett, Found. Phys. 33, 1469 (2003) (reference from memory, unchecked)"
+  - "S. Groeblacher et al., arXiv:0704.2529v2, inequality (9) on p.3 and Appendix II"

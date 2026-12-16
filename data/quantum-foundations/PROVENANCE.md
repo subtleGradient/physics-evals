@@ -12,7 +12,7 @@ Journal references in the `cite` fields are from memory and say so; the PDFs are
 
 | file | source | typed by | used by |
 |---|---|---|---|
-| bell_tests.yaml | 18_arxiv-quantum-foundations-papers/bell-tests: Weihs 1998 (quant-ph/9810080), Hensen 2015 (1508.05949), Hensen 2016 (1603.05705), Rosenfeld 2017 (1611.04604), Shalm 2015 (1511.03189) | pk-bell, 2026-12-15 | quantum/bell-chsh, quantum/bell-nist-raw |
+| bell_tests.yaml | 18_arxiv-quantum-foundations-papers/bell-tests: Weihs 1998 (quant-ph/9810080), Hensen 2015 (1508.05949), Hensen 2016 (1603.05705), Rosenfeld 2017 (1611.04604), Shalm 2015 (1511.03189), Zhao 2003 (quant-ph/0302137), Groeblacher 2007 (0704.2529v2) | pk-bell, 2026-12-15 | quantum/bell-chsh, bell-nist-raw (inputs only), ghz-mermin, leggett-inequality |
 
 What was read and not typed: Giustina et al. 2015 (1511.03190) report a J-value of 7.27e-6 and a pure-state
 expectation of "about 4e-5"; the gap is explained in words only, so no case was made of it.

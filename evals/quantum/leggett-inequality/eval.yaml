@@ -1,0 +1,55 @@
+id: quantum/leggett-inequality
+title: Leggett's inequality for nonlocal realistic theories (Groeblacher et al. 2007)
+question: >
+  Pairs of photons are prepared together; the source has been characterised by the visibility of its
+  polarization correlations in three bases (horizontal/vertical, diagonal, circular).  Alice measures along
+  a1 or a2 and Bob along b1, b2 or b3 = a2, directions on the Poincare sphere: a1 and b1 lie in one plane and
+  a2 and b2 in a plane orthogonal to it, each pair separated by the angle phi.  With E the average product of
+  the two outcomes, what is |E(a1,b1) + E(a2,b3)| + |E(a2,b2) + E(a2,b3)|?
+observable: bell.leggett
+era: modern
+era_note: Leggett's inequality is of 2003 and this is its first test (2007)
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, leggett-nonlocal-realism]
+inputs:
+  difference_angle_deg: "phi: the angle on the Poincare sphere between a1 and b1, and between a2 and b2, degrees"
+  visibility: "[H/V, diagonal, circular]: measured two-photon visibility of the source in three polarization bases (1 = perfect anticorrelation)"
+outputs:
+  leggett_s:
+    unit: dimensionless
+    meaning: "|E11(phi) + E23(0)| + |E22(phi) + E23(0)|; at most 4 by arithmetic"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The error is the printed one (counting statistics), as in the paper's own comparison with the bound.
+    The visibilities are known to 1.2 to 1.7 % each, which is more than the error of S; that uncertainty is
+    not added here, because the theory under test (Leggett's bound) does not use the visibilities, and the
+    verdict of the theories that do use them does not hinge on it (README, "Error model").
+probes:
+  jitter: {inputs: [difference_angle_deg, visibility], rel: 0.01, cases: 1}
+probes_note: Eight made-up arrangements (other angles, a poorer source) are asked and not scored.
+data:
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    source: typed from arXiv:0704.2529v2 (block groeblacher2007), each number with its page and printed string
+    cite: "S. Groeblacher et al., arXiv:0704.2529v2"
+theory_laden:
+  - "Rotational averaging.  Leggett's inequality is for correlations averaged over all directions with the same
+    relative angle in a plane.  The experimenters 'replace the rotation averaged correlation functions ... with
+    their values measured for one pair of settings', on the ground that nothing speaks against the rotational
+    invariance of the singlet.  A theory in Leggett's class that is not rotationally invariant is not excluded
+    by the number as measured."
+  - "The class tested is not all nonlocal realism.  It is the class in which each photon has a definite
+    polarization and the local averages obey Malus' law, while outcomes may depend on the distant setting.
+    De Broglie-Bohm theory is not in it and reproduces quantum mechanics."
+  - "The angle.  The measurements were made at phi = 20 degrees (corrigendum in v2 of the preprint), not at the
+    optimum 18.8 degrees.  The bound there is 4 - (4/pi) sin(10 deg) = 3.779."
+  - "Which visibility applies to which of the three correlations is not printed; a theory is given all three and
+    the status quo uses their mean.  Coincidences are post-selected and the settings were static: both the
+    detection and the locality loophole are open."
+  - "The same data give a CHSH value of 2.178 +- 0.0199 (out-of-plane settings), which is what excludes local
+    realism there.  It is not a case of quantum/bell-chsh, whose settings lie in one plane."
+status_quo_note: >
+  Quantum mechanics for the singlet: E = -V cos(angle), so the combination is 2 V (1 + cos phi) = 3.842 for the
+  mean visibility 0.990 at 20 degrees (3.8521 +- 0.0227 measured).  Leggett's class is bounded by 3.779.

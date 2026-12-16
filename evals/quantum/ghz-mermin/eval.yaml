@@ -1,0 +1,59 @@
+id: quantum/ghz-mermin
+title: Four-photon Greenberger-Horne-Zeilinger test (Zhao et al. 2003)
+question: >
+  Four photons are prepared together and each is measured in one of two polarization bases, x (linear at 45
+  degrees) or y (circular); each outcome is +1 or -1.  The average of the product of the four outcomes has
+  been measured for the settings xxxx, xyxy and xxyy and is given.  What is the average of the product for
+  the setting xyyx?  And what is the magnitude of the Mermin-Ardehali-Belinskii-Klyshko combination
+  A = (1/2)(xxx - xyy + yxy + yyx)(a + b) + (1/2)(yyy - xyx + xxy + yxx)(a - b) on the fourth photon, with
+  a = (x + y)/sqrt 2 and b = (x - y)/sqrt 2?
+observable: ghz.four_photon
+era: modern
+era_note: the GHZ argument is of 1989 and its first experimental tests are of 1999-2003
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  correlation_xxxx: average product of the four outcomes with all four photons measured in the x basis (measured; +1 would be perfect)
+  correlation_xyxy: the same for photons 1 and 3 in x, 2 and 4 in y
+  correlation_xxyy: the same for photons 1 and 2 in x, 3 and 4 in y
+outputs:
+  correlation_xyyx:
+    unit: dimensionless
+    meaning: average product of the four outcomes for photons 1 and 4 in x, 2 and 3 in y; between -1 and 1
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  mabk_value:
+    unit: dimensionless
+    meaning: "|<A>| for the combination in the question (sixteen settings); at most 8 by arithmetic"
+    prior: {kind: uniform, lo: 0.0, hi: 8.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The error of each target is its printed error in quadrature with the target times the relative
+    uncertainty of the source's contrast as the three inputs give it (0.8 %; README, "Error model"), fixed
+    before any theory was run.
+probes:
+  jitter: {inputs: [correlation_xxxx, correlation_xyxy, correlation_xxyy], rel: 0.01, cases: 1}
+probes_note: Five made-up sources are asked and not scored (one case is too few to probe otherwise).
+data:
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    source: typed from arXiv:quant-ph/0302137 (block zhao2003), each number with its page and printed string
+    cite: "Z. Zhao et al., arXiv:quant-ph/0302137"
+theory_laden:
+  - "Fair sampling.  Only four-fold coincidences are counted and the collection efficiency is low; the authors
+    say they 'had to invoke the fair sampling hypothesis'.  A local model that exploits undetected photons is not
+    excluded.  There was no fast switching of settings either."
+  - "The 'visibility' of a measurement is read as the average of the product of the four outcomes (events of the
+    expected parity minus the others, over all).  The fourth correlation is given the sign the paper states in
+    words: the quantum pattern occurred, which has product -1."
+  - "The order of the three input measurements is that of the paper's Eq. (2), which the figure caption
+    follows: xxxx, xyxy, xxyy."
+  - "The three input correlations and the fourth were taken one after another on the same source, 1000 s per
+    setting; the MABK value comes from sixteen further settings.  Drift between them is not in the errors."
+  - "The paper's 'average visibility 78.4 %' is the MABK value divided by 4 sqrt 2 (the same data) and is not
+    given as an input."
+status_quo_note: >
+  Quantum mechanics for a state whose only coherence is between HVVH and VHHV: all four correlations have the
+  magnitude of that coherence, the fourth with the opposite sign, and |<A>| is 4 sqrt 2 times it.  With the
+  mean of the three inputs, 0.803: -0.803 (measured -0.789 +- 0.012) and 4.54 (measured 4.433 +- 0.032).
+  Local realism gives at least +0.41 for the fourth correlation and at most 2 for |<A>|.

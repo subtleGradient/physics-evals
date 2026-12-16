@@ -27,5 +27,23 @@ observables:
       gives exactly 2 at the arrangements of the experiments and less elsewhere; no local model gives more.
       The contrast and readout inputs are not applied (a local model need not be noisy): the answer is the
       largest value local realism allows, not a fit.
+  bell.ch_ratio:
+    status: derived
+    module: modules/local_models.py
+    from: ["outcomes are functions of a shared variable and the local setting", "the settings are independent of the shared variable"]
+    note: >
+      The Clauser-Horne inequality in Eberhard's form: the ratio is at most 1 for any efficiencies and any
+      background.  The row answers 1, a constant; no explicit model is behind it.
+  ghz.four_photon:
+    status: derived
+    module: modules/local_models.py
+    from: ["each photon carries values for both bases", "a value does not depend on what is measured on the other photons"]
+    note: >
+      <xyyx> >= <xxxx> + <xyxy> + <xxyy> - 2 (from X1Y2Y3X4 = the product of the other three), answered at the
+      limit; and the Mermin-Ardehali-Belinskii-Klyshko bound 2, a constant.
+  bell.leggett:
+    status: derived
+    module: modules/local_models.py
+    note: 'out of scope: locality alone does not bound the Leggett combination (its three correlations share no loop of settings)'
 references:
   - "A. Einstein, B. Podolsky, N. Rosen, Phys. Rev. 47, 777 (1935); J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, Phys. Rev. D 10, 526 (1974) (references from memory, unchecked)"

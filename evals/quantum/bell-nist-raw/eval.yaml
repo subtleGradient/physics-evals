@@ -1,0 +1,111 @@
+id: quantum/bell-nist-raw
+title: "NIST 2015 Bell test from its own count tables: the Clauser-Horne ratio in six runs"
+question: >
+  A source sends one photon of a pair to each of two stations.  Each station sets a polarizer to one of two
+  angles, chosen at random for every trial, and has one detector: it records a click (+) or no click (0).
+  The source, the angles, the detection efficiencies and the background are as published.  What is
+  P(++|ab) divided by [P(+0|ab') + P(0+|a'b) + P(++|a'b')], each probability per trial at its settings?
+observable: bell.ch_ratio
+era: modern
+era_note: the detection loophole and the locality loophole were closed together for photons only in 2015
+counts: false
+counts_note: >
+  Shown, not summed.  The inputs are the values the paper prints for its best-aligned dataset, which is not
+  among the six runs whose count tables are in the upload; per-run efficiencies and settings are not published,
+  and the paper says that small changes of coupling efficiency and of the Pockels cells change the violation
+  a lot.  So the error model (counting statistics alone) does not cover what the inputs leave out, for any
+  theory, and we knew the status quo's answer before deciding this.  What the eval shows reliably is on which
+  side of 1 the data and each theory lie.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  source_weight_hh: "fraction of the pairs produced with both photons horizontally polarized (the squared amplitude of the published state, normalised)"
+  source_weight_vv: fraction produced with both photons vertically polarized
+  source_coherence: "contrast of the interference between the two ways of producing a pair (the published visibility in the diagonal basis, measured with the source set to equal weights)"
+  alice_angle_deg: "[a, a']: Alice's two polarizer angles, degrees from vertical"
+  bob_angle_deg: "[b, b']: Bob's two polarizer angles, degrees from vertical"
+  efficiency_alice: "probability that a photon that would pass Alice's polarizer is detected (published system efficiency)"
+  efficiency_bob: the same for Bob
+  pair_probability_per_trial: "probability that a trial contains a pair (published 'about 5e-4' per pump pulse, times the five pulses of a trial)"
+  background_alice_per_trial: "probability of a background click at Alice in a trial (published per detection window, times five)"
+  background_bob_per_trial: the same for Bob
+  singles_alice_per_trial: "[at a, at a']: Alice's measured click probability per trial in this run, pooled over Bob's settings.  Says how bright and how well aligned the run was; the only inputs that differ from run to run"
+  singles_bob_per_trial: "[at b, at b']: the same for Bob"
+outputs:
+  ch_ratio:
+    unit: dimensionless
+    meaning: "P(++|ab) / [P(+0|ab') + P(0+|a'b) + P(++|a'b')]; at most 1 in any local realistic theory (Clauser and Horne 1974; Eberhard 1993)"
+    prior: {kind: uniform, lo: 0.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Errors are counting errors of the four counts that enter (independent Poisson numbers), nothing else.  The
+    prior runs from 0 to 3: with perfect detectors and the best state the ratio is about 1.2 by quantum
+    mechanics, and nothing of principle forbids more to a theory that allows signalling.
+probes:
+  jitter: {inputs: [source_weight_vv, source_coherence, alice_angle_deg, bob_angle_deg, efficiency_alice, efficiency_bob], rel: 0.01, cases: 3}
+probes_note: >
+  The measured singles are not jittered: an answer that does not use them is legitimate.  Four made-up
+  arrangements are asked and not scored.
+data:
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/02-54.xlsx
+    root: uploads
+    sha256: 8817e5d95d0a1745d1c7ad50541c8761431fc161a182b17f12277c29eea58d25
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/03-43.xlsx
+    root: uploads
+    sha256: 0c0c1a7ddb2fe3372d16f625aeeba694a666e0bc52c1338fa913da785a1115fd
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/19-45.xlsx
+    root: uploads
+    sha256: b857e3b1d7aa5b87d6649b3e82099982f7b39b61eebca6a3ec3e7d3245e32f4e
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/Classical_XOR_1.xlsx
+    root: uploads
+    sha256: 9c42fcfafdf6faec6eca9f71325505d749e0e2901d8370733fc8757ec6f91b4d
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/Classical_XOR_2.xlsx
+    root: uploads
+    sha256: 77192d2fc6b7cfdaa390239434e9668553a0cc882136e3eca3f5d1a087a45b52
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/Diagnostics_-_Classical_XOR_3.xlsx
+    root: uploads
+    sha256: 4c80cf3d3594a92c2d3637a706a76320c995220c37df2f2e8027519a4ea12473
+    source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
+    cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    source: the published state, angles, efficiencies, backgrounds and pair probability, typed from arXiv:1511.03189 p.4 with the strings as printed (block shalm2015)
+    cite: "L. K. Shalm et al., arXiv:1511.03189"
+theory_laden:
+  - "The inputs are nominal.  State 0.961|HH> + 0.276|VV>, angles a = 4.2, a' = -25.9, b = -4.2, b' = 25.9 degrees
+    from vertical, efficiencies 74.7 % and 75.6 %, backgrounds 8.9e-7 and 3.2e-7 per window, 'about 5e-4' pairs
+    per pulse: these are what the paper prints for the dataset it analyses, 'where the experiment was most
+    stable and best aligned'.  The six runs here are other datasets of the same two days.  Nothing published
+    says what the efficiencies and effective angles were in each."
+  - "A quantum model with the nominal state and angles, fitted to the counts of these runs at the three setting
+    pairs ab', a'b and a'b' with free efficiencies, pair rate and angles, does not predict the fourth pair to
+    the counting precision either (we tried, after the first formulation disagreed: the fitted angles move by
+    up to 2 degrees and the predicted ratio scatters from 0.93 to 1.11).  The apparatus has imperfections that
+    the published description does not carry."
+  - "Which trials.  The count tables are those of Diagnostic_Statistics (whole runs, blocks labelled ab, ab',
+    a'b, a'b' with their trial totals).  The larger spreadsheets in First_3_Runs and 3_Classical_XORs carry
+    smaller totals for the same runs (we take them to stop at the pre-set stopping point of the analysis; the
+    upload has no description that says so).  Five pulses per trial is the paper's headline aggregation; the
+    sheets for 1, 3, 7 and 9 pulses are nested in one another and are not separate cases."
+  - "The event 'no click' includes lost photons.  No fair-sampling assumption is made: that is the point of the
+    Clauser-Horne form."
+  - "A trial is defined by the experiment's synchronisation signal and the settings by its random number
+    generators; bad trials were removed by the experimenters (laser out of mode-lock, refrigerator warming),
+    as code/analysis/DataProcessingDescription.pdf lists."
+  - "The HDF5 file in the upload (03_31 ..._training) has the settings of 28.5 million trials but an empty
+    click table, and the experimenters' own rate file marks it 'BAD SET, DO NOT ANALYZE'.  It is not used."
+status_quo_note: >
+  Quantum mechanics with the nominal inputs gives 1.10 for every run.  The runs give 1.02 to 1.12 with
+  counting errors of 0.02: above 1 in all six, below the nominal prediction in five.  For the paper's own
+  dataset, Table I gives 6378 / (12127 - 6378) = 1.109 +- 0.020 at five pulses.

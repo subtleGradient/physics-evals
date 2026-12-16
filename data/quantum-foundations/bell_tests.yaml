@@ -93,3 +93,50 @@ shalm2015:
     table1_3pulse: {value: [3800, 7211], digits: "3800 7211", printed: "3 3800 7211 175,744,824 2.4 × 10", page: 8}
     table1_5pulse: {value: [6378, 12127], digits: "6378 12127", printed: "5 6378 12127 177,358,351 5.9 × 10−9", page: 8}
     table1_7pulse: {value: [8820, 16979], digits: "8820 16979", printed: "7 8820 16979 177,797,650 2.0 × 10−7", page: 8}
+
+zhao2003:
+  pdf: Zhao-2003_four-photon-GHZ_quant-ph-0302137.pdf
+  cite: "Z. Zhao, T. Yang, Y.-A. Chen, A.-N. Zhang, M. Zukowski, J.-W. Pan, arXiv:quant-ph/0302137 (Phys. Rev. Lett. 91, 180401 (2003): journal reference from memory, unchecked)"
+  what: four photons in the state (|HVVH> + |VHHV>)/sqrt 2; four-fold coincidences post-selected (fair sampling assumed, the authors say so)
+  numbers:
+    visibility_xxxx: {value: 0.820, digits: "0.820", printed: "The visibilities in (a)-(c) are 0.820 ± 0.011, 0.807 ± 0.011 and", page: 3, note: "Fig. 3 caption; (a)-(c) are the measurements of Eq. (2) in its order: xxxx, xyxy, xxyy"}
+    visibility_xxxx_sigma: {value: 0.011, digits: "0.011", printed: "The visibilities in (a)-(c) are 0.820 ± 0.011, 0.807 ± 0.011 and", page: 3}
+    visibility_xyxy: {value: 0.807, digits: "0.807", printed: "The visibilities in (a)-(c) are 0.820 ± 0.011, 0.807 ± 0.011 and", page: 3}
+    visibility_xyxy_sigma: {value: 0.011, digits: "0.011", printed: "0.807 ± 0.011 and", page: 3}
+    visibility_xxyy: {value: 0.781, digits: "0.781", printed: "0.781 ± 0.012, respectively. The experimental results in (f)", page: 3}
+    visibility_xxyy_sigma: {value: 0.012, digits: "0.012", printed: "0.781 ± 0.012, respectively. The experimental results in (f)", page: 3}
+    visibility_xyyx: {value: 0.789, digits: "0.789", printed: "with LR (e), with a visibility of 0.789±0.012. The integration", page: 3, note: "the fourth measurement; its sign is the one quantum mechanics predicts (eigenvalue -1), opposite to the local-realistic one"}
+    visibility_xyyx_sigma: {value: 0.012, digits: "0.012", printed: "with LR (e), with a visibility of 0.789±0.012. The integration", page: 3}
+    order_of_measurements: {value: "xxxx, xyxy, xxyy", digits: "", printed: "σx σx σx σx , σx σy σx σy , σx σx σy σy (2)", page: 2}
+    mabk_value: {value: 4.433, digits: "4.433", printed: "= 4.433 ± 0.032, (5)", page: 4}
+    mabk_sigma: {value: 0.032, digits: "0.032", printed: "= 4.433 ± 0.032, (5)", page: 4}
+    mabk_local_bound: {value: 2, digits: "2", printed: "≤ 2, (3)", page: 3}
+    sigmas_of_violation: {value: 76, digits: "76", printed: "which violate the inequality (3) by over 76 standard de-", page: 4}
+    average_visibility: {value: 0.784, digits: "78.4", printed: "state (1) is 78.4% and thus greatly exceed the minimum", page: 4, note: "of the sixteen measurements that make up A; the same data as the MABK value, not an independent input"}
+    delay_scan_visibility: {value: 0.84, digits: "0.84", printed: "visibility of 0.84 ± 0.03, hence confirming the coherent", page: 2, note: "not used as input; quoted in the README"}
+
+groeblacher2007:
+  pdf: Groeblacher-2007_Leggett-nonlocal-realism_0704.2529.pdf
+  cite: "S. Groeblacher et al., arXiv:0704.2529v2 (Nature 446, 871 (2007): journal reference from memory, unchecked; v2 carries the corrigendum on the angle)"
+  what: polarization-entangled photon pairs in the singlet state; correlations in two orthogonal planes of the Poincare sphere; coincidences post-selected
+  numbers:
+    difference_angle_deg: {value: 20, digits: "20", printed: "expectation values for a difference angle ϕ = 20◦", page: 6, note: "on the Poincare sphere; the corrigendum (Appendix III) says the data were taken at 20, not 18.8 degrees"}
+    e_a1_b1: {value: -0.9298, digits: "0.9298", printed: "= −0.9298 ± 0.0105", page: 6}
+    e_a2_b2: {value: -0.942, digits: "0.942", printed: "= −0.942 ± 0.0112", page: 6}
+    e_a2_b3: {value: -0.9902, digits: "0.9902", printed: "= −0.9902 ± 0.0118", page: 6}
+    s_nlhv: {value: 3.8521, digits: "3.8521", printed: "= 3.8521 ± 0.0227, which violates inequality (9) by", page: 6}
+    s_nlhv_sigma: {value: 0.0227, digits: "0.0227", printed: "= 3.8521 ± 0.0227, which violates inequality (9) by", page: 6}
+    sigmas_of_violation: {value: 3.2, digits: "3.2", printed: "3.2 standard deviations (see Fig. 3)", page: 6}
+    s_chsh: {value: 2.178, digits: "2.178", printed: "SCHSH = 2.178 ± 0.0199", page: 7}
+    s_chsh_sigma: {value: 0.0199, digits: "0.0199", printed: "SCHSH = 2.178 ± 0.0199", page: 7}
+    visibility_hv: {value: 0.990, digits: "99.0", printed: "are approximately 99.0 ± 1.2% in the H/V basis, 99.2 ± 1.6% in the ±45◦ basis and 98.9 ± 1.7% in the R/L", page: 5}
+    visibility_hv_sigma: {value: 0.012, digits: "1.2", printed: "are approximately 99.0 ± 1.2% in the H/V basis", page: 5}
+    visibility_diagonal: {value: 0.992, digits: "99.2", printed: "99.2 ± 1.6% in the ±45◦ basis", page: 5}
+    visibility_diagonal_sigma: {value: 0.016, digits: "1.6", printed: "99.2 ± 1.6% in the ±45◦ basis", page: 5}
+    visibility_circular: {value: 0.989, digits: "98.9", printed: "98.9 ± 1.7% in the R/L", page: 5}
+    visibility_circular_sigma: {value: 0.017, digits: "1.7", printed: "98.9 ± 1.7% in the R/L", page: 5}
+    bound_at_18p8: {value: 3.792, digits: "3.792", printed: "the bound given by inequality (9) equals 3.792 and the quantum value is 3.893", page: 4, note: "used as a check of our reading of inequality (9): 4 - (4/pi) sin(phi/2) at 18.8 degrees"}
+    quantum_at_18p8: {value: 3.893, digits: "3.893", printed: "the bound given by inequality (9) equals 3.792 and the quantum value is 3.893", page: 4}
+    inequality_9: {value: "S = |E11(phi) + E23(0)| + |E22(phi) + E23(0)| <= 4 - (4/pi)|sin(phi/2)|", digits: "", printed: "SN LHV = |E11 (ϕ) + E23 (0)| + |E22 (ϕ) + E23 (0)| ≤ 4 −", page: 3}
+    quantum_form: {value: "|2(cos phi + 1)|", digits: "", printed: "side of inequality (9), for quantum predictions, reads |2(cos ϕ + 1)|", page: 4}
+    corrigendum: {value: 18.8, digits: "18.8", printed: "sphere) rather than 18.8◦ as stated in the previous version", page: 13, note: "the data were taken at 20 degrees"}
