@@ -11,6 +11,8 @@ formulas are repaired with the smallest changes that leave it recognisably the s
 another theory. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
+[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the thirteen places where the manuscripts
+contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
 
