@@ -32,4 +32,16 @@ from that table before the eval was written (`selected_for`).
 **Known weaknesses.** One number, no holdout. The central value sits one standard error above zero, so an exact
 zero is 1σ off and a quadrupole of 3 × 10⁻²⁷ s⁻² would score perfectly: the eval cannot distinguish those.
 
-RESULTS_PLACEHOLDER
+## First run (2026-12-16 UTC, no probes)
+
+| theory | verdict | answer (s⁻²) | σ | how |
+|---|---|---|---|---|
+| status-quo | PASS | 1.1 × 10⁻³⁰ ± 100% | 1.0 | derived: the uniform field cancels; the in-plane Galactic tide (3/2) g_e/R₀ remains (flat rotation curve assumed; the local-density term is not computed) |
+| mond | FAIL | 2.82 × 10⁻²⁶ | 8.4 | postulated: QUMOND, with Milgrom's integral for q(η) evaluated with the row's interpolating function and a0 = 1.1 × 10⁻¹⁰ m/s² (η = 1.73, −q = 0.19) |
+
+The status quo's 1.0σ is the distance of the measured central value from zero, not a property of its
+answer. The failure of `mond` is the published one: its interpolating function, 1/(1 − e^(−√y)), is the
+source's ν̂₁, for which the source's Table 2 gives 31 × 10⁻²⁷ s⁻² at its own a0; `derivations/check_solar_quadrupole.py`
+in the row reproduces that table to 2%. The failure belongs to this interpolating function, which the same
+row needs for the radial acceleration relation; the source finds one family of functions (its ν̄ with α ≥ 2)
+that fits rotation curves and stays inside the Cassini interval.
