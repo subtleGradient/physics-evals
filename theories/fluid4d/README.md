@@ -133,7 +133,7 @@ about version 0.4 and about nothing this row answers.
 | `lorentz.*`, `gw.polarization_content`, `freefall.eotvos_parameter` | `lorentz/*`, `electromagnetism/michelson-morley` | derived (free fall: postulated) | the status quo's, borrowed |
 | `cosmo.distance_modulus*`, `cosmo.bao*`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | the status quo's (flat ΛCDM), borrowed |
 | `cosmo.time_dilation` | `cosmology/supernova-time-dilation` | derived | one own line; the status quo's statement |
-| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | own code; Starobinsky's result, the same cell as the row `starobinsky-inflation` |
+| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived; the amplitude is consumed | own code; Starobinsky's model (`same_physics_as: starobinsky-inflation`), with the e-folds computed instead of typed |
 | `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | own (one metric: the ratio is 1); identical to the status quo's answer |
 | `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | the rest of `galaxies/*` | declined with the reason | – |
 | `bell.chsh`, `bell.ch_ratio`, `ghz.four_photon` | `quantum/bell-*`, `ghz-mermin` | derived (locality) | `local-hidden-variables`' models, borrowed |
@@ -202,7 +202,11 @@ held to 1 Mpc and its zero point was low by 14–15% in speed (`mond`: 9–10%);
   single-valued flow cannot pass through itself, so the fluid picture of the dark component fails where
   its streams cross in collapsing structures, and the model has no statement about what replaces it.
 - **P7 is Starobinsky's inflation**, equally available to the status quo, whose implementation here
-  fits the tilt instead. The cell is the same as the row `starobinsky-inflation`'s.
+  fits the tilt instead. The cell is marked `same_physics_as: starobinsky-inflation`: the number now
+  differs from that row's (which types N = 55) only because the e-folds are computed here from the
+  amplitude and a reheating bracket. That computation is Starobinsky's model done more carefully, not
+  something the medium adds; it is offered to the row `starobinsky-inflation`, which was not edited
+  (its answer must not change after the data were seen).
 - **P8 is quantum mechanics for one body, postulated**, not derived from the medium, and it is all the
   quantum mechanics the row has. Its cells are `same_physics_as: status-quo` and cannot favour this
   model.
@@ -272,6 +276,35 @@ gravity is classical, so two masses that interact only through gravity do not be
 (LEDGER.md, prediction 2: the one statement of this row that differs from what most of the field
 expects and that no experiment has yet decided).
 
+## What it would take to do better (a roadmap, not a claim)
+
+Each item names the postulate that blocks, the known way round it, what that way costs, and the
+measurement that would decide. None of it is implemented.
+
+1. **Matter.** A classical medium in four dimensions is local, and the Bell tests exclude that. The ways
+   round are known and each gives up a postulate: (a) presuppose quantum mechanics for the medium itself
+   (Volovik's quantum liquid): P1's "classical" goes, every quantum cell becomes the status quo's by
+   assumption, and the medium explains none of it; (b) let the flow of P8 live in configuration space,
+   which is Bohm's theory (rows [`pilot-wave`](../pilot-wave/) and
+   [`quantum-hydrodynamics`](../quantum-hydrodynamics/)): then the "medium" of matter is not in
+   space-time and P1's "one medium" goes; (c) give up the freedom of the settings
+   ([`superdeterminism`](../superdeterminism/)). No experiment on this board separates (a), (b) and (c)
+   from each other; the one open experiment on which this row's present form differs from (a) is
+   gravity-mediated entanglement (LEDGER.md, prediction 2).
+2. **Spin.** A scalar flow has none. A medium whose excitations are spinors needs an order parameter
+   with internal structure (as in ³He-A), which is a different medium from P1's.
+3. **Galaxies.** A fluid acting through gravity alone cannot tie rotation curves to the visible mass
+   (derivations/08). The ways round: a medium with a reference configuration, whose strain remembers
+   the displaced mass (Verlinde; elastic space-time): P2 goes, and with it the argument that gives
+   Einstein's equations and no rest frame; or a second field, a unit time-like vector, with a free
+   function chosen to give the law (Skordis and Złośnik 2021, whose scalar is dust-like in cosmology by
+   the same mechanism as P5): one more field and one function more than this model has. Deciding
+   measurements that are not on this board: wide binary stars (Newtonian here; Banik et al.,
+   arXiv:2311.03436, in the upload folder, report exactly that against the law version 0.4 used), the
+   Tully–Fisher zero point at redshift 1 to 2, and the mass profiles of clusters.
+4. **The two fitted numbers.** Nothing in the medium fixes how much of it is excitation and how much is
+   tension. A model that did would predict Ω_m; none on this board does.
+
 ## Changelog
 
 **0.5 (2026-12-15, third session).** Removal, one commit per step, with a ledger of predictions
@@ -305,12 +338,12 @@ new firm pass; the fixture `_patchwork` landed at 76% with 252. All of it was re
 
 ## References
 
-For P8: E. Madelung, Z. Phys. 40, 322 (1927); T. C. Wallstrom, Phys. Rev. A 49, 1613 (1994) (the
-quantization condition is an extra postulate of the hydrodynamic form; cited from the reviewer's
-finding, not from a file on this machine). For locality: J. S. Bell, Physics 1, 195 (1964); J. F.
-Clauser and M. A. Horne, Phys. Rev. D 10, 526 (1974); see the rows
+For P8: E. Madelung, Z. Phys. 40, 322 (1927); T. C. Wallstrom (1994) on the quantization condition
+being an extra postulate of the hydrodynamic form (named in the reviewer's finding; the paper is not on
+this machine and its reference is not given here from memory). For locality: Bell 1964, Clauser and
+Horne 1974, Leggett 2003 and Gröblacher et al. 2007, as cited with their equations in the rows
 [`local-hidden-variables`](../local-hidden-variables/) and
-[`leggett-nonlocal-realism`](../leggett-nonlocal-realism/). For the one-medium attempt: L. Berezhiani
+[`leggett-nonlocal-realism`](../leggett-nonlocal-realism/), whose models and bound this row uses. For the one-medium attempt: L. Berezhiani
 and J. Khoury, arXiv:1507.01019 (Eqs. 23–27 and 109–113; in the upload folder); T. Mistele, S. McGaugh
 and S. Hossenfelder, arXiv:2303.08560 (superfluid dark matter against weak lensing; in the upload
 folder); C. Skordis and T. Złośnik, arXiv:2007.00082 (a relativistic theory with a dust-like scalar and

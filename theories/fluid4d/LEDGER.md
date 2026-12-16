@@ -146,13 +146,16 @@ a charge of log2(8) = 3 bits for the variants run.
 If P6 is dropped, the model's statements about galaxies are those of a cold, gravitating dark
 component: the lensing mass equals the dynamical mass (kept; P4), wide binary stars are Newtonian,
 and clusters hold dark mass. If P6 is kept, wide binaries in the solar neighbourhood should show
-the low-acceleration boost (a critique in the upload folder, Banik et al. 2023, reports that they
-do not, at 16σ by its title and abstract; not on this board) and clusters should fall short by
+the low-acceleration boost (a critique in the upload folder, Banik et al., arXiv:2311.03436, abstract: Newtonian
+gravity "excludes MOND at 16σ confidence" in 8611 wide binaries of Gaia DR3; not on this board) and clusters should fall short by
 about a factor of two.
 
 ## Predictions for measurements not yet made, or not on this board
 
-Each has a number, what the status quo says, and the experiment that decides.
+Each has a number, what the status quo says, and the experiment that decides. The model's numbers are
+computed (by the module's slow-roll expressions, or by the one-line formulas given). The sensitivities
+of future experiments, the relation f_NL = 5(1 − n_s)/12 and the strength 1/3 of the scalar's Yukawa
+term are **from memory, unchecked**: no file on this machine was opened for them.
 
 | | prediction | status quo | decided by | kill |
 |---|---|---|---|---|
