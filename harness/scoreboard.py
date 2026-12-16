@@ -60,6 +60,15 @@ def cell_text(result):
     return text
 
 
+_MANIFESTS = {}
+
+
+def _manifest_of(name):
+    if name not in _MANIFESTS:
+        _MANIFESTS[name] = theory_module.load_manifest(name)
+    return _MANIFESTS[name]
+
+
 def _same_answer(score, other_score):
     """Two cells give the same answer: the same chi-squared to one part in 10^4 on the same numbers."""
     try:
@@ -129,7 +138,9 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         "built_here": bool(manifest.get("built_here")),
         # What the theory needs that has not been observed directly, and what it says where no eval decides (not scored).
         "invokes": [dict(item) for item in (manifest.get("invokes") or []) if isinstance(item, dict)],
-        "unseen_share": sum(float(item.get("share_of_cosmic_energy") or 0.0) for item in (manifest.get("invokes") or []) if isinstance(item, dict)),
+        # None when the manifest has no 'invokes' key: 'not filled in' is not 'needs nothing unseen'.
+        "unseen_share": (sum(float(item.get("share_of_cosmic_energy") or 0.0) for item in (manifest.get("invokes") or []) if isinstance(item, dict))
+                         if "invokes" in manifest else None),
         "stances": {str(key): value for key, value in (manifest.get("stances") or {}).items()} if isinstance(manifest.get("stances"), dict) else {},
         "description_bits": meta.get("description_bits", 0.0) + fitted_bits_runtime,
         "summary": " ".join(str(manifest["summary"]).split()),
@@ -189,7 +200,16 @@ def build(record=False):
         scored_cells = [cell for cell in by_eval.get(eval_id, []) if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR")]
         marked = [cell for cell in scored_cells if cell["theory"] in chosen]
         for cell in scored_cells:
-            if cell["theory"] in chosen or any(_same_answer(cell["score"]["all"], other["score"]["all"]) for other in marked):
+            related = {flag.split(":", 1)[1] for flag in cell.get("flags", []) if flag.startswith("borrows:")}
+            try:
+                entry = (_manifest_of(cell["theory"]).get("observables", {}).get(cell.get("observable"), {}) or {})
+            except Exception:
+                entry = {}
+            for key in ("same_physics_as", "same_law_as"):
+                value = entry.get(key)
+                related |= set([value] if isinstance(value, str) else (value or []))
+            if (cell["theory"] in chosen or related & chosen
+                    or any(_same_answer(cell["score"]["all"], other["score"]["all"]) for other in marked)):
                 cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
     for name in names:
         try:
@@ -211,7 +231,6 @@ def build(record=False):
             if cell is not None and cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                 cell["flags"] = sorted(set(cell.get("flags", [])) | {"changed-after-data"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
-        summaries[-1]["sharing"] = sharing.measure(manifest, results, counted)
         if summaries[-1]["metadata"].get("reads_own_text"):
             summaries[-1]["flags"] = sorted(set(summaries[-1]["flags"]) | {"reads-own-text"})
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
@@ -267,7 +286,7 @@ def build(record=False):
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
                   "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0,
-                  "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0}
+                  "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0, "own_code_firm_identical": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -320,6 +339,7 @@ def build(record=False):
             own_cells[(row["theory"], eval_id)] = own_code
             if in_count and own_code:
                 versus["own_code_answers"] += 1
+                versus["own_code_firm_identical"] += firm and relation == "identical"
                 versus["own_code_firm_pass"] += firm
                 versus["own_code_firm_unqualified"] += firm and not qualified(cell)
             is_reference = row["theory"] == reference
@@ -338,6 +358,9 @@ def build(record=False):
         row["versus_reference"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
+
+    for row in summaries:
+        row["sharing"] = sharing.measure(manifests[row["theory"]], results, counted, own_cells) if row["theory"] in manifests else None
 
     def mean_over_packs(row, key):
         values = [max(0.0, row["packs"].get(pack, {}).get(key, 0.0) or 0.0) for pack in pack_names]

@@ -63,12 +63,16 @@ def _weight(cache, root, label, number):
     return len(lines[number - 1].split("#", 1)[0].strip())
 
 
-def measure(manifest, results, counted):
-    """{"sectors", "executed_bytes", "shared_bytes", "shared_core", "imported_share"} for one theory, or None."""
+def measure(manifest, results, counted, own_cells=None):
+    """{"sectors", "executed_bytes", "shared_bytes", "shared_core", "imported_share"} for one theory, or None.
+
+    own_cells: {(theory, eval): bool}.  A line counts as shared between sectors only if it ran for answers that are
+    the row's own in each of them; lines that ran for a borrowed answer, or for an answer identical to another
+    row's, show that two sectors were reached, not that one idea reached them."""
     if not trusted(manifest):
         return None
     name = manifest["name"]
-    by_sector = {}
+    by_sector, own_sector = {}, {}
     for eval_id in counted:
         cell = results.get((name, eval_id))
         if not cell or cell["score"]["all"]["verdict"] not in ("PASS", "TENSION"):
@@ -77,19 +81,25 @@ def measure(manifest, results, counted):
         if not isinstance(trace, dict):
             continue
         lines = by_sector.setdefault(sector_of(eval_id), set())
+        own_here = own_sector.setdefault(sector_of(eval_id), set())
         for label, numbers in trace.items():
             lines.update((label, int(number)) for number in numbers)
+            if own_cells is None or own_cells.get((name, eval_id)):
+                own_here.update((label, int(number)) for number in numbers)
     if not by_sector:
         return None
-    cache, served = {}, {}
+    cache, served, own_served = {}, {}, {}
     for lines in by_sector.values():
         for line in lines:
             served[line] = served.get(line, 0) + 1
+    for lines in own_sector.values():
+        for line in lines:
+            own_served[line] = own_served.get(line, 0) + 1
     total = shared = imported = 0
     for (label, number), sectors_served in served.items():
         weight = _weight(cache, manifest["directory"], label, number)
         total += weight
-        shared += weight if sectors_served >= 2 else 0
+        shared += weight if own_served.get((label, number), 0) >= 2 and not label.startswith("borrowed:") else 0
         imported += weight if label.startswith("borrowed:") else 0
     if total == 0:
         return None

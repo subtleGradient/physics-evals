@@ -66,10 +66,28 @@ def _merge_borrows(manifest, declared):
 
 
 def borrowed_files(manifest, other):
-    """Paths of the lender's run-time files that this theory may read."""
+    """Paths of the lender's run-time files that this theory may read, which are also the ones it is charged for.
+
+    If the theory's own source names the files it loads (literal borrow("lender", "path") calls), it may read those
+    and the sibling modules they import, and nothing else of the lender's, whatever the manifest declares: what it
+    can read it pays for, and what it does not pay for it cannot read."""
     wanted = (manifest.get("_borrowed_files") or {}).get(other)
     lender = load_manifest(other)
     entries = runtime_entries(lender)
+    from . import metadata
+    try:
+        own_texts = [path.read_text(encoding="utf-8", errors="replace") for entry in runtime_entries(manifest)
+                     for path in ([entry] if entry.is_file() else sorted(entry.rglob("*.py"))) if path.is_file() and path.suffix == ".py"]
+        loaded = metadata.loaded_lender_files(lender["directory"], own_texts, other)
+    except OSError:
+        loaded = None
+    if loaded is not None:
+        inside = [path for path in loaded if any(path == entry or entry in path.parents for entry in entries)]
+        if wanted:
+            named = {(Path(lender["directory"]) / relative).resolve() for relative in wanted}
+            inside = [path for path in inside if path.resolve() in named or any(parent in named for parent in path.resolve().parents)] or inside
+        if inside:
+            return inside
     if not wanted:
         return entries
     directory = Path(lender["directory"])

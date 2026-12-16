@@ -256,18 +256,17 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                                     result["probes"]["jitter"] = probe_jitter(process, evaluation, answers, settings["jitter"])
                                 if evaluation.probe_inputs:
                                     result["probes"]["offgrid"] = probe_offgrid(process, evaluation)
-                                # Which lines of the theory's code ran for this eval (Python SDK theories only).
-                                try:
-                                    traced = process.ask(evaluation.observable, evalspec.canonical(answered[0]["inputs"]),
-                                                         outputs_request(evaluation, answered[0]), calibration_request(answered[0]), trace=True)
-                                except TypeError:                   # a stand-in process that knows nothing of traces
-                                    traced = {}
-                                if isinstance(traced.get("trace"), dict):
-                                    result["probes"]["trace"] = traced["trace"]
 
                         except (TheoryError, TimeoutError) as error:
                             result["probes"]["error"] = str(error)[:300]
                     result["requests"], result["theory_seconds"] = process.requests, process.seconds
+                if probes and not dead:
+                    try:
+                        trace = probe_trace(factory, evaluation, answers)
+                        if trace:
+                            result["probes"]["trace"] = trace
+                    except (TheoryError, TimeoutError, OSError) as error:
+                        result["probes"]["trace_error"] = str(error)[:200]
                 if probes and not dead:
                     try:
                         fit = probe_fit_rank(factory, evaluation, answers, settings.get("fit", settings.get("gdf", {})))
@@ -298,6 +297,33 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     result["flags"] = flags_of(result, evaluation)
     result["wall_seconds"] = time.time() - started
     return result, answers
+
+
+def probe_trace(factory, evaluation, answers):
+    """Which lines of the theory's code run for this eval: the first question of a fresh process, traced.
+
+    A fresh process, because a repeated question skips everything a theory has memoised.  The traced answer must
+    equal the scored answer to the same question, or the trace is dropped: a theory that answers differently when
+    watched is not described by what it shows."""
+    answered = [case for case in evaluation.cases if "outputs" in answers.get(case["id"], {})]
+    if not answered:
+        return None
+    case = answered[0]
+    with factory() as process:
+        try:
+            traced = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]),
+                                 outputs_request(evaluation, case), calibration_request(case), trace=True)
+        except TypeError:                                           # a stand-in process that knows nothing of traces
+            return None
+    if not isinstance(traced.get("trace"), dict) or "outputs" not in traced:
+        return None
+    try:
+        reference = _safe_flat(answers[case["id"]], evaluation, case)
+        watched = _safe_flat(traced, evaluation, case)
+        same = reference is not None and watched is not None and np.allclose(watched, reference, rtol=1e-9, atol=0.0, equal_nan=True)
+    except Exception:
+        same = False
+    return traced["trace"] if same else None
 
 
 def _as_list(value):

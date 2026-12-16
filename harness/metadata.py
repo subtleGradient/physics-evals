@@ -255,15 +255,8 @@ def analyse(manifest):
             continue
         lent = [path for entry in entries for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
                 if path.is_file() and "__pycache__" not in path.parts]
-        # Charge what is loaded, not what the manifest's syntax happens to declare: a bare 'borrows: [x]' and a
-        # list of files are the same act when the same modules are run.
-        try:
-            loaded = loaded_lender_files(load_manifest(other)["directory"], own_texts, other)
-        except Exception:
-            loaded = None
-        if loaded is not None:
-            allowed = set(lent)
-            lent = [path for path in loaded if path in allowed] or lent
+        # borrowed_files() already narrows a declaration to the lender files the theory's own source loads:
+        # the sandbox grants exactly these, and exactly these are charged.
         for path in lent:
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
