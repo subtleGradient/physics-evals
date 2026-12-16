@@ -29,3 +29,4 @@ observables:
   collider.three_jet_fraction: {status: postulated, module: modules/scope.py, note: "abstains: no strong sector and no cross sections"}
   collider.total_cross_section: {status: postulated, module: modules/scope.py, note: "abstains: no strong sector and no cross sections"}
   collider.z_asymmetry_parameter: {status: postulated, module: modules/scope.py, note: "abstains: no electroweak sector"}
+  muonic_atom.lamb_shift: {status: postulated, module: modules/scope.py, note: "abstains: the printed levels depend on the principal number only; no statement on intervals within a shell, no vacuum polarization, no effect of the proton's size"}

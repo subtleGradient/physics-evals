@@ -11,10 +11,10 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 107 counted evals on the board at 20:47 PST on
+It cannot get near 100% on the core concepts alone. Of the 105 counted evals on the board at 20:57 PST on
 2026-12-15 it has 35 firm passes, none of which the status quo lacks; 2 more could come from derivations
 inside the core, 6 from new postulates, 8 depend on answers only the author can give, 5 on a port of his nuclear
-scripts, and 51 cannot be had without importing another theory whole. The closing section,
+scripts, and 49 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
 
@@ -139,6 +139,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | eval | state | class | what it would take |
 |---|---|---|---|
 | atomic/hydrogen-levels | own FAIL (Bohr levels with reduced mass, 47%) | **D** beyond Bohr | Fine structure needs spin and the Dirac equation; the manuscripts list the Dirac equation as a roadmap entry (P L2263) with no equation of motion for the vortex. **B** would be: the bound states of a Clebsch vortex in the field αħc/r² from the medium's own equations, to order (Zα)⁴. Not attempted; I see no printed equation to start from. |
+| atomic/muonic-hydrogen-lamb-shift, muonic-lamb-shift-by-radius-source (new on 15 December; the second not counted) | out of scope | **D** | The same, and more: the interval is mostly the polarization of the vacuum by electron pairs around a bound muon, with a correction for the proton's size. Quantum electrodynamics whole. |
 | atomic/hydrogenlike-ionization (not counted) | own FAIL, 50% | **D** | The same. |
 | atomic/hydrogen-fine-structure, hydrogen-lamb-shift (not counted) | out of scope | **D** | Dirac; then quantum electrodynamics. |
 | atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
@@ -237,8 +238,8 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:47 PST on
-2026-12-15: 154 evals, 107 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:57 PST on
+2026-12-15: 158 evals, 105 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
@@ -246,12 +247,12 @@ redone after the lead's full run.
 | nothing: it is a firm pass now | 35 | 7 | 42 |
 | **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
-| **needs the author**: the manuscripts contradict themselves or are silent | 8 | 7 | 15 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 8 | 9 | 17 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 51 | 26 | 77 |
-| | 107 | 46 | 153 |
+| **D**: importing another theory whole | 49 | 30 | 79 |
+| | 105 | 52 | 157 |
 
-(The 154th eval is the white-dwarf slot, which has no data yet; it is class C.
+(The 158th eval is the white-dwarf slot, which has no data yet; it is class C.
 Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
 author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
@@ -284,7 +285,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 56 of 107 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 56 of 105 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 

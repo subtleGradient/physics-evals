@@ -709,6 +709,12 @@ observables:
     module: modules/stapled.py
     note: 'abstains: no electroweak sector'
     borrows: asymmetric-tensor-fork
+  muonic_atom.lamb_shift:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the printed levels depend on the principal number only; no statement on intervals within a shell, no
+      vacuum polarization, no effect of the proton''s size'
+    borrows: asymmetric-tensor-fork
   em.propagation_delay:
     status: derived
     same_physics_as: status-quo

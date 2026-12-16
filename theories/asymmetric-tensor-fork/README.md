@@ -737,7 +737,7 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 107 counted evals of the board as it stood at 20:47 PST (runs of this row alone, without
+Four numbers, on the 105 counted evals of the board as it stood at 20:57 PST (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
@@ -762,7 +762,7 @@ probes; the lead's full run is the reference):
   fourth-order equation gives Newton's answer at every range a laboratory reaches). They show that the model does not
   contradict those measurements. None is a result of the medium. The 35th is the in-sample distance ladder.
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 53. (35 + 2 marginal + 13 + 2 + 2 + 53 = 107.)
+- Out of scope: 51. (35 + 2 marginal + 13 + 2 + 2 + 51 = 105.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.

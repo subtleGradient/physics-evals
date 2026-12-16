@@ -6,6 +6,7 @@ eval on the board is either answered or declined in words.  What each would take
 from pe_theory import Abstain, observable
 
 REASONS = {
+    "muonic_atom.lamb_shift": "out of scope: the printed levels depend on the principal number only; there is no statement on intervals within a shell, no vacuum polarization and no effect of the proton's size",
     "constants.alpha": "out of scope: alpha is an input of the model, the ratio of the medium's shear capacity to its bulk capacity (Cheat Sheet L307); neither capacity is computed",
     "constants.proton_electron_mass_ratio": "out of scope: the manuscripts print no closed calculation of the proton's mass in units of the electron's that does not use a measured mass",
     "cosmo.bao_absolute": "out of scope: no sound horizon (the expansion law has no matter or radiation term, and with a proportional to t the comoving sound horizon diverges at early times)",
