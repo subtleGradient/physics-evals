@@ -1,0 +1,35 @@
+name: gladstone-dale-1863
+version: "0.1"
+kind: historical
+summary: >
+  The empirical rule of Gladstone and Dale (1863): the refractivity n - 1 of a substance divided by its
+  density is constant.  It was found on liquids heated and cooled, was not derived from any picture of
+  light or matter, and is still used for gases and for small changes of density.  Kept as the middle rival
+  of the gas-to-liquid evals, between Newton's n^2 - 1 and the Lorentz-Lorenz relation.  It answers those
+  two evals only.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading; an empirical rule makes no statement about space, time or quanta"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "a rule of thumb with a known range of validity, not a theory with consequences beyond it"
+observables:
+  dielectric.liquid_index_from_gas:
+    status: postulated
+    module: modules/refraction.py
+    from: ["the Gladstone-Dale rule: n - 1 proportional to density (an empirical rule, adopted as the postulate)"]
+    note: n - 1 of the liquid is that of the gas times the ratio of densities, colour by colour
+  dielectric.condensed_dispersion_from_gas:
+    status: postulated
+    stated: false
+    module: modules/refraction.py
+    from: ["the Gladstone-Dale rule applied to each colour separately (our reading)"]
+    note: n - 1 of the condensed phase has the wavelength dependence of n - 1 of the gas
+references:
+  - "J. H. Gladstone and T. P. Dale, Phil. Trans. R. Soc. London 153, 317 (1863) (from memory; not in the uploads)"

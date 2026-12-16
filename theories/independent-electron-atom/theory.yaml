@@ -1,0 +1,37 @@
+name: independent-electron-atom
+version: "0.1"
+kind: historical
+summary: >
+  The atom as electrons that each move in the field of the bare nucleus and do not repel one another: the
+  zeroth order of perturbation theory, the starting point of the first quantum-mechanical treatments of
+  helium (Heisenberg 1926, Unsold 1927) and the picture behind "hydrogen-like" estimates.  For helium it is
+  known to be badly wrong (it binds the two electrons with 108.8 eV where 79.0 eV is measured; both numbers
+  from memory).  Kept as the calibrated failure of the helium refractivity eval: the atom it describes is
+  too small and too stiff, so the gas refracts too little.  It answers that eval only.
+command: [python3, main.py]
+constants: [a_0, alpha]
+parameters: []
+built_here: true
+claims:
+  source: "our reading; the model is a textbook zeroth-order approximation, not a theory anyone proposed as final"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "it is quantum mechanics with one term of the Hamiltonian deleted; the two electrons are in a product state apart from the spin singlet"
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "refuted by the ionization energy of helium before it was ever used for anything else"
+observables:
+  gas.refractivity:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/atom.py
+    from: ["the Schroedinger equation for each electron in the Coulomb field of the nucleus alone (the repulsion of the electrons deleted)", "the Kramers-Heisenberg sum over p states, computed in the module", "the Lorentz-Lorenz relation"]
+    approximation: the repulsion between the electrons is left out entirely; non-relativistic; infinite nuclear mass
+    note: >
+      alpha(w) = 2 alpha_H(w/Z^2)/Z^4; static value 0.5625 a0^3 for helium, against 1.383 computed with the
+      repulsion (theories/status-quo).  The same formulas as the status quo's with one term deleted, hence
+      same_physics_as.
+references:
+  - "W. Heisenberg, Z. Physik 39, 499 (1926); A. Unsold, Ann. Physik 82, 355 (1927) (from memory; not in the uploads)"

@@ -41,9 +41,12 @@ known_when_added: >
   transfer overshoots in solid argon by far more than any reading of the table's precision, and that no one
   rule is closest in both phases.  The error model was written first and not changed.
 probes:
-  jitter: {inputs: [reference_index, gas_refractivity], rel: 0.002, cases: 3}
+  jitter: {inputs: [reference_index], rel: 0.002, cases: 3}
 probes_note: >
-  A made-up substance is asked at two wavelengths, unscored.  The temperature is a label of the row.
+  A made-up substance is asked at two wavelengths, unscored.  The temperature is a label of the row.  The gas
+  table is not jittered: the probe scales a whole array by one factor, only the shape of the gas dispersion
+  matters here, and a rule that is exactly blind to that factor (Gladstone-Dale) was flagged rough-response on
+  rounding noise when it was jittered (changed after the first run of the rows; no case, target or error changed).
 data:
   - path: data/refractiveindex-info/Ar/nk/Larsen.yml
     sha256: 0d8522d638dedcc72c2675d673e77d2973123295089a0767ab06106120f299a5
