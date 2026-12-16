@@ -7,5 +7,8 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Newtonian mechanics with absolute time claims all of gravity and motion (the solar system, gravity that moves, galaxies from the matter seen, a Newtonian cosmology), light bending as corpuscles, and the kinematic tests of the Lorentz pack (absolute time is a claim about moving clocks and rods); it says nothing about atoms or nuclei (README.md).
+scope: [gravity, dynamics, galaxies, cosmology, lorentz]
 references:
   - Newton, Philosophiae Naturalis Principia Mathematica (1687)

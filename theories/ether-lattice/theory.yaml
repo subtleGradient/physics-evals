@@ -22,5 +22,8 @@ observables:
     module: modules/lorentz.py
     from: ["omega = (2c/a) sin(k a/2) for a chain of elements with nearest-neighbour coupling", "E = hbar omega", "delay = (3/(2 H0)) kappa_2 E^2/E_s^2 with E_s^2 = 12 (hbar c/a)^2"]
     note: quadratic, high energies late; no linear term (the lattice has inversion symmetry)
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A medium with a grain claims the propagation of light: the Lorentz pack, the dispersion eval in particular (README.md).
+scope: [lorentz]
 references:
   - "A.-L. Cauchy, Memoire sur la dispersion de la lumiere (1836)"

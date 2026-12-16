@@ -30,6 +30,9 @@ observables:
     module: modules/lorentz.py
     from: [an ether without microscopic structure]
     note: zero
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Lorentz's ether claims the propagation of light and the contraction and slowing of matter moving through it; Lorentz also proposed an ether theory of gravity (1900), so the gravity pack is claimed and not answered (README.md).
+scope: [lorentz, gravity]
 references:
   - "H. A. Lorentz, Electromagnetic phenomena in a system moving with any velocity smaller than that of light (1904)"
   - "J. S. Bell, How to teach special relativity (1976), cited as bell1976teach in the asymmetric-tensor Preprint"

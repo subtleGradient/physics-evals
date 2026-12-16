@@ -41,6 +41,9 @@ observables:
     module: modules/gravity.py
     from: ["null geodesics of a conformally flat metric are straight lines"]
     note: abstains - there is no circular light orbit and no horizon; a dark body would hide a disc of its own size, which the theory does not fix
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A relativistic metric theory of gravity claims the solar system, gravity that moves, cosmology, free fall and its waves' polarization (Nordstrom 1913, Einstein & Fokker 1914; README.md).
+scope: [gravity, dynamics, cosmology, lorentz/free-fall-universality, lorentz/gw-polarization]
 references:
   - "G. Nordstrom, Ann. Phys. (Leipzig) 42, 533 (1913), as cited by Will, arXiv:1403.7377, ref. [278]"
   - "Will, arXiv:1403.7377, Sec. 3.1.2, p.29: 'Nordstrom's 1913 conformally-flat scalar theory, which can be written purely in terms of the metric; the theory satisfies SEP, but unfortunately violates experiment by predicting no deflection of light.'"

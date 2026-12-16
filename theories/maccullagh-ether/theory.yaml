@@ -32,6 +32,9 @@ observables:
     module: modules/lorentz.py
     borrows: ether-lorentz
     from: ["Doppler shift of a wave in the medium", "M2: a moving clock runs slow by sqrt(1 - v^2/c^2)"]
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# MacCullagh's rotationally elastic ether is Maxwell's vacuum and Larmor's matter: it claims electromagnetism and the kinematic tests, and its README says it says nothing about gravity.
+scope: [lorentz]
 references:
   - "J. MacCullagh, 'An essay towards a dynamical theory of crystalline reflexion and refraction', Trans. R. Irish Acad. 21, 17 (1839/1848) (not on this machine; from memory)"
   - "G. F. FitzGerald, 'On the electromagnetic theory of the reflection and refraction of light', Phil. Trans. R. Soc. 171, 691 (1880) (not on this machine; from memory)"

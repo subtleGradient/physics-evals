@@ -30,5 +30,8 @@ observables:
     module: modules/lorentz.py
     from: [an ether without microscopic structure]
     note: zero; the variant with structure is theories/ether-lattice
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A stationary ether claims the propagation of light and the kinematics of bodies moving through it; nineteenth-century ether physics also took gravity as its problem (Newton's law as a property of the medium), so the gravity pack is claimed and not answered (README.md).
+scope: [lorentz, gravity]
 references:
   - "A. A. Michelson and E. W. Morley, Am. J. Sci. 34, 333 (1887), as cited in arXiv:1412.6954"
