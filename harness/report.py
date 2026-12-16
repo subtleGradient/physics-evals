@@ -55,8 +55,9 @@ def matrix(board, path, only=None, counted_only=False):
                 frame = "#8b0000" if cell["verdict"] == "FAIL" else "#d98200"
                 axis.add_patch(plt.Rectangle((column + 0.06, row + 0.09), 0.88, 0.82, fill=False, edgecolor=frame, linewidth=1.6))
             if text:
-                weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") and not identical else "normal"
-                axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5, fontweight=weight, color="#111111")
+                weight = "bold" if cell is not None and cell["verdict"] == "PASS" and not cell.get("marginal") and not identical else "normal"
+                axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5 if weight == "bold" or "scope" not in text else 5.0,
+                          fontweight=weight, color="#111111" if "scope" not in text else "#6b6680")
     axis.set_xlim(0, len(names))
     axis.set_ylim(len(evals), 0)
     axis.set_xticks([index + 0.5 for index in range(len(names))])
