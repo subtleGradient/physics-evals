@@ -91,3 +91,42 @@ oil drops in air, against the value from electrolysis. It is measured data (Flet
 error is the standard error of the nine published values, and it was committed before any theory was run on it. It is
 shown and not counted (`counts: false`): the per-drop values were reduced with the law under test, and the status quo's
 prediction is its input. The statement at the top of this file about the pack as a whole therefore still holds.
+
+## Optical constants as measured, added in the third session (four evals; shown, not counted)
+
+From the refractiveindex.info database in the owner's uploads, using only values its files mark as tabulated
+measurements (never a fitted formula as a target). All four were committed with their error models before any
+theory was run. **None is counted**, by the independent reviewer's ruling: no file prints an uncertainty, the papers
+are not on this machine, the error models are this repository's (one unit of the last printed digit; scatter about
+a smooth curve; the ratio of two laboratories where their tables overlap), and the data themselves show the
+allowance for the gas scale to be too tight (Koch's krypton table sits 0.3 to 0.5 % above two other laboratories'
+formulas; 0.12 % was allowed). So the statement at the top of this file still holds.
+
+| eval | observable | data | numbers | what it asks |
+|---|---|---|---|---|
+| [helium-refractivity-1976](helium-refractivity-1976/README.md) | `gas.refractivity` | Smith, Huber and Parkinson 1976, helium at 0.168 to 0.288 µm | 25, one case | n − 1 of helium gas from the atom (two electrons, Z = 2) and the number density: quantum mechanics and electromagnetism in one calculation |
+| [noble-liquids-clausius-mossotti-1969](noble-liquids-clausius-mossotti-1969/README.md) | `dielectric.liquid_index_from_gas` | Sinnock and Smith 1969 (liquid Ar, Kr, Xe); gas tables of Larsén 1934 and Koch 1949; densities from reference equations of state | 117, three cases | the index of the liquid from the refractivity of the gas and the two densities |
+| [noble-condensed-dispersion-1969](noble-condensed-dispersion-1969/README.md) | `dielectric.condensed_dispersion_from_gas` | the same paper, liquids and solids | 291, six cases | the dispersion of the liquid or solid from that of the gas, no density used |
+| [gas-dispersion-vacuum-uv-1976](gas-dispersion-vacuum-uv-1976/README.md) | `gas.refractivity_extrapolation` | Smith et al. 1976 (Kr, H₂) below 0.23 µm; Koch 1949 and 1913 above | 56, two cases | n − 1 in the vacuum ultraviolet from the table at longer wavelengths |
+
+What they are good for now is a **ranking by closeness, not by verdict** (under these errors almost every row FAILs).
+Numbers of the run of 2026-12-16 04:52 UTC, with probes; the deviation is (predicted − measured)/(n − 1), case by case:
+
+| row | helium | liquids from the gas | condensed dispersion | vacuum UV |
+|---|---|---|---|---|
+| status-quo (atom computed here; Lorentz–Lorenz with the atom unchanged; two fitted resonances) | TENSION, χ²/dof 2.94, −0.19 % to +0.16 % across the range | closeness 79.7 %: Ar +1.1 %, Kr −0.5 %, Xe −0.4 % | 86.5 % | 84.0 %: Kr −0.74 % at 0.164 µm, H₂ −0.26 % |
+| gladstone-dale-1863 (n − 1 ∝ density) | – | 38.1 %: −3.8 %, −6.9 %, −9.1 % | 88.2 % | – |
+| newton-emission-refraction (n² − 1 ∝ density) | – | 22.0 %: −12.7 %, −17.2 %, −21.2 % | 78.0 % | – |
+| cauchy-dispersion-1836 (A + B/λ²) | – | – | – | 52.5 %: Kr −7.6 %, H₂ −5.1 % at the short end |
+| non-dispersive-ether (one index for all colours) | declines | declines | 54.2 % | 31.1 %: −24 %, −21 % |
+| independent-electron-atom (helium without the electrons' repulsion) | FAIL, closeness 12.2 %: −61 % | – | – | – |
+
+Two things the table shows that were not assumed. The Lorentz–Lorenz relation carries the refractivity of a gas to
+its liquid, across a factor of 500 to 800 in density, to about one per cent, where the two older rules miss by 4 to
+21 per cent. And for the *shape* of the dispersion in the condensed phase the same relation is not the best of the
+three: it overshoots the blue end (the atom does not keep its gas-phase resonances when condensed), and the
+empirical Gladstone–Dale rule comes closer in four of six cases.
+
+Not built, because the database does not hold the measurements: the Drude model against a measured DC
+conductivity, Fresnel reflectance against a measured reflectance, and Kramers–Kronig consistency of independently
+measured n and k. See [docs/session3/pk-optics2.md](../../docs/session3/pk-optics2.md).

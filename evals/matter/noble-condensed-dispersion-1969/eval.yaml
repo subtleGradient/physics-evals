@@ -10,7 +10,9 @@ counts_note: >
   Shown, not summed.  The liquid rows are the same printed numbers as in matter/noble-liquids-clausius-mossotti-1969
   (one survey is counted once), and the solid rows come from the same paper and instrument.  The eval is kept
   because it needs no density, so it can ask about the solids, for which no density is on this machine, and
-  because it isolates one question: whether the atom keeps its gas-phase resonances when condensed.
+  because it isolates one question: whether the atom keeps its gas-phase resonances when condensed.  Since the
+  reviewer's ruling of the third session none of the four optical evals is counted: no file prints an uncertainty,
+  the error models are ours, and the data show the one for the gas scale to be too tight.
 inputs:
   substance: name of the substance (a label)
   phase: liquid or solid (a label)
@@ -32,7 +34,7 @@ scoring:
     The files print no uncertainties; the error model is ours (theory_laden, first item), written before any
     theory was run, and the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up
     to 4, FAIL beyond.
-selected_for: [newton-emission-refraction, gladstone-dale-1863, non-dispersive-ether, cauchy-dispersion-1836]
+selected_for: [newton-emission-refraction, gladstone-dale-1863, non-dispersive-ether]
 known_when_added: >
   While designing the eval its author estimated by hand, from the printed tables, the spread in index between
   0.36 and 0.64 micrometres that three rules give for argon: for the solid at 20 K about 0.0093

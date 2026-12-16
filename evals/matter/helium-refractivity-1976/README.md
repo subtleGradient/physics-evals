@@ -37,6 +37,29 @@ Because the errors are ours, the verdict is a band in χ² per degree of freedom
 - One gas, one laboratory, one case. No holdout: there is one block.
 - The database is a transcription; the paper is not on this machine.
 
-## Who answers
+## Counted?
 
-See the table in [docs/session3/pk-optics2.md](../../../docs/session3/pk-optics2.md) for the numbers of the last run.
+No (`counts: false`): the reviewer's ruling for all four optical evals. The errors are ours, the data show the
+gas-scale allowance of the sister evals to be too tight, and the status quo's answer here was changed once after
+its first run (below). It is the first of the four to count once the paper with its own uncertainties is on this
+machine.
+
+## Who answers (run of 2026-12-16, with probes)
+
+| row | verdict | what it does |
+|---|---|---|
+| status-quo | TENSION, χ²/dof 2.94 (2.89 with its stated uncertainty of 1 part in 10⁴) | helium's polarizability from the two-electron Schrödinger equation, computed in `theories/status-quo/modules/optics.py` (ground energy −2.903723 hartree, α(0) = 1.38323 a₀³; with the repulsion switched off the code returns the closed forms −4 and 0.5625), reduced-mass factor, Lorentz–Lorenz |
+| independent-electron-atom | FAIL, closeness 12 %, 61 % low | the same without the electrons' repulsion |
+| non-dispersive-ether | declines | no atoms |
+
+The status quo lies 0.19 % below the table at 0.168 µm and 0.16 % above it at 0.288 µm. Its calculation is good to
+a part in 10⁴, so the 0.35 % slope is the table's (or its transcription's); the error model named this in advance
+as only partly covered. For comparison, not scored: inside the range where the Mansfield–Peck formula was fitted
+(0.48 to 2.06 µm) the same calculation is 0.22 to 0.23 % below that formula at every wavelength, a constant
+offset with no slope, and 0.05 to 0.06 % below the Cuthbertsons' formula (0.28 to 0.55 µm).
+
+**Two runs of the status quo, both reported.** The first run left out the finite mass of the nucleus and stated
+5 parts in 10⁴ as uncomputed: χ²/dof 2.97, and 2.00 with that stated uncertainty (a PASS by a hair). The
+reduced-mass factor (+4.1 parts in 10⁴, computed, not fitted) was then added and the stated uncertainty lowered
+to 1 part in 10⁴: χ²/dof 2.94, and 2.89 stated. The change was made to remove a pass that rested on a stated
+allowance rather than on a calculation.

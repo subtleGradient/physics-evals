@@ -25,3 +25,17 @@ last digit); the reference index of a row carries the same error, common to that
   verdict that hangs on a factor of a few.
 - Known before the commit (eval.yaml, known_when_added): the unchanged-atom transfer overshoots the dispersion of
   solid argon by about 15 %, far outside the table's precision.
+
+## Who answers (run of 2026-12-16, with probes): a ranking by closeness
+
+| row | rule | closeness | χ²/dof | closest in |
+|---|---|---|---|---|
+| gladstone-dale-1863 | n − 1 keeps the gas's wavelength dependence | 88.2 % | 26.6 | solid argon (χ² per point 1.4), liquid and solid krypton, solid xenon |
+| status-quo | (n² − 1)/(n² + 2) keeps it (atom unchanged) | 86.5 % | 55.8 | liquid argon (2.6), liquid xenon |
+| newton-emission-refraction | n² − 1 keeps it | 78.0 % | 196 | – |
+| non-dispersive-ether | no dispersion | 54.2 % | 4445 | – |
+
+The unchanged-atom transfer overshoots the index at the blue end by 0.4 to 0.8 % of n − 1 in five of the six
+cases: the condensed phases disperse less than the gas's resonances, moved bodily into the local-field formula,
+would make them. That is what a shift of the resonances to higher energy on condensation does. No row here computes
+that shift.

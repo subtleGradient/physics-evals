@@ -31,3 +31,22 @@ fractional error: the standard deviation of the two laboratories' ratio in the o
   advantage, which is the point.
 - Two gases, one target laboratory. The helium table of the same paper is used by another eval
   (helium-refractivity-1976) for a different question; the numbers are disjoint.
+
+## Counted?
+
+No (`counts: false`), by the reviewer's ruling for all four optical evals: the errors are ours and no row can pass
+with them.
+
+## Who answers (run of 2026-12-16, with probes): a ranking by closeness
+
+| row | continuation | closeness | at the shortest wavelength: krypton, hydrogen | χ²/dof |
+|---|---|---|---|---|
+| status-quo | two resonance terms fitted to the known table | 84.0 % | −0.74 %, −0.26 % | 89.7 (hydrogen alone: 1.2 per point) |
+| cauchy-dispersion-1836 | A + B/λ² | 52.5 % | −7.6 %, −5.1 % | 1.0e4 |
+| non-dispersive-ether | a constant | 31.1 % | −23.6 %, −21.1 % | 9.2e4 |
+
+Computed once for this note, not rows: one fitted resonance gives −3.4 % and −1.0 %; Cauchy's series with three
+terms −2.75 % and −1.4 %, with four terms −1.35 % and −0.6 %. So a series without resonances approaches the data
+only as fast as terms are added, and two resonances do better than four series terms with the same number of
+fitted numbers. The two fitted resonances of krypton sit at 0.102 and 0.027 µm; the gas's first absorption lines
+are near 0.12 µm, a fact this continuation does not know and a theory of the atom would.

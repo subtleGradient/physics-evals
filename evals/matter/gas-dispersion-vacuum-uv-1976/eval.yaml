@@ -6,6 +6,14 @@ question: >
   (hydrogen), towards the gas's first absorption lines.  Given the long-wavelength table, what is n - 1 at
   the shorter wavelengths?
 observable: gas.refractivity_extrapolation
+counts: false
+counts_note: >
+  Shown, not summed (ruling of the independent reviewer, audit-evals-a, third session).  No uncertainty is printed
+  in the database file and the papers are not on this machine; the error model is ours, fixed before any run,
+  and the data themselves show it too tight (Koch's krypton gas table against two other laboratories' formulas
+  in the same database: 0.3 to 0.5 per cent, against 0.12 per cent allowed).  With these errors no row can pass: the verdict column says FAIL for every continuation.  To be counted when the original
+  tables with their stated uncertainties are here.  What the eval is good for meanwhile is the ranking of the
+  rows by closeness, not the verdict column.
 inputs:
   gas: name of the gas (a label)
   known_wavelength_um: wavelengths of the long-wavelength table, micrometres (array, ascending)

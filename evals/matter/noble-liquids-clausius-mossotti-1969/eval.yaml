@@ -5,6 +5,14 @@ question: >
   cubic metre.  The same substance is then condensed to a liquid some eight hundred times denser, of known number
   density, at a stated temperature.  What is the refractive index of the liquid at each stated wavelength?
 observable: dielectric.liquid_index_from_gas
+counts: false
+counts_note: >
+  Shown, not summed (ruling of the independent reviewer, audit-evals-a, third session).  No uncertainty is printed
+  in the database file and the papers are not on this machine; the error model is ours, fixed before any run,
+  and the data themselves show it too tight (Koch's krypton gas table against two other laboratories' formulas
+  in the same database: 0.3 to 0.5 per cent, against 0.12 per cent allowed).  With these errors no row can pass: the verdict column says FAIL for every rule.  To be counted when the original
+  tables with their stated uncertainties are here.  What the eval is good for meanwhile is the ranking of the
+  rows by closeness, not the verdict column.
 inputs:
   substance: name of the substance (a label)
   gas_number_density_m3: atoms per cubic metre of the gas in which the refractivity was measured
@@ -26,10 +34,10 @@ scoring:
     run (theory_laden, first item), and the verdict is a band in chi-squared per degree of freedom: PASS up to
     2, TENSION up to 4, FAIL beyond.  One case per substance: the temperatures of one substance share the gas
     table and the equation of state, so they are one block with a common error.
-selected_for: [newton-emission-refraction, gladstone-dale-1863, non-dispersive-ether, cauchy-dispersion-1836]
+selected_for: [newton-emission-refraction, gladstone-dale-1863]
 known_when_added: >
   Textbooks say the Lorentz-Lorenz relation holds for the condensed rare gases to about a per cent in the
-  Lorentz-Lorenz function; the eval's author knew that and no number.  The three historical rows named under
+  Lorentz-Lorenz function; the eval's author knew that and no number.  The two historical rows named under
   selected_for were written by the same author after the eval, to calibrate it: their failure or success was
   expected from the algebra (the three rules differ by several per cent in n - 1 at these densities), so
   their cells are checks, not passes that could have failed.

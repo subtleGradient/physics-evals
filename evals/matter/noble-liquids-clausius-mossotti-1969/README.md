@@ -40,3 +40,24 @@ freedom (PASS ≤ 2, TENSION ≤ 4).
 - One value is left out by rule (a probable misprint; see data/refractiveindex-info/PROVENANCE.md).
 - The atom's polarizability is not exactly the same in the liquid. A failure of the Lorentz–Lorenz row at the level
   of a few parts in a thousand is physics, not a fault of the eval.
+
+## Counted?
+
+No (`counts: false`), by the reviewer's ruling: the errors are ours, and the data contradict the allowance for the
+gas scale (after the first run, data against data: Koch's krypton gas table is 0.34 % above the formula of
+Bideau-Mehu et al. and 0.50 % above the Cuthbertsons' over their common range, and 0.12 % above Smith et al.;
+Koch's xenon is 0.16 % above the Cuthbertsons'; Larsén's argon agrees with Peck and Fisher to 0.03 %). The error
+model was not changed after the run.
+
+## Who answers (run of 2026-12-16, with probes): a ranking by closeness, not by verdict
+
+| row | rule | closeness | (predicted − measured)/(n − 1): argon, krypton, xenon | χ²/dof |
+|---|---|---|---|---|
+| status-quo | Lorentz–Lorenz, atom unchanged | 79.7 % | +1.1 %, −0.5 %, −0.4 % | 26.5 |
+| gladstone-dale-1863 | n − 1 ∝ density | 38.1 % | −3.8 %, −6.9 %, −9.1 % | 100 |
+| newton-emission-refraction | n² − 1 ∝ density | 22.0 % | −12.7 %, −17.2 %, −21.2 % | 449 |
+
+All three FAIL under the stated errors. The order is robust: the rules differ from each other by ten times more
+than any plausible error of the inputs. Whether Lorentz–Lorenz is off by +1 % in argon and −0.5 % in krypton and
+xenon for a physical reason, or because the gas tables of the three substances come from two laboratories whose
+scales differ by a few parts in a thousand, these files cannot say.
