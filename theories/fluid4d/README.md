@@ -79,7 +79,14 @@ is untested. Nothing measurable yet.
 | consequences of the model's own postulates that fail | **5** counted (three Bell tests, the GHZ test, and the Sun's quadrupole in the Galaxy's field, 7.6σ); shown and not counted: delayed choice, light from one emitter behind a beam splitter (antibunching), one lensing reduction (FAIL) and another (TENSION), the wide binaries of Gaia in Banik et al.'s reduction (FAIL, 10.9σ) and in Chae's (TENSION, 4.7σ); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
 
 The five firm passes gained since the run of 101 counted evals (31 firm passes) are four imports and
-one twin: none is evidence for the model. The rest of this page keeps the numbers of the earlier run
+one twin: none is evidence for the model. **The lead's final full run with probes (2026-12-15, 21:39
+to 22:10 PST, from stages) gives the same numbers** (the ledger on `results/` at 22:11 PST: 105
+counted, 46 answered, 36 firm passes, 33 / 3 / **0**, 5 counted FAILs; 144,826 bits against the
+fixture's 131,584 and its 37 firm passes). The probes flag four of the five new passes
+`insensitive`, which is the honest description: the graviton mass, the time dilation (twice) and
+the short-range zero do not move when the inputs are jittered. For the short-range cell that is
+true of this row as of the status quo: its answer is a step in the range asked, and the step is at
+6 × 10⁻²⁹ m. The rest of this page keeps the numbers of the earlier run
 of 90 counted evals where it says so.
 
 Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
