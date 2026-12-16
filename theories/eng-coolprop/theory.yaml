@@ -1,0 +1,56 @@
+name: eng-coolprop
+version: "0.1"
+kind: engineering
+summary: >
+  CoolProp 8.1.0 (MIT licence), the open-source library of thermophysical properties used in refrigeration,
+  power-cycle and process engineering, answering through a 60-line adapter.  Not a theory: an installed
+  library.  For water it evaluates the IAPWS-95 Helmholtz free energy (Wagner and Pruss 2002), for air the
+  pseudo-pure-fluid equation of Lemmon et al. (2000); both are fits by their authors to many laboratories'
+  measurements, and their coefficients are inside the library, opaque to the harness and not charged.  The
+  two water evals are tables computed from the same IAPWS-95 formulation (by NIST's own code), so agreement
+  there checks one implementation against another and nothing else.
+library:
+  name: CoolProp
+  version: "8.1.0"
+  licence: MIT
+  url: http://www.coolprop.org
+  installed_with: "uv pip install --only-binary :all: CoolProp (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: opaque to the harness (compiled C++ and fitted coefficient tables); the description length shown is the adapter's only
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "A property library makes no claims about space, time or quantum mechanics; these are declarations of absence (our reading)."
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  fluid.sound_speed:
+    status: fitted
+    module: modules/fluids.py
+    fitted_on: ["the measurements selected by the authors of IAPWS-95 (sound speeds of water among them); fitted by them, not here, and not on this repository's dev split"]
+    from: ["CoolProp PropsSI('A', T, p, 'Water'): the adiabatic derivative of the IAPWS-95 free energy"]
+    note: >
+      The adapter uses temperature and pressure only; the heat capacities and the expansion coefficient in the
+      request are ignored, and the density is used to check that the fluid is water (within 1 %), since the
+      request does not name the fluid.  Out of scope for any other fluid.
+  phase.coexistence_slope:
+    status: fitted
+    module: modules/fluids.py
+    fitted_on: ["the measurements selected by the authors of IAPWS-95; fitted by them, not here"]
+    from: ["CoolProp AbstractState('HEOS', 'Water').first_saturation_deriv(P, T): dp/dT along the saturation line of IAPWS-95"]
+    note: >
+      The adapter uses the temperature only and checks the latent heat and volume change given against
+      water's own (within 1 %); it does not apply the Clausius-Clapeyron relation.
+  gas.sound_speed:
+    status: fitted
+    module: modules/fluids.py
+    fitted_on: ["the measurements of dry air selected by Lemmon, Jacobsen, Penoncello and Friend (2000); fitted by them, not here"]
+    from: ["CoolProp PropsSI('A', p, rho, 'Air'): dry air as a pseudo-pure fluid; the temperature follows from pressure and density"]
+references:
+  - "I. H. Bell, J. Wronski, S. Quoilin, V. Lemort, Ind. Eng. Chem. Res. 53 (2014) 2498 (CoolProp)"
+  - "W. Wagner, A. Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387 (IAPWS-95)"
+  - "E. W. Lemmon, R. T. Jacobsen, S. G. Penoncello, D. G. Friend, J. Phys. Chem. Ref. Data 29 (2000) 331 (air)"
