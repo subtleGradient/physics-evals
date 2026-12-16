@@ -1,0 +1,27 @@
+# M. Matsuo, E. Saitoh, S. Maekawa and co-authors' review of spin-rotation coupling, arXiv:2211.02241 (file
+# "spin-current-review-with-Gd-Tb-Dy-Barnett-data"), section on the Barnett effect in paramagnets, p.22-23
+# of the PDF: gyroscopic g-factors g' obtained from the Barnett field per unit rotation, B = (2m/(g' e)) Omega.
+# The review quotes them from its refs. 281 (Gd, Tb, Dy) and 282 (FeCo nanogranules), which are not in the
+# owner's files.  Strings as pdftotext prints them (reference numbers run into the digits: "0.11282" is
+# 0.11 followed by reference 282).
+source_file: 12_arxiv-tabletop-classic-experiments/barnett-effect/spin-current-review-with-Gd-Tb-Dy-Barnett-data_2211.02241.pdf
+text: pdftotext-layout
+definition: {printed: "roscopic g-factor, g′ , can be estimated from the Barnett field", where: "text above Fig. 17"}
+rare_earths:
+  printed: "be 2.00±0.08, 1.53±0.17, and 1.15±0.32 for Gd, Tb, and Dy,"
+  where: "text below Fig. 17"
+  values:
+    - {material: Gd, g: 2.00, sigma: 0.08}
+    - {material: Tb, g: 1.53, sigma: 0.17}
+    - {material: Dy, g: 1.15, sigma: 0.32}
+  state: paramagnetic metal at room temperature, spun at up to 1.5 kHz (Fig. 17a)
+feco_nanogranules:
+  printed: "1.76±0.11282. When the magnetic moment completely arises"
+  where: "text below Fig. 17"
+  value: {material: FeCo nanogranules in MgF2, g: 1.76, sigma: 0.11}
+  state: superparamagnet
+feco_bulk:
+  printed: "1.916, the g′ factor of FeCo nanogranules is smaller than the"
+  where: "text below Fig. 17"
+  value: {material: bulk FeCo, g: 1.916}
+  note: no error is given; not used as a target

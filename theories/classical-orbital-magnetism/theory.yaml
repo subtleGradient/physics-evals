@@ -1,0 +1,25 @@
+name: classical-orbital-magnetism
+version: "0.1"
+kind: historical
+summary: >
+  Ampere's molecular currents in the electron theory of 1915: the magnetism of matter is the orbital motion
+  of electrons inside atoms, and nothing else.  A charge e of mass m on any orbit has a magnetic moment equal
+  to e/(2m) times its angular momentum, so every magnetic material has the gyromagnetic ratio e/(2m), g' = 1.
+  This is the theory Barnett and Einstein and de Haas set out to confirm in 1915 (Barnett's section 5 computes
+  the magnetization by rotation from it).  It has no spin.  Kept as the known-wrong answer of
+  electromagnetism/barnett.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "electrons on classical orbits under the Lorentz force (Barnett 1915, sections 1-5)"}
+  spacetime_dimensions: {value: 3 space + time, because: "the electron theory of Lorentz as used by Barnett"}
+observables:
+  magnet.gyromagnetic_g_factor:
+    status: derived
+    module: modules/magnetism.py
+    from: ["magnetic moment of a current loop, mu = I A", "an electron of charge e and mass m on an orbit: mu = (e/2m) L, for any shape of orbit (time average)"]
+    note: g' = 1 for every material.
+references:
+  - "S. J. Barnett, Magnetization by Rotation, Phys. Rev. 6, 239 (1915), sections 1-5 and summary item 1 (owner's Uploads/13_archive-org-original-classic-papers)"

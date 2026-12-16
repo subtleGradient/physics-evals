@@ -6,3 +6,4 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 |---|---|---|---|
 | `light.drag_coefficient` | `refractive_index_squared`, `medium_speed_m_s` (array), `wavelength_m` | `drag_coefficient` (array): x in u = c/n + x w for light along the flow | electromagnetism/fizeau-drag |
 | `light.speed_from_unit_ratio` | `units_ratio_m_s` (array): the number of electrostatic units of charge in one electromagnetic unit, a velocity measured on the bench | `light_speed_m_s` (array): the speed of light in air that goes with each | electromagnetism/hist-light-speed-from-units |
+| `magnet.gyromagnetic_g_factor` | `material`, `state` (labels), `magnetic_element_atomic_number` | `gyromagnetic_g_factor`: g′ in moment/angular momentum = g′ e/(2mₑ); the Barnett field is 2mₑΩ/(g′e) | electromagnetism/barnett |

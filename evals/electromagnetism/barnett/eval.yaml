@@ -1,0 +1,71 @@
+id: electromagnetism/barnett
+title: The gyromagnetic ratio of magnets from magnetization by rotation (Barnett 1915; rare-earth paramagnets and FeCo granules, 2010s)
+question: >
+  A body of the named magnetic material is spun about an axis, with no magnetic field applied.  It becomes
+  magnetized along the axis as if a field B = (2 m_e / (g' e)) Omega had been applied, Omega being the
+  angular velocity, m_e and e the electron's mass and charge.  The same number g' is the ratio of the
+  material's magnetic moment to the angular momentum that carries it, in units of e/(2 m_e); it is what the
+  converse experiment of Einstein and de Haas measures (reverse the magnetization and the body turns).
+  What is g' for each material?
+observable: magnet.gyromagnetic_g_factor
+era: einstein
+era_note: Barnett (1915) and Einstein and de Haas (1915) tested Ampere's molecular currents; the factor near 2 they and their successors found was explained only by the electron's spin (1925-28).
+inputs:
+  material: the material spun (a label)
+  magnetic_element_atomic_number: atomic number of the element that carries the magnetism (iron for steel and for the FeCo granules)
+  state: its magnetic state in the experiment (a label)
+outputs:
+  gyromagnetic_g_factor:
+    unit: "1"
+    meaning: "g' in (magnetic moment)/(angular momentum) = g' e/(2 m_e); the Barnett field is 2 m_e Omega/(g' e)"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: The prior runs from no magnetization by rotation at all to twice the spin value.
+probes_note: >
+  The inputs are labels and an integer, which the jitter probe cannot scale.  Five materials that are not
+  scored (Pr, Nd, Ho, Er, Ni) are asked as well: a theory answers them, a table of the five results cannot.
+data:
+  - path: data/classic-experiments/barnett_1915.yaml
+    sha256: 959be7a3b3b5f34eef7b846a3854ac03769eed9da2eafbad94da15dac0ec799d
+    source: "typed from the OCR text of Phys. Rev. 6, 239-270 (1915) and read on the page images of the owner's scan (Uploads/13_archive-org-original-classic-papers/1915_Barnett_...pdf, PDF pages 5, 23, 30, 31); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "S. J. Barnett, Magnetization by Rotation, Phys. Rev. 6, 239 (1915)"
+  - path: data/classic-experiments/gyromagnetic_2022.yaml
+    sha256: 5fc6085060a0f6e1ebd741b07a6258f9c54e905a9bb5483bcaac7d20500c4db6
+    source: "typed from arXiv:2211.02241 (owner's file Uploads/12_arxiv-tabletop-classic-experiments/barnett-effect/spin-current-review-with-Gd-Tb-Dy-Barnett-data_2211.02241.pdf), text below Fig. 17; checked by the same script"
+    cite: "S. Maekawa, T. Kikkawa, H. Chudo, J. Ieda and E. Saitoh, Spin and spin current - from fundamentals to recent progress, J. Appl. Phys. 133, 020902 (2023), arXiv:2211.02241; the values are from its refs. 281 (Gd, Tb, Dy) and 282 (FeCo)"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt
+    cite: "CODATA 2022 (electron charge to mass quotient, used to turn Barnett's field per unit speed into g')"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides data API (used only for the atomic numbers of the elements)
+    cite: IAEA LiveChart
+theory_laden:
+  - "The observable is defined through the electron: g' is the measured field per unit rotation compared with
+    2 m_e/e.  A theory in which magnetism is not carried by electrons would still be asked for this ratio."
+  - "Barnett 1915: g' = 4 pi (m_e/e) / |H/n| with H/n = (1/2)(0.050 mm per r.p.s.)(1.26e-5 gauss/mm) = 3.15e-7 gauss
+    per revolution per second, both factors as printed, and the modern e/m_e.  Error model, fixed before any
+    theory was run: 12 %, the one figure of scatter the paper prints (the average departure of a single set of
+    observations from the fitted line; there are 24 sets).  It is used undivided as the error of the result,
+    because the paper's two fitted slopes (0.050 and 0.046) differ by 8 % and its calibration constant is one
+    of three coils' values; Barnett himself says only that the result equals one half of the classical value
+    'within the experimental error'.  This error is ours, not the author's."
+  - "Barnett's later, more precise work found values slightly below 2 for iron; those papers are not in the
+    owner's files and the 1915 value is used as it stands."
+  - "Gd, Tb, Dy, FeCo granules: g' and errors as the review prints them, from a linear fit of the Barnett field
+    (an induced magnetization divided by a separately measured susceptibility) against rotation frequency.
+    The original papers are not in the owner's files; the errors' make-up is not known here."
+  - "The rare earths were measured as paramagnetic metals; the eval names the element, not the ion.  That the
+    magnetism of such a metal is that of trivalent ions with a localized 4f shell is part of the answering
+    theory, not of the question."
+  - "The FeCo sample is granules a few nanometres across in an MgF2 matrix; the review attributes its value
+    below the bulk one (1.916, no error given, not scored) to surface orbital magnetism."
+status_quo_note: >
+  An electron's spin has g = 2 and its orbital motion g = 1.  For a rare-earth ion Hund's rules give the
+  ground state and Lande's formula the mixture: 2, 3/2 and 4/3 for Gd, Tb and Dy (measured 2.00, 1.53, 1.15).
+  In the iron group the crystal quenches the orbital moment and the answer is 2, the spin value: Barnett's
+  steel (2.27 +- 0.27) agrees, the FeCo granules (1.76 +- 0.11) lie two standard errors below.  Ampere's
+  molecular currents, the theory both 1915 experiments set out to confirm, give 1 for every material.

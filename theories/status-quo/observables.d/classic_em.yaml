@@ -10,3 +10,12 @@ observables:
       the dispersion term -(lambda/n) dn/dlambda (Lorentz 1895) is left out: the eval gives one refractive
       index and no dispersion
     note: x = (1 - 1/n^2)/(1 + w/(n c)).
+  magnet.gyromagnetic_g_factor:
+    status: postulated
+    module: modules/classic_em.py
+    from: ["the electron's spin with g = 2 (Dirac) and orbital g = 1", "Hund's rules and Lande's factor for a localized 4f shell of a trivalent rare-earth ion",
+           "iron group: orbital moment quenched by the crystal field (a rule of thumb, not computed)"]
+    approximation: >
+      complete quenching in the iron group; the residual orbital moment (a few per cent in iron, more at
+      surfaces) needs a band-structure calculation that is not done here
+    note: Gd 2, Tb 3/2, Dy 4/3; iron group 2.  Abstains elsewhere and for J = 0.

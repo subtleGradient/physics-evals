@@ -27,3 +27,47 @@ def drag_coefficient(inputs, ctx):
     speeds = inputs["medium_speed_m_s"]
     speeds = speeds if isinstance(speeds, list) else [speeds]
     return {"drag_coefficient": [(add_velocities(c / n, w, c) - c / n) / w for w in speeds]}
+
+
+# ---------------------------------------------------------------- magnetism of matter
+
+ELECTRON_SPIN_G = 2.0                  # Dirac's value; the anomaly (1e-3) is far below these data
+ELECTRON_ORBITAL_G = 1.0
+LANTHANUM, LUTETIUM = 57, 71           # trivalent lanthanide ions carry Z - 57 electrons in the 4f shell
+SCANDIUM, ZINC = 21, 30                # the iron group: 3d electrons, orbital moment quenched by the crystal
+F_SHELL_L = 3
+
+
+def hund_ground_state(electrons, shell_l):
+    """(S, L, J) of a shell of angular momentum shell_l holding the given number of electrons:
+    largest S, then largest L, then J = |L - S| below half filling and L + S from half filling on."""
+    half = 2 * shell_l + 1
+    unpaired = electrons if electrons <= half else 2 * half - electrons
+    spin = unpaired / 2.0
+    filled = electrons if electrons <= half else electrons - half
+    orbital = float(sum(shell_l - i for i in range(filled)))
+    total = abs(orbital - spin) if electrons < half else orbital + spin
+    return spin, orbital, total
+
+
+def lande_g(spin, orbital, total):
+    """Ratio of magnetic moment to angular momentum, in units of e/(2m), for a state of given S, L, J:
+    the projections of the spin moment (g = 2) and the orbital moment (g = 1) on J."""
+    spin_share = (total * (total + 1) + spin * (spin + 1) - orbital * (orbital + 1)) / (2 * total * (total + 1))
+    return ELECTRON_ORBITAL_G + (ELECTRON_SPIN_G - ELECTRON_ORBITAL_G) * spin_share
+
+
+@observable("magnet.gyromagnetic_g_factor")
+def gyromagnetic_g_factor(inputs, ctx):
+    """Rare-earth metals: the moment sits on trivalent ions with a localized 4f shell, whose ground
+    state follows Hund's rules; g' is its Lande factor.  Iron group: the crystal field quenches the
+    orbital moment, the magnetism is spin, g' = 2.  Nothing else is attempted."""
+    z = int(round(inputs["magnetic_element_atomic_number"]))
+    if LANTHANUM < z < LUTETIUM:
+        spin, orbital, total = hund_ground_state(z - LANTHANUM, F_SHELL_L)
+        if total == 0:
+            raise Abstain("the Hund's-rule ground state has J = 0: no moment and no angular momentum to compare")
+        return {"gyromagnetic_g_factor": lande_g(spin, orbital, total)}
+    if SCANDIUM <= z <= ZINC:
+        return {"gyromagnetic_g_factor": ELECTRON_SPIN_G}
+    raise Abstain("only the rare earths (Hund's rules) and the iron group (quenched orbital moment) are worked out")

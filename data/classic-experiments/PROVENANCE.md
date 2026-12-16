@@ -15,6 +15,8 @@ docs/PROCESS.md requires.
 |---|---|---|---|
 | `g_measurements_2015.yaml` | arXiv:1505.01774v2, Table II and Table III (p.5) | 21 rows of measurements of G with dates and methods; three lines of the paper's fits | copied by script from `pdftotext -layout` |
 | `fizeau_michelson_morley_1886.yaml` | Michelson and Morley, Am. J. Sci. 31, 377 (1886), Wikisource HTML, pp. 385-386 | constants of the formula, three series (length, speed, mean displacement), final displacement, published x and its possible error | typed; the page images of the journal are not on this machine, only the transcription |
+| `barnett_1915.yaml` | Barnett, Phys. Rev. 6, 239 (1915): §5 (p.242), §29 (p.261), eq. (13) (p.268), summary (pp.269-270) | deflection per unit speed, calibration, field per unit speed, classical value, scatter of a single set | typed from the OCR text; **each entry read on the page image** (PDF pages 5, 23, 30, 31 of the scan of the issue), because the OCR drops exponent signs |
+| `gyromagnetic_2022.yaml` | arXiv:2211.02241, text below Fig. 17 | g′ of Gd, Tb, Dy, FeCo nanogranules with errors; bulk FeCo without | typed from `pdftotext -layout` |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 

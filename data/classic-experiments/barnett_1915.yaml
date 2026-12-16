@@ -1,0 +1,46 @@
+# S. J. Barnett, "Magnetization by Rotation", Phys. Rev. (2) 6, 239-270 (1915), from the OCR text supplied by
+# the owner with the scan of the whole issue.  The OCR loses minus signs of exponents and some digits; every
+# entry below was also read on the page image (pdftoppm of the PDF), and 'page_reads' gives what the page shows.
+source_file: 13_archive-org-original-classic-papers/1915_Barnett_magnetization-by-rotation_PhysRev-6-239_full-issue_ocr.txt
+text: ocr
+material: steel rod (the rotor of the principal experiments)
+deflection_per_speed_mm_per_rps:
+  value: 0.050
+  printed: "the mean deflection per unit speed is 0.050 mm./r.p.s."
+  where: "section 29, p.261 (PDF page 23)"
+  note: "from the observations with the Earth's field compensated; the line through the observations needing no reduction gives 0.046 (same page)"
+deflection_per_speed_other_line: {value: 0.046, printed: "assumption of proportionality between them. This quantity is 0.046", where: "section 29, p.261"}
+intensity_per_deflection_gauss_per_mm:
+  value: 1.26
+  printed: "1.26 X (13)"
+  printed_scale: 1.0
+  exponent: -5
+  where: "eq. (13), p.268 (PDF page 30)"
+  page_reads: "H/n = - 1/2 x 0.050 mm/r.p.s. x 1.26 x 10^-5 gauss/mm = - 3.1(5) x 10^-7 gauss/r.p.s."
+intensity_per_speed_gauss_per_rps:
+  value: 3.1
+  printed: "— 3.1 X 107"
+  exponent: -7
+  sign: negative
+  where: "summary, p.270 (PDF page 32); eq. (13), p.268, where the page shows a small 5 after 3.1"
+  page_reads: "- 3.1 x 10^-7 gauss per r.p.s. (summary); - 3.1_5 x 10^-7 (eq. 13)"
+classical_maximum_gauss_per_rps:
+  value: 7.1
+  printed: "= = — 7.1 X 107 —_—."
+  exponent: -7
+  sign: negative
+  where: "summary item 1, p.269 (PDF page 31); eq. (9)"
+  page_reads: "H/n = - 7.1 x 10^-7 gauss/r.p.s., 'if only the negative electrons are involved', computed with e/m = - 1.77 x 10^7"
+charge_to_mass_used: {value: 1.77, printed: "electron in slow motion, viz., — 1.77 X 10’, and put", exponent: 7, where: "section 5, p.242 (PDF page 5)", page_reads: "- 1.77 x 10^7 (electromagnetic units per gram)"}
+single_set_scatter_percent:
+  value: 12
+  printed: "I2 per cent."
+  ocr_misread: "the OCR has the letter I for the digit 1"
+  where: "section 29, p.261 (PDF page 23)"
+  page_reads: "The average departure of the differential deflection for a single set from the ordinate of the (broken) straight line corresponding to the speed is 12 per cent."
+  note: "24 sets of observations (section 29)"
+sets: {value: 24, printed: "§29. The results of 24 sets of observations made under the improved", where: "section 29"}
+author_statement:
+  printed: "that the rotation of a rod of steel! produces therein an intrinsic magnetic"
+  where: "section 36, p.268"
+  page_reads: "The magnitude of H/n given in equation (13) as a result of the last series of experiments is, within the experimental error, equal to one half the maximum value computed in equation (9) on the assumption that negative electrons alone are effective."

@@ -10,7 +10,8 @@ white space squeezed to one blank, nothing else normalised) and fails if it is m
 may name another source with its own 'source_file' and 'text'.  Where a mapping also has 'value',
 the value must be the number the printed string spells once the blanks inside digit groups, a
 decimal comma and a leading point are read the obvious way ('6.672 6' is 6.6726, '0,9747' is 0.9747,
-'.434' is 0.434); 'value_from' says which number of the printed string is meant when it holds several.
+'.434' is 0.434).  An entry whose string is an OCR misreading of the page says so with 'ocr_misread'
+and gives what the page shows under 'page_reads'; its value is then checked by a reader, not here.
 
 This is a check on typing, not on reading: the same context wrote the file and the strings.  A second
 reader compares them with the page (PROVENANCE.md says which pages were looked at as images).
@@ -95,7 +96,7 @@ def main():
                 checked += 1
                 if squeeze(str(printed)) not in text:
                     failures.append(f"{path.name}: not in {source['source_file']}: {printed!r}")
-            if "value" in node and isinstance(node["value"], (int, float)):
+            if "value" in node and isinstance(node["value"], (int, float)) and "ocr_misread" not in node:
                 numbers = [number for printed in strings for number in spelled(str(printed))]
                 scale = node.get("printed_scale", 1.0)
                 if not any(abs(number * scale - node["value"]) <= 1e-9 * max(1.0, abs(node["value"])) for number in numbers):
