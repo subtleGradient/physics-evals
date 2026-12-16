@@ -30,7 +30,7 @@ counts_note: >
   pass here is agreement between two calculations.
 year: 1987
 discovered: 1917
-discovered_note: "Ishino: hard gamma rays are scattered less than Thomson's value, as Compton's 1923 paper quotes; the full energy dependence was checked in 1930 (Chao; Meitner and Hupfeld; Tarrant), which is the next era (from memory)"
+discovered_note: "Ishino: hard gamma rays of RaC are scattered by aluminium and iron at 0.045 and 0.042 per unit mass against the classical 0.193 and 0.187, as quoted by Compton (~/Uploads/13_archive-org-original-classic-papers/1923_Compton_x-ray-scattering_PhysRev-21-483_full-issue_ocr.txt, lines 1167-1170 and 1199 of the OCR text); that the full energy dependence was checked in 1930 (Chao; Meitner and Hupfeld; Tarrant), the next era, is from memory"
 sectors: [quantum, electromagnetism]
 data:
   - path: data/nist-xcom/xcom_elements.csv

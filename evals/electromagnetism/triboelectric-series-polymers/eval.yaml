@@ -7,7 +7,7 @@ question: >
 observable: contact.charge_density
 year: 2019
 discovered: 1757
-discovered_note: "Wilcke's first triboelectric series, an ordering by sign; charge per area on polymers was first measured in the 1960s (Davies 1969) and against mercury in 2019: the eras differ, see ERAS.md (from memory)"
+discovered_note: "Wilcke: the sign a body takes depends on its partner (sealing wax negative against glass, positive against sulphur: Mottelay, entry A.D. 1757, ~/Uploads/19_gutenberg-history-of-physics-books/Mottelay_Bibliographical-history-of-electricity-magnet_pg74764.txt, lines 11239-11250); that he ordered materials into the first series, and that charge per area on polymers was first measured in the 1960s (Davies 1969) and against mercury in 2019, are from memory: the eras differ, see ERAS.md"
 sectors: [electromagnetism, quantum]
 inputs:
   material: trade or chemical name of the material, as the supplier and the authors give it (a label; nothing else about the substance is supplied)

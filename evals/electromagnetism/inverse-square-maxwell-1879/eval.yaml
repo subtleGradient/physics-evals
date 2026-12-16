@@ -48,5 +48,5 @@ status_quo_note: >
   dimensions q = d - 3.
 year: 1879
 discovered: 1773
-discovered_note: "the first null at a meaningful level is Cavendish's (exponent within 1/50 of 2), unpublished until 1879; Coulomb 1785; the eval scores the 1879 repetition (from memory)"
+discovered_note: "the first null at a meaningful level is Cavendish's, 'cannot differ from that ratio by more than a fiftieth part' (~/Uploads/21_archive-org-history-of-physics-computing/1879_Cavendish_electrical-researches_ed-Maxwell_ocr.txt, lines 2960-2964 of the OCR text; listed under 1773 at line 2501), unpublished until 1879; the eval scores the 1879 repetition"
 sectors: [electromagnetism]

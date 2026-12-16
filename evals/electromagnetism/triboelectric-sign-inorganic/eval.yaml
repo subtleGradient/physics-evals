@@ -7,7 +7,7 @@ question: >
 observable: contact.charge_sign
 year: 2020
 discovered: 1757
-discovered_note: "Wilcke's first triboelectric series, an ordering of materials by the sign of the charge they take (from memory)"
+discovered_note: "Wilcke: the sign a body takes depends on its partner (sealing wax negative against glass, positive against sulphur: Mottelay, entry A.D. 1757, ~/Uploads/19_gutenberg-history-of-physics-books/Mottelay_Bibliographical-history-of-electricity-magnet_pg74764.txt, lines 11239-11250); that he ordered materials into the first series is from memory"
 sectors: [electromagnetism, quantum]
 counts: false
 counts_note: >

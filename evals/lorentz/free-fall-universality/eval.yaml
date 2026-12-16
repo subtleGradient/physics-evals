@@ -62,5 +62,5 @@ status_quo_note: >
   parametrization gives (r - 1) times the difference of the bodies' binding-energy fractions.
 year: 2022
 discovered: 1687
-discovered_note: "Newton's pendulums of gold, silver, lead, glass, sand, salt, wood, water and wheat, equal to 1 in 1000 (Principia, Book III, Prop. 6); Bessel 1832 to 2e-5; Eotvos 1889 to 5e-8, which is a later era (from memory)"
+discovered_note: "Newton's pendulums of gold, silver, lead, glass, sand, common salt, wood, water and wheat, equal to a thousandth part (Principia, Book III, Prop. 6: ~/Uploads/21_archive-org-history-of-physics-computing/1848_Newton_Principia_ocr.txt, lines 21944-21960 of the OCR text); the date of the first edition, Bessel 1832 (2e-5) and Eotvos 1889 (5e-8, a later era) are from memory"
 sectors: [gravity]

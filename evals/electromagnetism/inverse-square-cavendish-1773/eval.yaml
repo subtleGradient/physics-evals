@@ -53,5 +53,5 @@ status_quo_note: >
   dimensions q = d - 3.
 year: 1773
 discovered: 1773
-discovered_note: "Cavendish's null experiment, unpublished until 1879; Coulomb's torsion balance 1785 (from memory)"
+discovered_note: "Cavendish's globe within two hemispheres: the force 'cannot differ from that ratio by more than a fiftieth part' (Maxwell's introduction: ~/Uploads/21_archive-org-history-of-physics-computing/1879_Cavendish_electrical-researches_ed-Maxwell_ocr.txt, lines 2960-2964 of the OCR text; the experiment is listed under 1773 at line 2501); unpublished until 1879; Coulomb's torsion balance 1785 is from memory"
 sectors: [electromagnetism]

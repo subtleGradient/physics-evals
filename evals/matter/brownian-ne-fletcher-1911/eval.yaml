@@ -64,5 +64,5 @@ status_quo_note: >
   drop's unit of charge is the ion's.  The prediction is the input.
 year: 1911
 discovered: 1908
-discovered_note: "Perrin, Avogadro's number from the Brownian movement; with the charge on the same particle de Broglie 1909 and Fletcher 1911 (from memory)"
+discovered_note: "Perrin, 'the first careful test' of Einstein's equation on suspensions, giving N (Millikan, The Electron, p. 148 and the page before: ~/Uploads/13_archive-org-original-classic-papers/1917_Millikan_The-Electron_book_ocr.txt, lines 8712-8733 of the OCR text, which cite Comptes Rendus 1908; Fletcher's work of May 1911 at line 8865)"
 sectors: [thermal, electromagnetism]
