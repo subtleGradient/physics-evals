@@ -102,6 +102,24 @@ another nuclide. Because "not a listed line" cannot be checked for this sample, 
 annihilation line only (and dropped there by the hidden-line rule). This was decided after seeing that
 one result and before any theory was run.
 
+## Standings (2026-12-15)
+
+| row | verdict | what happens |
+|---|---|---|
+| status-quo | PASS, χ²/dof 0.16, closeness 100 % | m c² for the annihilation line, E − m c² and E − 2m c² for the escape peaks, E − E/(1 + 2E/mc²) for the edge, with the electron mass from CODATA. Residuals: −8 eV (annihilation), −19 and −19 eV (double escape), −60 and −95 eV (single escape), −1.5 keV (edge). |
+| compton-1923 | answers one case of six, the edge, and passes it | the kinematics of 1923 is the status quo's; it has no positron, so it declines the other five |
+| thomson-scattering | out of scope | a classical wave has no quanta; it declines with that reason |
+| every other row | out of scope | no row built on gravity, cosmology, nuclear structure or a medium says where these features lie |
+
+A χ²/dof of 0.16 for six cases would happen by chance about once in eighty tries if the errors were exact,
+so it was checked for a leak. There is none to find in the procedure: no theory sees the spectra, and a
+search window 15 keV wide cannot place a peak to 0.05 keV. Taken spectrum by spectrum, before averaging,
+the nine measurements give χ² = 6.4 for nine, which is ordinary; the three single-escape measurements
+of the 2614 keV line scatter by more than their errors (−0.09, +0.21, −0.30 keV), and the scaling of
+their mean for that, with the allowance on the edge, is what makes the six combined cases look too
+good. All six residuals are negative. Two known effects push that way (the binding of the annihilating
+electrons, the collection of the charge of a pair); the eval is not precise enough to claim either.
+
 ## Who is favoured
 
 The status quo, in two ways. The search windows are centred on its answers. And the energies of nuclear
