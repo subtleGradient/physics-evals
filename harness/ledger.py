@@ -95,6 +95,7 @@ def normal_claims(manifest):
         "unseen_share": (None if str(claims.get("energy_budget", "")).strip().lower() == "not addressed"
                          else float(sum(shares)) if shares else (0.0 if claims and not unseen else None)),
         "untested_predictions": [str(item) for item in (claims.get("untested_predictions") or [])],
+        "unexplained": [str(item) for item in (claims.get("unexplained") or [])],
         "source": claims.get("source") or claims.get("note"),
     }
 
@@ -137,6 +138,15 @@ def badges(rows, reference):
     def passes(count):
         return f"{count} firm pass" + ("" if count == 1 else "es")
 
+    def leaves(row):
+        """What a row that 'posits nothing unseen' itself lists as unexplained: the first entry, so that the badge does
+        not read as if nothing were missing (MOND's own review concedes a factor of two of mass in clusters)."""
+        listed = (row.get("claims") or {}).get("unexplained") or []
+        if not listed:
+            return ""
+        text = listed[0].split(" (from memory)")[0]
+        return "; it leaves unexplained: " + (text if len(text) <= 140 else text[:137] + "...")
+
     def mark(row):
         return "; a row built in this repository" if row.get("built_here") else ""
 
@@ -160,7 +170,7 @@ def badges(rows, reference):
           lambda row: f"its manifest lists {'faster-than-light influence allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
                       f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(row['claims'].get('unseen') or [])} unseen ingredient(s)")
     award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), mine(row)),
-          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{mark(row)}")
+          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{leaves(row)}{mark(row)}")
     def computed(row):
         """Firm passes computed by the row's own code (not run from a borrowed file, not a declared lower-order copy of
         the status quo's calculation).  A historical theory's pass counts here even where today's theory agrees with it."""
@@ -180,7 +190,7 @@ def badges(rows, reference):
     award("biggest IOU", [row for row in iou if row["claims"]["unseen_share"] > largest - 0.01], lambda row: (row["theory"] == reference, mine(row)),
           lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
     award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), mine(row)),
-          lambda row: f"posits nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{mark(row)}")
+          lambda row: f"posits nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{leaves(row)}{mark(row)}")
     award("most falsified", eligible, lambda row: row.get("FAIL", 0),
           lambda row: f"{row.get('FAIL', 0)} strict failures")
     award("most imported", answered, lambda row: (versus(row).get("imported_answers", 0) / max(1, versus(row).get("answers", 0)), versus(row).get("answers", 0)),
