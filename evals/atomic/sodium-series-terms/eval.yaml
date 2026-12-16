@@ -1,0 +1,81 @@
+id: atomic/sodium-series-terms
+title: Binding energies along the s, p, d and f series of neutral sodium, each asked from the two members below it (NIST ASD)
+question: >
+  A sodium atom (nuclear charge 11, ten electrons in the closed shells 1s2 2s2 2p6) has its eleventh electron
+  in the level labelled n, l, j.  The energies that remove that electron from two lower levels of the same
+  series (same l and j, smaller n) have been measured and are given.  How much energy removes it from the
+  level n, leaving the ion Na+ in its ground level?
+observable: atom.series_member_binding_energy
+era: einstein
+era_note: the series of the alkali spectra (Rydberg 1890, Ritz 1903) were the facts Bohr's atom of 1913 and the quantum mechanics of 1926 had to explain; the values are the modern compilation.
+inputs:
+  nuclear_charge: charge number Z of the nucleus (11)
+  core_electrons: number of electrons in the closed shells under the valence electron (10)
+  n: principal quantum number of the level asked for, as spectroscopists label it (3s is the ground level)
+  l: orbital angular-momentum label of the valence electron (0 = s, 1 = p, 2 = d, 3 = f)
+  j: total angular momentum J of the level (l + 1/2 or l - 1/2)
+  known_n_near: n of the nearest lower member of the same series with a measured energy
+  known_binding_ev_near: measured energy that removes the electron from that member, eV
+  known_n_far: n of the next lower measured member of the same series
+  known_binding_ev_far: measured energy that removes the electron from that member, eV
+outputs:
+  binding_energy_ev:
+    unit: eV
+    meaning: energy that removes the valence electron from the level (n, l, j) and leaves Na+ in its ground level
+    prior: {kind: loguniform, lo: 1.0e-3, hi: 1.0e+3}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    33 levels.  The error of each is the quadrature sum of four uncertainties printed in the file: of the level
+    asked for, of the ionization limit, and of the two levels given as known (4e-7 to 4e-6 eV, that is 5e-7 to
+    3e-5 of the binding energy).  The verdict is a band in chi-squared per degree of freedom and not a p-value:
+    the uncertainties are the compiler's, the file gives no covariance, and the error of the limit is common
+    to every target and every given energy.
+probes:
+  jitter: {inputs: [n], rel: 0.001, cases: 4}
+probes_note: >
+  Off-grid questions: the first member of each series whose tabulated value is bracketed (13s, 9p 3/2, 11d 5/2,
+  10f 7/2), asked from the two measured members below it.  They have no measured answer in the file.
+data:
+  - path: 08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv
+    root: uploads
+    sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
+    source: NIST Atomic Spectra Database ver. 5.12, levels of Na I in eV with uncertainties, as downloaded by the owner on 2026-12-15 (the HTML of the same query is next to it)
+    cite: "A. Kramida, Yu. Ralchenko, J. Reader and the NIST ASD Team (2024), NIST Atomic Spectra Database (ver. 5.12), doi:10.18434/T4W30F; primary source named by ASD for Na I: Sansonetti 2008 (not on this machine)"
+theory_laden:
+  - "What is measured.  Spectroscopy measures wavelengths of transitions.  A level list is a least-squares
+    adjustment of level energies to those wavelengths, and the ionization limit is not observed directly: it
+    is the convergence point of the series.  The file does not say how its limit (5.13907696 eV, references
+    L10921 and L9648, not on this machine) was obtained; if it came from fitting a series formula to levels
+    like these, then the targets (limit minus level) already contain that formula through the limit.  Its
+    printed uncertainty, 2.5e-7 eV, is inside every sigma."
+  - "Which levels count as measured: those without square brackets.  The Na I page does not explain the
+    brackets; the H I page of the same database and the same download does (interpolated, extrapolated or
+    fitted with Ritz-type formulas).  54 of the 67 rows 2p6 nl with n up to 12 and l up to 3 are
+    unbracketed.  Whether the compiler smoothed any unbracketed level with a series formula cannot be
+    checked from the file."
+  - "The label n.  It is the spectroscopist's, with 3s the ground level because 1s, 2s and 2p are full: a label
+    that comes from the shell model.  A theory that counts differently can use the order within the series;
+    the two given members carry their own n."
+  - "Unresolved doublets.  For 7d, 8d, 9d and every f level the file prints one value for both J.  It is asked
+    once (as J = l + 1/2) with the printed uncertainty; if the true splitting exceeds that uncertainty the
+    target is a blend."
+  - "Error model, fixed before any theory was run: target sigma = sqrt(u_level^2 + u_limit^2 + u_near^2 +
+    u_far^2), all four as printed.  The errors of the given energies are included with weight one although a
+    formula through two points can amplify or damp them; they share the error of the limit with the target,
+    which is counted once.  Many printed uncertainties (2.5e-6, 2.5e-7 eV) are a fixed number of units in the
+    last decimal of the eV listing and look like conversion rounding of a cm-1 table."
+  - "Isotope and nucleus.  Sodium has one stable isotope (23Na); hyperfine structure (below 1e-6 eV in excited
+    levels) is taken as averaged by the compiler.  No nuclear mass is given as an input: the given energies
+    of the same atom carry it."
+status_quo_note: >
+  Written before any row was run.  An ab initio calculation of these energies to the precision of the table
+  does not exist: many-body calculations of sodium reach about 1e-4 of a binding energy, the table 1e-6.  What
+  quantum mechanics does give is the form: outside the closed core the potential is Coulomb's, so the
+  quantum defect is a smooth function of the energy (quantum-defect theory), and two members fix its value
+  and its slope.  That is Ritz's formula of 1903.  The eval therefore favours, by existing, any row that uses
+  the two given energies, and among them the one with an energy-dependent defect; a row with no account of
+  the core (the valence electron sees a point charge +1) is expected far off for s and p and close for f.
+  No row was run before this file was committed, so whether the two-point Ritz extrapolation passes at
+  1e-6 eV was not known; the author expected it to fail low in the series and to come close high in it.
