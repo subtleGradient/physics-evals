@@ -7,6 +7,8 @@ question: >
   hydrogen's 3.4 eV for lithium; the measured value is 5.39 eV.
 observable: atom.valence_term_value
 year: 2024
+discovered: 1890
+discovered_note: "earliest of the species asked: the series limit of Li I (Kayser and Runge, Rydberg); the stripped ions Be II to C IV by Millikan and Bowen 1924, which is the next era (from memory)"
 sectors: [quantum]
 inputs:
   nuclear_charge: charge of the nucleus in units of e (3 to 6)

@@ -79,4 +79,6 @@ status_quo_note: >
   QED agrees with the measurements.  The status-quo theory here, truncated as described in
   atomic/hydrogen-levels, gives 1058.04 MHz against 1057.847(9) at n = 2: right to 2e-4 and 20 sigma off.
 year: 2010
+discovered: 1947
+discovered_note: "Lamb and Retherford, microwave resonance between 2S1/2 and 2P1/2 (from memory)"
 sectors: [quantum, electromagnetism]

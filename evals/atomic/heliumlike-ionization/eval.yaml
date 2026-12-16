@@ -77,4 +77,6 @@ status_quo_note: >
   As for atomic/hydrogenlike-ionization: the targets are the status quo's own best calculations, so this
   eval measures how far a given implementation or rival is from them, along Z.
 year: 2024
+discovered: 1925
+discovered_note: "earliest of the ions asked: the Li+ spectrum (Schueler, Werner, 1924-25); Be2+ to C4+ by Edlen and Ericson from 1930, which is the next era (from memory)"
 sectors: [quantum]

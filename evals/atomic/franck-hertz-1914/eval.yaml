@@ -8,6 +8,8 @@ question: >
   and the energy of that limit, how many volts lie between two neighbouring maxima of the current?
 observable: atom.collision_maxima_spacing
 year: 1914
+discovered: 1914
+discovered_note: "Franck and Hertz, the 4.9 V steps in mercury vapour; the scored measurement is the discovery (from memory)"
 sectors: [quantum, electromagnetism]
 inputs:
   resonance_line_air_wavelength_nm: wavelength in air of the resonance line of the vapour, nm (mercury, 253.6521; the vacuum wavelength is 0.030 % longer)

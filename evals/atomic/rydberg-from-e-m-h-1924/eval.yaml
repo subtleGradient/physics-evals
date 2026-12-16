@@ -58,4 +58,6 @@ status_quo_note: >
   1/(1 + m/M) for the motion of the proton.  With the inputs as given: 3.279e15 Hz, 0.3 per cent below the
   spectroscopic 3.2888e15.
 year: 1924
+discovered: 1890
+discovered_note: "the quantity asked, Rydberg's constant, from Rydberg's series formulae; Balmer's constant of 1885 is equivalent for hydrogen (from memory)"
 sectors: [quantum]

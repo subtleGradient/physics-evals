@@ -77,4 +77,6 @@ status_quo_note: >
   corrections through alpha^5 and beyond) agrees with the measurement within its uncertainty.  What the
   status-quo theory of this repository does and how close it gets is in the README.
 year: 2024
+discovered: 1919
+discovered_note: "Franck and Knipping, and Horton and Davies, electron impact, about 25 V; Franck and Hertz's 20.5 V of 1913 was an excitation; Lyman's series limit 1924 (from memory)"
 sectors: [quantum]

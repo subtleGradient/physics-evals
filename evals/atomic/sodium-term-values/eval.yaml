@@ -7,6 +7,8 @@ question: >
   is 13.6 eV / n^2 whatever l is; for sodium it is not (5.14 eV for 3s, 3.04 for 3p, 1.52 for 3d).
 observable: atom.valence_term_value
 year: 2008
+discovered: 1890
+discovered_note: "series limits and term values of sodium from Kayser and Runge's and Rydberg's series (Liveing and Dewar had the series from 1879) (from memory)"
 sectors: [quantum]
 inputs:
   nuclear_charge: charge of the nucleus in units of e (11)

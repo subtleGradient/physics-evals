@@ -6,6 +6,8 @@ question: >
   j = l + 1/2 minus that of the level with j = l - 1/2?  In hydrogen the level of higher j always lies higher.
 observable: atom.fine_structure_interval
 year: 2008
+discovered: 1814
+discovered_note: "Fraunhofer saw the yellow D line double; constant doublet intervals along the series by Hartley 1883 and Kayser and Runge 1890 (from memory)"
 sectors: [quantum]
 counts: false
 counts_note: >

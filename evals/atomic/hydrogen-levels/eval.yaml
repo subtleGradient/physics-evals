@@ -84,4 +84,6 @@ status_quo_note: >
   run time) and misses the levels by about 5e-5 cm^-1 (5e-10), which is many experimental sigma.  It says
   so through its stated uncertainty.
 year: 2010
+discovered: 1885
+discovered_note: "Balmer's series law for the four visible lines, whose wavelengths Angstrom had measured by 1868 (from memory)"
 sectors: [quantum]

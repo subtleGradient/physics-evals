@@ -8,6 +8,8 @@ question: >
   Zeeman triplet); the measured values run from 0.5 to 2.
 observable: atom.lande_g
 year: 2006
+discovered: 1897
+discovered_note: "Preston's anomalous Zeeman patterns (zinc, cadmium), a year after Zeeman; mercury's patterns by Runge and Paschen 1900-02, which is the next era (from memory)"
 sectors: [quantum, electromagnetism]
 inputs:
   nuclear_charge: 80 (mercury)

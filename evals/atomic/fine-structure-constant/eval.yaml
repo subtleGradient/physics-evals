@@ -50,4 +50,6 @@ status_quo_note: >
   that a claimed derivation of alpha has a place where it is checked structurally (is it circular?) and
   numerically (to 1.6e-10).
 year: 2022
+discovered: 1916
+discovered_note: "Sommerfeld read the constant off the measured fine-structure splittings (Paschen's He+ lines); e, h and c separately give it from 1900-1913 (from memory)"
 sectors: [quantum, electromagnetism]
