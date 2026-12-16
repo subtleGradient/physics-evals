@@ -1,0 +1,56 @@
+id: particle/gauge-coupling-unification
+title: The strong coupling at the Z mass from the other two gauge couplings, if the three meet
+question: >
+  The electromagnetic, weak and strong forces have three coupling strengths, which change with energy.
+  Suppose they become one force at some high energy, so that the three strengths meet there.  Given the
+  electromagnetic coupling and the weak mixing angle measured at the Z mass, how strong must the strong
+  coupling be at the Z mass?  A theory that does not assume unification has nothing to answer.
+observable: unification.alpha_s
+inputs:
+  alpha_inverse_mz: inverse of the electromagnetic coupling at the Z mass, MS-bar scheme, five quark flavours (PDG 2024)
+  sin2_theta_w_mz: sine squared of the weak mixing angle at the Z mass, MS-bar scheme (PDG 2024)
+  z_mass_gev: mass of the Z boson, GeV, the scale at which the two couplings are given
+outputs:
+  alpha_s_mz:
+    unit: "1"
+    meaning: strong coupling alpha_s at the Z mass, MS-bar scheme, five flavours
+    prior: {kind: loguniform, lo: 0.01, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [alpha_inverse_mz, sin2_theta_w_mz, z_mass_gev], rel: 0.001, cases: 1}
+data:
+  - path: data/pdg-rpp-typed/gauge_couplings_mz.yaml
+    sha256: 0d8a80c5fe81fb7c041977f4a70e7cffd923243410a3cc6b696330ff66e72749
+    source: typed from PDG review PDFs on the owner's machine (file, page and sentence per number inside)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10, pp. 186 and 188; PDG QCD review, 2025 update, Eq. (9.25), p. 42"
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "Nobody measures alpha_s.  The target, 0.1180 +- 0.0009, is the PDG's world average of the one parameter of
+    perturbative QCD that makes QCD calculations agree with many measured rates and shapes, and of lattice QCD
+    determinations; the error is the PDG's own combination (an unweighted average of sub-field averages)."
+  - "The two inputs are not raw measurements either.  The mixing angle 0.23129 +- 0.00004 is the result of the
+    Standard Model's global fit to all electroweak data, in the MS-bar scheme; it uses the Standard Model's
+    radiative corrections and the measured top and Higgs masses, and depends weakly on alpha_s itself.  The
+    coupling 1/127.930 is alpha at zero momentum run to the Z mass with computed leptonic loops and a hadronic
+    contribution taken from e+ e- -> hadrons data.  A theory with new light particles would extract slightly
+    different values from the same measurements; the shift is far below the differences this eval resolves."
+  - "Scheme.  All three numbers are MS-bar with five flavours.  A supersymmetric calculation is properly done in
+    the DR-bar scheme; the conversion changes the answer by about one part in a thousand, below the target's error."
+  - "Error model.  Gaussian with the PDG error of the target.  The errors of the two inputs, propagated through
+    one-loop unification, move the answer by about 0.00015, a sixth of the target's error; they are not added."
+  - "The question presupposes unification.  That is a hypothesis, not an observation, and the eval measures
+    a theory's consistency with its own hypothesis.  A theory that unifies nothing scores nothing here, which is
+    not a failure of that theory."
+  - "Who is favoured by this eval existing: supersymmetric grand unification, whose best-known quantitative
+    success this is.  It was added on 2026-12-15 by someone who knew the measured alpha_s and knew which particle
+    contents hit and miss it.  The evals on which low-energy supersymmetry does badly (superpartner searches,
+    proton decay, direct detection) are not in the repository; see docs/WISHLIST_alternatives.md."
+status_quo_note: >
+  The Standard Model does not assume that its three gauge couplings meet; alpha_s is one of its inputs.  The
+  status-quo theory has nothing to answer here: out of scope, no unification is assumed.
