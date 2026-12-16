@@ -29,11 +29,11 @@ Conventions:
 | `matterwave.two_slit_fringes` | `slit_width_m`, `slit_separation_m`, `kinetic_energy_ev`, `particle` (label) | `single_slit_fwhm_over_fringe_spacing` = width at half maximum of the one-slit pattern over the spacing of the two-slit maxima; 0 if there are no fringes | quantum/double-slit-electrons |
 | `matterwave.grating_first_order_angle` | `mass_u`, `speed_m_s`, `grating_period_m` | `first_order_angle_rad`; 0 if the grating only casts a shadow | quantum/molecule-diffraction |
 | `photon.scattered_wavelength_shift` | `incident_wavelength_m`, `scattering_angle_deg` | `wavelength_shift_m` = scattered minus incident wave-length | quantum/compton-shift |
-| `photoelectric.stopping_potential_difference` | `frequency_low_hz`, `frequency_high_hz`, `irradiance_w_m2` (the same at both frequencies), `measurement` (label) | `stopping_potential_difference_v` = stopping potential at the higher frequency minus that at the lower | quantum/photoelectric-h |
+| `photoelectric.stopping_potential_difference` | `frequency_low_hz`, `frequency_high_hz`, `irradiance_w_m2` (the same at both frequencies) | `stopping_potential_difference_v` = stopping potential at the higher frequency minus that at the lower | quantum/photoelectric-h |
 | `electron.inelastic_collision_spacing` | `resonance_wavelength_m` (resonance line of the vapour) | `current_maxima_spacing_v` = volts between neighbouring maxima of the collector current | quantum/franck-hertz |
-| `atom.beam_magnetic_deflection` | `orbital_l`, `spin_s`, `total_j` (quantum numbers of the ground level), `photograph` (label) | `number_of_beams`; `repelled_beam_moment_bohr_magnetons` = moment component along the field that gives the mean deflection of the repelled atoms | quantum/stern-gerlach |
+| `atom.beam_magnetic_deflection` | `orbital_l`, `spin_s`, `total_j` (quantum numbers of the ground level) | `number_of_beams`; `repelled_beam_moment_bohr_magnetons` = moment component along the field that gives the mean deflection of the repelled atoms | quantum/stern-gerlach |
 | `atom.lande_g_factor` | `orbital_l`, `spin_s`, `total_j` (the term label and J), `level` (label) | `g_factor` = sublevel spacing over (Bohr magneton × field) | quantum/zeeman-lande-g |
-| `hall.quantized_resistance` | `plateau_index` (integer), `laboratory` (label) | `hall_resistance_ohm` | quantum/quantum-hall |
+| `hall.quantized_resistance` | `plateau_index` (integer) | `hall_resistance_ohm` | quantum/quantum-hall |
 | `hall.plateau_resistance_difference` | `material_a`, `material_b` (labels), `plateau_index_a`, `plateau_index_ratio_b_over_a` (1 in the experiment; the null handle) | `relative_resistance_difference` = [R_H(A) − R_H(B)]/R_H(A) | quantum/quantum-hall-universality |
 
 Conventions of this section:
