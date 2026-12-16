@@ -350,6 +350,37 @@ over all directions is zero, and for an orbit whose plane contains the Galactic 
 about 7 × 10⁻¹⁵ m/s² at Saturn, inside that eval's interval. The eval does not give the orientation, so the
 answer stays the direction-averaged one; the quadrupole is tested, and fails, in its own eval.
 
+## Addendum 4: two photons on a beam splitter, and four more refusals (written 20:40 PST, before opening the evals)
+
+I have seen the ids and observable names only: `quantum/hom-quantum-dot` (photon.pulse_train_interference),
+`quantum/millikan-charge-quantization`, `mechanics/hist-pendulum-collisions`, `mechanics/pipe-friction-oregon`,
+`thermal/hist-ion-diffusion-charge`.
+
+**Two-photon (Hong–Ou–Mandel) interference.** This one tests a statement of the fork, so it is answered. In the
+fork light is a wave of the medium (K1) and a quantum ħω is taken from it whole at one place (Q0). For the
+quantum to be in one place the fork has only de Broglie's guidance, which it already asserts for matter waves:
+each quantum goes where the local wave is strong. Two pulses of equal form and a relative phase φ that differs
+from pair to pair meet on a balanced beam splitter. The wave leaves by the two ports with intensities
+(1 ± cos φ)/2, each quantum is guided by it independently, and the chance that the two leave by different ports is
+2 (1 + cos φ)(1 − cos φ)/4 = sin²φ/2, on average **1/4**, against 1/2 for pulses that do not overlap. So the
+coincidence dip has a visibility of **one half**: the bound of every classical-wave account. Quantum mechanics
+gives a dip to zero for identical photons (visibility 1).
+
+- Answer the fork gives: the coincidence probability of overlapping identical pulses is half of that of
+  non-overlapping ones (visibility 1/2), in whatever form the eval asks it; expected FAIL, because I know that
+  semiconductor sources show dips well beyond one half.
+- Whose: the fork's inference (a local medium with waves and guided quanta); the number is the classical-wave
+  bound and will coincide with any row that answers it.
+- Kill condition: a visibility above 1/2 with the detectors' time resolution better than the pulse length. Met,
+  to my knowledge.
+- A local model with variables shared between the two photons could do better (there are no settings here, so
+  Bell's theorem does not forbid it); the fork has no such mechanism and does not invent one.
+
+**Declined**: the integrality of charges on oil drops (the unit of charge is an input of the model: one α between
+unit defects; that charge comes in whole units is asserted, not derived, ROADMAP step E2); collisions of pendulums
+(Newton's laws, typed in); friction in pipes and the ratio of ion drift to diffusion (no theory of fluids or of
+statistical mechanics of matter in K1–K7).
+
 ## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
 
 | | finding | what was done |
