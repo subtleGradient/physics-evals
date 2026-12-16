@@ -418,5 +418,5 @@ thermal/hist-mechanical-equivalent, thermal/hist-steam-specific-heat.
 | devices (preview) | none counted | 3 of 4 | hist-coupled-circuit-wavelengths |
 | galaxies, gravity, matter | none counted that it answers | 2 of 3 | wide-binaries |
 
-  Counted: 29 PASS, 1 TENSION, 1 FAIL of 31 answered. Shown: 27 PASS and 13 not, of 40 answered. The sorting
+  Counted: 29 PASS, 1 TENSION, 1 FAIL of 31 answered. Shown: 27 PASS and 14 not, of 41 answered. The sorting
   of finding 5 is still there, and the page now prints the selected part of every count.
