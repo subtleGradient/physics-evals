@@ -10,6 +10,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `constants.proton_electron_mass_ratio` | none | `ratio` = m_p/m_e | atomic/proton-electron-mass-ratio |
 | `atom.muonic_lamb_shift` | `nuclear_charge`, `nuclear_mass_mev`, `lepton_mass_mev` (the bound lepton: a muon), `nuclear_charge_radius_fm` (as measured with electrons) | `lamb_shift_mev` = E(2P₁/₂) − E(2S₁/₂), hyperfine centroids, meV | atomic/muonic-lamb-shift |
 | `nucleus.charge_radius_electron_probe` | `nuclear_charge`, `mass_number`, `radius_from_muonic_atom_fm`, `method` ("electron-scattering", "hydrogen-spectroscopy", "deuterium-spectroscopy", "isotope-shift-with-muonic-proton"); for scattering also `q2_min_gev2`, `q2_max_gev2` | `charge_radius_fm`: the rms charge radius that the electron-based method measures | atomic/proton-radius, atomic/deuteron-radius (views, not counted) |
+| `atom.k_alpha_xray` | `nuclear_charge` (Z; neutral atom with a vacancy in the K shell), `mass_number` (uranium only) | `k_alpha1_ev` = energy of the K-L3 line, or `k_alpha_splitting_ev` = K-L3 minus K-L2; each case asks for one | atomic/xray-k-lines |
 
 Conventions:
 
