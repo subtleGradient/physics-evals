@@ -12,6 +12,11 @@ which puts it inside Leggett's class as well; the bound of that class, 4 - (4/pi
 et al. 2007, Eq. 9, as cited by the row 'leggett-nonlocal-realism', whose law this cell is), is the answer.
 A wave takes both arms of an interferometer whenever the last beam splitter is
 put in, so the fringe visibility is 1 with it and 0 without, early choice or late.
+The same wave divides at every beam splitter, so two detectors behind one click together at least as often
+as chance (the zero-delay coincidence fraction is at least 1) and two pulses that meet on a beam splitter
+leave at least half of the chance coincidences.  Those two bounds are worked out in the row
+'classical-wave-light' (its postulate W1: a detector responds to the intensity that falls on it) and are
+borrowed from it (LEDGER.md, late entries).
 
 A FLOW WITHOUT SPIN (P8).  One matter excitation is an irrotational flow with a compact phase.  Behind two
 slits its density has fringes, and the width of the one-slit pattern over the fringe spacing is a number of
@@ -25,6 +30,7 @@ from pe_theory import borrow, observable
 from scipy.optimize import brentq
 
 borrow("local-hidden-variables", "modules/local_models.py", only=["bell.chsh", "bell.ch_ratio", "ghz.four_photon"])
+borrow("classical-wave-light", "modules/coincidences.py", only=["photon.zero_delay_coincidences", "photon.pulse_train_interference"])
 
 
 @observable("bell.leggett")

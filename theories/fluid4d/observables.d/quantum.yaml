@@ -1,7 +1,9 @@
 # The quantum-era laboratory, answered from two statements written in LEDGER.md before the evals were read:
 # (1) P1 with P4: a local classical medium, so Bell's bounds hold; the explicit models that reach them are
 #     Bell's and are borrowed from the row local-hidden-variables; Leggett's bound is the law of the row
-#     leggett-nonlocal-realism, written again in one line;
+#     leggett-nonlocal-realism, written again in one line; light is a wave of that medium and divides at every
+#     beam splitter, so the coincidence bounds of a classical wave hold; they are worked out in the row
+#     classical-wave-light and borrowed from it (LEDGER.md, late entries after review);
 # (2) P8: one matter excitation is a flow without spin.
 # Every cell that differs from quantum mechanics here is expected to fail, and the failures are the result.
 # Declined (not listed): the photoelectric effect, Compton scattering and Kaufmann's experiment (they need the
@@ -9,6 +11,7 @@
 # diffraction of molecules, photon attenuation.
 borrows:
   local-hidden-variables: [modules/local_models.py]
+  classical-wave-light: [modules/coincidences.py]
 observables:
   bell.chsh: {status: derived, module: modules/quantum.py, from: [P1, P4, "Bell 1964"], borrows: local-hidden-variables, note: "a local medium: Bell's sign model, which reaches the bound 2"}
   bell.ch_ratio: {status: derived, module: modules/quantum.py, from: [P1, P4, "Clauser and Horne 1974"], borrows: local-hidden-variables, note: "a local medium: the ratio is at most 1; answered as 1"}
@@ -19,3 +22,5 @@ observables:
   atom.beam_magnetic_deflection: {status: derived, module: modules/quantum.py, from: [P8], note: "a flow without spin: 2l + 1 beams, one undeflected beam for l = 0"}
   atom.lande_g_factor: {status: derived, module: modules/quantum.py, from: [P8], note: "orbital magnetism only: g = 1, or no splitting for l = 0"}
   magnet.gyromagnetic_g_factor: {status: derived, module: modules/quantum.py, from: [P8], note: "orbital magnetism only: g' = 1"}
+  photon.zero_delay_coincidences: {status: derived, module: modules/quantum.py, from: [P1, P4, "W1 of classical-wave-light: a detector responds to the intensity that falls on it"], borrows: classical-wave-light, note: "a wave divides at a beam splitter: the zero-delay coincidence fraction is at least 1 and at least the fractions one and two periods away; answered at that bound.  Expected to fail (LEDGER.md, late entries)"}
+  photon.pulse_train_interference: {status: derived, module: modules/quantum.py, from: [P1, P4, "W1 of classical-wave-light"], borrows: classical-wave-light, note: "two wave pulses on a beam splitter leave at least half of the chance coincidences at zero delay and do not lower the peaks one period away; answered at the bound.  Expected to fail (LEDGER.md, late entries)"}

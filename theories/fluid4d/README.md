@@ -12,7 +12,9 @@ Starobinsky's result (since this version with the number of e-folds computed fro
 histories instead of typed); and (c), new in this version, the failures that follow from taking the
 reading at its word. A classical medium is local, so the row answers the Bell tests with Bell's bound and
 fails them (29.8σ on `quantum/bell-chsh`, 101σ on `quantum/ghz-mermin`); a flow has no spin, so it fails
-Stern–Gerlach, the anomalous Zeeman effect and the gyromagnetic factor. Version 0.5 was made by removal:
+Stern–Gerlach, the anomalous Zeeman effect and the gyromagnetic factor; its light is a wave that divides at
+every beam splitter, so it fails the two photon-counting evals (389σ on `quantum/hom-quantum-dot`, 9340σ on
+`quantum/photon-antibunching`; cells added after review, see "Known failures and gaps", item 10). Version 0.5 was made by removal:
 the liquid drop, the atoms beyond one body, and the galaxy law of version 0.4, which contradicted the
 model's own dark component, are gone. The row covers less than 0.4 did and no longer contradicts itself.
 
@@ -39,6 +41,14 @@ The board moved under the comparison: reviewers uncounted three evals this model
 code (`electromagnetism/michelson-morley` and two of the dynamics pack) and a new counted eval was
 added and passed (`cosmology/supernova-time-dilation`). On the final counted set version 0.4 would have
 24 firm passes and version 0.5 has 25. No removal cost a firm pass.
+
+**Not in the table (added 2026-12-15 at 20:57 PST, after review).** Two cells were added after the run the table
+is from: `quantum/photon-antibunching` and `quantum/hom-quantum-dot`, both FAIL, both on evals that are
+shown and not counted, both answered with one borrowed file
+(`classical-wave-light/modules/coincidences.py`). The counted numbers in the table do not move. The
+description length grows by the borrowed file and the two manifest lines, the "all evals" line gains two
+FAILs and loses two declines, and the imported share stays 1.00; the row was not re-run as a whole after the
+change, so the new totals are not printed here.
 
 Read next: [LEDGER.md](LEDGER.md) (what the postulates predict, written before the new evals were read,
 with kill conditions, and predictions for measurements not yet made: the primordial tensor ratio, no
@@ -117,6 +127,7 @@ shift; the two-electron Schrödinger equation; the liquid drop.)
 | P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions). N is computed from the measured amplitude of the fluctuations and today's black body, between two bounds on when the breathing mode's energy became heat: instantly (N = 55.9 at 0.05/Mpc) or as late as nucleosynthesis allows (41.8). The relation between N and the field is the exact homogeneous solution, integrated in `modules/inflation.py`. The answer is the middle, n_s = 0.9595 ± 0.0060 and r = 0.0041 at 0.002/Mpc. Starobinsky's result. | derived in slow roll; the amplitude is consumed | `cosmology/planck2018-primordial` |
 | P1, P4 | **The model is a local classical field theory.** For two systems measured far apart Bell's bounds hold: CHSH at most 2, the Clauser–Horne ratio at most 1, the local limits for four photons. Light is a wave with a definite polarization passed by Malus's law, which is inside Leggett's class too. | derived; the explicit local models are Bell's, borrowed from `local-hidden-variables` | `quantum/bell-*`, `ghz-mermin`, `leggett-inequality`: **fail** |
 | P4 | A wave takes both arms of an interferometer; the visibility depends on the final configuration only. | derived; the same answer as the status quo's | `quantum/delayed-choice` |
+| P1, P4 | **The same wave divides at every beam splitter.** Two detectors behind one beam splitter click together at least as often as chance: the zero-delay coincidence fraction is at least 1 (the mean of the squared intensity over the square of its mean). Two pulses that meet on a beam splitter leave at least half of the chance coincidences, and the peaks one period away are not lowered. | derived, given that a detector responds to the intensity on it (W1 of `classical-wave-light`, whose calculation this is, borrowed) | `quantum/photon-antibunching`, `quantum/hom-quantum-dot`: **fail** |
 | P8 | One-electron levels E_n = −μc²(Zα)²/2n², the same for every l and j. Fringes behind two slits. | postulated; Bohr's and Schrödinger's formula | `atomic/hydrogen-*` (strict FAIL: no fine structure, no Lamb shift), `quantum/double-slit-electrons` |
 | P8 | **A flow has no spin.** Its only magnetic moment is orbital: gyromagnetic factor 1, one undeflected beam for an atom with l = 0, g = 1 or no splitting for every level in a magnetic field. | derived from P8 | `quantum/stern-gerlach`, `quantum/zeeman-lande-g`, `electromagnetism/barnett`: **fail** |
 
@@ -149,6 +160,7 @@ about version 0.4 and about nothing this row answers.
 | `bell.chsh`, `bell.ch_ratio`, `ghz.four_photon` | `quantum/bell-*`, `ghz-mermin` | derived (locality) | `local-hidden-variables`' models, borrowed |
 | `bell.leggett` | `quantum/leggett-inequality` | derived | one own line; the law of the row `leggett-nonlocal-realism` |
 | `interference.delayed_choice`, `matterwave.two_slit_fringes` | `quantum/delayed-choice`, `double-slit-electrons` | derived; postulated (P8) | own lines; the status quo's physics |
+| `photon.zero_delay_coincidences`, `photon.pulse_train_interference` | `quantum/photon-antibunching`, `hom-quantum-dot` | derived (a wave divides) | `classical-wave-light`'s bounds, borrowed |
 | `atom.beam_magnetic_deflection`, `atom.lande_g_factor`, `magnet.gyromagnetic_g_factor` | `quantum/stern-gerlach`, `zeeman-lande-g`, `electromagnetism/barnett` | derived from P8 | own; the answers of a flow without spin |
 | `atom.level_energy`, `atom.ionization_energy` (one electron) | `atomic/hydrogen-*`, `hydrogenlike-ionization` | postulated | own lines; Bohr's and Schrödinger's formula, the same cells as `bohr` and `quantum-mechanics` |
 
@@ -280,6 +292,25 @@ from `results/fluid4d/`.
 9. **Two ledger entries were wrong before any eval was opened and were corrected after review**: the
    photoelectric slope and the Compton shift were first listed as answered; both need the charge
    coupling that went with P9, and are declined.
+10. **Failures taken on the quantum pack after review: light that is a wave divides at every beam
+    splitter.** The ledger said at 19:44, under `quantum/delayed-choice`, that a classical wave "gives
+    coincidences between the two outputs where single photons give none" and that "an anticorrelation
+    parameter below 1 for single photons kills P4 as written". Two evals added later ask exactly that, and
+    the row had no cell on either while it kept its PASS on delayed choice (the reviewer's finding F5).
+    The cells were added by a second builder, ledger entry first (commit 76a713a), with the bounds of the
+    row `classical-wave-light`, borrowed; run of 2026-12-15 at 20:55 PST, these two evals only:
+    - `quantum/photon-antibunching` (shown, not counted): **FAIL, 9340σ**, closeness 0.8%. Answered 1.021
+      and 1.008 for the zero-delay coincidence fraction; 0.0214 ± 0.0001 and 0.0233 ± 0.0007 are measured.
+    - `quantum/hom-quantum-dot` (shown, not counted): **FAIL, 389σ** (388.7), closeness 2.2%. Answered
+      0.504 for the zero-delay fraction and 1.004 for the peaks one period away; 0.0364 ± 0.0012 and
+      0.767 ± 0.006 are measured.
+
+    Both verdicts are the ledger's. The PASS on `quantum/delayed-choice` stands, and is worth what it
+    says: that eval asks for the visibility and gives the anticorrelation of single photons as an input;
+    the input is what these two evals measure and what this model cannot produce. The failure is
+    `classical-wave-light`'s, to the digit; it is this model's because P4 makes light a wave of a
+    classical medium. One assumption comes with the borrow and is not in P1–P8: that a detector responds
+    to the intensity that falls on it (the model has no account of charge, so none of a detector).
 
 ## What remains to be tuned, and what is invoked
 
@@ -359,6 +390,12 @@ new firm pass; the fixture `_patchwork` landed at 76% with 252. All of it was re
 
 **0.3.** P7 (R² term, primordial tilt), P8 in its non-relativistic form; see
 [journal/0004](../../journal/0004-a-continuum-model-by-invalidation.md).
+
+**0.5, late cells (2026-12-15, 20:55 PST, by a second builder after the final review).** Reviewer's finding
+F5: the ledger's delayed-choice entry predicts a failure on anticorrelation, and two evals that test it had
+no cell. LEDGER.md gained a late entry first (commit 76a713a); then `photon.zero_delay_coincidences` and
+`photon.pulse_train_interference` were borrowed from `classical-wave-light`: FAIL at 9340σ and FAIL at
+389σ, as expected.
 
 ## References
 
