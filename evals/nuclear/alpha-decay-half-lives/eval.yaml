@@ -94,5 +94,5 @@ status_quo_note: >
   with a radius rule, reproduces the trend to a factor of a few; modern semi-empirical formulae with four
   to six fitted coefficients (Viola-Seaborg, Royer, the universal decay law) reach 0.2 to 0.4 dex;
   microscopic calculations of the preformation of the alpha particle exist for a few nuclei near 212Po.
-era: nuclear
-era_note: "Geiger and Nuttall 1911 found the regularity; Gamow, and Gurney and Condon, explained it in 1928 as tunnelling: the first application of quantum mechanics to the nucleus.  Placed in the nuclear era because the question is about nuclei; the physics that decided it is of 1928."
+era: einstein
+era_note: "Geiger and Nuttall found the regularity in 1911; Gamow, and Gurney and Condon, explained it in 1928 as tunnelling, the first application of quantum mechanics to the nucleus.  The physics that decided the question is of 1928, so the era is einstein (1895-1930) although the subject is nuclei (changed from 'nuclear' on the reviewer's note, before any theory was run)."

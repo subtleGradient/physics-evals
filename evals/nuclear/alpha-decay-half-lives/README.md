@@ -56,7 +56,11 @@ these numbers, and we knew that when we built it (`selected_for` names the rows 
 The choice of even-even nuclei favours simple barrier formulae over the full problem. A theory without a
 barrier-penetration mechanism is not harmed by declining; it is harmed only if it answers.
 
-**Known weaknesses.** The half-lives and branches are evaluations, not single measurements. The total alpha
+**Known weaknesses.** Q is an input and carries most of the 32.7 decades, and the prior is 40 decades wide:
+closeness will be high for any barrier formula and also for a straight line fitted to the data (the
+empirical Geiger–Nuttall law). Closeness therefore does not by itself show that a row has the mechanism; the
+size of the residual in decades does, and a row with coefficients fitted on the dev split shows as
+in-sample there and is to be read on the holdout (reviewer's note, added before any theory was run). The half-lives and branches are evaluations, not single measurements. The total alpha
 half-life includes decays to excited states of the daughter (up to about 30 percent of decays in deformed
 actinides), which the question does not separate. Q is an atomic mass difference; electron screening is
 left to the theory. Q comes largely from alpha-particle energies, so the input is not independent of the
