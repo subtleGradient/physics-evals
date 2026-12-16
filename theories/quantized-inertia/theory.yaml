@@ -40,7 +40,12 @@ claims:
     - "The rotation anomaly of galaxies grows with redshift, v^4 = 2 G M c^2 (1 + z) / Theta_now (1709.04918 Eq. 12, p. 5): decided by the baryonic Tully-Fisher relation of rotation-supported galaxies at z = 1 to 2 with measured gas masses"
     - "No acceleration below 2 c^2 / Theta exists; disc galaxies have a minimum apparent mass of 1.1e9 solar masses (1004.3303, abstract): decided by rotation curves of isolated dwarf galaxies below that mass"
     - "A particle in a cyclotron gains inertia when radiation at its Unruh wavelength is supplied (1004.3303, abstract): decided by that experiment; none reported in the papers here"
-    - "Wide binary stars orbit faster than Newton and than MOND predict (McCulloch and Lucio, arXiv:1908.01434, abstract): decided by Gaia wide binaries with separations above about 7000 AU"
+  untested_note: >
+    no longer listed as untested: "wide binary stars orbit faster than Newton and than MOND predict" (McCulloch and
+    Lucio, arXiv:1908.01434, abstract; decided by Gaia wide binaries).  TESTED on this board since 2026-12-15 with the
+    paper's printed Eq. 13 on two reductions of Gaia wide binaries, both disputed and shown, not counted: FAIL on
+    galaxies/wide-binaries-banik2024 (+1.16 dex predicted where no boost is measured) and FAIL on
+    galaxies/wide-binaries-chae2023 (+0.10 and +0.47 dex predicted, two to three times the measured boost).
 observables:
   galaxy.radial_acceleration:
     status: derived

@@ -125,7 +125,7 @@ every other block is its row author's.
 | [mond-simple-mu](#mond-simple-mu) † | alternative | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [multiple-point-principle](#multiple-point-principle) † | alternative | forbidden | 3+1 | real | no share stated | 3 | 2 |
 | [pilot-wave](#pilot-wave) | alternative | allowed | 3+1 | real | no share stated | 3 | 1 |
-| [quantized-inertia](#quantized-inertia) | alternative | unspecified | 3+1 | unspecified | no share stated | 1 | 4 |
+| [quantized-inertia](#quantized-inertia) | alternative | unspecified | 3+1 | unspecified | no share stated | 1 | 3 |
 | [regge-simple-pole](#regge-simple-pole) † | alternative | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
 | [rh-ct](#rh-ct) † | alternative | forbidden | 3+1 | unspecified | 95.6% | 1 | 0 |
 | [starobinsky-inflation](#starobinsky-inflation) † | alternative | forbidden | 3+1 | real | no share stated | 1 | 1 |
@@ -844,7 +844,7 @@ Kind: alternative.
   - The rotation anomaly of galaxies grows with redshift, v^4 = 2 G M c^2 (1 + z) / Theta_now (1709.04918 Eq. 12, p. 5): decided by the baryonic Tully-Fisher relation of rotation-supported galaxies at z = 1 to 2 with measured gas masses.
   - No acceleration below 2 c^2 / Theta exists; disc galaxies have a minimum apparent mass of 1.1e9 solar masses (1004.3303, abstract): decided by rotation curves of isolated dwarf galaxies below that mass.
   - A particle in a cyclotron gains inertia when radiation at its Unruh wavelength is supplied (1004.3303, abstract): decided by that experiment; none reported in the papers here.
-  - Wide binary stars orbit faster than Newton and than MOND predict (McCulloch and Lucio, arXiv:1908.01434, abstract): decided by Gaia wide binaries with separations above about 7000 AU.
+  - Note: No longer listed as untested: "wide binary stars orbit faster than Newton and than MOND predict" (McCulloch and Lucio, arXiv:1908.01434, abstract; decided by Gaia wide binaries). TESTED on this board since 2026-12-15 with the paper's printed Eq. 13 on two reductions of Gaia wide binaries, both disputed and shown, not counted: FAIL on galaxies/wide-binaries-banik2024 (+1.16 dex predicted where no boost is measured) and FAIL on galaxies/wide-binaries-chae2023 (+0.10 and +0.47 dex predicted, two to three times the measured boost).
 - Source: M. E. McCulloch, arXiv:1709.04918 and arXiv:1004.3303 (both in ~/Uploads/01b_arxiv-outsider-toes/quantized-inertia); page numbers below are of those PDFs.
 
 ### regge-simple-pole
@@ -1155,13 +1155,13 @@ Kind: continuum. Built in this repository.
 - Unseen (95.3%):
   - the medium's conserved excitation, the one dark component (Omega_m fitted, less the baryon density the cosmology evals supply): **24.8%**
   - the medium's equilibrium tension Lambda (1 - Omega_m, fitted): **70.5%**
-  - the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum
+  - the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum; its Yukawa term in Newton's law has a range of 6e-29 m (1.3e-24 to 2.7e-33 m over the postulated e-folds) and is not observable on any bench
 - Untested predictions:
   - The dark component is conserved, so a galaxy's halo is gathered from its surroundings: the lensing acceleration relation must fall below the response law beyond a mean radius r_h with r_h * sum(n v_f^2) <= (3/8 pi) Omega_d H0^2 = 140 (km/s)^2/Mpc^2, n and v_f the number density and flat speed of galaxies (derivations/07). MOND has no such budget and a halo model has its own profile. Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
   - A0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at z > 1 sits at (G M_bar a0)^(1/4) with today's a0. The flat part is untested. The peak speeds of the KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43), and the rule this row wrote before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is the consistent comparison. Decided further by rotation curves that reach the flat part at z > 1, with measured gas masses.
   - In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1 to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07). Decided by mass profiles of clusters with their gas masses. Expected to FAIL: MOND-like laws are known to fall short in clusters (literature, from memory; no cluster data on this machine).
   - Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50). This is Starobinsky's prediction, not this model's own. Decided by B-mode polarization of the microwave background at a sensitivity of 0.001; here only an upper limit is scored.
-  - Note: Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict.
+  - Note: Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict. The Yukawa term of P7 (strength 1/3, range 6e-29 m; modules/short_range.py) is not listed: it is every R^2 action's term at Starobinsky's scale, and no measurement could decide it (torsion balances reach 4e-5 m).
 - Source: Our reading of this row's own postulates (README.md); the model was built in this repository and has no other author.
 
 ### liquid-drop

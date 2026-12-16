@@ -107,6 +107,15 @@ figure: about +1.2 dex against −0.004 ± 0.009). Chae measures a boost of 0.05
 reviewer's figures for the row are +0.10 and +0.47 dex, so FAIL there as well. If the run disagrees with these
 figures the module is wrong or the reviewer's arithmetic is, and that is said below.
 
+**Result** (2026-12-15 21:12 PST, `./pe run -t quantized-inertia -e "galaxies/wide-binaries-*" --no-probes --no-board`):
+the module returns +1.156 dex on Banik 2024 and +0.101, +0.470 dex on Chae's two bins, the reviewer's figures to the
+digits he gave. FAIL on both: χ²/dof 1.6 × 10⁴ (125σ) and 162 (17.8σ). The expectation held. Both evals are disputed
+reductions of the same Gaia stars and are shown, not counted, so no total of the row moves; what changes is that the
+claims block no longer lists wide binaries as untested. What this does and does not show: the printed formula has no
+external-field term and assumes equal masses, and it is the authors' own (their Fig. 1 compares it with 83 binaries
+of Gaia DR2 and finds agreement); against either later reduction it predicts far too large a boost, most of all
+where the two reductions disagree least with it, at the widest separations.
+
 ## Why the lensing cells are out of scope, and what that hides
 
 Version 0.1 of this row answered the three uncounted weak-lensing evals

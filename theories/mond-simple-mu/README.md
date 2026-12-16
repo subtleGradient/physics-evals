@@ -41,3 +41,19 @@ two (Banik et al. 2024, Table 4, print 1.42 against 1.37 at their a₀, as typed
 in `theories/mond/derivations/check_external_field.py`), so FAIL on Banik 2024,
 which measures no boost (mond: FAIL at 13.8σ), and at least TENSION on Chae 2023
 (mond: 3.5σ). These are this row's own inconvenient evals; nothing is tuned.
+
+**Result** (2026-12-15 21:12 PST, without probes, not the board). Saturn:
+Q₂ = 2.72 × 10⁻²⁶ s⁻², FAIL at 8.1σ (χ²/dof 65.0). The verdict is as expected;
+the margin is not: it is slightly *smaller* than mond's 8.4σ, not larger. At
+this a₀ and external field the exponential function of `theories/mond` gives
+the larger quadrupole of the two; "returns to Newton more slowly" decides the
+spherical anomaly, not this integral. Banik 2024: +0.142 dex, FAIL at 15.7σ, as
+expected. Chae 2023: +0.034 and +0.134 dex, **PASS at 1.2σ** (χ²/dof 1.55):
+the expectation "at least TENSION" was wrong. Chae's reduction measures a
+boost, and the simple function's boost is closer to it than mond's. That pass
+is on a disputed, uncounted reduction that contradicts the other one; the row
+fails the counted Saturn eval and the counted planetary-perihelion eval.
+`derivations/check_external_field.py`: the borrowed quadrupole integral
+reproduces the paper's printed row for ν₂ to 3% (the print has two digits),
+and the borrowed flux integral reproduces Banik et al.'s printed boost for the
+simple function (1.4228) and its g_Ne/a₀ (1.144).

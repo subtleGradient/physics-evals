@@ -121,6 +121,10 @@ approximate.
 on the Saturn eval (mond: 8.4σ on the last board; the row's own equation would fail by more), FAIL on
 wide-binaries-banik2024 (mond: 13.8σ) and TENSION on wide-binaries-chae2023 (mond: 3.5σ).
 
+**Result** (2026-12-15 21:12 PST, without probes, not the board): FAIL at 8.4σ (χ²/dof 70.8), FAIL at 13.8σ and
+TENSION at 3.5σ, each equal to mond's cell to the digits printed, as they must be. The Saturn cell is a counted
+FAIL of this row that the board did not show before.
+
 ## Known failures and gaps
 
 - GW170817, above. It is not repairable within T1–T2: the separation of the two metrics is the theory.
