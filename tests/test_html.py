@@ -289,7 +289,7 @@ class PageWithDistinct(unittest.TestCase):
         for name in ("summary", "packs"):
             body = table(page, name)
             self.assertIn(f'<label for="open-{name}-3">6 theories with no pass of their own <span class="shut">(open)</span>', body)
-            self.assertIn("1 of them shows firm passes that are not its own: known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: lean-rival 1).", body)
+            self.assertIn("1 of them shows firm passes that are not its own: known beforehand, a constant, identical to the status quo&#39;s, borrowed or looked up (the most: lean-rival 1).", body)
             self.assertEqual(body.count(f'z z-{name}-3">'), 6)
             self.assertIn(f'<tr class="k-historical z z-{name}-3"><th class="name"', line_of(body, "quiet-2"))
             self.assertNotIn(" z ", line_of(body, "status-quo"))
@@ -463,23 +463,44 @@ class PageWithDistinct(unittest.TestCase):
 
     def test_two_quantities_never_mixed(self):
         # N, the passes of its own (the chart, the first table, the cards, the headline), and the firm passes of any kind (the
-        # cells by age and by pack, with a bar that says what kind).  A constant that nothing probes stays in N; how many of the
-        # N are such constants is in the tooltip.
+        # cells by age and by pack, with a bar that says what kind).  Both are defined once, in the one-minute box.
+        self.assertEqual([(self.tally[name]["N"], self.tally[name]["S"], self.tally[name]["same"], self.tally[name]["any"]) for name in ("status-quo", "general-relativity", "lean-rival")],
+                         [(1, 1, 0, 2), (1, 0, 0, 1), (0, 0, 1, 1)])
+        by_name = {row["theory"]: row for row in self.data["theories"]}
+        self.assertEqual(html.elegance(by_name["status-quo"], self.tally, "status-quo"), 1.0)
+        self.assertEqual(html.elegance(by_name["general-relativity"], self.tally, "status-quo"), 1.0)     # a part: its answers are counted in full
+        quo = line_of(self.summary, "status-quo")
+        self.assertIn('<b class="n">1</b><span class="pl"> + </span><b class="s">1</b></td>', quo)
+        self.assertIn("N, its passes of its own: 1 of 2 counted evals", self.page)      # the chart plots the same N
+        self.assertIn("Two quantities are printed, and never mixed.", self.page)
+
+    def test_a_constant_answer_is_counted_apart(self):
+        # A firm pass by one constant that no change of the question moved is not in N, for any row, the status quo and its
+        # parts included: many questions are null tests, and a row that says 'nothing happens' to everything passes them.
         board = board_with_distinct()
-        board["cells"]["status-quo::gravity/mercury"]["flags"] = ["insensitive"]
+        board["cells"]["status-quo::gravity/mercury"]["flags"] = ["insensitive"]         # an older board: read from the flags
+        board["cells"]["general-relativity::gravity/mercury"]["counts_as"] = "constant"   # the board says it itself
+        board["theories"].append(theory("_nothing_happens", "fixture", 0.1, 0.0, {"atomic": pack(0.0, 0, 1, 1), "gravity": pack(1.0, 1, 1, 1)}, answers=2))
+        board["theories"][-1]["description_bits"] = 900.0
+        board["cells"]["_nothing_happens::gravity/mercury"] = cell("PASS", 1.0, flags=["asserted-null"], own_code=True)
+        board["cells"]["_nothing_happens::atomic/hydrogen"] = cell("FAIL", 0.0)
         tally = html.tallies(board)
-        self.assertEqual([(tally[name]["N"], tally[name]["S"], tally[name]["same"], tally[name]["unprobed"]) for name in ("status-quo", "general-relativity", "lean-rival")],
-                         [(1, 1, 0, 1), (1, 0, 0, 0), (0, 0, 1, 0)])
-        by_name = {row["theory"]: row for row in board["theories"]}
-        self.assertEqual(html.elegance(by_name["status-quo"], tally, "status-quo"), 1.0)
-        self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 1.0)     # a part: its answers are counted in full
+        self.assertEqual([(tally[name]["N"], tally[name]["constant"], tally[name]["any"]) for name in ("status-quo", "general-relativity", "_nothing_happens")],
+                         [(0, 1, 2), (0, 1, 1), (0, 1, 1)])
         page = html.render(board)
         quo = line_of(table(page, "summary"), "status-quo")
-        self.assertIn('<b class="n">1</b><span class="pl"> + </span><b class="s">1</b></td>', quo)
-        self.assertIn("1 of the N on answers that are constants nothing probes", quo)
-        self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b>", page)      # the headline prints the same N
-        self.assertIn("N, its passes of its own: 1 of 2 counted evals (1 of them on constants that nothing probes)", page)   # and so does the chart
-        self.assertIn("Two quantities are printed, and never mixed.", page)     # both are defined once, in the one-minute box
+        self.assertIn('<b class="n">0</b><span class="pl"> + </span><b class="s">1</b><small class="also">+1 constant</small></td>', quo)
+        self.assertIn("1 of its firm passes is one constant that no change of the question moved: on a null test that is the right answer, and the fixture _nothing_happens gets it too", quo)
+        # the age cell: a firm pass of any kind (1 of 1), and the bar has the colour of a constant
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sc" style="width:100.0%"></i></span></td>', quo)
+        self.assertIn(".stk i.sc{background:repeating-linear-gradient", page)
+        self.assertIn("a constant answer on a question where a constant passes</span>", page)         # the legend of the bar
+        self.assertIn('<span class="strip"><i class="ss"></i><i class="sk"></i></span>', quo)         # a square whose only passes are constants is pale
+        self.assertIn("<b>The status quo passes 0 of the 2 counted questions with an answer of its own that is not a constant</b>; "
+                      "1 more is a null test on which a constant passes, and 1 more was known beforehand", page)
+        self.assertIn("A firm pass by a constant answer (no effect, zero) is counted apart: many questions are null tests", page)
+        # the fixture that answers zero to everything is a note on the chart, with the number of its passes
+        self.assertIn("_nothing_happens, a fixture that answers zero to everything: 1 firm passes, none counted in N<title>", page)
         mercury = next(line for line in table(page, "board").splitlines() if ">mercury</th>" in line)
         self.assertIn("a constant that nothing probes: the answer does not respond to any change of the question", mercury)
 
@@ -836,10 +857,11 @@ class PageWithDistinct(unittest.TestCase):
             box = html.findings_box(self.data, rows, self.tally, 2, path, Path(folder) / "no-history.jsonl")
             self.assertIn("Computed from this run (the hand-written findings are being rewritten)", box)
             self.assertNotIn("Session two", box)
-            self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b> It passes 1 more that was known beforehand", box)
+            self.assertIn("<b>The status quo passes 1 of the 2 counted questions with an answer of its own that is not a constant</b>; "
+                          "1 more was known beforehand (questions added by someone who already knew its answer).</li>", box)
             self.assertIn("No other theory has a firm pass of its own that differs from the status quo&#39;s answer.", box)
             self.assertIn("No theory passes something the status quo does not.", box)
-            self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are not its own: known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: <code>lean-rival</code> 1).", box)
+            self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are not its own: known beforehand, a constant, identical to the status quo&#39;s, borrowed or looked up (the most: <code>lean-rival</code> 1).", box)
             self.assertIn("those cells measure this repository&#39;s implementation", box)
             self.assertNotIn("Since the", box)
             # With notes of this run on file the box shows them and not the computed sentences.

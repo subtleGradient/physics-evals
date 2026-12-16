@@ -31,6 +31,7 @@ HEADLINE = ["status-quo", "general-relativity", "lambda-cdm", "standard-model", 
 # The rows this repository was built around: never folded away in a table, named on the chart wherever they fall, and on the
 # full board their columns stand right after the parts of the status quo.
 FEATURED = ["fluid4d", "asymmetric-tensor-fork", "asymmetric-tensor"]
+NOTHING = "_nothing_happens"                                        # the fixture that answers zero to every question
 HEAT = ["#b2182b", "#f4a582", "#fddbc7", "#d9f0d3", "#5aae61", "#1b7837"]
 # class, word on the legend, explanation
 VERDICTS = [("p", "PASS", "firm pass of the strict test"),
@@ -75,7 +76,9 @@ CLOSENESS_WORDS = ("Closeness: how much of the measured precision an answer repr
 PARTS_WORDS = ("A part is the status quo restricted to one of the theories it is made of; its answers are the status quo&#39;s by "
                "construction, so they are drawn hollow and counted in full.")
 # What a firm pass can count as (cell['counts_as']); the first two are the row's own.
-PASS_KINDS = ("own", "known", "lookup", "identical", "borrowed")
+PASS_KINDS = ("own", "known", "constant", "lookup", "identical", "borrowed")
+CONSTANT_WORDS = ("A firm pass by a constant answer (no effect, zero) is counted apart: many questions are null tests, and a row that says "
+                  "“nothing happens” to everything passes them.")
 # Flags of an answer that does not respond to any change of the question: a constant that nothing probes.
 UNPROBED = ("insensitive", "asserted-null")
 UNPROBED_WORDS = ("A pass whose answer is a constant that does not respond to any change of the question is counted apart, for every row alike, "
@@ -209,12 +212,13 @@ def tallies(board):
 
     N, S                    the two pass numbers of a row: passes of its own, and passes of its own that were known beforehand
                             (the board's row['N'] and row['S'] where it has them, the cells otherwise); 'own_new' is N
+    constant                firm passes of its own by one constant that no change of the question moved: not in N, for any row
     identical, borrowed, lookup
                             firm passes that are not the row's own, by kind (pass_kind); 'same' is their sum
-    any                     firm passes of any kind: N + S + same
+    any                     firm passes of any kind: N + S + constant + same
     unprobed                how many of the N are on answers that are constants no probe moved (for the tooltip)
-    eras                    {era: {evals, answered, own, known, same}}
-    packs                   {pack: {evals, answered, own, known, same, shown: {evals, answered, firm}}}; 'shown' are the evals of
+    eras                    {era: {evals, answered, own, known, constant, same}}
+    packs                   {pack: {evals, answered, own, known, constant, same, shown: {evals, answered, firm}}}; 'shown' are the evals of
                             the pack that are on the board but not counted
     counted                 the number of counted evals
     declined                evals, counted or not, that the row declines with a reason in its own words"""
@@ -231,7 +235,7 @@ def tallies(board):
             eval_id = item["id"]
             pack, era = eval_id.split("/")[0], str(item.get("era") or "untagged")
             cell = cells.get(f"{name}::{eval_id}")
-            in_pack = entry["packs"].setdefault(pack, {"evals": 0, "answered": 0, "own": 0, "known": 0, "same": 0, "shown": {"evals": 0, "answered": 0, "firm": 0}})
+            in_pack = entry["packs"].setdefault(pack, {"evals": 0, "answered": 0, "own": 0, "known": 0, "constant": 0, "same": 0, "shown": {"evals": 0, "answered": 0, "firm": 0}})
             if cell and cell.get("verdict") == "ABSTAIN" and _own_words(cell):
                 entry["declined"] += 1
             if not item.get("counts", True):
@@ -239,7 +243,7 @@ def tallies(board):
                 in_pack["shown"]["answered"] += _answered(cell)
                 in_pack["shown"]["firm"] += _firm(cell)
                 continue
-            in_era = entry["eras"].setdefault(era, {"evals": 0, "answered": 0, "own": 0, "known": 0, "same": 0})
+            in_era = entry["eras"].setdefault(era, {"evals": 0, "answered": 0, "own": 0, "known": 0, "constant": 0, "same": 0})
             entry["counted"] += 1
             for part in (in_era, in_pack):
                 part["evals"] += 1
@@ -249,14 +253,14 @@ def tallies(board):
                 entry[kind] += 1
                 entry["unprobed"] += kind == "own" and _unprobed(cell)
                 for part in (in_era, in_pack):
-                    part[kind if kind in ("own", "known") else "same"] += 1
+                    part[kind if kind in ("own", "known", "constant") else "same"] += 1
         if not evals:                                               # a board without its list of evals: the row's own totals
             entry["counted"] = _counted(row)
             entry["own"] = _int(row.get("counted_PASS"))
         entry["N"] = entry["own_new"] = _int(row["N"]) if row.get("N") is not None else entry["own"]
         entry["S"] = _int(row["S"]) if row.get("S") is not None else entry["known"]
         entry["same"] = entry["identical"] + entry["borrowed"] + entry["lookup"]
-        entry["any"] = entry["N"] + entry["S"] + entry["same"]
+        entry["any"] = entry["N"] + entry["S"] + entry["constant"] + entry["same"]
         entry["unprobed"] = min(entry["unprobed"], entry["N"])
         out[name] = entry
     return out
@@ -378,7 +382,7 @@ def _fold_row(table, block, members, tally, columns):
     extra = ""
     if lent:
         extra = (f' <span class="more">{len(lent)} of them show{"s" if len(lent) == 1 else ""} firm passes that are not {"its" if len(lent) == 1 else "their"} own: '
-                 'known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: '
+                 'known beforehand, a constant, identical to the status quo&#39;s, borrowed or looked up (the most: '
                  + ", ".join(f"{_esc(name)} {number}" for number, name in lent[:3]) + ").</span>")
     return (f'<tr class="blk fold"><th class="name" colspan="{columns}"><label for="open-{table}-{block}">{len(members)} {noun} with no pass of their own '
             f'<span class="shut">(open)</span><span class="open">(close)</span></label>{extra}</th></tr>')
@@ -481,7 +485,8 @@ def _describe(row, tally, reference):
     text += f"; N, its passes of its own: {mine.get('N', 0)} of {mine.get('counted', 0)} counted evals"
     if mine.get("unprobed"):
         text += f" ({mine['unprobed']} of them on constants that nothing probes)"
-    text += (f"; known beforehand: {mine.get('S', 0)}; firm passes that are not its own: {mine.get('identical', 0)} identical to the status quo's, "
+    text += (f"; known beforehand: {mine.get('S', 0)}; constant answers on questions where a constant passes: {mine.get('constant', 0)}; "
+             f"firm passes that are not its own: {mine.get('identical', 0)} identical to the status quo's, "
              f"{mine.get('borrowed', 0)} borrowed, {mine.get('lookup', 0)} looked up")
     added = adds(row, reference)
     if name != reference and _kind(row) not in ("fixture", "status-quo-part") and added is not None:
@@ -575,6 +580,10 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
              and (not own or value(row) > top_value or on_frontier_line(sx(_length(row)), sy(value(row))))]
     aside.sort(key=lambda row: (-value(row), row["theory"]))
     away = {row["theory"] for row in aside}
+    # The fixture that answers zero to everything is a note at the top edge, with the number of questions a constant passes.
+    nothing = next((row for row in rows if row["theory"] == NOTHING), None) if own else None
+    if nothing is not None:
+        away.add(NOTHING)
     # The rows at zero are one mark that counts them, not a smear of dots; the few a reader looks for keep their dot and name.
     kept = {reference, "_patchwork", "_noise"} | set(FEATURED)
     floor = [row for row in rows if row["theory"] not in away and row["theory"] not in kept and value(row) <= 0]
@@ -653,6 +662,13 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
         writing.append((left + plot_w - 12 - 6.6 * len(text), y - 12, left + plot_w, y + 4))
         taken.append(writing[-1])
 
+    if nothing is not None:
+        text = f'{NOTHING}, a fixture that answers zero to everything: {tally.get(NOTHING, {}).get("constant", 0)} firm passes, none counted in N'
+        y = top + 15 + 14 * len(aside)
+        notes.append(f'<text x="{left + plot_w - 8}" y="{y}" font-size="11.5" fill="#666" font-style="italic" text-anchor="end">{_esc(text)}'
+                     f'<title>{_esc(_describe(nothing, tally, reference))} — a reference mark, not a theory: not drawn as a point</title></text>')
+        writing.append((left + plot_w - 12 - 6.6 * len(text), y - 12, left + plot_w, y + 4))
+        taken.append(writing[-1])
     # The whiskers: firm passes by own code that the height leaves out.  For the status quo and its parts, those known beforehand;
     # for every other row, those on answers identical to the status quo's.  One that would leave the chart ends at its top, marked.
     whiskers = {}
@@ -795,18 +811,19 @@ def _era_cell(era, entry):
     label = next((f"{key}, {years}" for key, _, years, _ in ERAS if key == era), era)
     if not entry or not entry.get("evals"):
         return f'<td class="er none" data-v="-2" title="no counted eval of the age {_esc(label)}">·</td>'
-    evals, answered, own, known, same = (entry.get(key, 0) for key in ("evals", "answered", "own", "known", "same"))
-    failed, out = max(0, answered - own - known - same), evals - answered
-    title = (f"counted evals first decided in the age '{label}': {evals}. Firm passes of any kind: {own + known + same}. Of its own: {own}; of its own, known beforehand: {known}; "
-             f"identical to the status quo's, borrowed or looked up: {same}; answered and not a firm pass: {failed}; out of scope: {out}")
-    bar = _stack(own, same, known, failed, out, evals)
+    evals, answered, own, known, constant, same = (entry.get(key, 0) for key in ("evals", "answered", "own", "known", "constant", "same"))
+    failed, out = max(0, answered - own - known - constant - same), evals - answered
+    title = (f"counted evals first decided in the age '{label}': {evals}. Firm passes of any kind: {own + known + constant + same}. Of its own: {own}; of its own, known beforehand: {known}; "
+             f"a constant answer where a constant passes: {constant}; identical to the status quo's, borrowed or looked up: {same}; answered and not a firm pass: {failed}; out of scope: {out}")
+    bar = _stack(own, same, known, failed, out, evals, constant)
     if answered == 0:
         return f'<td class="er none" data-v="-1" title="{_esc(title)}">–<span class="of">/{evals}</span>{bar}</td>'
-    return (f'<td class="er" data-v="{(own + 0.9 * known + 0.5 * same) / evals:.5f}" title="{_esc(title)}"><b>{own + known + same}</b><span class="of">/{evals}</span>{bar}</td>')
+    return (f'<td class="er" data-v="{(own + 0.9 * known + 0.7 * constant + 0.5 * same) / evals:.5f}" title="{_esc(title)}"><b>{own + known + constant + same}</b><span class="of">/{evals}</span>{bar}</td>')
 
 
 STACK_LEGEND = ('<span><span class="stk lg"><i class="sg" style="width:100%"></i></span>passes of its own</span>'
                 '<span><span class="stk lg"><i class="sk" style="width:100%"></i></span>its own, known beforehand</span>'
+                '<span><span class="stk lg"><i class="sc" style="width:100%"></i></span>a constant answer on a question where a constant passes</span>'
                 '<span><span class="stk lg"><i class="ss" style="width:100%"></i></span>identical to the status quo&#39;s, borrowed or looked up</span>'
                 '<span><span class="stk lg"><i class="sr" style="width:100%"></i></span>answered, no pass</span>'
                 '<span><span class="stk lg"><i class="so" style="width:100%"></i></span>out of scope: no answer</span>')
@@ -870,9 +887,9 @@ def _n_cell(row, mine, counted, reference):
     name = row["theory"]
     whole = name == reference or _kind(row) == "status-quo-part"
     new, known, unprobed = mine.get("N", 0), mine.get("S", 0), mine.get("unprobed", 0)
-    twins, lent, table = mine.get("identical", 0), mine.get("borrowed", 0), mine.get("lookup", 0)
+    twins, lent, table, constant = mine.get("identical", 0), mine.get("borrowed", 0), mine.get("lookup", 0), mine.get("constant", 0)
     added = None if whole or _kind(row) == "fixture" else adds(row, reference)
-    also = ([f"{added:.0f} the status quo lacks"] if added else []) + ([f"+{twins} = status quo"] if twins else []) \
+    also = ([f"{added:.0f} the status quo lacks"] if added else []) + ([f"+{constant} constant"] if constant else []) + ([f"+{twins} = status quo"] if twins else []) \
         + ([f"+{lent} borrowed"] if lent else []) + ([f"+{table} looked up"] if table else [])
     words = [f"N = {new}: firm pass{'' if new == 1 else 'es'} of its own on the {counted} counted evals"
              + ("" if whole else " (by its own code, on answers that differ from the status quo's)") + ", not known beforehand"]
@@ -881,6 +898,9 @@ def _n_cell(row, mine, counted, reference):
         words.append(f"{added:.0f} of the N on evals where the status quo is silent or gets a worse verdict")
     if unprobed:
         words.append(f"{unprobed} of the N on answers that are constants nothing probes (they do not respond to any change of the question)")
+    if constant:
+        words.append(f"{constant} of its firm passes {'is' if constant == 1 else 'are'} one constant that no change of the question moved: on a null test that is the right answer, "
+                     "and the fixture _nothing_happens gets it too")
     if twins:
         words.append(f"not its own: {twins} firm pass{'' if twins == 1 else 'es'} by its own code on answers identical to the status quo's")
     if lent:
@@ -952,8 +972,10 @@ def shares_lines(rows):
 
 def pass_kind(cell, whole=False):
     """What a firm pass counts as: 'own' (the row's own code, an answer of its own), 'known' (its own, on an eval whose author
-    knew the answer), 'lookup' (a table, or the scored number stands in the row's files), 'identical' (its own code, the status
-    quo's answer again) or 'borrowed' (another row's answer).  None for a cell that is not a firm pass.  The board says
+    knew the answer), 'constant' (its own, one constant that no change of the question moved: the right answer to a null test,
+    and the answer of a row that says 'nothing happens' to everything; not in N for any row), 'lookup' (a table, or the scored
+    number stands in the row's files), 'identical' (its own code, the status quo's answer again) or 'borrowed' (another row's
+    answer).  None for a cell that is not a firm pass.  The board says
     ('counts_as'); on an older board it is read from the flags ('whole': the status quo or a part of it, whose answers are the
     status quo's by construction and are counted in full)."""
     if not _firm(cell):
@@ -964,7 +986,9 @@ def pass_kind(cell, whole=False):
         return "borrowed"
     if _known(cell):
         return "known"
-    return "own" if whole or cell.get("versus_reference") != "identical" else "identical"
+    if not whole and cell.get("versus_reference") == "identical":
+        return "identical"
+    return "constant" if _unprobed(cell) else "own"
 
 
 def same_as_status_quo(row, reference=None):
@@ -986,7 +1010,7 @@ def sector_strip(row, mine, sectors):
     for sector in sectors:
         packs = [entry for pack, entry in (mine.get("packs") or {}).items() if sector_of(pack) == sector and entry.get("evals")]
         out[sector] = ("own" if any(entry["own"] for entry in packs) else "known" if any(entry["known"] for entry in packs)
-                       else "not-own" if any(entry["same"] for entry in packs) else "no-pass" if any(entry["answered"] for entry in packs) else "out")
+                       else "not-own" if any(entry["same"] or entry["constant"] for entry in packs) else "no-pass" if any(entry["answered"] for entry in packs) else "out")
     return out
 
 
@@ -1119,13 +1143,15 @@ def _pack_cell(pack_name, pack, mine=None, preview=False):
         return '<td class="pk o" data-v="-1" title="no counted eval in this pack">out of scope</td>'
     evals, answered = int(pack.get("evals", 0)), int(pack.get("answered", 0))
     if mine.get("evals"):                                           # the kinds of its passes, from the cells
-        own, known, same = mine.get("own", 0), mine.get("known", 0), mine.get("same", 0)
+        own, known, constant, same = mine.get("own", 0), mine.get("known", 0), mine.get("constant", 0), mine.get("same", 0)
     else:                                                           # a board without cells: the pack's own totals
         known = _int(pack.get("PASS_selected"))
-        own, same = int(pack.get("PASS", 0)) - known, 0
+        own, constant, same = int(pack.get("PASS", 0)) - known, 0, 0
     closeness = _num(pack.get("closeness")) or 0.0
+    same += constant                                                # below, 'same' is every firm pass that is neither own nor known; the bar keeps the constants apart
     title = (f"{pack_name}: {evals} counted evals. Firm passes of any kind: {own + known + same}. Of its own: {own}; of its own, known beforehand: {known}; "
-             f"identical to the status quo's, borrowed or looked up: {same}; answered and not a firm pass: {max(0, answered - own - known - same)}; out of scope: {evals - answered}. "
+             f"a constant answer where a constant passes: {constant}; identical to the status quo's, borrowed or looked up: {same - constant}; "
+             f"answered and not a firm pass: {max(0, answered - own - known - same)}; out of scope: {evals - answered}. "
              f"Closeness {100 * closeness:.1f}% of the bits of this pack (out of scope counts as zero)")
     if _num(pack.get("distinct_closeness")) is not None:
         title += f"; with only the answers that differ from the status quo's: {100 * max(0.0, _num(pack.get('distinct_closeness'))):.1f}%"
@@ -1135,17 +1161,17 @@ def _pack_cell(pack_name, pack, mine=None, preview=False):
     title += tail_title
     if answered == 0:
         return f'<td class="pk o" data-v="-1" title="{_esc(title)}">out of scope<small>0 of {evals}</small>{tail}</td>'
-    bar = _stack(own, same, known, max(0, answered - own - known - same), evals - answered, evals)
+    bar = _stack(own, same - constant, known, max(0, answered - own - known - same), evals - answered, evals, constant)
     return (f'<td class="pk" data-v="{own + 0.9 * known + 0.5 * same + 0.001 * closeness:.5f}" title="{_esc(title)}"><b>{own + known + same}</b><span class="of">/{evals}</span>{bar}'
             f'<small>closeness {_percent(closeness)}%</small>{tail}</td>')
 
 
-def _stack(own, same, known, failed, out, evals):
+def _stack(own, same, known, failed, out, evals, constant=0):
     """The stacked bar of a cell: what became of the counted evals it stands for, left to right: firm passes of the row's own;
-    its own and known beforehand; firm passes that are identical to the status quo's, borrowed or looked up; answered and not a
-    firm pass; out of scope."""
+    its own and known beforehand; a constant answer on a question where a constant passes; firm passes that are identical to
+    the status quo's, borrowed or looked up; answered and not a firm pass; out of scope."""
     return '<span class="stk">' + "".join(f'<i class="{css}" style="width:{100.0 * number / evals:.1f}%"></i>'
-                                            for css, number in (("sg", own), ("sk", known), ("ss", same), ("sr", failed), ("so", out)) if number) + "</span>"
+                                            for css, number in (("sg", own), ("sk", known), ("sc", constant), ("ss", same), ("sr", failed), ("so", out)) if number) + "</span>"
 
 
 def pack_table(board, rows, tally):
@@ -1222,7 +1248,7 @@ def ages_table(board, rows, tally):
     cells = ['<th class="name">all ages</th>']
     for name in columns:
         mine = [entry for entry in tally[name]["eras"].values() if entry.get("evals")]
-        cells.append(_era_cell("all ages", {field: sum(entry.get(field, 0) for entry in mine) for field in ("evals", "answered", "own", "known", "same")}))
+        cells.append(_era_cell("all ages", {field: sum(entry.get(field, 0) for entry in mine) for field in ("evals", "answered", "own", "known", "constant", "same")}))
     body.append('<tr class="sum">' + "".join(cells) + "</tr>")
     note = ""
     if others:
@@ -1361,7 +1387,8 @@ def featured_box(board, rows, tally):
         facts = [("firm passes of any kind", f"{firm} of {mine.get('counted', len(counted))}"),
                  ("of which its own (N)", f"<b>{own}</b>"),
                  ("its own, known beforehand (S)", f"{known}"),
-                 ("identical to the status quo&#39;s, borrowed or looked up", f"{max(0, firm - own - known)}"),
+                 ("a constant, where a constant passes", f"{mine.get('constant', 0)}"),
+                 ("identical to the status quo&#39;s, borrowed or looked up", f"{mine.get('same', 0)}"),
                  ("description length", f"{_kbit(_length(row))} kbit" + (f", {100 * share:.0f}% imported" if share is not None else "")),
                  ("unseen share of the cosmic energy", "not stated" if unseen is None else f"{100 * min(1.0, max(0.0, unseen)):.0f}%")]
         failing = (", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in alone[:5])
@@ -1816,8 +1843,8 @@ def board_table(board, rows, tally=None):
             elif not mine.get("answered"):
                 line.append(f'<td class="o{hidden[row["theory"]]}" title="{_esc(row["theory"])} answers no counted eval of the age {_esc(key)}: OUT OF SCOPE">–</td>')
             else:
-                line.append(f'<td class="{hidden[row["theory"]].strip() or "pc"}" title="{_esc(row["theory"])}: {mine["own"] + mine["known"] + mine["same"]} firm passes of any kind on the {mine["evals"]} counted evals of the age {_esc(key)}; '
-                            f'of its own {mine["own"]}, its own and known beforehand {mine["known"]}">{mine["own"] + mine["known"] + mine["same"]}</td>')
+                line.append(f'<td class="{hidden[row["theory"]].strip() or "pc"}" title="{_esc(row["theory"])}: {mine["own"] + mine["known"] + mine["constant"] + mine["same"]} firm passes of any kind on the {mine["evals"]} counted evals of the age {_esc(key)}; '
+                            f'of its own {mine["own"]}, its own and known beforehand {mine["known"]}">{mine["own"] + mine["known"] + mine["constant"] + mine["same"]}</td>')
         body.append(f'<tr class="pack erah" id="era-{_esc(key)}" style="order:{1000 * era_rank.get(key, len(ERAS) + 1)}">' + "".join(line) + "</tr>")
     return ("<style>" + "\n".join(rules) + "</style>" + "".join(focus)
             + f'<table class="board" id="board" style="--name:{name_w}px;--name-era:{name_era_w}px;--head:{head_h}px"><thead><tr>' + "".join(head)
@@ -1899,6 +1926,7 @@ p.toc a{margin-right:4px}
 .stk i.sk{background:#6f8fc0}
 .stk i.sr{background:#d9412f}
 .stk i.so{background:var(--hatch)}
+.stk i.sc{background:repeating-linear-gradient(135deg,#2e9e4f 0 2px,#e3f3a6 2px 5px)}
 .stk.lg{display:inline-flex;width:26px;height:10px;vertical-align:middle;margin:0 5px 0 0;min-width:0}
 table.summary td.er.none{color:#888;font-weight:400;background:#f4f4f1}
 table.summary td.im{min-width:64px;text-align:right}
@@ -2243,12 +2271,12 @@ def computed_findings(board, rows, tally):
     if reference in by_name:
         counted = mine.get("counted", 0)
         answers = _int((by_name[reference].get("versus_reference") or {}).get("answers", by_name[reference].get("evals_answered", 0)))
-        firm, known = mine.get("N", 0), mine.get("S", 0)
-        text = f"<b>The status quo passes {firm} of the {counted} counted questions firmly.</b>"
-        if known:
-            text += (f" It passes {known} more that {'was' if known == 1 else 'were'} known beforehand (questions added by someone who already knew its answer): "
-                     "shown, never counted.")
-        rest = answers - firm - known
+        firm, known, constant = mine.get("N", 0), mine.get("S", 0), mine.get("constant", 0)
+        text = f"<b>The status quo passes {firm} of the {counted} counted questions with an answer of its own that is not a constant</b>"
+        more = ([f"{constant} more {'is a null test' if constant == 1 else 'are null tests'} on which a constant passes"] if constant else []) \
+            + ([f"{known} more {'was' if known == 1 else 'were'} known beforehand (questions added by someone who already knew its answer)"] if known else [])
+        text += ("; " + ", and ".join(more) if more else "") + "."
+        rest = answers - firm - known - constant
         if answers and rest > 0:
             text += f" Of its {answers} answers, {rest} {'is' if rest == 1 else 'are'} not a firm pass."
         items.append(text)
@@ -2273,7 +2301,7 @@ def computed_findings(board, rows, tally):
         lent = sorted(((tally[row["theory"]]["any"], row["theory"]) for row in without if tally[row["theory"]]["any"] > 0), key=lambda item: (-item[0], item[1]))
         text = f"<b>{len(without)} of the {len(others)} other theories have no firm pass of their own.</b>"
         if lent:
-            text += (f" {len(lent)} of them show{'s' if len(lent) == 1 else ''} firm passes that are not {'its' if len(lent) == 1 else 'their'} own: known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: "
+            text += (f" {len(lent)} of them show{'s' if len(lent) == 1 else ''} firm passes that are not {'its' if len(lent) == 1 else 'their'} own: known beforehand, a constant, identical to the status quo&#39;s, borrowed or looked up (the most: "
                      + ", ".join(f"<code>{_esc(name)}</code> {number}" for number, name in lent[:3]) + ").")
         items.append(text)
     items.append(WHY_THE_STATUS_QUO_FAILS)
@@ -2402,7 +2430,8 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 <p class="lede"><b>In one minute.</b> Every theory is asked the same questions through the same interface and never sees the answers; each answer is then checked against the measurement.
 A <b>firm pass</b> means the measurement does not exclude the answer under a strict test. The row every other row is read against is the <b>status quo</b>: general relativity, ΛCDM and the Standard Model with the usual fits, used together as working physicists use them.
 Two quantities are printed, and never mixed. <b>N</b>, the <b>passes of its own</b> of a row (the chart, the first table, the cards): its firm passes by its own code that were not known beforehand; for every row other than the status quo and its parts, only on answers that differ from the status quo's.
-<b>Firm passes of any kind</b> (the cells by age and by pack): every firm pass, with a bar that says what kind each is: its own, known beforehand, or not its own (identical to the status quo's, borrowed, looked up).
+<b>Firm passes of any kind</b> (the cells by age and by pack): every firm pass, with a bar that says what kind each is: its own, known beforehand, a constant, or not its own (identical to the status quo's, borrowed, looked up).
+{CONSTANT_WORDS}
 Three things are easy to miss. A pale cell marked <b class="eqb">=</b> repeats the status quo's answer and is no result of the row that holds it. A sum in two colours, as in “{example}”, is N plus the passes of its own that were <b>known beforehand</b>: passes on questions added by someone who already knew this theory's answer. They are shown, never counted in N.
 A dark hatched cell means the theory gives no answer there, and it scores zero.</p>
 <p class="toc"><b>On this page:</b> {toc}</p>
@@ -2411,7 +2440,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 <li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …) and the packs in <b>sectors</b>, the areas of physics ({_esc(", ".join(sectors))}). An eval is <b>counted</b> unless its data are already counted by another eval, its errors are not yet to be trusted, or its pack is still a preview; the others are <b>shown, not counted</b> (dimmed), and their tally is printed apart.</li>
 <li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. The passes of its own of a row are printed as <b>N + S</b>: N, and S known beforehand.{quo}</li>
 <li><b>Known beforehand</b>{KNOWN_WORDS[len("known beforehand"):]}. The S of “N + S” are such passes; they are kept out of N, out of the chart and out of the order of the rows.</li>
-<li><b>Passes of its own</b> (N): the number on the chart. An answer is a row's own when the code that produced it is the row's, not borrowed from another row, not looked up in a table, and not a number that stands in the row's files (and, for a row built in this repository, not identical to a published theory's answer). Own code is not yet an own result: a theory that types the status quo's formula again passes by its own code with the status quo's answer, and such a pass is not in N; it is printed in the small line as “+12 = status quo”. A <b>part</b> of the status quo is the status quo restricted to one of the theories it is made of (general relativity alone, ΛCDM alone, …); its answers are the status quo's by construction, and its N counts them in full. <b>Firm passes of any kind</b>: all firm passes of a row, its own or not; the cells by age and by pack print that number, with a bar that says what kind they are.</li>
+<li><b>Passes of its own</b> (N): the number on the chart. An answer is a row's own when the code that produced it is the row's, not borrowed from another row, not looked up in a table, and not a number that stands in the row's files (and, for a row built in this repository, not identical to a published theory's answer). Own code is not yet an own result: a theory that types the status quo's formula again passes by its own code with the status quo's answer, and such a pass is not in N; it is printed in the small line as “+12 = status quo”. Neither is a pass by one constant answer that no change of the question moved (“+8 constant”): on a null test that is the right answer, and the fixture <i>_nothing_happens</i> gets it too; this holds for every row, the status quo included. A <b>part</b> of the status quo is the status quo restricted to one of the theories it is made of (general relativity alone, ΛCDM alone, …); its answers are the status quo's by construction, and its N counts them in full. <b>Firm passes of any kind</b>: all firm passes of a row, its own or not; the cells by age and by pack print that number, with a bar that says what kind they are.</li>
 <li><b>Description length</b>: how much it takes to write the theory down so that it runs: the compressed size of its executable code, plus every file it borrows from another theory <i>in full</i>, plus its parameters and the numbers it fits at run time, in kilobits. The universal constants (G, c, ħ and the like) are free for every row. A theory that incorporates another pays for all of it. Comments and docstrings are not charged; that they carry nothing is checked by running every Python row without them (<code>./pe skeleton</code>); rows in other languages are not checked this way.</li>
 <li><b>Imported</b>: the share of a row that is someone else's. Where the lines that ran for its passing answers were traced: the share of them that sits in files borrowed from other theories, or that ran only for answers which are another row's. Otherwise: the share of its description length that is borrowed code. A description of the implementation; not a measure of the idea.</li>
 <li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%. Below zero: the answer is further off than a random draw from a wide range of plausible values. It is generous to wrong answers, and it is not the verdict: an answer can be 98% close and still fail, when the measurement is more precise than the answer. The headline closeness is the mean over sectors, so that each area of physics has one vote however many packs it has.</li>
@@ -2419,7 +2448,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 <li><b>Age</b> (in the files: era): the period of physics in which a kind of measurement was first decided, not the year of the best data: {era_words}.</li>
 <li><b>Unseen share</b>: the part of the cosmic energy budget a theory needs and nobody has observed directly (dark matter, dark energy, a medium), as the theory's own manifest states it; a row that shows another theory's cosmology or galaxy answers inherits that theory's share, and the cell says through whom. <b>Stance</b>: what a theory says on a question that no eval here decides. Neither is scored.</li>
 <li><b>Manifest</b>: the file in which a theory declares itself (<code>theories/NAME/theory.yaml</code>): the command that starts it, its parameters and which of them were fitted, what it borrows from other theories, what it invokes, its stances.</li>
-<li><b>Fixture</b>: not a theory, a calibration. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them (<i>_halofit</i> and <i>_spline</i> are curve fits used by two galaxy evals).</li>
+<li><b>Fixture</b>: not a theory, a calibration. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them, <i>_nothing_happens</i> answers zero to every question (<i>_halofit</i> and <i>_spline</i> are curve fits used by two galaxy evals).</li>
 <li><b>Kinds</b> (the colours): {kind_words}. Rows marked <i>built here</i> were constructed in this repository; every other row is a theory from the literature, except <i>asymmetric-tensor</i>, which is one collaborator's manuscripts.</li>
 </ul>
 <p class="meta">In full: <a href="docs/SCORING.md">docs/SCORING.md</a>. The same numbers as text: <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p>
@@ -2463,7 +2492,7 @@ Above a hollow circle (the status quo or a part of it) the whisker is its passes
 The rows built in this repository come after every theory from the literature, next to the fixtures they are to be read against.
 Rows with no pass of their own (N = 0) are folded behind a line that counts them; click “(open)” on that line to see them. The rows this repository was built around are never folded. Click a heading to sort.</p>
 <ul class="gloss cols">
-<li><b>N + S</b>: the passes of its own, <b style="color:#1b7837">N</b>, plus those of its own that were known beforehand, <b style="color:#4a6aa5">S</b> ({KNOWN_WORDS[len("known beforehand: "):]}). The small grey line under the sum names the firm passes that are not its own: <b>+12 = status quo</b>, by its own code on answers identical to the status quo's; <b>+9 borrowed</b>, another row's answers; <b>+3 looked up</b>, from a table or from a number in its files. “1 the status quo lacks”: one of the N is on a question the status quo does not pass.</li>
+<li><b>N + S</b>: the passes of its own, <b style="color:#1b7837">N</b>, plus those of its own that were known beforehand, <b style="color:#4a6aa5">S</b> ({KNOWN_WORDS[len("known beforehand: "):]}). The small grey line under the sum names the firm passes that are not in it: <b>+8 constant</b>, one constant answer that no change of the question moved, on a question where a constant passes (the fixture <i>_nothing_happens</i> gets these too); <b>+12 = status quo</b>, by its own code on answers identical to the status quo's; <b>+9 borrowed</b>, another row's answers; <b>+3 looked up</b>, from a table or from a number in its files. “1 the status quo lacks”: one of the N is on a question the status quo does not pass.</li>
 <li><b>Areas of physics</b>: one small square per area, in this order: {_esc(", ".join(page_sectors(board)))}. <span class="strip"><i class="sg"></i></span> a pass of its own there; <span class="strip"><i class="sk"></i></span> only passes known beforehand; <span class="strip"><i class="ss"></i></span> passes, none of them its own; <span class="strip"><i class="sr"></i></span> answers, and passes nothing; <span class="strip"><i class="so"></i></span> out of scope. <b>A unified theory would be green in every square; a stapled one is pale in every square.</b></li>
 <li><small class="same">all answers = status quo</small> after a name: the row answers something, and every one of its counted answers is identical to the status quo's or borrowed from it. Nothing on this board tells such a row apart from the status quo.</li>
 <li><b>Imported</b>: the share of the row that is someone else's, with a bar <span class="two" style="display:inline-flex;width:54px;vertical-align:middle"><i style="width:40%"></i><u style="width:60%"></u></span> (grey its own, orange imported). Hover for how it was measured. A row above one half carries the tag <small class="imp">mostly imported</small> after its name. The parts of the status quo are not tagged: their code is the status quo's by construction.</li>

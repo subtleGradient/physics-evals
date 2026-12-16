@@ -52,9 +52,12 @@ nothing and stays readable with scripts off). `./pe run` and `./pe report` rewri
 **Two quantities are printed, and never mixed.** *N*, the passes of its own of a row (the headline, the chart, the
 first table, the cards): its firm passes by its own code that were not known beforehand; for every row other than the
 status quo and its parts, only on answers that differ from the status quo's. *Firm passes of any kind* (the cells by
-age and by pack): every firm pass, with a bar that says what kind each is: its own, its own and known beforehand, or
-not its own (identical to the status quo's, borrowed, looked up). *Known beforehand*: a pass on a question that was
-added by someone who already knew this theory's answer to it; shown, never counted in N. From top to bottom:
+age and by pack): every firm pass, with a bar that says what kind each is: its own, its own and known beforehand, a
+constant, or not its own (identical to the status quo's, borrowed, looked up). *Known beforehand*: a pass on a question
+that was added by someone who already knew this theory's answer to it; shown, never counted in N. *A constant*: a firm
+pass by one constant answer (no effect, zero) that no change of the question moved; it is counted apart for every row,
+the status quo included, because many questions are null tests and the fixture `_nothing_happens`, which answers zero
+to everything, passes them too. From top to bottom:
 
 - **In one minute**: what is asked, what a firm pass is, what the status quo is, what N is, and the three marks that
   are easy to miss; then links to every section. The words the page uses are one click below (closed by default).
@@ -87,8 +90,8 @@ added by someone who already knew this theory's answer to it; shown, never count
   1930–1975, modern 1975 on); one column for the status quo, for each of its main parts, for the continuum rows, and for
   the two other theories with the most passes of their own. Each cell: the firm passes of any kind out of the counted
   evals of that age, and a stacked bar that says what kind they are and what became of the rest: passes of its own,
-  its own and known beforehand, identical to the status quo's or borrowed or looked up, answered and no pass, out of
-  scope. A row that does not answer is dark, not red.
+  its own and known beforehand, a constant where a constant passes, identical to the status quo's or borrowed or looked
+  up, answered and no pass, out of scope. A row that does not answer is dark, not red.
 - **One row per theory**, twice. First: *N + S* in two colours (its own, and its own known beforehand) with one small
   grey line for the firm passes that are not its own; *areas of physics*, a strip of small squares, one per area (green:
   a pass of its own there; blue-grey: only known beforehand; pale: passes, none its own; red: answers and passes
