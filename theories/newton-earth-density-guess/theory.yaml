@@ -1,0 +1,38 @@
+name: newton-earth-density-guess
+version: "0.1"
+kind: historical
+summary: >
+  Newton's guess at the mean density of the Earth, seventy years before it was measured (Principia, Book III,
+  Prop. X): 'the common matter of our earth on the surface thereof is about twice as heavy as water, and a little
+  lower, in mines, is found about three, or four, or even five times more heavy, it is probable that the quantity
+  of the whole matter of the earth may be five or six times greater than if it consisted all of water.'  It is an
+  estimate by extrapolation from the densities of rocks and ores, not a consequence of the law of gravitation, and it
+  is a separate row for that reason (the row 'newton' takes the constant of gravitation from experiment and is out of
+  scope on Cavendish's measurement).  It says nothing about any body but the Earth and nothing about anything else.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: density_low_over_water
+    value: 5
+    status: postulated
+    note: "'five or six times': the lower figure, as printed (Principia, Book III, Prop. X, printed p. 400)"
+  - name: density_high_over_water
+    value: 6
+    status: postulated
+    note: the upper figure, as printed
+claims:
+  ftl: allowed                # our reading of Newton's gravitation: action at a distance with no delay
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  gravity.body_mean_density:
+    status: postulated
+    module: modules/guess.py
+    from: ["Newton's estimate for the Earth, adopted as printed"]
+    note: >
+      the middle of 'five or six', with half the range as the stated uncertainty.  The answer does not depend on
+      the inputs: it is a guess about one body, and the harness is right to flag it as carrying its answer.
+references:
+  - "I. Newton, Principia, 3rd ed. (1726), tr. A. Motte, Book III, Prop. X (Uploads/19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm, lines 21067-21072, printed p. 400)"
