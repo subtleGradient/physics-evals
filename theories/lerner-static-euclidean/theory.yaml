@@ -14,10 +14,13 @@ command: [python3, main.py]
 constants: [c]
 parameters:
   - name: H0_km_s_mpc
-    value: 70
+    value: 72.5
     status: fitted
-    fitted_on: ["not fitted here yet: the value the authors use (Lerner, Falomo & Scarpa 2014, arXiv:1405.0275, caption of Fig. 1, p.12: 'H0 = 70 in km/s/Mpc')"]
-    note: the slope of the distance-redshift law, km/s/Mpc; the hypothesis's only number.  RED state; the pack's common fit follows.
+    fitted_on: [cosmology/shoes-distance-ladder]
+    note: >
+      the slope of the distance-redshift law, km/s/Mpc; the hypothesis's only number.  Fitted by
+      derivations/fit_h0.py under the pack's common rule (every counted cosmology eval the row answers); only
+      the Cepheid distance ladder constrains it: 72.5 +- 1.0.  The authors use 70 (caption of Fig. 1, p.12).
 observables:
   cosmo.distance_modulus:
     status: derived
