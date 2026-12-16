@@ -31,7 +31,8 @@ ladder (chi2/dof 9.0, 5.1 sigma), which is the Hubble tension as the library shi
 with theories/status-quo to the extent that the two use nearly the same two numbers; the difference is
 that nothing was fitted here. The row's passes on the supernovae, the chronometers and DESI are therefore
 out of sample, which the status quo's own cosmology cells (its Omega_m and H0 refitted in this repository
-to the counted cosmology evals) are not.
+to the counted cosmology evals) are not. One exception: Planck's fit included the BOSS DR12 BAO points,
+which are part of cosmology/sdss-eboss-bao (shown, not counted); that cell is flagged in-sample.
 
 **What it costs.** The row declares libraries: [astropy] and is charged the whole installed package:
 86 million bits of description length (1453 files, 49 MB of source reduced to skeletons and compressed),
