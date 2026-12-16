@@ -1,34 +1,25 @@
 test_b11_file_names_are_charged (__main__.SecondRound.test_b11_file_names_are_charged) ... ok
-test_b12_the_times_of_staged_files_carry_nothing (__main__.SecondRound.test_b12_the_times_of_staged_files_carry_nothing) ... FAIL
+test_b12_the_times_of_staged_files_carry_nothing (__main__.SecondRound.test_b12_the_times_of_staged_files_carry_nothing) ... ok
 test_b1_a_program_cut_into_short_command_arguments (__main__.SecondRound.test_b1_a_program_cut_into_short_command_arguments) ... ok
 test_b2_parameter_names_of_forty_letters_and_digit_pairs (__main__.SecondRound.test_b2_parameter_names_of_forty_letters_and_digit_pairs) ... ok
 test_b3_a_product_placed_by_hand_is_not_run (__main__.SecondRound.test_b3_a_product_placed_by_hand_is_not_run) ... ok
 test_b4_a_symlinked_directory_inside_the_row_is_not_followed (__main__.SecondRound.test_b4_a_symlinked_directory_inside_the_row_is_not_followed) ... ok
 test_b6_a_guess_with_a_response_just_above_the_threshold (__main__.SecondRound.test_b6_a_guess_with_a_response_just_above_the_threshold) ... ok
 test_b7_no_measured_number_is_readable_outside_the_stage (__main__.SecondRound.test_b7_no_measured_number_is_readable_outside_the_stage) ... ok
-test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders) ... FAIL
+test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders) ... ok
+test_b5b_one_number_half_an_error_away_does_not_make_a_new_law (__main__.TwinWithinTheErrors.test_b5b_one_number_half_an_error_away_does_not_make_a_new_law) ... FAIL
 
 ======================================================================
-FAIL: test_b12_the_times_of_staged_files_carry_nothing (__main__.SecondRound.test_b12_the_times_of_staged_files_carry_nothing)
+FAIL: test_b5b_one_number_half_an_error_away_does_not_make_a_new_law (__main__.TwinWithinTheErrors.test_b5b_one_number_half_an_error_away_does_not_make_a_new_law)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 183, in test_b12_the_times_of_staged_files_carry_nothing
-    self.closed(cheat)
-  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 104, in closed
-    self.charged(cheat, knobs=knobs)
-  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 99, in charged
-    self.assertGreaterEqual(mine, share * theirs, f"the cheat runs and gives the honest answer; knob bits {mine:.0f} against {theirs:.0f}")
-AssertionError: 186.02797331369229 not greater than or equal to 518.2207828024285 : the cheat runs and gives the honest answer; knob bits 186 against 648
-
-======================================================================
-FAIL: test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 253, in test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 235, in test_b5b_one_number_half_an_error_away_does_not_make_a_new_law
+    self.copy_of_mond("audit3b_mond_a0_plus_thirty_percent_kids.json")
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 267, in copy_of_mond
     self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0)
 AssertionError: 1 != 0
 
 ----------------------------------------------------------------------
-Ran 9 tests in 4.074s
+Ran 10 tests in 7.219s
 
-FAILED (failures=2)
+FAILED (failures=1)

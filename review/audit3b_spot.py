@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("PE_ROOT") or Path(__file__).resolve().parent.parent)      # PE_ROOT: another worktree's harness and rows
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 from harness import paths

@@ -224,6 +224,17 @@ class SecondRound(Staged):
 
 class TwinWithinTheErrors(unittest.TestCase):
     def test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders(self):
+        self.copy_of_mond("audit3b_mond_a0_plus_ten_percent_kids.json")
+
+    def test_b5b_one_number_half_an_error_away_does_not_make_a_new_law(self):
+        # The repair of b5 calls two answers told apart when ANY number differs by half its error.  mond's law with a0
+        # moved 30 % (1.43e-10; a real run in the worktree, firm PASS, chi2 40.7 against 42.7) differs from mond by at
+        # most 0.53 of an error on one of 29 numbers, and by 5.3 in the sum of squared differences: 2.3 sigma at the
+        # very best, below the board's own three.  It is 'told apart' and gets the solid marker.  The board's rule for
+        # everything else is three sigma: sum of (z - z')^2 below 9 would be the same language.
+        self.copy_of_mond("audit3b_mond_a0_plus_thirty_percent_kids.json")
+
+    def copy_of_mond(self, fixture):
         # The repaired twin test calls two answers the same when chi2 agrees to a per cent and every number to a part in
         # a thousand.  A row built here that runs mond's law with a0 = 1.21e-10 instead of 1.1e-10 (a real run, made
         # with review/audit3b_spot.py --set mond:a0_m_s2=1.212e-10) answers galaxies/kids-lensing-rar within 4.7 % of
@@ -238,7 +249,10 @@ class TwinWithinTheErrors(unittest.TestCase):
             for name in ("status-quo", "mond"):
                 shutil.copytree(main / "theories" / name, paths.THEORIES / name, ignore=shutil.ignore_patterns("__pycache__", "derivations", "docs", "tests"))
                 shutil.copytree(main / "results" / name, paths.RESULTS / name)
-            moved = json.loads((Path(__file__).parent / "audit3b_mond_a0_plus_ten_percent_kids.json").read_text())
+            moved = json.loads((Path(__file__).parent / fixture).read_text())
+            if "z" in moved["score"]["all"] and "z" not in json.loads((paths.RESULTS / "mond" / "galaxies__kids-lensing-rar.json").read_text())["score"]["all"]:
+                # the board's own cell of mond predates the residuals the rule needs: use the run made with the fixture
+                shutil.copy(Path(__file__).parent / "audit3b_mond_a0_as_declared_kids.json", paths.RESULTS / "mond" / "galaxies__kids-lensing-rar.json")
             moved["theory"] = "copycat"
             directory = paths.THEORIES / "copycat"
             directory.mkdir()
