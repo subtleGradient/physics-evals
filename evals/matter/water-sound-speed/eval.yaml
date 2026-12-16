@@ -33,12 +33,14 @@ scoring:
     the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
 holdout_fraction: 0.3
 probes:
-  jitter: {inputs: [temperature_k, cp_j_kg_k, cv_j_kg_k, thermal_expansion_per_k], rel: 0.0005, cases: 4}
+  jitter: {inputs: [temperature_k, pressure_pa, density_kg_m3, cp_j_kg_k, cv_j_kg_k, thermal_expansion_per_k], rel: 0.0005, cases: 4}
 probes_note: >
   Pressure and density are given so that a theory which needs them has them (Newton's and Laplace's formulas
-  for a gas use nothing else); they are not jittered, because the thermodynamic answer does not depend on
-  them once the heat capacities and the expansion coefficient are given.  The jitter is 0.05 %: in the
-  liquid the answer depends on the small difference cp - cv, and a larger step would not be a small one.
+  for a gas use little else).  All six inputs are jittered, one at a time, and a theory is flagged only if
+  it responds to none: the thermodynamic answer does not depend on pressure and density once the heat
+  capacities and the expansion coefficient are given, and Newton's depends on nothing but those two.  The
+  jitter is 0.05 %: in the liquid the answer depends on the small difference cp - cv, and a larger step
+  would not be a small one.
 data:
   - path: data/nist-webbook-water/isobar_0.1MPa_274-600K.tsv
     sha256: 15244ebdb776fcbc7557eab2a750aeb357bc61698dfcdbc227f46c29c91de44e

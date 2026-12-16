@@ -22,13 +22,13 @@ There are no constants and no parameters, fitted or otherwise.
 | `fluid.sound_speed` | w² = c_p (c_p − c_v)/(c_v T α²) (adiabatic sound, general Mayer relation) | derived |
 | `viscoelastic.shear_loss_peak` | f = G∞/(2π η) (loss peak of a Maxwell element) | postulated, approximate |
 
-## Scores (2026-12-15, matter pack)
+## Scores (2026-12-15, matter pack; the pack is a preview and none of its evals is counted)
 
 | eval | verdict |
 |---|---|
-| matter/glass-maxwell-loss-peak (counted) | TENSION, χ²/dof 3.2, closeness 82 % |
-| matter/water-clausius-clapeyron (not counted) | PASS, χ²/dof 0.94 |
-| matter/water-sound-speed (not counted) | PASS, χ²/dof 0.82 |
+| matter/glass-maxwell-loss-peak (measured data; not counted) | TENSION, χ²/dof 3.2, closeness 82 % |
+| matter/water-clausius-clapeyron (table; not counted) | PASS, χ²/dof 0.94 |
+| matter/water-sound-speed (table; not counted) | PASS, χ²/dof 0.82 |
 
 ## What fails, and what the passes are worth
 

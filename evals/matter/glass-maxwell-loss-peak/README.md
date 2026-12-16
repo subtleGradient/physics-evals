@@ -1,6 +1,10 @@
 # matter/glass-maxwell-loss-peak
 
-**Counted.** The only eval of the pack whose targets are measurements.
+**Not counted for this round** (`counts: false`): shown on the board, not summed into any total. It is
+the only eval of the pack whose targets are measurements, but its error model was set by the eval's
+author after seeing the measured ratios (no errors are published for these quantities), and a single
+eval of 42 numbers must not carry a pack's share of every theory's average. It is to be counted when
+an independent error model exists and the pack has more evals on measured data.
 
 **Question.** A viscous liquid is sheared sinusoidally at small amplitude. Its viscosity η divided by
 its shear modulus at very high frequency G∞ is a time, measured on the same sample at each

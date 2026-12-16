@@ -5,6 +5,13 @@ question: >
   shear modulus at very high frequency is a time, measured on the same sample at each temperature.  At what
   frequency is the dissipated part of the stress, the shear loss modulus, largest?
 observable: viscoelastic.shear_loss_peak
+counts: false
+counts_note: >
+  Shown but not summed into any total, for this round.  The targets are measurements, but the error model
+  was set by the eval's author after seeing the measured ratios (the archives publish no errors for these
+  quantities), and a single eval of 42 numbers must not carry a whole pack's share of every theory's
+  average.  It is to be counted when an independent error model exists (the uncertainties of the loss-peak
+  position and of eta/G_inf from the papers or the authors) and the pack has more evals on measured data.
 inputs:
   liquid: name of the liquid (a label; nothing else about the substance is given)
   temperature_k: temperatures of the measurements, K (array)
