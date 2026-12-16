@@ -1,5 +1,7 @@
 name: verlinde-emergent
-version: "0.1"
+version: "0.2"
+changelog:
+  - "0.2 (session 3): no value and no code changed.  stances and invokes added, cited to Verlinde's paper, which is now on this machine; references updated with the test and critique papers of the new upload folder."
 kind: continuum
 summary: >
   Verlinde's emergent gravity (2016) in the form tested by Brouwer et al. 2021: the dark-energy medium
@@ -64,5 +66,7 @@ observables:
     note: abstains wherever g_N > a0, which is everywhere in the solar system
 references:
   - "M. M. Brouwer et al., Astron. Astrophys. 650, A113 (2021), arXiv:2106.11677, Sect. 2.4 and Sect. 5.4 (on this machine: Uploads/35_reference-pdfs-3/)"
-  - "E. Verlinde, SciPost Phys. 2, 016 (2017), arXiv:1611.02269 (not on this machine; known here through Brouwer et al.)"
-  - "M. M. Brouwer et al., Mon. Not. R. Astron. Soc. 466, 2547 (2017), arXiv:1612.03034 (first lensing test; not on this machine)"
+  - "E. Verlinde, Emergent gravity and the dark universe, arXiv:1611.02269v2 (~/Uploads/02a_arxiv-modified-gravity-dark-sector/verlinde-emergent/src__1611.02269.pdf; journal reference SciPost Phys. 2, 016 from memory, unchecked).  The formulas of the modules are those of Brouwer et al. 2021 and have not been re-derived from this PDF; it works 'in a static situation near the center of the static patch of a dark energy dominated universe' with d = 4 (PDF p.38, p.42)"
+  - "M. M. Brouwer et al., arXiv:1612.03034 (first lensing test; same folder, test__1612.03034.pdf; not used by an eval here: the later KiDS-1000 analysis of the same survey is)"
+  - "A. Hees, B. Famaey and G. Bertone, arXiv:1702.04358 (same folder, crit__1702.04358.pdf): applying the weak-field formula in the solar system gives perihelion advances seven orders of magnitude above the ephemeris bounds (their Table II).  This row abstains there because the formula is stated for g_B < a0; the critique argues it should apply.  Not decided here"
+  - "F. Lelli, S. McGaugh and J. Schombert, arXiv:1702.04355; S. Ettori et al., arXiv:1612.07288 (same folder): tests against the radial acceleration relation and against two galaxy clusters"

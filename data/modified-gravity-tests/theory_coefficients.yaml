@@ -82,3 +82,30 @@ hees2015_tables:
     q_nubar2: {value: [1.2e-1, 1.8e-1, 2.0e-1, 1.5e-1, 1.0e-1, 7.0e-2, 4.8e-2, 3.4e-2, 2.5e-2], printed: "ν̄2 1.2 × 10−1 1.8 × 10−1 2. × 10−1 1.5 × 10−1 1. × 10−1 7. × 10−2 4.8 × 10−2 3.4 × 10−2 2.5 × 10−2", page: 13, note: "nu-bar_alpha(y) = (1 - exp(-y^alpha))^(-1/(2 alpha)) + (1 - 1/(2 alpha)) exp(-y^alpha), Eq. (5c)"}
     table2_nuhat1_row: {value: [1.48, 2.15, 1.30, 13.1, 31.0, 1.60, 17.5, 41.0], printed: "ν̂1 1.48 2.15 1.30 13.1 31.", page: 8, note: "a0 [1e-10 m/s^2], reduced chi2, eta, -q [1e-2], Q2 [1e-27 s^-2] for g_e = 1.9e-10; then eta, -q, Q2 for 2.4e-10 (the second half of the row is typed from the nu-bar_0.5 row, the same function, where the text is unbroken)"}
     table2_nubar05_row: {value: [1.48, 2.15, 1.30, 13.1, 31.0, 1.60, 17.5, 41.0], printed: "ν̄0.5 1.48 2.15 1.30 13.1 31. 1.60 17.5 41.", page: 8}
+
+mannheim2012:
+  pdf: 02a_arxiv-modified-gravity-dark-sector/conformal-gravity-mannheim/test__1011.3495.pdf
+  cite: "P. D. Mannheim and J. G. O'Brien, arXiv:1011.3495v4"
+  what: "the constants of theories/conformal-gravity, typed there from memory in session 2 and checked here"
+  numbers:
+    gamma_star_per_cm: {value: 5.42e-41, digits: "5.42", printed: "γ ∗ = 5.42 × 10−41 cm−1", page: 9, note: "Eq. (22)"}
+    gamma_0_per_cm: {value: 3.06e-30, digits: "3.06", printed: "γ0 = 3.06 × 10−30 cm−1", page: 9, note: "Eq. (22); also in the abstract"}
+    kappa_per_cm2: {value: 9.54e-54, digits: "9.54", printed: "κ = 9.54 × 10−54 cm−2", page: 1}
+    gas_to_stellar_scale_length: {value: 4, printed: "ratio of gas scale length to optical disk scale length in each galaxy to be four", page: 12}
+    helium_factor: {value: 1.4, digits: "1.4", printed: "multiplied the overall HI gas contribution by 1.4", page: 12, note: "not what the row uses: the eval's gas curve has 1.33"}
+
+berezhiani2015:
+  pdf: 02c_arxiv-modified-gravity-dark-sector/superfluid-dark-matter/src__1506.07877.pdf
+  cite: "L. Berezhiani and J. Khoury, Dark matter superfluidity and galactic dynamics, arXiv:1506.07877 (the short paper); the long one is arXiv:1507.01019"
+  what: "the fiducial mass of theories/superfluid-dark-matter, typed there from memory in session 2 and checked here"
+  numbers:
+    m_ev: {value: 0.6, digits: "0.6", printed: "we will adopt m = 0.6 eV as a fiducial value", page: 2}
+
+berezhiani2015_long:
+  pdf: 02c_arxiv-modified-gravity-dark-sector/superfluid-dark-matter/src__1507.01019.pdf
+  cite: "L. Berezhiani and J. Khoury, Theory of dark matter superfluidity, arXiv:1507.01019v2"
+  what: "the fiducial numbers of theories/superfluid-dark-matter, typed there from memory in session 2 and checked here"
+  numbers:
+    m_ev: {value: 0.6, digits: "0.6", printed: "fiducial values m = 0.6 eV ; Λ = 0.2 meV", page: 15, note: "Eq. (46)"}
+    lambda_mev: {value: 0.2, digits: "0.2", printed: "fiducial values m = 0.6 eV ; Λ = 0.2 meV", page: 15}
+    alpha: {value: 2.5, digits: "5/2", printed: "this corresponds to α ≃ 5/2", page: 15}

@@ -1,5 +1,7 @@
 name: conformal-gravity
-version: "0.1"
+version: "0.2"
+changelog:
+  - "0.2 (session 3): no value and no code changed.  The three constants and the gas scale length, typed from memory in 0.1, were checked against the paper itself, now on this machine (arXiv:1011.3495v4, ~/Uploads/02a_arxiv-modified-gravity-dark-sector/conformal-gravity-mannheim/test__1011.3495.pdf): all four agree; pages in the parameter notes and in data/modified-gravity-tests/theory_coefficients.yaml (machine-checked).  stances and invokes added."
 kind: alternative
 summary: >
   Mannheim's conformal (Weyl) gravity on galactic rotation curves: the fourth-order theory's point source
@@ -23,29 +25,31 @@ parameters:
     status: fitted
     fitted_on: ["Mannheim & O'Brien 2011-2012: 111 rotation curves (THINGS, Ursa Major and low-surface-brightness samples), not this repository's data; many of those galaxies are also in SPARC"]
     note: >
-      strength of the linear potential of one solar mass, gamma* = 5.42e-41 /cm, in 1/m.  FROM MEMORY, to be
-      checked against Mannheim & O'Brien, Phys. Rev. Lett. 106, 121101 (2011).  Not refitted here.
+      strength of the linear potential of one solar mass, gamma* = 5.42e-41 /cm, in 1/m.  Checked against
+      Mannheim & O'Brien, arXiv:1011.3495v4, Eq. (22), PDF p.9: 'gamma* = 5.42 x 10^-41 cm^-1'.  Not refitted here.
   - name: gamma_0_per_m
     value: 3.06e-28
     status: fitted
     fitted_on: ["the same fit of Mannheim & O'Brien"]
     note: >
       universal linear potential attributed to the cosmological background, gamma_0 = 3.06e-30 /cm, in 1/m.
-      FROM MEMORY, to be checked against the same paper.
+      Checked: arXiv:1011.3495v4, abstract (PDF p.1) and Eq. (22), PDF p.9: 'gamma_0 = 3.06 x 10^-30 cm^-1'.
   - name: kappa_per_m2
     value: 9.54e-50
     status: fitted
     fitted_on: ["the same fit of Mannheim & O'Brien"]
     note: >
       universal quadratic potential attributed to inhomogeneities, kappa = 9.54e-54 /cm^2, in 1/m^2.  It makes
-      every rotation curve fall beyond about 100 kpc.  FROM MEMORY, to be checked against the same paper.
+      every rotation curve fall beyond about 100 kpc.  Checked: arXiv:1011.3495v4, abstract (PDF p.1):
+      'kappa = 9.54 x 10^-54 cm^-2'.
   - name: gas_to_stellar_scale_length
     value: 4
     status: postulated
     note: >
       the gas is treated as an exponential disk with this multiple of the stellar scale length, for its linear
-      potential only (its Newtonian pull is the eval's).  Recalled as the choice of Mannheim & O'Brien 2012;
-      FROM MEMORY, to be checked against Phys. Rev. D 85, 124020.
+      potential only (its Newtonian pull is the eval's).  Checked: arXiv:1011.3495v4, PDF p.12: 'we took the
+      ratio of gas scale length to optical disk scale length in each galaxy to be four'.  (The same sentence
+      multiplies the HI mass by 1.4 for helium; the eval's gas curve uses 1.33.)
   - name: upsilon_scatter_dex
     value: 0.1
     status: measured
@@ -67,5 +71,6 @@ observables:
     note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
 references:
   - "P. D. Mannheim and D. Kazanas, Astrophys. J. 342, 635 (1989): the exact exterior solution (cited from memory, not on this machine)"
-  - "P. D. Mannheim and J. G. O'Brien, Phys. Rev. Lett. 106, 121101 (2011); Phys. Rev. D 85, 124020 (2012): fits to 111 galaxies and the three constants (from memory)"
-  - "P. D. Mannheim, Prog. Part. Nucl. Phys. 56, 340 (2006): review (from memory)"
+  - "P. D. Mannheim and J. G. O'Brien, Fitting galactic rotation curves with conformal gravity and a global quadratic potential, arXiv:1011.3495v4 (~/Uploads/02a_arxiv-modified-gravity-dark-sector/conformal-gravity-mannheim/test__1011.3495.pdf): fits to 111 galaxies and the three constants.  Journal references (Phys. Rev. Lett. 106, 121101 (2011); Phys. Rev. D 85, 124020 (2012)) from memory, unchecked"
+  - "P. D. Mannheim, Alternatives to dark matter and dark energy, arXiv:astro-ph/0505266v2 (same folder, rev__astro-ph_0505266.pdf): review; the two linear constants are its Eq. (126), PDF p.34"
+  - "Critiques in the same folder, not implemented: E. E. Flanagan, arXiv:astro-ph/0605504 (the weak-field limit does not agree with general relativity in the solar system); Y. Yoon, arXiv:1305.0163 (no Newtonian limit at short distance without singular sources)"

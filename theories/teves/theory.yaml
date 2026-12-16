@@ -1,5 +1,7 @@
 name: teves
-version: "0.1"
+version: "0.2"
+changelog:
+  - "0.2 (session 3): no value changed.  Added answers to galaxies/wide-binaries and dynamics/solar-system-quadrupole (observables.d/wide_binaries.yaml, new module), stances and invokes.  The two papers cited from memory in 0.1 are now on this machine and the references say where."
 kind: alternative
 summary: >
   Bekenstein's tensor-vector-scalar theory (2004), the first relativistic completion of MOND, as far as
@@ -156,5 +158,5 @@ observables:
 references:
   - "C. M. Will, Living Rev. Relativity 17, 4 (2014), arXiv:1403.7377, Sect. 3.3.5, Eqs. 48-55 (on this machine)"
   - "M. Kramer et al., Phys. Rev. X 11, 041050 (2021), arXiv:2112.06795, Sects. I and VII B (on this machine): falsified by GW170817 and by the double pulsar"
-  - "J. D. Bekenstein, Phys. Rev. D 70, 083509 (2004) (not on this machine; known here through Will's review)"
-  - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, Phys. Rev. D 97, 041501 (2018), 'GW170817 falsifies dark matter emulators' (not on this machine; from memory)"
+  - "J. D. Bekenstein, Relativistic gravitation theory for the MOND paradigm, arXiv:astro-ph/0403694 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__astro-ph_0403694.pdf; journal reference Phys. Rev. D 70, 083509 from memory, unchecked).  The formulas of the modules were taken from Will's review in 0.1 and have not been re-derived from this PDF; its abstract is the source of the stances"
+  - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, 'GW170817 falsifies dark matter emulators', arXiv:1710.06168v2 (same folder, crit__1710.06168.pdf; journal reference from memory, unchecked): names TeVeS as a dark matter emulator (PDF p.2) and estimates a Shapiro delay of about 400 days from the dark matter along the line of sight (abstract), against this row's 150 days from the Milky Way's point mass alone"

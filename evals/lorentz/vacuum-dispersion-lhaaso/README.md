@@ -31,8 +31,9 @@ knowing that a Lorentz-invariant vacuum passes and that a linear Planck-scale ef
 17 standard deviations away.
 
 **Who is favoured by this eval existing.** Every theory with an exactly Lorentz-invariant vacuum answers
-zero and passes without work. The eval can fail only a theory that predicts a definite dispersion; one
-such row is on the board.
+zero and passes without work. For the 27 rows that answer zero, this cell repeats their cell on
+`lorentz/vacuum-dispersion-grb`; only `lqg-linear-dispersion` and `superfluid-vacuum-logarithmic`, which
+predict a dispersion, can differ between the two evals.
 
 **Weaknesses.** One burst. The intrinsic emission is modelled as achromatic apart from a fitted spectral
 evolution, so a real lag at the source would be read as propagation (the same weakness as every
