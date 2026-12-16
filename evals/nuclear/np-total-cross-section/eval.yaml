@@ -73,4 +73,6 @@ status_quo_note: >
   or chiral effective field theory with 20 to 30, solved partial wave by partial wave; below about
   10 MeV the two S-wave scattering lengths and effective ranges suffice (4 numbers).
 year: 1993
+discovered: 1935
+discovered_note: "Dunning, Pegram, Fink and Mitchell, neutron transmission through hydrogenous matter; Chadwick's recoil protons 1932 (from memory)"
 sectors: [nuclear]

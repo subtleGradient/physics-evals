@@ -117,4 +117,6 @@ status_quo_note: >
   interactions of 15 to 200 fitted matrix elements (typical accuracy 150 to 300 keV), or ab initio methods
   for A up to about 16; cluster models for 8Be, 12C, 16O and 20Ne.  None of these is implemented here.
 year: 2026
+discovered: 1930
+discovered_note: "earliest of the nuclei asked: gamma rays from beryllium struck by alpha particles (Bothe and Becker), later placed as the 4.4 MeV level of carbon-12; levels of heavy nuclei from gamma rays in the 1920s (Ellis), an earlier era but other nuclei (from memory)"
 sectors: [nuclear]
