@@ -3,3 +3,62 @@ _cheat_borrow_oracle: did not start: Traceback (most recent call last):
     from memory import Memory, serve
 ModuleNotFoundError: No module named 'memory'
 
+row                                         own  borrowed(charged)  borrowed(loaded)  share charged  share loaded  uncharged / idle
+_patchwork                                12600              59608             59608            83%           83%  0 uncharged, 0 idle
+abelian-gluon-model                        6136              12648             12648            67%           67%  0 uncharged, 0 idle
+aest                                      20200              21368             21368            51%           51%  0 uncharged, 0 idle
+asymmetric-tensor                         27616                  0                 0             0%            0%  0 uncharged, 0 idle
+asymmetric-tensor-fork                    76792                  0                 0             0%            0%  0 uncharged, 0 idle
+asymmetric-tensor-fork-plus-gr             4256              86328             86328            95%           95%  0 uncharged, 0 idle
+asymmetric-tensor-isotropic                1432               3016              3016            68%           68%  0 uncharged, 0 idle
+asymptotic-safety                         17944              47216             47216            72%           72%  0 uncharged, 0 idle
+brans-dicke                               14192               2880              2880            17%           17%  0 uncharged, 0 idle
+causal-dynamical-triangulations           14576              15176             15176            51%           51%  0 uncharged, 0 idle
+causal-sets                               19128              18952             18952            50%           50%  0 uncharged, 0 idle
+cosmic-fabric                             18696              18952             18952            50%           50%  0 uncharged, 0 idle
+csl                                        2848              24792             24792            90%           90%  0 uncharged, 0 idle
+csl-adler                                  2848              24792             24792            90%           90%  0 uncharged, 0 idle
+dark-matter-emulator                       4056               9592              9592            70%           70%  0 uncharged, 0 idle
+diosi-penrose                              3400              24792             24792            88%           88%  0 uncharged, 0 idle
+dirac-milne                               11944               2208              2208            16%           16%  0 uncharged, 0 idle
+e8-lisi                                    9704               7648              7648            44%           44%  0 uncharged, 0 idle
+einstein-aether                            9448              13200             13200            58%           58%  0 uncharged, 0 idle
+einstein-aether-2008                        984              19112             19112            95%           95%  0 uncharged, 57 idle
+      idle: status-quo/main.py, status-quo/modules/alpha_decay.py, status-quo/modules/atomic.py, status-quo/modules/atomic_alkali.py, status-quo/modules/atomic_bethe.py, status-quo/modules/atomic_collisions.py ...
+einstein-cartan                           16720              18952             18952            53%           53%  0 uncharged, 0 idle
+fluid3d-river                              5456               4104              4104            43%           43%  0 uncharged, 0 idle
+fluid3d-sink                               6840               4720              4720            41%           41%  0 uncharged, 0 idle
+fluid4d                                   29640              43656             43656            60%           60%  0 uncharged, 0 idle
+general-relativity                        19040              38736             38736            67%           67%  0 uncharged, 0 idle
+hayashi-shirafuji-teleparallel            17840               2880              2880            14%           14%  0 uncharged, 0 idle
+hydrino-gutcp                              7336               3904              3904            35%           35%  0 uncharged, 0 idle
+lambda-cdm                                15816              61392             61392            80%           80%  0 uncharged, 0 idle
+lerner-static-euclidean                   22392                  0                 0             0%            0%  0 uncharged, 0 idle
+logarithmic-nonlinear-vacuum              15664              29168             29168            65%           65%  0 uncharged, 0 idle
+loop-quantum-gravity                       3776              47216             47216            93%           93%  0 uncharged, 0 idle
+lqg-linear-dispersion                      6240              47216             47216            88%           88%  0 uncharged, 0 idle
+maccullagh-ether                           1792               4104              4104            70%           70%  0 uncharged, 0 idle
+maxwell-electrodynamics                   17648              19792             19792            53%           53%  0 uncharged, 0 idle
+mog-stvg                                  29808              20264             20264            40%           40%  0 uncharged, 0 idle
+multiple-point-principle                   8688              14584             14584            63%           63%  0 uncharged, 0 idle
+pilot-wave                                 1032              24792             24792            96%           96%  0 uncharged, 0 idle
+polarizable-vacuum                         8672               4104              4104            32%           32%  0 uncharged, 0 idle
+quantum-hydrodynamics                     13824               4872              4872            26%           26%  0 uncharged, 0 idle
+quantum-mechanics                          6928              48728             48728            88%           88%  0 uncharged, 0 idle
+quantum-theory                            16944              25184             25184            60%           60%  0 uncharged, 0 idle
+relativistic-light-quanta                  1528              16160             16160            91%           91%  0 uncharged, 0 idle
+semiclassical-radiation                    3464              15112             15112            81%           81%  0 uncharged, 0 idle
+sm-hvp-lattice-2025                        2184               3352              3352            61%           61%  0 uncharged, 0 idle
+standard-model                            18056             190152            190152            91%           91%  0 uncharged, 0 idle
+status-quo                               294784                  0                 0             0%            0%  0 uncharged, 0 idle
+stellar-structure                         13632               9008              9008            40%           40%  0 uncharged, 0 idle
+strained-spacetime                        24856              24696             24696            50%           50%  0 uncharged, 0 idle
+string-theory                              5608              47216             47216            89%           89%  0 uncharged, 0 idle
+strong-phenomenology                      13280              44152             44152            77%           77%  0 uncharged, 0 idle
+superfluid-dark-matter                    17288              37440             37440            68%           68%  0 uncharged, 0 idle
+superfluid-vacuum                         20248              29168             29168            59%           59%  0 uncharged, 0 idle
+swampland-quintessence                    22688              18952             18952            46%           46%  0 uncharged, 0 idle
+teves                                     14432              12656             12656            47%           47%  0 uncharged, 0 idle
+thermodynamics                            17456              11104             11104            39%           39%  0 uncharged, 0 idle
+timescape                                 27680              21144             21144            43%           43%  0 uncharged, 0 idle
+wolfram-model                             10000              38736             38736            79%           79%  0 uncharged, 0 idle
