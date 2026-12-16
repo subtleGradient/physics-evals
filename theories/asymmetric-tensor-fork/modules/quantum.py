@@ -141,11 +141,13 @@ def circulation_quanta(orbital_l, spin_s):
 def beam_magnetic_deflection(inputs, ctx):
     """In a field gradient each carrier of moment ends along the field or against it (Preprint Sec. 13.3).  The orbit
     carries L Bohr magnetons, the cores 2 S (1 + alpha / 2 pi).  The components are +-L +- 2 S (1 + alpha / 2 pi);
-    components closer than the anomaly fall on one deposit.  The repelled beam is the outermost one."""
+    components closer than a quarter of a magneton fall on one deposit.  The repelled beam is the outermost one."""
     orbit = circulation_quanta(inputs["orbital_l"], inputs["spin_s"])
-    cores = 2.0 * inputs["spin_s"]
-    components = {round(sign_orbit * orbit + sign_cores * cores, 6) for sign_orbit in (1, -1) for sign_cores in (1, -1)}
-    return {"number_of_beams": float(len(components)), "repelled_beam_moment_bohr_magnetons": orbit + cores * defect.core_moment_bohr_magnetons(ctx)}
+    cores = 2.0 * inputs["spin_s"] * defect.core_moment_bohr_magnetons(ctx)
+    components = sorted(sign_orbit * orbit + sign_cores * cores for sign_orbit in (1, -1) for sign_cores in (1, -1))
+    quarter = 1.0 / 4.0
+    deposits = 1 + sum(1 for lower, upper in zip(components, components[1:]) if upper - lower > quarter)
+    return {"number_of_beams": float(deposits), "repelled_beam_moment_bohr_magnetons": components[-1]}
 
 
 @observable("atom.lande_g_factor")

@@ -93,7 +93,7 @@ in the outcome is one.
 
 ### The count, split by whose physics
 
-Last run with probes (2026-12-15, 19:56 PST), counted evals only; the set of counted evals was still being
+Last run with probes (2026-12-15, 20:02 PST), counted evals only; the set of counted evals was still being
 changed by other contributors during the session, so the totals are those of that minute.
 
 | | count |
@@ -101,9 +101,9 @@ changed by other contributors during the session, so the totals are those of tha
 | counted evals on the board | 80 |
 | answered by the fork | 39 |
 | PASS | 26 |
-| … of which borrowed code (orbital decay of binary pulsars; the trapped-ion response) | 2 |
-| … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 22 |
-| … of which own code and not another row's | 2: the distance ladder (K was fitted by the author to those supernovae: in-sample) and the KiDS lensing relation (MOND's function with the author's 1/(1+z), a marginal pass) |
+| … of which borrowed code (from `status-quo`: the binary pulsars, the Nordtvedt null, the constancy of G, frame dragging, the trapped-ion response) | 6 |
+| … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 19 |
+| … of which own code and not another row's | 1: the distance ladder, and K was fitted by the author to those supernovae (in-sample) |
 | TENSION | 1 |
 | FAIL | 12 |
 | out of scope | 41 |
@@ -122,14 +122,23 @@ Counted cells that are new in session 3, by whose physics:
 | particle/muon-anomaly | FAIL | the author's asserted α/2π |
 
 So the session added three passes that are other theories' physics, one pass that was moved after the data were
-known, and seven failures. None of the four is the fork's own. The board's column "closeness the row adds" reads
+known, and seven failures. None of the four is the fork's own.
+
+**Galaxies.** The three counted galaxy passes are MOND's law (`same_law_as: [mond]` since this session). What they
+test of the author's model is one thing, the tie a0 = c²/(2π R_h0) with its 1/(1+z) at the lenses: it passes on
+SPARC in-sample, passes marginally on the counted KiDS lensing relation, and fails on the two uncounted
+reductions of the same lenses by Mistele et al. as scored. The board's column "closeness the row adds" reads
 0% for the fork, as it did before.
 
-Code, from the same run: knob bits 51 (unchanged from session 2: no new number was added); one borrowed
-calculation left in the dynamics pack (the quadrupole formula) and one in the Lorentz pack; the frame-dragging
-rate, the post-Keplerian parameters of the double pulsar and the gravitational nulls are now computed in the
-fork's own modules from its own line element and clock factors (the numbers are general relativity's and are
-marked so).
+Code, from the same run: knob bits 51 (unchanged from session 2: no new number was added). What was borrowed from
+`status-quo` in session 2 is still borrowed (the binary pulsars, frame dragging, the gravitational nulls, the
+trapped-ion response), except the equal delay of gravitational waves and light, which is now a two-line reading
+of the author's K1.
+
+**On the mean over packs the fork now stands above every other alternative row on the board, and none of that
+lead is its own**: it comes from general relativity's cells (adopted by F2, mostly borrowed), MOND's law (F1),
+special relativity's and Maxwell's cells (adopted by R and chain E) and rh-ct's expansion law. The board's column
+for what a row adds is the one to read.
 
 ### Every answered cell of the last run
 
@@ -158,12 +167,12 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | cosmology/shoes-distance-ladder | PASS 96% (1.2σ) | own code | in-sample |
 | cosmology/union3-nodes (not counted) | TENSION m 97% (3.5σ) | own code |  |
 | dynamics/binary-pulsar-orbital-decay | PASS 99% (0.7σ) | borrowed from status-quo | borrows:status-quo |
-| dynamics/double-pulsar-post-keplerian | PASS 100% (0.1σ) | own code, same physics as status-quo (declared) | implied |
-| dynamics/g-dot | PASS 100% (0.2σ) | own code, identical to status-quo, general-relativity | insensitive |
+| dynamics/double-pulsar-post-keplerian | PASS 100% (0.1σ) | borrowed from status-quo | borrows:status-quo |
+| dynamics/g-dot | PASS 100% (0.2σ) | borrowed from status-quo | insensitive, borrows:status-quo |
 | dynamics/gw170817-shapiro-delay (not counted) | PASS 99% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
 | dynamics/gw170817-speed | PASS 100% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive |
-| dynamics/llr-nordtvedt | PASS 100% (1.0σ) | own code, identical to status-quo, general-relativity |  |
-| dynamics/preferred-frame-gravity (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity |  |
+| dynamics/llr-nordtvedt | PASS 100% (1.0σ) | borrowed from status-quo | borrows:status-quo |
+| dynamics/preferred-frame-gravity (not counted) | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/solar-system-extra-acceleration (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive |
 | electromagnetism/barnett | FAIL 40% (9.0σ) | own code | implied |
 | electromagnetism/faraday-rotation | FAIL 34% (334.9σ) | own code, same physics as lorentz-electron-theory (declared) |  |
@@ -172,19 +181,19 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | electromagnetism/kaufmann-1906 (not counted) | FAIL 64% (7.9σ) | own code, identical to status-quo |  |
 | electromagnetism/michelson-morley (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | asserted-null |
 | electromagnetism/sagnac-earth-rotation | PASS 96% (1.3σ) | own code, identical to status-quo | implied |
-| galaxies/kids-lensing-rar | PASS m 90% (2.2σ) | own code |  |
-| galaxies/lensing-btfr (not counted) | FAIL m 78% (4.0σ) | own code |  |
-| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | own code |  |
-| galaxies/lensing-rar-deprojected (not counted) | PASS 100% (0.1σ) | own code |  |
+| galaxies/kids-lensing-rar | PASS m 90% (2.2σ) | own code, the law of mond |  |
+| galaxies/lensing-btfr (not counted) | FAIL m 78% (4.0σ) | own code, the law of mond |  |
+| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | own code, the law of mond |  |
+| galaxies/lensing-rar-deprojected (not counted) | PASS 100% (0.1σ) | own code, the law of mond |  |
 | galaxies/slacs-light-vs-matter | PASS 100% (0.2σ) | own code, identical to status-quo, mond, general-relativity |  |
-| galaxies/sparc-btfr (not counted) | PASS m 90% (5.9σ) | own code |  |
-| galaxies/sparc-outer-from-inner (not counted) | TENSION 75% (97.4σ) | own code | in-sample |
-| galaxies/sparc-rar-binned (not counted) | PASS 100% (0.3σ) | own code | in-sample |
+| galaxies/sparc-btfr (not counted) | PASS m 90% (5.9σ) | own code, the law of mond |  |
+| galaxies/sparc-outer-from-inner (not counted) | TENSION 75% (97.4σ) | own code, the law of mond | in-sample |
+| galaxies/sparc-rar-binned (not counted) | PASS 100% (0.3σ) | own code, the law of mond | in-sample |
 | galaxies/sparc-rotation-curves | PASS m 94% (72.5σ) | own code, identical to mond | in-sample |
 | gravity/black-hole-shadows | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/cassini-shapiro-delay | PASS 100% (0.7σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/gravitational-redshift | PASS 100% (0.3σ) | own code, identical to status-quo, general-relativity |  |
-| gravity/gyroscope-precession | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | implied |
+| gravity/gyroscope-precession | PASS 100% (0.0σ) | borrowed from status-quo | implied, borrows:status-quo |
 | gravity/mercury-perihelion | PASS 100% (0.1σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/solar-light-deflection | PASS 100% (0.8σ) | own code, identical to status-quo, general-relativity |  |
 | lorentz/electron-isotropy | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
@@ -206,7 +215,7 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | quantum/ghz-mermin | FAIL -18% (101.3σ) | own code, identical to local-hidden-variables | implied |
 | quantum/leggett-inequality (not counted) | TENSION m 71% (3.2σ) | own code, identical to leggett-nonlocal-realism | implied |
 | quantum/molecule-diffraction (not counted) | PASS 96% (0.8σ) | own code, identical to status-quo |  |
-| quantum/stern-gerlach | FAIL 32% (10.7σ) | own code | implied |
+| quantum/stern-gerlach | FAIL 32% (10.7σ) | own code | insensitive, implied |
 | quantum/zeeman-lande-g (not counted) | FAIL 34% (5e+04σ) | own code | implied |
 
 ### What is honest to claim after session 3, and what is not
@@ -242,10 +251,14 @@ With L1–L4 the equations are Einstein's, possibly with a cosmological term, an
 is their solution outside one body. **The result is general relativity's and every cell it fills is identical to
 the status quo's; the fork has derived nothing new here.** What the restatement buys is that the borrowed physics
 now hangs on four checkable statements about the medium, one of which (L2) the author's own text contradicts. The
-frame-dragging rate, the equal delay of gravitational waves and light, the constancy of G and the absence of
-preferred-frame and Nordtvedt effects are now written in the fork's own modules as direct readings of these
-properties (and marked `same_physics_as: status-quo`); the orbital decay of binary pulsars and the
-post-Keplerian parameters are still borrowed from `status-quo`, because those calculations are Einstein's and long.
+cells it fills are still **borrowed from `status-quo`** and flagged: the orbital decay of binary pulsars, the
+post-Keplerian parameters, the frame-dragging rate, the constancy of G, the absence of preferred-frame and
+Nordtvedt effects. For an hour in session 3 several of these were computed in the fork's own modules instead (the
+post-Keplerian parameters from the fork's own line element, the frame-dragging rate from Lense and Thirring's
+formula); the reviewer pointed out that typing a published result again moves the "imported share" and removes
+nothing that is imported, and the borrows were restored (LEDGER.md, finding P2). Two one-line answers are the
+fork's own code because they are readings of the author's K1 and not of general relativity: the speed of
+gravitational waves and their equal delay with light.
 
 For the antisymmetric part no such route exists. Damour, Deser and McCarthy (1992) showed that theories built
 geometrically on a non-symmetric metric have ghosts or algebraic inconsistencies; the fork therefore takes the

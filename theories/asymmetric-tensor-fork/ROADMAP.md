@@ -100,7 +100,7 @@ by the fork's code from its postulates, "= X" means identical to row X.
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
 | G1. Replace "F2: Einstein's equations by postulate" with the four properties of Fence 1, stated as postulates of the medium, and say the result is general relativity's. | Writing the four properties as statements about the medium: (L1) the symmetric strain responds to the stress of defects and waves; (L2) neither the rest frame u_μ of the continuum nor the antisymmetric part enters that response except through its stress; (L3) second order (the author's incompatibility operator is second order); (L4) the stress is conserved (the author's Sec. 5 "divergence equilibrium"). | Lovelock. L2 is the expensive one: a continuum has a rest frame, and the author uses it (P#L172). | — (it is a postulate either way; the gain is that it is four checkable properties of the medium rather than another theory's equations) | days (done tonight in the README and the manifest) | any of: a scalar mode in gravitational waves, a Nordtvedt effect, a preferred-frame effect, Ġ ≠ 0 |
-| G2. Frame dragging computed by the fork. | The gravitomagnetic solution of the author's own linearized equation for a rotating source, then transport of a gyroscope. **Tonight**: the Lense–Thirring and Schiff result is adopted and its orbit average computed here (general relativity's number, marked so); solving the linearized equation for the source is not done. | — | the Lense–Thirring formula (that is what was done) | days for the honest version | Gravity Probe B's frame-dragging rate |
+| G2. Frame dragging computed by the fork. | The gravitomagnetic solution of the author's own linearized equation for a rotating source, then transport of a gyroscope. Not done. (Tonight I typed the Lense–Thirring and Schiff result in place of the borrow; that is retyping, not deriving, and it was reverted on the reviewer's finding P2. The cell is borrowed.) | — | the Lense–Thirring formula | days for the honest version | Gravity Probe B's frame-dragging rate |
 | G3. A statement that differs from general relativity in strong fields. | The author's cavitation (α_s → 0, P Sec. 6.3–6.4) as a modification of the interior; what an outside observer sees (shadow size, ringdown) | Birkhoff's theorem fixes the exterior as long as G1 holds; a change needs new structure at the horizon | — | years; no calculation exists | a shadow or a ringdown off Kerr's |
 
 The gravity cells are, and will remain, general relativity's numbers. That is what Lovelock's theorem says
@@ -110,9 +110,9 @@ they must be. The fork's honest claim here is consistency, not prediction.
 
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
-| D1. Gravitational waves follow light (GW170817 delay). | Nothing new: K1 gives both parts one wave operator, so both see the index of K2 alike. | — | — | done tonight (a two-line reading of K1 replaces the borrowed module; the answer is general relativity's) | a different arrival time |
+| D1. Gravitational waves follow light (GW170817 delay). | Nothing new: K1 gives both parts one wave operator, so both see the index of K2 alike. | — | — | done tonight (a two-line reading of the author's K1 in place of the borrow; the answer is general relativity's and is marked so) | a different arrival time |
 | D2. Orbital decay of binary pulsars. | The energy carried by the two transverse modes of the linearized equation, from the changing quadrupole of a Kepler orbit. | It must be shown that the compressional mode does not radiate (in Einstein's equations it is a constraint). The manuscripts say the opposite (P#L825–L830), and a radiating scalar would add dipole radiation, which the pulsars exclude. | the quadrupole formula | a week for the calculation in own code; the constraint argument is G1 | a decay rate off the quadrupole value (measured to 10⁻³) |
-| D3. Post-Keplerian parameters of the double pulsar. | Two-body motion at first post-Newtonian order from the field equations (Einstein, Infeld and Hoffmann). From K2's line element alone only the test-body limit follows. | Lovelock: the result is general relativity's | the post-Keplerian formulas | weeks (a known calculation) | — |
+| D3. Post-Keplerian parameters of the double pulsar. | Two-body motion at first post-Newtonian order from the field equations (Einstein, Infeld and Hoffmann). From K2's line element alone only the test-body limit follows. (Tonight I computed the three parameters from the fork's own line element and clock factors with the two-body result adopted from memory; the numbers agreed with the status quo's to 2 parts in 10⁵. It was retyping with one assumption borrowed, and was reverted on the reviewer's finding P2. The cell is borrowed.) | Lovelock: the result is general relativity's | the post-Keplerian formulas | weeks (a known calculation), and nothing is gained by it | — |
 | D4. Nordtvedt effect, preferred frames, Ġ. | L2 of G1 (no u_μ, no scalar). These are nulls by postulate. | Lunar laser ranging; pulsar limits on α1, α2 | — | none: they are assumptions, and are flagged "asserted" | a non-zero value |
 
 ### lorentz (6 counted: 6 pass; three are the author's asserted nulls)
@@ -203,18 +203,25 @@ limit of Maxwell's equations) and the cells are classical electrodynamics'.
 
 1. Predictions before the run (LEDGER.md). **Done**, and amended once on the reviewer's findings before any run.
 2. G1: the four properties instead of "Einstein's equations by postulate". **Done** (README, manifest).
-3. The new packs, answered where a statement of the model is tested and declined elsewhere; D1 and the
-   gravitational nulls as direct readings of K1 and L2; G2 (frame dragging) computed here. **Done**; every cell
-   that equals another row's is marked so. No supernova time-dilation eval was on the board when this was written.
+3. The new packs, answered where a statement of the model is tested and declined elsewhere; D1 as a direct
+   reading of K1. **Done**; every cell that equals another row's is marked so. No supernova time-dilation eval was
+   on the board when this was written.
 4. C0: the corrected reading of K5. **Applied on the reviewer's ruling**, flagged.
 5. E5: extract the coefficient of the model's vacuum non-linearity and compare it with Euler–Heisenberg. Not
    done; it is the first thing I would ask the author for, because it is the only place in the new packs
    where the model might say something the status quo does not, and be checked.
-6. D2, D3: own calculations of the quadrupole decay and of the post-Keplerian parameters. Not done: both are
-   still borrowed from the status quo and flagged.
+6. D2, D3, G2: own calculations of the quadrupole decay, the post-Keplerian parameters and frame dragging. Not
+   done, and not worth doing by retyping: they are borrowed from the status quo and flagged. They become the
+   fork's only when they come out of a field equation of the medium that is not simply Einstein's adopted.
 7. L1 and E3 (a defect solution) are the real research programme: without a stable defect of the field
    equation, the contraction of rods, the electron's moment, the charge quantum and the quantum of action all
    remain assertions.
+
+## Where the fork stands on the board tonight, in one sentence
+
+On the mean over packs the fork stands above every other alternative row, and none of that lead is its own: it is
+general relativity's cells (F2), MOND's law (F1), special relativity's and Maxwell's cells (R and chain E) and
+rh-ct's expansion law, each adopted and marked. The board's column for what a row adds reads 0% for it.
 
 ## What the board would look like if every step succeeded
 

@@ -1,5 +1,5 @@
-"""The medium: its admittance around a body (K2) and in motion (K3), its one acceleration scale and its yield law (K4, F1).
-Shared by every module that needs one of them.
+"""The medium: its clock factor for a body in motion (K3), its one acceleration scale and its yield law (K4, F1).
+Shared by every module that needs one of them.  (The admittance around a body, K2, is in modules/gravity.py.)
 
 Kept from the manuscripts (permalink base P:
 https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex ):
@@ -29,15 +29,6 @@ ones agree to 0.02 in the median chi2/n, so the galactic verdict does not hang o
 import math
 
 import numpy as np
-from pe_geodesics import StaticMetric
-
-
-def areal_metric(gm, c):
-    """K2: ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2 with alpha_s^2 = 1 - 2 G M / (r c^2), the line
-    element the manuscripts print (sources in modules/gravity.py).  Shared by the static tests (modules/gravity.py) and
-    by the binary pulsars (modules/dynamics.py)."""
-    rs = 2 * gm / c ** 2
-    return StaticMetric(lambda r: 1 - rs / r, lambda r: 1 / (1 - rs / r), lambda r: r * r, "asymmetric tensor, areal line element")
 
 
 def admittance(beta):

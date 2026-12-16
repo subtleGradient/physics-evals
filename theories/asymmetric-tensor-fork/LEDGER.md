@@ -221,6 +221,13 @@ Two readings of my own, fixed when I opened the evals' interfaces (not their dat
   The fork's G is a constant of the medium, so it answers seventeen equal numbers (as the status quo does). The
   ledger's "the value of G: out of scope" still holds for the value.
 
+## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
+
+| | finding | what was done |
+|---|---|---|
+| P2 | In commit ed85c2a I moved the post-Keplerian parameters of the double pulsar from borrowed to own code by typing the two-body result (the advance of the relative orbit as that of a test body in the field of the total mass; I attributed it to Robertson 1938 **from memory, unchecked**: the paper is not on this machine). Earlier, in 9c0a6a1, I had done the same with the frame-dragging rate (Lense–Thirring and Schiff, typed) and with three gravitational nulls. The cells were marked `same_physics_as`, so none was an own pass; but typing a published result again lowers the imported share without removing anything that is imported, and I had moved `areal_metric` into medium.py to do it, which is restructuring code to move a number. | **Reverted.** The post-Keplerian parameters, the orbital decay, the frame-dragging rate, the Nordtvedt and preferred-frame nulls and the constancy of G are borrowed from status-quo again, as in session 2, and `areal_metric` is back in gravity.py. Two one-line answers stay in the fork's own module because they are readings of the author's K1 and not of general relativity: the speed of gravitational waves (since session 2) and their equal delay with light in a potential (since tonight; marked `same_physics_as: status-quo`). No further published result is typed. One move of code stays and is recorded here: the clock factor `admittance(beta)` went from lorentz.py to medium.py, because the new modules (the defect, Kaufmann, Fizeau, the matter wave) use it and a module that registers observables cannot be imported by another. |
+| P4 | The four galaxy observables that use F1 are, in the README's own words, MOND's with a0 computed from the Hubble radius. | `same_law_as: [mond]` on galaxy.rotation_curve, galaxy.radial_acceleration, galaxy.tully_fisher and lensing.galaxy_acceleration. What those cells test of the author's model is the tie a0 = c²/(2π R_h0) and its 1/(1+z). |
+
 ## Changes made after seeing data
 
 **1. Background temperature. Proposed at 19:40 PST (commit 0be8898); ruled on by the reviewer (audit-4) at 19:41; applied in the code at 19:47 PST (commit 9c0a6a1). Times from git.** Background temperature. While writing the
