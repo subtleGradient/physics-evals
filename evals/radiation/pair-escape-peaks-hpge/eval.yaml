@@ -1,0 +1,146 @@
+id: radiation/pair-escape-peaks-hpge
+title: Escape peaks of two gamma lines and the annihilation line in raw germanium spectra
+question: >
+  A gamma ray of a given energy is absorbed in a detector by creating an electron and a positron.  The
+  positron stops and annihilates with an electron into two photons; one of them, or both, may leave the
+  detector unseen.  At what energies do the two satellite peaks (one photon escaped, both escaped) appear
+  in the pulse-height spectrum?  And, separately: what is the energy of each of the two photons when an
+  electron and a positron annihilate at rest?  Each case asks for one number.
+observable: photon.pair_peaks
+inputs:
+  gamma_energy_kev: "escape cases: energy of the gamma line, keV (evaluated value, IAEA/ENSDF)"
+  escaped_annihilation_quanta: "escape cases: 1 or 2, the number of annihilation photons that left the detector"
+  annihilating_pair: "annihilation cases: a label, 'electron and positron, both at rest in matter'"
+  photons: "annihilation cases: number of photons in the final state (2)"
+outputs:
+  escape_peak_kev:
+    unit: keV
+    meaning: energy at which the escape peak appears on the scale fixed by full-energy gamma lines
+    prior: {kind: uniform, lo: 0.0, hi: 3000.0}
+  annihilation_photon_kev:
+    unit: keV
+    meaning: energy of one photon of the two-photon annihilation of an electron and a positron at rest
+    prior: {kind: uniform, lo: 0.0, hi: 3000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Errors are the statistical error of a Gaussian centroid, the measured rms of the energy-scale
+    residuals, and a bound on the pull of listed gamma lines hidden under the peak; all three are computed
+    by rule from the spectrum (see theory_laden).  The verdict is the default 3 sigma / 5 sigma test on chi-squared.
+probes:
+  jitter: {inputs: [gamma_energy_kev], rel: 0.001, cases: 4}
+holdout_fraction: 0.0
+year: 2013
+sectors: [quantum, electromagnetism, particle]
+data:
+  - path: data/becquerel-samples/Mendocino_07-10-13_Acq-10-10-13.Spe
+    sha256: da89b7118abb39b220720c38c6111a2710031ac1c09bcdce1b2258a4ee452517
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples/ of becquerel; unmodified"
+    cite: "kelp sample in a Marinelli beaker, ORTEC PopTop HPGe in a lead cave, acquired 2013-10-11 (file header)"
+  - path: data/becquerel-samples/cave_background_2017.spe
+    sha256: 37c6abf313543aeb3443984c1478741dab2a2cc0c83cd681e0469e6cc635f992
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples/1110C NAA cave background May 2017.spe, renamed"
+    cite: "background in a lead cave, ORTEC PopTop HPGe, 2017-04-26 (file header)"
+  - path: data/becquerel-samples/half_moon_bay_2014.spe
+    sha256: 382d707afc768e91605f051f47fc1352deb29f4843b108367bce28725efadb73
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples_converted/ (the uploader's text conversion of the Canberra .cnf file), renamed"
+    cite: "Canberra Falcon 5000 HPGe on the beach at Half Moon Bay, CA, 2014"
+  - path: data/becquerel-samples/Alcatraz14.spe
+    sha256: 790d687d9e673f418d150a93f4b6f76a8db5b657cde45960f4ef9f0a00437f02
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples_converted/ (the uploader's text conversion of the ORTEC .Spc file)"
+    cite: "ORTEC Trans-SPEC HPGe on Alcatraz Island, CA, 2012-09-17 (file header)"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/40k_gamma.csv
+    sha256: d3f11895936c24503cdfb81d2f893a0b86e7a26d19efeb1df12663092ecdc2bb
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/208tl_gamma.csv
+    sha256: 984eba17ca527d152cef77203afaabff2d6fb583a9b3fac19b0f917eabc1e6a7
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/212pb_gamma.csv
+    sha256: a0eb343fb928623dd2f729623c83dbaebc358ae1b3ace58a8b26c5465617f179
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/214bi_gamma.csv
+    sha256: 03d73b3c92a28a7ce7cb770dbd72e97fbbe77e2d2c19a235effa36bc2e115568
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/214pb_gamma.csv
+    sha256: c5357dbb02a55cb07d32dd4aa42789cd2db1be694740b1ba39990eb85623b340
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/228ac_gamma.csv
+    sha256: c831ac0a20265216f2800977de0e675432c69b2eb1bf37f4bbeaa3490e7f0d9e
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/226ra_gamma.csv
+    sha256: bbacd9b37366bf535da5038a68714a0e810d1b2560088a27dd04d9a917fa7ac4
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/235u_gamma.csv
+    sha256: 043339fa28a0badcf94c76da74c2aa788bf7081ef676693ec542cfb0bc668c9e
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/238u_gamma.csv
+    sha256: 0537c56f3ee92e9ef298fcf63887ac12a599c526f130bd6cc73c18d6b8aacb57
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/232th_gamma.csv
+    sha256: e95d7dd727ae24a7b994a4bdfd21e2d5bc095efcac404c76f78e3c667a00236d
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/137cs_gamma.csv
+    sha256: 62408ed0b42f122364febaa0f976c060c7f461476dc3485e513518b4bbeaeb72
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/60co_gamma.csv
+    sha256: 0cd79d8c4fed07f0ac30383eede2fb09902ed93830abf95d5b2b13bf744dd725
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+theory_laden:
+  - "The targets are not published numbers.  They were measured for this eval from raw spectra by the
+    reduction in evals/radiation/_shared.py and build.py, written by the builder of the eval, who knew that
+    the textbook separation is the rest energy of the electron.  The rules below were fixed before any
+    theory was run, and every peak found in each search window is kept in the case's meta."
+  - "Energy scale.  Per spectrum, a quadratic from channel to energy fitted to the Gaussian centroids of
+    up to ten lines of the natural decay chains and of potassium-40, at the energies evaluated in ENSDF.
+    The two parent lines (1460.82 and 2614.511 keV) are among them.  A common offset or gain error is
+    absorbed by the fit; what is left is point-to-point nonlinearity, estimated by the rms of the
+    residuals (0.02 to 0.09 keV, three fitted coefficients subtracted from the count) and added
+    independently to every peak.  It is not modelled as common to the peaks of a spectrum; if the true
+    nonlinearity is smooth on the scale of 500 keV the errors of neighbouring peaks are correlated and
+    the chi-squared here is slightly too confident."
+  - "Which peak.  The search window is +-20 keV around the gamma energy minus one or two times the
+    position of the strongest peak between 450 and 570 keV in the same spectrum (the annihilation peak).
+    Peaks within 1.0 keV of a listed gamma line (intensity at least 0.1 per 100 decays) of potassium-40,
+    the thorium and uranium chains, caesium-137 or cobalt-60 are taken to be that line and dropped; the
+    most significant remaining peak of at least 5 standard deviations is the target.  A theory that puts
+    the escape peaks more than 20 keV from there is scored against these peaks and fails; the meta of each
+    case lists every other unassigned peak in its window (there is none in any window)."
+  - "Hidden lines.  A listed gamma line within 3.5 keV of the target that the peak search did not resolve
+    pulls the centroid.  Its expected share of the peak is estimated from a resolved line of the same
+    nuclide in the same spectrum and the ratio of tabulated intensities, without an efficiency
+    correction; share times distance is added to the error in quadrature, and a peak whose expected share
+    of hidden lines exceeds 25 percent is not scored.  This matters for the double-escape peak of
+    thallium-208 (bismuth-214 at 1594.75 keV, 8 to 17 percent) and removes the annihilation peak of the
+    two outdoor spectra, which is mostly the 510.77 keV gamma line of thallium-208.  The rule was written
+    after the first pass had shown the double-escape peak 0.3 keV high in two spectra and the neighbour had
+    been identified; the centroids themselves were not changed."
+  - "The annihilation line is wider than a gamma line because the electrons it annihilates with are
+    moving; the fit is a single Gaussian in +-6 keV and the centroid is used.  The binding energy of the
+    electron lowers the photon energy by a few eV at most for valence electrons; not corrected."
+  - "A single-escape peak is broadened for the same reason.  Its centroid is used as it is."
+  - "One case per question.  A question measured in several spectra (up to three) is scored on the
+    weighted mean; when the spectra scatter by more than their statistical and scale errors allow, the
+    error of the mean is multiplied by sqrt(chi2/(N-1)).  The hidden-line bound has the same sign in every
+    spectrum and is added to the error of the mean undiminished."
+  - "Detector response is assumed linear in deposited energy for all event types (as the energy scale
+    assumes for full-energy events)."
+  - "Who is favoured by this eval existing: any theory in which an electron and a positron have the rest
+    energy m c^2 each and can be created and annihilated.  The builder expected the status quo to pass.
+    A theory without rest energy or without pair creation has no answer here and is out of scope."
+status_quo_note: >
+  Pair creation deposits E - 2 m c^2 as kinetic energy; annihilation at rest returns two photons of m c^2
+  each.  The escape peaks lie at E - m c^2 and E - 2 m c^2, and the annihilation line at m c^2 = 510.999
+  keV, the electron mass being an input of the status quo (CODATA).

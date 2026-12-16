@@ -1,0 +1,130 @@
+id: radiation/compton-edge-hpge
+title: The Compton edge of the 1461 keV line of potassium-40 in a raw germanium spectrum
+question: >
+  A gamma ray of a given energy scatters once off an electron at rest in a detector and leaves; the
+  detector records the energy the electron was given.  What is the largest energy one scattering can
+  give the electron?  In a pulse-height spectrum this is the position of the step (the Compton edge)
+  at which the continuum below a gamma line drops.
+observable: photon.compton_edge
+inputs:
+  gamma_energy_kev: energy of the gamma line, keV (evaluated value, IAEA/ENSDF)
+outputs:
+  compton_edge_kev:
+    unit: keV
+    meaning: largest energy a single scattering off a free electron at rest deposits in the detector
+    prior: {kind: uniform, lo: 0.0, hi: 3000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error model is ours (see theory_laden), so the verdict is a band in chi-squared per degree of
+    freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  With one case this is |residual| <= 1.41 sigma.
+probes:
+  jitter: {inputs: [gamma_energy_kev], rel: 0.001, cases: 1}
+holdout_fraction: 0.0
+year: 2013
+sectors: [quantum, electromagnetism]
+data:
+  - path: data/becquerel-samples/Mendocino_07-10-13_Acq-10-10-13.Spe
+    sha256: da89b7118abb39b220720c38c6111a2710031ac1c09bcdce1b2258a4ee452517
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples/ of becquerel; unmodified"
+    cite: "kelp sample in a Marinelli beaker, ORTEC PopTop HPGe in a lead cave, acquired 2013-10-11 (file header)"
+  - path: data/becquerel-samples/cave_background_2017.spe
+    sha256: 37c6abf313543aeb3443984c1478741dab2a2cc0c83cd681e0469e6cc635f992
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples/1110C NAA cave background May 2017.spe, renamed"
+    cite: "background in a lead cave, ORTEC PopTop HPGe, 2017-04-26 (file header)"
+  - path: data/becquerel-samples/half_moon_bay_2014.spe
+    sha256: 382d707afc768e91605f051f47fc1352deb29f4843b108367bce28725efadb73
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples_converted/ (the uploader's text conversion of the Canberra .cnf file), renamed"
+    cite: "Canberra Falcon 5000 HPGe on the beach at Half Moon Bay, CA, 2014"
+  - path: data/becquerel-samples/Alcatraz14.spe
+    sha256: 790d687d9e673f418d150a93f4b6f76a8db5b657cde45960f4ef9f0a00437f02
+    source: "becquerel (LBNL / UC Berkeley) sample spectra, supplied by the owner in Uploads/01_becquerel-gamma-spectra-hpge-nai, tests/samples_converted/ (the uploader's text conversion of the ORTEC .Spc file)"
+    cite: "ORTEC Trans-SPEC HPGe on Alcatraz Island, CA, 2012-09-17 (file header)"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/40k_gamma.csv
+    sha256: d3f11895936c24503cdfb81d2f893a0b86e7a26d19efeb1df12663092ecdc2bb
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/208tl_gamma.csv
+    sha256: 984eba17ca527d152cef77203afaabff2d6fb583a9b3fac19b0f917eabc1e6a7
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/212pb_gamma.csv
+    sha256: a0eb343fb928623dd2f729623c83dbaebc358ae1b3ace58a8b26c5465617f179
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/214bi_gamma.csv
+    sha256: 03d73b3c92a28a7ce7cb770dbd72e97fbbe77e2d2c19a235effa36bc2e115568
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/214pb_gamma.csv
+    sha256: c5357dbb02a55cb07d32dd4aa42789cd2db1be694740b1ba39990eb85623b340
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/228ac_gamma.csv
+    sha256: c831ac0a20265216f2800977de0e675432c69b2eb1bf37f4bbeaa3490e7f0d9e
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/226ra_gamma.csv
+    sha256: bbacd9b37366bf535da5038a68714a0e810d1b2560088a27dd04d9a917fa7ac4
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/235u_gamma.csv
+    sha256: 043339fa28a0badcf94c76da74c2aa788bf7081ef676693ec542cfb0bc668c9e
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/238u_gamma.csv
+    sha256: 0537c56f3ee92e9ef298fcf63887ac12a599c526f130bd6cc73c18d6b8aacb57
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/232th_gamma.csv
+    sha256: e95d7dd727ae24a7b994a4bdfd21e2d5bc095efcac404c76f78e3c667a00236d
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/137cs_gamma.csv
+    sha256: 62408ed0b42f122364febaa0f976c060c7f461476dc3485e513518b4bbeaeb72
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+  - path: data/iaea-gamma-decay/decay_radiation_gamma/60co_gamma.csv
+    sha256: 0cd79d8c4fed07f0ac30383eede2fb09902ed93830abf95d5b2b13bf744dd725
+    source: "IAEA LiveChart data API (ENSDF decay radiation), supplied by the owner in Uploads/06_iaea-gamma-decay-data; unmodified"
+    cite: "ENSDF as served by the IAEA Nuclear Data Section; evaluators and cut-off date in the last columns of the file"
+theory_laden:
+  - "The target is not a published number.  It was measured for this eval from the raw spectrum by the
+    reduction in evals/radiation/_shared.py, written by the builder of the eval, who knew the textbook
+    (relativistic) position of the edge while writing it.  What protects the number: the step is located by
+    a scan that is not told where to look (every 10 keV from half the line energy to 60 keV below the line;
+    the most significant downward step is taken), and the rules below were fixed before any theory was run."
+  - "Which lines are scored.  Only a line whose peak holds at least ten times the counts of every other
+    peak of its spectrum, because only then is the largest step below it attributable to it.  One of the
+    four spectra qualifies (potassium-40 in the kelp sample, 184 thousand counts against 14 thousand in the
+    next peak).  The first version of this rule asked only for the strongest peak.  It admitted the
+    annihilation peak of the lead-cave background (matched to the 510.77 keV line of thallium-208, which it
+    mostly is not) and found a step at 346.4 +- 1.4 keV, which is 5.5 keV below the lead-214 peak at 351.9
+    keV, a peak a quarter as strong as the line itself.  The rule was tightened to ten-fold dominance for
+    that reason, after that number had been seen and before any theory was run; the rejected number is
+    5.7 keV above the relativistic edge of a 511.0 keV photon.  A reader may count that against the eval."
+  - "Error model (ours).  The edge is the midpoint of a Gaussian-smeared step between two straight lines.
+    A free electron at rest would give a sharp step; in germanium the electrons are bound and moving, which
+    smears the step over several keV, and events that scattered more than once fill in the region above
+    it.  We do not model either.  The full fitted width of the step (6.1 keV) is taken as the 1 sigma
+    uncertainty of identifying its midpoint with the kinematic limit, in quadrature with the statistical
+    error of the midpoint (0.7 keV) and the rms of the energy-scale residuals (0.02 keV).  This is
+    generous: it decides between theories that differ by tens of keV and not between ones that differ by
+    one."
+  - "Energy scale.  Quadratic in channel, fitted to the Gaussian centroids of up to ten lines of the
+    natural decay chains and of potassium-40 in the same spectrum, at the energies evaluated in ENSDF.
+    The line whose edge is asked for is one of them."
+  - "Detector.  Charge collection is assumed proportional to the energy given to electrons, the same for a
+    Compton electron as for the photoelectron of a full-energy event.  An escaping bremsstrahlung photon or
+    a partly collected event moves counts downward, not the step."
+  - "A binding-energy correction is not applied: the question is put for a free electron at rest.  In
+    germanium the K-shell binding is 11 keV and most electrons are bound by much less; the effect is inside
+    the stated width."
+  - "Who is favoured by this eval existing: any theory with light quanta that carry momentum E/c and an
+    electron that obeys relativistic mechanics; both were textbook physics before the builder wrote the
+    eval, and he expected the status quo to pass.  It was added to rank two wrong calculations (no recoil;
+    Newtonian electron) against the right one on raw data."
+status_quo_note: >
+  Energy and momentum conservation for a photon of momentum E/c and an electron of rest energy m c^2:
+  T_max = E (2E/mc^2)/(1 + 2E/mc^2).  Kinematics only; no cross section is needed for the position.
