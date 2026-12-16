@@ -323,7 +323,7 @@ and pk-gravity2b's evals beyond their typed numbers. A second reviewer (audit-ro
 engineering rows, the fairness of the outsider rows against their PDFs, and attempts to game the complexity
 and badge rules.
 
-## Addendum 3 (written 20:58 PST, read at commit `929f333`)
+## Addendum 3 (written 20:57 PST, read at commit `929f333`)
 
 **A. What happened to the two findings of addendum 2.** `fluid4d` now answers the counted Cassini quadrupole
 by its own postulate and fails: Q2 = 2.593e-26 s⁻², 7.6σ, from its own integral, which agrees with my
