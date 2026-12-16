@@ -1,0 +1,42 @@
+name: scalar-gluon
+version: "0.1"
+kind: historical
+summary: >
+  The rival that the three-jet events of PETRA and LEP were used to exclude: quarks with three colours,
+  bound by a colour-octet quantum of spin 0 coupled to them by a Yukawa vertex, in place of the spin-1
+  gluon of QCD.  A spin-0 quantum is radiated without the soft and collinear enhancement of a vector
+  quantum, so the two slower jets of a three-jet event share their energy more evenly.  Kept as a
+  known-wrong baseline; only what follows from the changed vertex at tree level is answered.
+command: [python3, main.py]
+constants: [m_Z, m_W, Gamma_Z]
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "a relativistic quantum field theory (the model of the L3 and OPAL tests, HEPData ins315954 and ins317142)"}
+  spacetime_dimensions: {value: 4, because: "as in the status quo; the model changes one vertex"}
+parameters:
+  - name: next_order_relative
+    value: 0.115
+    status: postulated
+    note: >
+      relative uncertainty stated for the uncomputed next order: the same allowance the status quo states for its
+      own lowest-order answer (alpha_s(M_Z) C_A / pi with its alpha_s).  The next order of the scalar theory has not
+      been computed anywhere known to the author; the same treatment is given to both rows.
+borrows:
+  status-quo: [modules/qcd_tree.py, modules/qcd.py]
+observables:
+  jets.three_jet_energy_sharing:
+    status: derived
+    module: modules/jets.py
+    borrows: status-quo
+    from: ["a massless quark line coupled to a spin-0 colour octet by the unit Dirac matrix times T^a",
+           "tree-level Feynman rules multiplied out numerically (status quo's modules/qcd_tree.py with spin 0)",
+           "photon and Z exchange at tree level for the mixture of vector and axial quark currents"]
+    note: >
+      borrowed: the Dirac algebra and the integral over the energy sharing.  Own: the spin-0 vertex and the
+      current mixture.  The numerical result reproduces the closed form of the literature, x3^2/((1-x1)(1-x2))
+      for a vector current and the same minus 2 (1 + x3) for an axial current (derivations/check_closed_form.py);
+      summed over the three jets the axial term is the "-10" of the LEP papers.
+references:
+  - "L3 Collaboration, Phys. Lett. B 263 (1991) 551 (HEPData ins315954): 'An alternative model with scalar gluons fails to describe the data.'"
+  - "OPAL Collaboration, Z. Phys. C 52 (1991) 543 (HEPData ins317142): distributions of x2 and of the Ellis-Karliner angle"
+  - "J. Ellis and I. Karliner, Nucl. Phys. B 148 (1979) 141; E. Laermann, K. H. Streng and P. M. Zerwas, Z. Phys. C 3 (1980) 289 (citations from memory, unchecked: neither paper is on this machine)"

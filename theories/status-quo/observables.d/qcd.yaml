@@ -1,0 +1,17 @@
+# QCD at tree level for jets in e+ e- annihilation and the colour factors of SU(3) (evals/particle).
+# Owner: pk-qcd.  Additive: two modules (qcd.py, qcd_tree.py), no new parameter; alpha_s_mz is the one
+# declared in particle.yaml.
+constants: [m_Z]
+observables:
+  jets.three_jet_energy_sharing:
+    status: derived
+    module: modules/qcd.py
+    from: ["the QCD Lagrangian: massless quarks coupled to a spin-1 gluon by gamma^mu T^a",
+           "tree-level Feynman rules, multiplied out numerically in modules/qcd_tree.py"]
+    approximation: >
+      lowest order in alpha_s, partons for jets, the density evaluated at the mean x1 of the bin.  The next order
+      (computed in the literature, not here) and hadronization are covered by a stated relative uncertainty
+      alpha_s(M_Z) C_A / pi = 0.115, the generic size of a one-loop correction; it is not fitted to these data.
+    note: >
+      mean of |x2 - x3| / x1 over the three-parton density at fixed x1, summed over which jet is the gluon.  The
+      coupling and the colour factor cancel; only the spin of the gluon enters.

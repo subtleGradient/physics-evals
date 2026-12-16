@@ -1,0 +1,53 @@
+id: particle/three-jet-angular
+title: "Does the gluon have spin 1?  Energy sharing among the three jets of Z decays (L3 1991)"
+question: >
+  An electron and a positron annihilate at the Z mass into three jets of hadrons.  Order the jets by
+  energy and give the energy of the fastest as a fraction of the beam energy.  How unequally do the
+  other two share what is left?  A quark and an antiquark that radiate a spin-1 quantum leave one slow
+  jet and one fast; a spin-0 quantum would be radiated with a flatter spectrum.
+observable: jets.three_jet_energy_sharing
+inputs:
+  sqrt_s_gev: centre-of-mass energy, GeV (the Z mass; it fixes the mixture of vector and axial couplings of the quarks)
+  x1_mean: "mean scaled energy x1 = 2 E1 / sqrt(s) of the most energetic jet in each bin (array); the three scaled energies sum to 2"
+outputs:
+  mean_cos_ek:
+    unit: "1"
+    meaning: >
+      mean over the events of a bin of |x2 - x3| / x1, the cosine of the Ellis-Karliner angle (the angle, in
+      the rest frame of the two slower jets, between their axis and the fastest jet, for massless jets)
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published errors ("statistical and systematic"), taken as uncorrelated between bins, plus the error of the
+    input x1_mean (quadrature of the published errors of the means of x2 and x3) carried to the target with the
+    slope between neighbouring bins of the data.  Written down before any theory was run through the harness;
+    see README for what the author had already computed by then.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [x1_mean], rel: 0.001, cases: 1}
+data:
+  - path: data/hepdata-qcd-jets/ins315954_L3_1991_Table-1.json
+    sha256: b896c21306abf2dc3d1c00c2eee6533f4a9b1a4c90e08a2f25531ac2d467835f
+    source: "HEPData record ins315954, Table 1 (doi:10.17182/hepdata.38291.v1/t1), byte-identical to ~/Uploads/03_hepdata-gluons-jets-alphas/ins315954_L3_1991_A-Test-of-QCD-based-on-three-jet-events-from/001_Table-1.json"
+    cite: "L3 Collaboration (B. Adeva et al.), A test of QCD based on 3-jet events from Z0 decays, Phys. Lett. B 263 (1991) 551, Table 3"
+theory_laden:
+  - "A jet is not a quark or a gluon.  L3 cluster the hadrons of each event into jets and correct the jet energies
+    for the detector and for the step from partons to hadrons with a Monte Carlo program that contains spin-1
+    gluons.  The paper is not on this machine, so the size of that correction is not known here; it favours QCD."
+  - "The scaled energies are computed from the angles between the jets assuming massless jets, which makes them
+    sum to 2.  The eval uses this to state the input: x1_mean = 2 - <x2> - <x3> from the first two columns."
+  - "The bins of the table are in the measured scaled mass of the two slower jets, which equals 1 - x1 only for
+    massless jets (the mean 1 - x1 of each bin lies near the bin's lower edge).  A theory is asked at the mean x1
+    of the bin and not for an average over the bin; the spread of x1 within a bin is not in the record."
+  - "Errors are taken as uncorrelated between bins and between the columns; the record gives no correlation."
+  - "Which of the three jets is the gluon is not measured: the ordering by energy is all that is used."
+status_quo_note: >
+  QCD at lowest order in the strong coupling (Ellis, Gaillard and Ross 1976) gives the density of three-parton
+  final states; the next order, which L3 used, is not computed here and the module states an uncertainty for it.
+  At a fixed energy of the fastest jet the coupling and the colour factor cancel: only the spin of the gluon is
+  tested.
+selected_for: [status-quo, scalar-gluon, abelian-qcd]
+era: modern
+era_note: "the gluon was seen as a third jet at PETRA in 1979 and its spin was settled there and at LEP by 1991"

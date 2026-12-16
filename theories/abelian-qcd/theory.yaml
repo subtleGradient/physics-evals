@@ -1,0 +1,37 @@
+name: abelian-qcd
+version: "0.1"
+kind: historical
+summary: >
+  The strong force as an abelian gauge theory: quarks of three colours, all with the same charge under a
+  single U(1), and one spin-1 gluon that carries no colour and does not couple to itself ("QED with three
+  colours", the abelian model of the LEP four-jet analyses).  It shares with QCD everything that one
+  radiated gluon can show, and differs wherever a gluon radiates a gluon: no three-gluon vertex, a colour
+  factor C_A = 0, more secondary quark pairs (T_F = 3), and a coupling that grows with energy.  Kept as a
+  known-wrong baseline.
+command: [python3, main.py]
+constants: [m_Z]
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "a relativistic gauge field theory"}
+  spacetime_dimensions: {value: 4, because: "as in the status quo; the model changes the gauge group"}
+parameters:
+  - name: next_order_relative
+    value: 0.115
+    status: postulated
+    note: >
+      relative uncertainty stated for the uncomputed next order: the same allowance the status quo states for its
+      own lowest-order answers (alpha_s(M_Z) C_A / pi with its alpha_s); the same treatment on every row.
+borrows:
+  status-quo: [modules/qcd_tree.py, modules/qcd.py]
+observables:
+  jets.three_jet_energy_sharing:
+    status: derived
+    module: modules/jets.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["massless quarks coupled to a spin-1 gluon by gamma^mu times the unit matrix in colour"]
+    note: >
+      identical to the status quo's answer: with one radiated gluon the colour factor is an overall constant and
+      the matrix element is the same.  Three-jet events cannot tell this theory from QCD.
+references:
+  - "ALEPH Collaboration, Phys. Lett. B 284 (1992) 151 (HEPData ins333127); DELPHI Collaboration, Phys. Lett. B 255 (1991) 466 (HEPData ins301659): four-jet events against the abelian model"
