@@ -88,3 +88,9 @@ def three_jet_fraction_scaling(inputs, ctx):
 def glueball_mass(inputs, ctx):
     raise Abstain("QCD fixes the glueball masses only through lattice simulation, which is not run in this repository; "
                   "the row lattice-qcd carries the published results")
+
+
+@observable("hadron.exotic_mass")
+def exotic_mass(inputs, ctx):
+    raise Abstain("QCD allows four- and five-quark colour singlets; their masses are a lattice problem with open decay "
+                  "channels, and no result is computed or typed in this repository")

@@ -1,0 +1,72 @@
+id: particle/exotic-hadrons
+title: "Tetraquarks and pentaquarks with charm: the masses of eleven states that quark-antiquark and three-quark hadrons cannot be"
+question: >
+  A hadron is seen whose decay products show that it holds at least four quarks (two of them charm, or a
+  charm-anticharm pair) or five.  Given its minimal quark content, charge and the quantum numbers that have been
+  measured, and the masses of the ordinary charmed hadrons: what is its mass?
+observable: hadron.exotic_mass
+inputs:
+  valence: 'minimal quark content, for example "c cbar u dbar" or "c cbar u u d"'
+  charge: electric charge in units of e
+  isospin: 'isospin as the PDG gives it, a string ("0", "1/2", "1"; "?" if not determined)'
+  spin: 'spin J, a string ("1", "1/2"; "?" if not determined)'
+  parity: 'parity ("+", "-", "?")'
+  ordinal: which of the listed states with this content, charge and isospin is asked for, counted from the lightest (1, 2, ...)
+  states_listed: how many states with this content, charge and isospin the PDG 2025 database lists
+  hadron_names: names of twenty-five ordinary hadrons (pions, nucleons, the ground-state charmed mesons and baryons, J/psi, eta_c)
+  hadron_quarks: their quark content
+  hadron_charge: their charges
+  hadron_isospin: their isospins (strings)
+  hadron_spin: their spins (strings)
+  hadron_parity: their parities
+  hadron_masses_mev: their masses, MeV
+outputs:
+  mass_mev:
+    unit: MeV
+    meaning: mass of the state (the PDG's average or fit; Breit-Wigner or pole as the experiments quote it)
+    prior: {kind: loguniform, lo: 100.0, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    PDG 2025 errors (the mean of the two sides where they differ), taken as independent.  They run from 0.06 MeV
+    to 30 MeV; no calculation known to the author reaches the small end, so a verdict of FAIL with a closeness
+    near 100% is the expected best case, as in particle/hadron-mass-relations.  Fixed with no theory run: no row
+    on the board answers.
+holdout_fraction: 0.0
+split_note: eleven numbers; nothing is held out and nothing is offered for fitting
+probes:
+  jitter: {inputs: [hadron_masses_mev], rel: 0.001, cases: 3}
+data:
+  - path: data/pdg-exotics/exotic_states.csv
+    sha256: 42396d9e28121db2c5442dc170bd6aa10f5b52f5df3543771ac100252ecb1567
+    source: "written by data/pdg-exotics/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (~/Uploads/05_particle-physics-datasets/data/pdg/); nothing typed"
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+  - path: data/pdg-exotics/ordinary_hadrons.csv
+    sha256: 8f099e720d0cd032ece60d3adcb55fb0336b5861fda33f636883e55779c5ead4
+    source: "same script: masses from data/pdg-2025/mass_width_2025.txt, quantum numbers from the database, quark content decoded from the Monte Carlo particle number"
+    cite: same
+  - path: data/pdg-exotics/valence.yaml
+    sha256: a8342b091813842d1517f8ffad7e3d7ebc95c679f19abd0ea4a61532fb82c7ef
+    source: "quark content and charge of each state, typed from the final state named on page 1 of its PDG 2026 listing (strings checked by data/pdg-exotics/check_valence.py)"
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), particle listings"
+theory_laden:
+  - "That these are single states with a mass is a fit: each is a peak or a threshold cusp in the invariant mass of
+    two or three ordinary hadrons, fitted with a Breit-Wigner shape or a pole.  For states within an MeV of a
+    two-hadron threshold (chi_c1(3872), T_cc(3875)) the 'mass' depends on the line shape assumed by more than its
+    quoted error."
+  - "The quark content is read off the decay products with the quark model's flavour rules.  For the chi_c1(3872),
+    whose quantum numbers a charm-anticharm pair can have, the four-quark content is given; a theory may treat it
+    as charmonium."
+  - "Quantum numbers marked '?' are not measured; the ordinal is then the only thing that tells the four
+    P_c cbar states apart, and it presumes that the four listed are the four lightest that exist."
+  - "The list is the PDG's of 2025: the T_c c cbar cbar(6600) and (7100) and the later mass of the P_c cbar s(4459)
+    (4466 +6 -5 in the 2026 listing) are not in it."
+  - "The table of ordinary hadrons presumes that, if the state is built from hadrons, it is built from ground
+    states with charm.  A theory is free to ignore the table."
+status_quo_note: >
+  QCD allows colour-singlet combinations of four and five quarks and says nothing simple about where they lie.
+  Their masses are a lattice problem with open decay channels, at the edge of what is done; nothing of it is run
+  or typed here.  The status quo declines.  No row on the board answers this eval: it is a slot.
+era: modern
+era_note: "the first state of this kind, the X(3872), was found in 2003; pentaquarks in 2015-19, the doubly charmed T_cc in 2021"

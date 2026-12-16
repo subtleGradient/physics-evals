@@ -42,3 +42,10 @@ observables:
       declines.  Bound states of gluons follow from QCD, but their masses are not accessible to perturbation
       theory; the published lattice results are carried by the row lattice-qcd (kind status-quo-part), typed with
       page references, and are not copied into the status quo.
+  hadron.exotic_mass:
+    status: derived
+    module: modules/qcd.py
+    note: >
+      declines.  Colour-singlet states of four and five quarks are allowed by QCD, which is a statement about
+      existence, not about mass; the masses need lattice simulations with open decay channels, of which none is
+      run or typed here.

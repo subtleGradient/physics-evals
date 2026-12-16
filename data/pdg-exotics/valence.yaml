@@ -1,0 +1,19 @@
+# Minimal quark content and electric charge of each exotic state, read off the final state it is seen in.
+# The PDG 2025 database gives names and quantum numbers but no quark content, and its charge column is wrong for
+# two of the states (it calls the P_c cbar s(4338) and the T_c c cbar cbar(6900) singly charged; both are seen in
+# neutral final states).  'printed' are strings on page 1 of the PDG 2026 listing of the state (PDFs under
+# ~/Uploads/10_pdg-reviews-hadron-spectroscopy/listings/), which check_valence.py looks for.
+# Typed 2026-12-15 by pk-qcd from pdftotext -layout output; no numbers are typed here except the charges.
+states:
+  M176: {valence: "c cbar u ubar", charge: 0, file: rpp2026-list-chi-c1-3872.pdf, printed: ["narrow peak in the invariant mass distribution of the π + π − J/ψ(1S)", "A candidate for an exotic structure"],
+         note: "charmonium quantum numbers; the four-quark reading is given (the PDG's 'candidate for an exotic structure'); a quark-antiquark theory may read it as c cbar"}
+  M265: {valence: "c c ubar dbar", charge: 1, file: rpp2026-list-T-cc-3875-plus.pdf, printed: ["(C = 2) decay mode D 0 D 0 π +"]}
+  M210: {valence: "c cbar u dbar", charge: 1, file: rpp2026-list-T-c-cbar-1-3900.pdf, printed: ["tion of the J/ψ π ± system", "Properties incompatible with a q q structure (exotic state)"]}
+  M213: {valence: "c cbar u dbar", charge: 1, file: rpp2026-list-T-c-cbar-4020.pdf, printed: ["in the invariant mass distribution of the π ± hc (1P) system"]}
+  B185: {valence: "c cbar u u d", charge: 1, file: rpp2026-list-P-c-cbar-4312-plus.pdf, printed: ["Pcc (4312)+"]}
+  B171: {valence: "c cbar u u d", charge: 1, file: rpp2026-list-P-c-cbar-4380-plus.pdf, printed: ["Pcc (4380)+"]}
+  B186: {valence: "c cbar u u d", charge: 1, file: rpp2026-list-P-c-cbar-4440-plus.pdf, printed: ["Pcc (4440)+"]}
+  B172: {valence: "c cbar u u d", charge: 1, file: rpp2026-list-P-c-cbar-4457-plus.pdf, printed: ["Pcc (4457)+"]}
+  B204: {valence: "c cbar u d s", charge: 0, file: rpp2026-list-P-c-cbar-s-4338-zero.pdf, printed: ["Pccs (4338)0", "B − → J/ψ Λ p"]}
+  B205: {valence: "c cbar u d s", charge: 0, file: rpp2026-list-P-c-cbar-s-4459-zero.pdf, printed: ["Pccs (4459)0"]}
+  M268: {valence: "c c cbar cbar", charge: 0, file: rpp2026-list-T-c-c-cbar-cbar-6900-zero.pdf, printed: ["Tcccc (6900)0", "Assuming that all structures seen in the J/ψ J/ψ ﬁnal state"]}
