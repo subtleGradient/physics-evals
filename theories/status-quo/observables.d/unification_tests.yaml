@@ -1,0 +1,13 @@
+# Answers to the evals built from the papers of unification and quantum-gravity programmes
+# (particle/proton-lifetime, cosmology/cosmological-constant-magnitude).  Owner: th-qg.  No parameters, no constants.
+observables:
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/unification_tests.py
+    from: ["the Standard Model's gauge symmetries and particle content: no renormalizable term changes baryon number (accidental symmetry)",
+           "the non-perturbative electroweak violation changes baryon number by three units"]
+    note: zero for both modes; a null that responds to no input of the eval (the eval has no symmetry-breaking handle)
+  cosmo.dark_energy_density:
+    status: postulated
+    module: modules/unification_tests.py
+    note: abstains; the density of dark energy is a fitted parameter of the standard cosmological model, so the eval's question has no answer here

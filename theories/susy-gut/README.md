@@ -66,3 +66,23 @@ Cited from memory; none is on this machine.
 - U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991).
 - P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991).
 - S. P. Martin and M. T. Vaughn, Phys. Rev. D 50, 2282 (1994).
+
+## Proton decay (version 0.2)
+
+`modules/proton_decay.py` answers `particle/proton-lifetime` for the positron mode. The couplings of this row
+meet at about 2e16 GeV with alpha_G near 1/24, and the exchange of the heavy gauge bosons then gives a partial
+lifetime of a few times 1e35 years (the review's benchmark, 1.6e36 years at alpha_G = 0.04 and M_X = 2e16 GeV,
+hep-ph/0601023 p.117 of the PDF, scaled as M_X^4/alpha_G^2 by its Eq. 33). The Super-Kamiokande limit is
+1.6e34 years: not excluded, by a factor of about twenty in the rate. The verdict shows as PARTIAL because the
+muon mode is not answered.
+
+This is the easier half. In minimal supersymmetric SU(5) the proton decays mainly into a kaon and an antineutrino
+through the superpartner of the coloured Higgs triplet (dimension-five operators), and that mode is the one on
+which the minimal model is in trouble (the same review, Sec. 4). Its rate depends on the triplet mass and the
+superpartner spectrum, which this row does not have, and the search for it is not in the upload folder. The cell
+must not be read as "supersymmetric unification passes proton decay".
+
+## Changelog
+
+- 0.2 (2026-12-15): answers `particle/proton-lifetime` (positron mode, gauge-boson exchange only); three
+  postulated parameters hold the literature's benchmark lifetime, with the page.

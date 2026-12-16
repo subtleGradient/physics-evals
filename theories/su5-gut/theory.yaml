@@ -1,16 +1,35 @@
 name: su5-gut
-version: "0.1"
+version: "0.2"
 kind: historical
 summary: >
   Minimal SU(5) grand unification (Georgi and Glashow 1974) with the Standard Model's particle content and
   nothing else up to the unification scale: the three gauge couplings are one coupling there, and their
   running down to the Z mass (Georgi, Quinn and Weinberg 1974) relates them.  Given alpha and the weak mixing
   angle it predicts alpha_s(M_Z) of about 0.07, far from the measured 0.118: the couplings do not meet.  The
-  model also predicts proton decay at a rate excluded since the 1980s (no eval here).  Kept as the famous
+  model also predicts proton decay at a rate excluded since the 1980s (particle/proton-lifetime, added in 0.2).  Kept as the famous
   miss next to susy-gut.
 command: [python3, main.py]
 constants: []
-parameters: []
+parameters:
+  - name: benchmark_lifetime_years
+    value: 1.6e+36
+    status: postulated
+    source: "P. Nath and P. Fileviez Perez, hep-ph/0601023, p.117 of the PDF (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf): 'the current estimate of the GUT prediction is tau_GUT = 1.6 x 10^36 yr for values of alpha_G = 0.04 and M_X = 2 x 10^16 GeV'"
+    note: >
+      partial lifetime of p -> e+ pi0 through heavy gauge bosons at the benchmark below; it holds the hadronic
+      matrix element and the running of the operator, which this row does not compute.  A result of the
+      literature adopted, hence 'postulated'.  The review's own naive formula (Eq. 33, p.22) gives 2.9e36 yr
+      for the same inputs, so the coefficient is good to about a factor of two.
+  - name: benchmark_alpha_gut
+    value: 0.04
+    status: postulated
+    source: "the same sentence, p.117"
+    note: unified coupling of the benchmark; the lifetime scales as its inverse square (Eq. 33, p.22)
+  - name: benchmark_gauge_boson_mass_gev
+    value: 2.0e+16
+    status: postulated
+    source: "the same sentence, p.117"
+    note: heavy gauge boson mass of the benchmark, GeV; the lifetime scales as its fourth power (Eq. 33, p.22)
 observables:
   unification.alpha_s:
     status: derived
@@ -21,7 +40,21 @@ observables:
     approximation: >
       two-loop running in the gauge couplings only (Yukawa terms dropped), no threshold corrections at the
       unification scale; half the difference between two loops and one loop is returned as sigma
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/proton_decay.py
+    from: ["quarks and leptons in one multiplet: heavy gauge bosons of mass M_X, the scale where this row's couplings meet, mediate p -> e+ pi0",
+           "rate ~ alpha_G^2 m_p^5 / M_X^4 (Nath and Fileviez Perez, hep-ph/0601023, Eq. 33), normalised to the review's benchmark (three postulated parameters)"]
+    approximation: >
+      the coefficient (hadronic matrix element, operator running) is the review's benchmark and is good to about a
+      factor of two; no uncertainty is returned, because the verdict is not close.  Answers the positron mode only.
+    note: >
+      with the Standard Model's content the hypercharge and weak couplings meet at 1.0e13 GeV, which gives a
+      lifetime of about 1e24 years; the literature's value for minimal SU(5), 10^(31 +- 1) years (quoted in
+      arXiv:1610.03597, p.2 of the PDF), takes the scale from alpha_s instead.  Both are excluded by the limit of
+      1.6e34 years.
 references:
   - "H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32, 438 (1974); H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974) (cited from memory, not on this machine)"
   - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991): the LEP couplings do not meet in the Standard Model and do in the MSSM (from memory)"
   - "M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 222, 83 (1983): two-loop coefficients (from memory)"
+  - "P. Nath and P. Fileviez Perez, Proton stability in grand unified theories, in strings and in branes, hep-ph/0601023 (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf): Eq. (33) p.22, benchmark p.117 (pages of the PDF)"

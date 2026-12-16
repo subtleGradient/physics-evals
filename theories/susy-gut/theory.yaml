@@ -1,5 +1,5 @@
 name: susy-gut
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   Supersymmetric grand unification: the particle content of the minimal supersymmetric standard model
@@ -8,8 +8,9 @@ summary: >
   the quantitative success of low-energy supersymmetry (1991).  Computed at two loops in the gauge
   couplings with all superpartners at one declared scale, 1 TeV.  The answer depends on that scale, which
   the theory does not fix.  A row of its own, separate from susy-mssm, because that row carries the
-  measured alpha_s as an input of its Higgs-mass cell and this one must not.  Everything else is out of
-  scope; proton decay and the superpartner searches, where the theory is in trouble, have no eval here.
+  measured alpha_s as an input of its Higgs-mass cell and this one must not.  Version 0.2 adds the
+  gauge-boson-mediated decay of the proton (particle/proton-lifetime), which it passes; the Higgsino-mediated
+  decay to kaons and the superpartner searches, where the theory is in trouble, have no eval here.
 command: [python3, main.py]
 constants: []
 parameters:
@@ -21,6 +22,25 @@ parameters:
       benchmark declared for theories/susy-mssm (stop_mass_scale_gev) before the unification eval existed, by
       someone who knew the measured alpha_s.  The answer is 0.1252 / 0.1209 / 0.1173 / 0.1135 for
       0.3 / 1 / 3 / 10 TeV.
+  - name: benchmark_lifetime_years
+    value: 1.6e+36
+    status: postulated
+    source: "P. Nath and P. Fileviez Perez, hep-ph/0601023, p.117 of the PDF (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf): 'the current estimate of the GUT prediction is tau_GUT = 1.6 x 10^36 yr for values of alpha_G = 0.04 and M_X = 2 x 10^16 GeV'"
+    note: >
+      partial lifetime of p -> e+ pi0 through heavy gauge bosons at the benchmark below; it holds the hadronic
+      matrix element and the running of the operator, which this row does not compute.  A result of the
+      literature adopted, hence 'postulated'.  The review's own naive formula (Eq. 33, p.22) gives 2.9e36 yr
+      for the same inputs, so the coefficient is good to about a factor of two.
+  - name: benchmark_alpha_gut
+    value: 0.04
+    status: postulated
+    source: "the same sentence, p.117"
+    note: unified coupling of the benchmark; the lifetime scales as its inverse square (Eq. 33, p.22)
+  - name: benchmark_gauge_boson_mass_gev
+    value: 2.0e+16
+    status: postulated
+    source: "the same sentence, p.117"
+    note: heavy gauge boson mass of the benchmark, GeV; the lifetime scales as its fourth power (Eq. 33, p.22)
 observables:
   unification.alpha_s:
     status: derived
@@ -35,7 +55,20 @@ observables:
     note: >
       the verdict depends on the undetermined superpartner scale: alpha_s = 0.1252 / 0.1209 / 0.1173 / 0.1135 for
       M_S = 0.3 / 1 / 3 / 10 TeV; the benchmark 1 TeV was fixed before the eval existed
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/proton_decay.py
+    from: ["quarks and leptons in one multiplet: heavy gauge bosons of mass M_X, the scale where this row's couplings meet, mediate p -> e+ pi0",
+           "rate ~ alpha_G^2 m_p^5 / M_X^4 (Nath and Fileviez Perez, hep-ph/0601023, Eq. 33), normalised to the review's benchmark (three postulated parameters)"]
+    approximation: >
+      gauge-boson exchange only (dimension six); the coefficient is the review's benchmark and is good to about a
+      factor of two; no uncertainty is returned, because the verdict is not close.  Answers the positron mode only.
+    note: >
+      NOT computed: decay through the superpartner of the coloured Higgs triplet (dimension five, mainly
+      p -> K+ antineutrino), the dominant mode of minimal supersymmetric SU(5) and the one on which it is in
+      trouble (hep-ph/0601023, Sec. 4); no eval here has that mode, so this cell shows the easier half.
 references:
   - "S. Dimopoulos and H. Georgi, Nucl. Phys. B 193, 150 (1981); S. Dimopoulos, S. Raby and F. Wilczek, Phys. Rev. D 24, 1681 (1981): supersymmetric SU(5) and its coupling unification (cited from memory, not on this machine)"
   - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991); J. Ellis, S. Kelley and D. V. Nanopoulos, Phys. Lett. B 260, 131 (1991); P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991): unification of the LEP couplings in the MSSM (from memory)"
   - "S. P. Martin and M. T. Vaughn, Phys. Rev. D 50, 2282 (1994): two-loop coefficients of the MSSM (from memory)"
+  - "P. Nath and P. Fileviez Perez, Proton stability in grand unified theories, in strings and in branes, hep-ph/0601023 (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf): Eq. (33) p.22, benchmark p.117 (pages of the PDF)"
