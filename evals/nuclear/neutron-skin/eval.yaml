@@ -54,5 +54,5 @@ theory_laden:
 status_quo_note: >
   Standard practice is a self-consistent mean-field (density-functional) calculation, which gives 0.12 to
   0.30 fm for 208Pb depending on the slope of the symmetry energy; ab initio calculations give 0.14 to 0.20
-  fm.  The status-quo theory on this board has only a formula for the charge radius and no neutron
+  fm (both ranges from memory, not from a file on this machine).  The status-quo theory on this board has only a formula for the charge radius and no neutron
   density, so it does not declare the observable: out of scope.

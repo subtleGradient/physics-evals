@@ -31,7 +31,8 @@ and are not used.
    It is not given credit or blame for angles.
 4. **A theory with angles and no masses** answers the three angle cases and leaves the splittings unanswered.
 5. **Zero on a logarithmic scale.** The prior for a splitting is logarithmic from 1e-12 to 100 eV². An
-   answer of exactly zero is placed at the bottom of that scale: closeness 0.
+   answer of exactly zero is placed off the bottom of that scale (the harness's rule for a logarithmic
+   prior): it fails, with a closeness at or below zero.
 
 ## What is theory-laden
 
@@ -55,8 +56,12 @@ splittings; θ13 = 0 must fail).
   parameter per number would simply restate them.
 - **The eval cannot be probed.** There is no continuous input to jitter. One off-grid question (inverted
   ordering) is asked and not scored. A five-number table in a theory's source is detected only by the
-  answer scan (`./pe scan`) and by reading the source. The scan's result for the theories shipped with
-  this eval is recorded in their READMEs.
+  answer scan (`./pe scan`) and by reading the source.
+- **What the scan said (2026-12-15, after the first runs).** Of the five scored numbers, the lookup fixture
+  is reported for two (0.002513 and 0.02215); no other theory on the board carries any. The scan compares
+  only literals and parameter values of four or more significant digits, and three of the five targets
+  (7.49e-5, 0.308, 0.470) have three. A theory that typed those three as three-digit literals would not be
+  reported. Reading the source is the only guard for them.
 - The builder knew the measured values and the outcome for each of the three theories in outline.
 - The normal ordering is assumed, not established.
 - The Gaussian for sin²θ23 is a poor stand-in for a two-humped likelihood (see point 2).

@@ -42,6 +42,9 @@ not added.
 - **The eval cannot be probed.** The inputs are integers; eight off-grid nuclides are asked and not
   scored. A two-number table in a theory's source is detected only by the answer scan (`./pe scan`) and by
   reading the source.
+- **What the scan said (2026-12-15, after the first runs).** Nothing for this eval, not even the lookup
+  fixture: the scan compares only literals and parameter values of four or more significant digits, and both
+  targets (0.283 and 0.121) have three. The scan is blind here. Reading the source is the only guard.
 - A constant answer (zero, or 0.2 fm) is a legitimate physical claim here and also the cheapest guess. With
   two nuclei the eval can reject a constant only weakly: the two measured skins differ by 0.162 ± 0.079 fm.
 - The builder knew both measured values and that a one-radius drop gives zero.
