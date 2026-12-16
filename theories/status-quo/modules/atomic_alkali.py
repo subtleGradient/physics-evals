@@ -2,7 +2,7 @@
 
 What is computed (atomic units: energies in Hartree = alpha^2 m c^2, lengths in Bohr radii)
 -----------------------------------------------------------------------------------------
-1.  The ion (closed shells 1s2, or 1s2 2s2 2p6, or 1s2 ... 3p6) in the Hartree-Fock approximation: one
+1.  The ion (closed shells 1s2, or 1s2 2s2 2p6, or 1s2 ... 3p6; or none) in the Hartree-Fock approximation: one
     Slater determinant of orbitals P_nl(r)/r times spherical harmonics, each orbital an eigenfunction of
 
         F_l P = [ -1/2 d2/dr2 + l(l+1)/2r^2 - Z/r + V_H(r) ] P - (K_l P)(r) = eps P,
@@ -58,7 +58,7 @@ FIRST_BREAK = 2e-3            # Bohr radii, times 11/Z
 GROWTH = 1.15
 LARGEST_STEP = 5.0
 BOX = 800.0
-CORES = {2: [(1, 0)], 10: [(1, 0), (2, 0), (2, 1)], 18: [(1, 0), (2, 0), (2, 1), (3, 0), (3, 1)]}
+CORES = {0: [], 2: [(1, 0)], 10: [(1, 0), (2, 0), (2, 1)], 18: [(1, 0), (2, 0), (2, 1), (3, 0), (3, 1)]}
 MAX_L = 5
 _cache = {}
 
@@ -184,7 +184,9 @@ class Atom:
 
     def _set_hartree(self, everywhere=False):
         grid, nodes = self.grid, self.inner_nodes
-        density = sum(2.0 * (2 * l + 1) * orbital ** 2 for (n, l), orbital in self.orbitals.items())
+        density = np.zeros(nodes)
+        for (n, l), orbital in self.orbitals.items():
+            density += 2.0 * (2 * l + 1) * orbital ** 2
         inside = grid.integrate_from_origin(density)
         potential = self.core_electrons / grid.r
         potential[:nodes] = inside / grid.r[:nodes] + grid.integrate_outward(density / grid.r[:nodes])
@@ -198,6 +200,9 @@ class Atom:
 
     def _solve_core(self):
         grid, nodes, size = self.grid, self.inner_nodes, self.inside
+        if not self.shells:                              # no core: a hydrogen-like atom
+            self._set_hartree(everywhere=True)
+            return
         by_l = {}
         for n, l in self.shells:
             by_l.setdefault(l, []).append(n)
@@ -260,7 +265,7 @@ def level_energy_hartree(inputs, ctx):
     """Energy of the level n l j relative to the ion, Hartree, for an infinitely heavy nucleus."""
     core_electrons = round(inputs["core_electrons"])
     if core_electrons not in CORES:
-        raise Abstain("out of scope: closed-shell cores of 2, 10 or 18 electrons only")
+        raise Abstain("out of scope: closed-shell cores of 0, 2, 10 or 18 electrons only")
     n, l, j = round(inputs["n"]), round(inputs["l"]), inputs["j"]
     if l > MAX_L or n > 14:
         raise Abstain("out of scope: l above 5 or n above 14 is outside the box and basis of this calculation")
