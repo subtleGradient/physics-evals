@@ -10,8 +10,12 @@ radius 3.5σ below deuterium spectroscopy (Pohl et al., arXiv:1607.03165, Eq. 20
 r_d² − r_p² = 3.82007(65) fm² from the 1S–2S lines of electronic H and D, so a muonic proton radius
 implies a deuteron radius.
 
-**Not counted**: the muonic measurement and the scattering and spectroscopy radii are cases of
-[`atomic/muonic-lamb-shift`](../muonic-lamb-shift/README.md), which is counted.
+**Not counted.** Every theory in which a nucleus has one charge radius gives the same answer, so the eval
+cannot rank theories; and it is the deuteron's half of the proton-radius record
+([`atomic/proton-radius`](../proton-radius/README.md),
+[`atomic/muonic-lamb-shift`](../muonic-lamb-shift/README.md)), which is not counted because the
+electron-based proton radii disagree among themselves. Counting the half that happens to agree would be
+choosing.
 
 **Data** ([`data/muonic-atoms/typed.yaml`](../../../data/muonic-atoms/typed.yaml)). Given: r_d(μD) =
 2.12643(133) fm (CODATA 2022 adjustment of the muonic data alone; its error is the calculated nuclear

@@ -13,6 +13,14 @@ radius missed by 0.3 meV, seven standard deviations: the "proton radius puzzle".
 question for the proton, the deuteron and the helion, with every independent electron-based radius in the
 sources at hand.
 
+**Not counted.** The electron-based proton radii that are the inputs of the three hydrogen cases disagree
+among themselves (Mainz 2010 and PRad 2019 by 3.0 standard deviations), so a theory that ties the muonic
+shift to the electron radius cannot pass every case, and the verdict depends on which radius is asked. The
+eval is shown as the record of the proton-radius puzzle, with the case list and the verdict as they fell
+on the first run. A four-case version without the two scattering radii (status quo: PASS, 2.2σ) was
+drafted after that run and withdrawn on review before it was committed: dropping, after seeing the
+result, the cases that the status quo fails would have favoured the row named in `selected_for`.
+
 **Data.** Measured Lamb shifts (CREMA collaboration, Paul Scherrer Institute): μH 202.3706(23) meV and
 μD 202.8785(34) meV (CODATA 2022, Table XIV), μ³He⁺ 1258.598(48) meV (arXiv:2305.11679, Eq. 14). Radii
 from electron data, all typed with page and printed string in
@@ -52,7 +60,7 @@ by the harness.
 | muD-scattering | 202.786 | +0.093 | 0.4 | 200.08 | +2.80 |
 | muD-spectroscopy-2022 | 202.624 | +0.254 | 1.6 | 199.92 | +2.96 |
 | muHe3-scattering | 1257.40 | +1.19 | 0.2 | 1242.79 | +15.8 |
-| all six | χ² = 34.5 | | 4.6σ, TENSION | | 41.9σ FAIL; with its own ±0.73%: 1.8σ PASS |
+| all six | χ² = 34.5 | | 4.6σ, TENSION; closeness 94.1% | | 41.9σ FAIL; with its own ±0.73%: 1.8σ PASS; closeness 71.4% |
 
 - `status-quo` uses E = E_QED + C r² + E_NS with the three numbers per nucleus typed from CODATA 2022
   (Table XV) and CREMA 2023 (Eq. 16). **The cell carries those numbers.** It computes the two leading terms
@@ -60,7 +68,9 @@ by the harness.
   [`derivations/leptons_muonic_lamb_shift.py`](../../../theories/status-quo/derivations/leptons_muonic_lamb_shift.py)).
   Its misfit is the proton radius puzzle as it stands in these sources: 4.8σ against the Mainz scattering
   radius, 2.8σ against today's hydrogen spectroscopy, none against PRad. With the 2010-era spectroscopic
-  radius 0.8764(89) fm (Pohl et al. 2016, Eq. 19) the same calculation gives 202.049 meV, a 4.0σ miss.
+  radius 0.8764(89) fm (Pohl et al. 2016, Eq. 19; not a case, its lines are contained in the 2022 value) the
+  same calculation gives 202.049 meV, a 4.0σ miss. The whole table is printed by
+  [`derivations/leptons_muonic_cases.py`](../../../theories/status-quo/derivations/leptons_muonic_cases.py).
 - [`qed-muonic-leading-order`](../../../theories/qed-muonic-leading-order/README.md) is those two leading
   terms and nothing typed. It is low by 0.5 to 1.3%, more than the eval's errors and less than the one power
   of α it states as its truncation.

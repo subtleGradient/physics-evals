@@ -60,9 +60,12 @@ theory_laden:
     20 to 50 times smaller than the radius terms and are treated as independent."
   - "The eval was added knowing that the standard theory with these radii gives a 4.7-sigma misfit for the
     Mainz scattering radius and agreement for the others; see selected_for."
+counts: false
 counts_note: >
-  Counted.  atomic/proton-radius and atomic/deuteron-radius show the same comparison in the other direction
-  (radii by method) with more history and are not counted.
+  the electron-based proton radii that are the inputs disagree among themselves, so a theory that ties the
+  muonic shift to the electron radius cannot pass every case and the verdict depends on which radius is asked;
+  shown as the record of the proton-radius puzzle; case list and verdict as they fell on the first run
+  (status quo: TENSION, 4.6 sigma)
 status_quo_note: >
   E = E_QED + C r^2 + E_NS: vacuum polarization by electron pairs (205 meV in hydrogen) less the finite-size
   shift (3.7 meV) plus the nucleus's polarizability.  status-quo types the three numbers per nucleus from

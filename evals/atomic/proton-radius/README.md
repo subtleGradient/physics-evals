@@ -8,9 +8,13 @@ hydrogen give?
 several rulers. A theory in which the proton has one radius answers every case with the radius in the
 question, and then has to live with the scatter of the electron-based measurements.
 
-**Not counted**, because [`atomic/muonic-lamb-shift`](../muonic-lamb-shift/README.md) asks the same
-comparison forwards with the same numbers (radius in, splitting out) and is the one that is summed. This
-eval cannot rank theories that share the one-radius property: they all give the same answer.
+**Not counted.** The electron-based measurements of this one quantity disagree among themselves beyond
+their stated errors (Mainz 2010 and PRad 2019 by 3.0 standard deviations; χ² = 12.3 for 2 degrees of
+freedom about their own weighted mean), so no theory with one proton radius can pass, and the FAIL is a
+statement about the experiments. The eval stays on the board as the record of the puzzle.
+[`atomic/muonic-lamb-shift`](../muonic-lamb-shift/README.md) asks the same comparison forwards (radius in,
+splitting out), where a theory has something to compute; it is not counted either, for the same reason.
+This eval cannot rank theories that share the one-radius property: they all give the same answer.
 
 **Data** ([`data/muonic-atoms/typed.yaml`](../../../data/muonic-atoms/typed.yaml), pages and printed strings
 inside). Given: r_p(μH) = 0.84060(66) fm (CODATA 2022 adjustment of the muonic data alone).

@@ -10,9 +10,10 @@ era_note: >
   the deuteron's side of the proton radius puzzle (muonic deuterium, 2016)
 counts: false
 counts_note: >
-  Not summed into totals: the muonic deuterium measurement and the scattering and spectroscopy radii are
-  cases of atomic/muonic-lamb-shift, which is counted.  The isotope-shift case appears only here; it combines
-  the electronic isotope shift with the muonic proton radius, which atomic/muonic-lamb-shift also uses.
+  Not summed into totals.  Every theory in which a nucleus has one charge radius gives the same answer, so the
+  eval cannot rank theories; and it is the deuteron's half of the proton-radius record (atomic/proton-radius,
+  atomic/muonic-lamb-shift), which is not counted because the electron-based proton radii disagree among
+  themselves.  Counting the half that happens to agree would be choosing.
 inputs:
   nuclear_charge: charge number Z of the nucleus
   mass_number: mass number A of the nucleus

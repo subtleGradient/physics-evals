@@ -9,9 +9,11 @@ era_note: >
   the 'proton radius puzzle' of 2010: is the proton the same size for a muon as for an electron
 counts: false
 counts_note: >
-  Not summed into totals: the same muonic measurement and the same three electron-based radii are the
-  cases of atomic/muonic-lamb-shift, which asks the question forwards (radius in, splitting out) and is counted.
-  This eval shows the comparison in the language of radii.
+  Not summed into totals.  The electron-based measurements of this one quantity disagree among themselves
+  beyond their stated errors (Mainz 2010 and PRad 2019 by 3.0 standard deviations; chi2 = 12.3 for 2 degrees
+  of freedom about their own weighted mean), so no theory with one proton radius can pass, and the FAIL is a
+  statement about the experiments.  The eval stays on the board as the record of the puzzle, next to
+  atomic/muonic-lamb-shift, which asks the same comparison forwards and is not counted either.
 inputs:
   nuclear_charge: charge number Z of the nucleus
   mass_number: mass number A of the nucleus
