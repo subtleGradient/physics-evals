@@ -1,0 +1,67 @@
+id: dynamics/saturn-external-field-quadrupole
+title: Quadrupole of the Sun's gravitational field along the direction of the Galactic centre (Cassini ranging to Saturn)
+question: >
+  The solar system falls toward the centre of the Galaxy with a known acceleration.  Does that external field
+  change the Sun's own field inside the solar system?  Write the potential near the Sun as
+  -GM/r - (Q2/2) x^i x^j (e_i e_j - delta_ij/3), with e the unit vector toward the Galactic centre.  What is Q2?
+observable: orbit.external_field_quadrupole
+inputs:
+  gm_m3_s2: gravitational parameter GM of the Sun, m^3/s^2
+  external_field_m_s2: acceleration of the solar system toward the Galactic centre, m/s^2 (1.9e-10, the smaller of the source's two estimates)
+  galactocentric_distance_kpc: distance of the Sun from the Galactic centre, kpc (8.2); sets the ordinary tide of the Galaxy
+outputs:
+  quadrupole_q2_s2:
+    unit: 1/s^2
+    meaning: >
+      coefficient Q2 of the quadrupole term of the potential in the solar system that is aligned with the
+      direction of the Galactic centre; positive when the extra force points away from the Sun along that
+      axis and toward it across it
+    prior: {kind: uniform, lo: -1.0e-25, hi: 1.0e-25}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number with its quoted 1-sigma error.  The prior spans the largest quadrupole in the source's table
+    of MOND predictions (7.5e-26 s^-2), either sign.
+selftest:
+  noise: expected   # one number with sigma 3e-27 on a prior 2e-25 wide: a single blind draw passes about once in eleven runs; the expectation is used
+probes:
+  jitter: {inputs: [gm_m3_s2, external_field_m_s2, galactocentric_distance_kpc], rel: 0.01, cases: 1}
+data:
+  - path: data/cassini-quadrupole/hees2016.yaml
+    sha256: 3f934a0909ebbc4ae3f317e8d4b3094a1ecfe2bc25e9333be3d7b90790886a8f
+    source: typed from arXiv:1510.01369v1, Eq. 13 (p.7), Eqs. 9-11 (p.6), p.7 (external field); arXiv:2311.03436v4 p.12 (distance to the Galactic centre)
+    cite: "Hees, Folkner, Jacobson & Park, Phys. Rev. D 89, 102002 (2014), as quoted by Hees, Famaey, Angus & Gentile, arXiv:1510.01369 (2016), Eq. 13"
+selected_for: [mond, mond-simple-mu, teves, aest]
+favoured: >
+  Newtonian gravity and general relativity (their answer is four orders below the error) and those MOND
+  interpolating functions that return to Newton quickly above a0.  The eval was asked for as the test of the
+  external-field effect of MOND-like rows; that MOND with the interpolating function of the radial
+  acceleration relation predicts about ten times the measured value was known from the source (its Table 2)
+  before the eval was written, hence selected_for.
+theory_laden:
+  - "Second-hand.  The number is from Hees, Folkner, Jacobson & Park 2014, which is not on this machine; it is
+    taken from two papers that quote it.  Which other parameters of the ephemeris were fitted together with
+    Q2, and how strongly they correlate with it, cannot be read here."
+  - "Model of the fit.  Q2 is one added parameter in a general-relativistic ephemeris fitted to nine years of
+    Cassini range and Doppler tracking; planetary masses, initial conditions and the asteroid belt are parameters
+    of the same kind of fit.  The direction of the quadrupole is 'assumed to point towards the Galactic
+    center' (p.7), not fitted."
+  - "Form of the effect.  Only a quadrupole of this shape is bounded.  A theory whose external-field effect
+    inside the solar system is not of this form (a dipole, or a term with another dependence on distance)
+    is not tested by this number."
+  - "The central value is one standard error above zero; the source treats 0 <= Q2 <= 6e-27 as the
+    1-sigma interval (caption of its Table 2)."
+  - "External field.  The source uses 1.9e-10 and 2.4e-10 m/s^2 as 'current estimations'; the eval passes the
+    first.  The wide-binary papers on this machine use 2.14e-10 to 2.26e-10, and quote a direct Gaia
+    measurement of 1.94 +- 0.13 in units of 1.2e-10 m/s^2, that is (2.33 +- 0.16)e-10.  An unscored probe asks at 2.4e-10.  For the interpolating function of
+    the board's mond row the predicted quadrupole grows with the field (the source's Table 2: 31e-27 and 41e-27 at its own a0)."
+  - "For MOND the quadrupole depends on the formulation; the source's integral is exact for QUMOND and
+    'slightly underestimate[s]' the Bekenstein-Milgrom value (p.7)."
+status_quo_note: >
+  Newtonian gravity and general relativity: a uniform external field has no effect inside a freely falling
+  system; what remains is the ordinary tide of the Galaxy, of order g_e/R_0 = 1e-30 s^-2, three to four
+  orders below the error.  MOND: a quadrupole of order a0^(3/2)/sqrt(GM) = 1e-25 s^-2 times a number q that
+  depends on the interpolating function (Milgrom 2009; the source's Eq. 12).
+year: 2014
+sectors: [gravity]

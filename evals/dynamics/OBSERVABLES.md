@@ -12,6 +12,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `freefall.self_gravity` | `self_energy_fraction_difference` = (U/Mc²)_A − (U/Mc²)_B, `self_energy_weight_ratio` (null handle, 1) | `acceleration_difference` = (a_A − a_B)/a toward a third body, from gravitational self-energy alone = (handle − 1 + η)·(first input) | dynamics/llr-nordtvedt |
 | `gravity.constant_drift` | `system` ("earth-moon orbit", "planetary orbits"), `hubble_constant_km_s_mpc` | `gdot_over_g_per_yr` = (dG/dt)/G today, per Julian year | dynamics/g-dot |
 | `gravity.preferred_frame` | `regime` ("weak field", "neutron star"), `gravity_to_light_speed_ratio` (null handle, 1) | one per case: `alpha_1`, `alpha_2`, `xi`, the PPN coefficients of Will 2014, Box 2 | dynamics/preferred-frame-gravity |
+| `orbit.external_field_quadrupole` | `gm_m3_s2` (the Sun), `external_field_m_s2` (acceleration of the solar system toward the Galactic centre), `galactocentric_distance_kpc` | `quadrupole_q2_s2` = Q2 in Φ = −GM/r − (Q2/2) xⁱxʲ(eᵢeⱼ − δᵢⱼ/3), e toward the Galactic centre, in s⁻² | dynamics/saturn-external-field-quadrupole |
 
 Conventions:
 
