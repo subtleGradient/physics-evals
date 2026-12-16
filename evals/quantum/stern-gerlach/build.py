@@ -2,7 +2,8 @@
 
 One case per distinct question.  The two photographs of the second note measure one quantity (the moment that
 accounts for the deflection of the repelled beam of silver), so they are one case: the weighted mean of the two
-ratios observed/calculated, with its error scaled by sqrt(chi2/dof) when that exceeds 1.  The count of beams
+ratios observed/calculated, with the authors' 10 per cent kept on the mean (it is common to both photographs:
+one magnet calibration) and scaled by sqrt(chi2/dof) when that exceeds 1.  The count of beams
 is the other case.  Until the review of session 3 the photographs were two cases told apart by a label input;
 see README.md, "What changed".
 """
@@ -35,14 +36,19 @@ def build(ctx):
     GROUND_LEVEL = {"orbital_l": float(level["orbital_l"]["value"]), "spin_s": float(level["spin_s"]["value"]), "total_j": float(level["total_j"])}
     fraction = moment["error_limit_fraction"]["value"]
     ratios = [row["observed_mm"]["value"] / row["calculated_one_bohr_magneton_mm"]["value"] for row in moment["rows"]]
-    mean, error, chi2, dof, scale = combine(ratios, [fraction * ratio for ratio in ratios])
+    mean, independent_error, chi2, dof, scale = combine(ratios, [fraction * ratio for ratio in ratios])
+    # Both photographs rest on one magnet calibration and the 10 per cent is the authors' limit of error of the
+    # method, so it is common to the two and does not average down: the mean keeps 10 per cent (reviewer audit-3,
+    # batch 4).  It is still scaled by sqrt(chi2/dof) if the photographs disagree by more than their errors.
+    error = fraction * mean * scale
     cases = [{
         "id": "silver-repelled-beam-moment",
         "inputs": dict(GROUND_LEVEL),
         "targets": {"repelled_beam_moment_bohr_magnetons": mean},
         "sigma": {"repelled_beam_moment_bohr_magnetons": error},
-        "meta": {"what": "weighted mean of observed over calculated for the photographs of the second note, each with 10 per cent, "
-                         "error scaled by sqrt(chi2/dof) if above 1",
+        "meta": {"what": "weighted mean of observed over calculated for the photographs of the second note; the authors' 10 per cent "
+                         "limit of error is common to both (one magnet calibration) and is kept on the mean, scaled by sqrt(chi2/dof) if above 1",
+                 "error_if_independent": independent_error,
                  "photographs": [{"photograph": row["photograph"], "observed_mm": row["observed_mm"]["value"],
                                   "calculated_for_one_bohr_magneton_mm": row["calculated_one_bohr_magneton_mm"]["value"],
                                   "distance_from_edge_mm": row["distance_from_edge_mm"]["value"], "ratio": ratio}

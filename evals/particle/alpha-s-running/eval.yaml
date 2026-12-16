@@ -66,5 +66,5 @@ status_quo_note: >
   QCD predicts the dependence on Q (two-loop running with flavour thresholds here) but not the value: one
   number, alpha_s(M_Z), is fitted on the dev split (Z pole, ALEPH, ATLAS 8 TeV) and declared.  The test is
   the held-out charm and tau points below and the ATLAS 13 TeV points above.
-era: nuclear
-era_note: "asymptotic freedom, 1973"
+era: modern
+era_note: "asymptotic freedom was predicted in 1973; the running of the coupling was measured from 1975 on (same physics and same tag as particle/three-jet-rate-running)"

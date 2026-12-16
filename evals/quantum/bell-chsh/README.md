@@ -39,6 +39,14 @@ own expectation (2.30 ± 0.07) and Innsbruck's (at most 2.74) are printed in the
 after the first run of the theories; the third Munich case, where the apparatus did worse in June than in
 April, is left as it fell (2.6 standard deviations below the expectation, by the paper's own numbers).
 
+**What was changed after the first run.** One thing, and it was changed after a flag on the favoured row.
+Commit 1f13d8c removed the analyser directions from the jitter probe after the first run of the theories had
+flagged the status quo `rough-response` on this eval. The physical reason: the experiments sit at the optimum
+of their settings, where S is stationary to first order in the angles, so a small jitter of the directions
+changes the answer only in second order and the probe read that as a rough response. The reason is sound, but
+the order of events is what it is: the probe of this eval was edited after it had flagged the row that the eval
+favours, and no target, error or verdict was changed by it.
+
 ## What the status quo scores and why
 
 Quantum mechanics with the inputs as given: 2.744 for Innsbruck, 2.278 for Delft, and the preceding run's S for

@@ -13,7 +13,7 @@ counts_note: >
   verbal bounds around zero, not a fitted amplitude with a published error; shown as history, dominated by
   the modern eval for every row.
 era: electric
-era_note: The experiment of 1887 was built to measure the Earth's motion through Fresnel's stationary ether, the ether of the electromagnetic theory of light.
+era_note: The experiment of 1887 was built to measure the Earth's motion through Fresnel's stationary ether, the ether of the electromagnetic theory of light; lorentz/light-speed-isotropy asks the same question as a test of isotropy, the reading of 1905 and after, and is tagged 'einstein' (the tag is the age of the measurement's idea).
 selected_for: [status-quo, classical-electrodynamics, ether-lorentz, ether-rigid]
 inputs:
   frame: "the frame hypothesised to be the rest frame: 'sun' (the Earth moves at its orbital speed), as both papers assume.  A label."

@@ -22,7 +22,24 @@ quadrature; the two numbers of a fit taken as independent, because the records g
 correlation. The OPAL record prints ±0.25 for the statistical error of C_F where the abstract
 in the same record says ±0.13; the table is used as it stands.
 
-**Results (2026-12-15, first run).**
+**One case per question (review of session 3, audit-3 batch 4).** DELPHI 1991, ALEPH 1992 and ALEPH 1997
+fitted the same two ratios, and until the review they were three cases told apart by a label input
+(`analysis`) that carried no physics: three cases for one question in a counted eval. They are now one case,
+`four-jet-ratios-delphi-aleph`, whose targets are the weighted means (weights 1/σ², error of the mean
+multiplied by √(χ²/dof) when that exceeds 1): C_A/C_F = 2.220 ± 0.144 (χ² 0.24 for 2) and
+T_F/C_F = 0.310 ± 0.075 (χ² 0.96 for 2). The three fits stay listed in the table above and in the case's
+`meta`. OPAL fitted a different pair of numbers and is the second case. The eval has four numbers, not eight.
+The verdicts did not change (second table below); the results and the table of other groups that follow were
+computed with the eight numbers and are kept as the record of the first run.
+
+**Results after the combination (2026-12-15, 20:20 PST).**
+
+| theory | verdict | closeness | χ² (4 numbers) |
+|---|---|---|---|
+| status-quo | PASS (0.1σ) | 100% | 0.8 |
+| abelian-qcd | FAIL (39σ) | −21% | 1556 |
+
+**Results (2026-12-15, first run, eight numbers).**
 
 | theory | verdict | closeness | χ² (8 numbers) |
 |---|---|---|---|
@@ -61,6 +78,10 @@ shows as out of scope (the scalar-gluon row). The author knew both answers befor
 (`selected_for`).
 
 **Known weaknesses.**
+
+- The three fits of the ratios are combined as independent. ALEPH 1992 and ALEPH 1997 share a detector and
+  methods of simulation, so part of their systematic error is common; the mean is dominated by ALEPH 1997
+  (its weight is 83 % for C_A/C_F and 93 % for T_F/C_F), so the combination is close to that one fit.
 
 - Parameters of a fit, not measured distributions (first entry of `theory_laden`). The
   distributions of the four-jet angles are not in the upload folder with errors: the Rivet

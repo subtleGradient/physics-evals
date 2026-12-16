@@ -7,7 +7,7 @@ question: >
   collector current appears, what is the wave length of the oscillator?
 observable: cyclotron.resonant_wavelength
 era: nuclear
-era_note: "the cyclotron (Lawrence and Livingston, 1931-32), the first of the machines of nuclear physics; the physics is the Lorentz force of 1895"
+era_note: "the cyclotron (Lawrence and Livingston, 1931-32), the first of the machines of nuclear physics, and the measurement (the resonance field for a given oscillator frequency) was first made with it; the law it tests is the Lorentz force of 1895 with a charge-to-mass ratio from chemistry, so the tag is the age of the measurement's idea, not of the law"
 counts: false
 counts_note: >
   Shown, not summed.  The source is a patent: it prints two fields and one wave length, says that the

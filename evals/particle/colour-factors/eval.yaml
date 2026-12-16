@@ -8,7 +8,6 @@ question: >
 observable: qcd.colour_factors
 inputs:
   quark_colours: number of colours of a quark (3, from the rate of e+ e- annihilation into hadrons)
-  analysis: 'a label, the publication whose fit is asked for ("delphi-1991", "aleph-1992", "aleph-1997", "opal-2001"); the group constants do not depend on it'
 outputs:
   ca_over_cf:
     unit: "1"
@@ -32,9 +31,12 @@ scoring:
   note: >
     Published statistical and systematic errors in quadrature.  The two numbers of one publication are taken
     as uncorrelated: the records give no correlation (the fits have one, see theory_laden).  Fixed before any
-    theory was run.
+    theory was run.  Added in the review of session 3 (audit-3, batch 4): DELPHI 1991, ALEPH 1992 and ALEPH 1997
+    ask the same two ratios, so they are one case whose target is their weighted mean (weights 1/sigma^2), with
+    the error of the mean multiplied by sqrt(chi2/dof) when that exceeds 1 (it does not: chi2 0.24 and 0.96
+    for 2).  They were three cases told apart by a label input; no verdict changed.
 holdout_fraction: 0.0
-split_note: eight numbers from four publications; nothing is held out and nothing may be fitted to them
+split_note: four numbers in two cases (the two ratios as the weighted mean of three publications, and OPAL's two constants); nothing is held out and nothing may be fitted to them
 probes_note: >
   No jitter probe: the one input is an integer.  Three off-grid questions (2, 4 and 5 colours) are asked and
   not scored.  Guarded by the answer scan (./pe scan) and by reading the theory's source: the status quo
