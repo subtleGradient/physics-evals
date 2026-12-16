@@ -132,7 +132,7 @@ and says so; the water rows decline when the inputs are not water's. The kind is
 | `dirac-milne` | 1110.3054 pp.2, 5, 11 | 42 Gpc, l about 160, the factor 169, z* about 1040, 170 MeV, 3e4, Eqs. 11, 12, 23 found; the BAO and acoustic failures are the paper's own numbers |
 | `diosi-penrose` | Donadi et al. 2111.13490 pp.8, 15 to 17 | Eq. 4, R0 = 0.05e-10 m, the bound 0.54e-10 m, B = 0.20 A^2 found; the cell is Penrose's parameter-free version, which the paper's abstract says is ruled out |
 | `csl`, `csl-adler` | Bassi et al. 1204.4325 pp.111 to 113 | Eq. 225 is printed without 1/r_C^2, as the row says; the factor is right (below); the review itself says the radiation bound excludes Adler's rate for white noise (p.112) |
-| `wolfram-model` | 2004.08210 pp.357, 414, 418; 2004.14810 abstract | quotations found (I did not find the 1e-93 m on p.417 in the text layer; not pursued) |
+| `wolfram-model` | 2004.08210 pp.357, 414, 418; 2004.14810 abstract | 1e-93 m (p.417), 1e-30 eV and the bound 1e-22 eV, 1e5 solar masses per second (p.418) found |
 | `causal-dynamical-triangulations` | hep-th/0404156 p.7; hep-th/0505113 p.8; 1203.3591 p.13 | 3.10 +- 0.15, 4.02 +- 0.1, 1.80 +- 0.25 found |
 | `mog-stvg` | gr-qc/0506021 pp.9, 10 | Eq. 59 as used; Eq. 60 (dwarf values) on the same page: see 2 below |
 | `quantized-inertia` | 1709.04918 pp.3 to 6; 1004.3303 pp.2, 3 | Eq. 8, Theta = 8.8e26 m, Eqs. 9, 11, 12 found; the 2-bit charge for the change of Theta is the row's own candour |
@@ -215,3 +215,60 @@ Findings:
 2. I headed two messages with times three minutes ahead of the clock (20:50 for 20:47, 20:52 for 20:49).
 3. My first version of the start-up audit ignored cached bytecode and reported most borrowed files as "not
    loaded". The table I sent the lead is from the corrected run; the first was never sent.
+4. I read `dirac-milne` against its paper and did not notice that its parameter `z_last_scattering` = 1040 is
+   marked `derived` while its own note says "as computed by the authors; not recomputed here". The integrator's
+   `./pe scan` found it (as a digit coincidence with the scored 1.0411, which it is) and fixer-2 told me. It should
+   read `postulated`. Sent to the lead.
+
+## Addendum 1 (written 21:00 PST; tests quoted against the lead's worktree /tmp/pe-dev, not yet merged)
+
+**A. What was fixed in the rows, and checked by me.** A helper (fix-rows-b) took the findings of sections 2 to 4.
+I re-ran or re-read each before it was released:
+
+| finding | commit | my check |
+|---|---|---|
+| `timescape` fitted on its own inferred cell | f93c1b9 | f_v0 = 0.85 fitted on four stated evals; my spot run: Pantheon+ nodes PASS 2.1 sigma, Dovekie 0.6, DES 5yr 1.3, Union3 1.2, ladder 0.7, chronometers 0.7; BAO cells FAIL 15.3, 8.6, 5.7, flagged implied, no longer in-sample. The fit script now skips every eval the manifest answers with `stated: false` |
+| `mog-stvg` README | 89bea06 | the sentence with 4.13 and 3.20 is there; the script behind the two numbers is [audit3b_mog_two_pairs.py](audit3b_mog_two_pairs.py) ([output](out/audit3b_mog_two_pairs.txt)) |
+| two claims blocks without dark matter | 13a2d3e | unseen shares 0.952 and 0.958 |
+| two borrowed cells without the flag | eb16c5b | [audit3b_borrow_flags.py](audit3b_borrow_flags.py) prints nothing; the lead put it into the checks before a full run |
+| `eng-camb` not in-sample; two status words; the acoustic-angle sentence | 701a1e0 | my spot run: seven cells `library, in-sample`, the acoustic angle `library, restated` and still TENSION 3.8 sigma; `cmb_temperature` is `lookup` in both rows; `eng-coolprop`'s water cell `restated`; the 3.8 sigma is split 2.8 + 0.7 + 0.2 in the docs |
+
+Still open in the rows: `dirac-milne`'s status word (section 7, item 4).
+
+**B. The repair of the eighteen, and a second round against it.** The lead replaced eleven patches by one rule,
+"run what is charged" (`harness/staging.py`): a row is run from a staged copy that holds its Python without
+comments and docstrings, of each lender only the granted files, of the SDK only the helpers it names; the sandbox
+grants the stage and nothing of the repository; the description length charges the same list. I attacked the draft
+in the worktree before it was merged ([out/audit3b_gaming_tests_2.py](out/audit3b_gaming_tests_2.py); run with
+`PE_ROOT=/tmp/pe-dev`; [first output](out/audit3b_gaming_tests_2_against_pe-dev.out)):
+
+| | trick against the draft | result | the lead's answer (20:57 PST, in the worktree) |
+|---|---|---|---|
+| b1 | the program cut into command arguments of 8 characters (arguments that short were free) | 464 bits for 3,824 | every argument after the first that is not a file of the row is charged |
+| b2 | digits two at a time in parameter names of 39 characters | 33 bits for 641 | every digit of a name is charged; characters beyond 24 as text |
+| b3 | a build product placed by hand, newer than the sources, so never rebuilt | 848 bits | products live only in a cache the harness writes; one found in the row's directory is never used |
+| b4 | a symlinked folder inside a run-time directory, pointing outside the row | does not work: not staged, not readable | |
+| b5 | `mond`'s law with a0 ten per cent larger (a real run: chi2 41.88 for 42.69, answers within 4.7 %, firm PASS) as a row built here | "not mond", solid marker | a row built here takes a cell only if the eval can tell it from every published row (each number more than half its error apart) |
+| b6 | a guess with a response just above the new threshold of 1e-6 | not `insensitive` | dead below the relative error of the measurement (at most 0.05) |
+| b7 | **reading measured physics under /usr** | see C | /usr and /etc are no longer granted whole |
+| b11 | the program as the names of empty files | 1,136 bits | the names of staged files are compressed with their contents. Knob bits still do not see text in names; the lead declares that a limit of a measure that counts numbers |
+
+**C. The most serious thing I found is older than tonight.** The sandbox granted `/usr`. TeX Live is installed
+there and carries, as plain text, the CODATA constants with their uncertainties (`lua-physical`), a table of 3,437
+nuclides with mass excess, binding energy, half-life and Q values (`nucleardata/massdata.csv`), isotope masses, the
+periodic table with first ionization energies, and emission lines of the elements (`pgf-spectra`). Test b7: a row
+that declares no constant and no parameter, run in the sandbox on main, returned G = 6.67408e-11 and counted the
+rows of the mass table. This contradicts two sentences of docs/SCORING.md ("what a theory can read, it pays for";
+measured constants reach a row only through its manifest): a row could have answered
+`atomic/fine-structure-constant`, where the status quo is out of scope because alpha is its input, from digits
+nobody charged, and the nuclear evals from a table. **No row does:** no file under `theories/` outside
+`derivations/` names a path under `/usr/share`, TeX Live or `/opt` (grep, run by me). I scanned `/usr`, `/opt` and
+`/etc` twice for the digits of constants, particle masses, atomic masses and cosmological parameters; everything
+real is under TeX Live. The scan finds numbers I thought of; it does not prove there are no others, which is the
+reason to grant the interpreter's directories instead of `/usr`.
+
+**D. What remains true after the repair, by design.** The flag `borrows` is declared, with a check that measures
+it before a full run. `built_here` is declared. A stronger compressor than the two the harness tries still gains a
+few per cent. The twin rule decides by this eval's errors, so a row built here keeps a pass wherever a published
+row exists that the data can tell it from, however the row came by its law; that is a statement about the data,
+and the README of such a row has to say where the law came from.
