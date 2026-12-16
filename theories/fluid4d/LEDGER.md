@@ -98,6 +98,51 @@ without a choice; with light either following the extra force or blind to it.
   listed as changed after data and the law declared as another row's.
 - Whatever the outcome, nothing in version 0.4's recorded lensing result is changed.
 
+### Addendum, written before the variant grid's galaxy scores were read (reviewer's finding F4)
+
+The script derivations/07_one_medium_attempt.py runs a grid: law in {Bose form, additive, none} ×
+light in {follows, blind} × the cosmic share of dark mass inside the radius probed in {0, 1}. The
+reviewer pointed out, while it was running, that only the law axis had been committed in advance
+(docs/KNOBS.md, section 6) and that picking among the rest with the scores in view would be a fit.
+When this addendum was written its author had seen the cosmology part of the output (identical in
+every variant, and the cosmology with Ω_m = Ω_b) and none of the galaxy, lensing or solar-system
+scores of any variant. The picks, by argument and not by score:
+
+1. **What P1–P5 as written pick: no response, light follows, the cosmic share present.** P4 couples
+   everything to one metric, so a force that matter feels and light does not is forbidden, and so
+   is a coupling of the phase to matter (P5's shift symmetry). What is left is gravity alone, and
+   by derivations/08 a fluid that acts through gravity alone cannot produce the galaxy law. The
+   dark component gravitates (P5) at (Ω_m − Ω_b)/Ω_b = 5.25 times the visible mass of the region.
+   A cold component collapses with the visible matter, so beyond the virial radius all of that
+   share is inside (halo share 1, and more if the galaxy has lost baryons, which the model cannot
+   know); inside the optical galaxy the share is between 0 and 1 and is not derived. Variants:
+   `no-response-halo` for light at lensing radii; between `no-response` and `no-response-halo`
+   for rotation curves. **Expected:** strict FAIL on the SPARC evals at both bounds (Newton from
+   visible matter had χ²/dof 23.5 on the dev split in derivations/03); strict FAIL on the lensing
+   evals, whose accelerations fall as √g_N where this falls as g_N (a factor of tens too low far
+   out); PASS on the solar system; PASS on the lensing-to-dynamical mass ratio (1).
+2. **What the one-P(X) route of the literature picks: additive, light blind, the same halo.** The
+   phonon force is added to Newton's with no function to choose; light does not feel it in the
+   model as published; the tuned disformal coupling that would make light follow (a factor set to
+   2 by hand) is a knob and is **not adopted, whatever it scores**. Halo share as in 1: 1 for light
+   at lensing radii, 0 for matter inside the optical galaxy (the published design: the condensate's
+   own gravity is small there). Variants: `phonon-light-blind` for the kinematic and solar-system
+   evals, `phonon-light-blind-halo` for the lensing evals. **Expected:** near version 0.4 on the
+   SPARC evals (χ²/dof 5.1 against 4.75 on the dev split); strict FAIL on the solar system by five
+   orders of magnitude; strict FAIL on the lensing evals, as in 1; declined on the mass ratio.
+3. **Not candidates, run to show what they would buy:** `0.4-union` (the contradiction as scored
+   last session), `0.4-with-its-halo`, `phonon-tuned`, `phonon-tuned-halo`. None of them will be
+   adopted tonight whatever it scores: each needs either a response that P5 cannot produce or the
+   tuned factor, and the author knows the sign of the recorded lensing offset.
+
+**Decision rule, fixed now.** If pick 1 fails as expected and pick 2 fails as expected, P6 is
+dropped. The row then answers one galaxy question, the lensing-to-dynamical mass ratio, and declines
+the rest with the reason that the profile of the dark component needs its nonlinear collapse, which
+the model does not compute. The full table of the grid, losers included, is committed as
+derivations/07_output.txt as run. If pick 2 were to pass every eval, it would be adopted with
+`changed_after_data` on every galaxy and lensing eval, `same_law_as: [superfluid-dark-matter]`, and
+a charge of log2(8) = 3 bits for the variants run.
+
 If P6 is dropped, the model's statements about galaxies are those of a cold, gravitating dark
 component: the lensing mass equals the dynamical mass (kept; P4), wide binary stars are Newtonian,
 and clusters hold dark mass. If P6 is kept, wide binaries in the solar neighbourhood should show
