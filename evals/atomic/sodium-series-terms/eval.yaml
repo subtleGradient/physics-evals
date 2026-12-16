@@ -8,6 +8,13 @@ question: >
 observable: atom.series_member_binding_energy
 era: einstein
 era_note: the series of the alkali spectra (Rydberg 1890, Ritz 1903) were the facts Bohr's atom of 1913 and the quantum mechanics of 1926 had to explain; the values are the modern compilation.
+counts: false
+counts_note: >
+  The two given members carry the answer to a part in 10^4 to 10^6: this is an extrapolation test, and a
+  ten-line recipe of 1903 with no theory of the atom comes within 2 sigma on 24 of the 33 cases (the reviewer
+  audit-3 computed this from the red commit, before any row existed).  The compilation's ionization limit may
+  rest on the same series formula.  Shown, not summed (ruling of the lead on the reviewer's finding, made
+  after the red commit and before any row was run).
 inputs:
   nuclear_charge: charge number Z of the nucleus (11)
   core_electrons: number of electrons in the closed shells under the valence electron (10)

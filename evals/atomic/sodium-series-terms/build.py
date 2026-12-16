@@ -67,7 +67,7 @@ def inputs_for(n, l, twice_j, near, far, limit, atomic_mass_u):
 
 def build(ctx):
     levels, limit = read_levels(ctx.uploads(SOURCE))
-    atomic_mass_u = ctx.pack_module().ame_atomic_mass_u(ctx, int(NUCLEAR_CHARGE), MASS_NUMBER)      # AME2020, neutral 23Na
+    atomic_mass_u = ctx.pack_module().ame_atomic_mass_u(ctx, int(NUCLEAR_CHARGE), MASS_NUMBER)[0]      # AME2020, neutral 23Na (value; its error, 2e-9 u, plays no part)
     if limit is None or not limit["measured"]:
         raise ValueError("the first ionization limit of Na I is missing or bracketed")
     cases, probes, skipped = [], [], []
