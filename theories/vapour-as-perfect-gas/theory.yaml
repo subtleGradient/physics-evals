@@ -1,0 +1,33 @@
+name: vapour-as-perfect-gas
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  Thermodynamics of boiling with the shortcut of the textbooks of the nineteenth century: a saturated vapour is
+  treated as a perfect gas and the volume of the liquid is neglected beside it.  The first and second laws are
+  kept; only the equation of state of the vapour is replaced by p v = R T / m.  Planck works both examples in
+  his Treatise on Thermodynamics and calls the results "somewhat large" (heat of vaporization of water, sec.
+  178) and "considerably too small" (specific heat of steam, sec. 182).  Kept as the approximate rival that the
+  steam evals of the thermal pack must rank below the exact relations; it answers nothing else.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "equilibrium thermodynamics"}
+  faster_than_light_signals: {value: not-addressed, because: "a statement about saturated vapours"}
+  quantum_gravity: {value: not-addressed, because: "a statement about saturated vapours"}
+observables:
+  phase.vapour_specific_heat:
+    status: derived
+    module: modules/vapour.py
+    from: ["first and second laws of thermodynamics for two coexisting phases (Planck's eq. 115)", "the vapour is a perfect gas: v = R T / (m p)", "the volume of the liquid is neglected"]
+    approximation: a saturated vapour is not a perfect gas; the error is not estimated by the theory
+    note: (cp)vapour - (cp)liquid = dL/dT (Planck, sec. 182); the measured volumes and expansions of the question are not used
+  phase.coexistence_slope:
+    status: derived
+    module: modules/vapour.py
+    from: ["the vapour is a perfect gas"]
+    note: declines with the reason (the shortcut needs the pressure and the molecular weight in place of the measured volume change, and the question gives the volume change); recorded as out of scope
+references:
+  - "M. Planck, Treatise on Thermodynamics, transl. A. Ogg (1903), sec. 178 (eq. 112: L = (R/m) (theta^2 / p1) dp1/dtheta, 545 cal against 536) and sec. 182 ((cp)1 - (cp)2 = dL/dtheta: 0.32 against 0.48) (Project Gutenberg ebook 50880)"

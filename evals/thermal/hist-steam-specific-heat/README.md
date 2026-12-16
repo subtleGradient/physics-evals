@@ -45,11 +45,16 @@ The status quo computes Planck's equation (115) from the inputs: 0.455 cal/g per
 read to the unit, the error would be 0.008 and the distance 3 standard deviations: the verdict would hang on
 that reading, which is why the eval is not counted.
 
+The row `vapour-as-perfect-gas` (added after the reviewer asked that something other than the status quo
+answer these evals) gives Planck's shortcut of § 182, 1.03 − 0.708 = 0.322: TENSION, 3.8 standard deviations
+on the logarithmic scale of the prior (3.1 on a linear scale).
+
 ## Who is favoured by its existing
 
 Thermodynamics and the status quo. The author knew the outcome (0.47 against 0.48 is printed in the book).
 The book also prints what the perfect-gas shortcut gives, 0.32, "a value considerably too small" (§ 182);
-that is an approximation inside the same theory, not a rival, and it is not a row.
+that is an approximation inside the same theory, not a rival. It was made a row, `vapour-as-perfect-gas`,
+so that the eval is answered by a second number from the same book.
 
 ## Known weaknesses
 

@@ -10,6 +10,12 @@ observable: ions.drift_pressure_over_diffusion
 era: einstein
 era_note: "gaseous ions and the kinetic theory (Townsend 1899-1900, after the discovery of Roentgen rays in 1895): the relation between drift and diffusion that Einstein's theory of 1905 made general"
 selected_for: [status-quo]
+counts: false
+counts_note: >
+  Shown, not counted (ruling of 20:38 PST on the night it was built, on the independent reviewer's finding): it
+  asks the relation that thermal/hist-brownian-charge-per-mol counts (drift over diffusion = charge over kT) on
+  other objects; one relation is counted once.  The Brownian eval is the sharper (2.3 per cent against 6.3) and
+  stays counted.
 inputs:
   electrolysis_charge_per_cm3_esu: "charge, in electrostatic units, that liberates in electrolysis as many hydrogen atoms as there are molecules in one cubic centimetre of gas at 15 C and 760 mm of mercury (measured)"
 outputs:

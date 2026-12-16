@@ -32,7 +32,11 @@ The five values of one gas share Townsend's diffusion measurements, so the four 
 independent replicates. Target: the mean of the four gas means. Error: their standard deviation divided by
 √4, 6.3 %. (If all twenty values were independent it would be 3.7 %.) The electrolytic value is exact.
 
-The eval is counted: the error comes from the replicates printed in the source.
+**Shown, not counted.** The error comes from the replicates printed in the source, and the first commit
+called the eval counted. The independent reviewer pointed out what that did to the pack: it was the third
+counted thermal eval, two of the three asked one relation (this and `hist-brownian-charge-per-mol`), and in
+both the status quo's answer is its single input returned unchanged. Ruling: one relation is counted once;
+the Brownian eval, the sharper of the two, stays counted, and this one is shown.
 
 ## Results (2026-12-15, first run)
 
@@ -50,10 +54,9 @@ another number.
 - One case, and the status quo's answer **is** the input: a theory that returns the input unchanged passes,
   and the eval cannot tell a derivation from the assertion.
 - **It is the same relation as `thermal/hist-brownian-charge-per-mol`** (drift over diffusion equals charge
-  over kT), tested on other objects (molecular ions, not drops) by other people with other apparatus. If the
-  two are counted as one question, the thermal pack has two counted evals and not three. They are kept apart
-  because the measurements share nothing; the board should not be read as two independent confirmations of
-  two laws.
+  over kT), tested on other objects (molecular ions, not drops) by other people with other apparatus. That is
+  why this eval is not counted. The two are kept as separate evals because the measurements share nothing;
+  the board should not be read as two independent confirmations of two laws.
 - The spread is large and not understood: carbonic acid gives 1.30 in Table I and 0.87 to 1.01 in Table II.
   Thomson says the variations are larger than the accuracy of the experiments would suggest. Treating the
   spread between gases as random error is a choice; a real dependence on the gas would be hidden by it.

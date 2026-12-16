@@ -12,7 +12,7 @@ A pack enters the means only when it has at least three counted evals; until the
 |---|---|---|---|---|
 | [radiation-constants-to-electron-charge](radiation-constants-to-electron-charge/README.md) | `radiation.elementary_charge_from_constants` | the Stefan-Boltzmann and displacement constants as printed by Planck (1913), against Millikan's oil-drop charge (1924) | 1 | yes; errors from the printed replicates (1.4 %); the answer was known (cells `selected`) |
 | [hist-brownian-charge-per-mol](hist-brownian-charge-per-mol/README.md) | `brownian.charge_per_mol` | Fletcher's nine oil drops of 1911 (Millikan, *The Electron*, Table XIV): the charge per mol from Brownian displacements and speeds in a field, against electrolysis | 1 (nine replicates) | yes; error from the scatter of the nine drops (2.3 %); the answer was known (cells `selected`) |
-| [hist-ion-diffusion-charge](hist-ion-diffusion-charge/README.md) | `ions.drift_pressure_over_diffusion` | J. J. Thomson 1906, Art. 39: N e for gaseous ions from drift over diffusion in four gases (Townsend, Rutherford, Zeleny; twenty printed values), against electrolysis | 1 (four gases as replicates) | yes; error from the scatter of the four gases (6.3 %); **the same relation as the Brownian eval above, on other objects**; the answer was known (cells `selected`) |
+| [hist-ion-diffusion-charge](hist-ion-diffusion-charge/README.md) | `ions.drift_pressure_over_diffusion` | J. J. Thomson 1906, Art. 39: N e for gaseous ions from drift over diffusion in four gases (Townsend, Rutherford, Zeleny; twenty printed values), against electrolysis | 1 (four gases as replicates) | no: it asks the relation that the Brownian eval above counts, on other objects, and one relation is counted once (error from the scatter of the four gases, 6.3 %) |
 | [hist-latent-heat-steam](hist-latent-heat-steam/README.md) | `phase.coexistence_slope` (shared with `matter/water-clausius-clapeyron`) | steam at 100 °C: Regnault's slope of the vapour pressure against his heat of vaporization, Joule's equivalent and the steam volumes of Wüllner and Hirn, as printed in Planck's *Treatise on Thermodynamics* §§ 175, 181 | 1 | no: the verdict turns on which calorie Regnault's heat is in, which the book does not say (1.4 σ with Planck's choice, 4.0 σ with the other printed equivalent) |
 | [hist-steam-specific-heat](hist-steam-specific-heat/README.md) | `phase.vapour_specific_heat` | the specific heat of steam from the second law and measurements on the boiling curve against Regnault's direct value, § 181 | 1 | no: the error (10 %) is our reading of the significant digits of one printed number |
 | [hist-mechanical-equivalent](hist-mechanical-equivalent/README.md) | `heat.mechanical_equivalent_from_gas` | Mayer's method on air (specific heat, velocity of sound) against Joule's friction experiments, §§ 61, 84-89 | 1 | no: no printed error or replicate; the error is the rounding of the printed digits only, a floor |
@@ -34,9 +34,9 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Number
 | eval | counted | status-quo | other rows |
 |---|---|---|---|
 | hist-brownian-charge-per-mol | yes | PASS, 0.03 σ (the input returned: 2.8896 × 10¹⁴ against 2.8875 × 10¹⁴ ± 2.3 %) | none answers |
-| hist-ion-diffusion-charge | yes (same relation as the line above) | PASS, 0.3 σ (the input returned: 1.22 × 10¹⁰ against 1.247 × 10¹⁰ ± 6.3 %) | none answers |
+| hist-ion-diffusion-charge | no (same relation as the line above) | PASS, 0.3 σ (the input returned: 1.22 × 10¹⁰ against 1.247 × 10¹⁰ ± 6.3 %) | none answers |
 | hist-latent-heat-steam | no | PASS, 1.4 σ with Planck's calorie; 4.0 σ with the other printed one | `thermodynamics`, `_patchwork`: the same borrowed number; `lib-coolprop`, `lib-iapws`: PASS, 2.4 σ from their own equation of state |
-| hist-steam-specific-heat | no | PASS, 0.5 σ (0.455 against 0.48 ± 0.051) | none answers |
+| hist-steam-specific-heat | no | PASS, 0.5 σ (0.455 against 0.48 ± 0.051) | `vapour-as-perfect-gas` (Planck's shortcut of § 182: 0.322): TENSION, 3.8 σ |
 | hist-mechanical-equivalent | no | TENSION, 3.6 σ (412 × 10⁵ erg against Joule's 419 × 10⁵; the error is the rounding of the printed digits only) | none answers |
 
 ## Who is favoured by this pack existing
@@ -65,11 +65,21 @@ they give another number, not because they are weak.
 ## Known weaknesses of the pack
 
 - See each eval's README. Entries below are added by the eval's author.
-- Three counted evals (radiation constants, Brownian movement, ion diffusion), each with one case; three more
-  are shown and not counted. **Two of the three counted evals test one relation** (drift over diffusion is
-  charge over kT: on oil drops by Fletcher, on gaseous ions by Townsend), and in both the status quo's answer
-  is the electrolytic input returned unchanged. If they are read as one question the pack has two counted
-  evals and stays a preview; the second pass built them as two because the measurements share nothing, and
-  leaves the decision to the reviewer. The second pass looked for a third in
+- Two counted evals (radiation constants, Brownian movement), each with one case; four more are shown and
+  not counted. The pack is a preview until it has three counted evals that ask three different things. The
+  ion-diffusion eval has printed replicates but asks the relation the Brownian eval counts (drift over
+  diffusion is charge over kT), and in both the status quo returns the electrolytic input unchanged; it was
+  built as counted and set to shown on the reviewer's finding. The second pass looked for a third different
+  question with the source's own error (a Clapeyron slope with a stated calorie, a specific heat with a
+  stated error, a Stefan-Boltzmann measurement beyond the two that the radiation eval already uses) in
+  `~/Uploads/19_*`, `13_*` and `21_*` and found none: Planck's *Treatise* quotes single rounded numbers,
+  no table of Joule's, Regnault's or Rowland's runs is on this machine, and Planck's *Heat Radiation* prints
+  only the constants already used.
+- Both counted evals are `selected` for the status quo. The radiation eval is failed by `wien-radiation-law`;
+  no row with another number answers the Brownian eval (the one rival formula of its day, Smoluchowski's, is
+  not printed in any book on this machine, and a thermodynamics without molecules has no number to give).
+  Of the shown evals, the steam evals are answered by the status quo's thermodynamics (the part
+  `thermodynamics` takes them when the lead runs its sync), by the two steam-table libraries (latent heat)
+  and by `vapour-as-perfect-gas` (specific heat). The second pass looked for a third in
   the uploaded books and found none: Planck's *Treatise on Thermodynamics* quotes single rounded numbers
   without errors, and no table of Joule's, Regnault's or Rowland's runs is on this machine.
