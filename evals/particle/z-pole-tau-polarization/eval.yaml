@@ -1,0 +1,71 @@
+id: particle/z-pole-tau-polarization
+title: Asymmetry parameters of the tau and the electron at the Z pole from the tau polarization (ALEPH, DELPHI, OPAL)
+question: >
+  Electrons and positrons annihilate at the Z resonance into a pair of tau leptons.  The taus come out
+  longitudinally polarized.  What is the asymmetry parameter A = 2 gV gA / (gV^2 + gA^2) of the Z's coupling
+  to the tau (minus the mean polarization) and to the electron (from how the polarization varies with the
+  production angle)?
+observable: collider.z_asymmetry_parameter
+inputs:
+  lepton: '"tau" or "e": the lepton whose coupling to the Z is asked for'
+  sqrt_s_gev: centre-of-mass energy (91.2, the Z pole)
+outputs:
+  asymmetry_parameter:
+    unit: "1"
+    meaning: >
+      A_l = 2 gV gA / (gV^2 + gA^2) = (gL^2 - gR^2)/(gL^2 + gR^2), with gV and gA the vector and axial couplings of
+      the lepton to the Z; +1 for a purely left-handed coupling, 0 for a parity-conserving one
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Target = inverse-variance weighted mean of the three experiments, per lepton; sigma = its error, with each
+    experiment's statistical and systematic errors in quadrature and treated as independent (see theory_laden).
+holdout_fraction: 0.0
+split_note: two numbers (each the mean of three experiments); nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: at the pole the parameter does not depend on the energy in any theory's leading
+  approximation, and the other input is a name.  One off-grid question is asked and not scored (the muon).
+data:
+  - path: data/hepdata-tau-polarization/aleph_2001_ins555653_table1.json
+    sha256: 712724d09daefcc8ef3f3f2a5cea62c571857f82fbd31118e4c1b8d262361b31
+    source: HEPData record ins555653, Table 1, copied unmodified from the owner's upload 05_hepdata-muons-leptons
+    cite: "A. Heister et al. (ALEPH), Eur. Phys. J. C 20 (2001) 401, arXiv:hep-ex/0104038"
+  - path: data/hepdata-tau-polarization/delphi_2000_ins511443_table2.json
+    sha256: 9655e41bacf6d012995a6dd49aa793e6276ca0504414e63c8981b88bddd91094
+    source: HEPData record ins511443, Table 2, copied unmodified from the same upload
+    cite: "P. Abreu et al. (DELPHI), Eur. Phys. J. C 14 (2000) 585"
+  - path: data/hepdata-tau-polarization/opal_2001_ins554583_table1.json
+    sha256: 3afd6377ca89668dc245ef1a6190e50aefbcef713081acf08d792f4d4512852b
+    source: HEPData record ins554583, Table 1, copied unmodified from the same upload
+    cite: "G. Abbiendi et al. (OPAL), Eur. Phys. J. C 21 (2001) 1, arXiv:hep-ex/0103045"
+theory_laden:
+  - "The polarization of a tau is not observed; it is inferred from the energy and angle distributions of its
+    decay products, assuming that the tau decays through the V-A interaction with a massless left-handed
+    neutrino.  A theory with another structure of tau decay would contest the analysing power, and with it
+    every number here (see particle/muon-decay-parameters for the muon's analogue of that assumption)."
+  - "A_tau and A_e are the two parameters of the form P(cos theta) = -[A_tau (1 + cos^2) + 2 A_e cos]/[(1 + cos^2) +
+    2 A_tau A_e cos], which assumes a single vector boson exchanged in the s channel with vector and axial
+    couplings.  Photon exchange, its interference with the Z, initial-state radiation and the distance of the
+    beam energies from the pole are corrected with the Standard Model (a shift of a few times 0.001)."
+  - "Combination (ours).  The three experiments answer the same question with the same inputs, so the eval
+    scores their weighted mean per lepton (the harness cannot hold three targets for one set of inputs).  This
+    is not the LEP Electroweak Working Group's combination, which includes L3 and common systematics."
+  - "Common systematics (ours to state: not modelled).  The three experiments share the modelling of tau decays
+    and of radiative corrections; the HEPData records give no correlation, and the experiments' systematic
+    errors are treated as independent.  A_tau and A_e of one experiment come from the same events and are
+    treated as independent too (the papers quote correlations of a few per cent; not in the records)."
+  - "L3's measurement is left out: the record on this machine holds the binned polarization only.  The
+    selection is 'the three LEP experiments whose record gives A_tau and A_e', made before any theory was run."
+  - "Who is favoured by this eval existing: the Standard Model with its radiative corrections, whose effective
+    mixing angle these measurements were designed to determine.  It is here because it tests lepton
+    universality of the neutral current (A_e against A_tau) and because the answer depends on loop
+    corrections: the tree-level mixing angle from alpha, G_F and M_Z gives A = 0.30, twice the measured value."
+status_quo_note: >
+  A = 2x/(1 + x^2), x = 1 - 4 sin^2(theta_eff), with the effective angle from the W mass the status quo already
+  computes (PDG 2024, Eqs. 10.26 and 10.57).  That chain leaves out the non-leading bosonic loops; the
+  parameter is so sensitive to the angle (dA = -7.9 d sin^2) that the omission shows.  Expected: about 0.154
+  against a measured 0.146 or so, a tension, with the omission stated as the uncertainty.
+year: 2001
+sectors: [particle]
