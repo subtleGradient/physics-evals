@@ -1,0 +1,71 @@
+id: electromagnetism/blackbody-radiation-constants
+title: Total emission and spectral peak of a black body, as measured 1898-1912 (the constants printed in Planck's Theory of Heat Radiation)
+question: >
+  A black body radiates into vacuum.  (1) How much more power does a square metre of it emit at one given
+  temperature than at another?  (2) At a given temperature, at what wavelength is its emitted power per unit
+  wavelength greatest?  No radiation measurement is given: the answer has to come from the theory's own
+  account of heat, light and (if it has one) the quantum.
+observable: blackbody.radiation
+inputs:
+  hot_temperature_k: "case 1: absolute temperature of the emitter, K (373, the boiling point of water as the book writes it)"
+  cold_temperature_k: "case 1: absolute temperature of the second state, K (273)"
+  temperature_k: "case 2: absolute temperature of the emitter, K (1000, a nominal value: the measured quantity is the product of wavelength and temperature)"
+outputs:
+  net_emitted_power_w_m2:
+    unit: W/m^2
+    meaning: "case 1: power emitted per unit area by a black surface at the hot temperature minus that at the cold temperature"
+    prior: {kind: loguniform, lo: 1.0, hi: 1000000.0}
+  peak_wavelength_m:
+    unit: m
+    meaning: "case 2: wavelength at which the emitted power per unit wavelength is greatest"
+    prior: {kind: loguniform, lo: 1.0e-8, hi: 1.0e-3}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Two numbers.  The errors are ours (the scatter of the determinations the book prints, see theory_laden), so the
+    verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: [status-quo, wien-1896, rayleigh-jeans]
+selected_note: >
+  The modern values of the two radiation constants, and so the answers of Planck's law, of Wien's law and of
+  classical equipartition, were known to the author of the eval when the error model was chosen.  With the rule
+  adopted the status quo was expected in tension (about 1.3 sigma on the total emission, 2.3 sigma on the peak);
+  with the superseded 1898 value left out of the scatter it would be at 2.3 sigma on both.  See the README.
+selftest:
+  noise: expected   # two numbers: a single random draw is not a test
+probes:
+  jitter: {inputs: [hot_temperature_k, cold_temperature_k, temperature_k], rel: 0.01, cases: 2}
+data:
+  - path: data/planck-heat-radiation/radiation_constants.yaml
+    sha256: 9cccd5cf6970711e6094f1c79cdc7a2ce727d2dfbbd4f8005f4e7a01380fb76f
+    source: "typed from Project Gutenberg ebook 40030 (PDF), Sec. 64 (PDF pages 88-90), eq. 110 (PDF page 116) and the footnote to Sec. 162 (PDF page 217); see data/planck-heat-radiation/PROVENANCE.md"
+    cite: "M. Planck, The Theory of Heat Radiation, tr. M. Masius (Blakiston, 1914), quoting Kurlbaum (1898, 1912), Westphal (1912), Lummer and Pringsheim (1899-1901) and Paschen (1901)"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The book prints four determinations of the constant of total
+    radiation: Kurlbaum 1898, the same raised by 2.5 % by its author in 1912, Berlin July 1912 and Westphal's final
+    value of November 1912, which the book adopts.  The target is the adopted value; sigma is the sample standard
+    deviation of all four (1.8 %).  The superseded 1898 value is kept in the scatter on purpose: it documents a
+    systematic error (a bolometer not perfectly black) that stood for fourteen years, and the book says of six other
+    laboratories that their results were 'very divergent' without giving them.  For the displacement constant the book
+    prints two determinations (Lummer and Pringsheim 0.294, Paschen 'about 0.292' cm degree) and adopts neither for its
+    later computations; the target is their mean and sigma their sample standard deviation (0.5 %), which with two
+    values is a poor estimate of an error."
+  - "Three of the four total-radiation values come from one city (Berlin) and two from one author.  They are not
+    four independent measurements, and an error common to them is not in the scatter."
+  - "Temperature scale.  Both constants need absolute temperatures: 273 and 373 for Kurlbaum (as the book writes them)
+    and the gas-thermometer scale up to about 1600 K for the spectral peak, where the book itself says gas
+    thermometers 'no longer agree sufficiently'.  A 1 % error of that scale is a 1 % error of the peak constant."
+  - "The total emission of the later determinations is not printed for 100 and 0 degrees C: the book gives their
+    constant sigma, and the case multiplies it by 373^4 - 273^4.  This assumes the fourth-power law between the
+    measured temperatures and these two; the law itself was verified to 1300 degrees C according to the book."
+  - "'Black' means the cavity radiators of Lummer, Kurlbaum and Pringsheim; radiation into air is taken as
+    radiation into vacuum, as in the book.  The peak is that of power per unit wavelength, not per unit frequency."
+  - "Case 2 is asked at 1000 K, a nominal temperature: the measured quantity is the product of peak wavelength and
+    temperature, and a theory in which that product is not constant is scored at 1000 K only."
+status_quo_note: >
+  A gas of photons in equilibrium: Bose-Einstein occupation of the modes of the electromagnetic field gives
+  Planck's spectrum, whose integral is sigma T^4 with sigma = 2 pi^5 k^4 / (15 h^3 c^2) and whose maximum is at
+  lambda T = h c / (4.9651 k).  With today's h, k and c the total emission is 2.3 % above the adopted value of
+  1912 and the peak 1.1 % below the mean of 1899-1901.
+year: 1912
+sectors: [thermal, quantum, electromagnetism]
