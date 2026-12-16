@@ -18,6 +18,7 @@ has one row in the table below; add rows at the end.
 | [cavendish-1798](cavendish-1798/README.md) | `gravity.earth_mean_density` | Cavendish 1798, table of results p.520 (29 determinations, two wires) | 2 | no: the error is ours and the status quo's verdict flips when it is halved |
 | [boys-1895](boys-1895/README.md) | `gravity.earth_mean_density` | Boys 1895: adopted density 5.5270 with his own statement of error | 1 | no: his G is 0.25 % below today's, seven of his outside errors; a record of an experiment's error budget |
 | [hist-pendulum-collisions](hist-pendulum-collisions/README.md) | `collision.motion_after` | Newton's pendulum trials on impact (*Principia*, Scholium to the Laws of Motion): three worked examples in parts of motion | 3 | no: round examples, and the error is his one stated bound (3 inches) turned into a standard deviation by our rule; the second trial separates the signed sum of motions from Descartes' unsigned one |
+| [pipe-friction-oregon](pipe-friction-oregon/README.md) | `pipe.friction_factor` | the Oregon smooth-pipe measurements, Re = 11 to 10^6, as shipped in the Python package fluids (not checked against the paper) | 3 (laminar 32 points, intermittent 7, turbulent 20) | no: no published errors on this machine, error model ours (point-to-point scatter); the laminar numbers sit above 64/Re by a smooth offset the error cannot see |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
@@ -70,3 +71,4 @@ fails every theory alike.
   measurements of one arc at nearly one latitude and decide nothing about the figure.
 - **The tides** (Props. XXXVI-XXXVII) are argued from two harbours with Newton's own adjustment of the
   Moon's force; no table of replicates.
+- `pipe-friction-oregon` is the one fluid-dynamics eval and rests on numbers copied from a software package. It is here for one sentence: no row computes turbulent friction from first principles. Not counted.

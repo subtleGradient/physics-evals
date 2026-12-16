@@ -1,0 +1,60 @@
+id: mechanics/pipe-friction-oregon
+title: "Friction of flow in a smooth pipe against Reynolds number (the Oregon measurements, as shipped in the 'fluids' package)"
+question: >
+  A fluid of known density and viscosity is pushed steadily through a long, straight, smooth pipe of circular
+  bore, and the pressure drop per unit length is measured far from the inlet.  The flow is observed to be
+  laminar, or intermittent, or turbulent.  Given the Reynolds number (density times mean speed times diameter
+  over viscosity), what is the friction factor: the pressure drop over a length of one diameter, divided by
+  the dynamic pressure of the mean flow (half the density times the mean speed squared)?
+observable: pipe.friction_factor
+era: electric
+era_note: "Hagen (1839) and Poiseuille (1840) on laminar flow, Darcy (1857) on pipes, Reynolds (1883) on the transition to turbulence: the nineteenth century's hydraulics; the data are modern"
+selected_for: [lib-fluids, status-quo]
+counts: false
+counts_note: >
+  The numbers are copied from the source of a Python package, not from the paper, and carry no published
+  uncertainty; the error model is ours, built from the point-to-point scatter of the numbers themselves.
+  Shown, not summed into any total.
+inputs:
+  reynolds_number: Reynolds number of each measurement, based on the pipe diameter and the mean speed (array)
+  relative_roughness: height of the wall roughness over the pipe diameter; 0 for the hydraulically smooth pipe of these measurements
+  flow_regime: "what the flow was observed to be for this group of measurements: 'laminar', 'intermittent' (the transition, where laminar and turbulent stretches alternate) or 'turbulent'.  The groups are cut where the measured friction factor first rises with the Reynolds number and where it last rises."
+outputs:
+  darcy_friction_factor:
+    unit: "1"
+    meaning: "Darcy friction factor f = (pressure drop per unit length) x diameter / (density x mean speed^2 / 2), for each Reynolds number (array)"
+    prior: {kind: loguniform, lo: 0.0001, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [reynolds_number], rel: 0.01, cases: 3}
+data:
+  - path: data/fluids-oregon/oregon_smooth_pipe.csv
+    sha256: 55feee3e8bd14cf47c45652314b3c48f1b7f312ee83d24f9140ad1fd7cca9bb3
+    source: copied by data/fluids-oregon/extract.py from the source of the Python package fluids 1.3.1 (fluids/friction.py, lists oregon_Res and oregon_fd_smooth); not checked against the paper
+    cite: "B. J. McKeon, C. J. Swanson, M. V. Zagarola, R. J. Donnelly and A. J. Smits, J. Fluid Mech. 511, 41 (2004), as attributed by the package"
+theory_laden:
+  - "The Reynolds number and the friction factor are both computed by the experimenters from measured flow
+    rate, pressure drop, diameter, density and viscosity; the viscosity of the working fluid comes from
+    separate measurements.  Nothing of the theory of the flow enters them."
+  - "Error model, fixed before any row was run.  The package prints no uncertainty.  Within the laminar
+    group and within the turbulent group the friction factor is a smooth function of the Reynolds number, so
+    the scatter of each point about the straight line (in logarithms) through its two neighbours measures
+    the noise: that difference divided by sqrt(1 + w1^2 + w2^2), with w1 and w2 the interpolation weights,
+    has the variance of one point.  The error of every point of a group is the root mean square of these
+    over the interior points of that group (about 2 per cent laminar, 1.4 per cent turbulent).  In the
+    intermittent group the friction factor is not a function of the Reynolds number at all (seven points
+    between Re = 2903 and 3080 go up and down by a third); there the error is the standard deviation of the
+    logarithms of the seven values."
+  - "What this error cannot see: a smooth systematic offset.  The laminar numbers lie above 64/Re by a few
+    per cent at Re of a few hundred and by a quarter just below the transition (this was seen while the
+    eval was built, before the error rule was fixed, and the rule was not chosen to hide or to show it).
+    Whether that is the experiment (a flow not yet fully developed at the measuring section would do it),
+    or the transcription into the package, cannot be decided on this machine."
+status_quo_note: >
+  Laminar: the Navier-Stokes equations have an exact steady solution in a pipe (Hagen-Poiseuille), with
+  f = 64/Re.  Turbulent and intermittent: the same equations govern the flow, and direct numerical
+  simulations reproduce the measured friction, but no closed calculation exists and none is run here; what
+  engineers use are correlations fitted to measurements (Prandtl-von Karman, Colebrook).  The status quo
+  therefore answers the laminar group and declines the other two.
