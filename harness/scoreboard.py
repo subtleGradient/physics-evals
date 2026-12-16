@@ -332,6 +332,8 @@ def build(record=False):
         if not fork_manifest.get("built_here"):
             continue
         for parent in fork_manifest.get("lineage", []) or []:
+            if parent not in FROZEN_PARENTS:
+                continue            # only a row kept untouched for its fork; a manifest cannot name any row it likes
             for eval_id in eval_ids:
                 fork_cell, parent_cell = results.get((fork_name, eval_id)), results.get((parent, eval_id))
                 if not fork_cell or not parent_cell:
@@ -340,6 +342,8 @@ def build(record=False):
                 named = entry.get("same_law_as") or entry.get("same_physics_as")
                 if named and standing(fork_cell["score"]["all"]) is not None and standing(parent_cell["score"]["all"]) is not None                         and _same_cells(fork_cell, parent_cell):
                     named = [named] if isinstance(named, str) else list(named)
+                    if parent in named:
+                        continue    # "the parent's own law" takes nothing from the parent
                     declared_by_fork[(parent, eval_id)] = f"the same answer as its fork {fork_name}, which declares it the physics or law of {', '.join(named)}"
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
@@ -664,6 +668,10 @@ def _note(manifest, cell):
         return None
     return (text[:297] + "...") if len(text) > 300 else (text or None)
 
+
+# Rows kept untouched so that a fork made here can be read against them.  A declaration of the fork (this answer is
+# another row's physics or law) holds for the identical cell of such a parent, and of no other row.
+FROZEN_PARENTS = {"asymmetric-tensor"}
 
 TWIN_TOLERANCE = 0.1          # in units of the measurement error, on every number of the answer
 _SIGMAS = {}
