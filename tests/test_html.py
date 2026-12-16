@@ -189,10 +189,12 @@ class PageWithDistinct(unittest.TestCase):
     def test_columns_that_differ(self):
         line = {name: next(text for text in self.summary.splitlines() if f"</span>{name}</th>" in text)
                 for name in ("status-quo", "general-relativity", "lean-rival", "told-more-knows-less")}
-        self.assertIn('class="dif"><b>0.0%</b>', line["lean-rival"])
-        self.assertIn('class="dif"><b>20.0%</b>', line["told-more-knows-less"])
-        self.assertIn(">none</td>", line["general-relativity"])
+        self.assertIn('class="dif">0.0%</td>', line["lean-rival"])                       # closeness it adds: the last column
+        self.assertIn('class="dif">20.0%</td>', line["told-more-knows-less"])
+        self.assertIn('class="dif"><b>0</b>', line["lean-rival"])                        # firm passes of its own: the second
+        self.assertIn('by construction it says nothing the status quo does not">–</td>', line["general-relativity"])
         self.assertNotIn('class="dif"', line["status-quo"])
+        self.assertIn(">all</td>", line["status-quo"])
 
     def test_preview_pack_is_not_a_counted_pack(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])

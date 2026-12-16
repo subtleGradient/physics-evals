@@ -89,7 +89,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         if available is None and cell is None:
             continue
         pack = packs.setdefault(eval_id.split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0,
-                                                        "own_matched": 0.0, "own_PASS": 0, "own_answered": 0, "marginal": 0})
+                                                        "own_matched": 0.0, "own_PASS": 0, "own_answered": 0, "marginal": 0, "FAIL": 0})
         pack["evals"] += 1
         pack["available"] += available if available is not None else cell["score"]["all"]["available_bits"]
         if cell is None:
@@ -101,6 +101,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             pack["PASS"] += firm
             pack["marginal"] += score["verdict"] == "PASS" and bool(score.get("marginal"))
+            pack["FAIL"] += score["verdict"] == "FAIL"
             if not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
                 # A borrowed cell is the lender's answer: it shows consistency with the lender, not a result of the borrower.
                 pack["own_matched"] += score["matched_bits"]
@@ -356,6 +357,7 @@ def build(record=False):
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
+        row["counted_FAIL"] = sum(pack.get("FAIL", 0) for pack in row["packs"].values())
     order = {"status-quo": -2, "status-quo-part": -1, "engineering": -0.5, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,

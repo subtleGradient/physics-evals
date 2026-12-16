@@ -123,18 +123,6 @@ def badges(rows, reference):
         """Firm passes of the row's own that could have failed and that the status quo lacks (for the status quo: its unqualified passes)."""
         return int(versus(row).get("distinct_firm_pass", 0) or 0)
 
-    def mine(row):
-        """Firm passes on answers that are the row's own: not identical to the status quo's, not a published row's twin,
-        not run from borrowed code.  A union of other rows has none, however many passes it shows."""
-        if row["theory"] == reference:
-            return int(row.get("counted_PASS", 0) or 0)
-        found = versus(row)
-        if "own_answer_firm_pass" in found:
-            return int(found["own_answer_firm_pass"] or 0)
-        if "unimported_firm_pass" in found:
-            return int(found["unimported_firm_pass"] or 0)
-        return 0 if found.get("imported_answers") else int(row.get("counted_PASS", 0) or 0)
-
     def passes(count):
         return f"{count} firm pass" + ("" if count == 1 else "es")
 
@@ -164,45 +152,52 @@ def badges(rows, reference):
         extra = max(0, (claims.get("space") or 3) - 3) + max(0, (claims.get("time") or 1) - 1)
         return 2 * (claims.get("ftl") == "allowed") + extra + len(claimed(row))
 
-    award("least likely to get you fired if you pretend to believe it", eligible, mine,
-          lambda row: f"most firm passes on answers of its own: {mine(row)}")
+    def firm(row):
+        return int(row.get("counted_PASS", 0) or 0)
+
+    def mostly_own(row):
+        """Fewer than half of the row's answers are someone else's (the reference: none).  A union of other rows is not."""
+        if row["theory"] == reference:
+            return True
+        answers = int(versus(row).get("answers", 0) or 0)
+        return answers > 0 and int(versus(row).get("imported_answers", 0) or 0) < 0.5 * answers
+
+    own_answers = [row for row in eligible if mostly_own(row)]
+    award("least likely to get you fired if you pretend to believe it", own_answers, firm,
+          lambda row: f"most firm passes among rows whose answers are mostly their own: {firm(row)}")
     answered = [row for row in eligible if versus(row).get("answers", 0) >= 10 and row["theory"] != reference]
     award("most boring", answered, lambda row: versus(row).get("identical", 0) / max(1, versus(row).get("answers", 0)),
           lambda row: f"{versus(row).get('identical', 0)} of its {versus(row).get('answers', 0)} answers are identical to the status quo's")
     award("least boring", answered, lambda row: versus(row).get("better", 0) + versus(row).get("same", 0) + versus(row).get("worse", 0),
-          lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} answers that differ from the status quo's "
-                      f"({versus(row).get('worse', 0)} of them worse)")
+          lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} of its answers differ from the status quo's, "
+                      f"{versus(row).get('worse', 0)} of them for the worse and {versus(row).get('better', 0)} for the better")
     declared = [row for row in eligible if scifi(row) is not None]
     award("most real-world sci-fi", declared, scifi,
           lambda row: f"its manifest lists {'faster-than-light influence allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
                       f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(claimed(row))} unseen ingredient{'' if len(claimed(row)) == 1 else 's'} of its own")
-    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), mine(row)),
-          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{leaves(row)}{mark(row)}")
-    def computed(row):
-        """Firm passes computed by the row's own code (not run from a borrowed file, not a declared lower-order copy of
-        the status quo's calculation).  A historical theory's pass counts here even where today's theory agrees with it."""
-        return int(row.get("counted_PASS", 0) or 0) if row["theory"] == reference else int(versus(row).get("unimported_firm_pass", 0) or 0)
-
-    passing = [row for row in eligible if computed(row) >= 5 and bits(row)]
+    award("least sci-fi", [row for row in declared if scifi(row) == 0 and mostly_own(row)], lambda row: (own(row), firm(row)),
+          lambda row: f"no faster-than-light influence, no extra dimension, nothing unseen; {passes(firm(row))}, {own(row)} of them its own and not the status quo's{leaves(row)}{mark(row)}")
+    passing = [row for row in own_answers if firm(row) >= 5 and bits(row)]
     award("easiest to explain at a cocktail party", passing, bits,
-          lambda row: f"shortest description among rows with five or more firm passes computed by their own code: {bits(row) / 1000:.0f} kbit, {computed(row)} passes{mark(row)}", largest=False)
+          lambda row: f"shortest description among rows with five or more firm passes and mostly their own answers: {bits(row) / 1000:.0f} kbit, {passes(firm(row))}{mark(row)}", largest=False)
     award("hardest to explain at a cocktail party", [row for row in eligible if bits(row)], bits,
-          lambda row: f"longest description on the board: {bits(row) / 1000:.0f} kbit")
+          lambda row: f"longest description of any theory on the board: {bits(row) / 1000:.0f} kbit")
     award("best value", [row for row in eligible if bits(row) and own(row) > 0], lambda row: own(row) / (bits(row) / 1000.0),
-          lambda row: f"{passes(own(row))} of its own that could have failed, for {bits(row) / 1000:.0f} kbit of description{mark(row)}")
+          lambda row: f"{passes(own(row))} of its own that the status quo lacks, for {bits(row) / 1000:.0f} kbit of description{mark(row)}")
     iou = [row for row in eligible if (row.get("claims") or {}).get("unseen_share") is not None]
     # Shares within one point of the largest are a tie (the difference is a fitted H0, not a different claim); a tie goes
-    # to the reference row, then to the row with more firm passes of its own.
+    # to the reference row, then to the row with more firm passes.
     largest = max((row["claims"]["unseen_share"] for row in iou), default=0.0)
-    award("biggest IOU", [row for row in iou if row["claims"]["unseen_share"] > largest - 0.01], lambda row: (row["theory"] == reference, mine(row)),
+    award("biggest IOU", [row for row in iou if row["claims"]["unseen_share"] > largest - 0.01], lambda row: (row["theory"] == reference, firm(row)),
           lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
-    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), mine(row)),
-          lambda row: f"posits nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{leaves(row)}{mark(row)}")
-    award("most falsified", eligible, lambda row: row.get("FAIL", 0),
-          lambda row: f"{row.get('FAIL', 0)} strict failures")
+    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0 and mostly_own(row)], lambda row: (own(row), firm(row)),
+          lambda row: f"posits nothing unseen; {passes(firm(row))}, {own(row)} of them its own and not the status quo's{leaves(row)}{mark(row)}")
+    award("most falsified", eligible, lambda row: row.get("counted_FAIL", row.get("FAIL", 0)),
+          lambda row: f"{row.get('counted_FAIL', row.get('FAIL', 0))} fails on counted evals")
     award("most imported", answered, lambda row: (versus(row).get("imported_answers", 0) / max(1, versus(row).get("answers", 0)), versus(row).get("answers", 0)),
           lambda row: f"{versus(row).get('imported_answers', 0)} of its {versus(row).get('answers', 0)} answers are someone else's")
     cross = [row for row in eligible if (row.get("eras") or {}).get("cross-sector", {}).get("evals")]
     award("most unified, so far", [row for row in cross if row["eras"]["cross-sector"].get("own_PASS", 0) > 0], lambda row: row["eras"]["cross-sector"].get("own_PASS", 0),
-          lambda row: f"{passes(row['eras']['cross-sector'].get('own_PASS', 0))} of its own on the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation{mark(row)}")
+          lambda row: f"firm passes on {row['eras']['cross-sector'].get('PASS', 0)} of the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation, "
+                      f"{row['eras']['cross-sector'].get('own_PASS', 0)} of them with no flag on how the answer was produced{mark(row)}")
     return awarded
