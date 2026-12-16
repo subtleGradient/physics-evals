@@ -24,6 +24,7 @@ Matter as classical particles, before 1913. It is here as the **known-wrong theo
 - **quantum/zeeman-lande-g.** The measured g-factors of the mercury levels run from about 0.5 to 2; the theory gives 1 for all.
 - **quantum/double-slit-electrons, quantum/molecule-diffraction.** Fringes and diffraction orders are observed for electrons and for molecules of 514 and 1298 atomic mass units.
 - **quantum/franck-hertz.** It cannot describe the periodic maxima at all; the cell is out of scope, which here is a failure in words.
+- **quantum/hom-quantum-dot.** The one place where the row is asked about light (P1 applied to photons: each goes one way at a beam splitter, independently). The side peaks of the coincidence histogram are pure counting and come out right; at zero delay independent particles leave 48 per cent of the chance coincidences and 3.6 per cent are measured. Fails by 367 of the errors.
 
 ## What it does not address
 

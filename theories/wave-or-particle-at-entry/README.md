@@ -10,6 +10,8 @@ and do not: fringes of visibility one half. With the paths separate there are no
 **What is measured.** Visibility 0.94 with the paths recombined, chosen after entry (Jacques et al. 2007). The
 row fails by seven of the (generous) errors of `quantum/delayed-choice`.
 
+**Two photons (added in the third session).** The picture has no rule for two photons. For `quantum/hom-quantum-dot` one was added, the plainest we could think of: the waves of two photons that meet on a beam splitter add with a random relative phase, and each photon clicks once where the intensity is. That halves the coincidences of neighbouring pulses: 25 per cent of chance at zero delay, against 3.6 per cent measured (fails by 173 of the errors; closer than a classical wave or independent particles). The rule is ours, not Wheeler's.
+
 **Whose theory it is.** Nobody's. It is the position Wheeler set up to knock down, and it is built here
 (`built_here: true`) only so that the eval has something to rank below quantum mechanics besides a photon that
 always takes one path (`classical-particle`). A local model with a real wave on both paths and a particle on one

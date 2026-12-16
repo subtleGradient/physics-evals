@@ -30,5 +30,6 @@ loophole-free cases stand 2.8σ (Delft) and 4.8σ, 6.7σ, 2.8σ (Munich) above 2
 quantum/bell-human-choices (65σ), on quantum/ghz-mermin (101σ) and on the two NIST evals (5.4σ each on a Gaussian
 scale that understates the experimenters' own p-values). TENSION on quantum/bell-munich-raw (4.1σ). Out of scope,
 with the reason, on quantum/leggett-inequality and quantum/delayed-choice: neither tests locality.
+FAIL on quantum/bell-innsbruck-raw (32σ; the Innsbruck time tags recomputed, fair sampling assumed: the row answers for all pairs, and a local model that uses the undetected pairs or the coincidence window is not this row). Out of scope, with the reason, on quantum/hom-quantum-dot: two photons that meet at one beam splitter do not test locality.
 On the six raw NIST runs its distance from the data is smaller than quantum mechanics' with the published
 nominal parameters (closeness 81 % against 70 %); it is on the wrong side of 1 in all six.

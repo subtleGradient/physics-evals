@@ -20,6 +20,7 @@ The second row is our working-out, not a printed formula (`stated: false`): clas
 
 - **quantum/compton-shift.** The measured shift is 0.022 A at 90 degrees for X-rays and grows with angle for gamma rays; the theory says none. Compton (1923, p. 484) states this himself.
 - **quantum/photoelectric-h.** Millikan found the stopping potential to rise by 4.12e-15 V per hertz whatever the intensity; the theory gives a fall, eighteen orders of magnitude smaller at 1 W/m² and proportional to the irradiance (the measured 1.69 V between the extreme lines would need 5e17 W/m², and would have the wrong sign).
+- **quantum/hom-quantum-dot.** Successive pulses of a single-photon source meet on a beam splitter; 3.6 per cent of the chance coincidences between the two outputs remain at zero delay. A wave divides at every beam splitter: at least one half must remain (and the peaks one period away cannot be lowered to the measured 0.77). The light itself is already not a wave: behind a single beam splitter its zero-delay coincidences are 2.3 per cent of chance, and a wave gives at least 100. The row answers at its bound and fails by 389 of the errors.
 
 ## What it does not address
 

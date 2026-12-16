@@ -105,7 +105,7 @@ theory_laden:
     they are up to 1 per cent higher (the source's brightness wanders over tens of nanoseconds), which is why
     the fractions at one and two periods behind the single beam splitter are inputs."
   - "Counting errors assume independent coincidences (Poisson).  The far peaks of the two bright histograms
-    scatter by 0.3 per cent, seven times their counting error, because of the slow structure just named; the
+    scatter by 0.3 per cent, five to seven times their counting error, because of the slow structure just named; the
     scatter is added to the error whole."
   - "Describing the light by coincidence fractions behind a beam splitter is the language of quantum optics,
     and a classical wave theory cannot accept the input at all: for a wave whose intensity is I, the zero-delay

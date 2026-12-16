@@ -131,8 +131,9 @@ rows are named under `selected_for`. Neither eval is counted.
 - *electron_atomic-scale-double-slit_18189081.* Diffraction images of a focused electron probe on silicon at
   300, 500 and 900 K and multislice simulations with correlated and uncorrelated atomic vibrations (arrays of
   321 × 316). The comparison in the paper is image against simulation; the images carry no errors, and the
-  prediction needs a multislice calculation with a phonon model, hours of GPU time by the record's own
-  README. Not a question any row but the status quo could be asked.
+  prediction needs a multislice calculation with a phonon model (the record's README recommends a GPU; the
+  notebook and the force-constant file it lists are not in the upload). Not a question any row but the status
+  quo could be asked.
 - *multiphoton-interference_entanglement-induced_10927445.* Four-fold coincidences of two pair sources against
   a wave-plate angle for the states Ψ+ and Ψ−, with the singles and the two- and three-fold counts, and
   two-qubit polarization tomography of both sources (36 bases). No description in the upload. The tomography
