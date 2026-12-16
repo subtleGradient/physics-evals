@@ -709463,7 +709463,7 @@
    "withheld_constants": null
   }
  },
- "commit": "7e5a4ab",
+ "commit": "2c98f85",
  "eras": [
   "newton",
   "electric",
@@ -710628,7 +710628,7 @@
    "title": "The elementary charge from the two constants of black-body radiation (Planck's Heat Radiation against Millikan's oil drops)"
   }
  ],
- "generated": "2026-12-16T06:24:42+0000",
+ "generated": "2026-12-16T06:29:49+0000",
  "packs": [
   "atomic",
   "cosmology",
@@ -717448,7 +717448,20 @@
      "packs": 2
     }
    },
-   "sharing": null,
+   "sharing": {
+    "borrowed_share": 0.45544554455445546,
+    "dynamic_code": true,
+    "executed_bytes": 6868,
+    "imported_share": 0.9614152591729761,
+    "retyped_share": 0.5059697146185207,
+    "sectors": [
+     "cosmos",
+     "electromagnetism",
+     "gravitation"
+    ],
+    "shared_bytes": 0,
+    "shared_core": null
+   },
    "skeleton_check": {
     "checked": 73,
     "different": [],
