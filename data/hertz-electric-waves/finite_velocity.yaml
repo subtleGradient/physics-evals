@@ -1,0 +1,18 @@
+# Typed from H. Hertz, Electric Waves (tr. D. E. Jones, Macmillan 1893), paper VII,
+# "On the Finite Velocity of Propagation of Electromagnetic Actions" (1888), and from the Introduction (1892).
+# File: Uploads/21_archive-org-history-of-physics-computing/1893_Hertz_electric-waves_ocr.txt  (see PROVENANCE.md)
+# 'line' is the line of the OCR text file; 'printed_page' the page of the book.  The OCR prints decimal points as hyphens ("7-5").
+half_period_s: 1.4e-8            # "the (half) period of oscillation of all three conductors amounted to 1.4 hundred-millionths of a second" (lines 5968-5971, p. 109); computed from capacity and self-induction, "doubtful"
+half_wavelength_in_wire_m: 2.8   # "the (half) wave-length in the free wire cannot differ much from 2.8 metres" (lines 6181-6183, p. 113)
+velocity_in_wire_km_s: 200000    # "gives 200,000 km./sec. as the velocity of electric waves in wires" (lines 6194-6195, p. 114)
+interference_reversal_distance_m: 7.5   # "At distances of every 7.5 metres the sign of the interference changes" (lines 7105-7106, p. 121)
+velocity_ratio_air_to_wire: [75, 47]    # "The ratio of the two velocities is therefore as 75 : 47" (lines 7109-7110)
+half_wavelength_in_air_m: 4.5    # "the half wave-length of the electromagnetic action in air is 2.8 x 75/47 = 4.5 metres" (lines 7110-7111)
+velocity_in_air_km_s: 320000     # "the absolute velocity of propagation in air is 320,000 km. per second" (lines 7112-7114, p. 121)
+bounds_printed: "This result only holds good as far as the order of magnitude is concerned; still the actual value can scarcely be greater than half as much again, and can scarcely be less than two-thirds of the value stated."   # lines 7114-7117
+upper_bound_factor: 1.5
+lower_bound_factor: [2, 3]
+conclusion_1_printed: "The interference does not change sign every 2.8 metres.  Therefore the electromagnetic actions are not propagated with infinite velocity."   # lines 7084-7086, p. 120
+hertz_1892_on_this_measurement:   # Introduction, lines 1008-1012 and 1102-1107 (pp. 11-13)
+  - "the part of the research which relates to the measurements is doubtful, inasmuch as it also leads to the very unlikely result that the velocity in air is considerably greater than that of waves in wires"
+  - "if the experiments furnish information which is ambiguous and contradictory, they obviously contain sources of error which are not understood"
