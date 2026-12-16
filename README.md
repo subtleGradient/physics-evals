@@ -197,8 +197,9 @@ non-local and lives in configuration space.
 
 `asymmetric-tensor-fork` has no firm pass of its own and <<fork_fails>> fails. It answers only from what the
 manuscripts of the model it forks state, and from the fork's declared departures; the general relativity it used to
-borrow is a separate row. Its <<fork_firm>> firm passes are where those statements reduce to Newton's, Maxwell's,
-Lorentz's or Einstein's answers. Its fails include the binary pulsar, the polarization of gravitational waves, the
+borrow is a separate row. All but one of its <<fork_firm>> firm passes are where those statements reduce to
+Newton's, Maxwell's, Lorentz's or Einstein's answers; the other is the distance ladder, to which the model's one
+fitted number was fitted. Its fails include the binary pulsar, the polarization of gravitational waves, the
 Bell and GHZ tests, and the Saturn quadrupole at 8.4σ, where the author's printed law would pass and the fork's
 completion of it fails.
 

@@ -66,6 +66,10 @@ The script below prints each next to what the text says.
 - "The control does slightly better on both axes": more firm passes and fewer kbit than fluid4d.
 - "The model now has 7 postulates (11 on the last board) and 6 parameters (18)": FINDINGS.md and session3_results.md
   ("fluid-2 + fluid-3"); not a field of the board.
+- "All but one of its firm passes ... the other is the distance ladder, to which the model's one fitted number was
+  fitted" (the fork): FINDINGS.md as corrected at 21:42 PST ("Of its 33 firm passes, 32 are ..."); asked for by
+  audit-evals-a at 21:57. Not a field of the board: if the final run changes the fork's firm passes, re-read the
+  fork's README before keeping "all but one".
 - "None of the added rows has a firm pass of its own": the only rows with one are mond and starobinsky-inflation,
   both from earlier sessions.
 
