@@ -62,7 +62,7 @@ def dirac_binding(z_alpha, n, j):
     """1 - f(n, j): the binding energy in units of m c^2, without cancellation."""
     k = j + 0.5
     if k <= z_alpha:
-        raise Abstain("Z alpha exceeds j + 1/2: no stationary flow around a point charge")
+        raise Abstain("Z alpha exceeds j + 1/2: no bound state around a point charge")
     x = (z_alpha / (n - k + math.sqrt(k * k - z_alpha * z_alpha))) ** 2
     root = math.sqrt(1.0 + x)
     return x / (root * (1.0 + root))
@@ -103,8 +103,9 @@ def level_energy(inputs, ctx):
     upper, sigma_upper = binding(inputs, ctx, inputs["n"], inputs["l"], inputs["j"])
     lower, sigma_lower = binding(inputs, ctx, inputs["ref_n"], inputs["ref_l"], inputs["ref_j"])
     per_cm = rest_energy(ctx) / (ctx.constants["h"] * ctx.constants["c"]) / 100.0
+    # the cutoff freedom of P9 is one factor common to both levels: the uncertainties subtract, like the shifts
     return ({"energy_cm1": (lower - upper) * per_cm},
-            {"sigma": {"energy_cm1": math.hypot(sigma_upper, sigma_lower) * per_cm}})
+            {"sigma": {"energy_cm1": abs(sigma_lower - sigma_upper) * per_cm}})
 
 
 @observable("atom.ionization_energy")
