@@ -53,7 +53,7 @@ Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md),
 | G_lin = Inc(U − η), P L377, with G = 8πG T/c⁴, P L411 | the linearised Einstein operator applied to the whole non-symmetric tensor | on the printed symmetric part (α_s and u): Newton's potential and a gravitomagnetic potential as constraints, **no wave**; on a general symmetric strain: linearised general relativity; on the antisymmetric part: ∂(dA), which **vanishes identically** for every A with dA = 0 |
 | L ∝ S□S − r_c²(□S)² − κρS, P L773-813; □U = 0, P L842 | a scalar wave equation with a fourth-order term at the core radius | one scalar ("longitudinal", P L825-830) wave at speed c; quadrupole power 1/6 of Einstein's for a circular orbit |
 | ∂_μ A^{μi} = 0 and ∂_[μ A_νλ] = 0, P L1855-1863 | Maxwell's vacuum pair, imposed on the antisymmetric part | transverse waves at c; no source term is printed |
-| F_μ ∝ A_μν v^ν, P L2291; Coulomb force αħc/r², C L4026 | the Lorentz and Coulomb forces, asserted (Sec. 16 is labelled a roadmap, P L2215) | electromagnetism is asserted next to the field equation, not obtained from it |
+| F_μ ∝ A_μν v^ν, P L2291; Coulomb force αħc/r², C L4022 | the Lorentz and Coulomb forces, asserted (Sec. 16 is labelled a roadmap, P L2215) | electromagnetism is asserted next to the field equation, not obtained from it |
 
 ## Gravity of one body
 
