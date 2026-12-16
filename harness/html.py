@@ -264,6 +264,7 @@ def summary_table(board, rows):
     reference = board.get("reference")
     head = ['<th class="name" data-sort="text">theory</th>', '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
+    head.insert(2, '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>')
     head += ['<th data-sort="num" title="counted evals passed firmly (a marginal pass is not counted)">firm<br>passes</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s (borrowed or re-derived): consistency, not a result of this theory">= status<br>quo</th>',
@@ -278,6 +279,8 @@ def summary_table(board, rows):
         cells = [f'<th class="name" title="{_esc(row.get("summary", ""))}"><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{_esc(name)}'
                  f'</th>',
                  f'<td class="uni" data-v="{breadth:.5f}"><span class="bar" style="width:{100 * breadth:.1f}%"></span><b>{100 * breadth:.1f}%</b></td>']
+        scope = sum(1 for pack in packs if ((row.get("packs") or {}).get(pack) or {}).get("answered"))
+        cells.append(f'<td data-v="{scope}" class="{"all" if scope == len(packs) else "some"}">{scope}<span class="of">/{len(packs)}</span></td>')
         cells += [_pack_cell(pack, (row.get("packs") or {}).get(pack)) for pack in packs]
         firm, answers = int(row.get("counted_PASS", 0) or 0), int(versus.get("answers", row.get("evals_answered", 0)) or 0)
         cells.append(f'<td data-v="{firm}"><b>{firm}</b><span class="of">/{counted}</span></td>')
@@ -391,7 +394,7 @@ table.summary th.name{text-align:left;background:#f4f4f1;font-weight:600;min-wid
 table.summary thead th.name{background:#222}
 table.summary th.name small{color:#666;font-weight:400;margin-left:7px;font-size:10.5px}
 table.summary td{background:#f4f4f1}
-table.summary td.pk{min-width:74px;font-weight:700;font-size:13px}
+table.summary td.pk{min-width:70px;font-weight:700;font-size:13px}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px}
 table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
@@ -402,6 +405,7 @@ table.summary .of{color:#777;font-size:10.5px}
 table.summary .bt{color:#1b7837;font-weight:700}
 table.summary .ws{color:#b2182b;font-weight:700}
 table.summary td.ref{color:#666;font-style:italic}
+table.summary td.all{font-weight:700;color:#1b7837}
 table.summary td.gone{display:none}
 table.summary tr.k-status-quo th.name{background:#ddd}
 table.summary tr.k-fixture th.name{font-style:italic;color:#555}
@@ -572,20 +576,21 @@ def find_chrome():
     return None
 
 
-def screenshot(index=None, top_height=1900):
+def screenshot(index=None, top_height=1900, limit=1_400_000, folder=None):
     """scoreboard/index_full.png (the whole page) and scoreboard/index.png (its top), drawn by headless Chrome.  Returns the names written."""
     from PIL import Image
 
     index = INDEX if index is None else index
+    folder = paths.SCOREBOARD if folder is None else folder
     chrome = find_chrome()
     if chrome is None:
         raise RuntimeError("no Chrome found (set PE_CHROME to a Chrome or Chromium binary)")
     text = open(index, encoding="utf-8").read()
     columns = text.split("</thead>", 2)[1].count('<th class="th') if text.count("</thead>") >= 2 else 40
     rows = text.count("<tr")
-    width = max(1500, 262 + 29 * columns + 40)
+    width = max(1640, 262 + 29 * columns + 40)
     height = 1500 + 27 * rows + 600                                   # generous: the blank tail is trimmed below
-    full = paths.SCOREBOARD / "index_full.png"
+    full = folder / "index_full.png"
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                     f"--screenshot={full}", f"--window-size={width},{height}", index.as_uri() if hasattr(index, "as_uri") else "file://" + str(index)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
@@ -595,17 +600,29 @@ def screenshot(index=None, top_height=1900):
     while bottom > 0 and all(pixels[x, bottom] == (255, 255, 255) for x in range(0, image.width, 7)):
         bottom -= 1
     image = image.crop((0, 0, image.width, min(image.height, bottom + 24)))
-    image.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(full, optimize=True)
-    top = image.crop((0, 0, image.width, min(image.height, top_height)))
-    top.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(paths.SCOREBOARD / "index.png", optimize=True)
+    # The top picture ends a dozen rows into the full board: the second black band at the left edge is the board's first pack row.
+    bands, run = [], 0
+    for y in range(image.height):
+        dark = sum(all(channel < 60 for channel in pixels[x, y]) for x in range(20, 200, 6)) >= 24
+        run = run + 1 if dark else 0
+        if run == 12:
+            bands.append(y)
+    if len(bands) >= 2:
+        top_height = bands[1] + 420
+    for picture, target in ((image.crop((0, 0, image.width, min(image.height, top_height))), folder / "index.png"), (image, full)):
+        picture.save(target, optimize=True)
+        if os.path.getsize(target) > limit:                      # true colour is too heavy for the README: fall back on a palette
+            picture.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(target, optimize=True)
     return ["index.png", "index_full.png"]
 
 
 if __name__ == "__main__":
     import json
     from pathlib import Path
+    # python3 -m harness.html [board.json] [--out=FOLDER] [--screenshot]     (FOLDER: write the page and the pictures elsewhere, for a look)
     source = next((Path(argument) for argument in sys.argv[1:] if not argument.startswith("--")), paths.SCOREBOARD / "scoreboard.json")
-    write_index(json.loads(source.read_text(encoding="utf-8")))
-    print("wrote index.html")
+    out = next((Path(argument.split("=", 1)[1]).resolve() for argument in sys.argv[1:] if argument.startswith("--out=")), None)
+    page = write_index(json.loads(source.read_text(encoding="utf-8")), out / "index.html" if out else None)
+    print(f"wrote {page}")
     if "--screenshot" in sys.argv:
-        print("wrote " + ", ".join("scoreboard/" + name for name in screenshot()))
+        print("wrote " + ", ".join(screenshot(page, folder=out)))
