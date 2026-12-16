@@ -414,6 +414,23 @@ def analyse(manifest):
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
             lent_skeletons.append(skeleton(path, data, trust_words=False, python_row=python_row) if cleared else data)
+    # The SDK's physics helpers (sdk/python/pe_cosmology.py, pe_geodesics.py, pe_gravity.py, pe_lensing.py) hold
+    # calculations: distances in a Friedmann universe, the sound horizon, geodesics.  A row that imports one runs it
+    # and is charged for it like a borrowed file.  Only pe_theory.py, the protocol, is free.  (Until the third
+    # session these were free, which made a cosmology written on top of pe_cosmology look five times shorter than
+    # the standard cosmology it extends; a cold reader noticed.)
+    from . import paths
+    sdk_directory = paths.SDK / "python"
+    sdk_loaded, queue = [], [chr(10).join(own_texts)] + [skeleton_text.decode("utf-8", "replace") for skeleton_text in lent_skeletons]
+    while queue:
+        text = queue.pop()
+        for module in LOCAL_IMPORT.findall(text):
+            helper = sdk_directory / f"{module}.py"
+            if module != "pe_theory" and module not in sdk_loaded and helper.is_file():
+                sdk_loaded.append(module)
+                helper_data = helper.read_bytes()
+                queue.append(helper_data.decode("utf-8", "replace"))
+                lent_skeletons.append(skeleton(helper, helper_data, trust_words=False, python_row=python_row) if cleared else helper_data)
     code_bits = sum(literal_bits(text) for text in literals)
     # Choices made with data that no literal records (a functional form selected among candidates):
     # the manifest states them as 'charges: [{bits, reason}]'.
@@ -459,7 +476,7 @@ def analyse(manifest):
     return {
         "libraries": libraries, "library_bits": library_bits, "library_knob_bits": library_knob_bits,
         "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
-        "reads_own_text": self_reading, "cleared_by_run": cleared, "command_bits": command_bits,
+        "reads_own_text": self_reading, "cleared_by_run": cleared, "command_bits": command_bits, "sdk_helpers": sorted(sdk_loaded),
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,
         "languages": languages,

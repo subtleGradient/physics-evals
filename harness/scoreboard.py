@@ -323,12 +323,13 @@ def build(record=False):
                     reasons.append("= " + other)
         return reasons
 
-    relations, borrowed_from, own_cells = {}, {}, {}
+    relations, borrowed_from, own_cells, pass_kinds = {}, {}, {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
                   "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0,
                   "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0, "own_code_firm_identical": 0,
                   "own_code_firm_selected": 0, "own_code_firm_not_identical": 0}
+        sector_states = {}
         distinct = {}
         own_part = {}           # by pack: closeness earned by answers that are the row's own, not a twin, and not failing
         for eval_id in sorted(eval_ids):
@@ -385,6 +386,30 @@ def build(record=False):
             if declared_here.get("same_physics_as") or declared_here.get("same_law_as"):
                 own_code = False                                     # another row's calculation or law, by the manifest's own word
             own_cells[(row["theory"], eval_id)] = own_code
+            # What a firm pass counts as, one word per cell, so that every number and bar on the page is the same
+            # count: 'own' (the row's N), 'known' (known beforehand: the eval was added by someone who knew this
+            # answer), 'lookup' (the row is a table, or the scored number stands in its files), 'identical' (the
+            # status quo's answer, by a row that is not the status quo or a part of it), 'borrowed'.
+            counts_as = None
+            if firm:
+                flags_here = set(cell.get("flags", []))
+                if not own_code:
+                    counts_as = "borrowed"
+                elif relation == "identical" and row["kind"] not in ("status-quo", "status-quo-part"):
+                    counts_as = "identical"
+                elif flags_here & {"lookup-like", "carries-answer"}:
+                    counts_as = "lookup"
+                elif "selected" in flags_here:
+                    counts_as = "known"
+                else:
+                    counts_as = "own"
+            pass_kinds[(row["theory"], eval_id)] = counts_as
+            if in_count and counts_as:
+                versus["passes_" + counts_as] = versus.get("passes_" + counts_as, 0) + 1
+                strip = sector_states.setdefault(sharing.sector_of(eval_id), set())
+                strip.add(counts_as)
+            elif in_count:
+                sector_states.setdefault(sharing.sector_of(eval_id), set()).add("answered")
             if in_count and own_code:
                 versus["own_code_answers"] += 1
                 versus["own_code_firm_identical"] += firm and relation == "identical"
@@ -416,6 +441,19 @@ def build(record=False):
                     distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
                 versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or adds)
         row["versus_reference"] = versus
+        # The one number of a row, N, and the number beside it, S: firm passes of its own on counted evals that
+        # were not known beforehand, and those that were.
+        row["N"] = versus.get("passes_own", 0)
+        row["S"] = versus.get("passes_known", 0)
+        # One word per area of physics: 'own' if the row has a pass of its own there, else 'known', else
+        # 'not-own' (only passes that are identical to the status quo's, borrowed or looked up), else 'no-pass'
+        # (answers, none passes), else 'out' (no answer).  A unified theory would read 'own' in every area.
+        def state(found):
+            return ("own" if "own" in found else "known" if "known" in found else
+                    "not-own" if found & {"identical", "borrowed", "lookup"} else "no-pass" if found else "out")
+        areas = sorted({sharing.sector_of(eval_id) for eval_id in counted})
+        row["sector_strip"] = {area: state(sector_states.get(area, set())) for area in areas}
+        row["areas_with_own_pass"] = sum(1 for value in row["sector_strip"].values() if value == "own")
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
             entry["own_part_matched"] = own_part.get(pack, 0.0)
@@ -541,6 +579,7 @@ def build(record=False):
                                                 "note": _note(manifests.get(theory), cell),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
                                                 "own_code": own_cells.get((theory, eval_id)),
+                                                "counts_as": pass_kinds.get((theory, eval_id)),
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
