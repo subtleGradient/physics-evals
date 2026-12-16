@@ -4,7 +4,7 @@ import math
 
 from . import paths
 
-KIND_ORDER = ["status-quo", "continuum", "alternative", "historical", "fixture"]
+KIND_ORDER = ["status-quo", "component", "continuum", "alternative", "historical", "fixture"]
 VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?", "OUT_OF_SCOPE": "out of scope"}
 # Cells without an answer: an abstention inside the theory's scope is light grey, an eval the theory does not
 # claim (OUT_OF_SCOPE, see docs/SCORING.md) is a muted purple-grey, so that a narrow theory is not read as a silent one.
@@ -18,7 +18,7 @@ def _load():
 
 # The columns of the small picture: the status quo, the continuum models and their drafts, and the
 # two references every eval is calibrated against.  Names that do not exist are skipped.
-HEADLINE = ["status-quo", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
+HEADLINE = ["status-quo", "general-relativity", "standard-model", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
             "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
 
 
@@ -83,7 +83,7 @@ def matrix(board, path, only=None, counted_only=False):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey 'no answer' = abstains, purple-grey = outside the theory's declared scope; dark-red frame = FAIL, orange frame = tension\n"
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey 'no answer' = abstains, purple-grey = outside its scope; dark-red frame = FAIL, orange frame = tension\n"
                    "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
@@ -119,7 +119,7 @@ def economy(board, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    colours = {"status-quo": "#1b7837", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
+    colours = {"status-quo": "#1b7837", "component": "#7fbf7b", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
     figure, axis = plt.subplots(figsize=(9.5, 6.2))
     for row in board["theories"]:
         if row["theory"].startswith("_cheat_") or row["theory"] in ("_spline", "_halofit"):
