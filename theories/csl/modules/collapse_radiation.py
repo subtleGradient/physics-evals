@@ -5,7 +5,7 @@ underlying theories, and experimental tests", arXiv:1204.4325 (page numbers of t
 ~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf).
 
   C1  A classical noise field, white in time and correlated in space over a length r_C, is coupled to the
-      mass density of matter with a strength fixed by a rate lambda (pp.47-48).  It localizes wave functions
+      mass density of matter with a strength fixed by a rate lambda (pp.46-48).  It localizes wave functions
       and, as a by-product, shakes every particle with an acceleration that does not depend on its mass.
   C2  A free particle of charge e shaken in this way emits photons at a rate per unit photon momentum k
       (Eq. 225, p.112; the result of Fu 1997)

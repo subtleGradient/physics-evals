@@ -10,7 +10,7 @@ model to rank. The row `csl-adler` is the same code with a different collapse ra
 ## What is claimed
 
 - A noise field coupled to the mass density makes wave functions collapse, at a rate λ per nucleon over a
-  correlation length r_C; for n nucleons within r_C the rate grows as n² (pp.47-48).
+  correlation length r_C; for n nucleons within r_C the rate grows as n² (pp.46-48).
 - Parameters of this row: λ = 2.2 × 10⁻¹⁷ s⁻¹ (Eq. 79, p.48), r_C = 10⁻⁷ m (Eq. 19, p.31). Both are postulated
   by the model's authors; neither is fitted here.
 - The noise shakes charged particles, which radiate: dΓ/dk = e²λħ/(2π²ε₀m₀²c³ r_C² k) for a free charge
