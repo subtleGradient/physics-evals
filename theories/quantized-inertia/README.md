@@ -1,0 +1,87 @@
+# quantized-inertia
+
+McCulloch's quantised inertia (also MiHsC, "modified inertia by a Hubble-scale Casimir effect"), scored on the
+formula its author printed for galaxies. Sources: the three papers by McCulloch and the critique by Renda in
+`~/Uploads/01b_arxiv-outsider-toes/quantized-inertia/`. Page numbers are of those PDFs.
+
+## What is claimed
+
+- Inertia is the drag of Unruh radiation on an accelerated body. The cosmic horizon removes the Unruh waves
+  that do not fit inside it, which lowers the inertial mass at very low acceleration (arXiv:1709.04918, p. 2):
+
+      m_i = m (1 - 2 c^2 / (|a| Theta))                                   (Eq. 1)
+
+  with Theta the diameter of the observable universe. Gravity is Newton's. There is no dark matter.
+- For a star orbiting visible matter whose Newtonian pull is a_bar (pp. 3-4):
+
+      a = a_bar sqrt(1 + 2 c^2 / (a_bar Theta))                           (Eq. 8)
+
+  and at the edge of a galaxy v^4 = 2 G M c^2 / Theta (Eq. 11), at redshift z with Theta_now / (1 + z) (Eq. 9).
+- "No adjustable parameter": Theta = 8.8e26 m, "93 billion light years" (p. 4).
+
+## What is computed here
+
+`modules/inertia.py` evaluates Eq. 8 with the printed Theta, for the acceleration relation, for rotation curves
+(a_bar from the visible matter at the mass-to-light ratios the eval adopts) and for the Tully-Fisher question (Eq. 8
+at the outermost radius, with Theta at the redshift the eval gives). Nothing is fitted, also where an eval offers
+calibration data: the author's claim is that nothing needs to be.
+
+Two things a reader should know about Eq. 8:
+
+- It does not follow from Eq. 1 alone. Eq. 1 with Newton's gravity gives a = a_bar + 2 c^2 / Theta. The paper
+  reaches Eq. 8 by adding a residual acceleration "due to inhomogeneities" set equal to the minimum acceleration,
+  and by replacing a with a_bar on one side (Eqs. 5 to 7). The row takes the printed Eq. 8.
+- The acceleration scale is 2 c^2 / Theta = 2.0e-10 m/s^2 with the printed Theta. The author's earlier papers
+  used the Hubble diameter, 2.6e26 to 2.7e26 m (1709.04918 p. 4; 1004.3303 p. 3), which gives 6.7e-10 to 6.9e-10.
+  The change was made in the paper that compares with the SPARC relation. The manifest charges 2 bits for it.
+
+## Results (run of 2026-12-15, no probes)
+
+| eval | verdict | note |
+|---|---|---|
+| galaxies/sparc-rotation-curves | PASS by the eval's criterion, closeness 92.5%, chi2/dof 4.9 | nothing fitted |
+| galaxies/sparc-rar-binned | TENSION, chi2/dof 3.6 | the relation the paper's Figure 1 compares with |
+| galaxies/sparc-btfr | TENSION, chi2/dof 2.1 | |
+| galaxies/sparc-outer-from-inner | FAIL, chi2/dof 14.7 | the row declines to fit a mass-to-light scale to the inner curve |
+| galaxies/lensing-rar-deprojected | PASS, chi2/dof 0.54 | see below |
+| galaxies/lensing-btfr, lensing-circular-velocity | PASS, chi2/dof 1.6 and 1.8 | see below |
+| galaxies/kids-lensing-rar, slacs-light-vs-matter | out of scope | no law for light |
+| lorentz/free-fall-universality | PASS | eta = 0, as the author states |
+| dynamics/solar-system-extra-acceleration | FAIL, 21000 sigma | our inference; see below |
+
+## What is honest to claim, and what is not
+
+- Eq. 8 with one printed number describes the SPARC acceleration relation to within the tension band of the
+  evals. Its low-acceleration limit is the same as MOND's with a0 replaced by 2 c^2 / Theta; the printed value is
+  1.7 times the a0 that `theories/mond` fits, and the square-root interpolation is slower than MOND's, and the
+  two differences partly cancel over the range of the data.
+- **The lensing cells are not a test of the theory as published.** Three evals ask the same observables from the
+  bending of light (they carry the name of the rotation-curve observable). The row answers them with the
+  acceleration of orbiting matter, because that is what Eq. 8 is; the papers here give no law for light, gravity
+  is unchanged in the theory, and a photon is not a slowly accelerated body. If light is deflected by the visible
+  mass alone, these three cells are failures. The two evals that ask about light by name are declined.
+- **The planets.** Eq. 8, or Eq. 1, applied to a planet gives an extra sunward acceleration of about c^2 / Theta
+  = 1.0e-10 m/s^2 (Eq. 1 alone: twice that). The ephemerides exclude that by four orders of magnitude. The author
+  applied the same law to the Pioneer spacecraft and claimed the result as a success (1004.3303, p. 3: 6.9e-10
+  m/s^2), and noted that the planets show nothing (p. 2), calling the effect "dependent on trajectory" without a
+  formula that exempts bound orbits. The cell is flagged `implied` (`stated: false`): it is our application of
+  the printed law, not a printed prediction.
+- The derivation of Eq. 1 is disputed: Renda (arXiv:1908.01589, abstract) finds "two major flaws" in it and a
+  different F(a) when the horizon-limited spectrum is summed correctly. The row does not depend on the
+  derivation; it tests the law.
+- Unruh radiation has not been observed (Renda, p. 1).
+
+## Out of scope
+
+Cosmology (the author claims the cosmic acceleration in 1004.3303, abstract, as a minimum acceleration "close to
+the observed" one, without an expansion history that the cosmology evals could score), lensing, and everything
+outside gravity and inertia.
+
+## The measurement that would decide it
+
+- The Tully-Fisher relation at redshift 1 to 2 with measured baryonic masses: Eq. 12 predicts v^4 proportional
+  to (1 + z) at fixed mass. The paper cites Genzel et al. 2017 and Uebler et al. 2017 as first data (p. 5); neither
+  is on this machine.
+- Wide binary stars (arXiv:1908.01434).
+- The planetary ephemerides, which are on the board and which the printed law fails unless bound orbits are
+  exempted by a rule the papers do not give.

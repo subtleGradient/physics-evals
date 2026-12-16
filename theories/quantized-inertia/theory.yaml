@@ -1,0 +1,88 @@
+name: quantized-inertia
+version: "0.1"
+kind: alternative
+summary: >
+  McCulloch's quantised inertia (MiHsC, 2007-2017): inertia is a drag from Unruh radiation, and the
+  cosmic horizon removes the longest Unruh waves, so that the inertial mass of a body of acceleration a
+  is m (1 - 2 c^2 / (|a| Theta)) with Theta the diameter of the observable universe.  No dark matter and,
+  the author says, no adjustable parameter: for a body orbiting visible matter of Newtonian pull a_bar the
+  paper's prediction is a = a_bar sqrt(1 + 2 c^2 / (a_bar Theta)).  Scored here on that printed formula
+  with the printed Theta.  The derivation of the inertial law has been disputed in print (Renda 2019);
+  the row takes the law as a postulate and tests its consequences.  Gravity itself is unchanged, and the
+  papers on this machine give no law for light, so lensing questions are declined.
+command: [python3, main.py]
+constants: [c, pc]
+parameters:
+  - name: theta_m
+    value: 8.8e+26
+    status: measured
+    source: "McCulloch, arXiv:1709.04918, p. 4: 'the co-moving cosmic diameter (Theta), which is assumed to be 93 billion light years or Theta = 8.8 x 10^26 m ... following Bars and Terning (2009)'"
+    note: >
+      Diameter of the observable universe, metres, as printed.  It is not measured directly: it is the
+      comoving diameter computed in the standard expanding cosmology.  The same page records that the
+      author's papers of 2007 and 2012 used 2.6e26 m (arXiv:1004.3303, p. 3, has 2.7e26 m); the acceleration
+      scale 2 c^2 / Theta therefore moved from 6.9e-10 to 2.0e-10 m/s^2 between those papers and this one.
+charges:
+  - bits: 2
+    reason: >
+      Theta was changed by a factor 3.4 (from the Hubble diameter to the comoving diameter) in the paper that
+      compares with the SPARC acceleration relation, after that relation was published: a choice between two
+      definitions made with the data in view.  The figure is the implementer's estimate (one binary choice,
+      doubled).
+claims:
+  source: "M. E. McCulloch, arXiv:1709.04918 and arXiv:1004.3303 (both in ~/Uploads/01b_arxiv-outsider-toes/quantized-inertia); page numbers below are of those PDFs"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "Unruh radiation seen by every accelerated body, and its suppression by the cosmic horizon (1709.04918 p. 2: 'may now have been seen in experiments'; Renda, arXiv:1908.01589 p. 1: 'still not experimentally measured')", share_of_energy_budget: null}
+  untested_predictions:
+    - "The rotation anomaly of galaxies grows with redshift, v^4 = 2 G M c^2 (1 + z) / Theta_now (1709.04918 Eq. 12, p. 5): decided by the baryonic Tully-Fisher relation of rotation-supported galaxies at z = 1 to 2 with measured gas masses"
+    - "No acceleration below 2 c^2 / Theta exists; disc galaxies have a minimum apparent mass of 1.1e9 solar masses (1004.3303, abstract): decided by rotation curves of isolated dwarf galaxies below that mass"
+    - "A particle in a cyclotron gains inertia when radiation at its Unruh wavelength is supplied (1004.3303, abstract): decided by that experiment; none reported in the papers here"
+    - "Wide binary stars orbit faster than Newton and than MOND predict (McCulloch and Lucio, arXiv:1908.01434, abstract): decided by Gaia wide binaries with separations above about 7000 AU"
+observables:
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/inertia.py
+    from: ["m_i = m (1 - 2 c^2 / (|a| Theta)) (postulate; 1709.04918 Eq. 1)", "a^2 = a_bar^2 + a_bar 2 c^2 / Theta (1709.04918 Eqs. 4-8, which add the assumption that a residual acceleration 2 c^2 / Theta is always present)"]
+    note: >
+      the printed Eq. 8.  galaxies/lensing-rar-deprojected asks the same observable from the bending of light;
+      the row answers with the acceleration of orbiting matter, and the papers here do not say that light follows it
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/inertia.py
+    from: ["1709.04918 Eq. 8 with a_bar = V_bar^2 / R from the visible matter at the adopted mass-to-light ratios"]
+    note: nothing is fitted, with or without calibration data (the author claims no adjustable parameter; the row holds it to that)
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/inertia.py
+    from: ["1709.04918 Eq. 8 at the outermost radius, with Theta = Theta_now / (1 + z) (Eq. 9); tends to v^4 = 2 G M c^2 (1 + z) / Theta_now (Eqs. 11-12)"]
+    note: the lensing versions of this question are answered with the speed of orbiting matter at the lens redshift; see the README
+  orbit.anomalous_acceleration:
+    status: derived
+    stated: false
+    module: modules/inertia.py
+    from: ["1709.04918 Eq. 8 applied to a planet: a - a_bar = a_bar (sqrt(1 + 2 c^2 / (a_bar Theta)) - 1), about c^2 / Theta"]
+    note: >
+      our inference, not a printed prediction.  The author applied the inertial law to the Pioneer spacecraft
+      (6.9e-10 m/s^2 sunward, 1004.3303 p. 3) and notes on p. 2 that the planets show no such acceleration,
+      calling the effect 'dependent on trajectory' without a formula that exempts bound orbits
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/inertia.py
+    from: ["m_i / m depends on the acceleration only, not on the body (1709.04918 Eq. 1 and p. 2: 'does not affect equivalence principle tests using torsion balances or free fall')"]
+    note: zero; does not respond to the eval's handle
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/inertia.py
+    note: "abstains: out of scope, the papers on this machine give no law for the deflection of light"
+  lensing.mass_ratio:
+    status: derived
+    module: modules/inertia.py
+    note: "abstains: out of scope, the papers on this machine give no law for the deflection of light"
+references:
+  - "M. E. McCulloch, Galaxy rotations from quantised inertia and visible matter only, arXiv:1709.04918 (~/Uploads/01b_arxiv-outsider-toes/quantized-inertia/src__1709.04918.pdf)"
+  - "M. E. McCulloch, Minimum accelerations from quantised inertia, arXiv:1004.3303 (same folder, src__1004.3303.pdf)"
+  - "M. E. McCulloch and J. H. Lucio, Testing Newton/GR, MoND and quantised inertia on wide binaries, arXiv:1908.01434 (same folder, test__1908.01434.pdf)"
+  - "M. Renda, A sceptical analysis of Quantized Inertia, arXiv:1908.01589 (same folder, crit__1908.01589.pdf): two flaws in the derivation of the inertial law"
