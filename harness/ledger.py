@@ -81,7 +81,11 @@ def normal_claims(manifest):
         "declared": bool(claims),
         "ftl": claims.get("ftl"), "entanglement": claims.get("entanglement"),
         "space": dimensions.get("space"), "time": dimensions.get("time"),
-        "unseen": unseen, "unseen_share": float(sum(shares)) if shares else (0.0 if claims and not unseen else None),
+        # A theory with no statement about the energy budget of the universe (an atomic model, a mass relation) says
+        # 'energy_budget: not addressed': its unseen share is unknown, not zero.
+        "unseen": unseen,
+        "unseen_share": (None if str(claims.get("energy_budget", "")).strip().lower() == "not addressed"
+                         else float(sum(shares)) if shares else (0.0 if claims and not unseen else None)),
         "untested_predictions": [str(item) for item in (claims.get("untested_predictions") or [])],
         "source": claims.get("source") or claims.get("note"),
     }
