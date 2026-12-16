@@ -322,3 +322,67 @@ spectrum, collapse radiation), the rows added for the new evals (large-extra-dim
 and pk-gravity2b's evals beyond their typed numbers. A second reviewer (audit-rows-b) is to take the
 engineering rows, the fairness of the outsider rows against their PDFs, and attempts to game the complexity
 and badge rules.
+
+## Addendum 3 (written 20:58 PST, read at commit `929f333`)
+
+**A. What happened to the two findings of addendum 2.** `fluid4d` now answers the counted Cassini quadrupole
+by its own postulate and fails: Q2 = 2.593e-26 s⁻², 7.6σ, from its own integral, which agrees with my
+independent one to better than 1e-4 (5eda35f reading, 3b1cc4d module, 5bd9cef run; the reading and the module
+were committed before the run). Its README's first screen says "Its galaxy law fails inside the solar system"
+and carries the control: the fixture `_patchwork` answers the same 41 counted evals with 32 firm passes
+against 31, at 123 kbit against 127; "on this board the seven postulates buy nothing that stapling the same
+lenders does not buy at the same length or less ... Nothing measurable yet." On the two uncounted wide-binary
+evals it fails one reduction (10.9σ) and is in tension with the other (4.7σ), where its builder had written
+"pass" before the run; the README says "the pass expected above did not happen". The fork took the same
+counted FAIL (8.4σ). I would sign both READMEs' first screens as they stand at this commit.
+
+**B. More rulings before first runs** (continuing the table of addendum 2):
+
+| eval | asked | ruling | why |
+|---|---|---|---|
+| `quantum/bell-spins-delft-2015` ([batch 56](out/audit3_batch56_to_pk-limits.txt)) | count the first loophole-free Bell test (245 trials, S = 2.42 ± 0.20)? | shown, not counted | by its own statement it separates nothing at 3σ; three decisive evals of the same observable are already counted; counting it would add a "Bell pass" to every local row, the lead's two among them |
+| `dynamics/gw-graviton-mass` ([batch 55](out/audit3_batch55_to_pk-gravity2b.txt)) | independent of the polarization eval? | counted | phase against frequency and antenna pattern are different numbers of one catalogue; the board already counts two observables of one survey. No row fails it, and its README says it cannot change any comparison |
+| four optical evals from a database without uncertainties ([batch 63](out/audit3_batch63_to_pk-optics2.txt)) | count three? | none counted | every error is the builder's; its own check shows the data contradict the error model (0.3–0.5% between laboratories where 0.12% is allowed); the status quo fails two of them at χ²/dof 26 and 90 on that basis |
+| `atomic/muonic-hydrogen-lamb-shift` ([batch 65](out/audit3_batch65_to_pk-proton.txt)) | which electron-side proton radius is the counted input? | CODATA 2022's electron-only adjustment, as proposed, with the history stated beside the cell | which radius is handed over decides the verdict (2.8σ with this one, a clear failure with the 2010 value); the counted one is a professional combination with its own expansion factor, not the builder's pick. The status quo's answer is declared a lookup of the published formula |
+| two evals on quantum-dot photon histograms with no description on the machine ([batch 66](out/audit3_batch66_to_pk-hom.txt)) | count one? | both shown | what was measured is the builder's reading of file names and of the histograms; the allowance that lets the ideal quantum answer pass is invented. To be counted when the record's description is here |
+| `particle/neutrality-of-matter-sf6` | published error, though it is the half-sum of two groups each 6σ from zero? | as published, counted | it is the paper's number and no verdict on the board depends on the alternative |
+
+**C. A misprint inside a source, found on re-reading** (typed numbers, row for
+`data/muonic-atoms-typed`): CODATA 2022 prints the electron-only proton radius as 0.8529(13) fm in its text
+and 0.8529(43) fm in its Table XVI. The eval's builder had typed the table's value, which is the right one
+(the relative uncertainty printed at both places is 51 × 10⁻⁴, and only (43) gives the 2.8σ the paper
+states). With (13) the counted cell would read 9σ. Both printings and the choice are now in the data
+folder's PROVENANCE.
+
+**D. The fork, Result 8** (0ed0b2b). Its builder showed that the author's printed four-function tensor cannot
+satisfy the author's full equation once a second body is present, while the first post-Newtonian equations can
+be met and are Einstein's; it asked whether that licenses three out-of-scope cells (Nordtvedt, periastron,
+preferred frame) as derived twins of the status quo. I ruled no ([batch 61](out/audit3_batch61_to_at-fork-2.txt)):
+an equation without a two-body solution makes no two-body prediction, and picking the components that can be
+met is choosing the answer. No cell changed. My own run of the script reproduced the first 28 of 57 output
+lines before my ten-minute limit on a loaded machine; a second run is in the background.
+
+**E. The first screen as built at 20:36 PST (commit aae0b62), read before the lead asked**
+([digest 10](out/audit3_batch59_to_lead.txt)). The header and chart were of that run (146 evals, 102 counted,
+status quo 70 firm passes; frontier: starobinsky-inflation, status-quo). The hand-written block "What this run
+shows" was not: it gave "30 of 52 counted evals", 26 / 22 / 27 firm passes for `fluid4d`, the fork and
+`_patchwork` (31 / 30 / 32 on that build), linked REPORT-2 as the independent review, and said "No counted
+eval needs two sectors of physics in one calculation", which two counted evals now contradict. It also said
+nothing of the two counted failures of the lead's rows on the Cassini quadrupole or of the control. The rows
+built in this repository are listed last in the table, above the fixtures. **Open until the lead rewrites the
+block after the full run.**
+
+**F. A new statistic resting on remembered dates.** Every eval now carries `discovered`, "the year the
+phenomenon asked about was first established by measurement", and the page groups evals into eras by it. Of
+154 such notes, 151 are marked "(from memory)" and ten cite a file. They are dates, not measured numbers, and
+they are marked, so the rule is kept; but the era columns are then a display computed from about 140
+recollections. The page should say so where the eras are shown. Not yet sent; goes in the next digest.
+
+**G. Typed numbers:** 86 rows. Since addendum 2: GWTC-3 Table VII (one declared departure from the table's
+caption, with reasons I agree with), the Delft counts (read by me from the page rendered at 200 dpi, since
+they are not in the text layer), quantum Hall, α-drift bounds, the SF6 neutrality paper, muonic atoms. The 47
+refractive-index files are byte-identical copies of the upload. No wrong value.
+
+**H. One fault of mine since addendum 2:** my commit helper ended with `-- review/` and twice swept the
+second reviewer's staged files into my commits (03961fd, 83d92ac). Nothing was lost; the helper now names my
+own paths only.
