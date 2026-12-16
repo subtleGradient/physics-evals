@@ -39,7 +39,8 @@ selected_note: >
   The author of the eval knew, when writing it, that the paper behind the row dirac-milne (arXiv:1110.3054,
   Sec. 4) computes primordial abundances in a linearly expanding universe and reports an acceptable helium
   abundance for a baryon density chosen there, more than ten times the one handed out here.  Its cell is a
-  place to check that claim, not a pass that could have failed.  The status quo's answer was known too
+  place to check that claim, not a pass that could have failed.  (As it turned out the row declines the
+  question with a reason: its authors fit the baryon density to helium, so the claim is not checked here.)  The status quo's answer was known too
   (the source prints the result of two professional codes, 0.2467 and 0.2471); that is true of every textbook
   experiment and is not flagged.
 data:

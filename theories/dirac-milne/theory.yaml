@@ -11,7 +11,8 @@ summary: >
   quark-gluon transition: the acoustic scale of the CMB comes out at l ~ 160 against the measured ~ 300
   (the paper calls this a remarkable coincidence, given a naive factor of 169), and the baryon acoustic
   ruler comes out some 280 times the measured one (the paper names the BAO detection as a strong
-  constraint).  Nucleosynthesis, which the paper computes, has no eval on this board.
+  constraint).  Nucleosynthesis, which the paper computes: the board's helium eval
+  (cross/primordial-helium) is declined with a reason, because the paper fits its baryon density to helium.
 command: [python3, main.py]
 constants: [c, T_cmb, k_B, eV]
 borrows:
@@ -56,7 +57,7 @@ claims:
   untested_predictions:
     - "Antimatter responds to gravity with the opposite sign ('antigravitate', p. 1): decided by the free fall of antihydrogen, which the paper names (p. 1: 'Gravity experiments on antihydrogen are under way'); no such measurement is on this machine"
     - "If baryon acoustic oscillations exist they lie at the sound horizon of about 42 Gpc, not 150 Mpc (p. 11): decided by the BAO surveys, which are on this board (cosmology/desi-dr2-bao-absolute)"
-    - "Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances, for which this board has no eval"
+    - "Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances. The board has cross/primordial-helium since session 3; the row declines it with a reason (its authors fit the baryon density to helium, so helium is an input of the row, and at the eval's density the paper prints no number), so the prediction stays untested here; lithium and deuterium have no eval"
     - "The age of the universe is exactly 1/H0 (Eq. 6, p. 2): decided by the ages of the oldest stars against an independent H0"
 observables:
   cosmo.distance_modulus:

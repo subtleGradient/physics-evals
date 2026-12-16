@@ -42,6 +42,8 @@ selected_note: >
   Omega_Lambda = 2/3 (pointed out by the reviewer audit-evals-a before any of those rows answered); at the
   expansion rate handed out here that is 2.6% below the target, and with the model's own horizon
   (71.4 km/s/Mpc) 9.3% above it.  None of these cells is a pass that could have failed unseen.
+  The frozen row asymmetric-tensor itself does not answer this observable (it is the collaborator's own row and
+  is not edited); its two forks do.
 data:
   - path: data/planck-2018-dark-energy/omega_lambda.yaml
     sha256: 8cd5523081dbd3605e18b95e3692f7456b906caae50477ad1451183aa1664374
