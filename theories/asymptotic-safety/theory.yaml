@@ -1,16 +1,17 @@
 name: asymptotic-safety
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   Asymptotically safe gravity (Weinberg 1979; Reuter 1998): the quantum field theory of the metric is
   completed at high energy by an interacting fixed point, with no new fields.  Far below the Planck scale
   it is general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
-  modules, borrowed from status-quo and flagged as borrowed.  Its one prediction on this board is the Higgs
+  modules, and the cosmology pack by flat Lambda-CDM with the same fitted inputs the status quo uses: borrowed
+  from status-quo and flagged as borrowed; nothing there is a prediction of this theory.  Its one prediction on this board is the Higgs
   mass (Shaposhnikov and Wetterich 2010): the fixed point sets the quartic coupling to zero at the Planck
   scale, and the Standard Model's running then gives the mass from the measured top mass and gauge
   couplings.  Computed here with two-loop running and tree-level matching, with its own uncertainty.
 command: [python3, main.py]
-constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u, hbar, G, eV, alpha, G_F, m_Z, m_t]
+constants: [c, hbar, G, eV, alpha, G_F, m_Z, m_t]
 parameters:
   - name: alpha_s_mz
     value: 0.1180
@@ -40,10 +41,6 @@ parameters:
       is declared 'postulated' and its digits are charged.  FROM MEMORY, to be checked against those papers.
       Worth 0.5 GeV in m_t(m_t), about 1 GeV in the Higgs mass.
 observables:
-  orbit.anomalous_acceleration:
-    status: derived
-    module: modules/classical_limit.py
-    note: abstains; the answer of general relativity is the push of the cosmological constant, which is a free (relevant) parameter of the fixed point
   particle.mass:
     status: derived
     module: modules/higgs.py

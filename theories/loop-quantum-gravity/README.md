@@ -25,16 +25,23 @@ Speziale 2003), and no Lorentz violation is derived from the full theory. The ea
 first-order energy dependence of the speed of light is on the board as its own row,
 [lqg-linear-dispersion](../lqg-linear-dispersion/), kind `historical`.
 
+**Cosmology is answered with fitted inputs, on the same terms as the status quo.** General relativity
+does not predict the cosmological constant, the matter density or the Hubble constant: the status quo
+fits them and collects the cosmology pack. This row answers the cosmology pack with its classical
+limit and the same fitted inputs as Lambda-CDM (copied from `status-quo` with their status words, and
+charged to this row), borrowed from `status-quo` (`modules/cosmology.py`). **Nothing in those cells is a
+prediction of loop quantum gravity.** They are drawn as identical to the status quo's. Loop quantum cosmology predicts a
+bounce and, with an inflaton added, a suppression of power at the largest angular scales of the CMB;
+no eval here asks for that, and the spectral index that `cosmology/planck2018-primordial` asks for
+depends on the inflaton potential and not on the quantum geometry (the borrowed cell is a restated
+fit, as the status quo's is).
+
 ## Out of scope, and why
 
-- `dynamics/solar-system-extra-acceleration`: declined. General relativity's answer is the push of the
-  cosmological constant, which is a free parameter of the theory.
-- Cosmology, galaxies, atoms, nuclei, particles: not implemented. The matter content and its couplings
-  are inputs of the theory; it adds nothing to the Standard Model or to Lambda-CDM at these scales.
-  Loop quantum cosmology predicts a bounce and, with an inflaton added, a suppression of power at the
-  largest angular scales of the CMB; `cosmology/planck2018-primordial` asks for the spectral index and
-  amplitude, which depend on the inflaton potential and not on the quantum geometry, so it is declined
-  by not being implemented.
+- Galaxies: not implemented. They need a recipe for dark-matter halos, which is phenomenology of the
+  status quo and no part of this theory's limit.
+- Atoms, nuclei, particles, matter: not implemented. The matter content and its couplings are inputs of
+  the theory; it adds nothing to the Standard Model at these scales.
 
 ## What would test it
 

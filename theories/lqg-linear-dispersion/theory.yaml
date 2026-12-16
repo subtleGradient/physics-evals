@@ -1,5 +1,5 @@
 name: lqg-linear-dispersion
-version: "0.1"
+version: "0.2"
 kind: historical
 summary: >
   The early phenomenological claim drawn from loop quantum gravity (Gambini and Pullin 1999; Alfaro,
@@ -8,9 +8,13 @@ summary: >
   what lorentz/vacuum-dispersion-grb tests; everything else is the assumed classical limit, general
   relativity, borrowed from status-quo as in theories/loop-quantum-gravity.  Kept as a historical row: the
   programme no longer claims this (the area spectrum is argued to be compatible with Lorentz invariance),
-  and Fermi-LAT excluded a linear term at the Planck scale in 2009-2013.
+  and the Fermi-LAT limits of 2009-2013 disfavour it.  On this eval's data, which are the limits that allow
+  for intrinsic lags of the source, E_QG > 1.8 E_Planck at 95% and xi = 1 is 3.4 standard deviations from
+  the preferred value (derivations/bound_on_xi.out); the board's verdict is TENSION and not FAIL because its
+  statistic is chi2 per degree of freedom over eight numbers, of which one burst's linear coefficient
+  carries the constraint.  The cosmology pack is answered as in loop-quantum-gravity (borrowed Lambda-CDM).
 command: [python3, main.py]
-constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u, hbar, G, eV]
+constants: [c, pc, hbar, G, eV]
 parameters: 
   - name: xi_linear
     value: 1
@@ -22,10 +26,6 @@ parameters:
       Fermi-LAT limits (E_QG above a few E_Planck for GRB 090510) when writing this; the value was not chosen
       to pass or to fail them.
 observables:
-  orbit.anomalous_acceleration:
-    status: derived
-    module: modules/classical_limit.py
-    note: abstains; the answer of general relativity is the push of the cosmological constant, which is a free parameter here
   lorentz.photon_time_of_flight:
     status: postulated
     stated: false

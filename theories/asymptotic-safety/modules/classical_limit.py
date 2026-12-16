@@ -8,15 +8,16 @@ effective action is the Einstein-Hilbert one, with higher-curvature terms suppre
 The gravity, dynamics and Lorentz packs are therefore answered by general relativity's modules,
 borrowed from theories/status-quo and flagged as borrowed.  Nothing of the fixed point is computed
 here.
+
+The cosmology pack is answered on the same terms as the status quo answers it: flat Lambda-CDM with
+the cosmological constant (a relevant coupling of the fixed point, hence a free parameter), the
+matter density, the Hubble constant and the spectral index as FITTED INPUTS (copied from
+theories/status-quo with their status words).  Nothing in those cells is a prediction of
+asymptotic safety.
 """
-from pe_theory import Abstain, borrow, observable
+from pe_theory import borrow
 
 borrow("status-quo", "modules/lorentz.py")
 borrow("status-quo", "modules/gravity.py")
-# The cosmological constant is a relevant coupling at the fixed point: a free parameter.
-borrow("status-quo", "modules/dynamics.py", exclude=["orbit.anomalous_acceleration"])
-
-
-@observable("orbit.anomalous_acceleration")
-def anomalous_acceleration(inputs, ctx):
-    raise Abstain("needs the cosmological constant, which is a free (relevant) parameter of the fixed point")
+borrow("status-quo", "modules/dynamics.py")
+borrow("status-quo", "modules/cosmology.py")

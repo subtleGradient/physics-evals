@@ -21,8 +21,9 @@ observable consequence of the theory.
 
 where kappa_1 and H0 are the eval's inputs, E_Planck = sqrt(hbar c^5 / G) is computed from the
 measured constants hbar, c, G, and xi = 1 is a declared postulate. The quadratic coefficient is
-answered as zero. Everything else is the assumed classical limit, general relativity, borrowed from
-`status-quo` exactly as in `loop-quantum-gravity`.
+answered as zero. Everything else is the assumed classical limit, general relativity (and, for the
+cosmology pack, flat Lambda-CDM with the status quo's fitted inputs), borrowed from `status-quo` exactly
+as in `loop-quantum-gravity`.
 
 ## Caveats, stated plainly
 
@@ -37,12 +38,35 @@ answered as zero. Everything else is the assumed classical limit, general relati
   constraints, and the discrete area spectrum is argued to be compatible with Lorentz invariance. The
   row is `historical` for that reason; the present-day row is `loop-quantum-gravity`.
 
-## Result
+## Result, and how to read it
 
-On the eval's error model, which uses the Fermi-LAT limits that allow for intrinsic source lags
-(Vasileiou et al. 2013, Table V), xi = 1 comes out at chi2/dof of about 2.1: TENSION, close to the
-eval's boundary, driven by GRB 090510. The same paper's limits without that allowance are tighter
-(E_QG above several E_Planck) and would fail it; the eval deliberately does not use them.
+Two statements have to be read together: "Fermi-LAT excluded a linear term at the Planck scale", and
+this row's TENSION (chi2/dof = 2.1) on `lorentz/vacuum-dispersion-grb`. Both are right, about
+different numbers. `derivations/bound_on_xi.py` works it out on the eval's own error model
+(output in `derivations/bound_on_xi.out`; xi is not fitted, the script only reports):
+
+| | |
+|---|---|
+| what the eval's data prefer | xi = 0.12 +- 0.26 (GRB 090510 carries it; the other three bursts are ten times less precise) |
+| one-sided 95% bound | xi < 0.55, that is E_QG > 1.8 E_Planck: the paper's limit for GRB 090510 with allowance for intrinsic source lags (its Table V), which is what the eval is built from |
+| xi = 1 (this row) | 3.4 standard deviations from the preferred value (Delta chi2 = 11.4 for the one number) |
+| xi = 0 (Lorentz invariance) | 0.5 standard deviations from it |
+| the board's statistic | chi2 over eight numbers (a linear and a quadratic coefficient for each of four bursts): 16.8 for xi = 1, 5.6 for xi = 0; per degree of freedom 2.10 and 0.70. The eval's rule is PASS up to 2, TENSION up to 4 |
+
+So: **by this eval's data, xi = 1 is disfavoured at 3.4 standard deviations as a one-parameter
+hypothesis, and excluded at 95% (the bound is E_QG > 1.8 E_Planck); it is not excluded at five.** The
+board says TENSION rather than FAIL because its verdict is a chi-squared per degree of freedom over
+eight numbers, seven of which hardly depend on xi; that dilution is a property of the eval's rule and
+is the same for every theory. The stronger statement in the literature rests on the same paper's
+limits without the allowance for source effects (E_QG above 7.6 E_Planck for GRB 090510, recalled
+from memory) and on later bursts; the eval deliberately uses the conservative limits, and the later
+data are not in the repository (see the wish list).
+
+## Cosmology
+
+As in `loop-quantum-gravity`: the cosmology pack is answered by flat Lambda-CDM with the same fitted
+inputs the status quo uses, borrowed from `status-quo`. Nothing in those cells is a prediction of
+this row.
 
 ## References
 

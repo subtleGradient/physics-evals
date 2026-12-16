@@ -16,6 +16,14 @@ String theory, scored on what it predicts for the evals of this repository and o
    the Standard Model and the value of the cosmological constant depend on the choice of vacuum
    (compactification and fluxes). The theory as understood today does not select one.
 
+**Cosmology is answered with fitted inputs, on the same terms as the status quo.** General relativity
+does not predict the cosmological constant, the matter density or the Hubble constant either: the
+status quo fits them and collects the cosmology pack. It would be lopsided to let one theory fit those
+numbers and make another predict them. So this row answers the cosmology pack with its classical limit
+and the same fitted inputs as Lambda-CDM (copied from `status-quo` with their status words, and charged
+to this row). **Nothing in those cells is a prediction of string theory.** They are drawn as identical
+to the status quo's.
+
 ## What is computed here
 
 Nothing is computed from a string action. Statement 1 is taken as a postulate of this implementation
@@ -27,15 +35,15 @@ modules:
 | gravity (perihelion, deflection, Shapiro delay, redshift, gyroscopes, shadows) | general relativity's | borrowed from `status-quo` (`modules/gravity.py`) |
 | dynamics (wave speed, binary pulsars, Nordtvedt effect, G-dot, preferred frames) | general relativity's | borrowed from `status-quo` (`modules/dynamics.py`) |
 | lorentz (isotropy, time dilation, vacuum dispersion, free fall, polarizations) | general relativity's | borrowed from `status-quo` (`modules/lorentz.py`) |
-| dynamics/solar-system-extra-acceleration | declined | needs the cosmological constant |
-| cosmology | declined | the dark-energy density and matter content depend on the vacuum |
+| cosmology (supernovae, BAO, acoustic scale, distance ladder, chronometers, primordial tilt) | flat Lambda-CDM's, with its fitted Omega_m, H0, n_s | borrowed from `status-quo` (`modules/cosmology.py`); inputs, not predictions |
 | particle (Higgs and W mass, running of the strong coupling) | declined | gauge group, couplings and masses depend on the vacuum |
-| galaxies, atoms, nuclei, other particle evals | not implemented | the Standard Model's and the dark-matter halo answers would be borrowed whole and say nothing about strings |
+| galaxies | not implemented | needs a recipe for dark-matter halos (abundance matching, concentration relations), which is phenomenology of the status quo and no part of this theory's limit |
+| atoms, nuclei, other particle evals, matter | not implemented | the Standard Model's answers would be borrowed whole and say nothing about strings |
 
 Every answered cell is flagged `borrows status-quo` and is drawn on the board as an answer identical to
 the status quo's: it shows that string theory is consistent with these measurements in the way general
 relativity is, and it cannot favour either. **No eval on this board distinguishes string theory from
-general relativity.** The row is here so that this is visible rather than assumed.
+general relativity with a cosmological constant.** The row is here so that this is visible rather than assumed.
 
 ## One assumption that deserves its own sentence
 
@@ -49,7 +57,8 @@ vacua must satisfy, and the answer "zero" is the status quo's, borrowed.
 
 ## What fails, and what is not tested
 
-Nothing fails here that general relativity does not also fail. What is not tested is everything that
+Nothing fails here that the status quo does not also fail (`cosmology/shoes-distance-ladder` is in
+tension for both: the Hubble tension). What is not tested is everything that
 is specific to strings. Data that would let the theory shine or fail on its own ground
 (see also [docs/WISHLIST_alternatives.md](../../docs/WISHLIST_alternatives.md)):
 

@@ -43,8 +43,15 @@ their sample), **typed from memory and not refitted here**.
 - The bulge and gas treatments are approximations of this implementation (the cells are flagged
   `approximate`). The closed form for the disk and the constants should be checked against the
   papers before the row is quoted.
-- A refit of the three constants on the dev split of the eval would be a fairer test of the
-  functional form and has not been done.
+- **A refit does not rescue it.** `derivations/refit_check.py` (output in `refit_check.out`) refits the
+  three constants on the dev split of `galaxies/sparc-rotation-curves`, for information only; the
+  declared values stay the published ones. Median chi2 per point of a galaxy, dev / holdout: published
+  constants 1.96 / 2.49; refitted 2.04 / 2.25 (pooled 9.5 / 5.2 against 7.1 / 4.2). The published
+  constants are therefore about as good on these data as constants fitted to them, and the misfit is
+  in the functional form with a fixed mass-to-light ratio, not in the numbers recalled. For
+  comparison `mond`, with one fitted constant, has pooled 4.7 / 3.8 on the same splits
+  (`theories/mond/derivations/fit_a0.out`). A common factor on all stellar masses, fitted with the
+  three constants, lowers the pooled chi2 on the dev split only slightly (6.7) and raises the medians.
 
 ## Out of scope, and why
 

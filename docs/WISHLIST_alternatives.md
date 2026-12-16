@@ -2,8 +2,8 @@
 
 The board tests a theory only where an eval exists. For the popular alternatives added on
 2026-12-15 (`string-theory`, `loop-quantum-gravity`, `lqg-linear-dispersion`, `w0wa-cdm`,
-`asymptotic-safety`, `starobinsky-inflation`, `susy-mssm`) most cells are either borrowed from the
-status quo (and so cannot favour anybody) or out of scope. This file lists, per theory, the evals
+`asymptotic-safety`, `starobinsky-inflation`, `susy-mssm`, `susy-mssm-tree`, `conformal-gravity`) most cells
+are either borrowed from the status quo (and so cannot favour anybody) or out of scope. This file lists, per theory, the evals
 that would let it shine or fail, and the data each needs. "Here" means already in this repository.
 
 Nothing in this file has been checked against the papers it names; the references are from memory.
@@ -33,7 +33,8 @@ Nothing in this file has been checked against the papers it names; the reference
 | susy-mssm | dark matter direct detection | LZ and XENONnT spin-independent limits against mass | not here |
 | susy-mssm | electron electric dipole moment | ACME II and JILA limits | not here |
 | susy-mssm | Higgs couplings (decoupling limit against light second doublet) | ATLAS+CMS signal strengths per channel | not here |
-| conformal-gravity (Mannheim; not implemented) | rotation curves with its three universal constants | SPARC (here: the inputs already carry disk scale length, luminosity and gas mass); then cluster lensing and the speed of gravitational waves | data here, theory not written |
+| conformal-gravity | rotation curves on its author's terms (mass-to-light ratio free per galaxy, his photometry) | the 111-galaxy sample of Mannheim and O'Brien with their adopted distances and scale lengths; SPARC is here and is what the row is scored on | partly here |
+| conformal-gravity | the rest of the theory: lensing by the linear potential, clusters, its cosmology without deceleration, the speed and polarizations of its gravitational waves | supernova evals and GW170817 are here; the theory's answers are not implemented (its cosmology and wave sector are contested and were not written from memory) | data here, theory not written |
 | f(R) (Hu-Sawicki; not implemented) | screened fifth force | Cepheid against tip-of-the-red-giant-branch distances in screened and unscreened hosts (Jain et al. 2013); cluster abundance; f sigma_8(z) | not here |
 | koide (not implemented) | the tau mass from the electron and muon masses | PDG tau mass (here as the constant `m_tau`); needs an eval `particle/tau-mass` that forbids `m_tau`. The relation gives 1776.97 MeV against a measured 1776.93 +- 0.09 (numbers from memory) | cheap to add |
 
@@ -52,7 +53,10 @@ Nothing in this file has been checked against the papers it names; the reference
 ## A caution about fairness in both directions
 
 A row that borrows general relativity everywhere and passes is not evidence for the theory; the
-board draws those cells as identical to the status quo's for that reason. Equally, a row that is out
+board draws those cells as identical to the status quo's for that reason. The same holds for the
+cosmology cells of `string-theory`, `loop-quantum-gravity` and `asymptotic-safety`: they are flat
+Lambda-CDM with the status quo's fitted inputs, borrowed so that no theory is asked to predict numbers
+the status quo is allowed to fit. Equally, a row that is out
 of scope on most of the board is not evidence against it. For string theory and loop quantum
 gravity in particular, the honest summary of this board is: **no eval here can tell them from general
 relativity, and the data that could are not in the repository.**

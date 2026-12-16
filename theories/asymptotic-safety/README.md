@@ -21,6 +21,13 @@ quoted about 126 GeV with an uncertainty of a few GeV.
 (`modules/gravity.py`, `modules/dynamics.py`, `modules/lorentz.py`) and flagged as borrowed. Nothing of
 the fixed point is computed. These cells are identical to the status quo's and favour neither.
 
+**Cosmology is answered with fitted inputs, on the same terms as the status quo.** General relativity
+does not predict the cosmological constant, the matter density or the Hubble constant: the status quo
+fits them and collects the cosmology pack. This row answers the cosmology pack with its classical
+limit and the same fitted inputs as Lambda-CDM (copied from `status-quo` with their status words, and
+charged to this row), borrowed from `status-quo` (`modules/cosmology.py`). **Nothing in those cells is a
+prediction of asymptotic safety.** They are drawn as identical to the status quo's.
+
 **`particle/higgs-mass`** (`modules/higgs.py`): the prediction is computed, not typed.
 
 1. Couplings at the scale mu0 = m_t(m_t): v from G_F, g2 and g' from alpha, G_F and m_Z at tree level, g3
@@ -71,11 +78,11 @@ scale, comes out of the same solution without being imposed (-5e-6, against -0.0
 
 ## Out of scope, and why
 
-- `dynamics/solar-system-extra-acceleration`: declined; the cosmological constant is a free
-  (relevant) parameter of the fixed point.
 - `particle/w-mass`: declined; the fixed-point condition says nothing about the W mass.
-- Cosmology, galaxies, atoms, nuclei, the other particle evals: not implemented. The scenario adds
-  nothing to the Standard Model or Lambda-CDM at these scales. Later work in the same programme claims
+- Galaxies: not implemented; they need a recipe for dark-matter halos, which is phenomenology of the
+  status quo and no part of this theory's limit.
+- Atoms, nuclei, the other particle evals, matter: not implemented. The scenario adds nothing to the
+  Standard Model at these scales. Later work in the same programme claims
   predictions for the top mass (about 171 GeV), the Abelian gauge coupling and the number of fermion
   generations; there is no eval for these, and they are on the wish list
   ([docs/WISHLIST_alternatives.md](../../docs/WISHLIST_alternatives.md)).

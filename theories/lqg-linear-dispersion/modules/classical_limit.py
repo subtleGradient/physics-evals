@@ -10,17 +10,17 @@ networks.  Quantum-geometry corrections to the classical answers are of the orde
 
 So the gravity, dynamics and Lorentz packs are answered by general relativity's modules, borrowed
 from theories/status-quo and flagged as borrowed.
+
+The cosmology pack is answered on the same terms as the status quo answers it: flat Lambda-CDM with
+the cosmological constant, the matter density, the Hubble constant and the spectral index as FITTED
+INPUTS (copied from theories/status-quo with their status words).  The theory predicts none of the
+four; neither does general relativity.  Nothing in those cells is a prediction of loop quantum
+gravity.
 """
-from pe_theory import Abstain, borrow, observable
+from pe_theory import borrow
 
 # The photon time of flight is this variant's own statement (modules/dispersion.py).
 borrow("status-quo", "modules/lorentz.py", exclude=["lorentz.photon_time_of_flight"])
 borrow("status-quo", "modules/gravity.py")
-# The push of the cosmological constant on planetary orbits needs the value of the cosmological
-# constant, which is a free parameter of the theory (it enters the quantization as a given number).
-borrow("status-quo", "modules/dynamics.py", exclude=["orbit.anomalous_acceleration"])
-
-
-@observable("orbit.anomalous_acceleration")
-def anomalous_acceleration(inputs, ctx):
-    raise Abstain("needs the cosmological constant, which is a free parameter of the theory")
+borrow("status-quo", "modules/dynamics.py")
+borrow("status-quo", "modules/cosmology.py")

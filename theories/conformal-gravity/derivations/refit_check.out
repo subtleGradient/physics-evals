@@ -1,0 +1,12 @@
+published constants (Mannheim & O'Brien, as declared)
+  gamma_star_per_m = 5.420e-39,  gamma_0_per_m = 3.060e-28,  kappa_per_m2 = 9.540e-50,  stellar mass factor = 1.000
+  dev      pooled chi2/n =   9.540   median per-galaxy chi2/n =   1.96   (104 galaxies, 1910 points)
+  holdout  pooled chi2/n =   5.231   median per-galaxy chi2/n =   2.49   (45 galaxies, 790 points)
+refit of the three constants on the dev split (for information; not declared)
+  gamma_star_per_m = 1.908e-39,  gamma_0_per_m = 5.273e-28,  kappa_per_m2 = 1.129e-49,  stellar mass factor = 1.000
+  dev      pooled chi2/n =   7.129   median per-galaxy chi2/n =   2.04   (104 galaxies, 1910 points)
+  holdout  pooled chi2/n =   4.203   median per-galaxy chi2/n =   2.25   (45 galaxies, 790 points)
+the same with a common factor on all stellar masses
+  gamma_star_per_m = 5.453e-40,  gamma_0_per_m = 2.602e-28,  kappa_per_m2 = 3.861e-50,  stellar mass factor = 0.390
+  dev      pooled chi2/n =   6.663   median per-galaxy chi2/n =   3.00   (104 galaxies, 1910 points)
+  holdout  pooled chi2/n =   4.932   median per-galaxy chi2/n =   3.11   (45 galaxies, 790 points)

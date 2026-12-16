@@ -10,20 +10,20 @@ dynamics and Lorentz packs are answered by general relativity's own modules, bor
 theories/status-quo and flagged as borrowed: the cells show agreement with the status quo and can
 favour neither.
 
+The cosmology pack is answered on the same terms as the status quo answers it: flat Lambda-CDM with
+the cosmological constant, the matter density, the Hubble constant and the spectral index as FITTED
+INPUTS (copied from theories/status-quo with their status words).  String theory does not predict
+any of the four without a choice of vacuum; neither does general relativity.  The cells are the
+status quo's, borrowed, and nothing in them is a prediction of string theory.
+
 Nothing is computed from a string action here.  The statement "the low-energy limit is general
 relativity" is a textbook result (the massless spin-2 state of the closed string; the vanishing of
 the sigma-model beta functions gives Einstein's equations at lowest order in alpha'), taken as a
 postulate of this implementation, not re-derived.
 """
-from pe_theory import Abstain, borrow, observable
+from pe_theory import borrow
 
 borrow("status-quo", "modules/lorentz.py")
 borrow("status-quo", "modules/gravity.py")
-# The push of the cosmological constant on planetary orbits needs the value of the cosmological
-# constant, which string theory does not predict without a choice of vacuum: answered below.
-borrow("status-quo", "modules/dynamics.py", exclude=["orbit.anomalous_acceleration"])
-
-
-@observable("orbit.anomalous_acceleration")
-def anomalous_acceleration(inputs, ctx):
-    raise Abstain("needs the cosmological constant, which is not predicted without choosing a vacuum")
+borrow("status-quo", "modules/dynamics.py")
+borrow("status-quo", "modules/cosmology.py")

@@ -1,51 +1,20 @@
 name: string-theory
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   String theory (the critical superstring and its compactifications), scored on what it predicts for the
   evals of this repository and on nothing else.  Its low-energy limit in a vacuum with massive moduli is
   general relativity coupled to gauge fields and matter, so the gravity, dynamics and Lorentz packs are
-  answered by general relativity's modules, borrowed from status-quo and flagged as borrowed.  The
-  gauge group, the particle masses and couplings and the cosmological constant depend on the choice of
-  vacuum, which the theory does not make: those questions are declined, with that reason.  No answer on
-  this board distinguishes string theory from general relativity; the data that would are listed in
-  the README.
+  answered by general relativity's modules, and the cosmology pack by flat Lambda-CDM with the same fitted
+  inputs the status quo uses (the cosmological constant among them): all borrowed from status-quo and
+  flagged as borrowed; nothing in those cells is a prediction of string theory.  The gauge group and the
+  particle masses and couplings depend on the choice of vacuum, which the theory does not make: those
+  questions are declined, with that reason.  No answer on this board distinguishes string theory from
+  the status quo; the data that would are listed in the README.
 command: [python3, main.py]
-constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u]
+constants: [c]
 parameters: []
 observables:
-  orbit.anomalous_acceleration:
-    status: derived
-    module: modules/low_energy.py
-    note: abstains; the answer of general relativity is the push of the cosmological constant, whose value is not predicted without choosing a vacuum
-  cosmo.distance_modulus:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; the dark-energy density and the matter content depend on the vacuum
-  cosmo.distance_modulus_absolute:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; as cosmo.distance_modulus
-  cosmo.bao:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; as cosmo.distance_modulus
-  cosmo.bao_absolute:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; as cosmo.distance_modulus
-  cosmo.hubble_rate:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; as cosmo.distance_modulus
-  cosmo.cmb_acoustic_scale:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; as cosmo.distance_modulus
-  cosmo.primordial_spectrum:
-    status: derived
-    module: modules/landscape.py
-    note: abstains; the inflaton sector depends on the vacuum
   particle.mass:
     status: derived
     module: modules/landscape.py
