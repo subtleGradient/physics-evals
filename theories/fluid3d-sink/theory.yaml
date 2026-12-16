@@ -8,9 +8,9 @@ summary: >
   speed of free fall from infinity.  Bodies are carried by the flow (so all fall
   alike and feel Newton's force); light is a wave of the fluid with speed c
   relative to it.  Nothing is fitted.
+# A draft of "the vacuum as one fluid": the claim was everything, so every eval is in scope and
+# the cells it never reached are "no answer", like its successor fluid4d.
+scope: all
 command: [python3, main.py]
 constants: []
 parameters: []
-# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
-# The first draft of the continuum model claims the same: gravity and light (README.md).
-scope: [gravity, dynamics, lorentz]
