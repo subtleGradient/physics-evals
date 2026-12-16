@@ -211,6 +211,36 @@ observables:
       had been seen by accident; three older uncounted evals carry the same inputs and moved: README)'
     - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
     borrows: asymmetric-tensor-fork
+  binary.internal_acceleration_ratio:
+    status: postulated
+    stated: false
+    same_physics_as: mond
+    module: modules/stapled.py
+    from:
+    - 'IMPORT on top of F1 (declared, charged): the field equation of quasi-linear MOND, div g = div[nu(|g_N|/a0) g_N] (Milgrom
+      2010), which reduces to F1 in spherical symmetry'
+    - the manuscripts print no law for a small system inside a galaxy's field; the paragraph on satellites defers it
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1759-L1762
+    note: 'The flux integral of that equation, the same as the row mond''s, with the computed a0.  Three other readings are
+      in the README with their numbers: the author''s zones as printed (Newtonian at the Sun, ratio 1), F1 star by star (depends
+      on the mass ratio; not a law for a bound system), and F1 with the pair''s own field only.
+
+      '
+    borrows: asymmetric-tensor-fork
+  orbit.external_field_quadrupole:
+    status: postulated
+    stated: false
+    same_physics_as: mond
+    module: modules/stapled.py
+    from:
+    - 'the same import: div g = div[nu(|g_N|/a0) g_N]; the quadrupole of the phantom source near the Sun'
+    note: 'Q2 = (9/4)(a0^(3/2)/sqrt(GM)) x an integral written out in the module, plus the ordinary tide.  The author''s zones
+      as printed make the solar system Newtonian and would pass; the fork''s repair F1, completed to a field equation, fails.  The
+      literal pointwise reading of F1 has no quadrupole and a uniform acceleration of the planets relative to the Sun instead
+      (README).
+
+      '
+    borrows: asymmetric-tensor-fork
   lensing.galaxy_acceleration:
     status: postulated
     module: modules/stapled.py
@@ -667,6 +697,23 @@ observables:
       nothing.  The frozen original row does not answer this eval.
 
       '
+    borrows: asymmetric-tensor-fork
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/stapled.py
+    from:
+    - the printed fourth-order equation, nabla^2 Phi - r_c^2 nabla^4 Phi = 4 pi G rho, with the author's r_c = 2GM/c^2
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L813-L815
+    note: 'one Yukawa term of strength -1 and range r_c (derivations/FIELD_EQUATION.md, Result 6); r_c is 1.5e-27 m for a
+      kilogram, so the summed strength at any laboratory range is zero: Newton''s answer in the tested window.
+
+      '
+    borrows: asymmetric-tensor-fork
+  matterwave.newton_constant:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: gravity is stated, a wave equation for the atom is not (no de Broglie relation, no Schroedinger equation
+      in the manuscripts); the eval asks rows to answer only with both'
     borrows: asymmetric-tensor-fork
   atom.valence_term_value:
     status: postulated

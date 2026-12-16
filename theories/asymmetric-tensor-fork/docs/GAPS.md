@@ -11,10 +11,10 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 91 counted evals on the board at 20:20 PST on
-2026-12-15 the row has 28 firm passes, none of which the status quo lacks; 2 more could come from derivations
-inside the core, 6 from new postulates, 6 depend on answers only the author can give, 5 on a port of his nuclear
-scripts, and 44 cannot be had without importing another theory whole. The closing section,
+It cannot get near 100% on the core concepts alone. Of the 94 counted evals this row had answered or declined by 20:30 PST on
+2026-12-15 it has 29 firm passes, none of which the status quo lacks; 2 more could come from derivations
+inside the core, 6 from new postulates, 7 depend on answers only the author can give, 5 on a port of his nuclear
+scripts, and 45 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
 
@@ -66,6 +66,8 @@ Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md),
 | dynamics/gw170817-shapiro-delay (not counted) | 0.1: borrowed PASS. 0.2: out of scope | **B** | P L424 (perturbations bounded by the optical phase speed α_s²c on a loaded background) and P L820 (the wave operator "across the Minkowski baseline") point in opposite directions; the second, read literally, leaves the wave about 1.4 × 10⁷ s (160 days) ahead of the light for the eval's inputs (2GM/c³ · ln(D/r)) and fails. Target: a wave equation for S on a loaded background, □ built with S itself, from which the delay follows. A first draft of 0.2 answered "equal delay"; withdrawn on review. |
 | dynamics/gw170817-speed | own PASS (one wave operator, P L842) | A | Nothing. Note that the waves seen in 2017 were not scalar (see lorentz/gw-polarization). |
 | dynamics/llr-nordtvedt | 0.1: borrowed PASS. 0.2: out of scope | **B** | P L573 asserts equal acceleration for defects (test bodies) and says nothing about gravitational self-energy. Target: show that the field energy of a body's own α_s field adds the same amount to its inertia and to its response to an external gradient. The linear scalar equation cannot decide it. A first draft of 0.2 answered zero; withdrawn on review. |
+| gravity/short-range-inverse-square (new, counted) | own PASS: the printed fourth-order equation has one Yukawa term of strength −1 and range r_c = 2GM/c² (Result 6), 1.5 × 10⁻²⁷ m for a kilogram, so zero at any laboratory range | A | Nothing. It is Newton's answer in the tested window, reached from a printed equation. The deviation it predicts is forty orders of magnitude below the ranges a torsion balance reaches. |
+| cross/big-g-matter-wave (new, counted) | out of scope | **D** | A wave equation for the atom in which gravity appears: quantum mechanics. The manuscripts print no de Broglie relation and no Schrödinger equation; that atoms fall as bulk matter does is asserted (P L573), and "the same G" from that sentence alone would restate the status quo's answer. |
 | dynamics/preferred-frame-gravity | 0.1: borrowed PASS. 0.2: PARTIAL 12%: α₁ own from eq. 29 (which contains η and no u_μ; the status quo's physics); α₂, ξ unanswered | A for α₁, **D** for the rest | Second-order field equations. The tensor carries the medium's rest frame u_μ (P L172); nothing printed says whether it enters at second order. |
 | dynamics/solar-system-extra-acceleration | own PASS (F1: exponentially small excess) | A given F1 | F1's form is borrowed from McGaugh et al. and charged. **B**, target: a yield law from the Bingham picture of P L1684-1691 whose Newtonian tail is exponentially small. |
 
@@ -117,6 +119,8 @@ break Etherington's relation d_L = (1+z) D_M by r_opt/r_true (12% at z = 1). The
 | galaxies/kids-lensing-rar | own PASS marginal (F1, F3) | A given F1, F3 | The zero point is low by 14-15% in speed at the lens redshift with the printed a0/(1+z). See a0(z) below. All 29 points lie beyond r_t, where the author's printed plateau is g = √(a0 G M)/r; with the fork's one index that gives χ² 38.4 on 29 against F1's 44.9 (table in the README, not scored: the row keeps F1 by the reviewer's ruling). |
 | galaxies/lensing-btfr, lensing-circular-velocity (not counted) | own TENSION 3.34, FAIL 4.31 as scored (F1 at the named radius since 15 December; with the far plateau FAIL 4.41, 4.97, and PASS, TENSION with one common offset) | A | The same zero point. |
 | galaxies/kmos3d-peak-speed | own TENSION, χ²/dof 2.38 (F1 at 2.2 scale lengths with a0/(1+z)); the fork is under selected_for | needs the author | The printed fall of a0 with redshift makes the cell worse: 1.68 with a constant a0 (mond's cell 1.69), 1.37 with the time form a0(1+z). The author's own law at that radius (Newtonian above a0(z)) gives 3.68, Newton alone 4.32. Question 6: which epoch dependence is meant. |
+| dynamics/saturn-external-field-quadrupole (new, counted) | **own FAIL 8.4σ**: F1 completed to the field equation of quasi-linear MOND (a declared import; mond's cell) | needs the author | The author's zones as printed make the solar system Newtonian and pass. The fork's F1 read literally has no quadrupole but a uniform acceleration of the planets relative to the Sun of 6.8 × 10⁻¹¹ m/s², so it is not a law for a bound system; completed to a field equation it fails here. A pass needs either the author's abrupt zones (which fail SPARC) or a ν that returns to Newton much faster above a0 than the one fitted to SPARC. Question 16. |
+| galaxies/wide-binaries-chae2023, wide-binaries-banik2024 (new, not counted: the two analyses contradict each other) | own TENSION 3.4σ and own FAIL 13.8σ: the same field equation's flux integral (mond's, with the computed a0) | needs the author | No law is printed for a small system inside a galaxy's field (P L1759-L1762 defers it). The author's zones as printed make the solar neighbourhood Newtonian: that passes Banik et al. and fails Chae at 9.4σ. Question 16. |
 | galaxies/lensing-rar-deprojected (not counted) | own PASS (shape) | A | Nothing. |
 | galaxies/slacs-light-vs-matter | own PASS | A | Nothing. |
 | (off the board) PR-002, Tully-Fisher evolution, KMOS3D | FAIL as registered; the printed a0/(1+z) is kept | **needs the author** | The printed a0/(1+z) misses by 0.72 and 0.79 dex. The same box prints the time form c/(2πt) (C L187), which with the author's t(z) = τ₀/(1+z) is a0·(1+z) and misses by 0.16 and 0.25 dex (tolerance 0.15, 0.20); a constant a0 misses by 0.44 and 0.27. All three fail as registered. The reviewer ruled that the row keeps the printed form: the other two would be chosen after seeing the data they are scored on. Which form the author means is a question for him (README, "a0(z): two printed forms"). |
@@ -222,30 +226,33 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:20 PST on
-2026-12-15: 132 evals, 91 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:30 PST on
+2026-12-15: 141 evals, of which this row had answered or declined 136 (94 counted). The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
 |---|---|---|---|
-| nothing: it is a firm pass now | 28 | 5 | 33 |
+| nothing: it is a firm pass now | 29 | 5 | 34 |
 | **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
-| **needs the author**: the manuscripts contradict themselves or are silent | 6 | 5 | 11 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 7 | 7 | 14 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 44 | 24 | 68 |
-| | 91 | 40 | 131 |
+| **D**: importing another theory whole | 45 | 24 | 69 |
+| | 94 | 42 | 136 |
 
-(The 132nd eval is the white-dwarf slot, which has no data yet; it is class C. Since 20:00 the board gained the
+(The white-dwarf slot has no data yet; it is class C. Four evals that landed at 20:30 are not in the table yet.
+Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
-author; and two atomic evals, out of scope. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
+author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
+fourth-order equation; Cassini's quadrupole, a counted FAIL of the fork's repair F1; the atom gravimeter, out of
+scope; and the two disputed wide-binary analyses, not counted. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
 in-sample.)
 
-What the 28 firm passes are. Twenty-seven are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
+What the 29 firm passes are. Twenty-eight are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
 the two supernova time-dilation evals, every expanding model's),
-reached from a statement the manuscripts keep, assert or imply; the twenty-eighth is the distance ladder, to which
+reached from a statement the manuscripts keep, assert or imply; the twenty-ninth is the distance ladder, to which
 the author fitted his one number. The status quo passes every one of them. Where the model's own statements
-differ from the status quo's, its answer fails: 11 counted FAILs.
+differ from the status quo's, its answer fails: 12 counted FAILs.
 
 What class B has given so far. Attempted and reached: the one-body geometry from the author's field equation
 and tensor (Result 7: Schwarzschild's, so the cells stay twins). Attempted and negative: radiation from the
@@ -260,7 +267,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 47 of 91 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 49 of 94 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 

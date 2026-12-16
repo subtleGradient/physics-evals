@@ -13,7 +13,7 @@ theory's code, and no other theory's field equations are adopted. One repair, F1
 MOND literature; it is charged, and the cells it fills are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
-[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the fifteen places where the manuscripts
+[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the sixteen places where the manuscripts
 contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
@@ -24,6 +24,9 @@ Departures from the manuscripts, in one list (details and costs in the table bel
   **F1 is the import in this row.** The fork's passes on SPARC are McGaugh, Lelli and Schombert's function with a
   computed a0. With the printed law in its place the rotation curves are in TENSION and the binned relation
   FAILS at 10.2σ (table under "What fails").
+  **F1 also costs a counted FAIL in the solar system** (0.2, 15 December): for a bound system inside the Galaxy's
+  field F1 is completed to the field equation of quasi-linear MOND, a declared import, and Cassini's bound on the
+  quadrupole it induces excludes it at 8.4σ. The author's printed law passes there.
 - **F2, withdrawn from this row in 0.2.** Version 0.1 postulated Einstein's equations for the symmetric part and borrowed
   general relativity's answers for everything that moves. That is an import, and it is now the row
   `asymmetric-tensor-fork-plus-gr`. This row answers with the manuscripts' own dynamics: the near zone from the author's
@@ -194,6 +197,11 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | dynamics/solar-system-extra-acceleration | PASS 100% | PASS 100% | changed F1 |  | exponentially small excess instead of an abrupt zero |
 | galaxies/kids-lensing-rar | TENSION 79% m (3.4σ) | PASS 90% m | changed F1, F3 |  | own projection of the apparent mass |
 | galaxies/kmos3d-peak-speed (new, counted; the fork is under selected_for) | FAIL (8.75) | TENSION 84% m (χ²/dof 2.38) | changed F1 | selected | the speed at 2.2 scale lengths by F1 with a0/(1+z); mond (constant a0) 1.69; Newton 4.32; see "The speed at a named radius" |
+| dynamics/saturn-external-field-quadrupole (new, counted) | would be PASS (the printed zones make the solar system Newtonian; the frozen row does not answer) | **FAIL 16% (8.4σ)** | **worse**, changed F1 (+ the field equation, an import) | implied | Q2 = 2.83 × 10⁻²⁶ s⁻² against Cassini's (3 ± 3) × 10⁻²⁷; mond's cell; see "A bound system in the Galaxy's field" |
+| galaxies/wide-binaries-chae2023 (new, not counted, disputed) | — | TENSION 64% (3.4σ) | changed F1 (+ the field equation) | implied | mond's flux integral with the computed a0 |
+| galaxies/wide-binaries-banik2024 (new, not counted, disputed) | — | FAIL 15% (13.8σ) | changed F1 (+ the field equation) | implied | the same; the author's zones as printed would pass |
+| gravity/short-range-inverse-square (new, counted) | — | PASS 100% | kept |  | the printed fourth-order equation has one Yukawa term, strength −1, range r_c = 2GM/c² (1.5 × 10⁻²⁷ m for a kilogram): zero at any laboratory range; Newton's answer in the tested window |
+| cross/big-g-matter-wave (new, counted) | — | out of scope |  |  | gravity is stated, a wave equation for the atom is not |
 | galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | TENSION 83% m (χ²/dof 3.34) | changed F1 |  | F1 at the named radius, a0/(1+z) at the lens redshift 0.2; until 20:15 on 15 December the far plateau, FAIL 4.41, the original's answer; mond 1.75 |
 | galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | FAIL 81% m (χ²/dof 4.31) | changed F1 |  | the same; until then the far plateau, FAIL 4.97; mond 2.40 TENSION |
 | galaxies/lensing-rar-deprojected (not counted) | (new eval) | PASS 100% | changed F1 |  | shape of the law out to 1 Mpc with a profiled common mode: χ²/dof 0.57 (mond 0.57) |
@@ -315,6 +323,8 @@ with redshift, fails (PR-002, below).
   (section "a0(z): two printed forms").
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
   it follows.
+- **With F1 the solar system fails** (counted): `dynamics/saturn-external-field-quadrupole`, FAIL at 8.4σ. The
+  author's law as printed passes it; the fork's repair does not. Details in "A bound system in the Galaxy's field".
 - **Without F1 the SPARC passes are gone.** The fork's passes on SPARC are McGaugh's function with a computed
   a0. With the printed plateau law in its place the rotation curves are in TENSION (median χ²/n 2.28), the
   binned relation FAILS at 10.2σ and outer-from-inner FAILS. The table is in the next subsection.
@@ -451,6 +461,56 @@ The three older cells, none counted, before and after:
 | galaxies/sparc-btfr | PASS marginal, χ² 237.3 on 123 | PASS, 138.7 on 123 (1.128 per degree) | 138.5 (1.126) | at the last measured radius F1 has not reached its far limit, and the baryons inside it are not a point mass. After the change this is McGaugh's function on the galaxies it was fitted to; the cell is now declared in-sample for the form of F1, and a firm PASS here is not the model's |
 | galaxies/lensing-btfr | FAIL marginal, 30.86 on 7 (4.41) | TENSION marginal, 23.36 on 7 (3.34) | 12.27 (1.75) | at 300 kpc F1 lies above its far limit: ν ≈ 1/√y + ½, so v² exceeds the plateau's by half the Newtonian v² |
 | galaxies/lensing-circular-velocity | FAIL, 34.79 on 7 (4.97) | FAIL marginal, 30.19 on 7 (4.31) | 16.79 (2.40) | the same, at 1 Mpc, where the Newtonian part is smaller |
+
+### A bound system in the Galaxy's field: Saturn's orbit (counted, FAIL) and wide binaries (not counted)
+
+Three evals that landed on 15 December ask what a galaxy law does to a small system that falls in the Galaxy's
+field, which at the Sun is about twice a0: `dynamics/saturn-external-field-quadrupole` (Cassini ranging; counted)
+and the two analyses of Gaia wide binaries, `galaxies/wide-binaries-chae2023` and `-banik2024`, which contradict
+each other and are not counted.
+
+- **The author's law as printed passes Cassini's bound.** His zones make the solar neighbourhood Newtonian (the
+  Galaxy's field there exceeds a0), and the one paragraph on systems inside a host defers "the full orbital
+  calculus of this multi-body entrainment"
+  ([P#L1759-L1762](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1759-L1762)).
+- **The fork's repair F1, which is what buys the SPARC cells, costs a counted FAIL here.** F1 is a law for an
+  isolated, symmetric system. Completed to a field equation it is quasi-linear MOND, and for this ν that equation
+  puts a quadrupole of 2.83 × 10⁻²⁶ s⁻² into the Sun's field, 8.4σ from Cassini's (3 ± 3) × 10⁻²⁷. On this eval
+  the frozen original is better than the fork.
+- **The literal reading of F1 would pass the quadrupole and is excluded by a dipole.** Applied body by body
+  (each body accelerated by ν(|g_N|/a0) g_N with g_N the Newtonian field of everything else), F1 has no
+  quadrupole near the planets, because there the Sun's field is far above a0. But the same reading makes the Sun
+  fall in the Galaxy with ν_e g_Ne and a planet with g_Ne: a uniform acceleration of every planet relative to
+  the Sun of (ν_e − 1) g_Ne = 0.43 × 1.43 a0 = 6.8 × 10⁻¹¹ m/s², away from the Galactic centre. No eval asks for
+  it; it would displace the centre of each orbit by that acceleration over the square of the orbital angular
+  frequency, which is far outside what ranging allows. So the literal law is not a law for a bound system, and a
+  PASS obtained from it would not have been earned.
+
+**The import, declared** (the reviewer's ruling of 15 December, on my report of the dipole): for a system inside a
+field the fork takes the field equation of Milgrom's quasi-linear MOND, ∇·g = ∇·[ν(|g_N|/a0) g_N], which reduces to
+F1 in spherical symmetry. It is not the author's and not derived from the medium; it is what the row `mond`
+postulates for the same purpose; it is charged 1 bit (the choice between the two known completions, made after the
+numbers were known); the three cells are marked `same_physics_as: mond` and `stated: false`. The quadrupole
+integral is written out in [modules/galaxies.py](modules/galaxies.py) and agrees with the reviewer's independent
+evaluation ([review/q2_external_field_check.py](../../review/q2_external_field_check.py): 2.828 × 10⁻²⁶ s⁻²).
+With this import the price of F1 is MOND's price in every system.
+
+The wide binaries, four readings (none counted; the two analyses disagree by more than ten standard errors):
+
+| reading | Chae 2023, bins at g_N = 10⁻⁸·⁹¹ and 10⁻¹⁰·¹⁵ m/s² (measured +0.048 ± 0.010 and +0.154 ± 0.018 dex) | Banik et al. 2024, g_N a hundredth of the Galaxy's field (measured −0.004 ± 0.009 dex) |
+|---|---|---|
+| **scored**: the field equation's flux integral (= `mond`'s, with the computed a0) | +0.016, +0.117: TENSION, 3.4σ (χ² 14.96 on 2) | +0.125: FAIL, 13.8σ |
+| a reading, not scored: F1 star by star, equal masses | +0.042, +0.117: would read PASS (χ² 4.45 on 2) | +0.125: FAIL, 13.8σ |
+| a reading, not scored: F1 with the pair's own field only | +0.016, +0.259 | +0.886 |
+| the author's zones as printed: Newtonian at the Sun, ratio 1 | 0, 0: the status quo's answer, FAIL 9.4σ | 0: the status quo's answer, PASS |
+
+The star-by-star reading depends on the mass ratio, which the eval does not give (two equal stars each feel half
+of G M/r² from the other, so the boost in the upper bin is 0.042 dex; with a light companion it is the flux
+integral's 0.016). I first scored that reading with equal masses, saw that its pass on Chae's analysis hung on
+the assumption, found the dipole when the Saturn eval arrived, and reported both; it was never committed as the
+row's answer. If Banik et al. are right, F1 in the Galaxy's field is excluded at the Sun with no free number, as
+MOND is, and the author's printed zones pass; if Chae is right, the printed zones fail at 9.4σ. This is item 16
+of the questions for the author.
 
 ## The vacuum term (cosmology/dark-energy-density, not counted)
 
@@ -651,26 +711,29 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 91 counted evals of the board as it stood at 20:20 PST (runs of this row alone, without
+Four numbers, on the 94 counted evals this row had answered or declined by 20:30 PST (four more had just landed) (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
   the distance ladder; K was fitted by the author to those data, so it is in-sample and could not have failed.)
 - **Firm passes that are imported: 0** in this row (in 0.1: six borrowed counted cells, the polarization
   answer and the frame-dragging rate; they are in the plus-gr row).
-- **Evals where the model's own answer fails: 11**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
+- **Evals where the model's own answer fails: 12**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
   ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
-  tests and the GHZ test (the last six are new in 0.2). Besides these: two TENSIONs (DES nodes; the KMOS3D speeds, new on 15 December), two partial
+  tests and the GHZ test (the last six are new in 0.2), and Cassini's bound on the quadrupole that the Galaxy's
+  field induces in the Sun's (new on 15 December; it is the fork's repair F1 that fails there, not the author's
+  printed law). Besides these: two TENSIONs (DES nodes; the KMOS3D speeds, new on 15 December), two partial
   answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, the uncounted
   vacuum term (TENSION), and PR-002 off the board.
 - **Firm passes that are identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept,
-  asserted or implied statement: 27 of the 28 firm passes** (the static line element: 6; null tests and
+  asserted or implied statement: 28 of the 29 firm passes** (the static line element: 6; null tests and
   kinematics: 5; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
-  the solar-system excess, the chronometers, the strong-lensing ratio; and the two supernova time-dilation evals,
-  where the answer is every expanding model's). They show that the model does not
-  contradict those measurements. None is a result of the medium. The 28th is the in-sample distance ladder.
+  the solar-system excess, the chronometers, the strong-lensing ratio; the two supernova time-dilation evals,
+  where the answer is every expanding model's; and the inverse-square law at short range, where the printed
+  fourth-order equation gives Newton's answer at every range a laboratory reaches). They show that the model does not
+  contradict those measurements. None is a result of the medium. The 29th is the in-sample distance ladder.
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 46. (28 + 2 marginal + 11 + 2 + 2 + 46 = 91.)
+- Out of scope: 47. (29 + 2 marginal + 12 + 2 + 2 + 47 = 94.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.

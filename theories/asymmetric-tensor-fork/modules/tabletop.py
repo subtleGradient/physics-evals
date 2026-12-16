@@ -245,6 +245,31 @@ def valence_term_value(inputs, ctx):
                   "valence electron needs the screening by the inner ones)")
 
 
+@observable("gravity.yukawa_strength")
+def yukawa_strength(inputs, ctx):
+    """The printed fourth-order equation has one Yukawa term, of strength -1 and of the range r_c = 2 G M / c^2 of the source.
+
+    "nabla^2 Phi - r_c^2 nabla^4 Phi = 4 pi G rho_dyn" (P L813) has the point solution
+    Phi = -(G M / r)(1 - exp(-r / r_c))  (derivations/FIELD_EQUATION.md, Result 6): Newton's potential times
+    [1 + alpha exp(-r / lambda)] with alpha = -1 and lambda = r_c.  The author fixes the range: "substituting the
+    mass limit extracts the Schwarzschild radius (r_c = 2GM/c^2)" (P L815).  For a laboratory body of a kilogram
+    that is 1.5e-27 m; the test bodies of a torsion balance are lighter.  So at every range a laboratory can
+    reach the summed strength is zero, and the law is Newton's inverse square.  Since version 0.2 the galaxy
+    law (F1) does not enter either: in the laboratory the total Newtonian field is the Earth's, 1e11 times a0,
+    and the departure from Newton is exp(-sqrt(g/a0))."""
+    reach = 2.0 * ctx.constants["G"] * 1.0 / ctx.constants["c"] ** 2            # metres, for a source of one kilogram
+    asked = inputs["range_m"]
+    strength = lambda value: -1.0 if float(value) <= reach else 0.0
+    return {"yukawa_strength": [strength(value) for value in asked] if isinstance(asked, (list, tuple)) else strength(asked)}
+
+
+@observable("matterwave.newton_constant")
+def matter_wave_newton_constant(inputs, ctx):
+    raise Abstain("out of scope: the manuscripts print no wave equation for an atom (no de Broglie relation, no Schroedinger equation), so nothing "
+                  "gives the phase of a matter wave in a gravitational field; that atoms fall as bulk matter does is asserted (P L573), "
+                  "and an answer 'the same G' from that sentence alone would restate the status quo's")
+
+
 @observable("atom.fine_structure_interval")
 def fine_structure_interval(inputs, ctx):
     raise Abstain("out of scope: no statement on atoms with more than two electrons, and no spin-orbit coupling (the printed levels depend on n "

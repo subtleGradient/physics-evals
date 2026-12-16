@@ -137,6 +137,30 @@ class TimeDilation(unittest.TestCase):
         self.assertEqual(cosmology.time_dilation({"z_min": 0.1, "z_max": 1.2}, context(outputs=["stretch_exponent"]))["stretch_exponent"], 1.0)
 
 
+class SystemInAField(unittest.TestCase):
+    def test_limits_of_the_flux_integral_and_of_the_literal_pair_law(self):
+        import galaxies
+        import medium
+        external = 1.4
+        logslope = (math.log(float(medium.nu(external * 1.0001))) - math.log(float(medium.nu(external / 1.0001)))) / (2.0 * math.log(1.0001))
+        weak = float(medium.nu(external)) * (1.0 + logslope / 3.0)            # nu_e (1 + K_e / 3)
+        self.assertAlmostEqual(galaxies.field_boost(1e-4, external) / weak, 1.0, places=5)
+        self.assertAlmostEqual(galaxies.field_boost(3.0, 1e-12), float(medium.nu(3.0)), places=6)
+        for fraction in (0.5, 0.1, 1e-9):                                     # the literal law has the same weak limit
+            self.assertAlmostEqual(galaxies.pair_boost(1e-4, external, fraction) / weak, 1.0, places=5)
+        self.assertAlmostEqual(galaxies.pair_boost(0.6, external, 1e-12) / galaxies.field_boost(0.6, external), 1.0, places=5)
+        # two equal stars with no Galaxy each feel half of G M / r^2: the literal law depends on the mass ratio
+        self.assertAlmostEqual(galaxies.pair_boost(3.0, 1e-12, 0.5), float(medium.nu(1.5)), places=5)
+        self.assertAlmostEqual(galaxies.newtonian_equivalent(2.0) * float(medium.nu(galaxies.newtonian_equivalent(2.0))), 2.0, places=9)
+
+    def test_quadrupole_integral(self):
+        import galaxies
+        self.assertAlmostEqual(galaxies.quadrupole_integral(1.0, 2000) / galaxies.quadrupole_integral(1.0, 8000), 1.0, places=6)
+        self.assertGreater(galaxies.quadrupole_integral(1.0), 0.0)            # extra force away from the Sun along the axis
+        # a strong field leaves only the neighbourhood of the point where the two Newtonian fields cancel
+        self.assertLess(abs(galaxies.quadrupole_integral(400.0)), galaxies.quadrupole_integral(1.0) / 100.0)
+
+
 class ComparisonRow(unittest.TestCase):
     def test_plus_gr_manifest_is_in_step_with_the_fork(self):
         import yaml

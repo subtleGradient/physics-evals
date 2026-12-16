@@ -1,7 +1,7 @@
 # Table-top electromagnetism, mechanics and gamma rays (0.2).  Nothing is borrowed.  The answers given are Maxwell's
 # and Newton's, reached from statements the manuscripts make; they add nothing to the status quo.  Where the
 # manuscripts are silent the observable is declared with the reason.
-constants: [c, e, h, m_e, m_p]
+constants: [c, e, h, m_e, m_p, G]
 observables:
   em.propagation_delay:
     status: derived
@@ -98,6 +98,16 @@ observables:
     note: >
       h c / (e wavelength) of the resonance line.  The status quo's answer, written knowing that it passes; it adds
       nothing.  The frozen original row does not answer this eval.
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/tabletop.py
+    from:
+      - "the printed fourth-order equation, nabla^2 Phi - r_c^2 nabla^4 Phi = 4 pi G rho, with the author's r_c = 2GM/c^2"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L813-L815
+    note: >
+      one Yukawa term of strength -1 and range r_c (derivations/FIELD_EQUATION.md, Result 6); r_c is 1.5e-27 m for
+      a kilogram, so the summed strength at any laboratory range is zero: Newton's answer in the tested window.
+  matterwave.newton_constant: {status: postulated, module: modules/tabletop.py, note: "abstains: gravity is stated, a wave equation for the atom is not (no de Broglie relation, no Schroedinger equation in the manuscripts); the eval asks rows to answer only with both"}
   atom.valence_term_value: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
   atom.fine_structure_interval: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons and no spin-orbit coupling (the Dirac equation is a roadmap entry, P#L2263)"}
   atom.lande_g: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta of an atom's electrons"}

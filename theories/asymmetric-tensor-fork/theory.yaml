@@ -94,6 +94,13 @@ charges:
       the same BAO data was known to me when I chose
   - bits: 1
     reason: >
+      0.2, 15 December: for a bound system inside a galaxy's field F1 is completed to the field equation of
+      quasi-linear MOND, div g = div[nu(|g_N|/a0) g_N] (Milgrom 2010), an import with the same spherical limit; one
+      choice between the two known completions (this one and the Bekenstein-Milgrom equation, which differ by about a
+      per cent here), made after the wide-binary and Cassini numbers were known.  It adds no pass: the counted cell it
+      fills fails.
+  - bits: 1
+    reason: >
       0.2: of the two printed dynamics that disagree about radiation (eq. 29 on the printed tensor: none; the scalar
       wave of P L773-L830: one sixth of Einstein's power) the cells carry the second.  Both fail; the choice was made
       knowing the binary-pulsar data.

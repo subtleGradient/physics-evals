@@ -8,6 +8,7 @@ packs:            # default for every eval of a pack not named below
   particle: D
   matter: D
 evals:
+  cross/big-g-matter-wave: D
   atomic/fine-structure-constant: C
   atomic/proton-electron-mass-ratio: C
   atomic/helium-ionization: D
@@ -42,6 +43,7 @@ evals:
   dynamics/double-pulsar-post-keplerian: D
   dynamics/gw170817-shapiro-delay: B
   dynamics/llr-nordtvedt: B
+  dynamics/saturn-external-field-quadrupole: author
   dynamics/preferred-frame-gravity: D
   electromagnetism/blackbody-radiation-constants: D
   electromagnetism/cathode-rays-thomson-1897: C
@@ -55,6 +57,8 @@ evals:
   galaxies/kmos3d-peak-speed: author
   galaxies/lensing-btfr: author
   galaxies/lensing-circular-velocity: author
+  galaxies/wide-binaries-banik2024: author
+  galaxies/wide-binaries-chae2023: author
   galaxies/sparc-btfr: B
   galaxies/sparc-outer-from-inner: B
   galaxies/sparc-rotation-curves: B
