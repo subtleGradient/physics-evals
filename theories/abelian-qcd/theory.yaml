@@ -42,5 +42,14 @@ observables:
       C_F = 1, C_A = 0 (nothing to commute with), T_F = number of colours; computed by the status quo's routine
       for Casimirs (borrowed) from this theory's generator.  In the normalization T_F = 1/2 that OPAL's fit
       uses, C_F = 1/6.
+  jets.three_jet_fraction_scaling:
+    status: postulated
+    module: modules/jets.py
+    borrows: status-quo
+    from: ["one generator, the unit matrix on the quark colours", "the one-loop beta function of a gauge theory (textbook formula, adopted, not re-derived here) with C_A = 0: vacuum polarization by five flavours of three colours"]
+    note: >
+      the status quo's lowest-order calculation (borrowed) with C_F = 1, C_A = 0, T_F = 3: the reference fraction
+      fixes the coupling, which then grows with energy.  From 34.6 GeV the one-loop coupling diverges before the
+      Z mass for every resolution asked; there the row declines.
 references:
   - "ALEPH Collaboration, Phys. Lett. B 284 (1992) 151 (HEPData ins333127); DELPHI Collaboration, Phys. Lett. B 255 (1991) 466 (HEPData ins301659): four-jet events against the abelian model"

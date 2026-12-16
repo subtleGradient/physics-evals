@@ -10,6 +10,8 @@ closed forms and tests gauge invariance.
 
 Momenta are arrays of shape (n, 4), components (E, px, py, pz), in units of the centre-of-mass energy.
 """
+import functools
+
 import numpy as np
 
 _PAULI = (np.array([[0, 1], [1, 0]], dtype=complex), np.array([[0, -1j], [1j, 0]]), np.array([[1, 0], [0, -1]], dtype=complex))
@@ -51,10 +53,19 @@ def quark_antiquark_boson(p_quark, p_antiquark, k, spin, g_v=1.0, g_a=0.0):
     else:
         raise ValueError("spin must be 0 or 1")
     total = 0.0
+    out_quark, out_antiquark = slash(p_quark), slash(p_antiquark)
     for vertex, weight in emissions:
         for current in neutral_current(g_v, g_a):
             amplitude = vertex @ near_quark @ current / d_quark - current @ near_antiquark @ vertex / d_antiquark
-            total = total + weight * np.einsum("...aa->...", slash(p_quark) @ amplitude @ slash(p_antiquark) @ bar(amplitude)).real
+            total = total + weight * np.einsum("...ab,...ba->...", out_quark @ amplitude, out_antiquark @ bar(amplitude)).real
+    return total
+
+
+def quark_antiquark(p_quark, p_antiquark, g_v=1.0, g_a=0.0):
+    """Spin-summed squared amplitude of (gamma*, Z) -> q qbar with the same normalization."""
+    total = 0.0
+    for current in neutral_current(g_v, g_a):
+        total = total + np.einsum("...aa->...", slash(p_quark) @ current @ slash(p_antiquark) @ bar(current)).real
     return total
 
 
@@ -78,6 +89,22 @@ def three_jet_density(x1, x2, spin, g_v=1.0, g_a=0.0):
     p1, p2, p3 = planar_momenta(x1, x2)
     return (quark_antiquark_boson(p1, p2, p3, spin, g_v, g_a) + quark_antiquark_boson(p1, p3, p2, spin, g_v, g_a)
             + quark_antiquark_boson(p2, p3, p1, spin, g_v, g_a))
+
+
+@functools.lru_cache(maxsize=None)
+def three_jet_integral(y_cut, spin, points=200):
+    """Integral over the three-parton final states in which every pair has a scaled invariant mass
+    m_ij^2 / s above y_cut (three jets in the JADE algorithm), of the ratio of the q qbar boson to the
+    q qbar squared amplitude.  The three-jet fraction at lowest order is alpha C_F / (4 pi) times this:
+    three-body over two-body phase space is s dx1 dx2 / (16 pi^2), and the coupling is g^2 = 4 pi alpha."""
+    u = (np.arange(points) + 0.5) / points
+    x1 = (2 * y_cut + (1 - 3 * y_cut) * u)[:, None]                # quark energy fraction, from 2 y to 1 - y
+    x2 = (1 + y_cut - x1) + (x1 - 2 * y_cut) * u[None, :]         # antiquark, from 1 + y - x1 to 1 - y
+    weight = (1 - 3 * y_cut) * (x1 - 2 * y_cut) / points ** 2
+    p1, p2, p3 = planar_momenta(x1, x2)
+    back = np.array([[1.0, 0, 0, 1.0], [1.0, 0, 0, -1.0]]) / 2
+    ratio = quark_antiquark_boson(p1, p2, p3, spin) / quark_antiquark(back[0], back[1])
+    return float(np.sum(ratio * weight))
 
 
 # ---------------------------------------------------------------------------

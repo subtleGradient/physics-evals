@@ -8,7 +8,7 @@ axial currents at the given energy, on which a spin-0 emission depends and a spi
 import sys
 
 import numpy as np
-from pe_theory import borrow, observable
+from pe_theory import Abstain, borrow, observable
 
 tree = borrow("status-quo", "modules/qcd_tree.py")
 sys.modules.setdefault("qcd_tree", tree)
@@ -41,3 +41,8 @@ def three_jet_energy_sharing(inputs, ctx):
     couplings = current_weights(float(np.atleast_1d(inputs["sqrt_s_gev"])[0]), ctx)
     values = np.array([machinery.mean_cos_ek(float(x1), GLUON_SPIN, couplings) for x1 in np.atleast_1d(inputs["x1_mean"])])
     return {"mean_cos_ek": values}, {"sigma": {"mean_cos_ek": ctx.parameters["next_order_relative"] * values}}
+
+
+@observable("jets.three_jet_fraction_scaling")
+def three_jet_fraction_scaling(inputs, ctx):
+    raise Abstain("how the Yukawa coupling of a colour-octet scalar changes with energy was not computed for this row")

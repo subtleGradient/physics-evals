@@ -36,6 +36,13 @@ observables:
       current mixture.  The numerical result reproduces the closed form of the literature, x3^2/((1-x1)(1-x2))
       for a vector current and the same minus 2 (1 + x3) for an axial current (derivations/check_closed_form.py);
       summed over the three jets the axial term is the "-10" of the LEP papers.
+  jets.three_jet_fraction_scaling:
+    status: derived
+    module: modules/jets.py
+    note: >
+      declines.  The lowest-order three-jet rate at one energy follows from the model, but the question is how it
+      changes with energy, and the beta function of a Yukawa coupling to a colour-octet scalar (with the scalar's
+      self-couplings) was not worked out here.
 references:
   - "L3 Collaboration, Phys. Lett. B 263 (1991) 551 (HEPData ins315954): 'An alternative model with scalar gluons fails to describe the data.'"
   - "OPAL Collaboration, Z. Phys. C 52 (1991) 543 (HEPData ins317142): distributions of x2 and of the Ellis-Karliner angle"

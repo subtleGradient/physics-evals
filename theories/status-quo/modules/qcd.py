@@ -8,13 +8,14 @@ alpha_s(M_Z) C_A / pi, the generic size of a one-loop correction.
 import math
 
 import numpy as np
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 import qcd_tree
 
 COLOURS = 3
 GLUON_SPIN = 1
 GRID = 2000
+LIGHT_FLAVOURS = 5                 # quarks lighter than the beam at every energy asked here (12 GeV to 100 GeV)
 
 
 def colour_factors():
@@ -54,3 +55,36 @@ def colour_factor_ratios(inputs, ctx):
     """SU(n) with the quarks in the fundamental representation, n the number of quark colours."""
     c_f, c_a, t_f = qcd_tree.casimirs(qcd_tree.su_n_generators(int(inputs["quark_colours"])))
     return colour_factor_answers(c_f, c_a, t_f, ctx.outputs)
+
+
+def one_loop_coefficient(c_a, t_f, flavours):
+    """b0 of d alpha / d ln(mu^2) = -b0 alpha^2 for a gauge theory with massless quarks: the gluon loop
+    (11 C_A / 3) against the quark loops (4 T_F n_f / 3), over 4 pi."""
+    return (11 * c_a - 4 * t_f * flavours) / (12 * math.pi)
+
+
+def scale_three_jet_fraction(inputs, casimir, spin, allowance):
+    """The three-jet fraction at other energies from its value at a reference energy, at lowest order:
+    the reference fixes the coupling there, the one-loop beta function carries it to the other energies.
+    Returns (fractions, stated uncertainty)."""
+    c_f, c_a, t_f = casimir
+    y_cut, reference = float(inputs["y_cut"]), float(inputs["r3_ref"])
+    per_coupling = c_f * qcd_tree.three_jet_integral(y_cut, spin) / (4 * math.pi)
+    coupling = reference / per_coupling
+    log = 2 * np.log(np.atleast_1d(np.asarray(inputs["sqrt_s_gev"], dtype=float)) / float(inputs["sqrt_s_ref_gev"]))
+    running = 1 + coupling * one_loop_coefficient(c_a, t_f, LIGHT_FLAVOURS) * log
+    fraction = np.where(running > 0, per_coupling * coupling / np.where(running > 0, running, 1.0), 1.0)
+    fraction = np.minimum(fraction, 1.0)         # a fraction; beyond this the expansion has broken down
+    return fraction, allowance * np.abs(fraction - reference)
+
+
+@observable("jets.three_jet_fraction_scaling")
+def three_jet_fraction_scaling(inputs, ctx):
+    fraction, sigma = scale_three_jet_fraction(inputs, colour_factors(), GLUON_SPIN, truncation(ctx))
+    return {"r3": fraction}, {"sigma": {"r3": sigma}}
+
+
+@observable("hadron.glueball_mass")
+def glueball_mass(inputs, ctx):
+    raise Abstain("QCD fixes the glueball masses only through lattice simulation, which is not run in this repository; "
+                  "the row lattice-qcd carries the published results")

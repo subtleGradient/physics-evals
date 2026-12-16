@@ -1,0 +1,63 @@
+id: particle/three-jet-rate-running
+title: "Does the strong coupling fall with energy?  Three-jet fractions from 22 to 91 GeV (JADE 1988, OPAL 1990)"
+question: >
+  Cluster the hadrons of an electron-positron annihilation into jets until every pair of jets has an invariant
+  mass squared above the fraction y_cut of the squared collision energy.  At 34.6 GeV a measured fraction of the
+  events then has exactly three jets.  What is that fraction, at the same y_cut, at 22, 30, 38 and 44 GeV, and at
+  the Z mass?  A coupling that does not change with energy gives the same fraction everywhere.
+observable: jets.three_jet_fraction_scaling
+inputs:
+  y_cut: jet resolution of the JADE algorithm (smallest scaled pair mass squared m_ij^2/s of resolved jets)
+  sqrt_s_ref_gev: the reference energy, GeV (34.6)
+  r3_ref: fraction of hadronic events with exactly three jets at the reference energy and this y_cut (measured, JADE)
+  sqrt_s_gev: energies at which the fraction is asked, GeV (array)
+outputs:
+  r3:
+    unit: "1"
+    meaning: fraction of hadronic events with exactly three jets at each energy, same algorithm and y_cut
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Published errors, plus the published error of the reference fraction carried to every target of the case in
+    proportion (a common term in the covariance).  The sixteen cases are not independent: the eight resolutions
+    reclassify the same events, so the forty numbers hold roughly five energies' worth of information, and the
+    OPAL case of a resolution shares its reference with the JADE case.  Hence a band in chi-squared per point and
+    not a p-value.  Fixed before any theory was run through the harness.
+holdout_fraction: 0.0
+split_note: nothing is offered for fitting; the reference fraction is an input of every case
+probes:
+  jitter: {inputs: [r3_ref, sqrt_s_gev], rel: 0.001, cases: 4}
+data:
+  - path: data/hepdata-qcd-jets/ins263579_JADE_1988_Table-2.json
+    sha256: 95f023669a23f49ab2cc692deb84ebca750f5102b9100ab47f172314d2da995b
+    source: "HEPData record ins263579, Table 2; byte-identical to the file under ~/Uploads/03_hepdata-gluons-jets-alphas"
+    cite: "JADE Collaboration (S. Bethke et al.), Experimental investigation of the energy dependence of the strong coupling strength, Phys. Lett. B 213 (1988) 235"
+  - path: data/hepdata-qcd-jets/ins283783_OPAL_1990_Table-1.json
+    sha256: b20bfb2a10be18c3f914d45037070d73fe56b1e29d1623a5b296c66db8ae8a52
+    source: "HEPData record ins283783, Table 1; same"
+    cite: "OPAL Collaboration (M. Z. Akrawy et al.), A study of jet production rates and a test of QCD on the Z0 resonance, Phys. Lett. B 235 (1990) 389"
+theory_laden:
+  - "Jets are defined by an algorithm (JADE's: merge the pair with the smallest scaled invariant mass until all
+    are above y_cut).  The fractions are corrected for detector acceptance, resolution and initial-state photons,
+    not for the step from hadrons to partons: they are properties of the hadrons.  A theory that speaks of
+    quarks and gluons must assume that the jets follow them."
+  - "The step from partons to hadrons changes the fractions by an amount that itself falls with energy (roughly
+    as 1/sqrt(s)).  Part of the measured fall from 22 to 44 GeV may be this and not a change of the coupling.
+    JADE state that at these resolutions the effect is small; the paper is not on this machine and the size is
+    not known here.  This favours any theory whose coupling falls."
+  - "OPAL's algorithm is 'based on that introduced by the JADE Collaboration' (the record's words); the details of
+    the recombination may differ.  The step from 34.6 GeV to the Z crosses two detectors."
+  - "The Z cases take the reference from JADE and the target from OPAL; between 44 and 91 GeV the b quark's share of
+    the events changes (Z couplings), which the eval ignores."
+  - "Error model as in scoring.note.  The values of the JADE table are taken as per cent (the record's header does
+    not say so; 52.5 cannot be a fraction)."
+status_quo_note: >
+  In QCD the three-jet fraction is, at lowest order, the coupling times a number that depends on y_cut alone, and
+  the coupling falls logarithmically with energy because gluons carry colour (the gluon loop outweighs the quark
+  loops).  The module fixes the coupling from the reference fraction and runs it at one loop.  The next order and
+  hadronization are not computed.
+selected_for: [status-quo, abelian-qcd]
+era: modern
+era_note: "asymptotic freedom was predicted in 1973; the fall of the three-jet rate with energy was shown at PETRA in 1988 and at LEP in 1990"

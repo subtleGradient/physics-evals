@@ -22,3 +22,23 @@ observables:
     note: >
       C_F, C_A and T_F from the generalized Gell-Mann matrices, which the module constructs (sum of T^a T^a, the
       trace of T^a T^b, the structure constants from the commutators).  Exact group theory: no uncertainty.
+  jets.three_jet_fraction_scaling:
+    status: postulated
+    module: modules/qcd.py
+    from: ["the QCD Lagrangian at tree level for the three-parton rate (modules/qcd_tree.py)",
+           "the one-loop beta function of a gauge theory, b0 = (11 C_A - 4 T_F n_f) / (12 pi) (Gross and Wilczek, Politzer 1973), adopted as a formula: the loop integral is not redone in this repository, hence 'postulated'; the Casimirs of SU(3) are computed, five flavours"]
+    approximation: >
+      lowest order: the fraction is the coupling times an integral over the three-parton density, so the reference
+      fraction fixes an effective coupling (about 0.2 at 34.6 GeV, larger than alpha_s because it absorbs the next
+      order), which is run at one loop.  Partons for jets.  The stated uncertainty is alpha_s(M_Z) C_A / pi times
+      the predicted change of the fraction; hadronization is not covered by it.
+    note: >
+      alpha_s_mz is used only for the size of the stated uncertainty; the answer is fixed by the reference
+      fraction of the request.
+  hadron.glueball_mass:
+    status: derived
+    module: modules/qcd.py
+    note: >
+      declines.  Bound states of gluons follow from QCD, but their masses are not accessible to perturbation
+      theory; the published lattice results are carried by the row lattice-qcd (kind status-quo-part), typed with
+      page references, and are not copied into the status quo.
