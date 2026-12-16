@@ -66,12 +66,14 @@ def inputs_of(level, mass):
 def build(ctx):
     limit, limit_unc, levels = valence_levels(ctx)
     mass = nuclear_mass_u(ctx)
-    cases, probes = [], []
+    cases, low_l, high_l = [], [], []
     for level in levels:
         inputs = inputs_of(level, mass)
         if not level["measured"]:
-            if level["n"] <= 8 and len(level["j"]) == 1 and len(probes) < 8:
-                probes.append({"inputs": inputs})       # interpolated by the database: asked, not scored
+            # interpolated by the database: asked, not scored (four levels with l <= 3, four with l >= 4)
+            bucket = low_l if level["l"] <= 3 else high_l
+            if level["n"] <= 14 and len(level["j"]) == 1 and len(bucket) < 4:
+                bucket.append({"inputs": inputs})
             continue
         ground = level["level_ev"] == 0.0
         label = f"{level['n']}{L_LETTERS[level['l']]}" + "".join(f"_{int(2 * j)}/2" for j in sorted(level["j"]))
@@ -82,4 +84,4 @@ def build(ctx):
             "sigma": {"term_value_ev": limit_unc if ground else math.hypot(limit_unc, level["unc_ev"])},
             "meta": {"label": label, "level_ev": level["level_ev"], "level_unc_ev": level["unc_ev"], "j_values": sorted(level["j"])},
         })
-    return {"cases": cases, "probe_inputs": probes}
+    return {"cases": cases, "probe_inputs": low_l + high_l}

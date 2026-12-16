@@ -1,0 +1,48 @@
+name: rydberg-1890
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  Rydberg's formula of 1890 for the series of the alkali spectra: term value = N0 / (n - delta)^2, N0 universal,
+  delta one constant per series.  An empirical rule with no mechanism; it organized the spectra a generation
+  before there was a theory of them.  Here: four constants (s, p, d, f series of sodium) fitted on the dev split
+  of atomic/sodium-term-values, N0 taken as today's Rydberg energy.  The formula is Rydberg's; the fitted numbers
+  are this repository's.  Kept as the calibration row of that eval: what four fitted numbers do, next to
+  calculations that have none.  It gives both levels of a doublet the same energy.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, e]
+parameters:
+  - name: defect_s
+    value: 1.365
+    status: fitted
+    fitted_on: [atomic/sodium-term-values (dev split)]
+    note: "derivations/fit_defects.py: 1.36458 from 8 levels; level by level it runs from 1.349 (3s) to 1.373"
+  - name: defect_p
+    value: 0.8617
+    status: fitted
+    fitted_on: [atomic/sodium-term-values (dev split)]
+    note: "derivations/fit_defects.py: 0.86168 from 9 levels"
+  - name: defect_d
+    value: 0.0121
+    status: fitted
+    fitted_on: [atomic/sodium-term-values (dev split)]
+    note: "derivations/fit_defects.py: 0.01206 from 7 levels"
+  - name: defect_f
+    value: 0.0014
+    status: fitted
+    fitted_on: [atomic/sodium-term-values (dev split)]
+    note: "derivations/fit_defects.py: 0.00136 from 4 levels"
+observables:
+  atom.valence_term_value:
+    status: fitted
+    module: modules/series.py
+    note: one fitted constant per series; no derivation.  Declines the g series (one measured level).
+claims:
+  source: our construction from Rydberg's formula; an empirical rule has no claims about the world beyond its formula
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+references:
+  - "J. R. Rydberg, Recherches sur la constitution des spectres d'emission des elements chimiques, Kongl. Svenska Vetenskaps-Akademiens Handlingar 23, no. 11 (1890) (from memory; not in the uploads)"

@@ -37,8 +37,8 @@ probes:
   jitter: {inputs: [nuclear_charge, nuclear_mass_u], rel: 0.001, cases: 4}
 probes_note: >
   The charge of the nucleus is moved by a part in a thousand with the ten core electrons kept: any calculation
-  responds (the net charge seen from far away changes by one per cent).  Four levels that the database gives
-  only by interpolation (6g, 6h) are asked and not scored.
+  responds (the net charge seen from far away changes by one per cent).  Eight levels that the database gives
+  only by interpolation (four with l <= 3, four of 6g and 6h) are asked and not scored.
 data:
   - path: data/nist-asd-spectra/levels/Na_I_levels_eV_lande-g.csv
     sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
