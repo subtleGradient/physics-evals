@@ -117,6 +117,8 @@ mechanics' module, borrowed from `status-quo` and flagged, on the same rule that
 relativity's cells: string theory is a quantum theory and does not modify quantum mechanics. Nothing there is a
 prediction of string theory.
 
+**The swampland conjecture now has a row of its own.** [string-swampland](../string-swampland/README.md) takes the one slope the paper derives (the square root of 3/2, its Eq. 2.14) and puts the resulting rolling-field cosmology against the distance data: jointly 18.8 in chi-squared worse than flat Lambda-CDM. Its README also gives this board's own range for the conjecture's constant, 0.41 < c < 0.98 at 95%, with a cosmological constant (c = 0) disfavoured at about 2.7 standard deviations. The statement earlier in this README that the conjecture 'is not implemented' is superseded by that row.
+
 ## Changelog
 
 - 0.3 (2026-12-15): `invokes` and `stances` with page citations from the upload folder; the swampland citation

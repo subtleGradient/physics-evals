@@ -1,0 +1,38 @@
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
+  slope sqrt(3/2) (the row):  Omega_m = 0.2808  H0 = 67.630   chi2 = 136.76
+  declared (rounded): Omega_m = 0.28, H0_km_s_mpc = 67.68   (chi2 rises by 0.027)
+
+scan of the slope (Omega_m and H0 refitted at each; 0 is flat Lambda-CDM):
+  slope = 0.0000   Omega_m = 0.2950  H0 = 68.846   chi2 =   117.97   w today = -1.000
+  slope = 0.2000   Omega_m = 0.2945  H0 = 68.836   chi2 =   117.08   w today = -0.994
+  slope = 0.4000   Omega_m = 0.2930  H0 = 68.800   chi2 =   114.72   w today = -0.975
+  slope = 0.5000   Omega_m = 0.2919  H0 = 68.769   chi2 =   113.27   w today = -0.961
+  slope = 0.6000   Omega_m = 0.2906  H0 = 68.723   chi2 =   111.91   w today = -0.943
+  slope = 0.7000   Omega_m = 0.2891  H0 = 68.659   chi2 =   110.93   w today = -0.922
+  slope = 0.8000   Omega_m = 0.2875  H0 = 68.570   chi2 =   110.76   w today = -0.898
+  slope = 0.9000   Omega_m = 0.2857  H0 = 68.446   chi2 =   111.95   w today = -0.870
+  slope = 1.0000   Omega_m = 0.2839  H0 = 68.277   chi2 =   115.29   w today = -0.837
+  slope = 1.1000   Omega_m = 0.2823  H0 = 68.044   chi2 =   121.83   w today = -0.801
+  slope = 1.2247   Omega_m = 0.2808  H0 = 67.630   chi2 =   136.76   w today = -0.751
+  slope = 1.4000   Omega_m = 0.2811  H0 = 66.701   chi2 =   178.24   w today = -0.669
+  lowest chi2 of the scan: 110.76;  chi2 - lowest: 0.00: +7.21, 0.20: +6.32, 0.40: +3.96, 0.50: +2.51, 0.60: +1.15, 0.70: +0.17, 0.80: +0.00, 0.90: +1.19, 1.00: +4.53, 1.10: +11.07, 1.22: +26.00, 1.40: +67.48
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      6.90  dof =    15   fitted on this
+  cosmology/cosmological-constant-magnitude not answered
+  cosmology/des-dovekie                  chi2 =   1634.03  dof =  1819   no fitted number enters (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     18.73  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1638.77  dof =  1828   no fitted number enters (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     21.76  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     17.55  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =     23.12  dof =    12   fitted on this
+  cosmology/desi-dr2-bao-absolute        chi2 =    150.29  dof =    13   out of sample (uncounted)
+  cosmology/pantheonplus                 chi2 =   1407.73  dof =  1589   no fitted number enters (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     31.74  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    chi2 =      0.11  dof =     1   fitted on this
+  cosmology/sdss-eboss-bao               chi2 =     10.90  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =     31.55  dof =     4   fitted on this
+  cosmology/supernova-time-dilation      not answered
+  cosmology/tolman-surface-brightness    not answered
+  cosmology/union3-nodes                 chi2 =     21.85  dof =    21   no fitted number enters (uncounted)
