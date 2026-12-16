@@ -1,7 +1,8 @@
-# evals/mechanics — the tables of the Principia (before 1800)
+# evals/mechanics — mechanics and gravitation before 1800
 
 Three evals on numbers printed in Newton's *Principia* (third edition, 1726, in Motte's translation;
-Project Gutenberg ebook 76404, in the owner's uploads). They are the oldest measurements on the board, and they
+Project Gutenberg ebook 76404, in the owner's uploads), and one, added by another helper, on Cavendish's
+weighing of the Earth (1798). They are the oldest measurements on the board, and the three from the *Principia*
 are here for two reasons: the board should be able to rank the rivals of 1687 as well as those of today, and
 each eval asks something the modern packs do not.
 
@@ -15,7 +16,7 @@ each eval asks something the modern packs do not.
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). The typed numbers, with the line of the
 source for each, are in [data/principia/](../../data/principia/PROVENANCE.md).
 
-## What the pack can and cannot show
+## What the three evals from the Principia can and cannot show
 
 - The book prints no errors. Every error model here is ours, was written into the eval before any theory was run,
   and is derived from numbers in the same pages (the disagreement between observers; the spread of the quoted

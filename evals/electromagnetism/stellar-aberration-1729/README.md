@@ -1,5 +1,9 @@
 # electromagnetism/stellar-aberration-1729
 
+**Both numbers are second-hand**: the light-time as Newton reports it in the *Opticks*, the angle as Lodge gives it
+in a lecture of 1893. Roemer's and Bradley's papers are not on this machine. The eval is a consistency test of one
+against the other at 7 %.
+
 **What is asked.** Light takes seven or eight minutes from the Sun to the Earth (Roemer, from the eclipses of
 Jupiter's moons, as Newton reports it). The Earth goes round the Sun in a year. By how much is a star at right
 angles to the Earth's motion displaced from its mean place? Measured by Bradley in 1729, as Lodge reports it:

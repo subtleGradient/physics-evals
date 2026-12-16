@@ -22,6 +22,10 @@ chi-squared per degree of freedom a little above 1, a PASS that the two low dete
 at Weber's own constant, larger by the square root of two, would miss by 35 %; nobody proposed that, and no such
 row is added.
 
+**What the cell tests today.** In the SI since 2019 the equality is built into the units that are handed to a
+theory: the cell tests whether a row identifies light with the electromagnetic wave, at the 5 % of the 1869
+measurements, and nothing finer.
+
 **Who is favoured.** Maxwell's theory, by Maxwell's selection of the "principal results". The eval could have
 failed in 1869; for a modern row that contains Maxwell's equations it cannot, because the two quantities are
 the same quantity there.
