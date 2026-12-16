@@ -88,3 +88,6 @@ registries only.
 | `triboelectric.charge_density` | [matter](matter/OBSERVABLES.md) | matter/triboelectric-polymers, matter/triboelectric-series |
 | `optics.metal_index_extrapolation` | matter (used by the eval; not yet a row in [matter/OBSERVABLES.md](matter/OBSERVABLES.md)) | matter/drude-metals |
 | `cosmo.time_dilation` | [cosmology](cosmology/OBSERVABLES.md) | cosmology/supernova-time-dilation |
+| `gravity.inverse_square_deviation_range` (inputs `strength_alpha`, `separation_min_m`, `separation_max_m`, `range_scan_min_m`, `range_scan_max_m`; output `range_m`) | gravity (not yet a row in [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md)) | gravity/inverse-square-short-range |
+| `gravity.graviton_mass` (input `hubble_constant_km_s_mpc`; output `graviton_mass_ev`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/graviton-mass-bound |
+| `binary.gravity_boost` (inputs `external_acceleration_m_s2`, `separation_max_kau`; output `gravity_boost`) | galaxies (not yet a row in [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md)) | galaxies/wide-binaries |
