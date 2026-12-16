@@ -1,0 +1,21 @@
+# K-alpha X-ray lines (evals/atomic/xray-k-lines): Dirac orbitals in a Thomas-Fermi potential.  Owner: pk-gamma.
+# Additive; no parameter.
+constants: [alpha, m_e, c, e]
+observables:
+  atom.k_alpha_xray:
+    status: derived
+    module: modules/atomic_xray.py
+    from: ["Dirac equation for one electron in a central potential",
+           "the statistical (Thomas-Fermi) model of the other electrons, with the Fermi-Amaldi factor (Z - 1)/Z",
+           "the energy of a vacancy is minus the orbital energy (no relaxation)"]
+    approximation: >
+      a statistical potential in place of the self-consistent field: no exchange, no shell structure, no
+      relaxation around the vacancy, no Breit interaction, no radiative corrections, point nucleus.  The
+      consensus calculation (Dirac-Fock with those corrections; the 'theoretical' column of the NIST table)
+      is good to about 1 eV and is not implemented.
+    note: >
+      K-alpha-1 = e(2p3/2) - e(1s1/2), splitting = e(2p3/2) - e(2p1/2), orbital energies found numerically
+      (the solver reproduces the exact Coulomb levels to 1e-9 when the screening is switched off:
+      derivations/atomic_xray_checks.py).  The stated sigma is the change when the self-interaction factor is
+      dropped; it was fixed before the answers were compared with the data and covers that ambiguity only.
+      Declines below neon.

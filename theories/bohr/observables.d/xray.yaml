@@ -1,0 +1,12 @@
+# K-alpha X-ray lines (evals/atomic/xray-k-lines).  Owner: pk-gamma.  Additive; no parameter.
+observables:
+  atom.k_alpha_xray:
+    status: derived
+    module: modules/xray.py
+    from: [Coulomb attraction of the bare nucleus, quantized angular momentum, frequency condition]
+    approximation: >
+      the other electrons of the atom are ignored (no screening), so the line comes out too high in light
+      elements; no relativity, so too low in heavy ones; infinitely heavy nucleus
+    note: >
+      E = (3/4) Ry Z^2; the doublet splitting is zero (one energy per orbit number).  Moseley's Z - 1 is a
+      fitted number and belongs to the row 'moseley'.

@@ -1,0 +1,31 @@
+name: moseley
+version: "0.1"
+kind: historical
+summary: >
+  Moseley's law of 1913-14: the frequency of the K-alpha X-ray line of an element is (3/4) of the Rydberg
+  frequency times (Z - 1)^2, Z being the place of the element in the periodic table.  It identified Z with
+  the charge of the nucleus, put cobalt before nickel, and left gaps for the elements then unknown.  Read
+  with Bohr's theory it is a jump between the second and first orbits around a nucleus screened by one
+  unit of charge; the one unit is a number fitted to the measured lines.  It says nothing else.
+command: [python3, main.py]
+constants: [alpha, m_e, c, e]
+parameters:
+  - name: k_alpha_screening
+    value: 1.0
+    status: fitted
+    fitted_on: [atomic/xray-k-lines]
+    note: >
+      the constant subtracted from Z; Moseley chose 1 because it made sqrt(frequency) a straight line through
+      the origin of his plot.  It was fitted to his own K-alpha wave-lengths of 1913-14 (aluminium to gold),
+      earlier measurements of the very lines that atomic/xray-k-lines asks about, so the cell is in-sample.
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "an empirical law for line frequencies"}
+observables:
+  atom.k_alpha_xray:
+    status: fitted
+    module: modules/xray.py
+    from: ["Bohr's frequency condition between the orbits n = 2 and n = 1", "a nuclear charge reduced by a fitted screening constant"]
+    note: "(3/4) Ry (Z - 1)^2 for K-alpha-1; declines the doublet splitting (the law has one line per element)."
+references:
+  - "H. G. J. Moseley, The high-frequency spectra of the elements, Phil. Mag. 26, 1024 (1913) and 27, 703 (1914) (from memory, unchecked: the papers are not in the uploads)"

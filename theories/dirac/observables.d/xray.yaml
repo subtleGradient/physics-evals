@@ -1,0 +1,10 @@
+# K-alpha X-ray lines (evals/atomic/xray-k-lines).  Owner: pk-gamma.  Additive; no parameter.
+observables:
+  atom.k_alpha_xray:
+    status: derived
+    module: modules/xray.py
+    from: [Dirac equation, static Coulomb field of the bare point nucleus]
+    approximation: >
+      one electron: the other electrons of the atom are ignored (no screening), so both answers are too high
+      (the line by 20 % in magnesium and 4 % in lead, the splitting by more); infinitely heavy point nucleus
+    note: "K-alpha-1 = E(2, 3/2) - E(1, 1/2); splitting = E(2, 3/2) - E(2, 1/2), exact Coulomb levels"

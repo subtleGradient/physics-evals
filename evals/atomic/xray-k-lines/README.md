@@ -36,6 +36,32 @@ corrections can pass; the table's own "theoretical" column is such a calculation
 measurements to about 1 eV. No row here attempts it. So the strict verdict of every row is expected to
 be FAIL, and closeness, graded on the logarithm of the energy, carries the ranking.
 
+## Standings (2026-12-15)
+
+Every row fails the strict verdict by many orders of magnitude, as expected; the table gives what each
+gets wrong, in per cent of the measured value.
+
+| row | closeness | K-alpha-1: Mg, Fe, Mo, W, U | splitting: Mg, Fe, Mo, W, U | what it is |
+|---|---|---|---|---|
+| status-quo | 52 % | −7.1, −3.7, −2.0, −0.3, +0.6 | +18, −9, −1.6, +1.1, +2.6 | Dirac orbitals in a Thomas-Fermi potential; no fitted number; flagged approximate |
+| dirac | 28 % | +17, +9, +6, +4.4, +4.3 | +276, +63, +43, +25, +21 | one electron and the bare nucleus: no screening |
+| moseley | 21 % (answers the line only) | −1.5, −0.4, −1.9, −8.3, −14 | declines | (3/4) Ry (Z − 1)²; the 1 is a declared fitted number, and the cell is in-sample |
+| bohr | 11 % | +17, +8, +3, −6, −12 | answers 0 | (3/4) Ry Z²: no screening, no relativity, no doublet |
+
+What the table shows:
+
+- **Screening and relativity pull in opposite directions**, and Bohr's bare formula crosses the
+  measured line near barium (Z = 56) for that reason alone.
+- **Moseley's fitted 1 is better than the status quo's calculation below krypton** (1 % against 3 to 7 %).
+  The statistical model of the atom screens the inner shells of a light atom too strongly; it has no
+  shells. Above tin the order reverses, and in tungsten and lead the parameter-free calculation is
+  within 0.3 %, where Moseley's law is 8 to 11 % low.
+- **The doublet needs relativity and screening together.** Bohr has none, Dirac with the bare nucleus
+  is high by 20 to 280 %, and the screened Dirac orbitals are within 3 % from krypton up.
+- The status quo's stated uncertainty (the change when the self-interaction correction is dropped) is
+  three to ten times smaller than its actual error. It covers one ambiguity of the model and was fixed
+  before the comparison; it is not a fair error bar and does not rescue the verdict.
+
 ## Who is favoured
 
 Rows that treat the other electrons. A one-electron formula with the bare nuclear charge is too high;
