@@ -1,0 +1,80 @@
+id: quantum/delayed-choice-single-photon-2006
+title: One photon in a 48 m two-path interferometer, the choice to recombine the paths made after it has entered (Palaiseau 2006)
+question: >
+  Light pulses from a single excited emitter are sent one at a time onto a beam splitter that opens two
+  paths 48 m long.  After a pulse has passed the beam splitter, and space-like separated from that passage,
+  a random number decides whether the two paths are recombined (closed) or kept apart (open) before two
+  detectors.  Three numbers are asked for.  (1) With the paths kept apart: how often do both detectors fire
+  on the same pulse, relative to chance, alpha = N_coincidence N_pulses / (N_1 N_2)?  (2) With the paths
+  recombined: the visibility of the interference as the path difference is varied.  (3) With the paths kept
+  apart: the visibility of any such modulation.
+observable: photon.delayed_choice_interferometer
+inputs:
+  source: '"single-emitter-pulsed": one emitter, excited once per pulse'
+  choice: '"after-entry-spacelike": open or closed is decided at random after the pulse has passed the first beam splitter, outside the light cone of that passage'
+  interferometer_length_m: length of each path (48)
+outputs:
+  anticorrelation_alpha:
+    unit: "1"
+    meaning: N_C N_T / (N_1 N_2) with the paths kept apart; 1 for independent detections, 0 if the two detectors never fire together
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+  visibility_closed:
+    unit: "1"
+    meaning: (max - min)/(max + min) of one output port's detection probability as the path difference is varied, paths recombined
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  visibility_open:
+    unit: "1"
+    meaning: the same with the paths kept apart
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error is ours: 0.1 on each of the three numbers, fixed before any theory was run.  The printed
+    errors are 0.01 on alpha, none on the closed visibility, and 0.01 on the open port probabilities.  They
+    are not used, because the measured values differ from any ideal prediction by imperfections the paper
+    describes in words only (background light of the diamond raises alpha from 0 to 0.12; imperfect overlap
+    of the beams lowers the visibility from 1 to 0.94).  With 0.1 the eval tells 0 from 1 in each of the
+    three numbers and resolves nothing finer; the verdict is therefore a band in chi-squared per degree of
+    freedom (PASS up to 2, TENSION up to 4, FAIL beyond).
+holdout_fraction: 0.0
+split_note: three typed numbers from one experiment
+counts: false
+counts_note: >
+  Shown, not counted.  The error model is an allowance set by the builder, who had read the three numbers
+  and knew that the ideal quantum answer (0, 1, 0) lies within it; with the printed errors the ideal answer
+  would fail (alpha by 12 standard deviations) for reasons that have nothing to do with the theory.
+probes_note: >
+  No jitter probe: the inputs are labels and a length on which no answer should depend.  Three numbers
+  cannot be probed; the eval is guarded by the answer scan and by reading the theory's source.
+data:
+  - path: data/jacques-2007/jacques2007.yaml
+    sha256: c620c2f43ede3e2988367169f811a95b7533ed997bff3ed98fe15a4a4aca3332
+    source: typed from arXiv:quant-ph/0610241, pages 2 and 5, with the place of each number; see data/jacques-2007/PROVENANCE.md
+    cite: "V. Jacques, E Wu, F. Grosshans, F. Treussart, P. Grangier, A. Aspect and J.-F. Roch, arXiv:quant-ph/0610241 (Science 315, 966 (2007), from memory)"
+theory_laden:
+  - "The three numbers are the paper's own reductions of counts that are not published: alpha from singles
+    and coincidence counts, the visibility from a fit of the interference curve of its Fig. 3.  The curve
+    itself is a figure and was not digitised."
+  - "The open-configuration visibility is not printed.  The paper prints detection probabilities of
+    0.50 +- 0.01 on both ports with no modulation; the target here is 0, which is our reading of that."
+  - "Error model: ours, 0.1 on each number (see scoring.note and counts_note)."
+  - "That the choice is space-like separated from the entry of the pulse is the paper's statement (timing
+    and geometry on its pages 2 and 3), not checked here.  A theory in which the random number generator
+    and the source share a past (superdeterminism) contests it."
+  - "alpha is measured with the interferometer open and the visibility with it closed, on different pulses
+    of the same source.  The paper states that alpha and the which-path parameter keep their values in the
+    delayed-choice runs."
+  - "Who is favoured by this eval existing: quantum theory.  It is the nearest thing to the double-slit
+    experiment with single quanta for which the uploads hold numbers and not only figures, and it was
+    added at the owner's request.  Each classical picture gets one of the numbers right: a classical wave
+    interferes (visibility 1) and must give alpha >= 1, as the paper itself says (p.2, Eq. 1); a particle
+    that takes one path gives alpha = 0 and no interference.  The builder knew the outcome; the rows whose
+    pass was known in advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
+status_quo_note: >
+  Quantum theory: one excitation shared between two paths gives no joint detections (alpha = 0), full
+  interference when the paths are recombined (visibility 1) and none when they are not (0), whenever the
+  choice is made.
+year: 2006
+sectors: [quantum, electromagnetism]

@@ -1,0 +1,11 @@
+# Numbers typed from V. Jacques, E Wu, F. Grosshans, F. Treussart, P. Grangier, A. Aspect and J.-F. Roch,
+# "Experimental realization of Wheeler's delayed-choice GedankenExperiment", arXiv:quant-ph/0610241
+# (file: ~/Uploads/18_arxiv-quantum-foundations-papers/quantum-eraser-delayed-choice/Jacques-2007_Wheeler-delayed-choice_quant-ph-0610241.pdf).
+# Each entry: value, printed error if any, PDF page, where on the page.  Typed by pk-quantum on 2026-12-15;
+# to be re-read by a reviewer.  The paper's interference curves themselves are a figure (Fig. 3) and are not digitised.
+anticorrelation_alpha: {value: 0.12, error: 0.01, page: 2, where: "middle column: 'We measure alpha = 0.12 +- 0.01 showing that we are indeed close to the pure single-photon regime'; alpha = N_C N_T / (N_1 N_2), Eq. (1) of the same column"}
+visibility_closed: {value: 0.94, error: null, page: 2, where: "right column: 'In the closed configuration, we observe interference with 0.94 visibility' (no error printed); also the abstract, page 1: 'a visibility of 94%'"}
+open_port_probability: {value: 0.50, error: 0.01, page: 5, where: "caption of Fig. 3, (b): 'no interference is observed and equal detection probabilities (0.50 +- 0.01) on the two output ports are measured'"}
+which_path_information_open: {lower_bound: 0.99, page: 2, where: "middle column, bottom: 'A value of parameter I higher than 0.99 is measured'; I = |(N1 - N2)/(N1 + N2)| with one path blocked; a bound, not scored"}
+interferometer_length_m: {value: 48, page: 2, where: "left column: 'a 48-meter-long polarization interferometer with two spatially separated paths'"}
+classical_wave_bound: {page: 2, where: "middle column, Eq. (1): 'Any description in which light is treated as a classical wave, like the semi-classical theory with quantized photodetectors, predicts ... alpha >= 1'"}
