@@ -6,8 +6,9 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 
 ## Foundations: Bell, GHZ, Leggett, delayed choice, the eraser
 
-Some theories in this repository say that entanglement is not real, or have no state of two particles at all.
-These evals make them answer the experiments that say otherwise. Each question is put so that a theory with no
+Some theories in this repository take the correlations of entangled systems to be carried by a local medium,
+some claim to derive them without computing a number, and most have no state of two particles at all
+([what each row says](bell-chsh/ROWS_ON_ENTANGLEMENT.md)). These evals make them answer the experiments. Each question is put so that a theory with no
 wave function can read it: two (or four) systems are prepared together, the source is described by what was
 measured on it beforehand, the analysers are set along stated directions, and the theory is asked for the
 combination of correlations or the ratio of counts that the experiment reports.
@@ -40,7 +41,7 @@ themselves.
 
 **Error model, one rule.** Where a source's characterisation is handed to the theory as an input and has an
 uncertainty, the target's error is its printed error in quadrature with that uncertainty carried to the target
-(bell-chsh, bell-munich-raw, ghz-mermin). The harness has no way to let each theory propagate an input's
+(bell-chsh, bell-human-choices, bell-munich-raw, ghz-mermin). The harness has no way to let each theory propagate an input's
 uncertainty through its own formula without calling the result the theory's own ±. The price: a theory that
 does not use the characterisation (a bound) is compared with a slightly inflated error, in its favour. The
 Leggett eval is the exception, says why, reports both treatments and is not counted; ghz-mermin reports both as
