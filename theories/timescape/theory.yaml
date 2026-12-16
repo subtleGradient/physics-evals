@@ -15,17 +15,26 @@ command: [python3, main.py]
 constants: [c, T_cmb]
 parameters:
   - name: f_v0
-    value: 0.759
+    value: 0.71
     status: fitted
-    fitted_on: ["not fitted here yet: the author's own value (Wiltshire 2007, arXiv:gr-qc/0702082, Sect. 6.3, p.37), fitted by him to the 182 supernovae of Riess et al. 2007, the first acoustic peak and the BAO scale"]
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
     note: >
-      fraction of the present volume in voids; the theory's one shape number.  RED state: the author's printed
-      value.  To be replaced by the pack's common fit (derivations/fit_cosmology.py).
+      fraction of the present volume in voids; the theory's one shape number.  Joint fit of
+      derivations/fit_cosmology.py under the pack's common rule (every counted cosmology eval the theory
+      answers): 0.710 +- 0.009.  The supernova shape evals alone give 0.856, the fit without the BAO shape 0.854;
+      it is the BAO shape (our geometric inference, see cosmo.bao) that pulls the joint value down.  The
+      authors' own values: 0.759 (Wiltshire 2007, p.37), 0.778 +0.063 -0.056 (Dam et al. 2017, Table 2 caption),
+      0.737 +- 0.029 (Seifert et al. 2024, p.4).  Output in derivations/fit_cosmology.out.
   - name: H0_km_s_mpc
-    value: 62.0
+    value: 72.0
     status: fitted
-    fitted_on: ["not fitted here yet: the author's own value (the same page: 'The global average Hubble constant takes the value H0 = 62.0 km/s/Mpc')"]
-    note: dressed Hubble constant, km/s/Mpc, as a wall observer averages it over the whole sky beyond the homogeneity scale
+    fitted_on: [cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers]
+    note: >
+      dressed Hubble constant, km/s/Mpc; the same joint fit: 72.1 +- 1.0, set almost entirely by the Cepheid
+      distance ladder.  Without the ladder the fit gives 61.8, which is the author's own printed value (62.0,
+      Wiltshire 2007, p.37): the theory as its author states it predicts an all-sky Hubble constant near 62
+      and fails the ladder at 11 sigma (the RED commit of this row shows that state).  The fitted value here
+      follows the pack's rule, as for every other row, and is kinder to the theory than its author.
 observables:
   cosmo.distance_modulus:
     status: derived
