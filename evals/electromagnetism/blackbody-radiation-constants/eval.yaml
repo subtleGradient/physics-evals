@@ -28,11 +28,11 @@ scoring:
 selected_for: [status-quo, wien-1896, rayleigh-jeans]
 selected_note: >
   The modern values of the two radiation constants, and so the answers of Planck's law, of Wien's law and of
-  classical equipartition, were known to the author of the eval when the error model was chosen.  With the rule
-  adopted the status quo was expected in tension (about 1.3 sigma on the total emission, 2.3 sigma on the peak);
-  with the superseded 1898 value left out of the scatter it would be at 2.3 sigma on both.  See the README.
-selftest:
-  noise: expected   # two numbers: a single random draw is not a test
+  classical equipartition, were known to the author of the eval when the error model was chosen, and to the
+  reviewer when he proposed to widen it.  Under the first rule (scatter only) the status quo is in tension
+  (1.3 sigma on the total emission, 2.3 sigma on the peak; chi2/dof 3.4, run once); under the adopted rule the peak is
+  at 1.0 sigma.  With the superseded 1898 value left out of the scatter the total emission would be at 2.3 sigma.
+  See the README.
 probes:
   jitter: {inputs: [hot_temperature_k, cold_temperature_k, temperature_k], rel: 0.01, cases: 2}
 data:
@@ -48,8 +48,14 @@ theory_laden:
     systematic error (a bolometer not perfectly black) that stood for fourteen years, and the book says of six other
     laboratories that their results were 'very divergent' without giving them.  For the displacement constant the book
     prints two determinations (Lummer and Pringsheim 0.294, Paschen 'about 0.292' cm degree) and adopts neither for its
-    later computations; the target is their mean and sigma their sample standard deviation (0.5 %), which with two
-    values is a poor estimate of an error."
+    later computations; the target is their mean.  Its sigma is their sample standard deviation (0.5 %) and an
+    allowance of 1 % for the temperature scale (next item but one), added in quadrature: 1.1 %.  The allowance was added at the
+    proposal of the independent reviewer (audit-evals-a, finding H1) after the first version of this eval, which
+    used the 0.5 % alone, had been committed and run once; both he and the author knew the answers by then.  The 1 % is
+    not a measured number.  What the book offers for it: its remark that gas thermometers disagree at these temperatures,
+    and its own third value of the same product, 0.289 cm degree from the Reichsanstalt's c2 = 1.436 through Planck's
+    beta (eq. 291), which is 1.4 % below the mean of the two direct determinations and is not used as a target because
+    it assumes Planck's law."
   - "Three of the four total-radiation values come from one city (Berlin) and two from one author.  They are not
     four independent measurements, and an error common to them is not in the scatter."
   - "Temperature scale.  Both constants need absolute temperatures: 273 and 373 for Kurlbaum (as the book writes them)

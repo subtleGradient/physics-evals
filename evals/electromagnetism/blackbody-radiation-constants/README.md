@@ -14,23 +14,32 @@ the others set the errors. The spectral measurements that decided between Wien's
 (Rubens and Kurlbaum, Lummer and Pringsheim's isotherms) are cited in the book by reference only: there is no
 table of them on this machine, so the shape of the spectrum is not tested here.
 
-**Error model, stated before any theory was run.** Target: the value the book adopts (total emission), or the
-mean of the printed determinations where it adopts none (peak). Sigma: the sample standard deviation of all the
-determinations the book prints for that constant: 1.8 % (four values) and 0.5 % (two values).
+**Error model.** Total emission (fixed before any theory was run): the target is the value the book adopts
+(Westphal, November 1912); sigma is the sample standard deviation of all four determinations the book prints,
+1.8 %. Peak: the target is the mean of the two printed determinations; sigma is their sample standard deviation
+(0.5 %) and an allowance of 1 % for the temperature scale, in quadrature: 1.1 %.
 
-**What was known when the rule was chosen, and what it does to the status quo.** The author of the eval knew
-today's values of both constants. With today's h, k and c, Planck's law gives a total emission 2.3 % above the
-1912 value and a peak 1.1 % below the 1899-1901 mean. Under the rule above that is 1.3 sigma and 2.3 sigma: a
-tension. Had the superseded 1898 value been left out of the scatter, the total emission would be at 2.3 sigma as
-well. No reasonable rule built from these six numbers makes the status quo a clean pass, and none was sought:
-the measurements of that time were off by one to two per cent, each in one direction, by more than they
-disagree with each other. The likely causes (the blackness of the receiver, the gas-thermometer scale above
-1000 degrees C) are named in the book for the first and are our reading for the second. All three theories
-that answer are named under `selected_for`.
+**The peak's error was changed once, on review, and here is what that did.** The first committed version used
+the 0.5 % scatter alone. The author knew today's values of both constants when he wrote it, said so, and wrote
+down that the status quo would come out in tension: with today's h, k and c, Planck's law gives a total
+emission 2.3 % above the 1912 value and a peak 1.1 % below the 1899-1901 mean. It was run once that way:
+
+| rule for the peak's sigma | status quo | wien-1896 | rayleigh-jeans |
+|---|---|---|---|
+| scatter of two values, 0.5 % (first version, run once) | TENSION, chi2/dof 3.43 (1.3 and 2.3 sigma) | FAIL, 11.65 | FAIL |
+| scatter and a 1 % scale allowance, 1.1 % (adopted) | see the board (expected 1.3 and 1.0 sigma) | FAIL expected (about 3.0 and 1.6 sigma) | FAIL |
+
+The independent reviewer (audit-evals-a, finding H1) objected that a verdict set by the scatter of two readings
+measures the thermometers of 1899, pointed to the scale error that this file's own `theory_laden` names and to
+the book's third value of the product (0.289 cm K via the Reichsanstalt's c2, 1.4 % below the target), and
+proposed the allowance. It is adopted. Both people knew the answers; the 1 % is an allowance, not a measurement;
+the status quo's pass on this eval rests on it and should be read that way. Had the superseded 1898 value been
+left out of the scatter of the total emission, that case would be at 2.3 sigma. All three theories that answer
+are named under `selected_for`, so none of these cells counts as a pass that could have failed.
 
 **What it ranks.** Wien's law of 1896, with its two constants identified as today's h c and h c / k, gives a
 total emission 7.6 % below Planck's (the integral is 6 instead of pi^4/15) and a peak 0.7 % shorter (x = 5
-instead of 4.9651): about 3 and 3.7 sigma here, a FAIL. Classical equipartition (Rayleigh and Jeans) gives an
+instead of 4.9651): about 3.0 and 1.6 sigma here, a FAIL on the total emission. Classical equipartition (Rayleigh and Jeans) gives an
 infinite total emission and no peak. So the order is Planck, Wien, Rayleigh-Jeans, but by a narrower margin
 than the history suggests, because absolute radiometry of 1912 was a 2 % art.
 

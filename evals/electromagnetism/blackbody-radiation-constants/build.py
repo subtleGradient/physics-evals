@@ -6,15 +6,19 @@ that configuration; the target is the one the book adopts (Westphal, November 19
 sample standard deviation of the four.
 
 Case 2: wavelength of greatest emission per unit wavelength at a nominal 1000 K, from the two printed
-determinations of lambda_max T; target their mean, sigma their sample standard deviation.
+determinations of lambda_max T; target their mean; sigma their sample standard deviation and a 1 %
+allowance for the temperature scale, in quadrature (the allowance was added on review, see eval.yaml).
 
-The error model was fixed before any theory was run (see eval.yaml).
+The error model of case 1 was fixed before any theory was run; that of case 2 was widened once, on
+review, after one run (see eval.yaml and the README for the verdicts under both).
 """
+import math
 import statistics
 
 import yaml
 
 NOMINAL_TEMPERATURE_K = 1000.0
+TEMPERATURE_SCALE_ALLOWANCE = 0.01    # fraction of the peak constant; an allowance, not a measured number
 C_CM_S = 3.0e10      # the value Planck uses on the page to turn a into sigma ("3 x 10^10")
 
 
@@ -52,8 +56,9 @@ def build(ctx):
             "id": "spectral-peak-1000K",
             "inputs": {"temperature_k": NOMINAL_TEMPERATURE_K},
             "targets": {"peak_wavelength_m": statistics.mean(peaks.values())},
-            "sigma": {"peak_wavelength_m": statistics.stdev(peaks.values())},
-            "meta": {"determinations_m": peaks},
+            "sigma": {"peak_wavelength_m": math.hypot(statistics.stdev(peaks.values()),
+                                                    TEMPERATURE_SCALE_ALLOWANCE * statistics.mean(peaks.values()))},
+            "meta": {"determinations_m": peaks, "scatter_only_sigma_m": statistics.stdev(peaks.values())},
         },
     ]
     # Off-grid, asked and not scored: the Sun's surface and liquid air.

@@ -18,13 +18,14 @@ scoring:
   note: >
     One number.  The error is ours (2 %, see theory_laden), so the verdict is a band in chi-squared:
     PASS up to 2, TENSION up to 4, FAIL beyond.
-selected_for: [newton-sound]
+selected_for: [newton-sound, status-quo]
 selected_note: >
   The book prints Newton's own calculated value (979 feet per second) beside the measured one; the failure of
-  the row newton-sound was known when the eval was added.  That the adiabatic calculation comes within a few
-  per cent was also known.
+  the row newton-sound was known when the eval was added.  That the adiabatic calculation (the status quo's) comes within a few
+  per cent was also known, and its pass rests on the temperature allowance in the error model: it is 1.4 %
+  above the target, chi2 0.5 with the 2 % error and 5.6 with the 0.6 % of the printed ratios alone.
 selftest:
-  noise: expected   # one number: a single random draw from the prior passes about once in a hundred runs, so the selftest uses the expectation
+  noise: expected   # one number with a 2 % error under a prior three decades wide: a single blind draw passes about once in a hundred runs (it did, on the second run of this selftest), so the expectation is used
 probes:
   jitter: {inputs: [pressure_pa, density_kg_m3], rel: 0.01, cases: 1}
 data:

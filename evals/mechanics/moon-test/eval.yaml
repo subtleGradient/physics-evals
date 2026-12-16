@@ -25,7 +25,7 @@ selected_note: >
   Newton chose this comparison and printed his answer beside the measured one; he also chose 60 among the
   lunar distances he quotes.  His cell is a check that the row reproduces the book.
 selftest:
-  noise: expected   # one number: a single random draw from the prior passes about once in a hundred runs, so the selftest uses the expectation
+  noise: expected   # one number with a 3 % error under a prior seven decades wide: a single blind draw passes a few times in a thousand runs, so the expectation is used
 probes:
   jitter: {inputs: [orbit_radius_in_body_radii, orbital_period_s, body_circumference_paris_feet], rel: 0.01, cases: 1}
 data:

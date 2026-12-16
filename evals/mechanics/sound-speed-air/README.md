@@ -16,8 +16,11 @@ pack uses a computed table and is not counted).
 temperatures; 2 % covers the rounding of its density ratios and a 10 K mismatch between the air that was
 weighed and the air the sound crossed. See `theory_laden`.
 
-**Who is favoured.** Any theory with adiabatic sound. `newton-sound` is named under `selected_for`: its
-failure was known. What a theory knows about air (that its molecules are diatomic, that their vibrations are
+**Who is favoured.** Any theory with adiabatic sound. `newton-sound` and `status-quo` are named under
+`selected_for`: the failure of the first and the near-agreement of the second were known. The status quo's pass
+rests on the temperature allowance: its answer is 1.4 % above the target (353 against 348 m/s), which is
+chi-squared 0.5 with the 2 % error and would be 5.6, a FAIL, with only the 0.6 % that the printed ratios
+support (finding H2 of the independent review). What a theory knows about air (that its molecules are diatomic, that their vibrations are
 frozen) is not given; a theory without it cannot get the factor.
 
 **Expected, written before running.** Isothermal: 298.4 m/s, 7 sigma low, FAIL. Adiabatic with 7/5: 353.1 m/s,
