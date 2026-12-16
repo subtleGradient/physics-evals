@@ -179,8 +179,44 @@ on the scale of a star, and P6 as written says it does.
 **P7 — The next gradient order.** P3 is the leading order at low curvature. The only correction at
 the next order that P2 allows and that keeps the medium stable is ℓ²R² (the other invariant, the
 square of the Weyl tensor, brings a ghost). It adds one massive scalar mode, the medium's breathing
-mode, and makes the early universe inflate (Starobinsky 1980). The length ℓ is a free constant that
-no cell here uses.
+mode, and makes the early universe inflate (Starobinsky 1980). The length ℓ is not a new number: the
+e-folds N that fix the tilt also fix ℓ to within the spread of N (next paragraph).
+
+**P7 in the laboratory: the short-range law (written 2026-12-15 at 21:03 PST, before this row was
+first run on `gravity/short-range-inverse-square`; until this commit the row did not answer it).**
+P7 is the one postulate of this row that changes Newton's law at short distance, and the row has to
+say so. With the action density R + ℓ²R², the scalar mode has mass M = 1/(√6 ℓ) (in units of inverse
+length) and couples to matter with gravitational strength, so the potential of a point mass is
+
+    Φ(r) = −(G m / r) [1 + (1/3) e^(−r/λ)],   λ = 1/M = √6 ℓ
+
+(Stelle 1978 for the R² term; the coefficient 1/3 is from memory and is the textbook result for every
+f(R) action, not this row's). A Yukawa term of strength **+1/3** is therefore a consequence of P7.
+Its range follows from numbers the row already carries, with no new parameter:
+
+- During inflation on the R² plateau the expansion rate is H = (M c/2)(1 − 1/x) (Einstein frame, slow
+  roll; x is the field variable of `modules/cosmology.py`), so M sets the rate.
+- The scale k = 0.05/Mpc left the horizon N e-folds before the end of inflation (N = 55 ± 5, the
+  postulated number behind the tilt). If the medium reheats at once into the radiation seen today
+  (density from T_cmb and N_eff, diluting as a⁻⁴), then k = a H at the exit gives
+
+      M c = 2 k² c² e^(2N) (1 − 1/x_end) / [√x_end (1 − 1/x)² √Ω_r H₀],   x_end = 1 + 2/√3.
+
+- Numbers: M c = 5.0 × 10³⁶ s⁻¹, **λ = 6.0 × 10⁻²⁹ m** (ℓ = 2.5 × 10⁻²⁹ m) for N = 55; each e-fold is
+  a factor e² = 7.4, so N = 50 to 60 gives λ = 1.3 × 10⁻²⁴ m to 2.7 × 10⁻³³ m. The spread of N is the
+  reheating history, which the row does not compute; instant reheating, the neglect of any change in
+  the number of radiation species, and the order-one factors at the end of slow roll are all inside
+  it. The usual way to fix M, from the measured amplitude of the primordial spectrum, needs ħ and a
+  number this row does not carry, and is not used.
+
+**Expected answer, stated before the run: 0, a PASS identical to the status quo's.** The eval asks for
+the summed strength of the Yukawa terms whose range is at least 38.6 µm (2020) or 56 µm (2006); the
+row's one term has a range 24 orders of magnitude shorter (19 to 28 for N = 50 to 60), so the sum is
+zero. At the smallest separation of the experiments, 52 µm, the term itself is (1/3) e^(−8.7 × 10²³),
+that is 10^(−3.8 × 10²³) of Newton's force (10^(−1.7 × 10¹⁹) at N = 50). The cell is the row's own
+calculation (`modules/short_range.py`), it is the only place where P7 reaches a laboratory, and it
+cannot be told from general relativity by any experiment on a bench: a pass by distance, not a test.
+The module answers 1/3 if asked at a range below its λ; no eval on this board does.
 
 **Removed at 0.5:** P8 (Dirac's equation), P9 (the electromagnetic field and its zero-point
 motion), P10 (the two-electron Schrödinger equation with exchange), P11 (the liquid drop). They were
