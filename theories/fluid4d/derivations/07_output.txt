@@ -1,0 +1,133 @@
+Omega_m = 0.295, H0 = 68.85, omega_b h^2 = 0.02237 (eval input): Omega_b = 0.0472, dark to visible = 5.25
+
+COSMOLOGY PACK, the same in every variant (P5 with the two fitted numbers)
+  cosmology/cmb-temperature                    PASS     closeness   98.6%  chi2/dof     0.5618
+  cosmology/cosmic-chronometers                PASS     closeness   98.7%  chi2/dof     0.4221
+  cosmology/des-dovekie                        PASS     closeness   96.7%  chi2/dof        0.9
+  cosmology/des-dovekie-nodes                  PASS     closeness   97.6%  chi2/dof      1.143
+  cosmology/des-sn5yr                          PASS     closeness   96.7%  chi2/dof      0.904
+  cosmology/des-sn5yr-nodes                    PASS     closeness   95.8%  chi2/dof      1.864
+  cosmology/desi-dr1-bao                       PASS     closeness   95.9%  chi2/dof      1.125
+  cosmology/desi-dr2-bao                       PASS     closeness   97.1%  chi2/dof     0.8616
+  cosmology/desi-dr2-bao-absolute              PASS     closeness   97.4%  chi2/dof      0.796
+  cosmology/pantheonplus                       PASS     closeness   97.0%  chi2/dof     0.8856
+  cosmology/pantheonplus-nodes                 PASS     closeness   94.8%  chi2/dof      1.639
+  cosmology/planck2018-acoustic-scale          PASS     closeness  100.0%  chi2/dof    0.05423
+  cosmology/planck2018-primordial              PASS     closeness  100.0%  chi2/dof   0.005796
+  cosmology/sdss-eboss-bao                     PASS     closeness   97.2%  chi2/dof     0.8415
+  cosmology/shoes-distance-ladder              TENSION  closeness   71.5%  chi2/dof      5.939
+  cosmology/union3-nodes                       PASS     closeness   99.2%  chi2/dof      1.407
+
+COSMOLOGY PACK with the dark matter of P5 dropped (Omega_m = Omega_b; the half that keeps P6 alone)
+  cosmology/cmb-temperature                    PASS     closeness   98.6%  chi2/dof     0.5618
+  cosmology/cosmic-chronometers                PASS     closeness   80.3%  chi2/dof      2.219
+  cosmology/des-dovekie                        FAIL     closeness   94.0%  chi2/dof      1.225
+  cosmology/des-dovekie-nodes                  FAIL     closeness   73.2%  chi2/dof       32.2
+  cosmology/des-sn5yr                          FAIL     closeness   93.8%  chi2/dof       1.21
+  cosmology/des-sn5yr-nodes                    FAIL     closeness   72.2%  chi2/dof      31.35
+  cosmology/desi-dr1-bao                       FAIL     closeness   59.3%  chi2/dof        113
+  cosmology/desi-dr2-bao                       FAIL     closeness   51.1%  chi2/dof      302.1
+  cosmology/desi-dr2-bao-absolute              FAIL     closeness   54.4%  chi2/dof      341.4
+  cosmology/pantheonplus                       TENSION  closeness   94.8%  chi2/dof      1.143
+  cosmology/pantheonplus-nodes                 FAIL     closeness   73.8%  chi2/dof      23.01
+  cosmology/planck2018-acoustic-scale          FAIL     closeness    9.9%  chi2/dof  1.685e+06
+  cosmology/planck2018-primordial              PASS     closeness  100.0%  chi2/dof   0.005796
+  cosmology/sdss-eboss-bao                     FAIL     closeness   53.7%  chi2/dof      79.66
+  cosmology/shoes-distance-ladder              FAIL     closeness   67.2%  chi2/dof      8.915
+  cosmology/union3-nodes                       FAIL     closeness   74.3%  chi2/dof      13.32
+
+VARIANT 0.4-union: {'law': 'bose', 'light': 'follows', 'halo_share': 0.0}
+  matter galaxies/sparc-rotation-curves               PASS     closeness   93.0%  chi2/dof      4.468
+  matter galaxies/sparc-rar-binned                    PASS     closeness   98.0%  chi2/dof      1.854
+  matter galaxies/sparc-btfr                          PASS     closeness   93.8%  chi2/dof      1.203
+  matter galaxies/sparc-outer-from-inner              PASS     closeness   81.6%  chi2/dof      6.339
+  matter dynamics/solar-system-extra-acceleration     PASS     closeness  100.0%  chi2/dof  4.841e-20
+  light  galaxies/kids-lensing-rar                    PASS     closeness   90.3%  chi2/dof      1.544
+  light  galaxies/lensing-rar-deprojected             PASS     closeness   98.2%  chi2/dof     0.6171
+  light  galaxies/lensing-btfr                        TENSION  closeness   81.7%  chi2/dof      3.642
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   79.6%  chi2/dof      4.678
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
+
+VARIANT 0.4-with-its-halo: {'law': 'bose', 'light': 'follows', 'halo_share': 1.0}
+  matter galaxies/sparc-rotation-curves               FAIL     closeness   47.8%  chi2/dof      10.92
+  matter galaxies/sparc-rar-binned                    FAIL     closeness   30.7%  chi2/dof      34.35
+  matter galaxies/sparc-btfr                          FAIL     closeness   57.7%  chi2/dof      13.82
+  matter galaxies/sparc-outer-from-inner              FAIL     closeness   61.6%  chi2/dof      31.93
+  matter dynamics/solar-system-extra-acceleration     PASS     closeness  100.0%  chi2/dof  4.841e-20
+  light  galaxies/kids-lensing-rar                    FAIL     closeness   89.9%  chi2/dof      4.282
+  light  galaxies/lensing-rar-deprojected             TENSION  closeness   95.4%  chi2/dof      2.556
+  light  galaxies/lensing-btfr                        PASS     closeness   91.3%  chi2/dof       1.66
+  light  galaxies/lensing-circular-velocity           PASS     closeness   93.6%  chi2/dof      1.134
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
+
+VARIANT phonon-light-blind: {'law': 'additive', 'light': 'blind', 'halo_share': 0.0}
+  matter galaxies/sparc-rotation-curves               PASS     closeness   93.1%  chi2/dof      4.753
+  matter galaxies/sparc-rar-binned                    TENSION  closeness   96.7%  chi2/dof      2.933
+  matter galaxies/sparc-btfr                          PASS     closeness   93.4%  chi2/dof      1.235
+  matter galaxies/sparc-outer-from-inner              TENSION  closeness   81.6%  chi2/dof      6.444
+  matter dynamics/solar-system-extra-acceleration     FAIL     closeness  -18.7%  chi2/dof  1.599e+15
+  light  galaxies/kids-lensing-rar                    FAIL     closeness    3.6%  chi2/dof      21.85
+  light  galaxies/lensing-rar-deprojected             FAIL     closeness  -10.3%  chi2/dof      44.68
+  light  galaxies/lensing-btfr                        FAIL     closeness    2.1%  chi2/dof      315.8
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   -4.6%  chi2/dof      507.3
+  light  galaxies/slacs-light-vs-matter               ABSTAIN  light does not feel the phonon force, so the ratio depends on g_N / a0
+
+VARIANT phonon-light-blind-halo: {'law': 'additive', 'light': 'blind', 'halo_share': 1.0}
+  matter galaxies/sparc-rotation-curves               FAIL     closeness   45.5%  chi2/dof      11.03
+  matter galaxies/sparc-rar-binned                    FAIL     closeness   29.0%  chi2/dof      34.12
+  matter galaxies/sparc-btfr                          FAIL     closeness   55.2%  chi2/dof      15.39
+  matter galaxies/sparc-outer-from-inner              FAIL     closeness   59.0%  chi2/dof      38.23
+  matter dynamics/solar-system-extra-acceleration     FAIL     closeness  -18.7%  chi2/dof  1.599e+15
+  light  galaxies/kids-lensing-rar                    FAIL     closeness   56.3%  chi2/dof      16.98
+  light  galaxies/lensing-rar-deprojected             FAIL     closeness   31.4%  chi2/dof      33.93
+  light  galaxies/lensing-btfr                        FAIL     closeness   39.7%  chi2/dof      42.53
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   21.4%  chi2/dof        113
+  light  galaxies/slacs-light-vs-matter               ABSTAIN  light does not feel the phonon force, so the ratio depends on g_N / a0
+
+VARIANT phonon-tuned: {'law': 'additive', 'light': 'follows', 'halo_share': 0.0}
+  matter galaxies/sparc-rotation-curves               PASS     closeness   93.1%  chi2/dof      4.753
+  matter galaxies/sparc-rar-binned                    TENSION  closeness   96.7%  chi2/dof      2.933
+  matter galaxies/sparc-btfr                          PASS     closeness   93.4%  chi2/dof      1.235
+  matter galaxies/sparc-outer-from-inner              TENSION  closeness   81.6%  chi2/dof      6.444
+  matter dynamics/solar-system-extra-acceleration     FAIL     closeness  -18.7%  chi2/dof  1.599e+15
+  light  galaxies/kids-lensing-rar                    PASS     closeness   92.2%  chi2/dof      1.777
+  light  galaxies/lensing-rar-deprojected             PASS     closeness   98.7%  chi2/dof     0.7037
+  light  galaxies/lensing-btfr                        TENSION  closeness   85.0%  chi2/dof      2.772
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   82.0%  chi2/dof       4.07
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
+
+VARIANT phonon-tuned-halo: {'law': 'additive', 'light': 'follows', 'halo_share': 1.0}
+  matter galaxies/sparc-rotation-curves               FAIL     closeness   45.5%  chi2/dof      11.03
+  matter galaxies/sparc-rar-binned                    FAIL     closeness   29.0%  chi2/dof      34.12
+  matter galaxies/sparc-btfr                          FAIL     closeness   55.2%  chi2/dof      15.39
+  matter galaxies/sparc-outer-from-inner              FAIL     closeness   59.0%  chi2/dof      38.23
+  matter dynamics/solar-system-extra-acceleration     FAIL     closeness  -18.7%  chi2/dof  1.599e+15
+  light  galaxies/kids-lensing-rar                    FAIL     closeness   89.0%  chi2/dof      4.507
+  light  galaxies/lensing-rar-deprojected             TENSION  closeness   94.6%  chi2/dof      2.778
+  light  galaxies/lensing-btfr                        TENSION  closeness   89.2%  chi2/dof      2.021
+  light  galaxies/lensing-circular-velocity           PASS     closeness   94.5%  chi2/dof      1.059
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
+
+VARIANT no-response: {'law': 'none', 'light': 'follows', 'halo_share': 0.0}
+  matter galaxies/sparc-rotation-curves               FAIL     closeness   52.8%  chi2/dof      20.76
+  matter galaxies/sparc-rar-binned                    FAIL     closeness   48.3%  chi2/dof      241.6
+  matter galaxies/sparc-btfr                          FAIL     closeness   30.3%  chi2/dof      51.76
+  matter galaxies/sparc-outer-from-inner              FAIL     closeness   41.6%  chi2/dof      108.8
+  matter dynamics/solar-system-extra-acceleration     PASS     closeness  100.0%  chi2/dof  4.841e-20
+  light  galaxies/kids-lensing-rar                    FAIL     closeness    3.6%  chi2/dof      21.85
+  light  galaxies/lensing-rar-deprojected             FAIL     closeness  -10.3%  chi2/dof      44.68
+  light  galaxies/lensing-btfr                        FAIL     closeness    2.1%  chi2/dof      315.8
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   -4.6%  chi2/dof      507.3
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
+
+VARIANT no-response-halo: {'law': 'none', 'light': 'follows', 'halo_share': 1.0}
+  matter galaxies/sparc-rotation-curves               FAIL     closeness   58.5%  chi2/dof      16.64
+  matter galaxies/sparc-rar-binned                    FAIL     closeness   41.8%  chi2/dof       91.2
+  matter galaxies/sparc-btfr                          FAIL     closeness   75.4%  chi2/dof      6.936
+  matter galaxies/sparc-outer-from-inner              FAIL     closeness   68.2%  chi2/dof      24.91
+  matter dynamics/solar-system-extra-acceleration     PASS     closeness  100.0%  chi2/dof  4.841e-20
+  light  galaxies/kids-lensing-rar                    FAIL     closeness   56.3%  chi2/dof      16.98
+  light  galaxies/lensing-rar-deprojected             FAIL     closeness   31.4%  chi2/dof      33.93
+  light  galaxies/lensing-btfr                        FAIL     closeness   39.7%  chi2/dof      42.53
+  light  galaxies/lensing-circular-velocity           FAIL     closeness   21.4%  chi2/dof        113
+  light  galaxies/slacs-light-vs-matter               PASS     closeness  100.0%  chi2/dof     0.3995
