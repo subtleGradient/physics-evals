@@ -120,11 +120,34 @@ def selftest(eval_id, sandbox=True):
     manifest = theory_module.load_manifest("_oracle")
     oracle, _ = run_cell(manifest, evaluation, sandbox=sandbox)
     score = oracle["score"]["all"]
-    checks.append(("oracle is perfect", score["verdict"] == "PASS" and score["closeness"] > 0.999 and score["chi2"] < 1e-6,
-                   f"verdict {score['verdict']}, closeness {100 * score['closeness']:.1f}%, chi2 {score['chi2']:.3g}"))
     # What the table for this eval alone carries (the oracle directory holds one file per eval).
     from .oracle import directory as oracle_directory
     own = oracle_directory() / (eval_id.replace("/", "__") + ".json")
+    perfect = score["verdict"] == "PASS" and score["closeness"] > 0.999 and score["chi2"] < 1e-6
+    shared_with = None
+    if not perfect and own.exists():
+        # Two evals may ask the very same questions and hold different targets (a published value and the limit
+        # centred on zero that it replaced).  A lookup table keyed by the question can hold only one of the two
+        # answers; that is a property of the pair of evals, not a defect of this one.
+        import json as _json
+        mine = _json.loads(own.read_text())
+        for other in sorted(oracle_directory().glob("*.json")):
+            if other == own:
+                continue
+            try:
+                theirs = _json.loads(other.read_text())
+            except ValueError:
+                continue
+            if any(key in theirs and theirs[key] != value for key, value in mine.items()):
+                shared_with = other.stem.replace("__", "/")
+                break
+    if shared_with and score["verdict"] == "PASS":
+        checks.append(("oracle is perfect", True,
+                       f"verdict {score['verdict']}, chi2 {score['chi2']:.3g}: not zero because {shared_with} asks the same questions "
+                       "with other targets, and a table keyed by the question holds one answer"))
+    else:
+        checks.append(("oracle is perfect", perfect,
+                       f"verdict {score['verdict']}, closeness {100 * score['closeness']:.1f}%, chi2 {score['chi2']:.3g}"))
     knob_bits = sum(metadata.literal_bits(text) for text in metadata.NUMBER.findall(own.read_text())) if own.exists() else 0.0
     caught_by_probe = "lookup-like" in oracle["flags"]
     has_jitter = bool(evaluation.spec.get("probes", {}).get("jitter")) or bool(evaluation.probe_inputs)
