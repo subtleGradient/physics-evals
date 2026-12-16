@@ -1,7 +1,7 @@
 # Precision lepton physics of the status quo (modules/leptons_g2.py).  Owner: pk-leptons.  Additive.
 # The muon anomaly is answered through the existing observable lepton.anomalous_magnetic_moment
 # (modules/particle.py delegates its muon branch to modules/leptons_g2.py), so no observable is declared for it here.
-constants: [alpha, G_F, m_Z, m_W, m_e, m_mu, m_tau, c, eV, hbar]
+constants: [alpha, G_F, m_Z, m_W, m_t, m_e, m_mu, m_tau, c, eV, hbar]
 parameters:
   # The Standard Model value of the muon anomaly is typed, piece by piece, from the white paper of the Muon g-2
   # Theory Initiative (arXiv:2505.21476, Table 1, p.8; data/muon-g2/typed.yaml holds the same numbers with the
@@ -64,6 +64,14 @@ observables:
       E_QED + C r^2 + E_NS with the three numbers typed per nucleus (muonic H, D, helium-3): the cell carries them.
       Computed here: the Uehling term and the leading finite-size term (derivations/leptons_muonic_lamb_shift.py),
       which give the response to the masses and the whole answer, with a stated truncation, for any other nucleus.
+  decay.lifetime_from_boson_masses:
+    status: derived
+    module: modules/leptons.py
+    from: ["muon decay as W exchange: G_F = pi alpha/(sqrt2 M_W^2 sin^2 (1 - Delta r))", "Delta r from the running of alpha and the top-quark loop (the relation modules/particle.py uses for M_W)", "two-loop QED decay-rate formula of modules/particle.py"]
+    note: >
+      G_F is not read: it is computed from alpha and the W and Z masses given in the question (the constant G_F
+      that the merged manifest lists is consumed by other observables).  Truncated at the leading corrections;
+      the stated 0.5% is the bosonic one-loop remainder of Delta r.
   nucleus.charge_radius_electron_probe:
     status: derived
     module: modules/leptons.py

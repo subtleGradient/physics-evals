@@ -1,0 +1,66 @@
+id: particle/muon-lifetime
+title: The muon's lifetime from the masses of the W and the Z, without the Fermi constant
+question: >
+  A muon decays into an electron and two neutrinos.  The masses of the muon, the electron, the W boson and
+  the Z boson are given.  How long does the muon live?  A theory may use the fine-structure constant; a
+  theory that answers from the Fermi constant is not predicting (the Fermi constant is defined from this
+  lifetime) and shows no response to the W mass.
+observable: decay.lifetime_from_boson_masses
+era: nuclear
+era_note: >
+  the muon's decay and the universal Fermi interaction are physics of the 1940s and 1950s; that the rate
+  follows from the mass of a heavy boson is the electroweak theory of 1967, confirmed when the W was found in 1983
+counts: false
+counts_note: >
+  Not summed into totals.  The muon's lifetime is already the muon case of particle/leptonic-decay-rates
+  (a closure check there), and the relation tested here, G_F from alpha, M_W and M_Z with radiative
+  corrections, is the relation of particle/w-mass read the other way: one measurement of M_W is counted once.
+inputs:
+  parent_mass_mev: mass of the decaying lepton, MeV
+  daughter_mass_mev: mass of the charged lepton in the final state, MeV
+  w_mass_gev: mass of the W boson, GeV
+  z_mass_gev: mass of the Z boson, GeV
+outputs:
+  mean_life_s:
+    unit: s
+    meaning: mean life of the parent at rest, s
+    prior: {kind: loguniform, lo: 1.0e-12, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = the measured lifetime's error (1.0 ppm) combined with what the errors of the W and Z masses in the
+    question do to the answer, carried with the tree-level exponents d ln(tau)/d ln(M_W) = 4 - 4 cos^2/sin^2
+    = -9.9 and d ln(tau)/d ln(M_Z) = 4 cos^2/sin^2 = 13.9 (cos^2 = M_W^2/M_Z^2): 0.16% from M_W, 0.03% from
+    M_Z.  The eval tests the lifetime at 0.16%, not at 1 ppm.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [w_mass_gev, parent_mass_mev], rel: 0.001, cases: 1}
+selected_for: [status-quo, standard-model]
+data:
+  - path: data/muon-lifetime/typed.yaml
+    sha256: 16790b4ff0c077106eac4b5fc7567f515e4654502b3bd220ab3b14ae7c0f6a01
+    source: typed from arXiv:1211.0960 (Eq. 22, p.28 of the PDF); string as printed in the file, checked by data/muon-lifetime/check_typed_numbers.py
+    cite: "V. Tishchenko et al. (MuLan Collaboration), Phys. Rev. D 87, 052003 (2013), arXiv:1211.0960"
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api); masses of the muon, electron, W and Z
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The W mass in the question is the PDG 2025 evaluation, 80.3692(133) GeV, which leaves out the CDF II
+    measurement of 2022 (80.4335(94) GeV).  With the CDF value alone the Standard Model answer moves by
+    -0.7% (four times this eval's error); see the README.  By using the PDG value the eval takes the side of the majority,
+    as particle/w-mass does."
+  - "The errors of the boson masses are carried into the target with the tree-level exponents of the
+    electroweak theory.  A theory in which the lifetime depends on the W mass differently (a contact
+    interaction with an unrelated coupling: not at all) is scored with an error that is not its own."
+  - "The W mass is fitted from lepton spectra at hadron colliders against templates simulated with the
+    Standard Model; the Z mass is from the LEP line shape.  Both are Breit-Wigner masses with an
+    energy-dependent width."
+  - "The measured lifetime is that of positive muons at rest in matter (a magnetized alloy and quartz), with
+    the small effect of muonium formation in quartz evaluated by the experiment."
+  - "The eval was added knowing that status-quo's W-mass relation is good to about 40 MeV, hence this answer to about 0.5%."
+status_quo_note: >
+  G_F = pi alpha / (sqrt2 M_W^2 sin^2 (1 - Delta r)), with Delta r from the running of alpha and the top loop
+  as in particle/w-mass; then the two-loop QED rate formula.  At tree level (Delta r = 0) the lifetime comes
+  out 7% too long.

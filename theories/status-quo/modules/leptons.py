@@ -25,16 +25,28 @@ lepton and nuclear masses in the question, and the whole answer for a nucleus wi
 coefficients, with one more power of alpha times the result as the stated uncertainty (the
 two-loop vacuum polarization left out is 0.74% of the Uehling term in muonic hydrogen).
 
+The muon's lifetime from the masses of the W and the Z
+-----------------------------------------------------
+The Fermi constant is defined from the muon's lifetime, so predicting the lifetime from G_F is a
+circle.  The Standard Model has another route: muon decay is the exchange of a W, so
+G_F = pi alpha / (sqrt2 M_W^2 (1 - M_W^2/M_Z^2)(1 - Delta r)), with Delta r the same radiative
+correction that modules/particle.py uses to predict M_W (running of alpha and the top loop).
+decay.lifetime_from_boson_masses computes G_F that way from the masses in the question and hands
+it to particle.py's decay-rate formula (two-loop QED).  The stated uncertainty is that of Delta r,
+alpha/(4 pi sin^2), the bosonic one-loop terms left out: 0.5% on the lifetime.
+
 Charge radii seen by electrons
 ------------------------------
 In the status quo the rms charge radius is a property of the nucleus: an electron and a muon see
 the same one.  nucleus.charge_radius_electron_probe returns the radius given in the question.
 """
 import math
+import sys
+import types
 
 from scipy import integrate
 
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 def _hbarc(ctx):
     c = ctx.constants
@@ -115,3 +127,49 @@ def charge_radius_electron_probe(inputs, ctx):
     """One nucleus, one charge distribution, whatever probes it (lepton universality of the
     electromagnetic coupling)."""
     return {"charge_radius_fm": float(inputs["radius_from_muonic_atom_fm"])}
+
+
+# ---------------------------------------------------------------- muon lifetime without G_F
+
+def _particle_module():
+    """modules/particle.py as already loaded in this process (under the loader's name, or a borrower's)."""
+    for name, module in list(sys.modules.items()):
+        if name.endswith("particle") and hasattr(module, "leptonic_rate") and hasattr(module, "lepton_masses_gev"):
+            return module
+    raise Abstain("the electroweak module (status-quo modules/particle.py) is not loaded")
+
+
+def fermi_constant_from_boson_masses(w_gev, z_gev, ctx):
+    """(G_F in GeV^-2, relative uncertainty) from alpha, M_W and M_Z.
+
+    M_W^2 (1 - M_W^2/M_Z^2) = pi alpha / (sqrt2 G_F (1 - Delta r)),
+    Delta r = Delta alpha-hat(M_Z) - rho_t cos^2/sin^2, rho_t = 3 G_F m_t^2/(8 sqrt2 pi^2):
+    the expression of particle.w_mass (PDG 2024, Eqs. 10.12, 10.22, 10.23) solved for G_F instead of M_W.
+    derivations/leptons_muon_lifetime.py checks that the two are inverses of each other.
+    """
+    c, particle = ctx.constants, _particle_module()
+    alpha = c["alpha"]
+    cos2 = (w_gev / z_gev) ** 2
+    sin2 = 1.0 - cos2
+    on_shell = sum(alpha / (3 * math.pi) * (math.log(z_gev ** 2 / mass ** 2) - 5 / 3) for mass in particle.lepton_masses_gev(ctx)) \
+        + ctx.parameters["delta_alpha_had5_mz"]
+    ms_bar = on_shell + alpha / math.pi * (100 / 27 - 1 / 6 + 7 / 4 * math.log(cos2))
+    tree = math.pi * alpha / (math.sqrt(2) * w_gev ** 2 * sin2)
+    fermi = tree
+    for _ in range(50):
+        rho_top = 3 * fermi * c["m_t"] ** 2 / (8 * math.sqrt(2) * math.pi ** 2)
+        fermi = tree / (1.0 - (ms_bar - rho_top * cos2 / sin2))
+    # Left out: the rest of the one-loop bosonic correction to Delta r, of order alpha / (4 pi sin^2).
+    return fermi, alpha / (4 * math.pi * sin2)
+
+
+@observable("decay.lifetime_from_boson_masses")
+def lifetime_from_boson_masses(inputs, ctx):
+    """Mean life of a charged lepton decaying to a lighter one and two neutrinos, from M_W and M_Z."""
+    fermi, relative = fermi_constant_from_boson_masses(float(inputs["w_mass_gev"]), float(inputs["z_mass_gev"]), ctx)
+    shadow = types.SimpleNamespace(constants=dict(ctx.constants, G_F=fermi), parameters=ctx.parameters)
+    answer, extras = _particle_module().leptonic_rate(
+        {"parent_mass_mev": inputs["parent_mass_mev"], "daughter_mass_mev": [inputs["daughter_mass_mev"]]}, shadow)
+    rate = float(answer["rate_per_s"][0])
+    qed = float(extras["sigma"]["rate_per_s"][0]) / rate
+    return {"mean_life_s": 1.0 / rate}, {"sigma": {"mean_life_s": math.hypot(2.0 * relative, qed) / rate}}

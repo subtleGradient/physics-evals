@@ -1,0 +1,33 @@
+# Numbers typed from the MuLan paper, read with pdftotext -layout.  Pages are pages of the PDF.  'printed' is the
+# exact string on that page (whitespace collapsed); check_typed_numbers.py looks for each.  Nothing from memory.
+sources:
+  mulan2013:
+    file: 11_arxiv-subatomic-data-papers/muon_lifetime_MuLan_1211.0960.pdf
+    cite: "V. Tishchenko et al. (MuLan Collaboration), 'Detailed report of the MuLan measurement of the positive muon lifetime and determination of the Fermi constant', arXiv:1211.0960"
+values:
+  muon_lifetime:
+    value: 2196980.3e-12
+    sigma: 2.2e-12
+    sigma_stat: 2.1e-12
+    sigma_syst: 0.7e-12
+    unit: s
+    source: mulan2013
+    page: 28
+    where: "Eq. (22): tau_mu(MuLan) = 2 196 980.3 +- 2.1(stat) +- 0.7(syst) ps, the combination of the R06 and R07 data sets (positive muons stopped in a ferromagnetic alloy and in quartz); total 2.2 ps as in the abstract"
+    printed: ["2 196 980.3±2.1(stat)±0.7(syst) ps"]
+  muon_lifetime_abstract:
+    value: 2196980.3e-12
+    sigma: 2.2e-12
+    unit: s
+    source: mulan2013
+    page: 1
+    where: "abstract: the same number with its total error"
+    printed: ["2 196 980.3(2.2) ps (1.0 ppm)"]
+  fermi_constant_mulan:
+    value: 1.1663787e-5
+    sigma: 0.0000006e-5
+    unit: GeV^-2
+    source: mulan2013
+    page: 29
+    where: "Eq. (24): G_F(MuLan), obtained from the lifetime with the two-loop QED formula.  For the record and for the README: it is the definition of G_F, not an independent number; no target uses it."
+    printed: ["1.166 378 7(6) × 10−5 GeV−2 (0.5 ppm)"]
