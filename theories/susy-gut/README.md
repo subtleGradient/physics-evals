@@ -66,3 +66,21 @@ Cited from memory; none is on this machine.
 - U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991).
 - P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991).
 - S. P. Martin and M. T. Vaughn, Phys. Rev. D 50, 2282 (1994).
+
+## Proton decay to e⁺π⁰ (added in session 3 by pk-limits; additive files)
+
+`modules/proton_decay.py` and `observables.d/proton_decay.yaml` answer the e⁺π⁰ case of
+`particle/proton-decay-superkamiokande` with the same dimensional estimate as `su5-gut`
+(Γ ≈ α_GUT² m_p⁵ / M⁴, hep-ph/0601023 Eq. 33, adopted) and this row's own meeting scale. The result is a
+lifetime of 8 × 10³⁵ years: 0.05 expected events where 0 were seen over a background of 0.61. The cell reads
+PARTIAL because μ⁺π⁰ is unanswered (run of 2026-12-16, no probes).
+
+What this cell is not: the theory surviving proton decay. Supersymmetric SU(5) decays mainly to K⁺ν̄ through the
+coloured partners of the Higgs, and that is where its minimal version is in trouble (the sentence above, from
+memory; the review singles out the mode for the minimal supersymmetric model, p.144 of the PDF). The eval
+does not ask for that mode: no K⁺ν̄ search with counts is on this machine. The statement above that proton
+decay "has no eval here" remains true of the mode that matters.
+
+For this cell the row carries two measured couplings as declared parameters (α⁻¹ and sin²θ_W at the Z mass, the
+inputs of the unification eval, not its target). The sentence above that the row "reads no measured constant
+and no parameter except the superpartner scale" is true of its unification cell only.
