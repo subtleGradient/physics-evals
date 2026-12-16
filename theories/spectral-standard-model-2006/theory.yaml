@@ -1,0 +1,76 @@
+name: spectral-standard-model-2006
+version: "0.1"
+kind: historical
+summary: >
+  The Standard Model from noncommutative geometry (Chamseddine, Connes and Marcolli, 2006): space-time
+  is a four-manifold times a finite noncommutative space, and the whole Lagrangian of the Standard Model
+  with gravity is the spectral action of one Dirac operator.  At the scale where that action holds, the
+  Higgs quartic coupling and the sum of the squared Yukawa couplings are fixed by the gauge coupling; run
+  down with the Standard Model's one-loop equations, that gave a Higgs mass "around 168 GeV" and a top
+  mass near 180 GeV.  The row repeats that calculation from the authors' printed equations and is scored
+  on those two masses.  The Higgs prediction failed in 2012, and the authors said so (arXiv:1208.1030:
+  the earlier calculation "wrongly neglected" a scalar field; with it and a free parameter 125 GeV is
+  accommodated, which is no longer a prediction).  Kept as a calibrated failure that was a real
+  prediction.  Everything else the model contains is the Standard Model and Einstein gravity, which it
+  reproduces by construction and does not compute differently; those evals are out of scope here.
+command: [python3, main.py]
+constants: [m_Z, m_W]
+parameters:
+  - name: g1_mz
+    value: 0.3575
+    status: measured
+    source: "arXiv:hep-th/0610241 Eq. (5.4), p. 53: 'the actual experimental values g1(MZ) = 0.3575, g2(MZ) = 0.6514, g3(MZ) = 1.221'"
+    note: hypercharge coupling at the Z mass, as the authors typed it (no source is given in the paper)
+  - name: g2_mz
+    value: 0.6514
+    status: measured
+    source: "arXiv:hep-th/0610241 Eq. (5.4), p. 53"
+    note: weak coupling at the Z mass
+  - name: g3_mz
+    value: 1.221
+    status: measured
+    source: "arXiv:hep-th/0610241 Eq. (5.4), p. 53"
+    note: strong coupling at the Z mass
+  - name: unification_scale_gev
+    value: 1.0e+17
+    status: postulated
+    source: "arXiv:hep-th/0610241 pp. 54 and 58: 'the unification scale of Lambda = 10^17 GeV'"
+    note: >
+      the scale at which the spectral action is taken to hold.  The three couplings do not meet (the authors
+      say so on p. 53), so this scale is chosen, not computed.
+  - name: top_yukawa_mz_in_higgs_run
+    value: 1.0
+    status: measured
+    source: "not printed.  Inferred by derivations/variants.py: the lambda(M_Z) = 0.241 printed on p. 55 of arXiv:hep-th/0610241 is reproduced to three digits when the top Yukawa coupling entering Eq. (5.13) ends at 1.00 at the Z mass, and not when it is the model's own (1.04 to 1.10)"
+    note: >
+      top Yukawa coupling at the Z mass used in the Higgs-mass run only; in the paper's convention
+      (m_top = 173.683 y_t GeV, p. 58) it is the measured top mass.  The top-mass answer does not use it.
+claims:
+  source: "A. H. Chamseddine, A. Connes and M. Marcolli, arXiv:hep-th/0610241, and A. H. Chamseddine and A. Connes, arXiv:1208.1030 (both in ~/Uploads/01c_arxiv-outsider-toes/noncommutative-geometry-sm); page numbers are of those PDFs"
+  ftl: forbidden
+  ftl_note: "our reading: the model is the Standard Model coupled to Einstein gravity (hep-th/0610241, abstract)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "a four-manifold times a finite space of metric dimension 0 and KO-dimension 6 modulo 8 (hep-th/0610241, abstract); the calculation is done in Euclidean signature"
+  entanglement: real
+  entanglement_note: "our reading: the matter sector is the quantum field theory of the Standard Model"
+  unseen:
+    - {name: "three right-handed neutrinos with Majorana masses up to the unification scale (hep-th/0610241 Sect. 5.3, p. 56-57)", share_of_energy_budget: null}
+    - {name: "a real scalar singlet sigma strongly coupled to the Higgs field (arXiv:1208.1030, abstract)", share_of_energy_budget: null}
+  untested_predictions:
+    - "No new particle between the electroweak scale and about 1e17 GeV other than the singlet scalar ('big desert', hep-th/0610241 p. 53): decided by any discovery of a new particle at a collider"
+    - "The gravitational action carries a Weyl-curvature-squared term with a fixed coefficient at the unification scale (hep-th/0610241 Sect. 5.5, p. 59): no measurement in reach is named by the authors"
+observables:
+  particle.mass:
+    status: derived
+    module: modules/spectral_action.py
+    from: ["lambda(Lambda) = 4 pi alpha_3(Lambda) and y_t(Lambda) = g(Lambda) from the spectral action (hep-th/0610241 Eqs. 5.6, 5.26, 5.29)", "one-loop Standard-Model running as printed in the paper (Eqs. 5.2, 5.9, 5.13, 5.14)", "m_H = sqrt(2 lambda) 2M/g, m_top = y_t v / sqrt 2 (Eqs. 5.15, 5.24)"]
+    note: >
+      the Higgs and the top only.  Top: from the boundary condition; the stated uncertainty is the difference
+      between the authors' two boundary cases (with and without a tau-neutrino Yukawa coupling equal to the top's),
+      which the theory does not fix.  Higgs: as the paper computed it, which the reproduction shows took the
+      measured top Yukawa coupling as an input; the stated uncertainty is the difference from the run that uses the
+      model's own
+references:
+  - "A. H. Chamseddine, A. Connes and M. Marcolli, Gravity and the standard model with neutrino mixing, arXiv:hep-th/0610241 (~/Uploads/01c_arxiv-outsider-toes/noncommutative-geometry-sm/src__hep-th_0610241.pdf), Sect. 5"
+  - "A. H. Chamseddine and A. Connes, Resilience of the Spectral Standard Model, arXiv:1208.1030 (same folder): 'invalidates our previous prediction of Higgs mass in the range 160-180 GeV'"
+  - "TEVNPH Working Group, arXiv:0808.0534 (same folder): exclusion at 95% C.L. of a Standard Model Higgs boson of 170 GeV, the first test of the prediction"
