@@ -1,0 +1,34 @@
+# Additive fragment (pk-limits, session 3): the proton lifetime of minimal SU(5).
+constants: [m_Z, m_p, c, hbar, eV, julian_year]
+parameters:
+  - name: alpha_inverse_mz
+    value: 127.930
+    status: measured
+    note: >
+      inverse electromagnetic coupling at the Z mass, MS-bar; data/pdg-rpp-typed/gauge_couplings_mz.yaml
+      (PDG 2024, Sec. 10, p.186).  The same number the unification eval hands this row as an input; the
+      proton-decay eval does not hand it over, so it is carried here and charged.
+  - name: sin2_theta_w_mz
+    value: 0.23129
+    status: measured
+    note: weak mixing angle at the Z mass, MS-bar; same file (PDG 2024, Table 10.2, p.188); also an input of the unification eval, not its target
+observables:
+  proton.decay_signal_events:
+    status: postulated
+    module: modules/proton_decay.py
+    from: ["P1: the X and Y gauge bosons of SU(5) have a mass of the order of the scale where the couplings meet (Georgi and Glashow 1974)",
+           "P2: that scale and the coupling there from this row's own two-loop running of alpha_1 and alpha_2 (modules/unification.py)",
+           "the dimensional estimate Gamma ~ alpha_GUT^2 m_p^5 / M^4: Nath and Fileviez Perez, hep-ph/0601023, Eq. (33), adopted, not derived here"]
+    approximation: >
+      an order-of-magnitude estimate: no hadronic matrix element, no short-distance enhancement, the total
+      width used for the e+ pi0 mode.  The review calls such estimates accurate to no better than a factor
+      of ten.  No sigma is returned, on purpose: the miss is many orders of magnitude.
+    note: >
+      p -> mu+ pi0 is left unanswered (needs the generation mixing at the unification scale).  The scale
+      used is where alpha_1 and alpha_2 meet, 1.06e13 GeV, which gives a lifetime of 6.4e23 years.  The
+      historical estimates fixed the scale from alpha and the strong coupling instead; that route gives
+      4.2e14 GeV and 1.5e30 years at two loops, 1.0e31 years at one loop
+      (derivations/proton_lifetime_report.py), which is what the experimenters quote for the model,
+      10^(31+-1) years (arXiv:1610.03597 p.2).  The row does not take that route because it would have to
+      carry the measured strong coupling, which its other cell is scored on predicting.  Both routes are
+      excluded: 1.5e30 years would be about 26 000 events where none beyond background was seen.

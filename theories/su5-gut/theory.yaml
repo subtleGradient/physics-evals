@@ -6,7 +6,7 @@ summary: >
   nothing else up to the unification scale: the three gauge couplings are one coupling there, and their
   running down to the Z mass (Georgi, Quinn and Weinberg 1974) relates them.  Given alpha and the weak mixing
   angle it predicts alpha_s(M_Z) of about 0.07, far from the measured 0.118: the couplings do not meet.  The
-  model also predicts proton decay at a rate excluded since the 1980s (no eval here).  Kept as the famous
+  model also predicts proton decay at a rate excluded since the 1980s (scored on particle/proton-decay-superkamiokande).  Kept as the famous
   miss next to susy-gut.
 command: [python3, main.py]
 constants: []
@@ -40,5 +40,5 @@ claims:
       share_of_energy_budget: null
   unseen_note: "no gravity, so no share of the energy budget is assigned to anything"
   untested_predictions:
-    - "The proton decays, chiefly to a positron and a neutral pion, at a rate fixed by the unification scale: no eval here; the underground detectors decided against the minimal model in the 1980s (this manifest's summary)"
+    - "The proton decays, chiefly to a positron and a neutral pion, at a rate fixed by the unification scale: no longer untested, scored on particle/proton-decay-superkamiokande (FAIL); the underground detectors decided against the minimal model in the 1980s (this manifest's summary)"
     - "Magnetic monopoles with a mass near the unification scale exist (from memory): decided by monopole searches in large underground and under-ice detectors; none has been found"
