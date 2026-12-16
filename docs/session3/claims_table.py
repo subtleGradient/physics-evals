@@ -22,6 +22,10 @@ polarizable-vacuum quantum-mechanics quark-model-no-colour regge-simple-pole rh-
 sm-massless-neutrinos starobinsky-inflation status-quo string-theory su5-gut superfluid-dark-matter susy-gut
 susy-mssm susy-mssm-tree teves tired-light tribimaximal-mixing verlinde-emergent w0wa-cdm""".split()
 
+# The extraction of the collaborator's theory (the frozen row and its two variants) carries no block: the table says
+# that this is deliberate.  Any other row without a block is printed as 'no claims block'.
+NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-isotropic", "asymmetric-tensor-tables"]
+
 # Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
 FLAT_LCDM = ["status-quo", "lambda-cdm", "string-theory", "loop-quantum-gravity", "lqg-linear-dispersion", "asymptotic-safety",
              "superfluid-dark-matter", "w0wa-cdm"]          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
@@ -143,6 +147,15 @@ def main():
     add("## Tallies")
     add("")
     add(f"- {len(rows)} rows declare claims; {len(missing)} do not" + (f" ({', '.join(missing)})." if missing else "."))
+    by_design = [name for name in missing if name in NO_BLOCK_BY_DESIGN]
+    if by_design:
+        add(f"- No claims block, deliberately: {', '.join(by_design)}.  asymmetric-tensor is the collaborator's own row and is")
+        add("  frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody")
+        add("  here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and")
+        add("  asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.")
+    for name in missing:
+        if name not in NO_BLOCK_BY_DESIGN:
+            add(f"- {name}: no claims block.")
     add(f"- Faster than light: " + ", ".join(f"{key} {value}" for key, value in sorted(counts.items(), key=lambda item: str(item[0]))) + ".")
     add(f"- Allowed in: {', '.join(allowed)}.")
     add(f"- Dimensions other than 3+1: {', '.join(extra) if extra else 'none'}.")

@@ -26,6 +26,7 @@ observables:
     module: modules/anomaly.py
     note: muon only; the published total, not recomputed (its separate QED, weak and hadronic parts are not in the files on this machine)
 claims:
+  source: "our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited).  The numbers are not recalled: the row's value (11659181.0 +- 4.3)e-10 is typed in data/pdg-2026-typed/muon_listing.yaml (PDG 2026 muon listing, p. 4, footnote 5) and the measurement 116592071.5(14.5)e-11 in data/pdg-2026-typed/g2_review.yaml (PDG 2026 review 'Muon Anomalous Magnetic Moment', Eq. 56.1, p. 1); 'about 2.6e-9' is their difference.  The years of E989's publications (2021, 2023, 2025) are Refs. [1], [2] and [4] of that review, p. 9."
   ftl: forbidden          # our reading: a local relativistic quantum field theory
   dimensions: {space: 3, time: 1}
   entanglement: real      # our reading: standard quantum theory

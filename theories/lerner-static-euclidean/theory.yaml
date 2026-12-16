@@ -61,6 +61,7 @@ observables:
     module: modules/cosmology.py
     note: abstains
 claims:
+  source: "E. J. Lerner, R. Falomo and R. Scarpa, arXiv:1405.0275 (~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf); PDF pages are given in the entries.  Re-read against the file for this line: 'we are not here proposing any physical model' is on p. 3; 'space is assumed Euclidean' is on p. 2 of the PDF, not p. 3 as the note says.  The entries on supernova time dilation and on the temperature of the microwave background are our reading, as they say.  The two supernova papers are crit__0804.3595.pdf (Blondin et al. 2008: ageing rate 1/(1 + z)^b with b = 0.97 +- 0.10) and crit__2406.05050.pdf (White et al. 2024: light-curve width (1 + z)^(1.003 +- 0.005)) in the same folder, both opened for this line."
   ftl: unspecified            # the source states no dynamics: "we are not here proposing any physical model" (p.3)
   dimensions: {space: 3, time: 1}     # "space is assumed Euclidean" (p.3); time as usual, our reading
   entanglement: unspecified

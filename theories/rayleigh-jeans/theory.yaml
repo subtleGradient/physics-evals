@@ -12,6 +12,7 @@ command: [python3, main.py]
 constants: [k_B, c]
 parameters: []
 claims:
+  source: "our reading.  The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 159, 'Rayleigh's law of radiation', the limit of large lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf).  'ftl: forbidden' is our reading of Maxwell's equations (theories/maxwell-electrodynamics gives the passage of the Treatise)."
   ftl: forbidden              # our reading: Maxwell's equations
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

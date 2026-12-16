@@ -21,6 +21,7 @@ parameters:
     status: postulated
     note: the upper figure, as printed
 claims:
+  source: "our reading for 'ftl: allowed' (Newton's gravitation as action at a distance with no delay; no passage is cited, and the Principia states no speed of gravity).  The row's one statement, 'five or six times', is checked against a file here: Principia, Book III, Prop. X (the file and lines of this manifest's reference)."
   ftl: allowed                # our reading of Newton's gravitation: action at a distance with no delay
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

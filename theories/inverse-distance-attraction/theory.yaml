@@ -12,6 +12,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 claims:
+  source: "our reading; a foil built in this repository, with no author to cite for 'ftl: allowed' (action at a distance with no delay, as this repository reads Newton's own theory).  The law's consequence for the periodic times is checked against a file here (Principia, Book I, Prop. IV, Cor. 5: the file and lines of this manifest's reference).  Book I, Prop. XLV is in the same file; what its rule gives for a 1/r attraction was not worked out from the file for this line."
   ftl: allowed                # our reading: action at a distance with no delay, as in Newton's theory
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

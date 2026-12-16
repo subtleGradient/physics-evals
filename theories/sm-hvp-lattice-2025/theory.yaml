@@ -58,6 +58,7 @@ observables:
       muon only.  Identical to status-quo's answer by construction.  The hadronic terms (7160.5e-11 of the
       total) are numbers quoted from the PDG 2026 review, Table 56.3; the stated uncertainty (62e-11) is theirs.
 claims:
+  source: "our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited).  The numbers in the first untested prediction are not recalled: 116592033(62)e-11 is 'sm_total_2025' and 14.5e-11 is the error of 'experiment' in data/pdg-2026-typed/g2_review.yaml, typed from the PDG 2026 review 'Muon Anomalous Magnetic Moment' (~/Uploads/10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-g-2-muon-anom-mag-moment.pdf), Eqs. 56.1 and 56.2, p. 1, and Table 56.3, p. 5; '0.2%' is 14.5 divided by the lattice term 7132 of the same table (our arithmetic).  The second prediction paraphrases the same review: CMD-3 on p. 7, and on p. 9 'New e+e- results are expected from BaBar, KLOE ... and Belle II, BESIII, SND'."
   ftl: forbidden          # our reading: a local relativistic quantum field theory
   dimensions: {space: 3, time: 1}
   entanglement: real      # our reading: standard quantum theory

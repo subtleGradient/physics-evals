@@ -13,6 +13,7 @@ command: [python3, main.py]
 constants: [h, k_B, c]
 parameters: []
 claims:
+  source: "our reading.  The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 158, the limit of small lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf).  The same book cites Rubens and Kurlbaum (1900, 1901) in a footnote to Sec. 156 as a test of Planck's formula; that their data grow in proportion to T is from memory, not checked against a file here, and no number of theirs is quoted."
   ftl: unspecified
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

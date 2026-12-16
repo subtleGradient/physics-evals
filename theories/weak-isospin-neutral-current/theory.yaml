@@ -21,6 +21,7 @@ observables:
       A = (gL^2 - gR^2)/(gL^2 + gR^2) = 1 for every lepton.  Worked out here; the 1958 paper predates the Z and
       could not have printed an asymmetry at its pole: hence stated: false.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (Bludman 1958 and Glashow 1961, the references of this manifest).  The measured number is not recalled: A_tau = 0.143 +- 0.004 is the inverse-variance weighted mean of the ALEPH, DELPHI and OPAL values in data/hepdata-tau-polarization/ (0.1451, 0.1359, 0.1456), which is the target of particle/z-pole-tau-polarization; the mean was recomputed for this line.  'The Z is 11 GeV heavier than the W' is from memory, not checked against a file here."
   ftl: forbidden          # our reading: a relativistic gauge theory
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # our reading

@@ -20,6 +20,7 @@ observables:
       ratio = [(M^2 - m1^2)/(M^2 - m2^2)]^2 for pion and kaon.  Chain: the squared amplitude of a pseudoscalar vertex
       summed over spins is proportional to M^2 - m^2, and the two-body momentum to (M^2 - m^2)/2M.  W and Z are out of scope.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (Ruderman and Finkelstein 1949, the reference of this manifest).  The measured number is not recalled: 1.2327(23)e-4 is the row pi_e_over_mu of data/pdg-2025-lepton-ratios/ratios.csv (PDG node S008R10).  'First seen at CERN in 1958' is from memory, not checked against a file here."
   ftl: forbidden          # our reading: a relativistic local four-fermion interaction
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # our reading: the theory is a decay amplitude; it says nothing about it

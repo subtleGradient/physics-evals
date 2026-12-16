@@ -31,6 +31,7 @@ observables:
       (TE)^2: 0++ and 2++ at 961 MeV; (TE)(TM): 0-+ and 2-+ at 1289 MeV; (TE)^3: 1+- at 1463 MeV.  The
       colour-magnetic splitting within each level is left out and no uncertainty is stated for it.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (Chodos, Jaffe, Johnson, Thorn and Weisskopf 1974; DeGrand, Jaffe, Johnson and Kiskis 1975; Jaffe and Johnson 1976: the references of this manifest).  The figures 58 MeV/fm^3 and 0.96 GeV are this row's own computed output (modules/glueballs.py), not measurements.  The masses of the PDG's candidates are typed in data/pdg-2026-typed/glueball_candidates.yaml."
   ftl: forbidden          # our reading: relativistic fields in a cavity; the static cavity itself is not Lorentz covariant
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # our reading

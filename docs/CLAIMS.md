@@ -62,6 +62,10 @@ share was typed into the manifest, and the manifest must be corrected.
 ## Tallies
 
 - 139 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
+  frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
+  here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
+  asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
 - Faster than light: allowed 18, forbidden 68, unspecified 53.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, eng-pymunk.
@@ -283,7 +287,7 @@ Kind: status-quo-part.
 - Unseen (no share stated):
   - the electromagnetic field in empty space, known only by its action on charges (for Maxwell: a medium, the ether)
 - Untested predictions: none listed.
-- Source: Not stated.
+- Source: J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Art. 784-786, printed pp. 395-397 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 24622-24706), re-read for this line; Art. 785: 'any disturbance is propagated through the medium with the velocity V', and Art. 786 identifies V with the velocity of light. That no signal of any kind outruns light, the entry on entanglement and the wording of the unseen field are our reading.
 
 ### quantum-hydrodynamics
 
@@ -334,7 +338,7 @@ Kind: status-quo-part.
   - nothing beyond the Standard Model; its hadronic input is measured cross sections
 - Untested predictions:
   - None left in this row: its one prediction was tested by Fermilab E989 (2021-2025) and missed by about 2.6e-9. Whether the miss is new physics or the e+e- data is decided by new e+e- -> pi+pi- measurements and by lattice QCD.
-- Source: Not stated.
+- Source: Our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited). The numbers are not recalled: the row's value (11659181.0 +- 4.3)e-10 is typed in data/pdg-2026-typed/muon_listing.yaml (PDG 2026 muon listing, p. 4, footnote 5) and the measurement 116592071.5(14.5)e-11 in data/pdg-2026-typed/g2_review.yaml (PDG 2026 review 'Muon Anomalous Magnetic Moment', Eq. 56.1, p. 1); 'about 2.6e-9' is their difference. The years of E989's publications (2021, 2023, 2025) are Refs. [1], [2] and [4] of that review, p. 9.
 
 ### sm-hvp-lattice-2025
 
@@ -348,7 +352,7 @@ Kind: status-quo-part.
 - Untested predictions:
   - A_mu = 116 592 033(62)e-11: the measurement (14.5e-11) is four times more precise than this value; a lattice calculation of the vacuum polarization to 0.2% would decide whether they agree at that level.
   - The lattice vacuum polarization implies e+e- -> hadrons cross sections below 1 GeV higher than most measured sets: new measurements (CMD-3 has one; BaBar, KLOE, Belle II, BESIII are analysing) decide it.
-- Source: Not stated.
+- Source: Our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited). The numbers in the first untested prediction are not recalled: 116592033(62)e-11 is 'sm_total_2025' and 14.5e-11 is the error of 'experiment' in data/pdg-2026-typed/g2_review.yaml, typed from the PDG 2026 review 'Muon Anomalous Magnetic Moment' (~/Uploads/10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-g-2-muon-anom-mag-moment.pdf), Eqs. 56.1 and 56.2, p. 1, and Table 56.3, p. 5; '0.2%' is 14.5 divided by the lattice term 7132 of the same table (our arithmetic). The second prediction paraphrases the same review: CMD-3 on p. 7, and on p. 9 'New e+e- results are expected from BaBar, KLOE ... and Belle II, BESIII, SND'.
 
 ### standard-model
 
@@ -424,7 +428,7 @@ Kind: alternative.
   - Vector perturbations of A_mu 'may lead to imprints on the B-mode CMB polarization signal' (p.5). Decided by: B-mode measurements (LiteBIRD, Simons Observatory, CMB-S4).
   - Galaxy clusters: 'the theory presented here has additional features warranting its separate testing with clusters' (p.5), where MOND alone needs extra mass. Decided by: cluster mass profiles from lensing and X-rays computed in the theory; not done in the source.
   - How virialized objects in the MOND regime emerge from the linear density field 'is an open problem' (p.5). Decided by: N-body simulations of the theory.
-- Source: Not stated.
+- Source: C. Skordis and T. Zlosnik, arXiv:2007.00082 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf); PDF pages are given in the entries, and the quotations on pp. 2, 3 and 5 were re-read against the file for this line. 'ftl: forbidden' is our reading, as its note says. The Lambda-CDM figures in the notes (about 0.25 and 0.7) are not the paper's: they are round values of the status quo's shares as computed in docs/CLAIMS.md (24.8% and 70.5%).
 
 ### asymptotic-safety
 
@@ -690,7 +694,7 @@ Kind: alternative.
   - The surface brightness of identical galaxies in AB magnitudes is the same at every redshift, and galaxies of a given luminosity do not change in size (pp.3, 10). Decided by: sizes and surface brightness of galaxies whose intrinsic properties are known independently of a cosmology; the authors' own sample is in the paper, as figures and tables not vendored here.
   - Supernova light curves are not stretched by (1 + z): a static universe has no time dilation. The source does not state this, it follows from [H1] if the redshift process acts on photon energy only. Decided by: widths of type Ia light curves and the ageing rate of their spectra against redshift (Blondin et al. 2008 and White et al. 2024, both in ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/, find (1 + z)^1; no eval of it is on the board yet).
   - The temperature of the microwave background at the redshift of distant absorbers: the source is silent; a static universe would need T independent of z or a separate mechanism. Decided by: cosmology/cmb-temperature, which this row cannot answer.
-- Source: Not stated.
+- Source: E. J. Lerner, R. Falomo and R. Scarpa, arXiv:1405.0275 (~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf); PDF pages are given in the entries. Re-read against the file for this line: 'we are not here proposing any physical model' is on p. 3; 'space is assumed Euclidean' is on p. 2 of the PDF, not p. 3 as the note says. The entries on supernova time dilation and on the temperature of the microwave background are our reading, as they say. The two supernova papers are crit__0804.3595.pdf (Blondin et al. 2008: ageing rate 1/(1 + z)^b with b = 0.97 +- 0.10) and crit__2406.05050.pdf (White et al. 2024: light-curve width (1 + z)^(1.003 +- 0.005)) in the same folder, both opened for this line.
 
 ### loop-quantum-gravity
 
@@ -722,7 +726,7 @@ Kind: alternative.
   - Rotation curves do not stay flat: beyond a few r0 the force is Newton's again with a larger G, 'an eventual return to the familiar 1/r^2 law' (Brownstein & Moffat 2007, arXiv:astro-ph/0702146, p.2). Decided by: circular speeds of isolated galaxies from weak lensing at 50 kpc to 1 Mpc; galaxies/lensing-btfr and galaxies/lensing-circular-velocity on this board are that measurement.
   - The lensing map of a merging cluster follows from its visible gas and galaxies alone, with G enhanced by about 6 (Brownstein & Moffat 2007, Eqs. 49-51, p.14). Decided by: convergence maps of further merging clusters against their X-ray gas maps.
   - M0 and r0 grow with the size of the system along one curve from dwarf galaxies to clusters (Brownstein & Moffat 2007, Fig. 2, p.7: 'a complete continuous relation ... needs to be determined'). Decided by: rotation curves and lensing of systems between galaxies and clusters (galaxy groups), once the authors print the relation.
-- Source: Not stated.
+- Source: J. W. Moffat, arXiv:gr-qc/0506021, and J. R. Brownstein and J. W. Moffat, arXiv:astro-ph/0702146 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/mog-stvg/src__gr-qc_0506021.pdf and test__astro-ph_0702146.pdf); PDF pages are given in the entries, and the quotations on pp. 2 and 7 of the second paper were re-read against the file for this line. 'ftl: forbidden' and 'entanglement: unspecified' are our reading, as their notes say.
 
 ### mond
 
@@ -957,7 +961,7 @@ Kind: alternative.
   - The dressed expansion rate H(z) and the distances differ from flat Lambda-CDM's by a few percent with a definite redshift dependence (Dam et al. 2017, Eq. A13). Decided by: supernovae below and above z = 0.033 analysed without a Lambda-CDM calibration (Seifert et al. 2024), and a BAO scale re-extracted from galaxy clustering in the timescape geometry.
   - The universe is 14.7 Gyr old as measured by a wall clock (Wiltshire 2007, p.39), about a billion years older than in Lambda-CDM; at z = 2 it is 20% older. Decided by: ages of the oldest stars and of galaxies at high redshift.
   - Non-trivial ellipticity of the CMB anisotropies from greater geodesic mixing (Wiltshire 2007, p.47; he says it is observed). Decided by: a dedicated analysis of CMB maps.
-- Source: Not stated.
+- Source: D. L. Wiltshire, arXiv:gr-qc/0702082; L. H. Dam, A. Heinesen and D. L. Wiltshire, arXiv:1706.07236; A. Seifert et al., arXiv:2412.15143 (~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf, test__1706.07236.pdf, test__2412.15143.pdf); PDF pages are given in the entries. Re-read against the first file for this line: the abstract (p. 1), Omega_M0 = 0.33 and 0.127 (p. 37), 14.7 Gyr (p. 39), the ellipticity of the CMB (p. 47). The entries citing the other two papers were not re-read. 'ftl: forbidden' is our reading, as its note says.
 
 ### tribimaximal-mixing
 
@@ -1016,7 +1020,7 @@ Kind: continuum. Built in this repository.
   - detached wakes: lensing structures of the medium that have left their baryons, invoked for the Bullet Cluster (P L2294); the fork has no calculation of them and no eval here asks for one
   - Note: No dark matter (P L1605, Sec. 11) and no accelerated expansion (CLE L229-L238); but a vacuum term is printed (above), so "no dark energy" means no acceleration, not no unseen source. The acoustic peaks of the microwave background are not addressed: with R_h = c t the sound horizon diverges and the manuscripts use the background only as a backlight (CLE L277). Clusters are not addressed beyond the wake sentence. The share is null because the medium's own rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120 orders of magnitude.
 - Untested predictions:
-  - A0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t) with t = tau_0/(1+z) (C L187, L889), is a0 (1+z); decided by a baryonic Tully-Fisher zero point at z = 1 to 2.5 with measured gas masses (KMOS3D, off the board: the printed form misses by 0.7 to 0.8 dex, the time form by 0.16 to 0.25 dex).
+  - A0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t) with t = tau_0/(1+z) (C L187, L889), is a0 (1+z). No longer untested for the peak speeds of discs at z = 0.6 to 2.6: galaxies/kmos3d-peak-speed scores them (TENSION, chi2/dof 2.38, with the printed form; the row is named under selected_for there). The same law with a constant a0 gives 1.68 and with the time form 1.37, so the reading with the best number is not the printed one and is not adopted; the author's own law at that radius (Newtonian above a0(z)) gives 3.68. The far plateau v^4 = a0(z) G M is still untested on the board: against the published KMOS3D zero points (PR-002, off the board) the printed form misses by 0.7 to 0.8 dex and the time form by 0.16 to 0.25 dex. Decided further by rotation curves that reach the flat part at z above 1, with measured gas masses.
   - Gravitational radiation is a scalar, longitudinal wave (P L825-L830): tested here and failed (lorentz/gw-polarization); it also implies monopole radiation from a pulsating spherical star, which a detection of a core collapse by several interferometers would show.
   - No white dwarf above M_P^3/(sqrt(2) m_n^2) = 1.31 solar masses (C L2002); decided by dynamical masses of the heaviest white dwarfs.
   - Compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects.
@@ -1333,7 +1337,7 @@ Kind: historical.
   - a subtle fluid filling all space (the plenum), whose vortices carry the planets
 - Untested predictions:
   - Comets crossing the planetary orbits are deflected by the vortex: decided by comet orbits (they are not; Principia, Book III, General Scholium).
-- Source: Not stated.
+- Source: 'ftl: allowed' rests on Descartes's opinion that light passes instantaneously, checked against a file here: C. Huygens, Treatise on Light (1690, tr. S. P. Thompson), Chapter I, 'Mr. Des Cartes, who was of opinion that it is instantaneous' (~/Uploads/19_gutenberg-history-of-physics-books/Huygens_Treatise-on-light_pg14725.txt, lines 459-461; also lines 3253-3255). That the mechanism is a pressure in the plenum is our reading of Descartes, Principia Philosophiae (1644), cited from memory, not checked against a file here. The plenum, its vortices and the comets are as Newton reports them: Principia, Book II, Section IX and the General Scholium (the file and lines of this manifest's reference; the comets are at lines 27719-27722).
 
 ### dirac
 
@@ -1485,7 +1489,7 @@ Kind: historical.
 - Unseen: nothing (not addressed).
 - Untested predictions:
   - Orbits in a 1/r attraction do not close: the line of apsides turns by a large angle each revolution (Principia, Book I, Prop. XLV gives the rule); decided by the fixed aphelia of the planets.
-- Source: Not stated.
+- Source: Our reading; a foil built in this repository, with no author to cite for 'ftl: allowed' (action at a distance with no delay, as this repository reads Newton's own theory). The law's consequence for the periodic times is checked against a file here (Principia, Book I, Prop. IV, Cor. 5: the file and lines of this manifest's reference). Book I, Prop. XLV is in the same file; what its rule gives for a 1/r attraction was not worked out from the file for this line.
 
 ### lande-1923
 
@@ -1576,7 +1580,7 @@ Kind: historical.
   - the bag pressure B of the vacuum outside hadrons (about 58 MeV/fm^3 with these constants)
 - Untested predictions:
   - A 0++ and a 2++ glueball near 0.96 GeV: not tested cleanly, because no meson is identified as a glueball; the candidates named by the PDG lie at 1.5 to 1.7 GeV and 2.2 to 2.3 GeV (particle/glueball-candidates).
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Chodos, Jaffe, Johnson, Thorn and Weisskopf 1974; DeGrand, Jaffe, Johnson and Kiskis 1975; Jaffe and Johnson 1976: the references of this manifest). The figures 58 MeV/fm^3 and 0.96 GeV are this row's own computed output (modules/glueballs.py), not measurements. The masses of the PDG's candidates are typed in data/pdg-2026-typed/glueball_candidates.yaml.
 
 ### moseley-1913
 
@@ -1612,7 +1616,7 @@ Kind: historical.
 - Entanglement: **unspecified**.
 - Unseen: nothing (not addressed).
 - Untested predictions: none listed.
-- Source: Not stated.
+- Source: Our reading for 'ftl: allowed' (Newton's gravitation as action at a distance with no delay; no passage is cited, and the Principia states no speed of gravity). The row's one statement, 'five or six times', is checked against a file here: Principia, Book III, Prop. X (the file and lines of this manifest's reference).
 
 ### newton-sound
 
@@ -1675,7 +1679,7 @@ Kind: historical.
   - quarks of a few hundred MeV bound by a force that grows with distance (never seen free)
 - Untested predictions:
   - None left that separate it from its successors: equal mass spacing along a family misses the spin-3 and spin-4 mesons by 8 to 22% (particle/regge-trajectories).
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Greenberg 1964; Dalitz 1965; Faiman and Hendry 1968: the references of this manifest). The figure '8 to 22%' is not from a paper: it is this row's miss on the eval particle/regge-trajectories as its builder recorded it, and was not recomputed for this line.
 
 ### qed-one-photon-exchange
 
@@ -1688,7 +1692,7 @@ Kind: historical.
   - nothing: photons and charged leptons only
 - Untested predictions:
   - None left: a symmetric muon angular distribution at every energy; measured A_FB = +0.55 near 200 GeV (OPAL) and negative below the Z.
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (textbook QED; the manifest names Bjorken and Drell 1964). The measured asymmetry is not recalled: data/hepdata-lep2-muon-pairs/opal_2004_ins628491_table8_afb_mumu.json (OPAL 2004, HEPData ins628491, Table 8, s'/s > 0.7225) gives 0.548 +- 0.039 at 189 GeV and 0.508 +- 0.050 at 207 GeV. 'Negative below the Z' is from memory, not checked against a file here.
 
 ### quantum-mechanics
 
@@ -1727,7 +1731,7 @@ Kind: historical.
 - Entanglement: **unspecified**.
 - Unseen: nothing (not addressed).
 - Untested predictions: none listed.
-- Source: Not stated.
+- Source: Our reading. The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 159, 'Rayleigh's law of radiation', the limit of large lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf). 'ftl: forbidden' is our reading of Maxwell's equations (theories/maxwell-electrodynamics gives the passage of the Treatise).
 
 ### rydberg-1890
 
@@ -1903,7 +1907,7 @@ Kind: historical.
   - a neutral vector boson with purely left-handed couplings and the mass of the charged ones
 - Untested predictions:
   - None left: taus from Z decay would be fully polarized (A = 1); measured A_tau = 0.143 +- 0.004, and the Z is 11 GeV heavier than the W.
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Bludman 1958 and Glashow 1961, the references of this manifest). The measured number is not recalled: A_tau = 0.143 +- 0.004 is the inverse-variance weighted mean of the ALEPH, DELPHI and OPAL values in data/hepdata-tau-polarization/ (0.1451, 0.1359, 0.1456), which is the target of particle/z-pole-tau-polarization; the mean was recomputed for this line. 'The Z is 11 GeV heavier than the W' is from memory, not checked against a file here.
 
 ### weak-pseudoscalar-coupling
 
@@ -1916,7 +1920,7 @@ Kind: historical.
   - nothing
 - Untested predictions:
   - None left: Gamma(pi -> e nu)/Gamma(pi -> mu nu) = 5.5 here, measured 1.2327(23)e-4 (first seen at CERN in 1958).
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Ruderman and Finkelstein 1949, the reference of this manifest). The measured number is not recalled: 1.2327(23)e-4 is the row pi_e_over_mu of data/pdg-2025-lepton-ratios/ratios.csv (PDG node S008R10). 'First seen at CERN in 1958' is from memory, not checked against a file here.
 
 ### weak-v-plus-a
 
@@ -1929,7 +1933,7 @@ Kind: historical.
   - right-handed neutrinos and left-handed antineutrinos only (the mirror of what is found)
 - Untested predictions:
   - None left: the helicity of the positron from muon decay (xi' = -1 here) was measured as +1.00 +- 0.04.
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Feynman and Gell-Mann 1958; Sudarshan and Marshak 1958: the references of this manifest). The measured number is not recalled: xi' = 1.00 +- 0.04 is typed in data/pdg-2026-typed/muon_listing.yaml from the PDG 2026 muon listing (block "xi' = LONGITUDINAL POLARIZATION OF e+", 'OUR AVERAGE').
 
 ### weak-vector-parity-conserving
 
@@ -1942,7 +1946,7 @@ Kind: historical.
   - neutrinos of both helicities, equally coupled
 - Untested predictions:
   - None left: parity conservation in the weak interaction was refuted in 1957 (Wu et al.; Garwin, Lederman and Weinrich); here xi = 0 against 1.0009 +0.0016 -0.0007.
-- Source: Not stated.
+- Source: Our reading; cited from memory, not checked against a file here (Fermi 1934 and Michel 1950, the references of this manifest). The measured number is not recalled: xi = 1.0009 +0.0016 -0.0007 is typed in data/pdg-2026-typed/muon_listing.yaml from the PDG 2026 muon listing (block '(xi PARAMETER) x (mu LONGITUDINAL POLARIZATION)', 'OUR AVERAGE'). The two experiments of 1957 are named from memory, not checked against a file here.
 
 ### weber-action-at-a-distance
 
@@ -1954,7 +1958,7 @@ Kind: historical.
 - Unseen: nothing (not addressed).
 - Untested predictions:
   - No electromagnetic action without a conductor to receive it can be delayed, reflected from a wall or brought to a focus: decided by Hertz's standing waves in air and his mirrors (1888).
-- Source: Not stated.
+- Source: J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, chapter XXIII, 'Theories of action at a distance', Art. 846-866 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 26990-27690), re-read for this line: Weber's formula is in Art. 850-853; Art. 861 reports that Gauss looked instead for 'an action between them, not instantaneous, but propagated in time'; Art. 865-866 give the objection to a medium. Maxwell's account is a rival's. Calling this 'ftl: allowed' is our reading. Hertz's standing waves and mirrors: H. Hertz, Electric Waves (1893), the second reference of this manifest, not re-read for this line.
 
 ### wien-1896
 
@@ -1966,7 +1970,7 @@ Kind: historical.
 - Unseen: nothing (not addressed).
 - Untested predictions:
   - At wavelengths long compared with h c / (k T) the emitted power per unit wavelength stops growing with temperature and saturates: decided by the residual-ray measurements of Rubens and Kurlbaum (1900), where it grows in proportion to T (no table of them is on this machine).
-- Source: Not stated.
+- Source: Our reading. The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 158, the limit of small lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf). The same book cites Rubens and Kurlbaum (1900, 1901) in a footnote to Sec. 156 as a test of Planck's formula; that their data grow in proportion to T is from memory, not checked against a file here, and no number of theirs is quoted.
 
 ### eng-astropy
 

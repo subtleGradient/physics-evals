@@ -29,6 +29,7 @@ observables:
       not implemented: raises no answer.  The ratios are those of V-A (helicity suppression does not depend on
       which helicity is suppressed); answering would copy the status quo's calculation.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (Feynman and Gell-Mann 1958; Sudarshan and Marshak 1958: the references of this manifest).  The measured number is not recalled: xi' = 1.00 +- 0.04 is typed in data/pdg-2026-typed/muon_listing.yaml from the PDG 2026 muon listing (block \"xi' = LONGITUDINAL POLARIZATION OF e+\", 'OUR AVERAGE')."
   ftl: forbidden          # our reading: a relativistic local four-fermion interaction
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # our reading: the theory is a decay amplitude; it says nothing about it

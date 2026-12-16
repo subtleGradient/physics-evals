@@ -14,6 +14,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 claims:
+  source: "'ftl: allowed' rests on Descartes's opinion that light passes instantaneously, checked against a file here: C. Huygens, Treatise on Light (1690, tr. S. P. Thompson), Chapter I, 'Mr. Des Cartes, who was of opinion that it is instantaneous' (~/Uploads/19_gutenberg-history-of-physics-books/Huygens_Treatise-on-light_pg14725.txt, lines 459-461; also lines 3253-3255).  That the mechanism is a pressure in the plenum is our reading of Descartes, Principia Philosophiae (1644), cited from memory, not checked against a file here.  The plenum, its vortices and the comets are as Newton reports them: Principia, Book II, Section IX and the General Scholium (the file and lines of this manifest's reference; the comets are at lines 27719-27722)."
   ftl: allowed                # light is an instantaneous pressure in the plenum (our reading of Descartes, from memory; see light.annual_aberration)
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

@@ -21,6 +21,7 @@ observables:
       initial- and final-state radiation) give an asymmetry of about one per cent, which the experiment
       removes from the data; they are not computed here.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (textbook QED; the manifest names Bjorken and Drell 1964).  The measured asymmetry is not recalled: data/hepdata-lep2-muon-pairs/opal_2004_ins628491_table8_afb_mumu.json (OPAL 2004, HEPData ins628491, Table 8, s'/s > 0.7225) gives 0.548 +- 0.039 at 189 GeV and 0.508 +- 0.050 at 207 GeV.  'Negative below the Z' is from memory, not checked against a file here."
   ftl: forbidden          # our reading: a local relativistic quantum field theory
   dimensions: {space: 3, time: 1}
   entanglement: real      # our reading: standard quantum theory

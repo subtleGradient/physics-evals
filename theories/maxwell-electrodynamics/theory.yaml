@@ -18,6 +18,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 claims:
+  source: "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Art. 784-786, printed pp. 395-397 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 24622-24706), re-read for this line; Art. 785: 'any disturbance is propagated through the medium with the velocity V', and Art. 786 identifies V with the velocity of light.  That no signal of any kind outruns light, the entry on entanglement and the wording of the unseen field are our reading."
   ftl: forbidden              # disturbances of the field travel at c (Treatise, Art. 784-786); our reading for signals generally
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # the theory is classical and predates the question

@@ -23,6 +23,7 @@ observables:
       M_J = M_2 + (J - 2)(M_2 - M_1).  Spin-dependent forces, which the model adds as perturbations, are
       taken to shift a whole family equally.  No uncertainty stated.
 claims:
+  source: "our reading; cited from memory, not checked against a file here (Greenberg 1964; Dalitz 1965; Faiman and Hendry 1968: the references of this manifest).  The figure '8 to 22%' is not from a paper: it is this row's miss on the eval particle/regge-trajectories as its builder recorded it, and was not recomputed for this line."
   ftl: allowed            # our reading: an instantaneous potential between the quarks; the model is not relativistic
   dimensions: {space: 3, time: 1}
   entanglement: real      # our reading: ordinary quantum mechanics of two bodies

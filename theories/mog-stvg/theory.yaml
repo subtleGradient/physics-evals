@@ -81,6 +81,7 @@ observables:
     module: modules/dynamics.py
     note: abstains; M0 and r0 for the Sun are not in the sources on this machine
 claims:
+  source: "J. W. Moffat, arXiv:gr-qc/0506021, and J. R. Brownstein and J. W. Moffat, arXiv:astro-ph/0702146 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/mog-stvg/src__gr-qc_0506021.pdf and test__astro-ph_0702146.pdf); PDF pages are given in the entries, and the quotations on pp. 2 and 7 of the second paper were re-read against the file for this line.  'ftl: forbidden' and 'entanglement: unspecified' are our reading, as their notes say."
   ftl: forbidden              # our reading: a generally covariant action with one metric and a massive vector field; the source does not discuss signal speeds
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # a classical field theory; the source does not discuss quantum theory

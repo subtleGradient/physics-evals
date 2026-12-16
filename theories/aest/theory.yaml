@@ -37,6 +37,7 @@ observables:
   gyro.precession: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
   cosmo.primordial_spectrum: {status: derived, module: modules/waves.py, note: "abstains; amplitude and tilt are free inputs (p.4)"}
 claims:
+  source: "C. Skordis and T. Zlosnik, arXiv:2007.00082 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf); PDF pages are given in the entries, and the quotations on pp. 2, 3 and 5 were re-read against the file for this line.  'ftl: forbidden' is our reading, as its note says.  The Lambda-CDM figures in the notes (about 0.25 and 0.7) are not the paper's: they are round values of the status quo's shares as computed in docs/CLAIMS.md (24.8% and 70.5%)."
   ftl: forbidden              # our reading: tensor modes travel at the speed of light (p.5); vector modes are massive, omega^2 = k^2 + M^2 (p.5); the scalar-mode speed depends on parameters and the source does not discuss causality
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # a classical field theory; the source mentions quantum corrections only to estimate a cutoff (p.5)

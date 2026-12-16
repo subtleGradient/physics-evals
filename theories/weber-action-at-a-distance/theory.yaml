@@ -13,6 +13,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 claims:
+  source: "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, chapter XXIII, 'Theories of action at a distance', Art. 846-866 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 26990-27690), re-read for this line: Weber's formula is in Art. 850-853; Art. 861 reports that Gauss looked instead for 'an action between them, not instantaneous, but propagated in time'; Art. 865-866 give the objection to a medium.  Maxwell's account is a rival's.  Calling this 'ftl: allowed' is our reading.  Hertz's standing waves and mirrors: H. Hertz, Electric Waves (1893), the second reference of this manifest, not re-read for this line."
   ftl: allowed                # instantaneous action between distant charges is the theory's first assumption
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

@@ -80,6 +80,7 @@ observables:
     module: modules/cosmology.py
     note: abstains
 claims:
+  source: "D. L. Wiltshire, arXiv:gr-qc/0702082; L. H. Dam, A. Heinesen and D. L. Wiltshire, arXiv:1706.07236; A. Seifert et al., arXiv:2412.15143 (~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf, test__1706.07236.pdf, test__2412.15143.pdf); PDF pages are given in the entries.  Re-read against the first file for this line: the abstract (p. 1), Omega_M0 = 0.33 and 0.127 (p. 37), 14.7 Gyr (p. 39), the ellipticity of the CMB (p. 47).  The entries citing the other two papers were not re-read.  'ftl: forbidden' is our reading, as its note says."
   ftl: forbidden            # our reading: "purely in general relativity with matter obeying the strong energy condition" (Wiltshire 2007, abstract, p.1)
   dimensions: {space: 3, time: 1}
   entanglement: unspecified   # a classical cosmology; the sources do not discuss quantum theory
