@@ -245,6 +245,12 @@ def valence_term_value(inputs, ctx):
                   "valence electron needs the screening by the inner ones)")
 
 
+@observable("atom.fine_structure_interval")
+def fine_structure_interval(inputs, ctx):
+    raise Abstain("out of scope: no statement on atoms with more than two electrons, and no spin-orbit coupling (the printed levels depend on n "
+                  "only; the Dirac equation is a roadmap entry, P L2263)")
+
+
 @observable("atom.lande_g")
 def lande_g(inputs, ctx):
     raise Abstain("out of scope: the manuscripts assert the electron's moment and give no rule for adding the moments and angular momenta of an atom's electrons")

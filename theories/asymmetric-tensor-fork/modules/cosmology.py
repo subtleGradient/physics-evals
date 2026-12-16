@@ -101,6 +101,30 @@ def hubble_rate(inputs, ctx):
     return {"H_km_s_Mpc": h0 * (1 + z)}
 
 
+@observable("cosmo.time_dilation")
+def time_dilation(inputs, ctx):
+    """Signals from a source at redshift z arrive (1 + z) times further apart than they were sent.
+
+    The manuscripts do not mention light curves.  They do say what the redshift is: "the total kinematic strain
+    (1 + z) of a wave escaping the continuum evaluates as the product of geometric time dilation, macroscopic
+    Doppler shift, and kinematic time dilation" (Cheat Sheet L940-L966), i.e.
+        1 + z = gamma_Phi x gamma_kin x (1 + v0/c) = 1/(1 - v0/c).
+    Each of the three factors is a ratio of rates that holds for any train of signals and not only for the crests
+    of one wave: the two gammas say that the source's clock is seen to run slow, and the Doppler factor says that
+    successive signals from a receding source have further to travel.  So two events dt apart at the source are
+    received (1 + z) dt apart: the observed duration of a supernova is (1 + z) times its own, and the exponent b is
+    exactly 1.  The same follows without the decomposition from counting crests: the N crests sent between two
+    events of the source all arrive, at the lower frequency, so they take (1 + z) times as long to arrive.
+    This is every expanding model's answer and the status quo's; it does not depend on K or on the distance laws
+    (and so not on the fork's F6)."""
+    outputs = {}
+    if "aging_rate" in ctx.outputs:
+        outputs["aging_rate"] = 1.0 / (1.0 + np.asarray(inputs["z"], dtype=float))
+    if "stretch_exponent" in ctx.outputs:
+        outputs["stretch_exponent"] = 1.0
+    return outputs
+
+
 @observable("cosmo.dark_energy_density")
 def dark_energy_density(inputs, ctx):
     """The author's printed vacuum term, with the row's one horizon.

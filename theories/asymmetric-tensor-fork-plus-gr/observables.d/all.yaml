@@ -129,6 +129,21 @@ observables:
     - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
     note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
     borrows: asymmetric-tensor-fork
+  cosmo.time_dilation:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'kept: the redshift is the product of two clock-rate factors and a Doppler factor of a receding source, 1 + z = 1/(1
+      - v0/c)'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L940-L966
+    note: 'observed duration = (1 + z) x emitted duration, exponent exactly 1.  An inference: the manuscripts do not mention
+      light curves, but each printed factor of the redshift is a ratio of rates that holds for any train of signals.  Every
+      expanding model gives this; the cell adds nothing to the status quo.  Independent of K and of F6.
+
+      '
+    borrows: asymmetric-tensor-fork
   cosmo.dark_energy_density:
     status: postulated
     module: modules/stapled.py
@@ -657,6 +672,12 @@ observables:
     status: postulated
     module: modules/stapled.py
     note: 'abstains: no statement on atoms with more than two electrons'
+    borrows: asymmetric-tensor-fork
+  atom.fine_structure_interval:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no statement on atoms with more than two electrons and no spin-orbit coupling (the Dirac equation is
+      a roadmap entry, P#L2263)'
     borrows: asymmetric-tensor-fork
   atom.lande_g:
     status: postulated

@@ -11,9 +11,9 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 88 counted evals on the board at 20:00 PST on
-2026-12-15 the row has 26 firm passes, none of which the status quo lacks; 2 more could come from derivations
-inside the core, 6 from new postulates, 5 depend on answers only the author can give, 5 on a port of his nuclear
+It cannot get near 100% on the core concepts alone. Of the 91 counted evals on the board at 20:20 PST on
+2026-12-15 the row has 28 firm passes, none of which the status quo lacks; 2 more could come from derivations
+inside the core, 6 from new postulates, 6 depend on answers only the author can give, 5 on a port of his nuclear
 scripts, and 44 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
@@ -91,6 +91,7 @@ supernovae. One fitted number, K.
 |---|---|---|---|
 | cosmology/cmb-temperature | 0.1: FAIL 53σ on the fork's premise "static, so T = T₀". 0.2: out of scope | **needs the author** | The premise was the fork's and the manuscripts contradict it (linear expansion, C L864, CLE L117-135). They use the microwave background as a backlight at z ≈ 1100 (CLE L277) and do not state T(z); the author's repository lists it as under-specified. T₀(1+z) would follow from photons conserved along the null rays of one metric, but that premise also gives distance duality, which the fork's F6 breaks. To claim T₀(1+z) the model must either restore D_M = r_opt (and fail BAO at 25σ) or show why duality fails while the black body survives. The reviewer ruled: out of scope, not a pass. |
 | cosmology/cosmic-chronometers | own PASS, H = (c/K)(1+z) | A | Nothing. Same function as rh-ct with K from the author's supernova fit. |
+| cosmology/supernova-time-dilation, supernova-spectral-aging (new on 15 December) | PASS, implied twin of the status quo: durations stretch by exactly (1+z) | A as an inference | Nothing. The manuscripts do not mention light curves; they print the redshift as the product of two clock-rate factors and the Doppler factor of a receding source (C L940-L966), and each factor holds for any train of signals. Every expanding model gives this answer; the evals separate expansion from a static universe and nothing else. |
 | cosmology/shoes-distance-ladder | own PASS, in-sample (K was fitted to these data) | A | Nothing; not a prediction. |
 | cosmology/pantheonplus-nodes | own FAIL 5.3σ (marginal), in-sample | **D**; B attempted | The shape of d_L(z). The law has no matter term; adding a fitted matter density makes it ΛCDM in all but name. Class B attempt: the author's field equation with visible matter alone gives an open, nearly empty universe whose distances are Milne's, not the printed ones; the row `milne` shows what that scores (this eval FAIL 5.7σ, DESI DR2 FAIL 22σ): worse than the printed laws ([derivation note](../derivations/FIELD_EQUATION.md), section 5). |
 | cosmology/des-dovekie-nodes | own TENSION 3.4σ | **D** | The same. |
@@ -133,7 +134,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
 | atomic/rydberg-from-e-m-h-1924 | PASS, implied twin of `bohr` (selected: the source prints the outcome) | A as an inference | The shell energies and the energy of the wave taken up in a transition are printed (C L4030, L4036-4039), and E = ħω is used for a wave elsewhere (C L1833); one step gives the line frequency. It is Bohr's formula, was written knowing that it passes, and adds nothing. First declared "needs the author"; moved on a second reading of those lines, with the reviewer. The frozen original row does not answer it. |
 | atomic/franck-hertz-1914 | PASS, implied twin of the status quo | A as an inference | The same step: an atom takes up the energy of its transitions, so the maxima are hc/(eλ) apart. Adds nothing. |
-| atomic/sodium-term-values, mercury-lande-g | out of scope | **D** | Many-electron atoms: screening of a valence electron by the inner ones; spin, and the coupling of spin and orbit. The model's atom is one electron on a quantised circulation; its g would be 1 for every level, which fails. |
+| atomic/sodium-term-values, mercury-lande-g, sodium-doublets (not counted), valence-electron-ionization | out of scope | **D** | Many-electron atoms: screening of a valence electron by the inner ones; spin, and the coupling of spin and orbit. The model's atom is one electron on a quantised circulation; its g would be 1 for every level, which fails. |
 | atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
 
 ## Nuclei
@@ -221,24 +222,28 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:00 PST on
-2026-12-15: 127 evals, 88 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:20 PST on
+2026-12-15: 132 evals, 91 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
 |---|---|---|---|
-| nothing: it is a firm pass now | 26 | 4 | 30 |
-| **B**: a derivation inside the core | 2 | 3 | 5 |
+| nothing: it is a firm pass now | 28 | 5 | 33 |
+| **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
-| **needs the author**: the manuscripts contradict themselves or are silent | 5 | 5 | 10 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 6 | 5 | 11 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 44 | 22 | 66 |
-| | 88 | 38 | 126 |
+| **D**: importing another theory whole | 44 | 24 | 68 |
+| | 91 | 40 | 131 |
 
-(The 127th eval is the white-dwarf slot, which has no data yet; it is class C.)
+(The 132nd eval is the white-dwarf slot, which has no data yet; it is class C. Since 20:00 the board gained the
+two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
+author; and two atomic evals, out of scope. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
+in-sample.)
 
-What the 26 firm passes are. Twenty-five are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer,
-reached from a statement the manuscripts keep, assert or imply; the twenty-sixth is the distance ladder, to which
+What the 28 firm passes are. Twenty-seven are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
+the two supernova time-dilation evals, every expanding model's),
+reached from a statement the manuscripts keep, assert or imply; the twenty-eighth is the distance ladder, to which
 the author fitted his one number. The status quo passes every one of them. Where the model's own statements
 differ from the status quo's, its answer fails: 11 counted FAILs.
 
@@ -255,7 +260,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 44 of 88 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 47 of 91 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 

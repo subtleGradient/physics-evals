@@ -569,6 +569,9 @@ row would take is in [docs/GAPS.md](docs/GAPS.md).
 | electromagnetism/fizeau-drag-1886 | PASS 100% | twin, implied: matter obeys the Lorentz transformation of light |
 | atomic/rydberg-from-e-m-h-1924 | PASS 100% | implied twin of `bohr`: the printed transition energy over h; written knowing that it passes (the eval names bohr under selected_for) |
 | atomic/franck-hertz-1914 | PASS 100% | implied twin of the status quo: hc/(eλ) of the resonance line |
+| cosmology/supernova-time-dilation | PASS 100% | implied twin of every expanding model: the printed redshift is a product of clock-rate and Doppler factors (C L940-L966), each of which holds for any train of signals, so durations stretch by exactly (1+z) |
+| cosmology/supernova-spectral-aging | PASS 94% | the same |
+| atomic/sodium-doublets (not counted), atomic/valence-electron-ionization | out of scope | no statement on atoms with more than two electrons; no spin-orbit coupling |
 | electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: nothing is printed about photoemission from a metal or scattering by a free electron (needs the author) |
 | electromagnetism/gyromagnetic-barnett-1915, stern-gerlach-1922, cathode-rays-thomson-1897 | — | out of scope: the electron's moment is asserted, its angular momentum and the atom's shells are not; m_e and e are inputs |
 | electromagnetism/blackbody-radiation-constants, triboelectric-series-polymers, triboelectric-sign-inorganic | — | out of scope |
@@ -648,7 +651,7 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 86 counted evals of the board as it stood at 19:55 PST (runs of this row alone, without
+Four numbers, on the 91 counted evals of the board as it stood at 20:20 PST (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
@@ -657,16 +660,17 @@ probes; the lead's full run is the reference):
   answer and the frame-dragging rate; they are in the plus-gr row).
 - **Evals where the model's own answer fails: 11**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
   ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
-  tests and the GHZ test (the last six are new in 0.2). Besides these: one TENSION (DES nodes), two partial
+  tests and the GHZ test (the last six are new in 0.2). Besides these: two TENSIONs (DES nodes; the KMOS3D speeds, new on 15 December), two partial
   answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, the uncounted
   vacuum term (TENSION), and PR-002 off the board.
 - **Firm passes that are identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept,
-  asserted or implied statement: 25 of the 26 firm passes** (the static line element: 6; null tests and
+  asserted or implied statement: 27 of the 28 firm passes** (the static line element: 6; null tests and
   kinematics: 5; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
-  the solar-system excess, the chronometers, the strong-lensing ratio). They show that the model does not
-  contradict those measurements. None is a result of the medium. The 26th is the in-sample distance ladder.
+  the solar-system excess, the chronometers, the strong-lensing ratio; and the two supernova time-dilation evals,
+  where the answer is every expanding model's). They show that the model does not
+  contradict those measurements. None is a result of the medium. The 28th is the in-sample distance ladder.
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 44. (26 + 2 marginal + 11 + 1 + 2 + 44 = 86.)
+- Out of scope: 46. (28 + 2 marginal + 11 + 2 + 2 + 46 = 91.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.

@@ -125,6 +125,18 @@ class SpeedAtARadius(unittest.TestCase):
         self.assertAlmostEqual(self.galaxies.tully_fisher(low, self.ctx)["v_flat_kms"] / deep, 1.0, delta=0.12)
 
 
+class TimeDilation(unittest.TestCase):
+    def test_durations_stretch_by_one_plus_z(self):
+        import cosmology
+        answer = cosmology.time_dilation({"z": [0.0, 0.5, 1.0]}, context(outputs=["aging_rate"]))
+        np.testing.assert_allclose(answer["aging_rate"], [1.0, 2.0 / 3.0, 0.5])
+        # the printed decomposition (Cheat Sheet L940-L966): gamma * gamma * (1 + v/c) = 1 / (1 - v/c)
+        for v in (0.1, 0.5, 0.9):
+            gamma = 1.0 / math.sqrt(1.0 - v * v)
+            self.assertAlmostEqual(gamma * gamma * (1.0 + v), 1.0 / (1.0 - v), places=12)
+        self.assertEqual(cosmology.time_dilation({"z_min": 0.1, "z_max": 1.2}, context(outputs=["stretch_exponent"]))["stretch_exponent"], 1.0)
+
+
 class ComparisonRow(unittest.TestCase):
     def test_plus_gr_manifest_is_in_step_with_the_fork(self):
         import yaml

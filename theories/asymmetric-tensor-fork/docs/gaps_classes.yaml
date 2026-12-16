@@ -18,7 +18,9 @@ evals:
   atomic/hydrogen-fine-structure: D
   atomic/hydrogen-lamb-shift: D
   atomic/mercury-lande-g: D
+  atomic/sodium-doublets: D
   atomic/sodium-term-values: D
+  atomic/valence-electron-ionization: D
   cosmology/cmb-temperature: author
   cosmology/dark-energy-density: author
   cosmology/des-dovekie: D
