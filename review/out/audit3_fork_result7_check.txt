@@ -1,0 +1,6 @@
+sign of the radial flow +1:  Ricci tensor identically zero: True
+   -S_tt = (-m + r)/(m + r)    S_thth = (m + r)**2    det of the t-r block = -1
+sign of the radial flow -1:  Ricci tensor identically zero: True
+   -S_tt = (-m + r)/(m + r)    S_thth = (m + r)**2    det of the t-r block = -1
+printed static matrix (u = 0, isotropic 1/a^2 on all of space):  R_tt = -2*m**2/rho**4
+flow speed squared at large r: e*m/4 - 7*e**2*m**2/16 + O(e**3)
