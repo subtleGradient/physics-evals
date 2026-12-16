@@ -1,0 +1,60 @@
+id: electromagnetism/michelson-morley
+title: The interferometer ether-drift experiments (Michelson and Morley 1887; Morley and Miller 1907)
+question: >
+  A laboratory moves at a given speed through the frame in which the theory's medium, if it has one, is at
+  rest.  Light runs back and forth along two arms at right angles, fixed to a stone slab that can be turned.
+  By what fraction does the two-way speed of light across the motion exceed the two-way speed along it?
+  (The fringes move by four times this fraction times the arm length in wavelengths when the slab is
+  turned through a right angle.)
+observable: lorentz.light_speed_anisotropy
+era: electric
+era_note: The experiment of 1887 was built to measure the Earth's motion through Fresnel's stationary ether, the ether of the electromagnetic theory of light.
+selected_for: [status-quo, ether-lorentz, ether-rigid]
+inputs:
+  frame: "the frame hypothesised to be the rest frame: 'sun' (the Earth moves at its orbital speed), as both papers assume.  A label."
+  lab_speed_kms: speed of the laboratory through that frame, km/s (1e-4 of the speed of light, the 1887 paper's round value for the orbital speed)
+  cavity: "what the light travels in.  The arms were in air; the label is 'vacuum', as in lorentz/light-speed-isotropy, so that theories written for that eval answer this one."
+  matter_to_light_speed_ratio: symmetry-breaking handle, 1 in the real world (see lorentz/light-speed-isotropy)
+  expected_rigid_ether_fringes: the displacement the authors computed for a stationary ether and rigid arms, in fringe widths (0.4 and 1.53); it fixes the arm length in wavelengths and is not needed for the answer
+outputs:
+  dc_over_c_sun:
+    unit: "1"
+    meaning: "[c2(perpendicular) - c2(parallel)] / c; c2 is the round-trip speed measured with the co-moving arm"
+    prior: {kind: uniform, lo: -2.0e-8, hi: 2.0e-8}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: The prior is the one lorentz/light-speed-isotropy uses for this frame, twice the naive (v/c)^2.
+probes:
+  null_handle: matter_to_light_speed_ratio
+  jitter: {inputs: [lab_speed_kms, matter_to_light_speed_ratio], rel: 0.001, cases: 2}
+data:
+  - path: data/classic-experiments/ether_drift_interferometers.yaml
+    sha256: 66a5b20ebfdeae3b2807f8fb770a5195a299363d5bb11fbd1ad8feeca694549f
+    source: "typed from the Wikisource transcriptions of Am. J. Sci. 34, 333 (1887), p.340-341, and Science 25, 525 (1907) (owner's files under Uploads/20_wikisource-original-papers); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "Michelson and Morley 1887; Morley and Miller 1907 (full citations in the file)"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt
+    cite: CODATA 2022 (the speed of light, to turn v/V = 1e-4 into km/s)
+theory_laden:
+  - "The targets are zero, the authors' conclusion ('no indication of a drift'), not a fitted amplitude.  The
+    errors are the authors' own bounds read as one standard deviation: 'probably less than the fortieth part'
+    of the expected displacement in 1887 (they add 'certainly less than the twentieth', which is then two
+    standard deviations), and 'probably certain to one eightieth part of the whole' in 1907.  This reading is
+    ours; it was fixed before any theory was run.  No verdict depends on it: a stationary ether with rigid arms
+    is 40 and 80 of these errors away, and still 20 and 40 if they are doubled."
+  - "The expected displacement is for the Earth's orbital speed alone, v/V = 1e-4, as the 1887 paper computes it.
+    The motion of the solar system, 'concerning which but little is known with certainty' in 1887, would raise
+    the expectation; the experiments were repeated at different hours and seasons for that reason.  The 1907
+    note does not say which speed its 1.53 wave-lengths assume; the orbital speed is taken."
+  - "The arms were in air, not in vacuum, and the label says vacuum.  A theory in which air drags light would
+    have to say so itself."
+  - "The same question is asked, ten million times more sharply, by lorentz/light-speed-isotropy with rotating
+    cavities.  These are different experiments, 120 years older, and the data are not shared.  Michelson's first
+    experiment (1881) is recorded in the data file and not scored: its authors later halved its expected
+    displacement and judged it too small to have been detected."
+status_quo_note: >
+  Special relativity: zero, derived (the arm along the motion is shortened by the factor that equalizes the
+  two round trips).  Lorentz's ether gives the same.  Fresnel's stationary ether with rigid arms gives
+  (v/c)^2/2 = 5e-9 and fails by 40 and 80 standard errors.

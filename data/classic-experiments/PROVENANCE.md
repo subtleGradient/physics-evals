@@ -22,6 +22,7 @@ docs/PROCESS.md requires.
 | `gingerino_2020.yaml` | arXiv:2003.11819v2, pp.2-3 and Fig. 2 (p.4) | scale factor, latitude, the fitted latitude, the 1 mrad statement; four mean frequencies | text typed from `pdftotext -layout`; **the mean frequencies read on the page image of Fig. 2** (they are in the figure legends only) and not machine-checked |
 | `neutrality_2011.yaml` | arXiv:1102.2766, p.2 (definitions, Table I) and p.13 (result) | q = (−0.1 ± 1.1)e-21; the SF₆ row of Table I; four other limits (not scored) | typed from `pdftotext -layout` |
 | `boys_1895.yaml` | Boys, Phil. Trans. A 186, 1 (1895), pp.62 and 69 | G·Δ = 36.7970e-8, the adopted Δ = 5.5270 and G = 6.6576e-8, his statement of error | typed from the OCR text; **each entry read on the page image** (PDF pages 62, 69), because the OCR garbles Δ, decimal points and exponents |
+| `ether_drift_interferometers.yaml` | Michelson and Morley, Am. J. Sci. 34, 333 (1887), pp.340-341; Morley and Miller, Science 25, 525 (1907); Michelson 1881 (conclusion only) — Wikisource HTML | expected displacements (0.4 and 1.53 fringes), the authors' bounds (1/20, 1/40; 1/80), (v/V)² = 1e-8 | typed |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 

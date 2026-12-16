@@ -1,0 +1,33 @@
+# The interferometer ether-drift experiments of Michelson, Morley and Miller, from the Wikisource transcriptions
+# supplied by the owner (HTML).  Formulas lose their fraction bars when the tags are removed
+# ("2Dv2V2" is 2 D v^2/V^2).
+michelson_morley_1887:
+  source_file: 20_wikisource-original-papers/On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether.html
+  text: html
+  cite: "A. A. Michelson and E. W. Morley, On the Relative Motion of the Earth and the Luminiferous Ether, Am. J. Sci. (3) 34, 333-345 (1887)"
+  expected_formula: {printed: "displacement should be 2Dv2V2=2D×10−8.", where: "p.341", what: "displacement of the fringes on turning the apparatus through 90 degrees, in fringe widths, D in wave-lengths; orbital motion only, (v/V)^2 = 1e-8"}
+  speed_ratio_squared: {value: 1.0e-8, printed: "displacement should be 2Dv2V2=2D×10−8.", printed_scale: 1.0e-9, where: "p.341"}
+  path: {printed: "The distance D was about eleven meters, or 2×107 wave-lengths of yellow light; hence the displacement to be expected was 0•4 fringe.", where: "p.341", waves: 2.0e+7}
+  expected_fringes: {value: 0.4, printed: "hence the displacement to be expected was 0•4 fringe.", ocr_misread: "the transcription prints the decimal point as a bullet", where: "p.341"}
+  observed_bound:
+    printed: "The actual displacement was certainly less than the twentieth part of this, and probably less than the fortieth part."
+    where: "p.341"
+    certainly_less_than_one_part_in: 20
+    probably_less_than_one_part_in: 40
+  observed_fringes: {value: 0.01, printed: "this cannot be much greater than 0.01 of the distance between the fringes.", where: "p.340-341"}
+morley_miller_1907:
+  source_file: 20_wikisource-original-papers/Final_Report_on_Ether-drift_Experiments.html
+  text: html
+  cite: "E. W. Morley and D. C. Miller, Final Report on Ether-drift Experiments, Science 25, 525 (1907)"
+  expected_fringes: {value: 1.53, printed: "The expected drift would produce a displacement of the interference fringes of 1.53 wave-lengths;", where: "p.525"}
+  observed_bound:
+    printed: "the above result is probably certain to one eightieth part of the whole."
+    where: "p.525"
+    probably_less_than_one_part_in: 80
+  result: {printed: "The conclusion from many observations is that there was no indication of a drift of the ether through the interferometer.", where: "p.525"}
+michelson_1881:
+  source_file: 20_wikisource-original-papers/The_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether.html
+  text: html
+  cite: "A. A. Michelson, The Relative Motion of the Earth and the Luminiferous Ether, Am. J. Sci. (3) 22, 120-129 (1881)"
+  note: "not scored: the 1887 paper says that the expected displacement of the first experiment was 0.04 of a fringe, not the tenth assumed in 1881, and 'may have been too small to be detected'"
+  conclusion: {printed: "The interpretation of these results is that there is no displacement of the interference bands.", where: "p.128"}

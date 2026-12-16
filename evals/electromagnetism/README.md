@@ -19,6 +19,7 @@ has one row in the table below; add rows at the end.
 | [hist-cathode-ray-crossed-fields](hist-cathode-ray-crossed-fields/README.md) | `cathode_rays.equal_deflexion_angle` | J. J. Thomson 1897, second method: F, H, l and the deflexion of 7 runs | 1 (7 values, in log10) | no (same paper as the row above; one apparatus with an uncorrected error of a factor two) |
 | [sagnac-earth-rotation](sagnac-earth-rotation/README.md) | `light.sagnac_beat_frequency` | GINGERINO ring laser, mean beat over 70 days of 2019 (arXiv:2003.11819) | 1 | yes |
 | [charge-neutrality](charge-neutrality/README.md) | `charge.net_charge_of_matter` | acoustic resonator filled with SF₆ (arXiv:1102.2766) | 1 (+3 unscored ions) | yes; a null test with the number of electrons as handle |
+| [michelson-morley](michelson-morley/README.md) | `lorentz.light_speed_anisotropy` (the observable of the Lorentz pack) | Michelson and Morley 1887; Morley and Miller 1907: the authors' bounds on the fringe displacement | 2 | yes (three rows named under `selected_for`) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
