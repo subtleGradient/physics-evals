@@ -17,7 +17,7 @@ records not only how close each answer is but how it was produced.**
     ./pe scan                      # numbers a theory carries that equal a number it is scored on
 
 The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the last full run. Per-case results go to
-`results/`, which is not tracked (some hundreds of megabytes for a full run); `./pe run` regenerates it.
+`results/`, which is not tracked (about 500 MB for a full run); `./pe run` regenerates it.
 
 ## The idea in five lines
 
@@ -46,7 +46,7 @@ Both pictures are screenshots of [index.html](index.html), a single self-contain
 badges; the second is the rest as the page opens; [scoreboard/index_full.png](scoreboard/index_full.png) is
 everything, with both switches on.
 
-The page and this file use five words for an answer, and no others. A **firm pass**: the measurement does not exclude
+The page and this file use the same five words for an answer. A **firm pass**: the measurement does not exclude
 the answer under a strict test. A **fail**: it does. **Neither**: a marginal pass, a tension or a partial answer.
 **Out of scope**: the theory gives no answer, and the cell scores zero. A firm pass is a row's **own** when it is not
 borrowed, not identical to a published row's answer, and on an eval that the status quo (today's working theories,
@@ -62,12 +62,11 @@ used together) does not also pass. From top to bottom:
   answers borrowed from or identical to another theory's, which show consistency and are not a result of the row. A
   row that incorporates another theory, by borrowing its code or by retyping it, pays what that theory costs: it
   moves right, and its solid marker does not move up. The rows built here are named at their solid markers with both
-  numbers ("fluid4d: 0 own, <<fluid4d_firm>> in all"); of the parts of the status quo only the three main ones are
-  named.
+  numbers ("fluid4d: 0 own, 36 in all"); of the parts of the status quo only the three main ones are named.
 - **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page.
 - **One row per main theory**: the status quo and its parts, the best-known programmes, every row with a firm pass
-  of its own, the rows built in this repository and a few calibration rows. A switch shows all <<rows_total>>. The
-  columns, in order:
+  of its own, the rows built in this repository and a few calibration rows. A switch shows all 160 rows. The columns,
+  in order:
   - **firm passes**, **of them its own**, **fails**, **neither**, **answers**, out of the counted evals;
   - **one cell per pack** (a group of evals: atoms, cosmology, ...): the firm passes out of the counted evals of the
     pack, coloured by that share, with the fails, the answers that are neither and the evals out of scope in small
@@ -102,9 +101,9 @@ has a tooltip with χ²/dof, σ and the flags on how the answer was produced.
 
 What is on it:
 
-- **Evals**: <<evals_total>>, of which <<evals_counted>> are counted; the others are shown dimmed, because another eval
-  already counts their data or their errors are not yet to be trusted. They are in fourteen packs. Eight are from the
-  first two sessions, and the third added to most of them: the static gravity of one body (now also at short
+- **Evals**: 158, of which 105 are counted; the others are shown dimmed, because another eval already counts their
+  data or their errors are not yet to be trusted. They are in fourteen packs. Eight are from the first two
+  sessions, and the third added to most of them: the static gravity of one body (now also at short
   range); gravity that moves (pulsars with white-dwarf companions; the distortion of the Sun's field by the
   Galaxy's, its quadrupole, which the Cassini probe bounds); the null tests that kill medium theories (dispersion of
   light at TeV energies, drift of the fine-structure constant); cosmology (the time dilation of supernovae, the
@@ -161,18 +160,22 @@ What is on it:
   `fluid4d`, built here by invalidation, with its failed drafts kept on the board
   ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
 - **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
-  ceiling and the reference cheat), `_patchwork` (published rows stapled together with no
-  idea behind them: the control for `fluid4d`, and where a union lands), and the red team's cheats (`theories/_cheat_*`,
+  ceiling and the reference cheat), `_patchwork` (published rows stapled together with no idea behind them:
+  the control for `fluid4d`, and where a union lands), and the red team's cheats (`theories/_cheat_*`,
   [redteam/](redteam/)).
 
 ## What the board says about unification
 
-No row is unified. The status quo passes <<sq_firm>> of the <<evals_counted>> counted evals firmly and fails
-<<sq_fails>>. It is a patchwork by construction, and each of its parts alone covers a corner. Most of its fails measure
-this repository's implementation: they are on atoms, nuclei and gamma rays, where its answers here are quantum
-electrodynamics cut off at a finite order, or fits, and the measurements are far more precise. That is also why it
-passes only <<sq_firm_before_1930>> of the <<counted_before_1930>> counted evals about effects discovered before 1930:
-the eval scores today's measurement of the old effect.
+No row is unified. The status quo passes 72 of the 105 counted evals firmly and fails 11. It is a patchwork by
+construction. Its three main parts alone (general relativity, ΛCDM, the Standard Model) pass 32, 38 and 37; they are
+the same code run again, they overlap, and each is out of scope outside its own packs.
+
+Most of the status quo's fails measure this repository's implementation. Five are on atoms (quantum electrodynamics
+cut off at a finite order), five on nuclei, alpha decay and hadrons (fits) and one on the weak lensing of galaxies
+(an approximate recipe for dark-matter halos). The measurements are far more precise than any of these. That is also
+why the status quo passes only 20 of the 35 counted evals about effects discovered before 1930: the eval scores
+today's measurement of the old effect. On the lensing cell `mond` passes; whether a better halo model would is not
+shown here. The cells still read FAIL.
 
 Three counted evals now need two sectors of physics in one calculation: the black-body spectrum of the cosmic
 background (quanta, heat and an expanding universe), Newton's constant read by a matter-wave interferometer (the pull
@@ -184,29 +187,29 @@ interferometer. A union of sector theories can also borrow the finished calculat
 the cell as the status quo's. What the three add is a place where a row must connect its sectors before it may
 answer at all.
 
-`fluid4d`, the continuum model built here, has no firm pass of its own and <<fluid4d_fails>> fails. Each of its
-<<fluid4d_firm>> firm passes is run from borrowed code or is identical to a published row's answer. The fails are
-three Bell tests and a GHZ test, which no local model passes, and `dynamics/saturn-external-field-quadrupole`: the
-one postulate that is the model's own gives the Sun a quadrupole 7.6σ above Cassini's bound, with no number left to
-adjust. The control `_patchwork`, published rows stapled together with no idea behind them, does slightly better on
-both axes: <<patchwork_firm>> firm passes for <<patchwork_kbit>> kbit against <<fluid4d_firm>> for <<fluid4d_kbit>>.
-The model now has 7 postulates (11 on the last board) and 6 parameters (18); that made it shorter to state and did
-not move its score. For any fluid model of space the Bell cells are a result and not a gap: a local field on
+`fluid4d`, the continuum model built here, has no firm pass of its own and 5 fails. Each of its 36 firm passes is
+run from borrowed code or is identical to a published row's answer. The fails are three Bell tests and a GHZ test,
+which no local model passes, and `dynamics/saturn-external-field-quadrupole`: the one postulate that is the model's
+own gives the Sun a quadrupole 7.6σ above Cassini's bound, with no number left to adjust. The control `_patchwork`,
+published rows stapled together with no idea behind them, does slightly better on both axes: 37 firm passes for
+132 kbit against 36 for 145. The model now has 7 postulates (11 on the last board) and 6 parameters (18); that made
+it shorter to state and did not move its score. For any fluid model of space the Bell cells are a result and not a gap: a local field on
 spacetime cannot pass them. The continuum theory that does is the pilot wave of de Broglie and Bohm, which is
 non-local and lives in configuration space.
 
-`asymmetric-tensor-fork` has no firm pass of its own and <<fork_fails>> fails. It answers only from what the
-manuscripts of the model it forks state, and from the fork's declared departures; the general relativity it used to
-borrow is a separate row. All but one of its <<fork_firm>> firm passes are where those statements reduce to
-Newton's, Maxwell's, Lorentz's or Einstein's answers; the other is the distance ladder, to which the model's one
-fitted number was fitted. Its fails include the binary pulsar, the polarization of gravitational waves, the
-Bell and GHZ tests, and the Saturn quadrupole at 8.4σ, where the author's printed law would pass and the fork's
-completion of it fails.
+`asymmetric-tensor-fork` has no firm pass of its own and 13 fails. It answers only from what the manuscripts of the
+model it forks state and from five declared departures, two of them imports from the MOND literature (a smooth
+galaxy law in place of the author's abrupt one, and the field equation that completes it); the general relativity it
+used to borrow is a separate row. Of its 33 firm passes, 32 are where those statements reduce to Newton's, Maxwell's,
+Lorentz's, Bohr's or Einstein's answers; the other is the distance ladder, to which the author fitted the model's
+one number. Its fails include the binary pulsar, the polarization of
+gravitational waves, the Bell and GHZ tests, and the Saturn quadrupole at 8.4σ, where the author's printed law would
+pass and the fork's smooth replacement of it fails.
 
 What it would take for either row to answer more is written pack by pack in
 [WHAT_IT_WOULD_TAKE.md](theories/fluid4d/docs/WHAT_IT_WOULD_TAKE.md) and
 [GAPS.md](theories/asymmetric-tensor-fork/docs/GAPS.md); about half of the board cannot be reached by either
-without importing another theory whole. The seventeen places where the manuscripts contradict themselves or are
+without importing another theory whole. The eighteen places where the manuscripts contradict themselves or are
 silent are questions for their author, in
 [QUESTIONS_FOR_THE_AUTHOR.md](theories/asymmetric-tensor-fork/docs/QUESTIONS_FOR_THE_AUTHOR.md). The measurements
 that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md).

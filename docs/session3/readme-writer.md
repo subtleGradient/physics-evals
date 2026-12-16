@@ -3,7 +3,7 @@
 Helper readme-writer, 2026-12-15 PST (2026-12-16 UTC). Paths touched: `README.md` and this file. Nothing was run
 against any eval. The text was written from the files named below, read between 20:57 and 21:45 PST, and from the
 lead's message of 21:43 PST about the page after two cold readers (commit d61e08e; rendering in /tmp/page2). The
-numbers of the final run are placeholders until the lead sends them.
+numbers of the final run were placeholders until 22:20 PST, when the lead declared scoreboard/scoreboard.json final.
 
 ## What changed in README.md
 
@@ -24,52 +24,58 @@ numbers of the final run are placeholders until the lead sends them.
    WHAT_IT_WOULD_TAKE, GAPS, QUESTIONS_FOR_THE_AUTHOR.
 6. "Requirements": `.venv-eng`, `tools/pre_run_sync.sh`.
 
-Length: 10,253 bytes before, about 21,600 after (the table of links is 3,800 of them). The brief asked for the
-present length plus a third; what the brief and the revision ask for does not fit in that. If it has to be shorter,
-the cheapest cuts are the clauses on what was added to the eight old packs, the list of main rows and the column
-"= status quo / differs".
+Length: 10,253 bytes before, about 22,000 after (the table of links is 3,800 of them). The brief asked for the
+present length plus a third; what the brief and the two revisions ask for does not fit in that. If it has to be
+shorter, the cheapest cuts are the clauses on what was added to the eight old packs, the list of main rows and the
+column "= status quo / differs".
 
 ## Placeholders, and where each comes from in scoreboard/scoreboard.json
 
-The firm passes, fails and kbit are computed with the page's own functions (`harness/html.py`: `_tally`, `_told`,
-`_bits`), so that the README and the table at the top of the page cannot differ.
+The README carried these placeholders until the final run. They were filled at 22:20 PST from the final
+scoreboard/scoreboard.json (generated 2026-12-16 06:15 UTC, after the full run with probes) by the script at the end
+of this file. The firm passes, fails and kbit are computed with the page's own functions (`harness/html.py`:
+`_tally`, `_told`, `_bits`), so that the README and the table at the top of the page cannot differ.
 
-| placeholder | field | value on the scoreboard.json in the working tree at 21:42 PST (not final) |
+| placeholder | field | final value |
 |---|---|---|
 | `<<rows_total>>` | number of entries of `theories` whose name does not start with `_cheat_` (the page's "show all N rows") | 160 |
 | `<<evals_total>>` | `len(evals)` | 158 |
 | `<<evals_counted>>` | number of entries of `evals` with `counts` true | 105 |
-| `<<sq_firm>>`, `<<sq_fails>>` | counted evals on which `cells["status-quo::<eval>"]` is a firm pass, and a FAIL (`_tally`; the same as `theories[status-quo].counted_PASS` and `.counted_FAIL`) | 72, 11 |
+| `<<sq_firm>>`, `<<sq_fails>>` | counted evals on which `cells["status-quo::<eval>"]` is a firm pass, and a FAIL (`_tally`; equal to `theories[status-quo].counted_PASS` and `.counted_FAIL`) | 72, 11 |
+| `<<gr_firm>>`, `<<lcdm_firm>>`, `<<sm_firm>>` | `_tally` of `general-relativity`, `lambda-cdm`, `standard-model` | 32, 38, 37 |
 | `<<sq_firm_before_1930>>` | sum of `theories[status-quo].eras[e].PASS` over e = "before 1800", "1800-1899", "1900-1929" | 20 |
 | `<<counted_before_1930>>` | sum of `theories[status-quo].eras[e].evals` over the same three eras | 35 |
 | `<<fluid4d_firm>>` (three times), `<<fluid4d_fails>>` | `_tally` of `fluid4d` | 36, 5 |
 | `<<patchwork_firm>>` | `_tally` of `_patchwork` | 37 |
-| `<<fluid4d_kbit>>`, `<<patchwork_kbit>>` | `theories[<row>].complexity.description_bits` (plus `runtime_fit_bits`) over 1000, printed as the page prints it | 145, 131 |
+| `<<fluid4d_kbit>>`, `<<patchwork_kbit>>` | `theories[<row>].complexity.description_bits` (plus `runtime_fit_bits`) over 1000, printed as the page prints it | 145, 132 |
 | `<<fork_firm>>`, `<<fork_fails>>` | `_tally` of `asymmetric-tensor-fork` | 33, 13 |
 
-## Statements without a placeholder that the final run must confirm
+## Statements without a placeholder, checked against the final board
 
-The script below prints each next to what the text says.
+The script prints each next to what the text says; its output at 22:20 PST agreed with every one.
 
 - "Three counted evals now need two sectors of physics in one calculation", "the status quo passes all three, helium
   with an approximation that is marked on the cell", "each of its parts alone is out of scope on them":
-  `theories[status-quo].eras["cross-sector"]` and the cells of cosmology/cmb-spectrum-firas, cross/big-g-matter-wave,
-  cross/primordial-helium (flag `approximate` on the last).
-- "Most of its fails ... are on atoms, nuclei and gamma rays": 8 of 11 at 21:42.
+  `theories[status-quo].eras["cross-sector"]` (3 evals, 3 firm) and the cells of cosmology/cmb-spectrum-firas,
+  cross/big-g-matter-wave, cross/primordial-helium (flag `approximate` on the last; no part answers any of the three).
+- "Five are on atoms ..., five on nuclei, alpha decay and hadrons ... and one on the weak lensing of galaxies", "on the
+  lensing cell mond passes": the status quo's eleven FAIL cells by pack (atomic 5; nuclear 2, radiation 1, particle 2;
+  galaxies 1) and `cells["mond::galaxies/kids-lensing-rar"]` (PASS). The wording is FINDINGS.md's.
 - "no firm pass of its own" for fluid4d and for the fork: `theories[<row>].versus_reference.distinct_firm_pass` = 0.
 - "7.6σ" and "8.4σ": `cells["<row>::dynamics/saturn-external-field-quadrupole"].sigma` for fluid4d and the fork.
-- "where the author's printed law would pass": there is no cell for it (the frozen row `asymmetric-tensor` has no
-  result on that eval); the statement is the fork README's (F1) and FINDINGS.md's.
+- "where the author's printed law would pass": there is no cell for it (the frozen row `asymmetric-tensor` is out
+  of scope on that eval); the statement is the fork README's (F1) and FINDINGS.md's.
 - "which no local model passes": the rows whose claims say `entanglement: denied`. fluid4d, the two fork rows,
   local-hidden-variables, semiclassical-radiation and _patchwork fail all four; hydrino-gutcp, light-corpuscles and
   superdeterminism are out of scope on them.
-- "The control does slightly better on both axes": more firm passes and fewer kbit than fluid4d.
-- "The model now has 7 postulates (11 on the last board) and 6 parameters (18)": FINDINGS.md and session3_results.md
-  ("fluid-2 + fluid-3"); not a field of the board.
-- "All but one of its firm passes ... the other is the distance ladder, to which the model's one fitted number was
-  fitted" (the fork): FINDINGS.md as corrected at 21:42 PST ("Of its 33 firm passes, 32 are ..."); asked for by
-  audit-evals-a at 21:57. Not a field of the board: if the final run changes the fork's firm passes, re-read the
-  fork's README before keeping "all but one".
+- "The control does slightly better on both axes": 37 firm passes for 132 kbit against 36 for 145; 46 counted evals
+  answered by each.
+- "7 postulates (11 on the last board) and 6 parameters (18)": FINDINGS.md and session3_results.md; not a field of
+  the board.
+- "Of its 33 firm passes, 32 are ... Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answers; the other is the
+  distance ladder, to which the author fitted the model's one number", "five declared departures, two of them imports
+  from the MOND literature": FINDINGS.md (final) and the lead's message of 22:20 PST; the first was asked for by
+  audit-evals-a at 21:57. Not fields of the board.
 - "None of the added rows has a firm pass of its own": the only rows with one are mond and starobinsky-inflation,
   both from earlier sessions.
 
@@ -87,10 +93,10 @@ The script below prints each next to what the text says.
 | a 2010 table of the hydrogen lines belongs to 1885 | evals/atomic/hydrogen-levels/eval.yaml (`year: 2010`, `discovered: 1885`) |
 | 7 postulates (11), 6 parameters (18) | scoreboard/FINDINGS.md; session3_results.md |
 | 7.6σ; 8.4σ | theories/fluid4d/README.md, first screen; theories/asymmetric-tensor-fork/README.md, F1; the cells |
-| seventeen questions | 17 numbered rows in theories/asymmetric-tensor-fork/docs/QUESTIONS_FOR_THE_AUTHOR.md (the brief said fifteen; the lead confirmed seventeen) |
+| eighteen questions | 18 numbered rows in theories/asymmetric-tensor-fork/docs/QUESTIONS_FOR_THE_AUTHOR.md at 22:19 PST (17 at 20:58; the brief said fifteen) |
 | about half of the board cannot be reached without importing another theory whole | fork README ("about half of the board"), GAPS.md (49 of 105 in class D), WHAT_IT_WOULD_TAKE.md (51 of 90 need quantum mechanics, a charge or the Standard Model) |
 | about 4 GB for .venv-eng | `du -sh .venv-eng` tonight: 3.9 GiB apparent size, 4.3 GB on disk. docs/ENGINEERING.md says 3.7 GB |
-| some hundreds of megabytes for results/ | `du -sh results` tonight: 446 MB (not a clean full run, so no figure is given) |
+| about 500 MB for results/ | `du -sh results` at 22:20 PST, after the final full run with probes: 507 MB |
 
 Why none of the three cross-sector evals can tell a unified theory from the status quo is taken from
 FINDINGS.md ("any theory with universal gravity and a hot early universe passes them"), from evals/cross/README.md
@@ -98,9 +104,9 @@ FINDINGS.md ("any theory with universal gravity and a hot early universe passes 
 quo's"; "No published theory on this machine says atoms gravitate differently, so no row fails") and from the
 pk-cross lines of session3_results.md ("NOT HONEST: that either tells a unified theory from the status quo").
 
-## Links in the README that did not exist when the draft was committed
+## Links
 
-- journal/0008-eras-engineering-and-a-charge-that-runs.md (the lead is writing it)
+Every link target of the README exists in the working tree at 22:20 PST (journal/0008 was the last to appear).
 
 ## The script
 
@@ -134,6 +140,9 @@ fill = {
     'patchwork_kbit': kbit('_patchwork'),
     'fork_firm': tally('asymmetric-tensor-fork')['firm'],
     'fork_fails': tally('asymmetric-tensor-fork')['fail'],
+    'gr_firm': tally('general-relativity')['firm'],
+    'lcdm_firm': tally('lambda-cdm')['firm'],
+    'sm_firm': tally('standard-model')['firm'],
 }
 for k, v in fill.items():
     print(f'<<{k}>> = {v}')
@@ -143,7 +152,7 @@ fails = lambda t: [e for e in counted if verdict(t, e) == 'FAIL']
 for t in ('status-quo', 'fluid4d', '_patchwork', 'asymmetric-tensor-fork'):
     print(t, 'counted_FAIL in the json:', rows[t].get('counted_FAIL'), '| fails:', fails(t))
 sqf = fails('status-quo')
-print('status quo fails on atomic, nuclear, radiation:', sum(e.split('/')[0] in ('atomic', 'nuclear', 'radiation') for e in sqf), 'of', len(sqf), '(text: most)')
+print('status quo fails by pack:', {p: sum(e.split('/')[0] == p for e in sqf) for p in sorted({e.split('/')[0] for e in sqf})}, '(text: five on atoms; five on nuclei, alpha decay and hadrons; one on the weak lensing of galaxies, where mond passes:', verdict('mond', 'galaxies/kids-lensing-rar'), ')')
 cs = sq['eras'].get('cross-sector', {})
 print('cross-sector counted evals:', cs.get('evals'), 'status quo firm:', cs.get('PASS'), '(text: three, all passed)')
 dom = {'gravity': 's', 'cosmology': 's', 'electromagnetism': 'f', 'quantum': 'f', 'nuclear': 'f', 'particle': 'f', 'thermal': 't'}
