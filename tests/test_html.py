@@ -169,12 +169,9 @@ class PageWithDistinct(unittest.TestCase):
         # then the fixtures with the patchwork first.
         names = [row["theory"] for row in html.ordered_theories(self.data)]
         self.assertEqual(names, ["status-quo", "general-relativity", "lean-rival", "told-more-knows-less", "_patchwork", "_oracle", "_noise"])
-        # A row that imports its passes sinks below one that computes them itself.
-        rows = [dict(row, counted_PASS=3, versus_reference=dict(row["versus_reference"], unimported_firm_pass=0)) if row["theory"] == "lean-rival"
-                else dict(row, counted_PASS=2, versus_reference=dict(row["versus_reference"], unimported_firm_pass=2)) if row["theory"] == "told-more-knows-less" else row
-                for row in self.data["theories"]]
-        names = [row["theory"] for row in html.ordered_theories(dict(self.data, theories=rows))]
-        self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))
+        built = dict(self.data, theories=[dict(row, built_here=row["theory"] == "lean-rival") for row in self.data["theories"]])
+        names = [row["theory"] for row in html.ordered_theories(built)]
+        self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))     # rows built here come last among the theories
 
     def test_frontier_runs_through_what_differs(self):
         rows = html.ordered_theories(self.data)
@@ -185,7 +182,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.scores(by_name["lean-rival"], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
-        self.assertIn("solid</b> = the firm passes a theory computes itself", self.page)
+        self.assertIn("solid</b> = what the theory adds", self.page)
         self.assertNotIn("<b>Closeness.</b>", self.page)                                      # one panel: firm passes against description length
         self.assertIn("_patchwork</i> is such a union", self.page)
 
