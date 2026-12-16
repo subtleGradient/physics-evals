@@ -195,7 +195,7 @@ does not count as the fork's. "Known" = I knew the historical outcome when writi
   The fork's distinctive statements in the new packs (a local medium, orbits without an s-state) are the
   ones that fail.
 
-## Amendments after the reviewer read the ledger (19:43 PST, before the code they touch was run)
+## Amendments after the reviewer read the ledger (committed at 19:43 PST, 1d13c93; before the code they touch was run)
 
 The reviewer (audit-4) read the ledger as committed and sent five findings through the lead. All are accepted.
 The entries above are left as written; where an amendment changes an answer, the amendment governs.
@@ -223,7 +223,7 @@ Two readings of my own, fixed when I opened the evals' interfaces (not their dat
 
 ## Changes made after seeing data
 
-**1. Background temperature. Proposed at 19:40 PST; ruled on by the reviewer (audit-4) at 19:41; applied at about 19:50 PST.** Background temperature. While writing the
+**1. Background temperature. Proposed at 19:40 PST (commit 0be8898); ruled on by the reviewer (audit-4) at 19:41; applied in the code at 19:47 PST (commit 9c0a6a1). Times from git.** Background temperature. While writing the
 roadmap I re-read the CLE Preprint and found that K5 is not a static law in the author's text: he adopts
 "the background kinematic frame R_h = c·t (linear horizon expansion)… derived formally from an elastic
 w = −1/3 vacuum equation of state" and calls the potential "the effective static mapping of an evolving

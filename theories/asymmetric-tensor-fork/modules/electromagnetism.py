@@ -12,7 +12,7 @@ this module answers only where a statement of the model is what the eval tests:
   K6 with K7                   the gyromagnetic factor (the fork's own counting; it fails)
 
 The numbers of the first four are special relativity's or classical electron theory's, and the manifest says so.
-Cathode rays, circuits, the cyclotron and the neutrality of matter are declined (modules/declined.py).
+Cathode rays, circuits, the cyclotron and the neutrality of matter are declined (modules/out_of_scope.py).
 
 Predictions were written before any of these evals was opened: ../LEDGER.md.
 """

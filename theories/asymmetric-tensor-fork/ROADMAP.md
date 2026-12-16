@@ -72,6 +72,24 @@ w = −1/3 (Melia's R_h = ct universe), so K5 sits inside F2 at the price of one
 What does not sit inside it is the second distance, r_opt (the refractive correction to the supernova
 distances): in the coasting solution d_L = (1+z) K ln(1+z).
 
+**What the published relatives add** (rows and READMEs by the helper th-outsider, each with a section "What this
+means for the continuum rows of this repository"):
+
+- `theories/moffat-nonsymmetric-gravity`: the only ghost-free choices for an antisymmetric potential are the massless
+  gauge-invariant one and a massive one; a massive antisymmetric field sourced by matter is a short-range fifth
+  force with composition dependence, and the exterior of a spherical body is then not guaranteed static (Clayton).
+- `theories/einstein-cartan`: torsion is the antisymmetric part of the *connection*, it does not propagate, and it
+  vanishes outside matter. The Preprint's Section 12 ("Einstein–Cartan isomorphism") identifies the antisymmetric
+  part of the *metric* with torsion; that identification is not available, so the model cannot borrow
+  Einstein–Cartan theory's consistency. If macroscopic rotation sourced torsion, Gravity Probe B would constrain it.
+- `theories/elastic-spacetime`: in the one published elastic-vacuum cosmology (Tartaglia and Radicella) the strain
+  fluid's equation of state runs from +1/3 through a pole to −1 and is never a constant −1/3. **A Hookean elastic
+  medium does not give the author's coasting universe**; "an elastic w = −1/3 vacuum" is an equation of state
+  postulated, not derived. And an elastic solid has longitudinal waves: a continuum row must say where that mode
+  went (property L2 below says it by postulate).
+- `theories/superfluid-vacuum-volovik`: an effective metric for excitations comes for free in a medium; Einstein's
+  equations do not. A row that shows a metric has shown kinematics, not gravity.
+
 ## Pack by pack
 
 Current state is the last run of the board before tonight's work (results/, 2026-12-15); "own" means computed
@@ -82,7 +100,7 @@ by the fork's code from its postulates, "= X" means identical to row X.
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
 | G1. Replace "F2: Einstein's equations by postulate" with the four properties of Fence 1, stated as postulates of the medium, and say the result is general relativity's. | Writing the four properties as statements about the medium: (L1) the symmetric strain responds to the stress of defects and waves; (L2) neither the rest frame u_μ of the continuum nor the antisymmetric part enters that response except through its stress; (L3) second order (the author's incompatibility operator is second order); (L4) the stress is conserved (the author's Sec. 5 "divergence equilibrium"). | Lovelock. L2 is the expensive one: a continuum has a rest frame, and the author uses it (P#L172). | — (it is a postulate either way; the gain is that it is four checkable properties of the medium rather than another theory's equations) | days (done tonight in the README and the manifest) | any of: a scalar mode in gravitational waves, a Nordtvedt effect, a preferred-frame effect, Ġ ≠ 0 |
-| G2. Frame dragging computed by the fork. | The gravitomagnetic solution of the author's own linearized equation for a rotating source, then transport of a gyroscope. | — | the Lense–Thirring formula | days | Gravity Probe B's frame-dragging rate |
+| G2. Frame dragging computed by the fork. | The gravitomagnetic solution of the author's own linearized equation for a rotating source, then transport of a gyroscope. **Tonight**: the Lense–Thirring and Schiff result is adopted and its orbit average computed here (general relativity's number, marked so); solving the linearized equation for the source is not done. | — | the Lense–Thirring formula (that is what was done) | days for the honest version | Gravity Probe B's frame-dragging rate |
 | G3. A statement that differs from general relativity in strong fields. | The author's cavitation (α_s → 0, P Sec. 6.3–6.4) as a modification of the interior; what an outside observer sees (shadow size, ringdown) | Birkhoff's theorem fixes the exterior as long as G1 holds; a change needs new structure at the horizon | — | years; no calculation exists | a shadow or a ringdown off Kerr's |
 
 The gravity cells are, and will remain, general relativity's numbers. That is what Lovelock's theorem says
@@ -92,7 +110,7 @@ they must be. The fork's honest claim here is consistency, not prediction.
 
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
-| D1. Gravitational waves follow light (GW170817 delay). | Nothing new: K1 gives both parts one wave operator; the fork integrates the same null path for both. | — | — | done tonight (own code replaces the borrowed module) | a different arrival time |
+| D1. Gravitational waves follow light (GW170817 delay). | Nothing new: K1 gives both parts one wave operator, so both see the index of K2 alike. | — | — | done tonight (a two-line reading of K1 replaces the borrowed module; the answer is general relativity's) | a different arrival time |
 | D2. Orbital decay of binary pulsars. | The energy carried by the two transverse modes of the linearized equation, from the changing quadrupole of a Kepler orbit. | It must be shown that the compressional mode does not radiate (in Einstein's equations it is a constraint). The manuscripts say the opposite (P#L825–L830), and a radiating scalar would add dipole radiation, which the pulsars exclude. | the quadrupole formula | a week for the calculation in own code; the constraint argument is G1 | a decay rate off the quadrupole value (measured to 10⁻³) |
 | D3. Post-Keplerian parameters of the double pulsar. | Two-body motion at first post-Newtonian order from the field equations (Einstein, Infeld and Hoffmann). From K2's line element alone only the test-body limit follows. | Lovelock: the result is general relativity's | the post-Keplerian formulas | weeks (a known calculation) | — |
 | D4. Nordtvedt effect, preferred frames, Ġ. | L2 of G1 (no u_μ, no scalar). These are nulls by postulate. | Lunar laser ranging; pulsar limits on α1, α2 | — | none: they are assumptions, and are flagged "asserted" | a non-zero value |
@@ -103,17 +121,27 @@ they must be. The fork's honest claim here is consistency, not prediction.
 |---|---|---|---|---|---|
 | L1. Derive the relativity principle (R in the ledger) instead of assuming it. | A Lagrangian of the medium whose small excitations, **including the defects that make up rods and clocks**, all obey the one wave operator. Then contraction and time dilation follow as in Lorentz's and FitzGerald's programme (J. S. Bell, "How to teach special relativity", which the author cites). The manuscripts assert the two factors; they do not derive them from a defect solution. | Anything in the medium that singles out its rest frame breaks it: the yield law with a0, the viscosity of P Sec. 9.9 (a dissipative medium has a rest frame), a cut-off at the Planck length (vacuum dispersion; `lorentz/vacuum-dispersion-grb`). | special relativity | months: needs a stable defect solution of the field equation, which does not exist yet | an anisotropy of c or of inertia at the levels of `lorentz/*` |
 
-### electromagnetism (new; tonight: chain E of the ledger, own code, = classical electrodynamics)
+### electromagnetism (new; tonight: five evals answered where a statement of the model is tested; the rest declined)
+
+Chain E of the ledger (Coulomb's force between defects, the author's two vacuum equations, the relativity
+principle R) is the Maxwell–Lorentz theory. With it the fork could answer every eval of classical
+electrodynamics, the circuits and the cyclotron of the devices pack included, and with K2's weak field every
+eval of Newtonian mechanics. **Those cells are not claimed.** A first version of tonight's code answered them; the
+reviewer pointed out that retyping another theory's result is the same act as borrowing it, and the lead decided
+that the fork answers only where a statement of the model is what is tested. The declined cells and the reason
+are in modules/out_of_scope.py. What is answered: the speed of light from the ratio of units (K1's one speed), Fizeau
+and Kaufmann (K3's factors with R), Sagnac (a medium that does not turn), Faraday rotation (K6's orbits; fails),
+the gyromagnetic factor (K6 with K7; fails).
 
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
-| E1. Maxwell–Lorentz theory from Coulomb's force, the wave operator and R. | Done tonight as a chain of three stated premises. The Lorentz force is the part that the manuscripts do not print and that the old unified theories famously failed to produce. | Einstein's and Schrödinger's non-symmetric theories do not yield the Lorentz force for charged bodies (Callaway 1953; from memory, unchecked: the paper is not in the uploads); Fence 2. | Maxwell's equations with sources | the chain is textbook; a derivation *from the medium* needs L1 plus a defect with a conserved charge | any departure from Maxwell–Lorentz |
+| E1. Maxwell–Lorentz theory from Coulomb's force, the wave operator and R. | Stated tonight as a chain of three premises (two of them adopted from others). The Lorentz force is the part that the manuscripts do not print and that the old unified theories famously failed to produce. | Einstein's and Schrödinger's non-symmetric theories do not yield the Lorentz force for charged bodies (Callaway 1953; from memory, unchecked: the paper is not in the uploads); Fence 2. | Maxwell's equations with sources | the chain is textbook; a derivation *from the medium* needs L1 plus a defect with a conserved charge | any departure from Maxwell–Lorentz |
 | E2. Why charge is quantized and equal for proton and electron. | A topological invariant of the defect (the author's Clebsch winding) | — | charge quantization | open; no calculation | a fractional or unequal charge (`electromagnetism/charge-neutrality`) |
 | E3. The gyromagnetic factor 2. | A calculation of the core's angular momentum and moment from a defect solution. The author's ½ ("Cauchy–Stokes split", C#L3013–L3048) is an argument, not a solution. | Dirac's equation gives 2 without an argument; a classical spinning charge distribution gives 1 unless mass and charge are distributed differently | g = 2 | months; same prerequisite as L1 | g′ of a spin-only ferromagnet ≠ 2 |
 | E4. Magnetism of matter (Barnett in detail, Faraday's magneto-optic anomaly, the Hall effect's sign). | A theory of electrons in solids. | Bohr–van Leeuwen: classical circulating charges in thermal equilibrium have no net magnetism at all. | — | out of reach without quantum statistics | — |
 | E5. A test of what the model adds to Maxwell: the determinant non-linearity (P Sec. 9.5, 9.7). | Its coefficient, compared with the Euler–Heisenberg value that the status quo computes; light-by-light scattering at the LHC and vacuum birefringence (PVLAS) measure it. | — | — | days to extract the coefficient; **this is the cheapest place where the model could differ from the status quo and be checked** | a measured light-by-light cross section equal to the Euler–Heisenberg one if the model's differs |
 
-### quantum (new; tonight: Q0 and de Broglie's argument carry the passes; Bell, Stern–Gerlach, Landé fail)
+### quantum (new; tonight: Q0 and de Broglie's argument carry the passes, which are quantum theory's; Bell, GHZ, Stern–Gerlach, Landé fail; the quantized Hall resistance, the photoelectric slope and Franck–Hertz are declined)
 
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
@@ -121,7 +149,7 @@ they must be. The fork's honest claim here is consistency, not prediction.
 | Q2. Matter waves. | Done tonight in de Broglie's way: the core frequency m c²/ħ (P#L1122) and R. Next: the wave equation the phase wave obeys (Klein–Gordon follows from the dispersion relation; Schrödinger's as its slow limit). | The wave of N particles lives in 3N dimensions; a field in three dimensions reproduces one-particle interference only. | Schrödinger's equation | weeks for one particle; see Q3 for more | fringe period ≠ h/Mv |
 | Q3. Entanglement. | A representation of two defects that is not a local field in three dimensions. | **Fence 3.** | the quantum correlation rule (then the cells are quantum mechanics', postulated, and K1's locality is given up) | no honest route known | met: `quantum/bell-chsh` and its relatives |
 | Q4. States without orbital angular momentum; the Landé factors. | Replacing K6's circular orbits by the standing phase wave of Q2 in the Coulomb force: its l = 0 solutions exist, and the fine structure follows from the core's moment in the orbital field (with the Thomas factor, which R supplies). | This is the road from Bohr to Schrödinger and Pauli; at its end the atomic sector **is** wave mechanics, and K6 is its n-dependence only. | Schrödinger–Pauli or Dirac | months; and the result is the status quo's | Stern–Gerlach: two beams at ±μ_B (met against K6 as it stands) |
-| Q5. The quantized Hall resistance. | Done tonight semi-classically (flux quantum h/e per state). The plateaus need disorder and a gauge argument (Laughlin); fractions need interacting electrons. | — | — | the integer value: done; fractions: out of reach | a material-dependent plateau |
+| Q5. The quantized Hall resistance. | The closure rule of K6 with the author's gauge statement gives one flux quantum h/e per orbital state. The plateau value h/(i e²) needs one electron per state: the exclusion principle, which the medium does not have (reviewer's finding L2; the eval is declined). The plateaus also need disorder and a gauge argument (Laughlin); fractions need interacting electrons. | Pauli | the exclusion principle | open: a reason why two defects cannot share a state is the same missing piece as in A3 and in the thermal pack | a material-dependent plateau |
 
 ### atomic (5 counted before tonight: 0 pass)
 
@@ -147,7 +175,7 @@ MOND's.
 
 | step | needs | fenced by | only as a postulate | difficulty | kill |
 |---|---|---|---|---|---|
-| C0. Read K5 as the author wrote it: a coasting expansion (see the correction above). | Nothing new. T(z) = T0(1+z) and the supernova stretch (1+z) then follow. | The reviewer's rule on changes after seeing data. | — | an hour, if the reviewer agrees | T(z) off (1+z) |
+| C0. Read K5 as the author wrote it: a coasting expansion (see the correction above). | Nothing new from the medium. T(z) = T0(1+z) is then Tolman's result, adopted; the supernova stretch (1+z) is the author's own statement. | The reviewer's rule on changes after seeing data. The equation of state w = −1/3 has no derivation: the published elastic-vacuum cosmology does not give it (see "published relatives"). | Tolman's law; w = −1/3 | **applied tonight on the reviewer's ruling**, flagged changed-after-data, a twin of rh-ct | T(z) off (1+z) |
 | C1. One geometry for supernovae and BAO. | Either drop r_opt (then supernovae fit worse: this is `rh-ct`) or show what makes standard candles, and not standard rulers, see the index. | Etherington's reciprocity: d_L = (1+z)² d_A for any metric theory in which photons follow null geodesics and are conserved. r_opt for candles with r_true for rulers violates it. | — | the inconsistency is structural; I see no fix | the distance-duality tests (SN + BAO at the same z) |
 | C2. The BAO failure (DESI DR2, 11σ) and the supernova nodes. | A matter term: the coasting law has H ∝ (1+z), the data want the bend of a matter era. | Any fit with a free matter density is ΛCDM's expansion history in all but name. | Ω_m | — (no route that keeps K5) | met |
 | C3. The acoustic scale, the primordial spectrum, light elements, growth of structure. | A hot early phase with baryons and photons coupled, and something that clusters without pressure. | a coasting universe is too old at early times for standard nucleosynthesis and has no radiation-to-matter transition; the peak heights need non-baryonic clustering matter or a field that mimics it (as in X2) | — | years; this is where every MOND-like cosmology has struggled | the third acoustic peak; the matter power spectrum |
@@ -173,17 +201,17 @@ limit of Maxwell's equations) and the cells are classical electrodynamics'.
 
 ## The cheapest honest steps, in order (what was done tonight is marked)
 
-1. Predictions before the run (LEDGER.md). **Done.**
+1. Predictions before the run (LEDGER.md). **Done**, and amended once on the reviewer's findings before any run.
 2. G1: the four properties instead of "Einstein's equations by postulate". **Done** (README, manifest).
-3. E1, Q2, Q5, D1, the mechanics pack, supernova time dilation: the fork's own code from its own line
-   element, admittance and force law; every cell marked identical to the row it equals. **Done where marked in
-   the README's table.**
-4. C0: the corrected reading of K5. **Waits for the reviewer.**
+3. The new packs, answered where a statement of the model is tested and declined elsewhere; D1 and the
+   gravitational nulls as direct readings of K1 and L2; G2 (frame dragging) computed here. **Done**; every cell
+   that equals another row's is marked so. No supernova time-dilation eval was on the board when this was written.
+4. C0: the corrected reading of K5. **Applied on the reviewer's ruling**, flagged.
 5. E5: extract the coefficient of the model's vacuum non-linearity and compare it with Euler–Heisenberg. Not
    done; it is the first thing I would ask the author for, because it is the only place in the new packs
    where the model might say something the status quo does not, and be checked.
-6. D2, G2: own calculations of the quadrupole decay and of frame dragging from the linearized equation. Not
-   done tonight unless noted in the README.
+6. D2, D3: own calculations of the quadrupole decay and of the post-Keplerian parameters. Not done: both are
+   still borrowed from the status quo and flagged.
 7. L1 and E3 (a defect solution) are the real research programme: without a stable defect of the field
    equation, the contraction of rods, the electron's moment, the charge quantum and the quantum of action all
    remain assertions.

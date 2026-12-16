@@ -6,7 +6,7 @@ Predictions were written before any of these evals was opened: ../LEDGER.md.  Th
       the Compton shift.
   Through the phase wave of K7 and R (de Broglie's argument, postulated; quantum theory's cells):
       fringe periods of electrons and molecules; delayed choice (a wave on both paths).
-  Declined (modules/declined.py): the photoelectric slope and the Franck-Hertz spacing (Q0 typed in and nothing else),
+  Declined (modules/out_of_scope.py): the photoelectric slope and the Franck-Hertz spacing (Q0 typed in and nothing else),
       the quantized Hall resistance (no exclusion principle), photon cross-sections (no Dirac electron).
   The fork's own statements, which fail:
       a local deterministic medium obeys Bell's, Mermin's and Leggett's inequalities;
