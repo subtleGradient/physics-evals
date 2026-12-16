@@ -17,3 +17,10 @@ Journal references in the `cite` fields are from memory and say so; the PDFs are
 
 What was read and not typed: Giustina et al. 2015 (1511.03190) report a J-value of 7.27e-6 and a pure-state
 expectation of "about 4e-5"; the gap is explained in words only, so no case was made of it.
+
+## The Innsbruck time tags (a check, not typed data)
+
+`innsbruck_time_tags.py` reads the time tags of eight 10 s runs of 22 April 1998 from the Zenodo record 7185335
+in the uploads and recomputes the coincidence matrix and S of each with the experimenters' own shift and window.
+It reproduces their evaluation files (totals to 5 events in 15 000, S to 0.001), and the run that matches the
+paper's "typical" one gives 2.727 ± 0.024 against the printed 2.73 ± 0.02. The eval uses the printed value.

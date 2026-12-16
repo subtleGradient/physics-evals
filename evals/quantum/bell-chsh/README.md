@@ -73,9 +73,13 @@ runs stand above 2 by 2.8σ (Delft, both runs) and 4.8σ, 6.7σ, 2.8σ (Munich),
 - For Munich, no characterisation is printed; the "prediction" is that the apparatus repeats its last run, and
   neighbouring cases share a run. These three cases test "above 2, reproducibly", not the quantum value.
 - Innsbruck's S is one run picked by its authors as typical, with a statistical error only, and with the
-  detection loophole open. It dominates the verdict on local realism here. The raw time tags of that experiment
-  are in the uploads (17_zenodo…/Innsbruck_Bell-test_Weihs-1998) and would let the S of every run be recomputed;
-  that is not done yet.
+  detection loophole open. It dominates the verdict on local realism here. The time tags of eight runs of
+  that experiment are in the uploads, and `data/quantum-foundations/innsbruck_time_tags.py` recomputes them
+  with the experimenters' own clock shift and coincidence window: the run that matches the paper's typical one
+  (`longdist35`, 14 576 coincidences in 10 s) gives S = 2.727 ± 0.024, and the eight runs of that day give
+  1.949, 1.952, 2.053, 2.104 (settings away from the optimum) and 2.636, 2.703, 2.719, 2.727. So "typical" means
+  the best of four runs at the good settings, by 0.03. The settings of the individual runs are not documented
+  well enough in the archive to ask a theory about each, which is why the case stays the printed one.
 - Delft's inputs rest on our reading of "fidelity 0.92" as pure dephasing.
 - Not here, because they report other quantities: NIST 2015 (counts, see quantum/bell-nist-raw) and Vienna 2015
   (an Eberhard J-value of 7.27 × 10⁻⁶ against a pure-state expectation of "about 4 × 10⁻⁵", the difference
