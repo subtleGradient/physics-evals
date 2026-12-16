@@ -221,6 +221,38 @@ Two readings of my own, fixed when I opened the evals' interfaces (not their dat
   The fork's G is a constant of the medium, so it answers seventeen equal numbers (as the status quo does). The
   ledger's "the value of G: out of scope" still holds for the value.
 
+## Addendum: one subject that appeared on the board after the ledger (written 20:05 PST, before opening the eval)
+
+**The magnitude of the cosmological constant** (`evals/cosmology/cosmological-constant-magnitude`; I have seen its
+name and nothing else).
+
+What the author prints: Λ = 8πG P_macro/c⁴ with P_macro = c⁴/(4πG R_h²), that is **Λ = 2/R_h0²**, "the curvature of
+the holographic boundary", and he says it reproduces the Planck 2018 value (P#L269–L345, P#L687; C#L4515–L4530).
+With the K of K5 in place of his R_h0 this is 2/K² = 1.19 × 10⁻⁵² m⁻², or Ω_Λ = Λc²/(3H0²) = 2/3 exactly.
+
+What the fork's kept postulates imply: K5 is a coasting expansion, H = (c/K)(1 + z), with deceleration parameter
+zero. An expansion law with a cosmological term of the size 2/K² accelerates. The two statements of the author
+cannot both hold as dynamics, and the fork's distance and BAO answers are computed from K5 alone. By the rule the
+reviewer applied to T(z) ("one row, one reading"), the fork's dynamical cosmological term is **zero**: the dimming
+of supernovae that others read as Λ is, in the fork, the optical path r_opt.
+
+- Answer the fork gives, if the eval asks for the cosmological constant that drives the expansion: 0 (no such
+  term), and I expect that to FAIL against a measured Λ, which is a fit of an accelerating model to the same
+  supernovae and BAO on which the fork's law already fails or is in tension.
+- The author's number is **not** taken as the fork's answer. It would land within about ten per cent of the
+  measured value on a scale that spans 120 orders of magnitude, but any formula of the form (number of order
+  one)/R_h0² does: the measured Λ is known to be of the order of H0²/c² (the coincidence problem), so only the
+  factor 2, i.e. Ω_Λ = 2/3, is content. If the eval scores that factor, I will report what 2/K² would score, as
+  the author's statement, next to the fork's answer, and not count it.
+- The medium's own stress (a critical pressure of Planck size) is assumed not to gravitate (property L1: only
+  defects and waves source the response). If it did, Λ would be of order 1/l_p², the 10¹²⁰ mismatch of every
+  vacuum with a cut-off. That assumption is an input, not a result.
+- Kill condition for the author's statement: a measured Ω_Λ different from 2/3 beyond its error. Kill condition
+  for the fork's (no Λ; the acceleration is optical): distance-duality tests, and the BAO shape (already failing).
+
+Supernova time dilation: the entry above stands (b = 1); the eval was on the board since 19:30 and I had not seen
+it when I wrote "no eval on the board" in the README at 19:58.
+
 ## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
 
 | | finding | what was done |
