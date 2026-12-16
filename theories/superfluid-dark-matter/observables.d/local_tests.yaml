@@ -1,0 +1,18 @@
+# galaxies/wide-binaries and dynamics/solar-system-quadrupole.  Owner: th-gravity (session 3).  Additive: no parameter,
+# no constant; m_eV, Lambda_meV and a0_m_s2 are the row's.
+observables:
+  binary.gravity_boost:
+    status: derived
+    stated: false
+    module: modules/local_tests.py
+    from: ["the condensate is coherent, and the phonon force present, only beyond 250 AU (m/eV)^(-1/3) (Lambda/meV)^(-5/9) = 725 AU from a star like the Sun (arXiv:1507.01019v2, Eq. 86, PDF p.23)", "the row's phonon force law, deep-regime and nonlinear, in the Galaxy's own phonon field: sphere-averaged internal phonon force g_N (pi/4) a0 / a_e (the aquadratic external-field formula, Banik et al., arXiv:2311.03436, Eq. 38, with mu = a/a0)", "Newton's attraction added"]
+    note: >
+      about 1.85 at the Sun's place.  Not stated by the source, which does not discuss wide binaries: an
+      inference of this repository from the row's force law and the paper's coherence criterion.  The
+      later finite-temperature version of the model (Berezhiani, Famaey and Khoury 2018, not on this
+      machine) has a different force law and is not this row.
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/local_tests.py
+    from: ["no condensate, hence no phonon force, within 725 AU of the Sun (arXiv:1507.01019v2, Eq. 86 and the text after it, PDF p.23: 'the usual worries about MOND and local tests of gravity do not apply in our case')", "gravity itself is general relativity"]
+    note: zero; the measurement is at Saturn's orbit, 9.5 AU
