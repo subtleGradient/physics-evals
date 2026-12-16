@@ -27,6 +27,7 @@ borrows:
   - modules/nuclear.py
   - modules/particle.py
   - modules/quantum.py
+  - modules/scope.py
   - modules/tabletop.py
   status-quo:
   - modules/dynamics.py
@@ -555,6 +556,158 @@ observables:
       as theories/local-hidden-variables.
 
       '
+    borrows: asymmetric-tensor-fork
+  constants.alpha:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: alpha is an input of the model, the ratio of the medium''s shear capacity to its bulk capacity (Cheat
+      Sheet L307); neither capacity is computed'
+    borrows: asymmetric-tensor-fork
+  constants.proton_electron_mass_ratio:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the manuscripts print no closed calculation of the proton''s mass in units of the electron''s that does
+      not use a measured mass'
+    borrows: asymmetric-tensor-fork
+  cosmo.bao_absolute:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no sound horizon (the expansion law has no matter or radiation term, and with a proportional to t the
+      comoving sound horizon diverges at early times)'
+    borrows: asymmetric-tensor-fork
+  cosmo.cmb_acoustic_scale:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no sound horizon and no thermal history; the manuscripts fix K/r_d from Planck instead of computing r_d'
+    borrows: asymmetric-tensor-fork
+  cosmo.primordial_spectrum:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the manuscripts have no mechanism for primordial fluctuations'
+    borrows: asymmetric-tensor-fork
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no thermal history of the early universe'
+    borrows: asymmetric-tensor-fork
+  superfluid.vortex_dipole:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no theory of condensed matter (the medium''s own vortices are defects at the Planck and particle scales,
+      not a condensate of atoms)'
+    borrows: asymmetric-tensor-fork
+  brownian.avogadro_times_charge:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no statistical mechanics of matter'
+    borrows: asymmetric-tensor-fork
+  viscoelastic.shear_loss_peak:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no theory of condensed matter'
+    borrows: asymmetric-tensor-fork
+  phase.coexistence_slope:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no thermodynamics of matter'
+    borrows: asymmetric-tensor-fork
+  fluid.sound_speed:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no theory of condensed matter'
+    borrows: asymmetric-tensor-fork
+  nucleus.neutron_skin:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the author''s nuclear scripts build each nuclide by hand and are not ported; no rule is printed for choosing
+      a nucleus''s geometry'
+    borrows: asymmetric-tensor-fork
+  nn.np_total_cross_section:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no scattering theory; the author''s nuclear scripts give static energies of hand-built nuclides only'
+    borrows: asymmetric-tensor-fork
+  qcd.colour_factors:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector (the fork dropped the manuscripts'' alpha_s = m_e c^2 / E, which fails by orders of
+      magnitude)'
+    borrows: asymmetric-tensor-fork
+  unification.alpha_s:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong or electroweak sector'
+    borrows: asymmetric-tensor-fork
+  hadron.glueball_mass:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector'
+    borrows: asymmetric-tensor-fork
+  hadron.multiplet_mass:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector; the manuscripts'' hadron geometries are not a calculation that can be run on a multiplet'
+    borrows: asymmetric-tensor-fork
+  decay.lepton_flavour_ratio:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no weak interaction and no decay rates'
+    borrows: asymmetric-tensor-fork
+  decay.leptonic_rate:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no weak interaction and no decay rates'
+    borrows: asymmetric-tensor-fork
+  decay.michel_parameters:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no weak interaction and no decay rates'
+    borrows: asymmetric-tensor-fork
+  collider.muon_pair_asymmetry:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no electroweak sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  neutrino.oscillation_parameters:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the manuscripts describe a neutrino as a twist wave without charge (Cheat Sheet L3516) and print no masses
+      or mixing'
+    borrows: asymmetric-tensor-fork
+  proton.parton_sums:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  collider.r_ratio:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  hadron.trajectory_mass:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector'
+    borrows: asymmetric-tensor-fork
+  collider.three_jet_energy_sharing:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  collider.three_jet_fraction:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  collider.total_cross_section:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no strong sector and no cross sections'
+    borrows: asymmetric-tensor-fork
+  collider.z_asymmetry_parameter:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no electroweak sector'
     borrows: asymmetric-tensor-fork
   em.propagation_delay:
     status: derived

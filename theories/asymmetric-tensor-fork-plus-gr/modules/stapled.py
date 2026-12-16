@@ -16,7 +16,7 @@ import _fork  # noqa: F401  (puts the fork's modules on the path: they import me
 from pe_theory import borrow, observable
 
 FORK = "asymmetric-tensor-fork"
-for module in ("atomic", "cosmology", "galaxies", "gravity", "nuclear", "particle", "quantum", "tabletop"):
+for module in ("atomic", "cosmology", "galaxies", "gravity", "nuclear", "particle", "quantum", "scope", "tabletop"):
     borrow(FORK, f"modules/{module}.py")
 borrow(FORK, "modules/lorentz.py", exclude=["gw.polarization_content", "lorentz.electron_kinetic_anisotropy"])
 borrow(FORK, "modules/dynamics.py", only=["gw.speed", "orbit.anomalous_acceleration", "gw.dispersion_amplitude"])
