@@ -9,6 +9,10 @@ observable: circuit.discharge_wavelength
 era: electric
 era_note: "the oscillatory discharge of the Leyden jar (Kelvin 1853, Feddersen 1859), the circuit behind every spark transmitter and every tuner"
 selected_for: [status-quo]
+counts: false
+counts_note: >
+  the error used is the scatter of the rows about the formula under test, so the pass could not have failed;
+  shown as history
 inputs:
   inductance_h: "self-inductance of the discharge circuit, henry (array, one entry per coil)"
 outputs:

@@ -13,8 +13,12 @@ Typed in `data/hist-pierce-wireless/tables.yaml`, read against the page image.
 
 Pierce computes the capacity of the jar from each row by the formula and prints "Mean, .00428 × 10⁻⁶ ± 1
 per cent". The capacity goes as the square of the wave length, so each wave length gets 0.5 %. The capacity
-is not given to the theories; one common factor is free. Eight numbers, seven degrees of freedom. Counted:
-the error is the author's own.
+is not given to the theories; one common factor is free. Eight numbers, seven degrees of freedom.
+
+**Not counted** (`counts: false`, since the review of session 3; audit-3, batch 2, item 4). The error is the
+author's own, but it is the scatter of these eight rows about the formula under test, so the pass could not
+have failed: a formula that fitted worse would have been given a larger error by the same procedure. The eval
+is shown as history and does not enter the means. The error model, the targets and the verdicts are unchanged.
 
 ## What the theories say
 
