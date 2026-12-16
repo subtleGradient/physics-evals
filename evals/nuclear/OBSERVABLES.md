@@ -13,3 +13,4 @@ B(Z, N) = Z·M(¹H) + N·M(n) − M(atom).
 | `nucleus.excitation_energy` | `Z`, `N`, `J` (spin), `parity` (+1/−1), `order` (1 = lowest state of that J^π, ground state included) | `excitation_energy_mev` | nuclear/excitation-energies |
 | `nn.np_total_cross_section` | `t_lab_mev` (neutron kinetic energy, proton at rest) | `sigma_tot_mb` | nuclear/np-total-cross-section |
 | `nucleus.shell_gaps` | `Z`, `N` | `gap_2n_mev` = 2B(Z,N) − B(Z,N−2) − B(Z,N+2), or `gap_2p_mev` = 2B(Z,N) − B(Z−2,N) − B(Z+2,N); each case asks for one | nuclear/shell-gaps |
+| `nucleus.neutron_skin` | `Z`, `N` | `neutron_skin_fm` = R_n − R_p, rms radii of the point-neutron and point-proton distributions | nuclear/neutron-skin |
