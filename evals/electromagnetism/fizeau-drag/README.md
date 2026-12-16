@@ -35,6 +35,11 @@ stationary ether for fifty years). It disfavours a carried ether, which is the a
 Michelson-Morley null result most cheaply. A theory with a medium must pass this eval and
 `lorentz/light-speed-isotropy` with one account of what the medium does near moving matter.
 
+**Does a verdict depend on the error that is ours?** No. The common error (0.02) is the paper's. The
+independent 0.007 per series is ours; halving or doubling it moves the chi-squared of the passing rows
+between 0.6 and 8.1 for 3 values (p of 0.04 or more, a pass in every variant), and the carried ether fails
+by more than 26 standard errors in every variant. The eval is counted.
+
 **Known weaknesses.**
 - One experiment, one liquid, one number in effect: three series with a common error.
 - The dispersion term that separates Lorentz's prediction from Fresnel's (measured by Zeeman in 1914-15)

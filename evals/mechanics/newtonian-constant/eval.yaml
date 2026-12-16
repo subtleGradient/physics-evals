@@ -7,6 +7,11 @@ question: >
   one find?  Only the differences between the seventeen answers are scored (their common level is left
   free), so the question is whether, and how, the measured value depends on the date or on the method.
 observable: gravity.constant_measured
+counts: false
+counts_note: >
+  The measurements disagree among themselves beyond their stated errors (Birge ratio 4.6); no theory in
+  which G is one constant can pass, so a FAIL here is a statement about the experiments, not about a theory.
+  Shown as the record of an open experimental problem.
 era: newton
 era_note: Newton's law of gravitation with one universal constant (1687); Cavendish's torsion balance (1798) is the method of twelve of the seventeen.
 inputs:

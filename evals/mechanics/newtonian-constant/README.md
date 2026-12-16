@@ -1,4 +1,9 @@
-# mechanics/newtonian-constant
+# mechanics/newtonian-constant (shown, not counted)
+
+**Status.** `counts: false` (the lead's decision, 2026-12-15): the measurements disagree among themselves
+beyond their stated errors, so no theory in which G is one constant can pass, and a FAIL here is a
+statement about the experiments and not about a theory. The eval is kept on the board as the record of an
+open experimental problem.
 
 **What is asked.** Seventeen experiments between 1980 and 2013 each measured the attraction of laboratory
 masses and reported a value of G. The eval gives the date, the duration and the kind of apparatus of each
@@ -29,9 +34,8 @@ say G is one constant; the measurements disagree with each other by up to ten of
 errors (JILA-10 against BIPM-13sc). The accepted explanation is unrecognised systematic error in some of
 the experiments. That is an explanation of the failure and not a prediction, so the cell stays a failure.
 
-**Who is favoured by this eval existing.** Nobody on the board passes it. It lowers every theory that
-answers with a constant by the same amount, and it favours, in the count of failures only, a theory that
-abstains. A theory with a G that depends on time, place or apparatus could pass it, and would then have to
+**Who is favoured by this eval existing.** Nobody on the board passes it; being uncounted, it moves no
+total. A theory with a G that depends on time, place or apparatus could pass it, and would then have to
 pass `dynamics/g-dot` and the inverse-square-law tests as well. The source tests one such proposal (a
 5.9-year sinusoid) and finds chi-squared 132 for 14: it fails too.
 

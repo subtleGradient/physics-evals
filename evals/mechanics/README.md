@@ -11,10 +11,10 @@ has one row in the table below; add rows at the end.
 
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
-| [newtonian-constant](newtonian-constant/README.md) | `gravity.constant_measured` | seventeen measurements of G, 1980 to 2013 (Table II of arXiv:1505.01774) | 1 (17 values, common level free) | yes; every one-constant theory fails it at the published errors |
+| [newtonian-constant](newtonian-constant/README.md) | `gravity.constant_measured` | seventeen measurements of G, 1980 to 2013 (Table II of arXiv:1505.01774) | 1 (17 values, common level free) | no: the measurements disagree among themselves beyond their errors, so a FAIL is about the experiments; shown as an open experimental problem |
 | [hist-kepler-third-law](hist-kepler-third-law/README.md) | `orbit.distances_from_periods` | the tables of Newton's *Principia*, Book III: planets (Kepler, Boulliau), satellites of Jupiter (four observers) and of Saturn (Cassini) | 3 systems, 15 distances, one free scale each | yes; errors from the printed replicates; the answer was known (cells `selected`) |
 | [hist-moon-test](hist-moon-test/README.md) | `gravity.surface_fall_from_orbit` | Newton's Moon test, *Principia* Book III, Prop. IV: five astronomers' lunar distances, the month, the French degree, Huygens's seconds pendulum | 1 | yes; good to 3 % only; the answer was known (cells `selected`) |
-| [cavendish-1798](cavendish-1798/README.md) | `gravity.earth_mean_density` | Cavendish 1798, table of results p.520 (29 determinations, two wires) | 2 | yes (the status quo is named under `selected_for`) |
+| [cavendish-1798](cavendish-1798/README.md) | `gravity.earth_mean_density` | Cavendish 1798, table of results p.520 (29 determinations, two wires) | 2 | no: the error is ours and the status quo's verdict flips when it is halved |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the

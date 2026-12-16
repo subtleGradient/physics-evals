@@ -6,6 +6,12 @@ question: >
   compared, with a torsion balance, to the Earth's attraction on the same ball.  From the comparison the
   experimenter computes how many times denser than water the Earth is on average.  What number does he find?
 observable: gravity.earth_mean_density
+counts: false
+counts_note: >
+  Shown, not counted.  The error model is ours (the standard error of the mean of the determinations with
+  each wire; Cavendish prints none), and the verdict of the status quo depends on it: PASS as stated
+  (chi-squared 3.6 for 2), FAIL if the errors are halved (14.4 for 2), PASS if doubled.  An eval whose
+  verdict turns on an error its author chose does not count.
 era: newton
 era_note: The first laboratory measurement of the attraction between two bodies, a test of the universality of Newton's law (1687) from the bench to the planet; 1798.
 selected_for: [status-quo]

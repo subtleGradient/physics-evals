@@ -29,6 +29,10 @@ microhertz; the absolute prediction is limited by how well the ring's normal is 
 rotation. It disfavours the carried ether, and with `fizeau-drag` it leaves that theory no classic
 experiment it passes except the one it was invented for.
 
+**Does a verdict depend on the error that is ours?** No. With the 1 mrad halved the rows that give
+S Ω sin(latitude) are 2.6 standard errors from the measurement (p = 0.009, still a pass); with it doubled,
+0.65. The carried ether fails by hundreds of standard errors in every variant. The eval is counted.
+
 **Known weaknesses.**
 - One number, with an error that the experimenters infer from the discrepancy itself.
 - The measured mean was read from a figure legend and is not machine-checked.

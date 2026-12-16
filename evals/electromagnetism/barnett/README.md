@@ -43,6 +43,11 @@ rule of thumb (complete quenching) and not a calculation; it is declared `postul
 precise measurement of iron (about 1.9), which is not in the files. The one precise iron-group number
 that is printed, bulk FeCo at 1.916 without an error, is not scored.
 
+**Does a verdict depend on the error that is ours?** No. Only the 1915 case carries an error chosen here
+(12 %). With it halved the status quo's chi-squared rises from 6.1 to 9.0 for 5 cases (still a pass,
+p = 0.11), with it doubled it falls to 5.4; the classical row fails in every variant, because gadolinium
+alone is 12 standard errors from 1 with the review's own error. The eval is counted.
+
 **Known weaknesses.**
 - Five numbers, errors of 4 % to 28 %. Dysprosium cannot tell 1 from 4/3.
 - The error of the 1915 case is ours (stated in `eval.yaml`, fixed before any theory was run).

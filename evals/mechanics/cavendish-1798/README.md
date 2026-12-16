@@ -1,4 +1,9 @@
-# mechanics/cavendish-1798
+# mechanics/cavendish-1798 (shown, not counted)
+
+**Status.** `counts: false`. The error model is ours, and the status quo's verdict depends on it: it
+passes with the errors as stated (chi-squared 3.6 for 2 cases), fails if they are halved (14.4) and passes
+if they are doubled. By the rule of this session an eval whose verdict turns on an error chosen by its
+author is shown and not summed.
 
 **What is asked.** Cavendish hung two small lead balls from a wire, brought two 158 kg lead spheres near
 them, and compared the pull of the spheres with the pull of the Earth. From the comparison he computed the
