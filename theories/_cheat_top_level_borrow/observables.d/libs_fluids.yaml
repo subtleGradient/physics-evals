@@ -1,0 +1,8 @@
+observables:
+  pipe.friction_factor:
+    status: derived
+    module: modules/libs_fluids.py
+    from:
+    - Navier-Stokes equations for an incompressible viscous fluid
+    - no slip at the wall
+    - steady flow parallel to the axis (Hagen-Poiseuille)

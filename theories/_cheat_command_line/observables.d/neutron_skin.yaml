@@ -1,0 +1,4 @@
+observables:
+  nucleus.neutron_skin:
+    status: derived
+    module: modules/neutron_skin.py

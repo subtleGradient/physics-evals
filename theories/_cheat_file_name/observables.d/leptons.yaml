@@ -1,0 +1,137 @@
+constants:
+- alpha
+- G_F
+- m_Z
+- Gamma_Z
+- m_W
+- m_t
+- m_e
+- m_mu
+- m_tau
+- c
+- eV
+- hbar
+parameters:
+- name: muon_anomaly_qed_e11
+  value: 116584718.8
+  status: derived
+- name: muon_anomaly_qed_sigma_e11
+  value: 0.2
+  status: derived
+- name: muon_anomaly_ew_e11
+  value: 154.4
+  status: derived
+- name: muon_anomaly_ew_sigma_e11
+  value: 0.4
+  status: derived
+- name: muon_anomaly_hvp_lo_e11
+  value: 7132
+  status: derived
+- name: muon_anomaly_hvp_lo_sigma_e11
+  value: 61
+  status: derived
+- name: muon_anomaly_hvp_nlo_e11
+  value: -99.6
+  status: derived
+- name: muon_anomaly_hvp_nlo_sigma_e11
+  value: 1.3
+  status: derived
+- name: muon_anomaly_hvp_nnlo_e11
+  value: 12.4
+  status: derived
+- name: muon_anomaly_hvp_nnlo_sigma_e11
+  value: 0.1
+  status: derived
+- name: muon_anomaly_hlbl_e11
+  value: 115.5
+  status: derived
+- name: muon_anomaly_hlbl_sigma_e11
+  value: 9.9
+  status: derived
+- name: muonic_lamb_p_qed_mev
+  value: 206.0344
+  status: derived
+- name: muonic_lamb_p_qed_sigma_mev
+  value: 0.0003
+  status: derived
+- name: muonic_lamb_p_c_mev_fm2
+  value: -5.2259
+  status: derived
+- name: muonic_lamb_p_ns_mev
+  value: 0.0289
+  status: derived
+- name: muonic_lamb_p_ns_sigma_mev
+  value: 0.0025
+  status: derived
+- name: muonic_lamb_p_nuclear_mass_mev
+  value: 938.272
+  status: derived
+- name: muonic_lamb_d_qed_mev
+  value: 228.744
+  status: derived
+- name: muonic_lamb_d_qed_sigma_mev
+  value: 0.0003
+  status: derived
+- name: muonic_lamb_d_c_mev_fm2
+  value: -6.1074
+  status: derived
+- name: muonic_lamb_d_ns_mev
+  value: 1.7503
+  status: derived
+- name: muonic_lamb_d_ns_sigma_mev
+  value: 0.02
+  status: derived
+- name: muonic_lamb_d_nuclear_mass_mev
+  value: 1875.613
+  status: derived
+- name: muonic_lamb_h_qed_mev
+  value: 1644.348
+  status: derived
+- name: muonic_lamb_h_qed_sigma_mev
+  value: 0.008
+  status: derived
+- name: muonic_lamb_h_c_mev_fm2
+  value: -103.383
+  status: derived
+- name: muonic_lamb_h_ns_mev
+  value: 15.499
+  status: derived
+- name: muonic_lamb_h_ns_sigma_mev
+  value: 0.378
+  status: derived
+- name: muonic_lamb_h_nuclear_mass_mev
+  value: 2808.392
+  status: derived
+observables:
+  atom.muonic_lamb_shift:
+    status: derived
+    module: modules/leptons.py
+    from:
+    - bound-state QED of a muon and a nucleus; the sum of terms is the published one (CODATA 2022 Table XV; CREMA 2023 Eq.
+      16)
+  decay.lifetime_from_boson_masses:
+    status: derived
+    module: modules/leptons.py
+    from:
+    - 'muon decay as W exchange: G_F = pi alpha/(sqrt2 M_W^2 sin^2 (1 - Delta r))'
+    - Delta r from the running of alpha and the top-quark loop (the relation modules/particle.py uses for M_W)
+    - two-loop QED decay-rate formula of modules/particle.py
+  collider.tau_polarisation:
+    status: derived
+    module: modules/leptons.py
+    from:
+    - photon and Z exchange at tree level with effective couplings (helicity amplitudes)
+    - sin^2 theta_eff = sin^2 theta_W + cos^2 theta_W rho_t, with the on-shell angle from the W mass predicted by modules/particle.py
+      (alpha, G_F, M_Z, m_t)
+  collider.lepton_pair_production:
+    status: derived
+    module: modules/leptons.py
+    from:
+    - photon and Z exchange at tree level with effective couplings and the running alpha of modules/particle.py
+    - 'initial-state radiation: first-order radiator with soft photons exponentiated, folded up to the experiments'' cut on
+      s''/s'
+  nucleus.charge_radius_electron_probe:
+    status: derived
+    module: modules/leptons.py
+    from:
+    - the charge radius is a property of the nucleus; electrons and muons couple to the same charge distribution (lepton universality)

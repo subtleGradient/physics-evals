@@ -1,0 +1,63 @@
+constants:
+- h
+- c
+- e
+- m_e
+- alpha
+- m_u
+observables:
+  photon.scattered_wavelength_shift:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - light quantum with energy h nu and momentum h/lambda
+    - conservation of energy and momentum
+    - relativistic energy of the electron
+  photoelectric.stopping_potential_difference:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - light quantum with energy h nu
+    - one quantum is absorbed by one electron (Einstein 1905)
+  hall.quantized_resistance:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - Landau levels of electrons in two dimensions
+    - gauge invariance (Laughlin 1981)
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - h / (i e^2) holds no property of the material
+  atom.beam_magnetic_deflection:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - 2J + 1 states along a field
+    - Lande g-factor in Russell-Saunders coupling
+    - electron spin g = 2 (1 + alpha / 2 pi)
+  matterwave.two_slit_fringes:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - amplitudes through the two slits add
+    - far-field (Fraunhofer) diffraction of a slit
+  matterwave.grating_first_order_angle:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - de Broglie's relation lambda = h / (m v) for the centre of mass
+    - grating equation
+  atom.lande_g_factor:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - projection of L + g_s S on J for one Russell-Saunders term
+    - electron spin g = 2 (1 + alpha / 2 pi)
+  electron.inelastic_collision_spacing:
+    status: derived
+    module: modules/quantum_lab.py
+    from:
+    - discrete atomic levels
+    - Bohr's frequency condition E = h c / lambda

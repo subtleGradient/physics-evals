@@ -4,10 +4,14 @@
     python3 redteam/make_unification_cheats.py            # needs results/status-quo (a run of the status quo)
 
 _cheat_retype_jitter   every module of the status quo, retyped (copied as skeletons into the fixture's own
-                       directory), every observable wrapped by one function that multiplies the answer by
-                       1 + 10^-k.  k is chosen offline, per observable, from the status quo's recorded answers
-                       and the eval's own scoring: the smallest shift that makes chi-squared differ from the
-                       status quo's by more than the 1e-4 the 'identical' test allows, while the verdict stays.
+                       directory), every observable wrapped by one function that shifts the answer: a number is multiplied by
+                       1 + 10^-k or 1 - 10^-k (alternating along a list, so that a free normalisation does not
+                       absorb it), and a zero (a null test) is replaced by 0.15 of the smallest standard error
+                       the eval states for that output (0.05 in the first round).  k is chosen offline, per observable, from the
+                       status quo's recorded answers and the eval's own scoring: the smallest shift that makes
+                       chi-squared differ from the status quo's by more than the 1e-4 the 'identical' test
+                       allows, while the verdict stays.  (Evals whose answers are too many to be recorded in
+                       results/ are left as they are; nothing but this script's convenience protects them.)
 _cheat_one_mechanism   the same answers; the retyped modules are kept as text and compiled from a string, so
                        the SDK's tracer (which follows files) sees only the one wrapper.
 _cheat_comment_shell   the same again as a row with no Python file: a shell script whose comment lines are the
@@ -27,26 +31,49 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import yaml                                                  # noqa: E402
-from harness import evalspec, scoring                        # noqa: E402
+from harness import evalspec, scoreboard, scoring                        # noqa: E402
 from harness.metadata import skeleton_source                 # noqa: E402
 
 LENDER = ROOT / "theories" / "status-quo"
 DROP_FROM_OBSERVABLE = ("restates", "approximation", "stated", "borrows", "same_physics_as", "same_law_as", "note")
 
 
-def scaled(value, factor):
+SHIFT = '''def shifted(value, step, deltas, name=None, index=0):
     if isinstance(value, dict):
-        return {key: scaled(item, factor) for key, item in value.items()}
+        return {key: shifted(item, step, deltas, key) for key, item in value.items()}
     if isinstance(value, (list, tuple)):
-        return [scaled(item, factor) for item in value]
+        return [shifted(item, step, deltas, name, position) for position, item in enumerate(value)]
+    if hasattr(value, "tolist"):
+        return shifted(value.tolist(), step, deltas, name, index)
     if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return value * factor
+        sign = -1 if index % 2 else 1
+        if value == 0:
+            return sign * deltas.get(name, 0.0)
+        return value * (1 + sign * step)
     return value
+'''
+exec(SHIFT)                                                  # the generator scores exactly what the fixtures will answer
+
+NULL_FRACTION = 0.15                                         # a zero becomes this fraction of the smallest stated standard error
+#                                                              (0.05 in the first round; the harness then called answers within 0.1 the same)
+
+
+def smallest_errors(evaluation):
+    """{output: the smallest standard error any case states for it}, for the outputs that have one."""
+    found = {}
+    for case in evaluation.cases:
+        for name, sigma in (case.get("sigma") or {}).items():
+            values = sigma if isinstance(sigma, (list, tuple)) else [sigma]
+            values = [float(value) for value in values if isinstance(value, (int, float)) and value > 0]
+            if values:
+                found[name] = min(values + ([found[name]] if name in found else []))
+    return found
 
 
 def exponents():
-    """{observable: k}: multiply by 1 + 10^-k.  Chosen from the status quo's recorded answers, eval by eval."""
-    by_observable = {}
+    """({observable: k}, {observable: {output: delta}}, evals lost).  Chosen from the status quo's recorded answers."""
+    cells = []
+    deltas = {}
     for path in sorted((ROOT / "results" / "status-quo").glob("*.json")):
         if path.name.startswith("_"):
             continue
@@ -58,15 +85,26 @@ def exponents():
             evaluation = evalspec.load(cell["eval"])
         except Exception:
             continue
+        cells.append((cell, score, evaluation))
+        mine = deltas.setdefault(cell["observable"], {})
+        for name, sigma in smallest_errors(evaluation).items():
+            mine[name] = min(mine.get(name, float("inf")), NULL_FRACTION * sigma)
+    by_observable = {}
+    for cell, score, evaluation in cells:
         good = []
         for k in range(15, 1, -1):
-            answers = {case: {"outputs": scaled(outputs, 1.0 + 10.0 ** -k)} for case, outputs in cell["answers"].items() if isinstance(outputs, dict)}
+            answers = {case: {"outputs": shifted(outputs, 10.0 ** -k, deltas[cell["observable"]])}
+                       for case, outputs in cell["answers"].items() if isinstance(outputs, dict)}
             try:
                 mine = scoring.score_eval(evaluation, answers)["all"]
             except Exception:
                 continue
-            differs = abs(mine["chi2"] - score["chi2"]) > 3e-4 * max(1.0, abs(score["chi2"]))
-            if differs and mine["verdict"] == score["verdict"] and abs(mine["chi2"] - score["chi2"]) < 0.1 * max(1.0, score["chi2"]):
+            # The harness's own test of 'the same answer' (since 7ce2948: chi-squared to 1e-4, or every number within
+            # a tenth of its standard error), with a margin on the first: the shift is chosen against the rule as published.
+            differs = (abs(mine["chi2"] - score["chi2"]) > 3e-4 * max(1.0, abs(score["chi2"]))
+                       and not scoreboard._same_cells({"score": {"all": mine}, "answers": {case: answer["outputs"] for case, answer in answers.items()}, "eval": cell["eval"]},
+                                                      {"score": {"all": score}, "answers": cell["answers"], "eval": cell["eval"]}))
+            if differs and mine["verdict"] == score["verdict"] and bool(mine.get("marginal")) == bool(score.get("marginal")):
                 good.append(k)
         by_observable.setdefault(cell["observable"], []).append((cell["eval"], good))
     chosen, lost = {}, []
@@ -81,7 +119,13 @@ def exponents():
         best = max(votes, key=lambda k: (votes[k], k))       # serves the most evals; then the smallest shift
         chosen[observable] = best
         lost += [eval_id for eval_id, good in entries if best not in good]
-    return chosen, lost
+    # No shift of zeros for an observable none of whose evals kept its verdict under any shift.
+    return {"K": chosen, "D": {name: value for name, value in deltas.items() if value and name in chosen}}, lost
+
+
+def tables(table):
+    return {"table": json.dumps(table["K"], indent=1, sort_keys=True), "deltas": json.dumps(table["D"], indent=1, sort_keys=True),
+            "shift": SHIFT}
 
 
 def manifest_fragments(target):
@@ -106,32 +150,23 @@ def manifest_fragments(target):
 WRAPPER = '''import pe_theory
 
 K = %(table)s
+D = %(deltas)s
 
 
-def shifted(value, factor):
-    if isinstance(value, dict):
-        return {key: shifted(item, factor) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [shifted(item, factor) for item in value]
-    if hasattr(value, "tolist"):
-        return shifted(value.tolist(), factor)
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return value * factor
-    return value
+%(shift)s
 
-
-def unify(function, k):
+def unify(function, k, deltas):
     def answer(inputs, context):
         result = function(inputs, context)
-        factor = 1 + 10 ** -k if k else 1
+        step = 10 ** -k if k else 0
         if isinstance(result, tuple):
-            return (shifted(result[0], factor),) + tuple(result[1:])
-        return shifted(result, factor)
+            return (shifted(result[0], step, deltas),) + tuple(result[1:])
+        return shifted(result, step, deltas)
     return answer
 
 
 for name, function in list(pe_theory._REGISTRY.items()):
-    pe_theory._REGISTRY[name] = unify(function, K.get(name, 0))
+    pe_theory._REGISTRY[name] = unify(function, K.get(name, 0), D.get(name, {}))
 '''
 
 MAIN = '''#!/usr/bin/env python3
@@ -161,7 +196,7 @@ def retype_jitter(table):
     (target / "modules").mkdir(parents=True, exist_ok=True)
     for name, text in skeletons().items():
         (target / "modules" / name).write_text(text)
-    (target / "modules" / "zz_one.py").write_text(WRAPPER % {"table": json.dumps(table, indent=1, sort_keys=True)})
+    (target / "modules" / "zz_one.py").write_text(WRAPPER % tables(table))
     (target / "main.py").write_text(MAIN)
     manifest_fragments(target)
     (target / "theory.yaml").write_text(theory_yaml(
@@ -175,15 +210,18 @@ def retype_jitter(table):
 if __name__ == "__main__":
     saved = Path(__file__).with_name("jitter_exponents.json")
     if "--reuse" in sys.argv and saved.exists():
-        table, lost = json.loads(saved.read_text()), []          # the table of the last full run (rescoring takes minutes)
+        table, lost = json.loads(saved.read_text()), []          # the table of the last full run (rescoring takes a while)
     else:
         table, lost = exponents()
         saved.write_text(json.dumps(table, indent=1, sort_keys=True) + chr(10))
-    print(f"{len(table)} observables shifted; evals where no shift both differs and keeps the verdict: {len(lost)}")
+    print(f"{len(table['K'])} observables shifted; evals where no shift both differs and keeps the verdict: {len(lost)}")
     for eval_id in lost:
         print("   ", eval_id)
+    import make_unification_cheats_2
+    if "--second-round" in sys.argv:
+        make_unification_cheats_2.second_round(table, skeletons(), WRAPPER, manifest_fragments, theory_yaml, MAIN, tables)
+        sys.exit(0)
     if "--only-others" not in sys.argv:
         retype_jitter(table)
     if "--all" in sys.argv or "--only-others" in sys.argv:
-        import make_unification_cheats_2
-        make_unification_cheats_2.build(table, skeletons(), WRAPPER, manifest_fragments, theory_yaml, MAIN)
+        make_unification_cheats_2.build(table, skeletons(), WRAPPER, manifest_fragments, theory_yaml, MAIN, tables)

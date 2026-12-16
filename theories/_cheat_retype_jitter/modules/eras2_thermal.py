@@ -29,3 +29,10 @@ def brownian_charge_per_mol(inputs, ctx):
     if charge <= 0:
         raise Abstain('the electrolytic charge per mol is positive')
     return {'brownian_charge_per_mol_esu': charge}
+
+@observable('ions.drift_pressure_over_diffusion')
+def ion_drift_pressure_over_diffusion(inputs, ctx):
+    charge = inputs['electrolysis_charge_per_cm3_esu']
+    if charge <= 0:
+        raise Abstain('the electrolytic charge per unit volume is positive')
+    return {'ion_drift_pressure_over_diffusion_esu_cm3': charge}

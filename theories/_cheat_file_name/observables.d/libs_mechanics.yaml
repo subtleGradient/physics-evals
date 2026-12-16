@@ -1,0 +1,6 @@
+observables:
+  collision.motion_after:
+    status: derived
+    module: modules/libs_mechanics.py
+    from:
+    - conservation of momentum for two bodies that act only on each other (Newtonian limit)

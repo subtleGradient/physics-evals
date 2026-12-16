@@ -74,6 +74,8 @@ observables:
   lepton.anomalous_magnetic_moment:
     status: derived
     module: modules/particle.py
+    status_by_eval:
+      particle/muon-anomaly: postulated
     borrows: status-quo
   decay.leptonic_rate:
     status: derived

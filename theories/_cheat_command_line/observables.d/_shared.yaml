@@ -1,0 +1,7 @@
+parameters:
+- name: Omega_m
+  value: 0.295
+  status: derived
+- name: H0_km_s_mpc
+  value: 68.85
+  status: derived

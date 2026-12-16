@@ -1,0 +1,80 @@
+constants:
+- alpha
+- G_F
+- m_Z
+- Gamma_Z
+- m_t
+- m_e
+- m_mu
+- m_tau
+- m_p
+- c
+- eV
+- hbar
+parameters:
+- name: alpha_s_mz
+  value: 0.1206
+  status: derived
+- name: delta_alpha_had5_mz
+  value: 0.02783
+  status: derived
+- name: qed_anomaly_four_loop
+  value: -1.912245764926
+  status: derived
+- name: qed_anomaly_five_loop
+  value: 6.7
+  status: derived
+- name: m_c_msbar_gev
+  value: 1.273
+  status: derived
+- name: m_b_msbar_gev
+  value: 4.183
+  status: derived
+- name: open_charm_threshold_gev
+  value: 3.72968
+  status: derived
+- name: open_bottom_threshold_gev
+  value: 10.55882
+  status: derived
+- name: sigma_tot_m_gev
+  value: 2.119
+  status: derived
+- name: sigma_tot_p_mb
+  value: 34.83
+  status: derived
+- name: sigma_tot_r1_mb
+  value: 13.39
+  status: derived
+- name: sigma_tot_eta1
+  value: 0.5027
+  status: derived
+- name: sigma_tot_r2_mb
+  value: 7.38
+  status: derived
+- name: sigma_tot_eta2
+  value: 0.5368
+  status: derived
+observables:
+  qcd.alpha_s_running:
+    status: derived
+    module: modules/particle.py
+  collider.r_ratio:
+    status: derived
+    module: modules/particle.py
+  collider.total_cross_section:
+    status: derived
+    module: modules/particle.py
+  particle.mass:
+    status: derived
+    module: modules/particle.py
+  lepton.anomalous_magnetic_moment:
+    status: derived
+    module: modules/particle.py
+    status_by_eval:
+      particle/muon-anomaly: postulated
+  decay.leptonic_rate:
+    status: derived
+    module: modules/particle.py
+  hadron.multiplet_mass:
+    status: derived
+    module: modules/particle.py

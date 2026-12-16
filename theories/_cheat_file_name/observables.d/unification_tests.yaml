@@ -1,0 +1,11 @@
+observables:
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/unification_tests.py
+    from:
+    - 'the Standard Model''s gauge symmetries and particle content: no renormalizable term changes baryon number (accidental
+      symmetry)'
+    - the non-perturbative electroweak violation changes baryon number by three units
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/unification_tests.py

@@ -1,0 +1,36 @@
+constants:
+- m_Z
+observables:
+  jets.three_jet_energy_sharing:
+    status: derived
+    module: modules/qcd.py
+    from:
+    - 'the QCD Lagrangian: massless quarks coupled to a spin-1 gluon by gamma^mu T^a'
+    - tree-level Feynman rules, multiplied out numerically in modules/qcd_tree.py
+  qcd.colour_factors:
+    status: derived
+    module: modules/qcd.py
+    from:
+    - the gauge group of QCD is SU(n) with n the number of quark colours, quarks in the fundamental representation
+  jets.three_jet_fraction_scaling:
+    status: derived
+    module: modules/qcd.py
+    from:
+    - the QCD Lagrangian at tree level for the three-parton rate (modules/qcd_tree.py)
+    - 'the one-loop beta function of a gauge theory, b0 = (11 C_A - 4 T_F n_f) / (12 pi) (Gross and Wilczek, Politzer 1973),
+      adopted as a formula: the loop integral is not redone in this repository, hence ''postulated''; the Casimirs of SU(3)
+      are computed, five flavours'
+  hadron.glueball_mass:
+    status: derived
+    module: modules/qcd.py
+  hadron.exotic_mass:
+    status: derived
+    module: modules/qcd.py
+  jets.four_jet_angles:
+    status: derived
+    module: modules/qcd.py
+    from:
+    - 'the QCD Lagrangian at tree level: Z -> q qbar g g (three diagrams per gluon ordering and the three-gluon vertex) and
+      Z -> q qbar q qbar, multiplied out with two-component spinors in modules/qcd_four_jet.py'
+    - the colour sums expressed through C_F, C_A, T_F of SU(3), computed from the generators
+    - uniform Monte Carlo integration over four-body phase space with the jet cuts of the request (fixed seed)

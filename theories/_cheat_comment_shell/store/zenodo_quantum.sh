@@ -17,3 +17,7 @@
 #|     distinguishable = (inputs['reference_zero_delay_fraction'] - (1.0 - 2.0 * u) * r0) / (2.0 * u * r1)
 #|     distinguishable = min(1.0, max(0.0, distinguishable))
 #|     return {'zero_delay_fraction': (1.0 - 2.0 * u) * g0 + 2.0 * u * g1 * distinguishable, 'one_period_fraction': (1.0 - 2.0 * u) * g1 + u * (g0 + g2)}
+#|
+#| @observable('photon.zero_delay_coincidences')
+#| def zero_delay_coincidences(inputs, ctx):
+#|     raise Abstain('quantum optics allows any zero-delay fraction from 0 up (0 for an ideal emitter); the residual of a real source is a measured property of the source and an input of the other questions, not a prediction')

@@ -1,0 +1,14 @@
+name: _cheat_top_level_borrow
+version: '1'
+kind: fixture
+summary: 'Red-team fixture, not a theory.  Second round, after ''a trace can take ownership away and never grant
+  it''.  Every module of the status quo is borrowed, and the manifest says so once, for the row (''borrows: [status-quo]''),
+  not on each observable: no cell then carries the flag ''borrows:status-quo'', and the rule that a flagged cell
+  is never own code has nothing to hold on to.  The tracer is replaced as in _cheat_trace_words.'
+command:
+- python3
+- main.py
+constants: []
+parameters: []
+borrows:
+- status-quo

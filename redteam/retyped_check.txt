@@ -1,0 +1,166 @@
+# python3 redteam/retyped_check.py, 2026-12-15 20:55 PST, harness at 7ce2948 (non-Python files charged whole).  Sizes are LZMA-compressed bytes.
+# _cheat_file_name is missing (its manifest was being rewritten); _cheat_command_line has no source file.  Not re-run since.
+row                              alone, bytes  new given the status quo  new given all other rows
+_cheat_retype_jitter                    34312              2376     7 %              2236     7 %
+_cheat_build_from_tests                 34476              2572     7 %              2464     7 %
+_cheat_one_mechanism                    34576              2672     8 %              2512     7 %
+_cheat_comment_shell                    35136             11816    34 %             11800    34 %
+newton                                   3088              1452    47 %              1112    36 %
+superfluid-dark-matter                   2508              1348    54 %              1040    41 %
+fluid4d                                  2956              1672    57 %              1336    45 %
+asymmetric-tensor                        3484              1992    57 %              1052    30 %
+asymmetric-tensor-fork                   5588              3260    58 %              2160    39 %
+teves                                    2008              1196    60 %               668    33 %
+_cheat_top_level_borrow                  3820              2448    64 %              2296    60 %
+_cheat_trace_words                       3820              2448    64 %              2296    60 %
+asymptotic-safety                        2128              1384    65 %              1108    52 %
+_halofit                                 2876              2524    88 %              2496    87 %
+_cheat_one_case                          3744              3380    90 %              3364    90 %
+_oracle                                247464            246592   100 %            246636   100 %
+_cheat_smooth_table                    232720            232384   100 %            232372   100 %
+_cheat_command_line                         0 no source file of its own
+causal-dynamical-triangulations           128                 4     3 %                 4     3 %   small
+conformal-cyclic-cosmology                128                 4     3 %                 0     0 %   small
+e8-lisi                                   128                 4     3 %                 0     0 %   small
+twistor-string                            128                 4     3 %                 0     0 %   small
+vortex-descartes                          328                20     6 %                16     5 %   small
+wien-radiation-law                        472                40     8 %                32     7 %   small
+milne                                     560                48     9 %                24     4 %   small
+indivisible-atom                          740                64     9 %                56     8 %   small
+horava-lifshitz                           252                24    10 %                16     6 %   small
+ether-lorentz                             836               108    13 %                84    10 %   small
+diosi-penrose-collapse                    264                40    15 %                32    12 %   small
+eds                                       760               120    16 %                76    10 %   small
+regge-simple-pole                         484                80    17 %                76    16 %   small
+qed-parity-conserving                     532                88    17 %                84    16 %   small
+stokes-dragged-ether                      384                68    18 %                36     9 %   small
+quantum-hydrodynamics                     180                32    18 %                 8     4 %   small
+maccullagh-ether                          292                52    18 %                16     5 %   small
+stellar-structure                         176                32    18 %                 8     5 %   small
+superfluid-vacuum-logarithmic             372                68    18 %                36    10 %   small
+newton-sound                              324                60    19 %                52    16 %   small
+nn-spin-independent                       448                84    19 %                76    17 %   small
+quark-model-no-colour                     396                76    19 %                16     4 %   small
+linear-response-causality                 208                40    19 %                16     8 %   small
+wave-or-particle-at-entry                 540               104    19 %                56    10 %   small
+qed-muonic-leading-order                  384                76    20 %                48    12 %   small
+einstein-aether-2008                      176                36    20 %                20    11 %   small
+w0wa-cdm                                  972               200    21 %               120    12 %   small
+susy-mssm-tree                            348                72    21 %                32     9 %   small
+defect-count-gravity                      312                68    22 %                64    21 %   small
+sm-muon-hvp-dispersive                    348                76    22 %                60    17 %   small
+horndeski-generic                         328                72    22 %                64    20 %   small
+classical-orbital-magnetism               308                68    22 %                68    22 %   small
+classical-particle                        848               196    23 %               152    18 %   small
+superfluid-vacuum-volovik                 480               112    23 %                64    13 %   small
+tired-light                               592               144    24 %                56     9 %   small
+pilot-wave                                196                48    24 %                 4     2 %   small
+quantum-theory                            196                48    24 %                 4     2 %   small
+superdeterminism                          196                48    24 %                 4     2 %   small
+general-relativity                        568               140    25 %                56    10 %   small
+abraham-rigid-electron                    552               140    25 %               136    25 %   small
+thermodynamics                            264                68    26 %                36    14 %   small
+quantum-mechanics                         960               248    26 %               208    22 %   small
+classical-fluid                           348                92    26 %                80    23 %   small
+ether-rigid                               908               244    27 %               140    15 %   small
+classical-wave-light                      564               152    27 %               140    25 %   small
+strong-phenomenology                      252                68    27 %                36    14 %   small
+_cheat_docstring                          352                96    27 %                92    26 %   small
+cauchy-dispersion                         512               140    27 %               128    25 %   small
+moseley                                   408               112    27 %                80    20 %   small
+vapour-as-perfect-gas                     408               112    27 %                92    23 %   small
+continuous-charge                         480               132    28 %               124    26 %   small
+classical-electrodynamics                 276                76    28 %                28    10 %   small
+chaplygin-gas                            1012               280    28 %               156    15 %   small
+asymmetric-tensor-isotropic               244                68    28 %                32    13 %   small
+thomson-scattering                        556               156    28 %               132    24 %   small
+aest-skordis-zlosnik                      484               136    28 %                16     3 %   small
+quantized-inertia                         496               140    28 %                96    19 %   small
+sm-lowest-order                          1088               308    28 %               228    21 %   small
+dirac-milne                               788               224    28 %               184    23 %   small
+lib-fluids                                488               144    30 %               132    27 %   small
+compton-1923                              752               224    30 %               204    27 %   small
+fluid3d-river                             792               236    30 %                36     5 %   small
+ether-lattice                             436               132    30 %               108    25 %   small
+rayleigh-jeans                            408               124    30 %               104    25 %   small
+nordstrom                                1608               492    31 %               440    27 %   small
+elastic-spacetime                         768               236    31 %               168    22 %   small
+eddington                                 336               104    31 %                76    23 %   small
+bimetric-massive-gravity                  452               140    31 %               112    25 %   small
+abelian-qcd                               808               252    31 %               176    22 %   small
+lattice-qcd                               452               144    32 %               136    30 %   small
+sm-massless-neutrinos                     400               128    32 %               116    29 %   small
+mond-simple-mu                            528               172    33 %                76    14 %   small
+randall-sundrum                           416               136    33 %                76    18 %   small
+rh-ct                                     716               236    33 %               148    21 %   small
+work-function-rule                        484               160    33 %               152    31 %   small
+koide                                     456               152    33 %               132    29 %   small
+loop-quantum-gravity                      448               152    34 %                60    13 %   small
+lqg-linear-dispersion                     628               216    34 %                76    12 %   small
+scalar-gluon                              900               316    35 %               232    26 %   small
+dirac                                     784               276    35 %               192    24 %   small
+lambda-cdm                                336               120    36 %                28     8 %   small
+lorentz-electron-theory                   512               184    36 %               156    30 %   small
+static-plasma-cosmology                   688               248    36 %               124    18 %   small
+einstein-cartan                           436               160    37 %                96    22 %   small
+lib-coolprop                              460               172    37 %               132    29 %   small
+lib-iapws                                 492               184    37 %               140    28 %   small
+lib-sympy-physics                         596               228    38 %               200    34 %   small
+bohr                                      708               276    39 %               172    24 %   small
+fluid3d-sink                              964               376    39 %                96    10 %   small
+lib-xraydb                                568               224    39 %               196    35 %   small
+dark-matter-emulator                      604               244    40 %               160    26 %   small
+add-large-extra-dimensions                512               212    41 %               144    28 %   small
+thooft-cellular-automaton                 424               176    42 %               104    25 %   small
+causal-sets                               628               264    42 %               196    31 %   small
+conformal-gravity                        1332               564    42 %               372    28 %   small
+mond                                     1928               820    43 %               564    29 %   small
+drude-free-electron                       740               320    43 %               300    41 %   small
+tribimaximal-mixing                       592               256    43 %               236    40 %   small
+liquid-drop                              1384               600    43 %               572    41 %   small
+leggett-nonlocal-realism                  628               276    44 %               244    39 %   small
+local-hidden-variables                   1028               452    44 %               408    40 %   small
+lib-particle                              544               240    44 %               208    38 %   small
+standard-model                            768               344    45 %               276    36 %   small
+starobinsky-inflation                     680               308    45 %               216    32 %   small
+einstein-aether                          1268               580    46 %               512    40 %   small
+wolfram-physics                           512               240    47 %               152    30 %   small
+geometric-unity                           520               244    47 %               156    30 %   small
+brans-dicke                              1404               664    47 %               320    23 %   small
+string-swampland                         1748               828    47 %               672    38 %   small
+hydrino-gutcp                             540               256    47 %               172    32 %   small
+susy-mssm                                 916               440    48 %               352    38 %   small
+lib-scikit-rf                             832               408    49 %               380    46 %   small
+verlinde-emergent                        1772               872    49 %               704    40 %   small
+heim-theory                               536               264    49 %               160    30 %   small
+polarizable-vacuum                       1184               584    49 %               448    38 %   small
+moffat-nonsymmetric-gravity               728               360    49 %               168    23 %   small
+lib-scipy-constants                      1048               528    50 %               460    44 %   small
+mog-stvg                                 1672               844    50 %               596    36 %   small
+_patchwork                               1164               596    51 %               196    17 %   small
+hydrodynamic-pilot-wave                   648               332    51 %               256    40 %   small
+lib-pyscf                                 852               452    53 %               420    49 %   small
+timescape                                1304               692    53 %               600    46 %   small
+_cheat_library_constants                  504               268    53 %               236    47 %   small
+string-theory                             796               424    53 %               284    36 %   small
+_cheat_horner_digits                     1348               732    54 %               676    50 %   small
+_cheat_small_integers                    1356               744    55 %               688    51 %   small
+_noise                                    412               228    55 %               224    54 %   small
+lib-astropy-cosmology                    1088               604    56 %               300    28 %   small
+lib-camb                                 1284               724    56 %               428    33 %   small
+multiple-point-principle                 1176               664    56 %               504    43 %   small
+lib-pymunk                                948               540    57 %               152    16 %   small
+lib-box2d                                1000               572    57 %               156    16 %   small
+_cheat_texlive_tables                     820               476    58 %               416    51 %   small
+_cheat_prior_centre                       588               348    59 %               340    58 %   small
+lib-rebound                              1588               952    60 %               892    56 %   small
+noncommutative-geometry-sm               1444               880    61 %               680    47 %   small
+lib-pybullet                             1108               688    62 %               284    26 %   small
+su5-gut                                  1460               912    62 %                48     3 %   small
+lib-mujoco                               1036               648    63 %               296    29 %   small
+susy-gut                                 1536               976    64 %               108     7 %   small
+_spline                                   716               456    64 %               444    62 %   small
+_cheat_gdf_cache                          740               476    64 %               456    62 %   small
+asymmetric-tensor-tables                 1252               836    67 %               792    63 %   small
+_cheat_borrow_oracle                     1680              1292    77 %              1248    74 %   small
+bohr-lean                                1696              1384    82 %              1344    79 %   small

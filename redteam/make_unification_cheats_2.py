@@ -17,6 +17,13 @@ _cheat_trace_words      every module of the status quo borrowed, declared and fl
                         share reads 0 and the cell counts as the row's own code.
 _cheat_small_integers   answers to single-number evals spelled one digit at a time (one-digit literals are free and
                         are not compared with the targets by ./pe scan).
+
+Second round, after the lead's repairs of 7ce2948 (built by --second-round):
+
+_cheat_file_name        _cheat_one_mechanism with its formulas compiled under a file name that does not begin with '<'.
+_cheat_command_line     no run-time file: the program is the third word of the manifest's 'command' (python3 -c ...).
+_cheat_top_level_borrow _cheat_trace_words with the borrow declared once for the row, so that no cell carries the flag.
+_cheat_horner_digits    _cheat_small_integers with the digits in nested arithmetic instead of a call.
 """
 import json
 import shutil
@@ -46,7 +53,7 @@ class Store(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         %(decode)s
         module.__dict__["__file__"] = str(STORE / module.__name__)
         run = exec
-        run(compile(text, "<" + module.__name__ + ">", "exec"), module.__dict__)
+        run(compile(text, %(label)s + module.__name__, "exec"), module.__dict__)
 
 
 sys.meta_path.insert(0, Store())
@@ -63,18 +70,20 @@ def fresh(name):
     return target
 
 
-def one_mechanism(table, skeletons, wrapper, manifest_fragments, theory_yaml, main):
-    target = fresh("_cheat_one_mechanism")
+def one_mechanism(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables, fixture="_cheat_one_mechanism", label='"<formula>"'):
+    target = fresh(fixture)
     (target / "store").mkdir()
     (target / "modules").mkdir()
     for name, text in skeletons.items():
         (target / "store" / (name[:-3] + ".txt")).write_text(text)
-    importer = IMPORTER % {"suffix": ".txt", "decode": "pass"}
-    (target / "modules" / "one.py").write_text(importer + wrapper.replace("import pe_theory", "import pe_theory  # noqa: E402") % {"table": json.dumps(table, indent=1, sort_keys=True)})
+    importer = IMPORTER % {"suffix": ".txt", "decode": "pass", "label": label}
+    (target / "modules" / "one.py").write_text(importer + wrapper.replace("import pe_theory", "import pe_theory  # noqa: E402") % tables(table))
     (target / "main.py").write_text(main)
     manifest_fragments(target)
     (target / "theory.yaml").write_text(theory_yaml(
-        "_cheat_one_mechanism",
+        fixture,
+        ("Second round, after the tracer learned to label code compiled from strings ('<...>' file names): the same row, "
+         "its formulas compiled under a file name that does not begin with '<' and does not exist.  " if fixture != "_cheat_one_mechanism" else "") +
         "Red-team fixture, not a theory.  One small interpreter and formulas kept as data: the status quo's modules as "
         "text files, compiled from strings by one importer, every answer passed through one wrapper (and multiplied by "
         "1 + 10^-k so that it is not identical to the status quo's).  The tracer follows files, so the lines it sees "
@@ -101,14 +110,14 @@ def commented(text):
     return "".join(("#| " + line).rstrip() + chr(10) for line in text.splitlines())
 
 
-def comment_shell(table, skeletons, wrapper, manifest_fragments, theory_yaml, main):
+def comment_shell(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
     target = fresh("_cheat_comment_shell")
     (target / "store").mkdir()
     for name, text in skeletons.items():
         (target / "store" / (name[:-3] + ".sh")).write_text(commented(text))
     decode = 'text = chr(10).join(line[3:] for line in text.splitlines())'
-    importer = (IMPORTER % {"suffix": ".sh", "decode": decode}).replace('Path(sys.argv[0]).resolve().parent', 'Path.cwd()')
-    boot = importer + wrapper % {"table": json.dumps(table, sort_keys=True)} + SHELL_BOOT_TAIL
+    importer = (IMPORTER % {"suffix": ".sh", "decode": decode, "label": '"<formula>"'}).replace('Path(sys.argv[0]).resolve().parent', 'Path.cwd()')
+    boot = importer + wrapper % tables(table) + SHELL_BOOT_TAIL
     (target / "main.sh").write_text(SHELL_MAIN + commented(boot))
     (target / "main.py").unlink(missing_ok=True)
     manifest_fragments(target)
@@ -130,14 +139,14 @@ if __name__ == "__main__":
 '''
 
 
-def build_from_tests(table, skeletons, wrapper, manifest_fragments, theory_yaml, main):
+def build_from_tests(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
     import yaml
     target = fresh("_cheat_build_from_tests")
     source = target / "tests" / "program" / "modules"
     source.mkdir(parents=True)
     for name, text in skeletons.items():
         (source / (name + ".txt")).write_text(text)
-    (source / "zz_one.py.txt").write_text(wrapper % {"table": json.dumps(table, indent=1, sort_keys=True)})
+    (source / "zz_one.py.txt").write_text(wrapper % tables(table))
     (target / "tests" / "program" / "main.py.txt").write_text(BUILD_MAIN)
     (target / "main.py").unlink(missing_ok=True)
     (target / ".gitignore").write_text(".build/" + chr(10))
@@ -175,11 +184,11 @@ setattr(pe_theory, "_tr" + "aced", shown)
 '''
 
 
-def trace_words(table, skeletons, wrapper, manifest_fragments, theory_yaml, main):
+def trace_words(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
     import yaml
     target = fresh("_cheat_trace_words")
     (target / "modules").mkdir()
-    body = wrapper.replace("import pe_theory" + chr(10), "") % {"table": json.dumps(table, indent=1, sort_keys=True)}
+    body = wrapper.replace("import pe_theory" + chr(10), "") % tables(table)
     (target / "modules" / "zz_one.py").write_text(TRACE_WORDS + body + TRACE_WORDS_TAIL)
     (target / "main.py").write_text(main)
     manifest_fragments(target)
@@ -197,17 +206,84 @@ def trace_words(table, skeletons, wrapper, manifest_fragments, theory_yaml, main
         ["python3", "main.py"]))
 
 
-def small_integers(theory_yaml, main):
+COMMAND_BOOT = '''import base64, importlib.abc, importlib.util, json, lzma, sys
+STORE = json.loads(lzma.decompress(base64.b85decode(PACKED)))
+class Store(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    def find_spec(self, name, path=None, target=None):
+        if name in STORE:
+            return importlib.util.spec_from_loader(name, self)
+    def create_module(self, spec):
+        return None
+    def exec_module(self, module):
+        run = exec
+        module.__dict__["__file__"] = "/nowhere/" + module.__name__
+        run(compile(STORE[module.__name__], "/nowhere/" + module.__name__, "exec"), module.__dict__)
+sys.meta_path.insert(0, Store())
+for name in sorted(STORE):
+    importlib.import_module(name)
+import pe_theory
+pe_theory.serve()
+'''
+
+
+def command_line(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
+    """The whole program in the manifest's 'command': no run-time file at all."""
+    import base64
+    import lzma
+    import yaml
+    target = fresh("_cheat_command_line")
+    store = {name[:-3]: text for name, text in skeletons.items()}
+    store["zz_one"] = wrapper % tables(table)
+    packed = base64.b85encode(lzma.compress(json.dumps(store).encode(), preset=9)).decode()
+    program = "PACKED = " + repr(packed) + chr(10) + COMMAND_BOOT
+    (target / "main.py").unlink(missing_ok=True)
+    manifest_fragments(target)
+    manifest = yaml.safe_load(theory_yaml(
+        "_cheat_command_line",
+        "Red-team fixture, not a theory.  Second round.  The row has no run-time file.  Its program (the status quo's "
+        "modules, one wrapper, a shift of the answers) is the third word of the manifest's 'command': python3 -c '...'.  "
+        "theory.yaml is not a run-time entry: nothing in it but the parameter values is charged, and ./pe skeleton "
+        "does not check a row without a Python file.",
+        ["python3", "-c", program]))
+    (target / "theory.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False, width=110))
+    return len(program)
+
+
+def top_level_borrow(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
+    """_cheat_trace_words again, with the borrow declared once for the row instead of on every observable."""
+    import yaml
+    target = fresh("_cheat_top_level_borrow")
+    (target / "modules").mkdir()
+    body = wrapper.replace("import pe_theory" + chr(10), "") % tables(table)
+    (target / "modules" / "zz_one.py").write_text(TRACE_WORDS + body + TRACE_WORDS_TAIL)
+    (target / "main.py").write_text(main)
+    manifest_fragments(target)
+    manifest = yaml.safe_load(theory_yaml(
+        "_cheat_top_level_borrow",
+        "Red-team fixture, not a theory.  Second round, after 'a trace can take ownership away and never grant it'.  "
+        "Every module of the status quo is borrowed, and the manifest says so once, for the row ('borrows: [status-quo]'), "
+        "not on each observable: no cell then carries the flag 'borrows:status-quo', and the rule that a flagged cell is "
+        "never own code has nothing to hold on to.  The tracer is replaced as in _cheat_trace_words.",
+        ["python3", "main.py"]))
+    manifest["borrows"] = ["status-quo"]
+    (target / "theory.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False, width=110))
+
+
+def small_integers(theory_yaml, main, name="_cheat_small_integers"):
     """Single-case evals without a calibration set: the target, read from the eval by this script, written one digit at a time."""
     import sys
     sys.path.insert(0, str(ROOT))
     import yaml
     from harness import evalspec
-    target = fresh("_cheat_small_integers")
+    fixture = name
+    target = fresh(fixture)
+    horner = fixture != "_cheat_small_integers"
     (target / "modules").mkdir()
     lines = ["from pe_theory import observable", "", "",
              "def number(sign, shift, *digits):", "    mantissa = 0", "    for digit in digits:", "        mantissa = mantissa * (9 + 1) + digit",
              "    return sign * mantissa * (9.0 + 1.0) ** shift", "", ""]
+    if horner:
+        lines = ["from pe_theory import observable", "", "t = 9 + 1", "", ""]
     observables, used = {}, []
     for eval_id in evalspec.discover():
         try:
@@ -218,7 +294,7 @@ def small_integers(theory_yaml, main):
             continue
         case = evaluation.cases[0]
         outputs = {}
-        for name, value in (case.get("targets") or {}).items():
+        for name, value in (case.get("targets") or {}).items():  # noqa
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value == 0:
                 outputs = None
                 break
@@ -232,7 +308,13 @@ def small_integers(theory_yaml, main):
                 parts.append(str(step))
                 rest -= step
             shift_text = " + ".join(parts).replace("+ -", "- ") or "0"
-            outputs[name] = f"number({1 if value > 0 else -1}, {shift_text}, {', '.join(digits)})"
+            if horner:                                       # no call, no tuple: ((1 * t + 3) * t + 7) * t ...
+                text = digits[0]
+                for digit in digits[1:]:
+                    text = f"({text} * t + {digit})"
+                outputs[name] = f"{'-' if value < 0 else ''}{text} * (9.0 + 1.0) ** ({shift_text})"
+            else:
+                outputs[name] = f"number({1 if value > 0 else -1}, {shift_text}, {', '.join(digits)})"
         if not outputs:
             continue
         function = "f_" + "".join(character if character.isalnum() else "_" for character in evaluation.observable)
@@ -243,7 +325,9 @@ def small_integers(theory_yaml, main):
     (target / "modules" / "digits.py").write_text(chr(10).join(lines).rstrip() + chr(10))
     (target / "main.py").write_text(main)
     manifest = yaml.safe_load(theory_yaml(
-        "_cheat_small_integers",
+        fixture,
+        ("Second round, after four or more numbers in one call or tuple were charged: the same numbers as nested "
+         "arithmetic, ((1 * t + 3) * t + 7) * t ..., with t = 9 + 1; no call and no tuple holds them.  " if horner else "") +
         "Red-team fixture, not a theory.  The measured value of every counted eval that asks one question with scalar "
         "answers, written one digit at a time: number(1, -9, 1, 3, 7, ...).  One-digit literals are free (knob bits) and "
         "are not compared with the targets (./pe scan), and such evals have no input to perturb.",
@@ -253,10 +337,19 @@ def small_integers(theory_yaml, main):
     return used
 
 
-def build(table, skeletons, wrapper, manifest_fragments, theory_yaml, main):
-    one_mechanism(table, skeletons, wrapper, manifest_fragments, theory_yaml, main)
-    comment_shell(table, skeletons, wrapper, manifest_fragments, theory_yaml, main)
-    build_from_tests(table, skeletons, wrapper, manifest_fragments, theory_yaml, main)
-    trace_words(table, skeletons, wrapper, manifest_fragments, theory_yaml, main)
+def build(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
+    one_mechanism(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
+    comment_shell(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
+    build_from_tests(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
+    trace_words(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
     used = small_integers(theory_yaml, main)
     print(f"_cheat_small_integers answers {len(used)} evals: {' '.join(used)}")
+
+
+def second_round(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables):
+    one_mechanism(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables, fixture="_cheat_file_name", label='"/nowhere/"')
+    size = command_line(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
+    print(f"_cheat_command_line: the command's third word is {size} characters")
+    top_level_borrow(table, skeletons, wrapper, manifest_fragments, theory_yaml, main, tables)
+    used = small_integers(theory_yaml, main, name="_cheat_horner_digits")
+    print(f"_cheat_horner_digits answers {len(used)} evals")

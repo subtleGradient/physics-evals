@@ -1,0 +1,13 @@
+constants:
+- alpha
+- m_e
+- c
+- e
+observables:
+  atom.k_alpha_xray:
+    status: derived
+    module: modules/atomic_xray.py
+    from:
+    - Dirac equation for one electron in a central potential
+    - the statistical (Thomas-Fermi) model of the other electrons, with the Fermi-Amaldi factor (Z - 1)/Z
+    - the energy of a vacancy is minus the orbital energy (no relaxation)
