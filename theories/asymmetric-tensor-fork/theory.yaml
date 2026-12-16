@@ -59,7 +59,16 @@ claims:
     rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120
     orders of magnitude.
   untested_predictions:
-    - "a0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t) with t = tau_0/(1+z) (C L187, L889), is a0 (1+z); decided by a baryonic Tully-Fisher zero point at z = 1 to 2.5 with measured gas masses (KMOS3D, off the board: the printed form misses by 0.7 to 0.8 dex, the time form by 0.16 to 0.25 dex)"
+    - >
+      a0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t)
+      with t = tau_0/(1+z) (C L187, L889), is a0 (1+z).  No longer untested for the peak speeds of discs at
+      z = 0.6 to 2.6: galaxies/kmos3d-peak-speed scores them (TENSION, chi2/dof 2.38, with the printed form; the
+      row is named under selected_for there).  The same law with a constant a0 gives 1.68 and with the time form
+      1.37, so the reading with the best number is not the printed one and is not adopted; the author's own law at
+      that radius (Newtonian above a0(z)) gives 3.68.  The far plateau v^4 = a0(z) G M is still untested on the
+      board: against the published KMOS3D zero points (PR-002, off the board) the printed form misses by 0.7 to
+      0.8 dex and the time form by 0.16 to 0.25 dex.  Decided further by rotation curves that reach the flat
+      part at z above 1, with measured gas masses.
     - "gravitational radiation is a scalar, longitudinal wave (P L825-L830): tested here and failed (lorentz/gw-polarization); it also implies monopole radiation from a pulsating spherical star, which a detection of a core collapse by several interferometers would show"
     - "no white dwarf above M_P^3/(sqrt(2) m_n^2) = 1.31 solar masses (C L2002); decided by dynamical masses of the heaviest white dwarfs"
     - "compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects"
