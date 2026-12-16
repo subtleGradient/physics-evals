@@ -270,3 +270,28 @@ the ledger has them. Ten observables are on the board that no line of this ledge
 (spontaneous radiation of matter, Jupiter's flattening, the pendulum collisions, pipe friction, four of the
 thermal pack, Tolman's surface-brightness test, the white-dwarf radius); for those the text is "not covered by
 the ledger: the model has no statement", and no reason was written after the fact.
+
+## Late entries, second batch (21:08 PST, 2026-12-15; the same second builder, on the lead's instruction)
+
+Three silences of the kind of F5 that the second builder flagged while writing the refusals: evals on which this
+ledger, or a statement the row already answers with, says what the answer is, and the row had no cell. Committed
+before any of the six evals is run for this row.
+
+**What was known when this was written.** Not blind. Read: the status quo's modules that hold these observables
+(`modules/classic_em.py`, `eras_mechanics.py`, `classic_mechanics.py`, `outsider_tests.py`), and the `eval.yaml`
+of `cosmology/tolman-surface-brightness` and `atomic/muonic-lamb-shift`, which say that every expanding row
+fails at least one of Tolman's two cases and that the status quo is in TENSION at 4.6σ on the muonic shift. Not
+looked at: any result of any row on Fizeau, Sagnac, Kepler's third law or the Moon test, and the measured
+numbers of those four evals.
+
+| eval | what the postulates imply | expected | kill condition |
+|---|---|---|---|
+| `electromagnetism/fizeau-drag`, `sagnac-earth-rotation` | The 19:44 entry: "P2 + P4: the ground state has no rest frame and every excitation has the same cone, so kinematics is special relativity's: ... drag coefficient 1 − 1/n² to first order, the Sagnac phase 4A·Ω/λc", to be answered "only if the observable is one the borrowed Lorentz module has". The status quo has both now, in `modules/classic_em.py` (added to it during the evening), and the condition was about where the calculation could be borrowed from, not about the physics. Both are kinematics: the index of the water is an input, no charge enters. Borrowed, those two observables only. | PASS, identical to the status quo's answer (the 19:44 expectation, unchanged). If the status quo does not pass, this row fails with it and the 19:44 expectation was wrong | "A measured motion through the medium kills P2." |
+| `mechanics/hist-kepler-third-law`, `hist-moon-test` | The 19:44 entry: "P1–P3: Einstein's equations, whose slow-motion limit is Newton's law. Periods go as a^(3/2); the Moon falls as an apple does, scaled by the inverse square", "PASS, identical to the status quo, if the borrowed gravity module has the observable". The status quo has them in `modules/eras_mechanics.py`. Borrowed, those two observables only. | PASS, identical to the status quo's answer; the same proviso | "A departure from the inverse square in the solar system beyond the relativistic terms kills P3." |
+| `cosmology/tolman-surface-brightness` (not counted) | No line above names it. P1 with P4 and P5: the row's cosmology is general relativity with flat ΛCDM's background, light on the cone of one metric, photons conserved. Then the luminosity distance is (1 + z)² times the angular-diameter distance and the bolometric surface brightness of identical objects falls as (1 + z)⁻⁴, whatever the expansion history: the exponent asked is 4. It is the same statement as the row's answer on supernova time dilation (one factor of 1 + z of the four). The status quo's calculation, borrowed. | **FAIL**, as the status quo and every expanding row: the two published analyses disagree with each other (an exponent near 1 for ultraviolet disks, 2.6 to 3.4 for cluster ellipticals) and neither is corrected for the evolution of galaxies, of which the model has no account | The eval cannot kill: it assumes identical galaxies at all redshifts. An exponent other than 4 for objects shown not to evolve would kill the metric expansion (P1 with P5). |
+| `atomic/muonic-lamb-shift` (not counted) | The 19:44 entry puts muonic atoms out of scope "except one-electron levels by P8". The 2S–2P interval of a muon bound to a nucleus is a one-body level interval, and P8 says of it what it says of hydrogen's, where the row answers and fails: the level of the flow depends on n alone, whatever the mass of what is bound, so 2P and 2S coincide. No vacuum polarization, no effect of the size of the nucleus. Answer: zero, in every case. The refusal was inconsistent with the hydrogen cell. | **FAIL**, by a wide margin (the measured shift in muonic hydrogen is about 200 meV, of which the status quo's note attributes 205 to vacuum polarization) | Observed: the one-body flow is dead as an account of intervals within a shell, as the hydrogen Lamb-shift cell already shows. |
+
+**What stays refused, and why.** In the same modules of the status quo: Kaufmann's experiment
+(`electron.speed_from_magnetic_rigidity`) and the neutrality of matter need the charge and its coupling to the
+field, which went with P9; the measured G and the Earth's mean density are declined by the 19:44 entry ("G is
+the medium's curvature stiffness, a material constant that the model consumes"). No cell is added for them.
