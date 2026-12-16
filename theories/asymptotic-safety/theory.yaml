@@ -1,0 +1,62 @@
+name: asymptotic-safety
+version: "0.1"
+kind: alternative
+summary: >
+  Asymptotically safe gravity (Weinberg 1979; Reuter 1998): the quantum field theory of the metric is
+  completed at high energy by an interacting fixed point, with no new fields.  Far below the Planck scale
+  it is general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
+  modules, borrowed from status-quo and flagged as borrowed.  Its one prediction on this board is the Higgs
+  mass (Shaposhnikov and Wetterich 2010): the fixed point sets the quartic coupling to zero at the Planck
+  scale, and the Standard Model's running then gives the mass from the measured top mass and gauge
+  couplings.  Computed here with two-loop running and tree-level matching, with its own uncertainty.
+command: [python3, main.py]
+constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u, hbar, G, eV, G_F, m_Z, m_W, m_t]
+parameters:
+  - name: alpha_s_mz
+    value: 0.1180
+    status: measured
+    source: "Particle Data Group world average, alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024, QCD review); FROM MEMORY, to be checked against the review"
+    note: >
+      strong coupling at the Z mass.  Not the value theories/status-quo fits to particle/alpha-s-running
+      (0.1206, a lowest-order fit to that eval's dev split): the world average is the input the prediction
+      was published with.  Enters through the running of the top Yukawa coupling.
+  - name: alpha_s_mz_sigma
+    value: 0.0009
+    status: measured
+    source: "the same average; from memory"
+    note: its error; enters the stated uncertainty of the Higgs mass only
+  - name: m_t_sigma_gev
+    value: 0.31
+    status: measured
+    source: "PDG 2025, as quoted in harness/constants.py: m_t = 172.56 +- 0.31 GeV"
+    note: error of the top-quark mass (the mass itself is the harness constant m_t, read as the pole mass); enters the stated uncertainty only
+  - name: qcd_pole_mass_three_loop
+    value: 73.64
+    status: postulated
+    note: >
+      coefficient of (alpha_s/pi)^3 in the ratio of the pole mass to the MS-bar mass m(m) of a heavy quark
+      with five light flavours: 190.595 - 26.655 n_l + 0.6527 n_l^2 at n_l = 5 (Chetyrkin and Steinhauser
+      2000; Melnikov and van Ritbergen 2000).  A result of QCD, not of a fit, and not recomputed here, so it
+      is declared 'postulated' and its digits are charged.  FROM MEMORY, to be checked against those papers.
+      Worth 0.5 GeV in m_t(m_t), about 1 GeV in the Higgs mass.
+observables:
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/classical_limit.py
+    note: abstains; the answer of general relativity is the push of the cosmological constant, which is a free (relevant) parameter of the fixed point
+  particle.mass:
+    status: derived
+    module: modules/higgs.py
+    from: ["lambda(M_Planck) = 0 from the gravitational fixed point (Shaposhnikov & Wetterich 2010)",
+           "two-loop Standard-Model renormalization-group equations for g', g2, g3, y_t, lambda",
+           "tree-level matching of g', g2, lambda; three-loop QCD matching of y_t to the top pole mass"]
+    approximation: >
+      two-loop running with tree-level matching of the quartic coupling and no electroweak correction to the
+      top Yukawa coupling; the published state of the art is three-loop running with two-loop matching.  The
+      truncation is returned as the theory's own sigma (about 3 GeV).
+    note: Higgs only; abstains for the W, whose mass is an input here
+references:
+  - "M. Shaposhnikov and C. Wetterich, Phys. Lett. B 683, 196 (2010), arXiv:0912.0208: asymptotic safety of gravity and the Higgs boson mass (cited from memory, not on this machine)"
+  - "S. Weinberg, in General Relativity: An Einstein Centenary Survey (1979); M. Reuter, Phys. Rev. D 57, 971 (1998) (from memory)"
+  - "G. Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497; D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536: the state-of-the-art calculation and the collected beta functions (from memory)"
+  - "K. G. Chetyrkin and M. Steinhauser, Nucl. Phys. B 573, 617 (2000); K. Melnikov and T. van Ritbergen, Phys. Lett. B 482, 99 (2000): the three-loop pole-mass relation (from memory)"

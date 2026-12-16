@@ -55,8 +55,8 @@ What is honest to say about this:
 
 ## What fails
 
-`cosmology/shoes-distance-ladder`, as for Lambda-CDM. Nothing else in the pack, and nothing outside the
-pack is answered.
+`cosmology/shoes-distance-ladder` is in TENSION (4.0 sigma), as for Lambda-CDM. Nothing else in the pack
+fails, and nothing outside the pack is answered.
 
 ## References
 
