@@ -91,3 +91,4 @@ registries only.
 | `gravity.inverse_square_deviation_range` (inputs `strength_alpha`, `separation_min_m`, `separation_max_m`, `range_scan_min_m`, `range_scan_max_m`; output `range_m`) | gravity (not yet a row in [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md)) | gravity/inverse-square-short-range |
 | `gravity.graviton_mass` (input `hubble_constant_km_s_mpc`; output `graviton_mass_ev`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/graviton-mass-bound |
 | `binary.gravity_boost` (inputs `external_acceleration_m_s2`, `separation_max_kau`; output `gravity_boost`) | galaxies (not yet a row in [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md)) | galaxies/wide-binaries |
+| `orbit.external_field_quadrupole` (inputs `gm_m3_s2`, `external_acceleration_m_s2`; output `quadrupole_s2`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/solar-system-quadrupole |
