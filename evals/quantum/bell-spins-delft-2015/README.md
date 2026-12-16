@@ -1,0 +1,46 @@
+# quantum/bell-spins-delft-2015
+
+**What is asked.** The four spin correlators of the Delft 2015 Bell test: two electron spins in diamonds
+1.3 km apart, heralded into the singlet state, each read out along one of two directions chosen at random.
+The existing observable `bell.correlations`; one case, four numbers.
+
+**Why these data.** It is the first Bell experiment in which the detection loophole and the locality
+loophole were closed together (Hensen et al., arXiv:1508.05949, in
+`~/Uploads/01b_arxiv-outsider-toes/thooft-cellular-automaton/`, next to the interpretation it tests). The paper
+prints, above the bars of its Fig. 4a, the number of correlated and anti-correlated outcomes for each pair of
+inputs. Those eight numerals are typed in
+[data/delft-bell-2015/hensen2015.yaml](../../../data/delft-bell-2015/hensen2015.yaml) and checked against three
+totals printed in the text (245 trials, k = 196, S = 2.42).
+
+| inputs (a,b) | correlated | anti-correlated | E | binomial error |
+|---|---|---|---|---|
+| (0,0) | 46 | 7 | +0.736 | 0.093 |
+| (0,1) | 63 | 16 | +0.595 | 0.090 |
+| (1,0) | 46 | 16 | +0.484 | 0.111 |
+| (1,1) | 10 | 41 | −0.608 | 0.111 |
+
+S = E₁ + E₂ + E₃ − E₄ = 2.42 ± 0.20, as printed.
+
+## What this eval can and cannot do
+
+The experiment had 245 trials. Its own p-value against local realism is 0.039, about two standard
+deviations. On this board's three-sigma rule a local model on the bound S = 2 passes, and so does quantum
+theory for the ideal state (S = 2.82, which is 2 σ above the measured 2.42; the paper expected 2.30 ± 0.07 for
+its real state). The eval separates neither from the other. It is on the board because it is the experiment
+that first left no loophole, and because a pack that kept only the experiments that separate best would be
+biased. The loophole-free experiments with enough trials to decide are `bell-photons-nist-2015` and
+`bell-atoms-munich-2016`.
+
+## What is theory-laden
+
+Listed in `eval.yaml`. The main one: the state handed over is the ideal singlet and no calibration sample is
+offered, because the paper's characterization data are figures. The real state has a fidelity of 0.92 ± 0.03.
+
+## Known weaknesses
+
+- Four numbers from 245 trials; no holdout; no calibration.
+- The counts are numerals read from a rendered figure (not in the PDF's text layer), checked by three printed totals.
+- The group's second run (2016) and the raw event record are not on this machine.
+- The other test paper in the same folder, the BIG Bell Test (arXiv:1805.04431: thirteen experiments with
+  settings chosen by people), is not an eval: each experiment has its own state and statistic, and a theory
+  would need each apparatus's characterization to answer.
