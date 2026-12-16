@@ -234,7 +234,10 @@ def qed_universal_coefficients(ctx):
 @observable("lepton.anomalous_magnetic_moment")
 def anomaly(inputs, ctx):
     if inputs["lepton"] == "mu":          # added by pk-leptons: the muon is answered in modules/leptons_g2.py
-        import leptons_g2
+        try:
+            import leptons_g2
+        except ImportError:      # a row that borrows this module without leptons_g2.py (a part not yet re-synced)
+            raise Abstain("the muon is answered by status-quo's modules/leptons_g2.py, which this row has not loaded")
         return leptons_g2.muon_anomaly(inputs, ctx)
     if inputs["lepton"] != "e":
         raise Abstain("only the electron and the muon are implemented")
