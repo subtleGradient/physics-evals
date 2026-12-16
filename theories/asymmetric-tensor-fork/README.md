@@ -13,7 +13,7 @@ theory's code, and no other theory's field equations are adopted. One repair, F1
 MOND literature; it is charged, and the cells it fills are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
-[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the fourteen places where the manuscripts
+[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the fifteen places where the manuscripts
 contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
@@ -21,6 +21,9 @@ about his own tensor; the changelog is at the end of this file.
 Departures from the manuscripts, in one list (details and costs in the table below):
 
 - **F1** A smooth yield law in galaxies replaces the abrupt switch from Newtonian to flat. Same a0, same two limits.
+  **F1 is the import in this row.** The fork's passes on SPARC are McGaugh, Lelli and Schombert's function with a
+  computed a0. With the printed law in its place the rotation curves are in TENSION and the binned relation
+  FAILS at 10.2σ (table under "What fails").
 - **F2, withdrawn from this row in 0.2.** Version 0.1 postulated Einstein's equations for the symmetric part and borrowed
   general relativity's answers for everything that moves. That is an import, and it is now the row
   `asymmetric-tensor-fork-plus-gr`. This row answers with the manuscripts' own dynamics: the near zone from the author's
@@ -310,6 +313,9 @@ with redshift, fails (PR-002, below).
   shows it. The factor stays in 0.2 (see the next section).
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
   it follows.
+- **Without F1 the SPARC passes are gone.** The fork's passes on SPARC are McGaugh's function with a computed
+  a0. With the printed plateau law in its place the rotation curves are in TENSION (median χ²/n 2.28), the
+  binned relation FAILS at 10.2σ and outer-from-inner FAILS. The table is in the next subsection.
 - **Weak lensing out of sample** (three reductions of the KiDS-1000 lenses by Mistele et al., none counted: the
   counted `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same lenses, a marginal PASS). The
   shape of the law holds to 1 Mpc; the zero point is low by 15% in speed (`mond`: 9–10%), which is 2.8 to 2.9
@@ -331,6 +337,60 @@ with redshift, fails (PR-002, below).
 - **Out of scope**: nuclei, hadrons, cross sections, decay rates, the W mass, α and m_p/m_e, the CMB acoustic
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
   now also α_s and the Higgs mass.
+
+### The printed plateau law in place of F1 (a table; the scored row is not changed)
+
+The author prints three zones and no function between them
+([P#L1679-L1717](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1679)):
+Newtonian inside r_t = √(G M_bar/a0), with M_bar the whole baryonic mass; a plateau v⁴ = a0 G M_bar from r_t to
+R_max = v/H0; decoupling outside. The law is global. On 15 December I put ν(y) = max(1, 1/√y), y = g_N/a0, in
+place of F1's smooth function in a scratch copy of the harness and ran every galaxy eval
+([derivations/yield_law_readings.py](derivations/yield_law_readings.py), output in
+[yield_law_readings.out](derivations/yield_law_readings.out)). What that substitution is depends on the eval:
+
+- For a point-mass lens beyond r_t it **is** the printed plateau, g = √(a0 G M)/r. All 29 points of the stacked
+  KiDS relation lie beyond r_t, so that line is the author's printed plateau with the fork's single index (F3).
+- On SPARC it is the two regimes applied at every radius with the enclosed mass. That is **not printed
+  anywhere**; it is a reading made that evening, after the data were seen. Read globally as printed, the law is
+  the frozen row's.
+
+| eval | the fork as scored (F1) | the printed plateau law (with F3) | frozen original (three zones as printed, two indices) | mond (F1's function, a0 fitted) |
+|---|---|---|---|---|
+| galaxies/sparc-rotation-curves | PASS marginal, median χ²/n 1.87 (χ² 11977.5 on 2700) | point by point with the enclosed mass (not printed): TENSION marginal, 2.28 (21638.8) | FAIL, 7.52 (50425.9) | PASS marginal, 1.87 (11977.2) |
+| galaxies/sparc-rar-binned (not counted) | PASS, χ² 9.60 on 14 | FAIL 10.2σ, 146.86 on 14 | FAIL 10.2σ, 146.86 on 14 | PASS, 9.72 on 14 |
+| galaxies/sparc-outer-from-inner (not counted) | TENSION, median 2.85 | point by point (not printed): FAIL, 6.36 | FAIL, 5.34 | TENSION marginal, 2.13 |
+| galaxies/sparc-btfr (not counted) | PASS marginal, χ² 237.3 on 123 | the same number (the plateau only) | the same number | PASS, 138.5 on 123 |
+| galaxies/kids-lensing-rar | PASS marginal, χ² 44.93 on 29, p = 0.030 | the printed plateau: PASS, 38.36 on 29, p = 0.114 | TENSION marginal, 59.98 on 29 | PASS, 42.69 on 29, p = 0.049 |
+| galaxies/lensing-rar-deprojected (not counted) | PASS, χ² 8.53 on 15 | PASS, 7.84 on 15 | PASS, 7.84 on 15 | PASS, 8.54 on 15 |
+| galaxies/lensing-btfr (not counted) | FAIL marginal, χ² 30.86 on 7 | the same number | the same number | PASS marginal, 12.27 on 7 |
+| galaxies/lensing-circular-velocity (not counted) | FAIL, χ² 34.79 on 7 | the same number | the same number | TENSION marginal, 16.79 on 7 |
+| galaxies/slacs-light-vs-matter | PASS, χ² 2.00 on 5 (every row gives this) | the same | the same | the same |
+| dynamics/solar-system-extra-acceleration | PASS (excess exponentially small) | PASS (excess exactly zero above a0) | PASS | abstains |
+
+The status quo: rotation curves TENSION marginal (median 2.11), KiDS FAIL (χ² 132.5 on 29), outer-from-inner PASS
+marginal (1.93). With a constant a0 in place of a0/(1+z) the plateau column changes on the lensing evals only:
+KiDS 36.64 on 29, lensing-btfr TENSION marginal (16.79 on 7), lensing-circular-velocity TENSION (19.53 on 7).
+
+What the table says, and what it does not:
+
+1. **The author's plateau fits the stacked weak lensing better than McGaugh's function does with the same a0,
+   once the second index is dropped** (38.4 against 44.9 on 29 points; the frozen row's 60.0 comes from the
+   second, cylindrical index and its terminal ring at R_max, which the frozen row implements as printed, P L1736-L1755, not from a different law). That is a statement about one reduction of one data set,
+   read after the fact. It is not a pass of the fork: the fork's scored cell there is F1's, marginal.
+2. **The three-zone law does not fit rotation curves in either reading.** Read globally as printed it FAILS
+   (median 7.52). Read point by point it is in TENSION on the curves and is excluded at 10.2σ by the binned
+   relation of the same galaxies in the same range of accelerations. So the fork's SPARC passes are F1's, which
+   is to say McGaugh's function, and nothing of the model's except a0.
+3. **Why the scored row keeps F1** (the reviewer's ruling of 15 December, which the lead adopted after first
+   ruling the other way on my proposal). The row was defined as the author's statements plus four declared
+   repairs before this table existed. Any change of the galaxy law made now is made knowing its outcome on all
+   of these evals; flagging the cell would hide it from one counter and would not make the choice blind. The
+   switch would also have shown a firm pass on KiDS for a law that the binned SPARC relation excludes at ten
+   sigma, and that relation is uncounted only because it shares galaxies with the rotation curves. I proposed
+   the switch; the proposal was wrong for these reasons and is recorded here with its numbers.
+4. The question this leaves for the author is item 15 of
+   [docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md). If he answers it, the row follows his
+   answer, whatever it does to the cells.
 
 ## The vacuum term (cosmology/dark-energy-density, not counted)
 
@@ -499,6 +559,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 
 | change | cells | 0.1 → 0.2 |
 |---|---|---|
+| A table, no change of any cell: the printed plateau law in place of F1, run in a scratch copy on every galaxy eval after the reviewer ruled that the scored row keeps F1 ([derivations/yield_law_readings.py](derivations/yield_law_readings.py)) | none | rotation curves would be TENSION (2.28), the binned relation FAIL 10.2σ, KiDS PASS 38.4 on 29; the SPARC passes are F1's |
 | The import F2 (Einstein's equations by postulate, answers borrowed from `status-quo`) is removed from this row and lives in `asymmetric-tensor-fork-plus-gr` | dynamics/binary-pulsar-orbital-decay | PASS 99% (borrowed) → **FAIL 7%**, 1.3 × 10⁴σ: the model's scalar wave radiates a sixth of the observed rate (double pulsar; B1913+16 unanswered) |
 | | lorentz/gw-polarization | PASS 100% (= status quo) → **FAIL 37%**, 9.0σ: the manuscripts' longitudinal wave |
 | | dynamics/double-pulsar-post-keplerian | PASS 100% (borrowed) → PARTIAL 70%: Einstein delay and Shapiro range own (χ²/dof 0.24), periastron advance unanswered |
