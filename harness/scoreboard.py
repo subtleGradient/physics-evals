@@ -233,10 +233,11 @@ def build(record=False):
                     reasons.append("= " + other)
         return reasons
 
-    relations, borrowed_from = {}, {}
+    relations, borrowed_from, own_cells = {}, {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0,
+                  "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -271,6 +272,23 @@ def build(record=False):
             reasons = not_its_own(row["theory"], eval_id, cell, relation)
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
+            # Absolute, not relative to the status quo: is this answer the work of the row's own code?  Measured from
+            # the trace where there is one (more than half of the executed code is the row's own), else from the
+            # 'borrows' flag.  A part of the status quo is a carve-out of the status quo's own code; a row built here
+            # does not own an answer identical to a published theory's.
+            imported = sharing.cell_imported_share(manifests.get(row["theory"], {"directory": "."}), cell)
+            lent_flag = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+            own_code = (imported < 0.5) if imported is not None else not lent_flag
+            if row["kind"] == "status-quo-part" and all(flag in ("borrows:" + str(reference),) for flag in cell.get("flags", []) if flag.startswith("borrows:")):
+                own_code = True
+            if any(reason.startswith("= ") and reason != "= " + str(reference) for reason in reasons) or (
+                    manifests.get(row["theory"], {}).get("built_here") and relation == "identical"):
+                own_code = False
+            own_cells[(row["theory"], eval_id)] = own_code
+            if in_count and own_code:
+                versus["own_code_answers"] += 1
+                versus["own_code_firm_pass"] += firm
+                versus["own_code_firm_unqualified"] += firm and not qualified(cell)
             is_reference = row["theory"] == reference
             if in_count and not reasons:
                 # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
@@ -333,6 +351,7 @@ def build(record=False):
                                                 "reason": _reason(cell),
                                                 "carried": cell.get("carried"),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
+                                                "own_code": own_cells.get((theory, eval_id)),
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}

@@ -64,3 +64,19 @@ def measure(manifest, results, counted):
     return {"packs": len(by_pack), "executed_bytes": total,
             "shared_core": (shared / total) if len(by_pack) >= 2 else None,
             "imported_share": imported / total}
+
+
+def cell_imported_share(manifest, cell, cache=None):
+    """Share of the code that ran for one cell that sits in borrowed files; None if the cell was not traced."""
+    trace = (cell.get("probes") or {}).get("trace")
+    if not isinstance(trace, dict) or not trace:
+        return None
+    cache = {} if cache is None else cache
+    total = imported = 0
+    for label, numbers in trace.items():
+        for number in numbers:
+            weight = _weight(cache, manifest["directory"], label, int(number))
+            total += weight
+            imported += weight if label.startswith("borrowed:") else 0
+    return (imported / total) if total else None
+
