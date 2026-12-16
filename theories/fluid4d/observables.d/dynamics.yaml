@@ -1,12 +1,11 @@
 # Gravity that moves.  Einstein's equations (P1-P3) give waves at c, the quadrupole formula, the
-# post-Keplerian relations, no Nordtvedt effect, a constant G and no preferred frame; those
-# calculations are borrowed from status-quo's module.  The anomalous acceleration is the model's own
-# statement: the tension Lambda pushes, the response of P6 pulls.
+# post-Keplerian relations, no Nordtvedt effect, a constant G, no preferred frame, and in the solar
+# system nothing beyond the push of the equilibrium tension Lambda; all borrowed from status-quo's module.
 constants: [c, pc, day, julian_year]
 borrows: {status-quo: [modules/dynamics.py]}
 observables:
   gw.speed: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo}
-  orbit.anomalous_acceleration: {status: postulated, module: modules/dynamics.py, from: [P3, P6], borrows: status-quo}
+  orbit.anomalous_acceleration: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo, note: "the Schwarzschild-de Sitter term of the equilibrium tension; the response term of version 0.4 went with P6"}
   binary.orbital_decay: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo}
   binary.post_keplerian: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo}
   freefall.self_gravity: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo, note: "gravitational self-energy falls like everything else in Einstein's equations (no Nordtvedt effect)"}

@@ -12,6 +12,7 @@ scored zero.
 | 0.4 as found | 74,756 | 219.7 | 0.03 | 0.51 | 27 | 0 | 38 | 58.9% |
 | 1. P11 (liquid drop) and the `matter` borrow removed | 62,485 | 100.1 | 0.06 | 0.52 | 27 | 0 | 34 | 53.9% |
 | 2. P9, P10 and the Dirac form of P8 removed; P8 cut back to the one-body Madelung case | 40,370 | 80.5 | 0.03 | 0.65 | 26 (see note) | 0 | 31 | 49.8% |
+| 3. P6 (the galaxy law) removed after the one-medium attempt failed | 33,663 | 53.2 | 0.00 | 0.87 | 26 | 0 | 29 | 40.5% |
 
 Note on the count of firm passes: between steps 1 and 2 a reviewer's commit (8de0ae3) made
 `electromagnetism/michelson-morley` shown, not counted. That eval was one of the 27; the model still
@@ -68,3 +69,78 @@ Cells lost or worsened, all of them strict FAILs before and after:
 
 The stated uncertainties of version 0.4 are gone as well: the one-body postulate leaves nothing
 uncomputed, so it states none, and what it lacks is simply wrong.
+
+## 3. P6, the galaxy law
+
+This is the removal that costs cells that passed. It was decided by a rule written down before the
+scores were read (LEDGER.md, addendum), after the attempt the session asked for: one dark component,
+the cosmology's two numbers, nothing per galaxy, scored on both packs.
+
+**What was tried** (derivations/07_one_medium_attempt.py; the full table, losers included, is
+derivations/07_output.txt; derivations/08 has the two arguments it rests on):
+
+1. *P1–P5 as written.* The dark component acts through gravity alone. A fluid at rest in a potential has
+   a density that is a function of the potential, so its rotation curve is fixed by its equation of
+   state and not by the visible mass: d ln v/d ln M_b = 0 where +0.25 is measured (derivations/08, part
+   A). Scored as Newton's law from the visible mass plus the cosmic share of dark mass (5.25 times the
+   visible, from Ω_m and the baryon density) either outside or inside the radius probed: strict FAIL on
+   every SPARC eval at both bounds (rotation curves χ²/dof 20.8 and 16.6; binned acceleration relation
+   242 and 91) and on every lensing eval (KiDS 17.0; the three reductions of Mistele et al. 33.9, 42.5,
+   113 with the share inside). The solar system and the lensing-to-dynamical mass ratio pass.
+2. *The route of the literature* (Berezhiani and Khoury 2015): a condensed phase with P ∝ X^(3/2) whose
+   phase couples linearly to visible matter. The phonon force is then √(a₀ g_N) added to g_N, with no
+   interpolating function to choose (derivations/08, part B; only the exponent 3/2 gives a 1/r force,
+   the quadratic minimum of P5 gives r^(−2/3)). It costs the shift symmetry P5 assumes and the
+   universal coupling of P4. Scored with a₀ from Λ as in 0.4: rotation curves PASS at χ²/dof 4.75 (0.4:
+   4.47), binned relation TENSION at 2.93 (0.4: PASS, 1.85), Tully–Fisher PASS at 1.24; **solar system
+   FAIL** (χ²/dof 1.6 × 10¹⁵: the added force is 7.5 × 10⁻⁸ m/s² at Saturn); **every lensing eval
+   FAIL** because light does not feel the phonon force (KiDS 21.9 with no halo inside, 17.0 with the
+   cosmic share inside). This is the published result for superfluid dark matter (Mistele, McGaugh and
+   Hossenfelder 2023), reproduced here with this model's numbers.
+3. *Not candidates, run to show what they would buy* (declared so before their scores were read). With
+   the disformal coupling whose factor is tuned to 2 so that light follows the phonon force (Berezhiani
+   and Khoury, Eqs. 109–113: "not protected by any symmetry"): lensing as in 0.4 or slightly better
+   (KiDS PASS 1.78; Mistele's reductions PASS 0.70, TENSION 2.77, FAIL 4.07), the solar system still
+   FAIL. With the law of 0.4 plus the cosmic share of dark mass inside every radius: the two lensing
+   evals that measure a zero point improve (1.66 and 1.13 against 3.64 and 4.68), as the ledger said
+   they would because the sign of the recorded offset was known, while the two that measure the shape
+   get worse (KiDS FAIL 4.28, deprojected TENSION 2.56) and every SPARC eval fails.
+
+No variant passes both packs. The one variant without a FAIL in the galaxy pack is the contradiction
+itself (0.4 as scored), in which the dark component that is five sixths of the matter in the cosmology
+cells has no gravity in the galaxy cells.
+
+**What each half costs.**
+
+- *Keep P5, drop P6* (done): the cells below are lost. No firm pass is among them: the two counted ones
+  were marginal, in-sample passes.
+- *Keep P6, drop the dark matter of P5* (not done): the cosmology pack with Ω_m = Ω_b fails 12 of its
+  16 evals outright and is in tension on one more; the acoustic scale is off by χ²/dof 1.7 × 10⁶, the
+  BAO evals by 80 to 340, the binned supernova evals by 13 to 32 (derivations/07_output.txt, second
+  block). Six firm passes would be lost.
+
+| eval | counted | 0.4 | 0.5 |
+|---|---|---|---|
+| `galaxies/sparc-rotation-curves` | yes | PASS (in-sample, marginal), closeness 93.0% | declined |
+| `galaxies/kids-lensing-rar` | yes | PASS (marginal), 90.3%, χ²/dof 1.54 | declined |
+| `galaxies/sparc-rar-binned` | no | PASS (in-sample), 98.0% | declined |
+| `galaxies/sparc-btfr` | no | PASS, 93.8% | declined |
+| `galaxies/sparc-outer-from-inner` | no | PASS (in-sample), 81.6% | declined |
+| `galaxies/lensing-rar-deprojected` | no | PASS, 98.2% | declined |
+| `galaxies/lensing-btfr` | no | TENSION, 81.7% | declined |
+| `galaxies/lensing-circular-velocity` | no | FAIL, 79.6% | declined |
+| `dynamics/solar-system-extra-acceleration` | yes | PASS, own term added to the status quo's | PASS, now identical to the status quo's |
+| `galaxies/slacs-light-vs-matter` | yes | PASS | PASS, unchanged (one metric) |
+
+Removed with P6: `modules/medium.py`, the response law and the tie a₀(Λ), the parameters
+`response_law` and `upsilon_scatter_dex`, and the three charges (12 + 3 + 1 bits). The galaxy pack's
+closeness falls from 93.0% to 0.2%, and the share of the board that is this row's own answer from 10.3%
+to 1.0%. The recorded out-of-sample lensing result of version 0.4 stands as it was (README of 0.4, Known
+failures 2, and the first block of derivations/07_output.txt): the shape of that law held to 1 Mpc and
+its zero point was low by 14–15% in speed.
+
+What the model now says about galaxies: the lensing mass equals the dynamical mass; there is a cold
+dark component, 5.25 times the visible matter on average, whose distribution it cannot compute; wide
+binary stars are Newtonian; clusters hold dark mass. It does not explain why rotation curves follow
+the visible matter as tightly as they do. That regularity, which version 0.4 took as a postulate, is
+now an unexplained fact for this model, as it is for the status quo.

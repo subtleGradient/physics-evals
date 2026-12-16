@@ -1,41 +1,9 @@
-# P6: critical response of the condensed medium.  No number per galaxy, and no number of
-# its own: the scale a0 is computed from Omega_m and H0 (modules/medium.py).  The form of
-# the response was selected among four candidates on the dev split
-# (derivations/03_choose_constitutive_law.py); that selection is a choice made with data
-# and is recorded as a postulated, two-bit parameter.
-constants: [c, pc]
-parameters:
-  - name: response_law
-    value: bose
-    status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, "dynamics/solar-system-extra-acceleration (as a bound)"]
-    note: >
-      nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
-      best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
-      is the function McGaugh, Lelli and Schombert (2016) fitted to these same galaxies, holdout included, so
-      the holdout of the SPARC evals is not clean for this law.  The selection is charged as a fitted shape.
-  - name: upsilon_scatter_dex
-    value: 0.1
-    status: measured
-    note: >
-      galaxy-to-galaxy scatter of stellar mass-to-light ratios at 3.6 micron (Lelli, McGaugh & Schombert 2016,
-      Sec. 5.3); used only as the prior on the one stellar scale fitted per galaxy when part of a rotation curve is offered
-charges:
-  - bits: 12
-    reason: >
-      the response law was selected with data: two bits for the choice among four candidates, ten for one
-      continuous shape parameter, which is what a fitting function chosen on these galaxies is worth
-  - bits: 3
-    reason: >
-      the factor 1/(2 pi) in a0 = c^2 sqrt(Lambda/3) / (2 pi) is asserted, not derived: a choice among a
-      handful of simple factors, informed by galaxy data
-  - bits: 1
-    reason: >
-      a0 is tied to the equilibrium tension, sqrt(Lambda/3), where the known coincidence is stated with the
-      Hubble rate H0: a second choice between two candidates, not derived
+# Galaxies.  One derived statement (one metric with equal potentials: the lensing mass is the dynamical
+# mass) and four questions declined with the reason.  The response law P6 of version 0.4, its two
+# parameters and its 16 charged bits were removed in 0.5 (docs/REMOVALS.md, step 3).
 observables:
-  galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], note: projected with the suite's thin-lens routine (sdk/python/pe_lensing.py)}
   lensing.mass_ratio: {status: derived, module: modules/galaxies.py, from: [P1, P2, P3, P4], note: "one metric with equal potentials: the ratio is 1"}
+  galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P5], note: "DECLINED, not answered: the module raises Abstain with the reason"}
+  galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P5], note: "DECLINED, not answered: the module raises Abstain with the reason"}
+  galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P5], note: "DECLINED, not answered: the module raises Abstain with the reason"}
+  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P5], note: "DECLINED, not answered: the module raises Abstain with the reason"}
