@@ -739,3 +739,24 @@ holdout): a constant 4 %; one fitted straight line 28 %; Gamow's integral with n
 rms); four coefficients fitted on the dev split 60 % (0.33 dex on the holdout). It does. A row that fits
 coefficients must show as in-sample. By the rule for era tags it is "einstein" (1928), as the eval's own note
 says.
+
+### 25. nuclear/magnetic-moments-odd-a: its closeness does not separate the textbook model from a constant. OPEN (sent 21:25)
+
+pk-nuclear2, red commit f23cef9, counted, 549 cases, strict verdict expected to FAIL for every row, so that
+closeness is all the eval contributes. Scored by me before any row answered (review/r3e_schmidt.py):
+
+| answer | closeness | bits of 5538 | rms miss, nuclear magnetons |
+|---|---|---|---|
+| zero for every nucleus | 14.8 % | 818 | 2.46 |
+| +1 for an odd proton, -0.5 for an odd neutron (two made-up numbers) | 18.5 % | 1024 | 1.99 |
+| Schmidt lines with the free-nucleon g factors (the status quo's intended answer) | 18.8 % | 1039 | 1.68 |
+| nucleons without anomalous moments (g_s = 2 and 0) | 24.0 % | 1329 | 1.16 |
+| Schmidt with the spin g factors times 0.7 (one chosen number) | 28.4 % | 1570 | 1.29 |
+
+eval.yaml says closeness ranks a miss of 1 as near and "a nucleon without an anomalous moment" as far, and the
+README that the eval separates three kinds of row. It does not: the single-particle answer is level with two
+made-up constants, barely above zero, and below the picture the README says the data refute. The data
+handling itself is fine (read by script, firm spins only, published errors, evaluated values and unmeasured
+signs declared). Proposed before any theory runs: the table in the README in place of the expected ranking;
+shown and not counted until a row exists that the eval can rank, or the zero-answer baseline printed beside
+every closeness on it.
