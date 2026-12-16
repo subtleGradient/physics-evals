@@ -1,0 +1,123 @@
+name: mog
+version: "0.1"
+kind: alternative
+summary: >
+  Moffat's MOG / STVG (Scalar-Tensor-Vector Gravity): general relativity plus a massive vector field
+  (phion) and scalar fields for the strength G and the vector mass mu.  In the weak field the
+  acceleration of a point mass is Newton's times a Yukawa factor, g = G_N M / r^2 [1 + alpha -
+  alpha (1 + mu r) exp(-mu r)]: Newtonian inside 1/mu = 24 kpc, stronger by 1 + alpha = 9.89
+  far outside, no dark matter.  The two universal numbers alpha = 8.89 and mu = 0.042 kpc^-1 are
+  the ones its authors fitted to galaxy rotation curves (Moffat & Rahvar 2013).  Light bends in
+  the same enhanced potential.  In the solar system the Yukawa term is 1e-19 of Newton's and the
+  classical tests are those of general relativity (borrowed from theories/status-quo, correction
+  stated in README.md).  Tensor gravitational waves at the speed of light (Moffat's reading after
+  GW170817).  The papers are not on this machine; formulas and numbers are cited from memory and
+  say so in README.md.
+scope: [gravity, dynamics, galaxies, "lorentz/gw-*"]
+command: [python3, main.py]
+borrows: {status-quo: [modules/gravity.py]}
+constants: [c, pc, GM_sun]
+parameters:
+  - name: alpha_mog
+    value: 8.89
+    status: fitted
+    fitted_on: ["Moffat & Rahvar 2013: 101 galaxy rotation curves of the THINGS/URC-type sample they used (not the SPARC sample of this repository's evals)"]
+    note: >
+      Strength of the Yukawa enhancement, G_eff -> G_N (1 + alpha) far from a mass; 8.89 +- 0.34 in
+      Moffat & Rahvar, MNRAS 436, 1439 (2013), cited from memory (the paper is not on this machine).
+      Declared universal by its authors: one value for every galaxy and for the solar system.
+  - name: mu_mog_kpc
+    value: 0.042
+    status: fitted
+    fitted_on: ["Moffat & Rahvar 2013, the same fit as alpha_mog"]
+    note: >
+      Inverse range of the Yukawa term, kpc^-1 (range 1/mu = 24 kpc); 0.042 +- 0.004 kpc^-1 in the
+      same paper, cited from memory.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: >
+      Width of the prior on the per-galaxy stellar mass-to-light scale, used only where an eval offers
+      calibration data (galaxies/sparc-outer-from-inner); the same number theories/mond declares.
+observables:
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/galaxies.py
+    approximation: >
+      the point-mass Yukawa factor is applied to the Newtonian acceleration of the visible matter at
+      each radius; the exact MOG field of an extended disk is the Yukawa-weighted integral over the
+      mass distribution, which the eval's inputs (Newtonian speeds, not densities) do not allow
+    from: ["g = g_N [1 + alpha - alpha (1 + mu r) exp(-mu r)] at each radius"]
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: "abstains: MOG's acceleration depends on the radius as well as on g_bar, and the binned relation supplies no radius"
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/galaxies.py
+    approximation: the same point-mass factor at the outermost measured radius
+    from: ["g = g_N [1 + alpha - alpha (1 + mu r) exp(-mu r)] at the outermost measured radius"]
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from: ["light bends in the same enhanced potential as matter moves in (MOG, Moffat & Toth): apparent mass M [1 + alpha - alpha (1 + mu r) exp(-mu r)] inside r, thin-lens projection"]
+  lensing.mass_ratio:
+    status: postulated
+    module: modules/galaxies.py
+    from: ["the same enhanced potential for light and for matter, so lensing mass equals dynamical mass"]
+  orbit.perihelion_advance:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: general relativity's value; the Yukawa correction is alpha (mu r)^2 / 2 = 3e-20 of the Newtonian pull at Mercury's orbit, far below the data
+  light.deflection:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: general relativity's value; the Yukawa correction at the solar limb is alpha (mu R_sun)^2 / 2 = 4e-24
+  light.shapiro_delay:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: general relativity's value; the Yukawa correction is 2e-17 of the Newtonian potential at Saturn's orbit and less inside
+  clock.gravitational_redshift:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: general relativity's value; the Yukawa correction to the potential difference is below 1e-19 (1e-27 at the Earth's surface, 2e-19 at 1 AU)
+  gyro.precession:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: general relativity's value; the Yukawa correction at the orbit of Gravity Probe B is alpha (mu r)^2 / 2 = 4e-28
+  bh.shadow_diameter:
+    status: derived
+    borrows: status-quo
+    module: modules/gravity.py
+    approximation: >
+      the Schwarzschild shadow; MOG's own black holes (Moffat 2015) carry the vector charge and a larger shadow
+      by a factor of order 1 + alpha_BH with a separate alpha for black holes that the authors fit, which is not
+      implemented here: the galactic alpha would give a shadow 10 times too large and is not what the author uses
+  gw.speed:
+    status: postulated
+    module: modules/dynamics.py
+    from: ["tensor gravitational waves on the metric, at c (Moffat 2016, after GW150914; restated after GW170817)"]
+  gw.potential_delay:
+    status: postulated
+    module: modules/dynamics.py
+    from: ["gravitational waves and light on the null rays of the same metric: equal delay"]
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["the Yukawa term g_N alpha [1 - (1 + mu r) exp(-mu r)], about alpha (mu r)^2 / 2 times g_N in the solar system"]
+  gw.polarization_content:
+    status: postulated
+    module: modules/lorentz.py
+    from: ["tensor modes present (the metric's two polarizations; the vector and scalar fields may add modes, which the eval's products cannot separate from pure tensor)"]
+references:
+  - "J. W. Moffat, JCAP 03 (2006) 004, 'Scalar-tensor-vector gravity theory' (not on this machine; cited from memory)"
+  - "J. W. Moffat and S. Rahvar, MNRAS 436, 1439 (2013), 'The MOG weak field approximation and observational test of galaxy rotation curves' (not on this machine; cited from memory: alpha = 8.89 +- 0.34, mu = 0.042 +- 0.004 kpc^-1)"
+  - "J. W. Moffat and V. T. Toth, 'The bending of light and lensing in modified gravity', MNRAS 397, 1885 (2009) (not on this machine; cited from memory)"
+  - "J. W. Moffat, Phys. Lett. B 763, 427 (2016), gravitational waves in MOG (not on this machine; cited from memory)"
