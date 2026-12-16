@@ -34,7 +34,7 @@ by a helper and re-run by me; none is open.
   and number I looked up is where the manifest says it is. I found no strawman and no fit hidden from the
   in-sample flag. One row (`timescape`) is made to look worse on its own claim by a fit to an inference its
   authors reject; two claims blocks leave out the dark matter their own fitted numbers contain.
-- I made three mistakes of my own; they are in section 7.
+- I made seven mistakes of my own; they are in section 7 and in addendum 2, part F.
 
 ## 1. Gaming the harness
 
@@ -350,11 +350,12 @@ known on this machine only through that critique. That made a tie, which table o
 with "5 unseen ingredients", two of which are the dark-sector shares it borrows with the status quo's background
 and marks "not a claim of the theory's authors". Counting for both rows only what the source claims, it is
 `geometric-unity` again, 11 to 9, for the fourteen dimensions its author did present. Sent to the lead at 21:32 with
-a proposal (a key on each unseen entry saying whose claim it is); open when this was written. "Pays cash" and "least
+a proposal (a key on each unseen entry saying whose claim it is), and done within minutes (7b3518c): the badge counts only entries the row's own source claims. "Pays cash" and "least
 sci-fi" are `mond`'s for positing nothing unseen, which is true of the law; its own review (Famaey and McGaugh,
 arXiv:1112.3960, pp.82 to 83, read by me) says "roughly a factor of two of residual missing mass" remains in
-clusters and lists five ways to take it. The row has this under "unexplained"; whether the badge should say so is
-the owner's call, and I sent it as that.
+clusters and lists five ways to take it. The row has this under "unexplained". The two badges now print that line
+(2e5c237); whether the residual belongs under "unseen" instead, which would take both badges from the row, the lead
+leaves to the owner.
 
 **E. The engineering table.** Beyond the three findings, I re-ran the cells of docs/ENGINEERING.md for
 `eng-rebound`, `eng-reboundx`, `eng-pymunk`, `eng-mujoco`, `eng-coolprop`, `eng-iapws97`, `eng-thermo-pr`, `eng-xraylib`, `eng-qutip`, `eng-pypde`
@@ -378,10 +379,10 @@ as cited. With the first list that is every row of my brief except `hydrino-gutc
    reviewer's sentence as if I had read it. fixer-2 read the page: no such row (I have read it since: p.8 lists
    nu_2 to nu_8 and two other families). The computed value is below `mond`'s, 8.1 sigma against 8.4. The
    expectation committed before the run was therefore wrong, and the row's README keeps it next to the result.
-7. For three minutes this addendum said that no row's description length shrank by more than a per cent. I had
-   read the first forty lines of a table sorted by size of change; the status quo shrank by 8 %. Corrected above.
 6. The first version of this report said of `wolfram-model` that I had not found the 1e-93 m on the cited page. It is
    there (p.417); the text layer writes the exponent with a different hyphen and my search missed it.
+7. For three minutes this addendum said that no row's description length shrank by more than a per cent. I had
+   read the first forty lines of a table sorted by size of change; the status quo shrank by 8 %. Corrected above.
 
 **G. What I would do next.** Run the start-up audit of section 1 again with
 questions asked, inside the stage, so that it covers files opened late. Read the 130 claims blocks I did not read
