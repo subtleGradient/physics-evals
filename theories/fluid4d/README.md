@@ -9,7 +9,9 @@ the two share is noted under P6.
 quantum mechanics as three postulates and the liquid-drop formula with eleven fitted numbers. Version
 0.5 removes all of that. What is left is seven postulates about one medium, two fitted numbers, one
 function chosen with data and one asserted pure number. Every knob the row ever had, what it cost and
-what became of it is in [docs/KNOBS.md](docs/KNOBS.md).
+what became of it is in [docs/KNOBS.md](docs/KNOBS.md). What it would take to answer more of the board,
+and what the Bell tests imply for any fluid model of space, is in
+[docs/WHAT_IT_WOULD_TAKE.md](docs/WHAT_IT_WOULD_TAKE.md).
 
 **What this row is, as scored.** A smaller model than 0.4. It no longer states two different dark
 sectors. It has nothing on the board that is its own and passes firmly:
@@ -286,7 +288,9 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
    contradicted too (+0.089); the status quo's halo recipe (+0.067, −0.047) is not. The eval cell
    reads PASS, marginal (χ²/dof 1.88 against a band edge of 2; 5.5σ as scored; flagged selected,
    because this row's owner asked for the eval after seeing derivations/11), and the status quo's
-   recipe does better on it (1.43). In every row, the status quo's included, the residual differs
+   recipe does better on it (1.43). With the mass error carried to the speed at this law's own
+   response instead of the Newtonian one, which gives it more room than it needs, the cell would read
+   TENSION (2.56; the eval's sensitivity.out). In every row, the status quo's included, the residual differs
    between the two bins by about 0.11 dex (this row: −0.112 ± 0.021), which a common error of the mass
    scale cannot make and no law tried explains; it is not evidence for or against the tie.
 4. **The model's one cross-sector consequence fails.** The tie a₀ = c²√(Λ/3)/2π joins a number of
