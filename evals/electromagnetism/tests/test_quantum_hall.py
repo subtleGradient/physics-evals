@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT / "sdk" / "python"))
 
 
 def load(path, name):
+    import pe_theory
+    pe_theory._REGISTRY.clear()          # two theories answer the same observable; each is loaded on its own
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
