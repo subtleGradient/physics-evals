@@ -1,0 +1,43 @@
+name: eng-thermo-pr
+version: "0.1"
+kind: engineering
+summary: >
+  The Peng-Robinson cubic equation of state as implemented in the library thermo 0.6.1 (MIT; C. Bell and
+  contributors), answering the two water evals through an adapter.  Not a theory: an installed library.
+  Peng-Robinson is the equation of state of process simulation (refineries, gas plants): three numbers per
+  substance and an ideal-gas heat capacity.  It was built for hydrocarbons and is asked here about liquid
+  water, where it is known to be poor.  The row is a calibration: an engineering model used outside the
+  range it was made for, which the board must rank below the formulations fitted to water.
+library:
+  name: thermo
+  version: "0.6.1"
+  licence: MIT
+  url: https://github.com/CalebBell/thermo
+  installed_with: "uv pip install --only-binary :all: thermo (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (the library's database of critical constants, acentric factors and heat-capacity correlations); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "An equation of state makes no claims about space, time or quantum mechanics; these are declarations of absence (our reading)."
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  fluid.sound_speed:
+    status: fitted
+    module: modules/cubic.py
+    fitted_on: ["the critical temperature, critical pressure and acentric factor of water and its ideal-gas heat capacity, from the library's database (measured properties compiled by its authors); the form of the equation was fitted by Peng and Robinson to hydrocarbon vapour pressures; nothing fitted here"]
+    from: ["thermo: FlashPureVLS with PRMIX for liquid and gas; speed_of_sound_mass() of the flashed state"]
+    note: "Temperature and pressure only; the other inputs are ignored except a loose check of the density."
+  phase.coexistence_slope:
+    status: fitted
+    module: modules/cubic.py
+    fitted_on: ["as above"]
+    from: ["central difference over +-0.01 K of the bubble-point pressure thermo returns for the Peng-Robinson equation (equal fugacities of liquid and vapour)"]
+references:
+  - "D.-Y. Peng, D. B. Robinson, A new two-constant equation of state, Ind. Eng. Chem. Fundam. 15 (1976) 59"
+  - "C. Bell and contributors, Thermo: Chemical properties component of Chemical Engineering Design Library (ChEDL), https://github.com/CalebBell/thermo"

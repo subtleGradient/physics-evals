@@ -46,6 +46,7 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 |---|---|---|---|
 | `eng-iapws97` | iapws 1.5.5 (IAPWS-IF97), GPL-3 | steam-turbine and power-plant engineering (the industrial steam tables) | water sound speed PASS (0.08; the liquid is 0.05 to 0.19 % above IAPWS-95), Clausius-Clapeyron slope PASS (1.15) |
 | `eng-coolprop` | CoolProp 8.1.0, MIT | refrigeration, power-cycle and process engineers (the free counterpart of NIST REFPROP) | water sound speed PASS (0.00003: the eval's table is the same IAPWS-95 formulation), Clausius-Clapeyron slope PASS (0.92), sound in air PASS (0.53) |
+| `eng-thermo-pr` | thermo 0.6.1 (Peng-Robinson equation of state), MIT | process simulation: refineries, gas plants | asked about water on purpose, outside its range: sound speed **FAIL** (3777 m/s in the liquid at 290 K against 1472), vapour-pressure slope **FAIL** (16 % low at 278 K); within 0.5 % in steam |
 | `eng-astropy` | astropy 8.0.3, BSD | observational astronomy | the library's `Planck18` cosmology: supernovae, BAO shape, chronometers, T(z) PASS; distance ladder **FAIL 5.1 sigma** (status quo: 3.9); black body PASS (lookup of constants); light deflection by the Sun PASS (0.79) and annual aberration PASS (1.14) from ERFA, the IAU SOFA routines under astropy |
 | `eng-camb` | CAMB 2.0.5, LGPL-3 + citation clause | CMB and large-scale-structure analyses (Planck) | the status quo's two fitted numbers through the field's Boltzmann code: late-time cells = status quo (5e-5); BAO absolute PASS (0.82); acoustic angle **TENSION 3.8 sigma** where the status quo restates |
 | `eng-rebound` | REBOUND 5.2.2, GPL-3 | planetary dynamics research | Kepler's third law PASS (0.73), Moon test PASS, no extra acceleration PASS, Mercury **FAIL** (0.0 arcsec); all = `newton` |
@@ -81,6 +82,9 @@ Each row's README has the numbers, what the library got right and wrong, and why
 - **A tuned code's internal constants are not measurements.** Pythia's strong coupling is 0.130 at the Z
   mass (the evals' cases at the Z have 0.116 to 0.122) because a leading-order shower absorbs missing
   orders into it. It fails the running-coupling eval and describes jets well.
+- **Three professional descriptions of water are ranked correctly**: the reference formulation (CoolProp)
+  reproduces the eval's table, the industrial steam tables are 0.05 to 0.19 % off in the liquid and pass,
+  and a generic cubic equation of state (Peng-Robinson) is wrong by a factor of two in the liquid and fails.
 - **A table passes a metrology eval only if it is the same table.** xraylib's K-alpha energies differ
   from the NIST values of the eval by a median 0.36 eV; phosphorus by 3.5 eV.
 - **Precision atomic evals are beyond a quantum-chemistry code** for reasons that are all known
@@ -93,7 +97,8 @@ Each row's README has the numbers, what the library got right and wrong, and why
 | CoolProp, iapws, astropy (with pyerfa), camb, rebound, pymunk, mujoco, qutip, pyscf, pythia8mc, py-pde, xraylib | installed, **row built** | the two implementations of IAPWS-95 (CoolProp, iapws) agree to 9 figures on the speed of sound, the two of IF97 to 15 |
 | reboundx | built from source, **row built** | needs REBOUND's shared object on the loader path (set in its `main.py`) |
 | galpy, pynbody | installed, no row | galactic dynamics; the galaxy evals give the baryonic rotation curve as an input, so the library would add nothing to Newton's quadrature sum |
-| cantera, thermo, chemicals, fluids | installed, no row | chemical engineering: cubic equations of state, combustion thermochemistry; would give a second, independent water and air (Cantera's water is not IAPWS-95): next candidate |
+| thermo | installed, **row built** | its Peng-Robinson equation of state, asked about water |
+| cantera, chemicals, fluids | installed, no row | combustion thermochemistry and chemical-engineering correlations; Cantera's water (not IAPWS-95) has no speed-of-sound method for a pure fluid in this version; its air would be a second, independent answer to the sound-in-air eval |
 | xraydb, periodictable, mendeleev, particle, radioactivedecay | installed, no row | tables (Elam X-ray data, NIST ionization energies, PDG masses, ICRP half-lives); each would be a `lookup` row that carries the eval's own numbers |
 | fastjet, vector, uproot, pylhe, pyhepmc, hepunits | installed, no row | collider analysis tools; Pythia's own clustering was enough for the one jet eval |
 | skyfield, jplephem | installed, unusable | need ephemeris files from JPL, which this machine cannot reach |
