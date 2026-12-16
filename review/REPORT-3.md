@@ -263,3 +263,62 @@ one.
 
 **G. My error, corrected to the lead in digest 6:** the row counts in digests 4 and 5 (58, 72) were wrong
 (49, 53).
+
+## Addendum 2 (written 20:33 PST, read at commit `d292440`)
+
+**A. The most serious finding since the first version: a counted eval that the lead's own row must fail.**
+`dynamics/saturn-external-field-quadrupole` (helper pk-decisive, 434cf2e; Cassini's bound Q2 = (3 ± 3)e-27 s⁻²,
+quoted second-hand and said so) tests the external-field effect of MOND-like laws. `fluid4d` writes its galaxy
+postulate P6 as a real density, ρ_d − mean = ∇·[(ν − 1) **g**_N]/4πG, which is the source term of quasi-linear
+MOND; in the Galaxy's field near the Sun it gives Milgrom's quadrupole. I evaluated the integral independently
+of the `mond` row's module ([q2_external_field_check.py](q2_external_field_check.py) and `.out`; it
+reproduces the source paper's Table 2 to three digits and `mond`'s 8.4σ): with `fluid4d`'s own a₀ = 8.94e-11
+m/s² the row gives Q2 = 2.59e-26 s⁻², **a counted FAIL at 7.6σ**. The row's sentence "P6 in the solar system
+is zero to machine precision at Saturn" was true only of an isolated Sun. The row had no owner when I found
+this (its helper had been released after declaring it frozen); it went to the lead in
+[digest 9](out/audit3_batch48_to_lead.txt). The lead ruled "answer by P6 and take the FAIL, not the escape"
+and gave the row to a new helper, fluid-3, which committed the reading and the expected failure before any
+run (5eda35f). The cell itself was not yet on the board when this was written. The same postulate answers the
+two uncounted wide-binary evals (expected: pass on one reduction of Gaia DR3, fail on the other).
+
+**B. The same eval for the fork, by a ruling the builder asked for**
+([batch 47](out/audit3_batch47_to_at-fork-2.txt)). The fork's repair F1 is an algebraic law with no field
+equation. Applied literally to the Sun and a planet it has no anomalous quadrupole (a PASS) but implies a
+uniform acceleration of every planet relative to the Sun of 6.8e-11 m/s², which every ephemeris excludes; the
+builder found that itself and asked. I ruled the consistent completion (the quasi-linear field equation,
+declared as an import on F1): counted FAIL at 8.4σ (e8fc9f3; the builder's own derivation of the integral
+agrees with mine to four digits). The author's printed law leaves the solar system Newtonian and passes: **on
+this eval the frozen original is better than the fork**, and the fork's tables say so.
+
+**C. Rulings on error models, each before any theory was run on the eval.**
+
+| eval | asked | ruling | why |
+|---|---|---|---|
+| `quantum/collapse-radiation-gran-sasso` ([batch 49](out/audit3_batch49_to_pk-limits.txt)) | Poisson only (quantum theory's zero at 2.1σ) or Poisson plus a floor of 69 counts (0.9σ)? | Poisson only, the ordinary 3σ rule, counted | the proposed floor was the excess itself: an error model set by the datum. The eval's text now says the target is an upper bound scored two-sidedly for want of a one-sided score |
+| `cross/primordial-helium` ([batch 51](out/audit3_batch51_to_pk-cross.txt)) | score one of three helium analyses (the source paper's "conservative" one)? | no: the random-effects combination of the three printed on the page, as the same builder had done for big G | the status quo passes against two analyses and fails at 3.8σ against the third; choosing one chose the verdict. Rewritten in d292440, with the disclosure that a prototype of the status quo's module had been run once (0.2436) a minute before |
+| `cosmology/tolman-surface-brightness` ([batch 50](out/audit3_batch50_to_pk-decisive.txt)) | counted? | not counted; may not be cited as a refutation of a static universe | the verdict is set by the luminosity-evolution assumption, not by the photometry; the builder proposed this itself |
+| clock-redshift evals: `[gravity]` or `[gravity, quantum]`? ([batch 46](out/audit3_batch46_to_pk-cross.txt)) | | `[gravity]` | "the sectors its calculation needs" (docs/SCORING.md): the maser is an instrument. Otherwise cross-sector credit would measure instrumentation |
+
+`cross/big-g-matter-wave` and `cross/primordial-helium` are the first counted cross-sector evals of the
+session. By `harness/scoreboard.py` line 276 only the status quo can earn cross-sector credit on the first
+(every other row that answers "the same G" is its twin); the eval now says so.
+
+**D. Closed since the first version.** (1) The fixture `_patchwork` was re-cut as the control for `fluid4d`
+0.5 (3b2a8d1): the same sectors stapled from published rows, 40 counted evals answered each, firm passes 32
+against 31, 117,784 against 117,871 bits; "the board does not distinguish the two". That was my open item L3.
+I asked for the sentence on `fluid4d`'s own first screen ([batch 54](out/audit3_batch54_to_fluid-3.txt)).
+(2) Claims sources: the 20 blocks that printed "Source: Not stated." have one (8a11639, helper
+claims-sources), and measured numbers quoted inside blocks are tied to data files or marked "from memory".
+(3) `standard-model`'s README names what it borrows and says its jump in passes is nesting (92959d5).
+
+**E. Typed numbers:** 79 rows; 14 more files since the first version (KMOS3D, two supernova papers, two
+wide-binary papers, big G, Cassini, Eöt-Wash, FIRAS, LHAASO, primordial abundances, Super-Kamiokande, Gran
+Sasso, pulsar–white-dwarf binaries, Lubin & Sandage). No wrong value. Two builders' own catches confirmed: the
+big-G table prints 6.674255 for an experiment whose paper prints 6.674215; a secondary source describes one
+pulsar with another's eccentricity and period.
+
+**F. Not read:** the status quo's new modules (nucleosynthesis, matter-wave gravity, proton decay, FIRAS
+spectrum, collapse radiation), the rows added for the new evals (large-extra-dimensions-add-1998 and others),
+and pk-gravity2b's evals beyond their typed numbers. A second reviewer (audit-rows-b) is to take the
+engineering rows, the fairness of the outsider rows against their PDFs, and attempts to game the complexity
+and badge rules.
