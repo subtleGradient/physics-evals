@@ -1,0 +1,64 @@
+name: conformal-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Mannheim's conformal (Weyl) gravity on galactic rotation curves: the fourth-order theory's point source
+  has a potential that grows linearly with distance besides the Newtonian one, and the rest of the
+  universe adds a universal linear and a universal quadratic term.  No dark matter.  Three universal
+  constants (gamma*, gamma_0, kappa), taken at the values Mannheim and O'Brien fitted to 111 galaxies and
+  not refitted here.  Rotation curves only; the theory's claims about the solar system, lensing, cosmology
+  and gravitational waves are not implemented.
+command: [python3, main.py]
+constants: [c, pc]
+parameters:
+  - name: gamma_star_per_m
+    value: 5.42e-39
+    status: fitted
+    fitted_on: ["Mannheim & O'Brien 2011-2012: 111 rotation curves (THINGS, Ursa Major and low-surface-brightness samples), not this repository's data; many of those galaxies are also in SPARC"]
+    note: >
+      strength of the linear potential of one solar mass, gamma* = 5.42e-41 /cm, in 1/m.  FROM MEMORY, to be
+      checked against Mannheim & O'Brien, Phys. Rev. Lett. 106, 121101 (2011).  Not refitted here.
+  - name: gamma_0_per_m
+    value: 3.06e-28
+    status: fitted
+    fitted_on: ["the same fit of Mannheim & O'Brien"]
+    note: >
+      universal linear potential attributed to the cosmological background, gamma_0 = 3.06e-30 /cm, in 1/m.
+      FROM MEMORY, to be checked against the same paper.
+  - name: kappa_per_m2
+    value: 9.54e-50
+    status: fitted
+    fitted_on: ["the same fit of Mannheim & O'Brien"]
+    note: >
+      universal quadratic potential attributed to inhomogeneities, kappa = 9.54e-54 /cm^2, in 1/m^2.  It makes
+      every rotation curve fall beyond about 100 kpc.  FROM MEMORY, to be checked against the same paper.
+  - name: gas_to_stellar_scale_length
+    value: 4
+    status: postulated
+    note: >
+      the gas is treated as an exponential disk with this multiple of the stellar scale length, for its linear
+      potential only (its Newtonian pull is the eval's).  Recalled as the choice of Mannheim & O'Brien 2012;
+      FROM MEMORY, to be checked against Phys. Rev. D 85, 124020.
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: >
+      width of the prior on the per-galaxy stellar mass-to-light scale.  Used only when an eval offers
+      calibration data (galaxies/sparc-outer-from-inner), where that one scale is fitted per galaxy (as in theories/mond).
+observables:
+  galaxy.rotation_curve:
+    status: fitted
+    module: modules/galaxies.py
+    from: ["Weyl-squared action: point-source potential -beta/r + gamma r/2 (Mannheim & Kazanas 1989)",
+           "linear potential integrated over an exponential disk (closed form with Bessel functions)",
+           "universal terms gamma_0 c^2 R/2 - kappa c^2 R^2 (Mannheim & O'Brien)", "three constants fitted by those authors"]
+    approximation: >
+      the bulge's linear potential is that of a point and the gas's that of an exponential disk of four
+      stellar scale lengths; the stellar mass-to-light ratio is the eval's 0.5 (Mannheim and O'Brien fit it
+      per galaxy)
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+references:
+  - "P. D. Mannheim and D. Kazanas, Astrophys. J. 342, 635 (1989): the exact exterior solution (cited from memory, not on this machine)"
+  - "P. D. Mannheim and J. G. O'Brien, Phys. Rev. Lett. 106, 121101 (2011); Phys. Rev. D 85, 124020 (2012): fits to 111 galaxies and the three constants (from memory)"
+  - "P. D. Mannheim, Prog. Part. Nucl. Phys. 56, 340 (2006): review (from memory)"
