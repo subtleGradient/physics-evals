@@ -860,7 +860,8 @@ class PageWithDistinct(unittest.TestCase):
             path.write_text("# What this run shows (77 counted evals)\n\nWritten by hand after [the run](journal/0008.md).\n\n"
                             "- **Nothing is unified.** The status quo has " + chr(96) + "30 (+19 selected)" + chr(96) + ".\n", encoding="utf-8")
             fresh = html.findings(77, path)
-            self.assertIn('<li><b>Nothing is unified.</b> The status quo has <code>30 (+19 selected)</code>.</li>', fresh)
+            # the bold lead of a finding stays in view; the rest is folded behind 'more', closed by default (no script)
+            self.assertIn('<li><b>Nothing is unified.</b> <details class="more"><summary>more</summary>The status quo has <code>30 (+19 selected)</code>.</details></li>', fresh)
             self.assertIn('<a href="journal/0008.md">the run</a>', fresh)
             self.assertEqual(html.findings(131, path), "")         # notes of another run: nothing of them is shown
             path.write_text("# What this run shows\n\n- **Session two's text.**\n", encoding="utf-8")
@@ -878,9 +879,9 @@ class PageWithDistinct(unittest.TestCase):
             self.assertIn("those cells measure this repository&#39;s implementation", box)
             self.assertNotIn("Since the", box)
             # With notes of this run on file the box shows them and not the computed sentences.
-            path.write_text("# What this run shows (2 counted evals)\n\n- **By hand.**\n", encoding="utf-8")
+            path.write_text("# What this run shows (2 counted evals)\n\n- **By hand.**\n- No bold part: the line stays whole.\n", encoding="utf-8")
             box = html.findings_box(self.data, rows, self.tally, 2, path, Path(folder) / "no-history.jsonl")
-            self.assertIn("<li><b>By hand.</b></li>", box)
+            self.assertIn("<li><b>By hand.</b></li><li>No bold part: the line stays whole.</li>", box)
             self.assertNotIn("Computed from this run", box)
         self.assertIn('<h2 id="h-findings">What this run shows</h2>', self.page)
         self.assertRegex(self.page.split('id="h-findings"', 1)[1].split("<h2", 1)[0], r"<li>")       # never the bare heading

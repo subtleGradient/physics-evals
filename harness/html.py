@@ -1890,6 +1890,10 @@ CSS = """
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
 .pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
+details.more{display:inline}
+details.more summary{display:inline;cursor:pointer;color:#1a4fa0;font-size:12.5px;margin-left:2px}
+details.more summary::after{content:" ▸"}
+details.more[open] summary::after{content:" ▾"}
 ul.findings,ul.gloss{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0 4px;font-size:13px;color:#222;break-inside:avoid}
 ul.gloss.cols{max-width:1560px;column-width:480px;column-gap:34px}
 p.lede{max-width:1180px;font-size:14.5px;background:#f4f4f1;border-left:5px solid #111;padding:8px 12px}
@@ -2214,6 +2218,7 @@ def findings(counted=None, path=None):
         # What this run shows (77 counted evals)      <- first line; the number must be the number of counted evals of the board
         A line or two of plain text, [links](path) allowed: the small grey line under the heading.
         - **The claim in bold.** One finding per line starting with '- '; **bold**, [links](path) and code in backticks are rendered.
+          The text up to the end of the first bold part stays in view; the rest of the line is folded behind 'more' (no script).
     Notes of another run are not shown: if the first line does not carry the current number of counted evals, '' is returned and
     the box prints the computed sentences in their place (reviewer PG8: a stale text above fresh tables is worse than none)."""
     path = paths.SCOREBOARD / "FINDINGS.md" if path is None else path
@@ -2235,7 +2240,12 @@ def findings(counted=None, path=None):
     items, head = [], []
     for line in lines:
         if line.startswith("- "):
-            items.append(f"<li>{inline(line[2:])}</li>")
+            # The lead of a finding (up to the end of its first bold part) is what a reader scans; the rest opens on a click.
+            cut = re.match(r"(.*?\*\*.+?\*\*)(.*)$", line[2:])
+            if cut and cut.group(2).strip():
+                items.append(f'<li>{inline(cut.group(1))} <details class="more"><summary>more</summary>{inline(cut.group(2).strip())}</details></li>')
+            else:
+                items.append(f"<li>{inline(line[2:])}</li>")
         elif line and not line.startswith("#"):
             head.append(inline(line))
     if not items:
