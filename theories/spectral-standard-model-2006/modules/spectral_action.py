@@ -6,7 +6,7 @@ mixing", arXiv:hep-th/0610241, Section 5 (pp. 52-59 of the PDF).  Equation numbe
 Postulates used (results of the spectral action on the product of a four-manifold with a finite
 noncommutative space, valid at one scale Lambda, which the authors call the unification scale):
 
-  P1  the three gauge couplings are related as in SU(5): g3^2 = g2^2 = (5/3) g1^2 at Lambda   (p. 52)
+  P1  the three gauge couplings are related as in SU(5): g3^2 = g2^2 = (5/3) g1^2 at Lambda   (pp. 4, 37)
   P2  the quartic coupling of the Higgs field is fixed by the gauge coupling,
           lambda~(Lambda) = g3^2 b / a^2                                                      (5.6)
   P3  the Yukawa couplings obey  Y2 = sum over generations of (y_nu^2 + y_e^2 + 3 y_u^2 + 3 y_d^2) = 4 g^2

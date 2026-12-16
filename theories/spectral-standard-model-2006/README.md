@@ -9,7 +9,7 @@ Tevatron exclusion at 170 GeV). Page numbers are of those PDFs.
 
 Space-time is the product of a four-manifold and a finite noncommutative space, and the Lagrangian of the Standard
 Model with neutrino mixing, coupled to gravity, is the spectral action of one Dirac operator on it (abstract). The
-action holds at one scale Lambda, and there it relates couplings that the Standard Model leaves free (pp. 52-58):
+action holds at one scale Lambda, and there it relates couplings that the Standard Model leaves free (pp. 4, 37-38 and 52-58):
 
 - the gauge couplings as in SU(5): g3^2 = g2^2 = (5/3) g1^2;
 - the Higgs quartic coupling: lambda~(Lambda) = g3^2 b / a^2 (Eq. 5.6), which is (4/3) pi alpha_3 if the top Yukawa

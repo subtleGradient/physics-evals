@@ -74,7 +74,7 @@ observables:
     status: derived
     stated: false
     module: modules/spectral_action.py
-    from: ["g3^2 = g2^2 = (5/3) g1^2 at the unification scale (hep-th/0610241, p. 52)", "one-loop running as printed (Eqs. 5.2, 5.3), nothing but the Standard Model in between"]
+    from: ["g3^2 = g2^2 = (5/3) g1^2 at the unification scale (hep-th/0610241, pp. 4 and 37)", "one-loop running as printed (Eqs. 5.2, 5.3), nothing but the Standard Model in between"]
     note: >
       the strong coupling at the Z mass that the relation requires.  Our arithmetic: the paper prints no such
       number and says that the unification 'does not hold exactly' (p. 53, Figure 1).  One loop only, no stated
