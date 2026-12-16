@@ -1,0 +1,17 @@
+# Numbers typed from one paper, for evals/cosmology/planck2018-radiation-density.
+# Typed 2026-12-15 (PST) by th-qg from pdftotext output of
+#   ~/Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf
+#   (sha256 8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77).
+# To be re-read by the reviewer.
+source: "Planck Collaboration 2020, 'Planck 2018 results. VI. Cosmological parameters', Astron. Astrophys. 641, A6, arXiv:1807.06209"
+N_eff_with_bao:
+  value: 2.99
+  sigma: 0.17
+  where: "abstract (page 1): 'N_eff = 2.99 +- 0.17'; conclusions (page 62): 'N_eff = 2.99 +- 0.17 including BAO data'; 68% limits, Lambda-CDM + N_eff"
+N_eff_planck_alone:
+  value: 2.89
+  sigma: 0.19
+  where: "conclusions (page 62): 'N_eff = 2.89 +- 0.19'; 68% limits; not used for the target, kept for the README"
+N_eff_standard_model:
+  value: 3.046
+  where: "abstract (page 1): 'the Standard Model prediction N_eff = 3.046'; not a target, kept for the README"

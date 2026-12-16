@@ -1,0 +1,64 @@
+id: cosmology/planck2018-radiation-density
+title: How much radiation besides light filled the early universe?  (effective number of neutrino species, Planck 2018)
+question: >
+  At the epoch of last scattering (the redshift is given), how large is the energy density of everything
+  that dilutes like radiation other than the photons themselves, in units of the density of one species of
+  massless neutrino at the standard temperature, (7/8) (4/11)^(4/3) of the photon density?
+observable: cosmo.relativistic_species
+counts: false
+counts_note: >
+  Shown, not counted.  It is one more number from the Planck 2018 likelihood, which two counted evals already
+  use (acoustic scale, primordial spectrum); one survey is counted once.  It exists on the board because a
+  background-only test of the expansion cannot tell early extra radiation from a higher Hubble constant, and
+  a row that gains from that degeneracy needs a cell where the gain is checked.
+inputs:
+  z_star: redshift of last scattering
+outputs:
+  n_eff:
+    unit: "1"
+    meaning: energy density at z_star of all radiation-like components other than photons, divided by (7/8)(4/11)^(4/3) times the photon energy density
+    prior: {kind: uniform, lo: 0.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: One number, 2.99 +- 0.17.  The prior runs from no neutrinos to ten species.
+holdout_fraction: 0.0
+selected_for: [strained-spacetime]
+selected_note: >
+  The author of the eval (th-qg) built strained-spacetime an hour earlier and had computed that its fitted
+  early elastic energy is equivalent to about 1.2 extra species before writing this eval.  The cell is a
+  known failure, added so that the row's in-sample gain on the distance ladder is not read without it.
+data:
+  - path: data/planck-2018-neff/neff.yaml
+    sha256: 7ee33cdbb214bbd3106480a72641317fbad17e0dc5904ba6764b58e9ae66f1db
+    source: typed from arXiv:1807.06209, abstract (page 1) and conclusions (page 62); see data/planck-2018-neff/PROVENANCE.md
+    cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020)"
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: "typed by pk-cosmo from arXiv:1807.06209, Table 2 (page 16); z_star is used as the input"
+    cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020)"
+theory_laden:
+  - "The number is a parameter of a fit, not a direct measurement: Lambda-CDM with one extra parameter, N_eff,
+    fitted to the CMB temperature and polarization spectra, CMB lensing and BAO.  General relativity, a
+    cosmological constant and standard recombination are assumed."
+  - "What the data constrain.  Extra radiation speeds up the early expansion, which changes the ratio of the
+    photon diffusion (damping) scale to the sound horizon; and free-streaming neutrinos shift the phase of
+    the acoustic peaks.  The fit assumes the extra radiation is neutrino-like (free-streaming, with
+    perturbations).  A component that is smooth, or a fluid, acts through the expansion rate alone and would
+    be constrained somewhat differently.  The eval does not model that: for a non-neutrino component the
+    verdict is indicative, and a row may say so, but the expansion-rate effect is the larger part of the
+    constraint."
+  - "Helium.  The fit takes the primordial helium abundance from standard nucleosynthesis at the fitted
+    N_eff; a theory with different nucleosynthesis would change the inferred number."
+  - "The target includes BAO data that other evals of this pack also use (SDSS).  Planck alone gives
+    2.89 +- 0.19 (page 62); no row's verdict differs between the two."
+  - "The definition handed to theories (density relative to one standard neutrino species at z_star) is the
+    fit's own definition of N_eff for massless species."
+status_quo_note: >
+  The Standard Model with three neutrino families gives 3.046 (three species, plus a small heating of the
+  neutrinos during electron-positron annihilation).  theories/status-quo does not compute it: it carries the
+  value as a postulated parameter, the one the Planck paper states (abstract), and answers with it.  The
+  pass is therefore a consistency check of the status quo's inputs, favoured by construction, since the
+  measurement is made inside its model.
+year: 2018
+sectors: [cosmology, thermal]

@@ -16,3 +16,4 @@ h0_km_s_mpc, c_km_s))`, and the two early-universe ones from the same object onc
 | `cosmo.cmb_temperature` | `z[]` (harness constant `T_cmb` for today's value) | `T_K[]`, temperature of the microwave background at redshift z | cosmology/cmb-temperature |
 | `cosmo.primordial_spectrum` | `pivot_k_per_mpc` | `n_s` (scalar spectral index) or `r` (tensor-to-scalar ratio), whichever the question asks | cosmology/planck2018-primordial |
 | `cosmo.dark_energy_density` | `hubble_constant_km_s_mpc` | `vacuum_density_planck_units` = mass density of the vacuum today over c^5/(hbar G^2); the fraction Omega_Lambda is not given | cosmology/dark-energy-density |
+| `cosmo.relativistic_species` | `z_star` | `n_eff` = energy density at z_star of all radiation-like components other than photons, over (7/8)(4/11)^(4/3) of the photon density | not counted: cosmology/planck2018-radiation-density |
