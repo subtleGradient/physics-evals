@@ -12,7 +12,7 @@ KiDS-bright lenses, averaged by the authors over the radial bins between 50 and 
 error, and the "properly averaged" baryonic mass of the stack. The numbers are typed in
 [data/mistele2024/paper_values.yaml](../../../data/mistele2024/paper_values.yaml) with a table-row or page reference
 each; nothing was read off a figure. The rows "All" are the union of the two types and are not scored. Seven
-cases: five in the dev split, two held out.
+cases: six in the dev split, one held out (so the holdout says almost nothing here).
 
 **What a theory is given.** The stellar and gas mass of the stack, one radius (247 kpc, the geometric mean of
 the centres of the ten radial bins averaged), the Newtonian speed of the baryons as a point mass at that radius
@@ -70,3 +70,42 @@ read as such.
   what to tabulate. The table favours such a law by construction in that one respect; the size of the effect
   is below 4% in mass except in the lightest bin (20%), according to the paper (p. 3).
 - Six of the ten radial bins are inside 0.3 Mpc, where galaxies/kids-lensing-rar scores the same survey point by point. The new information is diluted; a theory can pass here on the strength of the inner bins.
+
+## First run (2026-12-15, after the eval and its error model were committed; nothing was changed afterwards)
+
+Speeds in km/s, all seven cases, no probes.
+
+| theory | LTG 1 | LTG 2 | LTG 3 | LTG 4 | ETG 2 | ETG 3 | ETG 4 | χ²/dof | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **measured** | 131.8 | 169.4 | 197.5 | 238.9 | 199.4 | 227.2 | 264.7 |  |  |
+| σ used | 12.6 | 15.2 | 14.8 | 18.3 | 18.1 | 15.1 | 15.5 |  |  |
+| verlinde-emergent | 117 | 164 | 195 | 231 | 166 | 198 | 241 | 1.81 | PASS |
+| mond (teves borrows it) | 116 | 162 | 192 | 226 | 164 | 194 | 236 | 2.4 | TENSION |
+| fluid4d | 110 | 154 | 182 | 215 | 156 | 185 | 225 | 4.68 | FAIL |
+| asymmetric-tensor-fork | 110 | 154 | 182 | 213 | 155 | 184 | 222 | 4.97 | FAIL |
+| status-quo (approximate) | 92 | 145 | 217 | 349 | 147 | 204 | 321 | 9.67 | FAIL |
+| superfluid-dark-matter | 80 | 137 | 224 | 410 | 139 | 208 | 365 | 19.1 | FAIL |
+| newton | 14 | 28 | 39 | 54 | 29 | 40 | 59 | 507 | FAIL |
+
+What this does and does not show:
+
+- **Nobody is tested on flatness here.** Every verdict above is decided by normalisation and by the slope with
+  mass. The laws with V⁴ ∝ M all answer too low (mond by 3 to 16%). The sign and size are those of the known
+  zero-point offset: V⁴ = a₀ G M with a₀ = 1.2 × 10⁻¹⁰ m/s² is 63 M☉ (km/s)⁻⁴, against 47 to 49 measured in
+  SPARC (the "measured" column of PR-001 in [../prereg/](../prereg/README.md)), 0.11 to 0.13 dex in mass or 6 to
+  8% in speed. The variants with a smaller effective a₀ (fluid4d; the fork, whose a₀/(1+z) at z = 0.2 costs it
+  another 4.5%) are moved from PASS to TENSION or FAIL by that alone.
+- **The status quo fails on its halo masses, not on the shape of its halos.** Its abundance-matching recipe
+  gives the heaviest late-type stack a halo that moves at 349 km/s where 239 is measured, and the lightest one
+  92 where 132 is measured: a slope with mass about twice the observed one. The authors avoid this
+  by choosing the one stellar-to-halo-mass relation (Kravtsov et al. 2018) that "does not overshoot the
+  circular velocities at small radii in the high-mass bins" (p. 5). The stellar masses here are on the
+  Schombert & McGaugh scale, and the lenses are isolated, which the relation in the status-quo theory was not
+  calibrated for. This cell is a verdict on "one mean halo per stack from a general-population relation",
+  flagged approximate.
+- The part of the data that bears on flatness is the comparison of the two columns of Table 2. The ratio
+  V(50–1000 kpc) / V(50–300 kpc) is measured as 0.96, 0.94, 0.99, 1.01 (late types) and 1.01, 1.08, 0.99
+  (early types); between the two radii asked (247 and 134 kpc) the answers above change by a factor 0.99
+  (mond, fluid4d), 0.98 (verlinde-emergent), 1.00 (fork), 0.86 to 0.93 (status-quo) and 0.74 (newton).
+  The two columns share six of ten radial bins, so the ratio has no usable error without the covariance, and
+  it is not scored.
