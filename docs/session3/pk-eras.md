@@ -67,7 +67,7 @@ The owner asked for evals by age of discovery. Every eval now carries, directly 
 
 ## To regenerate
 
-The table in `evals/ERAS.md` between the markers `<!-- age-of-discovery: begin ... -->` and
+The section sits in the hand-kept part of `evals/ERAS.md`, above the marker of `docs/session3/eras_rows.py` (that script rewrites everything below its marker, and takes any table row that starts with a bare eval id as already listed: the eval ids in this section are therefore in backticks; `python3 docs/session3/eras_rows.py --check` passes with it in place). The table between the markers `<!-- age-of-discovery: begin ... -->` and
 `<!-- age-of-discovery: end -->` is generated from the eval.yaml files: for each eval read `id`, `discovered`,
 `year`, `counts` and `discovered_note`; the era boundaries are those of `harness/ledger.py` (ERAS). The
 "Dates that decide an era" table is hand-written. An eval added later needs its two lines written by its author; the
