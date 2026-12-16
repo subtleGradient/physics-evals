@@ -27,13 +27,26 @@ fails there. Details in `eval.yaml` under `theory_laden`.
 **Not scored, and why.**
 - τ → μνν / τ → eνν: its two branching fractions are already scored in `particle/leptonic-decay-rates`.
 - The LHCb likelihood scans of R(K*) (2017) and R(K) (2021) in the owner's upload
-  `05_hepdata-muons-leptons`: both are the results that showed a 2.1 to 3.1 σ deficit of muons
-  and that LHCb itself replaced in 2022 after finding an underestimated background; the
-  replacement is not on this machine. Scoring the superseded scans would record a failure of
-  lepton universality that the experiment has withdrawn.
+  `05_hepdata-muons-leptons`: the 2021 record's own abstract speaks of "evidence for the breaking
+  of lepton universality ... with a significance of 3.1 standard deviations". From memory, not
+  from a file on this machine: LHCb replaced both results in December 2022 with a reanalysis
+  that agrees with the Standard Model, after finding misidentified-hadron backgrounds in the
+  electron samples. Because the replacement is not here and the scans are known to the author
+  to be superseded, they are not scored; a reader with the 2022 paper could add it.
 
 **Known weaknesses.** Six numbers. For Z and W the answer of any theory with universal couplings
 is 1 to a part in a thousand, so those four numbers mostly test that a theory has universality at
 all. The pion and the kaon carry the eval.
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs; the eval was committed before any row answered).**
+
+| row | π: e/μ (10⁻⁴) | K: e/μ (10⁻⁵) | Z: μ/e, τ/e | W: μ/e, τ/μ | verdict | closeness |
+|---|---|---|---|---|---|---|
+| measured | 1.2327(23) | 2.488(9) | 1.0001(24), 1.0020(32) | 1.000(4), 1.002(20) | | |
+| `status-quo` | 1.2357 ± 0.0029 | 2.4735 ± 0.0057 | 0.99999, 0.99777 | 1.00000, 0.99927 | PASS, χ²/dof 1.15 strict; 0.86 with its own ± | 97.7% |
+| `weak-pseudoscalar-coupling` | 54 867 | 109 831 | out of scope | out of scope | FAIL | −3.6% |
+
+The status quo's pion and kaon values are tree level times the leading logarithm of the QED
+correction; they sit +1.3σ and −1.6σ from the measurements, and the stated ± (α/π of the ratio)
+covers the non-logarithmic terms that are left out. The full Standard Model calculations in the
+literature are more precise than this implementation.

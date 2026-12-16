@@ -36,4 +36,14 @@ would have been an invented number chosen with the straight-line answer in view.
 - The person who added the eval knew the straight-line answer for the isovector family, and that it
   does not pass strictly.
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs).** Predicted masses in MeV; in brackets the deviation in per cent.
+
+| row | ρ3 1688.8 | a4 1967 | K3* 1779 | K4* 2048 | ω3 1667 | f4 2018 | φ3 1854 | verdict | closeness |
+|---|---|---|---|---|---|---|---|---|---|
+| `status-quo` (straight line in M²) | 1695 (+0.4) | 2003 (+1.8) | 1814 (+2.0) | 2130 (+4.0) | 1625 (−2.5) | 1912 (−5.3) | 1888 (+1.8) | FAIL, χ²/dof 48 | 69.5% |
+| `oscillator-quark-model` (equal spacing in M) | 1861 (+10) | 2404 (+22) | 1966 (+11) | 2502 (+22) | 1768 (+6) | 2261 (+12) | 2015 (+9) | FAIL, χ²/dof 1388 | 37.9% |
+
+The status quo fails strictly, as expected: a straight trajectory through two states gives the next
+two to between 0.4% and 5%, and the published mass errors are 0.1% to 0.8%. This is a cell where
+the status quo's implementation is a rule of thumb; lattice QCD computes these masses, and nothing
+here does.

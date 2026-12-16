@@ -40,4 +40,13 @@ output is defined by what is observed so that such a theory answers +1 without a
   rational numbers that follow from one amplitude; there is nothing to fit, and nothing to probe.
 - TWIST's correlations are not used (the paper is not on this machine).
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs; the eval was committed before any row answered).**
+
+| row | ρ | η | δ | ξ·P | ξ′ | ξ″ | verdict | closeness |
+|---|---|---|---|---|---|---|---|---|
+| measured | 0.74979(26) | 0.057(34) | 0.75047(34) | 1.0009(+16 −7) | 1.00(4) | 0.98(4) | | |
+| `status-quo` (V−A) | 3/4 | 0 | 3/4 | 1 | 1 | 1 | PASS, χ²/dof 1.04 (largest: η at 1.7σ) | 97.1% |
+| `weak-v-plus-a` | 3/4 | 0 | 3/4 | 1 | −1 | 1 | FAIL on ξ′ alone (50σ) | 83.7% |
+| `weak-vector-parity-conserving` | 3/8 | 0 | unanswered | 0 | 0 | 2 | FAIL (ρ, ξ·P, ξ′, ξ″) | 4.7% |
+
+The closeness of V+A, 84%, is the point: five of six numbers are identical to V−A's.

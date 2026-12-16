@@ -36,4 +36,14 @@ prediction" 1653 ± 26, 2376 ± 32, 2561 ± 40 MeV for 0⁺⁺, 2⁺⁺, 0⁻⁺
   state". That is a definite statement, and with three isoscalar scalars where two fit, arguably a
   miss; but it is not a mass, so on this eval such a theory is out of scope.
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs; the eval was committed before any row answered; not counted).**
+
+| row | 0⁺⁺ | 2⁺⁺ | 0⁻⁺ | verdict | closeness |
+|---|---|---|---|---|---|
+| target (midpoint ± spread of candidates) | 1622 ± 101 | 2289 ± 58 | 1892 ± 485 | | |
+| `status-quo` (lookup of the lattice masses printed in the review) | 1653 ± 26 | 2376 ± 32 | 2561 ± 40 | PASS, χ²/dof 1.2; flagged `lookup-like` | 92.6% |
+| `mit-bag-model` (computed from two bag constants) | 961 | 961 | 1289 | FAIL (0⁺⁺ and 2⁺⁺ too light by 660 and 1330 MeV) | 20.1% |
+
+The status quo's cell is a lookup and is flagged as one: it does not answer the off-grid questions
+(1⁺⁻, 2⁻⁺), for which the review prints no mass with an error. The harness scores masses in the
+logarithm (the prior is logarithmic).
