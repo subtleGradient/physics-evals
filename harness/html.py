@@ -1958,6 +1958,10 @@ def computed_findings(board, rows, tally):
         rest = answers - firm - known
         if answers and rest > 0:
             text += f" Of its {answers} answers, {rest} {'is' if rest == 1 else 'are'} not a firm pass."
+        constants = mine.get("own_unprobed", 0)
+        if constants:
+            text += (f" The first chart draws it at {mine.get('own_new', 0)}: {constants} of its passes {'is an answer that is a constant' if constants == 1 else 'are answers that are constants'} "
+                     "nothing probes, and those are counted apart for every row.")
         items.append(text)
     others = [row for row in rows if row["theory"] != reference and _is_theory(row) and _kind(row) != "status-quo-part"]
     if others:

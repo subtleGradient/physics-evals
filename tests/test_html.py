@@ -677,6 +677,11 @@ class PageWithDistinct(unittest.TestCase):
             self.assertNotIn("Session two", box)
             self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b> It passes 1 more that was known beforehand", box)
             self.assertIn("No other theory has a firm pass of its own that differs from the status quo&#39;s answer.", box)
+            self.assertNotIn("The first chart draws it at", box)    # no constant that nothing probes among its passes: nothing to say
+            probed = board_with_distinct()
+            probed["cells"]["status-quo::gravity/mercury"]["flags"] = ["insensitive"]
+            self.assertIn("The first chart draws it at 0: 1 of its passes is an answer that is a constant nothing probes, and those are counted apart for every row.",
+                          html.findings_box(probed, rows, html.tallies(probed), 2, path, Path(folder) / "no-history.jsonl"))
             self.assertIn("No theory passes something the status quo does not.", box)
             self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are borrowed from another theory (the most: <code>lean-rival</code> 1).", box)
             self.assertIn("those cells measure this repository&#39;s implementation", box)
