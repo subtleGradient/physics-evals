@@ -1,0 +1,32 @@
+name: lorentz-electron-theory
+version: "0.1"
+kind: historical
+summary: >
+  Lorentz's theory of electrons as applied to light in matter (1892-1909): a transparent body contains
+  electrons of charge e and mass m bound elastically to their places, each kind with its own resonance; the
+  refractive index is the response of these oscillators to the light's field, and a magnetic field shifts
+  every resonance by the Larmor frequency eB/2m (the normal Zeeman effect).  From this follows Becquerel's
+  formula for the Faraday rotation, V = (e/2mc) lambda |dn/dlambda|.  The theory has no spin and no quantum
+  of action.  Kept as the classical answer of electromagnetism/faraday-rotation, where it is 20 % to 40 % too
+  high.
+command: [python3, main.py]
+constants: [c, e, m_e]
+parameters: []
+lineage: [classical-electrodynamics]
+invokes:
+  - {what: "a stationary ether", share_of_cosmic_energy: null, note: "Lorentz's electrons move in an ether at rest; nothing in the Faraday rotation depends on it"}
+stances:
+  determinism: {value: deterministic, because: "classical oscillators driven by Maxwell's field (Lorentz, The Theory of Electrons, 1909)"}
+  spacetime_dimensions: {value: 3 space + time, because: "Lorentz's ether theory; the local time of 1895 is a mathematical aid there"}
+observables:
+  magnetooptic.verdet_constant:
+    status: derived
+    module: modules/magnetooptics.py
+    from: ["bound electrons as harmonic oscillators (the dispersion formula)", "Lorentz force: each resonance is shifted by the Larmor frequency e B / 2 m for the two circular polarizations"]
+    note: >
+      V = (e / 2 m c) (lambda^2 / n) sum over electronic resonances of B_i lambda_i^2 / (lambda^2 - lambda_i^2)^2.
+      Resonances at wavelengths longer than the light's are taken to be vibrations of ions, thousands of
+      times heavier, and contribute nothing.
+references:
+  - "H. Becquerel, C. R. Acad. Sci. 125, 679 (1897), as quoted in arXiv:1502.06151 ('V = (e lambda/2mc) dn/dlambda') and arXiv:1908.08120 (owner's Uploads/12_arxiv-tabletop-classic-experiments/faraday-rotation)"
+  - "H. A. Lorentz, The Theory of Electrons (1909; 2nd ed. 1916 in the owner's Uploads/21_archive-org-history-of-physics-computing), chapter IV"

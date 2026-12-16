@@ -24,6 +24,8 @@ shows how much of the board this one theory covers and where it stops.
 - **No spin.** Asked for the gyromagnetic ratio of a magnet, this theory says 1 (currents of orbiting
   charges), and the measurement says 2 for iron and gadolinium. The row does not borrow the status quo's
   answer, which uses spin; the wrong classical answer is shown under `classical-orbital-magnetism`.
+- **Faraday rotation.** The row declines, as the status quo does. The classical electron theory does have
+  an answer, Becquerel's formula, which is 20 % to 40 % too high; it is shown under `lorentz-electron-theory`.
 - **No quantum.** Atoms, spectra, the photoelectric effect, blackbody radiation, the stability of matter:
   out of scope, and historically the places where it failed.
 - **No gravity.** Free fall and gravitational waves, which sit in the status quo's Lorentz module, are not

@@ -34,3 +34,9 @@ observables:
     module: modules/classic_em.py
     from: ["charge quantization: the hypercharge assignments of the Standard Model (proton +e, electron -e, neutron 0)", "additivity of charge"]
     note: protons minus electrons.  Exact neutrality is assumed, not derived.
+  magnetooptic.verdet_constant:
+    status: derived
+    module: modules/classic_em.py
+    note: >
+      out of scope: the Verdet constant of a glass is taken from measurement; the classical dispersion formula
+      misses a material factor (the magneto-optic anomaly) that is not computed here

@@ -75,3 +75,11 @@ observables:
     borrows: status-quo
     from: ["cathode rays are electrons", "Lorentz force in uniform fields over the length of the plates"]
     note: "borrowed unchanged from theories/status-quo (modules/eras_electromagnetism.py)"
+  magnetooptic.verdet_constant:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    note: >
+      out of scope, as for the status quo (borrowed unchanged from modules/classic_em.py, which declines): a part
+      of the status quo answers only with the status quo's calculations.  The classical electron theory's own
+      answer, Becquerel's formula, is the row lorentz-electron-theory, and it fails.

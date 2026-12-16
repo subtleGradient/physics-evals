@@ -1,0 +1,33 @@
+# Measured Verdet constants of two glasses at several wavelengths, from two papers supplied by the owner.
+# Rows are kept as pdftotext prints them.
+sf57:
+  source_file: 12_arxiv-tabletop-classic-experiments/faraday-rotation/Verdet-GE180-glass_triple-modulation_1502.06151.pdf
+  text: pdftotext-layout
+  cite: "arXiv:1502.06151, 'Verdet constant of GE-180 glass by a triple modulation technique' (file name as supplied), Table I"
+  where: "Table I, p.3: SF57 flint glass, air correction applied; errors statistical then systematic"
+  unit: {printed: "λ (nm) VSF 57 (×10−5 rad/(G·cm)) Vpyrex (×10−6 rad/(G·cm))", scale_to_rad_per_tesla_metre: 10.0, what: "1e-5 rad/(G cm) = 10 rad/(T m)"}
+  glass_file: refractiveindex/schott_SF57.yml
+  rows:
+    - {wavelength_nm: 632, verdet: 2.0259, stat: 0.0004, syst: 0.005, printed: "632 2.0259 ± 0.0004 ± 0.005"}
+    - {wavelength_nm: 773, verdet: 1.13, stat: 0.01, syst: 0.003, printed: "773 1.13 ± 0.01 ± 0.003"}
+    - {wavelength_nm: 1500, verdet: 0.239, stat: 0.005, syst: 0.0007, printed: "1500 0.239 ± 0.005 ± 0.0007"}
+    - {wavelength_nm: 1547, verdet: 0.2298, stat: 0.0006, syst: 0.0006, printed: "1547 0.2298 ± 0.0006 ± 0.0006"}
+fused_silica:
+  source_file: 12_arxiv-tabletop-classic-experiments/faraday-rotation/Verdet-olive-oil-dispersion_1908.08120.pdf
+  text: pdftotext-layout
+  cite: "arXiv:1908.08120, 'Measuring the Faraday effect in olive oil using permanent magnets and Malus' law', Table B1"
+  where: "Table B1, p.11: the UV fused quartz glass of the cuvette, about 20 C; wavelengths +- 0.1 nm"
+  unit: {printed: "Wavelength ± 0.1 (nm) Verdet coefficient (deg T−1 m−1 )", what: "degrees per tesla per metre"}
+  glass_file: refractiveindex/SiO2_Malitson.yml
+  authors_doubt: {printed: "The exception is the data point corresponding to 796.2 nm", where: "Appendix B: 'far from the models and has a large error. We believe this may be due to the polarizers being unsuited to the near-IR region.'"}
+  rows:
+    - {wavelength_nm: 405.4, verdet: 540, sigma: 16, printed: "405.4 540 ± 16"}
+    - {wavelength_nm: 446.6, verdet: 431, sigma: 5, printed: "446.6 431 ± 5"}
+    - {wavelength_nm: 518.8, verdet: 293, sigma: 13, printed: "518.8 293 ± 13"}
+    - {wavelength_nm: 637.8, verdet: 196, sigma: 11, printed: "637.8 196 ± 11"}
+    - {wavelength_nm: 659.2, verdet: 181, sigma: 2, printed: "659.2 181 ± 2"}
+    - {wavelength_nm: 681.8, verdet: 190, sigma: 30, printed: "681.8 190 ± 30"}
+    - {wavelength_nm: 796.2, verdet: 370, sigma: 50, printed: "796.2 370 ± 50"}
+# Not used: the olive oil of the same paper (Table 1, seven wavelengths, better errors) and the Pyrex, GE-180
+# and air of the other: no dispersion formula for those materials is in the owner's files.
+olive_oil_not_used: {source_file: 12_arxiv-tabletop-classic-experiments/faraday-rotation/Verdet-olive-oil-dispersion_1908.08120.pdf, text: pdftotext-layout, printed: "659.2 192 ± 1"}

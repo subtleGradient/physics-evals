@@ -1,0 +1,56 @@
+id: electromagnetism/faraday-rotation
+title: Rotation of the plane of polarization of light in glass by a magnetic field, against wavelength (SF57 flint glass and fused silica)
+question: >
+  Light of the given wavelengths passes through a glass along a magnetic field.  The glass's refractive
+  index has been measured over the spectrum and is summarized by a dispersion formula with a few resonances,
+  n^2 = 1 + sum of B_i lambda^2 / (lambda^2 - lambda_i^2).  By what angle is the plane of polarization
+  turned per unit field and per unit length at each wavelength (the Verdet constant)?
+observable: magnetooptic.verdet_constant
+era: electric
+era_note: Faraday found the rotation in 1845; Becquerel's formula of 1897 tied it to the dispersion of the glass through the electron's charge-to-mass ratio, the first link between light and the electron.
+inputs:
+  material: the glass (a label)
+  wavelength_m: wavelengths of the light in vacuum, m (array)
+  sellmeier_strengths: the dimensionless strengths B_i of the resonances in the measured dispersion formula (array)
+  sellmeier_resonance_wavelengths_m: the resonance wavelengths lambda_i, m (array; two lie in the ultraviolet, one in the infrared)
+outputs:
+  verdet_rad_per_t_m:
+    unit: rad T-1 m-1
+    meaning: Verdet constant at each wavelength; positive when the rotation has the sense of the current that makes the field, as in these glasses
+    prior: {kind: loguniform, lo: 0.01, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: The prior spans air-like to terbium-glass-like rotations, five decades.
+probes:
+  jitter: {inputs: [wavelength_m, sellmeier_strengths, sellmeier_resonance_wavelengths_m], rel: 0.01, cases: 2}
+data:
+  - path: data/classic-experiments/verdet_constants.yaml
+    sha256: 4039cb67929e66aaa70199bf0ef3dea17e9ddc94312472920a5a25ede2f96926
+    source: "typed from arXiv:1502.06151 Table I and arXiv:1908.08120 Table B1 (owner's files under Uploads/12_arxiv-tabletop-classic-experiments/faraday-rotation); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "arXiv:1502.06151 (SF57, four wavelengths); arXiv:1908.08120 (fused-quartz cuvette, seven wavelengths)"
+  - path: data/classic-experiments/refractiveindex/schott_SF57.yml
+    sha256: 223d15ca596a22287189c5ea450b8ddbaee51a355d42f3f8005999aa93582ded
+    source: "refractiveindex.info database (CC0), database/data/specs/schott/optical/SF57.yml, copied unchanged from the owner's Uploads/02_refractiveindex-info-optical-constants"
+    cite: SCHOTT Zemax catalog 2017-01-20b, as distributed by refractiveindex.info
+  - path: data/classic-experiments/refractiveindex/SiO2_Malitson.yml
+    sha256: c587670f397241ecb93a1af3279d6fe7ed67888e587e399074b0eab729c92b52
+    source: "refractiveindex.info database (CC0), database/data/main/SiO2/nk/Malitson.yml, copied unchanged from the owner's uploads"
+    cite: "I. H. Malitson, J. Opt. Soc. Am. 55, 1205 (1965), as distributed by refractiveindex.info"
+theory_laden:
+  - "The dispersion formula is a fit to measured indices by the glass maker (SF57) or by Malitson (fused silica),
+    with resonance positions that are fitting parameters, not observed lines.  The samples whose rotation was
+    measured are other pieces of glass: a commercial SF57 block, and the wall of a 'UV fused quartz' cuvette
+    taken to be Malitson's fused silica."
+  - "Errors as published: statistical and systematic added in quadrature for SF57 (0.2 % to 2 %), the paper's
+    single error for the cuvette (1 % to 16 %).  The authors of the cuvette measurement doubt their own point at
+    796.2 nm ('may be due to the polarizers being unsuited to the near-IR'); it is kept, because dropping a
+    point its authors printed would be our selection."
+  - "Temperature near 20 C in both; the dispersion formulas are for 20 C."
+  - "The sign convention: both glasses are diamagnetic and rotate in the positive sense; the papers give magnitudes."
+status_quo_note: >
+  The status quo declines: the rotation of a real glass is the classical value times a material factor of
+  0.6 to 0.8 (the magneto-optic anomaly) that needs the electronic structure of the glass and is not
+  computed here.  The classical value is the row lorentz-electron-theory: Becquerel's formula,
+  (e/2mc) times the wavelength times the electronic part of the dispersion.  It is 20 % to 40 % too high at
+  every wavelength and fails by hundreds of standard errors on SF57.

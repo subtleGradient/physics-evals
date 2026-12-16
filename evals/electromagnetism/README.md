@@ -20,6 +20,7 @@ has one row in the table below; add rows at the end.
 | [sagnac-earth-rotation](sagnac-earth-rotation/README.md) | `light.sagnac_beat_frequency` | GINGERINO ring laser, mean beat over 70 days of 2019 (arXiv:2003.11819) | 1 | yes |
 | [charge-neutrality](charge-neutrality/README.md) | `charge.net_charge_of_matter` | acoustic resonator filled with SF₆ (arXiv:1102.2766) | 1 (+3 unscored ions) | yes; a null test with the number of electrons as handle |
 | [michelson-morley](michelson-morley/README.md) | `lorentz.light_speed_anisotropy` (the observable of the Lorentz pack) | Michelson and Morley 1887; Morley and Miller 1907: the authors' bounds on the fringe displacement | 2 | yes (three rows named under `selected_for`) |
+| [faraday-rotation](faraday-rotation/README.md) | `magnetooptic.verdet_constant` | Verdet constants of SF57 (arXiv:1502.06151) and fused silica (arXiv:1908.08120) with the glasses' Sellmeier formulas (refractiveindex.info) | 2 (4 and 7 wavelengths) | yes; the status quo declines, the classical electron theory fails |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
@@ -31,6 +32,22 @@ Maxwell-Lorentz electrodynamics with special relativity, and so the status quo: 
 that established it, chosen because rivals of their day gave other numbers. The rivals are on the board as
 historical rows and are expected to fail where history says they failed. Where the historical data
 favoured the theory now held to be wrong, the eval says so and is shown without being counted.
+
+## What could not be built (classic experiments)
+
+- **The Hall effect.** Hall's paper of 1879 is in the owner's files. Its one table gives the current through
+  the gold leaf, the field, and the current through a galvanometer joined across the leaf, for five
+  settings. Neither the resistance of the galvanometer circuit nor the thickness of the leaf is given, so
+  no Hall voltage and no Hall coefficient follow from it, and the sign is stated in words only. What remains
+  is the law that the effect is proportional to current times field, which Hall himself calls "hastily and
+  roughly" established (his quotients scatter by 8 %); an eval of it would have to take its errors from its
+  own residuals and could not fail. A table of measured Hall coefficients of metals would make the real eval
+  (sign and size from the density of carriers, with the positive sign of zinc and beryllium as the failure
+  of the free-electron answer).
+- **The Einstein-de Haas experiment itself**, and Barnett's later precise values: see `barnett/README.md`.
+- **Miller's positive ether drift**: see `michelson-morley/README.md`.
+- **Bucherer's and later measurements of e/m against speed**, which reversed Kaufmann: not in the files.
+- **Fractional-charge searches**: see `charge-neutrality/README.md`.
 
 ## Known weaknesses of the pack
 

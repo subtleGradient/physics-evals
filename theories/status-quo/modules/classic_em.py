@@ -117,3 +117,15 @@ def net_charge_of_matter(inputs, ctx):
     charge = (PROTON_CHARGE_OVER_E * inputs["protons"] + NEUTRON_CHARGE_OVER_E * inputs["neutrons"]
               + ELECTRON_CHARGE_OVER_E * inputs["electrons"])
     return {"net_charge_over_e": charge}
+
+
+# ---------------------------------------------------------------- magneto-optics
+
+@observable("magnetooptic.verdet_constant")
+def verdet_constant(inputs, ctx):
+    """Declined.  The classical formula (Becquerel's, the row lorentz-electron-theory) gives the
+    rotation of a glass from its dispersion only up to a factor, the magneto-optic anomaly, which
+    depends on how the levels of the glass's electrons split in a field.  Working physics takes that
+    factor from measurement of each material."""
+    raise Abstain("the Verdet constant of a glass is taken from measurement: the classical dispersion formula "
+                  "misses a material factor (the magneto-optic anomaly) that is not computed here")

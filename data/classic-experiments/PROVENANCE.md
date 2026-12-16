@@ -23,6 +23,9 @@ docs/PROCESS.md requires.
 | `neutrality_2011.yaml` | arXiv:1102.2766, p.2 (definitions, Table I) and p.13 (result) | q = (−0.1 ± 1.1)e-21; the SF₆ row of Table I; four other limits (not scored) | typed from `pdftotext -layout` |
 | `boys_1895.yaml` | Boys, Phil. Trans. A 186, 1 (1895), pp.62 and 69 | G·Δ = 36.7970e-8, the adopted Δ = 5.5270 and G = 6.6576e-8, his statement of error | typed from the OCR text; **each entry read on the page image** (PDF pages 62, 69), because the OCR garbles Δ, decimal points and exponents |
 | `ether_drift_interferometers.yaml` | Michelson and Morley, Am. J. Sci. 34, 333 (1887), pp.340-341; Morley and Miller, Science 25, 525 (1907); Michelson 1881 (conclusion only) — Wikisource HTML | expected displacements (0.4 and 1.53 fringes), the authors' bounds (1/20, 1/40; 1/80), (v/V)² = 1e-8 | typed |
+| `verdet_constants.yaml` | arXiv:1502.06151 Table I (SF57); arXiv:1908.08120 Table B1 (fused-quartz cuvette) | Verdet constants with errors at 4 and 7 wavelengths | typed from `pdftotext -layout` |
+| `refractiveindex/schott_SF57.yml`, `refractiveindex/SiO2_Malitson.yml` | refractiveindex.info database (CC0), `database/data/specs/schott/optical/SF57.yml` and `database/data/main/SiO2/nk/Malitson.yml` in the owner's `Uploads/02_refractiveindex-info-optical-constants` | Sellmeier coefficients | copied unchanged (sha256 in the eval); read by `build.py`, not retyped |
+| (not made into data) | Hall, Am. J. Math. 2, 287 (1879), p.291 | five rows of strip current, field and galvanometer current | read on the page image; not typed, because no eval could be built from them (see the electromagnetism pack README) |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 
