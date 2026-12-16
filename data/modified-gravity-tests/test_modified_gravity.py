@@ -84,6 +84,20 @@ class Targets(unittest.TestCase):
         self.assertTrue(4e-3 < per_eta < 8e-3, per_eta)
 
 
+    def test_perihelion_residuals_are_not_centred_on_zero(self):
+        cases = {c["id"]: c for c in evalspec.load("dynamics/solar-system-perihelion-residuals").cases}
+        old = {c["id"]: c for c in evalspec.load("dynamics/solar-system-extra-acceleration").cases}
+        self.assertEqual(set(cases), set(old))
+        for name, new in cases.items():
+            # the same half-widths as the zero-centred eval, to the two digits the sources print
+            self.assertAlmostEqual(new["sigma"]["extra_acceleration_m_s2"] / old[name]["sigma"]["extra_acceleration_m_s2"], 1.0, delta=0.05)
+            self.assertNotEqual(new["targets"]["extra_acceleration_m_s2"], 0.0)
+        chi2 = sum((c["targets"]["extra_acceleration_m_s2"] / c["sigma"]["extra_acceleration_m_s2"]) ** 2 for c in cases.values())
+        self.assertAlmostEqual(chi2, 1.59, delta=0.02)                     # zero against the six fitted values
+        # a positive supplementary advance is an outward push in the pack's convention
+        self.assertLess(cases["mercury"]["targets"]["extra_acceleration_m_s2"], 0.0)
+
+
 class Rankings(unittest.TestCase):
     def test_large_extra_dimensions_fail_and_the_warped_one_passes(self):
         self.assertEqual(verdict("add-large-extra-dimensions", "gravity/inverse-square-short-range"), "FAIL")
@@ -104,6 +118,16 @@ class Rankings(unittest.TestCase):
     def test_lhaaso_excludes_a_linear_planck_scale_dispersion(self):
         self.assertEqual(verdict("status-quo", "lorentz/vacuum-dispersion-lhaaso"), "PASS")
         self.assertEqual(verdict("lqg-linear-dispersion", "lorentz/vacuum-dispersion-lhaaso"), "FAIL")
+
+    def test_perihelion_residuals_rank_as_the_zero_centred_version_does(self):
+        self.assertEqual(verdict("status-quo", "dynamics/solar-system-perihelion-residuals"), "PASS")
+        self.assertEqual(verdict("mond-simple-mu", "dynamics/solar-system-perihelion-residuals"), "FAIL")
+
+    def test_the_superfluid_and_conformal_rows_on_the_local_tests(self):
+        self.assertEqual(verdict("superfluid-dark-matter", "dynamics/solar-system-quadrupole"), "PASS")
+        self.assertEqual(verdict("conformal-gravity", "dynamics/solar-system-quadrupole"), "PASS")
+        result, _ = run.run_cell(theory_module.load_manifest("superfluid-dark-matter"), evalspec.load("galaxies/wide-binaries"), probes=False)
+        self.assertEqual(result["score"]["all"]["verdict"], "FAIL")
 
     def test_mog_falls_off_beyond_its_range(self):
         self.assertEqual(verdict("mog-stvg", "galaxies/lensing-circular-velocity"), "FAIL")

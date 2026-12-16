@@ -20,5 +20,5 @@ scans; no OCR was involved.
 What was typed by the same context that wrote the evals; an independent reviewer re-reads it.
 
 `python3 -m unittest discover -s data/modified-gravity-tests -p "test_*.py"` runs the typed-number check, the
-comparison of `theories/mond/modules/external_field.py` with the published tables, the targets of the five evals
-against what their READMEs state, and the rankings the evals exist to produce (12 tests, about half a minute).
+comparison of `theories/mond/modules/external_field.py` with the published tables, the targets of the six evals
+against what their READMEs state, and the rankings the evals exist to produce (15 tests, about half a minute).
