@@ -218,3 +218,27 @@ corrected out-of-sample sentence; the first screen apart from O1 and O2.
 
 ---
 Read at commit 6485761 (final run of the second session) with 87cb657 on top. Batches 1 to 12 as sent are in [out/](out/) (audit2_batch*.txt); outputs of the scripts on the final results are audit2_*.txt in the same folder.
+
+## Addendum, 17:12 PST: re-read at fbb7dd7
+
+After this report was committed the lead changed the items of batch 12 (fbb7dd7, "One rule for what a row
+adds, on both panels; findings and journal as the reviewer would sign them"). I re-read
+`scoreboard/FINDINGS.md`, the sections "The numbers of the final run" and "Open at the end of the session" of
+journal/0007, `scoreboard/scoreboard.json` and `scoreboard/index.png` at that commit.
+
+- **O1 is closed.** Both panels now use one rule: a cell adds only if it is the row's own, not borrowed, not
+  flagged, passes (or, for closeness, is at least in tension), and stands where the status quo is silent or does
+  worse. Both captions read "Frontier: starobinsky-inflation, status-quo". Closeness added, from the JSON:
+  `starobinsky-inflation` 0.19%; `mond`, `fluid4d`, the fork and `verlinde-emergent` 0.12% each (the one
+  weak-lensing cell); the original `asymmetric-tensor` 0.10%; every other real theory nothing. Own firm passes
+  the status quo lacks: `mond` 1, `starobinsky-inflation` 1, nobody else. Bohr, TeVeS and the polarizable
+  vacuum are no longer named on a frontier.
+- **O2 is closed.** The four sentences of the findings box read as proposed (M1 to M4), with "Neither is a row
+  built here" added to the sentence on the two own firm passes. One number in it is mine and is loose: "original:
+  8 worse of 14" should be "8 worse of the 13 that differ (and one more where the status quo is silent)".
+- **O3 is closed.** journal/0007 has the corrected coupling, "every number typed from those PDFs", the
+  collaborator's supernova distance law among what survives of his model, and the two lines I asked for under
+  "Open" (fixes not reviewed line by line; the collaborator not asked about T(z) = T₀).
+- **Still open:** O4 (I did not read the new harness code, only its output), O5, O6, O7, O8.
+
+The first screen at fbb7dd7 says, in its first words, "No row is unified", and I would sign it.
