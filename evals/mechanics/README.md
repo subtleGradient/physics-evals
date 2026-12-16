@@ -46,3 +46,27 @@ fails every theory alike.
 - See each eval's README. Entries below are added by the eval's author.
 - `hist-kepler-third-law` and `hist-moon-test` are the comparisons Newton printed himself, with the astronomers he chose; their errors are built from the replicates he prints and are generous. They show which theories of 1687 join the sky to the ground (the Cartesian vortex fails the first and has no answer to the second); they do not test Newton at modern precision.
 - `hist-pendulum-collisions` tests only the bookkeeping of motion in three round examples; it exists so that rigid-body engines have a measured question to answer by simulation, and so that a rule of impact without signs can fail. Not counted.
+- `hist-jupiter-oblateness` (second pass) leaves the planet's interior to the theory, and the data accept any
+  coefficient from 0.53 to 0.85 where theories of a fluid planet can say 0.50 to 1.25: a row that picks a
+  density law is choosing with the answer in view. The status quo's cell is `postulated` (polytrope of index
+  1) and `selected`. The bias of the seventeenth-century satellite distances (a fifth in every prediction) is
+  larger than the error; the eval's README carries the verdicts with the modern distance.
+
+## Found in the second pass and not built
+
+- **The seconds pendulum at different latitudes** (*Principia*, Book III, Prop. XX). The text prints
+  Newton's computed table and these observations of the shortening against Paris (3 feet 8 5/9 lines): Richer
+  at Cayenne, 1¼ line; Varin and des Hayes at Goree, 2 lines, and at Guadeloupe and Martinico, 3 feet 6½
+  lines; des Hayes at Cayenne and Granada "a small matter less than" 6½, at St Christophers 6¾, at St Domingo
+  7 lines; Feuillé at Puerto Bello 5 7/12 ("the observation was faulty") and at Martinico 5 10/12; Couplet at
+  Lisbon 2½ and at Paraiba 3⅔ lines shorter ("so gross, that we cannot confide in them"); with the latitudes.
+  Reduced to the equator these run from 1.3 to 3.1 lines where a uniform Earth gives 1.09 (Newton's number),
+  and, from memory and unchecked, the real Earth about 1.3. Newton trusts only Richer, whose value has no
+  printed replicates; the others disagree among themselves by more than the effect that separates the
+  theories, and Newton suspects the heat of the torrid zone. A counted eval would need a rule for which
+  observers to keep, chosen with the answers in view; and, as with Jupiter, the Earth's interior would be the
+  theory's to postulate. Not built.
+- **The degrees of the meridian** (Prop. XIX: Norwood 57300, Picart 57060, Cassini 57061 toises) are three
+  measurements of one arc at nearly one latitude and decide nothing about the figure.
+- **The tides** (Props. XXXVI-XXXVII) are argued from two harbours with Newton's own adjustment of the
+  Moon's force; no table of replicates.

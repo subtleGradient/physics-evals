@@ -63,6 +63,22 @@ favoured the theory now held to be wrong, the eval says so and is shown without 
 - **Bucherer's and later measurements of e/m against speed**, which reversed Kaufmann: not in the files.
 - **Fractional-charge searches**: see `charge-neutrality/README.md`.
 
+### Found in the second pass over the historical books and not built (pk-eras2)
+
+- **Faraday's electro-chemical equivalents** (*Experimental Researches*, series VII, §§ 791-819, Gutenberg
+  text). Printed, against water = 9: tin 57.9 in one experiment and 58.53 as the mean of four, then 59 with a
+  tin anode (the chemical equivalent of his day: 57.9 or 58); lead 100.85 as the mean of three on the
+  chloride, 101.29 on the borate, 101.5 and 103.5 with a lead anode (chemical equivalent 103.5), and four
+  values that he discards with reasons (93.17 on the oxide; 75.46, 73.45 and 89.04 on the iodide). The
+  status quo's answer would be the chemical equivalent returned, as in the two thermal evals on N e. The
+  verdict depends on which determinations are kept (lead without the discarded four: 101.8 ± 0.6 against
+  103.5, about 3 σ low, which Faraday puts down to gas dissolved in his volta-electrometer), so any rule would
+  be chosen with the answer in view. It would be shown, not counted. Not built for lack of time.
+- **Michelson's hundred observations of 1879** (Gutenberg text) give one number, the velocity of light in
+  air, with his own error. A theory on this board either takes the velocity of light as a constant or gets
+  it from the electrical units, which `hist-light-speed-from-units` already asks; the hundred observations
+  would be one more optical value on the target side of that eval (its author's to add), not a new question.
+
 ## Known weaknesses of the pack
 
 - See each eval's README. Entries below are added by the eval's author.
