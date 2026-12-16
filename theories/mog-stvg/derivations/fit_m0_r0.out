@@ -1,0 +1,13 @@
+start M0 = 9.60e+11, r0 = 13.92:  M0 = 8.1373e+11 Msun, r0 = 17.554 kpc, chi2/n = 8.896
+start M0 = 2.51e+11, r0 = 7.08:  M0 = 8.1378e+11 Msun, r0 = 17.554 kpc, chi2/n = 8.896
+start M0 = 3.16e+12, r0 = 25.12:  M0 = 8.1363e+11 Msun, r0 = 17.554 kpc, chi2/n = 8.896
+start M0 = 1.00e+13, r0 = 63.10:  M0 = 8.1376e+11 Msun, r0 = 17.554 kpc, chi2/n = 8.896
+dev cases: 104, points: 1910
+best fit (dev): M0 = 8.1378e+11 Msun, r0 = 17.554 kpc, chi2/n = 8.896
+values recorded in theory.yaml (fewest digits within Delta chi2 = 1): M0 = 8.140e+11 Msun, r0 = 17.6 kpc
+chi2/n with recorded                     on dev     = 8.896  (1910 points)
+chi2/n with recorded                     on holdout = 7.119  (790 points)
+chi2/n with printed, Eq. 59 (galaxies)   on dev     = 9.654  (1910 points)
+chi2/n with printed, Eq. 59 (galaxies)   on holdout = 8.467  (790 points)
+chi2/n with printed, Eq. 60 (dwarfs)     on dev     = 11.693  (1910 points)
+chi2/n with printed, Eq. 60 (dwarfs)     on holdout = 10.373  (790 points)
