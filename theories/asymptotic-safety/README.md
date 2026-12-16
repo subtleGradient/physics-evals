@@ -23,7 +23,7 @@ the fixed point is computed. These cells are identical to the status quo's and f
 
 **`particle/higgs-mass`** (`modules/higgs.py`): the prediction is computed, not typed.
 
-1. Couplings at the scale mu0 = m_t(m_t): v from G_F, g2 and g' from m_W and m_Z at tree level, g3
+1. Couplings at the scale mu0 = m_t(m_t): v from G_F, g2 and g' from alpha, G_F and m_Z at tree level, g3
    from alpha_s(M_Z) by two-loop running, and the top Yukawa coupling from the top pole mass by the QCD
    relation through three loops.
 2. Two-loop Standard-Model renormalization-group equations for g', g2, g3, y_t, lambda from mu0 to
@@ -33,16 +33,18 @@ the fixed point is computed. These cells are identical to the status quo's and f
 
 Result (`python3 theories/asymptotic-safety/derivations/higgs_report.py`):
 
-    m_H = 128.0 +- 6.5 GeV
+    m_H = 128.1 +- 6.5 GeV
       matching of lambda (mu0/2 to 2 mu0)   6.4 GeV
       top mass (+- 0.31 GeV)                0.6 GeV
       alpha_s(M_Z) (+- 0.0009)              0.7 GeV
-      boundary at the reduced Planck mass   0.003 GeV
-    beta_lambda(M_Planck) = 2.5e-5
+      boundary at the reduced Planck mass   0.02 GeV
+    beta_lambda(M_Planck) = -5e-6
 
-The measured value is 125.20 +- 0.11 GeV: the prediction is 2.8 GeV high, inside its own stated
-uncertainty. The second fixed-point statement, that the slope of lambda also vanishes at the Planck
-scale, comes out of the same solution without being imposed (2.5e-5, against 0.02 at the top mass).
+The measured value is 125.20 +- 0.11 GeV: the prediction is 2.9 GeV high, inside its own stated
+uncertainty. On the board the strict verdict is FAIL (the measurement is good to 0.1 GeV, and the
+central value is 24 of those away), with the note "within its own +-: PASS" and a vagueness of about
+half: the stated uncertainty declines to predict half of the bits the measurement has. The second fixed-point statement, that the slope of lambda also vanishes at the Planck
+scale, comes out of the same solution without being imposed (-5e-6, against -0.02 at the top mass).
 
 ## What is honest to claim
 
@@ -51,8 +53,9 @@ scale, comes out of the same solution without being imposed (2.5e-5, against 0.0
   running, two-loop matching: Degrassi et al. 2012, Buttazzo et al. 2013) puts the Higgs mass for
   which lambda vanishes at the Planck scale near 128 to 129 GeV for today's top mass, with an
   uncertainty of about 1 GeV from theory and 1 GeV from the top mass; with those numbers the
-  prediction is about two standard deviations above the measurement. **The cell on the board passes
-  because this implementation's own uncertainty is 6.5 GeV, not because the prediction is exact.**
+  prediction is about two standard deviations above the measurement. **The strict FAIL on the board
+  is the verdict on this truncated calculation's central value; a fair reading of the published
+  prediction is "about two standard deviations high".**
   That the central value here lands close to the state-of-the-art one is partly luck: the matching
   terms left out are individually of the order of 1 to 2 GeV.
 - The 6.4 GeV matching uncertainty is a scale variation by a factor of two each way, fixed before the
@@ -70,7 +73,7 @@ scale, comes out of the same solution without being imposed (2.5e-5, against 0.0
 
 - `dynamics/solar-system-extra-acceleration`: declined; the cosmological constant is a free
   (relevant) parameter of the fixed point.
-- `particle/w-mass`: declined; the W mass is an input of the Higgs calculation here.
+- `particle/w-mass`: declined; the fixed-point condition says nothing about the W mass.
 - Cosmology, galaxies, atoms, nuclei, the other particle evals: not implemented. The scenario adds
   nothing to the Standard Model or Lambda-CDM at these scales. Later work in the same programme claims
   predictions for the top mass (about 171 GeV), the Abelian gauge coupling and the number of fermion

@@ -14,7 +14,9 @@ What is computed here, and to what order.
 
   1. Couplings at the matching scale mu0 = m_t(m_t), the running top mass:
        v      = (sqrt(2) G_F)^(-1/2)                                  tree level
-       g2     = 2 m_W / v,   g' = 2 sqrt(m_Z^2 - m_W^2) / v           tree level (their running from m_Z to mu0 is neglected)
+       g2, g' = e / sin(theta), e / cos(theta), with e^2 = 4 pi alpha and the mixing angle from
+                sin^2 cos^2 = pi alpha / (sqrt(2) G_F m_Z^2)          tree level, alpha at zero momentum;
+                their running to mu0 is neglected (using the measured W mass instead moves m_H by 0.05 GeV)
        g3     from alpha_s(m_Z), a declared measured number, run to mu0 at two loops with five flavours
        y_t    = sqrt(2) m_t(m_t) / v, with m_t(m_t) from the pole mass by the QCD relation through
                 three loops (two loops analytic; the three-loop coefficient is a declared number)
@@ -101,9 +103,12 @@ def solve(ctx, top_pole, alpha_mz, boundary_gev):
     """Returns (m_H from matching at mu0, at mu0/2, at 2 mu0, beta_lambda at the boundary, mu0)."""
     constants = ctx.constants
     v = 1 / math.sqrt(math.sqrt(2) * constants["G_F"])
-    m_z, m_w = constants["m_Z"], constants["m_W"]
+    m_z = constants["m_Z"]
+    electric = math.sqrt(4 * math.pi * constants["alpha"])
+    product = math.pi * constants["alpha"] / (math.sqrt(2) * constants["G_F"] * m_z ** 2)      # sin^2 cos^2 of the mixing angle
+    sine_squared = (1 - math.sqrt(1 - 4 * product)) / 2
     mu0 = running_top_mass(top_pole, alpha_mz, m_z, ctx.parameters["qcd_pole_mass_three_loop"])
-    start = [2 * math.sqrt(m_z ** 2 - m_w ** 2) / v, 2 * m_w / v,
+    start = [electric / math.sqrt(1 - sine_squared), electric / math.sqrt(sine_squared),
              math.sqrt(4 * math.pi * alpha_s_five_flavours(mu0, alpha_mz, m_z)), math.sqrt(2) * mu0 / v]
     span = [math.log(mu0), math.log(boundary_gev)]
 
@@ -141,6 +146,6 @@ def higgs_mass(ctx):
 @observable("particle.mass")
 def particle_mass(inputs, ctx):
     if inputs["particle"] != "H":
-        raise Abstain("only the Higgs mass is predicted by the fixed-point condition; the other masses are inputs")
+        raise Abstain("only the Higgs mass is predicted by the fixed-point condition; the other masses are not")
     mass, sigma, _ = higgs_mass(ctx)
     return {"mass_gev": mass}, {"sigma": {"mass_gev": sigma}}

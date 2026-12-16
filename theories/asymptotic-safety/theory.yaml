@@ -10,7 +10,7 @@ summary: >
   scale, and the Standard Model's running then gives the mass from the measured top mass and gauge
   couplings.  Computed here with two-loop running and tree-level matching, with its own uncertainty.
 command: [python3, main.py]
-constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u, hbar, G, eV, G_F, m_Z, m_W, m_t]
+constants: [c, pc, day, julian_year, m_p, m_n, m_e, m_u, hbar, G, eV, alpha, G_F, m_Z, m_t]
 parameters:
   - name: alpha_s_mz
     value: 0.1180
@@ -53,8 +53,8 @@ observables:
     approximation: >
       two-loop running with tree-level matching of the quartic coupling and no electroweak correction to the
       top Yukawa coupling; the published state of the art is three-loop running with two-loop matching.  The
-      truncation is returned as the theory's own sigma (about 3 GeV).
-    note: Higgs only; abstains for the W, whose mass is an input here
+      truncation is returned as the theory's own sigma (about 6 GeV).
+    note: Higgs only; abstains for the W, which the fixed-point condition does not predict
 references:
   - "M. Shaposhnikov and C. Wetterich, Phys. Lett. B 683, 196 (2010), arXiv:0912.0208: asymptotic safety of gravity and the Higgs boson mass (cited from memory, not on this machine)"
   - "S. Weinberg, in General Relativity: An Einstein Centenary Survey (1979); M. Reuter, Phys. Rev. D 57, 971 (1998) (from memory)"
