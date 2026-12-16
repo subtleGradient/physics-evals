@@ -40,3 +40,5 @@ status_quo_note: >
   that depend on the top-quark mass and weakly on the Higgs mass.  At tree level the relation is off by 0.6 GeV;
   the running of alpha and the top-quark loop bring it within 40 MeV; the complete two-loop calculation (not
   implemented here) gives 80.36 GeV.
+year: 2025
+sectors: [particle]

@@ -74,3 +74,5 @@ status_quo_note: >
   interaction factor b = 1.35 taken from a numerical study.  With the interaction of a uniform fluid
   (velocity hbar/(m d), which is b = 2 in their Eq. 2) the same model gives about 0.52 and 1.57.  Two data
   points cannot be split; there is no holdout.
+year: 2011
+sectors: [quantum]

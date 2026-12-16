@@ -69,3 +69,5 @@ status_quo_note: >
   16.897 deg/yr, 0.38397 ms, 6.150 microseconds, against 16.899323, 0.384045 and 6.162 measured.
   Newtonian gravity with absolute time: no advance, no clock term; scalar gravity: a retreat of one sixth
   and no propagation delay.
+year: 2021
+sectors: [gravity]

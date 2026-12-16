@@ -65,3 +65,5 @@ status_quo_note: >
   General relativity gives 8 GM/c^3 ln(b_far/b_near) plus second-order terms: 90.731 microseconds for the
   geometry asked.  Half of the coefficient comes from the time-time part of the metric and half from the
   curvature of space; a Newtonian corpuscle, which speeds up near the Sun, arrives early instead.
+year: 2002
+sectors: [gravity]

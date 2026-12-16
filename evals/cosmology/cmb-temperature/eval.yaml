@@ -48,3 +48,5 @@ theory_laden:
     stacks average over bins of width 0.05."
   - "Today's temperature is not asked; it is the harness constant T_cmb (COBE/FIRAS).  The eval tests the change
     with redshift."
+year: 2022
+sectors: [cosmology]

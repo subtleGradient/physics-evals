@@ -43,3 +43,5 @@ status_quo_note: >
   which is a consistency test of the model and not a prediction from first principles; it is not implemented.  The
   status-quo theory consumes the top mass as a constant (for the W mass), so the harness refuses it here as
   circular; the honest reading of that cell is "out of scope: fermion masses are inputs".
+year: 2025
+sectors: [particle]

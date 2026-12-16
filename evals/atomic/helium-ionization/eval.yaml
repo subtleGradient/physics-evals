@@ -76,3 +76,5 @@ status_quo_note: >
   The standard calculation (non-relativistic variational energy, finite nuclear mass, relativistic and QED
   corrections through alpha^5 and beyond) agrees with the measurement within its uncertainty.  What the
   status-quo theory of this repository does and how close it gets is in the README.
+year: 2024
+sectors: [quantum]

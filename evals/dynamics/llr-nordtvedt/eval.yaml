@@ -55,3 +55,5 @@ status_quo_note: >
   General relativity: zero; gravitational binding energy falls like everything else (eta = 4 beta - gamma - 3 = 0).
   Brans-Dicke theory: eta = 1/(2 + omega), so the Earth would fall 6e-11 slower for omega = 5.  Nordstrom's
   scalar theory also gives zero (beta = 1/2, gamma = -1).
+year: 2004
+sectors: [gravity]

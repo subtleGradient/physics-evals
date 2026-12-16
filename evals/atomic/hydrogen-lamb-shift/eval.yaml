@@ -78,3 +78,5 @@ status_quo_note: >
   A pure quantum-electrodynamic effect: the Dirac equation with a Coulomb field gives exactly zero.  Full
   QED agrees with the measurements.  The status-quo theory here, truncated as described in
   atomic/hydrogen-levels, gives 1058.04 MHz against 1057.847(9) at n = 2: right to 2e-4 and 20 sigma off.
+year: 2010
+sectors: [quantum, electromagnetism]

@@ -59,3 +59,5 @@ theory_laden:
 status_quo_note: >
   General relativity predicts 1, because light responds to the sum of the two metric potentials and these are
   equal for non-relativistic matter.  Dark matter does not enter: it contributes equally to both masses.
+year: 2009
+sectors: [gravity]

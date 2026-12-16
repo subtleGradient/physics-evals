@@ -51,3 +51,5 @@ status_quo_note: >
   QCD has an approximate flavour symmetry broken by the strange-quark mass.  To first order in the breaking the
   masses obey the Gell-Mann-Okubo formula (equal spacing in the decuplet), good to about 1% for baryons and 3%
   for the eta.  Calculating the masses themselves to a per cent takes lattice QCD, which is not run here.
+year: 2025
+sectors: [particle]

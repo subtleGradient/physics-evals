@@ -76,3 +76,5 @@ theory_laden:
 status_quo_note: >
   As for atomic/hydrogenlike-ionization: the targets are the status quo's own best calculations, so this
   eval measures how far a given implementation or rival is from them, along Z.
+year: 2024
+sectors: [quantum]

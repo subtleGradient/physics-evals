@@ -58,3 +58,5 @@ theory_laden:
 status_quo_note: >
   Lambda-CDM has no law g_obs(g_bar); the relation is a population average over halos.  The status-quo theory
   abstains here rather than invent a galaxy population, and is tested galaxy by galaxy in the rotation-curve evals.
+year: 2017
+sectors: [gravity]

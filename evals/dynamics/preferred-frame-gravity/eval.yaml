@@ -78,3 +78,5 @@ status_quo_note: >
   and the field of a moving body is the Lorentz transform of the field of a body at rest.  Einstein-aether
   theory: alpha_1 = -8(c3^2 + c1 c4)/(2 c1 - c1^2 + c3^2) and a longer expression for alpha_2; with couplings of
   order 0.1 both are of order 0.1 to 1 unless two combinations are tuned to zero.
+year: 2014
+sectors: [gravity]

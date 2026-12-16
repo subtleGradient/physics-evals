@@ -82,3 +82,5 @@ status_quo_note: >
   The status quo cannot fail this eval except through its own truncation: the targets are its own best
   calculation.  The implementation in this repository (leading QED, see atomic/hydrogen-levels) differs
   from them by 5e-10 at Z = 1 growing to 5e-7 at Z = 6, as its omitted alpha (Z alpha)^6 terms predict.
+year: 2024
+sectors: [quantum]

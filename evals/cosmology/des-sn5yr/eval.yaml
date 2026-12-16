@@ -54,3 +54,5 @@ theory_laden:
   - "The luminosity distance is taken as (1 + z_hel) x [transverse distance at z_cmb], as in the
     collaboration's likelihood.  The absolute magnitude (equivalently H0; the release assumes 70) is profiled."
   - "The 194 low-redshift supernovae (CfA, CSP, Foundation) that anchor the diagram are also in Pantheon+."
+year: 2024
+sectors: [cosmology]

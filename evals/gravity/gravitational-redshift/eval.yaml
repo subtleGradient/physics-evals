@@ -59,3 +59,5 @@ status_quo_note: >
   Newtonian limit, the answer is GM/c^2 (1/r_lower - 1/r_upper) to first order.  This eval does not
   distinguish such theories from each other; it distinguishes them from theories in which gravity does
   not act on clocks.
+year: 2018
+sectors: [gravity]

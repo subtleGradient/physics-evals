@@ -65,3 +65,5 @@ status_quo_note: >
   There is no first-principles calculation of all nuclear masses.  Standard practice is a
   macroscopic-microscopic or self-consistent mean-field mass formula with 10 to 30 numbers fitted to these
   very data (rms 0.3 to 0.8 MeV); the five-term liquid drop gives about 3 MeV.
+year: 2020
+sectors: [nuclear]

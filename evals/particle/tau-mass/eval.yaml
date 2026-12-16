@@ -46,3 +46,5 @@ status_quo_note: >
   status-quo theory consumes the tau mass as a constant (for the running of alpha and the leptonic decay rates),
   so the harness refuses it here as circular; the honest reading of that cell is "out of scope: fermion masses
   are inputs".
+year: 2025
+sectors: [particle]
