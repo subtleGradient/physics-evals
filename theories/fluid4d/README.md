@@ -267,7 +267,7 @@ probes), read from `results/fluid4d/`.
    `galaxies/lensing-circular-velocity`; not counted: one survey, one count). `mond` with
    its fitted a₀ reads PASS (1.75) and TENSION (2.40) on the same two. The difference
    between the two rows is the zero point, that is a₀: the function is the same, and a₀
-   computed from Λ (8.9 × 10⁻¹¹ m/s²) is lower than the fitted one. The SPARC cells cannot
+   computed from Λ (8.9 × 10⁻¹¹ m/s²) is lower than `mond`'s fitted 1.1 × 10⁻¹⁰. The SPARC cells cannot
    show this because the response law was fitted to SPARC. Nothing was retuned after
    seeing these numbers.
 3. **Most of what the model says is another row's answer.** Of its 37 answers on
