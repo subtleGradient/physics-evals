@@ -1,6 +1,17 @@
 # The evals from the original literature of the earlier ages (evals/*/hist-*, evals/thermal, evals/devices).
-# Owner: pk-eras.  Additive: modules/eras_*.py.  No constants and no parameters unless an entry says so.
+# Owner: pk-eras.  Additive: modules/eras_*.py.  The cathode-ray answers consume c, m_e and e; the rest need no constant.
+constants: [c, m_e, e]
 observables:
+  cathode_rays.magnetic_rigidity:
+    status: derived
+    module: modules/eras_electromagnetism.py
+    from: ["cathode rays are electrons", "Lorentz force", "relativistic momentum of a particle of given kinetic energy"]
+    note: H rho = p / e with p^2 = 2 m T (1 + T / 2 m c^2); the measured m_e and e are consumed
+  cathode_rays.equal_deflexion_angle:
+    status: derived
+    module: modules/eras_electromagnetism.py
+    from: ["cathode rays are electrons", "Lorentz force in uniform fields over the length of the plates"]
+    note: theta = (e/m) H^2 l / (gamma F) with v = F/H; the measured m_e and e are consumed
   orbit.distances_from_periods:
     status: derived
     module: modules/eras_mechanics.py

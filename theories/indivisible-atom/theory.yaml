@@ -1,0 +1,34 @@
+name: indivisible-atom
+version: "0.1"
+kind: historical
+summary: >
+  The atom of the chemists before 1897: matter is made of atoms that are not divided, and electricity is
+  carried through liquids and gases by charged atoms, one atom of electricity on each monovalent ion
+  (Dalton; Faraday's laws as read by Helmholtz and Stoney).  The lightest carrier of charge is then the
+  hydrogen ion.  Kept as the expectation that Thomson's cathode-ray measurements overturned by a factor
+  of a thousand.  It answers the two cathode-ray evals and nothing else.
+command: [python3, main.py]
+constants: [m_p, e]
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "charged atoms moving under Newton's laws and the electromagnetic force (the assumption Thomson tests in 'Cathode Rays', 1897, pp. 302-310)"}
+  faster_than_light_signals: {value: not-addressed, because: "a statement about the carriers of charge"}
+observables:
+  cathode_rays.magnetic_rigidity:
+    status: derived
+    module: modules/carriers.py
+    from: ["atoms are not divided", "each monovalent ion carries one atom of electricity (Faraday's laws)", "Newton's second law with the magnetic force on a moving charge"]
+    note: >
+      H rho = sqrt(2 (m/e) W/Q) with the hydrogen ion in every gas, the most favourable case.  The modern
+      proton mass and elementary charge stand for the electrochemical equivalent of hydrogen (1.04e-4 g per
+      electromagnetic unit; Thomson quotes 1e-4).
+  cathode_rays.equal_deflexion_angle:
+    status: derived
+    module: modules/carriers.py
+    from: ["as above", "electric and magnetic deflexion of a charged particle between plates"]
+    note: theta = (e/m) H^2 l / F with the hydrogen ion
+references:
+  - "J. J. Thomson, Cathode Rays, Phil. Mag. 44, 293 (1897), p. 310 (Wikisource transcription, Uploads/20_wikisource-original-papers/Cathode_Rays.html): the value 1e-4 for the hydrogen ion, and the alternatives he weighs"
+  - "M. Faraday, Experimental Researches in Electricity, Seventh Series (1834), arts. 822-836 (Project Gutenberg ebook 14986): electro-chemical equivalents"
+  - "H. von Helmholtz, Faraday Lecture, J. Chem. Soc. 39, 277 (1881) (not on this machine; cited from memory)"
