@@ -17,7 +17,7 @@ records not only how close each answer is but how it was produced.**
     ./pe scan                      # numbers a theory carries that equal a number it is scored on
 
 The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the last full run. Per-case results go to
-`results/`, which is not tracked (about 150 MB for a full run); `./pe run` regenerates it.
+`results/`, which is not tracked (about 190 MB for a full run); `./pe run` regenerates it.
 
 ## The idea in five lines
 
@@ -78,7 +78,7 @@ What is on it:
 - **Published alternatives**: MOND, TeVeS, Verlinde's emergent gravity, superfluid dark matter,
   Einstein-aether, Brans–Dicke, a Chaplygin gas, R_h = ct, a polarizable vacuum, conformal gravity,
   w0wa dark energy, Starobinsky inflation, string theory, loop quantum gravity, asymptotic safety,
-  supersymmetry, the Koide relation, tri-bimaximal mixing. Each is scored on what it predicts for
+  supersymmetry, the Koide relation, the multiple-point principle, tri-bimaximal mixing. Each is scored on what it predicts for
   these evals and is out of scope elsewhere.
 - **The continuum models**: a minimal extraction of the Asymmetric Metric-Tensor model with permalinks
   to its manuscripts, untouched; `asymmetric-tensor-fork`, a fork of it made here and not endorsed by
