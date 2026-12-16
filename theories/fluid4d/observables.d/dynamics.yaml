@@ -4,6 +4,7 @@
 constants: [c, pc, day, julian_year]
 borrows: {status-quo: [modules/dynamics.py]}
 observables:
+  gw.potential_delay: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo, note: "waves of the medium and light travel on the same cone, so a potential delays both alike"}
   gw.speed: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo}
   orbit.anomalous_acceleration: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo, note: "the Schwarzschild-de Sitter term of the equilibrium tension; the response term of version 0.4 went with P6"}
   binary.orbital_decay: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo}

@@ -16,10 +16,18 @@ n_s = 1 - 2/N and r = 12/N^2.  (The formulas are machine-checked in derivations/
 """
 import math
 
+import numpy as np
 from pe_theory import borrow, observable
 from scipy.optimize import brentq
 
 borrow("status-quo", "modules/cosmology.py", exclude=["cosmo.primordial_spectrum"])
+
+
+@observable("cosmo.time_dilation")
+def time_dilation(inputs, ctx):
+    # P1 with P5: a homogeneous medium expands by one scale factor, and a signal on its cone (P4) is stretched
+    # by the same ratio of scale factors as its wavelength: every interval at the source is seen 1 + z longer.
+    return {"duration_ratio": 1.0 + np.asarray(inputs["z"], dtype=float)}
 
 
 def field_at(efolds):
