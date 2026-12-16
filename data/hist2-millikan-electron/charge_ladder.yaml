@@ -1,0 +1,23 @@
+# Numbers typed from Millikan's The Electron (2nd edition, 1924), chapter IV, Table VII: the charges of one oil drop.
+# Typed by pk-eras2, 2026-12-15, from the Project Gutenberg HTML; every observed charge was then read on the page
+# image of the scan of the first edition (1917), p. 75 (PDF page 94): see PROVENANCE.md.
+# Rows are written "n | 4.917 x n | observed charge" (parse: cells reads the cells after the first); the table
+# prints two such triples side by side, and a row below is one printed line or its right or left half.
+source: >
+  R. A. Millikan, The Electron (University of Chicago Press, 2nd edition, 1924); Project Gutenberg ebook 73297.
+  Chapter IV, Table VII and the paragraphs around it.
+file: 19_gutenberg-history-of-physics-books/Millikan_The-electron-its-isolation-and-measurement-an_pg73297.htm
+extract: html
+numbers:
+  - {id: capture_unit, value: 4.917, printed: "In this table 4.917 is merely a number obtained", where: "after Table VII: 'In this table 4.917 is merely a number obtained precisely as above from the change in speed due to the capture of ions and one which is proportional in this experiment to the ionic charge'"}
+  - {id: row_4_13, value: [19.66, 19.66, 13, 63.92, 63.68], printed: "4 | 19.66 | 19.66 | 13 | 63.92 | 63.68", parse: cells, near: "TABLE VII", window: 400, where: "Table VII: n = 4 (4.917 n, observed charge) and n = 13 (4.917 n, observed charge)"}
+  - {id: row_5_14, value: [24.59, 24.60, 14, 68.84, 68.65], printed: "5 | 24.59 | 24.60 | 14 | 68.84 | 68.65", parse: cells, near: "TABLE VII", window: 400, where: "Table VII: n = 5 and n = 14"}
+  - {id: row_6, value: [29.50, 29.62], printed: "6 | 29.50 | 29.62", parse: cells, near: "TABLE VII", window: 400, where: "Table VII: n = 6 (n = 15 beside it has no observed charge)"}
+  - {id: row_7_16, value: [34.42, 34.47, 16, 78.67, 78.34], printed: "7 | 34.42 | 34.47 | 16 | 78.67 | 78.34", parse: cells, near: "TABLE VII", window: 500, where: "Table VII: n = 7 and n = 16"}
+  - {id: row_8_17, value: [39.34, 39.38, 17, 83.59, 83.22], printed: "8 | 39.34 | 39.38 | 17 | 83.59 | 83.22", parse: cells, near: "TABLE VII", window: 500, where: "Table VII: n = 8 and n = 17"}
+  - {id: row_9, value: [44.25, 44.42], printed: "9 | 44.25 | 44.42", parse: cells, near: "TABLE VII", window: 500, where: "Table VII: n = 9 (n = 18 beside it has no observed charge)"}
+  - {id: row_10, value: [49.17, 49.41], printed: "10 | 49.17 | 49.41", parse: cells, near: "TABLE VII", window: 300, where: "Table VII: n = 10 (right half of the first printed line)"}
+  - {id: row_11, value: [54.09, 53.91], printed: "11 | 54.09 | 53.91", parse: cells, near: "TABLE VII", window: 300, where: "Table VII: n = 11"}
+  - {id: row_12, value: [59.00, 59.12], printed: "12 | 59.00 | 59.12", parse: cells, near: "TABLE VII", window: 300, where: "Table VII: n = 12"}
+  - {id: stated_accuracy_percent, value: 0.5, printed: "with an accuracy greater than one-half of 1 per cent", parse: none, where: "ch. IV, before Table VI: 'the method of measurement used fails to detect the difference between 200 and 201, that is, we cannot measure v2' - v2 with an accuracy greater than one-half of 1 per cent'"}
+  - {id: duration_hours, value: 4, printed: "about four hours", parse: none, where: "after Table VII: 'during the time of observation, about four hours, this drop carried all possible multiples of the elementary charge from 4 to 18, save only 15'"}

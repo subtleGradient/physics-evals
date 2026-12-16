@@ -51,8 +51,10 @@ which gaseous ions and electrolytic ions carry different units of charge.
 
 ## Known weaknesses
 
-- One case. The status quo's answer is the input itself (Ne is the Faraday constant), so the eval tests one
-  equality, at 2.3 %.
+- One case. The status quo's answer **is** the one input (Ne is the Faraday constant), so the eval tests one
+  equality, at 2.3 %. A theory that returns the input unchanged passes; the eval cannot tell a derivation
+  from the assertion (as in `electromagnetism/hist-light-speed-from-units`), and the status-quo cell is
+  rightly marked `selected`.
 - **The scatter of the nine drops is smaller than counting alone allows.** A mean of 1,735 absolute Gaussian
   displacements is good to 1.8 %, and the combination goes as its inverse square: 3.6 %. The rule fixed
   beforehand gives 2.3 %. Either the nine happen to agree better than chance (χ² about 3 for 8 against the

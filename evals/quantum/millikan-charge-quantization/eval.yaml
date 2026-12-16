@@ -1,0 +1,73 @@
+id: quantum/millikan-charge-quantization
+title: "Are the charges on an oil drop whole multiples of the charge of one captured ion?  (Millikan, The Electron, Table VII)"
+question: >
+  One small oil drop is held between the plates of a condenser in air for hours.  Its charge changes from time
+  to time, by friction at the start and then by catching ions from the air.  Two things are measured as speeds
+  of the same drop: its total charge in each state in which it is seen, and the change of charge when it
+  catches a single ion (the smallest change ever seen).  The total charges are divided by that smallest change.
+  The quotients run over a range of many units.  In a perfect measurement, what is the mean square distance of
+  the quotients from the nearest whole numbers?
+observable: charge.drop_ladder_integrality
+era: einstein
+era_note: "the atom of electricity isolated on single drops (Millikan 1909-1913); the question, whether every charge is a whole number of one unit, is older (Faraday's laws of 1834, Stoney's electron of 1891)"
+selected_for: [status-quo, continuous-charge]
+inputs:
+  number_of_states: number of distinct states of charge in which the drop was measured
+  smallest_quotient: the smallest total charge, in units of the charge of one captured ion (approximate; tells how many units the charges span)
+  largest_quotient: the largest total charge, in the same units
+outputs:
+  mean_square_distance_from_whole_numbers:
+    unit: "1"
+    meaning: "mean over the states of (quotient - nearest whole number)^2, for a perfect measurement; between 0 (every charge a whole multiple) and 1/4"
+    prior: {kind: uniform, lo: 0.0, hi: 0.25}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes_note: >
+  No jitter probe.  The answer is a pure number in every theory that has one (zero if charge comes in units of
+  the captured charge; one twelfth if the quotients are spread evenly between whole numbers), and it does not
+  move with the inputs as long as the charges span several units; an 'insensitive' flag would be true of every
+  row and say nothing.  Three off-grid questions are asked: one of them (thirteen charges all below one unit)
+  is a case in which an honest theory of atoms of charge must not answer zero without thought.  Guarded by the
+  answer scan and by reading the sources of the rows that answer.
+data:
+  - path: data/hist2-millikan-electron/charge_ladder.yaml
+    sha256: c6f9d9cc16d248aba1b40312248a163160c095545182a238b958879f3a1917b8
+    source: typed from the Project Gutenberg HTML of the 2nd edition (1924), chapter IV, Table VII; each observed charge read again on the page image of the 1917 first edition, p. 75; checked by data/hist2-millikan-electron/check_typed_numbers.py
+    cite: R. A. Millikan, The Electron (Chicago, 1917; 2nd edition 1924), Project Gutenberg ebook 73297
+theory_laden:
+  - "What is input and what is predicted.  Inputs: how many states, and how many units they span.  Predicted: how
+    far from whole numbers the quotients lie.  The target is computed from fourteen printed numbers: thirteen
+    'observed charges' (sums of a speed of fall and a speed of rise, proportional to the total charge) and the
+    number 4.917, which the book says was 'obtained ... from the change in speed due to the capture of ions'
+    and is proportional in the same way to the charge of one captured ion.  The unit is not fitted to the
+    thirteen charges here; whether Millikan adjusted it with them in view cannot be checked (the captures
+    themselves are not printed for this drop)."
+  - "The whole numbers are the nearest ones.  They coincide with the thirteen that Millikan assigns (4 to 14, 16,
+    17); his assignment is not used."
+  - "That the speed of a drop is proportional to the force on it, whatever its charge, is assumed on the side
+    of the data (Millikan tests it elsewhere in the chapter).  No viscosity, no drop size and no Stokes's law
+    enter: both numbers are speeds of the same drop."
+  - "A measurement is not perfect, so the measured mean square is not zero even if every charge is a whole
+    multiple.  Error model, fixed before any theory was run: the error of the target is the mean square distance
+    that the book's stated accuracy would produce by itself, 0.005^2 x mean(n^2) = 0.0030, from the sentence 'we
+    cannot measure v2' - v2 with an accuracy greater than one-half of 1 per cent', read as one standard
+    deviation of one charge measurement, proportional to the charge.  The measured value is 0.0016, inside it.
+    An error in 4.917 itself displaces the n-th quotient in proportion to n, like the measurement error, and is
+    covered if it is below one-half of 1 per cent."
+  - "The scale matters for the verdict of a row that answers 1/12.  On the scale of the mean square it is 28
+    errors away.  On the scale of the root mean square (0.039 measured, 0.054 allowed by the stated accuracy,
+    0.289 predicted) it would be 4.6.  The mean square was chosen because variances add; the README gives the
+    exact probability, which does not depend on the choice."
+  - "One drop.  The book says 'scores of such tables could be given' and prints this one; it is the author's
+    choice of a good drop.  The tables of the 1913 paper (58 drops, in ~/Uploads/13_*) are not used here."
+  - "What the table cannot exclude: if ions are units but the charge a drop gets by friction is arbitrary, all
+    thirteen quotients share one fractional part, and a single drop tests one number, not thirteen (the mean
+    signed distance here is -0.009 +- 0.011; a shared fractional part that small has a probability of about
+    4 per cent).  The row 'continuous-charge' is the stronger claim that no unit exists at all."
+status_quo_note: >
+  Charge is carried by electrons and nuclei; every body that can be isolated carries a whole number of
+  elementary charges, and an ion caught from the air adds or removes a whole number of them, usually one.  So
+  the smallest change is e, every total is a multiple of it, and the distance from whole numbers is zero
+  (quarks carry thirds, but are not found free).  If every charge in the question is below one unit, the
+  premise fails and the status quo declines.

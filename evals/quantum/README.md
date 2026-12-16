@@ -64,6 +64,7 @@ The experiments of 1914 to 1923 that a classical particle and a classical wave c
 | [compton-shift](compton-shift/README.md) | `photon.scattered_wavelength_shift` | Compton 1923: Mo K-alpha at 90°, gamma rays at 45°, 90°, 135° | 4 (+5 off-grid) | no: the source prints no errors |
 | [photoelectric-h](photoelectric-h/README.md) | `photoelectric.stopping_potential_difference` | Millikan 1916 (sodium, Fig. 5 and the four pairs of lines of Table II); Loparco et al. 2016 (Sb-Cs photomultiplier) | 6 (+4) | yes |
 | [franck-hertz](franck-hertz/README.md) | `electron.inelastic_collision_spacing` | Franck and Hertz 1914, mercury | 1 (+4) | yes |
+| [millikan-charge-quantization](millikan-charge-quantization/README.md) | `charge.drop_ladder_integrality` | Millikan, *The Electron*, Table VII: thirteen charges of one oil drop divided by the charge of one captured ion; distance from whole numbers | 1 (+3) | yes; error from the book's stated accuracy (one-half of 1 per cent) |
 | [stern-gerlach](stern-gerlach/README.md) | `atom.beam_magnetic_deflection` | Gerlach and Stern 1922, silver: the moment (mean of two photographs) and the count of beams | 2 (+4) | yes |
 | [zeeman-lande-g](zeeman-lande-g/README.md) | `atom.lande_g_factor` | NIST ASD: 17 levels of Hg I with measured g | 17 (+5) | no: no errors in the file |
 | [quantum-hall](quantum-hall/README.md) | `hall.quantized_resistance` | von Klitzing's table of nine absolute measurements to 1988, as their weighted mean | 1 (+5) | yes |

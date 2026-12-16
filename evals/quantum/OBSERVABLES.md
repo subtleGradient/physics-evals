@@ -51,3 +51,8 @@ Conventions of this section:
 
 The measured features of gamma-ray spectra (escape peaks, the annihilation line, a Compton edge) are in the nuclear
 pack: `photon.spectrum_feature`, nuclear/gamma-spectrum-features.
+
+Charge quantization on one drop: `charge.drop_ladder_integrality` (inputs `number_of_states`, `smallest_quotient`,
+`largest_quotient`: how many states of charge and how many units of the smallest change they span; output
+`mean_square_distance_from_whole_numbers` of the total charges divided by the smallest change, for a perfect
+measurement), quantum/millikan-charge-quantization.
