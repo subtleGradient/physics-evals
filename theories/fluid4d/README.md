@@ -1,44 +1,44 @@
 # fluid4d — the vacuum as a four-dimensional second-gradient fluid
 
-A continuum model built inside this repository by invalidation: each postulate is
-here because an eval killed the simpler alternative. It was designed without reference
-to the Asymmetric Metric-Tensor model and differs from it in every structural choice;
-the one thing the two share is noted under P6. It is a synthesis of known results, chosen and
-assembled so that one medium carries as much physics as the evals will let it; it
-is not a claim of new mathematics.
+**What this row is (version 0.5).** General relativity, flat ΛCDM with its two fitted numbers, and
+Starobinsky's inflation, read as the mechanics of one classical continuous medium, with the one-body
+Schrödinger equation set next to it. Of its 35 answers on counted evals, 28 are identical to the status
+quo's, and most of those are the status quo's own modules, borrowed. It has **no firm pass of its own**
+where the status quo is silent or worse. What the postulates add to the status quo is (a) a reading:
+Einstein's equations as the equations of motion of a fluid that has no reference configuration;
+(b) one number the status quo fits and this model computes from a postulated range, the primordial tilt,
+which is Starobinsky's result; and (c), new in this version, the failures that follow from taking the
+reading at its word. A classical medium is local, so the row answers the Bell tests with Bell's bound and
+fails them (29.8σ on `quantum/bell-chsh`, 101σ on `quantum/ghz-mermin`); a flow has no spin, so it fails
+Stern–Gerlach, the anomalous Zeeman effect and the gyromagnetic factor. Version 0.5 was made by removal:
+the liquid drop, the atoms beyond one body, and the galaxy law of version 0.4, which contradicted the
+model's own dark component, are gone. The row covers less than 0.4 did and no longer contradicts itself.
 
-**Version 0.4, read this first.** The medium (P1–P7) gives gravity, the null tests, the
-expansion history and the galaxy law. It does **not** give atoms, nuclei or particles.
-Version 0.4 answers the atomic and nuclear packs by adding four postulates, P8 to P11, each
-of which is a textbook result adopted whole: Dirac's equation, the zero-point
-electromagnetic field (Bethe, Welton), the two-electron Schrödinger equation with exchange
-(Hylleraas), and the liquid-drop model. The atomic cells are the status quo's calculation at
-lower order, reimplemented; no cell there can differ from QED except by omission. The
-nuclear cells are `liquid-drop`'s, borrowed with its fitted numbers. The particle pack is
-declined. So the model is unified only in this sense: one medium carries gravity, cosmology and
-galaxies with two fitted numbers and one response law chosen with data (and with the
-contradiction between the last two that is item 1 of Known failures). It is not unified
-across all of physics: the quantum sectors are attached to it, not derived from it. The table
-["Every observable"](#every-observable-and-where-its-answer-comes-from) says which is which.
+**The numbers, before and after** (the harness's, all packs, with probes; the steps are in
+[docs/REMOVALS.md](docs/REMOVALS.md)):
 
-**What this row is, as scored (version 0.4).** It is a union of other rows' answers, and a
-reader should start from that. Gravity, the dynamics pack and the Lorentz tests are general
-relativity's calculations, borrowed. Cosmology is flat ΛCDM with the same two fitted numbers,
-borrowed. The primordial tilt is Starobinsky's inflation. The galaxy law is MOND's
-interpolating function (the one McGaugh, Lelli and Schombert fitted to SPARC) with a₀ tied to
-Λ. Atoms are Dirac's equation, the Bethe–Welton shift and Hylleraas's two-electron
-calculation, taken as postulates and reimplemented at lower order than the status quo's.
-Nuclei are the liquid-drop formula, borrowed with its fitted coefficients. Two of the sectors
-contradict each other ([Known failures](#known-failures-and-gaps), item 1). What the
-postulates add to the union is (a) the tie a₀(Λ), which saves one number at the price of a
-worse fit than `mond`'s fitted a₀ (binned acceleration relation: χ²/dof 1.85 here against
-0.694 for `mond`, last run; out of sample, on Mistele et al.'s lensing reductions, the
-zero point is low by 14–15% in speed where `mond`'s is low by 9–10%: Known failures, item 2),
-and (b) the reading of general relativity as the mechanics of a
-fluid with no reference configuration. A fixture with no postulates at all,
-[`_patchwork`](../_patchwork/), is on the board to show where such a union lands: in the
-results directory of the last run it has a unified closeness of 76% with 252 knob bits,
-and this model has 77% with 220.
+| | 0.4 | 0.5 |
+|---|---|---|
+| description length, bits (own code + borrowed code + parameters + charges) | 74,756 | 43,871 |
+| of which borrowed code | 35,312 | 28,872 |
+| knob bits | 220 | 53 |
+| declared parameters | 18 | 5 |
+| charged choices | 4 (19 bits) | 0 |
+| firm passes on counted evals | 27 | 27 |
+| of those, from its own code where the status quo is silent or worse | 0 | 0 |
+| answers on counted evals (identical to the status quo's) | 38 (28) | 35 (28) |
+| breadth (mean closeness over counted packs, out of scope = 0) | 58.9% | 41.0% |
+| shared core (executed code that serves two packs) | 0.03 | 0.00 |
+| imported share of the executed code | 0.51 | 0.91 |
+
+The two 27s are not the same 27: between the runs a reviewer uncounted one passed eval
+(`electromagnetism/michelson-morley`) and a new counted eval was added and passed
+(`cosmology/supernova-time-dilation`). No removal cost a firm pass.
+
+Read next: [LEDGER.md](LEDGER.md) (what the postulates predict, written before the new evals were read,
+with kill conditions, and five predictions for measurements not yet made);
+[docs/KNOBS.md](docs/KNOBS.md) (the inventory of version 0.4 that the removals started from);
+[docs/REMOVALS.md](docs/REMOVALS.md) (each removal with its cost).
 
 ## Lineage
 
@@ -46,343 +46,269 @@ and this model has 77% with 220.
 |---|---|---|
 | [`fluid3d-sink`](../fluid3d-sink/) | a classical fluid in absolute time; masses are sinks; gravity is the inflow; light is a wave carried by the flow | detectable motion through the medium (`lorentz/*`), no perihelion advance, no time dilation |
 | [`fluid3d-river`](../fluid3d-river/) | all matter is waves of the medium, so rods and clocks are made of the same stuff and motion is undetectable; the inflow at escape speed gives the acoustic metric | its waves are longitudinal (gravitational-wave polarization), the inflow violates conservation for a medium of uniform density, no rotation |
-| **`fluid4d`** (this) | the medium is four-dimensional and has no reference configuration | see "Known failures and gaps" |
+| `fluid4d` 0.3 | the medium is four-dimensional and has no reference configuration; a response law for galaxies (P6) | P6 used the dark component of P5 as if it had no gravity |
+| `fluid4d` 0.4 | 0.3 extended to atoms and nuclei by adopting textbook results as postulates and borrowing a fit | a fixture with no idea, [`_patchwork`](../_patchwork/), scored the same; nothing it added was its own |
+| **`fluid4d` 0.5** (this) | what is left when everything the medium does not give is removed | as a theory of matter: the Bell tests, Stern–Gerlach, the Zeeman effect (below). As a theory of gravity and cosmology it stands exactly where the status quo stands |
 
 ## Postulates
 
-**P1 — One medium, no container.** There is one continuous medium. Its state at a
-point is the spacing of neighbouring elements in four independent directions: a
-symmetric tensor *g* (ten numbers), the medium's internal metric. Lengths and
-durations are relations between elements of the medium, not properties of a
-background.
+The numbers are those of version 0.4; removed postulates keep their numbers so that older notes still
+read correctly.
 
-**P2 — Fluid symmetry in four dimensions.** The medium has no preferred reference
-configuration: its action is unchanged by any smooth relabelling of its elements.
-In three dimensions this is Noll's definition of a fluid as opposed to a solid.
-Here it holds in four.
+**P1 — One medium, no container.** There is one continuous medium. Its state at a point is the spacing
+of neighbouring elements in four independent directions: a symmetric tensor *g* (ten numbers), the
+medium's internal metric. Lengths and durations are relations between elements of the medium, not
+properties of a background. The medium is classical.
 
-**P3 — Second gradient, stable.** At leading order in curvature the action density
-depends on *g* and its first and second derivatives (a second-gradient material,
-like Korteweg's capillary fluids), and the equations of motion are second order.
-(P7 adds the next order, where the equations are fourth order and Lovelock's
-uniqueness no longer applies.)
+**P2 — Fluid symmetry in four dimensions.** The medium has no preferred reference configuration: its
+action is unchanged by any smooth relabelling of its elements. In three dimensions this is Noll's
+definition of a fluid as opposed to a solid. Here it holds in four.
 
-**P4 — Matter is excitation.** Matter and radiation are excitations of the medium.
-At wavelengths long compared with its microstructure they are fields on *g*,
-coupled to it universally.
+**P3 — Second gradient, stable.** At leading order in curvature the action density depends on *g* and
+its first and second derivatives (a second-gradient material, like Korteweg's capillary fluids), and
+the equations of motion are second order.
 
-**P5 — The elements are conserved.** The number of elements is conserved, so the
-medium has a phase θ with a shift symmetry and an excitation pressure *P(X)*,
-*X* = −*g*^{μν}∂_μθ∂_νθ, with an equilibrium *P′(X₀)* = 0.
+**P4 — Matter is excitation.** Matter and radiation are excitations of the medium. At wavelengths long
+compared with its microstructure they are fields on *g*, coupled to it universally. (Which fields
+exist, and charge, are not explained.)
 
-**P6 — Critical response at low stress.** Where the medium is condensed around a
-galaxy, its phonons add to the attraction of visible matter by the factor
-ν(*y*) = 1/(1 − e^{−√y}), *y* = *g*_N/*a*₀, with *a*₀ = *c*²√(Λ/3)/2π. Both the form of ν and the tie
-are postulates, and neither is derived. The form is the empirical fitting function
-of McGaugh, Lelli & Schombert 2016, selected here among four candidates with the
-data. The tie is the known coincidence *a*₀ ≈ *cH*₀/2π, which the Asymmetric
-Metric-Tensor model also uses, written with the medium's equilibrium tension
-instead of the Hubble rate (a factor √(1 − Ω_m) = 0.84); the 1/2π has no derivation
-in either model.
+**P5 — The elements are conserved.** The number of elements is conserved, so the medium has a phase θ
+with a shift symmetry and an excitation pressure *P(X)*, *X* = −*g*^{μν}∂_μθ∂_νθ, with an equilibrium
+*P′(X₀)* = 0. Near equilibrium this is a cosmological constant plus a cold component that gravitates
+(Scherrer 2004).
 
-**P7 — The next gradient order.** P3 is the leading order at low curvature. The only
-correction at the next order that P2 allows and that keeps the medium stable is ℓ²R²
-(the other invariant, the square of the Weyl tensor, brings a ghost). It adds one
-massive scalar mode, the medium's breathing mode, and makes the early universe
-inflate (Starobinsky 1980).
+**P6 — removed in 0.5.** (A response law that multiplied the pull of visible matter in galaxies by
+ν(g_N/a₀), with a₀ tied to Λ. See "The one-medium attempt" below.)
 
-**P8 — One electron: Dirac's equation (postulated; textbook; revised in 0.4).** A bound
-electron obeys Dirac's equation in the Coulomb field of the nucleus. The motivation for
-putting quantum mechanics next to this medium is Madelung's observation (1927) that
-Schrödinger's equation is the equation of a Korteweg fluid with capillarity
-ħ²/(4*m*²ρ) and circulation quantized in units of *h*/*m*, the same kind of second-gradient
-law as P3. That is an analogy between two constitutive laws, not a derivation: the
-relativistic equation with spin is Dirac's and is taken as such (Takabayasi's hydrodynamic
-variables, 1957, are a rewriting of it). ħ, α and the masses are consumed, not derived.
-Version 0.3 had only the non-relativistic, spinless form.
+**P7 — The next gradient order.** The only correction at the next order that P2 allows and that keeps
+the medium stable is ℓ²R² (the other invariant, the square of the Weyl tensor, brings a ghost). It adds
+one massive scalar mode, the medium's breathing mode, and makes the early universe inflate. This is
+Starobinsky's model of 1980, adopted.
 
-**P9 — The electromagnetic field and its zero-point motion (NEW in 0.4; postulated;
-textbook).** There is an electromagnetic field, coupled to the electron with strength α, and
-each of its modes carries ħω/2. It is an **additional field, not a mode of the medium**: the
-medium's own transverse modes are gravitational (P1–P3) and would shake an electron with
-coupling *Gm*²/ħ*c* ≈ 10⁻⁴⁵, not α. The model has no account of charge. With P9 the electron is
-shaken, the Coulomb potential it sees is smeared, and s levels rise (Welton 1948); the lower
-cutoff of the logarithm is the mean excitation energy of the atom (Bethe 1947), which is
-computed; the upper cutoff is *chosen* as *mc*²/ħ, Bethe's choice.
+**P8 — One matter excitation is a flow with a compact phase (postulated; Madelung 1927, Schrödinger
+1926; cut back in 0.5).** A single matter excitation in a given potential is an irrotational flow with
+the second-gradient pressure of capillarity ħ²/(4*m*²ρ), whose phase is compact (circulation in whole
+multiples of *h*/*m*). That is the one-body Schrödinger equation, non-relativistic and without spin,
+and nothing more. Three things in it are put in by hand and none follows from P1–P7: the capillarity
+with the same ħ for every mass; the compact phase (without it the flow equations have solutions that
+are not wave functions; Wallstrom 1994); and the flow itself, which is a field of one electron and is
+not the gravitational medium. The Dirac form of 0.4 is gone.
 
-**P10 — Two electrons: the Schrödinger equation in six dimensions with exchange (NEW in
-0.4; postulated; textbook).** Two electrons are one wave function of both positions, with
-Coulomb repulsion, symmetric under exchange for a singlet and antisymmetric for a triplet.
-Non-relativistic. This is not a flow in space, so the fluid picture of P8 does not extend to
-it; the postulate is quantum mechanics as it stands.
-
-**P11 — A nucleus is a drop of the medium (NEW in 0.4; postulated; this is the liquid-drop
-model).** Incompressible, uniformly charged, with surface tension. Nothing in P1–P10 fixes
-the drop's coefficients, and two of its five terms (asymmetry, pairing) are not continuum
-mechanics at all. Module and fitted numbers are [`liquid-drop`](../liquid-drop/)'s.
+**P9, P10, P11 — removed in 0.5.** (The zero-point electromagnetic field with Bethe's and Welton's
+shift; the two-electron Schrödinger equation; the liquid drop.)
 
 ## What follows
 
 | from | consequence | status | evals |
 |---|---|---|---|
-| P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG (a force, 4.8 × 10⁴² N) and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived | `gravity/*` |
-| P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed and polarization |
-| P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions. A medium whose stress is proportional to its metric has no rest frame (P2). With P4, rods and clocks are excitations on the same cone, and motion through the medium is undetectable. | derived | `lorentz/*` |
-| P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
-| P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium (Scherrer 2004): one fluid gives both a cosmological constant and pressureless matter. The expansion history is that of flat ΛCDM in the limit ε → 0. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
-| P6 | Rotation curves, the radial acceleration relation and the baryonic Tully–Fisher relation from the visible matter, with no number per galaxy. | postulated | `galaxies/*` |
-| P7 | The fluctuations inflation leaves have a tilt and a tensor ratio fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. This is Starobinsky's inflation; it is equally available to the status quo, whose implementation here fits n_s instead. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
-| P8 | Levels of one-electron atoms: Dirac's formula (Gordon, Darwin 1928), the invariant-mass recoil rule (Brezin, Itzykson and Zinn-Justin 1970), the finite-size shift of s levels from the given charge radius. Fine structure comes out; the anomalous moment does not. | postulated (textbook, reimplemented) | `atomic/hydrogen-*`, `atomic/hydrogenlike-ionization` |
-| P8, P9 | The shift of s levels, (4/3)(α/π)(Zα)⁴μc²/n³ · ln(*mc*²/K), K the computed mean excitation energy: 1047 MHz for 2s of hydrogen, where 2s½ − 2p½ is measured at 1057.8 MHz. Vacuum polarization and the anomalous moment are left out; the upper cutoff is a choice. The closeness to the measurement is better than the argument deserves: the omitted terms happen to cancel against the chosen cutoff to 0.08 of the unit α(Zα)⁴μc²/πn³, where the cutoff freedom alone, which is the stated uncertainty, is 0.92 of it. | postulated (Bethe 1947, Welton 1948, reimplemented) | the same |
-| P10 | Two-electron atoms, non-relativistic: 1s², 1s2s ³S and 1s2s ¹S variationally in Hylleraas coordinates with the nuclear motion (mass polarization); 1s.nl by first-order penetration and exchange, plus core polarization for l ≥ 2; higher s levels by a constant quantum defect. No Breit–Pauli and no radiative terms: P10 does not contain them; they are not computed and not covered by the stated uncertainty. | postulated (Hylleraas 1929, Heisenberg 1926; the same algorithms as `status-quo`'s, truncated) | `atomic/helium-ionization`, `atomic/heliumlike-*` |
-| P11 | Binding energies, radii, separation energies, mirror differences, surface-phonon energies of a charged drop. | fitted; borrowed whole from `liquid-drop` | `nuclear/*` |
-| (none) | Clausius–Clapeyron and the adiabatic speed of sound are identities of equilibrium thermodynamics between measured response functions. They are not specific to any theory of the vacuum. | borrowed from `status-quo`; identical | `matter/*` |
+| P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived, given the theorem; the calculations are the status quo's, borrowed | `gravity/*`, `dynamics/*` |
+| P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed, polarization, the Shapiro delay of GW170817 |
+| P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions, so it has no rest frame. Rods and clocks are excitations on the same cone, and motion through the medium is undetectable. | derived; borrowed calculation | `lorentz/*`, `electromagnetism/michelson-morley` |
+| P4 | One cone for all species; universal free fall; the mass that bends light is the mass that holds the stars. | postulated | free fall; `galaxies/slacs-light-vs-matter` |
+| P1, P4, P5 | Every interval at a source at redshift z is seen 1 + z longer. | derived; the status quo's statement | `cosmology/supernova-time-dilation` |
+| P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium: one fluid gives a cosmological constant and a cold component. The expansion history is flat ΛCDM's. | derived, with the same two fitted numbers as ΛCDM; borrowed calculation | `cosmology/*` |
+| P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions: 0.9650 and 0.0035 at N = 55). N is not computed: it is postulated at 55 ± 5. Starobinsky's result. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
+| P1, P4 | **The model is a local classical field theory.** For two systems measured far apart Bell's bounds hold: CHSH at most 2, the Clauser–Horne ratio at most 1, the local limits for four photons. Light is a wave with a definite polarization passed by Malus's law, which is inside Leggett's class too. | derived; the explicit local models are Bell's, borrowed from `local-hidden-variables` | `quantum/bell-*`, `ghz-mermin`, `leggett-inequality`: **fail** |
+| P4 | A wave takes both arms of an interferometer; the visibility depends on the final configuration only. | derived; the same answer as the status quo's | `quantum/delayed-choice` |
+| P8 | One-electron levels E_n = −μc²(Zα)²/2n², the same for every l and j. Fringes behind two slits. | postulated; Bohr's and Schrödinger's formula | `atomic/hydrogen-*` (strict FAIL: no fine structure, no Lamb shift), `quantum/double-slit-electrons` |
+| P8 | **A flow has no spin.** Its only magnetic moment is orbital: gyromagnetic factor 1, one undeflected beam for an atom with l = 0, g = 1 or no splitting for every level in a magnetic field. | derived from P8 | `quantum/stern-gerlach`, `quantum/zeeman-lande-g`, `electromagnetism/barnett`: **fail** |
 
-Checks by machine of the steps that can be checked: numerical and computer-algebra
-scripts in [derivations/](derivations/) (04 checks the computed cutoff of P9 against an
-independent closed-form calculation and against the literature; 05 checks the two-electron
-calculations), and Lean theorems with a table of what is and is not formalized in
-[derivations/lean/](derivations/lean/). **The Lean files cover P1–P7 and the 0.3 form of P8
-(the non-relativistic levels); nothing of P8's Dirac form, P9, P10 or P11 is formalized.**
-Lovelock's theorem, on which the first row rests, is cited, not checked.
+Checks by machine: numerical and computer-algebra scripts in [derivations/](derivations/) (01: defects
+are curvature; 02: one fluid gives Λ plus matter; 03 and 06: the choice of the removed P6 and its dark
+budget, kept as the record of how that law was chosen; 07: the one-medium attempt; 08: what a fluid
+with pressure P(X) can and cannot do around a galaxy), and Lean theorems in
+[derivations/lean/](derivations/lean/). **The Lean files were not touched in this version.** What they
+cover of 0.5: the identities around P1–P5 (not Lovelock's theorem, which is cited), the slow-roll
+formulas of P7, the kinematics of the null tests, and the one-body levels of P8. `Galaxies.lean` still
+proves the limits of the response function and the tie a₀(Λ) of the removed P6; those theorems are now
+about version 0.4 and about nothing this row answers.
 
-## Every observable, and where its answer comes from
+## Every observable, and whose calculation it is
 
-"Own" means the number is computed by code in this directory from this model's postulates and
-differs from the status quo's. "= status quo" means the cell is the status quo's calculation,
-borrowed, and cannot favour either theory. "Lender's" means another theory's module and
-numbers. The status column is the manifest's.
+| observables | evals | status | whose calculation |
+|---|---|---|---|
+| `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | the status quo's (general relativity), borrowed |
+| `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame`, `orbit.anomalous_acceleration` | `dynamics/*` | derived | the status quo's, borrowed (the last one had a term of its own in 0.4; it went with P6) |
+| `lorentz.*`, `gw.polarization_content`, `freefall.eotvos_parameter` | `lorentz/*`, `electromagnetism/michelson-morley` | derived (free fall: postulated) | the status quo's, borrowed |
+| `cosmo.distance_modulus*`, `cosmo.bao*`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | the status quo's (flat ΛCDM), borrowed |
+| `cosmo.time_dilation` | `cosmology/supernova-time-dilation` | derived | one own line; the status quo's statement |
+| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | own code; Starobinsky's result, the same cell as the row `starobinsky-inflation` |
+| `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | own (one metric: the ratio is 1); identical to the status quo's answer |
+| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | the rest of `galaxies/*` | declined with the reason | – |
+| `bell.chsh`, `bell.ch_ratio`, `ghz.four_photon` | `quantum/bell-*`, `ghz-mermin` | derived (locality) | `local-hidden-variables`' models, borrowed |
+| `bell.leggett` | `quantum/leggett-inequality` | derived | one own line; the law of the row `leggett-nonlocal-realism` |
+| `interference.delayed_choice`, `matterwave.two_slit_fringes` | `quantum/delayed-choice`, `double-slit-electrons` | derived; postulated (P8) | own lines; the status quo's physics |
+| `atom.beam_magnetic_deflection`, `atom.lande_g_factor`, `magnet.gyromagnetic_g_factor` | `quantum/stern-gerlach`, `zeeman-lande-g`, `electromagnetism/barnett` | derived from P8 | own; the answers of a flow without spin |
+| `atom.level_energy`, `atom.ionization_energy` (one electron) | `atomic/hydrogen-*`, `hydrogenlike-ionization` | postulated | own lines; Bohr's and Schrödinger's formula, the same cells as `bohr` and `quantum-mechanics` |
 
-| observable | evals | status | whose calculation | from |
-|---|---|---|---|---|
-| `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | = status quo (general relativity), borrowed | P1–P4, Lovelock |
-| `gw.speed`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | `dynamics/*` | derived | = status quo, borrowed | P1–P4 |
-| `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | status quo's Λ term plus this model's P6 response | P3, P6 |
-| `lorentz.*`, `gw.polarization_content` | `lorentz/*` | derived | = status quo, borrowed | P2, P4 |
-| `freefall.eotvos_parameter` | `lorentz/free-fall-universality` | postulated | = status quo, borrowed | P4 |
-| `cosmo.distance_modulus`, `cosmo.distance_modulus_absolute`, `cosmo.bao`, `cosmo.bao_absolute`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | = status quo (flat ΛCDM), borrowed | P1–P3, P5 |
-| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | own | P7 |
-| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*` | postulated; the law was fitted to SPARC by its authors | own (a MOND-like law with a₀ from Λ) | P6 |
-| `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | own (one metric: the ratio is 1) | P1–P4 |
-| `atom.level_energy` | `atomic/hydrogen-levels`, `-lamb-shift`, `-fine-structure` | postulated | QED at lower order, reimplemented here (Dirac + Bethe–Welton) | P8, P9 |
-| `atom.ionization_energy` | `atomic/hydrogenlike-ionization`, `helium-ionization`, `heliumlike-*` | postulated | QED at lower order, reimplemented here (non-relativistic Hylleraas and first order) | P8, P9, P10 |
-| `constants.alpha`, `constants.proton_electron_mass_ratio` | `atomic/fine-structure-constant`, `atomic/proton-electron-mass-ratio` | — | out of scope: both are consumed | — |
-| `nucleus.binding_energy`, `nucleus.charge_radius`, `nucleus.mirror_binding_difference`, `nucleus.separation_energies`, `nucleus.shell_gaps`, `nucleus.excitation_energy` | `nuclear/*` except the n–p cross section | fitted | lender's: `liquid-drop`, module and 11 numbers | P11 |
-| `nn.np_total_cross_section` | `nuclear/np-total-cross-section` | — | out of scope: no nuclear force in the postulates | — |
-| `phase.coexistence_slope`, `fluid.sound_speed` | `matter/*` | postulated (first and second laws) | = status quo, borrowed | thermodynamic identities |
-| `lepton.anomalous_magnetic_moment` | `particle/electron-anomaly` | declined | out of scope: P9 shakes the electron's position, not its spin; Welton's own estimate of the moment has the wrong sign | — |
-| `qcd.alpha_s_running`, `collider.r_ratio`, `collider.total_cross_section`, `hadron.multiplet_mass`, `decay.leptonic_rate`, `particle.mass` | the rest of `particle/*` | — | out of scope: no weak interaction, no colour, no particle spectrum. The lowest-order Standard-Model answers (`sm-lowest-order`) could be borrowed as general relativity is; they are not, because no postulate here leads to them and a borrowed cell would hide that. | — |
+Everything else is out of scope and scores zero: all of `nuclear`, `particle`, `matter`, `thermal`,
+`devices` and `mechanics`; atoms with two or more electrons, x-ray lines and muonic atoms; the
+fine-structure constant and the mass ratio; the photoelectric effect, Compton scattering, Kaufmann's
+experiment, cathode rays and the other evals that need charge coupled to the electromagnetic field (the
+model has no account of charge); Franck–Hertz, the quantum Hall effect, diffraction of molecules. Kepler's
+third law and the Moon test follow from P1–P3 in the Newtonian limit and would pass as the status quo's
+calculation; they are not answered because the borrowed modules do not contain them and the ledger said
+they would be answered only in that case.
 
-## Honest accounting
+## The one-medium attempt (what became of P6)
 
-- **In its gravity sector this model is general relativity.** P1–P3 are a
-  continuum-mechanics reading of diffeomorphism invariance and Lovelock's theorem.
-  Every gravity eval is passed or failed exactly as GR passes or fails it. The
-  reading buys an answer to "why is motion through the medium undetectable" that
-  is a symmetry of the material rather than a coincidence, and it evades the
-  Weinberg–Witten obstruction to emergent gravity the same way GR does: the
-  relabelling symmetry is exact, not emergent.
-- **P4 assumes what a microscopic theory would have to prove**: that every
-  excitation sees the same light cone. Condensed-matter analogues generically give
-  each species its own speed.
-- **P5 reproduces ΛCDM's expansion and does not improve on it.** Its extra
-  prediction (a small sound speed in the dark component) is not tested by any eval
-  here yet.
-- **P6 is where the model differs from the status quo, and it is the weakest
-  postulate.** The functional form was chosen by the SPARC data (by McGaugh et al.,
-  and again here among four candidates; see the journal), so on the SPARC evals the
-  cells are in-sample and only the absence of per-galaxy numbers is a success. The tie
-  of *a*₀ to Λ removes the one remaining number; its factor 1/2π and the use of Λ
-  instead of H₀ are asserted, and both choices are charged as knob bits.
-- **P8, P9 and P10 are quantum mechanics and lowest-order QED, postulated.** They are
-  not consequences of P1–P7, and the medium explains nothing about them: not charge, not
-  spin, not ħ, not α. The Madelung analogy is the reason they sit next to this medium and
-  is no more than an analogy. The atomic cells are the status quo's calculation at lower
-  order, reimplemented in this directory (the manifest marks them
-  `same_physics_as: status-quo`); no cell there can differ from QED except by omission.
-  The algorithms in `modules/twoelectron.py` and `modules/fluctuations.py` are the same
-  textbook algorithms as `status-quo`'s `atomic_twoelectron.py` and `atomic_bethe.py`,
-  written again and truncated. They were not borrowed because borrowing would import the
-  relativistic and radiative terms of QED, which P8–P10 do not contain.
-- **P9 is not about this medium.** The field that shakes the electron is the
-  electromagnetic field, added by hand. The medium's own modes are gravitational and
-  their effect on an electron is smaller by forty-odd orders of magnitude.
-- **The stated uncertainties cover only what the postulates themselves leave open**: the
-  factor-of-two freedom in P9's upper cutoff (s levels), the basis size of the variational
-  calculations, and the truncation of the first-order two-electron methods. They do not
-  cover effects the postulates lack (the anomalous moment, vacuum polarization,
-  Breit–Pauli terms); there the answers are wrong by those effects and read FAIL within
-  their own ±. No "within its own ±" verdict is counted as a pass anywhere in this file.
-- **P11 is the liquid-drop model with another theory's numbers.** Five fitted
-  coefficients, and six stated errors that are rms residuals of the fit, so its "within
-  its own ±" verdicts are true by construction. The asymmetry and pairing terms are used
-  and are not continuum mechanics. Nothing connects the drop's coefficients to the
-  medium's constants.
-- **The particle pack is out of scope**, and so are the fine-structure constant, the
-  proton-to-electron mass ratio and the neutron–proton cross section. The model has no
-  weak interaction, no colour and no particle spectrum. Nothing was borrowed to fill those
-  cells.
+Version 0.4 used the dark component twice in opposite ways: in cosmology it was five sixths of the
+matter and gravitated; in galaxies it only multiplied the pull of visible matter and had no gravity of
+its own. This session tried once more to get both from one set of equations, with the cosmology's two
+numbers and nothing per galaxy, and scored every variant on both packs
+([derivations/07](derivations/07_one_medium_attempt.py), full table in
+[07_output.txt](derivations/07_output.txt); the arguments in
+[derivations/08](derivations/08_static_response_of_a_fluid.py); the account in
+[docs/REMOVALS.md](docs/REMOVALS.md), step 3). Which variants the postulates pick, and the rule for
+what to do with the result, were committed before the galaxy scores were read (LEDGER.md, addendum).
+
+- **Gravity alone cannot do it.** A fluid at rest in a potential has a density that is a function of
+  the potential, so the speed of its flat rotation curve is a constant of its equation of state: the
+  same for every visible mass, where the measured relation is v ∝ M_b^(1/4). P6 does not follow from P5.
+  Scored as Newton's law plus the cosmic share of dark mass (5.25 times the visible): strict FAIL on
+  every SPARC and lensing eval.
+- **The route of the literature** (Berezhiani and Khoury's superfluid dark matter) fixes the law with
+  no interpolating function, g = g_N + √(a₀ g_N), at the price of an exponent chosen to give flat
+  rotation curves (P ∝ X^(3/2); the quadratic minimum of P5 gives the wrong power), a coupling of the
+  phase to matter that breaks P5's symmetry and P4's universality, and a force that light does not
+  feel. Scored with this model's numbers: rotation curves about as in 0.4 (χ²/dof 4.75 against 4.47),
+  the solar system FAIL by five orders of magnitude, every lensing eval FAIL. Making light follow needs
+  a coupling with a factor set to 2 by hand, which its authors call unprotected by any symmetry; that
+  variant was declared a non-candidate before it was scored.
+- **The other half alone** (P6 kept, no dark matter in cosmology) fails 12 of the 16 cosmology evals.
+
+No variant passes both packs, so P6 was removed. The regularity it encoded (rotation curves follow the
+visible matter) is now an unexplained fact for this model, as it is for the status quo. The recorded
+result of version 0.4 on the lensing evals built last session stands as it was: the shape of the law
+held to 1 Mpc and its zero point was low by 14–15% in speed (`mond`: 9–10%); nothing was retuned.
+
+## What is and is not claimed
+
+- **As a theory of gravity it is general relativity**, by Lovelock's theorem. Every gravity eval is
+  passed or failed exactly as general relativity passes or fails it, with the status quo's code. The
+  reading buys an answer to "why is motion through the medium undetectable" that is a symmetry of the
+  material, and it evades the Weinberg–Witten obstruction to emergent gravity the same way general
+  relativity does: the relabelling symmetry is exact, not emergent. It buys no number.
+- **P4 assumes what a microscopic theory would have to prove**: that every excitation sees the same
+  cone. Condensed-matter analogues generically give each species its own speed (Volovik; see
+  [`superfluid-vacuum-volovik`](../superfluid-vacuum-volovik/)), and an effective metric for
+  excitations is kinematics, not Einstein's dynamics. This model gets the dynamics by postulating the
+  symmetry (P2) and the gradient order (P3), not from a microscopic medium. A medium with a reference
+  configuration (an elastic solid; [`elastic-spacetime`](../elastic-spacetime/)) would have a second
+  metric and longitudinal waves; P2 is what excludes both, at the price that the model is then general
+  relativity.
+- **P5 reproduces ΛCDM's expansion and does not improve on it.** The two numbers are ΛCDM's, fitted. A
+  single-valued flow cannot pass through itself, so the fluid picture of the dark component fails where
+  its streams cross in collapsing structures, and the model has no statement about what replaces it.
+- **P7 is Starobinsky's inflation**, equally available to the status quo, whose implementation here
+  fits the tilt instead. The cell is the same as the row `starobinsky-inflation`'s.
+- **P8 is quantum mechanics for one body, postulated**, not derived from the medium, and it is all the
+  quantum mechanics the row has. Its cells are `same_physics_as: status-quo` and cannot favour this
+  model.
+- **No stated uncertainty anywhere except the tilt**, where it is the postulated range of N and nothing
+  else.
+- **The row says nothing of its own about galaxies, nuclei, particles or matter in bulk.**
 
 ## Known failures and gaps
 
-Numbers are from the run of 2026-12-15 at version 0.4 (`./pe run -t fluid4d -j 2`, with
-probes), read from `results/fluid4d/`.
+Numbers are from the run of 2026-12-15 at version 0.5 (`./pe run -t fluid4d -j 3`, with probes), read
+from `results/fluid4d/`.
 
-1. **P5 and P6 contradict each other as implemented, and this is the first thing a
-   referee would say.** The cosmology cells use the medium's excitation as cold dark
-   matter: five sixths of the matter, and it has to cluster for the acoustic scale
-   and the BAO ruler to come out as ΛCDM's. The galaxy cells then compute every
-   galaxy as visible matter times ν(g_N/a₀), with no gravity from a separate halo of that
-   component. So `fluid4d` passes cosmology as ΛCDM and galaxies as MOND, and no single
-   set of equations in this repository does both. Until one does, the two sectors are two
-   models sharing a name. Version 0.4 does not resolve this. It can state the failure more
-   sharply:
-   - *The one reading under which both sectors speak of the same component.* Take the
-     extra attraction of P6 to be the gravity of the P5 excitation itself, whose
-     equilibrium density around visible matter is ρ_d = −∇·[(ν − 1) **g**_N]/4πG (the
-     "phantom" density of the response law). This is what the lensing cell already
-     assumes: the excess bends light as mass does.
-   - *What that reading predicts and nothing here tests.* In the low-acceleration regime
-     the dark mass bound to a galaxy of visible mass M_b grows as M_b · r/r_M with
-     r_M = √(GM_b/a₀). It reaches the cosmic ratio Ω_d/Ω_b = 5.2 (from the fitted Ω_m and
-     the baryon density the cosmology evals supply) at r = 5.2 r_M: 65 kpc for 10¹¹ solar
-     masses of visible matter, 21 kpc for 10¹⁰. The weak-lensing eval, which this model
-     answers with the response law, uses radii up to 300 kpc; there the bound dark mass
-     is 24 M_b for the heavier galaxy, 4.6 times the cosmic ratio. So either less than
-     about a fifth of the cosmic visible matter sits in such galaxies, or the galaxies
-     hold more dark matter than the cosmology allots. The estimate is in
-     [derivations/06](derivations/06_dark_budget_of_a_galaxy.py); no module computes it
-     and no eval scores it.
-   - *What is still missing.* (a) No equation derives that slaved equilibrium from the
-     P(X) of P5. (b) Before recombination the cosmology needs the same component to
-     cluster freely under its own gravity, with no visible matter to be slaved to; that is
-     ΛCDM's cold dark matter and not P6. (c) A pressureless component that clusters
-     freely forms halos, and a halo added to the P6 response would spoil the
-     rotation-curve and lensing fits; superfluid dark matter, which keeps the halo's
-     gravity, fails the lensing eval for it.
-2. **Out of sample, the shape of the galaxy law holds and its zero point is low; the tie
-   a₀(Λ) makes the zero point worse than `mond`'s fitted a₀ in every reduction.** Three
-   reductions of the KiDS-1000 lenses by Mistele et al., none counted (the counted
-   `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same survey, where this
-   model reads a marginal PASS at χ²/dof 1.54). The shape of the law holds to 1 Mpc. The
-   zero point is low by 14–15% in speed (`mond`: 9–10%), which is 2.6 to 2.9 times the
-   stellar-mass systematic the authors quote. The verdicts, from the last run here unless
-   stated:
-   - `galaxies/lensing-rar-deprojected`, which profiles a common mode: PASS, χ²/dof 0.62
-     (`mond` 0.57).
-   - `galaxies/lensing-btfr`, systematic per stack as scored: TENSION, 3.64 (`mond` PASS,
-     1.75).
-   - `galaxies/lensing-circular-velocity`, as scored: FAIL, 4.68 (`mond` TENSION, 2.40).
-   - If the systematic is treated as one common offset instead (the reviewer's script
-     [review/lensing_btfr_common_mode.py](../../review/lensing_btfr_common_mode.py), not
-     rerun here): PASS and TENSION, 1.64 and 2.13 (`mond` 1.06 and 1.60).
+1. **The Bell tests kill the model as a theory of matter.** P1 with P4 makes it a local hidden-variable
+   theory, and it answers with the most locality allows. `quantum/bell-chsh`: FAIL, 29.8σ (five
+   experiments; most of it from Innsbruck 1998, with the loophole-free cases 1.3 to 3.5σ above the
+   bound each with that eval's errors). `quantum/bell-human-choices`: FAIL, 65σ.
+   `quantum/bell-nist-published` and `bell-nist-raw`: FAIL, 5.4σ each. `quantum/bell-munich-raw`:
+   TENSION, 4.1σ. `quantum/ghz-mermin`: FAIL, 101σ. `quantum/leggett-inequality`: TENSION, 3.2σ
+   (the ledger expected FAIL). These cells are the row `local-hidden-variables`' cells; the failure is
+   this model's because its first postulate is a classical medium. The known repair is to presuppose
+   quantum mechanics (the medium as a quantum liquid, Volovik). It was not made: it would turn every
+   quantum cell into the status quo's by assumption and add nothing that is this model's.
+2. **A flow without spin fails the magnetic experiments.** `quantum/stern-gerlach`: FAIL (one beam
+   predicted for silver, two seen). `quantum/zeeman-lande-g`: FAIL (g = 1 or 0 where 1.5 and other
+   values are measured to six digits). `electromagnetism/barnett`: FAIL, 14.7σ (g′ = 1 where about 2
+   is measured).
+3. **Every atomic cell fails strictly.** `atomic/hydrogen-levels` (counted): closeness 46.6%, Bohr's.
+   The fine-structure and Lamb-shift intervals are answered as zero and score below the floor
+   (−17.5%, −16.6%). Two-electron atoms are declined.
+4. **Most of what the model says is another row's answer**: 28 of its 35 answers on counted evals are
+   identical to the status quo's; 91% of the code that ran is in borrowed files; no line of its own
+   code ran for two packs (shared core 0). Of the remaining seven answers, six are failures (five where the
+   status quo passes: two Bell evals, the four-photon eval, Stern–Gerlach and the gyromagnetic factor;
+   and the hydrogen levels, where both fail) and one is Starobinsky's tilt.
+5. **Galaxies are unexplained.** The model declines rotation curves, the acceleration relation,
+   Tully–Fisher and galaxy–galaxy lensing. It asserts a dark component 5.25 times the visible matter
+   and cannot compute where it sits.
+6. **It inherits the Hubble tension** with the ΛCDM background (`cosmology/shoes-distance-ladder`:
+   TENSION).
+7. **N is a typed number.** The tilt passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042) for any N between
+   50 and 60; 55 was typed by someone who knew the measured tilt. It can be replaced by a bracket
+   computed from the amplitude of the fluctuations and the reheating history (between instant reheating
+   and the latest that nucleosynthesis allows); that gives roughly N between 42 and 56 and a tilt
+   between 0.955 and 0.966 (from the module's expressions), a weaker pass. This was not done in this
+   version: it needs the measured amplitude, which the eval does not supply.
+8. **`quantum/double-slit-electrons`** (not counted): TENSION, the same answer as the status quo's
+   (0.886 d/a = 4.96 against a figure reading of 3.97 ± 0.5). The ledger expected PASS.
+9. **Two ledger entries were wrong before any eval was opened and were corrected after review**: the
+   photoelectric slope and the Compton shift were first listed as answered; both need the charge
+   coupling that went with P9, and are declined.
 
-   a₀ computed from Λ is 8.9 × 10⁻¹¹ m/s²; `mond`'s fitted value is 1.1 × 10⁻¹⁰. The SPARC
-   cells cannot show the difference cleanly because the response law was fitted to SPARC.
-   Nothing was retuned after seeing these numbers.
-3. **Most of what the model says is another row's answer.** Of its 37 answers on
-   counted evals, 27 are identical to the status quo's to one part in 10⁴ of χ²
-   and cannot favour either (0.3: 31 answers, 27 identical). The
-   atomic answers differ from the status quo's only because they stop at a lower order. The
-   nuclear answers are `liquid-drop`'s. What is left as this model's own: the galaxy cells
-   (MOND's function with a₀ from Λ), the solar-system response term, and the primordial
-   tilt (Starobinsky's).
-4. **The galaxy verdicts are marginal, and the tie a₀(Λ) costs fit quality.** Binned
-   acceleration relation: PASS, χ²/dof 1.85 (`mond` with a fitted a₀: PASS, 0.694).
-   Rotation curves: PASS, median χ²/n 1.82, TENSION on the held-out galaxies (`mond`: PASS, 1.87).
-   Tully–Fisher: PASS, χ²/dof 1.20 (`mond`: 1.13).
-   Weak lensing: PASS, 1.54, where the status quo's halo recipe reads FAIL;
-   that recipe is flagged `approximate` and the source paper finds that a full ΛCDM mock
-   reproduces the measurement. All SPARC cells are in-sample for the response law.
-5. **Galaxy clusters are expected to kill P6, and no eval here asks.** A universal
-   response ν(g_N/a₀) is known from the literature to fall short of the measured
-   accelerations in clusters by about a factor of two. No cluster profile data are on
-   this machine, so the board cannot show it; it is the cheapest missing test of this
-   model and the first dataset to ask for.
-6. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM
-   background (`cosmology/shoes-distance-ladder`: TENSION).
-7. **Every atomic cell fails strictly.** The data are ten digits deep and the postulates
-   stop at lowest-order QED.
+## What remains to be tuned, and what is invoked
 
-   | eval | closeness | status quo | within its own ± | what is missing |
-   |---|---|---|---|---|
-   | `atomic/hydrogen-levels` (counted) | 79.9% | 86.5% | PASS, through the cutoff freedom of P9 alone | vacuum polarization, anomalous moment, higher orders |
-   | `atomic/hydrogen-lamb-shift` | 53.7% | 87.5% | PASS, the same | the same; 2s½ − 2p½ comes out at 1046 MHz against 1057.8 |
-   | `atomic/hydrogen-fine-structure` | 73.7% | 98.2% | FAIL | the anomalous moment: the cell is Dirac's formula, as in `dirac` (73.7%) |
-   | `atomic/hydrogenlike-ionization` | 68.6% | 76.2% | PASS, cutoff freedom | as hydrogen, growing with Z |
-   | `atomic/helium-ionization` (counted) | 57.0% | 85.8% | FAIL | relativistic and radiative terms (24.58763 eV against 24.58739 measured) |
-   | `atomic/heliumlike-ionization` | 56.3% | 96.9% | FAIL | the same, growing as Z⁴ |
-   | `atomic/heliumlike-term-values` (counted) | 74.4% | 74.0% | FAIL | second order for the p levels (errors up to 1.4%), relativity for 1s2s |
-
-   The hydrogen numbers are closer to the measurements than the postulates deserve: the
-   terms P9 leaves out (vacuum polarization, the anomalous moment) happen to cancel
-   against the choice of cutoff to 0.08 of the unit α(Zα)⁴μc²/πn³, where the cutoff
-   freedom alone is 0.92 of it. On the term values the closeness equals the status
-   quo's because both use the same first-order method for the p levels, which dominate
-   the error; it is not an independent success.
-8. **The nuclear cells are `liquid-drop`'s and fail strictly with it**: binding energies
-   50.6%, charge radii 64.6%, separation energies 44.8%,
-   shell gaps 47.0% (a smooth drop has no shells), mirror differences 22.5%,
-   light nuclei 20.9%, excitation energies 2.4%. No answer on the
-   neutron–proton cross section.
-9. **Out of scope, scored zero:** all of `particle/*`, `atomic/fine-structure-constant`,
-   `atomic/proton-electron-mass-ratio`, `nuclear/np-total-cross-section`.
-10. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any
-   N between 50 and 60. The module first used the leading-order 1 − 2/N (0.9636) and
-   was refined to the full slow-roll expression after its first score; both pass.
+Five declared parameters, 53 knob bits: Ω_m and H₀ (fitted, ΛCDM's, 23 bits), N_eff (a Standard-Model
+number the borrowed cosmology module needs, 13 bits), the e-folds and their range (10 bits), and the
+coefficient 16 of slow roll (7 bits). No charged choice is left. The manifest's `invokes` lists what
+the model needs that has not been observed directly: the equilibrium tension (dark energy, 0.705 of the
+cosmic energy), the cold excitation (dark matter, 0.248), the breathing mode (an inflaton), and the
+medium itself; together the dark sector is 0.95, the same share as ΛCDM's. Its `stances`: signals
+faster than light forbidden; four dimensions; entanglement by local hidden variables (killed, item 1);
+deterministic; dark matter is the medium's excitation; singularities present as in general relativity;
+gravity is classical, so two masses that interact only through gravity do not become entangled
+(LEDGER.md, prediction 2: the one statement of this row that differs from what most of the field
+expects and that no experiment has yet decided).
 
 ## Changelog
 
-**0.4 (2026-12-15).** Before and after, counted evals, from `scoreboard/scoreboard.json` of
-the final 0.3 run and of the 0.4 run of this directory alone:
+**0.5 (2026-12-15, third session).** Removal, one commit per step, with a ledger of predictions
+committed before the new evals were read. The table at the top of this file has the totals;
+[docs/REMOVALS.md](docs/REMOVALS.md) has each step.
 
-| | 0.3 | 0.4 |
-|---|---|---|
-| unified closeness (mean over packs, out of scope = 0) | 63% | 77% |
-| firm passes | 26 | 26 |
-| answers on counted evals | 31 | 37 |
-| of those, identical to the status quo's | 27 | 27 |
-| knob bits | 76 | 220 |
+| step | description (bits) | knob bits | firm passes | own-code firm passes | answers (counted) |
+|---|---|---|---|---|---|
+| 0.4 as found | 74,756 | 220 | 27 | 0 | 38 |
+| P11 (liquid drop) and the borrowed thermodynamics removed | 62,485 | 100 | 27 | 0 | 34 |
+| P9, P10, the Dirac form of P8 removed | 40,370 | 80 | 26 (an eval was uncounted by a reviewer) | 0 | 31 |
+| P6 (the galaxy law) removed after the one-medium attempt | 33,663 | 53 | 26 | 0 | 29 |
+| the quantum pack answered by the ledger (borrows Bell's local models) | 43,471 | 53 | 26 | 0 | 34 |
+| supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53 | 27 | 0 | 35 |
 
-Per pack at 0.4: atomic 74% (0/5 pass, 3 answered); cosmology 96% (6/8 pass, 8 answered); dynamics 100% (7/7 pass, 7 answered); galaxies 93% (1/3 pass, 3 answered); gravity 100% (6/6 pass, 6 answered); lorentz 100% (6/6 pass, 6 answered); nuclear 51% (0/5 pass, 4 answered); particle 0% (0/8 pass, 0 answered).
+Cells lost, all told: four counted nuclear cells and two counted two-electron cells (strict FAILs), two
+counted galaxy cells (marginal passes, one of them in-sample), and twelve uncounted cells. Cells
+gained: eleven quantum-pack cells and one electromagnetism cell, of which eleven fail or are in tension
+(ten as the ledger said they would; the double slit was expected to pass and is in tension, as the
+status quo is) and one passes with the status quo's answer; and two passes, in cosmology and dynamics,
+that are the status quo's statements.
 
-The rise in closeness is bought, not derived: it comes from three new postulates that are
-textbook quantum mechanics (atoms: 14% to 74% of that pack, no pass) and from
-`liquid-drop`'s formula with its 11 declared numbers (nuclei: 0 to 51%, no pass). Of the 143
-new knob bits, 120 are `liquid-drop`'s parameters, 17 are one grid-size literal in the
-two-electron module, and 7 are the charges for the asserted choices in a₀ and in P9's cutoff. There is no new firm pass. The two `matter` evals, answered with the status
-quo's thermodynamic identities, are not counted evals and do not enter these numbers. The
-fixture `_patchwork`, which stitches published rows together with no postulates, lands at
-76% with 252 knob bits on the same results. What changed:
-
-- P8 revised from the non-relativistic Madelung levels to Dirac's equation with
-  invariant-mass recoil and the finite-size shift; P9 (zero-point electromagnetic field,
-  Bethe–Welton), P10 (two electrons) and P11 (liquid drop) added, all postulated.
-- `modules/atomic.py`, `modules/fluctuations.py`, `modules/twoelectron.py` written here;
-  `modules/nuclear.py` borrows `liquid-drop`; `modules/matter.py` borrows `status-quo`;
-  `modules/particle.py` declines the electron anomaly with its reason.
-- After an independent review the same day: the atomic observables are declared
-  `postulated` and `same_physics_as: status-quo`, not `derived`; P9 names the
-  electromagnetic field as an additional field; the upper cutoff of P9 is declared a choice
-  (3 bits); the two asserted choices in a₀ are charged (3 + 1 bits); the response law is
-  declared fitted on all three SPARC evals; stated uncertainties no longer cover effects
-  the postulates lack; `built_here: true`.
-- The Lean files in [derivations/lean/](derivations/lean/) were not touched: they cover
-  P1–P7 and the 0.3 form of P8.
+**0.4 (2026-12-15, second session).** P8 revised to Dirac's equation; P9 (Bethe–Welton), P10 (two
+electrons) and P11 (liquid drop) added, all postulated or borrowed; after review the atomic cells were
+marked as the status quo's physics at lower order. Unified closeness 63% to 77%, knob bits 76 to 220, no
+new firm pass; the fixture `_patchwork` landed at 76% with 252. All of it was removed in 0.5.
 
 **0.3.** P7 (R² term, primordial tilt), P8 in its non-relativistic form; see
 [journal/0004](../../journal/0004-a-continuum-model-by-invalidation.md).
 
 ## References
 
-For P8–P11 (version 0.4), all textbook results adopted as postulates:
-
-- E. Madelung, Z. Phys. 40, 322 (1927) (Schrödinger's equation as a fluid); T. Takabayasi, Prog. Theor. Phys. Suppl. 4, 1 (1957) (hydrodynamic variables for Dirac's equation).
-- P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928); W. Gordon, Z. Phys. 48, 11 (1928); C. G. Darwin, Proc. R. Soc. A 118, 654 (1928).
-- E. Brezin, C. Itzykson and J. Zinn-Justin, Phys. Rev. D 1, 2349 (1970); I. T. Todorov, Phys. Rev. D 3, 2351 (1971) (the invariant-mass recoil rule).
-- H. A. Bethe, Phys. Rev. 72, 339 (1947); T. A. Welton, Phys. Rev. 74, 1157 (1948) (the shift of s levels from field fluctuations).
-- E. A. Hylleraas, Z. Phys. 54, 347 (1929); E. A. Hylleraas and B. Undheim, Z. Phys. 65, 759 (1930); W. Heisenberg, Z. Phys. 39, 499 (1926) (two electrons).
-- C. F. von Weizsäcker, Z. Phys. 96, 431 (1935); H. A. Bethe and R. F. Bacher, Rev. Mod. Phys. 8, 82 (1936) (the liquid drop; see [`liquid-drop`](../liquid-drop/)).
+For P8: E. Madelung, Z. Phys. 40, 322 (1927); T. C. Wallstrom, Phys. Rev. A 49, 1613 (1994) (the
+quantization condition is an extra postulate of the hydrodynamic form; cited from the reviewer's
+finding, not from a file on this machine). For locality: J. S. Bell, Physics 1, 195 (1964); J. F.
+Clauser and M. A. Horne, Phys. Rev. D 10, 526 (1974); see the rows
+[`local-hidden-variables`](../local-hidden-variables/) and
+[`leggett-nonlocal-realism`](../leggett-nonlocal-realism/). For the one-medium attempt: L. Berezhiani
+and J. Khoury, arXiv:1507.01019 (Eqs. 23–27 and 109–113; in the upload folder); T. Mistele, S. McGaugh
+and S. Hossenfelder, arXiv:2303.08560 (superfluid dark matter against weak lensing; in the upload
+folder); C. Skordis and T. Złośnik, arXiv:2007.00082 (a relativistic theory with a dust-like scalar and
+a vector field that does both, with a free function; in the upload folder, not implemented here).
 
 For P1–P7:
 
