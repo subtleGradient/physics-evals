@@ -95,3 +95,43 @@ that removes a knob at no cost.
   reported under both treatments. Findings are checked like everything else: in the second
   review the reviewer got a direction wrong once and overstated a result once, and corrected
   both himself.
+
+## Added in the third session
+
+Each of these was a reviewer's finding on the night it was written, or a rule fixed before the work it governs.
+The details for builders are in [SESSION3_CONVENTIONS.md](SESSION3_CONVENTIONS.md).
+
+- **Red before green, in separate commits.** An eval and its data are committed (`red:`) with the error model in
+  its README before any theory answers it. For about thirty evals of this session that order rests on the
+  builder's word, because eval and first answers went into one commit; the rule was made explicit when the
+  reviewer found it.
+- **One case per distinct question.** A label that tells two identical questions apart (the name of an
+  analysis, a wire, a run) is not an input. Repeated measurements of one quantity are combined by a rule
+  stated in the README, or listed as one case each only when a theory could answer them differently.
+- **A limit is not a measurement.** An eval whose targets are all one-sided limits turned by us into
+  Gaussians centred on the status quo's answer is shown, not counted. Measurements that disagree among
+  themselves are shown as a record of the disagreement, not counted.
+- **A pack enters the means with three counted evals.** Below that it is a preview.
+- **No number from memory.** A number typed from a paper sits in `data/<source>/` with the page and the string
+  as printed, and a script finds that string in the text of the source. A citation or formula written from
+  memory says "from memory, unchecked" where it is used.
+- **A row built here writes its predictions first.** Before its author reads a new pack, the row's
+  `LEDGER.md` says, eval by eval, what the model's postulates imply (pass, fail, out of scope) and why; the
+  ledger is committed, then the evals are run, and the failures are taken. An answer changed after its score
+  was seen is listed under `changed_after_data` in the manifest and flagged on the board.
+- **A knob is removed by a rule written before the numbers are read.** When a postulate is put on trial
+  (keep, replace, drop), the decision rule is committed first, every variant tried is committed with its
+  scores, losers included, and a choice among N variants is charged log2 N bits.
+- **Do not restructure code to move a number.** Typing a published calculation again instead of borrowing
+  it lowers no charge: the imported share counts lines that ran only for answers declared to be another
+  row's physics, and an answer identical to a published row's is not the row's own.
+- **What is charged is what runs.** The description length charges a theory's code without comments and
+  docstrings; `./pe skeleton` runs every Python row from exactly that text and flags a row whose answers change.
+- **The same treatment for every row that contains another theory.** A row whose source says general
+  relativity (or quantum mechanics, or Maxwell's theory) holds in some regime borrows that theory's modules
+  there, declared; it does not retype them and it is not left out of scope where a rival built here answers.
+- **No column, order or badge rests on own-code firm passes alone.** They are printed as "N (M = status
+  quo)", and a row is placed by the passes that are not identical to the status quo's. A row built here is
+  not eligible for a badge that reads as praise. The mean over sectors is never shown without the part of it
+  that is the row's own.
+
