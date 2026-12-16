@@ -197,4 +197,13 @@ does not count as the fork's. "Known" = I knew the historical outcome when writi
 
 ## Changes made after seeing data
 
-(none yet)
+**Proposed, not applied; waits for the reviewer (19:45 PST).** Background temperature. While writing the
+roadmap I re-read the CLE Preprint and found that K5 is not a static law in the author's text: he adopts
+"the background kinematic frame R_h = c·t (linear horizon expansion)… derived formally from an elastic
+w = −1/3 vacuum equation of state" and calls the potential "the effective static mapping of an evolving
+background", with 1 + z = a(t0)/a(te) (CLE#L113–L133; C#L4538–L4546). In a coasting expansion free radiation
+cools as T0(1 + z). The fork's answer T(z) = T0 was my inference from the word "static", which is mine, not
+the author's. I knew the measured T(z) (the 53σ failure) when I found this, so a change tonight is a change
+made after seeing data; the cell would become identical to rh-ct's and the status quo's and would not count as
+the fork's. Entry 4 above ("the answer stays T0") was written twenty minutes before I read that passage.
+Until the reviewer rules, the code answers T0.
