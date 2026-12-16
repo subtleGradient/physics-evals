@@ -32,10 +32,10 @@ the zero-delay window divided by the mean of the 26 windows at 1 to 13 periods o
 
 **Error model.** The allowance of 0.1 is ours: one tenth of the distance from the ideal single-emitter answer
 (0) to the classical bound (1). It stands for re-excitation within a pulse, background and dark counts, which
-no file here characterises. A classical wave fails without it (the bound 1 is several thousand Poisson
-errors from the measured ratio); the ideal quantum answer 0 passes only with it (with the Poisson error
-alone, 0 would be some 150 standard deviations from 0.021, for reasons that belong to the source and not to
-the theory). The eval therefore tells 0 from 1 and nothing finer.
+no file here characterises. A classical wave fails without it (the bound 1 is some six thousand such
+errors from the measured ratio); the ideal quantum answer 0 passes only with it (with the Poisson error and the
+reference spread alone, 0 would be some 130 standard deviations from 0.021, for reasons that belong to the
+source and not to the theory). The eval therefore tells 0 from 1 and nothing finer.
 
 **Shown, not counted** (the reviewer's ruling before the target was computed): the record is here without
 its description; the reduction and the allowance are ours. It becomes counted when the record's description

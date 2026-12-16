@@ -64,7 +64,7 @@ theory_laden:
     mean of the 26 peaks at 1 to 13 periods on either side.  Tails of the neighbouring peaks and accidental
     coincidences stay in the zero-delay window and can only raise the ratio."
   - "The side peaks are not equal: those nearest to zero delay are some 5 per cent higher than those far away
-    (seen in the peak finder before the rule was fixed).  An emitter that switches on and off does that.
+    in peak height (seen in the peak finder before the rule was fixed; 2 per cent in area).  An emitter that switches on and off does that.
     The choice of reference peaks is therefore a choice; the rms spread of the 26 areas is carried in the
     error as a fraction of the ratio."
   - "Error model: the allowance of 0.1 is ours (scoring.note).  It is what lets the answer 0 of an ideal
