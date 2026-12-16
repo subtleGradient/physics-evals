@@ -546,6 +546,14 @@ row's answer. If Banik et al. are right, F1 in the Galaxy's field is excluded at
 MOND is, and the author's printed zones pass; if Chae is right, the printed zones fail at 9.4σ. This is item 16
 of the questions for the author.
 
+Would a sharper law repair it? No. [derivations/sharper_yield_laws.py](derivations/sharper_yield_laws.py) walks the
+family ν_d(y) = [1 − exp(−y^(d/2))]^(−1/d) from F1 (d = 1) to the abrupt law (d → ∞) in a scratch copy: the binned
+SPARC relation needs d below about 1.2 and Cassini needs d above about 3, so no member passes both. For d = 3 or 4
+the counted cells alone would all read PASS, because the median over whole rotation curves barely notices the
+shape of the transition, while the uncounted binned relation of the same galaxies rejects those members at χ² of
+92 to 110 on 14. The table and that warning are in [docs/GAPS.md](docs/GAPS.md), "What it would take". No member
+is adopted.
+
 ## The vacuum term (cosmology/dark-energy-density, not counted)
 
 This cell is a place to check a printed claim. It is **not** a cross-sector success of the model, and the eval

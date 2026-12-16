@@ -1,0 +1,64 @@
+d = 1   (F1, the scored row)
+    galaxies/sparc-rar-binned                      PASS, chi2 9.601 on 14
+    galaxies/sparc-rotation-curves                 PASS marginal, median chi2/n 1.87
+    galaxies/kids-lensing-rar                      PASS marginal, chi2 44.93 on 29
+    dynamics/saturn-external-field-quadrupole      FAIL, chi2 71.02 on 1 (8.4 sigma)
+    galaxies/wide-binaries-banik2024               FAIL, chi2 191.4 on 1 (13.8 sigma)
+    galaxies/wide-binaries-chae2023                TENSION, chi2 14.96 on 2 (3.4 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 1.5
+    galaxies/sparc-rar-binned                      TENSION marginal, chi2 33.85 on 14
+    galaxies/sparc-rotation-curves                 PASS marginal, median chi2/n 1.92
+    galaxies/kids-lensing-rar                      PASS, chi2 40.62 on 29
+    dynamics/saturn-external-field-quadrupole      FAIL, chi2 44.01 on 1 (6.6 sigma)
+    galaxies/wide-binaries-banik2024               FAIL marginal, chi2 27.45 on 1 (5.2 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 61.38 on 2 (7.5 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 2
+    galaxies/sparc-rar-binned                      FAIL marginal, chi2 58.51 on 14
+    galaxies/sparc-rotation-curves                 PASS marginal, median chi2/n 1.87
+    galaxies/kids-lensing-rar                      PASS, chi2 39.19 on 29
+    dynamics/saturn-external-field-quadrupole      TENSION marginal, chi2 23.83 on 1 (4.9 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 3.377 on 1 (1.8 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 84.08 on 2 (8.9 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 3
+    galaxies/sparc-rar-binned                      FAIL, chi2 91.85 on 14
+    galaxies/sparc-rotation-curves                 PASS marginal, median chi2/n 1.93
+    galaxies/kids-lensing-rar                      PASS, chi2 38.49 on 29
+    dynamics/saturn-external-field-quadrupole      PASS, chi2 5.864 on 1 (2.4 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 0.005215 on 1 (0.1 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 97.16 on 2 (9.6 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 4
+    galaxies/sparc-rar-binned                      FAIL, chi2 109.9 on 14
+    galaxies/sparc-rotation-curves                 PASS marginal, median chi2/n 1.90
+    galaxies/kids-lensing-rar                      PASS, chi2 38.38 on 29
+    dynamics/saturn-external-field-quadrupole      PASS, chi2 1.091 on 1 (1.0 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 0.003471 on 1 (0.1 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 96.8 on 2 (9.6 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 6
+    galaxies/sparc-rar-binned                      FAIL, chi2 126.6 on 14
+    galaxies/sparc-rotation-curves                 TENSION marginal, median chi2/n 2.05
+    galaxies/kids-lensing-rar                      PASS, chi2 38.37 on 29
+    dynamics/saturn-external-field-quadrupole      PASS, chi2 0.01124 on 1 (0.1 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 0.121 on 1 (0.3 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 94.48 on 2 (9.5 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 10
+    galaxies/sparc-rar-binned                      FAIL, chi2 137.1 on 14
+    galaxies/sparc-rotation-curves                 TENSION marginal, median chi2/n 2.20
+    galaxies/kids-lensing-rar                      PASS, chi2 38.36 on 29
+    dynamics/saturn-external-field-quadrupole      PASS, chi2 0.3178 on 1 (0.6 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 0.1452 on 1 (0.4 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 93.9 on 2 (9.4 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6
+d = 30
+    galaxies/sparc-rar-binned                      FAIL, chi2 145 on 14
+    galaxies/sparc-rotation-curves                 TENSION marginal, median chi2/n 2.24
+    galaxies/kids-lensing-rar                      PASS, chi2 38.36 on 29
+    dynamics/saturn-external-field-quadrupole      PASS, chi2 0.5144 on 1 (0.7 sigma)
+    galaxies/wide-binaries-banik2024               PASS, chi2 0.1452 on 1 (0.4 sigma)
+    galaxies/wide-binaries-chae2023                FAIL, chi2 93.89 on 2 (9.4 sigma)
+    dynamics/solar-system-extra-acceleration       PASS, chi2 0 on 6

@@ -284,6 +284,34 @@ dynamics/llr-nordtvedt.)
 None of these, if reached, would add a pass that the status quo lacks; they would turn assertions into
 derivations.
 
+What it would take in the galaxy sector, in numbers. The smooth law F1 passes the SPARC relation and fails
+Cassini's bound; the author's abrupt law does the reverse. A one-parameter family runs between them,
+ν_d(y) = [1 − exp(−y^(d/2))]^(−1/d), with d = 1 the fork's F1 and d → ∞ the abrupt law.
+[../derivations/sharper_yield_laws.py](../derivations/sharper_yield_laws.py) scores its members in a scratch copy
+(output: [sharper_yield_laws.out](../derivations/sharper_yield_laws.out); an exploration made on 15 December after
+the numbers for d = 1 were known; no member is adopted):
+
+| d | SPARC binned relation, χ² on 14 (not counted) | rotation curves, median χ²/n (counted) | KiDS lensing, χ² on 29 (counted) | Cassini quadrupole (counted) | wide binaries, Banik et al. / Chae (not counted) |
+|---|---|---|---|---|---|
+| 1 (F1) | PASS, 9.6 | PASS marginal, 1.87 | PASS marginal, 44.9 | FAIL, 8.4σ | FAIL 13.8σ / TENSION 3.4σ |
+| 1.5 | TENSION marginal, 33.9 | 1.92 | PASS, 40.6 | FAIL, 6.6σ | FAIL 5.2σ / FAIL 7.5σ |
+| 2 | FAIL marginal, 58.5 | 1.87 | PASS, 39.2 | TENSION, 4.9σ | PASS 1.8σ / FAIL 8.9σ |
+| 3 | FAIL, 91.9 | 1.93 | PASS, 38.5 | PASS, 2.4σ | PASS / FAIL 9.6σ |
+| 4 | FAIL, 109.9 | 1.90 | PASS, 38.4 | PASS, 1.0σ | PASS / FAIL 9.6σ |
+| 6 | FAIL, 126.6 | TENSION marginal, 2.05 | PASS, 38.4 | PASS, 0.1σ | PASS / FAIL 9.5σ |
+| 10 | FAIL, 137.1 | TENSION marginal, 2.20 | PASS, 38.4 | PASS, 0.6σ | PASS / FAIL 9.4σ |
+| 30 | FAIL, 145.0 | TENSION marginal, 2.24 | PASS, 38.4 | PASS, 0.7σ | PASS / FAIL 9.4σ |
+
+No member passes both the binned SPARC relation, which needs d below about 1.2, and Cassini, which needs d above
+about 3. So a sharper function is not the repair: with this field equation the shape that the galaxies ask for
+and the quiet that the solar system asks for exclude each other, which is the known difficulty of MOND with
+Cassini's bound and is now the fork's. One warning about the table. For d = 3 or 4 the three **counted** cells
+would all read PASS (rotation curves marginally, as now): the median over whole rotation curves barely notices
+the shape of the transition. The same galaxies, binned by acceleration, reject those members at χ² of 92 to 110
+on 14, and that eval is uncounted only because it shares its galaxies with the rotation curves. A row that
+adopted d = 4 would look repaired on the counted board and would not be. What it would take is either a
+different completion of the law inside a field (none is printed) or the author's answer to question 16.
+
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
 open question answered in the model's favour, the row would have 56 of 105 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
