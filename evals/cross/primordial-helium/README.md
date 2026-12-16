@@ -60,7 +60,9 @@ target were committed together (d292440) before the module was run through the h
 |---|---|---|---|---|---|
 | status-quo (its own integration; stated uncertainty ± 0.0064) | 0.2436 | PASS, −1.3 σ (−0.7 σ with its stated uncertainty), flagged approximate | −0.3 | −0.3 | −5.2 |
 | for comparison, not a row: the professional codes as printed in the source | 0.2467, 0.2471 | −0.5 σ, −0.4 σ | +0.5 | +0.7 | −3.8 |
-| every other row | not answered yet | | | | |
+| strained-spacetime (its own early elastic energy, 1.18 families; the status quo's integration borrowed) | 0.2582 | PASS by the 3 σ rule at +2.5 σ (+1.3 σ with the stated uncertainty), flagged approximate, implied, borrowed | +3.3 | +4.7 | +1.4 |
+| milne, rh-ct, dirac-milne | out of scope | declined with the reason given below | | | |
+| every other row | not answered | | | | |
 
 What the status quo's number is and is not. It is an integration done in this repository: the Friedmann expansion, the
 exact thermodynamics of the electron-positron pairs, six Born-level weak rates normalized to the neutron lifetime (they
@@ -81,7 +83,9 @@ about 0.258 against the status quo's 0.2436; that is about 2.5 σ above the targ
 rule: a tension, not a failure. Helium is too coarsely measured to reject one extra family. Two things to read with
 the cell: the module it borrows sits 1.3 per cent below the professional codes, so a professional calculation of this
 row would land near 0.262 (3.4 σ); and of the three analyses the highest (Izotov et al., 0.2551) would favour this row
-over the status quo.
+over the status quo. **Result of the run (after commit c1aab30):** 0.2582, +2.5 σ, as registered. The verdict word is PASS
+because the rule is 3 σ; the row's closeness is 77 per cent against the status quo's 94. The same row fails the CMB's
+count of radiation at 7.3 σ, so this cell does not rescue it; it shows that helium alone cannot exclude one extra family.
 
 **Rows that decline, with the reason.** Three kinds of row could answer, and the eval was written to receive them:
 
