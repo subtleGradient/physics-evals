@@ -17,10 +17,10 @@ of the full run at commit 1308ecc (and, for the neutrino evals, the commit after
 - **Scope.** A theory declares what it claims to cover (docs/WRITING_A_THEORY.md; a test requires it).
   An abstention outside the claim is *out of scope* (purple-grey), inside it *no answer* (grey); both
   count as zero, as before, so the numbers did not move, but the blanks now say why they are blank.
-  The status quo was split into `general-relativity` (51% closeness, 53% of the counted evals in
-  scope) and `standard-model` (39%, 47%): together they are the status quo's 90%, apart neither is
+  The status quo was split into `general-relativity` (51% closeness, 52% of the counted evals in
+  scope) and `standard-model` (39%, 48%): together they are the status quo's 90%, apart neither is
   half of physics by the evals' count, and the picture shows each one's other half as out of scope.
-- **Rivals with a following**: `string-theory` (identical to the status quo on all 44 answers, no cell
+- **Rivals with a following**: `string-theory` (identical to the status quo on all 45 answers, no cell
   of its own, and its README says why), `loop-quantum-gravity` (general relativity borrowed, plus the
   one sharp prediction it ever made for this suite, linear vacuum dispersion with ξ = 1: TENSION on the
   GRB eval (χ²/dof 2.1, 3.3σ on GRB 090510 alone; marginal, a pass if the errors were 10% larger), and the README records that the field no longer claims it), `conformal-gravity`
@@ -37,7 +37,7 @@ of the full run at commit 1308ecc (and, for the neutrino evals, the commit after
   of his distance law is within 7% of the BAO ratios, and the particle and atomic cells are declared
   out of scope rather than answered wrongly. Result: 14 firm passes → 20, 8 worse than the status
   quo → 0, 2 better → 3 (none unqualified), closeness 45% → 45% (the borrowed cosmology gains what
-  the abandoned wrong answers in atoms and particles lose), and 61% of the counted evals in scope
+  the abandoned wrong answers in atoms and particles lose), and 60% of the counted evals in scope
   against 90% claimed by the original. Read with the second reviewer's eye (review/REPORT-2.md): of
   the eight cells that were worse than the status quo, four were repaired by borrowing the status
   quo (three cosmology cells and the gyroscope), two by declaring particles out of scope, one by the
@@ -69,12 +69,12 @@ of the full run at commit 1308ecc (and, for the neutrino evals, the commit after
   found in its text by a script, and checked by a second context, which corrected a page number and
   one sentence about the orderings). The status quo carries the masses and angles as fitted numbers,
   so its passes are restatements and are not counted; the Standard Model of 1975
-  (`sm-massless-neutrinos`) fails the splittings at about 120σ, and the one parameter-free flavour
+  (`sm-massless-neutrinos`) fails the splittings at 126σ, and the one parameter-free flavour
   prediction there ever was (`tribimaximal`) is within the errors on θ₁₂ and θ₂₃ and wrong on θ₁₃ at
   38σ. They are the first counted evals in the status quo's own sector where the board shows it does
   not predict the number. The error model is the fit's own 1σ, with one change made on the
   reviewer's finding before any theory was scored on the split evals: the θ₂₃ error is a third of the
-  printed 3σ range, because the fit is bimodal across the octants and the one-sided 1σ would have
+  full printed 3σ width (0.050), because the fit is bimodal across the octants and the one-sided 1σ would have
   excluded the paper's own other best fit at 5σ. One eval with two cases was first tried and split,
   because a flavour model that says nothing about masses could never have scored more than PARTIAL.
 

@@ -26,9 +26,10 @@ scoring:
     Three numbers from one global fit, treated as independent (the paper's correlations are not on
     this machine).  sin^2 theta12 and sin^2 theta13: the asymmetric 1-sigma errors at their larger side, which
     reproduce the printed 3-sigma ranges to 0.002.  sin^2 theta23: the fit is bimodal across the two
-    octants and the printed 3-sigma range (0.435 to 0.585) is seven times the upper 1-sigma error, so the
-    error used is a third of that range, 0.038, and the octant is left undetermined (a prediction of
-    0.561, the other variant's best fit, is then at 2.4 sigma, not 5.4).  Uniform priors on [0, 1].
+    octants, and the upper edge of the printed 3-sigma range (0.585) is seven times the upper 1-sigma error
+    above the best fit, so the error used is a third of the full 3-sigma width (0.585 - 0.435)/3 = 0.050,
+    and the octant is left undetermined (a prediction of 0.561, the other variant's best fit, is then at
+    1.8 sigma, not 5.4).  Uniform priors on [0, 1].
 holdout_fraction: 0.0
 data:
   - path: data/nufit-6.0/table1.yaml

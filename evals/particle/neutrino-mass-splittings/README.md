@@ -27,7 +27,7 @@ The status quo of today carries the masses as fitted parameters, so its answer r
 | theory | answer | verdict |
 |---|---|---|
 | `status-quo`, `standard-model`, `string-theory` | the fitted values | PASS, restated (not counted) |
-| `sm-massless-neutrinos` | both splittings zero | FAIL (about 120σ) |
+| `sm-massless-neutrinos` | both splittings zero | FAIL (126σ pooled: 39σ on Δm²₂₁, 120σ on Δm²₃₁) |
 | `tribimaximal` | abstains (a pattern for the angles says nothing about masses) | no answer |
 | everything else | out of scope or no answer | – |
 

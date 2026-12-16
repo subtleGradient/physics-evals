@@ -10,10 +10,10 @@ second context (`review/REPORT-2.md`).
 
 **Error model.** sin²θ₁₂ and sin²θ₁₃: the fit's asymmetric 1σ at its larger side, which reproduces
 the printed 3σ ranges to 0.002. sin²θ₂₃: the fit is bimodal across the two octants (the other
-variant of the analysis puts the best fit in the upper octant, 0.561), and the printed 3σ range,
-0.435 to 0.585, is seven times the one-sided 1σ error; a Gaussian with that 1σ would exclude the
-paper's own alternative at 5σ. The error used is a third of the 3σ range, 0.038, so that the octant
-is left open, as the paper leaves it (this was the second reviewer's finding, applied before any
+variant of the analysis puts the best fit in the upper octant, 0.561), and the upper edge of the printed 3σ
+range, 0.435 to 0.585, is seven 1σ errors above the best fit; a Gaussian with that 1σ would exclude
+the paper's own alternative at 5σ. The error used is a third of the full 3σ width, 0.050, so that the
+octant is left open (0.561 is then at 1.8σ), as the paper leaves it (this was the second reviewer's finding, applied before any
 theory was scored on the split eval). The three numbers are treated as independent; the
 correlation matrix is not on this machine.
 
