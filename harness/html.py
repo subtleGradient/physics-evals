@@ -452,13 +452,15 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
         return adds(row, reference) or 0.0
 
     left, right, top, bottom = 58, 34, 22, 52
-    longest = max([_length(row) / 1000.0 for row in rows] + [100.0])
+    # The scale is set by the theories and the fixtures.  An engineering code can be a thousand times longer than any theory;
+    # it is drawn at the right edge of the scale, with its true length in the tooltip, so that it does not squeeze the rest.
+    longest = max([_length(row) / 1000.0 for row in rows if _kind(row) != "engineering"] + [100.0])
     decades = max(2, math.ceil(math.log10(longest) + 0.08))
     plot_w, plot_h = width - left - right, height - top - bottom
     pad = 22                                                        # room left of 1 kbit so that the shortest rows are not on the axis
 
     def sx(bits):
-        return left + pad + (plot_w - pad - 10) * math.log10(max(bits / 1000.0, 1.0)) / decades
+        return left + pad + (plot_w - pad - 10) * min(math.log10(max(bits / 1000.0, 1.0)), decades + 0.02) / decades
 
     def sy(score):
         return top + 12 + (plot_h - 24) * (1.0 - min(score, top_value) / top_value)
@@ -478,7 +480,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
                'own code + borrowed code in full + parameters (log scale)</text>')
     out.append(f'<text transform="translate(16 {top + plot_h / 2}) rotate(-90)" font-size="13" text-anchor="middle" fill="#111">{_esc(axis)}</text>')
     out.append(f'<text x="{left + 10}" y="{top + 16}" font-size="12" fill="#2b6a3a" font-style="italic">↖ passes much, described briefly</text>')
-    out.append(f'<text x="{left + plot_w - 10}" y="{top + plot_h - 8}" font-size="12" fill="#8a4a00" font-style="italic" text-anchor="end">'
+    out.append(f'<text x="{left + plot_w - 10}" y="{top + plot_h - 34}" font-size="12" fill="#8a4a00" font-style="italic" text-anchor="end">'
                'long to describe, passes little ↘</text>')
 
     points = [(row, sx(_length(row)), sy(value(row))) for row in rows]
@@ -518,7 +520,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
     order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] not in (reference, "_patchwork"),
                                              item[0]["theory"] not in ghosts, -value(item[0]), _kind(item[0]) != "status-quo-part", item[0]["theory"]))
     taken = [(x - 7, y - 7, x + 7, y + 7) for _, x, y in points]
-    taken += [(left, top, left + 215, top + 22), (left + plot_w - 225, top + plot_h - 22, left + plot_w, top + plot_h)]   # the two corner notes
+    taken += [(left, top, left + 215, top + 22), (left + plot_w - 225, top + plot_h - 48, left + plot_w, top + plot_h - 28)]   # the two corner notes
     taken += [(x0, y - 3, x, y + 3) for _, x0, x, y in tails]
     for row, x0, x, y in tails:
         out.append(f'<path d="M{x0:.1f} {y - 4:.1f} V{y + 4:.1f} M{x0:.1f} {y:.1f} H{x - 5:.1f}" stroke="{KIND_COLOUR[_kind(row)]}" stroke-width="1.3" opacity="0.4" fill="none">'
@@ -581,6 +583,8 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
             shapes.append(f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
         elif kind == "engineering":                                 # an off-the-shelf code: a reference mark, not a theory
             shapes.append(f'<rect x="{x - 4.5:.1f}" y="{y - 4.5:.1f}" width="9" height="9" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
+            if _length(row) / 1000.0 > 10 ** decades:               # longer than the scale: at its right edge, marked
+                shapes.append(f'<text x="{x - 1:.1f}" y="{y + 3.5:.1f}" font-size="9" text-anchor="middle" fill="{colour}">»</text>')
         elif kind == "status-quo-part" or name == reference:
             # Hollow: the status quo and its parts are counted in full on the left, and are the baseline on the right.
             if name in on_edge:
@@ -1427,7 +1431,7 @@ def render(board):
     # The rows with the most firm passes by own code, whether or not their name found room on the chart: the reader must be
     # able to see how much of each count is the status quo's answer given again.
     listed = sorted((row for row in others if tally.get(row["theory"], {}).get("own_firm", 0) > 0 and (row["theory"] in named_own or tally[row["theory"]]["own_twin"] > 0)),
-                    key=lambda row: (-tally[row["theory"]]["own_firm"], row["theory"]))[:12]
+                    key=lambda row: (-tally[row["theory"]]["own_firm"], row["theory"]))[:8]
     twins = "; ".join(f'{_esc(row["theory"])} {tally[row["theory"]]["own_firm"]}, of which {tally[row["theory"]]["own_twin"]} identical to the status quo&#39;s'
                       for row in listed)
     highest = max([elegance(row, tally, reference) for row in others] + [0.0])
@@ -1450,10 +1454,10 @@ def render(board):
             also.append(f"{_esc(name)} (a model with {numbers} fitted number{'' if numbers == 1 else 's'}): {shared} of {len(mine_new)} on evals that the status quo also passes firmly, "
                         f"{fitted} of {len(mine_new)} on data its own numbers were fitted to (in-sample), all in {_esc(', '.join(packs_here))}")
             refits.append(shared == len(mine_new) and fitted == len(mine_new))
+    detail = ""
     if also:
-        finding += (" Of those: " + "; ".join(also) + "."
-                    + (" These are refits of data the status quo already fits, with a different answer and the same verdict: they are not runners-up." if all(refits) else "")
-                    + " The chart on the right counts only passes the status quo lacks.")
+        finding += (" These are refits of data the status quo already fits, with a different answer and the same verdict: they are not runners-up." if all(refits) else "")
+        detail = " " + "; ".join(also) + ". The chart on the right counts only passes the status quo lacks."
     most = max([adds(row, reference) or 0.0 for row in rows] + [3.0])
     step_adds = 1 if most <= 12 else 5
     svg_adds, edge_adds, _ = chart(board, rows, tally, "adds", float(math.ceil((most + 1) / step_adds) * step_adds), step_adds,
@@ -1519,7 +1523,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 {findings(counted)}
 <h2 id="h-charts">Elegance: what a theory passes with its own code against what it takes to describe it</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are reference marks, not on the frontier</span>
-{"<span>□ engineering codes: off-the-shelf codes run as they ship (what you can already compute, not a theory); reference marks, not on the frontier</span>" if codes else ""}
+{"<span>□ engineering codes: off-the-shelf codes run as they ship (what you can already compute, not a theory); reference marks, not on the frontier; » at the right edge: longer than the scale</span>" if codes else ""}
 <span style="color:#2b6a3a">╌╌ frontier: the theories that no other theory beats on both axes (a description no longer, and more passes)</span></div>
 <ul class="gloss">
 <li><b>Across, in both charts:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.</li>
@@ -1539,7 +1543,7 @@ Hover over any point for its name and numbers.</li>
 </details>
 <div class="panels">
 <figure><h3>Elegance</h3>{svg_own}<figcaption>Firm passes by the row's own code, answers identical to the status quo's left out, against description length.
-<b>{finding}</b> Frontier (no theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.
+<b>{finding}</b>{detail} Frontier (no theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.
 {"All firm passes by own code, and how many of them are on answers identical to the status quo&#39;s (the whisker, not counted in the height), for the rows with the most: " + twins + "." if twins else ""}</figcaption></figure>
 <figure><h3>Beyond the status quo</h3>{svg_adds}<figcaption>Own firm passes that the status quo lacks: on evals where the status quo is silent or gets a worse verdict,
 not borrowed, not fitted to the same data, not on an eval added because the answer was known. The status quo is the baseline, at zero.

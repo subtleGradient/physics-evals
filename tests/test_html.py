@@ -251,6 +251,11 @@ class PageWithDistinct(unittest.TestCase):
         self.assertLess(summary.index("Off-the-shelf codes run as they ship: what you can already compute, not a theory"), summary.index("</span>lib-orbits<"))
         self.assertLess(summary.index("</span>lib-orbits<"), summary.index("Fixtures: calibrations, not theories"))
         self.assertIn("4 theories, 1 engineering codes and 3 fixtures", page)
+        # A code a thousand times longer than any theory does not stretch the scale: it is drawn at the right edge, marked.
+        board["theories"][-1].update(description_bits=9e9)
+        wide = html.render(board)
+        self.assertIn(">»</text>", wide)
+        self.assertNotIn(">10,000,000</text>", wide)
         for title, who, rule in html.badges(board, rows, tally):
             self.assertNotIn("lib-orbits", who + rule)
 
