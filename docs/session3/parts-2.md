@@ -25,7 +25,7 @@ Helper `parts-2`, 2026-12-15, 19:58 to about 20:30 PST. The table of modules, pa
 |---|---|---|---|---|---|
 | `general-relativity` | gravity, dynamics, lorentz, mechanics, electromagnetism | 22 | 0 | 0 | 1 / 0 / 0 |
 | `lambda-cdm` | the same and cosmology, galaxies | 31 | 2 | 1 | 11 / 0 / 3 |
-| `standard-model` | atomic, particle, lorentz, electromagnetism, quantum, radiation | 34 | 0 | 6 | 5 / 1 / 6 |
+| `standard-model` | atomic, particle, lorentz, electromagnetism, quantum, radiation | 34 | 0 | 7 | 5 / 1 / 6 |
 | `strong-phenomenology` | nuclear, particle, radiation | 1 | 1 | 4 | 0 / 0 / 3 |
 | `quantum-theory` | quantum | 4 | 0 | 0 | 1 / 0 / 0 |
 | `maxwell-electrodynamics` | electromagnetism, lorentz, quantum | 9 | 0 | 2 | 2 / 0 / 0 |
@@ -115,7 +115,7 @@ import them; importing them is what the status quo does, and the board draws it 
 - No probes were run; the lead's full run supplies firm passes.
 - `modules/atomic_alkali.py` (sodium term values and doublets, frozen-core Hartree-Fock) was committed to the
   status quo at 20:07 PST, while this work was under way. It is assigned to standard-model and run: both sodium
-  evals FAIL strictly there, as for the status quo (no uncertainty is stated and the measurements are
+  evals and atomic/valence-electron-ionization (added 20:10) FAIL strictly there, as for the status quo (no uncertainty is stated and the measurements are
   spectroscopic). Later modules will show up in `docs/PARTS.md` as "not yet assigned" until someone adds a line
   to CUT.
 - Nothing was changed in `theories/status-quo`, `harness/`, `index.html` or `scoreboard/`.

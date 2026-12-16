@@ -63,6 +63,7 @@ This changes what the row's count means. Before tonight it had 8 firm passes; mo
 |---|---|
 | atomic/sodium-term-values | FAIL, 855854.9 sigma (frozen-core Hartree-Fock, no uncertainty stated; module atomic_alkali, committed 20:07 PST) |
 | atomic/sodium-doublets (not counted) | FAIL, 72492.3 sigma |
+| atomic/valence-electron-ionization (eval added 20:10 PST) | FAIL, 2320213.2 sigma (the same module) |
 | atomic/franck-hertz-1914 | PASS, 0.1 sigma |
 | atomic/mercury-lande-g | FAIL, 6069.1 sigma |
 | atomic/rydberg-from-e-m-h-1924 | PASS, 0.5 sigma |
