@@ -529,6 +529,11 @@ observables:
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'
     status: derived
+  muonic_atom.lamb_shift:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
   neutrino.oscillation_parameters:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
@@ -645,6 +650,11 @@ observables:
       (pp. 5-7) (Nguyen and Polya 2021, the only source on this machine)'
     status: derived
   photon.pair_peaks:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory is not quantum (p. 1) and the critique finds no consistent quantization of it
+      (pp. 5-7) (Nguyen and Polya 2021, the only source on this machine)'
+    status: derived
+  photon.pulsed_coincidence_ratio:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory is not quantum (p. 1) and the critique finds no consistent quantization of it
       (pp. 5-7) (Nguyen and Polya 2021, the only source on this machine)'

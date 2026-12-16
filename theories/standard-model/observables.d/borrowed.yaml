@@ -221,12 +221,40 @@ parameters:
   value: 0.02
   status: postulated
   note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
-- name: muonic_reference_deuteron_mass_u
+- name: muonic_reference_d_mass_u
   value: 2.013553212544
   status: measured
   note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). deuteron mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt,
     line 'deuteron mass in u'); the mass at which the quoted deuterium coefficients hold; the harness hands out no deuteron
     mass
+- name: muonic_h_e_qed_milli_ev
+  value: 1644.348
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). radius-independent QED part of the Lamb
+    shift of the muonic helium-3 ion, 1644.348(8) meV; a result by others (Pachucki et al.) not recomputed here; Schuhmann
+    et al. (CREMA), arXiv:2305.11679, Eq. 16, PDF p. 5 (data/muonic-atoms-typed/lamb_shifts_and_radii.yaml)
+- name: muonic_h_e_qed_error_milli_ev
+  value: 0.008
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_h_c_milli_ev_per_fm2
+  value: -103.383
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). coefficient of r_h^2, meV/fm^2; same equation
+- name: muonic_h_e_ns_milli_ev
+  value: 15.499
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). nuclear-structure part (two- and three-photon
+    exchange), 15.499(378) meV; same equation; rests on nuclear theory, a calculation by others
+- name: muonic_h_e_ns_error_milli_ev
+  value: 0.378
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_reference_h_mass_u
+  value: 3.014932246932
+  status: measured
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). helion mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt,
+    line 'helion mass in u'); the mass at which the quoted helium-3 coefficients hold
 observables:
   atom.level_energy:
     status: derived
@@ -895,8 +923,8 @@ observables:
     module: modules/borrowed.py
     borrows: status-quo
     from:
-    - 'bound-state QED of muonic atoms as summarised by CODATA 2022, Table XV (Pachucki, Lensky, Hagelstein, Li Muli, Bacca
-      and Pohl 2024): quoted'
+    - 'bound-state QED of muonic atoms as summarised by CODATA 2022, Table XV (which cites Pachucki et al. 2024), and by
+      Schuhmann et al. (CREMA) Eq. 16 for the helion: quoted'
     - 'lepton universality: the muon sees the charge radius that electrons measure'
     note: 'borrowed unchanged from theories/status-quo (modules/muonic_lamb_shift.py): E(2P1/2) - E(2S1/2) = E_QED + C r^2
       + E_NS with the printed coefficients; the only input that matters is the radius. Not a calculation of bound-state

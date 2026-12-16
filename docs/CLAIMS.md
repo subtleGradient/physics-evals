@@ -63,12 +63,12 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 151 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- 152 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 19, forbidden 69, unspecified 63.
+- Faster than light: allowed 19, forbidden 70, unspecified 63.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newton-emission-refraction, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
@@ -190,6 +190,7 @@ every other block is its row author's.
 | [milne](#milne) † | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [mit-bag-model](#mit-bag-model) | historical | forbidden | 3+1 | unspecified | no share stated | 2 | 1 |
 | [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [muonic-leading-order](#muonic-leading-order) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [newton](#newton) † | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [newton-earth-density-guess](#newton-earth-density-guess) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newton-emission-refraction](#newton-emission-refraction) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
@@ -1739,6 +1740,19 @@ Kind: historical.
 - Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading of Bohr (1913) and Moseley (1913, 1914), both from memory.
+
+### muonic-leading-order
+
+Kind: historical. Built in this repository.
+
+- Faster than light: **forbidden**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **real**.
+- Unseen (no share stated):
+  - virtual electron-positron pairs around the nucleus (their effect on the level is 99.5 per cent of the interval; they are not seen directly)
+- Untested predictions: none listed.
+  - Note: A truncation; its next order is known and measured.
+- Source: Our reading; leading-order bound-state QED, a truncation of the status quo and not a theory anyone holds.
 
 ### newton
 
