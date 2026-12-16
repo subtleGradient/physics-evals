@@ -1033,7 +1033,9 @@ def pack_table(board, rows, tally):
     group = ['<th class="name"></th>', f'<th colspan="3">over the {len(sectors)} sectors that have counted packs</th>']
     own_part = ("the part of it that is the row&#39;s own: from answers by its own code that pass or are only in tension and are not identical to the status quo&#39;s, "
                 "not borrowed and not declared as another row&#39;s physics. For the status quo and its parts: from their passing answers")
-    group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}</th>' for sector, members in grouped]
+    # A sector whose packs are all previews is shown and is not one of the sectors of the mean: its band says so.
+    group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}' + ("" if sector in sectors else '<span> · preview, not in the mean</span>') + "</th>"
+              for sector, members in grouped]
     head = ['<th class="name" data-sort="text">theory</th>',
             '<th data-sort="num" title="the headline closeness: the closeness of each sector (its packs pooled, an unanswered eval counting as zero), then the mean over the sectors, so that each area of physics has one vote however many packs it has">closeness, mean<br>over sectors</th>',
             f'<th data-sort="num" class="dif" title="{own_part}">of which<br>its own</th>',
@@ -1634,6 +1636,7 @@ table.summary th,table.summary td{padding:2px 5px;border-bottom:1px solid #fff;b
 table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 5px;vertical-align:bottom;cursor:default}
 table.summary thead tr.grp th{height:22px;line-height:14px;padding:4px 5px;font-size:11px;font-weight:400;background:#444;border-right:2px solid #fff;overflow:hidden}
 table.summary thead tr.grp th.sec{background:#5b4a1e;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}
+table.summary thead tr.grp th.sec span{text-transform:none;letter-spacing:0}
 table.summary thead tr.grp + tr th{top:22px}
 table.summary thead th[data-sort]{cursor:pointer}
 table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
