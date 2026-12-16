@@ -17,7 +17,7 @@ light is the SI definition; the Sun's GM comes from the semi-major axis and peri
 
 The simulated advance differs from the closed formula 6 pi GM / (c^2 a (1 - e^2)) per orbit by 3 parts in
 a million. With REBOUNDx's two other forms of the force the same run gives 42.9810 (`gr_potential`, a
-potential that reproduces the precession only) and 42.9808 (`gr_full`, all masses).
+potential that reproduces the precession only) and 42.9808 (`gr_full`, the full first-order equations, run with the same massless planet).
 
 **How to read it.** This checks the status quo's formula with an orbit integration by code written by
 other people for other purposes. It is not an independent test of general relativity: the force law in
