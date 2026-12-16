@@ -42,10 +42,13 @@ them.
 - With no numerical input there is nothing for the jitter probe to vary.
 - One laboratory; the error is repeatability only.  The paper reports samples that started positive and
   ended negative after many contacts.
-- Every row on the board is out of scope, so the eval separates no two theories.  It counts as a zero for
-  all of them alike.  If a pack is to be judged by what it discriminates, this eval should be shown and
-  not summed; it is left counted because its targets are measurements with published errors, and the
-  decision is the lead's.
+- Every row on the board is out of scope, so the eval separates no two theories.
+
+## Why it is counted all the same
+
+Its targets are measurements with published errors, and an eval that nobody answers is part of the answer
+to the question the board exists to ask: how much of everything is explained.  A zero for every row, the
+status quo included, is the measured state of the subject.
 
 ## Results (2026-12-15)
 

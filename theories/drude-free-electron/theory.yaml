@@ -1,0 +1,32 @@
+name: drude-free-electron
+version: "0.1"
+kind: historical
+summary: >
+  Drude's electron theory of metals (1900): the conduction electrons are a gas of free charges that the
+  field accelerates and collisions stop after a mean time.  One equation of motion gives the steady-current
+  conductivity and, for an oscillating field, a complex dielectric function 1 - wp^2/(w^2 + i w g) with two
+  numbers per metal, the plasma frequency wp (how many electrons, how heavy) and the collision rate g.  It
+  accounts for the infrared reflectance of metals (Hagen and Rubens 1903) and knows nothing of bands: no
+  interband absorption, no colour of gold or copper.  Kept as the famous approximate answer of
+  matter/drude-metals.  It answers one observable.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: stochastic, because: "collisions of the electrons are random events with a mean free time (Drude 1900)"}
+  faster_than_light_signals: {value: not-addressed, because: "a non-relativistic kinetic model of conduction"}
+observables:
+  optics.metal_index_extrapolation:
+    status: derived
+    module: modules/metals.py
+    from: ["free electrons obeying m dv/dt = -e E - m g v (Drude 1900)", "Maxwell's equations for a medium with that current"]
+    approximation: >
+      bound electrons and transitions between bands are left out, so the dielectric function has no
+      contribution but the free carriers' and 1 for the vacuum
+    note: >
+      The plasma frequency and the collision rate are not computed: they are read off the far-infrared n and
+      k given in the question (each given point yields both in closed form; the medians are used).  Inputs of
+      the question, not answers.
+references:
+  - "P. Drude, Zur Elektronentheorie der Metalle, Ann. Phys. 306, 566 (1900); E. Hagen and H. Rubens, Ann. Phys. 316, 873 (1903) (citations from memory, unchecked; not on this machine)"

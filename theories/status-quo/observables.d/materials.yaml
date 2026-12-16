@@ -22,3 +22,11 @@ observables:
       Always abstains, with the reason.  Electrostatics describes the charge once it has been transferred; how
       much is transferred between two real surfaces is not computed by anyone from the Standard Model, and the
       carrier is undecided.
+  optics.metal_index_extrapolation:
+    status: postulated
+    module: modules/materials.py
+    from: ["nothing implemented: the band structure of each metal would be needed"]
+    note: >
+      Always abstains, with the reason.  The status quo computes the optical constants of metals from their
+      band structure (density-functional theory and beyond); no such calculation is in this repository, and
+      the free-electron part alone is the historical row drude-free-electron.

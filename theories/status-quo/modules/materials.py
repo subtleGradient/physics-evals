@@ -32,6 +32,9 @@ relation has no scale.
 
 Contact charging.  The status quo has no calculation of the charge two surfaces exchange on
 contact; see triboelectric_charge below.
+
+Metals.  The optical constants of a real metal away from the far infrared need its band structure,
+which is not implemented here; see metal_index below.
 """
 import math
 
@@ -117,3 +120,11 @@ def triboelectric_charge(inputs, ctx):
                   "gives the charge two real surfaces exchange on contact; the carrier (electrons, ions, transferred material) is "
                   "itself undecided, and a work function of an ideal surface is an input the status quo would have to be given and "
                   "a rule for using it that it does not have")
+
+
+@observable("optics.metal_index_extrapolation")
+def metal_index(inputs, ctx):
+    raise Abstain("out of scope here: the optical response of a real metal is that of its conduction electrons plus transitions "
+                  "between bands, and the second needs the band structure of each metal (a density-functional calculation), which "
+                  "this implementation of the status quo does not contain; the conduction electrons alone are the row "
+                  "drude-free-electron")
