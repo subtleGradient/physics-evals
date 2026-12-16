@@ -93,6 +93,32 @@ answers with and without samarium-146 and platinum-190 (`docs/session3/alpha_dec
 are in the dev split, so no holdout number moves. The README of the eval now has a section with these numbers and
 says that the samarium-146 half-life is reported to be disputed, not verified here. Targets and errors are unchanged.
 
+## 6. _patchwork re-cut as the control for fluid4d 0.5
+
+The fixture stapled atoms (dirac, quantum-mechanics), nuclei (liquid-drop) and bulk matter (status-quo), which fluid4d
+0.5 no longer answers, and lacked the cells fluid4d gained. It now staples exactly fluid4d's sectors: gravity,
+dynamics, lorentz and the Lambda-CDM background from status-quo; galaxies from mond; the primordial tilt from
+starobinsky-inflation; the two Newtonian-limit cells and the two light-cone cells from status-quo; light in moving
+water from fresnel-ether-drag; the Bell and GHZ cells from local-hidden-variables; the delayed-choice cell from
+semiclassical-radiation. Its hand-written switch module is deleted; it has a claims block and declines the rest with
+one reason. The generator gained one option for this (`call: False`: declare a lender whose module is reached through
+another borrowed module, because the sdk refuses to register an observable twice).
+
+Runs without probes, 20:24 to 20:30 PST, evals still landing (144 on disk at the end, 100 counted):
+
+| | _patchwork 0.2 | fluid4d 0.5 |
+|---|---|---|
+| counted evals answered | 40 | 40 |
+| firm passes | 32 | 31 |
+| description length | 117,784 bits | 117,871 bits |
+
+The one choice that moves the comparison: with the Fizeau cell borrowed from the status quo's `tabletop.py` (fluid4d's
+exact answer, in a file with seven unused answers) the fixture costs 126.0 kbit; with Fresnel's module 117.5. I took
+Fresnel's, by length and not by score (both pass), and the README states both numbers. Before the re-cut the fixture
+stood at about 150 kbit (the lead's figure). Honest reading: the staple and fluid4d are equal on this board to within
+one firm pass and 0.1 kbit; the 8 kbit by which fluid4d would have "won" against the first re-cut was an artefact of
+which file a cell is borrowed from.
+
 ## 7. 'energy_budget: not addressed' for strong-phenomenology and thermodynamics
 
 The claims block of a part is hand-written in its `theory.yaml`; the generator does not write it. I added the key to
