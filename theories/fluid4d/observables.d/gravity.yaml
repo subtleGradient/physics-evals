@@ -4,9 +4,9 @@
 constants: [c]
 borrows: {status-quo: [modules/gravity.py]}
 observables:
-  orbit.perihelion_advance: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
-  light.deflection: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
-  light.shapiro_delay: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
-  clock.gravitational_redshift: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
-  gyro.precession: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
-  bh.shadow_diameter: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  orbit.perihelion_advance: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  light.deflection: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  light.shapiro_delay: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  clock.gravitational_redshift: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  gyro.precession: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  bh.shadow_diameter: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, P4], borrows: status-quo}

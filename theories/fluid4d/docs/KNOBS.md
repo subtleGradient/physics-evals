@@ -27,7 +27,7 @@ larger, on a counted eval.
 | declared parameters | 18, of which 14 fitted | 6, of which 3 fitted (Ω_m, H₀, and the word that names ν) |
 | numbers fitted at run time | one per galaxy on one eval | none |
 | parameter bits / charge bits / literal bits | 177.4 / 19 / 23.3 | 55 / 16 / 6.6 |
-| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,807 bits: own 23,800, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
+| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,775 bits: own 23,768, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
 | imported share of code | 47% | 63% |
 | counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 38 of 89 (the board grew during the session) |
 | firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | 30: 28 and the same 2; the four new ones are Kepler's third law, the Moon test, aberration and Fizeau's drag |
@@ -216,12 +216,21 @@ script was first run (commit c88a79d).
 | law | z < 1.2 (56 discs) | z > 1.9 (40 discs) | by the rule |
 |---|---|---|---|
 | visible matter only, Newton | +0.164 ± 0.018 | +0.001 ± 0.019 | contradicted |
-| this model: ν with a₀ from Λ, constant | +0.070 ± 0.012 | −0.037 ± 0.017 | not contradicted |
+| this model: ν with a₀ from Λ, constant | +0.070 ± 0.012 | −0.037 ± 0.017 | not contradicted, marginally (by 0.005 dex) |
 | ν with a₀ = cH(z)/2π | +0.027 ± 0.012 | −0.108 ± 0.015 | contradicted |
 | added after the first run, for comparison: the row `mond`, a₀ = 1.1 × 10⁻¹⁰ fitted to SPARC | +0.058 ± 0.012 | −0.045 ± 0.016 | not contradicted |
 
 What is honest to say: of the three laws of the rule, the model's tie is the one the rule does not
-contradict, and it clears the rule by 0.005 dex in the first bin. The check separates a constant a₀
+contradict, and it clears the rule by 0.005 dex in the first bin, which by the board's own definition
+is marginal (the verdict flips if the allowance is 10% smaller). **The sharper test is the difference
+between the two bins** (the reviewer's reading, accepted): the allowance stands for a common error of
+the mass scale, and a common error cannot make the bins differ. There the model is off by
+0.107 ± 0.021 dex, five times its error; `mond` by 0.103; visible matter alone by 0.163. Every law
+with a constant scale shows the trend, so either the data carry it (gas masses from scaling
+relations, sizes at different rest wavelengths, the pressure-support correction) or no law with a
+constant a₀ survives; this table cannot tell which. That is what the check shows, more than the 0.005.
+It is not to be quoted as a passed out-of-sample test: one check, marginal, not blind, not scored,
+with an unexplained trend the size of the allowance. The check separates a constant a₀
 from one that follows H(z); it does not separate this model from `mond`, whose fitted a₀ does
 slightly better in the first bin and slightly worse in the second. Its residual changes by 0.107 ± 0.021 dex between the
 bins; the rule did not ask about a trend, and a constant a₀ does not produce one (gas masses from
@@ -302,4 +311,5 @@ the status quo's or a published row's answer**). The last number is the one to w
 | (no knob) a check of the Λ tie on a table the script that made the choice did not read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
 | the condensate form P(X) of P5: removed (the reviewer's objection: a pressureless fluid has no static equilibrium, so P5 contradicted P6) | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | no cell changes: no cell used P(X). derivations/09: the condensate's halos end inside 82 kpc and fail `galaxies/kids-lensing-rar` (χ²/dof 5.67 against 1.54); random motions of σ = v_f/√2 can hold P6's profile (w ≈ 10⁻⁷) and are not derived. P5 is now cold dark matter by another name. Wording of the KMOS3D check corrected: the table was known here since the first session. |
 | (no knob) run with probes; reasons for three more evals; a form without a choice looked at and rejected | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | probes flag the NIST cell `insensitive` (the bound does not depend on the inputs) and the GHZ cell `lookup-like`; both are FAILs. `./pe scan` finds no scored number in the row's files. derivations/10: the thermal form g(1 − e^(−g/a₀)) = g_N fits worse (5.15 against 4.74) and is not a derivation. |
-| (no knob) the Λ tie as a prediction with sizes, rule committed before the run | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/11, 114 KMOS3D discs: mean log₁₀(v_obs/v_pred) +0.070 ± 0.012 (z < 1.2) and −0.037 ± 0.017 (z > 1.9) against an allowance of 0.075: not contradicted, by 0.005 dex. Visible matter alone (+0.164) and a₀ = cH(z)/2π (−0.108) are contradicted. A redshift trend of 0.107 ± 0.021 dex in the residual is unexplained. Not scored. |
+| (no knob) the Λ tie as a prediction with sizes, rule committed before the run | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/11, 114 KMOS3D discs: mean log₁₀(v_obs/v_pred) +0.070 ± 0.012 (z < 1.2) and −0.037 ± 0.017 (z > 1.9) against an allowance of 0.075: not contradicted, marginally (by 0.005 dex). Visible matter alone (+0.164) and a₀ = cH(z)/2π (−0.108) are contradicted. The difference between the bins, 0.107 ± 0.021 dex, is the sharper test and is unexplained for every constant-scale law. Not scored; not a passed test. |
+| refactor: the three modules that only borrow general relativity's code are one (`modules/relativity.py`) | 117,775 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | no cell changes; 32 bits. |

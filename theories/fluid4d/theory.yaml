@@ -48,10 +48,11 @@ claims:
       on this machine, neither check blind or scored.  As a bound without sizes (derivations/08): met.
       As a prediction with sizes, by a rule committed before the run (derivations/11; 114 discs): mean
       log10(v_obs/v_pred) = +0.070 +- 0.012 at z < 1.2 and -0.037 +- 0.017 at z > 1.9 against an
-      allowance of 0.075: not contradicted, by 0.005 dex in one bin, where visible matter alone (+0.164)
-      and a0 = c H(z)/2 pi (-0.108 at z > 1.9) are.  The residual changes with redshift by 0.107 +- 0.021
-      dex, which a constant a0 does not explain.  Decided by rotation curves that reach the flat part at
-      z > 1, with measured gas masses, scored as an eval.
+      allowance of 0.075: not contradicted, marginally (by 0.005 dex in one bin), where visible matter alone
+      (+0.164) and a0 = c H(z)/2 pi (-0.108 at z > 1.9) are.  The sharper test is the difference between
+      the bins, 0.107 +- 0.021 dex, which no law with a constant a0 explains (mond: 0.103); the table
+      cannot tell whether the data carry it.  Not a passed test.  Decided by rotation curves that reach
+      the flat part at z > 1, with measured gas masses, scored as an eval.
     - >
       In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1
       to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07).  Decided by mass
