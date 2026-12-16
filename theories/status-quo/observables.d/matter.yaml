@@ -1,0 +1,16 @@
+# Matter pack (evals/matter): equilibrium thermodynamics of a simple fluid.  Owner: pk-matter.
+# No constants and no parameters: both observables are identities between measured response functions.
+observables:
+  phase.coexistence_slope:
+    status: derived
+    module: modules/matter.py
+    from: ["first and second laws of thermodynamics", "equal Gibbs energy per unit mass in coexisting phases"]
+    note: Clausius-Clapeyron, dp/dT = L / (T dv); exact, for any first-order transition of any substance
+  fluid.sound_speed:
+    status: derived
+    module: modules/matter.py
+    from: ["conservation of mass and momentum in a fluid without dissipation, linearized",
+           "sound is adiabatic (Laplace)", "first and second laws of thermodynamics (Mayer's relation in its general form)"]
+    note: >
+      w^2 = (dp/d rho)_s = cp (cp - cv) / (cv T alpha^2); exact in the limit of low frequency and small
+      amplitude.  Declines where alpha = 0 (the identity is 0/0 there).
