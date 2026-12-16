@@ -272,7 +272,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("+1 selected</text>", self.page)             # the whisker on the chart says what it is
         self.assertIn("1/1 (+1)", line_of(self.packs, "status-quo").replace("0/1 (+1)", "1/1 (+1)"))
         self.assertIn("0/1 (+1)", line_of(self.packs, "status-quo"))            # atomic: no counted pass, one selected
-        self.assertIn("<small>+1 sel.</small>", quo)               # and the era cell of that eval
+        self.assertIn("<small>(+1 sel.)</small>", quo)             # and the era cell of that eval
         hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)
         self.assertIn('<td class="p k" title="status-quo', hydrogen)           # the cell carries the mark
         self.assertIn("SELECTED: the author of this eval knew this answer", hydrogen)
@@ -368,7 +368,9 @@ class PageWithDistinct(unittest.TestCase):
         # The era cells of the first table: firm passes out of the counted evals of that age.
         quo = line_of(self.summary, "status-quo")
         self.assertIn('1<span class="of">/1</span></td>', quo)     # newton: mercury
-        self.assertIn('0<span class="of">/1</span><small>+1 sel.</small>', quo)      # einstein: hydrogen, selected
+        # einstein: hydrogen, passed, selected: printed apart with the blue corner, and coloured as passed (not red: nothing fails there)
+        self.assertIn(f'<td class="er k" data-v="0.00000" style="background:{html._heat(1.0)[0]}', quo)
+        self.assertIn('0<span class="of">/1</span><small>(+1 sel.)</small>', quo)
         self.assertIn('<b class="eq">=</b>', line_of(self.summary, "lean-rival"))     # its newton cell holds only the status quo's answer
 
     def test_stances_are_shown_and_not_scored(self):
@@ -445,6 +447,9 @@ class PageWithDistinct(unittest.TestCase):
             self.assertIn(f"<b>{word}</b>", gloss)
         self.assertLess(self.page.index('<ul class="gloss cols">'), self.page.index("<svg"))
         self.assertLess(self.page.index("In one minute."), self.page.index('<ul class="gloss cols">'))
+        # The definitions are one click away, closed, so that the findings and the charts come first; the count in the summary is right.
+        self.assertIn(f'<details class="words"><summary>The words used on this page ({gloss.count("<li>")} entries)', self.page)
+        self.assertLess(self.page.index("</details>"), self.page.index('id="h-charts"'))
 
 
 if __name__ == "__main__":

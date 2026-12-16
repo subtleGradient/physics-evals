@@ -615,8 +615,10 @@ def _name_cell(row, on_frontier=False):
     if "reads-own-text" in (row.get("flags") or []) or changed:
         found = (f" Asked again with its comments and docstrings removed, {len(changed)} answer{'s' if len(changed) != 1 else ''} changed: the prose is part of the calculation, "
                  "and the row is charged for its files whole." if changed else "")
+        status = (row.get("skeleton_check") or {}).get("status")
+        status = f" Run-time check: {_esc(' '.join(str(status).split()))}." if status else " No run-time check was possible; the flag comes from a scan of its source."
         marks += ('<small class="rot" title="one of this row&#39;s run-time files reads its own source text, so the count of numbers '
-                  f'it carries and the trace of its lines cannot be trusted.{found}">reads own text</small>')
+                  f'it carries and the trace of its lines cannot be trusted.{found}{status}">reads own text</small>')
     return (f'<th class="name" title="{_esc(row.get("summary", ""))}"><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>'
             f'{_esc(name)}{marks}</th>')
 
@@ -639,13 +641,18 @@ def _era_cell(era, entry):
              f"answered {answered}; out of scope {evals - answered}")
     if answered == 0:
         return f'<td class="er o" data-v="-1" title="{_esc(title)}">–<span class="of">/{evals}</span></td>'
-    background, colour = _heat(firm / evals)
-    chosen = f'<small>+{selected} sel.</small>' if selected else ""
+    # The colour is the share of the evals of that age that are passed firmly, selected ones included: a cell is red only where
+    # answers fail or are missing.  The selected part is printed apart and marked with the blue corner, as on the full board.
+    background, colour = _heat((firm + selected) / evals)
+    chosen = f'<small>(+{selected} sel.)</small>' if selected else ""
+    mark = " k" if selected else ""
+    if selected:
+        title += f"; the colour counts all {firm + selected}; the blue corner marks that {selected} of them are on evals whose author knew the answer"
     if entry.get("borrowed"):
         title += "; every answer of this row in this age is identical to the status quo's or borrowed from another row: consistency, not a result of this row"
-        return (f'<td class="er bw" data-v="{firm / evals:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
+        return (f'<td class="er bw{mark}" data-v="{firm / evals:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
                 f'{firm}<span class="of">/{evals}</span> <b class="eq">=</b>{chosen}</td>')
-    return (f'<td class="er" data-v="{firm / evals:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
+    return (f'<td class="er{mark}" data-v="{firm / evals:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
             f'{firm}<span class="of">/{evals}</span>{chosen}</td>')
 
 
@@ -720,7 +727,7 @@ def economy_table(board, rows, tally, edge=()):
             '<th data-sort="num" title="unseen share: the part of the cosmic energy budget that the theory needs and nobody has observed directly (dark matter, dark energy, a medium...), as its own manifest states it. +n: further things invoked that carry no share of the energy (extra dimensions, a preferred frame...). Hover for the list">unseen share of<br>the cosmic energy</th>']
     for key, tag, years, what in ERAS:
         if key in eras:
-            head.append(f'<th data-sort="num" class="erh" title="measurements first decided in the age of {_esc(what)} ({years}): firm passes out of the counted evals of that age; colour is that share">{key}<br><span>{years}</span></th>')
+            head.append(f'<th data-sort="num" class="erh" title="measurements first decided in the age of {_esc(what)} ({years}): firm passes out of the counted evals of that age, selected ones in brackets; the colour is the share passed, selected included">{key}<br><span>{years}</span></th>')
     head += ['<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: the strict verdict is better (in brackets: of which with no caveat on either answer, such as approximate, fitted to the same data, or selected) · the same · worse">differs: better<br>(no caveat)·same·worse</th>']
@@ -1289,7 +1296,10 @@ table.board tr.unc th{opacity:1;color:#777;font-style:italic}
 .o{background:var(--hatch)!important;color:#c9cdd4!important}
 table.board td.s{box-shadow:inset 0 0 0 100px #ffffff73}
 table.board td.c::after,.legend .sw.c::after{content:"";position:absolute;right:0;top:0;border:5px solid;border-color:#e600e6 #e600e6 transparent transparent}
-table.board td.k::before,.legend .sw.k::before{content:"";position:absolute;left:0;top:0;border:5px solid;border-color:#0b2a8a transparent transparent #0b2a8a}
+table.board td.k::before,table.summary td.k::before,.legend .sw.k::before{content:"";position:absolute;left:0;top:0;border:5px solid;border-color:#0b2a8a transparent transparent #0b2a8a}
+table.summary td.er{position:relative}
+details.words,details.how{max-width:1560px;margin:6px 0}
+details.words summary,details.how summary{cursor:pointer;font-size:13px;color:#1a4fa0}
 .legend .sw.c,.legend .sw.k{position:relative}
 table.board td.s.p{color:#0d3d1c}
 table.board td.s.f{color:#5c0d05}
@@ -1468,7 +1478,7 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 Read in this order: the sentences under <a href="#h-findings">What this run shows</a>; the chart <a href="#h-charts">Elegance</a> (what a theory passes by itself against what it takes to write it down); the <a href="#h-economy">first table</a>, one row per theory.
 Three things are easy to miss. A pale cell marked <b class="eqb">=</b> repeats the status quo's answer and is no result of the row that holds it. A number in brackets, as in “{example}”, counts passes on questions whose author already knew the answer: shown, never counted.
 A dark hatched cell means the theory gives no answer there, and it scores zero.</p>
-<p>The words used on this page:</p>
+<details class="words"><summary>The words used on this page (__TERMS__ entries): open this when a word is not clear</summary>
 <ul class="gloss cols">
 <li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …) and the packs in <b>sectors</b>, the areas of physics ({_esc(", ".join(sectors))}). An eval is <b>counted</b> unless its data are already counted by another eval, its errors are not yet to be trusted, or its pack is still a preview; the others are <b>shown, not counted</b> (dimmed), and their tally is printed apart.</li>
 <li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. Read this number first. It is printed as <b>N (+S selected)</b>: S are passes on evals whose author knew that answer when adding the eval, and they are kept out of N, out of the charts and out of the order of the rows.{quo}</li>
@@ -1483,6 +1493,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 <li><b>Kinds</b> (the colours): {kind_words}. Rows marked <i>built here</i> were constructed in this repository; every other row is a theory from the literature, except <i>asymmetric-tensor</i>, which is one collaborator's manuscripts.</li>
 </ul>
 <p class="meta">In full: <a href="docs/SCORING.md">docs/SCORING.md</a>. The same numbers as text: <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p>
+</details>
 
 {findings(counted)}
 <h2 id="h-charts">Elegance: what a theory passes with its own code against what it takes to describe it</h2>
@@ -1490,16 +1501,21 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 {"<span>□ engineering codes: off-the-shelf codes run as they ship (what you can already compute, not a theory); reference marks, not on the frontier</span>" if codes else ""}
 <span style="color:#2b6a3a">╌╌ frontier: the theories that no other theory beats on both axes (a description no longer, and more passes)</span></div>
 <ul class="gloss">
-<li><b>Across, in both charts:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.
-A faint line running left from a point ends where the theory would stand if borrowed code were free: its length is the charge for borrowing.</li>
-<li><b>Up, on the left:</b> firm passes by the theory's own code on answers that are <b>not identical to the status quo's</b>. Borrowed answers lift nothing, and neither does typing the status quo's formula again:
-those passes are the faint dotted whisker above the point, shown and not counted. <b>Up, on the right:</b> only the firm passes that the status quo does not have.</li>
+<li><b>Across, in both charts:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.</li>
+<li><b>Up, on the left:</b> firm passes by the theory's own code on answers that are <b>not identical to the status quo's</b>: borrowed answers lift nothing, and neither does typing the status quo's formula again.
+<b>Up, on the right:</b> only the firm passes that the status quo does not have.</li>
+</ul>
+<details class="how"><summary>How to read the marks: hollow circles, whiskers, the faint lines, which points are named</summary>
+<ul class="gloss">
+<li><b>A faint line running left</b> from a point ends where the theory would stand if borrowed code were free: its length is the charge for borrowing.</li>
+<li><b>A faint dotted whisker</b> above a point: further firm passes by the theory's own code on answers identical to the status quo's, shown and not counted.</li>
 <li><b>Hollow circles</b> are the status quo and its parts. Their answers are the status quo's by definition, so on the left they are counted in full (a part is a carve-out of the status quo's code);
 their whisker is the passes on evals whose author knew the answer (selected).</li>
 <li><b>Where to look:</b> up and to the left would be a short theory that passes much by itself; the bottom right holds the rows that import much and add little.</li>
 <li><b>Names:</b> only the status quo, its parts, the fixtures, the frontier and the rows above the floor are named; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey wherever they fall.
 Hover over any point for its name and numbers.</li>
 </ul>
+</details>
 <div class="panels">
 <figure><h3>Elegance</h3>{svg_own}<figcaption>Firm passes by the row's own code, answers identical to the status quo's left out, against description length.
 <b>{finding}</b> Frontier (no theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.
@@ -1518,7 +1534,7 @@ Frontier: {_esc(", ".join(edge_adds)) or "nobody"}.</figcaption></figure>
 <p>The rows stand in blocks, each under a line that names it; inside a block the order is by the firm passes of a row's own code on answers that are not identical to the status quo's, ties by name.
 The rows built in this repository come after every theory from the literature, next to the fixtures they are to be read against.
 In the first column “14 (12 = status quo)” reads: 14 firm passes by its own code, 12 of them on answers identical to the status quo's. <span style="color:#2b6a3a;font-weight:700">◆ frontier</span> marks the rows on the frontier of the Elegance chart. Firm passes are printed as <b>N (+S selected)</b>.
-The blue-grey column counts only what a row adds to the status quo. In the era cells the number is the firm passes out of the counted evals of that age and the colour is that share;
+The blue-grey column counts only what a row adds to the status quo. In the era cells the number is the firm passes out of the counted evals of that age, with the selected ones in brackets and a blue corner; the colour is the share passed, selected included, so a cell is red only where answers fail or are missing;
 a paler cell with <b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b> holds only answers identical to the status quo's or borrowed. “–” means the board has no number for that row (hover for why). Click a heading to sort.</p>
 <div class="legend"><span><span class="sw" style="background:{_heat(0.0)[0]};color:#fff">0%</span><span class="sw" style="background:{_heat(0.25)[0]}">25%</span><span class="sw" style="background:{_heat(0.5)[0]}">50%</span><span class="sw" style="background:{_heat(0.75)[0]}">75%</span><span class="sw" style="background:{_heat(1.0)[0]};color:#fff">100%</span>share of firm passes (era cells), closeness (pack cells)</span>
 <span><span class="sw o">out of scope</span>answers nothing there</span>{kind_legend}</div>
@@ -1555,7 +1571,9 @@ The red team's cheating fixtures are left out here; they are in the text scorebo
 <script>{JS}</script>
 </body></html>
 """]
-    return "".join(parts)
+    page = "".join(parts)
+    words = page.split('<details class="words">', 1)[1].split("</details>", 1)[0].count("<li>")
+    return page.replace("__TERMS__", str(words))
 
 
 def write_index(board, path=None):
