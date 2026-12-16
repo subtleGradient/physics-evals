@@ -99,7 +99,10 @@ variant of the long-known coincidence between the galactic acceleration scale an
 saves one fitted number and fits no better than fitting it. No eval on the board needs two sectors in
 one calculation, so the board cannot yet tell a unified theory from a stapled one; the measurements
 that could are the first section of [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md)
-([journal/0007](journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
+([journal/0007](journal/0007-out-of-scope-a-fork-and-what-unified-means.md)). The first slot for one
+exists, without data: `cross/white-dwarf-mass-radius` (degenerate electrons and gravity in one
+integration). The harness skips it until measured masses and radii are supplied; of the rows on the
+board only the status quo has a calculation for it.
 
 ## Where to look
 
