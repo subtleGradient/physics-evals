@@ -24,6 +24,7 @@ borrows:
   - modules/atomic_collisions.py
   - modules/atomic_twoelectron.py
   - modules/collapse_radiation.py
+  - modules/constants_drift.py
   - modules/four_fermion.py
   - modules/gamma_rays.py
   - modules/glueballs.py
@@ -703,3 +704,12 @@ observables:
       The answer makes no allowance for the cosmic rays and the bremsstrahlung that the experiment''s background simulation
       leaves out, so it sits 2.1 sigma below the target (576 - 506 counts); see the eval''s theory_laden. A constant zero:
       the cheap pass of a null.'
+  constants.alpha_drift:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'local position invariance (Einstein equivalence principle): the couplings of the Standard Model Lagrangian are the
+      same at all times'
+    note: 'borrowed unchanged from theories/status-quo (modules/constants_drift.py): Zero by postulate. No calculation stands
+      behind it.'

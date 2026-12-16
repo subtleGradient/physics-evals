@@ -112,7 +112,10 @@ def relativity(who, whole_dynamics):
             # the quadrupole formula for a pulsar with a white-dwarf companion, and no dipole radiation
             sq("white_dwarf_binaries"),
             # no dispersion of gravitational waves: the linearized field equations have no mass term and no length
-            sq("gw_dispersion")]
+            sq("gw_dispersion"),
+            # no drift of the fine-structure constant: local position invariance, a postulate of the equivalence principle
+            # (the Standard Model has the same zero by another postulate, constant couplings, and takes the module too)
+            sq("constants_drift")]
     reasons = {pack: NO_QUANTUM.format(who=who) for pack in QUANTUM_PACKS}
     # A question of one of its own packs that the status quo does not answer yet, or answers in a module not yet
     # taken above, gets no generated reason (it shows as a plain abstention until someone assigns it): the
@@ -211,6 +214,8 @@ CUT = {
             sq("lorentz", only=SR, constants=["c"]),
             # a quantum field theory is a quantum theory: the Bell tests, and unitary evolution with no collapse term
             sq("quantum_foundations"), sq("collapse_radiation"),
+            # the couplings of the Lagrangian are constants: no drift of alpha (a postulate here too, not a calculation)
+            sq("constants_drift"),
         ],
         "reasons": {
             "gravity": NO_GRAVITY,

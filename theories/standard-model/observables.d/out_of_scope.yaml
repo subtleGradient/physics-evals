@@ -44,10 +44,6 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer);
       the status quo''s answer is a fitted Regge form: row strong-phenomenology'
-  constants.alpha_drift:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model contains no gravity'
   cosmo.bao:
     status: derived
     module: modules/out_of_scope.py

@@ -15,6 +15,7 @@ constants:
 - T_cmb
 borrows:
   status-quo:
+  - modules/constants_drift.py
   - modules/cosmology.py
   - modules/dark_energy.py
   - modules/dynamics.py
@@ -443,6 +444,15 @@ observables:
       no length'
     note: 'borrowed unchanged from theories/status-quo (modules/gw_dispersion.py): zero for every power of the momentum;
       the graviton is massless'
+  constants.alpha_drift:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'local position invariance (Einstein equivalence principle): the couplings of the Standard Model Lagrangian are the
+      same at all times'
+    note: 'borrowed unchanged from theories/status-quo (modules/constants_drift.py): Zero by postulate. No calculation stands
+      behind it.'
   cosmo.distance_modulus:
     status: fitted
     module: modules/borrowed.py

@@ -15,6 +15,7 @@ borrows:
   - modules/lorentz.py
   - modules/gravity.py
   - modules/dynamics.py
+  - modules/constants_drift.py
   - modules/external_field_quadrupole.py
   - modules/gw_dispersion.py
   - modules/history_em.py
@@ -56,6 +57,14 @@ parameters:
     including it moves the fit from 67.8 to 68.85 and leaves a 3.9-sigma misfit to the ladder (the Hubble tension). The chronometers
     alone give 68 +- 4.
 observables:
+  constants.alpha_drift:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/constants_drift.py)
   gw.speed:
     status: postulated
     module: modules/continuum_limit.py

@@ -25,7 +25,7 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 | `atomic_collisions.py` | 1 | atomic: franck-hertz-1914 | standard-model |
 | `cmb_spectrum.py` | 1 | cosmology: cmb-spectrum-firas | **no single part** |
 | `collapse_radiation.py` | 1 | quantum: collapse-radiation-gran-sasso | standard-model; quantum-theory |
-| `constants_drift.py` | 1 | lorentz: fine-structure-drift | **not yet assigned** |
+| `constants_drift.py` | 1 | lorentz: fine-structure-drift | general-relativity; lambda-cdm; standard-model |
 | `cosmology.py` | 8 | cosmology: [des-dovekie], des-dovekie-nodes, [des-sn5yr], [des-sn5yr-nodes], [pantheonplus], pantheonplus-nodes, [union3-nodes], shoes-distance-ladder, [desi-dr1-bao], desi-dr2-bao, [sdss-eboss-bao], [desi-dr2-bao-absolute], cosmic-chronometers, cmb-temperature, planck2018-acoustic-scale, planck2018-primordial | lambda-cdm |
 | `dark_energy.py` | 1 | cosmology: [dark-energy-density] | lambda-cdm |
 | `dynamics.py` | 8 | dynamics: gw170817-speed, [gw170817-shapiro-delay], solar-system-extra-acceleration, binary-pulsar-orbital-decay, double-pulsar-post-keplerian, llr-nordtvedt, g-dot, preferred-frame-gravity | general-relativity (`gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame`); lambda-cdm |
@@ -76,15 +76,13 @@ Helper files that register no observable and travel with the module that imports
 
 **No single part.** These modules of the status quo need two of its parts in one calculation, so no part answers their evals and only the patchwork as a whole does; each part declines with a reason that says which half it lacks: `cmb_spectrum.py` (Planck's distribution (thermodynamics) and free photons in an expanding metric (lambda-cdm) in one calculation); `matter_wave_gravity.py` (the phase of a matter wave (quantum theory) in the field of a source mass (general relativity) in one calculation); `nucleosynthesis.py` (the expansion rate of a universe filled with radiation (general relativity), the weak rates between neutrons and protons (standard-model) and the law of mass action (thermodynamics) in one calculation).
 
-**Not yet assigned** (added to the status quo after the last edit of `CUT`; no part answers these): `modules/constants_drift.py`.
-
 ## Each part: what it answers, what it declines and why
 
 ### `general-relativity`
 
 Einstein's field equations with the visible matter, no cosmological constant fitted; contains special relativity and Newton's law as limits.
 
-Borrows 29 observables, asked for by 29 counted and 3 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 30 observables, asked for by 30 counted and 3 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 Written in the part itself, not borrowed: `lensing.mass_ratio` (galaxies/slacs-light-vs-matter), `cosmo.cmb_temperature` (cosmology/cmb-temperature).
 
@@ -105,7 +103,7 @@ Written in the part itself, not borrowed: `lensing.mass_ratio` (galaxies/slacs-l
 
 General relativity with cold dark matter and a cosmological constant, six numbers fitted to the sky.
 
-Borrows 47 observables, asked for by 42 counted and 21 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 48 observables, asked for by 43 counted and 21 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 | declines | reason |
 |---|---|
@@ -121,11 +119,11 @@ Borrows 47 observables, asked for by 42 counted and 21 uncounted evals (a borrow
 
 The SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its measured inputs; contains quantum electrodynamics, hence classical electrodynamics and special relativity as limits, and is a quantum theory.
 
-Borrows 50 observables, asked for by 51 counted and 13 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 51 observables, asked for by 52 counted and 13 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 | declines | reason |
 |---|---|
-| cross: white-dwarf-mass-radius; dynamics: all 11; gravity: all 7; lorentz: fine-structure-drift, free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | the Standard Model contains no gravity |
+| cross: white-dwarf-mass-radius; dynamics: all 11; gravity: all 7; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | the Standard Model contains no gravity |
 | cosmology: all 23 | the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy |
 | galaxies: all 12 | the Standard Model contains no gravity and no dark matter |
 | nuclear: all 9; radiation: alpha-decay-half-lives | nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology) |

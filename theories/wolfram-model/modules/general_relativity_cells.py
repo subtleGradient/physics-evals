@@ -5,6 +5,7 @@ row general-relativity takes from them (its Newtonian limit, special relativity'
 velocities, the equivalence principle in the Galaxy's field, and so on).  Borrowed unchanged and flagged."""
 from pe_theory import borrow
 
+borrow("status-quo", "modules/constants_drift.py", only=['constants.alpha_drift'])
 borrow("status-quo", "modules/external_field_quadrupole.py", only=['orbit.external_field_quadrupole'])
 borrow("status-quo", "modules/gw_dispersion.py", only=['gw.dispersion_amplitude'])
 borrow("status-quo", "modules/history_em.py", only=['light.annual_aberration'])

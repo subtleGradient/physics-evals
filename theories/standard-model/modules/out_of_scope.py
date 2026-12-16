@@ -22,8 +22,6 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'collider.total_cross_section':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
-    'constants.alpha_drift':
-        'out of scope: the Standard Model contains no gravity',
     'cosmo.bao':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.bao_absolute':

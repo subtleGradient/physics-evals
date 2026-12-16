@@ -25,6 +25,7 @@ borrows:
   - modules/time_dilation.py
   - modules/surface_brightness.py
   - modules/uv_surface_brightness.py
+  - modules/constants_drift.py
   - modules/external_field_quadrupole.py
   - modules/gw_dispersion.py
   - modules/history_em.py
@@ -80,6 +81,11 @@ parameters:
     of this theory. scalar spectral index of base Lambda-CDM, one of its six fitted parameters (0.9649 +- 0.0042, rounded
     to the coarsest place with rounding error below a fifth of the error). The theory does not predict it.
 observables:
+  constants.alpha_drift:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/constants_drift.py)
   cosmo.distance_modulus:
     status: fitted
     module: modules/low_energy.py
