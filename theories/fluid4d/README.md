@@ -218,7 +218,8 @@ Its range follows from numbers the row already carries, with no new parameter:
 
       M c = 2 k² c² e^(2N) (1 − 1/x_end) / [√x_end (1 − 1/x)² √Ω_r H₀],   x_end = 1 + 2/√3.
 
-- Numbers: M c = 5.0 × 10³⁶ s⁻¹, **λ = 6.0 × 10⁻²⁹ m** (ℓ = 2.5 × 10⁻²⁹ m) for N = 55; each e-fold is
+- Numbers ([derivations/14](derivations/14_breathing_mode_range.py) prints them from the module, with a
+  numerical check of the potential): M c = 5.0 × 10³⁶ s⁻¹, **λ = 6.0 × 10⁻²⁹ m** (ℓ = 2.5 × 10⁻²⁹ m) for N = 55; each e-fold is
   a factor e² = 7.4, so N = 50 to 60 gives λ = 1.3 × 10⁻²⁴ m to 2.7 × 10⁻³³ m. That is nine orders of
   magnitude and it is not an error: the scale enters N logarithmically, so N fixes the scale
   exponentially, and a number postulated to ±5 leaves e^(±10) in λ. The spread of N is the
