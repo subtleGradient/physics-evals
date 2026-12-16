@@ -1,0 +1,79 @@
+id: particle/proton-lifetime
+title: Decay of the proton into a charged lepton and a neutral pion (Super-Kamiokande, 0.31 megaton-years)
+question: >
+  A proton is watched for a long time.  How many times per 10^34 years does it decay into a positron and a
+  neutral pion, and how many times into a positive muon and a neutral pion?  The theory is told the
+  electromagnetic coupling and the weak mixing angle at the Z mass, because a theory in which the forces
+  become one at high energy needs them to say where; a theory in which the proton is stable answers zero.
+observable: decay.proton_partial_rate
+inputs:
+  decay_mode: '"e+ pi0" or "mu+ pi0"'
+  alpha_inverse_mz: inverse of the electromagnetic coupling at the Z mass, MS-bar scheme, five quark flavours (PDG 2024)
+  sin2_theta_w_mz: sine squared of the weak mixing angle at the Z mass, MS-bar scheme (PDG 2024)
+  z_mass_gev: mass of the Z boson, GeV, the scale at which the two couplings are given
+outputs:
+  decays_per_proton_per_1e34_yr:
+    unit: "1/(1e34 yr)"
+    meaning: partial decay rate of the proton into this mode (total rate times branching fraction), in decays per proton per 10^34 years; the inverse of the partial lifetime in units of 10^34 years
+    prior: {kind: uniform, lo: 0.0, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The published results are one-sided limits: partial lifetimes above 1.6e34 and 7.7e33 years at 90%
+    confidence.  We score a Gaussian in the rate centred on zero whose one-sided 90% point (1.645 sigma for a
+    rate that cannot be negative) is the inverse of the limit.  The Gaussian is ours, so the verdict is a band
+    in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [alpha_inverse_mz, sin2_theta_w_mz], rel: 0.001, cases: 2}
+selected_for: [status-quo, su5-gut, susy-gut]
+counts: false
+counts_note: >
+  one-sided limits turned into Gaussians centred on zero by us (the status quo's answer); the eval shows which
+  rows the search excludes and hands nobody a counted pass
+holdout_fraction: 0.0
+data:
+  - path: data/proton-decay/superk2017.yaml
+    sha256: 906972d20a09d45e09775468d682e838812f955a9f1869c00c1b7572cd4b4992
+    source: "typed from arXiv:1610.03597v2 (pages in the file); the PDF is ~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/test__1610.03597.pdf"
+    cite: "K. Abe et al. (Super-Kamiokande Collaboration), Search for proton decay via p -> e+ pi0 and p -> mu+ pi0 in 0.31 megaton years exposure of the Super-Kamiokande water Cherenkov detector, arXiv:1610.03597"
+  - path: data/pdg-rpp-typed/gauge_couplings_mz.yaml
+    sha256: eaae1f2d98fae75c5cc2d5a5f935ab45b13e7db84e167e821d5877101fdcf2f6
+    source: typed from PDG review PDFs on the owner's machine (file, page and sentence per number inside); the two inputs only
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10, pp. 186 and 188"
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api); the Z mass only
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "Error model (ours, fixed before any theory was run).  The collaboration computes a Bayesian upper limit on
+    the decay rate with a prior flat in the rate above zero, combining eight searches (four detector periods,
+    two regions of total momentum) with Gaussian priors for exposure, efficiency and background (its Eqs. 1-3).
+    We replace the posterior by half a Gaussian centred on zero with the same 90% point: sigma = 1 / (1.645 x
+    limit), 0.380 and 0.790 decays per 10^34 years.  For the positron mode no candidate was seen and the true
+    posterior is close to an exponential, which falls more slowly than our Gaussian beyond the limit; a rate of
+    twice the limit is at 3.3 sigma here and would be excluded at 99% by the exponential.  For the muon mode two
+    candidates were seen against 0.87 expected from atmospheric neutrinos, the posterior peaks above zero, and
+    the limit we centre on zero already contains that excess."
+  - "The signal is a simulation.  Efficiencies of 15 to 20% per region come from a model of the decay of a proton
+    bound in oxygen (Fermi motion, correlated decays, re-interaction of the pion in the nucleus) and of a free
+    proton in hydrogen.  A theory in which the proton decays with other kinematics is not tested by this limit."
+  - "The background is a simulation of atmospheric-neutrino interactions, normalised to the oscillated flux."
+  - "The two inputs are Standard Model fit results (see particle/gauge-coupling-unification): the mixing angle
+    comes from the global electroweak fit, the coupling from the running of alpha with measured hadronic input.
+    They are offered because a unified theory computes its unification scale from them; the eval does not assume
+    unification."
+  - "A limit on two modes is not a limit on the proton lifetime.  A theory whose proton decays mainly to kaons
+    and neutrinos (supersymmetric unification through dimension-five operators) is barely touched by this eval;
+    the search for that mode is not in the upload folder."
+  - "Who is favoured by this eval existing: every theory with an exactly or accidentally conserved baryon
+    number, the Standard Model first, which answers zero at no cost.  It was added on 2026-12-15 by someone who
+    knew that minimal SU(5) is excluded by it and that supersymmetric unification is not."
+status_quo_note: >
+  In the Standard Model baryon number is conserved to all orders of perturbation theory by the gauge symmetries
+  and the particle content (an accidental symmetry), and the non-perturbative violation is unobservably small
+  and changes baryon number by three units: the rate of both modes is zero.  There is no symmetry-breaking
+  handle for this null (nothing in the Standard Model sets a scale for the decay), so the eval asks off-grid
+  questions at other values of the mixing angle instead.
+era: modern
+era_note: "grand unification dates from 1974 and the dedicated searches from the 1980s; the limit used is of 2016"

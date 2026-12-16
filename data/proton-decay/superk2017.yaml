@@ -1,0 +1,19 @@
+# Numbers typed from K. Abe et al. (Super-Kamiokande Collaboration), "Search for proton decay via p -> e+ pi0 and
+# p -> mu+ pi0 in 0.31 megaton years exposure of the Super-Kamiokande water Cherenkov detector", arXiv:1610.03597v2.
+# Each entry: value, digits (as printed), printed (the string as pdftotext -layout gives it, whitespace collapsed),
+# page (of the PDF file).  check_typed_numbers.py looks for each printed string on its page.  Nothing here was typed
+# from memory.
+root: 01c_arxiv-outsider-toes/gut-proton-decay
+
+superk2017:
+  pdf: test__1610.03597.pdf
+  cite: "K. Abe et al. (Super-Kamiokande Collaboration), arXiv:1610.03597v2 (21 Dec 2016)"
+  what: search for two decay modes of the proton in 306.3 kiloton-years of water, April 1996 to March 2015
+  numbers:
+    lifetime_limit_e_pi0_yr: {value: 1.6e+34, digits: "1.6", printed: "τ /B(p → e+ π 0 ) > 1.6 × 1034 years", page: 2, note: "lower limit on lifetime over branching fraction, 90% confidence level (abstract); repeated on p.8"}
+    lifetime_limit_mu_pi0_yr: {value: 7.7e+33, digits: "7.7", printed: "τ /B(p → µ+ π 0 ) > 7.7 × 1033 years at 90% confidence level", page: 2, note: "the same for the muon mode (abstract); repeated on p.8"}
+    exposure_megaton_yr: {value: 0.306, digits: "0.306", printed: "0.306 megaton·years exposure in total", page: 2}
+    candidates_e_pi0: {value: 0, digits: "No", printed: "No candidates were seen in the p → e+ π 0 search", page: 2, note: "value 0 is the word 'No'"}
+    candidates_mu_pi0: {value: 2, digits: "Two", printed: "Two candidates that passed all of the selection criteria for p → µ+ π 0 have been observed", page: 2, note: "value 2 is the word 'Two'"}
+    background_mu_pi0: {value: 0.87, digits: "0.87", printed: "events of 0.87", page: 2, note: "expected background events in the muon mode, all periods and both momentum regions"}
+    minimal_su5_log10_lifetime_yr: {value: 31, digits: "1031±1", printed: "lifetime to e+ π 0 is 1031±1 years, which has been ruled out", page: 2, note: "the paper's statement of the prediction of minimal SU(5), 10^(31 +- 1) years (its refs.); not a target, quoted in the README"}
