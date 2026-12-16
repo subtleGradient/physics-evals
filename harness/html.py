@@ -423,7 +423,7 @@ def summary_table(board, rows):
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs: better<br>(unqualified)·same·worse</th>',
              '<th data-sort="num" title="description length in kbit: the compressed size of everything the row runs (own source without comments or layout, every borrowed file in full, the physics helpers of the SDK it imports, parameters), plus ten bits per number fitted at run time">description<br>kbit</th>',
-             '<th data-sort="num" title="how much of the code the row runs is borrowed from other rows">imported</th>']
+             '<th data-sort="num" title="how much of the row is someone else&#39;s: by answers (identical to the status quo&#39;s, a twin of a published row, a lower order of the status quo&#39;s calculation, or run from borrowed code), then by code (share of what it runs that is borrowed)">imported:<br>answers · code</th>']
     body = []
     for row in rows:
         name, kind = row["theory"], _kind(row)
@@ -486,7 +486,14 @@ def summary_table(board, rows):
                   f"opaque files {(_num(parts.get('opaque_bits')) or 0) / 1000:.1f}; numbers told {_bits((_num(row.get('knob_bits')) or 0.0))} bits") if parts else ""
         cells.append(f'<td data-v="{_told(row):.2f}" title="{_esc(detail)}">{_bits(_told(row))}</td>')
         share = _imported(row)
-        cells.append('<td data-v="-1">–</td>' if share is None else f'<td data-v="{share:.3f}" class="{"imp" if share >= 0.5 else ""}">{100 * share:.0f}%</td>')
+        taken, of = int(versus.get("imported_answers", 0) or 0), int(versus.get("answers", 0) or 0)
+        if share is None or kind in ("status-quo", "status-quo-part", "fixture"):
+            cells.append('<td data-v="-1" title="not meaningful for this row">–</td>')
+        else:
+            by_answers = taken / of if of else 0.0
+            cells.append(f'<td data-v="{by_answers:.3f}" class="{"imp" if by_answers >= 0.5 else ""}" title="by answers: {taken} of its {of} counted answers are someone else&#39;s '
+                         f'(identical to the status quo&#39;s, a twin of a published row, the status quo&#39;s calculation at lower order, or run from borrowed code); by code: {100 * share:.0f}% of what it runs is borrowed">'
+                         f'{taken}/{of}<span class="of"> · {100 * share:.0f}%</span></td>')
         body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
     return ('<table class="summary" id="summary"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>")
 

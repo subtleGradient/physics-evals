@@ -19,6 +19,15 @@ ERAS = [
     ("1975-today", 1975, None, "precision and cosmology"),
 ]
 SECTORS = ("gravity", "electromagnetism", "quantum", "thermal", "nuclear", "particle", "cosmology")
+# An eval is cross-sector when its sectors span two of these domains: the domains are the seams of the status quo.
+# Quantum electrodynamics is one theory, so 'quantum' with 'electromagnetism' is not a crossing; a white dwarf
+# (quantum matter in its own gravity), the black-body spectrum (quanta and heat) and primordial abundances are.
+DOMAIN = {"gravity": "spacetime", "cosmology": "spacetime", "electromagnetism": "fields", "quantum": "fields",
+          "particle": "fields", "nuclear": "fields", "thermal": "statistical"}
+
+
+def crosses(sectors):
+    return len({DOMAIN.get(sector, sector) for sector in (sectors or [])}) >= 2
 
 
 def era_of(year):
@@ -39,7 +48,7 @@ def eras_of_row(name, results, eval_ids, counted, specs):
             continue
         spec = specs[eval_id]
         groups = [era_of(spec.get("year"))]
-        if len(spec.get("sectors") or []) >= 2:
+        if crosses(spec.get("sectors")):
             groups.append("cross-sector")
         cell = results.get((name, eval_id))
         for group in groups:
@@ -97,6 +106,13 @@ def badges(rows, reference):
     def bits(row):
         return (row.get("complexity") or {}).get("description_bits")
 
+    def own(row):
+        """Firm passes of the row's own that could have failed and that the status quo lacks (for the status quo: its unqualified passes)."""
+        return int(versus(row).get("distinct_firm_pass", 0) or 0)
+
+    def mark(row):
+        return "; a row built in this repository" if row.get("built_here") else ""
+
     def scifi(row):
         claims = row.get("claims") or {}
         if not claims.get("declared"):
@@ -116,25 +132,25 @@ def badges(rows, reference):
     award("most real-world sci-fi", declared, scifi,
           lambda row: f"declares {'faster-than-light travel allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
                       f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(row['claims'].get('unseen') or [])} unseen ingredient(s)")
-    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: row["counted_PASS"],
-          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen, and {row['counted_PASS']} firm passes")
+    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), row["counted_PASS"]),
+          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
     passing = [row for row in eligible if row["counted_PASS"] >= 5 and bits(row)]
     award("easiest to explain at a cocktail party", passing, bits,
-          lambda row: f"shortest description among rows with five or more firm passes: {bits(row) / 1000:.0f} kbit", largest=False)
+          lambda row: f"shortest description among rows with five or more firm passes: {bits(row) / 1000:.0f} kbit{mark(row)}", largest=False)
     award("hardest to explain at a cocktail party", [row for row in eligible if bits(row)], bits,
           lambda row: f"longest description on the board: {bits(row) / 1000:.0f} kbit")
-    award("best value", passing, lambda row: (row["counted_PASS"] - row.get("FAIL", 0)) / (bits(row) / 1000.0),
-          lambda row: f"{row['counted_PASS']} firm passes against {row.get('FAIL', 0)} strict failures for {bits(row) / 1000:.0f} kbit of description")
+    award("best value", [row for row in eligible if bits(row) and own(row) > 0], lambda row: own(row) / (bits(row) / 1000.0),
+          lambda row: f"{own(row)} firm pass(es) of its own that could have failed, for {bits(row) / 1000:.0f} kbit of description{mark(row)}")
     iou = [row for row in eligible if (row.get("claims") or {}).get("unseen_share") is not None]
     award("biggest IOU", iou, lambda row: row["claims"]["unseen_share"],
           lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
-    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: row["counted_PASS"],
-          lambda row: f"posits nothing unseen and has {row['counted_PASS']} firm passes")
+    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), row["counted_PASS"]),
+          lambda row: f"posits nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
     award("most falsified", eligible, lambda row: row.get("FAIL", 0),
           lambda row: f"{row.get('FAIL', 0)} strict failures")
     award("most imported", [row for row in answered if row.get("complexity")], lambda row: row["complexity"].get("imported_share", 0.0),
           lambda row: f"{100 * row['complexity'].get('imported_share', 0.0):.0f}% of what it runs is borrowed from other rows")
     cross = [row for row in eligible if (row.get("eras") or {}).get("cross-sector", {}).get("evals")]
-    award("most unified, so far", cross, lambda row: row["eras"]["cross-sector"]["PASS"],
+    award("most unified, so far", [row for row in cross if row["eras"]["cross-sector"]["PASS"] > 0], lambda row: row["eras"]["cross-sector"]["PASS"],
           lambda row: f"{row['eras']['cross-sector']['PASS']} firm passes on the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation")
     return awarded

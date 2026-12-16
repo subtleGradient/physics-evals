@@ -225,7 +225,7 @@ def build(record=False):
     relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -260,6 +260,10 @@ def build(record=False):
             reasons = not_its_own(row["theory"], eval_id, cell, relation)
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
+            # Whose answer it is, by the answer and not by who typed the code: identical to the status quo's, a twin of a
+            # published row, the status quo's calculation at lower order, or run from borrowed code.
+            if in_count and (reasons or any(flag.startswith("borrows:") for flag in cell.get("flags", []))):
+                versus["imported_answers"] += 1
             is_reference = row["theory"] == reference
             if in_count and not reasons:
                 # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval

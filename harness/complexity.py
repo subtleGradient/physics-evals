@@ -76,9 +76,20 @@ def description(manifest):
 
     for path, _ in metadata.runtime_files(manifest):
         take(path, own)
+    # What is borrowed: the files the manifest lists; failing that, the files the row's own source names in its
+    # borrow("lender", "modules/x.py") calls; failing that, everything the lender runs.  (A row that declares a lender
+    # by bare name and calls two of its modules is charged for the two, as a row that lists the two is.)
+    called = {}
+    pattern = r"""borrow\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]"""
+    for lender, relative in re.findall(pattern, "\n".join(own)):
+        called.setdefault(lender, set()).add(relative)
     for other in manifest.get("borrows", []):
         try:
             entries = borrowed_files(manifest, other)
+            if not (manifest.get("_borrowed_files") or {}).get(other) and called.get(other):
+                lender_directory = paths.THEORIES / other
+                narrowed = [lender_directory / relative for relative in sorted(called[other]) if (lender_directory / relative).is_file()]
+                entries = narrowed or entries
         except Exception:
             continue
         for entry in entries:
