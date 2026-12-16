@@ -321,6 +321,40 @@ and would still fail PR-002. Under C the fork's answer on `kids-lensing-rar` is 
 to 7 parts in 10⁴ (the two a0 differ by 0.3%), so a better cell there would be MOND's, not the model's. Which
 form the author means is a question for him.
 
+## The Bell tests (0.2)
+
+The manuscripts say that Bell's theorem is "a geometric category error": an entangled pair is "a continuous
+loop", changing one detector "redefines the integration limits" of the whole, and the correlation is a
+sesquilinear product of eigenvectors ([P#L2267](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2267)). The entry stands in the section the author labels a roadmap
+([P#L2215](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2215)) and prints no formula that yields a number. The fork therefore answers with what the model's
+stated structure gives ([modules/quantum.py](modules/quantum.py)):
+
+- a measurement ends with the defect along or against the analyser axis, deterministically
+  ([P#L1893-L1926](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926));
+- a pair shares one orientation;
+- nothing in the medium travels faster than c ([P#L839-L844](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844)), and in these experiments each setting is chosen
+  too late for anything at c to reach the other side. So the result on one side cannot depend on the other
+  side's setting, whatever the "loop" is.
+
+Together these are a local model, and for a singlet they give E = −(1 − 2|θ|/π): Bell's own 1964 example, which
+reaches S = 2 and no more. The fork's numbers on the atom experiment therefore equal those of the row
+`local-hidden-variables`.
+
+| eval | the fork's own answer | verdict (run without probes, 2026-12-15) |
+|---|---|---|
+| quantum/bell-atoms-munich-2016 | linear correlation, contrast and axis offset from the calibration sample | FAIL, 5.7σ (χ²/dof 6.6); identical to `local-hidden-variables` |
+| quantum/bell-photons-innsbruck-1998 | the linear correlation against the bias voltage, five numbers from the calibration rows | FAIL, 63σ (χ²/dof 53) |
+| quantum/bell-photons-nist-2015 | pairs both horizontal or both vertical, each photon passed or blocked by its polarizer: R ≈ 0.6 | FAIL, 36σ (any local model has R ≤ 1; measured 1.109 ± 0.020) |
+
+Two readings in this are mine and are marked so in the manifest: that a defect arriving within a quarter turn of
+the analyser axis ends along it (the manuscripts give the two end states, not the rule), and that a
+non-maximally entangled state is a mixture of orientations (a model of orientations has no amplitudes for
+pairs). Neither can rescue the cells: the verdict is fixed by locality, and the deterministic reading is the
+more favourable one (the alternative, a click with probability cos², gives S = √2). The manuscripts' claim that
+the model reproduces the quantum correlations is declared as `entanglement: denied` in the manifest's claims,
+because what it denies is that the correlations need anything beyond a classical field. To pass these evals the
+model would need either an influence faster than light, which it forbids, or settings that are not free.
+
 ## Cost
 
 From the last run with probes **of version 0.1** (the original's numbers are from the final run of the second session's board). Version 0.2 borrows nothing, so its borrowed bits are zero; its own numbers will be in the board of the next full run, which the lead makes.
@@ -365,6 +399,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | | dynamics/g-dot, dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay, lorentz/electron-isotropy | PASS (borrowed) → PASS on the author's assertions; the same answers as the status quo, nothing added |
 | | gravity/gyroscope-precession (frame dragging) | PASS (borrowed rate) → PASS (the rate from the 0i component of the author's eq. 29; same physics as the status quo) |
 | The inference T(z) = T0 is withdrawn (its premise, a static medium, contradicts the manuscripts); T0(1+z) is not claimed (reviewer's ruling) | cosmology/cmb-temperature | FAIL 46%, 53σ → out of scope |
+| The Bell tests are answered with the model's own local numbers | quantum/bell-atoms-munich-2016, bell-photons-innsbruck-1998, bell-photons-nist-2015 | (new evals) → **FAIL** 5.7σ, 63σ, 36σ |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; GAPS.md; derivations/FIELD_EQUATION.md | none | |
 
@@ -375,9 +410,9 @@ manuscripts' background is a linear expansion, not a static medium; a0(z) is pri
 Three numbers, on the counted evals answered by this row. Firm passes that are the fork's own derivations and
 that the status quo lacks: **0**. Firm passes that are imported: **0** in this row (in 0.1: six borrowed counted cells, the polarization answer
 and the frame-dragging rate; they are in the plus-gr row). Evals where the model's own answer fails: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
-ionization, the electron anomaly, the binary pulsar and the polarization of gravitational waves: **7** counted
-(the last two are new in 0.2), besides the uncounted BAO and ion evals and PR-002 off the board. The Bell tests
-follow in the next commit.
+ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves and the three Bell
+tests: **10** counted (the last five are new in 0.2), besides the uncounted BAO and ion evals and PR-002 off
+the board.
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.
