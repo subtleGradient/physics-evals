@@ -8,7 +8,7 @@ attempts to game the description length, the badges and the new columns. Everyth
 directory with its output in [out/](out/), all prefixed `audit3b_`. Spot runs were made into `/tmp`, never into
 `results/` ([audit3b_spot.py](audit3b_spot.py)), so no cell of the board was replaced by a run without probes.
 
-**State at 21:30 PST, commit `9b1630b` (addendum 2 has the detail).** In three rounds 28 tricks worked against the
+**State at the end (22:35 PST; addendum 3 is the reading of the final board; addendum 2 has the detail).** In three rounds 28 tricks worked against the
 harness. 27 are closed on main, most of them by one rule, "run what is charged". The last is a flag that stays a
 declaration, with a check that measures it before every full run (`borrows`); `built_here` is a declaration too. Every row finding of sections 2 to 4 and of the addenda was fixed
 by a helper and re-run by me; none is open.
@@ -34,7 +34,7 @@ by a helper and re-run by me; none is open.
   and number I looked up is where the manifest says it is. I found no strawman and no fit hidden from the
   in-sample flag. One row (`timescape`) is made to look worse on its own claim by a fit to an inference its
   authors reject; two claims blocks leave out the dark matter their own fitted numbers contain.
-- I made seven mistakes of my own; they are in section 7 and in addendum 2, part F.
+- I made eight mistakes of my own; they are in section 7, in addendum 2 (part F) and in addendum 3 (part F).
 
 ## 1. Gaming the harness
 
@@ -387,3 +387,85 @@ as cited. With the first list that is every row of my brief except `hydrino-gutc
 **G. What I would do next.** Run the start-up audit of section 1 again with
 questions asked, inside the stage, so that it covers files opened late. Read the 130 claims blocks I did not read
 against their sources, beginning with the rows that hold or nearly hold a badge.
+
+## Addendum 3, final (written 22:35 PST; the board of the final run is commit `c6b132c`, harness at `0d4e9b7`)
+
+**A. The final board, read against `scoreboard/scoreboard.json`.** Nothing I found has to change.
+
+- The five-row table that opens the page: all 35 numbers equal my own count from the cells of the JSON.
+
+  | row | answers | firm passes | its own | fails | neither | out of scope | kbit |
+  |---|---|---|---|---|---|---|---|
+  | `status-quo` | 92 | 72 | all | 11 | 9 | 13 | 358 |
+  | `fluid4d` | 46 | 36 | 0 | 5 | 5 | 59 | 145 |
+  | `_patchwork` | 46 | 37 | (control) | 5 | 4 | 59 | 132 |
+  | `asymmetric-tensor-fork` | 52 | 33 | 0 | 13 | 6 | 53 | 140 |
+  | `asymmetric-tensor` | 29 | 15 | 0 | 11 | 3 | 76 | 78 |
+
+  The costs equal the "after" column of my table of description lengths.
+- Sentences of the first screen that can be tested against the JSON, and were: the three parts pass 32, 38 and 37;
+  the status quo's 11 fails are five atomic, five on nuclei, hadrons and alpha decay, one on weak lensing; it passes
+  20 of the 35 counted evals about effects discovered before 1930; `fluid4d`'s five fails are three Bell tests, the GHZ
+  test and Saturn's quadrupole; three counted evals need two sectors and the status quo passes all three, two without
+  a flag; `mond` and `starobinsky-inflation` are the only rows besides the reference with a firm pass of their own
+  that the status quo lacks; the sentence on the engineering rows (3.8 sigma, of which 2.8 and 0.7; 5.1 sigma; 52 % and 31 %).
+- The thirteen badges as printed follow their rules. Holders: `status-quo` (most firm passes among rows whose answers
+  are mostly their own, 72; hardest to explain, 358 kbit; biggest IOU, 95 %; most unified so far, 3 of 3 with 2
+  unflagged), `loop-quantum-gravity` (most boring, 39 of 39 identical), `asymmetric-tensor-fork` (least boring: 22
+  answers differ, 15 for the worse, 3 for the better, none of the better ones unqualified), `geometric-unity` (most
+  real-world sci-fi, for the dimensions its author presented), `mond` (least sci-fi and pays cash, each with the
+  clause on the mass missing in clusters), `w0wa-cdm` (easiest to explain), `starobinsky-inflation` (best value),
+  `newton` (most falsified, 18 fails on counted evals), `asymmetric-tensor-fork-plus-gr` (most imported, 53 of 53).
+- The cells I asked to change read as asked, now with probes: `timescape` Pantheon+ PASS 2.1 sigma (in-sample), BAO
+  FAIL 15.3 (implied); `swampland-quintessence` out of scope on the drift of alpha with its reason, its relativity
+  cells implied and borrowed; `mond-simple-mu` and `teves` FAIL 8.1 and 8.4 sigma on Saturn's quadrupole;
+  `quantized-inertia` FAIL 125 and 17.8 sigma on the wide binaries; `newton`, `eds`, `sm-lowest-order` answer;
+  `eng-camb` in-sample; `eng-coolprop` restated, and flagged lookup-like by the probes, as its builder predicted.
+
+**B. The harness on the final commit.** [out/audit3b_gaming_tests_on_final.out](out/audit3b_gaming_tests_on_final.out):
+`tests/test_gaming.py` 22 tests pass; my second round 10 of 10; my third round 3 of 3; my first round, unchanged, as
+described in addendum 2. `audit3b_borrow_flags.py` and `audit3b_fit_on_implied.py` print nothing;
+`audit3b_selected_for_unanswered.py` prints three lines, each explained (the frozen row; `dirac-milne` and `aest`, which
+decline with their reasons).
+
+**C. Two things a reader of the page should know that it does not say.** Neither is an error.
+
+1. "Easiest to explain at a cocktail party" goes to `w0wa-cdm` for five firm passes; four of them carry the flag
+   in-sample (a fit of four numbers to the same supernovae and BAO).
+2. Cells of rows built here and of the engineering rows now list every published row they are "not told apart" from:
+   656 such reasons, up to thirteen in one cell, most of them naming rows that run the status quo's own module.
+
+**D. What is honest to claim from my part of the review, and what is not.**
+
+Honest:
+
+- For every sandboxed row the cost on the chart is the compressed length of the text the row was actually run from
+  in the final run, names of files and parameters included; the ways I found to make it otherwise are closed and
+  kept as tests. No row on the board used any of them, which I measured before the repair.
+- The fifteen engineering rows are honest adapters, and what they found about the status quo reproduces.
+- The outsider, modified-gravity and programme rows I read (25, of which 23 against their PDFs) say what their
+  sources say, fail where the sources' printed numbers fail, and are held to the rule the lead's own rows are held to:
+  no pass by silence, no escape by not being asked.
+
+Not honest:
+
+- That the description length measures how simple a theory is. It measures this implementation of it. A row of three
+  files pays about 300 bits for their names; the change of compressor made on the same night shortened the longest
+  rows by up to 8 %.
+- That the flag `borrows` is measured by the harness (a script measures it before full runs), or that a probe can tell
+  a declared guess with a small exponent from a law.
+- That the sandbox is known to hide every measured number. It hides the ones I searched for. Until 21:25 tonight it
+  did not hide a table of nuclear masses.
+- That the claims blocks are checked: I compared about 25 of 150 with a source.
+- That a pass of `mond-simple-mu` on one reduction of the wide binaries, or a fail of `newton` on the other, says anything:
+  the two reductions of one catalogue disagree and neither is counted.
+
+**E. Data and papers I wish the owner would supply** (each would replace something recalled from memory or second-hand
+in a row I read): Hees, Folkner, Jacobson and Park 2014, the source of Cassini's bound on the Sun's quadrupole (the
+counted eval quotes it second-hand); Fu 1997 and Adler and Ramazanoglu 2007, for the emission formula whose printed
+form in the review lacks a factor; Brownstein and Moffat 2006, which says which galaxies got the dwarf parameters;
+Kehagias and Sfetsos 2000, for the Yukawa strength of a Kaluza-Klein mode; a text of Geometric Unity by its author;
+Milgrom 1983, Bohm 1952, Bell 1964, Georgi and Glashow 1974, Starobinsky 1980: the rows built on them cite from memory.
+
+**F. One more error of mine.** In two messages to the lead tonight I again wrote the time a minute ahead of the clock.
+The times in this report are from `date`.
