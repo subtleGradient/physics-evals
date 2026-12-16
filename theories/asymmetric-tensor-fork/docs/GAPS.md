@@ -224,6 +224,7 @@ cell is declared `same_physics_as` and adds nothing.
 |---|---|---|---|
 | quantum/ghz-four-photons-2003 | **own FAIL**, 100σ: a local model's fourth correlation has the opposite sign to the measured one; identical to local-hidden-variables | **D** | As for the Bell tests. |
 | quantum/delayed-choice-single-photon-2006 | out of scope | **needs the author**, then **C → D** | A continuous wave divides at a beam splitter and both detectors can fire together (anticorrelation 1, which fails); indivisible portions give 0. The manuscripts do not say which. |
+| quantum/photon-antibunching-quantum-dot, hong-ou-mandel-quantum-dot (new on 15 December, not counted; the fork is under selected_for) | out of scope | **needs the author**, then **C → D** | The same question. If a wave divides at the beam splitter and each detector fires in proportion to the intensity it receives, the coincidences at zero delay are at least as many as at other delays (ratio ≥ 1; ≥ 1/2 in the delay interferometer), against the measured 0.02 and 0.04: that answer fails. If light is taken up in indivisible portions the answer is quantum theory's. Question 10. |
 
 ## Particle evals added tonight
 

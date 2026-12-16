@@ -155,6 +155,15 @@ def delayed_choice_interferometer(inputs, ctx):
     raise Abstain(LIGHT_QUANTA)
 
 
+@observable("photon.pulsed_coincidence_ratio")
+def pulsed_coincidence_ratio(inputs, ctx):
+    """Coincidences of two detectors behind a beam splitter: the same open question as the delayed-choice eval.
+    If a wave divides and each detector fires in proportion to the intensity it receives, the zero-delay peak is at
+    least as high as the far peaks (ratio >= 1; >= 1/2 in the delay interferometer), which fails; if light is taken
+    up in indivisible portions the answer is quantum theory's.  The manuscripts print neither."""
+    raise Abstain(LIGHT_QUANTA)
+
+
 @observable("magnetism.rotation_field")
 def rotation_field(inputs, ctx):
     raise Abstain("out of scope: the manuscripts assert the electron's moment, mu_B (1 + alpha/2 pi) (Cheat Sheet L725-L727), "

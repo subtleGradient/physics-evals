@@ -826,6 +826,13 @@ observables:
     module: modules/stapled.py
     note: 'abstains: nothing is printed about a wave at a beam splitter (needs the author)'
     borrows: asymmetric-tensor-fork
+  photon.pulsed_coincidence_ratio:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the same open question (needs the author): a divided wave with detectors firing in proportion to intensity
+      gives a ratio of at least 1 (1/2 in the delay interferometer), which fails; indivisible portions give quantum theory''s
+      answer; the manuscripts print neither'
+    borrows: asymmetric-tensor-fork
   magnetism.rotation_field:
     status: postulated
     module: modules/stapled.py

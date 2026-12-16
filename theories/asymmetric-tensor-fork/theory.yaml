@@ -7,7 +7,10 @@ summary: >
   Claude's fork of the Asymmetric Metric-Tensor continuum model (extraction in
   theories/asymmetric-tensor, manuscripts at github.com/lilalittle/asymmetric-tensor,
   commit 1e07bee).  Not endorsed by the model's author.  Since 0.2 the row carries the
-  model's own answers only, pass or fail: nothing is borrowed from another theory.
+  model's own answers only, pass or fail: no other theory's code is borrowed.  Two things
+  are imported from the MOND literature, declared and charged: the smooth function of the
+  galaxy law (F1) and, for a system inside a galaxy's field, the quasi-linear field equation
+  of which F1 is the spherical limit.
   Kept: the continuum with a non-symmetric tensor, the scalar admittance and the areal
   static line element, light as refraction, one acceleration scale a0 = c^2/(2 pi R_h0)
   and no number per galaxy, the linear-expansion distance laws, the scalar ("longitudinal")
@@ -74,7 +77,12 @@ claims:
     - "compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects"
     - "proper age tau_0/(1+z): 913 Myr at z = 14 (C L906); decided by stellar ages of galaxies at z above 10"
     - "a global refractive convergence of the microwave background, with a dipole if we are off centre (CLE L276-L281, L729-L763); decided by a lensing reconstruction without the low-multipole filter"
-    - "violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1; decided by supernova and BAO distances at one redshift (the author's own D_M = r_opt keeps duality and fails BAO)"
+    - >
+      violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1 (the author's own
+      D_M = r_opt keeps duality and fails BAO).  One indecisive test since 15 December: cosmology/tolman-surface-brightness
+      (not counted), where it makes surface brightness fall as (1+z)^4.3 instead of (1+z)^4; the cell passes at 2.5 sigma
+      and the status quo at 2.6, so these data do not tell the two apart.  Decided by supernova and BAO distances at one
+      redshift.
     - "the vacuum refracts light in proportion to local field energy, n - 1 = u/P_c with P_c = c^7/(4 pi hbar G^2) (from P L155 and L233): about 3e-113 per J/m^3, far below anything measurable and far below the light-by-light scattering of quantum electrodynamics, which has been observed (from memory)"
 charges:
   - bits: 10

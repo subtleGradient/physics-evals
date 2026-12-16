@@ -68,6 +68,7 @@ observables:
   photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
   photon.incoherent_cross_section: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
   photon.delayed_choice_interferometer: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about a wave at a beam splitter (needs the author)"}
+  photon.pulsed_coincidence_ratio: {status: postulated, module: modules/tabletop.py, note: "abstains: the same open question (needs the author): a divided wave with detectors firing in proportion to intensity gives a ratio of at least 1 (1/2 in the delay interferometer), which fails; indivisible portions give quantum theory's answer; the manuscripts print neither"}
   magnetism.rotation_field: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); what carries the magnetism of steel is not"}
   atomic_beam.magnetic_splitting: {status: postulated, module: modules/tabletop.py, note: "abstains: two end states at a measuring boundary are stated (P#L1923); no rule for an atom in a field gradient, no shell structure"}
   cathode_rays.mass_to_charge: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's mass and charge are inputs of the model"}

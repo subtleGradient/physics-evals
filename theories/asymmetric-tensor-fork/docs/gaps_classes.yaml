@@ -74,6 +74,8 @@ evals:
   quantum/bell-photons-innsbruck-1998: D
   quantum/bell-photons-nist-2015: D
   quantum/delayed-choice-single-photon-2006: author
+  quantum/hong-ou-mandel-quantum-dot: author
+  quantum/photon-antibunching-quantum-dot: author
   quantum/ghz-four-photons-2003: D
   radiation/alpha-decay-half-lives: D
   radiation/compton-cross-section-xcom: author
