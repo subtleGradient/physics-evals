@@ -1,8 +1,13 @@
 # quantum/bell-spins-delft-2015
 
-**This eval separates nothing at three sigma.** Quantum theory and a local model on the CHSH bound both pass
-it; the experiment's own p-value against local realism is 0.039. The pass of `local-hidden-variables` here is
-real. Read it as the record of the first loophole-free experiment, not as a test that ranks.
+**This eval separates nothing at three sigma, and is shown, not counted.** Quantum theory and a local model on
+the CHSH bound both pass it; the experiment's own p-value against local realism is 0.039. The pass of
+`local-hidden-variables` here is real. The quantum rows' pass is of an idealization, as the local pass is of a
+bound: their ideal-singlet answer (S = 2.82) is itself 2.0 σ above the data (2.42 ± 0.20), while the paper's own
+expectation from the measured state fidelity is 2.30 ± 0.07 (p.5). Read the eval as the record of the first
+loophole-free experiment, not as a test that ranks. Not counting it was the independent reviewer's ruling
+(`counts_note` in `eval.yaml`): the observable is already counted on experiments that decide it, and counting
+this one would hand every local row a pass that reflects 245 trials and nothing else.
 
 **What is asked.** The four spin correlators of the Delft 2015 Bell test: two electron spins in diamonds
 1.3 km apart, heralded into the singlet state, each read out along one of two directions chosen at random.
@@ -39,11 +44,11 @@ biased. The loophole-free experiments with enough trials to decide are `bell-pho
 
 | row | answer | χ²/dof | verdict |
 |---|---|---|---|
-| `status-quo`, `quantum-theory`, `pilot-wave` (one calculation; the last two borrow it) | ideal singlet: +0.762, +0.762, +0.647, −0.647 | 1.45 | PASS |
-| `local-hidden-variables` | the nearest point to the quantum answer that satisfies the CHSH inequalities | 1.58 | PASS |
+| `status-quo`, `quantum-theory`, `pilot-wave`, `standard-model`, `eng-qutip`, `diosi-penrose`, `csl`, `csl-adler`, `logarithmic-nonlinear-vacuum`, `superfluid-vacuum` (one calculation, borrowed by all but the first; `eng-qutip` by a library) | ideal singlet: +0.762, +0.762, +0.647, −0.647 | 1.45 | PASS |
+| `local-hidden-variables`; `fluid4d`, `asymmetric-tensor-fork` (+`-plus-gr`), `semiclassical-radiation`, `_patchwork` with the same local answer | the nearest point to the quantum answer that satisfies the CHSH inequalities | 1.58 | PASS |
 | `superdeterminism` | none: contests the premise | | out of scope |
 
-Both answers pass, as said in `eval.yaml` before they were run. The difference in χ² between them, 0.5 for four
+Both answers pass, as said in `eval.yaml` before they were run; every row above is named under `selected_for`. The difference in χ² between them, 0.5 for four
 numbers, is the whole of what this experiment says on this board.
 
 ## What is theory-laden

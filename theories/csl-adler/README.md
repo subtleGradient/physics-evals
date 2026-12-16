@@ -1,5 +1,13 @@
 # csl-adler
 
+**What this row is: white-noise CSL at Adler's collapse rate.** It fails the one eval it answers for itself. Read
+that with three things in mind. The review this row is taken from names the escape: a noise with a frequency
+cut-off below about 10¹⁸ s⁻¹ removes the emission, and it was Adler and Ramazanoglu who showed that the emission
+depends on the noise spectrum (arXiv:1204.4325, p.112 and Table I caption, p.131); the white-noise version is not
+what its author proposed as final. The emission formula is used with a factor 1/r_C² that the review's printed
+Eq. 225 lacks and that was put in here from dimensions. And applying it to nuclei at MeV photon energies is this
+repository's doing, not the authors' (the cell is flagged `implied`).
+
 Continuous spontaneous localization (CSL) with white noise and the collapse rate proposed by Adler in 2007. Source on this machine:
 the review by Bassi, Lochan, Satin, Singh and Ulbricht, arXiv:1204.4325
 (`~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf`; page numbers are of that PDF). The

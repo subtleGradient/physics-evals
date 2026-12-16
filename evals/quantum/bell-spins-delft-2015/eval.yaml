@@ -64,7 +64,19 @@ theory_laden:
     paper is in the uploads next to 't Hooft's cellular-automaton interpretation, as the test that position
     has to face.  The builder computed before writing this that quantum theory's ideal answer and the
     best local answer both pass; the rows are named under selected_for."
-selected_for: [quantum-theory, pilot-wave, local-hidden-variables]
+selected_for: [quantum-theory, pilot-wave, local-hidden-variables, standard-model, eng-qutip, diosi-penrose, csl, csl-adler,
+               logarithmic-nonlinear-vacuum, superfluid-vacuum, fluid4d, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr,
+               semiclassical-radiation, _patchwork]   # every row that answers bell.correlations with the quantum module or with the local bound: the outcome of each was known (reviewer's instruction)
+counts: false
+counts_note: >
+  Shown, not counted (ruling of the independent reviewer, audit-evals-a, 2026-12-16).  (a) By this eval's
+  own statement and the paper's own p-value (0.039) it separates neither quantum theory nor a local model
+  on the bound at the three-sigma rule.  (b) The observable bell.correlations is already counted on
+  experiments that do decide it (Innsbruck 1998, NIST 2015, Munich 2016, and once more by GHZ); the first,
+  underpowered run of a series adds a pass to both sides and information to neither.  (c) Counting it
+  would favour every local row, which would show a counted pass on a loophole-free Bell test that reflects
+  245 trials and nothing else; two of those rows (fluid4d, asymmetric-tensor-fork) were built in this
+  repository.
 status_quo_note: >
   Quantum theory gives E = -cos(alpha - beta) for psi_minus: +0.762, +0.762, +0.647, -0.647 at these
   angles (S = 2.82) for the ideal state.  Any local model obeys E1 + E2 + E3 - E4 <= 2.

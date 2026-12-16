@@ -10,7 +10,7 @@ with and without probes; no full run, no board.
 |---|---|---|---|---|
 | `particle/proton-decay-superkamiokande` | Super-Kamiokande, 306 kt·yr: 0 events over 0.61 expected background (e⁺π⁰), 2 over 0.87 (μ⁺π⁰); arXiv:1610.03597 Table I | target = observed − background events; sigma = a Gaussian stand-in for the Poisson likelihood of the count, exact at its 90% point; input = efficiency-weighted exposure in proton-years; χ²/dof band of 2 because the error model is ours | yes | `status-quo` and `standard-model` 0 events, PASS (χ²/dof 0.12); `su5-gut` 6 × 10¹⁰ events, FAIL; `susy-gut` 0.05 events on e⁺π⁰, PARTIAL (μ⁺π⁰ unanswered) |
 | `quantum/collapse-radiation-gran-sasso` | germanium detector underground, 1-3.8 MeV, 62 days: 576 counts measured, 506 simulated background; arXiv:2111.13490 | target = 576 − 506 = 70; sigma = √(576 + 506) = 32.9 (the paper's Poisson statistics); default 3 σ rule; input = the Z²-weighted sensitivity a/β and the Debye-Waller factor | yes (reviewer's ruling before any theory ran) | `status-quo`, `quantum-theory` 0, PASS at 2.1 σ; `diosi-penrose` 1.38 × 10⁵, FAIL; `csl` 0.009, PASS at 2.1 σ; `csl-adler` 9.2 × 10⁶, FAIL |
-| `quantum/bell-spins-delft-2015` | the first loophole-free Bell test: 245 trials, eight counts printed in Fig. 4a of arXiv:1508.05949 | not a limit: four correlators with binomial errors on the existing observable `bell.correlations` | yes, subject to the reviewer | `status-quo`, `quantum-theory`, `pilot-wave` PASS (χ²/dof 1.45); `local-hidden-variables` PASS (1.58) |
+| `quantum/bell-spins-delft-2015` | the first loophole-free Bell test: 245 trials, eight counts printed in Fig. 4a of arXiv:1508.05949 | not a limit: four correlators with binomial errors on the existing observable `bell.correlations` | no (reviewer's ruling: the weakest of four experiments on an observable already counted; counting it would hand every local row a pass from 245 trials) | the quantum rows PASS (χ²/dof 1.45, ideal singlet); `local-hidden-variables` and the rows that use its bound, `fluid4d` and `asymmetric-tensor-fork` among them, PASS (1.58) |
 
 Typed data, each number with its page: `data/superk-proton-decay-2016/table1.yaml` (66 numbers),
 `data/gran-sasso-collapse-radiation/donadi2021.yaml` (12), `data/delft-bell-2015/hensen2015.yaml` (8 counts and the
@@ -74,9 +74,11 @@ What it costs, said in each eval:
   it fails**. The review states the escape (a noise with a frequency cut-off), which is not a row. Two liberties
   are declared in the rows: the review prints the emission formula without 1/r_C², which I put in from
   dimensions, and the application to nuclei as single charges at MeV energies is mine (`stated: false`).
-- **The Delft eval separates nothing at three sigma.** Quantum theory and a local model on the CHSH bound both
-  pass. That is the experiment's own significance (p = 0.039), and it is on the board so that the pack does
-  not keep only the experiments that separate best.
+- **The Delft eval separates nothing at three sigma and is shown, not counted.** Quantum theory and a local
+  model on the CHSH bound both pass. That is the experiment's own significance (p = 0.039). The quantum pass is
+  of an idealization (the ideal singlet's S = 2.82 is 2.0 σ above the data; the paper expected 2.30 ± 0.07 from
+  its measured state), as the local pass is of a bound. I had counted it; the reviewer ruled otherwise and I
+  agree with his reason.
 - Nothing here is a two-sector calculation. The radiation eval is filed under [quantum]: its rival needs
   gravity, electromagnetism and collapse in one formula, the status quo's zero does not.
 

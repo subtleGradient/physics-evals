@@ -8,7 +8,7 @@ with its own numbers or is drawn as out of scope.
 | eval | observable | data | scored numbers | counted |
 |---|---|---|---|---|
 | [bell-atoms-munich-2016](bell-atoms-munich-2016/README.md) | `bell.correlations` | event tables of two runs of the Munich atom-atom experiment (every valid event; counted here) | 8 (2 runs x 4 correlators) | yes |
-| [bell-spins-delft-2015](bell-spins-delft-2015/README.md) | `bell.correlations` | eight counts printed in Fig. 4a of Hensen et al. (245 trials, electron spins 1.3 km apart; the first test with both loopholes closed; **separates nothing at 3 sigma**: the experiment's own p-value is 0.039, and quantum theory and `local-hidden-variables` both pass) | 4 | yes |
+| [bell-spins-delft-2015](bell-spins-delft-2015/README.md) | `bell.correlations` | eight counts printed in Fig. 4a of Hensen et al. (245 trials, electron spins 1.3 km apart; the first test with both loopholes closed; **separates nothing at 3 sigma**: the experiment's own p-value is 0.039, and quantum theory and `local-hidden-variables` both pass) | 4 | no (reviewer's ruling: the weakest of four experiments on an observable already counted; counting it would hand every local row a pass from 245 trials) |
 | [bell-photons-nist-2015](bell-photons-nist-2015/README.md) | `bell.ch_ratio` | NIST's counts per setting pair for the published run | 1 | yes |
 | [bell-photons-innsbruck-1998](bell-photons-innsbruck-1998/README.md) | `bell.correlation_scan` | the experimenters' coincidence counts for a scan of one analyser | 84 (21 voltages x 4 correlations) | yes |
 | [ghz-four-photons-2003](ghz-four-photons-2003/README.md) | `ghz.fourth_correlation` | four visibilities typed from Zhao et al. 2003 (three given, one scored) | 1 | yes |
