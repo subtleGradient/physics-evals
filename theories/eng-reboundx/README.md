@@ -5,11 +5,12 @@ Hernandez 2020) is the library of additional effects for REBOUND: tides, radiati
 three levels of post-Newtonian gravity. The force used here, `gr`, is the first post-Newtonian correction
 for a system with one dominant mass, the cheap form used in long integrations of planetary systems.
 
-**What this row is.** Not a theory. One function integrates the two-body orbit of the request for 415
-revolutions with the force switched on and reads how far the line of apsides has turned. The speed of
-light is the SI definition; the Sun's GM comes from the semi-major axis and period of the request.
+**What this row is.** Not a theory. For Mercury, one function integrates the two-body orbit of the request
+for 415 revolutions with the force switched on and reads how far the line of apsides has turned. The
+speed of light is the SI definition; the Sun's GM comes from the semi-major axis and period of the
+request. A second function does the same for the double pulsar with `gr_full` (below).
 
-**Result** (run of 2026-12-16 UTC, no probes):
+**Results** (runs of 2026-12-16 UTC, no probes):
 
 | eval | eng-reboundx | general-relativity (formula) | eng-rebound (no add-on) |
 |---|---|---|---|
