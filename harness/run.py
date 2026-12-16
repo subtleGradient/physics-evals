@@ -215,7 +215,11 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
         if manifest.get("libraries"):
             # An off-the-shelf code the row runs as it ships (manifest key 'libraries'): named on every cell it answers.
             result["libraries"] = [str(item.get("name")) if isinstance(item, dict) else str(item) for item in manifest["libraries"]]
-        result["status_declared"] = declared["status"]
+        # One observable can be computed for one system and carried for another (the electron's anomaly is
+        # computed, the muon's is typed from the literature piece by piece): 'status_by_eval' states the status
+        # of the answer to a named eval where it differs from the observable's.
+        by_eval = declared.get("status_by_eval") or {}
+        result["status_declared"] = str(by_eval.get(evaluation.id, declared["status"]))
         if declared.get("approximation"):
             # The theory's implementer says this answer is a stand-in for the real calculation.
             result["approximation"] = " ".join(str(declared["approximation"]).split())
