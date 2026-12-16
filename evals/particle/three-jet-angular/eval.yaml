@@ -24,6 +24,14 @@ scoring:
     input x1_mean (quadrature of the published errors of the means of x2 and x3) carried to the target with the
     slope between neighbouring bins of the data.  Written down before any theory was run through the harness;
     see README for what the author had already computed by then.
+counts: false
+counts_note: >
+  The error model is this eval's own and was not fixed before any theory's numbers were seen (independent review,
+  audit-3).  From the README: "The error model was chosen after seeing those numbers" and "the status quo's pass
+  here rests on the wide reading of the input error, not on its calculation being complete": with the published
+  errors alone lowest-order QCD has chi2 = 46 for 6 points (FAIL); with the error of the input carried in, 13.3
+  (PASS).  The scalar gluon's FAIL survives either reading (chi2 = 167 with the wide errors, above 600 with the
+  published ones).  Shown, not counted.
 holdout_fraction: 0.0
 probes:
   jitter: {inputs: [x1_mean], rel: 0.001, cases: 1}

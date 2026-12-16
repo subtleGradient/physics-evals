@@ -1,4 +1,4 @@
-# particle/three-jet-angular
+# particle/three-jet-angular (shown, not counted)
 
 **What is asked.** In e⁺e⁻ → three jets at the Z, order the jets by energy, x₁ ≥ x₂ ≥ x₃ with
 xᵢ = 2Eᵢ/√s and x₁ + x₂ + x₃ = 2. Given the mean x₁ of a sample, what is the mean of
@@ -30,6 +30,13 @@ the six x₁, in a scratch script, to check that the columns of the table had be
 spin-1 numbers came out within 0.05 of the data, the spin-0 numbers 0.18 low in the first bin).
 The error model was chosen after seeing those numbers, on the grounds above, and has not been
 touched since. The eval is therefore `selected_for` all three rows below.
+
+**Why it is not counted.** The error model is this eval's own and was settled after the
+lowest-order numbers had been seen (previous paragraph). It decides the status quo's verdict: with
+the published errors alone lowest-order QCD has χ² = 46 for 6 points and fails; with the error of
+the input carried in, 13.3, and passes. An independent reviewer asked for the eval to be shown
+and not counted, and that is what `counts: false` records. The scalar gluon fails under either
+reading (χ² = 167 with the wide errors, above 600 with the published ones).
 
 **Results (2026-12-15, first run).**
 

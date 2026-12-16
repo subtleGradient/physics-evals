@@ -43,7 +43,8 @@ the measured mass, so this is a description of the data and predicts nothing):
 
 Ten of the eleven lie within 20 MeV of a threshold and six within 6 MeV. With 25 hadrons there
 are several thresholds per quark content, 50 to 150 MeV apart, so one near miss would mean
-little; ten do not happen by chance. That is the regularity a theory has to explain. It does not
+little; ten is far more than that spacing would give by accident (not quantified here). That is
+the regularity a theory has to explain. It does not
 say which thresholds carry a state (D D̄ and Λ_c D̄ do not), nor on which side the state sits.
 
 **Results (2026-12-15).** No row answers. The status quo declines: QCD permits four- and
