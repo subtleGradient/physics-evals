@@ -184,9 +184,10 @@ No row is unified. Each row carries a strip of squares, one per area of physics,
 own: the status quo is green in three areas of five and is a patchwork by construction; each of its parts covers one
 or two; no other theory is green in two. The two continuum rows built here answer the most and own the least:
 `fluid4d`, with its knobs removed, is general relativity and ΛCDM read as one medium, plus the failures of a local
-classical medium on the Bell tests; the fork's one contribution, a tie between the galactic acceleration scale and
-the Hubble radius, fails the two tests of the same law near home. The fixture `_patchwork`, which staples published
-theories together with no idea, lands where they land and higher.
+classical medium on the Bell tests; the fork's one idea of its own in galaxies, a tie between the galactic acceleration
+scale and the Hubble radius, gives it MOND's passes and fails the two tests of the same law near home, and its one
+counted pass of its own is a distance ladder its number was fitted to. The fixture `_patchwork`, which staples
+published theories together with no idea, has more firm passes than either and none of its own.
 
 The page charges a theory for everything it runs (its description length, borrowed code in full) and credits it only
 with passes of its own, so a row that imports moves right and gains no height. What it cannot do is reward
