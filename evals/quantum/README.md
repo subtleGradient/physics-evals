@@ -12,6 +12,7 @@ with its own numbers or is drawn as out of scope.
 | [bell-photons-innsbruck-1998](bell-photons-innsbruck-1998/README.md) | `bell.correlation_scan` | the experimenters' coincidence counts for a scan of one analyser | 84 (21 voltages x 4 correlations) | yes |
 | [ghz-four-photons-2003](ghz-four-photons-2003/README.md) | `ghz.fourth_correlation` | four visibilities typed from Zhao et al. 2003 (three given, one scored) | 1 | yes |
 | [delayed-choice-single-photon-2006](delayed-choice-single-photon-2006/README.md) | `photon.delayed_choice_interferometer` | three numbers typed from Jacques et al. (anticorrelation, visibility closed, visibility open) | 3 | no (error allowance set by the builder knowing the numbers) |
+| [collapse-radiation-gran-sasso](collapse-radiation-gran-sasso/README.md) | `collapse.spontaneous_radiation_counts` | two counts typed from Donadi et al. (measured and simulated background, 1 to 3.8 MeV, germanium underground); an exclusion test of spontaneous collapse, scored on the counts and not on the published limit | 1 | yes (error model ruled on by the reviewer before any theory ran) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 
