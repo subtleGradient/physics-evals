@@ -2,21 +2,59 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.beam_magnetic_deflection':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'atom.ionization_energy':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.k_alpha_xray':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.lande_g_factor':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'atom.level_energy':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.muonic_lamb_shift':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'bell.ch_ratio':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'bell.chsh':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'bell.leggett':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'brownian.charge_per_mol':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'cathode_rays.equal_deflexion_angle':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'cathode_rays.magnetic_rigidity':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'charge.drop_ladder_integrality':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'charge.net_charge_of_matter':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'circuit.coupled_wavelengths':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'circuit.discharge_wavelength':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'circuit.natural_frequency':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'collider.lepton_pair_production':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.r_ratio':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'collider.tau_polarisation':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.total_cross_section':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'constants.alpha':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'constants.proton_electron_mass_ratio':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'cosmo.bao':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.bao_absolute':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.cmb_acoustic_scale':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.dark_energy_density':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.distance_modulus':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
@@ -26,19 +64,69 @@ REASONS = {
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.primordial_spectrum':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cyclotron.resonant_wavelength':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
     'decay.leptonic_rate':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'decay.lifetime_from_boson_masses':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'decay.proton_partial_rate':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'electron.inelastic_collision_spacing':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'electron.speed_from_magnetic_rigidity':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'fluid.sound_speed':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
     'galaxy.radial_acceleration':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'galaxy.rotation_curve':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'galaxy.tully_fisher':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'ghz.four_photon':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'hadron.exotic_mass':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'hadron.glueball_mass':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'hadron.multiplet_mass':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'hall.plateau_resistance_difference':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'hall.quantized_resistance':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'heat.mechanical_equivalent_from_gas':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'interference.delayed_choice':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'ions.drift_pressure_over_diffusion':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'jets.four_jet_angles':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'jets.three_jet_energy_sharing':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'jets.three_jet_fraction_scaling':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'lensing.galaxy_acceleration':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'lepton.anomalous_magnetic_moment':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'light.drag_coefficient':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'light.sagnac_beat_frequency':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'light.speed_from_unit_ratio':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'magnet.gyromagnetic_g_factor':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'magnetooptic.verdet_constant':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'matter.spontaneous_radiation':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'matterwave.grating_first_order_angle':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'matterwave.two_slit_fringes':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'neutrino.oscillation_parameters':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
@@ -48,7 +136,11 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.charge_radius':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'nucleus.charge_radius_electron_probe':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.excitation_energy':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'nucleus.gamma_line':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.mirror_binding_difference':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
@@ -58,14 +150,50 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.shell_gaps':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'optics.index_from_absorption':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'optics.metal_index_extrapolation':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
     'orbit.anomalous_acceleration':
         "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's equations, not a prediction; see lambda-cdm",
     'particle.mass':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'phase.coexistence_slope':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'phase.vapour_specific_heat':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'photoelectric.stopping_potential_difference':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.incoherent_cross_section':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.pulse_train_interference':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.scattered_wavelength_shift':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.spectrum_feature':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.zero_delay_coincidences':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'pipe.friction_factor':
+        "out of scope: general relativity gives the gravity; this question also needs a property of the matter (the equation of state of a planet's interior, the viscosity of a fluid), which is an input to it and not a prediction",
+    'planet.flattening_from_rotation':
+        "out of scope: general relativity gives the gravity; this question also needs a property of the matter (the equation of state of a planet's interior, the viscosity of a fluid), which is an input to it and not a prediction",
     'qcd.alpha_s_running':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'qcd.colour_factors':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'radiation.elementary_charge_from_constants':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'star.white_dwarf_radius':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'superfluid.vortex_dipole':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
+    'triboelectric.charge_density':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
     'unification.alpha_s':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'viscoelastic.shear_loss_peak':
+        'out of scope: general relativity says how matter and fields move in a metric, not what they are; it has no theory of charges, of the electromagnetic field equations, of heat or of circuits (rows classical-electrodynamics, thermodynamics)',
 }
 
 

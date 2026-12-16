@@ -40,6 +40,9 @@ the status quo's modules for them carry the dark sector's parameters:
 | atomic | out of scope | a classical theory of gravity and spacetime has no quantum theory of matter |
 | nuclear | out of scope | the same |
 | particle | out of scope | the same |
+| mechanics (session 3) | answered, except two | Newton's law as the weak-field limit. `hist-jupiter-oblateness` and `pipe-friction-oregon` need a property of matter (an equation of state, a viscosity) |
+| electromagnetism (session 3) | out of scope, except `michelson-morley` | the theory says how fields move in a metric, not what the field equations or the charges are |
+| quantum, thermal, devices, matter, cross (session 3) | out of scope | no quantum theory and no theory of matter |
 
 A cell that is out of scope scores zero. That is the point of the row.
 
@@ -59,25 +62,68 @@ relativity were being treated as out of scope on the same evals. For the record,
 joint fit of the Hubble constant required by the cosmology pack ran to 6.6 km/s/Mpc (a closed universe
 with Omega_b = 5, forced by the CMB acoustic scale), and no value of H0 passed the pack.
 
+## Added in the third session
+
+The status quo gained some twenty modules in one night. Those that are general relativity, or its Newtonian
+limit, are borrowed by the same script; the rule is that a module goes to a part only if the published theory
+contains its calculation.
+
+Taken (all borrowed, all cells identical to the status quo's):
+
+- `classic_mechanics.py`: Newton's law with the one constant G on the bench (Cavendish, Boys, the modern
+  measurements of G). G is an input of the theory, here as in the status quo, and the row now declares it.
+- `eras_mechanics.py`: Kepler's third law and the Moon test, the weak-field, slow-motion limit.
+- `libs_mechanics.py`: momentum is conserved in a collision (the local conservation of energy-momentum).
+- `modified_gravity_tests.py`: no departure from the inverse-square law at short range, no graviton mass, no
+  boost in wide binaries, no external-field quadrupole. Three of the four evals are limits scored as
+  measurements and are not counted.
+- two observables of `outsider_tests.py`: a distant clock runs slow by 1 + z and surface brightness falls as
+  (1 + z)^-4. Like the CMB temperature they hold in any Robertson-Walker metric whatever it contains, so they
+  are inside the row although the cosmology pack otherwise is not. The raw Tolman test fails by 70 sigma for
+  every such theory (galaxies evolve); the cell says so for this row as for the status quo.
+
+Not taken, and why:
+
+- `eras2_mechanics.py` (the flattening of Jupiter): needs the equation of state of the planet's interior;
+- `libs_fluids.py` (pipe flow): needs a viscous fluid; it is with [thermodynamics](../thermodynamics/);
+- `unification_tests.py`: the density of dark energy is an input here (the status quo declines it too);
+- everything about charges, light in media, heat, circuits, atoms and quanta. The new packs
+  `electromagnetism`, `thermal`, `devices`, `quantum` and `matter` are out of scope with a stated reason,
+  except `electromagnetism/michelson-morley`, which asks the lorentz pack's question about light.
+
 ## Last run
 
-Run with probes, all evals, in the sandbox (`./pe run -t general-relativity -q`). Closeness is over the counted evals of a pack, an
-unanswered eval counting as zero; a firm pass is a strict PASS that is not flagged as marginal.
+Session 3, all evals, in the sandbox, without probes (`./pe run -t general-relativity --no-probes`); the table is printed by
+`python3 theories/general-relativity/derivations/last_run_table.py general-relativity` from the cells in `results/`, and the
+board is the authority where the two differ. Closeness is over the counted evals of a pack, an unanswered eval
+counting as zero. A pack with fewer than three counted evals is a preview and enters no mean. The last column
+checks the claim of this row: every cell it answers has the chi-squared of the status quo's cell.
 
-| pack | closeness | firm passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness |
-|---|---|---|---|---|
-| atomic | 0.0% | 0 / 5 | 9 unanswered | 76.3% |
-| cosmology | 32.8% | 1 / 8 | 1 PASS, 15 unanswered | 96.4% |
-| dynamics | 75.2% | 6 / 7 | 7 PASS, 1 unanswered | 99.9% |
-| galaxies | 0.2% | 1 / 3 | 1 PASS, 5 unanswered | 86.8% |
-| gravity | 99.9% | 6 / 6 | 6 PASS | 99.9% |
-| lorentz | 99.8% | 6 / 6 | 6 PASS | 99.8% |
-| nuclear | 0.0% | 0 / 5 | 8 unanswered | 61.1% |
-| particle | 0.0% | 0 / 8 | 8 unanswered | 96.5% |
+| pack | closeness | strict passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness | answered cells equal to the status quo's |
+|---|---|---|---|---|---|
+| atomic | 0.0% | 0 / 6 | 13 unanswered | 66.8% | 0 of 0 |
+| cosmology | 39.0% | 2 / 9 | 2 PASS, 1 FAIL, 16 unanswered | 96.2% | 3 of 3 |
+| cross | preview | 0 / 0 | 1 unanswered | preview | 0 of 0 |
+| devices | preview | 0 / 0 | 4 unanswered | preview | 0 of 0 |
+| dynamics | 65.3% | 6 / 7 | 9 PASS, 2 unanswered | 99.8% | 9 of 9 |
+| electromagnetism | 0.0% | 0 / 7 | 1 PASS, 9 unanswered | 65.8% | 1 of 1 |
+| galaxies | 0.2% | 1 / 3 | 1 PASS, 1 FAIL, 8 unanswered | 86.8% | 2 of 2 |
+| gravity | 99.9% | 6 / 6 | 7 PASS | 99.9% | 7 of 7 |
+| lorentz | 99.8% | 7 / 7 | 7 PASS | 99.8% | 7 of 7 |
+| matter | preview | 0 / 2 | 8 unanswered | preview | 0 of 0 |
+| mechanics | 97.0% | 2 / 3 | 4 PASS, 2 FAIL, 2 unanswered | 99.5% | 6 of 6 |
+| nuclear | 0.0% | 0 / 7 | 11 unanswered | 60.0% | 0 of 0 |
+| particle | 0.0% | 0 / 18 | 23 unanswered | 89.7% | 0 of 0 |
+| quantum | 0.0% | 0 / 9 | 23 unanswered | 98.2% | 0 of 0 |
+| thermal | preview | 0 / 2 | 6 unanswered | preview | 0 of 0 |
 
-Mean closeness over the 8 packs: **38.5%** (status quo: 89.6%). Firm passes on counted evals: 20, of which 2 are not borrowed. Numbers carried: 0 knob bits, 0 declared parameters.
+Mean closeness over the 11 counted packs: **36.5%** (status quo: 87.5%). Strict passes on counted evals of counted packs: 24.
 
-Two numbers need a word. The 32.8% in cosmology is one cell, `cmb-temperature`: closeness is weighted by
-the information in the data, and the forty temperature measurements carry a third of the pack. The 75.2%
-in dynamics is six strict passes and one declined eval, `solar-system-extra-acceleration`, which carries
-a quarter of that pack.
+Some numbers need a word. The 39% in cosmology is two passing cells, `cmb-temperature` and
+`supernova-time-dilation` (closeness is weighted by the information in the data, and the forty temperature
+measurements alone carry a third of the pack), and the failing Tolman cell. The 65% in dynamics is every
+answered cell passing and the two evals on anomalous accelerations declined (the push of the cosmological
+constant, an input). In mechanics the two strict failures are `newtonian-constant` and `boys-1895`: the
+measurements of G disagree among themselves beyond their errors, and a theory with one constant cannot pass
+them; the status quo fails them identically. The 97% against the status quo's 99.5% is the declined flattening
+of Jupiter.

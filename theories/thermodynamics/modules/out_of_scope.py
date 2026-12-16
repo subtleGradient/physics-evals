@@ -2,22 +2,60 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.beam_magnetic_deflection':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'atom.ionization_energy':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.k_alpha_xray':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.lande_g_factor':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'atom.level_energy':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.muonic_lamb_shift':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'bell.ch_ratio':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'bell.chsh':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'bell.leggett':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'bh.shadow_diameter':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'binary.gravity_boost':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'binary.orbital_decay':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'binary.post_keplerian':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'brownian.charge_per_mol':
+        "out of scope: this question needs the number of molecules, the charge of an ion or the quanta of radiation (kinetic theory, Planck's law), which classical thermodynamics does not contain",
+    'cathode_rays.equal_deflexion_angle':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'cathode_rays.magnetic_rigidity':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'charge.drop_ladder_integrality':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'charge.net_charge_of_matter':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'circuit.coupled_wavelengths':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'circuit.discharge_wavelength':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'circuit.natural_frequency':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'clock.gravitational_redshift':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'collider.lepton_pair_production':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'collider.r_ratio':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'collider.tau_polarisation':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'collider.total_cross_section':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'collision.motion_after':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
     'constants.alpha':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'constants.proton_electron_mass_ratio':
@@ -30,6 +68,8 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'cosmo.cmb_temperature':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'cosmo.dark_energy_density':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'cosmo.distance_modulus':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'cosmo.distance_modulus_absolute':
@@ -38,8 +78,20 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'cosmo.primordial_spectrum':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'cosmo.time_dilation':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'cyclotron.resonant_wavelength':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'decay.leptonic_rate':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'decay.lifetime_from_boson_masses':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'decay.proton_partial_rate':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'electron.inelastic_collision_spacing':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'electron.speed_from_magnetic_rigidity':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'freefall.eotvos_parameter':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'freefall.self_gravity':
@@ -48,12 +100,26 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'galaxy.rotation_curve':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'galaxy.surface_brightness_dimming':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'galaxy.tully_fisher':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'ghz.four_photon':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'gravity.constant_drift':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'gravity.constant_measured':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
+    'gravity.earth_mean_density':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
+    'gravity.graviton_mass':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'gravity.inverse_square_deviation_range':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'gravity.preferred_frame':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'gravity.surface_fall_from_orbit':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
     'gw.polarization_content':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'gw.potential_delay':
@@ -62,7 +128,25 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'gyro.precession':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'hadron.exotic_mass':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'hadron.glueball_mass':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'hadron.multiplet_mass':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'hall.plateau_resistance_difference':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'hall.quantized_resistance':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'interference.delayed_choice':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'ions.drift_pressure_over_diffusion':
+        "out of scope: this question needs the number of molecules, the charge of an ion or the quanta of radiation (kinetic theory, Planck's law), which classical thermodynamics does not contain",
+    'jets.four_jet_angles':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'jets.three_jet_energy_sharing':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'jets.three_jet_fraction_scaling':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'lensing.galaxy_acceleration':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
@@ -72,7 +156,13 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'light.deflection':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'light.drag_coefficient':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'light.sagnac_beat_frequency':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'light.shapiro_delay':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'light.speed_from_unit_ratio':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'lorentz.doppler_two_laser_resonance':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
@@ -82,6 +172,16 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'lorentz.photon_time_of_flight':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'magnet.gyromagnetic_g_factor':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'magnetooptic.verdet_constant':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'matter.spontaneous_radiation':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'matterwave.grating_first_order_angle':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'matterwave.two_slit_fringes':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'neutrino.oscillation_parameters':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nn.np_total_cross_section':
@@ -90,7 +190,11 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.charge_radius':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'nucleus.charge_radius_electron_probe':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.excitation_energy':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'nucleus.gamma_line':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.mirror_binding_difference':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
@@ -102,12 +206,36 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'orbit.anomalous_acceleration':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'orbit.distances_from_periods':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
+    'orbit.external_field_quadrupole':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'orbit.perihelion_advance':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'particle.mass':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photoelectric.stopping_potential_difference':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photon.incoherent_cross_section':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photon.pulse_train_interference':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photon.scattered_wavelength_shift':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photon.spectrum_feature':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'photon.zero_delay_coincidences':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'planet.flattening_from_rotation':
+        'out of scope here: this row is the thermodynamics and the mechanics of continuous matter; the mechanics of bodies under gravity is the rows newton and general-relativity',
     'qcd.alpha_s_running':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'qcd.colour_factors':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'radiation.elementary_charge_from_constants':
+        "out of scope: this question needs the number of molecules, the charge of an ion or the quanta of radiation (kinetic theory, Planck's law), which classical thermodynamics does not contain",
+    'star.white_dwarf_radius':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'unification.alpha_s':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
 }

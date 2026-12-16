@@ -38,6 +38,8 @@ status quo's. The row adds no evidence; it shows which part of the patchwork ear
 | atomic | out of scope | general relativity with a dark sector has no quantum theory of matter |
 | nuclear | out of scope | the same |
 | particle | out of scope | the same |
+| mechanics (session 3) | answered, except two | as general-relativity: the flattening of Jupiter and pipe flow need a property of matter |
+| electromagnetism, quantum, thermal, devices, matter, cross (session 3) | out of scope, except `electromagnetism/michelson-morley` | no theory of charges, heat or quanta |
 
 ## What fails inside its own packs
 
@@ -48,22 +50,45 @@ halo fitted per galaxy to the inner curve, and the lensing-to-dynamical mass rat
 halo); the rotation curves predicted without per-galaxy fitting are in tension; the Tully-Fisher
 relation and the weak-lensing acceleration relation fail strictly.
 
+## Added in the third session
+
+Everything [general-relativity](../general-relativity/README.md) gained (Newtonian mechanics of gravitating
+bodies from `classic_mechanics.py`, `eras_mechanics.py` and `libs_mechanics.py`; the four statements of
+`modified_gravity_tests.py`; time dilation and the Tolman dimming from `outsider_tests.py`), and the status
+quo's stated abstention on `cosmology/cosmological-constant-magnitude` from `unification_tests.py`: the
+density of dark energy is this model's fitted parameter, not a prediction. Not taken: the flattening of
+Jupiter (`eras2_mechanics.py`, needs an equation of state), pipe flow, and everything about charges, light in
+media, heat, circuits and quanta; the five new packs other than `mechanics` are out of scope with a stated
+reason, except `electromagnetism/michelson-morley`.
+
 ## Last run
 
-Run with probes, all evals, in the sandbox (`./pe run -t lambda-cdm -q`). Closeness is over the counted evals of a pack, an
-unanswered eval counting as zero; a firm pass is a strict PASS that is not flagged as marginal.
+Session 3, all evals, in the sandbox, without probes (`./pe run -t lambda-cdm --no-probes`); the table is printed by
+`python3 theories/general-relativity/derivations/last_run_table.py lambda-cdm` from the cells in `results/`, and the
+board is the authority where the two differ. Closeness is over the counted evals of a pack, an unanswered eval
+counting as zero. A pack with fewer than three counted evals is a preview and enters no mean. The last column
+checks the claim of this row: every cell it answers has the chi-squared of the status quo's cell.
 
-| pack | closeness | firm passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness |
-|---|---|---|---|---|
-| atomic | 0.0% | 0 / 5 | 9 unanswered | 76.3% |
-| cosmology | 96.4% | 5 / 8 | 15 PASS, 1 TENSION | 96.4% |
-| dynamics | 99.9% | 7 / 7 | 8 PASS | 99.9% |
-| galaxies | 86.8% | 1 / 3 | 2 PASS, 1 TENSION, 2 FAIL, 1 unanswered | 86.8% |
-| gravity | 99.9% | 6 / 6 | 6 PASS | 99.9% |
-| lorentz | 99.8% | 6 / 6 | 6 PASS | 99.8% |
-| nuclear | 0.0% | 0 / 5 | 8 unanswered | 61.1% |
-| particle | 0.0% | 0 / 8 | 8 unanswered | 96.5% |
+| pack | closeness | strict passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness | answered cells equal to the status quo's |
+|---|---|---|---|---|---|
+| atomic | 0.0% | 0 / 6 | 13 unanswered | 66.8% | 0 of 0 |
+| cosmology | 96.2% | 8 / 9 | 16 PASS, 1 TENSION, 1 FAIL, 1 unanswered | 96.2% | 18 of 18 |
+| cross | preview | 0 / 0 | 1 unanswered | preview | 0 of 0 |
+| devices | preview | 0 / 0 | 4 unanswered | preview | 0 of 0 |
+| dynamics | 99.8% | 7 / 7 | 11 PASS | 99.8% | 11 of 11 |
+| electromagnetism | 0.0% | 0 / 7 | 1 PASS, 9 unanswered | 65.8% | 1 of 1 |
+| galaxies | 86.8% | 1 / 3 | 2 PASS, 1 TENSION, 5 FAIL, 2 unanswered | 86.8% | 8 of 8 |
+| gravity | 99.9% | 6 / 6 | 7 PASS | 99.9% | 7 of 7 |
+| lorentz | 99.8% | 7 / 7 | 7 PASS | 99.8% | 7 of 7 |
+| matter | preview | 0 / 2 | 8 unanswered | preview | 0 of 0 |
+| mechanics | 97.0% | 2 / 3 | 4 PASS, 2 FAIL, 2 unanswered | 99.5% | 6 of 6 |
+| nuclear | 0.0% | 0 / 7 | 11 unanswered | 60.0% | 0 of 0 |
+| particle | 0.0% | 0 / 18 | 23 unanswered | 89.7% | 0 of 0 |
+| quantum | 0.0% | 0 / 9 | 23 unanswered | 98.2% | 0 of 0 |
+| thermal | preview | 0 / 2 | 6 unanswered | preview | 0 of 0 |
 
-Mean closeness over the 8 packs: **60.4%** (status quo: 89.6%). Firm passes on counted evals: 25, of which 0 are not borrowed. Numbers carried: 206 knob bits, 18 declared parameters.
+Mean closeness over the 11 counted packs: **52.7%** (status quo: 87.5%). Strict passes on counted evals of counted packs: 31.
 
-Every pack it answers equals the status quo's to the digit, as it must: the code is the same.
+Every cell it answers equals the status quo's, as it must: the code is the same. Where a pack's closeness is
+below the status quo's (mechanics, electromagnetism, quantum and the rest) the difference is the cells this
+row declines.

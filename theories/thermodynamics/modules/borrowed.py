@@ -2,3 +2,5 @@
 from pe_theory import borrow
 
 borrow("status-quo", "modules/matter.py")
+borrow("status-quo", "modules/eras2_thermal.py", only=['heat.mechanical_equivalent_from_gas', 'phase.vapour_specific_heat'])
+borrow("status-quo", "modules/libs_fluids.py")

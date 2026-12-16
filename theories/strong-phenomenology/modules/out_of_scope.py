@@ -2,21 +2,61 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.beam_magnetic_deflection':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'atom.ionization_energy':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.k_alpha_xray':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.lande_g_factor':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'atom.level_energy':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.muonic_lamb_shift':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'bell.ch_ratio':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'bell.chsh':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'bell.leggett':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'bh.shadow_diameter':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'binary.gravity_boost':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.orbital_decay':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.post_keplerian':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'brownian.charge_per_mol':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cathode_rays.equal_deflexion_angle':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cathode_rays.magnetic_rigidity':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'charge.drop_ladder_integrality':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'charge.net_charge_of_matter':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'circuit.coupled_wavelengths':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'circuit.discharge_wavelength':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'circuit.natural_frequency':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'clock.gravitational_redshift':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'collider.lepton_pair_production':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'collider.r_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'collider.tau_polarisation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'collision.motion_after':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'constants.alpha':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'constants.proton_electron_mass_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.bao':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -26,6 +66,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.cmb_temperature':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.dark_energy_density':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.distance_modulus':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.distance_modulus_absolute':
@@ -34,7 +76,21 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.primordial_spectrum':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.time_dilation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cyclotron.resonant_wavelength':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'decay.leptonic_rate':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'decay.lifetime_from_boson_masses':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'decay.proton_partial_rate':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'electron.inelastic_collision_spacing':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'electron.speed_from_magnetic_rigidity':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'fluid.sound_speed':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'freefall.eotvos_parameter':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -44,11 +100,25 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'galaxy.rotation_curve':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'galaxy.surface_brightness_dimming':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'galaxy.tully_fisher':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'ghz.four_photon':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gravity.constant_drift':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.constant_measured':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.earth_mean_density':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.graviton_mass':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.inverse_square_deviation_range':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gravity.preferred_frame':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.surface_fall_from_orbit':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gw.polarization_content':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -58,7 +128,27 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gyro.precession':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'hadron.exotic_mass':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'hadron.glueball_mass':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'hadron.multiplet_mass':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'hall.plateau_resistance_difference':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'hall.quantized_resistance':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'heat.mechanical_equivalent_from_gas':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'interference.delayed_choice':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'ions.drift_pressure_over_diffusion':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'jets.four_jet_angles':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'jets.three_jet_energy_sharing':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'jets.three_jet_fraction_scaling':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'lensing.galaxy_acceleration':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -68,7 +158,13 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'light.deflection':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'light.drag_coefficient':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'light.sagnac_beat_frequency':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'light.shapiro_delay':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'light.speed_from_unit_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'lorentz.doppler_two_laser_resonance':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -78,17 +174,67 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'lorentz.photon_time_of_flight':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'magnet.gyromagnetic_g_factor':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'magnetooptic.verdet_constant':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'matter.spontaneous_radiation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'matterwave.grating_first_order_angle':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'matterwave.two_slit_fringes':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'neutrino.oscillation_parameters':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'nucleus.charge_radius_electron_probe':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'optics.index_from_absorption':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'optics.metal_index_extrapolation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.anomalous_acceleration':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'orbit.distances_from_periods':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'orbit.external_field_quadrupole':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.perihelion_advance':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'particle.mass':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'phase.coexistence_slope':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'phase.vapour_specific_heat':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photoelectric.stopping_potential_difference':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photon.incoherent_cross_section':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photon.pulse_train_interference':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photon.scattered_wavelength_shift':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photon.zero_delay_coincidences':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'pipe.friction_factor':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'planet.flattening_from_rotation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'qcd.alpha_s_running':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'qcd.colour_factors':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'radiation.elementary_charge_from_constants':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'star.white_dwarf_radius':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'superfluid.vortex_dipole':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'triboelectric.charge_density':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'unification.alpha_s':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'viscoelastic.shear_loss_peak':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
 }
 

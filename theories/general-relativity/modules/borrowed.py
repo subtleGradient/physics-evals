@@ -4,3 +4,8 @@ from pe_theory import borrow
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/dynamics.py", only=['binary.orbital_decay', 'binary.post_keplerian', 'freefall.self_gravity', 'gravity.constant_drift', 'gravity.preferred_frame', 'gw.potential_delay', 'gw.speed'])
 borrow("status-quo", "modules/lorentz.py")
+borrow("status-quo", "modules/classic_mechanics.py")
+borrow("status-quo", "modules/eras_mechanics.py")
+borrow("status-quo", "modules/libs_mechanics.py")
+borrow("status-quo", "modules/modified_gravity_tests.py")
+borrow("status-quo", "modules/outsider_tests.py", only=['cosmo.time_dilation', 'galaxy.surface_brightness_dimming'])

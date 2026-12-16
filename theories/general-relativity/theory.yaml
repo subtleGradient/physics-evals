@@ -4,10 +4,11 @@ kind: status-quo-part
 summary: >
   General relativity alone: Einstein's field equations and matter coupled to the metric only (the
   Einstein equivalence principle).  One part of the patchwork that theories/status-quo is.  It is the
-  theory of the gravity, dynamics and lorentz packs.  What the universe and the galaxies contain, and
-  the value of the cosmological constant, are inputs to the equations and not predictions, so the
-  cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
-  on those inputs.  It has nothing to say about atoms, nuclei or particles.
+  theory of the gravity, dynamics and lorentz packs, and in its Newtonian limit of the mechanics of
+  gravitating bodies (the mechanics pack, except where a property of matter is needed).  What the universe
+  and the galaxies contain, and the value of the cosmological constant, are inputs to the equations and not
+  predictions, so the cosmology and galaxy packs are out of scope except for the questions whose answer
+  does not depend on those inputs.  It has nothing to say about atoms, nuclei, particles, charges or heat.
 command: [python3, main.py]
 # The matter content and the cosmological constant are inputs to the equations (summary): the theory itself invokes nothing unobserved.
 invokes: []
@@ -33,4 +34,4 @@ observables:
     note: T(z) = T_cmb (1 + z) whatever the expansion history and the matter content
 references:
   - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz)"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz; since session 3 also classic_mechanics, eras_mechanics, libs_mechanics, modified_gravity_tests and two observables of outsider_tests)"

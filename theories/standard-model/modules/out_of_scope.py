@@ -2,16 +2,38 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'bell.ch_ratio':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'bell.chsh':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'bell.leggett':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
     'bh.shadow_diameter':
         'out of scope: the Standard Model contains no gravity',
+    'binary.gravity_boost':
+        'out of scope: the Standard Model contains no gravity and no dark matter',
     'binary.orbital_decay':
         'out of scope: the Standard Model contains no gravity',
     'binary.post_keplerian':
         'out of scope: the Standard Model contains no gravity',
+    'brownian.charge_per_mol':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'cathode_rays.equal_deflexion_angle':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'cathode_rays.magnetic_rigidity':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'circuit.coupled_wavelengths':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'circuit.discharge_wavelength':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'circuit.natural_frequency':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'clock.gravitational_redshift':
         'out of scope: the Standard Model contains no gravity',
     'collider.total_cross_section':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
+    'collision.motion_after':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
     'cosmo.bao':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.bao_absolute':
@@ -19,6 +41,8 @@ REASONS = {
     'cosmo.cmb_acoustic_scale':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.cmb_temperature':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cosmo.dark_energy_density':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.distance_modulus':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
@@ -28,6 +52,14 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.primordial_spectrum':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cosmo.time_dilation':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cyclotron.resonant_wavelength':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'electron.speed_from_magnetic_rigidity':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'fluid.sound_speed':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'freefall.eotvos_parameter':
         'out of scope: the Standard Model contains no gravity',
     'freefall.self_gravity':
@@ -36,12 +68,26 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'galaxy.rotation_curve':
         'out of scope: the Standard Model contains no gravity and no dark matter',
+    'galaxy.surface_brightness_dimming':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'galaxy.tully_fisher':
         'out of scope: the Standard Model contains no gravity and no dark matter',
+    'ghz.four_photon':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
     'gravity.constant_drift':
+        'out of scope: the Standard Model contains no gravity',
+    'gravity.constant_measured':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
+    'gravity.earth_mean_density':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
+    'gravity.graviton_mass':
+        'out of scope: the Standard Model contains no gravity',
+    'gravity.inverse_square_deviation_range':
         'out of scope: the Standard Model contains no gravity',
     'gravity.preferred_frame':
         'out of scope: the Standard Model contains no gravity',
+    'gravity.surface_fall_from_orbit':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
     'gw.polarization_content':
         'out of scope: the Standard Model contains no gravity',
     'gw.potential_delay':
@@ -50,14 +96,40 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'gyro.precession':
         'out of scope: the Standard Model contains no gravity',
+    'hall.plateau_resistance_difference':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'hall.quantized_resistance':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'heat.mechanical_equivalent_from_gas':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'interference.delayed_choice':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'ions.drift_pressure_over_diffusion':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'lensing.galaxy_acceleration':
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'lensing.mass_ratio':
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'light.deflection':
         'out of scope: the Standard Model contains no gravity',
+    'light.drag_coefficient':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'light.sagnac_beat_frequency':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'light.shapiro_delay':
         'out of scope: the Standard Model contains no gravity',
+    'light.speed_from_unit_ratio':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'magnet.gyromagnetic_g_factor':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'magnetooptic.verdet_constant':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'matter.spontaneous_radiation':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'matterwave.grating_first_order_angle':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'matterwave.two_slit_fringes':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
     'neutrino.oscillation_parameters':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
     'nn.np_total_cross_section':
@@ -68,6 +140,8 @@ REASONS = {
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.excitation_energy':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
+    'nucleus.gamma_line':
+        "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.mirror_binding_difference':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.neutron_skin':
@@ -76,12 +150,42 @@ REASONS = {
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.shell_gaps':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
+    'optics.index_from_absorption':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'optics.metal_index_extrapolation':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'orbit.anomalous_acceleration':
+        'out of scope: the Standard Model contains no gravity',
+    'orbit.distances_from_periods':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
+    'orbit.external_field_quadrupole':
         'out of scope: the Standard Model contains no gravity',
     'orbit.perihelion_advance':
         'out of scope: the Standard Model contains no gravity',
+    'phase.coexistence_slope':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'phase.vapour_specific_heat':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'photon.pulse_train_interference':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'photon.zero_delay_coincidences':
+        "out of scope here: this row takes the status quo's calculations for photons, electrons and single atoms; entanglement, matter-wave interference, the quantum Hall effect and the collapse question are the general quantum theory (row quantum-theory) or solid-state physics",
+    'pipe.friction_factor':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
+    'planet.flattening_from_rotation':
+        'out of scope: the Standard Model contains no gravity; the mechanics of bodies in bulk is not computed from it',
+    'radiation.elementary_charge_from_constants':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'star.white_dwarf_radius':
+        'out of scope: the Standard Model contains no gravity',
+    'superfluid.vortex_dipole':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
+    'triboelectric.charge_density':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
     'unification.alpha_s':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
+    'viscoelastic.shear_loss_peak':
+        'out of scope here: matter in bulk (media, circuits, heat, solids) is not computed from the Standard Model in this repository; rows classical-electrodynamics and thermodynamics',
 }
 
 
