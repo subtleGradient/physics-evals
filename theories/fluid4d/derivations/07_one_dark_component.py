@@ -25,7 +25,7 @@ WHAT IS NOT SHOWN, and stays a failure of the model (README, Known failures 1):
 
 Inputs are read, not typed: Omega_m and H0 from observables.d/cosmology.yaml; the baryon density from the
 dev data of cosmology/planck2018-acoustic-scale (the eval supplies it as an input); SPARC galaxies from the
-dev split of galaxies/sparc-rotation-curves.  Constants c, G, parsec, solar mass from harness/constants.py.
+dev split of galaxies/sparc-rotation-curves.  Constants c, G, parsec and GM_sun from harness/constants.py (solar mass = GM_sun / G).
 The visible masses of the illustrative rows (1e10 ... 1e14 solar masses) are round numbers, not measurements.
 
     python3 theories/fluid4d/derivations/07_one_dark_component.py > theories/fluid4d/derivations/07_output.txt
@@ -45,9 +45,7 @@ from harness import constants as harness_constants          # noqa: E402
 
 
 def constant(name):
-    table = getattr(harness_constants, "CONSTANTS", None) or getattr(harness_constants, "VALUES", None) or {}
-    entry = table[name]
-    return float(entry["value"] if isinstance(entry, dict) else entry)
+    return float(harness_constants.CONSTANTS[name][0])
 
 
 def dev_data(eval_id):
@@ -55,7 +53,7 @@ def dev_data(eval_id):
 
 
 C, G, PARSEC = constant("c"), constant("G"), constant("pc")
-SOLAR_MASS = constant("M_sun") if "M_sun" in (getattr(harness_constants, "CONSTANTS", None) or getattr(harness_constants, "VALUES", None) or {}) else None
+SOLAR_MASS = constant("GM_sun") / G
 parameters = {p["name"]: p["value"] for p in yaml.safe_load(
     (pathlib.Path(__file__).resolve().parents[1] / "observables.d" / "cosmology.yaml").read_text())["parameters"]}
 omega_b_h2 = dev_data("cosmology/planck2018-acoustic-scale")["cases"][0]["inputs"]["omega_b_h2"]
@@ -118,7 +116,7 @@ print("    and the densities are 10^4 to 10^6 times the cosmic mean: the compone
 # --- isolated visible masses, to the radii of the lensing evals and of a cluster ------------------------------------
 print("\n    An isolated visible point mass M_vis (round numbers, not measurements).  M_d(<r) = [nu(y) - 1] M_vis, y = G M_vis / (r^2 a0).")
 print(f"    {'M_vis Msun':>11s} {'r kpc':>7s} {'y':>9s} {'M_d/M_vis':>10s} {'over cosmic ratio':>18s} {'territory R_t Mpc':>18s}")
-for visible, radii in ((1e10, (30, 300, 1000)), (1e11, (30, 300, 1000)), (1e13, (300, 1000)), (1e14, (1000, 2000))):
+for visible, radii in ((1e10, (30, 300, 1000, 2000)), (1e11, (30, 300, 1000, 2000)), (1e13, (300, 1000)), (1e14, (1000, 2000))):
     for r_kpc in radii:
         r = r_kpc * KPC
         y = G * visible * SOLAR_MASS / (r ** 2 * a0)
@@ -143,4 +141,8 @@ for speed in (100, 200):
         print(f"        all galaxies at v_f = {speed} km/s, n = {density_per_mpc3:.0e} / Mpc^3:  the law must fail beyond r_h = {bound / (density_per_mpc3 * speed ** 2) * 1e3:8.0f} kpc")
 print("    This is the consequence of the one statement that neither MOND (no budget) nor a halo model (its own profile) shares:")
 print("    the lensing acceleration relation must fall below the response law at a radius fixed by Omega_d and by the velocity")
-print("    function of galaxies.  The lensing evals here reach 300 kpc (counted) and 1 Mpc (shown) and see no break.")
+print("    function of galaxies.  The lensing evals here reach 285 kpc (galaxies/kids-lensing-rar, counted) and about 2 Mpc")
+print("    (galaxies/lensing-rar-deprojected, shown; its eval.yaml says isolation is uncertain beyond 0.3 Mpc) and see no break.")
+print("    Their lenses are isolated: no neighbour above a tenth of their stellar mass within 3 to 4 Mpc (the evals' eval.yaml).")
+print("    By the table above a lens of 1e11 solar masses that follows the law to 2 Mpc has emptied a territory of about 5 Mpc,")
+print("    so for such lenses the budget is close to spent at the edge of the data: the law cannot continue much farther.")

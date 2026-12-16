@@ -56,7 +56,7 @@ larger, on a counted eval.
 |---|---|---|---|---|
 | ν(y) = 1/(1 − e^(−√y)) | the response law of P6, selected among four candidates on the dev split; it is McGaugh, Lelli and Schombert's fitting function | 12-bit charge (2 for the choice, 10 for a shape fitted by its authors) | `galaxies/*`, solar-system cell | **KEPT, and it stays a choice.** P1 to P5 constrain it at both ends and not in between: see "Can P6 give one function?" below. |
 | 1/2π in a₀ = c²√(Λ/3)/2π | a pure number | 3-bit charge | the same | **KEPT, not derived.** The model predicts a₀ = 8.9 × 10⁻¹¹ m/s² from the two fitted numbers; the later lensing reductions want about 1.2 × 10⁻¹⁰ or more (zero point 14 to 15% low in speed). Nothing is retuned. |
-| Λ and not H₀ in a₀ | which rate the acceleration scale is tied to | 1-bit charge | the same | **REMOVED by an argument** (below): a constitutive law can contain only the medium's constants, and H₀ is not one. |
+| Λ and not H₀ in a₀ | which rate the acceleration scale is tied to | 1-bit charge | the same | **KEPT, charged.** There is an argument (below), written after the data were seen; it does not remove the bit. |
 | upper cutoff of P9 = mc²/ħ | Bethe's choice | 3-bit charge | hydrogen s levels | **DROPPED WITH ITS CELLS.** |
 | signature of the medium's metric | one of the four directions of P1 is time-like | not charged at 0.4 and not stated | everything | **KEPT, and now stated in P1.** It is a postulate. It is why static fields spread over spheres in three dimensions. |
 | the length ℓ of P7 | coefficient of the R² term | no number in the row | none (the amplitude of the primordial spectrum is not scored) | **KEPT as a free constant that no cell uses**, and said. If the amplitude were scored it would be a fitted number. |
@@ -110,8 +110,75 @@ have. Dropped.
 
 ## The arguments referred to above
 
-(Filled in with the commits that act on them: the one statement of the dark component; Λ and not H₀; can
-P6 give one function; what the model is on a Bell test.)
+### One statement of the dark component (P5 and P6)
+
+At 0.4 the cosmology cells used the medium's excitation as cold dark matter and the galaxy cells
+used a response law with no dark matter: two models sharing a name. At 0.5 both sectors use this:
+
+> The only dark component is the medium's conserved excitation (P5). Its mean density is
+> (Ω_m − Ω_b) ρ_crit and dilutes as a⁻³. Where visible matter is in equilibrium the component is
+> displaced toward it, with density ρ_d − mean = ∇·[(ν(g_N/a₀) − 1) **g**_N]/4πG (P6). The extra
+> attraction is the gravity of that density, through Einstein's equations, and nothing else.
+
+P6 is still a postulate: it is now a postulate about where the P5 component sits, not a second
+mechanism. Numbers, from one script, [derivations/07_one_dark_component.py](../derivations/07_one_dark_component.py)
+(output in 07_output.txt; inputs read from the manifest and from dev data, none typed):
+
+- **The profile it implies.** Around six SPARC galaxies of the dev split (the three largest and the
+  three smallest by last measured radius) the component's mass inside the last measured radius is
+  0.9 to 5.3 times the visible mass, and its density there is 2.6 × 10³ to 5.4 × 10⁵ times the cosmic mean.
+  Around a visible mass of 10¹⁴ solar masses taken as a point (a cluster's; a round number, not a
+  measurement) it is 2.1 times the visible mass inside 1 Mpc and 4.6 times inside 2 Mpc, where the
+  cosmic ratio is 5.25: **the law is short in clusters** if they hold about the cosmic share. No cluster
+  data are on this machine; this is expected to be a failure.
+- **No second counting.** Poisson's equation with visible matter plus that density returns ν g_N
+  (checked numerically for a sphere to 4 × 10⁻¹⁰). The rotation and lensing cells use ν g_N, so they
+  contain the component's gravity once; there is no separate halo to add. In a disc ν g_N is an
+  approximation to the solution of that Poisson equation; the difference is not computed here.
+- **Conservation, and a budget that can fail.** The excess is a divergence, so it leaves the cosmic
+  mean untouched: what a halo gains its surroundings lose, and the density cannot fall below zero. A
+  galaxy of 10¹¹ solar masses that follows the law out to 300 kpc, 1 Mpc, 2 Mpc has emptied a sphere
+  of radius 2.6, 3.9, 5.0 Mpc. Summed over galaxies of flat speed v_f and number density n, the law can
+  hold out to a mean radius r_h only if **r_h Σ n v_f² ≤ (3/8π) Ω_d H₀² = 140 (km/s)²/Mpc²**. Neither
+  MOND (no budget) nor a halo model (its own profile) says this. The lensing evals reach 285 kpc
+  (counted) and about 2 Mpc (shown) and see no break; for their isolated lenses (no comparable
+  neighbour within 3 to 4 Mpc) the budget is close to spent at the edge of the data. Scoring it needs
+  the velocity function of galaxies, which is not on this machine.
+- **What this does not resolve.** The model has no time-dependent equation for the component. The
+  scored cosmology cells need only its mean density and that it is pressureless (derivations/02); they
+  do not need it to cluster. But a cold pressureless fluid clusters under its own gravity before
+  visible matter has condensed, and nothing here shows that it then relaxes to the displaced
+  equilibrium above and not to halos of its own; nor can the model compute the heights of the
+  acoustic peaks or the growth of structure. Known failure 1 of the README is reworded, not removed.
+
+Cells changed by the statement: none in value. `dynamics/gw170817-shapiro-delay` is now answered
+(zero: the component acts on waves and on light through the one metric), with the status quo's code.
+
+### Λ and not H₀ in a₀: an argument, and the bit stays
+
+P1 to P3 give the medium two constants, G and Λ, besides c. A constitutive law of the medium can
+contain its constants and not the state of one solution, and H₀ is a state (it changes with time).
+The only acceleration that c, G and Λ make is c²√Λ times a pure number. That is an argument for
+tying a₀ to Λ. It was written after galaxy data had been seen, the two candidates differ by
+√(1 − Ω_m) = 0.84 in a₀, and the pure number is still asserted, so **the 1-bit charge stays**
+(the reviewer's point; accepted). What the argument does give is a prediction: a₀ does not change
+with redshift, where a₀ = cH(z)/2π would.
+
+### Can P6 give one function with no choice?
+
+No. P1 to P5 and the statement above constrain ν at its two ends and not in between. At high
+acceleration the excess must vanish fast enough for the planets (an eval on this board, used as a
+bound when the form was chosen). At low acceleration a scale-free response, ν → y^(−1/2), is what
+"critical" means in P6; it is postulated, and it is what makes rotation curves flat. Conservation
+(P5) bounds how far the law can extend (the budget above) and says nothing about its shape. The
+Bose form was chosen among four on the dev split and is its authors' fit to the same galaxies: 12
+bits, kept. A derivation would need the equation of state of the component in a gravitational
+field, and P5's P(X) near equilibrium does not supply it: it gives dust. The one published
+derivation of such a law from a P(X) (superfluid dark matter) gives a force that is not gravity and
+does not bend light; that row fails the lensing eval here.
+
+The model's a₀ is 8.94 × 10⁻¹¹ m/s², from the two fitted cosmological numbers and 1/2π. The lensing
+reductions of Mistele et al. put the zero point 14 to 15% higher in speed. It is left as it is.
 
 ## Log of the cuts
 
@@ -124,3 +191,4 @@ the status quo's or a published row's answer**). The last number is the one to w
 | P11, the liquid drop: dropped with its cells | 120,597 | 7 (3) | 19 | 33 of 84 | 26 (24 / 2 / **0**) | 3 | 11 fitted numbers (119.6 bits) and `liquid-drop`'s module (9,400 bits alone) gone; four counted nuclear FAILs become out of scope. `modules/out_of_scope.py` is new and costs own bits: it carries the reasons. |
 | P8, P9, P10 (Dirac, Bethe-Welton, Hylleraas): dropped with their cells | 99,378 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | three textbook postulates, three modules (27,960 bits alone), the 3-bit cutoff charge, a 17-bit grid literal and the constants h, alpha, eV gone. Three counted atomic FAILs (hydrogen levels 80%, helium 57%, term values 74% closeness) become out of scope. The particle pack was already out of scope; its reasons moved to `modules/out_of_scope.py`. The imported share of code rises to 58% because own code fell, not because anything was borrowed. |
 | `matter/*` (the status quo's thermodynamic identities, borrowed): dropped with its cells | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | `status-quo/modules/matter.py` (5,032 bits alone) gone. The two cells it answered were shown, not counted, and identical to the status quo's. The white-dwarf slot and the other bulk-matter observables are declared out of scope with reasons; reasons are kept to one short line each because they are charged as own source. |
+| P5 and P6: one statement of the dark component | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | no scored value changes. Shown cell added: `dynamics/gw170817-shapiro-delay` PASS (status quo's code). New failure stated with a number: the law gives a cluster 2.1 to 4.6 times its visible mass where the cosmic ratio is 5.25. New prediction that can fail: r_h Σ n v_f² ≤ 140 (km/s)²/Mpc². Not resolved: no dynamics for the component (Known failure 1, reworded). derivations/06 is replaced by derivations/07, which reads its inputs. |

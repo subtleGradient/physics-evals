@@ -6,6 +6,7 @@ constants: [c, pc, day, julian_year]
 borrows: {status-quo: [modules/dynamics.py]}
 observables:
   gw.speed: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3], borrows: status-quo}
+  gw.potential_delay: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4, P5], borrows: status-quo, note: "waves of the medium and light follow null rays of the one metric, and the dark component of a galaxy acts on both through that metric only (it is mass, not a second force): the delays are equal"}
   orbit.anomalous_acceleration: {status: postulated, module: modules/dynamics.py, from: [P3, P6], borrows: status-quo}
   binary.orbital_decay: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo}
   binary.post_keplerian: {status: derived, module: modules/dynamics.py, from: [P1, P2, P3, P4], borrows: status-quo}

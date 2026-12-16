@@ -1,4 +1,4 @@
-"""P6: the condensed medium adds to the pull of visible matter by a Bose factor in sqrt(g_N / a0)."""
+"""P5 + P6: the dark component gathered around visible matter adds its gravity, nu(g_N / a0) g_N in all."""
 import numpy as np
 from pe_lensing import lensing_ratio
 from pe_theory import observable
