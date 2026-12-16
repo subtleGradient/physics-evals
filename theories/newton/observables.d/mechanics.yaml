@@ -1,0 +1,12 @@
+# Mechanics pack (evals/mechanics): the tables of the Principia.  Owner: pk-history.  Additive; no parameters, no constants.
+observables:
+  orbit.distance_from_period:
+    status: derived
+    module: modules/mechanics.py
+    from: [second law of motion, "inverse-square attraction toward the centre", "uniform circular motion (Principia, Book I, Prop. IV, Cor. 6)"]
+    note: distance proportional to the 2/3 power of the periodic time; the unit is left free
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/mechanics.py
+    from: [second law of motion, "inverse-square attraction toward the centre of a sphere (Book I, Prop. LXXIV)", "the force on the satellite and the weight of bodies at the surface are the same force (Book III, Prop. IV)"]
+    note: "half of (2 pi / T)^2 n^3 R; the Earth at rest, the satellite's mass and the Sun neglected, as in the book"

@@ -1,0 +1,10 @@
+# Mechanics pack (evals/mechanics/sound-speed-air).  Owner: pk-history.  Additive; the same formula as modules/sound.py.
+observables:
+  gas.sound_speed:
+    status: derived
+    module: modules/air.py
+    from: ["Newton's second law for a slab of fluid", "Boyle's law: the elastic force of the fluid is proportional to its density", "compressions at constant temperature (implicit in using Boyle's law)"]
+    note: >
+      sqrt(p / rho), the calculation of the Scholium to Book II, Prop. L, which gives 979 feet per second.  Newton's two
+      later corrections (the 'crassitude' of the particles and the vapours), which bring it to the measured 1142, are
+      not included: they were fitted to the measurement and follow from nothing in Props. 48-50.
