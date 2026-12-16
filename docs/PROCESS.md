@@ -112,6 +112,12 @@ The details for builders are in [SESSION3_CONVENTIONS.md](SESSION3_CONVENTIONS.m
   Gaussians centred on the status quo's answer is shown, not counted. Measurements that disagree among
   themselves are shown as a record of the disagreement, not counted.
 - **A pack enters the means with three counted evals.** Below that it is a preview.
+- **Score the trivial answers first.** Before an eval counts, and before any theory answers it, score zero, a
+  made-up constant, the input handed back, and the oldest recipe that extrapolates from the inputs. If one of
+  them comes near the intended answer on the closeness scale, the eval does not separate what it says it
+  separates and is shown, not counted. (The first reviewer did this for the last three evals of the night: the
+  nuclear magnetic moments gave 15 % for zero against 19 % for the shell model; sodium's series gave 94 % to a
+  rule of 1903; alpha decay gave 4 % for a constant against 48 % for Gamow's formula and stayed counted.)
 - **No number from memory.** A number typed from a paper sits in `data/<source>/` with the page and the string
   as printed, and a script finds that string in the text of the source. A citation or formula written from
   memory says "from memory, unchecked" where it is used.
