@@ -6,8 +6,9 @@ summary: >
   electrons of the ordinary charge and mass circulating in its atoms, so that magnetic moment and
   angular momentum are in the ratio e/2m (Richardson 1908; Einstein and de Haas 1915; Barnett 1915,
   whose eq. (9) is the prediction kept here).  It is the theory Barnett and Einstein set out to
-  confirm, and it fails their experiments by a factor of two.  Kept as the calibration failure of
-  electromagnetism/gyromagnetic-barnett-1915.
+  confirm, and it fails their experiments by a factor of two.  Its atoms are classical gyroscopes, so in
+  the Stern-Gerlach field it gives a broadened beam and not two.  Kept as the calibration failure of
+  electromagnetism/gyromagnetic-barnett-1915 and electromagnetism/stern-gerlach-1922.
 command: [python3, main.py]
 constants: [e, m_e]
 parameters: []
@@ -19,6 +20,11 @@ observables:
       - "magnetism is carried by electrons of charge -e and mass m on closed orbits"
       - "Larmor's theorem: a body turning at W is equivalent to a body at rest in the field W/gamma, gamma = -e/2m"
     note: 2 (m/e) W against the rotation, 7.14e-7 gauss per revolution per second (Barnett's eq. (9) has 7.1e-7 with the e/m of his day)
+  atomic_beam.magnetic_splitting:
+    status: derived
+    module: modules/magnetism.py
+    from: ["an atom's magnetic axis precesses about the field at a fixed, arbitrary angle (Larmor)", "atoms leave the oven with axes in all directions"]
+    note: one continuous band (answered as one beam); declines to name a moment along the field
 claims:
   ftl: unspecified
   dimensions: {space: 3, time: 1}
@@ -30,6 +36,7 @@ claims:
     our reading throughout; the authors wrote before any of these questions was posed.  Nothing is left
     untested: the one number the theory gives for these evals was measured in 1915 and is half of it.
 references:
+  - "H. Schmidt-Boecking et al., arXiv:1609.09311, p.13: 'Classically, only a broadening of the observed spot should be expected' (in the owner's uploads, 12_arxiv-tabletop-classic-experiments/stern-gerlach)"
   - "S. J. Barnett, Phys. Rev. 6, 239 (1915), eqs. (8) and (9), printed p.243 (scan in the owner's uploads, 13_archive-org-original-classic-papers)"
   - "A. Einstein and W. J. de Haas, Verh. Dtsch. Phys. Ges. 17, 152 (1915) (from memory; not in the uploads)"
   - "O. W. Richardson, Phys. Rev. 26, 248 (1908) (from memory; not in the uploads)"

@@ -1,0 +1,33 @@
+name: sommerfeld-space-quantization
+version: "0.1"
+kind: historical
+summary: >
+  Space quantization in the old quantum theory (Debye 1916, Sommerfeld 1916): the orbit of the outer
+  electron has one quantum of angular momentum and may stand parallel, perpendicular or antiparallel
+  to a magnetic field, as in the normal Zeeman triplet; its magnetic moment is one Bohr magneton.
+  A beam of such atoms splits into three, the middle one undeflected.  Kept as a calibration row of
+  electromagnetism/stern-gerlach-1922: it has the moment right and the count wrong.  Bohr's variant,
+  which forbade the perpendicular orbit and so predicted the two beams that were seen, is not this row.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  atomic_beam.magnetic_splitting:
+    status: derived
+    module: modules/beam.py
+    from: ["the outer electron of silver moves on an orbit with one quantum of angular momentum (k = 1)", "space quantization: the projection on the field is 1, 0 or -1", "orbital magnetism: one Bohr magneton per quantum"]
+    note: >
+      three beams, outermost moment one magneton.  Whether Sommerfeld himself printed the triplet for silver
+      is, according to the history cited below, probable and not certain; the row is the three-orientation
+      model, under his and Debye's names.
+    stated: false
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+  note: our reading throughout; the old quantum theory predates these questions
+references:
+  - "H. Schmidt-Boecking, L. Schmidt, H. J. Luedde, W. Trageser, A. Templeton and T. Sauer, arXiv:1609.09311, p.13: Sommerfeld's hypothesis required the orbit parallel, orthogonal or antiparallel to the field; 'one would see a triplet splitting with an undeflected central beam'; Bohr predicted a doublet (in the owner's uploads)"
+  - "S. Pakvasa, arXiv:1805.09412: 'two lines, rather than three as expected in the Debye-Sommerfeld model' (in the owner's uploads)"

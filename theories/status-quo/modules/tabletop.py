@@ -119,6 +119,39 @@ def scattered_wavelength(inputs, ctx):
 
 
 # ---------------------------------------------------------------------------------------------
+# An atomic beam in an inhomogeneous field (Stern and Gerlach)
+# ---------------------------------------------------------------------------------------------
+# Ground terms (S, L, J), from spectroscopy, recalled from memory: adopted, not derived here.
+GROUND_TERM = {"silver": (0.5, 0, 0.5), "hydrogen": (0.5, 0, 0.5), "zinc": (0.0, 0, 0.0)}
+
+
+def lande_g(spin, orbit, total):
+    """g_J for LS coupling with g = 1 for the orbit and g = 2 for the spin: the projection of
+    L + 2S on J, 1 + [J(J+1) + S(S+1) - L(L+1)] / (2 J (J+1))."""
+    if total == 0:
+        return 0.0
+    return 1.0 + (total * (total + 1) + spin * (spin + 1) - orbit * (orbit + 1)) / (2.0 * total * (total + 1))
+
+
+@observable("atomic_beam.magnetic_splitting")
+def magnetic_splitting(inputs, ctx):
+    """The component of angular momentum along the field takes the 2J + 1 values m = -J ... J, and the
+    moment along the field is g_J m Bohr magnetons.  The force on the atom is that moment times the
+    field gradient, so the beam splits into 2J + 1 beams; the outermost has |m| = J."""
+    atom = inputs["atom"]
+    if atom not in GROUND_TERM:
+        raise Abstain(f"out of scope: the ground term of {atom} is not computed here and not in the module's table")
+    spin, orbit, total = GROUND_TERM[atom]
+    answers = {}
+    if "beam_components" in ctx.outputs:
+        answers["beam_components"] = 2.0 * total + 1.0
+    if "moment_along_field_bohr_magnetons" in ctx.outputs:
+        count = ctx.outputs["moment_along_field_bohr_magnetons"].get("n", 1)
+        answers["moment_along_field_bohr_magnetons"] = [lande_g(spin, orbit, total) * total] * count
+    return answers
+
+
+# ---------------------------------------------------------------------------------------------
 # Cathode rays
 # ---------------------------------------------------------------------------------------------
 G_PER_EMU_PER_KG_PER_C = 1.0e4       # 1 kg/C = 1000 g per 0.1 emu

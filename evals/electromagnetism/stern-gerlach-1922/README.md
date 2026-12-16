@@ -16,8 +16,10 @@ two exposures with observed and calculated deflections (p.354: 0.103 against 0.1
 **Error model (stated before any theory was run).** Moment: the authors' 10 % "error limit", common to both
 exposures, plus the reading error of each deflection. Count: 2 with a conventional sigma of 0.25.
 
-**Who answers.** `status-quo` (²S½: two beams, one magneton), `classical-orbital-magnetism` (a broadened
-single band; no definite moment along the field), `sommerfeld-space-quantization` (three beams, one magneton).
+**Who answers (run of 2026-12-16, no probes).** `status-quo` (²S½: two beams, one magneton): PASS, χ²/dof 1.05.
+`classical-orbital-magnetism` (a broadened single band, answered as one beam; it declines the moment): FAIL on
+the count. `sommerfeld-space-quantization` (three beams, one magneton; our reading, flagged `implied`): FAIL,
+χ²/dof 6.4, all of it from the count. All three outcomes were known when the eval was added.
 
 **Weaknesses.** Three numbers. The count is a categorical result scored by convention. The moment depends on a
 speed factor the authors chose between two theoretical values. The eval cannot tell Bohr's 1922 explanation

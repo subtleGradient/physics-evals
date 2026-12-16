@@ -22,3 +22,16 @@ def rotation_field(inputs, ctx):
     gamma = -ctx.constants["e"] / (2.0 * ctx.constants["m_e"])
     rotation = 2.0 * math.pi * inputs["rotation_rate_rps"]
     return {"intrinsic_field_gauss": rotation / gamma * GAUSS_PER_TESLA}
+
+
+@observable("atomic_beam.magnetic_splitting")
+def magnetic_splitting(inputs, ctx):
+    """A classical atom is a small gyroscope with a magnet along its axis.  In a field the axis
+    precesses about the field direction at a fixed angle (Larmor), and that angle can have any value:
+    atoms leave the oven with their axes in all directions.  The force along the field gradient is
+    proportional to the cosine of the angle, so the beam is drawn out into one continuous band with
+    no gap in the middle: a single broadened beam.  The moment along the field has every value from
+    -mu to +mu and no single one can be named."""
+    if "moment_along_field_bohr_magnetons" in ctx.outputs:
+        raise Abstain("out of scope: the moment along the field takes every value between the extremes; the theory does not fix the atom's moment")
+    return {"beam_components": 1.0}

@@ -27,6 +27,14 @@ observables:
     module: modules/tabletop.py
     from: ["a light quantum has energy hc/lambda and momentum h/lambda", "relativistic energy and momentum of the electron", "conservation of both in a two-body collision"]
     note: lambda + (h/mc)(1 - cos theta), for a free electron at rest; chain in the module
+  atomic_beam.magnetic_splitting:
+    status: postulated
+    module: modules/tabletop.py
+    from:
+      - "quantization of the projection of angular momentum: 2J + 1 orientations (derived from the commutation relations; textbook)"
+      - "Lande factor with g = 2 for the electron's spin (Dirac; adopted)"
+      - "the ground term of the atom, 2S1/2 for silver (spectroscopy; adopted, recalled from memory, not computed)"
+    note: two beams and one Bohr magneton for silver; the radiative correction to g (a part in a thousand) is left out
   cathode_rays.mass_to_charge:
     status: postulated
     module: modules/tabletop.py
