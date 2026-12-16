@@ -1,0 +1,86 @@
+name: noncommutative-geometry-sm
+version: "0.1"
+kind: alternative
+summary: >
+  The spectral Standard Model of Chamseddine, Connes and Marcolli (hep-th/0610241): space-time is the product of
+  an ordinary four-dimensional manifold with a finite noncommutative space, and one action (the spectral action)
+  gives the Standard Model's Lagrangian with neutrino masses, coupled to Einstein gravity, together with three
+  relations among the couplings at the unification scale.  Those relations are what the scheme predicts, and the
+  row is scored on them: the Higgs mass "of the order of 170 GeV" (printed in 2006, six years before the
+  discovery; excluded at 170 GeV by the Tevatron in 2008 and contradicted by the LHC's 125 GeV), and the
+  unification of the gauge couplings without new particles, which the authors themselves say does not hold.
+  The 2012 revision (arXiv:1208.1030), which accommodates 125 GeV with a singlet scalar whose coupling is free,
+  is a postdiction and is not scored.  Where the source says the scheme reproduces the Standard Model coupled to
+  general relativity, the gravity, dynamics and Lorentz packs and the foundations evals of the quantum pack are
+  answered by the status quo's modules, borrowed and flagged; the particle, atomic and nuclear packs, where the
+  answers would also be the Standard Model's, are not attached.
+command: [python3, main.py]
+constants: [m_W, m_Z, m_t]
+parameters:
+  - name: g1_mz
+    value: 0.3575
+    status: measured
+    source: "hep-th/0610241 Eq. (5.4), p.53: 'the actual experimental values g1(MZ) = 0.3575, g2(MZ) = 0.6514, g3(MZ) = 1.221'"
+    note: hypercharge coupling at the Z mass (not rescaled by sqrt(5/3)); the paper's input
+  - name: g2_mz
+    value: 0.6514
+    status: measured
+    source: "the same equation"
+    note: weak coupling at the Z mass; also fixes v = 2 M_W / g2
+  - name: g3_mz
+    value: 1.221
+    status: measured
+    source: "the same equation"
+    note: strong coupling at the Z mass (alpha_s = 0.1186)
+  - name: unification_scale_gev
+    value: 1.0e+17
+    status: postulated
+    source: "hep-th/0610241 p.54: 'the value of lambda = 4 lambda-tilde at the unification scale of Lambda = 10^17 GeV is lambda_0 ~ 0.356'"
+    note: >
+      the scale at which the three relations are imposed.  The three couplings do not meet (p.53), so the scale
+      is a choice; the paper's is used.  The Higgs mass moves by about 1 GeV per decade of it.
+invokes:
+  - {what: "a finite noncommutative space of KO-dimension 6 multiplying space-time at every point", share_of_cosmic_energy: null, note: "hep-th/0610241 p.1 (abstract) and Theorem 4.3, p.35; not observed directly"}
+  - {what: "right-handed neutrinos with Majorana masses up to the unification scale (see-saw)", share_of_cosmic_energy: null, note: "hep-th/0610241 Sec. 5.3, p.56-57, Eq. (5.22)"}
+  - {what: "no new particles between the Z mass and 10^17 GeV (the 'big desert')", share_of_cosmic_energy: null, note: "hep-th/0610241 p.4 and p.53; the authors add that 'one does not really expect' it to hold (p.4)"}
+stances:
+  spacetime_dimensions: {value: "4, times a finite noncommutative space of metric dimension 0 and KO-dimension 6 modulo 8", because: "hep-th/0610241 p.1 (abstract)"}
+  quantum_gravity: {value: not-addressed, because: "hep-th/0610241 p.52: the spectral action gives the classical Einstein action plus a Weyl-squared term (Eq. 4.68), taken as a bare action at the unification scale; the metric is not quantized in the paper"}
+  dark_matter: {value: not-addressed, because: "not discussed in hep-th/0610241"}
+  singularities: {value: not-addressed, because: "not discussed in hep-th/0610241"}
+  entanglement: {value: real-nonlocal-correlations, because: "the matter fields are quantized as in the Standard Model (hep-th/0610241 Sec. 5 uses its renormalization group); the paper does not discuss Bell tests"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in hep-th/0610241"}
+observables:
+  particle.mass:
+    status: derived
+    module: modules/spectral_action.py
+    from: ["lambda(Lambda) = (4/3) g_3(Lambda)^2 from the spectral action (hep-th/0610241 Eqs. 5.6, 5.10, p.53-54)",
+           "one-loop running of the gauge couplings, the top Yukawa coupling and the quartic coupling with the Standard Model's content (Eqs. 5.2, 5.9, 5.13-5.14)",
+           "top Yukawa coupling at the Z mass from the measured top mass, as needed to reproduce the paper's lambda(M_Z) ~ 0.241",
+           "m_H = sqrt(2 lambda) 2 M_W / g_2 (Eq. 5.15)"]
+    approximation: >
+      one loop, no threshold corrections, top mass read as the running mass at the Z scale, as in the paper.
+      The stated uncertainty is half the difference between the paper's two boundary values (factor 4/3, or 1
+      with a large tau-neutrino Yukawa coupling, Remark 5.1).  The authors later gave the range as 160-180 GeV
+      (arXiv:1208.1030, abstract); the verdict does not depend on which is used.
+    note: >
+      Higgs only.  A prediction in the strict sense: printed in 2006.  Refused on particle/top-mass, because the
+      row consumes the measured top mass; the scheme's top-mass relation is evaluated in the README instead.
+  unification.alpha_s:
+    status: derived
+    module: modules/spectral_action.py
+    from: ["g_2^2 = g_3^2 = (5/3) g_1^2 at the unification scale (hep-th/0610241 Eq. 4.10, p.52)",
+           "one-loop running with the Standard Model's content and nothing else (Eqs. 5.2-5.3, p.53)"]
+    note: >
+      the same answer as minimal SU(5) at one loop (theories/su5-gut), for the same reason; the paper says on
+      p.53 that 'the predicted unification of the coupling constants does not hold exactly, which points to the
+      existence of new physics'
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/spectral_action.py
+    from: ["the gauge group and the Lagrangian are the Standard Model's with neutrino masses (hep-th/0610241 Theorem 4.3, p.35): no boson connects quarks to leptons, baryon number is conserved as in the Standard Model"]
+    note: zero, the status quo's answer for the status quo's reason; the unification of couplings here comes without the heavy gauge bosons of a unified group
+references:
+  - "A. H. Chamseddine, A. Connes and M. Marcolli, Gravity and the standard model with neutrino mixing, hep-th/0610241 (~/Uploads/01c_arxiv-outsider-toes/noncommutative-geometry-sm/src__hep-th_0610241.pdf; PDF pages equal printed pages): predictions p.4; Theorem 4.3 p.35; Sec. 5 p.52-59"
+  - "A. H. Chamseddine and A. Connes, Resilience of the spectral Standard Model, arXiv:1208.1030 (same folder): 'invalidates our previous prediction of Higgs mass in the range 160-180 GeV' (abstract); the singlet scalar"
+  - "CDF and D0 Collaborations (Tevatron New Phenomena and Higgs Working Group), arXiv:0808.0534 (same folder, test__0808.0534.pdf): 'We exclude at 95% C.L. a standard model Higgs boson of mH = 170 GeV/c2' (p.1)"
