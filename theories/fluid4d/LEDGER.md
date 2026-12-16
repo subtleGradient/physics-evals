@@ -214,3 +214,42 @@ wide binaries (gravity alone after P6 was removed; a uniform external field does
 zero, the status quo's answer, borrowed; PASS at the 1 sigma of the published value (3 +- 3)e-27 s^-2. With P6,
 version 0.4 would have answered as `mond` does and failed by 8 sigma. Nothing else about the row was changed.
 
+## Late entries by a second builder after review (20:56 PST, 2026-12-15; the row's builder had finished)
+
+The reviewer's open finding F5 (commit 6efc920): two evals added to the quantum pack after the builder finished,
+`quantum/photon-antibunching` and `quantum/hom-quantum-dot`, test a statement this ledger made at 19:44 and the
+row has no cell on either, while it keeps its PASS on `quantum/delayed-choice` from the same wave picture. This
+entry is committed before either eval is run for this row.
+
+**What was known when this was written.** Not blind: the two evals' `eval.yaml` and README were read, and so was
+the row `classical-wave-light` (module and README), which answers both with the classical-wave bounds and states
+how far it misses. What was written blind is the ledger's own sentence of 19:44 (commit e572966, the row for
+`quantum/delayed-choice` above), from which both answers follow:
+
+> "A wave that takes both paths: the interference visibility depends only on the final configuration, whenever
+> it was chosen. So the visibilities are the status quo's. But a classical wave also splits at a beam splitter:
+> it gives coincidences between the two outputs where single photons give none."
+> Expected: "PASS if the eval asks for visibility; **FAIL** if it asks for anticorrelation".
+> Kill: "An anticorrelation parameter below 1 for single photons kills P4 as written (observed since 1986)."
+
+| eval | what the postulates imply | expected | kill condition |
+|---|---|---|---|
+| `quantum/photon-antibunching` (observable `photon.zero_delay_coincidences`; two cases, the same source without and with the laser) | P1 + P4: light is a wave of the classical medium, and "a classical wave also splits at a beam splitter". Behind one balanced beam splitter each output carries half the intensity I of every pulse, so the two detectors click together on one pulse in proportion to the mean of I², and on two different pulses in proportion to the mean of the product of their intensities. The mean of a square is at least the square of the mean: the zero-delay fraction is at least 1, and at least the fractions one and two periods away. Answered at that bound: about 1.02 and 1.00 for the two cases (the one-period fractions given are 1.0205 and 0.9995). This is the "anticorrelation parameter" of the 19:44 entry, asked directly. | **FAIL**. Measured 0.0214 ± 0.0001 and 0.0233 ± 0.0007: wrong by a factor of more than forty, thousands of the errors | The one the ledger already names: a zero-delay fraction below 1 kills P4 as written. The model is expected to be dead here. |
+| `quantum/hom-quantum-dot` (observable `photon.pulse_train_interference`; one case, two numbers) | The same. In the interferometer each pulse meets its predecessor on the second beam splitter; two waves interfere there, but each still divides, and averaged over their relative phase the product of the two output intensities cannot fall below half the chance level: a Hong–Ou–Mandel dip of a wave is not deeper than one half. The peaks one period away are not lowered at all. Answered at the bound: zero-delay fraction 0.5 (one half of the smallest zero-delay fraction a wave can have behind a single beam splitter, which is 1), one-period fraction about 1.0. The reference measurement is not used: no wave gives it. | **FAIL**. Measured 0.0364 ± 0.0012 and 0.767 ± 0.006; `classical-wave-light` reports 389 of the errors with the same answer, and this row expects the same number | the same |
+
+**What is borrowed and what is assumed.** The two calculations are those of `classical-wave-light`
+(`modules/coincidences.py`, its postulate W1) and will be borrowed, not typed again. W1 says more than this
+ledger's P4 does in one respect, and the row takes it on with the borrow: a detector responds to the intensity
+that falls on it, and two detectors click together at a rate proportional to the mean of the product of the two
+intensities. The model has no account of charge and therefore none of a detector (see the entries for the
+photoelectric effect and Compton scattering); that a classical wave is registered in proportion to its intensity
+is the same assumption the row already makes when it uses Malus's law for the Bell and Leggett cells. If the
+harness reports a verdict other than FAIL on either eval, the ledger is wrong and the README will say so.
+
+**What this does to the PASS on `quantum/delayed-choice`.** Nothing in the verdict: that eval asks for the
+visibility and gives the anticorrelation as an input. But the input it gives (single photons, anticorrelated) is
+what these two evals measure and this model cannot produce. The PASS is a pass of the wave picture on the half of
+the experiment a wave can do; the other half is failed here.
+
+Nothing else about the row's answers is changed by this entry. The refusals of the row get their reasons on the
+board in a later commit (`modules/out_of_scope.py`), copied from the tables above, with no new physics.
