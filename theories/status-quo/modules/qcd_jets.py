@@ -81,15 +81,27 @@ def colour_factors(inputs, ctx):
     return {name: [available[name]] * count for name in ctx.outputs if name in available}
 
 
+# modules/particle.py as the SDK registers it: in this theory (loaded before this module, alphabetical
+# order) or in a row that borrows both modules from the status quo
+PARTICLE_MODULE_NAMES = ("theory_module_particle", "borrowed_status_quo_particle")
+
+
+def particle_module():
+    for name in PARTICLE_MODULE_NAMES:
+        if name in sys.modules:
+            return sys.modules[name]
+    return None
+
+
 def coupling_ratio(energy, reference, factor, ctx):
-    particle = sys.modules["theory_module_particle"]       # loaded before this module (alphabetical order)
+    particle = particle_module()
     return particle.alpha_s(factor * energy, ctx) / particle.alpha_s(factor * reference, ctx)
 
 
 @observable("collider.three_jet_fraction")
 def three_jet_fraction(inputs, ctx):
-    if "theory_module_particle" not in sys.modules:
-        raise Abstain("the running coupling of modules/particle.py is not loaded")
+    if particle_module() is None:
+        raise Abstain("the running coupling of modules/particle.py is not loaded (borrow particle.py before this module)")
     energies = np.atleast_1d(np.asarray(inputs["sqrt_s_gev"], dtype=float))
     reference = float(inputs["reference_sqrt_s_gev"])
     base = float(inputs["reference_three_jet_percent"])
