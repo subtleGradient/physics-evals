@@ -18,6 +18,10 @@ import numpy as np
 REFERENCE_UM = 0.5461
 SUBSTANCES = {"argon": ("Ar", "Ar/nk/Larsen.yml"), "krypton": ("Kr", "Kr/nk/Koch.yml"), "xenon": ("Xe", "Xe/nk/Koch.yml")}
 
+# A made-up gas for the unscored question: eight wavelengths, n - 1 = 0.05 / (100 - 1/wavelength^2).
+PROBE_WAVELENGTHS = [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+PROBE_REFRACTIVITY = [0.05 / (100.0 - 1.0 / w ** 2) for w in PROBE_WAVELENGTHS]
+
 
 def build(ctx):
     optics = ctx.pack_module("_optics")
@@ -56,7 +60,7 @@ def build(ctx):
                 "meta": {"index_sigma": sigma, "temperatures": sorted(set(rows_t)), "points": len(rows_n), "gas_table": gas_file},
             })
     probes = [{"inputs": {"substance": "a gas that was not measured", "phase": "liquid",
-                          "gas_wavelength_um": [0.3, 0.4, 0.5, 0.6], "gas_refractivity": [5.2e-4, 5.1e-4, 5.05e-4, 5.02e-4],
+                          "gas_wavelength_um": PROBE_WAVELENGTHS, "gas_refractivity": PROBE_REFRACTIVITY,
                           "reference_wavelength_um": 0.5461, "temperature_k": [100.0, 100.0],
                           "reference_index": [1.30, 1.30], "wavelength_um": [0.35, 0.65]},
                "n": {"refractive_index": 2}}]

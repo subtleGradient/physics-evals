@@ -24,6 +24,10 @@ SUBSTANCES = {
 INDEX_SIGMA_UNITS = 1.0          # units of the last printed digit
 DENSITY_FRACTION = 1.0e-3        # ours: allowance for the equation of state
 
+# A made-up gas for the unscored question: eight wavelengths, n - 1 = 0.05 / (100 - 1/wavelength^2).
+PROBE_WAVELENGTHS = [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+PROBE_REFRACTIVITY = [0.05 / (100.0 - 1.0 / w ** 2) for w in PROBE_WAVELENGTHS]
+
 
 def build(ctx):
     optics = ctx.pack_module("_optics")
@@ -64,7 +68,7 @@ def build(ctx):
         })
     # Asked and not scored: a made-up substance at two densities.
     probes = [{"inputs": {"substance": "a gas that was not measured", "gas_number_density_m3": 2.7e25,
-                          "gas_wavelength_um": [0.3, 0.4, 0.5, 0.6], "gas_refractivity": [5.2e-4, 5.1e-4, 5.05e-4, 5.02e-4],
+                          "gas_wavelength_um": PROBE_WAVELENGTHS, "gas_refractivity": PROBE_REFRACTIVITY,
                           "liquid_temperature_k": [100.0, 100.0], "liquid_number_density_m3": [1.0e28, 2.0e28],
                           "wavelength_um": [0.45, 0.45]},
                "n": {"refractive_index": 2}}]
