@@ -1,5 +1,5 @@
-# Parameters of the asymmetric-tensor theory that more than one pack reads.
-# Owner: pk-cosmo.
+# Parameters of the fork that more than one pack reads: the author's Hubble radius, unchanged from
+# theories/asymmetric-tensor.  It sets a0 = c^2/(2 pi R_h0) in the galactic sector and H0 = c/R_h0 in cosmology.
 parameters:
   - name: R_h0_mpc
     value: 4200.4
