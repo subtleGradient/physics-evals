@@ -81,4 +81,6 @@ status_quo_note: >
   field cancels from the relative motion, so the ratio is 1 (log10 = 0).  QUMOND with the simple
   interpolating function: eta = 1.42 (the paper's Table 4), log10 = 0.153.
 year: 2023
+discovered: 2023
+discovered_note: "the first Gaia DR3 analyses at a decisive level, which disagree with each other (Chae, Hernandez; Pittordis and Sutherland, Banik); a first attempt by Hernandez et al. 2012 (from memory)"
 sectors: [gravity]

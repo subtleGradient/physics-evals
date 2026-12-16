@@ -5,6 +5,8 @@ question: >
   universe was a quarter to a half of its present age, what is the largest circular speed of its rotation curve?
 observable: galaxy.tully_fisher
 year: 2017
+discovered: 1996
+discovered_note: "Vogt et al., the first rotation curves of discs near z = 1 (Keck); at z near 2 from 2006 (SINFONI) (from memory)"
 sectors: [gravity, cosmology]
 sectors_note: >
   Gravity for the speed; cosmology because the answer of most rows depends on the epoch (a halo's density follows

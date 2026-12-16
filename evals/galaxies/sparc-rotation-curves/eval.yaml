@@ -82,4 +82,6 @@ status_quo_note: >
   stellar mass (abundance matching plus a concentration-mass relation), which is what theories/status-quo does
   here.  galaxies/sparc-outer-from-inner is the version that lets a theory fit each galaxy.
 year: 2016
+discovered: 1970
+discovered_note: "Rubin and Ford, the flat optical rotation curve of M31; Rogstad and Shostak 1972 in hydrogen; generally accepted after Bosma 1978 and Rubin et al. 1980, which is the next era (from memory)"
 sectors: [gravity]

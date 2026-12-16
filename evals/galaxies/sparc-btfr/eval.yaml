@@ -70,4 +70,6 @@ status_quo_note: >
   matching, halo speed from the virial relation, and a baryonic contribution.  The status-quo theory computes
   the circular speed of its predicted halo plus the baryons at the outermost measured radius.
 year: 2019
+discovered: 1977
+discovered_note: "Tully and Fisher, luminosity against line width; with gas added (the baryonic relation) McGaugh et al. 2000 (from memory)"
 sectors: [gravity]
