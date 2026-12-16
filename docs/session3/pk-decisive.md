@@ -1,7 +1,7 @@
 # pk-decisive, session 3: the decisive tests for static universes and for MOND's external field
 
 Helper pk-decisive, 2026-12-16 (UTC). Sources: `~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies` and
-`~/Uploads/02a_, 02b_arxiv-modified-gravity-dark-sector/mond-aqual`. Six evals, four of them counted; every eval was
+`~/Uploads/02a_, 02b_arxiv-modified-gravity-dark-sector/mond-aqual`. Seven evals, four of them counted; every eval was
 committed red (spec, error model, theory-laden list, selftest) before any theory was run against it.
 
 ## What was added
@@ -14,21 +14,22 @@ committed red (spec, error model, theory-laden list, selftest) before any theory
 | `dynamics/saturn-external-field-quadrupole` | Hees et al. 2014 as quoted in arXiv:1510.01369, Eq. 13 | 1 (Q2) | yes | `orbit.external_field_quadrupole` |
 | `galaxies/wide-binaries-chae2023` | Chae 2023 (arXiv:2305.04613), Table 2 | 2 | no: disputed | `binary.internal_acceleration_ratio` |
 | `galaxies/wide-binaries-banik2024` | Banik et al. 2024 (arXiv:2311.03436), Table 3 and Eq. 39 | 1 | no: disputed | `binary.internal_acceleration_ratio` |
+| `cosmology/tolman-surface-brightness` | Lubin & Sandage 2001 (arXiv:astro-ph/0106566), Eq. 7 | 2 | no: the verdict is set by an evolution assumption (settled with audit-evals-a before any run) | `cosmo.surface_brightness_dimming` |
 
 Data are vendored under `data/supernova-time-dilation`, `data/firas-monopole`, `data/cassini-quadrupole`,
-`data/wide-binaries`, each with a PROVENANCE.md. The two tables (Blondin's Table 3, Fixsen's Table 4) were extracted
+`data/wide-binaries`, `data/tolman-surface-brightness`, each with a PROVENANCE.md. The two tables (Blondin's Table 3, Fixsen's Table 4) were extracted
 from the PDF text by a regular expression, not retyped, and each has a check script that reproduces numbers the
-paper prints elsewhere (χ² = 27.0 and 150.3; χ² = 46 and 50 ppm). The other typed numbers (about forty, with page
-references in the YAML files) await a second reader.
+paper prints elsewhere (χ² = 27.0 and 150.3; χ² = 46 and 50 ppm). The other typed numbers (about ninety, with page
+references in the YAML files; the Tolman file has its own consistency script) await a second reader.
 
 Answers, all as additive files (a new `modules/<x>.py` and `observables.d/<x>.yaml`; no existing file of any row edited):
 
 | row | files added | status declared |
 |---|---|---|
-| `status-quo` | time_dilation, cmb_spectrum, wide_binaries, external_field_quadrupole | derived, chains written in the modules |
-| `tired-light` | time_dilation (derived from its postulates), sky_spectrum (postulated, `stated: false`: our inference) | one new `measured` parameter, transparent_to_redshift = 6.34, with its file |
-| `lerner-static-euclidean` | time_dilation | derived, `stated: false` |
-| `milne`, `rh-ct` | time_dilation | derived |
+| `status-quo` | time_dilation, cmb_spectrum, wide_binaries, external_field_quadrupole, surface_brightness | derived, chains written in the modules; the Tolman answer takes its evolution term from the eval and says so |
+| `tired-light` | time_dilation, surface_brightness (derived from its postulates), sky_spectrum (postulated, `stated: false`: our inference) | one new `measured` parameter, transparent_to_redshift = 6.34, with its file |
+| `lerner-static-euclidean` | time_dilation (derived, `stated: false`), surface_brightness (its source's law, distance and statement on evolution) | |
+| `milne`, `rh-ct` | time_dilation, surface_brightness | derived; evolution term from the eval |
 | `mond` | external_field (wide binaries), solar_quadrupole (Cassini) | postulated: Milgrom's QUMOND field equation is adopted for the external-field effect and named; two check scripts in derivations/ |
 | `wien-1896`, `rayleigh-jeans` | sky_spectrum | their laws at the given temperature |
 
@@ -47,6 +48,7 @@ the interpolating function of the radial acceleration relation) were rows alread
 | saturn-external-field-quadrupole | PASS, 1.0σ | mond: FAIL, 8.4σ (2.8 × 10⁻²⁶ s⁻² against (3 ± 3) × 10⁻²⁷) |
 | wide-binaries-chae2023 (not counted) | FAIL, 9.4σ | mond: TENSION, 3.5σ |
 | wide-binaries-banik2024 (not counted) | PASS, 0.4σ | mond: FAIL, 13.8σ |
+| tolman-surface-brightness (not counted) | PASS, 2.6σ | milne, rh-ct: PASS, 2.7σ (marginal). lerner-static-euclidean: TENSION, 4.5σ. tired-light: TENSION, 5.0σ. With the evolution systematic uncorrelated between the bands: 0.7 to 1.0σ, 1.9σ, 3.1σ |
 
 Flags from the probes: `insensitive` on every answer that is a constant by derivation (aging rate 1 of the static
 rows; the exponent b of every row; the status quo's ratio 1 for binaries); `implied` on the two `stated: false`
@@ -69,7 +71,14 @@ the new evals until the lead's full run; by reading, no file added here contains
   one of them. One thing the pair adds: `mond` is in 3.5σ tension with the analysis that favours MOND, because its
   boost at g_N ≈ 10⁻⁸·⁹ m/s² is 3.6% where Chae measures 12 ± 3%.
 
+- The Tolman eval ranks expanding rows above static ones and separates none of them firmly. With the paper's
+  statistical errors alone every row, the status quo included, is at 3σ or worse; the expanding rows pass
+  because they are handed an evolution correction with a wide error from outside.
+
 ## What is not honest to claim
+
+- That the Tolman eval refutes a static universe. It does not, and its README says so in its first line; the
+  time-dilation evals carry that conclusion.
 
 - That tired light "predicts" the FIRAS answer given here. Zwicky's hypothesis predates the background; the answer
   is the row's postulates plus two statements added by us (thermal emitters; transparency to z = 6.34), declared
@@ -83,12 +92,13 @@ the new evals until the lead's full run; by reading, no file added here contains
 
 - `evals/cosmology/README.md`, table "What is asked": *Do distant clocks run slow by (1 + z)?* counted:
   supernova-spectral-aging, supernova-time-dilation. *Is the background a black body at every frequency?* counted:
-  cmb-spectrum-firas.
+  cmb-spectrum-firas. *How does surface brightness fall with redshift?* shown, not counted: tolman-surface-brightness
+  (and never as a refutation of a static universe: the reviewer's condition).
 - `evals/galaxies/README.md`: wide-binaries-chae2023 and wide-binaries-banik2024, `binary.internal_acceleration_ratio`,
   1 case · 2 points and 1 · 1, counts: no (disputed).
 - `evals/dynamics/README.md`: saturn-external-field-quadrupole, `orbit.external_field_quadrupole`, 1 · 1, counts: yes.
 - Parts of the status quo (`sync_from_status_quo.py`, the lead's): time_dilation belongs to `lambda-cdm` (a
-  Robertson–Walker metric); wide_binaries and external_field_quadrupole to `general-relativity` (its Newtonian limit
+  Robertson–Walker metric), and so does surface_brightness; wide_binaries and external_field_quadrupole to `general-relativity` (its Newtonian limit
   and the strong equivalence principle); cmb_spectrum to no single part, since it needs Planck's distribution and
   the expansion together. That last cell is out of scope for every part, which is what a two-sector eval should show.
 
@@ -105,6 +115,11 @@ which of the two it is, and if it has a static medium with a redshift, where the
 (equipartition), which fails this eval by factors; the model needs the quantum of radiation as a postulate and
 must say so. And the redshift must act on all wavelengths alike with the number of photons per mode conserved,
 or a Planck curve does not stay one; the model's answer to cosmology/cmb-temperature follows from the same statement.
+*The Tolman test.* The same crest counting gives a wave model two of the four factors of (1 + z) (energy and
+arrival rate); the other two are geometry, the source having been closer when the light left, and exist only if
+distances between source and observer grow. So the model's exponent is 4 if its optical path grows because
+space does, and it has to say what else it could be. Either way the eval cannot hold it to that: the answer is
+dominated by how much the stars of the comparison galaxies have faded.
 *The Cassini quadrupole and wide binaries.* A continuum model whose galaxy law switches on below an acceleration
 scale has to say what the acceleration is measured against. If it is the acceleration relative to the medium
 (the natural reading when the medium has a rest frame), the Galaxy's field acts inside the solar system and
@@ -117,11 +132,9 @@ not only at a0.
 
 ## What I would do next
 
-1. The Tolman surface-brightness test: Lubin & Sandage 2001 (arXiv:astro-ph/0106566, on this machine) print the
-   exponent n of the dimming, 2.59 ± 0.17 (R) and 3.37 ± 0.13 (I), and their own tired-light reanalysis (Sect. 6).
-   Not built: the measured n depends on the geometry assumed for the radii and on a luminosity-evolution
-   correction from population synthesis, so the target changes with the theory being tested. It would be the
-   home test of `lerner-static-euclidean` and needs a careful eval, not a quick one.
+1. The static side's own Tolman data: Lerner, Falomo & Scarpa (arXiv:1405.0275), Table 5, eight matched pairs of
+   ultraviolet surface brightnesses (HUDF against GALEX) reduced in the static geometry. Scorable, uncounted for
+   the mirror-image reasons of the Lubin & Sandage eval; not built without the lead's word.
 2. `milne`, `rh-ct`, `eds`, `w0wa-cdm`, `timescape` on cmb.monopole_spectrum and cosmo.time_dilation (their owners).
 3. The status quo's own y and μ (reionization, clusters, Silk damping), so that a future spectrometer eval has
    a row that computes them.
