@@ -21,3 +21,15 @@ numbers:
   - {id: row_12, value: [59.00, 59.12], printed: "12 | 59.00 | 59.12", parse: cells, near: "TABLE VII", window: 300, where: "Table VII: n = 12"}
   - {id: stated_accuracy_percent, value: 0.5, printed: "with an accuracy greater than one-half of 1 per cent", parse: none, where: "ch. IV, before Table VI: 'the method of measurement used fails to detect the difference between 200 and 201, that is, we cannot measure v2' - v2 with an accuracy greater than one-half of 1 per cent'"}
   - {id: duration_hours, value: 4, printed: "about four hours", parse: none, where: "after Table VII: 'during the time of observation, about four hours, this drop carried all possible multiples of the elementary charge from 4 to 18, save only 15'"}
+  # ---- The drop of Tables IV and V (stop watch, 1909): the speeds in the field in its five states of charge, the
+  # speed of fall, and the speed that Millikan takes as proportional to the charge of one captured ion.
+  - {id: drop2_fall_distance_cm, value: 0.5222, printed: "distance of fall of .5222 cm.", where: "ch. IV, before Table IV: the distance between the cross-hairs"}
+  - {id: drop2_speed_of_fall, value: 0.03842, printed: "= .03842}", near: "\\dfrac{.5222}{13.595}", window: 40, where: "ch. IV, after Table V: v1 = .5222/13.595 = .03842 (13.595 s is the mean of the seventeen times of fall of Table IV)"}
+  - {id: drop2_speed_in_field_a, value: 0.04196, printed: "&= .04196", near: "\\frac{.5222}{12.45}", window: 40, where: "Table V: v2 for the state with time of rise 12.45 s (the drop as first seen)"}
+  - {id: drop2_speed_in_field_b, value: 0.02390, printed: "&= .02390", near: "\\frac{.5222}{21.5}", window: 40, where: "Table V: v2 for 21.5 s as printed (Table IV has 21.8 and 21.9; the last line of Table V prints .5222/21.85 for the same speed)"}
+  - {id: drop2_speed_in_field_c, value: 0.01505, printed: "&= .01505", near: "\\frac{.5222}{34.7}", window: 40, where: "Table V: v2 for 34.7 s"}
+  - {id: drop2_speed_in_field_d, value: 0.006144, printed: "&= .006144", near: "\\frac{.5222}{85.0}", window: 40, where: "Table V: v2 for 85.0 s"}
+  - {id: drop2_speed_in_field_e, value: 0.03264, printed: "&= .03264", near: "\\frac{.5222}{16.0}", window: 40, where: "Table V: v2 for 16.0 s"}
+  - {id: drop2_capture_unit, value: 0.00891, printed: "proportional to the velocity .00891", where: "ch. IV, after Table V: 'the ionic charge which had been found from the most reliable measurement shown in Table V to be proportional to the velocity .00891'"}
+  - {id: drop2_total_as_first_seen, value: 0.08038, printed: "= .08038}", near: ".03842 + .04196", window: 30, where: "ch. IV, after Table V: v1 + v2 for the frictional charge (recomputed by build.py; this entry is the check)"}
+  - {id: drop2_millikan_ninth, value: 0.008931, printed: "Dividing this by 9 we obtain .008931", parse: none, where: "ch. IV, after Table V: Millikan's own division by 9, 'within about one-fifth of 1 per cent' of .00891 (not used)"}

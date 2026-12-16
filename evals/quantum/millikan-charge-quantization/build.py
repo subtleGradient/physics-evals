@@ -12,6 +12,11 @@ charge measurement (one-half of 1 per cent) would produce by itself: 0.005^2 tim
 quotients.  A measurement cannot show the charges closer to whole numbers than that.
 
 Nothing is fitted: the unit is the book's, from captures; the whole numbers are the nearest ones.
+
+A second case, by the same rule, is the drop of Tables IV and V (stop watch, 1909): five states of charge
+whose totals are the printed speed of fall plus the printed speeds of rise, divided by the speed that the book
+takes as proportional to one captured ion (.00891).  It was added after the first run of the theories, when
+the noise row had passed the single case by a blind draw.
 """
 import math
 
@@ -39,28 +44,39 @@ def observed_charges(book):
     return unit, dict(sorted(charges.items()))
 
 
-def build(ctx):
-    book = typed(ctx, "hist2-millikan-electron/charge_ladder.yaml")
-    unit, charges = observed_charges(book)
-    quotients = [charge / unit for charge in charges.values()]
+def ladder_case(case_id, unit, totals, accuracy, extra):
+    """One drop: total charges (any unit) and the charge of one captured ion (same unit) -> the case."""
+    quotients = [total / unit for total in totals]
     distances = [quotient - round(quotient) for quotient in quotients]
     mean_square = sum(distance ** 2 for distance in distances) / len(distances)
-    accuracy = float(book["stated_accuracy_percent"]) / 100.0
     floor = accuracy ** 2 * sum(round(quotient) ** 2 for quotient in quotients) / len(quotients)
-    case = {
-        "id": "one-drop-thirteen-charges",
+    return {
+        "id": case_id,
         "inputs": {"number_of_states": len(quotients), "smallest_quotient": min(quotients), "largest_quotient": max(quotients)},
         "targets": {"mean_square_distance_from_whole_numbers": mean_square},
         "sigma": {"mean_square_distance_from_whole_numbers": floor},
-        "meta": {"unit_from_captures": unit, "observed_charges": charges, "quotients": quotients, "distances": distances,
+        "meta": {"unit_from_captures": unit, "total_charges": totals, "quotients": quotients, "distances": distances,
                  "nearest_whole_numbers": [round(quotient) for quotient in quotients],
-                 "millikan_assigned_numbers": list(charges),
                  "root_mean_square_distance": math.sqrt(mean_square), "stated_accuracy": accuracy,
-                 "mean_distance_signed": sum(distances) / len(distances)},
+                 "mean_distance_signed": sum(distances) / len(distances), **extra},
     }
+
+
+def build(ctx):
+    book = typed(ctx, "hist2-millikan-electron/charge_ladder.yaml")
+    accuracy = float(book["stated_accuracy_percent"]) / 100.0
+    unit, charges = observed_charges(book)
+    case = ladder_case("one-drop-thirteen-charges", unit, list(charges.values()), accuracy, {"millikan_assigned_numbers": list(charges)})
     assert case["meta"]["nearest_whole_numbers"] == case["meta"]["millikan_assigned_numbers"]
+    # The drop of Tables IV and V (added after the first run, same rule; README "What was added after the first
+    # run").  Total charge in each of its five states = speed of fall + speed of rise in the field, as printed.
+    fall = float(book["drop2_speed_of_fall"])
+    totals = sorted(fall + float(book[f"drop2_speed_in_field_{state}"]) for state in "abcde")
+    assert abs(totals[-1] - book["drop2_total_as_first_seen"]) < 2e-5, "v1 + v2 of the first state is not the printed .08038"
+    second = ladder_case("stop-watch-drop-five-charges", float(book["drop2_capture_unit"]), totals, accuracy,
+                         {"speed_of_fall": fall, "millikan_printed_total_over_nine": book["drop2_millikan_ninth"]})
     probes = [{"inputs": dict(zip(NAMES, values)), "n": {"mean_square_distance_from_whole_numbers": 1}} for values in OFF_GRID]
-    return {"cases": [case], "probe_inputs": probes}
+    return {"cases": [case, second], "probe_inputs": probes}
 
 
 if __name__ == "__main__":            # python3 build.py prints the case

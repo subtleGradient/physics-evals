@@ -1,5 +1,5 @@
 id: quantum/millikan-charge-quantization
-title: "Are the charges on an oil drop whole multiples of the charge of one captured ion?  (Millikan, The Electron, Table VII)"
+title: "Are the charges on an oil drop whole multiples of the charge of one captured ion?  (Millikan, The Electron, Tables V and VII)"
 question: >
   One small oil drop is held between the plates of a condenser in air for hours.  Its charge changes from time
   to time, by friction at the start and then by catching ions from the air.  Two things are measured as speeds
@@ -32,7 +32,7 @@ probes_note: >
   answer scan and by reading the sources of the rows that answer.
 data:
   - path: data/hist2-millikan-electron/charge_ladder.yaml
-    sha256: c6f9d9cc16d248aba1b40312248a163160c095545182a238b958879f3a1917b8
+    sha256: cb4612d2050aaa430dfa79864f7ad9576a821d2751eb76c3c0f6c001e88a622a
     source: typed from the Project Gutenberg HTML of the 2nd edition (1924), chapter IV, Table VII; each observed charge read again on the page image of the 1917 first edition, p. 75; checked by data/hist2-millikan-electron/check_typed_numbers.py
     cite: R. A. Millikan, The Electron (Chicago, 1917; 2nd edition 1924), Project Gutenberg ebook 73297
 theory_laden:
@@ -59,8 +59,16 @@ theory_laden:
     errors away.  On the scale of the root mean square (0.039 measured, 0.054 allowed by the stated accuracy,
     0.289 predicted) it would be 4.6.  The mean square was chosen because variances add; the README gives the
     exact probability, which does not depend on the choice."
-  - "One drop.  The book says 'scores of such tables could be given' and prints this one; it is the author's
-    choice of a good drop.  The tables of the 1913 paper (58 drops, in ~/Uploads/13_*) are not used here."
+  - "A second case was added after the first run of the theories (20:35 PST on the night it was built), by the
+    same rule and with no change to the first: the drop of Tables IV and V (stop watch, 1909), five states of
+    charge, totals = the printed speed of fall plus the printed speeds of rise, unit = the speed the book calls
+    'the most reliable measurement shown in Table V', .00891.  Reason: with one case, the noise row passed by a
+    blind draw in the first run (a uniform draw on [0, 1/4] lands within three errors of the target 4 per cent of
+    the time).  For this drop the unit comes from the differences between the same five states, so four of
+    the five quotients are tied to the fifth; what the case adds is the frictional charge as first seen (9.02
+    units) and the three captures of two units."
+  - "Two drops.  The book says 'scores of such tables could be given' and prints these; they are the author's
+    choice of good drops.  The tables of the 1913 paper (58 drops, in ~/Uploads/13_*) are not used here."
   - "What the table cannot exclude: if ions are units but the charge a drop gets by friction is arbitrary, all
     thirteen quotients share one fractional part, and a single drop tests one number, not thirteen (the mean
     signed distance here is -0.009 +- 0.011; a shared fractional part that small has a probability of about

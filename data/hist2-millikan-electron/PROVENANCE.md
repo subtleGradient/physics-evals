@@ -7,7 +7,9 @@ Gutenberg ebook 73297:
 
 **What was typed** (by pk-eras2, 2026-12-15).
 - `charge_ladder.yaml`: chapter IV, Table VII (the thirteen observed charges of one drop beside the multiples
-  of 4.917), the sentence that says where 4.917 comes from, and the stated accuracy of a charge measurement.
+  of 4.917), the sentence that says where 4.917 comes from, and the stated accuracy of a charge measurement;
+  and, for the stop-watch drop of Tables IV and V, the speed of fall, the five speeds in the field and the
+  speed taken as proportional to one captured ion.
 - `brownian.yaml`: chapter VII, Table XIV (Fletcher's nine drops of 1911: √(Ne) × 10⁻⁷ and the number of
   displacements), Millikan's weighted mean and Ne, and the electrolytic value he compares with.
 
@@ -33,3 +35,10 @@ scan). It was rendered (`pdftoppm -f 94 -l 94 -r 170`) and read by pk-eras2 on 2
 observed charges are 19.66, 24.60, 29.62, 34.47, 39.38, 44.42, 49.41, 53.91, 59.12, 63.68, 68.65, 78.34, 83.22,
 as typed from the second edition. The OCR text of the scan has "83.23" for the last and "39.50" for the
 multiple 29.50; the page image has 83.22 and 29.50.
+
+**Table V and the paragraph after it on the page images.** Pages 69 and 70 of the first edition (PDF pages
+89 and 90) were rendered and read: the speeds .04196, .02390, .01505, .006144, .03264, the column of captured
+charges (.00903, .00885, .00891, .00891, .00880, .00880, .00891), "proportional to the velocity .00891",
+"v₁ = .5222/13.595 = .03842", "v₁ + v₂ = .03842 + .04196 = .08038" and "Dividing this by 9 we obtain .008931"
+are as typed. Table V prints .5222/21.5 = .02390 in its second line and .5222/21.85 = .02390 in its last;
+21.85 is the one that gives .02390, and the speed is what is used.

@@ -14,7 +14,8 @@ column 4.917 × n, where 4.917 "is merely a number obtained precisely as above f
 the capture of ions". One case. Typed from the proofread text of the second edition (1924) in
 `data/hist2-millikan-electron/charge_ladder.yaml`, machine-checked, and each of the thirteen charges read
 again on the page image of the first edition (1917, p. 75), where the OCR text has one digit wrong (83.23 for
-83.22) and the page has 83.22.
+83.22) and the page has 83.22; the numbers of Table V and of the paragraph after it were read on pp. 69-70 of
+the same scan.
 
 **Era.** Einstein's (1895 to 1930): the measurement is of 1909 to 1913.
 
@@ -24,7 +25,8 @@ again on the page image of the first edition (1917, p. 75), where the OCR text h
 |---|---|---|
 | input | 13 states; quotients from 4.0 to 16.9 | the table |
 | predicted | mean square distance of the quotients from the nearest whole numbers, in a perfect measurement | the theory |
-| measured | 0.0016 (root mean square 0.039; the thirteen distances run from −0.075 to +0.049) | thirteen printed charges divided by the printed 4.917 |
+| measured, Table VII | 0.0016 (root mean square 0.039; the thirteen distances run from −0.075 to +0.049) | thirteen printed charges divided by the printed 4.917 |
+| measured, Tables IV-V | 0.0002 (root mean square 0.015; quotients 5.002, 6.001, 6.994, 7.975, 9.021) | five totals (speed of fall + speed of rise) divided by the printed .00891 |
 
 No viscosity, no Stokes's law, no size of the drop: everything is a ratio of speeds of one drop. The absolute
 size of the unit is **not** asked. It needs Stokes's law and its correction, and Millikan's value is used once
@@ -36,7 +38,14 @@ A real measurement does not give zero even when the charges are exact multiples.
 of one charge measurement: "we cannot measure v₂′ − v₂ with an accuracy greater than one-half of 1 per cent".
 Read as one standard deviation proportional to the charge, it produces by itself a mean square distance of
 0.005² × mean(n²) = 0.0030 for these thirteen states. That is the error of the target. The measured 0.0016 is
-inside it: the table is as close to whole numbers as its stated accuracy allows.
+inside it: the table is as close to whole numbers as its stated accuracy allows. For the five states of the
+second drop the same rule gives 0.0013, and 0.0002 is measured.
+
+**What was added after the first run.** The second case. In the first run of all rows the noise row passed
+the single case (0.7 σ) by a blind draw: a uniform draw on [0, ¼] lands within three errors of the first
+target 4 % of the time. The second drop was then added by the same rule, without touching the first case;
+a blind pair now passes about once in a thousand. The verdicts of the two rows that answer did not change
+(table below).
 
 The eval is counted: the error is the source's stated accuracy, applied by a rule fixed beforehand. Two
 choices in that rule are ours and are stated in `eval.yaml`: the stated limit is read as one standard
@@ -44,14 +53,14 @@ deviation, and the comparison is made on the mean square, not on its root.
 
 ## Results (2026-12-15, first run)
 
-| row | answer | distance from 0.0016 ± 0.0030 |
-|---|---|---|
-| status-quo (charge is carried by particles with whole numbers of e) | 0 | 0.5 σ, PASS |
-| continuous-charge (historical; no unit of charge) | 1/12 = 0.083 (± 0.021, its own scatter for thirteen states, not used in the score) | 27.5 σ, FAIL |
+| row | answer | first run: one case, 0.0016 ± 0.0030 | two cases (adds 0.0002 ± 0.0013) |
+|---|---|---|---|
+| status-quo (charge is carried by particles with whole numbers of e) | 0 | 0.5 σ, PASS | χ²/dof 0.15, 0.2 σ, PASS |
+| continuous-charge (historical; no unit of charge) | 1/12 = 0.083 (± 0.021 and ± 0.033, its own scatter for thirteen and five states, not used in the score) | 27.5 σ, FAIL | χ²/dof 2503, 70.7 σ, FAIL |
 | every other row | | out of scope (rows that contain the electron could borrow the status quo's answer; none was edited) |
 
-On the scale of the root mean square the second line would be 4.6 σ; with the row's own scatter added to the
-error it would be 3.9 σ; the exact probability of thirteen evenly spread quotients lying this close to whole
+For the first case alone: on the scale of the root mean square the second line would be 4.6 σ; with the row's
+own scatter added to the error it would be 3.9 σ; the exact probability of thirteen evenly spread quotients lying this close to whole
 numbers is about 10⁻¹¹ (Known weaknesses). Whichever number is preferred, the row fails.
 
 ## Who is favoured by its existing
@@ -63,8 +72,9 @@ it was added for this eval.
 
 ## Known weaknesses
 
-- One drop, chosen by the author of the book from "scores" of tables. A table of a bad drop would not have
-  been printed. The 58 drops of the 1913 paper are on this machine as a scan and were not typed.
+- Two drops, chosen by the author of the book from "scores" of tables. A table of a bad drop would not have
+  been printed. In the second, the unit comes from the differences between the same five states, so it adds
+  one independent number (the frictional charge, 9.02 units) and the captures of two units, not five. The 58 drops of the 1913 paper are on this machine as a scan and were not typed.
 - The unit 4.917 comes from captures on the same drop, which are not printed; only Millikan's word says it
   was not adjusted to the thirteen totals. If it had been fitted to them, the mean square would be smaller than
   an honest one, but a fit of one number cannot bring thirteen arbitrary quotients within 0.08 of whole numbers.
