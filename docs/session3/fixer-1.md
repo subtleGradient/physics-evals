@@ -158,3 +158,46 @@ The test does not fail on a docs/CLAIMS.md that is merely behind the manifests, 
 manifests tonight; `--check` does. docs/CLAIMS.md regenerated: strong-phenomenology and thermodynamics read "not
 addressed"; the zero list is now general-relativity, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu,
 milne, newton, each of which answers questions about galaxies or the universe.
+
+## Before the next full run: regenerate, in this order
+
+Evals landed every minute while this was written, and each one makes the generated refusals stale. All of these are
+idempotent and take under a minute together:
+
+    python3 theories/general-relativity/derivations/sync_from_status_quo.py --all          # parts, _patchwork, docs/PARTS.md
+    python3 theories/general-relativity/derivations/sync_from_status_quo.py --all --check  # must print nothing
+    for t in timescape mog-stvg aest lerner-static-euclidean; do python3 theories/$t/derivations/scope.py; done
+    python3 theories/geometric-unity/derivations/sync_out_of_scope.py
+    for t in wolfram-model string-theory loop-quantum-gravity lqg-linear-dispersion asymptotic-safety superfluid-dark-matter; do python3 theories/$t/derivations/sync_borrowed.py; done
+    python3 docs/session3/eras_rows.py
+    python3 docs/session3/claims_table.py
+    grep -n "not yet assigned" docs/PARTS.md     # a module of the status quo nobody has assigned: edit CUT, rerun
+
+A new module of the status quo that is in no part shows in docs/PARTS.md as "not yet assigned" and its eval as a plain
+abstention in the parts it could belong to; it is never given a false reason.
+
+## What is honest to claim, and what is not
+
+- The parts' new passes tonight are nesting and borrowing. general-relativity and lambda-cdm gained six cells in this
+  pass (time dilation twice, the Saturn quadrupole, the short-range law, the pulsar-white-dwarf decay, and one
+  wide-binary pass with one fail); standard-model gained two nulls. Every one is the status quo's module, and several are
+  constant zeros ("the cheap pass of a null", as their authors wrote).
+- `_patchwork` against `fluid4d`: equal to within one firm pass; the fixture is 3.3 kbit shorter at 20:32 PST. The
+  comparison moved by 8.5 kbit on one choice of lender, so differences of that size mean nothing. The runs are without
+  probes and were made while fluid4d was still being edited.
+- Not checked by anyone else: the year and sectors in the generated ERAS rows are the eval authors' keys, copied; the
+  "answered by" columns of the two pack READMEs are a reading of results/ at one time.
+
+## Left undone, and what I would do next
+
+- The rows that are "general relativity in the limit" (string-theory, loop-quantum-gravity, lqg-linear-dispersion,
+  asymptotic-safety, wolfram-model) borrow seven modules of the status quo; the row general-relativity now has cells
+  they lack (the Newtonian-limit cells of the mechanics pack, aberration and Fizeau, wide binaries, the Saturn
+  quadrupole, the short-range law, the pulsar-white-dwarf decay), which show there as "not implemented". Either they
+  take the same list as `relativity()` in the parts generator, or they decline with a reason. I did not do it: it
+  changes five rows of other owners by more than the brief asked, and every added cell would be one more borrowed pass.
+- `aest`, `mog-stvg` and `timescape` leave some new cosmology and gravity questions as plain abstentions, because their
+  scope scripts have no reason for that pack; two false reasons were replaced, none was invented.
+- `superfluid-dark-matter` does not answer the three new Lambda-CDM questions (its script lists four modules by hand).
+- `short_range_gravity` is in the relativity parts with a recorded doubt; `time_dilation` is in both relativity parts
+  where the lead and its author suggested lambda-cdm only (reason in section 2).
