@@ -167,9 +167,20 @@ origin, so the two printed statements do not agree with each other through eq. (
 The author calls the static metric an "effective static mapping" of a linearly expanding background, R_h = ct
 (CLE L117-L135), not a literal static spacetime. Read that way the conclusion is the same in kind: in
 Friedmann's equations a ∝ t needs ρ + 3p/c² = 0 (the "w = −1/3" the lensing paper names, CLE L118), and with
-flat space the total density is again the critical one, of which visible matter is a few percent. Either way
+flat space the total density is again the critical one, of which visible matter is a small part. Either way
 the claim "no dark energy" means "no acceleration", not "no unseen source": the manifest's claims block lists
 the source under `unseen`.
+
+**What the equation gives with visible matter alone** (class B attempt for the expansion law). Friedmann's
+equations with pressureless matter of density parameter Ω and nothing else give an open universe,
+H(z) = H₀(1+z)√(1 + Ωz). For small Ω that is close to the empty, coasting model: H ≈ H₀(1+z), which is the
+fork's chronometer law and the author's H_BAO, and T(z) = T₀(1+z). But its distances are Milne's,
+D_M = (c/2H₀)(1+z − 1/(1+z)), not the printed K ln(1+z), which belongs to the flat coasting model and needs the
+source of Result 5. The row `milne` is that limit on this board (last runs on this machine): chronometers PASS,
+supernova nodes FAIL at 5.7σ and TENSION at 3.8σ, DESI DR2 BAO FAIL at 22σ, against the fork's 5.3σ, 3.4σ and
+11.5σ with the printed laws. So the author's field equation with what is seen does not give the author's
+distance laws, and gives a worse fit than they do; the printed laws stay in the row as assertions (K5), with
+the source they need declared.
 
 ## 6. The printed fourth-order equation near a compact body
 
