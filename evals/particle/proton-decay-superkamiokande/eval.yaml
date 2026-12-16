@@ -1,0 +1,84 @@
+id: particle/proton-decay-superkamiokande
+title: Does the proton decay to a charged lepton and a neutral pion?  Counts in 306 kiloton-years of water (Super-Kamiokande, 1996-2015)
+question: >
+  A tank of water is watched for proton decays of one kind (p -> e+ pi0, or p -> mu+ pi0).  The input is
+  the number of proton-years in which such a decay, had it happened, would have been recorded (protons in
+  the water, times the years of watching, times the probability that the decay passes the selection).
+  How many decays were recorded beyond those that atmospheric neutrinos fake?  A theory answers with the
+  number of signal events it expects: its partial decay rate per proton times the input.
+observable: proton.decay_signal_events
+inputs:
+  decay_mode: '"p -> e+ pi0" or "p -> mu+ pi0"'
+  exposure_1e33_proton_years: detection-efficiency-weighted exposure, in units of 1e33 proton-years (free and bound protons of H2O counted alike)
+outputs:
+  signal_events:
+    unit: events
+    meaning: expected number of recorded decays of this mode in this exposure (partial rate per proton-year times the exposure)
+    prior: {kind: uniform, lo: 0.0, hi: 4.0e+4}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    An exclusion test.  The target is the observed count minus the simulated background (0 - 0.61 and
+    2 - 0.87 events); it is not the published limit.  The error is a Gaussian stand-in for the Poisson
+    likelihood of so small a count (see theory_laden, "Error model"), so the verdict is a band in
+    chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  With two modes that
+    puts PASS below about 3.9 signal events in e+ pi0 (a partial lifetime above 1.0e34 years) and FAIL
+    above about 5.8 (below 6.8e33 years); the experiment's own 90% limit is 1.6e34 years.  The prior's
+    upper end is the count for a partial lifetime of 1e30 years, the centre of what the experimenters
+    quote for minimal SU(5) (p.2 of the paper).
+holdout_fraction: 0.0
+split_note: two counts; nothing is held out and nothing may be fitted to them
+selected_for: [su5-gut, susy-gut]     # the builder knew that the first fails here and that the second's dimension-six rate passes
+probes:
+  jitter: {inputs: [exposure_1e33_proton_years], rel: 0.01, cases: 2}
+probes_note: >
+  A theory in which the proton is stable answers zero whatever the exposure; that is a constant and looks
+  like a table to the jitter probe.  There is no symmetry-breaking handle to offer: baryon number is
+  either conserved by a theory or not.  Off-grid questions (ten times the exposure) are asked and not scored.
+data:
+  - path: data/superk-proton-decay-2016/table1.yaml
+    sha256: 3ca90b04549f0699b15e80c68a135a2ff4580510f16d2b2f95035f451501f37b
+    source: typed from arXiv:1610.03597v2, Table I and Table II (p.6) and the text of pp.3 and 5; page and place of each number in the file
+    cite: "K. Abe et al. (Super-Kamiokande Collaboration), arXiv:1610.03597 (Phys. Rev. D 95, 012004 (2017), journal reference from memory)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: AME2020 atomic masses of 1H and 16O, for the number of protons in a kiloton of water
+    cite: "M. Wang et al., Chinese Phys. C 45, 030003 (2021) (from data/ame2020/PROVENANCE.md)"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  A count of 0 or 2 is not Gaussian.  With a flat
+    prior on the signal s >= 0 the Poisson likelihood gives the posterior e^-(s+b) (s+b)^n, which is the
+    experimenters' own Eq. (1) without the systematic priors; its 90% upper point s90 (2.30 events for
+    n = 0; 4.54 for n = 2, b = 0.87) is placed 1.2816 sigma above the target n - b.  Added in quadrature:
+    the background systematic of Table II (about 30%, taken as common to all periods) and the efficiency
+    systematic (10% and 18% in the two momentum boxes, taken as fully correlated) evaluated at s90.  The
+    result is sigma = 2.30 and 2.74 events.  The stand-in is exact at 90% and approximate elsewhere: for
+    n = 0 the true probability of seeing nothing when s + b = 6.5 is 0.15% (3.2 sigma two-sided), where
+    this Gaussian says 2.8 sigma.  Above the limit it understates the exclusion; far above it no verdict depends on that."
+  - "The limit is not used.  As a check of the reduction, exposure / s90 is 1.72e34 years (e+ pi0) and
+    7.8e33 years (mu+ pi0); the paper prints 1.6e34 and 7.7e33, from a combination of eight
+    period-by-box searches with systematic priors."
+  - "The efficiencies are simulated.  Of the ten protons of a water molecule eight are bound in oxygen; for
+    them the selection efficiency depends on a model of Fermi motion, of the pion's interactions inside the
+    nucleus, and of decays correlated with a second nucleon (Table II).  The low-momentum box is dominated by decays of the two free
+    protons and the high-momentum box by bound protons (p.4 of the paper).  Free and bound protons are
+    assumed to decay at the same rate."
+  - "The background is simulated: atmospheric-neutrino flux, neutrino cross sections, pion production and
+    reconstruction, checked against data outside the signal box and against a neutrino beam (p.5)."
+  - "Kinematics.  The selection assumes a two-body decay of a proton at rest into exactly these particles.
+    A theory in which the proton decays mainly otherwise (to a kaon and a neutrino, say) is not tested here."
+  - "The signal box was defined before it was opened, but the paper's footnote 1 notes that one of the two
+    mu+ pi0 candidates leaves the box under a later calibration; the count used here is the published 2."
+  - "One experiment, counted once: the e+ pi0 and mu+ pi0 selections share exposure, detector simulation
+    and background model; they are scored as independent counts."
+  - "Who is favoured by this eval existing: every theory that conserves baryon number, the status quo first.
+    It was added on 2026-12-16 because proton decay is the prediction grand unification is known for and the
+    board scored the unification of couplings (a success of the supersymmetric version) without it.  The
+    builder knew that minimal SU(5) fails here; both grand-unified rows are named under selected_for."
+status_quo_note: >
+  The Standard Model has no renormalizable interaction that changes baryon number, and its non-perturbative
+  processes change it by three units, so a single proton cannot decay: zero signal events.  The status quo
+  passes at 0.3 and 0.4 sigma by construction of any null; what the eval does is fail theories that predict
+  tens to millions of events.
+year: 2015
+sectors: [particle]
