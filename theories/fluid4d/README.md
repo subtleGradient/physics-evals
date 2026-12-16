@@ -20,7 +20,10 @@ sectors. It has nothing on the board that is its own and passes firmly:
   status quo's code and are the status quo's.
 - Its cosmology is flat ΛCDM's expansion with the same two fitted numbers, from the status quo's code,
   and its dark component is cold dark matter.
-- Its primordial tilt is Starobinsky's.
+- Its primordial tilt is Starobinsky's. The same R² term (P7) adds a Yukawa term of strength 1/3 to
+  Newton's law with a range of 6 × 10⁻²⁹ m, computed here from the e-folds behind the tilt: zero at
+  the 39 to 56 µm where torsion balances test the law, by a factor e^(−8.7 × 10²³). The cell is the
+  row's own calculation and its answer is the status quo's (`gravity/short-range-inverse-square`).
 - Its galaxy law is MOND's interpolating function (the one McGaugh, Lelli and Schombert fitted to
   SPARC) with a₀ tied to Λ. These are the only cells that are nobody else's, and none of them is a
   firm pass: the three counted ones are marginal (one of them in-sample), on later lensing data the
@@ -35,7 +38,11 @@ sectors. It has nothing on the board that is its own and passes firmly:
 - It is a **local classical field theory**. It answers the Bell and GHZ tests with the local bounds and
   **fails** all four counted ones.
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
-  matter are **out of scope**: 51 of the 90 counted evals of this session's board.
+  matter are **out of scope**: 59 of the 105 counted evals on the board at 21:05 PST on 2026-12-15
+  (51 of 90 at the run the rest of this page describes). Every one is declined with a reason in the
+  row's words; none is answered as a twin of the status quo's null result (no "no drift of α", no "no
+  spontaneous radiation", no "matter is neutral": the row has no charge and no wave function to say
+  it with).
 
 **The control.** The fixture [`_patchwork`](../_patchwork/) staples the same sectors from published
 rows (the status quo, `mond`, `starobinsky-inflation`, `local-hidden-variables`, `fresnel-ether-drag`,
@@ -50,21 +57,19 @@ fewer (a₀ from Λ, which costs fit quality on every galaxy eval), a single dar
 fixture contradicts itself between cosmology and galaxies, and the conservation budget of P5, which
 is untested. Nothing measurable yet.
 
-**The three numbers a reader needs** (last run of this row alone, 2026-12-16 UTC,
-`./pe run -t fluid4d --no-probes --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
-`results/fluid4d/`; 90 counted evals on the board at the last run, 39 answered; the third line
-includes the three cells of "P6 inside a galaxy's field", run alone on 2026-12-15 at 20:31 PST):
+**The three numbers a reader needs** (this row alone, `./pe run -t fluid4d --no-probes --no-board` on
+2026-12-15 between 21:00 and 21:04 PST; [derivations/ledger.py](derivations/ledger.py) prints them from
+`results/fluid4d/`; 159 evals on the board, 105 of them counted, 46 answered, 59 declined):
 
 | | |
 |---|---|
 | firm passes that are the model's own and that the status quo lacks | **0** |
-| firm passes identical to someone else's answer | **30** (27 run from the status quo's code; Fizeau's drag is the status quo's calculation written again and declared so; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
-| consequences of the model's own postulates that fail | **5** counted (three Bell tests, the GHZ test, and the Sun's quadrupole in the Galaxy's field, 7.6σ); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION), the wide binaries of Gaia in Banik et al.'s reduction (FAIL, 10.9σ) and in Chae's (TENSION, 4.7σ); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
+| firm passes identical to someone else's answer | **36** (32 run from the status quo's code, five of them new imports: the graviton mass, the orbital decay of pulsars with white-dwarf companions, the time dilation of supernovae twice; Fizeau's drag is the status quo's calculation written again and declared so; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's; the short-range law is this row's own calculation from P7 and its answer, zero, is the status quo's) |
+| consequences of the model's own postulates that fail | **5** counted (three Bell tests, the GHZ test, and the Sun's quadrupole in the Galaxy's field, 7.6σ); shown and not counted: delayed choice, light from one emitter behind a beam splitter (antibunching), one lensing reduction (FAIL) and another (TENSION), the wide binaries of Gaia in Banik et al.'s reduction (FAIL, 10.9σ) and in Chae's (TENSION, 4.7σ); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
 
-On the results now on this machine (the lead's run of this row on 2026-12-15 between 20:24 and
-20:30 PST, without probes, and the three cells above) the ledger prints at 20:34 PST: 101 counted evals with a result, 41
-answered, 31 firm passes, none of them the model's own, 5 counted FAILs, one of them (the quadrupole)
-from this directory's code. The rest of this page keeps the numbers of the earlier run of 90.
+The five firm passes gained since the run of 101 counted evals (31 firm passes) are four imports and
+one twin: none is evidence for the model. The rest of this page keeps the numbers of the earlier run
+of 90 counted evals where it says so.
 
 Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
 answered with imported postulates or borrowed fits are dark; one shown cell of its own went from a
@@ -190,12 +195,14 @@ length) and couples to matter with gravitational strength, so the potential of a
 
     Φ(r) = −(G m / r) [1 + (1/3) e^(−r/λ)],   λ = 1/M = √6 ℓ
 
-(Stelle 1978 for the R² term; the coefficient 1/3 is from memory and is the textbook result for every
-f(R) action, not this row's). A Yukawa term of strength **+1/3** is therefore a consequence of P7.
+(Stelle 1978 for the R² term, cited from memory; the textbook result for every f(R) action, not this
+row's. When this paragraph was first committed the 1/3 was from memory; the five-step chain from the
+field equations is now written out in `modules/short_range.py` and gives the same number). A Yukawa term of strength **+1/3** is therefore a consequence of P7.
 Its range follows from numbers the row already carries, with no new parameter:
 
 - During inflation on the R² plateau the expansion rate is H = (M c/2)(1 − 1/x) (Einstein frame, slow
-  roll; x is the field variable of `modules/cosmology.py`), so M sets the rate.
+  roll; x is the field variable of `modules/cosmology.py`; the height of Starobinsky's plateau is
+  taken from memory), so M sets the rate.
 - The scale k = 0.05/Mpc left the horizon N e-folds before the end of inflation (N = 55 ± 5, the
   postulated number behind the tilt). If the medium reheats at once into the radiation seen today
   (density from T_cmb and N_eff, diluting as a⁻⁴), then k = a H at the exit gives
@@ -203,7 +210,9 @@ Its range follows from numbers the row already carries, with no new parameter:
       M c = 2 k² c² e^(2N) (1 − 1/x_end) / [√x_end (1 − 1/x)² √Ω_r H₀],   x_end = 1 + 2/√3.
 
 - Numbers: M c = 5.0 × 10³⁶ s⁻¹, **λ = 6.0 × 10⁻²⁹ m** (ℓ = 2.5 × 10⁻²⁹ m) for N = 55; each e-fold is
-  a factor e² = 7.4, so N = 50 to 60 gives λ = 1.3 × 10⁻²⁴ m to 2.7 × 10⁻³³ m. The spread of N is the
+  a factor e² = 7.4, so N = 50 to 60 gives λ = 1.3 × 10⁻²⁴ m to 2.7 × 10⁻³³ m. That is nine orders of
+  magnitude and it is not an error: the scale enters N logarithmically, so N fixes the scale
+  exponentially, and a number postulated to ±5 leaves e^(±10) in λ. The spread of N is the
   reheating history, which the row does not compute; instant reheating, the neglect of any change in
   the number of radiation species, and the order-one factors at the end of slow roll are all inside
   it. The usual way to fix M, from the measured amplitude of the primordial spectrum, needs ħ and a
@@ -216,6 +225,10 @@ zero. At the smallest separation of the experiments, 52 µm, the term itself is 
 that is 10^(−3.8 × 10²³) of Newton's force (10^(−1.7 × 10¹⁹) at N = 50). The cell is the row's own
 calculation (`modules/short_range.py`), it is the only place where P7 reaches a laboratory, and it
 cannot be told from general relativity by any experiment on a bench: a pass by distance, not a test.
+The verdict does not depend on the 1/3: any strength of order one with a range
+of 10⁻²⁴ m or less is zero at 40 µm (at 38.6 µm the term is of order e^(−3 × 10¹⁹) at the longest range
+of the band, N = 50).
+**Run after that commit (21:03 PST): 0 at both ranges, PASS, χ² = 0, identical to the status quo's answer.**
 The module answers 1/3 if asked at a range below its λ; no eval on this board does.
 
 **Removed at 0.5:** P8 (Dirac's equation), P9 (the electromagnetic field and its zero-point
@@ -293,6 +306,10 @@ from every published row's. The status column is the manifest's.
 | `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | = `starobinsky-inflation`; this directory's code | P7 |
 | `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*`, among them `galaxies/kmos3d-peak-speed` (through `galaxy.tully_fisher`, unchanged) | postulated; the law was fitted to SPARC by its authors | **own** (MOND's function with a₀ from Λ) | P5, P6 |
 | `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | = status quo and every metric theory (the ratio is 1) | P1–P4 |
+| `gravity.yukawa_strength` | `gravity/short-range-inverse-square` | derived given N | **own** calculation: P7's Yukawa term, strength 1/3, range 6.0 × 10⁻²⁹ m (1.3 × 10⁻²⁴ to 2.7 × 10⁻³³ m for N = 50 to 60). The answer at the ranges asked is 0, = status quo: a pass by distance | P7 |
+| `gw.dispersion_amplitude`, `binary.orbital_decay_from_masses` | `dynamics/gw-graviton-mass`, `dynamics/pulsar-white-dwarf-orbital-decay` | derived | = status quo, borrowed: imports, not results (P7's scalar leaves the tensor waves alone and is too heavy to be radiated by an orbit) | P1–P4 |
+| `cosmo.time_dilation` | `cosmology/supernova-time-dilation`, `cosmology/supernova-spectral-aging` | derived | = status quo, borrowed: an import (null rays of the Robertson–Walker metric) | P1–P5 |
+| `cosmo.surface_brightness_dimming` | `cosmology/tolman-surface-brightness` (shown) | derived | = status quo, borrowed. The (1 + z)⁴ law is the metric's; the fading of the stars is not computed by the lender or by this row: the midpoint the eval offers is taken unchanged and sets the verdict | P1–P5 |
 | `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation` | `quantum/*` | derived (Bell's theorem cited) | = `local-hidden-variables`, borrowed; **FAIL** | P1–P5, free settings |
 | `photon.delayed_choice_interferometer` | `quantum/delayed-choice-single-photon-2006` | derived | = `semiclassical-radiation`; this directory's code; **FAIL** | P4 |
 | `photon.pulsed_coincidence_ratio` | `quantum/photon-antibunching-quantum-dot` (shown); `quantum/hong-ou-mandel-quantum-dot` declined (P1–P7 have no emitter and fix no phase between successive pulses; with unrelated phases a classical wave gives 1/2, which would fail) | derived | = `semiclassical-radiation`, borrowed; **FAIL** | P4 |
@@ -303,14 +320,21 @@ from every published row's. The status column is the manifest's.
 | `nucleus.*`, `nn.np_total_cross_section` | `nuclear/*`, alpha decay | — | out of scope: no nuclear scale can be made of G, Λ and ℓ (0.4 borrowed the liquid drop) | — |
 | everything in `particle/*` | | — | out of scope: no quantum field, weak interaction, colour or spectrum | — |
 | `phase.coexistence_slope`, `fluid.sound_speed`, `gas.sound_speed`, Brownian motion, a glass, a superfluid | `matter/*`, `mechanics/sound-speed-air` | — | out of scope: thermodynamics and molecules are not made of these postulates (0.4 borrowed two identities) | — |
+| `constants.alpha_drift`, `matter.net_charge`, `hall.plateau_resistance_difference`, `gas.refractivity`, `gas.refractivity_extrapolation`, `dielectric.*` | `lorentz/fine-structure-drift`, `particle/neutrality-of-matter-sf6`, `electromagnetism/quantum-hall-graphene-gaas-2011`, four optics evals of `matter/*` | — | out of scope: no electric charge, so no α whose drift could be stated, no statement that the charges of matter cancel, no carriers, no bound charges that refract. "No drift" and "neutral" would be the status quo's answers, not consequences of P1–P7 | — |
+| `collapse.spontaneous_radiation_counts` | `quantum/collapse-radiation-gran-sasso` | — | out of scope: no wave function, no collapse, no charged matter that could radiate. "No spontaneous radiation" would be quantum mechanics' answer | — |
+| `proton.decay_signal_events`, `muonic_atom.lamb_shift` | `particle/proton-decay-superkamiokande`, three muonic-atom evals of `atomic/*` | — | out of scope: no proton and no particle spectrum (the decay is neither forbidden nor predicted); no ħ, charge or spin | — |
+| `cosmo.primordial_helium`, `cmb.monopole_spectrum` | `cross/primordial-helium`, `cosmology/cmb-spectrum-firas` | — | out of scope: an expansion history and no nuclei, weak interaction or neutron; Planck's law needs a quantum of light (the cooling of the radiation is borrowed, its spectrum is not claimed) | — |
+| `matterwave.newton_constant` | `cross/big-g-matter-wave` | — | out of scope: the pull is gravity, which the model has, read as the phase of a matter wave, which it has not. A second cross-sector question it cannot answer | — |
+| `cosmo.surface_brightness_matched_pairs` | `cosmology/tolman-uv-surface-brightness` (shown) | — | out of scope: needs the size evolution of disc galaxies, which is galaxy formation (the status quo declines for the same reason) | — |
 | `star.white_dwarf_radius` | `cross/white-dwarf-mass-radius` (a slot without data) | — | out of scope: gravity and no quantum matter. The board's first cross-sector question, and the model cannot answer it. | — |
 
 Why static fields spread in three dimensions (the question `electromagnetism/inverse-square-*` puts
 to a "4D" medium): P1 makes one of the four directions time-like, so a static field fills three. The
 model's own static field, gravity, is then inverse-square at second-gradient order (tested by
-`gravity/*` and the two mechanics cells); P7 adds a Yukawa term of range about ℓ, which is far below any
-measured distance if ℓ is what the primordial amplitude would require (an estimate from memory; the
-amplitude is not scored here and ℓ is not computed). For electric charges the
+`gravity/*` and the two mechanics cells); P7 adds a Yukawa term of strength 1/3 and range √6 ℓ = 6.0 × 10⁻²⁹ m,
+computed from the e-folds behind the tilt and answered on `gravity/short-range-inverse-square` (see
+"P7 in the laboratory" under the postulates; up to 2026-12-15 21:03 PST this paragraph gave only an
+estimate from memory and ℓ was not computed). For electric charges the
 model has no answer because it has no charge.
 
 ## Honest accounting
@@ -339,7 +363,11 @@ model has no answer because it has no charge.
   tie of a₀ to Λ, which costs fit quality (Known failures, items 3 and 4), and the conservation
   budget, which is untested.
 - **P7 is Starobinsky's inflation**, reached as the next order of the medium's action. Its cell is
-  identical to the row `starobinsky-inflation` and is not this model's own.
+  identical to the row `starobinsky-inflation` and is not this model's own. Its one consequence in a
+  laboratory, the Yukawa term, is computed here and is unobservable: its range is 24 orders of
+  magnitude below the ranges the torsion balances test, so the cell is a twin of the status quo's
+  zero. The range rests on one assumption beyond the postulates (instant reheating
+  into today's radiation), inside the spread of N.
 - **The model consumes** c, G, the parsec, the day and year, T_cmb, ħ and k_B (the black-body law
   above) and four particle masses (the compositions of the free-fall test bodies, in the borrowed
   module). It derives none of them.
@@ -432,7 +460,8 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
    are item 5. (Since then a fortieth answer of its own code was added, and it fails: item 10.)
 7. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM background
    (`cosmology/shoes-distance-ladder`: TENSION, χ²/dof 5.94).
-8. **Out of scope, scored zero:** 51 of 90 counted evals: all of `atomic/*`, `nuclear/*`,
+8. **Out of scope, scored zero:** 59 of the 105 counted evals at 21:05 PST on 2026-12-15 (51 of 90 at
+   the earlier run): all of `atomic/*`, `nuclear/*`,
    `particle/*`, most of `electromagnetism/*` and `radiation/*`, bulk matter, the white dwarf, Λ
    itself, Cavendish's density. At 0.4 sixteen of these cells were answered with imported postulates or
    borrowed fits: fourteen failed strictly (seven of them counted) and two, not counted, were the
@@ -463,6 +492,23 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
     (`quantum/photon-antibunching-quantum-dot`, an uncounted eval). A shown FAIL; the counted tallies above do not change.
 
 ## Changelog
+
+**0.5, the board grew: every eval answered or declined in words (2026-12-15, 21:00 to 21:30 PST; no
+version change, no parameter).** About twenty evals had landed since the row's last maintainer left,
+and the row read "not implemented" on 19 observables. Now: (1) **P7 in the laboratory.** The R² term's
+Yukawa correction to Newton's law (strength 1/3, range 6.0 × 10⁻²⁹ m from the e-folds behind the
+tilt) was stated with its expected answer in commit effc633, before any code or run; the cell
+(`modules/short_range.py`, this row's own calculation) then answered 0 and passed, as the status quo
+does. ℓ is no longer "a free constant that no cell uses". One assumption was added and is declared:
+instant reheating into today's radiation. (2) **Four imports**, declared borrowed from the status quo:
+the graviton mass, the orbital decay of pulsars with white-dwarf companions, cosmological time
+dilation (two evals), Tolman's surface brightness (shown). (3) **Fourteen observables declined** with
+reasons in the row's words (the table above); none answered as a twin of a null result. Counted
+evals answered 41 of 101 → 46 of 105; firm passes 31 → 36 (33 from borrowed code or a declared copy,
+3 from this directory's code, **0** not identical to a published row's answer); counted FAILs 5,
+unchanged. Description length 132,567 → 146,039 bits: +9,048 of its own (the Yukawa module, and
+the reasons for declining, which are charged) and +4,424 borrowed. A stale result of an eval no
+longer on the board is now left out by `derivations/ledger.py`.
 
 **0.5, P6 inside the Galaxy's field (2026-12-15, 20:29 to 20:35 PST; no version change, no knob).**
 Two reviewer findings. The row now states that **g**_N in P6 is the total Newtonian field of visible

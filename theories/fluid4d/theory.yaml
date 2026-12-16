@@ -35,7 +35,7 @@ claims:
   unseen:
     - {name: "the medium's conserved excitation, the one dark component (Omega_m fitted, less the baryon density the cosmology evals supply)", share_of_energy_budget: 0.248}
     - {name: "the medium's equilibrium tension Lambda (1 - Omega_m, fitted)", share_of_energy_budget: 0.705}
-    - {name: "the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum", share_of_energy_budget: null}
+    - {name: "the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum; its Yukawa term in Newton's law has a range of 6e-29 m (1.3e-24 to 2.7e-33 m over the postulated e-folds) and is not observable on any bench", share_of_energy_budget: null}
   untested_predictions:
     - >
       The dark component is conserved, so a galaxy's halo is gathered from its surroundings: the lensing
@@ -57,6 +57,11 @@ claims:
       to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07).  Decided by mass
       profiles of clusters with their gas masses.  Expected to FAIL: MOND-like laws are known to fall short
       in clusters (literature, from memory; no cluster data on this machine).
+    - >
+      Newton's law gains a Yukawa term of strength 1/3 and range 6e-29 m (P7; modules/short_range.py).
+      This is every R^2 action's term with Starobinsky's scale, not this model's own, and no measurement
+      in prospect decides it: torsion balances reach 4e-5 m (gravity/short-range-inverse-square, where
+      the row's answer is zero).
     - >
       Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50).
       This is Starobinsky's prediction, not this model's own.  Decided by B-mode polarization of the

@@ -79,9 +79,12 @@ def twins_of(score, eval_file):
     return sorted(same)
 
 
-rows, versions = [], {}
+rows, versions, stale = [], {}, []
 for file in sorted(glob.glob(str(paths.ROOT / "results" / name / "*.json"))):
     cell = json.load(open(file))
+    if cell["eval"] not in counted:          # a result left behind by an eval that is no longer on the board
+        stale.append(cell["eval"])
+        continue
     versions[cell.get("theory_version")] = versions.get(cell.get("theory_version"), 0) + 1
     score = (cell.get("score") or {}).get("all") or {}
     verdict = score.get("verdict") if score.get("answered") else "OUT OF SCOPE"
@@ -98,6 +101,10 @@ for row in rows:
     close = "" if row[6] is None else f"{100 * row[6]:.0f}%"
     twin = ("  = " + ", ".join(row[8][:4]) + (" ..." if len(row[8]) > 4 else "")) if row[8] else ""
     print(f"  {row[0]:48s} {row[1]:13s} {'counted' if row[4] else 'shown  '} {'imported' if row[3] else 'own code'} {close:>5s} {chi:18s} {row[7]}{twin}")
+if stale:
+    print("left out, results of evals no longer on the board:", stale)
+print("evals on the board:", len(counted), "| counted:", sum(counted.values()), "| with a result of this row:", len(rows),
+      "| counted with no result (skipped for want of data):", sorted(set(key for key, value in counted.items() if value) - set(row[0] for row in rows)))
 tally = [row for row in rows if row[4]]
 print("counted evals run:", len(tally), "| answered:", sum(row[1] != "OUT OF SCOPE" for row in tally),
       "| firm passes:", sum(row[2] for row in tally),

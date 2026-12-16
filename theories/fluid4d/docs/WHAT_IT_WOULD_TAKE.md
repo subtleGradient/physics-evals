@@ -49,6 +49,19 @@ core (README, "P6 inside a galaxy's field" and Known failures, item 10).
 | `matter` (shown) | 0 counted; 5 shown, 0 answered | **D** | Thermodynamics and the quantum mechanics of molecules and condensates. The thermodynamic identities are true in any theory and were never this model's. |
 | `cross/white-dwarf-mass-radius` (a slot, no data) | | **D** | Degenerate electrons. The one question on the board that needs two sectors in one calculation, and the model has one of the two. |
 
+*Added 2026-12-15, 21:10 PST: the board now has 105 counted evals, 46 answered; the table and the
+tally below are of the 90. Among the counted evals that came since, the row answers the Sun's
+quadrupole (its own FAIL), four imports of general relativity's and the Robertson–Walker metric's
+results (the graviton mass, the decay of pulsar–white-dwarf orbits, the time dilation of supernovae
+twice) and the short-range law (its own calculation from P7, a twin of the status quo's zero because
+the Yukawa term's range is 6 × 10⁻²⁹ m); it declines nine, all **D**: the drift of α, the neutrality
+of matter, the quantum Hall resistance, proton decay, the muonic Lamb shift, spontaneous radiation,
+primordial helium, the FIRAS spectrum and big G by matter waves. Three of the nine are cross-sector
+questions (gravity with matter waves; expansion with nuclear and weak reactions; thermal radiation
+with the quantum): the kind the board was built to ask, and the model has one sector of each.
+Nothing in this addition could become the model's own: the only new cell it computes itself is
+unobservable by 24 orders of magnitude.*
+
 Tally of the 90 counted evals. Answered, 39: **A**, of which 36 are twins or run from borrowed code
 (the four Bell and GHZ cells among them: answered with the local bounds, and failed) and 3 are the
 model's own and marginal. Not answered, 51: **B** none that survives a look; **C** 2 (the

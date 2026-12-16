@@ -1,14 +1,25 @@
 """P7 in the laboratory: the Yukawa term of the medium's breathing mode.  This row's own calculation.
 
-P7 adds l^2 R^2 to the action density R.  Its scalar mode has mass M = 1/(sqrt(6) l) (inverse length) and
-couples to matter with gravitational strength, so the potential of a point mass is
+P7 adds l^2 R^2 to the action density R; write it f(R) = R + R^2 / (6 M^2), M = 1/(sqrt(6) l), an inverse
+length.  Chain for the static weak field (c = 1, kappa = 8 pi G, metric -(1 + 2 Phi) dt^2 + (1 - 2 Psi) dx^2):
 
-    Phi(r) = -(G m / r) [1 + (1/3) exp(-r / lambda)],    lambda = 1/M = sqrt(6) l
+  1. Field equations of an f(R) action:  f' R_mn - f g_mn / 2 - D_m D_n f' + g_mn box f' = kappa T_mn.
+  2. Their trace, with f' = 1 + R / (3 M^2):  (box - M^2) R = kappa M^2 T.  The curvature scalar is a field of
+     mass M, sourced by matter: this is the breathing mode.
+  3. A point mass m at rest (T = -m delta):  R = 2 G m M^2 exp(-M r) / r.
+  4. The time-time equation to first order, with R_00 = laplacian(Phi) and f' - 1 = R / (3 M^2):
+     laplacian(Phi) = kappa rho - R / 2 + laplacian(R) / (3 M^2) = (2/3) kappa rho - R / 6     (step 2 used).
+  5. Try Phi = -(G m / r) [A + B exp(-M r)], using laplacian(exp(-M r) / r) = M^2 exp(-M r) / r - 4 pi delta:
+     the delta terms give A + B = 4/3 and the exponential terms give B = 1/3, so A = 1.
 
-(Stelle 1978; the 1/3 is from memory and is the textbook coefficient of every f(R) action).
+    Phi(r) = -(G m / r) [1 + (1/3) exp(-r / lambda)],    lambda = 1/M = sqrt(6) l.
+
+The G measured at large distance is the G of the action, and the Yukawa term has strength +1/3 whatever M is.
+This is the known result for an R^2 term (Stelle 1978, cited from memory; the chain above does not rest on it).
 
 The range, from numbers the row already carries (no new parameter).  On the R^2 plateau the expansion rate
-is H = (M c / 2)(1 - 1/x), x the field variable of modules/cosmology.py (Einstein frame, slow roll).  The
+is H = (M c / 2)(1 - 1/x), x the field variable of modules/cosmology.py (Einstein frame, slow roll; the height
+of the plateau, V0 = (3/4) M^2 / (8 pi G), is Starobinsky's and is taken from memory, not rederived).  The
 scale k left the horizon (k c = a H) N e-folds before the end of inflation, and N is the postulated number
 behind the tilt.  If the medium then reheats at once into the radiation seen today (Omega_r from T_cmb and
 N_eff, diluting as a^-4), the scale factor at the end is a_end = Omega_r^(1/4) (H0 / H_end)^(1/2), with
@@ -32,7 +43,7 @@ import sys
 from pe_cosmology import blackbody_density_parameter, neutrino_to_photon_density
 from pe_theory import observable
 
-STRENGTH = 1.0 / 3.0                 # of the scalar of an R^2 term, in units of Newton's potential (from memory)
+STRENGTH = 1.0 / 3.0                 # step 5 above: the scalar of an R^2 term, in units of Newton's potential
 REFERENCE_PIVOT_PER_MPC = 0.05       # the scale whose exit the e-folds are counted from (modules/cosmology.py)
 
 
