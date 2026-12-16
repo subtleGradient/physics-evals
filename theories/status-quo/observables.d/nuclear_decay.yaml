@@ -28,13 +28,17 @@ observables:
            "the alpha particle is taken to exist inside the nucleus and to strike the barrier v / 2R times a second"]
     approximation: >
       a sharp radius rule in place of the nuclear potential; formation probability of the alpha particle taken
-      as 1; no deformation, no decays to excited states, no electron screening.  Right to about a decade,
-      not to the few percent of the measurements; the strict verdict is expected to FAIL.
+      as 1; no deformation, no decays to excited states, no electron screening.  Not right to the few
+      percent of the measurements; the strict verdict is expected to FAIL.
     note: >
       No number is fitted to alpha decay.  The stated sigma is the change of the answer when the radius moves
       by the stated error of the charge-radius formula (0.027 fm rms, times sqrt(5/3)); it was fixed before the
       answers were compared with the data and covers the radius formula only, not the formation probability
-      and not the choice of the rule itself.  Abstains where the charge-radius formula does (daughter below A = 17).
+      and not the choice of the rule itself.  First run (all 133 cases): half-lives too short by 1.1 decades on
+      average (a factor of 13) with a scatter of 0.4 decades about that; the stated verdict FAILS, as it should
+      for an error that covers the radius formula alone.  Nothing was changed after that run except a factor
+      of 2 in the Gamow exponent that the first commit had dropped in the algebra (G = sqrt(2mQ) b / hbar ...).
+      Abstains where the charge-radius formula does (daughter below A = 17).
   nucleus.magnetic_moment:
     status: derived
     module: modules/nuclear_decay.py
@@ -45,4 +49,8 @@ observables:
       no deformation.  The consensus calculations (shell model with effective g-factors; ab initio with
       two-body currents for light nuclei) are not implemented.  No uncertainty is stated, because what is left
       out cannot be estimated inside the single-particle picture; the strict verdict is expected to FAIL.
-    note: "J and parity (inputs) fix the orbit; no shell order and no fitted number is used.  Abstains for even A."
+    note: >
+      J and parity (inputs) fix the orbit; no shell order and no fitted number is used.  Abstains for even A.
+      Its closeness on nuclear/magnetic-moments-odd-a is 19 percent against 15 percent for answering zero and
+      18.5 for two made-up constants (review/r3e_schmidt.py): the free-nucleon single-particle value is no
+      better than a constant there, and the eval is shown, not counted.

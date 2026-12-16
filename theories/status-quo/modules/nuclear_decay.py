@@ -6,7 +6,8 @@ with the WKB probability exp(-2G),
 
     G = (1/hbar) * integral from R to b of sqrt(2 m (V(r) - Q)) dr,     V(r) = 2 Z_d e^2 / (4 pi epsilon_0 r),
     b = 2 Z_d e^2 / (4 pi epsilon_0 Q),
-    G = (2 Z_d e^2 / (4 pi epsilon_0 hbar v)) * (arccos(sqrt(x)) - sqrt(x (1 - x))),     x = R / b,
+    G = (sqrt(2 m Q) b / hbar) * (arccos(sqrt(x)) - sqrt(x (1 - x))),     x = R / b,
+    (sqrt(2 m Q) b / hbar = 2 * [2 Z_d e^2 / (4 pi epsilon_0)] / (hbar v); for R -> 0, 2G = 2 pi * 2 Z_d alpha c / v)
 
 with m the reduced mass, v = sqrt(2 Q / m) and T = ln 2 / ((v / 2R) exp(-2G)).  The integral is exact for a
 Coulomb barrier that ends at R.
@@ -68,7 +69,7 @@ def log10_half_life(z_daughter, a_daughter, q_mev, radius_fm, ctx):
     x = radius * energy / coulomb                                                      # R / b
     if x >= 1.0:
         raise Abstain("the decay energy is above the Coulomb barrier at the touching radius: no tunnelling, not a decay with a half-life")
-    gamow = coulomb / (c["hbar"] * speed) * (math.acos(math.sqrt(x)) - math.sqrt(x * (1.0 - x)))
+    gamow = 2.0 * coulomb / (c["hbar"] * speed) * (math.acos(math.sqrt(x)) - math.sqrt(x * (1.0 - x)))      # sqrt(2 m Q) b / hbar = 2 k / (hbar v)
     return math.log10(math.log(2.0) * 2.0 * radius / speed) + 2.0 * gamow / math.log(10.0)
 
 
