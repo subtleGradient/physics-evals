@@ -16,6 +16,6 @@ from the Planck 2018 parameters paper in `35_reference-pdfs-3`.
 - Files added later in the session are listed in their own header comments.
 - `claims.yaml`: statements and numbers quoted in the theory manifests and READMEs of the rows causal-sets,
   causal-dynamical-triangulations, twistor-string, e8-lisi, conformal-cyclic-cosmology, noncommutative-geometry-sm,
-  string-theory, loop-quantum-gravity, asymptotic-safety, su5-gut and susy-gut (87 strings from 29 PDFs). None is the
+  string-theory, loop-quantum-gravity, asymptotic-safety, su5-gut and susy-gut (90 strings from 30 PDFs). None is the
   target of an eval. For the two-column papers (arXiv:1808.01740, arXiv:0912.0208) the printed strings are fragments
   that lie within one column, because `pdftotext -layout` interleaves the columns.

@@ -43,7 +43,8 @@ critical density, with the spread of the distribution (27) as its stated uncerta
 - **A known problem the eval does not see.** A cosmological term that fluctuates in time should also fluctuate
   from place to place, and the review says such fluctuations across the microwave sky are "strongly constrained"
   (p.70). The 2018 test paper fits a phenomenological model with two more parameters to CMB and BAO data and finds
-  fits as good as ΛCDM's; it also needs a particular realisation of a random history, and nothing here scores it.
+  a fit as good as ΛCDM's (χ² of 11335.2 against 11334.6, its Table 1, p.9); it also needs a particular realisation of
+  a random history, chosen by the fit, and nothing here scores it.
 - The cell is `stated: false`: the sources print an order of magnitude, and the number with its coefficient is
   our evaluation.
 

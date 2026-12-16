@@ -44,7 +44,7 @@ The paper's λ(M_Z) ≈ 0.241 is reproduced only when the top Yukawa coupling in
 | particle/higgs-mass | 169.5 ± 1.2 GeV | 125.20 ± 0.11 GeV | FAIL (41 sigma with the row's own uncertainty) |
 | particle/gauge-coupling-unification | α_s(M_Z) = 0.071 | 0.1180 ± 0.0009 | FAIL |
 | particle/proton-lifetime (not counted) | zero | limits | PASS, the status quo's answer |
-| particle/top-mass | refused: the row consumes m_t | 172.56 ± 0.31 GeV | see below |
+| particle/top-mass, particle/w-mass | refused: the row consumes m_t and m_W | | see below for the top |
 
 **The Higgs mass is a prediction in the strict sense**: printed in 2006. The Tevatron excluded a Standard Model
 Higgs boson of exactly 170 GeV at 95% confidence in August 2008 (arXiv:0808.0534, p.1: observed limits of 1.2,

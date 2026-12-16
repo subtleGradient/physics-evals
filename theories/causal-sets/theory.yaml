@@ -29,7 +29,7 @@ parameters:
 invokes:
   - {what: "discrete elements of space-time at the Planck scale, ordered by causality", share_of_cosmic_energy: null, note: "arXiv:1903.11544 p.1; not observed"}
   - {what: "a cosmological term that fluctuates about zero and is always comparable to the critical density ('everpresent Lambda')", share_of_cosmic_energy: 0.68, note: "astro-ph/0209274 Eq. (2); today's share is the observed dark energy, Planck 2018 Omega_Lambda = 0.6847 (data/qg-programmes/dark_energy_density.yaml)"}
-  - {what: "cold dark matter, kept in the cosmological fits of the model", share_of_cosmic_energy: null, note: "arXiv:1703.06265 fits the standard matter content with a stochastic dark energy; the review (p.6, p.68) mentions a proposal for dark matter from the non-local d'Alembertian, not a settled statement"}
+  - {what: "cold dark matter, kept in the cosmological fits of the model", share_of_cosmic_energy: null, note: "arXiv:1703.06265 keeps the standard matter content ('Since dark matter was cold', p.11; Table 1, p.9) and replaces only the dark energy; the review (p.6, p.68) mentions a proposal for dark matter from the non-local d'Alembertian, not a settled statement"}
 stances:
   quantum_gravity: {value: addressed, because: "arXiv:1903.11544 p.1: an approach to quantum gravity in which the causal structure poset replaces the continuum"}
   determinism: {value: stochastic, because: "arXiv:1903.11544 p.5: classical sequential growth is a stochastic process and the quantum dynamics is a quantum measure; the cosmological term is a random function of time (astro-ph/0209274 Eq. 5)"}

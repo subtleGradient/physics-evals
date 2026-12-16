@@ -207,3 +207,10 @@ crit__physics_0102051:
   numbers:
     no_predictions: {value: quote, printed: "it makes no predictions whatsoever", page: 2}
     divergent: {value: quote, printed: "divergent series", page: 1}
+
+test__1703_06265:
+  pdf: 04a_arxiv-quantum-gravity-programs/causal-sets/test__1703.06265.pdf
+  numbers:
+    cold_dark_matter: {value: quote, printed: "Since dark matter was cold", page: 11}
+    chi2_lcdm: {value: 11334.6, digits: "11334.6", printed: "11334.6 11335.2 Table 1", page: 9}
+    chi2_everpresent: {value: 11335.2, digits: "11335.2", printed: "11334.6 11335.2 Table 1", page: 9}
