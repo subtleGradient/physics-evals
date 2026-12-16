@@ -31,6 +31,9 @@ observables:
     status: lookup
     module: modules/nuclear.py
     note: 8 printed values around 16O and 40Ca; otherwise differences of two table entries
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The result tables of the Nuclear Geometry monograph: a statement about nuclei and nothing else (README.md).
+scope: [nuclear]
 references:
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1398-L1406
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L901-L930

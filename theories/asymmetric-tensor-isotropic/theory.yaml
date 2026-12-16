@@ -91,6 +91,9 @@ observables:
     note: >
       Critical impact parameter of the null geodesics of the printed metric.  The manuscripts assert the
       coordinate value r_c = 2GM/c^2 of the horizon and no shadow size.  With the isotropic matrix the areal radius is r/alpha_s and the critical impact parameter is 8 GM/c^2, against 3 sqrt(3) GM/c^2 for Schwarzschild.
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A variant of the Asymmetric Metric-Tensor extraction for the static field of one body alone: it claims the gravity pack and borrows everything else (README.md).
+scope: [gravity]
 references:
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L199-L204

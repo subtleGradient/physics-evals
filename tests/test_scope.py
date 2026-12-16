@@ -106,5 +106,17 @@ class ScopeOnTheBoard(unittest.TestCase):
         self.assertAlmostEqual(row["coverage"]["scope"], 1.0)
 
 
+class EveryTheoryDeclaresItsScope(unittest.TestCase):
+    def test_every_non_fixture_theory_declares_scope(self):
+        # A theory lands with a statement of what it claims to cover, so that 'out of scope' and 'no answer'
+        # mean different things across the whole board (docs/WRITING_A_THEORY.md).  Fixtures are exempt.
+        # theories/asymmetric-tensor is the collaborator's manifest, frozen at its commit; it keeps the default
+        # (the packs it answers) until its author declares one.  Remove it from FROZEN when that happens.
+        frozen = {"asymmetric-tensor"}
+        missing = [name for name in theory_module.discover(include_fixtures=False)
+                   if name not in frozen and scoring.declared_scope(theory_module.load_manifest(name)) is None]
+        self.assertEqual(missing, [], f"theories without a 'scope:' line in theory.yaml: {missing}")
+
+
 if __name__ == "__main__":
     unittest.main()

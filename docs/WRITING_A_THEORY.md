@@ -35,12 +35,13 @@ references:
   - https://github.com/owner/repo/blob/<commit>/path#L10-L40
 ```
 
-`scope` says what the theory claims to cover: `all`, or a list of pack names,
+`scope` is required (a unit test checks that every theory declares it) and says what the theory claims to cover: `all`, or a list of pack names,
 eval ids (shell wildcards allowed, `lorentz/gw-*`) and observable names. An
 abstention outside the scope is recorded as OUT_OF_SCOPE rather than ABSTAIN, and
 the board shows a coverage (share of the counted evals claimed, share answered).
-Without a declaration the scope is the set of packs in which the theory answers
-at least one eval. Declare it when the theory is narrower than the packs it
+(Without a declaration, which only fixtures may omit, the scope would be the set of packs in which
+the theory answers at least one eval.) State what the authors claimed, not what the implementation
+answers: a claim that is not answered is a gap and reads "no answer". Declare it narrowly when the theory is narrower than the packs it
 touches (a theory of gravity answering the gravitational-wave eval of the Lorentz
 pack does not thereby claim the light-speed evals next to it), or broader than
 what it can compute (a theory of everything that abstains on nuclei has a gap,
