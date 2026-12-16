@@ -129,8 +129,19 @@ def load_manifest(name):
     manifest.setdefault("parameters", [])
     manifest["charges"] = list(manifest.get("charges") or [])
     manifest.setdefault("observables", {})
+    # Which constants belong to which observable: those of theory.yaml itself (and of fragments that declare no
+    # observable) belong to all; those of a fragment belong to the observables that fragment declares.  A theory
+    # that predicts the W mass in one module and reads the measured W mass in another is then asked the first
+    # with the constant withheld, instead of being ruled out of the eval whole (harness/run.py).
+    manifest["_base_constants"] = list(manifest["constants"])
+    manifest["_fragment_constants"] = {}
     for fragment in sorted((directory / "observables.d").glob("*.yaml")):
         extra = yaml.safe_load(fragment.read_text(encoding="utf-8")) or {}
+        if extra.get("observables"):
+            for observable in extra["observables"]:
+                manifest["_fragment_constants"][observable] = list(extra.get("constants", []))
+        else:
+            manifest["_base_constants"] += [constant for constant in extra.get("constants", []) if constant not in manifest["_base_constants"]]
         for constant in extra.get("constants", []):
             if constant not in manifest["constants"]:
                 manifest["constants"].append(constant)

@@ -229,7 +229,17 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
         borrowed = declared.get("borrows") or []
         if borrowed:
             result["borrows"] = [borrowed] if isinstance(borrowed, str) else list(borrowed)
-        excluded = [name for name in evaluation.spec.get("forbidden_constants", []) if name in manifest["constants"]]
+        forbidden = evaluation.spec.get("forbidden_constants", [])
+        if "_base_constants" in manifest:
+            own = set(manifest["_base_constants"]) | set(manifest.get("_fragment_constants", {}).get(evaluation.observable, []))
+        else:
+            own = set(manifest["constants"])
+        excluded = [name for name in forbidden if name in own]
+        # A forbidden constant that only another fragment of the theory declares is withheld for this eval.
+        withheld = [name for name in forbidden if name in manifest["constants"] and name not in own]
+        if withheld:
+            manifest = dict(manifest, constants=[name for name in manifest["constants"] if name not in withheld])
+            result["withheld_constants"] = withheld
         if excluded:
             for case in evaluation.cases:
                 # Not an error of the theory: a quantity it takes as an input is one it does not predict.

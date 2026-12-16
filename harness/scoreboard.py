@@ -227,6 +227,13 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        if manifest.get("lookup"):
+            # The row says of itself that it is a table of measured values (an engineering code that ships them):
+            # every answer it gives is a lookup, whether or not a probe happens to catch it.
+            for eval_id in eval_ids:
+                cell = results.get((name, eval_id))
+                if cell is not None and cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
+                    cell["flags"] = sorted(set(cell.get("flags", [])) | {"lookup-like"})
         for eval_id in (manifest.get("changed_after_data") or []):
             # The theory's answer to this eval was changed after its score had been seen (the manifest says so).
             cell = results.get((name, eval_id))
@@ -359,11 +366,11 @@ def build(record=False):
                 versus["own_code_firm_unqualified"] += firm and not qualified(cell)
                 versus["own_code_firm_selected"] += firm and "selected" in cell.get("flags", [])
                 not_a_twin = relation != "identical" or row["kind"] in ("status-quo", "status-quo-part")
-                # A constant that no probe can move (or that moved under none) is not counted here for a row that is
-                # not the status quo or a part of it: a number assembled in the code passes such a question as well
-                # as a derivation does, and nothing in the harness can tell them apart.
-                unprobed = bool({"insensitive", "asserted-null"} & set(cell.get("flags", []))) and row["kind"] not in ("status-quo", "status-quo-part")
+                # A constant that no probe moved is counted apart, for every row alike: a number assembled in the code
+                # passes such a question as well as a derivation does, and nothing in the harness can tell them apart.
+                unprobed = bool({"insensitive", "asserted-null"} & set(cell.get("flags", [])))
                 versus["own_code_firm_not_identical"] += firm and not_a_twin and not unprobed
+                versus["own_code_firm_unprobed"] = versus.get("own_code_firm_unprobed", 0) + (firm and not_a_twin and unprobed)
                 if not_a_twin and score["verdict"] in ("PASS", "TENSION"):
                     pack_here = eval_id.split("/")[0]
                     own_part[pack_here] = own_part.get(pack_here, 0.0) + score["matched_bits"]

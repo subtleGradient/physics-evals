@@ -1,6 +1,7 @@
 name: lib-particle
 version: "0.1"
 kind: engineering
+lookup: true     # a table of measured values as shipped: every cell is flagged lookup-like
 libraries: [particle]
 summary: >
   particle 1.1.0 (Scikit-HEP): the Particle Data Group's table of particle properties as a Python package, the

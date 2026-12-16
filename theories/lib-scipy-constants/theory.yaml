@@ -1,6 +1,7 @@
 name: lib-scipy-constants
 version: "0.1"
 kind: engineering
+lookup: true     # a table of measured values as shipped: every cell is flagged lookup-like
 libraries: [scipy.constants]
 summary: >
   scipy.constants of SciPy 1.16.3: the CODATA 2022 recommended values of the physical constants as a Python
