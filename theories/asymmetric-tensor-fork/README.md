@@ -92,7 +92,8 @@ derivation is open, [P#L1717](https://github.com/lilalittle/asymmetric-tensor/bl
 What the fork does **not** do: it adds no fitted number (the only fitted number is still the author's K = R_h0;
 the form of F1 is declared as a fitted choice made by its authors on SPARC, and charged), it
 does not touch the nuclear sector (out of scope, as in the extraction), it does not derive F1 from
-a Lagrangian of the medium, and since 0.2 it borrows no other theory's calculation.
+a Lagrangian of the medium, and since 0.2 it runs no other theory's code. (It does carry two imports from the
+MOND literature, F1 and F7, written out in its own modules, declared and charged.)
 
 ## What the manuscripts give as dynamics
 
@@ -276,7 +277,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | particle/total-cross-section-pp | — | — | out of scope |  |  |
 | particle/w-mass | — | — | out of scope |  |  |
 
-## What is the fork's own (nothing is borrowed since 0.2)
+## What is the fork's own (no other theory's code is run since 0.2; F1 and F7 are imports from the MOND literature)
 
 - **Kept from the author, unchanged**: the six static-gravity tests (geodetic part of the gyroscope included), the
   four null tests, the speed of gravitational waves, the scalar polarization of gravitational waves (FAILS),
@@ -293,8 +294,14 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
   component of his eq. 29. The last two are Einstein's linear equation under the author's name and are marked
   `same_physics_as: status-quo`.
 - **The fork's departures**: the galaxies pack (F1, F3; the form of F1 is McGaugh, Lelli and Schombert's and the
-  SPARC cells are in-sample for it), the solar-system excess (F1), hydrogen and the one- and two-electron ions
-  (F4), BAO (F6; equal to `rh-ct` and `tired-light`).
+  SPARC cells are in-sample for it), the solar-system excess (F1), Saturn's quadrupole and the wide binaries
+  (F7, Milgrom's field equation; the counted cell FAILS), hydrogen and the one- and two-electron ions
+  (F4), BAO (F6; equal to `rh-ct` and `tired-light`), the surface-brightness exponent (a consequence of F6).
+- **Answered from printed statements on 15 December** (twins of the status quo, nothing added): the stretch of
+  supernova light curves (the printed decomposition of the redshift), the absence of dispersion of light and of
+  gravitational waves (the printed wave operator), the inverse-square law at short range (the printed
+  fourth-order equation, whose correction has a range of 10⁻²⁷ m for a kilogram), the neutrality of matter (the
+  printed \|Q_p + Q_e\| = 0), and the Hall resistance (the printed R_K = Z₀/2α; read off the formula, flagged).
 - **Not answered because the manuscripts give no equation for it**: the periastron advance of two comparable
   masses and the masses of PSR B1913+16 that depend on it, the preferred-frame coefficients α₂ and ξ, the
   temperature of the background radiation at redshift z, the fall of gravitational self-energy (Nordtvedt), and
@@ -443,7 +450,7 @@ What the table says, and what it does not:
    relation of the same galaxies in the same range of accelerations. So the fork's SPARC passes are F1's, which
    is to say McGaugh's function, and nothing of the model's except a0.
 3. **Why the scored row keeps F1** (the reviewer's ruling of 15 December, which the lead adopted after first
-   ruling the other way on my proposal). The row was defined as the author's statements plus four declared
+   ruling the other way on my proposal). The row was defined (at 19:56 on 15 December) as the author's statements plus four declared
    repairs before this table existed. Any change of the galaxy law made now is made knowing its outcome on all
    of these evals; flagging the cell would hide it from one counter and would not make the choice blind. The
    switch would also have shown a firm pass on KiDS for a law that the binned SPARC relation excludes at ten
