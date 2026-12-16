@@ -84,3 +84,8 @@ No mismatch was found.
 | verlinde-emergent: a0 = cH0/6, regime Σ < a0/8πG, the two 2017 tests | agree with the reviewer's memory of Verlinde 2016, Lelli et al. 2017, Pardo 2017 |
 | superfluid-dark-matter: m = 0.6 eV, Λ = 0.2 meV, a0 = α³Λ²/M_Pl with α = 2.5, P = ρ³/(12Λ²m⁶) | agree with the reviewer's memory of Berezhiani & Khoury 2015 (α ≈ 0.86 (Λ/meV)^(−2/3) = 2.5) |
 | chaplygin-gas, rh-ct, polarizable-vacuum: citations and the exponential metric | citations as remembered by the reviewer; the exponential metric's shadow is 2e/(3√3) = 1.046 of Schwarzschild's, as the commit says |
+| *(second session, entered by the lead, not yet checked by a reviewer)* mog: α = 8.89, μ = 0.042 kpc⁻¹ (Moffat & Rahvar 2013) | from the helper's memory; the README and manifest say so; the reviewer html-board agreed from its own memory |
+| *(lead)* conformal-gravity: γ* = 5.42e-41 cm⁻¹, γ₀ = 3.06e-30 cm⁻¹, κ = 9.54e-54 cm⁻² (Mannheim & O'Brien 2011/2012) | from the helper's memory; the README says so |
+| *(lead)* loop-quantum-gravity: ξ = 1 linear dispersion (Gambini & Pullin 1999; Amelino-Camelia 1998); Abdo 2009's E_QG > 1.2 E_Pl | the Abdo and Vasileiou PDFs are on this machine (evals/lorentz/vacuum-dispersion-grb); the 1998-1999 readings are from memory |
+| *(lead)* tribimaximal: sin²θ₁₂ = 1/3, sin²θ₂₃ = 1/2, θ₁₃ = 0 (Harrison, Perkins & Scott 2002) | from memory; the pattern is exact numbers, the citation is the part to check |
+| *(lead)* NuFIT 6.0 Table 1 (data/nufit-6.0/table1.yaml) | typed from the PDF on this machine; all 18 numbers found in its text by data/nufit-6.0/check.py; not yet checked by a second person |
