@@ -23,3 +23,7 @@ part, and the row is at χ²/dof 4.3 against 0.6 for the relativistic formula (f
 
 **Numbers** (first run, 2026-12-16, no probes): `radiation/compton-edge-hpge` FAIL, 36 σ, closeness 21 %;
 `radiation/pair-escape-peaks-hpge` out of scope; `electromagnetism/compton-shift-1923` FAIL, χ²/dof 4.3.
+
+With probes the edge cell is flagged `insensitive`: above 2mc² this row's answer is 2mc² whatever the
+energy of the line, so it does not respond when the harness varies the input. That is the theory's
+answer at this energy, not a table.

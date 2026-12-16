@@ -32,6 +32,7 @@ probes:
   jitter: {inputs: [gamma_energy_kev], rel: 0.001, cases: 4}
 holdout_fraction: 0.0
 year: 2013
+selected_for: [relativistic-light-quanta]   # a row other than the status quo, written knowing it passes here
 sectors: [quantum, electromagnetism, particle]
 data:
   - path: data/becquerel-samples/Mendocino_07-10-13_Acq-10-10-13.Spe

@@ -20,7 +20,7 @@ scoring:
     The 1 percent error is ours (the saved pages state none), so the verdict is a band in chi-squared per
     degree of freedom.  Logarithmic prior: residuals are taken in log10.
 probes:
-  jitter: {inputs: [photon_energy_mev, atomic_number], rel: 0.01, cases: 4}
+  jitter: {inputs: [photon_energy_mev], rel: 0.01, cases: 4}   # not atomic_number: per electron, a free-electron answer does not depend on Z
 holdout_fraction: 0.0
 counts: false
 counts_note: >
