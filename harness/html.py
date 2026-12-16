@@ -395,21 +395,21 @@ def _fold_boxes(table, plan):
 
 
 def mostly_imported(row, reference=None, own_new=0):
-    """Is more than half of the code the row runs borrowed from another row?  Borrowed code alone sets the tag: from the trace of
-    executed lines (the share that sits in borrowed files) where the board has one, from the description length (the borrowed
-    share of it) otherwise.  Code of its own that ran only for answers identical to another row's ('retyped') is in the
-    imported share of the column and does not set the tag: nothing of such a row is borrowed.  Not asked of the status quo or
-    of its parts, whose code is the status quo's by construction.
-
-    A trace that saw only borrowed lines although the row has passes of its own (own_new) has missed the row's own lines: the
-    description length is read instead."""
+    """Is more than half of the code the row runs another row's?  The imported share of the column (imported_share: borrowed
+    files, plus the row's own lines that ran only for another row's answers) above one half, for a row that borrows at least
+    some code from another row (by the trace of the lines that ran where the board has one, else by its description length).  A
+    row none of whose borrowed lines ran is not tagged, whatever its share: its code is its own, and the
+    share says how much of it ran only for answers that are the status quo's.  Not asked of the status quo or of its parts,
+    whose code is the status quo's by construction."""
     if row["theory"] == reference or _kind(row) == "status-quo-part":
         return False
-    share = _num(row["sharing"].get("borrowed_share")) if isinstance(row.get("sharing"), dict) else None
-    if share is None or (share > 0.999 and own_new > 0):
-        lent, length = _num((row.get("metadata") or {}).get("borrowed_code_bits")), _length(row)
-        share = lent / length if lent is not None and length > 0 else None
-    return share is not None and round(100 * share) > 50            # by the percentage: '50%' is not more than half
+    share, _ = imported_share(row, own_new)
+    if share is None or round(100 * share) <= 50:                   # by the percentage as it is printed: '50%' is not more than half
+        return False
+    traced = _num(row["sharing"].get("borrowed_share")) if isinstance(row.get("sharing"), dict) else None
+    if traced is not None:                                          # the trace says which lines ran: a borrowed file that never ran is not counted
+        return traced > 0
+    return (_num((row.get("metadata") or {}).get("borrowed_code_bits")) or 0.0) > 0
 
 
 def classify(cell):
@@ -636,7 +636,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
                    'no theory has both a description no longer and more passes than a theory on this line</title></path>')
 
     # What a name may not be written over: every point, the two corner notes, the lines of the chart, the notes at the top edge.
-    taken = [(x - 7, y - 7, x + 7, y + 7) for _, x, y in points]
+    taken = [(x - 9, y - 9, x + 9, y + 9) if row["theory"] in FEATURED or row["theory"] == "_patchwork" else (x - 7, y - 7, x + 7, y + 7) for row, x, y in points]
     dots = list(taken)                                              # the points alone: what a name must never be written over
     writing = [(left, top, left + 215, top + 22), (left + plot_w - 225, note_y - 14, left + plot_w, note_y + 6)]   # no leader line through these
     taken += writing
@@ -722,7 +722,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
         text = name + (" (the baseline)" if not own and name == reference else "")
         bold = name in on_edge or name == "_patchwork"
         text_w, text_h = (7.3 if bold else 6.6) * len(text) + 6, 14
-        for radius, angle in ((radius, angle) for radius in ((10, 22, 36, 52, 70, 92, 120) if leader else (10, 14)) for angle in angles):
+        for radius, angle in ((radius, angle) for radius in ((13,) if leader else (10, 14)) for angle in ((0, 180, 35, -35, 145, -145, 90, -90) if leader else angles)):
             cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
             ax, ay = x + radius * cosine, y - radius * sine
             x0 = ax if cosine > 0.3 else ax - text_w if cosine < -0.3 else ax - text_w / 2
@@ -730,7 +730,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
             box = (x0, y0, x0 + text_w, y0 + text_h)
             if box[0] < left + 2 or box[2] > left + plot_w - 2 or box[1] < top + 2 or box[3] > top + plot_h - 2:
                 continue
-            if any(_overlap(box, other) for other in taken) or any(_crosses(box, *line) for line in leaders):
+            if any(_overlap(box, other) for other in (writing + dots if leader else taken)) or any(_crosses(box, *line) for line in leaders):
                 continue
             # A name sits next to its own point: no other point may be as near to it.
             if radius <= 14 and any(other is not row and max(box[0] - px, px - box[2], 0) < 12 and max(box[1] - py, py - box[3], 0) < 9 for other, px, py in points):
@@ -765,7 +765,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
                     break
     for x1, y1, x2, y2 in leaders:
         out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#888" stroke-width="0.7"/>')
-    for row, x, y in sorted(points, key=lambda item: (item[0]["theory"] in on_edge, value(item[0]))):
+    for row, x, y in sorted(points, key=lambda item: (item[0]["theory"] in FEATURED or item[0]["theory"] == "_patchwork", item[0]["theory"] in on_edge, value(item[0]))):
         kind, name = _kind(row), row["theory"]
         colour = KIND_COLOUR[kind]
         title = _describe(row, tally, reference) + (" — on the frontier" if name in on_edge else "")
@@ -777,7 +777,8 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
             if name == reference:
                 shapes.append(f'<text x="{x + 7:.1f}" y="{y_more + 4:.1f}" font-size="10.5" fill="#666">+{more} known beforehand</text>')
         if name == "_patchwork":                                    # a union of other rows' answers: its own marker
-            shapes.append(f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" fill="#ffd21f" stroke="#111" stroke-width="1.8"/>'
+            shapes.append(f'<rect x="{x - 9:.1f}" y="{y - 9:.1f}" width="18" height="18" fill="none" stroke="#111" stroke-width="1.2"/>'
+                          f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" fill="#ffd21f" stroke="#111" stroke-width="1.8"/>'
                           f'<path d="M{x - 6:.1f} {y:.1f} H{x + 6:.1f} M{x:.1f} {y - 6:.1f} V{y + 6:.1f}" stroke="#111" stroke-width="1.2"/>')
         elif kind == "fixture":
             shapes.append(f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
@@ -790,6 +791,8 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
             if name in on_edge:
                 shapes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="none" stroke="#2b6a3a" stroke-width="2"/>')
             shapes.append(_marker(x, y, colour, False, radius=5.5 if name == reference else 4.5))
+        elif name in FEATURED:                                      # the rows the page is about: a ring around the mark, on top of everything
+            shapes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8.5" fill="#fff" stroke="{colour}" stroke-width="2.2"/>' + _marker(x, y, colour, True, False, 4.5))
         elif value(row) <= 0:
             shapes.append(f'<g opacity="0.6">{_marker(x, y, colour, True, False, 3.5)}</g>')
         else:
@@ -800,7 +803,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
         name = row["theory"]
         weight = ' font-weight="bold"' if name in on_edge or name == "_patchwork" else ""
         style = ' font-style="italic"' if _kind(row) == "fixture" else ""
-        colour = "#111" if name == "_patchwork" else "#777" if name in ghosts else KIND_COLOUR[_kind(row)]
+        colour = "#111" if name == "_patchwork" else "#777" if name in ghosts and name not in FEATURED else KIND_COLOUR[_kind(row)]
         out.append(f'<text x="{box[0] + 3:.1f}" y="{box[3] - 3.5:.1f}" font-size="11.5" fill="{colour}"{weight}{style}>{_esc(text)}'
                    f'<title>{_esc(_describe(row, tally, reference))}</title></text>')
     out.append("</svg>")
@@ -817,7 +820,7 @@ def _name_cell(row, on_frontier=False, imported=False, same=False):
         marks += ('<small class="same" title="every counted answer of this row is identical to the status quo&#39;s or borrowed from it: '
                   'nothing on this board tells the row apart from the status quo">all answers = status quo</small>')
     if imported:
-        marks += ('<small class="imp" title="more than half of the code this row runs is borrowed from another row '
+        marks += ('<small class="imp" title="more than half of the code this row runs is another row&#39;s: borrowed files, plus its own lines that ran only for another row&#39;s answers '
                   '(where the board has no trace of the executed lines: more than half of its description length is borrowed code)">mostly imported</small>')
     if on_frontier:
         marks += ('<small class="fr" title="on the frontier of the Elegance chart: no real theory has both a description no longer and '
@@ -1106,7 +1109,7 @@ def economy_table(board, rows, tally, edge=()):
         if key in eras:
             head.append(f'<th data-sort="num" class="erh" title="measurements first decided in the age of {_esc(what)} ({years}): firm passes of any kind out of the counted evals of that age; the bar says what kind they are">{AGE_NAME.get(key, key)}<br><span>{years}</span></th>')
     head += ['<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
-             '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">identical to<br>the status quo&#39;s</th>',
+             '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">answers identical to the<br>status quo&#39;s (passing or not)</th>',
              '<th data-sort="num" title="where both the row and the status quo answer, and the answers differ: how many get a better strict verdict than the status quo&#39;s answer. Not the same as a pass the status quo lacks: the better answer may be fitted to the same data">better verdict<br>where both answer</th>',
              '<th data-sort="num" title="answers that differ from the status quo&#39;s and get a worse strict verdict than the status quo&#39;s answer">worse<br>verdict</th>']
     body, previous = [], None
@@ -1217,7 +1220,7 @@ def pack_table(board, rows, tally):
     group = ['<th class="name"></th>']
     # A sector whose packs are all previews is shown and is not one of the areas that are counted: its band says so.
     group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}</th>' if sector in sectors else
-              f'<th colspan="{len(members)}" class="sec pv" title="every pack of this sector is a preview: no eval of it is counted yet">{_esc(sector)}<span> (preview)</span></th>'
+              f'<th colspan="{len(members)}" class="sec pv" title="every pack of this sector is a preview: no eval of it is counted yet">{_esc(sector)} <span>(preview)</span></th>'
               for sector, members in grouped]
     head = ['<th class="name" data-sort="text">theory</th>']
     for pack in packs:
@@ -1387,6 +1390,10 @@ FEATURED_WORDS = {"fluid4d": "built in this repository", "asymmetric-tensor-fork
                   "asymmetric-tensor": "one collaborator&#39;s manuscripts, kept untouched",
                   "_patchwork": "a fixture: published theories stapled together, with no idea behind it"}
 BELL_EVAL = "quantum/bell-chsh"
+SLIT_EVAL, DIP_EVAL = "quantum/double-slit-electrons", "quantum/hom-quantum-dot"
+# The row's own papers, linked at the foot of its card (files that do not exist are skipped).
+CARD_LINKS = {"fluid4d": ["README.md", "LEDGER.md", "docs/KNOBS.md"], "asymmetric-tensor-fork": ["README.md", "LEDGER.md", "ROADMAP.md", "STRESS_TEST.md"],
+              "asymmetric-tensor": ["README.md"], "_patchwork": ["README.md"]}
 
 
 def _sigma(value):
@@ -1397,29 +1404,30 @@ def _sigma(value):
 def featured_box(board, rows, tally):
     """The box 'The rows this repository was built around': one card each for fluid4d, the fork of asymmetric-tensor, the
     collaborator's asymmetric-tensor, and beside them the fixture _patchwork (what stapling published theories together gets).
-    Every number and both sentences of a card are computed from the board."""
+    Every number and every sentence is computed from the board; the links at the foot of a card lead to the row's own papers."""
     reference = board.get("reference")
     by_name = {row["theory"]: row for row in rows}
     names = [name for name in FEATURED + ["_patchwork"] if name in by_name]
     if not any(name in by_name for name in FEATURED):
         return ""
     cells = board.get("cells") or {}
-    counted = [entry["id"] for entry in board.get("evals") or [] if entry.get("counts", True)]
+    counts = {entry["id"]: entry.get("counts", True) for entry in board.get("evals") or []}
+    counted = [eval_id for eval_id, yes in counts.items() if yes]
     short = lambda eval_id: eval_id.split("/", 1)[-1]                # noqa: E731
     cards = []
     for name in names:
         row, mine = by_name[name], tally.get(name, {})
         whole = name == reference or _kind(row) == "status-quo-part"
         firm, known, own = mine.get("any", 0), mine.get("S", 0), mine.get("N", 0)
-        fails = sorted(((_num(cells[f"{name}::{eval_id}"].get("sigma")) or 0.0, eval_id) for eval_id in counted
-                        if (cells.get(f"{name}::{eval_id}") or {}).get("verdict") == "FAIL"), reverse=True)
-        # Where every theory fails (the atoms) a failure says little: the list is of the evals that the status quo passes.
-        alone = [(sigma, eval_id) for sigma, eval_id in fails if _firm(cells.get(f"{reference}::{eval_id}"))]
+        # The same definition as the column 'worse verdict' of the first table: answers that differ from the status quo's and get
+        # a worse strict verdict, the furthest from the measurement first.
+        worse = sorted(((_num(cells[f"{name}::{eval_id}"].get("sigma")) or 0.0, eval_id) for eval_id in counted
+                        if (cells.get(f"{name}::{eval_id}") or {}).get("versus_reference") == "worse"), reverse=True)
         passes = [eval_id for eval_id in counted if _answered(cells.get(f"{name}::{eval_id}")) and pass_kind(cells[f"{name}::{eval_id}"], whole) == "own"]
         fitted = {eval_id for eval_id in passes if "in-sample" in (cells[f"{name}::{eval_id}"].get("flags") or [])}
         unseen = _num(row.get("unseen_share"))
         share, source = imported_share(row, own)
-        ages = "".join(f'<span>{AGE_NAME.get(key, key)} <b>{entry["own"] + entry["known"] + entry["constant"] + entry["same"]}</b>/{entry["evals"]}'
+        ages = "".join(f'<span>{AGE_NAME.get(key, key)} ' + (f'<b>{entry["own"] + entry["known"] + entry["constant"] + entry["same"]}</b>' if entry["answered"] else "–") + f'/{entry["evals"]}'
                        + _stack(entry["own"], entry["same"], entry["known"], max(0, entry["answered"] - entry["own"] - entry["known"] - entry["constant"] - entry["same"]),
                                 entry["evals"] - entry["answered"], entry["evals"], entry["constant"]) + "</span>"
                        for key, _, _, _ in ERAS for entry in [mine.get("eras", {}).get(key)] if entry and entry.get("evals"))
@@ -1431,28 +1439,41 @@ def featured_box(board, rows, tally):
                  ("description length", f"{_kbit(_length(row))} kbit"),
                  ("imported", "not known" if share is None else f"{100 * share:.0f}% of the code that ran" if source == "trace" else f"{100 * share:.0f}% of the description length"),
                  ("unseen share of the cosmic energy", "not stated" if unseen is None else f"{100 * min(1.0, max(0.0, unseen)):.0f}%")]
-        failing = (", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in alone[:5])
-                   + (f" and {len(alone) - 5} more" if len(alone) > 5 else "")) if alone else "nowhere"
-        failing += f"; and {len(fails) - len(alone)} more where the status quo fails too." if len(fails) > len(alone) else "."
+        failing = (f"on {len(worse)} counted eval{'' if len(worse) == 1 else 's'}: " + ", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in worse[:5])
+                   + (f" and {len(worse) - 5} more" if len(worse) > 5 else "") + ".") if worse else "on no counted eval."
         passing = (", ".join(_esc(short(eval_id)) + (" (fitted to these data)" if eval_id in fitted else "") for eval_id in passes[:8])
                    + (f" and {len(passes) - 8} more" if len(passes) > 8 else "") + ".") if passes else "none."
+        links = " · ".join(f'<a href="theories/{_esc(name)}/{_esc(file)}">{_esc(file)}</a>' for file in CARD_LINKS.get(name, []) if (paths.THEORIES / name / file).is_file())
         cards.append(f'<div class="card" style="border-top-color:{KIND_COLOUR[_kind(row)]}"><h3>{_esc(name)}</h3><p class="what">{FEATURED_WORDS.get(name, "")}</p>'
                      '<table>' + "".join(f"<tr><th>{label}</th><td>{value}</td></tr>" for label, value in facts) + "</table>"
-                     f'<p><b>Fails where the status quo passes:</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p>'
+                     f'<p><b>Worse verdict than the status quo</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p>'
                      + (f'<p class="ages5" title="firm passes of any kind out of the counted evals of each age; the bar says what kind they are">firm passes of any kind by age: {ages}</p>' if ages else "")
-                     + "</div>")
-    # One sentence under the cards, from the cells of the Bell test and from the trace of shared lines.
+                     + (f'<p class="links">Its own papers: {links}</p>' if links else "") + "</div>")
+    # Two sentences under the cards: the Bell test of the two rows built here; the double slit and the two-photon dip.
     built = [name for name in FEATURED if name in by_name and by_name[name].get("built_here")]
     bell = [(name, (cells.get(f"{name}::{BELL_EVAL}") or {})) for name in built]
-    sentence = ""
+    sentences = []
     if len(built) >= 2 and all(cell.get("verdict") == "FAIL" for _, cell in bell):
         local = all("local" in str(_stance(by_name[name], "entanglement")[0] or "") for name in built)
-        sentence = (("Both rows built here treat matter as a local medium and fail the Bell tests" if local else "Both rows built here fail the Bell tests")
-                    + f" ({short(BELL_EVAL)}: " + ", ".join(f"{_esc(name)} {_sigma(cell.get('sigma'))}" for name, cell in bell) + ")")
+        sentences.append(("Both rows built here treat matter as a local medium and fail the Bell tests" if local else "Both rows built here fail the Bell tests")
+                         + f" ({short(BELL_EVAL)}: " + ", ".join(f"{_esc(name)} {_sigma(cell.get('sigma'))}" for name, cell in bell) + ").")
+    aside = lambda eval_id: "" if counts.get(eval_id, True) else "; shown, not counted"      # noqa: E731
+    slit, dip = cells.get(f"classical-particle::{SLIT_EVAL}") or {}, cells.get(f"classical-wave-light::{DIP_EVAL}") or {}
+    parts = ([f"a classical particle fails the double slit with electrons ({_sigma(slit.get('sigma'))}{aside(SLIT_EVAL)})"] if slit.get("verdict") == "FAIL" else []) \
+        + ([f"a classical wave fails the two-photon dip ({_sigma(dip.get('sigma'))}{aside(DIP_EVAL)})"] if dip.get("verdict") == "FAIL" else [])
+    if parts:
+        says = {"p": "passes", "m": "passes marginally", "t": "is in tension on", "f": "fails", "r": "answers part of", "e": "gives an error on", "o": "does not answer", "u": "is not scored on"}
+        quo = [(label, cells.get(f"{reference}::{eval_id}")) for label, eval_id, cell in (("the double slit", SLIT_EVAL, slit), ("the two-photon dip", DIP_EVAL, dip)) if cell.get("verdict") == "FAIL"]
+        if len(quo) == 2 and all(classify(cell) == "p" for _, cell in quo):
+            end = "the status quo passes both"
+        else:
+            end = "the status quo " + " and ".join(f"{says[classify(cell)]} {label}" + (f" ({_sigma(cell.get('sigma'))})" if classify(cell) in "tf" else "") for label, cell in quo)
+        text = " and ".join(parts) + "; " + end + "."
+        sentences.append(text[0].upper() + text[1:])
     return ('<h2 id="h-featured">The rows this repository was built around</h2>'
             '<p class="meta">Sigma (σ) is the distance between an answer and the measurement in units of the measurement&#39;s error. '
             'The same numbers stand in the tables below; these rows are never folded away there.</p>'
-            f'<div class="cards">{"".join(cards)}</div>' + (f'<p class="verdict">{sentence}.</p>' if sentence else ""))
+            f'<div class="cards">{"".join(cards)}</div>' + "".join(f'<p class="verdict">{sentence}</p>' for sentence in sentences))
 
 
 def worked_example(board, rows):
@@ -1548,7 +1569,10 @@ def stances_table(rows):
     stating = [row for row in rows if any(_stance(row, key)[0] is not None for key, _ in keys)]
     if not stating:
         return ""
-    stating = [row for row in rows if row in stating or row["theory"] in FEATURED]      # a row the page is about is listed even when it states nothing
+    # The rows the page is about are listed even when they state nothing, and stand right after the status quo and its parts.
+    stating = [row for row in rows if row in stating or row["theory"] in FEATURED]
+    leading = [row for row in stating if _kind(row) in ("status-quo", "status-quo-part")]
+    stating = leading + [row for name in FEATURED for row in stating if row["theory"] == name] + [row for row in stating if row not in leading and row["theory"] not in FEATURED]
     head = (['<th class="name">theory</th>',
              '<th title="the part of the cosmic energy budget that the theory needs and nobody has observed directly, as its manifest states it or as it '
              'inherits it by showing another theory&#39;s cosmology or galaxy answers (then: through whom)">unseen share of<br>the cosmic energy</th>']
@@ -1571,7 +1595,7 @@ def stances_table(rows):
                 cells.append(f'<td class="st cut" title="{_esc(row["theory"])}: {_esc(text)} — {_esc(because)}">{_esc(short)} …</td>')
             else:
                 cells.append(f'<td class="st{quiet}" title="{_esc(row["theory"])}: {_esc(because)}">{_esc(text)}</td>')
-        body.append(f'<tr class="k-{_kind(row)}">' + "".join(cells) + "</tr>")
+        body.append(f'<tr class="k-{_kind(row)}{" ft" if row["theory"] in FEATURED else ""}">' + "".join(cells) + "</tr>")
     full = (f'\n<details class="how cut"><summary>The {len(cut)} answer{"" if len(cut) == 1 else "s"} that {"is" if len(cut) == 1 else "are"} cut short above (…), in full</summary>'
             '<ul class="gloss">' + "".join(cut) + "</ul></details>" if cut else "")
     silent = [row["theory"] for row in stating if not any(_stance(row, key)[0] is not None for key, _ in keys)]
@@ -1951,6 +1975,9 @@ table.ages th.name small{display:block;margin-left:0}
 table.ages td.er{min-width:70px;font-size:13.5px;padding:4px 5px}
 table.ages tr.sum th,table.ages tr.sum td{border-top:3px solid #fff}
 table.stances td.cut{cursor:help}
+table.stances tr.ft th.name{background:#fff3c4}
+table.stances tr.ft th.name::before{content:"★ ";color:#b8860b}
+.card p.links{font-size:11.5px;color:#555;margin-top:5px}
 details.cut{margin-left:18px}
 /* the rows this repository was built around */
 .cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;max-width:1700px}
@@ -2467,6 +2494,12 @@ def render(board):
     if any(row["theory"] == "_patchwork" for row in rows):
         patchwork = ('<b>⊞ _patchwork</b> staples published theories together with no idea behind it: it is charged for all the code it borrows and '
                      'credited with none of the answers, which is where any row that mostly imports other theories lands.')
+    fixture_names = _esc(", ".join(row["theory"] for row in rows if _kind(row) == "fixture")) or "none on this board"
+    oracle_words = f' (the lookup table <i>_oracle</i> has N = {tally["_oracle"]["N"]}: its other passes count as looked up)' if "_oracle" in tally and any(row["theory"] == "_oracle" for row in rows) else ""
+    # The example of a borrowed answer that fails is printed only while the board holds it.
+    borrowed_fails = ""
+    if any(cell.get("verdict") == "FAIL" and "borrows:local-hidden-variables" in (cell.get("flags") or []) for key, cell in cells.items() if key.startswith("fluid4d::")):
+        borrowed_fails = " (and can fail, as <i>fluid4d</i>&#39;s borrowed <i>local-hidden-variables</i> answers do)"
     toc = [("h-findings", "What this run shows")] + ([("h-featured", "The rows this repository was built around")] if featured else []) \
         + [("h-charts", "Elegance (the chart)"), ("h-badges", "Badges")] + ([("h-ages", "By age of discovery")] if ages else []) \
         + [("h-economy", "One row per theory"), ("h-packs", "By sector and pack")] \
@@ -2479,23 +2512,21 @@ def render(board):
 <style>{CSS}</style></head><body>
 <div class="pin">
 <h1>physics-evals: the board</h1>
-<p class="meta">Run of {_esc(_when(board.get("generated", "?")))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
+<p class="meta">Board built {_esc(_when(board.get("generated", "?")))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
 {len(real)} theories{f", {len(codes)} engineering codes" if codes else ""} and {len(rows) - len(real) - len(codes)} fixtures · {len(evals)} evals, {counted} of them counted, in {len(packs)} packs{f" (and {len(previews)} packs that are previews)" if previews else ""} ·
 generated by <code>./pe report</code>; this file fetches nothing.</p>
 <p class="lede"><b>In one minute.</b> Every theory is asked the same questions through the same interface and never sees the answers; each answer is then checked against the measurement.
-A <b>firm pass</b> means the measurement does not exclude the answer under a strict test. The row every other row is read against is the <b>status quo</b>: general relativity, ΛCDM and the Standard Model with the usual fits, used together as working physicists use them.
-Two quantities are printed, and never mixed. <b>N</b>, the <b>passes of its own</b> of a row (the chart, the first table, the cards): its firm passes by its own code that were not known beforehand; for every row other than the status quo and its parts, only on answers that differ from the status quo's.
-<b>Firm passes of any kind</b> (the cells by age and by pack): every firm pass, with a bar that says what kind each is: its own, known beforehand, a constant, or not its own (identical to the status quo's, borrowed, looked up).
-{CONSTANT_WORDS}
-Three things are easy to miss. A pale cell marked <b class="eqb">=</b> repeats the status quo's answer and is no result of the row that holds it. A sum in two colours, as in “{example}”, is N plus the passes of its own that were <b>known beforehand</b>: passes on questions added by someone who already knew this theory's answer. They are shown, never counted in N.
-A dark hatched cell means the theory gives no answer there, and it scores zero.</p>
+A <b>firm pass</b>: the measurement does not exclude the answer under a strict test. The <b>status quo</b>, the row every other row is read against: general relativity, ΛCDM and the Standard Model with the usual fits, used together.
+<b>N, the passes of its own</b>: firm passes by a row's own code that were not known beforehand, are not a constant, and, for every row but the status quo and its parts, differ from the status quo's answer.
+A pale cell marked <b class="eqb">=</b> is not the row's own answer: it repeats the status quo's, or is borrowed from another row{borrowed_fails}.
+A dark hatched cell: the theory gives no answer there; it scores zero.</p>
 <p class="toc"><b>On this page:</b> {toc}</p>
 <details class="words"><summary>The words used on this page (__TERMS__ entries): open this when a word is not clear</summary>
 <ul class="gloss cols">
 <li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …) and the packs in <b>sectors</b>, the areas of physics ({_esc(", ".join(sectors))}). An eval is <b>counted</b> unless its data are already counted by another eval, its errors are not yet to be trusted, or its pack is still a preview; the others are <b>shown, not counted</b> (dimmed), and their tally is printed apart.</li>
 <li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. The passes of its own of a row are printed as <b>N + S</b>: N, and S known beforehand.{quo}</li>
 <li><b>Known beforehand</b>{KNOWN_WORDS[len("known beforehand"):]}. The S of “N + S” are such passes; they are kept out of N, out of the chart and out of the order of the rows.</li>
-<li><b>Passes of its own</b> (N): the number on the chart. An answer is a row's own when the code that produced it is the row's, not borrowed from another row, not looked up in a table, and not a number that stands in the row's files (and, for a row built in this repository, not identical to a published theory's answer). Own code is not yet an own result: a theory that types the status quo's formula again passes by its own code with the status quo's answer, and such a pass is not in N; it is printed in the small line as “+12 = status quo”. Neither is a pass by one constant answer that no change of the question moved (“+8 constant”): on a null test that is the right answer, and the fixture <i>_nothing_happens</i> gets it too; this holds for every row, the status quo included. A <b>part</b> of the status quo is the status quo restricted to one of the theories it is made of (general relativity alone, ΛCDM alone, …); its answers are the status quo's by construction, and its N counts them in full. <b>Firm passes of any kind</b>: all firm passes of a row, its own or not; the cells by age and by pack print that number, with a bar that says what kind they are.</li>
+<li><b>Passes of its own</b> (N): the number on the chart. Two quantities are printed, and never mixed. N stands in the headline, on the chart, in the first table and on the cards. <b>Firm passes of any kind</b> stand in the cells by age and by pack: all firm passes of a row, its own or not, with a bar that says what kind each is. An answer is a row's own when the code that produced it is the row's, not borrowed from another row, not looked up in a table, and not a number that stands in the row's files (and, for a row built in this repository, not identical to a published theory's answer). Own code is not yet an own result: a theory that types the status quo's formula again passes by its own code with the status quo's answer, and such a pass is not in N; it is printed in the small line as “+12 = status quo”. {CONSTANT_WORDS} Such a pass is printed as “+8 constant”; the fixture <i>_nothing_happens</i> gets these too, and this holds for every row, the status quo included. A <b>part</b> of the status quo is the status quo restricted to one of the theories it is made of (general relativity alone, ΛCDM alone, …); its answers are the status quo's by construction, and its N counts them in full.</li>
 <li><b>Description length</b>: how much it takes to write the theory down so that it runs: the compressed size of its executable code, plus every file it borrows from another theory <i>in full</i>, plus its parameters and the numbers it fits at run time, in kilobits. The universal constants (G, c, ħ and the like) are free for every row. A theory that incorporates another pays for all of it. Comments and docstrings are not charged; that they carry nothing is checked by running every Python row without them (<code>./pe skeleton</code>); rows in other languages are not checked this way.</li>
 <li><b>Imported</b>: the share of a row that is someone else's. Where the lines that ran for its passing answers were traced: the share of them that sits in files borrowed from other theories, or that ran only for answers which are another row's. Otherwise: the share of its description length that is borrowed code. A description of the implementation; not a measure of the idea.</li>
 <li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%. Below zero: the answer is further off than a random draw from a wide range of plausible values. It is generous to wrong answers, and it is not the verdict: an answer can be 98% close and still fail, when the measurement is more precise than the answer. The headline closeness is the mean over sectors, so that each area of physics has one vote however many packs it has.</li>
@@ -2513,14 +2544,14 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 {featured}
 <div class="boxes">{worked_example(board, rows)}{add_your_own(rows, tally)}</div>
 <h2 id="h-charts">Elegance: what a theory passes by itself against what it takes to describe it</h2>
-<div class="legend">{kind_legend}<span>◇ fixtures: reference marks, not theories. One that would stand above the axis (<i>_oracle</i>, a lookup table of the answers) or on the frontier line is named at the top edge with its number</span>
+<div class="legend">{kind_legend}<span>◇ fixtures: reference marks, not theories{oracle_words}. One that would stand above the axis or on the frontier line is not drawn; it is named at the top edge with its number</span>
 {"<span>□ engineering codes: off-the-shelf codes run as they ship; reference marks; » at the right edge: longer than the scale</span>" if codes else ""}
 <span style="color:#2b6a3a">╌╌ frontier: the theories that no other theory beats on both axes (a description no longer, and more passes)</span></div>
 <ul class="gloss">
 <li><b>Across:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.
 <b>Up:</b> N, the passes of its own. Borrowed answers lift nothing, and neither does typing the status quo's formula again.</li>
 <li><b>Hollow circles</b> are the status quo and its parts (<i>lambda-cdm</i>, <i>general-relativity</i>, …). {PARTS_WORDS}
-The rows that stand at zero are drawn as one grey mark that counts them; the rows this page is about keep their dot and their name there.</li>
+The rows that stand at zero are drawn as one grey mark that counts them. The rows this page is about (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) and the fixture <i>_patchwork</i> have a ring around their mark, and their name beside it.</li>
 </ul>
 <div class="panels">
 <figure class="wide"><h3>Elegance</h3>{svg_own}<figcaption>N, the passes of a row's own, against its description length.
@@ -2530,7 +2561,7 @@ The rows that stand at zero are drawn as one grey mark that counts them; the row
 <li><b>A faint line running left</b> from a point ends where the theory would stand if borrowed code were free: its length is the charge for borrowing.</li>
 <li><b>A faint dotted whisker</b> above a point: further firm passes by the theory's own code on answers identical to the status quo's, shown and not counted.
 Above a hollow circle (the status quo or a part of it) the whisker is its passes that were known beforehand.</li>
-<li><b>Names:</b> a name is written only where it collides with nothing; hover over any point for its name and numbers.</li>
+<li><b>Names:</b> a name is written beside its own mark, and only where it collides with nothing; the other rows are not named. Hover over any point for its name and numbers.</li>
 {detail}
 </ul>
 </details></figcaption></figure>
@@ -2550,7 +2581,7 @@ Rows with no pass of their own (N = 0) are folded behind a line that counts them
 <li><b>N + S</b>: the passes of its own, <b style="color:#1b7837">N</b>, plus those of its own that were known beforehand, <b style="color:#4a6aa5">S</b> ({KNOWN_WORDS[len("known beforehand: "):]}). The small grey line under the sum names the firm passes that are not in it: <b>+8 constant</b>, one constant answer that no change of the question moved, on a question where a constant passes (the fixture <i>_nothing_happens</i> gets these too); <b>+12 = status quo</b>, by its own code on answers identical to the status quo's; <b>+9 borrowed</b>, another row's answers; <b>+3 looked up</b>, from a table or from a number in its files. “1 the status quo lacks”: one of the N is on a question the status quo does not pass.</li>
 <li><b>Areas of physics</b>: one small square per area, in this order: {_esc(", ".join(page_sectors(board)))}. <span class="strip"><i class="sg"></i></span> a pass of its own there; <span class="strip"><i class="sk"></i></span> only passes known beforehand; <span class="strip"><i class="ss"></i></span> passes, none of them its own; <span class="strip"><i class="sr"></i></span> answers, and passes nothing; <span class="strip"><i class="so"></i></span> out of scope. <b>A unified theory would be green in every square; a stapled one is pale in every square.</b></li>
 <li><small class="same">all answers = status quo</small> after a name: the row answers something, and every one of its counted answers is identical to the status quo's or borrowed from it. Nothing on this board tells such a row apart from the status quo.</li>
-<li><b>Imported</b>: the share of the row that is someone else's, with a bar <span class="two" style="display:inline-flex;width:54px;vertical-align:middle"><i style="width:40%"></i><u style="width:60%"></u></span> (grey its own, orange imported): code borrowed from another row, and code of its own that ran only for answers identical to another row's. Hover for the two parts and for how they were measured. The tag <small class="imp">mostly imported</small> after a name: more than half of the code it runs is borrowed from another row. The parts of the status quo are not tagged: their code is the status quo's by construction.</li>
+<li><b>Imported</b>: the share of the row that is someone else's, with a bar <span class="two" style="display:inline-flex;width:54px;vertical-align:middle"><i style="width:40%"></i><u style="width:60%"></u></span> (grey its own, orange imported): code borrowed from another row, and code of its own that ran only for answers identical to another row's. Hover for the two parts and for how they were measured. The tag <small class="imp">mostly imported</small> after a name: more than half of the code it runs is another row's: borrowed files, plus its own lines that ran only for another row's answers. A row that ran no borrowed file is not tagged. The parts of the status quo are not tagged: their code is the status quo's by construction.</li>
 <li><b style="color:#2b6a3a">◆ frontier</b>: the row is on the dashed line of the chart. No theory has both a shorter description and more passes of its own. A short theory with two passes can be on it; the mark is a position on the chart and says nothing else.</li>
 <li><b style="color:#a3216b;font-weight:400">reads own text</b>: shown only when a check found it. The row was asked again with its comments removed, and answers changed: its prose is part of its calculation, and it is charged for its files whole.</li>
 <li><b>Unseen share</b>: the part of the cosmic energy the theory needs and nobody has observed directly. Hover for what it consists of. <b>(through X)</b>: the share is inherited, because the row shows X's cosmology or galaxy answers.</li>
@@ -2593,7 +2624,7 @@ Hover over a cell for χ²/dof, σ and the flags on how the answer was produced.
 <div class="pin"><p class="meta" style="margin-top:18px">The same numbers as text, with how each answer was produced (numbers carried, numbers fitted, probes):
 <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>. What the words mean: <a href="docs/SCORING.md">docs/SCORING.md</a>.
 This page is rewritten by <code>./pe run</code> and <code>./pe report</code>; <code>tools/screenshot.sh</code> redraws its pictures in the README.
-The fixtures built to test the scoring itself (entries designed to fool it) are left out here; they are listed in <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p></div>
+Calibration fixtures ({fixture_names}) are columns here; the entries built to fool the scoring are listed in <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p></div>
 <script>{JS}</script>
 </body></html>
 """]

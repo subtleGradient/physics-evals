@@ -300,8 +300,9 @@ class PageWithDistinct(unittest.TestCase):
         self.assertNotIn('class="blk fold"', self.page)             # two such rows are not worth a fold
 
     def test_a_row_that_mostly_imports_is_marked(self):
-        # lean-rival: 90% of its description is borrowed code.  The mark stands after its name, in the colour of the borrowed part
-        # of the bar.  Borrowed code alone sets the mark: code of its own that ran only for the status quo's answers does not.
+        # lean-rival: 90% of what it ran is imported, and it borrows files.  The mark stands after its name, in the colour of the
+        # imported part of the bar.  The rule: the imported share as printed (borrowed files, plus its own lines that ran only for
+        # another row's answers) above one half, for a row that borrows at least some code from another row.
         rows = {row["theory"]: row for row in self.data["theories"]}
         self.assertTrue(html.mostly_imported(rows["lean-rival"], "status-quo"))
         self.assertFalse(html.mostly_imported(rows["told-more-knows-less"], "status-quo"))
@@ -318,11 +319,15 @@ class PageWithDistinct(unittest.TestCase):
         # 67%, and there is no tag.
         retyped = {"theory": "x", "sharing": {"imported_share": 0.666, "borrowed_share": 0.0, "retyped_share": 0.666}}
         self.assertFalse(html.mostly_imported(retyped))
+        # A borrowed file that is in the description length and never ran (milne on the real board) does not bring the tag.
+        self.assertFalse(html.mostly_imported(dict(retyped, description_bits=100.0, metadata={"borrowed_code_bits": 84.0})))
         self.assertEqual(html.imported_share(retyped), (0.666, "trace"))
         # By the percentage: 50% is not more than half.
-        self.assertFalse(html.mostly_imported({"theory": "x", "sharing": {"borrowed_share": 0.504}}))
-        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"borrowed_share": 0.506}}))
-        self.assertIn("more than half of the code it runs is borrowed from another row", self.page)      # the legend line of the tag
+        self.assertFalse(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.504, "borrowed_share": 0.3}}))
+        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.506, "borrowed_share": 0.3}}))
+        # 46% in borrowed files and 51% of its own lines run only for another row's answers: 96% imported, and tagged.
+        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.961, "borrowed_share": 0.455, "retyped_share": 0.506}}))
+        self.assertIn("more than half of the code it runs is another row's: borrowed files, plus its own lines that ran only for another row's answers", self.page)      # the legend line of the tag
         self.assertIn('mostly imported</small>', line_of(self.summary, "lean-rival"))
         self.assertNotIn("mostly imported", line_of(self.summary, "told-more-knows-less"))
         self.assertIn('<span class="two"><i style="width:10.0%"></i><u style="width:90.0%"></u></span>', line_of(self.summary, "lean-rival"))
@@ -549,7 +554,7 @@ class PageWithDistinct(unittest.TestCase):
     def test_preview_pack_is_shown_and_not_counted(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
         self.assertIn('class="pkh pv"', self.packs)
-        self.assertIn('>matter and heat<span> (preview)</span></th>', self.packs)     # a sector of previews is not one of the sectors of the mean
+        self.assertIn('>matter and heat <span>(preview)</span></th>', self.packs)     # a sector of previews is not one of the sectors of the mean
         self.assertIn('class="sec">gravitation</th>', self.packs)
         self.assertIn('<td class="pk pv" data-v="1"', line_of(self.packs, "status-quo"))
         self.assertIn("not counted: 1 of 1 pass", line_of(self.packs, "status-quo"))
@@ -687,7 +692,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertGreater(sizes["--head"], 6.5 * len("a-theory-with-a-name-that-is-quite-long-indeed"))
         self.assertNotIn("max-height:168px", page)
         self.assertIn("min-width:var(--name,262px);max-width:var(--name,262px)", page)
-        self.assertIn("The fixtures built to test the scoring itself (entries designed to fool it) are left out here; they are listed in", page)
+        self.assertIn("Calibration fixtures (_patchwork, _oracle, _noise) are columns here; the entries built to fool the scoring are listed in", page)
         self.assertNotIn("red team", page)
 
     def featured_board(self):
@@ -705,6 +710,10 @@ class PageWithDistinct(unittest.TestCase):
             board["cells"][f"{name}::gravity/mercury"] = (cell("PASS", 1.0, versus_reference="identical", flags=["borrows:status-quo"], own_code=False) if name == "fluid4d" else
                                                           cell("PASS", 1.0, versus_reference="same", own_code=True))
         board["cells"]["fluid4d::atomic/hydrogen"] = cell("FAIL", 0.1, sigma=766962750.0, versus_reference="worse", own_code=True)
+        board["evals"] += [{"id": "quantum/double-slit-electrons", "title": "Electrons through two slits", "counts": False, "era": "einstein"},
+                           {"id": "quantum/hom-quantum-dot", "title": "Two photons at one beam splitter", "counts": False, "era": "modern"}]
+        board["cells"].update({"classical-particle::quantum/double-slit-electrons": cell("FAIL", 0.0, sigma=577.7), "classical-wave-light::quantum/hom-quantum-dot": cell("FAIL", 0.0, sigma=388.7),
+                               "status-quo::quantum/double-slit-electrons": cell("TENSION", 0.9, sigma=1.77), "status-quo::quantum/hom-quantum-dot": cell("PASS", 1.0, sigma=0.74)})
         return board
 
     def test_the_rows_this_repository_was_built_around(self):
@@ -730,12 +739,19 @@ class PageWithDistinct(unittest.TestCase):
         self.assertNotIn("asymmetric-tensor", table(page, "ages"))
         self.assertIn("<td>95%</td>", fluid)
         # hydrogen: the status quo passes it (known beforehand); bell-chsh: the status quo does not answer it
-        self.assertIn("<p><b>Fails where the status quo passes:</b> hydrogen (more than 1,000σ); and 1 more where the status quo fails too.</p>", fluid)
-        self.assertIn("<p><b>Fails where the status quo passes:</b> nowhere; and 1 more where the status quo fails too.</p>", cards[1])
+        # the same definition as the column 'worse verdict' of the first table, the furthest from the measurement first
+        self.assertIn("<p><b>Worse verdict than the status quo</b> on 2 counted evals: hydrogen (more than 1,000σ), bell-chsh (29.8σ).</p>", fluid)
+        self.assertIn("<p><b>Worse verdict than the status quo</b> on 1 counted eval: bell-chsh (29.8σ).</p>", cards[1])
+        self.assertIn("<p><b>Worse verdict than the status quo</b> on no counted eval.</p>", cards[3])
+        self.assertIn('<span>Einstein –/2<span class="stk">', cards[2])        # it answers nothing of that age: a dash, as in the first table
+        self.assertIn('<p class="links">Its own papers: <a href="theories/fluid4d/README.md">README.md</a>', fluid)       # the row's own papers, by relative links
         self.assertIn("<p><b>Passes of its own:</b> none.</p>", fluid)
         self.assertIn("<p><b>Passes of its own:</b> mercury.</p>", cards[1])
         self.assertIn("<td>not stated</td>", cards[2])               # the collaborator's row says nothing about what it invokes
         self.assertIn('<p class="verdict">Both rows built here treat matter as a local medium and fail the Bell tests (bell-chsh: fluid4d 29.8σ, asymmetric-tensor-fork 29.8σ).</p>', box)
+        # and a second sentence for the double slit and the two-photon dip, which says what the cells say
+        self.assertIn('<p class="verdict">A classical particle fails the double slit with electrons (578σ; shown, not counted) and a classical wave fails the two-photon dip '
+                      '(389σ; shown, not counted); the status quo is in tension on the double slit (1.8σ) and passes the two-photon dip.</p>', box)
         # No row shares lines between two areas of physics: the sentence says that too.
         next(row for row in board["theories"] if row["theory"] == "status-quo")["sharing"]["shared_core"] = 0.0
         self.assertEqual(html.render(board).count("in two areas that run through the same lines of its code"), 1)     # said once, under the first table
@@ -902,7 +918,7 @@ class PageWithDistinct(unittest.TestCase):
         # The time of the run is printed in UTC and in PST; what is new is counted against the last record written before this board.
         self.assertEqual(html._when("2026-12-16T04:39:39+0000"), "2026-12-16 04:39 UTC (2026-12-15 20:39 PST)")
         self.assertEqual(html._when("some day"), "some day")
-        self.assertIn("Run of 2026-01-01 00:00 UTC (2025-12-31 16:00 PST)", self.page)
+        self.assertIn("Board built 2026-01-01 00:00 UTC (2025-12-31 16:00 PST)", self.page)
         with tempfile.TemporaryDirectory() as folder:
             history = Path(folder) / "history.jsonl"
             history.write_text('{"time": "2025-12-30T10:00:00+0000", "commit": "0000000", "evals": 1, "theories": {"status-quo": {}, "_noise": {}, "lib-x": {}}}\n'

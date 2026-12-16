@@ -61,36 +61,43 @@ pass by one constant answer (no effect, zero) that no change of the question mov
 the status quo included, because many questions are null tests and the fixture `_nothing_happens`, which answers zero
 to everything, passes them too. From top to bottom:
 
-- **In one minute**: what is asked, what a firm pass is, what the status quo is, what N is, and the three marks that
-  are easy to miss; then links to every section. The words the page uses are one click below (closed by default).
+- **In one minute**: what is asked, what a firm pass is, what the status quo is, what N is, the pale cell marked "="
+  and the dark hatched cell; then links to every section. The words the page uses are one click below (closed by
+  default); the passes counted apart (known beforehand, a constant) are explained there.
 - **What this run shows**: a few sentences written by hand after the run
-  ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)). The box is never empty: while the notes on file are of an earlier
+  ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)). Each shows its first sentence; the rest opens on a click on
+  "more". The box is never empty: while the notes on file are of an earlier
   run it prints sentences computed from the board in their place, and says so. Under them: what is new since the run
   recorded at the end of the second session. The time of the run is printed in UTC and in PST.
 - **The rows this repository was built around**: one card each for `fluid4d`, `asymmetric-tensor-fork`, the
   collaborator's `asymmetric-tensor` and, beside them, the fixture `_patchwork` (what stapling published theories
   together gets). Each card: firm passes in all, how many are its own, how many are borrowed or identical to the status
-  quo's, description length, unseen share, the evals it fails by the most sigma, and the passes of its own. One sentence
-  under the cards says what the Bell tests do to the two rows built here. These rows are never folded in a table.
+  quo's, description length, imported share, unseen share, the counted evals on which it gets a worse verdict than the status
+  quo, the passes of its own, its firm passes by age, and links to its own papers. Two sentences under the cards: what
+  the Bell tests do to the two rows built here, and what the double slit and the two-photon dip do to a classical
+  particle, a classical wave and the status quo. These rows are never folded in a table.
 - **One question, worked**: the question of one eval (the perihelion of Mercury), the measurement with its error, and
-  three answers with their verdicts, so that a first-time reader sees what a cell of the board is. Beside it, **Add
+  four answers with their verdicts (the status quo's first, then Newton's, general relativity's and one other), so
+  that a first-time reader sees what a cell of the board is. Beside it, **Add
   your own theory**: where the instructions are, and the one line that starts the smallest theory on the board.
 - **One chart**, *Elegance*. Across: the *description length* of a theory, the compressed size of the code that runs, its
   own plus every file it borrows from another theory in full, plus its parameters. Up: N. A theory that incorporates
   another mostly as it is pays for all of the borrowed code and is credited with none of the borrowed answers, so it
   lands at the bottom right, next to the fixture `_patchwork`, which does exactly that with no idea behind it. The
   status quo and its parts are hollow and counted in full: a part is the status quo restricted to one of the theories it
-  is made of, so its answers are the status quo's by construction. The y axis is scaled to the theories; a fixture or
-  an off-the-shelf code that would stand above it (the lookup table `_oracle`) or on the frontier line is a note at the
-  top edge with its number. The rows at zero are one grey mark that counts them. A name is written only where it
-  collides with nothing. Under the chart, in words: **Beyond the status quo**, which theories pass something the
+  is made of, so its answers are the status quo's by construction. The y axis is scaled to the theories. The lookup
+  table `_oracle` is drawn at its N (its other passes count as looked up). A fixture or an off-the-shelf code that
+  would stand above the axis or on the frontier line is not drawn: it is a note at the top edge with its number, and
+  so is the fixture `_nothing_happens`. The rows at zero are one grey bar, and a line under the axis counts them. A
+  name is written only beside its own mark, and only where it collides with nothing. The rows this repository was
+  built around and `_patchwork` have a ring around their mark and are always named. Under the chart, in words: **Beyond the status quo**, which theories pass something the
   status quo does not, and on which question.
 - **Badges**, light-hearted, each a sort of the table by the one-line rule printed under it. A row built in this
   repository cannot win one marked "published rows only". A badge that reads stances is awarded among the theories that
   have stated them, and says how many have not.
 - **By age of discovery**: one row per age (Newton to 1800, electricity 1800–1895, Einstein 1895–1930, nuclear
-  1930–1975, modern 1975 on); one column for the status quo, for each of its main parts, for the continuum rows, and for
-  the two other theories with the most passes of their own. Each cell: the firm passes of any kind out of the counted
+  1930–1975, modern 1975 on); one column for the status quo, for each of its parts that answers anything, for Newton,
+  and for the three other theories with the most passes of their own (named above the table with their N). Each cell: the firm passes of any kind out of the counted
   evals of that age, and a stacked bar that says what kind they are and what became of the rest: passes of its own,
   its own and known beforehand, a constant where a constant passes, identical to the status quo's or borrowed or looked
   up, answered and no pass, out of scope. A row that does not answer is dark, not red.
@@ -100,7 +107,8 @@ to everything, passes them too. From top to bottom:
   nothing; dark: out of scope): a unified theory would be green in every square, a stapled one pale in every square;
   the description length; *imported*, the share of the row that is someone else's (from the trace of the lines that ran
   for its passing answers, else from the description length), with the tag *mostly imported* after the name of a row
-  more than half of whose code is borrowed from another row, and the tag *all answers = status quo* after the name of
+  that ran borrowed files and more than half of whose code is another row's (borrowed files, plus its own lines that ran
+  only for another row's answers), and the tag *all answers = status quo* after the name of
   a row whose every counted answer is the status quo's; the unseen share of the cosmic energy budget that the theory's manifest invokes; the firm passes by age
   of discovery with the same stacked bars; and how many of its answers are identical to the status quo's or get a
   better or a worse verdict. Under the table one computed sentence says whether any theory other than the status quo
@@ -113,7 +121,8 @@ to everything, passes them too. From top to bottom:
   counts them; a click on it opens them (no script needed), and nothing is left out.
 - **What each theory says where nothing here decides**: the unseen share of the cosmic energy, faster-than-light
   signals, the number of dimensions, entanglement, determinism, dark matter, singularities, quantum gravity, in the
-  words of each row's manifest. Not scored. A long answer is cut in its cell and printed in full under the table.
+  words of each row's manifest. Not scored. The rows this repository was built around stand right after the status
+  quo and its parts, marked ★. A long answer is cut in its cell and opens in full on a click.
 - **The full board**, every eval against every theory. The large sign and the colour of a cell are the strict verdict:
   ✓ on green a firm PASS, ✓? on yellow-green a marginal pass, ~ on amber a tension, ✗ on red a FAIL. The small number is
   the closeness in percent; it is not the verdict (an answer can be 98% close and still fail, when the measurement is
