@@ -84,6 +84,7 @@ def measure(manifest, results, counted, own_cells=None):
         return None
     name = manifest["name"]
     by_sector, own_sector, dynamic = {}, {}, False
+    declared_borrowed, borrowed_seen = 0, False
     for eval_id in counted:
         cell = results.get((name, eval_id))
         if not cell or cell["score"]["all"]["verdict"] not in ("PASS", "TENSION"):
@@ -93,8 +94,12 @@ def measure(manifest, results, counted, own_cells=None):
             continue
         if any(label.startswith("dynamic:") and not label.startswith("dynamic:<frozen") for label in trace):
             dynamic = True                                      # code compiled from strings ran: lines say nothing
-        if any(flag.startswith("borrows:") for flag in cell.get("flags", [])) and not any(label.startswith("borrowed:") for label in trace):
-            return None                                         # the cell is declared borrowed and the trace shows no borrowed line: not believed
+        # A cell declared borrowed whose trace shows no borrowed line: noted, and judged over the whole row below.
+        # (One question per eval is traced; on an eval where one case is borrowed and another is the row's own, the
+        # traced case may honestly show no borrowed line.)
+        if any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
+            declared_borrowed += 1
+            borrowed_seen = borrowed_seen or any(label.startswith("borrowed:") for label in trace)
         trace = {label: numbers for label, numbers in trace.items() if not label.startswith("dynamic:")}
         lines = by_sector.setdefault(sector_of(eval_id), set())
         own_here = own_sector.setdefault(sector_of(eval_id), set())
@@ -104,6 +109,8 @@ def measure(manifest, results, counted, own_cells=None):
                 own_here.update((label, int(number)) for number in numbers)
     if not by_sector:
         return None
+    if declared_borrowed and not borrowed_seen:
+        return None             # cells are declared borrowed and no trace of the row shows a borrowed line: not believed
     cache, served, own_served = {}, {}, {}
     for lines in by_sector.values():
         for line in lines:
