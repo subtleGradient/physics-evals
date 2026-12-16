@@ -72,9 +72,12 @@ scale, comes out of the same solution without being imposed (-5e-6, against -0.0
 - The prediction needs the Standard Model to hold to the Planck scale. Any new particle coupled to
   the Higgs field in between changes it.
 - The two-loop beta functions and the three-loop mass coefficient were typed from memory (the papers
-  are not on this machine). The hypercharge terms were checked for consistency between two
-  normalizations, which is not an independent check. They should be checked against Buttazzo et al.
-  (2013), Appendix, before the number is quoted.
+  are not on this machine). Two checks were made, neither against the papers: the hypercharge terms
+  agree between two normalizations, and `derivations/check_running.py` runs the couplings from their
+  published values at the top mass to the Planck scale and lands on the published Planck-scale values
+  (both sets recalled from memory) to 0.1% for the gauge and Yukawa couplings, with lambda(M_Planck) =
+  -0.015 against -0.014 and the sign change of lambda near 5e9 GeV. They should still be checked
+  against Buttazzo et al. (2013), Appendix, before the number is quoted.
 
 ## Out of scope, and why
 
