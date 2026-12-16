@@ -21,6 +21,8 @@ their scale, and four added in the third session on inner-shell X-rays, muonic a
 | [muonic-lamb-shift](muonic-lamb-shift/README.md) | `atom.muonic_lamb_shift` | 6 | measured (laser spectroscopy of muonic hydrogen, deuterium and helium-3; the radii given as inputs are measured with electrons) | no (the electron-based proton radii given as inputs disagree among themselves; shown as the record of the proton-radius puzzle) |
 | [proton-radius](proton-radius/README.md) | `nucleus.charge_radius_electron_probe` | 3 | measured (electron scattering and hydrogen spectroscopy, asked from the muonic-hydrogen radius) | no (the electron-based measurements disagree beyond their errors, so no theory with one proton radius can pass) |
 | [deuteron-radius](deuteron-radius/README.md) | `nucleus.charge_radius_electron_probe` | 3 | measured (electron scattering, deuterium spectroscopy, isotope shift, asked from the muonic-deuterium radius) | no (every theory with one radius gives the same answer; and it is the half of the puzzle record that happens to agree) |
+| [sodium-valence-levels](sodium-valence-levels/README.md) | `atom.valence_level_binding_energy` | 46 | measured (unbracketed levels of Na I, upload folder 08, asked from Z, the closed core and n, l, j alone) | yes |
+| [sodium-series-terms](sodium-series-terms/README.md) | `atom.series_member_binding_energy` | 33 | the same levels, each asked with its two nearest lower measured neighbours given | no (the neighbours carry the answer: an extrapolation test; same file as sodium-valence-levels) |
 
 The ladder these evals are built to show, on hydrogen-levels: asymmetric-tensor 31% (Bohr formula
 without reduced mass), bohr 47%, dirac 52%, status-quo 87% (leading bound-state QED as computed

@@ -1,6 +1,7 @@
 # NIST Atomic Spectra Database: levels of neutral sodium (upload folder 08)
 
-Nothing is vendored here and nothing is typed. The eval atomic/sodium-series-terms reads
+Nothing is vendored here and nothing is typed. The evals atomic/sodium-valence-levels (counted: 46 levels asked from the
+atom alone) and atomic/sodium-series-terms (shown: 33 of the same levels asked with two neighbours given) read
 
     ~/Uploads/08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv
     sha256 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
@@ -24,12 +25,12 @@ levels 2p5 3s nl, which the eval does not use). Neither paper is on this machine
 - Flags. Prefix "[" with suffix "]" marks 84 of the 139 rows 2p6 nl below the first limit; the Na I page prints no
   explanation. The H I page of the same database in the same folder (`H_I_levels_eV_lande-g.txt`) says: "The level
   values in square brackets were obtained by interpolation or extrapolation of experimental fine-structure intervals
-  or by fitting the Ritz-type formulas along series of levels." The eval reads the brackets of Na I the same way and
-  uses only unbracketed levels, both as targets and as the energies it gives. This matters here more than elsewhere:
+  or by fitting the Ritz-type formulas along series of levels." The evals read the brackets of Na I the same way and
+  use only unbracketed levels, both as targets and as the energies they give. This matters here more than elsewhere:
   a bracketed level would hand a series formula its own output as a target.
 - The first limit is the row "Na II (2p6 1S<0>)", 5.13907696 eV, uncertainty 0.00000025 eV, unbracketed. The file
   does not say how it was determined. If it is the convergence point of a fitted series formula, the binding
-  energies the eval forms (limit minus level) carry that formula through one common number.
+  energies the evals form (limit minus level) carry that formula through one common number.
 - Rows with J printed as "5/2,7/2" are unresolved doublets (one value for both levels); so are pairs of rows with
   one J each and identical printed values (7d, 8d, 9d, 4f to 9f).
 
