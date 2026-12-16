@@ -1,0 +1,5 @@
+ratio of the model's D_M/D_H to flat Lambda-CDM's, normalised to 1 at z = 0.51 (the ruler is profiled):
+z        0.30    0.51    0.71    0.93    1.32    1.49    2.33
+original: D_M = r_opt, D_H = K/(1+z)              0.970   1.000   1.019   1.033   1.049   1.053   1.074
+R_h = ct: D_M = r_true, D_H = K/(1+z)             0.995   1.000   0.992   0.976   0.938   0.921   0.845
+optical both: D_M = r_opt, D_H = d r_opt/dz       1.037   1.000   0.952   0.895   0.800   0.763   0.619

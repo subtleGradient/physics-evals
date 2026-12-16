@@ -1,37 +1,45 @@
-# Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
-constants: [c]
+# Cosmology of the fork.  R_h0_mpc (the author's Hubble radius) is declared in _shared.yaml and is the one
+# number of his cosmology that survives: H0 = c / R_h0.  The distance laws are flat Lambda-CDM's, borrowed
+# from theories/status-quo with its Omega_m (see modules/cosmology.py for why no reading of the CLE
+# Preprint's two distances repairs the baryon-acoustic cells).
+constants: [c, G, k_B, hbar, pc, T_cmb]
+borrows: {status-quo: [modules/cosmology.py]}
+parameters:
+  - name: Omega_m
+    value: 0.295
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      Borrowed: the status quo's matter density parameter, with its value and the data it was fitted on
+      (theories/status-quo/observables.d/_shared.yaml).  Not refitted here.  Used with H0 = c / R_h0 = 71.37
+      km/s/Mpc (the author's K) instead of the status quo's 68.85.
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: effective number of relativistic neutrino species, as in theories/status-quo (needed by the borrowed background for its radiation term)
 observables:
   cosmo.distance_modulus:
-    status: postulated
+    status: fitted
+    borrows: status-quo
     module: modules/cosmology.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L269
+    from: ["borrowed: flat Lambda-CDM distances (Omega_m of the status quo)", "original: d_L = (1 + z) K [z/2 + ln(2z + 1)/4], CLE Preprint L474"]
     note: >
-      d_L = (1 + z) K [z/2 + ln(2z + 1)/4].  Postulated: the manuscript assigns the optical path length to the
-      luminosity distance; it is not the luminosity distance of the model's own metric.  No shape parameter;
-      K is degenerate with the supernova absolute magnitude and drops out.
+      The original's d_L = (1 + z) r_opt passes the full Pantheon+ and DES compilations marginally and fails or
+      strains every node compilation (Pantheon+ nodes 5.3 sigma); the fork borrows the standard shape.
   cosmo.distance_modulus_absolute:
     status: fitted
+    borrows: status-quo
     module: modules/cosmology.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377
-    note: >
-      the same law in megaparsecs with K = R_h0_mpc.  K was fitted by the author to the Pantheon+ magnitudes
-      with the SH0ES calibration (column MU_SH0ES), that is, to the data behind cosmology/shoes-distance-ladder.
+    from: ["the same distances in megaparsecs with H0 = c / R_h0, R_h0 = 4200.4 Mpc fitted by the author to Pantheon+SH0ES (CLE Preprint L377)"]
+    note: in-sample for cosmology/shoes-distance-ladder through R_h0, as in the original.
   cosmo.bao:
-    status: postulated
+    status: fitted
+    borrows: status-quo
     module: modules/cosmology.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L263-L272
-    note: >
-      D_M = r_opt, D_H = K/(1 + z), D_V from r_true, as listed in the manuscript.  The manuscript fixes
-      K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.
+    from: ["borrowed: flat Lambda-CDM D_M, D_H, D_V (Omega_m of the status quo)", "original: D_M = r_opt, D_H = K/(1 + z), D_V from r_true, CLE Preprint L263-L272"]
   cosmo.hubble_rate:
     status: fitted
+    borrows: status-quo
     module: modules/cosmology.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
-    note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
+    from: ["borrowed: H(z) = H0 E(z) of flat Lambda-CDM with H0 = c / R_h0", "original: H = (c/K)(1 + z), CLE Preprint L530-L533 and L697"]
+    note: the original passes the chronometers with its own H(z); it is replaced here only so that one expansion history serves every cosmology cell.

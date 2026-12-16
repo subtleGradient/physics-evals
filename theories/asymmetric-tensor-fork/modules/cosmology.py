@@ -1,91 +1,49 @@
-"""The "Cosmological Lensing Effect" distance laws, as written in the CLE Preprint.
+"""Cosmology of the fork: the author's Hubble radius, with flat Lambda-CDM distances borrowed.
 
-Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
-  https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
+What the original does (theories/asymmetric-tensor/modules/cosmology.py): the CLE Preprint's two
+distances, r_true = K ln(1 + z) (the "true" coordinate of the exponential potential and the
+redshift inversion) and r_opt = K [z/2 + ln(2z + 1)/4] (the optical path through the index
+n = (1 - v0^2/c^2)^-1), assigned observable by observable: d_L = (1 + z) r_opt, D_M = r_opt,
+D_H = K/(1 + z), D_V from r_true, H(z) = (c/K)(1 + z).
 
-Everything follows from the exponential potential v0(r) = c (1 - exp(-r/K)) and
-the redshift inversion v0 = c z/(1 + z), which give the "true" coordinate
-r_true(z) = K ln(1 + z)                                              [L242]
-and, through the refractive index n = (1 - v0^2/c^2)^-1, the "optical" distance
-r_opt(z) = K [z/2 + ln(2z + 1)/4]                                    [L266-L269]
+Why no reading of those two distances repairs the baryon-acoustic cells: with the ruler
+profiled, what BAO tests is the ratio D_M / D_H.  Against the measured ratios (flat Lambda-CDM
+reproduces them to a per cent), r_opt / [K/(1 + z)] is 7 to 17 per cent too large from z = 0.3
+to 2.3 (the original: 25 sigma); r_true / [K/(1 + z)], the R_h = ct reading, is within 5 per
+cent below z = 1 but 12 per cent low at the Lyman-alpha point (theories/rh-ct: 14 sigma);
+r_opt for both directions (D_H = d r_opt / dz) is 40 per cent off at z = 2.3.  The drifts,
+normalised at z = 0.5, are in derivations/bao_readings.out.  Nothing in the manuscripts offers a third distance, and
+a shape parameter added to the exponential potential would be a new cosmology, not a reading.
 
-The manuscript then states, observable by observable, which of the two enters:
-
-  supernovae      d_L(z; K) = (1 + z) r_opt(z; K)                    [L474]
-  BAO, transverse D_M = r_opt                                        [L266-L269]
-  BAO, radial     D_H = d r_true/dz = K/(1 + z)                      [L265]
-  BAO, volume     D_V = (z r_true^2 d r_true/dz)^(1/3)               [L270]
-  chronometer     tau(z) = (K/c)/(1 + z)                             [L530-L533]
-
-These assignments are the manuscript's; they are implemented as written and
-are not derived here from the model's metric (the luminosity distance of that
-metric is a different function).  Distances are returned in units of K: the
-supernova and BAO evals profile the overall scale, so K = R_h0 matters only for
-the expansion rate.
-
-The manuscript has a single redshift.  z_cmb is used wherever it writes z,
-including the (1 + z) factor of d_L (its scripts read the zHD column).
+What the fork does instead, and declares as borrowed: the distances, the expansion rate and
+the luminosity distance are those of flat Lambda-CDM (theories/status-quo/modules/cosmology.py,
+reused through pe_theory.borrow, with its Omega_m), with ONE number of the author's kept:
+the Hubble radius.  H0 = c / R_h0 with the author's fitted K = R_h0 = 4200.4 Mpc, which is
+also what sets the yield acceleration a0 = c^2 / (2 pi R_h0) of the galactic sector.  So the
+Hubble scale of his cosmology survives and ties galaxies to the horizon as in the text; the
+shape of the expansion history is the standard one.  The early-universe questions (the sound
+horizon, the CMB acoustic scale, the primordial spectrum) are not answered: the model has no
+account of a hot early universe and the fork does not borrow one.
 """
-import numpy as np
-from pe_cosmology import Distances, answer_bao, answer_distance_modulus, answer_distance_modulus_absolute
-from pe_theory import observable
+from pe_theory import borrow, observable
+from pe_cosmology import register
+
+standard = borrow("status-quo", "modules/cosmology.py", only=[])        # helper functions only; no observable registered
 
 
-def r_true(z):
-    """r_true/K = ln(1 + z).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242"""
-    return np.log1p(z)
+class _WithAuthorsHubbleRadius:
+    """The context, with H0 = c / R_h0 (the author's K) in place of a declared H0."""
+
+    def __init__(self, ctx):
+        self.constants = ctx.constants
+        self.parameters = dict(ctx.parameters)
+        self.parameters["H0_km_s_mpc"] = ctx.constants["c"] / 1000.0 / ctx.parameters["R_h0_mpc"]
+        self.outputs, self.calibration, self.observable = ctx.outputs, ctx.calibration, ctx.observable
 
 
-def r_opt(z):
-    """r_opt/K = z/2 + ln(2z + 1)/4.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L269"""
-    return z / 2 + np.log1p(2 * z) / 4
+def background(ctx):
+    """Flat Lambda-CDM of the status quo (matter, radiation, Lambda) at the author's H0 = c / R_h0."""
+    return standard.background(_WithAuthorsHubbleRadius(ctx))
 
 
-def radial(z):
-    """D_H/K = d(r_true/K)/dz = 1/(1 + z).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L265"""
-    return 1 / (1 + z)
-
-
-def volume(z):
-    """D_V/K = (z r_true^2 d r_true/dz)^(1/3).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L270"""
-    return np.cbrt(z * r_true(z) ** 2 * radial(z))
-
-
-def luminosity(z_cmb, z_hel):
-    """d_L/K = (1 + z) r_opt(z), one redshift.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474"""
-    return (1 + z_cmb) * r_opt(z_cmb)
-
-
-LAWS = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity)
-
-
-@observable("cosmo.distance_modulus")
-def distance_modulus(inputs, ctx):
-    return answer_distance_modulus(LAWS, inputs)
-
-
-@observable("cosmo.distance_modulus_absolute")
-def distance_modulus_absolute(inputs, ctx):
-    """mu = 5 log10[(1 + z) r_opt(z; K) / Mpc] + 25 with the author's fitted K.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
-    K = R_h0 = 4200.4 Mpc was fitted to Pantheon+ with the SH0ES calibration   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377"""
-    laws = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity, unit_mpc=ctx.parameters["R_h0_mpc"])
-    return answer_distance_modulus_absolute(laws, inputs)
-
-
-@observable("cosmo.bao")
-def bao(inputs, ctx):
-    return answer_bao(LAWS, inputs)
-
-
-@observable("cosmo.hubble_rate")
-def hubble_rate(inputs, ctx):
-    """Differential-age expansion rate from the manuscript's chronometer.
-
-    The proper age at redshift z is tau(z) = (K/c)/(1 + z)   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
-    Cosmic chronometers measure -(1 + z)^-1 dz/dtau, which for this tau(z) is
-    (c/K)(1 + z): the same function the manuscript calls H_BAO   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
-    K = R_h0 is the author's fitted scale radius   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377
-    """
-    z = np.asarray(inputs["z"], dtype=float)
-    h0 = ctx.constants["c"] / 1000 / ctx.parameters["R_h0_mpc"]          # km/s/Mpc
-    return {"H_km_s_Mpc": h0 * (1 + z)}
+register(background)
