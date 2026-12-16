@@ -350,6 +350,11 @@ def build(record=False):
                 relation = "reference_silent"
             elif _same_cells(cell, other):
                 relation = "identical"
+                # The same answer is as much fitted to the data, restated or approximate as the status quo's is,
+                # whether or not the row's manifest says so.
+                inherited = {"in-sample", "restated", "approximate"} & set(other.get("flags", []))
+                if inherited and row["theory"] != reference:
+                    cell["flags"] = sorted(set(cell.get("flags", [])) | inherited)
             else:
                 mine, theirs = standing(score), standing(other_score)
                 relation = "better" if mine > theirs else "worse" if mine < theirs else "same"

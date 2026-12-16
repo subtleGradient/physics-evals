@@ -109,8 +109,13 @@ def _traced(function, inputs, context, base):
         if filename not in labels:
             label = None
             try:
-                if filename.startswith("<"):                        # code compiled from a string has no file:
-                    labels[filename] = "dynamic:" + filename[:40]   # reported, so that the harness can say so
+                if filename.startswith("<frozen"):                  # the interpreter's own import machinery
+                    labels[filename] = None
+                    return None
+                if filename.startswith("<") or not os.path.isfile(filename):
+                    # Code compiled from a string has no file (or names one that is not there): reported, so that
+                    # the harness can say that this row's lines say nothing.
+                    labels[filename] = "dynamic:" + filename[:40]
                     return labels[filename]
                 path = Path(filename).resolve()
                 if base in path.parents:

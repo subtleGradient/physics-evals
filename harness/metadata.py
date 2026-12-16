@@ -394,7 +394,9 @@ def analyse(manifest):
         if reads_own_text(path, data) and not cleared:
             self_reading.append(str(relative))
         if path.stem != "out_of_scope":                          # generated refusals are not part of the calculation
-            skeletons.append(skeleton(path, data, trust_words=not cleared, python_row=python_row))
+            # Until './pe skeleton' has run these very files without their prose and every answer came out the
+            # same, a file is charged as it stands: stripping comments on trust is what the scoring tests broke.
+            skeletons.append(skeleton(path, data, trust_words=False, python_row=python_row) if cleared else data)
         literals += found
     borrowed_bits = 0.0
     from .theory import borrowed_files
@@ -411,7 +413,7 @@ def analyse(manifest):
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
-            lent_skeletons.append(skeleton(path, data, trust_words=not cleared, python_row=python_row))
+            lent_skeletons.append(skeleton(path, data, trust_words=False, python_row=python_row) if cleared else data)
     code_bits = sum(literal_bits(text) for text in literals)
     # Choices made with data that no literal records (a functional form selected among candidates):
     # the manifest states them as 'charges: [{bits, reason}]'.
@@ -446,11 +448,18 @@ def analyse(manifest):
             libraries[name] = {"name": name, "error": str(error)[:200], "bits": 0.0, "knob_bits": 0.0}
         library_bits += libraries[name]["bits"]
         library_knob_bits += libraries[name]["knob_bits"]
-    description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge + library_bits
+    # The words of the command line (and of a build command) are program text too: a whole program fits in the
+    # third word of 'python3 -c ...'.
+    words = []
+    for source in (manifest.get("command"), (manifest.get("build") or {}).get("command")):
+        words += [str(word) for word in (source if isinstance(source, list) else str(source or "").split())]
+    command_text = " ".join(words).encode("utf-8", "replace")
+    command_bits = 8.0 * min(len(command_text), len(gzip.compress(command_text, 9))) if command_text else 0.0
+    description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge + library_bits + command_bits
     return {
         "libraries": libraries, "library_bits": library_bits, "library_knob_bits": library_knob_bits,
         "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
-        "reads_own_text": self_reading, "cleared_by_run": cleared,
+        "reads_own_text": self_reading, "cleared_by_run": cleared, "command_bits": command_bits,
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,
         "languages": languages,

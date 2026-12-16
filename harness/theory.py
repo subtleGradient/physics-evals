@@ -417,6 +417,16 @@ def ensure_built(manifest):
         return
     directory = Path(manifest["directory"])
     product = build_product(manifest)
+    # What a built row runs must come from files that are charged.  Its product and its hidden entries are not
+    # charged, so they must not arrive with the repository: if git tracks any of them the row is refused.
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--", "."], cwd=directory, capture_output=True, text=True, timeout=20).stdout.split(chr(10))
+    except (OSError, subprocess.SubprocessError):
+        tracked = []
+    smuggled = [name for name in tracked if name and (any(part.startswith(".") and part != ".gitignore" for part in Path(name).parts)
+                                                      or (directory / name) == product)]
+    if smuggled:
+        raise TheoryError(f"{manifest['name']}: a built theory may not ship its build product or hidden files ({smuggled[0]} is tracked by git)")
     sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else entry.rglob("*")) if path.is_file()]
     newest = max((path.stat().st_mtime for path in sources), default=0.0)
     if product.exists() and product.stat().st_mtime >= newest:

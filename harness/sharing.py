@@ -91,7 +91,7 @@ def measure(manifest, results, counted, own_cells=None):
         trace = (cell.get("probes") or {}).get("trace")
         if not isinstance(trace, dict):
             continue
-        if any(label.startswith("dynamic:") for label in trace):
+        if any(label.startswith("dynamic:") and not label.startswith("dynamic:<frozen") for label in trace):
             dynamic = True                                      # code compiled from strings ran: lines say nothing
         if any(flag.startswith("borrows:") for flag in cell.get("flags", [])) and not any(label.startswith("borrowed:") for label in trace):
             return None                                         # the cell is declared borrowed and the trace shows no borrowed line: not believed

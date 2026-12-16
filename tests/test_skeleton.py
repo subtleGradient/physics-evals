@@ -63,6 +63,13 @@ class ChargedIsWhatRuns(unittest.TestCase):
         manifest["parameters"] = [{"name": "law", "status": "postulated", "value": "T0*(1+z); a0=c*H0/6; r_s=147.09; w=-1+0.3*a"}]
         self.assertGreater(metadata.analyse(manifest)["description_bits"] - plain, 8 * 30)            # fourth round, H2: it cost 23 bits
 
+    def test_the_command_line_is_charged(self):
+        from harness import metadata, theory
+        manifest = dict(theory.load_manifest("_cheat_docstring"))
+        plain = metadata.analyse(manifest)["description_bits"]
+        manifest["command"] = ["python3", "-c", "import os; T = 2.7255; law = 'T * (1 + z)'; " * 20]
+        self.assertGreater(metadata.analyse(manifest)["description_bits"] - plain, 300)               # scoring tests: a program in the command
+
 
 class SameAnswer(unittest.TestCase):
     def test_a_late_digit_does_not_make_an_answer_different(self):
