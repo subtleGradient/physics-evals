@@ -1,0 +1,80 @@
+id: quantum/bell-chsh
+title: The CHSH combination of correlations in five Bell tests (Innsbruck 1998, Delft 2015-2016, three runs at Munich 2016)
+question: >
+  Two systems are prepared together and sent to two distant stations.  Each station measures its system along
+  one of two directions, chosen at random for every pair, and records +1 or -1.  The source has been
+  characterised beforehand by the correlation of the two outcomes when both stations measure along the same
+  fixed axis (Z, and X).  For the four pairs of directions given, what is
+  |E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|, where E is the average of the product of the two outcomes?
+observable: bell.chsh
+era: modern
+era_note: >
+  Bell's inequality is of 1964 and the first tests of 1972, but the question was decided by experiments with
+  fast switching (Aspect 1982, Weihs 1998) and without loopholes (2015); the cases here are of 1998 to 2016.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  setting_a_deg: "the two directions [a0, a1] at the first station, degrees: the angle from the Z axis, in the Z-X plane, on the Bloch or Poincare sphere (for a linear polarizer, twice the polarizer angle; for a spin, the rotation angle of the readout)"
+  setting_b_deg: "the two directions [b0, b1] at the second station, same convention.  The settings are ordered so that the minus sign of the combination falls on the pair (a1, b1)"
+  correlation_zz: "average product of the two outcomes when both stations measure along Z, as characterised before the Bell run (between -1 and 1; -1 is perfect anticorrelation)"
+  correlation_xx: the same with both stations along X
+  readout_fidelity_a: "probability that the first station reports the right outcome of its measurement (1 where the correlations given already include the analysers)"
+  readout_fidelity_b: the same for the second station
+outputs:
+  chsh_s:
+    unit: dimensionless
+    meaning: "|E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|; between 0 and 4 by arithmetic"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The error of each case is the printed statistical error of S in quadrature with the uncertainty of the
+    characterisation that is given as input (README, "Error model"), fixed before any theory was run.  The
+    prior is the arithmetic range of the combination.
+probes:
+  jitter: {inputs: [setting_a_deg, setting_b_deg, correlation_zz, correlation_xx], rel: 0.01, cases: 4}
+probes_note: >
+  The readout fidelities are 1 in four cases of five and are not jittered.  Eight made-up arrangements are asked
+  and not scored, among them arrangements at which nobody reaches 2; an answer that is the same number for
+  every question (the bound, or a remembered S) shows there.
+data:
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 2b377f87a8181b4bbd885fc2de6e5776a1fe72d4cbd9712b96b75cdda860050b
+    source: typed from the arXiv PDFs in the owner's uploads (18_arxiv-quantum-foundations-papers/bell-tests); each number with its page and printed string, machine-checked by data/quantum-foundations/check_typed_numbers.py
+    cite: "Weihs et al., arXiv:quant-ph/9810080; Hensen et al., arXiv:1508.05949 and arXiv:1603.05705; Rosenfeld et al., arXiv:1611.04604"
+theory_laden:
+  - "What is given as the source.  A theory is told two correlations of the source (both stations along Z, both
+    along X) and must say what four other pairs of directions give.  For Innsbruck these are the measured
+    visibility of the perfect correlations (about 97 %, same in both bases by the authors' statement that the
+    reduction is independent of angle).  For Delft they are our reading of the authors' estimate that the state
+    has fidelity 0.92 +- 0.03 to the singlet: pure dephasing, correlation -1 along Z and -(2F - 1) along X.  The
+    paper says only that ZZ is stronger than XX; another split of the infidelity changes the expected S by less
+    than the paper's own +-0.07.  For Munich no characterisation is printed, and the contrast given is that of
+    the preceding run of the same apparatus, S_previous / (2 sqrt 2): for those four cases the question is
+    whether the apparatus repeats itself, plus whether it may exceed 2."
+  - "The correlation between the outcomes is assumed to have no terms mixing Z and X and, for the photon
+    experiment, to be the same for the circular basis; nothing printed says otherwise."
+  - "Sign placement.  Each paper writes its own form of the inequality.  The settings are ordered here so that
+    the minus sign falls on (a1, b1).  For Weihs et al. the formula as printed, evaluated with the printed
+    E = -cos 2(beta - alpha) at the printed angles, gives 0; the placement used is the one for which their
+    stated maximum 2 sqrt 2 holds.  The bound 2 holds for every placement, so no local model is disadvantaged."
+  - "Fair sampling.  Innsbruck counted coincidences only, with 5 % of the pairs collected; its S is a statement
+    about the detected pairs.  A local model that exploits the detection loophole is not excluded by that case.
+    Delft and Munich record an outcome for every heralded trial."
+  - "The Innsbruck number is 'a typical observed value' in one 10 s run, chosen by the authors; the error is
+    statistical only, and the authors say that detector asymmetries and modulator voltages would enlarge it."
+  - "Delft is one case: the weighted combination of the run of 2015 (245 trials, S = 2.42 +- 0.20) and the run of
+    2016 (300 trials, 2.35 +- 0.18) that the second paper prints, 2.38 +- 0.136.  The second run adds events
+    heralded as psi+, with its own sign convention, and the paper says that state generally has lower fidelity.
+    The inputs given are those of the first run (psi-); the second paper says all settings were identical."
+  - "Munich's four runs: each run is the target of one case and the source of the contrast of the next, so
+    neighbouring cases are not independent (a run that fluctuated high makes the next case's expectation high).
+    The printed S of each run is the event-weighted mean over the two heralded states."
+  - "E is estimated from counts in the four outcome combinations at each pair of settings; the settings were
+    chosen by physical random number generators, which every analysis assumes to be independent of the source
+    (superdeterminism denies exactly this)."
+status_quo_note: >
+  Quantum mechanics: E(a, b) = zz cos a cos b + xx sin a sin b for a two-qubit state with a diagonal correlation
+  tensor, times (2 F_a - 1)(2 F_b - 1) for imperfect readout.  2.74 for Innsbruck (2.73 +- 0.02 measured), 2.28
+  for Delft (the authors print 2.30 +- 0.07; 2.38 +- 0.136 measured over both runs), and the preceding run's S
+  for Munich.  Any local model is bounded by 2.

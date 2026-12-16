@@ -1,0 +1,12 @@
+# Quantum pack, foundations (evals/quantum/bell-*, ghz-*, leggett-*, delayed-choice, quantum-eraser).  Owner: pk-bell.
+# No constants and no parameters: the state and the apparatus are inputs of each question.
+observables:
+  bell.chsh:
+    status: derived
+    module: modules/quantum_foundations.py
+    from: ["tensor-product state space of a composite system", "Born rule for a projective measurement along a direction",
+           "imperfect readout as a classical flip of the outcome"]
+    note: >
+      E(a, b) = T_zz cos a cos b + T_xx sin a sin b for a two-qubit state with a diagonal correlation tensor
+      (the inputs give T_zz and T_xx), times (2 F_a - 1)(2 F_b - 1).  For the singlet at the CHSH angles the
+      combination is 2 sqrt 2.  Nothing is fitted; the off-diagonal correlations are assumed to vanish.

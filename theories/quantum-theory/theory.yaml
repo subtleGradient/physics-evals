@@ -1,0 +1,30 @@
+name: quantum-theory
+version: "0.1"
+kind: status-quo-part
+summary: >
+  Quantum mechanics alone, as a theory of what is measured on systems prepared together: states of composite
+  systems in a tensor-product space, the Born rule, and classical noise for imperfect apparatus.  One part of
+  the patchwork that theories/status-quo is, with every answer borrowed from it unchanged.  It is the theory
+  of the foundations evals of the quantum pack (Bell, GHZ, Leggett, delayed choice, the eraser).  It takes the
+  state and the apparatus as given and has no constants and no parameters.  The atomic spectra that also rest
+  on quantum mechanics are the rows quantum-mechanics, dirac and bohr; they are not repeated here.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the marginal statistics at one station do not depend on the setting of the other (no-signalling theorem; e.g. Eberhard 1978, Ghirardi, Rimini & Weber 1980: references from memory, unchecked)"}
+  entanglement: {value: real-nonlocal-correlations, because: "the state of two systems need not be a product, and the correlations of such states violate Bell's inequality (Bell 1964; Clauser, Horne, Shimony & Holt 1969)"}
+  determinism: {value: stochastic, because: "the Born rule gives probabilities of outcomes and nothing more; what lies behind them is left to interpretations, which no eval here separates"}
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+observables:
+  bell.chsh:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["tensor-product state space of a composite system", "Born rule for a projective measurement along a direction", "imperfect readout as a classical flip of the outcome"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+references:
+  - "J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969) (references from memory, unchecked)"
+  - "theories/status-quo (module borrowed: quantum_foundations)"

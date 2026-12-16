@@ -1,0 +1,95 @@
+# Numbers typed from the Bell-test papers in the owner's uploads (18_arxiv-quantum-foundations-papers/bell-tests).
+# Every entry: value (as used), printed (the exact string in the PDF's text, whitespace collapsed, as pdftotext -layout
+# gives it; the degree sign prints as a small circle or an "o", a prime as "0"), page (of the PDF file).
+# check_typed_numbers.py looks for each printed string on its page and for the digits of the value inside the string.
+# Nothing here was typed from memory.  Angles are as the papers define them (see each block).
+root: 18_arxiv-quantum-foundations-papers/bell-tests
+
+weihs1998:
+  pdf: Weihs-1998_Einstein-locality_quant-ph-9810080.pdf
+  cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, arXiv:quant-ph/9810080 (Phys. Rev. Lett. 81, 5039 (1998): journal reference from memory, unchecked; the PDF is the arXiv version)"
+  what: polarization-entangled photon pairs, 400 m apart, analysers switched by physical random number generators; coincidences post-selected (5 % collection efficiency)
+  numbers:
+    chsh_s: {value: 2.73, digits: "2.73", printed: "S = 2.73±0.02", page: 4}
+    chsh_s_sigma: {value: 0.02, digits: "0.02", printed: "S = 2.73±0.02", page: 4}
+    coincidences: {value: 14700, digits: "14700", printed: "14700 coincidence events", page: 4}
+    visibility: {value: 0.97, digits: "97", printed: "was about 97% we expect S to be not higher than 2.74", page: 3, note: "visibility of the perfect correlations; 'about', no uncertainty printed"}
+    expected_s_upper: {value: 2.74, digits: "2.74", printed: "was about 97% we expect S to be not higher than 2.74", page: 3}
+    alice_polarizer_deg: {value: [0.0, 45.0], digits: "45", printed: "0◦ , 45◦ for Alice’s and", page: 4}
+    bob_polarizer_deg: {value: [22.5, 67.5], digits: "67.5", printed: "22.5◦ , 67.5◦ for Bob’s polarization analyzer", page: 4}
+    sigmas_of_violation: {value: 30, digits: "30", printed: "inequality of 30 standard deviations assuming only sta-", page: 4}
+    collection_efficiency: {value: 0.05, digits: "5", printed: "efficiency, which was 5% in our experiment", page: 4, note: "not an input of the eval; quoted in the README (detection loophole open)"}
+
+hensen2015:
+  pdf: Hensen-2015_loophole-free-diamond_1508.05949.pdf
+  cite: "B. Hensen et al., arXiv:1508.05949 (Nature 526, 682 (2015): journal reference from memory, unchecked)"
+  what: two electron spins in diamond 1.3 km apart, entangled by entanglement swapping (event-ready); every trial has an outcome on both sides
+  numbers:
+    chsh_s: {value: 2.42, digits: "2.42", printed: "S = 2.42 ± 0.20", page: 1}
+    chsh_s_sigma: {value: 0.20, digits: "0.20", printed: "S = 2.42 ± 0.20", page: 1}
+    trials: {value: 245, digits: "245", printed: "We run 245 trials of the Bell test", page: 6}
+    state_fidelity: {value: 0.92, digits: "0.92", printed: "generated in our setup is 0.92 ± 0.03", page: 5, note: "fidelity to the ideal singlet, estimated by the authors from two-photon interference and spin-photon correlations, before the Bell run"}
+    state_fidelity_sigma: {value: 0.03, digits: "0.03", printed: "generated in our setup is 0.92 ± 0.03", page: 5}
+    expected_s: {value: 2.30, digits: "2.30", printed: "violate the CHSH-Bell inequality with S = 2.30 ± 0.07", page: 5, note: "the authors' own expectation from their characterisation; not an input, used as a check of ours"}
+    expected_s_sigma: {value: 0.07, digits: "0.07", printed: "violate the CHSH-Bell inequality with S = 2.30 ± 0.07", page: 5}
+    readout_fidelity_a: {value: 0.971, digits: "97.1", printed: "fidelity of sample A is (97.1 ± 0.2)%", page: 4}
+    readout_fidelity_b: {value: 0.963, digits: "96.3", printed: "achieves (96.3 ± 0.3)%", page: 4}
+    angle_a0_over_pi: {value: 0.0, digits: "0", printed: "the readout bases with respect to Z: 0 (for a = 0), +1/2π", page: 6}
+    angle_a1_over_pi: {value: 0.5, digits: "1/2", printed: "the readout bases with respect to Z: 0 (for a = 0), +1/2π", page: 6}
+    angle_b_base_over_pi: {value: 0.75, digits: "3/4", printed: "(for a = 1), −3/4π −", page: 6, note: "b = 0 is -(3/4 pi + eps), b = 1 is +(3/4 pi + eps)"}
+    angle_epsilon_over_pi: {value: 0.026, digits: "0.026", printed: "= 0.026π", page: 6}
+    p_value_complete: {value: 0.039, digits: "0.039", printed: "of p = 0.039 that a local-realist model", page: 1}
+
+hensen2016:
+  pdf: Hensen-2016_second-run_1603.05705.pdf
+  cite: "B. Hensen et al., arXiv:1603.05705 (Sci. Rep. 6, 30289 (2016): journal reference from memory, unchecked)"
+  what: the same apparatus, second run; psi- and psi+ heralded events combined
+  numbers:
+    chsh_s: {value: 2.35, digits: "2.35", printed: "find S2 = 2.35 ± 0.18", page: 3}
+    chsh_s_sigma: {value: 0.18, digits: "0.18", printed: "find S2 = 2.35 ± 0.18", page: 3}
+    trials: {value: 300, digits: "300", printed: "total number of Bell trials n2 = 300", page: 3}
+    combined_s: {value: 2.38, digits: "2.38", printed: "Scombined = 2.38 ± 0.136", page: 4, note: "weighted sum of both runs; this is the case of the eval (the two runs have identical inputs)"}
+    combined_s_sigma: {value: 0.136, digits: "0.136", printed: "Scombined = 2.38 ± 0.136", page: 4}
+    same_settings: {value: 1, digits: "", printed: "all settings, analysis software, calibrations and stabilisation routines were identical to those", page: 2}
+
+rosenfeld2017:
+  pdf: Rosenfeld-2017_Munich-atoms_1611.04604.pdf
+  cite: "W. Rosenfeld et al., arXiv:1611.04604 (Phys. Rev. Lett. 119, 010402 (2017): journal reference from memory, unchecked)"
+  what: two trapped rubidium atoms 398 m apart, entangled by entanglement swapping (event-ready); every heralded event has an outcome on both sides
+  numbers:
+    angles_alice_deg: {value: [0.0, 90.0], digits: "90", printed: "α = 0◦ , α0 = 90◦ ,", page: 2, note: "angles in spin space"}
+    angles_bob_deg: {value: [-45.0, 45.0], digits: "45", printed: "β = −45◦ , β 0 = 45◦ .", page: 2}
+    s_2015_11_27: {value: 2.415, digits: "2.415", printed: "event based 2.415 ± 0.185", page: 24, events: 300}
+    s_2015_11_27_sigma: {value: 0.185, digits: "0.185", printed: "event based 2.415 ± 0.185", page: 24}
+    s_2016_04_07: {value: 2.256, digits: "2.256", printed: "event based 2.256 ± 0.0537", page: 25}
+    s_2016_04_07_sigma: {value: 0.0537, digits: "0.0537", printed: "event based 2.256 ± 0.0537", page: 25}
+    s_2016_04_15: {value: 2.221, digits: "2.221", printed: "event based 2.221 ± 0.0332", page: 26}
+    s_2016_04_15_sigma: {value: 0.0332, digits: "0.0332", printed: "event based 2.221 ± 0.0332", page: 26}
+    s_2016_06_14: {value: 2.096, digits: "2.096", printed: "event based 2.096 ± 0.0340", page: 27}
+    s_2016_06_14_sigma: {value: 0.0340, digits: "0.0340", printed: "event based 2.096 ± 0.0340", page: 27}
+    s_abstract: {value: 2.221, digits: "2.221", printed: "S = 2.221 ± 0.033", page: 1}
+
+shalm2015:
+  pdf: Shalm-2015_NIST-loophole-free_1511.03189.pdf
+  cite: "L. K. Shalm et al., arXiv:1511.03189 (Phys. Rev. Lett. 115, 250402 (2015): journal reference from memory, unchecked)"
+  what: polarization-entangled photon pairs, detectors 184 m apart, one detector per side (click or no click), no post-selection
+  numbers:
+    amplitude_hh: {value: 0.961, digits: "0.961", printed: "= 0.961 |HA HB i + 0.276 |VA VB i", page: 4}
+    amplitude_vv: {value: 0.276, digits: "0.276", printed: "= 0.961 |HA HB i + 0.276 |VA VB i", page: 4}
+    alice_angle_a_deg: {value: 4.2, digits: "4.2", printed: "{a = 4.2o , a0 = −25.9o }", page: 4, note: "relative to a vertical polarizer"}
+    alice_angle_a_prime_deg: {value: -25.9, digits: "25.9", printed: "{a = 4.2o , a0 = −25.9o }", page: 4}
+    bob_angle_b_deg: {value: -4.2, digits: "4.2", printed: "{b = −4.2o , b0 = 25.9o }", page: 4}
+    bob_angle_b_prime_deg: {value: 25.9, digits: "25.9", printed: "{b = −4.2o , b0 = 25.9o }", page: 4}
+    efficiency_alice: {value: 0.747, digits: "74.7", printed: "74.7 ± 0.3 % and 75.6 ± 0.3 %", page: 4}
+    efficiency_bob: {value: 0.756, digits: "75.6", printed: "74.7 ± 0.3 % and 75.6 ± 0.3 %", page: 4}
+    efficiency_sigma: {value: 0.003, digits: "0.3", printed: "74.7 ± 0.3 % and 75.6 ± 0.3 %", page: 4}
+    background_alice: {value: 8.9e-7, digits: "8.9", printed: "8.9 × 10−7 for Alice and 3.2 × 10−7 for Bob", page: 4, note: "probability of a background count in one detection window"}
+    background_bob: {value: 3.2e-7, digits: "3.2", printed: "8.9 × 10−7 for Alice and 3.2 × 10−7 for Bob", page: 4}
+    pair_probability: {value: 5.0e-4, digits: "5", printed: "a photon pair is ≈ 5 × 10−4", page: 4, note: "per pump pulse; 'approximately'"}
+    visibility_hv: {value: 0.999, digits: "0.999", printed: "to be 0.999 ± 0.001 in the horizontal/vertical polariza-", page: 4, note: "measured with the source set to a maximally entangled state"}
+    visibility_diagonal: {value: 0.996, digits: "0.996", printed: "tion basis and 0.996 ± 0.001 in the diagonal/antidiagonal", page: 4}
+    visibility_sigma: {value: 0.001, digits: "0.001", printed: "tion basis and 0.996 ± 0.001 in the diagonal/antidiagonal", page: 4}
+    table1_1pulse: {value: [1257, 2376], digits: "1257 2376", printed: "1 1257 2376 175,654,992 2.5 × 10−3", page: 8, note: "N(++|ab), N_stop; Table I"}
+    table1_3pulse: {value: [3800, 7211], digits: "3800 7211", printed: "3 3800 7211 175,744,824 2.4 × 10", page: 8}
+    table1_5pulse: {value: [6378, 12127], digits: "6378 12127", printed: "5 6378 12127 177,358,351 5.9 × 10−9", page: 8}
+    table1_7pulse: {value: [8820, 16979], digits: "8820 16979", printed: "7 8820 16979 177,797,650 2.0 × 10−7", page: 8}

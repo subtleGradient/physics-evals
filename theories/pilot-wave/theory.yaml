@@ -1,0 +1,34 @@
+name: pilot-wave
+version: "0.1"
+kind: alternative
+summary: >
+  De Broglie-Bohm theory: particles have positions at all times and are guided by the wave function of the
+  whole system, which obeys the Schroedinger equation; positions are distributed as |psi|^2 (quantum
+  equilibrium).  For every experiment whose outcome is finally a position (a detector click, a pointer) its
+  statistics are those of quantum mechanics, so every answer here is the status quo's, borrowed unchanged and
+  flagged as such.  What differs is the account: the guidance is explicitly nonlocal (the velocity of one
+  particle depends on where the other is measured), outcomes are determined, and there is a preferred
+  foliation of spacetime that no experiment here can see.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "particle positions (hidden variables) guided by the wave function", share_of_cosmic_energy: null, note: "not observable beyond what |psi|^2 gives; weak-measurement 'trajectories' are average velocity fields, not positions of one particle"}
+  - {what: "a preferred foliation of spacetime for the nonlocal guidance", share_of_cosmic_energy: null, note: "undetectable in quantum equilibrium"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "in quantum equilibrium the nonlocal guidance cannot be used to signal (Bohm 1952; Valentini 1991: references from memory, unchecked); out of equilibrium it could"}
+  entanglement: {value: real-nonlocal-correlations, because: "the guidance equation makes one particle's velocity depend on the configuration of the others through the entangled wave function (Bohm 1952, part II)"}
+  determinism: {value: deterministic, because: "positions and wave function evolve by deterministic equations; probability is ignorance of the initial positions"}
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+observables:
+  bell.chsh:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+references:
+  - "D. Bohm, Phys. Rev. 85, 166 and 180 (1952); L. de Broglie, Solvay Congress 1927 (references from memory, unchecked)"
+  - "theories/status-quo (module borrowed: quantum_foundations)"

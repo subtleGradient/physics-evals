@@ -1,0 +1,32 @@
+name: superdeterminism
+version: "0.1"
+kind: alternative
+summary: >
+  Superdeterminism: a local, deterministic hidden-variable account of the Bell correlations that gives up
+  measurement independence.  The settings of the analysers and the variables the systems carry are correlated,
+  because both descend from one past; with that, any statistics, and in particular those of quantum mechanics,
+  can be reproduced locally ('t Hooft; Brans 1988; Hall 2010).  No eval here can separate it from quantum
+  mechanics, so every answer is the status quo's, borrowed unchanged and flagged as such.  The row adds no
+  number; it is on the board for its stances and for what it costs.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "correlations between the hidden variables of every source and the settings of every analyser, whatever chooses them", share_of_cosmic_energy: null, note: "never observed; must hold for quantum random number generators, human choices (the BIG Bell Test) and light from distant quasars alike"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the account is local; correlations come from common causes in the past ('t Hooft, The Cellular Automaton Interpretation of Quantum Mechanics, 2016: reference from memory, unchecked)"}
+  entanglement: {value: superdeterministic, because: "Bell correlations arise because settings and hidden variables are not statistically independent (Bell 1985 BBC interview as quoted by Davies & Brown; Brans 1988)"}
+  determinism: {value: deterministic, because: "the premise: everything, including the experimenters' choices and their random number generators, is fixed by the initial state"}
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+observables:
+  bell.chsh:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+references:
+  - "C. H. Brans, Int. J. Theor. Phys. 27, 219 (1988); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010); G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (Springer, 2016) (references from memory, unchecked)"
+  - "theories/status-quo (module borrowed: quantum_foundations)"

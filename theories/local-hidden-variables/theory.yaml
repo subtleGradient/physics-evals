@@ -1,0 +1,31 @@
+name: local-hidden-variables
+version: "0.1"
+kind: historical
+summary: >
+  Local realism, the position of Einstein, Podolsky and Rosen (1935) made testable by Bell (1964): each system
+  carries its own instructions from the source, an outcome depends only on them and on the local setting, and
+  the settings are free.  Every such model obeys Bell's inequalities.  The row answers each correlation
+  question with an explicit local model that reaches the bound (Bell's sign model for two stations), given
+  perfect contrast, so that it says the most a local theory can.  It is kept as the famous wrong answer that
+  the Bell evals must rank below quantum mechanics: it fails wherever a violation is measured.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "hidden variables carried by each system from the source", share_of_cosmic_energy: null, note: "never observed; their existence with locality and free settings is what the Bell tests exclude"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "locality is the postulate: no influence of one station's setting on the other's outcome (Bell 1964, Eq. 1-2)"}
+  entanglement: {value: local-hidden-variables, because: "the correlations are those of shared instructions fixed at the source (EPR 1935; Bell 1964)"}
+  determinism: {value: deterministic, because: "Bell's model: outcomes are functions of lambda and the setting; stochastic local models (Clauser & Horne 1974) obey the same bounds"}
+observables:
+  bell.chsh:
+    status: derived
+    module: modules/local_models.py
+    from: ["outcomes are functions of a shared variable and the local setting", "the settings are independent of the shared variable"]
+    note: >
+      Bell's sign model on the circle: correlation +-(1 - 2|d|/pi) in the angle d between the settings.  It
+      gives exactly 2 at the arrangements of the experiments and less elsewhere; no local model gives more.
+      The contrast and readout inputs are not applied (a local model need not be noisy): the answer is the
+      largest value local realism allows, not a fit.
+references:
+  - "A. Einstein, B. Podolsky, N. Rosen, Phys. Rev. 47, 777 (1935); J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, Phys. Rev. D 10, 526 (1974) (references from memory, unchecked)"
