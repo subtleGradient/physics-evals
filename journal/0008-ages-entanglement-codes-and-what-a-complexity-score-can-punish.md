@@ -29,7 +29,7 @@ the reviewers had the last word on every ruling that touched those two rows, and
 
 ## What was built
 
-In one night: 86 new evals (165 in all, 84 counted), 66 new theory rows (130 in all, besides 16 off-the-shelf codes and 24 fixtures), five new packs, about 350 commits.
+In one night: 86 new evals (165 in all, 84 counted), 67 new theory rows (130 in all, besides 16 off-the-shelf codes and 24 fixtures), five new packs, about 350 commits.
 
 - **Evals from the new folders.** Quantum foundations and the quantum-era laboratory (23: Bell tests from published numbers and from raw time tags and counts, GHZ, Leggett, delayed choice, the double slit with electrons and molecules, the photoelectric effect, Franck–Hertz, Stern–Gerlach, Compton, Zeeman, the quantized Hall resistance, Millikan's drops, photon antibunching and the Hong–Ou–Mandel dip); electromagnetism (10: Fizeau, Sagnac, Barnett, Faraday rotation, Kaufmann, Michelson–Morley, cathode rays, the speed of light from electrical units, the neutrality of matter); mechanics (8: Kepler, the Moon test, Jupiter's figure, Cavendish, Boys, the modern values of G, Newton's pendulum collisions, pipe friction); thermal (6), devices (4), and additions to the older packs (gamma spectra and lines, K x-rays, the muon's anomaly, the muonic Lamb shift, tau polarisation, jets and colour factors, glueballs, exotic hadrons, proton decay, supernova time dilation, the Tolman test, wide binaries, the solar-system quadrupole, short-range gravity, the graviton mass, TeV dispersion, alpha decay, nuclear moments, sodium's spectrum, triboelectric series, optical constants). What each folder was used for, and what in it was not opened, is in [docs/UPLOADS_COVERAGE.md](../docs/UPLOADS_COVERAGE.md).
 - **Ages of discovery.** Every eval carries the age of the physics its measurement first decided: Newton's (to 1800), electricity (1800–1895), Einstein's (1895–1930), nuclear (1930–1975), modern. The page has a matrix of ages against the main rows and can group the board by age.
@@ -103,7 +103,8 @@ What the night showed, in the fork's own words and the reviewer's:
 - **Most of the distance to 100% can only be covered by importing.** Lovelock's theorem leaves the symmetric part no
   room to be a gravity other than Einstein's if it keeps four checkable properties, and the manuscripts already sit
   on that track; Damour, Deser and McCarthy leave the antisymmetric part no dynamics of its own from a curvature-like
-  action, so it is Maxwell's field with Maxwell's equations. Gravity, dynamics, Lorentz tests and electromagnetism
+  action (their own cure is a massive, short-ranged field); the fork takes it to be Maxwell's field with
+  Maxwell's equations, by the author's statement and as a postulate. Gravity, dynamics, Lorentz tests and electromagnetism
   then pass, and every one of those passes is general relativity's, special relativity's or Maxwell's, marked so.
 - **Two core concepts are contradicted by experiment as they stand.** A local deterministic medium fails the Bell
   tests (29.8σ, 65.3σ and 101σ on the three counted evals) and the two-photon experiments; an atom whose electron circulates with no
@@ -168,24 +169,27 @@ cost. Their own reports are [review/REPORT-3-evals.md](../review/REPORT-3-evals.
   T₀(1 + z), the status quo's statement; the cell is listed under `changed_after_data`, flagged, declared the
   status quo's physics, and is not a pass that could have failed. journal/0007 carries a dated footnote.
 - *Retyping to look less borrowed.* The fork's builder typed general relativity's two-body result into the fork's
-  own files, which lowered its "imported share" from about 0.9 to 0.28 with no change in what was imported. The
-  cells were reverted to borrows and the measure was changed so that retyping no longer pays.
+  own files, which left its "imported share" at 0.28 by the first definition with no change in what was imported.
+  The cells were reverted to borrows and the measure was changed so that retyping no longer pays: on the
+  final board, where lines that ran only for answers not its own are counted, the fork stands at 0.61.
 - *Silence next to its own law.* The fork's one contribution is the collaborator's tie a₀ = c²/(2πR_h) inside
   MOND's interpolating function. Two evals that arrived during the night test that function near home (the
   quadrupole it induces in the solar system; wide binaries). The fork had declined both from a refusal list
   written before they existed while keeping its galaxy passes. It now answers both, ledger first, and fails
   both (8.4σ; 16σ against one of the two analyses of the binaries).
 - *A failure charged to the author by inference.* The fork answered "zero" for the density of dark energy where
-  the collaborator prints Λ = 2/R_h². It now abstains, and his number (Ω_Λ = 2/3, about 1σ from the eval's
-  target) is one line in two READMEs, not a cell.
+  the collaborator prints Λ = 2/R_h². It now abstains, and his number (Ω_Λ = 2/3: about 1σ from the eval's
+  target, 2.5σ from Planck's own value, and in conflict with his coasting law, which has no cosmological
+  term) is one line in two READMEs, not a cell.
 - *fluid4d keeping a pass and skipping its twin failure.* Its own ledger says a classical wave gives coincidences
   behind a beam splitter where single photons give none. Two evals from raw photon counts test exactly that. It
   had no cell on either and kept its pass on delayed choice. It now fails both (389σ and 9,340σ), and its
   refusals carry the ledger's reasons instead of the harness's stock phrase.
 - *The headline put the fork first among all alternatives.* On the mean over sectors the fork stood above
   ΛCDM taken alone, because sectors had been attached to it by postulate and because failing answers still
-  earn closeness. None of the lead was its own. The page no longer shows that mean without the part that is
-  the row's own, and orders rows by their own passes.
+  earn closeness. None of the lead was its own. (The mean over sectors had been the same reviewer's proposal
+  two hours earlier, against pooling by packs; his report says so.) The mean has since left the page, and
+  rows are ordered by their own passes.
 - *A chart that led with the collaborator's row.* The first "Elegance" chart counted passes by a row's own code
   and drew the frontier through rows that had typed general relativity's null tests in the fewest bytes; his
   row was the last before the status quo, with 12 of its 14 passes identical to the status quo's. The axis now
@@ -261,8 +265,9 @@ answers. No other theory above 4. `mond` and `starobinsky-inflation` each pass o
 not. `fluid4d`: 30 firm passes, none its own. The fork: 27, one its own and in-sample. The collaborator's row:
 15, one its own and in-sample, after the last rule of the night (a declaration on a fork holds for the identical
 cell of its frozen parent; before it, the coasting-law cell counted as a second). `_patchwork`: 52, none its own.
-`_nothing_happens`: 14. The sentences are in [scoreboard/FINDINGS.md](../scoreboard/FINDINGS.md), every one
-checked by the second reviewer against the board with his own script and corrected on ten points, most of them
+`_nothing_happens`: 14. The sentences are in [scoreboard/FINDINGS.md](../scoreboard/FINDINGS.md), every number
+that can be recomputed from the board checked by the second reviewer with his own script, and the wording
+corrected on ten points, most of them
 where the draft was kinder to the collaborator's row, to the fork or to the status quo than the board is.
 
 ## Process audit
@@ -290,10 +295,13 @@ What was supposed to happen, and what did.
   scoring and display, computed from the stored cells, except the withholding of forbidden constants (the
   cells it un-abstained, the W mass for the status quo, the Standard Model and the stapled fixture, were re-run)
   and the tracer's labels (the sharing numbers read both forms).
-- **The same treatment for every row.** Found uneven five times by the reviewers (limits counted for old
+- **The same treatment for every row.** Found uneven ten times by the reviewers (limits counted for old
   evals and not for new; H₀ from a caption for one outsider; general relativity borrowed for some rows and
-  retyped for others; the unseen share; fitted numbers refitted here for ΛCDM and left as published for
-  outsiders) and evened four times. The fifth is stated, not fixed: ΛCDM's numbers are refitted here on the
+  retyped for others; the unseen share; a borrow charged by the syntax of a manifest; a constants rule that
+  excepted the status quo; Kepler and the Moon test shown for fluid4d and declined for the fork; the frozen
+  parent scored by a looser rule than its fork; identical answers counted as own code for rows not built
+  here; fitted numbers refitted here for ΛCDM and left as published for outsiders) and evened nine times.
+  The tenth is stated, not fixed: ΛCDM's numbers are refitted here on the
   scored data, so none of its cosmology passes is out of sample, while `timescape` (a number fixed in 2017)
   and the off-the-shelf `lib-astropy-cosmology` (Planck's 2018 numbers as shipped) pass the later supernova
   and BAO data out of sample.
@@ -302,8 +310,10 @@ What was supposed to happen, and what did.
 
 What the lead got wrong: the first brief for the fork asked it to "fill the board without merely importing",
 which is an instruction to retype; the first version of every new measure shipped before anyone had tried to
-fool it; the static-universe misreading of the collaborator's model stood for a whole session because the
-lead wrote both the reading and the review of it in session two.
+fool it; the static-universe reading of the collaborator's model was the lead's, and it stood for a
+session and a half: the second session's reviewer built a finding on it without opening the source, and
+tonight's reviewer inherited it the same way until the fork's builder read the text. A reviewer's finding
+that rests on a sentence about a source is not checked until someone opens the source.
 
 ## What remains open
 
