@@ -116,10 +116,11 @@ class Page(unittest.TestCase):
         self.assertIn('<td class="nh p s c" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
         self.assertIn("CARRIES THE ANSWER", mercury)               # and the answer scan's finding is marked and spelled out
         self.assertIn("43.1 in theory.py", mercury)
-        self.assertIn("<small><i>=</i>0.7σ</small>", mercury)
+        self.assertIn("✓<small><i>=</i>100</small>", mercury)     # the sign is the verdict; the small number is the closeness
         self.assertIn('<td class="nh f"', mercury)
         self.assertIn('<td class="r"', mercury)                  # _noise, partial
-        self.assertIn("20.0σ", self.row("hydrogen"))             # few numbers: the sigma is written in the cell
+        self.assertIn("✗<small>80</small>", self.row("hydrogen"))    # a fail that is 80% close: the sign follows the colour, not the closeness
+        self.assertIn("20.0 sigma", self.row("hydrogen"))          # the sigma is in the tooltip
         self.assertIn('class="ev unc"', self.row("mercury-again<small>not counted</small>"))
 
     def test_switches_need_no_script(self):
@@ -156,8 +157,8 @@ class Page(unittest.TestCase):
     def test_shown_but_not_counted_is_tallied_apart(self):
         # gravity/mercury-again is shown, not counted: the status quo answers it (a marginal pass, so no firm pass).
         quo = line_of(self.packs, "status-quo")
-        self.assertIn('<small class="nc">not counted 0/1</small>', quo)
-        self.assertIn("1/1", quo)
+        self.assertIn('<small class="nc">not counted: 0 of 1 pass</small>', quo)
+        self.assertIn("passes 1 of 1", quo)
         self.assertNotIn('class="nc"', line_of(self.packs, "lean-rival"))      # it answers none of them: nothing to tally
 
     def test_screenshot_finds_its_sections_by_name(self):
@@ -272,15 +273,17 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual((self.tally["status-quo"]["firm"], self.tally["status-quo"]["selected"]), (1, 1))
         self.assertEqual((self.tally["status-quo"]["own_firm"], self.tally["status-quo"]["own_selected"]), (1, 1))
         quo = line_of(self.summary, "status-quo")
-        self.assertEqual(quo.count('<b>1</b><span class="of">/2</span> <span class="sel">(+1 selected)</span>'), 2)   # own code; all
-        self.assertIn("The status quo has 1 (+1 selected).", self.page)
-        self.assertIn("+1 selected</text>", self.page)             # the whisker on the chart says what it is
-        self.assertIn("1/1 (+1)", line_of(self.packs, "status-quo").replace("0/1 (+1)", "1/1 (+1)"))
-        self.assertIn("0/1 (+1)", line_of(self.packs, "status-quo"))            # atomic: no counted pass, one selected
-        self.assertIn("<small>(+1 sel.)</small>", quo)             # and the era cell of that eval
+        self.assertEqual(quo.count('<b>1</b><span class="of">/2</span><small class="sel"'), 2)   # own code; all
+        self.assertEqual(quo.count('>+1 known beforehand</small>'), 2)
+        self.assertIn("The status quo has 1 (+1 known beforehand).", self.page)
+        self.assertIn("+1 known beforehand</text>", self.page)     # the whisker on the chart says what it is
+        # atomic: no counted pass, one known beforehand
+        self.assertIn("<small>passes 0 of 1</small><small>+1 known beforehand</small>", line_of(self.packs, "status-quo"))
+        self.assertIn("<small>1 known beforehand</small>", quo)    # and the era cell of that eval
+        self.assertNotIn("selected)", self.page.replace("own_selected)", ""))     # the old word is printed nowhere
         hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)
         self.assertIn('<td class="p k" title="status-quo', hydrogen)           # the cell carries the mark
-        self.assertIn("SELECTED: the author of this eval knew this answer", hydrogen)
+        self.assertIn("KNOWN BEFOREHAND: the author of this eval knew this answer", hydrogen)
 
     def test_a_row_that_imports_is_charged_and_not_credited(self):
         # lean-rival: 30 kbit of which 27 borrowed; its one firm pass is the status quo's answer run from borrowed code.
@@ -353,14 +356,14 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
         self.assertIn('class="pkh pv"', self.packs)
         self.assertIn('<td class="pk pv" data-v="1"', line_of(self.packs, "status-quo"))
-        self.assertIn("not counted 1/1", line_of(self.packs, "status-quo"))
+        self.assertIn("not counted: 1 of 1 pass", line_of(self.packs, "status-quo"))
         self.assertIn('<tr class="pack preview" id="pack-matter">', self.board)
         self.assertIn("preview: no eval of this pack is counted", self.board)
 
     def test_badge_for_an_answer_that_is_not_its_own(self):
         hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)
         self.assertIn("= not its own: = bohr; same calculation as bohr (declared)", hydrogen)
-        self.assertRegex(hydrogen, r'<td class="nh t s" title="told-more-knows-less[^>]*>40<small><i>=</i>')
+        self.assertRegex(hydrogen, r'<td class="nh t s" title="told-more-knows-less[^>]*>~<small><i>=</i>40</small>')
         mercury = next(line for line in self.board.splitlines() if ">mercury</th>" in line)
         self.assertIn('<td class="nh f k" title="told-more-knows-less', mercury)   # changed after data: marked like a selected cell
         self.assertIn("CHANGED AFTER DATA", mercury)
@@ -380,9 +383,10 @@ class PageWithDistinct(unittest.TestCase):
         # The era cells of the first table: firm passes out of the counted evals of that age.
         quo = line_of(self.summary, "status-quo")
         self.assertIn('1<span class="of">/1</span></td>', quo)     # newton: mercury
-        # einstein: hydrogen, passed, selected: printed apart with the blue corner, and coloured as passed (not red: nothing fails there)
-        self.assertIn(f'<td class="er k" data-v="0.00000" style="background:{html._heat(1.0)[0]}', quo)
-        self.assertIn('0<span class="of">/1</span><small>(+1 sel.)</small>', quo)
+        # einstein: hydrogen, passed, known beforehand: the large number is the one the colour follows (1 of 1, green), and the
+        # small line and the blue corner say that the pass was known beforehand
+        self.assertIn(f'<td class="er k" data-v="0.99900" style="background:{html._heat(1.0)[0]}', quo)
+        self.assertIn('1<span class="of">/1</span><small>1 known beforehand</small>', quo)
         self.assertIn('<b class="eq">=</b>', line_of(self.summary, "lean-rival"))     # its newton cell holds only the status quo's answer
 
     def test_stances_are_shown_and_not_scored(self):
@@ -416,7 +420,7 @@ class PageWithDistinct(unittest.TestCase):
     def test_badges_are_computed_by_their_rules(self):
         awards = {title: (who, rule) for title, who, rule in html.badges(self.data, html.ordered_theories(self.data, self.tally), self.tally)}
         self.assertIn("<b>status-quo</b>", awards["Least likely to get you fired if you pretend to believe it"][0])
-        self.assertIn("1 (+1 selected) of 2", awards["Least likely to get you fired if you pretend to believe it"][0])
+        self.assertIn("1 (+1 known beforehand) of 2", awards["Least likely to get you fired if you pretend to believe it"][0])
         self.assertIn("<b>status-quo</b>: 200 kbit", awards["Hardest to explain at a cocktail party"][0])
         self.assertIn("nobody yet", awards["Easiest to explain at a cocktail party"][0])      # nobody is three high on the chart
         self.assertIn("<b>lean-rival</b>: declines 1 evals", awards["Most reasons given for not answering"][0])
@@ -454,15 +458,48 @@ class PageWithDistinct(unittest.TestCase):
             fresh = html.findings(77, path)
             self.assertIn('<li><b>Nothing is unified.</b> The status quo has <code>30 (+19 selected)</code>.</li>', fresh)
             self.assertIn('<a href="journal/0008.md">the run</a>', fresh)
-            stale = html.findings(131, path)
-            self.assertIn("being rewritten for this run (131 counted evals)", stale)
-            self.assertNotIn("Nothing is unified", stale)
+            self.assertEqual(html.findings(131, path), "")         # notes of another run: nothing of them is shown
             path.write_text("# What this run shows\n\n- **Session two's text.**\n", encoding="utf-8")
-            self.assertNotIn("Session two", html.findings(77, path))       # no number on the first line: not shown either
+            self.assertEqual(html.findings(77, path), "")          # no number on the first line: not shown either
+            # The box is never empty: in place of stale notes it prints sentences computed from the board, and says so.
+            rows = html.ordered_theories(self.data, self.tally)
+            box = html.findings_box(self.data, rows, self.tally, 2, path, Path(folder) / "no-history.jsonl")
+            self.assertIn("Computed from this run (the hand-written findings are being rewritten)", box)
+            self.assertNotIn("Session two", box)
+            self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b> It passes 1 more that was known beforehand", box)
+            self.assertIn("No other theory has a firm pass of its own that differs from the status quo&#39;s answer.", box)
+            self.assertIn("No theory passes something the status quo does not.", box)
+            self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are borrowed from another theory (the most: <code>lean-rival</code> 1).", box)
+            self.assertIn("those cells measure this repository&#39;s implementation", box)
+            self.assertNotIn("New since", box)
+            # With notes of this run on file the box shows them and not the computed sentences.
+            path.write_text("# What this run shows (2 counted evals)\n\n- **By hand.**\n", encoding="utf-8")
+            box = html.findings_box(self.data, rows, self.tally, 2, path, Path(folder) / "no-history.jsonl")
+            self.assertIn("<li><b>By hand.</b></li>", box)
+            self.assertNotIn("Computed from this run", box)
+        self.assertIn('<h2 id="h-findings">What this run shows</h2>', self.page)
+        self.assertRegex(self.page.split('id="h-findings"', 1)[1].split("<h2", 1)[0], r"<li>")       # never the bare heading
+
+    def test_what_is_new_and_when(self):
+        # The time of the run is printed in UTC and in PST; what is new is counted against the last record written before this board.
+        self.assertEqual(html._when("2026-12-16T04:39:39+0000"), "2026-12-16 04:39 UTC (2026-12-15 20:39 PST)")
+        self.assertEqual(html._when("some day"), "some day")
+        self.assertIn("Run of 2026-01-01 00:00 UTC (2025-12-31 16:00 PST)", self.page)
+        with tempfile.TemporaryDirectory() as folder:
+            history = Path(folder) / "history.jsonl"
+            history.write_text('{"time": "2025-12-30T10:00:00+0000", "commit": "0000000", "evals": 1, "theories": {"status-quo": {}, "_noise": {}, "lib-x": {}}}\n'
+                               '{"time": "2025-12-31T10:00:00+0000", "commit": "1111111", "evals": 2, "counted": 1, "packs": 1, "theories": {"status-quo": {}, "_noise": {}}}\n'
+                               '{"time": "2026-01-01T00:00:00+0000", "commit": "abc1234", "evals": 4, "theories": {}}\n', encoding="utf-8")
+            new = html.since_previous(self.data, history)           # the last line is this run's own record: not the previous run
+            self.assertIn("New since the previous recorded run (2025-12-31 10:00 UTC (2025-12-31 02:00 PST), commit <code>1111111</code>): "
+                          "+2 evals, +1 counted evals, +3 theories, +2 packs.", new)
+            history.write_text('{"time": "2025-12-30T10:00:00+0000", "commit": "0000000", "evals": 9, "theories": ["a", "b", "c", "d", "e"]}\n', encoding="utf-8")
+            self.assertIn("−5 evals, −1 theories.", html.since_previous(self.data, history))     # what the record does not hold is left out
+            self.assertEqual(html.since_previous(self.data, Path(folder) / "nothing.jsonl"), "")
 
     def test_words_are_defined_where_first_used(self):
         gloss = self.page.split('<ul class="gloss cols">', 1)[1].split("</ul>", 1)[0]
-        for word in ("Eval", "sectors", "Firm pass", "N (+S selected)", "Own code", "Description length", "Lines shared between sectors",
+        for word in ("Eval", "sectors", "Firm pass", "N (+S known beforehand)", "Known beforehand", "Own code", "Description length", "Lines shared between sectors",
                      "Imported or retyped share", "Closeness", "Out of scope", "Era", "Unseen share", "Stance", "Fixture", "Kinds"):
             self.assertIn(f"<b>{word}</b>", gloss)
         self.assertLess(self.page.index('<ul class="gloss cols">'), self.page.index("<svg"))
