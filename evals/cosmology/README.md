@@ -16,6 +16,14 @@ the same objects as a counted eval in another form or another analysis. Registry
 | At what angle is the sound horizon seen in the CMB? | planck2018-acoustic-scale | |
 | How hot was the CMB in the past? | cmb-temperature | |
 | What is the tilt of the primordial spectrum; are there tensor modes? | planck2018-primordial | |
+| Do distant clocks run slow by (1 + z)? (session 3, pk-decisive) | supernova-spectral-aging, supernova-time-dilation | |
+| Is the background a black body at every frequency? (session 3, pk-decisive) | cmb-spectrum-firas | |
+
+The first paragraph counts the evals of the first two sessions. Session 3 added the two questions above (three
+counted evals on two new observables, `cosmo.time_dilation` and `cmb.monopole_spectrum`; what they can and cannot
+separate is in [docs/session3/pk-decisive.md](../../docs/session3/pk-decisive.md)) and, from other helpers, evals
+that are shown and not counted: dark-energy-density, planck2018-radiation-density and tolman-surface-brightness.
+Every eval of the pack with its year and sectors is in [../ERAS.md](../ERAS.md).
 
 ## Three decisions that shape the pack
 

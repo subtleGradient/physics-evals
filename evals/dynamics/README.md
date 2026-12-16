@@ -27,9 +27,11 @@ law with a patch.
 | [llr-nordtvedt](llr-nordtvedt/) | `freefall.self_gravity` | 1 / 1 | lunar laser ranging (arXiv:gr-qc/0411113) | scalar-tensor theories with small ω |
 | [g-dot](g-dot/) | `gravity.constant_drift` | 2 / 2 | lunar laser ranging (arXiv:2012.12032), Mars ranging (Table 5 of arXiv:1403.7377) | G tied to the expansion |
 | [preferred-frame-gravity](preferred-frame-gravity/) | `gravity.preferred_frame` | 5 / 5 | limits on α₁, α₂, ξ (Table 4 of arXiv:1403.7377; arXiv:0801.1547) | a gravitational rest frame at couplings above 10⁻⁹ to 10⁻⁴ |
+| [saturn-external-field-quadrupole](saturn-external-field-quadrupole/) | `orbit.external_field_quadrupole` | 1 / 1 | Cassini's bound on a quadrupole of the Sun's field along the direction of the Galactic centre (Hees et al. 2014, as quoted in arXiv:1510.01369, Eq. 13; the primary paper is not on this machine) | a modified law in which the Galaxy's field reaches inside the solar system (MOND's external-field effect with the interpolating function of the radial acceleration relation) |
 
 Twenty numbers in seven counted evals, and one eval that re-reads a number
-already counted. Every one was typed from a paper on this machine into
+already counted; the Saturn eval, added in session 3 by pk-decisive, is an eighth counted eval with one number,
+typed into `data/cassini-quadrupole/` (see [docs/session3/pk-decisive.md](../../docs/session3/pk-decisive.md)). Every one was typed from a paper on this machine into
 `data/gravity-tests/` (by the gravity pack) or `data/dynamics-tests/` (by this
 pack), with its page, and is checked against the PDF by a script. Observable
 signatures are in [OBSERVABLES.md](OBSERVABLES.md).

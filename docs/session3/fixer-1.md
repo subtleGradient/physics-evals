@@ -83,6 +83,10 @@ asymptotic-safety and superfluid-dark-matter. What changed:
 - `evals/ERAS.md`: the hand-written tables are untouched. `docs/session3/eras_rows.py` appends a generated section
   with one row for every eval that has none above it (51 when first run), reading year, sectors, counted and the
   first citation from each `eval.yaml`; `--check` fails when it is stale. It must be rerun when evals are added.
+- Added at the lead's request: the rows pk-decisive wrote for its six evals (in docs/session3/pk-decisive.md) are now
+  in `evals/cosmology/README.md` (two questions in "What is asked", and a paragraph saying the opening count is
+  that of the first two sessions), `evals/dynamics/README.md` (the Saturn row) and `evals/galaxies/README.md` (the two
+  wide-binary rows and why they are not counted). The three OBSERVABLES.md files already had the observables.
 
 ## 5. radiation/alpha-decay-half-lives: two nuclides where two tables disagree
 
