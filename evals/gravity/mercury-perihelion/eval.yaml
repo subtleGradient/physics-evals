@@ -67,4 +67,6 @@ status_quo_note: >
   adjustable number.  Newtonian gravity gives zero; Nordstrom's scalar theory gives minus one sixth of the
   Einstein value.
 year: 2014
+discovered: 1859
+discovered_note: "Le Verrier, an unexplained 38 arcseconds per century; Newcomb's 43 in 1882 (from memory)"
 sectors: [gravity]

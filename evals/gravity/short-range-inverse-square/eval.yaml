@@ -81,4 +81,6 @@ status_quo_note: >
   of the graviton, the field content), not a calculation with a length scale in it, so there is no
   symmetry-breaking handle; the eval asks off-grid questions at other ranges instead.
 year: 2020
+discovered: 1980
+discovered_note: "Spero et al., the first laboratory null of the distance law at centimetres; below a millimetre from 2001 (Hoyle et al.) (from memory)"
 sectors: [gravity]

@@ -66,4 +66,6 @@ status_quo_note: >
   geometry asked.  Half of the coefficient comes from the time-time part of the metric and half from the
   curvature of space; a Newtonian corpuscle, which speeds up near the Sun, arrives early instead.
 year: 2002
+discovered: 1968
+discovered_note: "Shapiro et al., radar echoes from Mercury and Venus past the Sun (from memory)"
 sectors: [gravity]
