@@ -58,4 +58,6 @@ status_quo_note: >
   the Moon's fall in a second follows from its distance and period.  The result for the inputs as given is
   15.09 Paris feet.  General relativity changes it by parts in a thousand million.
 year: 1726
+discovered: 1687
+discovered_note: "Newton, Principia, first edition; his own first trial of 1666 was not published (from memory)"
 sectors: [gravity]

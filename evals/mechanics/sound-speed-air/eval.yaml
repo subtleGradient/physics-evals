@@ -54,4 +54,6 @@ status_quo_note: >
   rotations are excited and whose vibrations are frozen at room temperature.  Newton's isothermal sqrt(p / rho)
   gives 979 English feet per second for these inputs, 14 % below the measured 1142.
 year: 1726
+discovered: 1636
+discovered_note: "Mersenne's first timings; the Paris Academy's careful measurement is 1738 (from memory)"
 sectors: [thermal]

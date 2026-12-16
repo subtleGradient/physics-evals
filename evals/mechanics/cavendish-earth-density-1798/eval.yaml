@@ -6,6 +6,8 @@ question: >
   planet on average?  The constant of gravitation is not given: it is what the experiment measured.
 observable: gravity.body_mean_density
 year: 1798
+discovered: 1798
+discovered_note: "Cavendish; the scored measurement is the first in the laboratory (Maskelyne's mountain, 1774, gave 4.5) (from memory)"
 sectors: [gravity]
 inputs:
   seconds_pendulum_length_m: length of the simple pendulum whose swing from one side to the other takes one second at the surface, m (so that surface gravity is pi^2 times this length per second squared)
