@@ -126,9 +126,10 @@ where the owner's hopes and the evidence can part:
 ## Not built, and why
 
 - No change to asymmetric-tensor* or fluid4d, and none to the rows created during the session beyond the one
-  line named above. theories/eng-radioactivedecay was not yet committed by its author when this was done and
-  still lacks the line; so do three parts of the status quo whose blocks are the lead's (general-relativity,
-  which declines the galaxy and cosmology packs and says so; strong-phenomenology; thermodynamics).
+  line named above (the twelve engineering rows were committed by their own author in the same minute, with
+  the same line). Three parts of the status quo whose blocks are the lead's still show a zero that means "not
+  addressed": strong-phenomenology, thermodynamics, and general-relativity, which declines the galaxy and
+  cosmology packs and says so in its note.
 - No harness change by this helper. The lead made two on request: `energy_budget: not addressed` gives an
   unknown share instead of zero, and the 'biggest IOU' badge compares shares in whole per cent with ties going
   to the reference row (eight rows share 95.3 per cent, and rh-ct led by 0.3 through its fitted H0). One more
