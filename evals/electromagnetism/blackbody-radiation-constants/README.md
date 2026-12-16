@@ -34,8 +34,8 @@ measures the thermometers of 1899, pointed to the scale error that this file's o
 the book's third value of the product (0.289 cm K via the Reichsanstalt's c2, 1.4 % below the target), and
 proposed the allowance. It is adopted. Both people knew the answers; the 1 % is an allowance, not a measurement;
 the status quo's pass on this eval rests on it and should be read that way. Had the superseded 1898 value been
-left out of the scatter of the total emission, that case would be at 2.3 sigma. All three theories that answer
-are named under `selected_for`, so none of these cells counts as a pass that could have failed.
+left out of the scatter of the total emission, that case would be at 2.3 sigma. `selected_for` is empty by the rule of the board (it lists rows other than the status quo whose pass was known;
+neither historical row passes); what was known is recorded under `known_when_added` in eval.yaml.
 
 **What it ranks.** Wien's law of 1896, with its two constants identified as today's h c and h c / k, gives a
 total emission 7.6 % below Planck's (the integral is 6 instead of pi^4/15) and a peak 0.7 % shorter (x = 5

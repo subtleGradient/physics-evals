@@ -25,8 +25,8 @@ scoring:
   note: >
     Two numbers.  The errors are ours (the scatter of the determinations the book prints, see theory_laden), so the
     verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
-selected_for: [status-quo, wien-1896, rayleigh-jeans]
-selected_note: >
+selected_for: []
+known_when_added: >
   The modern values of the two radiation constants, and so the answers of Planck's law, of Wien's law and of
   classical equipartition, were known to the author of the eval when the error model was chosen, and to the
   reviewer when he proposed to widen it.  Under the first rule (scatter only) the status quo is in tension

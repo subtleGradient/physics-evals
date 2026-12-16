@@ -18,8 +18,8 @@ scoring:
   note: >
     One number.  The error is ours (2 %, see theory_laden), so the verdict is a band in chi-squared:
     PASS up to 2, TENSION up to 4, FAIL beyond.
-selected_for: [newton-sound, status-quo]
-selected_note: >
+selected_for: []
+known_when_added: >
   The book prints Newton's own calculated value (979 feet per second) beside the measured one; the failure of
   the row newton-sound was known when the eval was added.  That the adiabatic calculation (the status quo's) comes within a few
   per cent was also known, and its pass rests on the temperature allowance in the error model: it is 1.4 %
