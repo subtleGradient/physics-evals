@@ -1,6 +1,8 @@
 """Gravity that moves.  By P1-P3 the medium obeys Einstein's equations, so waves, radiating binaries
 and self-gravitating bodies are general relativity's and are borrowed from status-quo's module.
-One thing is this model's own: the medium's response (P6) also acts in the solar system."""
+One thing is this model's own: the medium's response (P6) also acts in the solar system.  Here only its
+spherical part around an isolated Sun, which is negligible at Saturn; the quadrupole that P6 gives in the
+Galaxy's field is not negligible and is in modules/galactic_field.py."""
 from pe_theory import borrow, observable
 
 import medium

@@ -15,7 +15,10 @@ and none of the 30 is its own: they are general relativity's, flat ΛCDM's with 
 numbers, Starobinsky's, Newton's and special relativity's. The three counted cells that are nobody
 else's are marginal. The 51 it does not answer need quantum mechanics, a charge, or the Standard
 Model, and nothing in the core leads to any of them. The four it fails (the Bell and GHZ tests) it
-fails because of the core, not for lack of work: see "What the Bell cells imply".
+fails because of the core, not for lack of work: see "What the Bell cells imply". A fifth counted FAIL
+was added on 2026-12-15 (20:31 PST), after the run these numbers come from: the quadrupole of the
+Sun's field in the Galaxy's field, which Cassini bounds. It fails because of P6, not because of the
+core (README, "P6 inside a galaxy's field" and Known failures, item 10).
 
 ## The four classes
 
@@ -32,7 +35,7 @@ fails because of the core, not for lack of work: see "What the Bell cells imply"
 | pack | counted / answered / firm | class | what it would take |
 |---|---|---|---|
 | `gravity` | 6 / 6 / 6 | **A**, all twins | Nothing. P1 to P3 with Lovelock's theorem are Einstein's equations; every cell is general relativity's, run from its code. Nothing more can be had here, and nothing here can favour the model. |
-| `dynamics` | 7 / 7 / 7 | **A**, all twins | The same, but for P6. P6's spherical excess around an isolated Sun is zero to machine precision at Saturn; the Sun is not isolated, and in the Galaxy's field P6 gives a quadrupole that Cassini bounds (`dynamics/saturn-external-field-quadrupole`, counted, added after the last run of this row: expected FAIL, see the README, "P6 inside a galaxy's field"). |
+| `dynamics` | 7 / 7 / 7 | **A**, all twins | The same, but for P6. P6's spherical excess around an isolated Sun is zero to machine precision at Saturn; the Sun is not isolated, and in the Galaxy's field P6 gives a quadrupole that Cassini bounds (`dynamics/saturn-external-field-quadrupole`, counted, added after the last run of this row): Q₂ = 2.59 × 10⁻²⁶ s⁻² against (3 ± 3) × 10⁻²⁷, **FAIL at 7.6σ**, the row's own calculation and its one cell in this pack that is not a twin. To pass: **C**, and it costs a cell whichever way. Either another function ν, chosen now with this eval in view and then charged and refitted to the rotation curves (the eval's source lists one inside the bound; not tried here); or the statement that the component of P5 does not follow P6 around a star, for which the model has no dynamics and which withdraws P6 for every bound system inside a galaxy. |
 | `lorentz` | 6 / 6 / 6 | **A**, all twins | The same, from P2 and P4. P4 assumes the one light cone; a microscopic account of the medium would have to prove it (**B** in name only: no target equation exists, because the model has no microstructure). |
 | `mechanics` | 4 / 2 / 2 | **A** twins (Moon test, third law); **D** (Cavendish's density; the speed of sound) | G is a constant of the medium: to give the Earth's density without it the model would have to predict G, and no theory on the board does. Sound in air is the statistical mechanics of molecules. |
 | `cosmology` | 8 / 8 / 6 | **A** with two fitted numbers, twins of ΛCDM; tilt twin of Starobinsky | *The expansion cells* cannot become the model's own: P5 is cold dark matter and the two numbers are ΛCDM's. *The Cepheid ladder* (TENSION) is inherited. *Λ itself* (`dark-energy-density`, shown): the model has one formula that gives it, the tie a₀ = c²√(Λ/3)/2π run from galaxies, and it gives Ω_Λ = 1.06 against 0.705. To pass it would need the pure number to be 0.195 instead of 1/2π = 0.159, and a reason for it: **C**, and no candidate. *N* (e-folds): **B** if the model had matter: the target is N = N(ℓ, reheating), which needs the decay rate of the breathing mode into matter fields the model does not have; so in fact **D**. *N_eff* and the black-body radiation density: **D** (Standard Model, quantum statistics). *Acoustic peak heights, growth*: not on the board; as ΛCDM's if P5 is cold dark matter and nothing else. |
@@ -91,6 +94,24 @@ be non-local, and then it is quantum mechanics under another name.
 ## The measurements that would most sharply decide what is left of the model
 
 What is left of the model's own is P6 with its tie to Λ, and the one dark component it is asserted of.
+One measurement has already decided against P6 as written: Cassini's bound on the Sun's quadrupole
+(7.6σ, counted). The list below is what would decide the rest; item 0 needs no new observation.
+
+0. **Wide binary stars in Gaia DR3: a decision between two analyses that exist.** P6 in the total
+   field says that two stars more than a few thousand astronomical units apart, near the Sun, attract
+   each other 23 to 25% more strongly than Newton's law gives (the boost saturates because the
+   Galaxy's field, 2.4 to 2.5 a₀ for this row, dominates). There is no free number in that. Two
+   reductions of the same catalogue are on this machine as papers and as uncounted evals. Banik et
+   al. find no boost (−0.0035 ± 0.0092 dex): against it the row FAILs at 10.9σ. Chae finds a larger
+   one (0.154 ± 0.018 dex in the lower bin): against it the row is in TENSION at 4.7σ, low. If Banik
+   et al. are right, P6 with this ν is refuted at the Sun a second time and independently of Cassini;
+   if Chae is right, Newton's law is refuted there and this row's boost is too small (`mond`, with a
+   larger a₀, is nearer: TENSION at 3.5σ). The row agrees with neither as they stand. What would
+   settle it, in the words of the evals' READMEs: the two catalogues themselves, per binary, so that
+   one selection and one error cut can be applied to both with a stated model of hidden companions.
+   Neither catalogue is on this machine. The same question decides the
+   other reading of P6 (the component of P5 does not respond around a star: ratio 1), which Banik et
+   al.'s result would favour and Chae's would refute.
 
 1. **Stacked weak lensing of isolated galaxies out to 5 Mpc, with the velocity function (or the
    baryonic mass function) of galaxies in the same volume.** The model is the only row that says the

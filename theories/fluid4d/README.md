@@ -26,25 +26,53 @@ sectors. It has nothing on the board that is its own and passes firmly:
   firm pass: the three counted ones are marginal (one of them in-sample), on later lensing data the
   zero point is 14 to 15% low, and on distant discs the row's own pre-stated rule contradicts it
   (Known failures, item 3).
+- **Its galaxy law fails inside the solar system.** P6 is a density in the total Newtonian field of
+  visible matter, so around the Sun, in the Galaxy's field, it has a quadrupole:
+  Q₂ = 2.59 × 10⁻²⁶ s⁻² against Cassini's (3 ± 3) × 10⁻²⁷, a counted **FAIL at 7.6σ** with no free
+  number (`dynamics/saturn-external-field-quadrupole`; Known failures, item 10). This is MOND's known
+  failure with this function, reached from the row's own postulate with its own a₀. Earlier versions
+  of this page said P6 was "zero to machine precision at Saturn"; that is true only of an isolated Sun.
 - It is a **local classical field theory**. It answers the Bell and GHZ tests with the local bounds and
   **fails** all four counted ones.
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
   matter are **out of scope**: 51 of the 90 counted evals of this session's board.
 
+**The control.** The fixture [`_patchwork`](../_patchwork/) staples the same sectors from published
+rows (the status quo, `mond`, `starobinsky-inflation`, `local-hidden-variables`, `fresnel-ether-drag`,
+`semiclassical-radiation`) and has no postulates. Its
+README gives the two rows side by side (runs of 2026-12-15, 20:24 to 20:32 PST, without probes): 41
+counted evals answered by each, firm passes 32 for the fixture and 31 for this row, 5 counted FAILs
+each (the same five: the fixture borrows `mond`'s quadrupole), description length 123,320 bits for
+the fixture and 126,655 for this row; before the answers for the Galaxy's field, 40 and 40, 32 and
+31, 117,784 and 117,871. On this board the seven postulates buy nothing that stapling the same
+lenders does not buy at the same length or less. What they add is not on the board: one fitted number
+fewer (a₀ from Λ, which costs fit quality on every galaxy eval), a single dark component where the
+fixture contradicts itself between cosmology and galaxies, and the conservation budget of P5, which
+is untested. Nothing measurable yet.
+
 **The three numbers a reader needs** (last run of this row alone, 2026-12-16 UTC,
 `./pe run -t fluid4d --no-probes --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
-`results/fluid4d/`; 90 counted evals on the board at the last run, 39 answered):
+`results/fluid4d/`; 90 counted evals on the board at the last run, 39 answered; the third line
+includes the three cells of "P6 inside a galaxy's field", run alone on 2026-12-15 at 20:31 PST):
 
 | | |
 |---|---|
 | firm passes that are the model's own and that the status quo lacks | **0** |
 | firm passes identical to someone else's answer | **30** (27 run from the status quo's code; Fizeau's drag is the status quo's calculation written again and declared so; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
-| consequences of the model's own postulates that fail | **4** counted (three Bell tests and the GHZ test); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
+| consequences of the model's own postulates that fail | **5** counted (three Bell tests, the GHZ test, and the Sun's quadrupole in the Galaxy's field, 7.6σ); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION), the wide binaries of Gaia in Banik et al.'s reduction (FAIL, 10.9σ) and in Chae's (TENSION, 4.7σ); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
+
+On the results now on this machine (the lead's run of this row on 2026-12-15 between 20:24 and
+20:30 PST, without probes, and the three cells above) the ledger prints at 20:34 PST: 101 counted evals with a result, 41
+answered, 31 firm passes, none of them the model's own, 5 counted FAILs, one of them (the quadrupole)
+from this directory's code. The rest of this page keeps the numbers of the earlier run of 90.
 
 Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
 answered with imported postulates or borrowed fits are dark; one shown cell of its own went from a
 marginal PASS to TENSION when the last run-time fit was removed; four counted FAILs are new and are
-its own. Description length 117,871 bits (0.4: 126,460); 63% of the code it runs is imported.
+its own, and a fifth was added when the reviewer showed that P6 as written implies it. Description
+length 117,871 bits (0.4: 126,460) with 63% of the code imported, before the module for the Galaxy's
+field; 126,655 bits and 60% with it (7.9 kbit of its own and 4.4 kbit borrowed from `mond`, each
+counted alone): answering the three evals cost 8.8 kbit and bought one counted FAIL.
 
 ## Lineage
 
@@ -117,6 +145,25 @@ Three evals test this reading, and the row answers all three by it with its own 
 - `galaxies/wide-binaries-chae2023` and `galaxies/wide-binaries-banik2024` (both shown, not
   counted: two disputed reductions of one survey). **Expected: a pass on Chae's reduction and a FAIL
   on Banik's**, since they contradict each other and the law predicts a boost of tens of per cent.
+
+**What the run gave** (2026-12-15 20:31 PST, these three evals alone, with probes; the reading above
+was committed at 5eda35f and the module at 3b1cc4d, both before it):
+
+| eval | this row | verdict | `mond` (fitted a₀ = 1.1 × 10⁻¹⁰) | status quo |
+|---|---|---|---|---|
+| `dynamics/saturn-external-field-quadrupole` (counted) | Q₂ = 2.593 × 10⁻²⁶ s⁻² against (3 ± 3) × 10⁻²⁷ | **FAIL, 7.6σ**, as expected | FAIL, 8.4σ | PASS |
+| `galaxies/wide-binaries-banik2024` (shown) | ratio 1.252 (0.098 dex) against −0.0035 ± 0.0092 dex | **FAIL, 10.9σ**, as expected | FAIL, 13.8σ | PASS |
+| `galaxies/wide-binaries-chae2023` (shown) | ratios 1.025 and 1.234 (0.011 and 0.091 dex) against 0.048 ± 0.010 and 0.154 ± 0.018 dex | **TENSION, 4.7σ** (χ²/dof 13.0). **The pass expected above did not happen.** | TENSION, 3.5σ (7.56) | FAIL, 9.4σ |
+
+The quadrupole is the row's own integral ([modules/galactic_field.py](modules/galactic_field.py)); it
+agrees with the same quantity computed with no integration by parts to 3 parts in 10⁵ and with the
+reviewer's independent evaluation to better than 1 part in 10⁴ ([derivations/13](derivations/13_output.txt)). The
+wide-binary ratio is `mond`'s flux integral, borrowed and declared, with this row's a₀. The row's a₀
+is smaller than `mond`'s, so the Galaxy's field at the Sun is 2.1 to 2.5 a₀ (the three evals pass
+three estimates of it) and the boost is smaller: that
+helps a little on Cassini and on Banik et al. and hurts on Chae. The law in this reading agrees with
+neither reduction of the wide binaries: it predicts 23 to 25% more acceleration than Newton's, Banik et
+al. measure none and Chae measures 43% in the lower bin. Nothing was changed after the run.
 
 *The other reading, not taken.* P5 says the component is cold and collisionless. Such a component
 would not rearrange itself around the Sun or around a pair of stars 10 kAU apart: then Q₂ = 0 and the
@@ -199,7 +246,7 @@ from every published row's. The status column is the manifest's.
 | `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | = status quo (general relativity), borrowed | P1–P4, Lovelock |
 | `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | `dynamics/*` | derived | = status quo, borrowed | P1–P5 |
 | `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | the status quo's Λ term plus P6's spherical excess around an isolated Sun, g_N e^(−√(g_N/a₀)), which at Saturn is zero to machine precision: = status quo. That is true only of an isolated Sun; in the Galaxy's field P6 also gives a quadrupole, which is the next row | P3, P6 |
-| `orbit.external_field_quadrupole`, `binary.internal_acceleration_ratio` | `dynamics/saturn-external-field-quadrupole` (counted); `galaxies/wide-binaries-chae2023`, `-banik2024` (shown) | postulated | **own** (P6 in the total field; the integrals are MOND's in its quasi-linear form, with a₀ from Λ); expected before the run: FAIL; pass and FAIL | P6 |
+| `orbit.external_field_quadrupole`, `binary.internal_acceleration_ratio` | `dynamics/saturn-external-field-quadrupole` (counted); `galaxies/wide-binaries-chae2023`, `-banik2024` (shown) | postulated | the quadrupole: **own** calculation from P6's density (the result is MOND's integral in its quasi-linear form with a₀ from Λ), **FAIL** 7.6σ. The binaries: `mond`'s flux integral, borrowed, with this row's a₀: TENSION (Chae), **FAIL** (Banik et al.) | P6 |
 | `orbit.distance_from_period`, `gravity.surface_fall_from_orbit` | `mechanics/principia-third-law`, `mechanics/moon-test` | derived | = status quo (the Newtonian limit; Newton's calculation), borrowed | P1–P3 |
 | `lorentz.*`, `gw.polarization_content` | `lorentz/*` | derived | = status quo, borrowed | P2, P4 |
 | `freefall.eotvos_parameter` | `lorentz/free-fall-universality` | postulated | = status quo, borrowed | P4 |
@@ -265,7 +312,8 @@ model has no answer because it has no charge.
 Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone, without probes
 (a run with probes an hour earlier gave the same verdicts), read from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
 
-1. **The model fails every Bell test on the board** (section above). Four counted FAILs.
+1. **The model fails every Bell test on the board** (section above). Four counted FAILs. The fifth
+   counted FAIL is item 10.
 2. **One dark component; what holds it where P6 puts it is not derived, and the first wording
    contradicted itself.** At 0.4 cosmology used cold dark matter and galaxies used a response law
    with none. At 0.5 both use the component of P5, displaced as P6 says
@@ -343,7 +391,7 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
    one stellar scale fitted per galaxy; `mond`, which fits one, TENSION 6.26).
 6. **Most of what the model says is another row's answer.** Of its 39 answers on counted evals, 36
    are identical to the status quo's or a published row's, or run from borrowed code. The other three
-   are item 5.
+   are item 5. (Since then a fortieth answer of its own code was added, and it fails: item 10.)
 7. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM background
    (`cosmology/shoes-distance-ladder`: TENSION, χ²/dof 5.94).
 8. **Out of scope, scored zero:** 51 of 90 counted evals: all of `atomic/*`, `nuclear/*`,
@@ -353,8 +401,34 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
    status quo's thermodynamic identities.
 9. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any N between 50
    and 60, as Starobinsky's row does.
+10. **P6 fails inside the solar system, and agrees with neither analysis of the wide binaries.**
+   (Added 2026-12-15; the reviewer's finding.) As the row writes it, P6 is a density in the total
+   Newtonian field of visible matter, which is the source term of quasi-linear MOND. Around the Sun in
+   the Galaxy's field that density has a quadrupole, Q₂ = 2.59 × 10⁻²⁶ s⁻², and nine years of Cassini
+   ranging give (3 ± 3) × 10⁻²⁷: a counted FAIL at 7.6σ (`dynamics/saturn-external-field-quadrupole`;
+   the bound is quoted second-hand and only a quadrupole of this shape is bounded, see the eval). No
+   number of the row can move it: a₀ is fixed by Λ, and the function was chosen on rotation curves.
+   The source of the eval (Hees et al. 2016, its Table 2 as typed in
+   data/cassini-quadrupole/hees2016.yaml) lists this function far above the bound and another (its row nu-bar_2) inside it; whether that
+   function fits the rotation curves as well was not tried here, and choosing it now would be a
+   choice made with this eval. On wide binaries (shown, two
+   disputed reductions of one survey) the same law gives 23 to 25% more acceleration than Newton's:
+   FAIL at 10.9σ against Banik et al., TENSION at 4.7σ against Chae, whose measured boost is larger.
+   The pass on Chae's reduction that this page predicted before the run did not happen. The sentence
+   "P6 in the solar system is zero to machine precision at Saturn", which this page and
+   WHAT_IT_WOULD_TAKE carried, was true only of an isolated Sun and is withdrawn. The one way out
+   that was considered, that the collisionless component of P5 does not follow P6 around a star, is
+   not taken ("P6 inside a galaxy's field"): the row has no dynamics that would make it so.
 
 ## Changelog
+
+**0.5, P6 inside the Galaxy's field (2026-12-15, 20:29 to 20:35 PST; no version change, no knob).**
+Two reviewer findings. The row now states that **g**_N in P6 is the total Newtonian field of visible
+matter (commit 5eda35f, before any code), answers the Sun's quadrupole by its own integral and the
+wide binaries by `mond`'s borrowed one (3b1cc4d, before any run), and takes the results: a fifth
+counted FAIL (7.6σ), and on the two uncounted wide-binary evals FAIL and TENSION where FAIL and pass
+were expected. "Zero to machine precision at Saturn" is withdrawn wherever it stood. No parameter was
+added or changed. Description length 117,871 → 126,655 bits.
 
 **0.5 (2026-12-16 UTC).** Knobs cut, one commit each; the log with every intermediate number is at
 the end of [docs/KNOBS.md](docs/KNOBS.md). "0.4" is the 0.4 row run on this session's board.
