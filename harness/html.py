@@ -1051,6 +1051,9 @@ def _pack_cell(pack_name, pack, mine=None, preview=False):
              f"answered {answered}; out of scope {evals - answered}")
     if _num(pack.get("distinct_closeness")) is not None:
         title += f"; with only the answers that differ from the status quo's: {100 * max(0.0, _num(pack.get('distinct_closeness'))):.1f}%"
+    if passes + selected > 0 and closeness < 0.2:
+        title += ("; the closeness of a pack weights each eval by how much it measures (its bits), and the evals this row passes carry a small part of what the pack measures"
+                  + (f": {_num(pack.get('matched')):,.0f} of {_num(pack.get('available')):,.0f} bits" if _num(pack.get("matched")) is not None and _num(pack.get("available")) else ""))
     title += tail_title
     if answered == 0:
         return f'<td class="pk o" data-v="-1" title="{_esc(title)}">out of scope<small>0 of {evals}</small>{tail}</td>'
@@ -2393,7 +2396,7 @@ Rows with no pass of their own (N = 0) are folded behind a line that counts them
 <p><b>{CLOSENESS_WORDS.split(":", 1)[0]}</b>:{CLOSENESS_WORDS.split(":", 1)[1]}</p>
 <p>In each pack cell the large number is the closeness over the whole pack, an unanswered eval counting as zero, and the colour follows that number. The small lines under it: the firm passes out of the counted evals of the pack;
 <i>+S known beforehand</i>, further passes on evals whose author knew the answer; <i>n out of scope</i>, the evals the theory does not answer; <i>not counted: p of a pass</i>, of the evals of the pack that are shown but not counted the theory answers a and passes p firmly.
-Whether an eval is counted is a decision made in this repository, so both tallies are printed. The packs stand under their sector; a sector marked “(preview)” has no counted pack yet and is not in the mean. The first column is the mean over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
+Whether an eval is counted is a decision made in this repository, so both tallies are printed. The closeness of a pack weights each eval by how much it measures, so a row can pass one eval of three and stand near 0% when the other two carry most of what the pack measures. The packs stand under their sector; a sector marked “(preview)” has no counted pack yet and is not in the mean. The first column is the mean over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
 is the part that is the row's own: from answers by its own code that are not identical to the status quo's. A high first column with an empty second is agreement with the status quo, not a result.</p>
 </div>
 {pack_table(board, rows, tally)}
