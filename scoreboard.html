@@ -38,6 +38,7 @@ table.plain tr.fixture td { color: #666666; font-style: italic; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; max-width: 1100px; }
 .legend span.sw { display: inline-block; min-width: 44px; padding: 0 4px; height: 18px; line-height: 18px; text-align: center; font-size: 10px; white-space: nowrap; margin-right: 6px; vertical-align: middle; border: 1px solid #bbbbbb; }
 .legend div { font-size: 12.5px; }
+svg.pareto { width: 100%; max-width: 1150px; height: auto; display: block; }
 svg.pareto text { font-family: inherit; }
 svg.pareto text.lbl { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
 svg.pareto circle.pt:hover { stroke-width: 3; }
@@ -47,7 +48,7 @@ svg.pareto circle.pt:hover { stroke-width: 3; }
 <p>How to read it. Every cell is one theory asked one eval's question without seeing the answer. The number is how close the answer came (closeness, 0–100%), the colour is whether the data exclude it (the strict verdict), and hovering shows how the answer was produced. Two things matter more than any single score: how much a theory reproduces with answers that differ from the status quo's (blue-grey cells are the status quo's own answer, borrowed or re-derived, and cannot favour either side), and how much it had to be told to do so (knob bits for numbers carried in the source, ten bits per number fitted at run time). The frontier below puts those two against each other; the matrix is where each score comes from.</p>
 <h2>1. The frontier: reproduces much, told little</h2>
 <p>Each point is a theory; x is the bits it had to be told (log scale, 1 = none), y is closeness averaged over packs. Noise is bottom left; a lookup table of the answers (<code>_oracle</code>) is top right. The dashed line steps through the non-dominated real theories: <code>fluid3d-river</code>, <code>asymmetric-tensor</code>, <code>asymmetric-tensor-fork</code>, <code>loop-quantum-gravity</code>, <code>fluid4d</code>, <code>status-quo</code>. Being on it says only that nothing on the board does better for the same price; it does not say the theory is right (Newton is on most boards). Hover a point for the numbers.</p>
-<svg class="pareto" viewBox="0 0 1150 640" width="1150" height="640" role="img" aria-label="Pareto frontier: closeness against bits told">
+<svg class="pareto" viewBox="0 0 1150 640" role="img" aria-label="Pareto frontier: closeness against bits told">
 <rect x="60" y="16" width="1070" height="568" fill="#fafafa" stroke="#cccccc"/>
 <line x1="60.0" y1="16" x2="60.0" y2="584" stroke="#e0e0e0"/>
 <text x="60.0" y="600" text-anchor="middle" font-size="11">1 (none)</text>

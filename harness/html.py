@@ -179,7 +179,7 @@ def pareto_svg(board, width=1150, height=640):
     def sy(y):
         return top + plot_h * (100.0 - y) / (100.0 - ymin)
 
-    out = [f'<svg class="pareto" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Pareto frontier: closeness against bits told">']
+    out = [f'<svg class="pareto" viewBox="0 0 {width} {height}" role="img" aria-label="Pareto frontier: closeness against bits told">']
     out.append(f'<rect x="{left}" y="{top}" width="{plot_w}" height="{plot_h}" fill="#fafafa" stroke="#cccccc"/>')
     for decade in range(0, log_max + 1):
         gx = sx(10 ** decade)
@@ -273,6 +273,7 @@ table.plain tr.fixture td { color: #666666; font-style: italic; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; max-width: 1100px; }
 .legend span.sw { display: inline-block; min-width: 44px; padding: 0 4px; height: 18px; line-height: 18px; text-align: center; font-size: 10px; white-space: nowrap; margin-right: 6px; vertical-align: middle; border: 1px solid #bbbbbb; }
 .legend div { font-size: 12.5px; }
+svg.pareto { width: 100%; max-width: 1150px; height: auto; display: block; }
 svg.pareto text { font-family: inherit; }
 svg.pareto text.lbl { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
 svg.pareto circle.pt:hover { stroke-width: 3; }
