@@ -111,3 +111,29 @@ have written itself.
    failing cells); the `matter` borrow (two uncounted cells); P9 and P10 (two counted failing
    cells and several uncounted ones); the Dirac form of P8; the typed N; then the question that
    costs passing cells, P5 against P6.
+
+## 8. What became of each knob in version 0.5 (added after the removals)
+
+Sections 1 to 7 are the inventory as taken; nothing in them was edited. The steps are in
+[REMOVALS.md](REMOVALS.md).
+
+| knob of 0.4 | fate in 0.5 |
+|---|---|
+| `Omega_m`, `H0_km_s_mpc` (fitted, 23 bits) | kept; the only numbers left that an eval on this board informed |
+| `N_eff` (13 bits) | kept; a Standard-Model number the borrowed background needs; now also used for the count of species in the e-fold calculation |
+| `efolds`, `efolds_spread` (10 bits) | removed; N is computed from a measured amplitude (new input, 7 bits) between two bounds on reheating; the answer moved from 0.9650 to 0.9606 and the eval is listed as changed after data |
+| `response_law`, `upsilon_scatter_dex`, the three charges of P6 (27 bits) | removed with P6 after the one-medium attempt |
+| the eleven numbers of the liquid drop (120 bits) | removed with P11 |
+| the charge for Bethe's cutoff (3 bits), the grid literal (17 bits) | removed with P9 and P10 |
+| the coefficient 16 of slow roll (7 bits) | kept; joined by the 11 of the neutrino temperature (7 bits) |
+| borrowed: `liquid-drop` nuclear, `status-quo` matter | removed |
+| borrowed: `status-quo` gravity, dynamics, lorentz, cosmology | kept: the model claims Einstein's equations and flat ΛCDM's background, and these are their calculations |
+| new borrow: `local-hidden-variables`' models | added, to answer the Bell evals with what a local medium can say |
+| P6 (form chosen with data), P9, P10, P11 (textbook results adopted whole), the Dirac form of P8 | removed |
+| P5 against P6 ("a choice made twice in opposite directions") | resolved by removing P6; the cost is in REMOVALS.md, step 3 |
+| leading-order or full slow roll; the stated ±5 e-folds | the full expressions are kept; the stated uncertainty is now the computed bracket |
+
+What is left that a person could set differently: the two fitted numbers; the rule that the answer for
+N is the middle of its bracket (a uniform weight in the logarithm of the reheating density; the ends of
+the bracket give 0.9540 and 0.9654 for the tilt); and the decision to answer the Bell evals with the
+local bound instead of presupposing quantum mechanics.

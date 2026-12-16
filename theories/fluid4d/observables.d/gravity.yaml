@@ -1,8 +1,11 @@
 # P1-P3 give Einstein's equations (Lovelock); outside one body their solution is the Schwarzschild
 # geometry, and a slowly rotating body drags frames as Lense and Thirring found.  The calculation is
 # general relativity's and is borrowed from status-quo's module, not rewritten.
-constants: [c]
-borrows: {status-quo: [modules/gravity.py]}
+# New in 0.5, by the ledger: the graviton mass (zero) and the attraction inside a wide binary (Newton's) are
+# general relativity's statements, borrowed; the short-range departure from the inverse square is the model's
+# own (the scalar mode of P7: strength 1/3, range fixed by the primordial amplitude, about 1e-29 m).
+constants: [c, G, hbar, k_B, pc, T_cmb, m_p, m_n]
+borrows: {status-quo: [modules/gravity.py, modules/modified_gravity_tests.py]}
 observables:
   orbit.perihelion_advance: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
   light.deflection: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
@@ -10,3 +13,6 @@ observables:
   clock.gravitational_redshift: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
   gyro.precession: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
   bh.shadow_diameter: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P4], borrows: status-quo}
+  gravity.graviton_mass: {status: derived, module: modules/gravity.py, from: [P1, P2, P3], borrows: status-quo, note: "the relabelling symmetry is exact, so the tensor wave is massless"}
+  binary.gravity_boost: {status: derived, module: modules/gravity.py, from: [P1, P2, P3, P5], borrows: status-quo, note: "gravity alone: Newton's attraction, whatever the external field.  Version 0.4's response law (P6, removed) would have answered above 1"}
+  gravity.inverse_square_deviation_range: {status: derived, module: modules/gravity.py, from: [P3, P7, "Stelle 1978 for the strength 1/3 (from memory, unchecked)"], note: "the scalar mode of P7: a Yukawa term of strength 1/3 and range hbar/Mc of about 1e-29 m, computed from the measured primordial amplitude; zero is answered for any strength above 1/3"}
