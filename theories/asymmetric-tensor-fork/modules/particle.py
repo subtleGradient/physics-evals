@@ -39,4 +39,4 @@ def alpha_s_running(inputs, ctx):
 
 @observable("particle.mass")
 def mass(inputs, ctx):
-    raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is 18 sigma low, and no other mass is stated")
+    raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is excluded by the measured mass, and no other mass is stated")

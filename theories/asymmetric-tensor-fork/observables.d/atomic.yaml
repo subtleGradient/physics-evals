@@ -1,23 +1,23 @@
-# Atomic sector of the fork (departure F4).  alpha and m_e are inputs, as in the manuscripts.
+# Atomic sector of the fork (F4: the author's reduced-mass factor on every atom; nothing else changed).
+# alpha and m_e are inputs, as in the manuscripts.
 constants: [alpha, m_e, m_u, c, h, e]
 observables:
   atom.level_energy:
     status: postulated
     module: modules/atomic.py
     from:
-      - "kept: circulation quantization in the force alpha hbar c / r^2, and E_bind = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)) for the ground level"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4031
-      - "kept: the reduced-mass factor the author applies to helium, here applied to every nucleus"
+      - "kept: E_n = -Z^2 alpha^2 m_e c^2 / (2 n^2)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4030
+      - "changed (F4): times the reduced-mass factor the author applies to helium"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
-      - "changed (F4): Sommerfeld's relativistic quantization for all (n, k), k = j + 1/2 postulated; replaces the shell formula https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4030"
     note: >
-      Numerically the Dirac-Sommerfeld levels with reduced mass (the same numbers as theories/dirac, written here from
-      the manuscripts' own ground-level formula).  nS1/2 and nP1/2 coincide: the Lamb shift is answered with zero.
+      Bohr's levels with reduced mass, in the vocabulary of the medium.  Abstains on intervals within a shell
+      (fine structure, Lamb shift): neither the manuscripts nor the fork state any.
   atom.ionization_energy:
     status: postulated
     module: modules/atomic.py
     from:
-      - "one electron: the same formula (for n = 1 it is the printed one)"
+      - "one electron, ground level: the printed E_bind = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)), times the reduced-mass factor (F4)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4031
       - "two electrons, ground shell: the printed closure [(Z - 5/16)^2 + 9/160 - Z^2/2] mu_M alpha^2 m_e c^2, evaluated at the Z it is written with"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064

@@ -1,7 +1,16 @@
 # Galactic sector of the fork.  R_h0_mpc (the manuscripts' Hubble radius) is declared in _shared.yaml.
 # Kept: a0 = c^2/(2 pi R_h0), the two asymptotes, nothing per galaxy.  Changed (F1): a smooth local law.
 constants: [c, pc, GM_sun]
-borrows: {mond: [modules/galaxies.py]}
+parameters:
+  - name: yield_law
+    value: exponential
+    status: fitted
+    fitted_on: [galaxies/sparc-rar-binned, galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner]
+    note: >
+      The form of the smooth law, nu(y) = 1/(1 - exp(-sqrt(y))).  It is the function McGaugh, Lelli and Schombert
+      (2016) fitted to the SPARC galaxies, holdout included, so no split of the SPARC evals is clean for it: those
+      cells are in-sample.  I did not fit it again (derivations/compare_yield_laws.py only compares), but I chose it
+      knowing that.  The shape is charged 10 bits in theory.yaml.  a0 is not fitted to galaxies.
 observables:
   galaxy.rotation_curve:
     status: postulated
@@ -26,11 +35,10 @@ observables:
   lensing.galaxy_acceleration:
     status: postulated
     module: modules/galaxies.py
-    borrows: mond
     from:
       - "changed: light is refracted by the one scalar admittance (K2), so lensing sees the mass of F1; the cylindrical index and its terminal ring are dropped"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
-    note: the thin-lens projection (lensing_ratio) is borrowed from theories/mond; a0 is the fork's own, at the lens redshift
+    note: thin-lens projection of the apparent mass of F1 (modules/medium.py); a0 at the lens redshift
   lensing.mass_ratio:
     status: derived
     module: modules/galaxies.py

@@ -10,18 +10,15 @@ Changed:  the abrupt switch at r_t = sqrt(G M_bar / a0), with the total mass, be
 Changed:  light.  The manuscripts give light a second, 'cylindrical' index that ends in a ring at
           R_max = v_rot / H0 (P#L1736-L1755).  The fork drops that index: light is refracted by the one
           scalar admittance that also sets the rate of clocks and the motion of bodies (postulate K2), so
-          the lensing mass is the dynamical mass.  The projection of a spherical apparent mass is the
-          function lensing_ratio of theories/mond, borrowed and declared.
+          the lensing mass is the dynamical mass (thin-lens projection in modules/medium.py).
 Calibration data are ignored, as in the original: nothing is fitted per galaxy.
 """
 import math
 
 import numpy as np
-from pe_theory import borrow, observable
+from pe_theory import observable
 
 import medium
-
-mond = borrow("mond", "modules/galaxies.py", only=[])          # registers nothing; lensing_ratio is called below
 
 
 def newtonian_speed_squared(inputs):
@@ -57,7 +54,7 @@ def lensing_acceleration(inputs, ctx):
     """Point-mass lens with the apparent mass nu(g_N / a0) M inside each sphere; a0 at the lens redshift (P#L1677)."""
     g_bar = np.asarray(inputs["g_bar_m_s2"], dtype=float)
     x = 1.0 / np.sqrt(g_bar / medium.yield_acceleration(ctx, inputs["redshift_lens"]))
-    return {"g_lens_m_s2": g_bar * mond.lensing_ratio(x, lambda r: medium.nu(1.0 / r ** 2))}
+    return {"g_lens_m_s2": g_bar * medium.lensing_ratio(x)}
 
 
 @observable("lensing.mass_ratio")

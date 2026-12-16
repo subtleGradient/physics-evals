@@ -37,7 +37,7 @@ def yield_acceleration(ctx, redshift=0.0):
 
 
 def nu(y):
-    """g / g_N as a function of y = g_N / a0 (departure F1)."""
+    """g / g_N as a function of y = g_N / a0 (departure F1; the form is the declared parameter yield_law = exponential)."""
     return 1.0 / (-np.expm1(-np.sqrt(y)))
 
 
@@ -46,3 +46,35 @@ def excess(g_newton, a0):
     root = np.sqrt(np.asarray(g_newton, dtype=float) / a0)
     with np.errstate(over="ignore"):
         return g_newton / np.expm1(root)
+
+
+def apparent_mass_slope(x):
+    """d/dx of the apparent mass nu(1/x^2) inside radius x, for a point mass; x = r / sqrt(G M / a0), mass in units of M.
+    Equals exp(-1/x) / (x (1 - exp(-1/x)))^2: zero near the body, one far outside (a flat rotation curve)."""
+    x = np.asarray(x, dtype=float)
+    with np.errstate(over="ignore", under="ignore", invalid="ignore", divide="ignore"):
+        value = np.exp(-1.0 / x) / (x * np.expm1(-1.0 / x)) ** 2
+    return np.where(np.isfinite(value), value, 1.0)
+
+
+U = np.linspace(0.0, 40.0, 4001)          # r = R cosh(u) along the line of sight; both integrands fall as exp(-u)
+
+
+def lensing_ratio(x):
+    """4 G DeltaSigma(R) / g_N(R) for a point mass with the apparent mass of F1, R = x sqrt(G M / a0).
+
+    Thin lens, spherical apparent mass m(r) (units of M), r = R cosh(u):
+        mass inside the cylinder   m_2D(R) = m(R) + Int_0^inf m'(r) (1 - tanh u) R sinh u du
+        column at R                pi R^2 Sigma(R) = (R / 2) Int_0^inf m'(r) / cosh u du
+        4 G DeltaSigma / g_N       = (4 / pi) [m_2D(R) - pi R^2 Sigma(R)]
+    A bare point mass gives 4/pi."""
+    x = np.atleast_1d(np.asarray(x, dtype=float))[:, None]
+    slope = apparent_mass_slope(x * np.cosh(U)[None, :])
+    step = U[1] - U[0]
+
+    def integral(values):
+        return step * (np.sum(values, axis=1) - 0.5 * (values[:, 0] + values[:, -1]))
+
+    inside = nu(1.0 / x[:, 0] ** 2) + x[:, 0] * integral(slope * (1.0 - np.tanh(U)) * np.sinh(U))
+    column = 0.5 * x[:, 0] * integral(slope / np.cosh(U))
+    return (4.0 / math.pi) * (inside - column)
