@@ -1,0 +1,32 @@
+# Direct comparison of the quantised Hall resistance in epitaxial graphene and in GaAs/AlGaAs.
+# Typed by pk-cross on 2026-12-16 (UTC) from
+#   ~/Uploads/12_arxiv-tabletop-classic-experiments/quantum-hall/graphene-vs-GaAs-comparison_Janssen_1202.2985.pdf
+# (T. J. B. M. Janssen et al., arXiv:1202.2985v1), read with pdftotext -layout.  Nothing is from memory.  See PROVENANCE.md.
+source: "T. J. B. M. Janssen, J. M. Williams, N. E. Fletcher, R. Goebel, A. Tzalenchuk, R. Yakimova, S. Lara-Avila, S. Kubatkin and V. I. Fal'ko, Precision comparison of the quantum Hall effect in graphene and gallium arsenide, arXiv:1202.2985v1 (14 Feb 2012)"
+first_published: "the direct comparison result is the paper's Ref. [20]: Janssen et al., New Journal of Physics 13, 093026 (2011), as the reference list prints it (PDF page 27)"
+
+result:
+  definition: "Delta = [R_H(GaAs/AlGaAs) - R_H(Graphene)] / (R_K / 2), both devices on the nu = 2 plateau"   # PDF page 24
+  value: -4.7e-11                 # PDF page 24: "a weighted mean of Delta = (-4.7 +- 8.6) x 10^-11"
+  sigma_type_a: 8.6e-11           # same sentence
+  sigma_combined: 8.7e-11         # PDF page 24 and abstract (page 1): "8.7 x 10^-11 as a final combined uncertainty"
+  budget_p_ohm_per_ohm:           # Table 4, PDF page 23
+    reproducibility: 86
+    ccc_ratio_error: 11
+    leakage: 10
+    servo_error: 6
+    combined: 87
+  plateau_index: 2                # PDF page 24: "set up at the same quantum Hall plateau"; nu = 2 throughout
+
+devices:                          # Table 2, PDF page 13: mobility in T^-1, carrier density in 1e11 cm^-2
+  PTB2: {material: "GaAs/AlGaAs heterostructure", mobility_per_tesla: 40,   carrier_density_1e11_cm2: 4.6, field_tesla: 9.5}
+  LEP:  {material: "GaAs/AlGaAs heterostructure", mobility_per_tesla: 50,   carrier_density_1e11_cm2: 5.1, field_tesla: 10.5}
+  GR9:  {material: "epitaxial graphene on SiC",   mobility_per_tesla: 0.75, carrier_density_1e11_cm2: 4.6, field_tesla: 14}
+  fields_where: "PDF page 24: 'For the graphene sample the B(nu=2) was set to 14 T, our maximum available magnetic field, and either 9.5 T or 10.5 T for samples PTB2 and LEP, respectively'"
+  graphene_density_where: "also PDF page 6: 'the carrier density of our device was reduced to 4.6 x 10^11 cm^-2'"
+  temperatures: "PDF page 12 (figure caption): 'T = 0.3 K for the graphene device and 1.5 K' for the GaAs device"
+  which_pairs: "PDF page 24: the results are for GR9 against PTB2 at four currents and in four variants, and one point for GR9 against LEP; the individual points are in Fig. 13 only"
+
+earlier_limits:                   # context, not scored
+  semiconductor_comparisons: "PDF page 25: 'limited to the level of 2 or 3 x 10^-10 for comparisons between GaAs and Si or between identical GaAs devices'"
+  codata_h_over_e2: "PDF page 2: 'no deviation from h/e^2 to within 2 x 10^-8'"
