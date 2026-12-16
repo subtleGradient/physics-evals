@@ -14,23 +14,23 @@ MOND literature, and F7, its completion for a system inside a galaxy's field, is
 quasi-linear MOND; both are imports, declared and charged, and the cells they fill are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
-[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the seventeen places where the manuscripts
+[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the eighteen places where the manuscripts
 contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
 
-**Where the row stands** (board of 20:57 PST on 15 December, 105 counted evals; this row alone, without probes;
+**Where the row stands** (board of 21:00 PST on 15 December, 105 counted evals; this row alone, without probes;
 the lead's full run is the reference):
 
-- 35 firm passes. None is a pass that the status quo lacks. Thirty-four give Newton's, Maxwell's, Lorentz's,
+- 33 firm passes. None is a pass that the status quo lacks. Thirty-two give Newton's, Maxwell's, Lorentz's,
   Bohr's or Einstein's answer (or every expanding model's) from a statement the manuscripts keep, assert or
-  imply; the thirty-fifth is the distance ladder the author fitted his one number to.
+  imply; the thirty-third is the distance ladder the author fitted his one number to.
 - 13 FAILs where the model answers for itself: the expansion law (BAO, supernova nodes), the atom beyond Bohr
   (hydrogen levels, helium, the electron anomaly), gravity that moves (two orbital-decay evals, the polarization
   of gravitational waves), locality (three Bell tests, GHZ), and the solar system in the Galaxy's field (the
   fork's own repair F1, where the author's printed law would pass).
 - 2 marginal passes that are MOND's function with an acceleration scale computed from the Hubble radius; 2 in
-  tension; 2 partial; 51 out of scope, each declined in words.
+  tension; 2 partial; 53 out of scope, each declined in words.
 - What it would take to do better, eval by eval: [docs/GAPS.md](docs/GAPS.md). In short, about half of the board
   cannot be reached without importing another theory whole, and the questions whose answers would move the most
   cells are the author's to answer ([docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md)).
@@ -682,7 +682,7 @@ row would take is in [docs/GAPS.md](docs/GAPS.md).
 | dynamics/pulsar-white-dwarf-orbital-decay | **FAIL (7.5σ)** | the scalar wave: a sixth of Einstein's rate; no dipole assumed |
 | cosmology/tolman-surface-brightness (not counted) | PASS (2.5σ) | the fork's F6 consequence: (1+z)⁴ (r_opt/r_true)², exponent about 4.3; not excluded, and not distinguished from 4 by these data |
 | dynamics/gw-graviton-mass, electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 | PASS | twins by kept or printed statements: waves at c whatever the frequency; R_K = Z₀/(2α); \|Q_p + Q_e\| = 0 |
-| lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | PASS | implied twins (inferences from silence): no printed dependence of α on epoch; a bound state is a stationary wave |
+| lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | out of scope | needs the author: whether α stays fixed while the medium changes with epoch, and whether matter at rest radiates, are not stated (first answered from silence; withdrawn) |
 | cosmology/tolman-uv-surface-brightness (not counted) | out of scope | needs the size evolution of disc galaxies |
 | cross/big-g-matter-wave, cosmology/cmb-spectrum-firas, cross/primordial-helium, particle/proton-decay-superkamiokande | out of scope | no wave equation for the atom; no thermal history; no rule or rate for reconnections that would change the number of baryons |
 | electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: nothing is printed about photoemission from a metal or scattering by a free electron (needs the author) |
@@ -773,7 +773,7 @@ Changes of the evening of 15 December (after 20:00 PST), while new evals were la
 | The consequence of F6 for surface brightness, (1+z)⁴ (r_opt/r_true)² | cosmology/tolman-surface-brightness (not counted) | (new eval) → PASS 2.5σ, not distinguished from (1+z)⁴ |
 | The printed fourth-order equation at laboratory ranges | gravity/short-range-inverse-square (counted) | (new eval) → PASS (Newton's answer in the tested window) |
 | Twins by kept or printed statements | cosmology/supernova-time-dilation, supernova-spectral-aging, lorentz/vacuum-dispersion-lhaaso, dynamics/gw-graviton-mass, electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 | (new evals) → PASS |
-| Implied twins, inferences from silence | lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | (new evals) → PASS |
+| Two twins by silence, answered and then withdrawn on the reviewer's ruling ("implied" means it follows from something printed, not that nothing printed contradicts it) | lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | (new evals) → PASS for a quarter of an hour → out of scope; question 18 |
 | Declined with the reason | the atom gravimeter, the FIRAS spectrum, primordial helium, proton decay, the ultraviolet surface brightness, the refractivity of gases and noble liquids (4), two atomic evals of sodium and the lithium-like ions, the muonic Lamb shift (2), photon antibunching and two-photon interference | (new evals) → out of scope |
 | 29 observables of older evals that the row had never declared are declined in words ([modules/scope.py](modules/scope.py)) | particle, matter, early universe, two nuclear, α, the mass ratio | empty cells → out of scope; no verdict changes |
 | Tables and a negative derivation, no cell: the printed plateau law in place of F1 ([yield_law_readings](derivations/yield_law_readings.out)); Result 8 ([two bodies](derivations/two_bodies_post_newtonian.out)) | none | |
@@ -783,7 +783,7 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 105 counted evals of the board as it stood at 20:57 PST (runs of this row alone, without
+Four numbers, on the 105 counted evals of the board as it stood at 21:00 PST (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
@@ -801,16 +801,18 @@ probes; the lead's full run is the reference):
   answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, the uncounted
   vacuum term (TENSION), and PR-002 off the board.
 - **Firm passes that are identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept,
-  asserted or implied statement: 34 of the 35 firm passes** (the static line element: 6; null tests and
-  kinematics: 6, with the absence of vacuum dispersion; five that landed at 20:45 on 15 December: no dispersion
-  of gravitational waves, the Hall resistance the same in two materials, the neutrality of matter, no drift of α,
-  no spontaneous radiation; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
+  asserted or implied statement: 32 of the 33 firm passes** (the static line element: 6; null tests and
+  kinematics: 6, with the absence of vacuum dispersion; three that landed at 20:45 on 15 December: no dispersion
+  of gravitational waves, the Hall resistance the same in two materials, the neutrality of matter; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
   the solar-system excess, the chronometers, the strong-lensing ratio; the two supernova time-dilation evals,
   where the answer is every expanding model's; and the inverse-square law at short range, where the printed
   fourth-order equation gives Newton's answer at every range a laboratory reaches). They show that the model does not
-  contradict those measurements. None is a result of the medium. The 35th is the in-sample distance ladder.
+  contradict those measurements. None is a result of the medium. The 33rd is the in-sample distance ladder.
+  (Two more twins, "no drift of α" and "no spontaneous radiation of matter at rest", stood for a quarter of an
+  hour on 15 December; they rested on the manuscripts' silence, not on a statement, and were withdrawn on the
+  reviewer's ruling. Both cells are out of scope and both questions go to the author, item 18.)
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 51. (35 + 2 marginal + 13 + 2 + 2 + 51 = 105.)
+- Out of scope: 53. (33 + 2 marginal + 13 + 2 + 2 + 53 = 105.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.

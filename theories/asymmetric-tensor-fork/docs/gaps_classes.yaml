@@ -8,6 +8,9 @@ packs:            # default for every eval of a pack not named below
   particle: D
   matter: D
 evals:
+  atomic/muonic-helium3-lamb-shift: D
+  lorentz/fine-structure-drift: author
+  quantum/collapse-radiation-gran-sasso: author
   atomic/muonic-hydrogen-lamb-shift: D
   atomic/muonic-lamb-shift-by-radius-source: D
   cosmology/tolman-uv-surface-brightness: D

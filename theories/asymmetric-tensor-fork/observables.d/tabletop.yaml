@@ -101,10 +101,11 @@ observables:
       nothing.  The frozen original row does not answer this eval.
   hall.plateau_resistance_difference:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/tabletop.py
     from:
-      - "printed: R_K = Z_0/(2 alpha), a constant of the medium with nothing of the material in it"
+      - "printed: R_K = Z_0/(2 alpha); that it is the same in every material is read off the formula (nothing of a material is in it), not stated in words"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
     note: two devices on steps i_a and i_b differ by i_b/i_a - 1; the steps themselves are not derived
   matter.net_charge:
@@ -115,15 +116,7 @@ observables:
       - "printed: |Q_p + Q_e| = 0 and Q(n) = 0, from the conservation of the flux through the boundary of a closed vortex"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3470
     note: (protons - electrons) e exactly
-  collapse.spontaneous_radiation_counts:
-    status: postulated
-    stated: false
-    same_physics_as: status-quo
-    module: modules/tabletop.py
-    from:
-      - "a bound state is a stationary standing wave reached when the radiation of an off-resonant oscillation has died away; nothing disturbs it spontaneously"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3456
-    note: zero counts; an inference (the manuscripts do not mention spontaneous radiation)
+  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement about whether matter at rest radiates, and no dynamics of a stationary bound state from which to derive it; a collapse at a measuring boundary is named (P#L1926) without a rate.  A first version answered zero; withdrawn on the reviewer's ruling"}
   gravity.yukawa_strength:
     status: derived
     module: modules/tabletop.py

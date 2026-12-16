@@ -11,9 +11,9 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 105 counted evals on the board at 20:57 PST on
-2026-12-15 it has 35 firm passes, none of which the status quo lacks; 2 more could come from derivations
-inside the core, 6 from new postulates, 8 depend on answers only the author can give, 5 on a port of his nuclear
+It cannot get near 100% on the core concepts alone. Of the 105 counted evals on the board at 21:00 PST on
+2026-12-15 it has 33 firm passes, none of which the status quo lacks; 2 more could come from derivations
+inside the core, 6 from new postulates, 10 depend on answers only the author can give, 5 on a port of his nuclear
 scripts, and 49 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
@@ -139,7 +139,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | eval | state | class | what it would take |
 |---|---|---|---|
 | atomic/hydrogen-levels | own FAIL (Bohr levels with reduced mass, 47%) | **D** beyond Bohr | Fine structure needs spin and the Dirac equation; the manuscripts list the Dirac equation as a roadmap entry (P L2263) with no equation of motion for the vortex. **B** would be: the bound states of a Clebsch vortex in the field αħc/r² from the medium's own equations, to order (Zα)⁴. Not attempted; I see no printed equation to start from. |
-| atomic/muonic-hydrogen-lamb-shift, muonic-lamb-shift-by-radius-source (new on 15 December; the second not counted) | out of scope | **D** | The same, and more: the interval is mostly the polarization of the vacuum by electron pairs around a bound muon, with a correction for the proton's size. Quantum electrodynamics whole. |
+| atomic/muonic-hydrogen-lamb-shift, muonic-helium3-lamb-shift, muonic-lamb-shift-by-radius-source (new on 15 December; the last not counted) | out of scope | **D** | The same, and more: the interval is mostly the polarization of the vacuum by electron pairs around a bound muon, with a correction for the proton's size. Quantum electrodynamics whole. |
 | atomic/hydrogenlike-ionization (not counted) | own FAIL, 50% | **D** | The same. |
 | atomic/hydrogen-fine-structure, hydrogen-lamb-shift (not counted) | out of scope | **D** | Dirac; then quantum electrodynamics. |
 | atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
@@ -188,8 +188,9 @@ cell is declared `same_physics_as` and adds nothing.
 | electromagnetism/hertz-wave-speed-air (not counted) | PASS, twin: delay = distance/c | A | Nothing. |
 | electromagnetism/inverse-square-cavendish-1773, inverse-square-maxwell-1879 | PASS, twin: q = D − 3 | A | The manuscripts print αħc/r² and assert Maxwell's vacuum pair in 3 + 1 dimensions; the response to the number of dimensions is Gauss's law redone here. **B** to make it the medium's own: target: the static field of a defect from the medium's equations with sources, ∂_μ A^{μν} = J^ν with J the defect's current. The printed field equation cannot supply it (it vanishes on any A with dA = 0). |
 | electromagnetism/units-ratio-light-speed | PASS, twin | A | The textbook argument from Coulomb's law and the Lorentz transformation; the sourced Maxwell equations are not printed. **B** as above. |
-| electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 (new on 15 December) | PASS, twins by printed statements: R_K = Z₀/(2α) with nothing of the material in it (C L1803); \|Q_p + Q_e\| = 0 and Q(n) = 0 (C L3470) | A as printed | Nothing. The steps of the Hall resistance are not derived; the equality of the two charges is stated as a conservation law of the flux through a closed vortex. |
-| lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso (new on 15 December) | PASS, implied twins: no drift of α (a ratio of two capacities of the medium, with no printed dependence on epoch); no spontaneous radiation of matter at rest | A as an inference from silence | Nothing. Neither is stated by the manuscripts; a statement by the author that the capacities of the medium change with the horizon would turn the first into a prediction. |
+| electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 (new on 15 December) | PASS, twins by printed statements: R_K = Z₀/(2α) (C L1803; that it is the same in every material is read off the formula, which has nothing of a material in it, and is flagged stated: false); \|Q_p + Q_e\| = 0 and Q(n) = 0 (C L3470) | A as printed | Nothing. The steps of the Hall resistance are not derived; the equality of the two charges is stated as a conservation law of the flux through a closed vortex. |
+| lorentz/fine-structure-drift (new on 15 December) | out of scope (a first version answered "no drift" from the manuscripts' silence and passed; withdrawn on the reviewer's ruling) | **needs the author** | α is printed as the ratio of two capacities of the medium (C L307), and this medium changes with epoch (its horizon grows, a0 falls). Whether the ratio stays fixed while it does is not stated. Question 18. A statement either way would turn the cell into a twin or into a prediction. |
+| quantum/collapse-radiation-gran-sasso (new on 15 December) | out of scope (a first version answered zero and passed; withdrawn on the reviewer's ruling) | **needs the author**, then **D** | The manuscripts name a "wavefunction collapse" at a measuring boundary (P L1926) and give no rate and no dynamics of a stationary bound state; whether matter at rest radiates cannot be derived from anything printed. |
 | electromagnetism/stellar-aberration-1729 | PASS, twin (inference: the medium is not carried along) | A | Nothing more; the manuscripts' account of the Michelson–Morley result (contraction, P L2240) implies a medium at rest. |
 | electromagnetism/fizeau-drag-1886 | PASS, twin (inference from the asserted Lorentz transformation of matter) | A as inference; **B** attempted, not reached | Target: the phase speed of the transverse wave in a medium loaded with moving defects, from the medium's own equations: c/n + w(1 − 1/n² − (λ/n)dn/dλ). Attempt: the printed tensor, η/α_s² + (1/α_s² − α_s²)u u, is a conformal factor times Gordon's optical metric of a medium with index 1/α_s² moving with u, so it does contain Fresnel's coefficient, 1 − α_s⁴, for light in a flow of the medium itself. It does not apply to water: water's index is not the medium's admittance (clocks in water do not run 13% slow), and nothing printed gives the index of matter. |
 | matter/helium-refractivity-1976, gas-dispersion-vacuum-uv-1976, noble-liquids-clausius-mossotti-1969, noble-condensed-dispersion-1969 (new on 15 December; the last not counted) | out of scope | **D** | The response of atoms and of condensed matter to light: a polarizability needs the quantum mechanics of the atom, and the step from a gas to a liquid needs Maxwell's equations with sources, which the manuscripts do not print. |
@@ -238,21 +239,21 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:57 PST on
-2026-12-15: 158 evals, 105 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 21:00 PST on
+2026-12-15: 159 evals, 105 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
 |---|---|---|---|
-| nothing: it is a firm pass now | 35 | 7 | 42 |
+| nothing: it is a firm pass now | 33 | 7 | 40 |
 | **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
-| **needs the author**: the manuscripts contradict themselves or are silent | 8 | 9 | 17 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 10 | 9 | 19 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 49 | 30 | 79 |
-| | 105 | 52 | 157 |
+| **D**: importing another theory whole | 49 | 31 | 80 |
+| | 105 | 53 | 158 |
 
-(The 158th eval is the white-dwarf slot, which has no data yet; it is class C.
+(The 159th eval is the white-dwarf slot, which has no data yet; it is class C.
 Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
 author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
@@ -261,9 +262,9 @@ fraction and proton decay, all out of scope; the absence of vacuum dispersion, a
 disputed wide-binary analyses, not counted. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
 in-sample.)
 
-What the 35 firm passes are. Thirty-four are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
+What the 33 firm passes are. Thirty-two are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
 the two supernova time-dilation evals, every expanding model's),
-reached from a statement the manuscripts keep, assert or imply; the thirty-fifth is the distance ladder, to which
+reached from a statement the manuscripts keep, assert or imply; the thirty-third is the distance ladder, to which
 the author fitted his one number. The status quo passes every one of them. Where the model's own statements
 differ from the status quo's, its answer fails: 13 counted FAILs.
 

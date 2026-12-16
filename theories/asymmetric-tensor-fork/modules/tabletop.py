@@ -282,8 +282,9 @@ def matter_wave_newton_constant(inputs, ctx):
 
 @observable("hall.plateau_resistance_difference")
 def hall_plateau_resistance_difference(inputs, ctx):
-    """The manuscripts print the quantum of Hall resistance as a constant of the medium, R_K = Z_0 / (2 alpha)
-    (Cheat Sheet L1803, entry 11 of the table of equivalences of alpha), with nothing of the material in it.
+    """The manuscripts print the quantum of Hall resistance as R_K = Z_0 / (2 alpha) (Cheat Sheet L1803, entry 11
+    of the table of equivalences of alpha): the impedance of the vacuum and alpha, with nothing of a material in
+    the formula.  They do not say in words that it is the same in every material; that is read off the formula.
     On the step of index i a device then has R_K / i, so two devices differ by i_b / i_a - 1: zero for equal
     indices.  That a step of index i has resistance R_K / i is the definition of the constant; the manuscripts
     do not derive the steps."""
@@ -300,10 +301,13 @@ def matter_net_charge(inputs, ctx):
 
 @observable("collapse.spontaneous_radiation_counts")
 def collapse_spontaneous_radiation_counts(inputs, ctx):
-    """Matter at rest in its ground state does not radiate: a bound state is "a stationary 3D Helmholtz standing-wave
-    root" reached when the radiation of an off-resonant oscillation has died away (Cheat Sheet L3456), and the
-    manuscripts have no process by which such a state is disturbed spontaneously.  Zero counts."""
-    return {"excess_counts": 0.0}
+    """Declined (reviewer's ruling, 15 December; a first version answered zero).  The manuscripts say that a particle
+    settles into "a stationary 3D Helmholtz standing-wave root" when the radiation of an off-resonant oscillation
+    has died away (Cheat Sheet L3456), and they name a "wavefunction collapse" at a measuring boundary (P L1926)
+    without a rate.  They have no equation of motion for matter at rest from which the absence of radiation
+    could be derived, and they do not say whether their collapse disturbs a bound state."""
+    raise Abstain("out of scope: no statement about whether matter at rest radiates; the model has no dynamics of a stationary bound state "
+                  "from which to derive it, and names a collapse at a measuring boundary (P L1926) without a rate")
 
 
 @observable("atom.fine_structure_interval")

@@ -3,15 +3,7 @@
 # no borrowed calculation.  Nothing is borrowed.
 constants: [c, m_p, m_n, m_e, m_u]
 observables:
-  constants.alpha_drift:
-    status: postulated
-    stated: false
-    same_physics_as: status-quo
-    module: modules/lorentz.py
-    from:
-      - "alpha is the ratio of two capacities of the medium, and no dependence of either on epoch is printed"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L307
-    note: zero drift; an inference from silence (the printed epoch dependences are those of the horizon, a0, H and Lambda)
+  constants.alpha_drift: {status: postulated, module: modules/lorentz.py, note: "abstains: alpha is printed as the ratio of two capacities of the medium (C#L307) and the medium changes with epoch; whether the ratio stays fixed is not stated (needs the author).  A first version answered zero from silence; withdrawn on the reviewer's ruling"}
   lorentz.electron_kinetic_anisotropy:
     status: postulated
     stated: false

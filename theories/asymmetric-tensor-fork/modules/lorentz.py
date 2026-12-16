@@ -6,7 +6,7 @@ author's assertion with no borrowed calculation.
 """
 import math
 
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 @observable("lorentz.light_speed_anisotropy")
@@ -56,12 +56,12 @@ def photon_time_of_flight(inputs, ctx):
 
 @observable("constants.alpha_drift")
 def alpha_drift(inputs, ctx):
-    """alpha is "the ratio of the continuum's transverse shear capacity to its bulk compressive capacity"
-    (Cheat Sheet L307): a ratio of two capacities of the medium.  The manuscripts give an epoch to the horizon,
-    to a0, to the expansion rate and to the vacuum term, and to nothing else; no dependence of either capacity on
-    epoch is printed (c^4/G is called "an invariant geometric constant", P#L294).  So: no drift.  An inference
-    from silence, and the status quo's answer."""
-    return {"alpha_dot_over_alpha_per_yr": 0.0}
+    """Declined (reviewer's ruling, 15 December; a first version answered zero from the manuscripts' silence).
+    alpha is printed as "the ratio of the continuum's transverse shear capacity to its bulk compressive capacity"
+    (Cheat Sheet L307), and the medium of this model changes with epoch: its horizon grows and a0 falls.  Whether
+    the two capacities keep their ratio while it does is not printed."""
+    raise Abstain("out of scope: alpha is printed as the ratio of two capacities of the medium (Cheat Sheet L307), and the medium changes with "
+                  "epoch (R_h, a0); whether the ratio stays fixed is not stated (needs the author)")
 
 
 @observable("freefall.eotvos_parameter")
