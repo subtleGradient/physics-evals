@@ -3,7 +3,7 @@
 Read by the independent reviewer on 2026-12-15 with `pdftotext -layout` on the PDFs under `~/Uploads`
 (35_reference-pdfs-3, 38_reference-pdfs-4-invalidation-suite, 12_reference-pdfs-papers-books,
 19_reference-pdfs-2), by searching for the printed string and reading the surrounding lines, independently of
-`evals/*/check_typed_numbers.py`. One row may cover several numbers of one table; 60 rows, about 270 numbers.
+`evals/*/check_typed_numbers.py`. One row may cover several numbers of one table; 68 rows, about 290 numbers (rows 61–68 by review-2, 2026-12-15, second session).
 "ok" means value, unit, sign and meaning (1σ or limit; statistical or total) agree with the source and with
 what the eval does with the number.
 
@@ -71,6 +71,14 @@ No mismatch was found.
 | 58 | `harness/constants.py` | m_Z, Gamma_Z, m_t, m_tau, m_W, m_H; IAU nominal GM_sun, GM_earth, R_sun; au, pc, arcsec | 91.1880; 2.4955; 172.56; 1.77693; 80.369; 125.20; 1.3271244e20; 3.986004e14; 6.957e8 | PDG mass_width_2025.txt rows; IAU 2015 B3 (reviewer's memory); pc and arcsec recomputed | - | ok |
 | 59 | `data/dynamics-tests/sep_gdot_frames.yaml` | Will Table 4 (xi, alpha_1 ×2, alpha_2, alpha_3), Table 5 (five G-dot rows), self-energies, Eq. 67, H0 | 4e-9; 1e-4, 7e-5; 2e-9; 4e-20 | 0.1±1.6, 4±9, −7±33, 0±16, 0±4 (1e-13/yr) | 3.6e-6, 1e-8, 4.6e-10, 0.2e-10 | 13.1 m | 73±3 | identical | 1403.7377 pp.44, 46, 48 | ok — Table 4 entries are limits with no stated confidence level, as the file says |
 | 60 | `data/dynamics-tests/sep_gdot_frames.yaml` | oost2018 and jacobson2008 limits | |α1|≤1e-4, |α2|≤1e-7; strong-field 1e-5, 1e-9 (95%); |c13|≤1e-15; α2 ≲ 4e-7 | identical | 1802.04303 Eqs. 1.2, 3.8, abstract; 0801.1547 Sec. 2 | ok |
+| 61 | `data/nufit-6.0/table1.yaml` | sin2_theta12 | 0.308 +0.012 −0.011 | 0.308+0.012−0.011 | 2410.05380 Table 1, block "IC24 with SK atmospheric data", column "Normal Ordering (best fit)", bfp ±1σ | ok (review-2) |
+| 62 | `data/nufit-6.0/table1.yaml` | sin2_theta23 | 0.470 +0.017 −0.013 | 0.470+0.017−0.013 | same | ok (review-2) — the 3σ range 0.435 → 0.585 is far wider than 3 × 0.017: the 1σ is not Gaussian, see REPORT-2 |
+| 63 | `data/nufit-6.0/table1.yaml` | sin2_theta13 | 0.02215 +0.00056 −0.00058 | 0.02215+0.00056−0.00058 | same | ok (review-2) |
+| 64 | `data/nufit-6.0/table1.yaml` | dm2_21_1e-5_ev2 | 7.49 ±0.19 | 7.49+0.19−0.19 | same | ok (review-2) |
+| 65 | `data/nufit-6.0/table1.yaml` | dm2_3l_1e-3_ev2 | 2.513 +0.021 −0.019 | +2.513+0.021−0.019; caption: Δm²₃ℓ ≡ Δm²₃₁ > 0 for NO | same | ok (review-2) — sign and meaning as the caption says |
+| 66 | `data/nufit-6.0/table1.yaml` | delta_cp_deg (not used) | 212 +26 −41; 3σ 124 → 364 | 212+26−41, 124 → 364 | same | ok (review-2) |
+| 67 | `data/nufit-6.0/table1.yaml`, `evals/particle/neutrino-oscillation/eval.yaml` | Δχ² between orderings | IO disfavoured by 6.1 (IC24+SK) "and by 0.6 in the other" | IC24 with SK: IO Δχ² = 6.1; IC19 w/o SK: **NO** Δχ² = 0.6, i.e. IO is the best fit there | Table 1 headers | value ok; eval.yaml theory_laden[1] has the sign of the 0.6 wrong (it is the normal ordering that is disfavoured in the IC19 variant) |
+| 68 | `data/nufit-6.0/table1.yaml` (header and `where:`), eval.yaml `source:`, README, build.py meta | page | "Table 1, p.5" | the table and its caption are on the page numbered –6– (PDF page 8); page 5 ends with Fig. 1's start | pdftotext page breaks | page off by one; the variant and ordering named are the ones the numbers come from; build.py takes max(plus, minus) for every row, as the header says |
 
 ## Items their authors said came from memory
 
@@ -84,8 +92,8 @@ No mismatch was found.
 | verlinde-emergent: a0 = cH0/6, regime Σ < a0/8πG, the two 2017 tests | agree with the reviewer's memory of Verlinde 2016, Lelli et al. 2017, Pardo 2017 |
 | superfluid-dark-matter: m = 0.6 eV, Λ = 0.2 meV, a0 = α³Λ²/M_Pl with α = 2.5, P = ρ³/(12Λ²m⁶) | agree with the reviewer's memory of Berezhiani & Khoury 2015 (α ≈ 0.86 (Λ/meV)^(−2/3) = 2.5) |
 | chaplygin-gas, rh-ct, polarizable-vacuum: citations and the exponential metric | citations as remembered by the reviewer; the exponential metric's shadow is 2e/(3√3) = 1.046 of Schwarzschild's, as the commit says |
-| *(second session, entered by the lead, not yet checked by a reviewer)* mog: α = 8.89, μ = 0.042 kpc⁻¹ (Moffat & Rahvar 2013) | from the helper's memory; the README and manifest say so; the reviewer html-board agreed from its own memory |
-| *(lead)* conformal-gravity: γ* = 5.42e-41 cm⁻¹, γ₀ = 3.06e-30 cm⁻¹, κ = 9.54e-54 cm⁻² (Mannheim & O'Brien 2011/2012) | from the helper's memory; the README says so |
-| *(lead)* loop-quantum-gravity: ξ = 1 linear dispersion (Gambini & Pullin 1999; Amelino-Camelia 1998); Abdo 2009's E_QG > 1.2 E_Pl | the Abdo and Vasileiou PDFs are on this machine (evals/lorentz/vacuum-dispersion-grb); the 1998-1999 readings are from memory |
-| *(lead)* tribimaximal: sin²θ₁₂ = 1/3, sin²θ₂₃ = 1/2, θ₁₃ = 0 (Harrison, Perkins & Scott 2002) | from memory; the pattern is exact numbers, the citation is the part to check |
-| *(lead)* NuFIT 6.0 Table 1 (data/nufit-6.0/table1.yaml) | typed from the PDF on this machine; all 18 numbers found in its text by data/nufit-6.0/check.py; not yet checked by a second person |
+| *(second session)* mog: α = 8.89, μ = 0.042 kpc⁻¹ (Moffat & Rahvar 2013) | review-2: agrees with the reviewer's memory of Moffat & Rahvar 2013 (MNRAS 436, 1439: α = 8.89 ± 0.34, μ = 0.042 ± 0.004 kpc⁻¹); memory against memory, no PDF on this machine |
+| conformal-gravity: γ* = 5.42e-41 cm⁻¹, γ₀ = 3.06e-30 cm⁻¹, κ = 9.54e-54 cm⁻² (Mannheim & O'Brien 2011/2012) | review-2: the three values agree with the reviewer's memory of Mannheim & O'Brien (PRL 106, 121101; PRD 85, 124020); memory against memory |
+| loop-quantum-gravity: ξ = 1 linear dispersion (Gambini & Pullin 1999; Amelino-Camelia 1998); Abdo 2009's E_QG > 1.2 E_Pl | review-2: Gambini–Pullin PRD 59, 124021 and Amelino-Camelia et al. Nature 393, 763 as remembered; Abdo et al. Nature 462, 331 gives E_QG,1 > 1.2 E_Pl (the PDF is on this machine); the journal's "3.3σ" is the single-burst residual, the cell's verdict is TENSION at χ²/dof 2.1 and marginal ("PASS if errors were 10% larger"), which the journal does not say |
+| tribimaximal: sin²θ₁₂ = 1/3, sin²θ₂₃ = 1/2, θ₁₃ = 0 (Harrison, Perkins & Scott 2002) | review-2: the citation Phys. Lett. B 530, 167 (2002) (hep-ph/0202074) agrees with the reviewer's memory; the numbers are exact by construction and the module returns 1/3, 1/2, 0; theories/tribimaximal/README.md:5 says "39σ off on θ₁₃", the board and the eval README say 38σ (0.02215/0.00058 = 38.2) |
+| NuFIT 6.0 Table 1 (data/nufit-6.0/table1.yaml) | review-2: all 18 numbers read against the PDF (rows 61–66 above): identical, from the variant and ordering the file names; the page reference is off by one (row 68) and eval.yaml misstates which ordering the 0.6 disfavours (row 67) |
