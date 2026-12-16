@@ -40,6 +40,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'clock.gravitational_redshift':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cmb.monopole_spectrum':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'collider.muon_pair_asymmetry':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'collider.r_ratio':
@@ -69,6 +71,8 @@ REASONS = {
     'cosmo.distance_modulus_absolute':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.hubble_rate':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.primordial_helium':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.primordial_spectrum':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -175,6 +179,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'photon.pair_peaks':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'proton.decay_signal_events':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'proton.parton_sums':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

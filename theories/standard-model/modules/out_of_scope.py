@@ -16,6 +16,8 @@ REASONS = {
         'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'clock.gravitational_redshift':
         'out of scope: the Standard Model contains no gravity',
+    'cmb.monopole_spectrum':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'collider.total_cross_section':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
     'cosmo.bao':
@@ -34,6 +36,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.hubble_rate':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cosmo.primordial_helium':
+        'out of scope: the Standard Model contains no gravity',
     'cosmo.primordial_spectrum':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.relativistic_species':
@@ -83,7 +87,7 @@ REASONS = {
     'light.shapiro_delay':
         'out of scope: the Standard Model contains no gravity',
     'matterwave.newton_constant':
-        'out of scope: the Standard Model contains no gravity',
+        'out of scope: the phase of a matter wave in a given potential is in scope, but the potential of a source mass is gravity, which this row does not contain. The status quo answers with both',
     'nn.np_total_cross_section':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.alpha_half_life':

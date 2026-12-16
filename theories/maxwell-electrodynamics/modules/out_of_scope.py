@@ -38,6 +38,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'clock.gravitational_redshift':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'cmb.monopole_spectrum':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'collider.muon_pair_asymmetry':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'collider.r_ratio':
@@ -73,6 +75,8 @@ REASONS = {
     'cosmo.distance_modulus_absolute':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cosmo.hubble_rate':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'cosmo.primordial_helium':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cosmo.primordial_spectrum':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
@@ -179,6 +183,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'photon.pair_peaks':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
+    'proton.decay_signal_events':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'proton.parton_sums':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",

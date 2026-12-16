@@ -21,7 +21,8 @@ borrows:
   - modules/history_em.py
   - modules/history_mechanics.py
   - modules/lorentz.py
-  - modules/tabletop.py
+  fresnel-ether-drag:
+  - modules/moving_media.py
   mond:
   - modules/galaxies.py
   starobinsky-inflation:
@@ -363,12 +364,13 @@ observables:
   light.moving_medium_fringe_shift:
     status: derived
     module: modules/borrowed.py
-    borrows: status-quo
+    borrows: fresnel-ether-drag
     from:
-    - 'special relativity: Lorentz transformation of velocity and of frequency'
-    - phase velocity c/n in the rest frame of the medium
-    note: 'borrowed unchanged from theories/status-quo (modules/tabletop.py): drag coefficient 1 - 1/n^2 - (lambda/n) dn/dlambda
-      at first order in the speed of the medium; chain in the module'
+    - a stationary ether
+    - ether density in a body proportional to n^2; only the excess over the vacuum density moves with the body (Fresnel
+      1818)
+    note: 'borrowed unchanged from theories/fresnel-ether-drag (modules/moving_media.py): light moves at c/n + w (1 - 1/n^2)
+      in the laboratory; the derivation by conservation of ether is in the module, after Michelson and Morley''s own account'
   galaxy.rotation_curve:
     status: derived
     module: modules/borrowed.py

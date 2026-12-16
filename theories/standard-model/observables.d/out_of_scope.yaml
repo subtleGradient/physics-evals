@@ -30,6 +30,11 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
+      energy'
   collider.total_cross_section:
     status: derived
     module: modules/out_of_scope.py
@@ -75,6 +80,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
       energy'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -180,7 +189,8 @@ observables:
   matterwave.newton_constant:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model contains no gravity'
+    note: 'out of scope: the phase of a matter wave in a given potential is in scope, but the potential of a source mass
+      is gravity, which this row does not contain. The status quo answers with both'
   nn.np_total_cross_section:
     status: derived
     module: modules/out_of_scope.py

@@ -30,6 +30,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
     'cathode_rays.mass_to_charge':
         'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
+    'cmb.monopole_spectrum':
+        "out of scope: general relativity carries free photons along null geodesics, so a thermal spectrum keeps its form as the universe expands; the form itself, Planck's distribution, is quantum statistics of radiation, which it does not contain (row thermodynamics). The status quo answers with both",
     'collider.muon_pair_asymmetry':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.r_ratio':
@@ -62,6 +64,8 @@ REASONS = {
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.hubble_rate':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.primordial_helium':
+        'out of scope: general relativity supplies the gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)',
     'cosmo.primordial_spectrum':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.relativistic_species':
@@ -105,7 +109,7 @@ REASONS = {
     'magnetism.rotation_field':
         'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'matterwave.newton_constant':
-        'out of scope: general relativity supplies the gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)',
+        "out of scope: general relativity is a classical theory of gravity and spacetime; it has no matter waves, and the phase of an atom in the source's potential is quantum mechanics. The status quo answers with both",
     'neutrino.oscillation_parameters':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':
@@ -141,6 +145,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'photon.pair_peaks':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'proton.decay_signal_events':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'proton.parton_sums':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',

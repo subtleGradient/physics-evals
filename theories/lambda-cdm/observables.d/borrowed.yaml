@@ -18,12 +18,14 @@ borrows:
   - modules/cosmology.py
   - modules/dark_energy.py
   - modules/dynamics.py
+  - modules/external_field_quadrupole.py
   - modules/galaxies.py
   - modules/gravity.py
   - modules/history_em.py
   - modules/history_mechanics.py
   - modules/lorentz.py
   - modules/relativistic_species.py
+  - modules/short_range_gravity.py
   - modules/tabletop.py
   - modules/time_dilation.py
   - modules/wide_binaries.py
@@ -395,6 +397,28 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/wide_binaries.py): ratio 1 at every internal acceleration;
       the Galactic tide (of relative order 1e-5 for the widest binaries) is named in the module and not computed, because
       the distance to the Galactic centre is not an input. The answer does not respond to either input, by derivation.'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'Newtonian limit of general relativity: the uniform part of an external field cancels inside a freely falling system;
+      the tide remains'
+    - a flat Galactic rotation curve at the Sun (an observed property, assumed)
+    note: 'borrowed unchanged from theories/status-quo (modules/external_field_quadrupole.py): Q2 = (3/2) g_e / R_0 from
+      the in-plane tide, about 1e-30 s^-2; the term 2 pi G rho of the local density is not computed (no such input) and
+      is covered by a stated uncertainty of 100%. Three to four orders below the measurement error.'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - linearized Einstein equations for a static source in three space dimensions (Poisson's equation, massless graviton)
+    - 'Standard Model field content: no boson lighter than the pion couples to neutral bulk matter with a range above 2e-15
+      m'
+    note: 'borrowed unchanged from theories/status-quo (modules/short_range_gravity.py): Zero. The chain is two lines and
+      is written in the module. What carries the answer is three postulates of the status quo (three space dimensions, one
+      massless graviton, no light scalar or vector coupled to mass); the eval is a test of those, not of a calculation.'
   cosmo.distance_modulus:
     status: fitted
     module: modules/borrowed.py

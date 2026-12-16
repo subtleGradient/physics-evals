@@ -26,6 +26,8 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cathode_rays.mass_to_charge':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cmb.monopole_spectrum':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'collider.muon_pair_asymmetry':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'collider.r_ratio':
@@ -45,6 +47,8 @@ REASONS = {
     'contact.charge_sign':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.dark_energy_density':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.primordial_helium':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.relativistic_species':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -111,6 +115,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'photon.pair_peaks':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'proton.decay_signal_events':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'proton.parton_sums':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',

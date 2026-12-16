@@ -102,7 +102,13 @@ def relativity(who, whole_dynamics):
             sq("time_dilation"),
             # a pair of stars falling freely in the Galaxy: the uniform part of the external field cancels from the
             # relative motion (the strong equivalence principle; Newton's two-body problem in the limit)
-            sq("wide_binaries")]
+            sq("wide_binaries"),
+            # the same cancellation for the Sun and its planets: only the Galaxy's tide is left (Cassini's bound on Saturn)
+            sq("external_field_quadrupole"),
+            # the inverse-square law down to 52 micrometres: Poisson's equation of the linearized field equations.  The
+            # module's second premise (no light boson coupled to bulk matter) is the Standard Model's; the part that
+            # predicts the law of gravity is this one.  Doubt recorded in docs/session3/fixer-1.md.
+            sq("short_range_gravity")]
     reasons = {pack: NO_QUANTUM.format(who=who) for pack in QUANTUM_PACKS}
     # A question of one of its own packs that the status quo does not answer yet, or answers in a module not yet
     # taken above, gets no generated reason (it shows as a plain abstention until someone assigns it): the
@@ -111,6 +117,28 @@ def relativity(who, whole_dynamics):
     reasons.update(electromagnetism=GR_NO_CHARGES.format(who=who), matter=GR_NO_MATTER.format(who=who),
                    mechanics=GR_NO_MATTER.format(who=who), cross=GR_NO_DEGENERACY.format(who=who))
     return take, reasons
+
+
+# Two questions that need two parts of the status quo in one calculation.  No single part answers them; the status
+# quo does, and that contrast is what these evals are for.
+GR_NO_PLANCK = ("out of scope: {who} carries free photons along null geodesics, so a thermal spectrum keeps its form as the "
+                "universe expands; the form itself, Planck's distribution, is quantum statistics of radiation, which it does "
+                "not contain (row thermodynamics). The status quo answers with both")
+GR_NO_MATTER_WAVES = ("out of scope: {who} is a classical theory of gravity and spacetime; it has no matter waves, and the "
+                      "phase of an atom in the source's potential is quantum mechanics. The status quo answers with both")
+QUANTUM_NO_SOURCE = ("out of scope: the phase of a matter wave in a given potential is in scope, but the potential of a source "
+                     "mass is gravity, which this row does not contain. The status quo answers with both")
+THERMO_NO_EXPANSION = ("out of scope: Planck's distribution at a given temperature is this row's (see blackbody.radiation); that "
+                       "radiation released in the early universe still has that form today needs free photons in an expanding "
+                       "metric, which is cosmology (row lambda-cdm). The status quo answers with both")
+
+
+# Modules of the status quo that are deliberately in no part, with what they need; docs/PARTS.md lists them apart
+# from modules nobody has looked at yet.
+NO_SINGLE_PART = {
+    "modules/cmb_spectrum.py": "Planck's distribution (thermodynamics) and free photons in an expanding metric (lambda-cdm) in one calculation",
+    "modules/matter_wave_gravity.py": "the phase of a matter wave (quantum theory) in the field of a source mass (general relativity) in one calculation",
+}
 
 
 GR_TAKE, GR_REASONS = relativity("general relativity", whole_dynamics=False)
@@ -130,6 +158,8 @@ CUT = {
         "take": GR_TAKE,
         "reasons": dict(GR_REASONS, cosmology=INPUTS, galaxies=INPUTS),
         "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="general relativity"),
+                               "cmb.monopole_spectrum": GR_NO_PLANCK.format(who="general relativity"),
+                               "matterwave.newton_constant": GR_NO_MATTER_WAVES.format(who="general relativity"),
                                "orbit.anomalous_acceleration":
                                    "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's "
                                    "equations, not a prediction; see lambda-cdm"},
@@ -141,7 +171,9 @@ CUT = {
                              # N_eff: a number of the Standard Model's neutrinos that the fitted cosmology carries as a parameter
                              sq("relativistic_species", constants=[])],
         "reasons": LCDM_REASONS,
-        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="Lambda-CDM")},
+        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="Lambda-CDM"),
+                               "cmb.monopole_spectrum": GR_NO_PLANCK.format(who="Lambda-CDM"),
+                               "matterwave.newton_constant": GR_NO_MATTER_WAVES.format(who="Lambda-CDM")},
         "default": NO_QUANTUM.format(who=LCDM),
     },
     "standard-model": {
@@ -154,6 +186,8 @@ CUT = {
                files=["modules/muon.py"], preload_as={"modules/muon.py": "theory_module_muon"}),
             sq("muon_pairs"), sq("z_pole"), sq("weak_decays", files=["modules/four_fermion.py"]), sq("neutrino"),
             sq("qcd_jets"), sq("qcd_three_jet"), sq("parton_sums"), sq("glueballs"),
+            # baryon number is an accidental symmetry of the renormalizable Lagrangian: no proton decay
+            sq("proton_decay"),
             sq("gamma_rays"), sq("photon_cross_sections"), sq("tabletop"), sq("history_em"),
             sq("lorentz", only=SR, constants=["c"]),
             sq("quantum_foundations"),
@@ -178,6 +212,7 @@ CUT = {
             "hadron.trajectory_mass": "out of scope: the spacing of hadron masses along a Regge trajectory is not computed from the "
                                       "Standard Model (QCD at long distance); the status quo's answer is a rule of thumb: row "
                                       "strong-phenomenology",
+            "matterwave.newton_constant": QUANTUM_NO_SOURCE,
             "unification.alpha_s": "out of scope: the three gauge couplings of the Standard Model are independent inputs; it predicts "
                                    "no relation among them",
             "gas.sound_speed": SM_BULK,
@@ -210,6 +245,7 @@ CUT = {
                for pack in ("atomic", "nuclear", "particle", "electromagnetism", "radiation")},
             matter=KINEMATICS.format(what="bulk matter needs a Hamiltonian and statistical mechanics"),
             cross=KINEMATICS.format(what="this question needs a model of matter and gravity")),
+        "observable_reasons": {"matterwave.newton_constant": QUANTUM_NO_SOURCE},
         "default": KINEMATICS.format(what="this question needs one"),
     },
     "maxwell-electrodynamics": {
@@ -249,6 +285,7 @@ CUT = {
             electromagnetism=THERMO_NO_FORCES, matter=THERMO_NO_CONSTITUENTS),
         "observable_reasons": {
             "star.white_dwarf_radius": THERMO + "a star needs its own gravity as well (row stellar-structure)",
+            "cmb.monopole_spectrum": THERMO_NO_EXPANSION,
             "superfluid.vortex_dipole": THERMO + "the quantized circulation of a condensate is the row quantum-hydrodynamics",
         },
         "default": THERMO_NO_CONSTITUENTS,
@@ -275,7 +312,10 @@ CUT = {
             sq("cosmology", "_shared", "cosmology", exclude=["cosmo.primordial_spectrum"], parameters=lambda name: name != "n_s"),
             sq("history_mechanics", only=NEWTONIAN_LIMIT),
             sq("history_em", only=ABERRATION + ["em.propagation_delay"], constants=["c"]),
-            sq("tabletop", only=FIZEAU, constants=["c"]),
+            # Light in moving water from Fresnel's partial drag, not from the status quo's tabletop.py: that file carries
+            # seven answers this fixture does not use and would add 8.5 kbit to the description (126.0 against 117.5).
+            # Chosen by length, not by score: both pass (0.6 sigma here, 0.7 for the status quo and for fluid4d).
+            {"lender": "fresnel-ether-drag", "module": "modules/moving_media.py", "fragments": ["theory"], "only": FIZEAU},
             {"lender": "mond", "module": "modules/galaxies.py", "fragments": ["theory"]},
             {"lender": "starobinsky-inflation", "module": "modules/inflation.py", "fragments": ["theory"]},
             # light as a classical wave at a beam splitter (fluid4d writes the same three numbers itself).  This module
@@ -492,12 +532,16 @@ def parts_md():
                for observable in observables for eval_id, counts in evals_of.get(observable, [])]
         packs = sorted({eval_id.split("/")[0] for observable in observables for eval_id, _ in evals_of.get(observable, [])})
         who = takers.get(module)
-        if not who:
+        if not who and module not in NO_SINGLE_PART:
             unassigned.append(module)
         lines.append(f"| `{module.split('/')[-1]}` | {len(observables)} | {'; '.join(packs)}: {', '.join(ids) or 'none'} | "
-                     f"{'; '.join(who) if who else '**not yet assigned**'} |")
+                     f"{'; '.join(who) if who else '**no single part**' if module in NO_SINGLE_PART else '**not yet assigned**'} |")
     lines += ["", "Helper files that register no observable and travel with the module that imports them: "
               + ", ".join(f"`{h.split('/')[-1]}`" for h in sorted(helpers)) + ".", ""]
+    if NO_SINGLE_PART:
+        lines += ["**No single part.** These modules of the status quo need two of its parts in one calculation, so no part "
+                  "answers their evals and only the patchwork as a whole does; each part declines with a reason that says which "
+                  "half it lacks: " + "; ".join(f"`{m.split('/')[-1]}` ({why})" for m, why in NO_SINGLE_PART.items()) + ".", ""]
     if unassigned:
         lines += ["**Not yet assigned** (added to the status quo after the last edit of `CUT`; no part answers these): "
                   + ", ".join(f"`{m}`" for m in unassigned) + ".", ""]

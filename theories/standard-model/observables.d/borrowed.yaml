@@ -35,6 +35,7 @@ borrows:
   - modules/particle.py
   - modules/parton_sums.py
   - modules/photon_cross_sections.py
+  - modules/proton_decay.py
   - modules/qcd_jets.py
   - modules/qcd_three_jet.py
   - modules/quantum_foundations.py
@@ -414,6 +415,18 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/glueballs.py): three pure-gauge lattice QCD masses quoted
       from the PDG 2026 review (Sec. 15.4.2, p. 12); not computed here. The quoted errors are the lattice calculation''s;
       mixing with quark-antiquark mesons is not included.'
+  proton.decay_signal_events:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'the Standard Model''s fields and gauge group: quarks are colour triplets, leptons and the Higgs are colour singlets'
+    - 'renormalizability: every term has dimension four or less, hence at most two fermion fields, hence quarks only in
+      quark-antiquark pairs'
+    - the electroweak anomaly changes baryon number in steps of three ('t Hooft 1976, from memory)
+    note: 'borrowed unchanged from theories/status-quo (modules/proton_decay.py): zero: baryon number is an accidental symmetry
+      of the renormalizable Lagrangian, and the non-perturbative violation cannot change it by one unit. The chain is written
+      out in the module. A constant zero; the cell shows consistency with a null and is the cheapest possible pass.'
   photon.compton_edge:
     status: derived
     module: modules/borrowed.py
