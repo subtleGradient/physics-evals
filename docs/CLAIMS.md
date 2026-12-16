@@ -61,12 +61,12 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 144 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- 146 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 18, forbidden 69, unspecified 57.
+- Faster than light: allowed 18, forbidden 69, unspecified 59.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
@@ -155,6 +155,7 @@ every other block is its row author's.
 | [abelian-gluon-model](#abelian-gluon-model) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [bohr](#bohr) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [bohr-lean](#bohr-lean) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
+| [classical-carrier-hall](#classical-carrier-hall) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [classical-fluid](#classical-fluid) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [classical-orbital-magnetism](#classical-orbital-magnetism) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [classical-wave-light](#classical-wave-light) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
@@ -180,6 +181,7 @@ every other block is its row author's.
 | [local-hidden-variables](#local-hidden-variables) | historical | forbidden | 3+1 | denied | no share stated | 1 | 0 |
 | [lorentz-normal-zeeman](#lorentz-normal-zeeman) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [lqg-linear-dispersion](#lqg-linear-dispersion) † | historical | unspecified | 3+1 | real | 95.3% | 3 | 1 |
+| [lyttleton-bondi-1959](#lyttleton-bondi-1959) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [milne](#milne) † | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [mit-bag-model](#mit-bag-model) | historical | forbidden | 3+1 | unspecified | no share stated | 2 | 1 |
 | [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
@@ -1311,6 +1313,19 @@ Kind: historical. Block written by claims-existing (session 3).
   - Note: None is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure.
 - Source: Our reading of N. Bohr, Phil. Mag. 26, 1 and 476 (1913), the reference of this manifest; the same declarations as theories/bohr, whose physics this row repeats in another language.
 
+### classical-carrier-hall
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**. A classical theory of charged particles; it makes no statement.
+- Unseen (no share stated):
+  - the carriers themselves: charged particles inside the conductor, inferred from the current and the transverse force
+- Untested predictions: none listed.
+  - Note: None: its one statement here is tested by the eval it is kept for, and fails.
+- Source: Our reading of J. J. Thomson, Conduction of Electricity through Gases (1906), Art. 127; the book predates most of these questions.
+
 ### classical-fluid
 
 Kind: historical. Block written by claims-existing (session 3).
@@ -1626,6 +1641,19 @@ Kind: historical. Block written by claims-existing (session 3).
 - Untested predictions:
   - Empty space is birefringent: the two circular polarisations of light travel at speeds that differ in proportion to the energy (Gambini and Pullin 1999; from memory): decided by the polarisation of gamma rays from distant bursts (no eval here; the published limits are reported to be far stronger than the time-of-flight ones, from memory).
 - Source: Our reading of Gambini and Pullin (1999) and Alfaro, Morales-Tecotl and Urrutia (2000, 2002), the references of this manifest (cited there from memory).
+
+### lyttleton-bondi-1959
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen (no share stated):
+  - a net electric charge on all ordinary matter, about 2e-18 e per nucleon (from memory)
+- Untested predictions:
+  - Every neutral-looking atom carries a charge of about 2e-18 e per nucleon: TESTED and excluded, particle/neutrality-of-matter-sf6 (and, from memory, by the gas-efflux experiment of Hillas and Cranshaw in 1959-60; arXiv:1102.2766 Table I lists a 1959 gas-efflux limit of 1e-21).
+- Source: Our reading; R. A. Lyttleton and H. Bondi, Proc. R. Soc. A 252, 313 (1959) and H. Bondi and R. A. Lyttleton, Nature 184, 974 (1959), cited from memory, not checked against a file here; cited as refs. [9] and [29] of Bressi et al., arXiv:1102.2766 (on this machine), whose p.1 states the idea in one sentence.
 
 ### milne
 
