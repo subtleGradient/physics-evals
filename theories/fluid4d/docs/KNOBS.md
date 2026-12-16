@@ -38,7 +38,7 @@ larger, on a counted eval.
 
 | knob | what it is | cost | cells that depend on it | fate |
 |---|---|---|---|---|
-| `Omega_m` = 0.295 | today's share of everything that dilutes as a⁻³ | 10.0 bits, fitted | all of `cosmology/*` but the tilt; through Λ, a₀ and so all of `galaxies/*` and the solar-system cell | **KEPT.** The medium does not fix it: in P5 the amount of conserved excitation is an integration constant (derivations/02). It is the same number as ΛCDM's, fitted to the same data, and the cells say in-sample. |
+| `Omega_m` = 0.295 | today's share of everything that dilutes as a⁻³ | 10.0 bits, fitted | all of `cosmology/*` but the tilt; through Λ, a₀ and so all of `galaxies/*` and the solar-system cell | **KEPT.** Nothing in P1 to P7 fixes how much of the conserved component there is. It is the same number as ΛCDM's, fitted to the same data, and the cells say in-sample. |
 | `H0_km_s_mpc` = 68.85 | the expansion rate today | 13.3 bits, fitted | the same | **KEPT.** With Omega_m it fixes the one material constant Λ = 3(1 − Ω_m)H₀²/c²; the second number says when "today" is, which no theory of the medium could fix. |
 | `N_eff` = 3.046 | radiation in neutrinos, in units of one species | 13.3 bits, postulated | the sound horizon: `cosmology/planck2018-acoustic-scale`, `cosmology/desi-dr2-bao-absolute` | **KEPT AS AN IMPORT, and said.** It is the Standard Model's number. The model has no neutrinos; without this number those two cells cannot be computed. |
 | constants `hbar`, `k_B` (with `T_cmb`) | the black-body energy density of the microwave background, in the radiation term of the expansion (the status quo's module) | not charged by the harness (universal constants are free) | the sound horizon: `cosmology/planck2018-acoustic-scale`, `cosmology/desi-dr2-bao-absolute`; negligible in the others | **KEPT AS AN IMPORT, and said.** The black-body law is quantum statistics, which the model does not contain; the temperature is measured. |
@@ -48,16 +48,17 @@ larger, on a counted eval.
 | `upsilon_scatter_dex` = 0.1 | prior width on one stellar mass scale per galaxy, fitted at run time when part of a curve is offered | 3.3 bits, measured (Lelli et al. 2016, Sec. 5.3), and one fitted number per galaxy at run time | `galaxies/sparc-outer-from-inner` (shown, not counted) | **REMOVED; nothing replaces it.** The model now fits nothing at run time: the offered inner half of a curve is not used and the stellar masses are taken as given. The eval is built for theories that do use it and judges one that does not more strictly, by its own eval.yaml; the cell goes from a marginal PASS (χ²/dof 6.34) to TENSION (12.73). `mond` keeps the fit. |
 | `r0_fm`, `a_volume_mev`, `a_surface_mev`, `a_asymmetry_mev`, `a_pairing_mev` | the liquid drop's five coefficients | 79.7 bits, fitted by `liquid-drop` | `nuclear/*` | **DROPPED WITH ITS CELLS** (P11 below). |
 | six `sigma_*` of the drop | rms residuals of that fit, returned as uncertainties | 39.9 bits, fitted | `nuclear/*` | **DROPPED WITH ITS CELLS.** |
-| `response_law` counts as the third "fitted" parameter in the tallies below: it is a word, not a number. | | | | |
 | literal `0.05` (/Mpc) in modules/cosmology.py | the scale at which N is counted | 0 bits (one digit) | the tilt | **KEPT.** A convention, Planck's pivot. |
 | literals in modules/twoelectron.py, fluctuations.py | grid sizes, basis sizes | 23.3 bits | `atomic/*` | **DROPPED WITH ITS CELLS** (P8 to P10 below). |
+
+`response_law` counts as the third "fitted" parameter in the tallies of this file: it is a word, not a number.
 
 ## Choices of form, and declared charges
 
 | knob | what it is | cost | cells | fate |
 |---|---|---|---|---|
 | ν(y) = 1/(1 − e^(−√y)) | the response law of P6, selected among four candidates on the dev split; it is McGaugh, Lelli and Schombert's fitting function | 12-bit charge (2 for the choice, 10 for a shape fitted by its authors) | `galaxies/*`, solar-system cell | **KEPT, and it stays a choice.** P1 to P5 constrain it at both ends and not in between: see "Can P6 give one function?" below. |
-| 1/2π in a₀ = c²√(Λ/3)/2π | a pure number | 3-bit charge | the same | **KEPT, not derived.** The model predicts a₀ = 8.9 × 10⁻¹¹ m/s² from the two fitted numbers; the later lensing reductions want about 1.2 × 10⁻¹⁰ or more (zero point 14 to 15% low in speed). Nothing is retuned. |
+| 1/2π in a₀ = c²√(Λ/3)/2π | a pure number | 3-bit charge | the same | **KEPT, not derived.** The model predicts a₀ = 8.94 × 10⁻¹¹ m/s² from the two fitted numbers. The SPARC dev split prefers 1.095 × 10⁻¹⁰ with the same function (derivations/03_output.txt), and the later lensing reductions put the zero point 14 to 15% higher in speed (second review), which for a point mass is a factor (1.14 to 1.15)⁴ ≈ 1.7 in a₀. Nothing is retuned. |
 | Λ and not H₀ in a₀ | which rate the acceleration scale is tied to | 1-bit charge | the same | **KEPT, charged.** There is an argument (below), written after the data were seen; it does not remove the bit. |
 | upper cutoff of P9 = mc²/ħ | Bethe's choice | 3-bit charge | hydrogen s levels | **DROPPED WITH ITS CELLS.** |
 | signature of the medium's metric | one of the four directions of P1 is time-like | not charged at 0.4 and not stated | everything | **KEPT, and now stated in P1.** It is a postulate. It is why static fields spread over spheres in three dimensions. |
@@ -100,6 +101,9 @@ have. Dropped.
 | `status-quo/modules/matter.py` | 5,032 | `matter/*` (not counted) | **DROPPED WITH ITS CELLS.** Thermodynamic identities between measured response functions; nothing of the medium is in them. |
 | `liquid-drop/modules/nuclear.py` | 9,400 | `nuclear/*` (0 firm passes) | **DROPPED WITH ITS CELLS.** |
 | SDK `pe_lensing.py` | 2,896 | `galaxies/kids-lensing-rar` | **KEPT.** The suite's thin-lens projection. |
+| `local-hidden-variables/modules/local_realism.py` | 15,112 | three Bell evals and GHZ (4 counted FAILs) | **ADDED at 0.5, declared.** The model is local; the most favourable local answers are that row's. |
+| `status-quo/modules/history_em.py` | 3,480 | aberration (1 firm pass), the delay of a signal (shown) | **ADDED at 0.5, declared.** Kinematics of the one light cone; special relativity's. |
+| `status-quo/modules/history_mechanics.py` | 4,136 | Kepler's third law, the Moon test (2 firm passes) | **ADDED at 0.5, declared.** The Newtonian limit of Einstein's equations; Newton's calculation. |
 
 ## Stated sigmas
 
@@ -161,11 +165,11 @@ Numbers, from one script, [derivations/07_one_dark_component.py](../derivations/
   masses), w = σ²/c² of 10⁻⁷, which the expansion cannot tell from dust. So P5 was changed to "cold and
   collisionless", the condensate was withdrawn, and the dispersion is not derived.
 - **What this does not resolve.** The model has no time-dependent equation for the component. The
-  scored cosmology cells need only its mean density and that it is pressureless (derivations/02); they
-  do not need it to cluster. But a cold pressureless fluid clusters under its own gravity before
-  visible matter has condensed, and nothing here shows that it then relaxes to the displaced
-  equilibrium above and not to halos of its own; nor can the model compute the heights of the
-  acoustic peaks or the growth of structure. Known failure 1 of the README is reworded, not removed.
+  scored cosmology cells need only its mean density and that it is cold; they do not need it to
+  cluster. But a cold collisionless component clusters under its own gravity before visible matter
+  has condensed, and nothing here shows that it then settles into the profile of P6 and not into
+  halos of its own shape; nor can the model compute the heights of the acoustic peaks or the growth
+  of structure. The contradiction of 0.4 is Known failure 2 of the README: reworded, not removed.
 
 Cells changed by the statement: none in value. `dynamics/gw170817-shapiro-delay` is now answered
 (zero: the component acts on waves and on light through the one metric), with the status quo's code.
@@ -184,7 +188,9 @@ That prediction has one check on this machine, made after the choice
 ([derivations/08_high_redshift_bound.py](../derivations/08_high_redshift_bound.py)). The table was not
 read by the script that made the choice (derivations/03 reads the SPARC dev split only), but it has
 been known in this repository since the first session: a prediction of another row was registered
-against it then, and the sign of its evolution was seen (first review, F15). It is not a blind test. Because ν(y) ≥ y^(−1/2), no disc's
+against it then, and the sign of its evolution was seen (first review, F15). It is not a blind test.
+
+Because ν(y) ≥ y^(−1/2), no disc's
 largest circular speed can be below (G M_bar a₀)^(1/4). On the 135 KMOS3D discs (Übler et al. 2017,
 z = 0.6 to 2.5, VizieR table, unmodified):
 
@@ -224,29 +230,6 @@ split at the model's a₀, against 4.74 for the chosen form (5.09 against 4.69 w
 The model's a₀ is 8.94 × 10⁻¹¹ m/s², from the two fitted cosmological numbers and 1/2π. The lensing
 reductions of Mistele et al. put the zero point 14 to 15% higher in speed. It is left as it is.
 
-### Why cells were added while knobs were being cut
-
-A row that declines a question its postulates answer is shorter and is not more honest. The model's
-equations in the gravity sector are Einstein's, so it answers the Moon test and Kepler's third law;
-its light travels on the one cone, so it answers aberration, the delay of a signal and Fizeau's drag;
-it is local, so it answers the Bell tests and fails. None of these cells is the model's own and each
-is declared as someone else's. They cost 22.3 kbit of description (Bell 14.3, light cone 5.6,
-mechanics 2.4 by difference). The cuts alone took the row from 126.5 to 95.7 kbit; with these
-answers it stands at 118.0.
-
-## Log of the cuts
-
-Firm passes are given as: all (run from borrowed code / from this directory's code / **of those, not identical to
-the status quo's or a published row's answer**). The last number is the one to watch; retyping is not owning.
-
-| knob | description bits | parameters (fitted) | charge bits | counted evals answered | firm passes | strict FAILs (counted) | note |
-|---|---|---|---|---|---|---|---|
-| start, 0.4 | 126,460 | 18 (14) | 19 | 37 of 84 | 26 (24 / 2 / **0**) | 7 | the 0.4 row on the board of this session (84 counted evals; it was 37 of 52 on the last board of session 2). The two from this directory's code are the primordial tilt (= `starobinsky-inflation`) and lensing mass = dynamical mass (= `general-relativity` and others). |
-| P11, the liquid drop: dropped with its cells | 120,597 | 7 (3) | 19 | 33 of 84 | 26 (24 / 2 / **0**) | 3 | 11 fitted numbers (119.6 bits) and `liquid-drop`'s module (9,400 bits alone) gone; four counted nuclear FAILs become out of scope. `modules/out_of_scope.py` is new and costs own bits: it carries the reasons. |
-| P8, P9, P10 (Dirac, Bethe-Welton, Hylleraas): dropped with their cells | 99,378 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | three textbook postulates, three modules (27,960 bits alone), the 3-bit cutoff charge, a 17-bit grid literal and the constants h, alpha, eV gone. Three counted atomic FAILs (hydrogen levels 80%, helium 57%, term values 74% closeness) become out of scope. The particle pack was already out of scope; its reasons moved to `modules/out_of_scope.py`. The imported share of code rises to 58% because own code fell, not because anything was borrowed. |
-| `matter/*` (the status quo's thermodynamic identities, borrowed): dropped with its cells | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | `status-quo/modules/matter.py` (5,032 bits alone) gone. The two cells it answered were shown, not counted, and identical to the status quo's. The white-dwarf slot and the other bulk-matter observables are declared out of scope with reasons; reasons are kept to one short line each because they are charged as own source. |
-| P5 and P6: one statement of the dark component | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | no scored value changes. Shown cell added: `dynamics/gw170817-shapiro-delay` PASS (status quo's code). New failure stated with a number: the law gives a cluster 2.1 to 4.6 times its visible mass where the cosmic ratio is 5.25. New prediction that can fail: r_h Σ n v_f² ≤ 140 (km/s)²/Mpc². Not resolved: no dynamics for the component (Known failure 1, reworded). derivations/06 is replaced by derivations/07, which reads its inputs. |
-
 ### What the model is on a Bell test
 
 After the cut of P8 to P10 nothing in the model is quantum. P1 to P7 are fields with definite values,
@@ -260,10 +243,34 @@ answered in this directory as a classical wave and fails on the anticorrelation 
 manifest's claims say `ftl: forbidden`, `entanglement: denied` (by construction, and refuted here).
 Stating this failure costs 13.6 kbit of borrowed code; leaving the cells dark would have been
 cheaper and would have hidden the model's largest failure.
+
+### Why cells were added while knobs were being cut
+
+A row that declines a question its postulates answer is shorter and is not more honest. The model's
+equations in the gravity sector are Einstein's, so it answers the Moon test and Kepler's third law;
+its light travels on the one cone, so it answers aberration, the delay of a signal and Fizeau's drag;
+it is local, so it answers the Bell tests and fails. None of these cells is the model's own and each
+is declared as someone else's. They cost 22.3 kbit of description by difference (Bell 14.3; the light cone
+and mechanics together 8.0). The cuts alone took the row from 126.5 to 95.7 kbit; with these
+answers and the reasons for what it declines it stands at 117.8.
+
+## Log of the cuts
+
+Firm passes are given as: all (run from borrowed code / from this directory's code / **of those, not identical to
+the status quo's or a published row's answer**). The last number is the one to watch; retyping is not owning.
+
+| knob | description bits | parameters (fitted) | charge bits | counted evals answered | firm passes | strict FAILs (counted) | note |
+|---|---|---|---|---|---|---|---|
+| start, 0.4 | 126,460 | 18 (14) | 19 | 37 of 84 | 26 (24 / 2 / **0**) | 7 | the 0.4 row on the board of this session (84 counted evals; it was 37 of 52 on the last board of session 2). The two from this directory's code are the primordial tilt (= `starobinsky-inflation`) and lensing mass = dynamical mass (= `general-relativity` and others). |
+| P11, the liquid drop: dropped with its cells | 120,597 | 7 (3) | 19 | 33 of 84 | 26 (24 / 2 / **0**) | 3 | 11 fitted numbers (119.6 bits) and `liquid-drop`'s module (9,400 bits alone) gone; four counted nuclear FAILs become out of scope. `modules/out_of_scope.py` is new and costs own bits: it carries the reasons. |
+| P8, P9, P10 (Dirac, Bethe-Welton, Hylleraas): dropped with their cells | 99,378 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | three textbook postulates, three modules (27,960 bits alone), the 3-bit cutoff charge, a 17-bit grid literal and the constants h, alpha, eV gone. Three counted atomic FAILs (hydrogen levels 80%, helium 57%, term values 74% closeness) become out of scope. The particle pack was already out of scope; its reasons moved to `modules/out_of_scope.py`. The imported share of code rises to 58% because own code fell, not because anything was borrowed. |
+| `matter/*` (the status quo's thermodynamic identities, borrowed): dropped with its cells | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | `status-quo/modules/matter.py` (5,032 bits alone) gone. The two cells it answered were shown, not counted, and identical to the status quo's. The white-dwarf slot and the other bulk-matter observables are declared out of scope with reasons; reasons are kept to one short line each because they are charged as own source. |
+| P5 and P6: one statement of the dark component | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | no scored value changes. Shown cell added: `dynamics/gw170817-shapiro-delay` PASS (status quo's code). New failure stated with a number: the law gives a cluster 2.1 to 4.6 times its visible mass where the cosmic ratio is 5.25. New prediction that can fail: r_h Σ n v_f² ≤ 140 (km/s)²/Mpc². Not resolved: no dynamics for the component (Known failure 2 of the README, reworded). derivations/06 is replaced by derivations/07, which reads its inputs. |
+
 | the quantum question: decided (a local classical field theory), Bell and GHZ cells answered with the local bounds | 110,026 | 7 (3) | 16 | 34 of 85 | 26 (24 / 2 / **0**) | 4 | `local-hidden-variables/modules/local_realism.py` borrowed (+13,568 bits): four counted FAILs (Munich 5.7σ, NIST 5.7σ, Innsbruck χ²/dof 47, GHZ χ²/dof 9950), all = `local-hidden-variables`. Delayed choice (shown) from this directory's code: FAIL, = `semiclassical-radiation`. `claims:` block added: ftl forbidden, 3 + 1 dimensions, entanglement denied and refuted, unseen 95% of the energy budget, four untested predictions. |
 | the new packs: electromagnetism (declared out of scope but for what needs only the one cone) and mechanics (the Newtonian limit) | 117,978 | 7 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | not a cut: cells the postulates answer and nobody had asked. `status-quo/modules/history_em.py` and `history_mechanics.py` borrowed; Fizeau's drag written here and declared `same_physics_as: status-quo`. Four more counted firm passes (aberration, Fizeau, Moon test, third law), every one the status quo's, Newton's or special relativity's. Eleven electromagnetic observables declined: no charge, no field, no quantum of light. Cavendish's density declined: G is consumed. Cost: 7,952 bits. |
 | the stellar mass scale fitted per galaxy at run time: removed | 116,071 | 6 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | the model fits nothing at run time. `galaxies/sparc-outer-from-inner` (shown): marginal PASS χ²/dof 6.34 → TENSION 12.73; no counted cell changes. |
 | out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 57 observables with eight reasons and costs 9.5 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
-| (no knob) a check of the Λ tie on data the choice never read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
+| (no knob) a check of the Λ tie on a table the script that made the choice did not read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
 | the condensate form P(X) of P5: removed (the reviewer's objection: a pressureless fluid has no static equilibrium, so P5 contradicted P6) | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | no cell changes: no cell used P(X). derivations/09: the condensate's halos end inside 82 kpc and fail `galaxies/kids-lensing-rar` (χ²/dof 5.67 against 1.54); random motions of σ = v_f/√2 can hold P6's profile (w ≈ 10⁻⁷) and are not derived. P5 is now cold dark matter by another name. Wording of the KMOS3D check corrected: the table was known here since the first session. |
 | (no knob) run with probes; reasons for three more evals; a form without a choice looked at and rejected | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | probes flag the NIST cell `insensitive` (the bound does not depend on the inputs) and the GHZ cell `lookup-like`; both are FAILs. `./pe scan` finds no scored number in the row's files. derivations/10: the thermal form g(1 − e^(−g/a₀)) = g_N fits worse (5.15 against 4.74) and is not a derivation. |
