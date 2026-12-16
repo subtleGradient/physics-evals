@@ -44,3 +44,15 @@ observables:
 references:
   - "G. Nordstrom, Ann. Phys. (Leipzig) 42, 533 (1913), as cited by Will, arXiv:1403.7377, ref. [278]"
   - "Will, arXiv:1403.7377, Sec. 3.1.2, p.29: 'Nordstrom's 1913 conformally-flat scalar theory, which can be written purely in terms of the metric; the theory satisfies SEP, but unfortunately violates experiment by predicting no deflection of light.'"
+claims:
+  source: "our reading of C. M. Will, arXiv:1403.7377, Sec. 3.1.2 (the reference of this manifest, on this machine)"
+  ftl: forbidden
+  ftl_note: "a relativistic metric theory; the metric is conformally flat, so its light cones are those of flat spacetime"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  unseen_note: "the scalar is the gravitational field itself, not an added ingredient"
+  energy_budget: "not addressed"
+  untested_predictions:
+    - "Gravitational waves are scalar only, with a single breathing polarisation (our reading: the metric has one degree of freedom): decided by a detector network that separates polarisations (no eval here)"

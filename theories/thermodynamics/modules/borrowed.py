@@ -2,3 +2,6 @@
 from pe_theory import borrow
 
 borrow("status-quo", "modules/matter.py")
+borrow("status-quo", "modules/history_thermal.py")
+borrow("status-quo", "modules/history_mechanics.py", only=['gas.sound_speed'])
+borrow("status-quo", "modules/history_radiation.py")

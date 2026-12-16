@@ -1,0 +1,57 @@
+id: electromagnetism/inverse-square-cavendish-1773
+title: "Is the force between electric charges exactly inverse-square?  (Cavendish 1773, the globe inside two hemispheres)"
+question: >
+  The force between two small charged bodies at rest varies as the inverse (2 + q)th power of their distance.
+  What is q?  Space is given as having three dimensions; a theory is also asked what q would be if it had another number.
+observable: em.force_law_exponent
+counts: false
+counts_note: >
+  The same question as electromagnetism/inverse-square-maxwell-1879, which repeats this experiment 430 times more
+  tightly: a theory that passes that one passes this one.  Shown for its era (the first quantitative test of the law of
+  electric force, made in 1773 and unpublished until 1879), not summed.
+inputs:
+  space_dimensions: "number of dimensions of space in which the lines of electric force spread (3; the symmetry-breaking handle of this null test)"
+outputs:
+  exponent_excess:
+    unit: dimensionless
+    meaning: "q, where the force between two point charges varies as distance^-(2+q) at laboratory distances (some tenths of a metre)"
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    A null test with one number.  The printed bound is read as two standard deviations about zero (ours, see
+    theory_laden), so the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: []
+selftest:
+  noise: expected   # one number: a single blind draw is not a test, so the expectation is used
+probes:
+  null_handle: space_dimensions
+  jitter: {inputs: [space_dimensions], rel: 0.01, cases: 1}
+data:
+  - path: data/inverse-square-electric/bounds.yaml
+    sha256: 73627384bbce7def0d81a10fce92bd4b0c82786bb2fa231f03cab1fe42b6ac01
+    source: "typed from the page images of two scanned books (files, hashes and pages in data/inverse-square-electric/PROVENANCE.md)"
+    cite: "H. Cavendish, Electrical Researches, ed. J. C. Maxwell (Cambridge, 1879), Art. 234 and Note 19; J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 1, Arts. 74 a-74 e"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The experimenter states that no charge was found on the inner
+    globe and that a deviation q larger than the printed bound would have been detected.  The target is zero and the
+    bound is read as two standard deviations.  It is a detection threshold set by the sensitivity of an electrometer,
+    not a statistical interval; 'two sigma' is our reading."
+  - "The form of the deviation is assumed: a pure power law r^-(2+q).  A law that departs from the inverse square in
+    another way (an exponential cut-off with a range, as a photon mass would give) is constrained by the same
+    experiment through a different calculation, which depends on the radii of the spheres; it is not scored here
+    and a theory of that kind has to say what power law mimics it at some tenths of a metre."
+  - "The reduction uses the theorem that a uniform spherical shell exerts no force inside only for the inverse
+    square (Cavendish's and Maxwell's own calculation of the charge left on the globe for a given q).  It assumes
+    charge moves freely on the conductors and that the connecting wire does not disturb the distribution."
+  - "The handle.  'Three dimensions' is the symmetric value: in the status quo the flux of the field through a
+    closed surface is fixed by the charge inside, so the force falls as distance^-(d-1) in d dimensions and q = d - 3.
+    A theory in which the field of a charge spreads into a different number of dimensions has to say so here."
+status_quo_note: >
+  Gauss's law in three dimensions with a massless photon: the force is exactly inverse-square, q = 0; in d
+  dimensions q = d - 3.
+year: 1773
+discovered: 1773
+discovered_note: "Cavendish's globe within two hemispheres: the force 'cannot differ from that ratio by more than a fiftieth part' (Maxwell's introduction: ~/Uploads/21_archive-org-history-of-physics-computing/1879_Cavendish_electrical-researches_ed-Maxwell_ocr.txt, lines 2960-2964 of the OCR text; the experiment is listed under 1773 at line 2501); unpublished until 1879; Coulomb's torsion balance 1785 is from memory"
+sectors: [electromagnetism]

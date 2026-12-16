@@ -1,0 +1,124 @@
+name: strained-spacetime
+version: "0.1"
+kind: continuum
+summary: >
+  Space-time as a four-dimensional elastic continuum (Tartaglia and Radicella, "A tensor theory of
+  space-time as a strained material continuum", arXiv:0903.4096v2; their "cosmic defect" theory).  The
+  unstrained state is flat; the strain is half the difference between the metric and the flat one; the
+  action is Einstein-Hilbert plus the elastic energy of the strain.  A Robertson-Walker universe is the
+  strained state around a defect, and its expansion obeys H^2 = (3B/16)(1 - a^2)^2/a^4 + matter (their
+  Eqs. 30, 32), B being the bulk modulus of space-time and a the scale factor measured from the unstrained
+  state.  The elastic term is a cosmological constant late and behaves like radiation early.  Three
+  numbers (a0, the matter density, H0), fitted here to the counted cosmology evals by
+  derivations/fit_cosmology.py, exactly as every row of that pack is fitted: a0 = 15.4, Omega_m = 0.31,
+  H0 = 73.2, chi2 94.3 against 118.0 in the limit a0 -> infinity, which is flat Lambda-CDM.  Two things
+  must be read with that number.  (1) The authors' own printed values (a0 = 1.97, psi = 10.1, from 307
+  supernovae in 2009) fail the same evals by a chi2 of 7e7, almost all of it the CMB acoustic scale.
+  (2) The gain comes from the early, radiation-like part of the elastic energy, 16% of the photon and
+  neutrino density, which raises H0 as extra neutrino species would (about 1.2 of them).  The eval
+  cosmology/planck2018-radiation-density was added to check exactly that, after the fit: the row answers
+  4.23 against Planck's N_eff = 2.99 +- 0.17 and FAILS at 7.3 sigma, out of sample.  So the cosmology
+  cells are in-sample fits that pass background-only tests, the one cell that looks at the early radiation
+  fails, and nothing here is evidence for an elastic space-time.  Solar-system statics and the
+  kinematics of matter are general relativity's by the authors' statement (p.21; minimal coupling, p.15):
+  borrowed.  Gravitational waves are not worked out: out of scope.
+command: [python3, main.py]
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: a0_scale_factor_today
+    value: 15.4
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      the present scale factor in units of the unstrained one (a = 1, where the elastic energy vanishes).
+      Joint fit (derivations/fit_cosmology.py, output in fit_cosmology.out): chi2 has a minimum at a0 = 15.4
+      and rises to the Lambda-CDM value as a0 -> infinity (Delta chi2 = 23.6 for this one number); below
+      a0 = 10 it is excluded by hundreds.  The authors' value is 1.97 +- 0.04 (Eq. 35, p.16).
+  - name: Omega_m
+    value: 0.31
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: pressureless matter today as a fraction of the critical density (the paper's rho_0).  The elastic share is 1 - Omega_m - Omega_r = 0.69.
+  - name: H0_km_s_mpc
+    value: 73.2
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      Hubble constant, km/s/Mpc.  With a0 and Omega_m it fixes the bulk modulus, B = 2.2e-7 Mpc^-2; the
+      paper's own estimate from supernovae is (3 +- 2)e-7 Mpc^-2 (Eq. 39, p.17).
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: >
+      effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes
+      (arXiv:1807.06209, abstract); the same number as in theories/status-quo.  The elastic term's early
+      radiation-like part is additional to it.
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["elastic Lagrangian of a Robertson-Walker strain, energy integral with W = 0 (Eqs. 21-25, pp.13-14)", "matter minimally coupled (Eq. 30, p.15)", flatness]
+    note: shape fixed by a0 and Omega_m (fitted); the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["Eqs. 30, 32", flatness]
+    note: shape fixed by a0 and Omega_m (fitted); the eval profiles the scale
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: [sound horizon of the photon-baryon plasma at the drag epoch, with the early elastic energy in the expansion rate]
+    note: the ruler is computed from T_cmb, N_eff, the three fitted numbers and the baryon density and drag redshift given by the eval
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0, a0 and Omega_m fitted
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: one of the numbers the three parameters are fitted to; it is the eval that excludes the authors' a0 = 1.97
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, "photon number conserved (matter and light minimally coupled to the metric, p.15)"]
+    note: T(z) = T_cmb (1 + z), no parameter; the same answer as every metric theory's
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+  cosmo.relativistic_species:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["the elastic energy scales as (1+z)^4 before 1 + z = a0 (p.15)", "a0, Omega_m, H0 as fitted to the other cosmology evals (not to this one)"]
+    note: >
+      N_eff plus the early elastic energy in units of one neutrino species.  Out of sample: the eval was
+      written after the fit and is not among the evals fitted on.  The elastic energy is smooth, not
+      free-streaming; the eval's number assumes neutrino-like radiation, so the comparison is of the effect
+      on the early expansion rate (see the eval's theory_laden list).
+claims:
+  source: "Tartaglia and Radicella, arXiv:0903.4096v2 (pages in the notes); the paper states nothing on faster-than-light signals or entanglement"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "the paper embeds space-time in a flat manifold of higher dimension as a device to define strain (Sec. 2); it does not claim the embedding is physical"
+  entanglement: unspecified
+  entanglement_note: "a classical field theory; the introduction sets quantum approaches aside"
+  unseen:
+    - name: elastic strain energy of space-time (bulk modulus B), acting as dark energy today and as radiation early
+      share_of_energy_budget: 0.69
+      note: "1 - Omega_m - Omega_r at the fitted values; fitted, not predicted"
+    - name: cold dark matter
+      share_of_energy_budget: 0.268
+      note: "our reading, added 2026-12-15 after review (audit-rows-b): the paper's matter term is pressureless dust (rho_0) and it does not say what the dust is made of, but the row fits Omega_m = 0.31, about seven times the baryons it uses, so it needs matter that is not baryons.  Omega_m - Omega_b = 0.31 - 0.0417, with Omega_b = omega_b_h2 / h^2; H0 = 73.2 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
+    - name: a flat unstrained reference manifold, and a cosmic defect from which the Robertson-Walker strain originates
+      share_of_energy_budget: null
+  untested_predictions:
+    - "Before 1 + z = a0 the elastic energy scales as radiation (p.15).  At the fitted a0 it adds 16% to the photon and neutrino density, like 1.2 extra neutrino species.  Tested by cosmology/planck2018-radiation-density (Planck 2018 N_eff = 2.99 +- 0.17, arXiv:1807.06209 p.1): FAIL at 7.3 sigma.  A measurement that does not assume neutrino-like radiation (primordial helium and deuterium, which feel only the expansion rate) would decide it cleanly."
+    - "The elastic energy density passes through zero at 1 + z = a0 (z = 14.4 at the fitted value) and its equation of state runs from 1/3 to -1 (p.15).  Decided by the expansion rate between z = 5 and 20 (21 cm intensity mapping)."
+    - "The elastic term is quadratic in the strain of the metric, so gravitational waves should disperse as if the graviton had a mass of order sqrt(B) (our reading; the paper does not compute it).  Decided by the phase of binary-merger signals; the mass scale, about 1e-33 eV, is ten orders below LIGO's bound."
+references:
+  - "A. Tartaglia and N. Radicella, A tensor theory of space-time as a strained material continuum, Class. Quantum Grav. 27, 035001 (2010), arXiv:0903.4096v2 (~/Uploads/05_arxiv-continuum-analogue-torsion/elastic-spacetime/src__0903.4096.pdf): Eqs. (21)-(32) pp.13-15, (33)-(39) pp.16-17, Sec. 6 pp.17-20, conclusions p.21"
+  - "Planck Collaboration, Planck 2018 results VI, arXiv:1807.06209 (~/Uploads/35_reference-pdfs-3/): N_eff = 2.99 +- 0.17, abstract p.1"

@@ -1,0 +1,26 @@
+catalogue: Wisnioski2019_KMOS3D.tsv sha256 739dd04fc35e461c14047c79dfdcf941127209bdeb18854f9c30c9f3d2142121
+135 galaxies in the Tully-Fisher table, 627 catalogue entries with redshift, mass and size
+matched one to one: 114; no match: 7; more than one: 14
+effective radii: median 4.5 kpc;  a0 = 8.939e-11 m/s^2;  allowance 0.075 dex
+
+Newton, visible matter only
+    z < 1.2  n =  56   mean log10(v_obs / v_pred) = +0.164 +- 0.018   rms 0.133
+    z > 1.9  n =  40   mean log10(v_obs / v_pred) = +0.001 +- 0.019   rms 0.119
+    by the rule: CONTRADICTED
+
+this model: nu with a0 from Lambda, constant
+    z < 1.2  n =  56   mean log10(v_obs / v_pred) = +0.070 +- 0.012   rms 0.091
+    z > 1.9  n =  40   mean log10(v_obs / v_pred) = -0.037 +- 0.017   rms 0.105
+    by the rule: not contradicted
+
+nu with a0 = c H(z) / 2 pi
+    z < 1.2  n =  56   mean log10(v_obs / v_pred) = +0.027 +- 0.012   rms 0.087
+    z > 1.9  n =  40   mean log10(v_obs / v_pred) = -0.108 +- 0.015   rms 0.096
+    by the rule: CONTRADICTED
+
+added after the first run: the row mond, a0 = 1.10e-10 fitted to SPARC
+    z < 1.2  n =  56   mean log10(v_obs / v_pred) = +0.058 +- 0.012   rms 0.089
+    z > 1.9  n =  40   mean log10(v_obs / v_pred) = -0.045 +- 0.016   rms 0.104
+    by the rule: not contradicted
+
+Newtonian acceleration at the peak of the disc, in units of a0: median 2.4, range 0.1 to 40.8  (the law's boost in speed is sqrt(nu): 1.13 at the median)

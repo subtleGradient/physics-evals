@@ -1,0 +1,91 @@
+id: quantum/bell-photons-nist-2015
+title: Clauser-Horne ratio of photon pairs with every loophole closed at once (NIST 2015)
+question: >
+  A source sends pairs of photons in a stated polarization state to two stations 185 m apart.  In each trial
+  each station sets its polarizer to one of two angles, chosen at random while the photons are in flight,
+  and records a click or no click; no trial is discarded.  Given the state, the four angles, the two
+  detection efficiencies and the background rates: what is the ratio
+  R = P(++|a b) / [ P(+0|a b') + P(0+|a' b) + P(++|a' b') ],
+  where + is a click, 0 is no click, and P(..|x y) is the fraction of the trials with settings x, y?
+observable: bell.ch_ratio
+inputs:
+  amplitude_hh: amplitude of |H,H> in the two-photon polarization state (real, positive)
+  amplitude_vv: amplitude of |V,V> in the same state (real, positive)
+  alice_angles_deg: "Alice's two polarizer angles (a, a'), in degrees from a vertical polarizer"
+  bob_angles_deg: "Bob's two polarizer angles (b, b'), same convention"
+  efficiency_alice: probability that a photon sent to Alice and passed by her polarizer gives a click (whole system)
+  efficiency_bob: the same for Bob
+  background_alice_per_pair: probability of a background click at Alice in one detection window, divided by the probability that a pump pulse makes a pair
+  background_bob_per_pair: the same for Bob
+  visibility: measured coincidence visibility of the source in the diagonal basis (coherence between the H,H and V,V terms)
+  efficiency_error: printed 1-sigma uncertainty of each efficiency (0.003); given so that a theory can state the uncertainty of its own answer
+  background_relative_error: relative uncertainty of the two background inputs (0.2; ours, because the paper prints the pair probability as "about" 5e-4)
+outputs:
+  ch_ratio:
+    unit: "1"
+    meaning: R as defined in the question; any local realistic model has R <= 1 (Clauser and Horne 1974; Eberhard 1993)
+    prior: {kind: loguniform, lo: 0.01, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Counting error only: R sqrt(1/N1 + 1/(N2+N3+N4)) with the four counts Poisson, 1.8 % of R.  The
+    uncertainty of the inputs (efficiencies to 0.3 %, backgrounds to perhaps 20 %) is not in the eval's
+    error: a bound such as R <= 1 does not depend on them, and adding them would weaken the test of the
+    theories that give a bound.  They are handed to the theory as inputs; a theory whose answer depends
+    on them may state the propagated uncertainty as its own sigma, which the scoreboard shows as the
+    "stated" verdict next to the strict one.  The prior is logarithmic (a ratio of probabilities, from
+    0.01 to 100), so the comparison is made in log10 R.
+holdout_fraction: 0.0
+split_note: one published data set, one number
+probes:
+  jitter: {inputs: [efficiency_alice, efficiency_bob, amplitude_vv, bob_angles_deg], rel: 0.002, cases: 1}
+probes_note: one case; the jitter probe moves the efficiencies, the state and Bob's angles by 0.2 %, to which R responds by about 0.5 %
+data:
+  - path: data/nist-bell-2015/counts.csv
+    sha256: a305f2906b855a4181a897c9bd85fee88b46ffee4888cdba6873ba795010647f
+    source: NIST's own counts per setting pair, extracted by data/nist-bell-2015/extract_counts.py from the spreadsheets of the NIST deposit; see data/nist-bell-2015/PROVENANCE.md
+    cite: "L. K. Shalm et al., Phys. Rev. Lett. 115, 250402 (2015); arXiv:1511.03189; data: NIST 'belltestdata' repository, folder Peters_Data_Calculations"
+  - path: data/nist-bell-2015/shalm2015.yaml
+    sha256: f1a86656fec199b688cad998481453c4cf71cedac8ee111eace72ed33bf4a807
+    source: typed from arXiv:1511.03189v2 with page and place for each number
+    cite: the same paper
+theory_laden:
+  - "Analysis choices, fixed before R was computed here.  (1) The inequality and its four terms are the
+    paper's Eq. (1); R is its left side over its right side.  (2) The aggregate of five pulses (the paper's
+    pulses 4 through 8), the one with the smallest p-value in the paper's Table I and the one its
+    Supplement tabulates.  (3) The whole published run (182 million trials), not cut at the stopping
+    count the paper needed for its p-value.  (4) Every trial counts; a trial with no click is an outcome."
+  - "The counts were made by NIST's analyst from the time tags (which clicks fall in which detection
+    window and pulse slot).  They could not be recounted here: the one processed file in the deposit as
+    supplied is a run NIST marks as bad, with empty click arrays."
+  - "Only the published run is scored.  The deposit has counts for five earlier runs of the same two days;
+    the paper (p.6) says the runs had 'differing configurations of the experimental setup' and reports
+    'the final dataset ... where the experiment was most stable and best aligned'.  The state, angles and
+    efficiencies given as inputs are the paper's, and nothing says they describe the earlier runs.  This
+    choice was made after the builder had computed R for all six (five pulses): 1.027, 1.042, 1.023,
+    1.019, 1.045 (each +- 0.02 to 0.03) for the earlier runs and 1.109 +- 0.020 for the published one.
+    All six exceed 1.  The earlier five are in the case's meta and in the README; scoring them with the
+    published run's inputs would be held against quantum theory for an alignment the inputs do not
+    describe."
+  - "The inputs are the paper's design values: the state and angles are those its authors computed to be
+    optimal for their efficiencies and backgrounds (p.4), not a tomography of what the source made.  The
+    paper says (p.8) that the Pockels cells gave slightly different rotations from slot to slot, 'leading
+    to non-ideal measurement settings'.  A theory is scored against inputs that are known to be
+    approximate, and the error model below does not cover that."
+  - "One number.  An eval of one number cannot be probed in any serious way and is guarded by the answer
+    scan.  The same ratio for the three disjoint groups of pulse slots inside the aggregate (1.117 +- 0.045,
+    1.108 +- 0.031, 1.105 +- 0.031) is in the case's meta: the excess over 1 is not carried by one slot."
+  - "Who is favoured by this eval existing: quantum theory.  It was added on 2026-12-15 at the owner's
+    request, to force theories that deny entanglement to give their own number.  The builder knew that
+    R > 1 in the published run before writing it; the rows whose pass was known in
+    advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
+status_quo_note: >
+  Quantum theory computes the four probabilities from the state, the polarizer projections, the
+  efficiencies and the backgrounds, and gives R of about 1.10 for these inputs.  The state is deliberately
+  far from maximally entangled: with efficiencies near 75 % that is what makes R exceed 1.
+year: 2015
+discovered: 2015
+discovered_note: "the question is the test with every loophole closed: Hensen et al., Shalm et al., Giustina et al.; the violation itself is Freedman and Clauser 1972, an earlier era (from memory)"
+sectors: [quantum, electromagnetism]

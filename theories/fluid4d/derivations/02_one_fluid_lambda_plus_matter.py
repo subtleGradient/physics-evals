@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check numerically: one conserved fluid near equilibrium is Lambda plus pressureless matter.
+"""WITHDRAWN FORM (kept as the record of what P5 said up to 0.4; see 09_what_holds_the_dark_component.py).
+
+Check numerically: one conserved fluid near equilibrium is Lambda plus pressureless matter.
 
 Postulate P5: the medium's excitations have a pressure P(X), X the squared
 gradient of a phase with a shift symmetry, and P'(X0) = 0 at equilibrium.

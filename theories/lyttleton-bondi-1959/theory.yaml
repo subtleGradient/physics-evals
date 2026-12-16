@@ -1,0 +1,45 @@
+name: lyttleton-bondi-1959
+version: "0.1"
+kind: historical
+summary: >
+  The proposal of Lyttleton and Bondi (1959) that the universe expands because matter is not quite
+  neutral: the proton's charge exceeds the electron's by about two parts in 1e18, so that smoothed-out
+  matter repels itself electrically more than it attracts itself by gravity.  The excess had to be at
+  least m_H sqrt(4 pi epsilon_0 G)/e = 0.9e-18 for repulsion to win.  The proposal was tested within a year
+  by letting gas out of an insulated vessel and looking for the charge it carried away, and was excluded;
+  it is kept here as the famous miss that calibrates particle/neutrality-of-matter-sf6, where it predicts
+  a charge of about 3e5 (in units of 1e-21 e) on a molecule measured to carry -15 +- 161.  The original
+  papers are not on this machine; the value of the excess is recalled from memory and marked so.
+  Everything else is out of scope: the authors' modified electrodynamics and cosmology are not implemented.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: charge_excess_per_nucleon
+    value: 2.0e-18
+    status: postulated
+    note: >
+      y: the fraction by which the proton's charge exceeds the electron's, and the neutron's charge in units
+      of e.  FROM MEMORY (Lyttleton and Bondi, Proc. R. Soc. A 252, 313 (1959)); not checked against a file
+      here.  The threshold below which the idea cannot work, 0.90e-18, is computed from constants in
+      derivations/threshold.py and gives the same verdict.
+observables:
+  matter.net_charge:
+    status: postulated
+    module: modules/charge_excess.py
+    from: ["L1: the proton's charge is (1 + y) e, the electron's -e (Lyttleton and Bondi 1959)",
+           "L3: the neutron carries y e, by charge conservation in its decay (our reading of how the proposal was tested)"]
+    note: >
+      charge of a body = [protons - electrons + y (protons + neutrons)] e, with y = 2e-18 from memory.  For
+      SF6: 2.9e5 in units of 1e-21 e.
+claims:
+  source: "our reading; R. A. Lyttleton and H. Bondi, Proc. R. Soc. A 252, 313 (1959) and H. Bondi and R. A. Lyttleton, Nature 184, 974 (1959), cited from memory, not checked against a file here; cited as refs. [9] and [29] of Bressi et al., arXiv:1102.2766 (on this machine), whose p.1 states the idea in one sentence"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "a net electric charge on all ordinary matter, about 2e-18 e per nucleon (from memory)", share_of_energy_budget: null}
+  untested_predictions:
+    - "Every neutral-looking atom carries a charge of about 2e-18 e per nucleon: TESTED and excluded, particle/neutrality-of-matter-sf6 (and, from memory, by the gas-efflux experiment of Hillas and Cranshaw in 1959-60; arXiv:1102.2766 Table I lists a 1959 gas-efflux limit of 1e-21)"
+references:
+  - "R. A. Lyttleton and H. Bondi, Proc. R. Soc. A 252, 313 (1959) (from memory; not on this machine)"
+  - "G. Bressi et al., arXiv:1102.2766 (~/Uploads/12_arxiv-tabletop-classic-experiments/millikan-fractional-charge/): p.1 for the idea, Table I (p.2) for the experiments that followed, p.13 for the measurement scored"

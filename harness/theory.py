@@ -15,6 +15,7 @@ It then speaks JSON lines over stdin/stdout (docs/PROTOCOL.md).
 import json
 import os
 import selectors
+import shutil
 import subprocess
 import tempfile
 import time
@@ -45,6 +46,9 @@ def discover(include_fixtures=True, valid_only=True):
             import sys
             print(f"warning: skipping theory {name}: {error}", file=sys.stderr)
     return good
+
+
+REFERENCE = "status-quo"
 
 
 def _merge_borrows(manifest, declared):
@@ -111,6 +115,8 @@ def load_manifest(name):
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
     if manifest["name"] != name:
         raise TheoryError(f"{name}/theory.yaml declares name {manifest['name']!r}")
+    if manifest.get("kind") == "status-quo" and name != REFERENCE:
+        raise TheoryError(f"{name}: only the row '{REFERENCE}' may declare kind status-quo (it is the reference every other row is read against)")
     seen = set()
     for parameter in manifest["parameters"]:
         if "name" not in parameter or "status" not in parameter:
@@ -142,8 +148,14 @@ def load_manifest(name):
     return manifest
 
 
-RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/opt", "/proc/self", "/proc/cpuinfo", "/proc/meminfo",
-                "/sys/devices/system/cpu", "/dev/null", "/dev/urandom"]
+# What a sandboxed theory may read of the system: programs and libraries, not documents.  /usr is not granted whole:
+# /usr/share holds, on an ordinary installation, CODATA constants and a nuclear mass table as plain text (TeX Live's
+# lua-physical and nucleardata packages; found by the second reviewer of session 3, who had a row with no declared
+# constant return G and 3,438 nuclear masses).  tests/test_harness.py keeps those two paths as files that must not open.
+RUNTIME_READ = ["/usr/bin", "/usr/sbin", "/usr/lib", "/usr/lib32", "/usr/lib64", "/usr/libexec", "/usr/local/bin", "/usr/local/lib",
+                "/usr/share/zoneinfo", "/lib", "/lib64", "/bin", "/sbin", "/etc/ld.so.cache", "/etc/ld.so.conf", "/etc/ld.so.conf.d",
+                "/etc/localtime", "/etc/python3", "/etc/python3.12", "/etc/ssl", "/etc/alternatives", "/etc/passwd", "/etc/nsswitch.conf",
+                "/proc/self", "/proc/cpuinfo", "/proc/meminfo", "/sys/devices/system/cpu", "/dev/null", "/dev/urandom"]
 
 # Parts of the language runtime that carry measured physical constants or fitted cosmological
 # parameters.  A theory that could import them would consume constants without declaring them
@@ -197,9 +209,32 @@ def runtime_entries(manifest):
     return entries
 
 
+def build_home(manifest):
+    """Where the harness keeps what a build step made from this state of the row's files: a directory named by a
+    digest of the files the build may read (the run-time files and the recipe), the command and the product's name.
+    Only the harness writes there.  A product lying in the row's own directory is never used: nobody can say what
+    it was built from."""
+    import hashlib
+    from . import staging
+    build = manifest["build"]
+    directory = Path(manifest["directory"])
+    digest = hashlib.sha1(("build-1|" + json.dumps(build, sort_keys=True)).encode())
+    for path in _build_sources(manifest):
+        digest.update(path.relative_to(directory).as_posix().encode() + b"|" + hashlib.sha1(path.read_bytes()).digest())
+    return paths.CACHE / "build" / manifest["name"] / digest.hexdigest()[:20]
+
+
+def _build_sources(manifest):
+    from . import staging
+    directory = Path(manifest["directory"])
+    sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
+               if path.is_file() and "__pycache__" not in path.parts and not path.is_symlink()]
+    return sources + [directory / name for name in staging.RECIPES if (directory / name).is_file()]
+
+
 def build_product(manifest):
     build = manifest.get("build")
-    return Path(manifest["directory"]) / build["creates"] if build else None
+    return build_home(manifest) / build["creates"] if build else None
 
 
 def _landrun_prefix(read, write, environment_keys):
@@ -220,14 +255,21 @@ ENVIRONMENT_KEYS = ("PATH", "HOME", "LANG", "PYTHONPATH", "TMPDIR", "PE_SDK", "P
                     "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MPLCONFIGDIR", "PE_THEORIES")
 
 
-def sandbox_command(manifest, scratch):
-    """argv prefix that confines the theory, or None when no sandbox is available."""
-    read = list(RUNTIME_READ) + [paths.SDK] + runtime_entries(manifest)
-    product = build_product(manifest)
-    if product is not None:
-        read.append(product)
-    for other in manifest.get("borrows", []):
-        read += borrowed_files(manifest, other)
+def sandbox_command(manifest, scratch, stage=None):
+    """argv prefix that confines the theory, or None when no sandbox is available.
+
+    With a stage (harness/staging.py) the theory reads the stage and nothing of the repository: its own files in
+    the form they are charged for, the granted files of its lenders, the SDK modules it names.  Without one (a row
+    of kind 'engineering' run by hand inside the sandbox) it reads its directory and its lenders as they are."""
+    if stage is not None:
+        read = list(RUNTIME_READ) + [stage, paths.SDK / "stubs"]
+    else:
+        read = list(RUNTIME_READ) + [paths.SDK] + runtime_entries(manifest)
+        product = build_product(manifest)
+        if product is not None:
+            read.append(product)
+        for other in manifest.get("borrows", []):
+            read += borrowed_files(manifest, other)
     prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
     return None if prefix is None else mask_command() + prefix
 
@@ -244,34 +286,53 @@ def ensure_built(manifest):
 
     theory.yaml:   build: {command: [lake, build], creates: .lake/build/bin/name}
 
-    The build is sandboxed too: it can read the system, the toolchains and the
-    theory's own directory, write only inside that directory, and reach neither
-    data/, evals/, results/ nor the network, so a build step cannot bake
-    answers into the product.  Interpreted theories need no build step.
+    The build is sandboxed too, and it does not run in the theory's directory.  It runs in a copy that holds the
+    theory's run-time files and its build recipe and nothing else (no derivations/, docs/, README, hidden entries):
+    exactly what the row is charged for.  It can read the system and the toolchains, write only inside that copy,
+    and reach neither data/, evals/, results/ nor the network.  So a build step can bake into the product neither
+    answers nor anything the row keeps in a folder that is not charged.  The top-level directory of the product is
+    then moved back into the theory's directory.  Interpreted theories need no build step.
     """
     build = manifest.get("build")
     if not build:
         return
     directory = Path(manifest["directory"])
-    product = build_product(manifest)
-    sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else entry.rglob("*")) if path.is_file()]
-    newest = max((path.stat().st_mtime for path in sources), default=0.0)
-    if product.exists() and product.stat().st_mtime >= newest:
+    home = build_home(manifest)
+    product = home / build["creates"]
+    if product.exists():
         return
+    sources = _build_sources(manifest)
     command = build["command"] if isinstance(build["command"], list) else build["command"].split()
     toolchains = toolchain_directories()
     environment = dict(os.environ, PATH=os.pathsep.join([os.environ.get("PATH", "")] + toolchains))
-    with tempfile.TemporaryDirectory(prefix="pe-build-") as scratch:
-        environment.update({"HOME": scratch, "TMPDIR": scratch})
-        read = list(RUNTIME_READ) + ["/proc"] + [str(Path(entry).parent) for entry in toolchains]
-        prefix = _landrun_prefix(read, [directory, scratch], ("PATH", "HOME", "LANG", "TMPDIR")) or []
+    home.parent.mkdir(parents=True, exist_ok=True)
+    copy = home.parent / f".draft-{os.getpid()}-{int(time.time() * 1000) % 100000000}"
+    try:
+        with tempfile.TemporaryDirectory(prefix="pe-build-") as scratch:
+            for source in sources:
+                target = copy / source.relative_to(directory)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+            copy.mkdir(parents=True, exist_ok=True)
+            environment.update({"HOME": scratch, "TMPDIR": scratch})
+            read = list(RUNTIME_READ) + ["/proc"] + [str(Path(entry).parent) for entry in toolchains]
+            prefix = _landrun_prefix(read, [copy, scratch], ("PATH", "HOME", "LANG", "TMPDIR")) or []
+            try:
+                done = subprocess.run(prefix + command, cwd=copy, env=environment, capture_output=True, text=True,
+                                      timeout=float(build.get("timeout_s", 900)))
+            except (OSError, subprocess.TimeoutExpired) as error:
+                raise TheoryError(f"build step {' '.join(command)} could not run: {error}") from None
+            if done.returncode != 0 or not (copy / build["creates"]).exists():
+                raise TheoryError(f"build step {' '.join(command)} failed: {(done.stdout + done.stderr)[-600:]}")
         try:
-            done = subprocess.run(prefix + command, cwd=directory, env=environment, capture_output=True, text=True,
-                                  timeout=float(build.get("timeout_s", 900)))
-        except (OSError, subprocess.TimeoutExpired) as error:
-            raise TheoryError(f"build step {' '.join(command)} could not run: {error}") from None
-    if done.returncode != 0 or not product.exists():
-        raise TheoryError(f"build step {' '.join(command)} failed: {(done.stdout + done.stderr)[-600:]}")
+            os.rename(copy, home)
+        except OSError:                                               # another process built the same state first
+            pass
+    finally:
+        if copy.exists():
+            shutil.rmtree(copy, ignore_errors=True)
+    if not product.exists():
+        raise TheoryError(f"build step {' '.join(command)} left no product {build['creates']}")
 
 
 class TheoryProcess:
@@ -295,14 +356,25 @@ class TheoryProcess:
         command = self.manifest["command"]
         command = command if isinstance(command, list) else command.split()
         environment = dict(os.environ)
+        # An engineering row (kind 'engineering') wraps an installed library: it is an implementation, not a theory, and
+        # is run outside the sandbox, from its own directory, so that it can load that library.  Its results are flagged
+        # 'library'.  Every other row is run from its stage (harness/staging.py): the text it is charged for and no more.
+        if self.manifest.get("kind") == "engineering":
+            self.sandbox_requested = False
+            self.stage, sdk, theories, directory = None, paths.SDK, paths.THEORIES, self.manifest["directory"]
+        else:
+            from . import staging
+            self.stage = staging.stage(self.manifest)
+            sdk, theories = self.stage / "sdk", self.stage / "theories"
+            directory = str(theories / self.manifest["name"])
         environment.update({
-            "PE_SDK": str(paths.SDK), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
-            "PYTHONPATH": str(paths.SDK / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
-            "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(paths.THEORIES)})
-        prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
+            "PE_SDK": str(sdk), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": str(sdk / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+            "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(theories)})
+        prefix = sandbox_command(self.manifest, self.scratch.name, self.stage) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
         self.process = subprocess.Popen(
-            (prefix or []) + command, cwd=self.manifest["directory"], env=environment,
+            (prefix or []) + command, cwd=directory, env=environment,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.stderr_file, bufsize=0)
         self._buffer = b""
         self._selector = selectors.DefaultSelector()
@@ -313,6 +385,8 @@ class TheoryProcess:
             except KeyError as error:
                 raise TheoryError(str(error).strip('"')) from None
             declared = {parameter["name"]: parameter["value"] for parameter in self.manifest["parameters"] if "value" in parameter}
+            # In alphabetical order: the order in which a manifest lists its names is not charged, so it is not sent.
+            wanted, declared = dict(sorted(wanted.items())), dict(sorted(declared.items()))
             self._send({"type": "hello", "protocol": PROTOCOL_VERSION, "constants": wanted, "parameters": declared})
             ready = self._receive(self.startup_timeout)
             if ready.get("type") != "ready":

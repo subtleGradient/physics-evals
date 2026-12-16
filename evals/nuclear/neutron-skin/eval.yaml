@@ -60,3 +60,7 @@ counts: false
 counts_note: >
   Two numbers with errors of 25 to 30 per cent: a blind draw from the prior passes about one time in 24,
   so this eval cannot be shown to be a test at the standard of the others.  Shown for reference, not summed.
+year: 2022
+discovered: 2012
+discovered_note: "PREX, the first electroweak measurement, which is what the eval scores; hadronic probes gave skins from the 1970s (from memory)"
+sectors: [nuclear]

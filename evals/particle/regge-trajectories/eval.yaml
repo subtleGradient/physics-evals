@@ -1,0 +1,63 @@
+id: particle/regge-trajectories
+title: Masses of the spin-3 and spin-4 mesons from the spin-1 and spin-2 members of their family
+question: >
+  The lightest mesons of each flavour come in families of rising spin: rho(770), a2(1320), rho3(1690),
+  a4(1970) and their strange and isoscalar counterparts.  Given the spins and masses of the first two
+  members of a family, what are the masses of the members with spin 3 and 4?
+observable: hadron.trajectory_mass
+inputs:
+  family: '"isovector", "strange", "isoscalar-light" or "isoscalar-strange" (a label; the quark content is the same along a family)'
+  known_spin: spins of the given members (1 and 2)
+  known_mass_mev: their masses, MeV (charge states averaged)
+  spin: spins of the members asked for (array)
+outputs:
+  mass_mev:
+    unit: MeV
+    meaning: mass of the member with each asked spin
+    prior: {kind: loguniform, lo: 300.0, hi: 30000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = the published error of the target mass combined with the errors of the two given masses carried
+    through a relation linear in the squared masses.  Nothing is added for the width of the states.
+holdout_fraction: 0.0
+split_note: seven numbers in four families; nothing is held out and nothing may be fitted to them
+probes:
+  jitter: {inputs: [known_mass_mev], rel: 0.001, cases: 2}
+data:
+  - path: data/pdg-2025/mass_width_2025.txt
+    sha256: 24df41d7db48d8be875dbc8f69aab95fdf26a0512cd8c033cef2d73cc92c24ef
+    source: PDG 2025 mass and width table, copied unmodified (see data/pdg-2025/PROVENANCE.md)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+  - path: data/pdg-2026-typed/regge_families.yaml
+    sha256: 7799f0348a3d901762c46fe06b3ef8b06d2e755a87ae082de67335f21325a960
+    source: names typed from Table 15.2 of the PDG 2026 review "Quark Model", PDF p. 4; no measured number is typed
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), Sec. 15"
+theory_laden:
+  - "Which states belong together is a quark-model statement: the families are the rows 1 3S1, 1 3P2, 1 3D3, 1 3F4
+    of the PDG's table of 'suggested' quark-antiquark assignments.  The spins and parities are measured; that
+    the a2(1320) is the orbital excitation of the rho(770) is an interpretation.  A theory with another
+    classification would contest the pairing, not the masses."
+  - "Masses are Breit-Wigner masses of resonances 50 to 320 MeV wide, from fits with model-dependent line shapes.
+    The published errors (2 to 16 MeV) do not include the ambiguity in what 'the mass' of such a state means
+    (pole position against Breit-Wigner mass).  The eval adds nothing for it: with these errors it asks for
+    the masses to about 0.5%, which is more than any simple rule delivers.  Expect no strict pass; the eval
+    is informative through its graded closeness."
+  - "The isoscalar families are mixtures of light and strange quark pairs (the omega and f2 nearly pure light,
+    the phi and f2' nearly pure strange); the labels say which."
+  - "The error of each target includes the errors of the two given masses carried through the relation
+    M_J^2 = M_2^2 + (J - 2)(M_2^2 - M_1^2), as evals/particle/hadron-mass-relations does with its relation.
+    That is the status quo's rule; for these inputs the term is below 2 MeV."
+  - "Who is favoured by this eval existing: straight Regge trajectories (mass squared linear in spin), which
+    were found in these very states in the 1960s.  The person who added the eval knew that they hold to a few
+    per cent and worked out the isovector numbers by hand before writing the scoring note, and knew
+    that they do not pass strictly.  The eval can still rank: a rule linear in the mass, or a rigid rotor, is far worse."
+status_quo_note: >
+  No calculation from QCD.  The status quo's phenomenology is a straight trajectory, mass squared linear in
+  spin (Chew and Frautschi), through the two given members.  Expected: within 1 to 5% of each mass and
+  outside the published errors for most.
+year: 2025
+discovered: 1965
+discovered_note: "earliest of the mesons asked: the spin-3 g meson, rho3(1690), at CERN; the spin-4 states from 1975, which is the next era (from memory)"
+sectors: [particle]

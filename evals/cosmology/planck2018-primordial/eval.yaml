@@ -49,3 +49,7 @@ status_quo_note: >
   In the standard model n_s is a fitted parameter, fitted to the very data this eval quotes, and r = 0 is an
   assumption of the base model.  A status-quo answer is a restatement, and the scoreboard should show it as
   fitted.  The eval exists for theories that derive these numbers.
+year: 2018
+discovered: 1992
+discovered_note: "COBE/DMR, the anisotropy and a first spectral index (n = 1.1 +- 0.5); a tilt below 1 was only established by WMAP and Planck, 2006-2013 (from memory)"
+sectors: [cosmology]

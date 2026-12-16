@@ -1,0 +1,66 @@
+id: electromagnetism/triboelectric-sign-inorganic
+title: Sign of the charge on sixteen inorganic solids after contact with mercury, given their work functions (Zou et al. 2020)
+question: >
+  A flat piece of a named oxide, nitride, carbide or glass is pressed onto liquid mercury and lifted off in dry
+  nitrogen.  The work function of the solid (as a range from the literature) and that of mercury are given.
+  Is the solid left positive or negative?
+observable: contact.charge_sign
+year: 2020
+discovered: 1757
+discovered_note: "Wilcke: the sign a body takes depends on its partner (sealing wax negative against glass, positive against sulphur: Mottelay, entry A.D. 1757, ~/Uploads/19_gutenberg-history-of-physics-books/Mottelay_Bibliographical-history-of-electricity-magnet_pg74764.txt, lines 11239-11250); that he ordered materials into the first series is from memory"
+sectors: [electromagnetism, quantum]
+counts: false
+counts_note: >
+  Shown, not counted.  The result scored is a sign with a scoring convention invented here, not a number with a
+  measured error; the work functions handed to theories are literature ranges for other samples of the same
+  compound, collected by the authors, not measurements on the pieces that were charged; and the campaign is the
+  same laboratory, apparatus and method as electromagnetism/triboelectric-series-polymers, which is the counted one.
+inputs:
+  material: chemical formula or trade name (a label)
+  counter_material: what it touches (a label; "mercury")
+  work_function_low_ev: lower end of the work function range the authors list for the solid, eV
+  work_function_high_ev: upper end of that range, eV (equal to the lower end where one value is listed)
+  counter_work_function_ev: work function of mercury as the authors take it, eV
+outputs:
+  charge_sign:
+    unit: "1"
+    meaning: +1 if the solid is left positively charged (it has lost electrons to the mercury), -1 if negatively.  A theory may answer any number in between to say how sure it is.
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    A yes-or-no result scored as a number: target +1 or -1 with a conventional sigma of 0.4, so that a wrong
+    sign costs 25 and a hedge at zero 6.25.  With sixteen cases, PASS (up to 2 per degree of freedom) allows one
+    wrong sign, TENSION (up to 4) two, and a coin lands near 12.
+probes:
+  jitter: {inputs: [work_function_low_ev, work_function_high_ev, counter_work_function_ev], rel: 0.3, cases: 4}
+probes_note: >
+  The jitter is large (30 percent) because the answer is a step: a theory that uses the work functions must
+  flip its answer somewhere when they are moved that far.  Two made-up solids are asked and not scored.
+holdout_fraction: 0.0
+split_note: sixteen signs; nothing is held out, and nothing is to be fitted to them
+data:
+  - path: data/triboelectric-zou/zou2020_inorganic.csv
+    sha256: 6d76db6c1a0e15d85603877652aab14c1975a223aea19602da778e3178d61a5c
+    source: extracted by data/triboelectric-zou/extract.py from the publisher's source-data spreadsheet in the owner's uploads (sheets "Figure 3" and "Figure 4"); see data/triboelectric-zou/PROVENANCE.md
+    cite: H. Zou et al., "Quantifying and understanding the triboelectric series of inorganic non-metallic materials", Nature Communications 11, 2093 (2020), PMC7190865
+theory_laden:
+  - "The work functions are not measured on the samples.  They are ranges the authors collected from the
+    literature (their Supplementary Table 2, reproduced in the source data of their Fig. 4) for the compound;
+    the work function of an insulator's surface depends on its termination, doping and adsorbates, and the
+    ranges are up to 1.3 eV wide where the whole series spans about 3 eV."
+  - "Which materials are cases was decided by a rule fixed before any theory was run: a work function is listed,
+    and the charge density is at least three printed standard deviations from zero.  That leaves out ZrO2, Cr2O3
+    and Fe2O3 (charge compatible with zero) and eight materials without a listed work function."
+  - "The mercury work function, 4.475 eV, is the value the authors print; it is handed over as an input."
+  - "The authors' own statement is that the sign follows the work function difference.  They show it with
+    a figure; the eval asks the same thing case by case."
+  - "Who is favoured by this eval existing: nobody whose answer was known.  The rule that electrons flow to the
+    side with the larger work function was not evaluated on these sixteen before the eval was written."
+status_quo_note: >
+  In equilibrium two bodies in contact have one electrochemical potential, so electrons flow to the body with
+  the larger work function until the contact potential stops them: the solid should be left positive if its
+  work function is below that of mercury and negative if above.  That is thermodynamics; whether an insulator
+  touched for a moment reaches that equilibrium, and whether a literature work function describes its surface,
+  are assumptions.

@@ -1,0 +1,103 @@
+name: eng-camb
+version: "0.1"
+kind: engineering
+summary: >
+  CAMB 2.0.5 (Code for Anisotropies in the Microwave Background; Lewis, Challinor and Lasenby), the
+  Boltzmann code behind the Planck analysis and most CMB and large-scale-structure work, answering through
+  an adapter.  Not a theory: an installed library (Fortran under Python).  It has no parameter set of its
+  own, so it is given the status quo's two fitted numbers (Omega_m and H0, copied, not refitted) and the
+  baryon density the evals supply; the recombination history, the neutrinos (one of 0.06 eV by the library's
+  default), the helium abundance and every integral are the library's.  Same model as the status quo, other
+  code, with one exception that matters for one cell: the status quo's neutrinos are massless, CAMB's
+  default adds one of 0.06 eV.  On cosmology/planck2018-acoustic-scale that neutrino is 2.8 of the 3.8 sigma
+  by which this row misses; like for like (massless) the two codes differ by 0.02 % = 0.7 sigma, and the
+  last 0.2 sigma is the status quo's own residual.  So 'same_physics_as: status-quo' is not exact for that
+  cell.  Elsewhere agreement checks theories/status-quo's implementation, and the size of any disagreement
+  is a finding.  Licence: LGPL-3 with an added clause asking that published results cite it.
+library:
+  name: camb
+  version: "2.0.5"
+  licence: "LGPL-3.0 with additional terms (see CAMB's LICENCE.txt)"
+  url: https://camb.info
+  installed_with: "uv pip install --only-binary :all: camb (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (compiled Fortran with its recombination code, neutrino physics and nucleosynthesis table); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: Omega_m
+    value: 0.295
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      matter density today, counted as baryons + cold dark matter + the massive neutrino.  Copied from
+      theories/status-quo/observables.d/_shared.yaml, not refitted with CAMB; fitted_on lists the evals of the
+      status quo's joint fit (as lambda-cdm does for the same copied number), so this row's cells on those six
+      evals are in sample.
+  - name: H0_km_s_mpc
+    value: 68.85
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: Hubble constant, km/s/Mpc.  Copied from theories/status-quo/observables.d/_shared.yaml with the evals of its joint fit; not refitted with CAMB.
+  - name: omega_b_h2_default
+    value: 0.02237
+    status: measured
+    note: >
+      baryon density used only where the eval supplies none (supernova moduli, H(z), BAO shape); those
+      answers depend on the total matter density and not on this split.  The value is the one the
+      early-universe evals supply as an input.
+claims:
+  note: "The claims of the model the library implements (Lambda-CDM on general relativity), our reading; the library itself claims nothing."
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: cold dark matter, share_of_energy_budget: null}
+    - {name: cosmological constant (dark energy), share_of_energy_budget: null}
+  unseen_note: "shares follow from the two fitted numbers: dark energy about 0.705, cold dark matter about 0.246 (computed from Omega_m, H0 and the baryon density above)"
+  untested_predictions: []
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["camb.get_background(...).angular_diameter_distance; d_L = (1 + z_hel) D_M(z_cmb)"]
+    same_physics_as: status-quo
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["as above, in megaparsecs"]
+    same_physics_as: status-quo
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["CAMBdata.hubble_parameter"]
+    same_physics_as: status-quo
+  cosmo.cmb_temperature:
+    status: lookup
+    module: modules/cosmology.py
+    from: ["CAMBparams.TCMB (the library's default, 2.7255 K) times (1 + z)"]
+    note: "'lookup', not 'fitted': the only number is the library's stored T0 = 2.7255 K, a lookup of the FIRAS temperature; neither fitted number enters"
+    same_physics_as: status-quo
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["CAMB distances in megaparsecs; the evals profile the ruler"]
+    same_physics_as: status-quo
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["CAMB distances over CAMB's own sound horizon at the drag epoch (derived parameter rdrag); the drag redshift in the request is ignored, CAMB computes its own"]
+    same_physics_as: status-quo
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["CAMB derived parameter thetastar = r_s(z_star) / D_M(z_star) with z_star from CAMB's own recombination; the z_star in the request is ignored"]
+    same_physics_as: status-quo
+    note: "not exactly the same physics on this cell: CAMB's default adds one neutrino of 0.06 eV, the status quo's are massless.  That neutrino is 2.8 of the 3.8 sigma; like for like the two codes differ by 0.02 % = 0.7 sigma (README, finding 2).  The harness flags the cell 'restated' by its counting rule (two fitted numbers named on an eval of one datum); the numbers were fitted to this angle through the status quo's calculation, not CAMB's, which is why the cell can miss and does"
+  cosmo.primordial_spectrum:
+    status: postulated
+    module: modules/cosmology.py
+    note: "declined: the tilt and the tensor ratio are inputs of CAMB, not results"
+references:
+  - "A. Lewis, A. Challinor, A. Lasenby, Astrophys. J. 538 (2000) 473"
+  - "C. Howlett, A. Lewis, A. Hall, A. Challinor, JCAP 04 (2012) 027"

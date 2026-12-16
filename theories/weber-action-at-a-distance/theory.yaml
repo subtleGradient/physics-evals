@@ -1,0 +1,39 @@
+name: weber-action-at-a-distance
+version: "0.1"
+kind: historical
+summary: >
+  The electrodynamics of action at a distance (W. Weber 1846; F. Neumann 1845; cited from memory): electric
+  particles act on one another along the line joining them with a force that depends on their distance, relative
+  velocity and relative acceleration, and that is felt at once, with nothing in between.  It reproduced Coulomb's
+  law, Ampere's forces and Faraday's induction, contains a constant with the dimensions of a velocity (the ratio of
+  the electric units that Weber and Kohlrausch measured in 1856), and was the standard theory on the Continent
+  until Hertz's experiments.  It has waves of current along wires (Kirchhoff 1857) and no waves in empty space.
+  Kept as the famous rival that Hertz's measurement of a delay in air was designed to reject.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, chapter XXIII, 'Theories of action at a distance', Art. 846-866 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 26990-27690), re-read for this line: Weber's formula is in Art. 850-853; Art. 861 reports that Gauss looked instead for 'an action between them, not instantaneous, but propagated in time'; Art. 865-866 give the objection to a medium.  Maxwell's account is a rival's.  Calling this 'ftl: allowed' is our reading.  Hertz's standing waves and mirrors: H. Hertz, Electric Waves (1893), the second reference of this manifest, not re-read for this line."
+  ftl: allowed                # instantaneous action between distant charges is the theory's first assumption
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []                  # no medium: that was its claim against Faraday and Maxwell
+  energy_budget: not addressed
+  untested_predictions:
+    - "No electromagnetic action without a conductor to receive it can be delayed, reflected from a wall or brought to a focus: decided by Hertz's standing waves in air and his mirrors (1888)."
+observables:
+  em.propagation_delay:
+    status: derived
+    module: modules/electrodynamics.py
+    from: ["forces between electric particles act at a distance without delay (Weber's fundamental law)"]
+    note: zero at every distance, in air as in empty space
+  em.light_speed_from_units_ratio:
+    status: derived
+    module: modules/electrodynamics.py
+    note: >
+      abstains.  The ratio of the units is a constant of Weber's force law (his own constant is larger by the square
+      root of two), and waves of current on a wire travel at it (Kirchhoff 1857); but the theory contains no light,
+      and that the two speeds agree is, in it, a coincidence without a reason.
+references:
+  - "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Part IV, chapter XXIII, 'Theories of action at a distance' (Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt)"
+  - "H. Hertz, Electric Waves (1893), Introduction and paper VII (Uploads/21_archive-org-history-of-physics-computing/1893_Hertz_electric-waves_ocr.txt)"

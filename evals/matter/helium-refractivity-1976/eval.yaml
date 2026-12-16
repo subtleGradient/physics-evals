@@ -1,0 +1,99 @@
+id: matter/helium-refractivity-1976
+title: "Refractivity of helium gas in the ultraviolet (Smith, Huber and Parkinson 1976) from the atom: two electrons, one nucleus of charge 2, and the number of atoms per cubic metre"
+question: >
+  A gas consists of atoms with a nucleus of charge 2 and two electrons, at a stated number of atoms per cubic
+  metre (helium at 0 degrees Celsius and one atmosphere).  Light of a stated wavelength, between 0.168 and 0.288
+  micrometres, passes through it.  By how much does the refractive index of the gas exceed one?
+observable: gas.refractivity
+counts: false
+counts_note: >
+  Shown, not summed (ruling of the independent reviewer, audit-evals-a, third session).  No uncertainty is printed
+  in the database file and the papers are not on this machine; the error model is ours, fixed before any run,
+  and the data themselves show it too tight (Koch's krypton gas table against two other laboratories' formulas
+  in the same database: 0.3 to 0.5 per cent, against 0.12 per cent allowed).  A second reason for this eval: the status quo's answer was changed after its first run (the reduced-mass factor; chi-squared per degree of freedom 2.97 before, 2.94 after; both in the README).  To be counted when the original
+  tables with their stated uncertainties are here.  What the eval is good for meanwhile is the ranking of the
+  rows by closeness, not the verdict column.
+inputs:
+  gas: name of the gas (a label)
+  nuclear_charge: charge of the nucleus in units of the elementary charge
+  electrons_per_atom: number of electrons bound to each nucleus
+  number_density_m3: atoms per cubic metre of the gas the light passes through
+  wavelength_um: wavelengths of the light, micrometres (array)
+outputs:
+  refractivity:
+    unit: dimensionless
+    meaning: n - 1 at each wavelength, n the refractive index of the gas at the given number density
+    prior: {kind: loguniform, lo: 1.0e-7, hi: 1.0e-2}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The file prints no uncertainty, so the error model is ours, by rules written down before any theory was
+    run (theory_laden, first item), and the verdict is a band in chi-squared per degree of freedom: PASS up
+    to 2, TENSION up to 4, FAIL beyond.
+selected_for: [independent-electron-atom]
+known_when_added: >
+  Before the eval was committed its author estimated by hand, from coefficients remembered and not checked
+  (the static polarizability of helium and its first two frequency moments), that the quantum-mechanical
+  answer lies within about 0.2 per cent of the table, a little low at the short-wavelength end and a little
+  high at the long one.  The error rules were settled in the same sitting as that estimate and are not
+  independent of it: the common-error rule (the r.m.s. difference from the extrapolated Mansfield-Peck formula)
+  had been proposed before it; the final form (the larger of that and the krypton comparison) was written after
+  it.  Nothing was changed after the first run of any theory.
+  The row independent-electron-atom was written afterwards by the same author as a calibrator; that it falls
+  short by a factor of about 2.5 was known from the closed form (static polarizability 0.5625 against 1.383).
+probes:
+  jitter: {inputs: [number_density_m3], rel: 0.01, cases: 1}
+probes_note: >
+  The wavelength is not jittered: an answer that does not depend on it (a medium without dispersion) is a
+  legitimate, if wrong, answer.  The same gas is asked at another density and at four longer wavelengths, unscored.
+data:
+  - path: data/refractiveindex-info/He/nk/Smith.yml
+    sha256: e582382644f5b3ad1544f73b6e9e0cdcc14384ea4705604d8d9527c6848002b7
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "P. L. Smith, M. C. E. Huber and W. H. Parkinson, Phys. Rev. A 13, 1422 (1976), as transcribed by the database"
+  - path: data/refractiveindex-info/He/nk/Mansfield.yml
+    sha256: 3d23b39b1bad75b0f7b82fdee96d9b5ff0226c5e9c2fb6e4ffdd98adf411f222
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "C. R. Mansfield and E. R. Peck, J. Opt. Soc. Am. 59, 199 (1969): a one-term fit, used only to estimate the scale error"
+  - path: data/refractiveindex-info/Kr/nk/Smith.yml
+    sha256: 3e5fdb802a0421dcc2dc1ffeb05f2d6abab1243a68a9f5c59fe16eb680b5eaa4
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "P. L. Smith, M. C. E. Huber and W. H. Parkinson, Phys. Rev. A 13, 1422 (1976), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Koch.yml
+    sha256: 3da5acaeca94594fa1269adb1e8d3b412d4600a4a2addf7267603b5d91271b75
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/coolprop-noble-fluids/densities.csv
+    sha256: 2b2318c25ebeb49c8863a6c678d17f8f90c568a783f591cd9438e7d979c5cece
+    source: "generated by data/coolprop-noble-fluids/make_densities.py; see data/coolprop-noble-fluids/PROVENANCE.md"
+    cite: "values of the reference equations of state in CoolProp 8.1.0 (Tegeler, Span and Wagner 1999 for argon; Lemmon and Span 2006 for krypton and xenon; Ortiz-Vega et al. for helium)"
+theory_laden:
+  - "Error model (ours; the database file prints no uncertainty and the paper is not on this machine).  Point error:
+    the larger of one unit of the last printed digit (1e-8) and the scatter of the 25 values about a smooth curve
+    through themselves (2.6e-8, which is 0.07 per cent of n-1); the scatter wins.  Common error, one fractional error
+    shared by all 25 points: the larger of (a) the difference between this apparatus and Koch (1949) for krypton
+    where their tables overlap, 0.12 per cent, and (b) the root-mean-square difference between this table and the
+    one-term formula of Mansfield and Peck (1969) extrapolated from the visible, 0.26 per cent; (b) wins.  Both are
+    computed in build.py from the files.  The extrapolated formula is not a measurement at these wavelengths, and
+    the ratio of the table to it drifts from 1.000 at 0.168 micrometres to 0.996 at 0.288: a common scale error
+    does not describe a drift.  A theory that matches the long-wavelength laboratory exactly would therefore show
+    a slope against this table that the error model only partly allows for."
+  - "The number density is not measured with the index.  It is the value of the helium equation of state in CoolProp
+    at 273.15 K and 101325 Pa (0.05 per cent below the ideal-gas value), the conditions the database file states.
+    A theory is not asked for the equation of state."
+  - "The table is the database's transcription of the paper, not the paper.  The wavelengths are taken as vacuum
+    wavelengths; the difference from wavelengths in air (3 parts in 10^4) changes n-1 by less than 1 part in 10^4."
+  - "Helium is taken as helium-4 at natural abundance and the nucleus as a point of infinite mass for the purpose of
+    the question; the finite nuclear mass changes the answer by a few parts in 10^4, below the error."
+  - "The reduction from fringe counts to n-1 uses the wave theory of light and the measured length and pressure of
+    the cell; no theory of the atom enters it."
+status_quo_note: >
+  Quantum mechanics gives the polarizability of the helium atom at frequency omega as a sum over its excited
+  states, from the Schroedinger equation for two electrons with Coulomb forces; electromagnetism (the
+  Lorentz-Lorenz relation, at this density n - 1 = N alpha / (2 epsilon_0) to a part in 10^5) turns it into an
+  index.  Two sectors in one calculation, with no measured input but the constants and the number density.
+year: 1976
+discovered: 1896
+discovered_note: "Rayleigh, the refractivity of helium in visible light, a year after Ramsay isolated the gas; its dispersion by C. and M. Cuthbertson 1910, the next era (from memory)"
+sectors: [quantum, electromagnetism]

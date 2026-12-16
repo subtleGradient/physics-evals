@@ -1,0 +1,65 @@
+name: local-hidden-variables
+version: "0.1"
+kind: historical
+summary: >
+  Local realism as a class (Einstein, Podolsky and Rosen 1935; Bell 1964): every particle carries
+  instructions that fix the result of any measurement on it, and a result does not depend on what is done
+  far away.  A class gives bounds, not numbers, so this row answers with the most generous local answer:
+  Bell's linear model at full contrast for a CHSH test, the Clauser-Horne bound itself for a click ratio,
+  and, where curves are asked for, a smooth description of the calibration sample moved to the nearest
+  point that satisfies every CHSH inequality.  Where this row fails, every local model with free settings
+  fails.  Kept as a calibrated failure: it is what the Bell tests were built to exclude.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: >
+    our reading of A. Einstein, B. Podolsky and N. Rosen, Phys. Rev. 47, 777 (1935) (the programme) and of
+    J. S. Bell, Physics 1, 195 (1964) (what it implies); citations from memory
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: denied
+  entanglement_note: correlations between distant results are held to come from instructions fixed at the source
+  unseen:
+    - {name: "the hidden variables (instructions) carried by each particle", share_of_energy_budget: null}
+  untested_predictions: []
+  untested_note: >
+    none left standing that we know of: its one sharp prediction, the Bell inequalities, has been tested
+    with the locality and detection loopholes closed together since 2015.  What remains open is the
+    assumption of free settings, which is another row (superdeterminism).
+observables:
+  bell.correlations:
+    status: postulated
+    module: modules/local_realism.py
+    from: ["L1: the CHSH inequalities (Bell 1964; Clauser, Horne, Shimony and Holt 1969)",
+           "Bell's linear local model of the singlet (Bell 1964, section 3), with a contrast <= 1 and an axis offset fitted to the calibration sample"]
+    note: >
+      the linear model at full contrast sits on the boundary of L1 at the settings of a CHSH test, whatever
+      the offset; two numbers are drawn from the calibration, as by the quantum row
+  bell.ch_ratio:
+    status: postulated
+    module: modules/local_realism.py
+    from: ["L2: the Clauser-Horne inequality (Clauser and Horne 1974; Eberhard 1993)"]
+    note: answers the bound R = 1, the largest value any local model allows; a particular local model would give less
+  bell.correlation_scan:
+    status: postulated
+    module: modules/local_realism.py
+    from: ["L1", "an empirical harmonic description of the calibration rows (not a prediction of local realism; any model may have it)"]
+    note: >
+      nine numbers drawn from the calibration rows (a common period and two coefficients per curve); the
+      values at each asked voltage are then moved to the nearest point that satisfies all eight CHSH inequalities
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/local_realism.py
+    note: "out of scope: local realism puts no bound on an experiment with one particle"
+  ghz.fourth_correlation:
+    status: postulated
+    module: modules/local_realism.py
+    from: ["elements of reality X_i, Y_i = +-1 for each particle (Greenberger, Horne and Zeilinger 1989; Mermin 1990; as used in Zhao et al. 2003, p.2)"]
+    note: >
+      the asked product is the product of the three given ones, so its average is at least their sum minus
+      2; the row answers that lower end (the end nearest to the measurement: the most generous local answer)
+references:
+  - "A. Einstein, B. Podolsky and N. Rosen, Phys. Rev. 47, 777 (1935) (from memory)"
+  - "J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964) (from memory)"
+  - "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Phys. Rev. Lett. 23, 880 (1969); J. F. Clauser and M. A. Horne, Phys. Rev. D 10, 526 (1974); P. H. Eberhard, Phys. Rev. A 47, R747 (1993) (all from memory)"

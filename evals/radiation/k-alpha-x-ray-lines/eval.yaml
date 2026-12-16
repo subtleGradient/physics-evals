@@ -1,0 +1,68 @@
+id: radiation/k-alpha-x-ray-lines
+title: K-alpha X-ray lines from magnesium to fermium - energy and doublet splitting against atomic number (NIST, measured)
+question: >
+  An atom of atomic number Z has lost an electron from its innermost shell.  An electron from the next
+  shell fills the hole and an X-ray is emitted: the K-alpha line, a doublet.  What is the energy of its
+  stronger component (K-alpha-1, K-L3), and by how much does it exceed the weaker one (K-alpha-2, K-L2)?
+observable: xray.k_alpha
+inputs:
+  atomic_number: Z of the element (12 to 100)
+outputs:
+  k_alpha1_ev:
+    unit: eV
+    meaning: energy of the K-L3 line (Siegbahn K-alpha-1)
+    prior: {kind: loguniform, lo: 100.0, hi: 1000000.0}
+  k_alpha_doublet_ev:
+    unit: eV
+    meaning: energy of K-L3 minus energy of K-L2 (the spin-orbit, or 'regular', doublet of the L shell)
+    prior: {kind: loguniform, lo: 0.01, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published uncertainties.  Both priors are logarithmic, so residuals and chi-squared are taken in log10.
+    The uncertainties are parts in 10^5 to 10^7: no formula with a screening constant can pass, and none on
+    the board does; closeness ranks them.
+probes:
+  jitter: {inputs: [atomic_number], rel: 0.02, cases: 6}
+holdout_fraction: 0.3
+year: 2003
+discovered: 1913
+discovered_note: "Moseley, K-alpha frequency against atomic number (from memory)"
+sectors: [quantum, electromagnetism]
+data:
+  - path: data/nist-xray-transitions/transitions.csv
+    sha256: b437675c27284fd31492472601bfd18d23b69d5652d3d2d248ce559e0304c19e
+    source: >
+      parsed by data/nist-xray-transitions/extract.py from the saved result pages of the NIST X-ray Transition
+      Energies database (one page per element, Z = 10 to 100), supplied by the owner in
+      Uploads/07_nist-photon-cross-sections-xcom/xray-transition-energies; column "Experimental Energy, Direct"
+    cite: "R. D. Deslattes, E. G. Kessler Jr., P. Indelicato, L. de Billy, E. Lindroth and J. Anton, X-ray transition energies: new approach to a comprehensive evaluation, Rev. Mod. Phys. 75, 35 (2003) (citation from memory; the pages name the database, not the article)"
+theory_laden:
+  - "Energy scale.  The 'direct' values are wavelengths measured by crystal diffraction and converted to
+    energies; the database puts them on a scale tied to the lattice spacing of silicon and to hc.  A theory
+    that changed hc/e or the meaning of the metre inside a crystal would contest the conversion."
+  - "What is measured is a line of an atom in a solid or a compound (for the heaviest elements a radioactive
+    source), not of a free atom; chemical shifts reach tenths of an eV for light elements.  The line is
+    asymmetric and sits on satellites; the database quotes the peak.  The database's uncertainties are used
+    as printed."
+  - "Ne and Na are left out: their doublet is not resolved (the database marks a blend).  For elements
+    listed isotope by isotope (U, Pu, Am and others) the entry with the most precise K-alpha-1 is used;
+    the isotope shift (2 eV between 233-U and 238-U) is not asked about."
+  - "The two outputs of a case share the K-L3 measurement.  The splitting's error is the quadrature sum of
+    the two lines' errors and its correlation with the first output is ignored."
+  - "The assignment of a line to K-L3 or K-L2 uses the shell model of the atom (two L levels with different
+    total angular momentum).  A theory with one L level predicts one line; it is asked for the splitting
+    all the same and answers zero."
+  - "Who is favoured by this eval existing: relativistic quantum mechanics of many electrons.  The same
+    database carries a theoretical column (relativistic self-consistent field with QED corrections), which
+    agrees with the direct measurements of K-L3 at chi-squared 105 for 95 lines when both uncertainties
+    are used.  That calculation is not in this repository, so the status-quo row has no answer here.  The
+    eval was added to rank Moseley's law of 1913 against Sommerfeld's relativistic formula of 1916; the
+    builder knew before running them that both fail the strict test and that Sommerfeld's doublet is good
+    to a percent above Z = 40."
+status_quo_note: >
+  The status quo's calculation (Dirac-Fock with Breit and QED corrections) exists and is printed in the same
+  database; this repository has no relativistic many-electron self-consistent-field code, so the
+  status-quo row is out of scope here.  A one-electron formula with screening constants is not the status
+  quo's calculation and is offered as the historical rows moseley-1913 and sommerfeld-1916.

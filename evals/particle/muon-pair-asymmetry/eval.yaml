@@ -1,0 +1,58 @@
+id: particle/muon-pair-asymmetry
+title: Forward-backward asymmetry of e+e- -> mu+mu- above the Z (OPAL, 189 to 207 GeV)
+question: >
+  Electrons and positrons annihilate into a muon pair at a given centre-of-mass energy, with little energy
+  lost to radiated photons.  What fraction more of the negative muons go into the hemisphere of the
+  incoming electron than into the other one?
+observable: collider.muon_pair_asymmetry
+inputs:
+  sqrt_s_gev: luminosity-weighted mean centre-of-mass energy of each data set, GeV (array)
+  min_s_prime_over_s: "events are kept if the squared mass of the muon pair after initial-state radiation exceeds this fraction of s (0.7225)"
+outputs:
+  afb:
+    unit: "1"
+    meaning: (forward - backward)/(forward + backward), forward = mu- in the hemisphere of the incoming e-, over the full solid angle; one per energy
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Covariance = statistical errors uncorrelated between energies plus the systematic error (0.005 to 0.006)
+    fully correlated between energies.
+holdout_fraction: 0.0
+split_note: seven numbers from one experiment; nothing is held out and nothing may be fitted to them
+probes:
+  jitter: {inputs: [sqrt_s_gev], rel: 0.001, cases: 1}
+data:
+  - path: data/hepdata-lep2-muon-pairs/opal_2004_ins628491_table8_afb_mumu.json
+    sha256: 90e91b24e18ab676593b11817da79eb0a99e28739036c6c5b21542532767c8e0
+    source: HEPData record ins628491, Table 8, copied unmodified from the owner's upload 05_hepdata-muons-leptons
+    cite: "G. Abbiendi et al. (OPAL), Eur. Phys. J. C 33 (2004) 173, arXiv:hep-ex/0309053"
+  - path: data/hepdata-lep2-muon-pairs/opal_2004_ins628491_table1_energies.json
+    sha256: d6b724d3a5744cea473c10a5e4bd0635e2a498f834ba7e78080056461895579a
+    source: HEPData record ins628491, Table 1 (mean energies), copied unmodified from the same upload
+    cite: same paper
+theory_laden:
+  - "The asymmetry is quoted for the full solid angle and 'corrected to no interference between initial and
+    final state radiation': the experiment extrapolated from its acceptance (|cos theta| < 0.95) and removed
+    the interference with the Standard Model's radiative-correction programs.  The correction is a few
+    times 0.01, below the statistical errors (0.04 to 0.12)."
+  - "s' is the squared mass of the muon pair after initial-state radiation, reconstructed from the muon
+    directions assuming at most one photon along the beam.  A theory that does not model radiation answers
+    for s' = s; with the cut at 0.7225 the difference is about 0.01 in the asymmetry."
+  - "The systematic error is taken as fully correlated between the seven energies (ours: the record gives
+    one systematic per point and does not say; the sources are common to all data sets)."
+  - "One experiment of four.  ALEPH, DELPHI and L3 measured the same quantity at the same energies (their
+    records are on this machine); they are not combined here and not scored, so that the survey is counted
+    once and no combination is invented."
+  - "Who is favoured by this eval existing: the electroweak theory, in which the asymmetry is the
+    interference of photon and Z exchange (about +0.57 at these energies).  One-photon exchange alone gives
+    a symmetric distribution.  The eval is here because it needs the electromagnetic and the weak
+    amplitude in one calculation."
+status_quo_note: >
+  Tree-level photon and Z exchange with the running fine-structure constant and the effective mixing
+  angle: A_FB = 3 F3 / 4 F1.  No initial-state radiation.  Expected: 0.56 to 0.57, within the errors.
+year: 2004
+discovered: 1982
+discovered_note: "the PETRA experiments (JADE, Mark J, TASSO, CELLO) at 34 GeV (from memory)"
+sectors: [electromagnetism, particle]

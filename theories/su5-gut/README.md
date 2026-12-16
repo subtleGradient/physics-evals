@@ -49,3 +49,25 @@ Cited from memory; none is on this machine.
 - H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974).
 - U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991).
 - M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 222, 83 (1983).
+
+## Proton decay (added in session 3 by pk-limits; additive files)
+
+`modules/proton_decay.py` and `observables.d/proton_decay.yaml` answer `particle/proton-decay-superkamiokande`
+(counts in 306 kiloton-years of water; an exclusion test scored on the count, not on the limit).
+
+- What is postulated: the X and Y bosons have a mass of the order of the scale where the couplings meet.
+- What is adopted and not derived: the dimensional estimate Γ ≈ α_GUT² m_p⁵ / M⁴ (Nath and Fileviez Perez,
+  hep-ph/0601023, Eq. 33, p.22 of the PDF in `~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/`). The cell's
+  status is `postulated`.
+- The scale is this row's own: where α₁ and α₂ meet at two loops, 1.06 × 10¹³ GeV, with 1/α_GUT = 42.2. That gives a
+  lifetime of 6.4 × 10²³ years and 6 × 10¹⁰ expected events in the e⁺π⁰ search, where 0 were seen over a background
+  of 0.61. FAIL, by a margin that no factor in the estimate touches.
+- The historical route fixed the scale from α and the strong coupling: 4.2 × 10¹⁴ GeV and 1.5 × 10³⁰ years at two
+  loops, 1.0 × 10³¹ years at one loop (`derivations/proton_lifetime_report.py`). The experimenters quote
+  10^(31±1) years for the model (arXiv:1610.03597, p.2). That would be about 26 000 events: also a FAIL. The row
+  does not take this route because it would carry the measured strong coupling, which its other cell is scored on.
+- p → μ⁺π⁰ is unanswered: the branching fraction needs the mixing of the generations at the unification scale.
+- No uncertainty is returned. The review calls such estimates good to a factor of ten; a Gaussian error bar of
+  that size on 10¹⁰ events would reach zero and hide the miss.
+
+The sentence above that "there is no eval for proton decay" is superseded by this section.

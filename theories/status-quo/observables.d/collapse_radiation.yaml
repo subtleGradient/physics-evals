@@ -1,0 +1,11 @@
+# Additive fragment (pk-limits, session 3): spontaneous radiation from matter at rest.  No constants, no parameters.
+observables:
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/collapse_radiation.py
+    from: ["unitary evolution is the only dynamics (no collapse term in the equation of motion)",
+           "matter that is not radioactive is in a stationary state of lowest energy of matter plus field, which cannot emit"]
+    note: >
+      zero.  The chain is in the module.  The answer makes no allowance for the cosmic rays and the
+      bremsstrahlung that the experiment's background simulation leaves out, so it sits 2.1 sigma below
+      the target (576 - 506 counts); see the eval's theory_laden.  A constant zero: the cheap pass of a null.

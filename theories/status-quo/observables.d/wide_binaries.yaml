@@ -1,0 +1,11 @@
+# Wide binaries in the Galactic field (evals galaxies/wide-binaries-chae2023, galaxies/wide-binaries-banik2024;
+# both disputed and not counted).  Additive fragment, helper pk-decisive, session 3.  No constants, no parameters.
+observables:
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/wide_binaries.py
+    from: ["Newtonian two-body problem in an external potential (Newtonian limit of general relativity): the uniform part of the external field cancels from the relative motion"]
+    note: >
+      ratio 1 at every internal acceleration; the Galactic tide (of relative order 1e-5 for the widest
+      binaries) is named in the module and not computed, because the distance to the Galactic centre is not
+      an input.  The answer does not respond to either input, by derivation.

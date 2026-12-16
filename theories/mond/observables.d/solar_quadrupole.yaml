@@ -1,0 +1,12 @@
+# MOND in an external field: the Sun's quadrupole (eval dynamics/saturn-external-field-quadrupole).
+# Additive fragment, helper pk-decisive, session 3.  The existing parameter a0_m_s2 is used unchanged.
+observables:
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/solar_quadrupole.py
+    from: ["the QUMOND field equation (Milgrom 2010), adopted as the field equation behind the row's algebraic law, as for binary.internal_acceleration_ratio",
+           "Milgrom's exact expression for the quadrupole in QUMOND (Milgrom 2009), as printed in Hees et al. 2016, arXiv:1510.01369, Eqs. 10-12; taken over, not re-derived"]
+    note: >
+      One double integral with the row's interpolating function and a0; reproduces the paper's Tables 2 and B1
+      for that function to 2%.  The known outcome, stated in the paper: with the interpolating function of
+      the radial acceleration relation the quadrupole is about ten times the Cassini value.

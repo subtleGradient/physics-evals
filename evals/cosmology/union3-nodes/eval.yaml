@@ -52,3 +52,7 @@ theory_laden:
     The closeness score, which ignores correlations, therefore understates what this eval measures."
   - "About 97% of the Pantheon+ supernovae were also considered for Union3 (Rubin et al. 2023, caption of Fig. 26):
     the two compilations are different analyses of largely the same objects."
+year: 2023
+discovered: 1998
+discovered_note: "the curvature of the supernova Hubble diagram to z near 1 (Riess et al., Perlmutter et al.); the linear law is Hubble 1929 (from memory)"
+sectors: [cosmology]

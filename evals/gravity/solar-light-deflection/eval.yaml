@@ -55,3 +55,7 @@ status_quo_note: >
   General relativity gives (1 + cos psi)/sin psi times 2GM/(c^2 R): 1.7512 arcsec at the limb and 4.07 mas at
   quadrature.  Half of it follows from the equivalence principle alone and is what a Newtonian corpuscle of
   light does; the other half measures the curvature of space.
+year: 2009
+discovered: 1919
+discovered_note: "Dyson, Eddington and Davidson, the eclipse of 29 May 1919 (from memory)"
+sectors: [gravity]

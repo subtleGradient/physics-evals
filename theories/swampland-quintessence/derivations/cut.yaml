@@ -1,0 +1,47 @@
+# Read by derivations/sync.py.
+take:
+- lender: status-quo
+  module: modules/gravity.py
+  fragments: [gravity]
+  status: postulated
+  stated: false
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter, so that gravity outside a body is general
+    relativity's; the paper (1806.08362) does not discuss the coupling.
+- lender: status-quo
+  module: modules/dynamics.py
+  fragments: [dynamics]
+  exclude: [orbit.anomalous_acceleration]
+  constants: [c, day, julian_year]
+  status: postulated
+  stated: false
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter, so that gravity is general relativity's; the paper
+    (1806.08362) does not discuss the coupling.
+- lender: status-quo
+  module: modules/lorentz.py
+  fragments: [lorentz]
+  status: postulated
+  stated: false
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter.  A field this light that did couple with
+    gravitational strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.
+observable_reasons:
+  # added by fixer-2 at the reviewer's word (audit-rows-b, 21:01 PST): no pass by silence where the row's one ingredient decides
+  constants.alpha_drift: 'out of scope: the paper (1806.08362) does not say whether the rolling field couples to light; if it
+    does, alpha drifts, which is the classic signature of quintessence; a zero here would be our assumption'
+  cosmo.dark_energy_density: >
+    out of scope: the height of the potential, V0, is fixed here by the fitted matter density and flatness; the
+    conjecture bounds the slope of the potential, not its height
+  orbit.anomalous_acceleration: "out of scope: the push on the planets from the dark energy is nine orders below the bounds and its size is an input here (V0)"
+reasons:
+  galaxies: "out of scope: the matter content is an input; the conjecture says nothing about galaxies"
+default_reason: >
+  out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark
+  energy; the programme's other answers are the row string-theory
+# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
+# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass), on the same assumption as
+# the three takes above, flagged 'stated: false' like them.  Not the drift of alpha: see observable_reasons.  Generated from general-relativity's list; see the header of sync.py.
+general_relativity_cells:
+  status: postulated
+  stated: false
+  basis: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter or to light, so that
+    gravity is general relativity''s. For the short-range law the zero survives a coupling: a field with a range of the
+    Hubble length adds no Yukawa term at 50 micrometres. The drift of alpha is declined, not borrowed.'

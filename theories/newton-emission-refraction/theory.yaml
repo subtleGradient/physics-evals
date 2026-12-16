@@ -1,0 +1,38 @@
+name: newton-emission-refraction
+version: "0.1"
+kind: historical
+summary: >
+  Newton's rule for refraction and density, from the emission theory of light: a body bends a ray by a
+  force at its surface, and the "refractive power" n^2 - 1 (the square of the speed the ray gains
+  perpendicular to the surface) is proportional to the density of the body, the same for air as for glass
+  (Opticks, Book II, Part III, Prop. X; Laplace later derived the same rule from short-range forces).
+  Kept as the calibrated failure of the gas-to-liquid evals: at the density of a liquid it differs from the
+  Lorentz-Lorenz relation by several per cent of n - 1.  It answers those two evals only.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "I. Newton, Opticks, Book II, Part III, Prop. X (Gutenberg ebook 33504 in the owner's uploads, lines 6085-6240 of the text file); the rest is our reading"
+  ftl: allowed
+  ftl_note: "Prop. X begins 'If Light be swifter in Bodies than in Vacuo, in the proportion of the Sines which measure the Refraction': light in water or glass moves faster than in empty space"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "its prediction that light is faster in water than in air was tested and refuted by Foucault in 1850 (from memory)"
+observables:
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/refraction.py
+    from: ["Opticks II.III Prop. X: the refractive power n^2 - 1 of a body is proportional to its density, for rare and dense bodies alike"]
+    note: n^2 - 1 of the liquid is that of the gas times the ratio of densities, colour by colour
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    stated: false
+    module: modules/refraction.py
+    from: ["Prop. X applied to each colour separately (our reading; Newton gives one index per body)"]
+    note: n^2 - 1 of the condensed phase has the wavelength dependence of n^2 - 1 of the gas
+references:
+  - "I. Newton, Opticks (4th ed., London 1730), Book II, Part III, Prop. X; Project Gutenberg ebook 33504, in the owner's uploads (19_gutenberg-history-of-physics-books/Newton_Opticks_pg33504.txt)"
+  - "P. S. Laplace, Mecanique celeste, Book X (from memory; not in the uploads)"

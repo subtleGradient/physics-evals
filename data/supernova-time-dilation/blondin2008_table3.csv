@@ -1,0 +1,43 @@
+# Aging rates of Type Ia supernova spectra: Blondin et al., "Time dilation in Type Ia supernova spectra at high
+# redshift", ApJ 682, 724 (2008), arXiv:0804.3595v1, Table 3 (p.8 of the PDF).
+# PDF: Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__0804.3595.pdf
+# Columns as printed: SN, z, 1/(1+z), aging rate with its 1-sigma error in parentheses.  The aging rate is the
+# slope of rest-frame age (from the spectra) against observer-frame time.  Extracted with pdftotext -layout and a
+# regular expression (no number retyped by hand); sample = "low" (z < 0.04, 22 objects) or "high" (z > 0.2, 13).
+# Check: data/supernova-time-dilation/check_typed_numbers.py reproduces the chi-squared values of Table 4 (p.9).
+sn,sample,z,inverse_one_plus_z,aging_rate,aging_rate_sigma
+1981B,low,0.006,0.994,1.099,0.071
+1989B,low,0.002,0.998,1.036,0.079
+1992A,low,0.006,0.994,1.040,0.077
+1994D,low,0.002,0.998,1.011,0.152
+1996X,low,0.007,0.993,0.886,0.116
+1997br,low,0.007,0.993,1.120,0.149
+1998V,low,0.018,0.983,1.047,0.166
+1998ab,low,0.027,0.974,0.987,0.151
+1998dm,low,0.007,0.993,0.778,0.119
+1998eg,low,0.025,0.976,0.883,0.085
+1999cl,low,0.008,0.992,0.870,0.122
+1999dq,low,0.014,0.986,0.928,0.055
+1999ej,low,0.014,0.986,1.147,0.159
+1999gp,low,0.027,0.974,0.839,0.060
+2000fa,low,0.021,0.979,0.884,0.076
+2001V,low,0.015,0.985,0.973,0.072
+2001eh,low,0.037,0.964,1.148,0.107
+2001ep,low,0.013,0.987,0.925,0.086
+2002ha,low,0.014,0.986,0.973,0.134
+2003cg,low,0.004,0.996,1.006,0.131
+2003du,low,0.006,0.994,0.909,0.091
+2006lf,low,0.013,0.987,0.941,0.110
+1996bj,high,0.574,0.635,0.527,0.369
+1997ex,high,0.361,0.735,0.745,0.076
+2001go,high,0.552,0.644,0.652,0.062
+2002iz,high,0.427,0.701,0.655,0.089
+b027,high,0.315,0.760,0.823,0.092
+2003js,high,0.363,0.734,0.718,0.082
+04D2an,high,0.621,0.617,0.567,0.341
+2006mk,high,0.475,0.678,0.753,0.060
+2006sc,high,0.357,0.737,0.619,0.121
+2006tk,high,0.312,0.762,0.835,0.181
+2007tg,high,0.502,0.666,0.687,0.102
+2007tt,high,0.374,0.728,0.718,0.108
+2007un,high,0.283,0.779,0.759,0.135

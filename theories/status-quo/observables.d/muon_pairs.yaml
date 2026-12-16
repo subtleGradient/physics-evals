@@ -1,0 +1,13 @@
+# Forward-backward asymmetry of e+ e- -> mu+ mu- (evals/particle/muon-pair-asymmetry).  Additive fragment; owner: pk-hadrons.  No parameter.
+constants: [alpha, G_F, m_Z, Gamma_Z, m_e, c, eV]
+observables:
+  collider.muon_pair_asymmetry:
+    status: derived
+    module: modules/muon_pairs.py
+    from: ["SU(2) x U(1): photon and Z exchange in the s channel with v = T3 - 2 Q sin^2(theta), a = T3",
+           "tree-level angular distribution F1 (1 + cos^2) + 2 F3 cos (PDG 2024, Sec. 55.1, the lepton-pair analogue of the expressions used for collider.r_ratio)",
+           "alpha(s) and the mixing angle as computed in modules/particle.py"]
+    note: >
+      A_FB = 3 F3 / 4 F1 at s' = s.  Initial-state radiation is left out; its effect is stated as the uncertainty
+      (the change of the tree-level asymmetry between s and the cut on s', times the leading-logarithm
+      probability of radiating).

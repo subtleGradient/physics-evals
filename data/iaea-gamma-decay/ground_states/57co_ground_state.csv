@@ -1,0 +1,3 @@
+z,n,symbol,radius,unc_r,abundance,unc_a,energy_shift,energy,unc_e,ripl_shift,jp,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,unc_hls,decay_1,decay_1_%,unc_1,decay_2,decay_2_%,unc_2,decay_3,decay_3_%,unc_3,isospin,magnetic_dipole,unc_md,electric_quadrupole,unc_eq,qbm,unc_qb,qbm_n,unc_qbmn,qa,unc_qa,qec,unc_qec,sn,unc_sn,sp,unc_sp,binding,unc_ba,atomic_mass,unc_am,massexcess,unc_me,me_systematics,discovery,ENSDFpublicationcut-off,ENSDFauthors,Extraction_date
+27,30,Co,,,,,,0,,,7/2-,271.74,,6,d,23478336,5184,EC,100,,,,,,,,3/2,4.72,0.01,0.54,0.1,-3261.697,0.6417,-13509.3271,0.5241,-7080.224,0.5966,836.359,0.581,11376.4582,0.5657,6027.4657,0.4491,8741.8845,0.0090,56936289.819,0.553,-59345.658,0.516,N,1941,24-Sep-1998,M. R. BHAT,2026-12-16
+

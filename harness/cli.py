@@ -101,6 +101,9 @@ def command_run(arguments):
         for line in lines:
             if line:
                 print(line, flush=True)
+    if arguments.no_board or os.environ.get("PE_NO_BOARD"):
+        print(f"results written; board not rebuilt ({time.time() - started:.1f} s)")
+        return 0
     _write_page(scoreboard.build(record=arguments.record))
     print(f"scoreboard written to scoreboard/SCOREBOARD.md and index.html ({time.time() - started:.1f} s)")
     return 0
@@ -184,6 +187,7 @@ def main(argv=None):
     run.add_argument("--record", action="store_true", help="append a line to scoreboard/history.jsonl")
     run.add_argument("--jobs", "-j", type=int, default=1, help="theories run in parallel per eval")
     run.add_argument("--quiet", "-q", action="store_true", help="do not list abstentions")
+    run.add_argument("--no-board", action="store_true", help="write results only; do not rebuild scoreboard/ and index.html (for partial runs while others work)")
     run.set_defaults(function=command_run)
     test = commands.add_parser("selftest", help="prove that evals are tests: noise fails, the oracle is caught")
     test.add_argument("--eval", "-e", action="append")

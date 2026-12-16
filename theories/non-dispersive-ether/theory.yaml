@@ -1,0 +1,48 @@
+name: non-dispersive-ether
+version: "0.1"
+kind: historical
+summary: >
+  Light as a transverse wave in a continuous, structureless elastic medium (Fresnel's ether as Navier,
+  Green and Stokes made it an elastic solid, before Cauchy gave it a grain and Sellmeier gave matter
+  resonances).  The wave speed of such a medium is the same at every wavelength, so a transparent body has
+  one refractive index for all colours.  That the prism contradicts this was known from the start and was
+  the standing objection to the wave theory until the 1830s.  Kept as the calibration floor of the
+  dispersion evals: every question about how an index changes with wavelength it answers with "it does
+  not".  It declines the two questions that need atoms.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading of the elastic-solid theory of light as summarized in histories of optics (from memory; no source text on this machine was used)"
+  ftl: unspecified
+  ftl_note: "a Galilean medium: waves move at a fixed speed relative to it; nothing is said about a limiting speed"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "a luminiferous ether filling space and transparent bodies", share_of_energy_budget: null}
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "its one prediction here, no dispersion, was refuted before it was made (Newton's prism)"
+observables:
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/ether.py
+    from: ["E1: light is a transverse wave in a uniform elastic medium", "E2: the medium has no structure, so its wave speed does not depend on wavelength"]
+    note: the index at every wavelength is the index at the reference wavelength
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/ether.py
+    from: ["E1", "E2"]
+    note: a constant; the mean of the table in the question is taken, since the table itself contradicts E2
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/ether.py
+    from: ["E1", "E2"]
+    note: declines; no atoms, so no rule for the amount of matter
+  gas.refractivity:
+    status: derived
+    module: modules/ether.py
+    from: ["E1", "E2"]
+    note: declines; no atoms
+references:
+  - "A. Fresnel, memoirs on diffraction and double refraction (1818-1827); G. Green, Trans. Camb. Phil. Soc. 7, 1 (1838); G. G. Stokes, Trans. Camb. Phil. Soc. 8, 287 (1845) (all from memory; none in the uploads was consulted)"

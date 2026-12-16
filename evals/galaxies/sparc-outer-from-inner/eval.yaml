@@ -76,3 +76,7 @@ status_quo_note: >
   The standard model fits a dark halo (two numbers) and, usually, the stellar mass-to-light ratio to each
   galaxy.  Here it may do so on the inner half and must then extrapolate.  The scoreboard shows the fitted
   degrees of freedom per galaxy next to the score.
+year: 2016
+discovered: 1970
+discovered_note: "Rubin and Ford, the flat optical rotation curve of M31; Rogstad and Shostak 1972 in hydrogen; generally accepted after Bosma 1978 and Rubin et al. 1980, which is the next era (from memory)"
+sectors: [gravity]

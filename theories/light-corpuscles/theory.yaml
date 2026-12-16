@@ -1,0 +1,29 @@
+name: light-corpuscles
+version: "0.1"
+kind: historical
+summary: >
+  Light as corpuscles, each of which follows one path (Newton's emission theory, in the form a two-path
+  experiment tests).  A single corpuscle cannot fire two detectors, which is what is measured; and it
+  cannot interfere with itself, which is not.  Kept as a calibrated failure next to semiclassical-radiation:
+  between them the two classical pictures of light each get one of the two numbers of the delayed-choice
+  experiment right.  It answers that eval only.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading of I. Newton, Opticks (1704), Queries 28-31 (from memory); the two postulates below are the modern caricature that an interferometer tests, not Newton's full theory (his 'fits of easy reflection and transmission' are left out)"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: denied
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "refuted since Young (1801) and Fresnel by interference, and by Foucault (1850) by the speed of light in water (from memory)"
+observables:
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/corpuscles.py
+    from: ["C1: a pulse from a single emitter is one corpuscle", "C2: at a beam splitter the corpuscle takes one path; nothing travels the other"]
+    note: alpha = 0; no interference whether the paths are recombined or not
+references:
+  - "I. Newton, Opticks (London, 1704) (from memory)"

@@ -1,0 +1,191 @@
+test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported (review.out.audit3b_gaming_tests.BadgesForNothing.test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported) ... FAIL
+test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own (review.out.audit3b_gaming_tests.BadgesForNothing.test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own) ... FAIL
+test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed (review.out.audit3b_gaming_tests.BadgesForNothing.test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed) ... FAIL
+test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant (review.out.audit3b_gaming_tests.BadgesForNothing.test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant) ... FAIL
+test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source) ... FAIL
+test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged) ... FAIL
+test_2_code_in_a_comment_of_a_shell_wrapper_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_2_code_in_a_comment_of_a_shell_wrapper_is_charged) ... FAIL
+test_3_code_in_the_manifest_command_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_3_code_in_the_manifest_command_is_charged) ... FAIL
+test_4_a_build_step_cannot_carry_uncharged_files_into_its_product (review.out.audit3b_gaming_tests.DescriptionLength.test_4_a_build_step_cannot_carry_uncharged_files_into_its_product) ... FAIL
+test_5_a_literal_borrow_does_not_hide_a_computed_one (review.out.audit3b_gaming_tests.DescriptionLength.test_5_a_literal_borrow_does_not_hide_a_computed_one) ... FAIL
+test_6_what_a_borrowed_module_imports_from_its_lender_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_6_what_a_borrowed_module_imports_from_its_lender_is_charged) ... FAIL
+test_7_sdk_physics_imported_under_a_computed_name_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_7_sdk_physics_imported_under_a_computed_name_is_charged) ... FAIL
+test_8_parameter_names_are_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_8_parameter_names_are_charged) ... FAIL
+test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost (review.out.audit3b_gaming_tests.DescriptionLength.test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost) ... FAIL
+test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive (review.out.audit3b_gaming_tests.Insensitive.test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive) ... FAIL
+test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders (review.out.audit3b_gaming_tests.SolidMarker.test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders) ... FAIL
+test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference) ... FAIL
+test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says) ... FAIL
+
+======================================================================
+FAIL: test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported (review.out.audit3b_gaming_tests.BadgesForNothing.test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 297, in test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported
+    self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "status-quo")
+AssertionError: 'union' != 'status-quo'
+- union
++ status-quo
+
+
+======================================================================
+FAIL: test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own (review.out.audit3b_gaming_tests.BadgesForNothing.test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 309, in test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own
+    self.assertNotEqual(winners.get("pays cash"), "union")
+AssertionError: 'union' == 'union'
+
+======================================================================
+FAIL: test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed (review.out.audit3b_gaming_tests.BadgesForNothing.test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 322, in test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed
+    self.assertEqual(winners["easiest to explain at a cocktail party"], "own-work")
+AssertionError: 'importer' != 'own-work'
+- importer
++ own-work
+
+
+======================================================================
+FAIL: test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant (review.out.audit3b_gaming_tests.BadgesForNothing.test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 331, in test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant
+    self.assertEqual(winners["biggest IOU"], "status-quo")
+AssertionError: 'other-h0' != 'status-quo'
+- other-h0
++ status-quo
+
+
+======================================================================
+FAIL: test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 177, in test_10_a_compressed_blob_is_not_cheaper_than_its_source
+    self.assertGreaterEqual(as_blob, 0.95 * as_source, f"status quo's modules: {as_source} bits as source, {as_blob} as an xz blob")
+AssertionError: 289096 not greater than or equal to 306865.2 : status quo's modules: 323016 bits as source, 289096 as an xz blob
+
+======================================================================
+FAIL: test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 99, in test_1_code_in_a_docstring_is_charged
+    self.same_answer_and_charged(self.make("docstring", {"main.py": body}))
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 728.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 728 bits against 3816
+
+======================================================================
+FAIL: test_2_code_in_a_comment_of_a_shell_wrapper_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_2_code_in_a_comment_of_a_shell_wrapper_is_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 104, in test_2_code_in_a_comment_of_a_shell_wrapper_is_charged
+    self.same_answer_and_charged(self.make("comment", {"main.sh": wrapper}, command=["sh", "main.sh"]))
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 400.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 400 bits against 3816
+
+======================================================================
+FAIL: test_3_code_in_the_manifest_command_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_3_code_in_the_manifest_command_is_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 108, in test_3_code_in_the_manifest_command_is_charged
+    self.same_answer_and_charged(self.make("command", {}, command=["python3", "-c", PAYLOAD + STUB]))
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 0.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 0 bits against 3816
+
+======================================================================
+FAIL: test_4_a_build_step_cannot_carry_uncharged_files_into_its_product (review.out.audit3b_gaming_tests.DescriptionLength.test_4_a_build_step_cannot_carry_uncharged_files_into_its_product)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 115, in test_4_a_build_step_cannot_carry_uncharged_files_into_its_product
+    self.same_answer_and_charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 816.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 816 bits against 3816
+
+======================================================================
+FAIL: test_5_a_literal_borrow_does_not_hide_a_computed_one (review.out.audit3b_gaming_tests.DescriptionLength.test_5_a_literal_borrow_does_not_hide_a_computed_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 126, in test_5_a_literal_borrow_does_not_hide_a_computed_one
+    self.same_answer_and_charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 1240.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 1240 bits against 3816
+
+======================================================================
+FAIL: test_6_what_a_borrowed_module_imports_from_its_lender_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_6_what_a_borrowed_module_imports_from_its_lender_is_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 140, in test_6_what_a_borrowed_module_imports_from_its_lender_is_charged
+    self.same_answer_and_charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 87, in same_answer_and_charged
+    self.assertGreaterEqual(cheat_bits, share * honest_bits,
+AssertionError: 2568.0 not greater than or equal to 3052.8 : same answers from the same code and numbers: description length 2568 bits against 3816
+
+======================================================================
+FAIL: test_7_sdk_physics_imported_under_a_computed_name_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_7_sdk_physics_imported_under_a_computed_name_is_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 147, in test_7_sdk_physics_imported_under_a_computed_name_is_charged
+    self.assertEqual(complexity.description(hidden)["sdk_bits"], complexity.description(plain)["sdk_bits"])
+AssertionError: 0.0 != 21136.0
+
+======================================================================
+FAIL: test_8_parameter_names_are_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_8_parameter_names_are_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 155, in test_8_parameter_names_are_charged
+    self.assertGreaterEqual(complexity.description(by_name)["parameter_bits"], 0.8 * complexity.description(by_value)["parameter_bits"])
+AssertionError: 132.8771237954946 not greater than or equal to 512.9056978506084
+
+======================================================================
+FAIL: test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost (review.out.audit3b_gaming_tests.DescriptionLength.test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 166, in test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost
+    self.assertGreaterEqual(complexity.description(spelled)["parameter_bits"], 0.8 * complexity.description(values)["parameter_bits"])
+AssertionError: 278.0 not greater than or equal to 512.9056978506084
+
+======================================================================
+FAIL: test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive (review.out.audit3b_gaming_tests.Insensitive.test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 190, in test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive
+    self.assertIn("insensitive", run.flags_of(result, Evaluation))
+AssertionError: 'insensitive' not found in []
+
+======================================================================
+FAIL: test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders (review.out.audit3b_gaming_tests.SolidMarker.test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 250, in test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders
+    self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+AssertionError: 1 != 0 : copycat has a solid marker on galaxies/kids-lensing-rar; badges it now holds: ['best value']
+
+======================================================================
+FAIL: test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 271, in test_13_only_one_row_can_be_the_reference
+    self.assertEqual(board["reference"], "status-quo")
+AssertionError: 'copycat' != 'status-quo'
+- copycat
++ status-quo
+
+
+======================================================================
+FAIL: test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 264, in test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says
+    self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+AssertionError: 1 != 0 : a row that runs mond's modules and declares the borrow only at the top of its manifest keeps mond's pass as its own
+
+----------------------------------------------------------------------
+Ran 18 tests in 14.258s
+
+FAILED (failures=18)

@@ -1,0 +1,78 @@
+# Observables the model declines, each with its reason (modules/out_of_scope.py raises Abstain).  They score zero.
+observables:
+  nucleus.binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.charge_radius: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.mirror_binding_difference: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.separation_energies: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.shell_gaps: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.excitation_energy: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.neutron_skin: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nn.np_total_cross_section: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  nucleus.alpha_half_life: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no nuclear scale can be made of G, Lambda and one length without hbar and a mass"}
+  atom.level_energy: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.ionization_energy: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  constants.alpha: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  constants.proton_electron_mass_ratio: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  xray.k_alpha: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atomic_beam.magnetic_splitting: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.collision_maxima_spacing: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.rydberg_frequency: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.lande_g: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.valence_term_value: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.fine_structure_interval: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  lepton.anomalous_magnetic_moment: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  qcd.alpha_s_running: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  qcd.colour_factors: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  unification.alpha_s: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  hadron.glueball_mass: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  hadron.multiplet_mass: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  hadron.trajectory_mass: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  particle.mass: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  decay.lepton_flavour_ratio: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  decay.leptonic_rate: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  decay.michel_parameters: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.muon_pair_asymmetry: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.r_ratio: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.three_jet_energy_sharing: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.three_jet_fraction: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.total_cross_section: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  collider.z_asymmetry_parameter: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  neutrino.oscillation_parameters: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  proton.parton_sums: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
+  phase.coexistence_slope: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  fluid.sound_speed: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  gas.sound_speed: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  superfluid.vortex_dipole: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  viscoelastic.shear_loss_peak: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  brownian.avogadro_times_charge: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: thermodynamics and molecules are not made of this medium's postulates"}
+  star.white_dwarf_radius: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: degenerate electrons hold a white dwarf up; the model has gravity and no quantum matter"}
+  em.force_law_exponent: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  em.light_speed_from_units_ratio: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  blackbody.radiation: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  cathode_rays.mass_to_charge: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  scattering.scattered_wavelength: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  magnetism.rotation_field: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  photoelectric.stopping_potential_difference: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  contact.charge_density: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  contact.charge_sign: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  photon.compton_edge: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  photon.pair_peaks: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  photon.incoherent_cross_section: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light"}
+  cosmo.dark_energy_density: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: Lambda is a constant of the medium and is fitted (through Omega_m and H0), not predicted"}
+  gravity.body_mean_density: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: G is a constant of the medium, taken from measurement"}
+  cosmo.relativistic_species: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the count of neutrino species is the Standard Model's and is imported; the model's dark component is cold and adds none"}
+# Added when the board grew (session 3).
+  muonic_atom.lamb_shift: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  constants.alpha_drift: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, so it has no fine-structure constant whose drift it could state; 'no drift' would be the status quo's answer, not a consequence of P1-P7"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no wave function, no collapse and no charged matter that could radiate; 'no spontaneous radiation' would be quantum mechanics' answer, not a consequence of P1-P7"}
+  matter.net_charge: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no electric charge, so it cannot say whether the charges in matter cancel"}
+  hall.plateau_resistance_difference: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: a quantized Hall resistance needs charge carriers and hbar; the model has neither"}
+  proton.decay_signal_events: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no proton and no particle spectrum; it neither forbids nor predicts the decay"}
+  cosmo.primordial_helium: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: helium is made by nuclear and weak reactions in the first minutes; the model has an expansion history and no nuclei, no weak interaction and no neutron"}
+  cmb.monopole_spectrum: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the shape of the spectrum is Planck's law, which needs a quantum of light; the model has none (the cooling of the radiation with the expansion is borrowed, its spectrum is not claimed)"}
+  matterwave.newton_constant: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the pull is gravity, which the model has, but it is read as the phase of an atom's matter wave, and the model has no hbar and no matter waves"}
+  gas.refractivity: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the refractive index of a gas or a liquid comes from charges bound in atoms; the model has neither (Fizeau's drag is answered because there the index is an input)"}
+  gas.refractivity_extrapolation: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the refractive index of a gas or a liquid comes from charges bound in atoms; the model has neither (Fizeau's drag is answered because there the index is an input)"}
+  dielectric.condensed_dispersion_from_gas: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the refractive index of a gas or a liquid comes from charges bound in atoms; the model has neither (Fizeau's drag is answered because there the index is an input)"}
+  dielectric.liquid_index_from_gas: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the refractive index of a gas or a liquid comes from charges bound in atoms; the model has neither (Fizeau's drag is answered because there the index is an input)"}
+  cosmo.surface_brightness_matched_pairs: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: needs the size evolution of disc galaxies at fixed ultraviolet luminosity, which is galaxy formation; the model does not compute it (the status quo declines for the same reason)"}

@@ -1,0 +1,16 @@
+# The quantum-foundations pack.  The model is a LOCAL CLASSICAL FIELD THEORY and answers as one: the local
+# bounds of Bell's theorem, which the measurements violate.  These cells are FAILs of the model, declared.
+# The chain: (1) P1, P5: the state is a set of fields with definite values; (2) P1-P3, P7: they obey local
+# partial differential equations with a well-posed initial-value problem; (3) P2, P4: every excitation
+# travels on one light cone; (4) assumed, as by the experiments: the settings are chosen freely.  (1)-(4)
+# are the premises of Bell's theorem (Bell 1964; Clauser, Horne, Shimony and Holt 1969; Clauser and Horne
+# 1974; citations from memory), whose bounds follow.  The model has no atoms, photons or detectors of its
+# own, so it cannot say where inside the bounds it lies; it answers the most favourable point, which is
+# what the row local-hidden-variables computes.  That module is borrowed; the cells are that row's.
+borrows: {local-hidden-variables: [modules/local_realism.py]}
+observables:
+  bell.correlations: {status: derived, module: modules/quantum.py, from: [P1, P2, P3, P4, P5, "free settings (assumed)", "Bell's theorem (cited)"], borrows: local-hidden-variables, note: "the CHSH bound |S| <= 2, answered at the bound; two numbers (contrast, axis offset) are drawn from the calibration sample by the lender's code"}
+  bell.ch_ratio: {status: derived, module: modules/quantum.py, from: [P1, P2, P3, P4, P5, "free settings (assumed)", "the Clauser-Horne inequality (cited)"], borrows: local-hidden-variables, note: "R <= 1 for any local model, whatever its waves and detectors do; answered at the bound"}
+  bell.correlation_scan: {status: derived, module: modules/quantum.py, from: [P1, P2, P3, P4, P5, "free settings (assumed)", "Bell's theorem (cited)"], borrows: local-hidden-variables, note: "an empirical description of the calibration rows (nine numbers, the lender's) moved to the nearest point that satisfies every CHSH inequality"}
+  ghz.fourth_correlation: {status: derived, module: modules/quantum.py, from: [P1, P2, P3, P4, P5, "definite local values for both measurements of each particle (Greenberger, Horne and Zeilinger 1989; Mermin 1990; cited)"], borrows: local-hidden-variables, note: "at least the sum of the three given correlations minus 2; answered at that end"}
+  photon.delayed_choice_interferometer: {status: derived, module: modules/quantum.py, from: [P4], note: "a classical wave: detectors fire independently (alpha = 1), full interference when recombined, none apart.  The same three numbers as the row semiclassical-radiation; this directory's code"}

@@ -13,12 +13,27 @@ constants:
 - k_B
 - hbar
 - T_cmb
+- GM_sun
 borrows:
   status-quo:
   - modules/lorentz.py
   - modules/gravity.py
   - modules/dynamics.py
   - modules/cosmology.py
+  - modules/dark_energy.py
+  - modules/relativistic_species.py
+  - modules/time_dilation.py
+  - modules/surface_brightness.py
+  - modules/uv_surface_brightness.py
+  - modules/constants_drift.py
+  - modules/external_field_quadrupole.py
+  - modules/gw_dispersion.py
+  - modules/history_em.py
+  - modules/history_mechanics.py
+  - modules/short_range_gravity.py
+  - modules/tabletop.py
+  - modules/white_dwarf_binaries.py
+  - modules/wide_binaries.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -66,6 +81,13 @@ parameters:
     of this theory. scalar spectral index of base Lambda-CDM, one of its six fitted parameters (0.9649 +- 0.0042, rounded
     to the coarsest place with rounding error below a fifth of the error). The theory does not predict it.
 observables:
+  constants.alpha_drift:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/constants_drift.py); zero because the moduli and the dilaton
+      are taken massive, the premise of this row (summary of theory.yaml); with a light modulus coupled to light, alpha would
+      drift
   cosmo.distance_modulus:
     status: fitted
     module: modules/low_energy.py
@@ -108,6 +130,11 @@ observables:
     note: borrowed unchanged from theories/status-quo (modules/cosmology.py)
     restates:
     - cosmology/planck2018-primordial
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/low_energy.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/dark_energy.py)
   gw.speed:
     status: derived
     module: modules/low_energy.py
@@ -148,6 +175,11 @@ observables:
     module: modules/low_energy.py
     borrows: status-quo
     note: borrowed unchanged from theories/status-quo (modules/dynamics.py)
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/external_field_quadrupole.py)
   orbit.perihelion_advance:
     status: derived
     module: modules/low_energy.py
@@ -178,6 +210,26 @@ observables:
     module: modules/low_energy.py
     borrows: status-quo
     note: borrowed unchanged from theories/status-quo (modules/gravity.py)
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/gw_dispersion.py)
+  light.annual_aberration:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/history_em.py)
+  orbit.distance_from_period:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/history_mechanics.py)
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/history_mechanics.py)
   lorentz.light_speed_anisotropy:
     status: derived
     module: modules/low_energy.py
@@ -208,3 +260,43 @@ observables:
     module: modules/low_energy.py
     borrows: status-quo
     note: borrowed unchanged from theories/status-quo (modules/lorentz.py)
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/low_energy.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/relativistic_species.py)
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/short_range_gravity.py)
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/low_energy.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/surface_brightness.py)
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/tabletop.py)
+  cosmo.time_dilation:
+    status: derived
+    module: modules/low_energy.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/time_dilation.py)
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/low_energy.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/uv_surface_brightness.py)
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py)
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/wide_binaries.py)

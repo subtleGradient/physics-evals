@@ -1,0 +1,86 @@
+id: quantum/bell-spins-delft-2015
+title: Spin correlations of two electrons 1.3 km apart, the first Bell test with the detection and locality loopholes closed together (Delft 2015)
+question: >
+  Two electron spins in diamonds 1.3 km apart are put, by a heralding signal, in the entangled state
+  (|up,down> - |down,up>)/sqrt(2).  Each side then reads out its spin along one of two directions chosen at
+  random, fast enough that the other side's choice cannot be known, and every heralded trial gives a result
+  on both sides.  Given the four pairs of directions: what is the correlation E = <A B> of the two results
+  (each +1 or -1) for each pair?
+observable: bell.correlations
+inputs:
+  run: 'label of the experiment ("delft-2015"); a label only'
+  particle: '"spin-1/2": a two-level system; analyser angles are angles of the measurement direction in spin space'
+  state: '"psi_minus" = (|up,down> - |down,up>)/sqrt(2), up/down along the axis Z from which the angles are measured'
+  alice_angles_deg: the two read-out directions of location A, as angles from Z (0 and 90)
+  bob_angles_deg: the two read-out directions of location B in the same plane (-139.68 and 139.68, i.e. -+(3/4 pi + 0.026 pi))
+outputs:
+  correlators:
+    unit: "1"
+    meaning: >
+      E(a,b) = P(equal results) - P(unequal results) for the four pairs of directions, in the order
+      (alice[0], bob[0]), (alice[0], bob[1]), (alice[1], bob[0]), (alice[1], bob[1])
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Binomial errors of the counted correlators, sqrt((1 - E^2)/N), with N = 53, 79, 62 and 51 trials per
+    pair of directions; the four are independent (different trials).  245 trials in all: the errors are
+    about 0.1 per correlator, so this eval separates little (see theory_laden, last but one entry).
+holdout_fraction: 0.0
+split_note: one experiment, four numbers from 245 trials; nothing is held out and no calibration sample is offered
+probes:
+  jitter: {inputs: [alice_angles_deg, bob_angles_deg], rel: 0.01, cases: 1}
+data:
+  - path: data/delft-bell-2015/hensen2015.yaml
+    sha256: d8ece576fd0f174ec72a64ca448ca5ea653250664108b9d84b2c135c10a0a4c2
+    source: typed from arXiv:1508.05949v1; the eight counts are the numerals printed above the bars of Fig. 4a (p.6), checked against three totals printed in the text; see data/delft-bell-2015/PROVENANCE.md
+    cite: "B. Hensen et al., arXiv:1508.05949 (Nature 526, 682 (2015), journal reference from memory)"
+theory_laden:
+  - "Analysis choices, fixed before the correlators were computed here: all 245 trials as the paper counts
+    them, the four signed correlators (not the CHSH sum, not the paper's p-value), binomial errors.  The
+    counts reproduce the paper's n = 245, k = 196 and S = 2.42 +- 0.20."
+  - "The state handed to a theory is the ideal one.  The real one is not: the paper estimates a fidelity of
+    0.92 +- 0.03 to the ideal state and read-out fidelities of about 97%, and from those expects S = 2.30 +-
+    0.07 where the ideal state would give 2.82 at these angles (p.5).  The characterization measurements
+    behind that estimate are published as figures, so no calibration sample is offered here, unlike in the
+    Munich and Innsbruck evals.  A theory that answers for the ideal state overshoots the magnitudes by
+    about 0.1, which is one standard error of each correlator; a theory is not asked to predict the quality
+    of this apparatus, and with 245 trials it is not penalized visibly for ignoring it."
+  - "The read-out directions are the nominal ones (p.6); the small angle 0.026 pi was chosen by the
+    experimenters from their characterization data to maximize the expected violation."
+  - "Event-ready scheme: a trial is defined by the heralding signal, recorded before the settings are
+    chosen, so no fair-sampling assumption is needed; the paper shows the setting choices and read-outs to
+    be space-like separated.  Both are taken from the paper.  A theory in which the settings are not free
+    (superdeterminism) contests the premise of the question."
+  - "What this eval cannot do.  The experiment's own significance against local realism is a p-value of
+    0.039 (0.019 with the conventional analysis), about two standard deviations (p.6).  Scored on four
+    correlators with errors of 0.1, a local model that sits on the bound S = 2 is not excluded at this
+    board's three-sigma rule.  The eval is on the board because it is the first experiment in which no
+    loophole was left to the usual assumptions, and because leaving out the experiments that separate
+    least would bias the pack; the later loophole-free experiments with far more trials are
+    quantum/bell-photons-nist-2015 and quantum/bell-atoms-munich-2016."
+  - "Who is favoured by this eval existing: nobody decisively.  It was added on 2026-12-16 because the
+    paper is in the uploads next to 't Hooft's cellular-automaton interpretation, as the test that position
+    has to face.  The builder computed before writing this that quantum theory's ideal answer and the
+    best local answer both pass; the rows are named under selected_for."
+selected_for: [quantum-theory, pilot-wave, local-hidden-variables, standard-model, eng-qutip, diosi-penrose, csl, csl-adler,
+               logarithmic-nonlinear-vacuum, superfluid-vacuum, fluid4d, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr,
+               semiclassical-radiation, _patchwork]   # every row that answers bell.correlations with the quantum module or with the local bound: the outcome of each was known (reviewer's instruction)
+counts: false
+counts_note: >
+  Shown, not counted (ruling of the independent reviewer, audit-evals-a, 2026-12-16).  (a) By this eval's
+  own statement and the paper's own p-value (0.039) it separates neither quantum theory nor a local model
+  on the bound at the three-sigma rule.  (b) The observable bell.correlations is already counted on
+  experiments that do decide it (Innsbruck 1998, NIST 2015, Munich 2016, and once more by GHZ); the first,
+  underpowered run of a series adds a pass to both sides and information to neither.  (c) Counting it
+  would favour every local row, which would show a counted pass on a loophole-free Bell test that reflects
+  245 trials and nothing else; two of those rows (fluid4d, asymmetric-tensor-fork) were built in this
+  repository.
+status_quo_note: >
+  Quantum theory gives E = -cos(alpha - beta) for psi_minus: +0.762, +0.762, +0.647, -0.647 at these
+  angles (S = 2.82) for the ideal state.  Any local model obeys E1 + E2 + E3 - E4 <= 2.
+year: 2015
+discovered: 2015
+discovered_note: "the question is the test with every loophole closed: Hensen et al., Shalm et al., Giustina et al.; the violation itself is Freedman and Clauser 1972, an earlier era (from memory)"
+sectors: [quantum]

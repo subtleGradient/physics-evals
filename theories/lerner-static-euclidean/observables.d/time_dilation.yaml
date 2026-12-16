@@ -1,0 +1,10 @@
+# Additive fragment, helper pk-decisive, session 3.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    stated: false
+    module: modules/time_dilation.py
+    from: ["[H1] static Euclidean space", "[H3] the flux law with one factor (1 + z), for energy loss only: no factor for the photon arrival rate (arXiv:1405.0275, p.2-3)"]
+    note: >
+      no time dilation (aging rate 1, exponent 0).  The source states the absence of the time-dilation factor
+      for surface brightness; applying it to the duration of supernova light curves and spectra is our inference.

@@ -1,0 +1,42 @@
+name: gravity-cutoff-dark-energy-length
+version: "0.1"
+kind: historical
+summary: >
+  The conjecture that the length formed from the density of dark energy, (hbar c / rho_d)^(1/4) = 85
+  micrometres, is where gravity changes: below it the attraction weakens, so that the graviton does not
+  "see" the short-distance vacuum energy (R. Sundrum's "fat graviton", 2004, as described by Kapner et al.,
+  arXiv:hep-ph/0611184, p.1, whose experiment was aimed at it).  The row computes the length from the
+  measured density and gives the weakening the form the experiment tested: one exponential of
+  gravitational strength, V = V_Newton [1 - exp(-r/lambda_d)].  That form is a benchmark made here, not
+  Sundrum's formula (his paper is not on this machine); the row says what a gravitational-strength cutoff
+  at that length would give and is flagged implied.  The experiments exclude a gravitational-strength
+  term of any range above 56 um (2006) and 38.6 um (2020) at 95% confidence.  Out of scope elsewhere.
+command: [python3, main.py]
+constants: [hbar, c, eV]
+parameters:
+  - name: dark_energy_density_kev_cm3
+    value: 3.8
+    status: measured
+    note: "rho_d as quoted by Kapner et al. (arXiv:hep-ph/0611184, p.1) and by Lee et al. (arXiv:2002.11761, p.1) from cosmological observations; the board's cosmology rows carry their own value, which is not used here"
+observables:
+  gravity.yukawa_strength:
+    status: postulated
+    stated: false
+    module: modules/short_range.py
+    from: ["lambda_d = (hbar c / rho_d)^(1/4) (Kapner et al. 2007, p.1)", "gravity weakens below lambda_d (Sundrum 2004, as described there)", "benchmark form of ours: one exponential of strength -1 and range lambda_d"]
+    note: >
+      -1 for every asked range up to lambda_d = 85 um, 0 beyond.  The functional form is not the author's.
+references:
+  - "D. J. Kapner et al., arXiv:hep-ph/0611184v1, p.1 (Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/crit__hep-ph_0611184.pdf): the dark-energy length and the description of Sundrum's scenario"
+  - "R. Sundrum, Phys. Rev. D 69, 044014 (2004): 'fat gravitons' (ref. [6] of Kapner et al.; not on this machine)"
+claims:
+  source: "our reading of the one paragraph in which Kapner et al. describe the scenario; not checked against Sundrum's paper"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - name: "a graviton with an extended structure of about 85 micrometres"
+      share_of_energy_budget: null
+  energy_budget: not addressed
+  untested_predictions:
+    - "None stated here beyond the weakening of gravity below 85 um, which gravity/short-range-inverse-square tests."

@@ -84,3 +84,7 @@ status_quo_note: >
   In Lambda-CDM the signal is the projected mass of a dark halo.  The status-quo theory uses one NFW halo per
   lens with the abundance-matching mass for the given stellar mass; the paper shows that such a one-halo model
   falls below the data at large radii, where neighbouring structure (the two-halo term) contributes.
+year: 2021
+discovered: 1996
+discovered_note: "Brainerd, Blandford and Smail, the first detection of galaxy-galaxy weak lensing; as an acceleration relation 2021 (from memory)"
+sectors: [gravity]

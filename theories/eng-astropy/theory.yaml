@@ -1,0 +1,92 @@
+name: eng-astropy
+version: "0.1"
+kind: engineering
+summary: >
+  astropy 8.0.3 (BSD 3-clause), the core Python library of observational astronomy, answering through an
+  adapter.  Not a theory: an installed library.  The cosmology cells are astropy.cosmology.Planck18, the
+  flat Lambda-CDM realization the library ships (Planck 2018 parameters, typed in by its authors and fitted
+  by the Planck collaboration to the CMB, lensing and BAO); nothing is refitted to the data of this board.  It
+  is the status quo's cosmology with other people's fitted numbers and another code, so agreement of the
+  two checks the status quo's implementation and the spread between two published fits.  The black-body cell
+  uses astropy.constants (CODATA 2018) and astropy.modeling; the two astrometry cells (light deflection by the
+  Sun, annual aberration) call ERFA, the IAU SOFA routines under astropy that observatory software uses.  Knowledge inside the library is opaque to the
+  harness and not charged.
+library:
+  name: astropy
+  version: "8.0.3"
+  licence: BSD-3-Clause
+  url: https://www.astropy.org
+  installed_with: "uv pip install --only-binary :all: astropy (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: opaque to the harness (the Planck18 parameter set and the CODATA constants are inside the library); the description length shown is the adapter's only
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of the model the library implements (flat Lambda-CDM on general relativity), our reading; the library itself claims nothing."
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: cold dark matter, share_of_energy_budget: 0.2607}
+    - {name: cosmological constant (dark energy), share_of_energy_budget: 0.6889}
+  unseen_note: "shares are Planck18's own Oc0 and Ode0 as printed by the library (Planck18.meta['Oc0'], Planck18.Ode0)"
+  untested_predictions: []
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing+BAO (by the Planck collaboration; the library's Planck18 object), not this repository's data"]
+    from: ["astropy.cosmology.Planck18.comoving_transverse_distance; d_L = (1 + z_hel) D_M(z_cmb)"]
+    same_physics_as: status-quo
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    fitted_on: ["Planck 2018 (as above); H0 = 67.66 km/s/Mpc is Planck18's"]
+    from: ["astropy.cosmology.Planck18"]
+    same_physics_as: status-quo
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    fitted_on: ["Planck 2018 (as above)"]
+    from: ["astropy.cosmology.Planck18.H"]
+    same_physics_as: status-quo
+  cosmo.cmb_temperature:
+    status: lookup
+    module: modules/cosmology.py
+    note: "'lookup', not 'fitted': the only number is Tcmb0 = 2.7255 K, carried by Planck18 (a lookup of the FIRAS temperature)"
+    from: ["astropy.cosmology.Planck18.Tcmb: T0 (1 + z)"]
+    same_physics_as: status-quo
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    fitted_on: ["Planck 2018 (as above)"]
+    from: ["astropy.cosmology.Planck18 distances in megaparsecs; the evals profile the ruler"]
+    same_physics_as: status-quo
+  cosmo.bao_absolute:
+    status: postulated
+    module: modules/cosmology.py
+    note: "declined: astropy.cosmology has no sound horizon"
+  cosmo.cmb_acoustic_scale:
+    status: postulated
+    module: modules/cosmology.py
+    note: "declined: astropy.cosmology has no sound horizon"
+  blackbody.radiation:
+    status: lookup
+    module: modules/radiation.py
+    from: ["astropy.constants.sigma_sb (CODATA 2018) times the difference of T^4; astropy.modeling.models.BlackBody.lambda_max (Wien's displacement constant from CODATA 2018)"]
+    note: "Planck's law with today's constants read from the library: a table of constants applied to a formula, so 'lookup'."
+  light.deflection:
+    status: postulated
+    module: modules/astrometry.py
+    from: ["ERFA routine ld (the IAU SOFA model of light deflection by a solar-system body: general relativity at first post-Newtonian order); the adapter converts the GM of the request to solar masses with ERFA's own constants"]
+    same_physics_as: general-relativity
+  light.annual_aberration:
+    status: postulated
+    module: modules/astrometry.py
+    from: ["ERFA routine ab (special-relativistic aberration); the observer's speed over c is the circumference of the orbit in light-seconds over the period, computed by the adapter from the request"]
+    same_physics_as: status-quo
+references:
+  - "IAU SOFA Board, SOFA Astrometry Tools; ERFA (liberfa) and pyerfa 2.0.1.5, BSD-3-Clause, installed with astropy"
+  - "Astropy Collaboration, Astrophys. J. 935 (2022) 167"
+  - "Planck Collaboration, Astron. Astrophys. 641 (2020) A6, Table 2 (as cited by Planck18.meta['reference'])"

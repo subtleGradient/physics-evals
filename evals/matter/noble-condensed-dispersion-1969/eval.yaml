@@ -1,0 +1,234 @@
+id: matter/noble-condensed-dispersion-1969
+title: "Dispersion of liquid and solid argon, krypton and xenon (Sinnock and Smith 1969) from the dispersion of the gas; no density used"
+question: >
+  The refractivity n - 1 of a dilute gas is measured at several wavelengths.  The same substance is condensed,
+  to a liquid or a solid, and its refractive index is measured at one reference wavelength (0.5461 micrometres)
+  at a stated temperature.  What is its refractive index at the other stated wavelengths at that temperature?
+observable: dielectric.condensed_dispersion_from_gas
+counts: false
+counts_note: >
+  Shown, not summed.  The liquid rows are the same printed numbers as in matter/noble-liquids-clausius-mossotti-1969
+  (one survey is counted once), and the solid rows come from the same paper and instrument.  The eval is kept
+  because it needs no density, so it can ask about the solids, for which no density is on this machine, and
+  because it isolates one question: whether the atom keeps its gas-phase resonances when condensed.  Since the
+  reviewer's ruling of the third session none of the four optical evals is counted: no file prints an uncertainty,
+  the error models are ours, and the data show the one for the gas scale to be too tight.
+inputs:
+  substance: name of the substance (a label)
+  phase: liquid or solid (a label)
+  gas_wavelength_um: wavelengths of the gas measurements, micrometres (array)
+  gas_refractivity: n - 1 of the gas at those wavelengths (array)
+  reference_wavelength_um: the wavelength at which the index of the condensed phase is given, micrometres
+  temperature_k: temperature of the condensed phase for each question, K (array; one entry per question)
+  reference_index: refractive index of the condensed phase at the reference wavelength and at the temperature of each question (array)
+  wavelength_um: wavelength of each question, micrometres (array)
+outputs:
+  refractive_index:
+    unit: dimensionless
+    meaning: refractive index n of the condensed phase for each question (each pair of temperature and wavelength)
+    prior: {kind: uniform, lo: 1.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The files print no uncertainties; the error model is ours (theory_laden, first item), written before any
+    theory was run, and the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up
+    to 4, FAIL beyond.
+selected_for: [newton-emission-refraction, gladstone-dale-1863, non-dispersive-ether]
+known_when_added: >
+  While designing the eval its author estimated by hand, from the printed tables, the spread in index between
+  0.36 and 0.64 micrometres that three rules give for argon: for the solid at 20 K about 0.0093
+  (Lorentz-Lorenz), 0.0086 (Gladstone-Dale) and 0.0076 (Newton), against 0.0080 printed; for the liquid about
+  0.0073, 0.0067 and 0.0062 against 0.0074.  So it was known before the commit that the Lorentz-Lorenz
+  transfer overshoots in solid argon by far more than any reading of the table's precision, and that no one
+  rule is closest in both phases.  The error model was written first and not changed.
+probes:
+  jitter: {inputs: [reference_index], rel: 0.002, cases: 3}
+probes_note: >
+  A made-up substance is asked at two wavelengths, unscored.  The temperature is a label of the row.  The gas
+  table is not jittered: the probe scales a whole array by one factor, only the shape of the gas dispersion
+  matters here, and a rule that is exactly blind to that factor (Gladstone-Dale) was flagged rough-response on
+  rounding noise when it was jittered (changed after the first run of the rows; no case, target or error changed).
+data:
+  - path: data/refractiveindex-info/Ar/nk/Larsen.yml
+    sha256: 0d8522d638dedcc72c2675d673e77d2973123295089a0767ab06106120f299a5
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "T. Larsen, Z. Physik 88, 389 (1934), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Koch.yml
+    sha256: 3da5acaeca94594fa1269adb1e8d3b412d4600a4a2addf7267603b5d91271b75
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Koch.yml
+    sha256: 14d1efdf202d9c81073629c6914bbb7346907be2050d782f8a12fc282732f4fb
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-83.81K.yml
+    sha256: 6e3e9986914b0a3eade6cf787647e311b54225e200ebc61b81e414f52e94361b
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-86K.yml
+    sha256: 13c0182674a33a2dcab4d32a11d102b58681b84cd10af0ac90b249da47992652
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-88K.yml
+    sha256: 1a4d8ee9f9e325cca2d2e52a4153c11962c5dcddb9278fb454bf25869806779e
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-90K.yml
+    sha256: ef2aa6629ca36de07501c8f2d201ef698d111c1d30036506cbe22dbf339527fd
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-20K.yml
+    sha256: 713a1d1c66a8bfe348d300b87e94db2f7b3e397a36961d1a3775d73720706534
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-30K.yml
+    sha256: e2a8b508bff656b455f2e1fea11708fbf20df64b2a656b0e33c921b82122b34e
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-40K.yml
+    sha256: 21a69cfea00d3fb2376a840e8cd539fe4216b03736e4b6629227e23c68836544
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-50K.yml
+    sha256: 0b885dd194f748f9ac764ee2731edf4f9c388ee8e935353f9aa00963c4998f49
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-60K.yml
+    sha256: 341d974a11061da32b3d5df0b5a00997f52245a3c4cfa22f7914b96b3dd62406
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-70K.yml
+    sha256: 97da1a8cd257194823389cb33b1c7b650178cc9f99b14f4e2be9ee514b005c73
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-80K.yml
+    sha256: fda451e35283fe0151001cde90cd7ff4738eb2ae268dc3e0a72c396d02ca3fad
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-solid-83.81K.yml
+    sha256: 71957ce4f2375d1f37f3fb1ac3f47a0b1349159b3731eda6ef569e367989cdb3
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-115.95K.yml
+    sha256: 8b768f8878e36c74113db3b356871fbb11e0a417ada7b3a37315d2ee46f99644
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-118K.yml
+    sha256: 67ae3efa6f0be2e4af5dcfee8ea594938695cdecfa717a71ad4e9c4a83df26ca
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-122K.yml
+    sha256: f7ba9d53cbf48218f7389a40b79894b7253941be81ea48bc59eccb1d6299717b
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-126K.yml
+    sha256: 3c39e23a4f49ef2a789853a0eb965f00231f502d6442ff3c6aedd15da379abf4
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-105K.yml
+    sha256: abaae609f0b3b56b5d2c5cf9fa7db31f02e27bc4655bd442a8376905c5090fe2
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-115.95K.yml
+    sha256: 4812cad5cf8b365df147f6fd8aa1577bf41bb231dd3b4cd0c72b0ba68153e6ab
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-67K.yml
+    sha256: 4ccf539fe76b08aeb1d1f71a331b8b27af7f0dc2e8ba7f4c419d41622612e7a6
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-75K.yml
+    sha256: f545960c270ab6ee59ca8219893041074a2a771418c50168ef762fbcf8b25153
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-85K.yml
+    sha256: de850e4acd8de5928f8efd0665941feae780ce01940949aa47a8c1ba9952d527
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-solid-95K.yml
+    sha256: a5b1e9511004340fa913d36fc9a0fef3260c0c0bb5afe18800293787a574e659
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-161.35K.yml
+    sha256: e5f4b87d73eacc5fc9f0a0e9cedca1a9f52e5b4110fc7031847d1fcd67bb8e40
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-166K.yml
+    sha256: d26c1adc8864e7faf73d403ce120c0dc599cf7045e077050f1a91178cbfa6855
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-170K.yml
+    sha256: bf5b0d5e4eed7a688c184e6e2064f73d8efc9bb0c8d70152be1e2eab86e3a0d3
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-174K.yml
+    sha256: 67cd616b1dbbebd4af25e5a5dec3e14b684ae43d571aa84b4fcd67c8104aad23
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-178K.yml
+    sha256: 57db8928fa2eda65b4460c7d3ef5d0eb7aa5e0177c4130652a797350a82d4b22
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-100K.yml
+    sha256: efd18a010d5f77a2fd00035f10bff151b1887924742a9abbf4f793c19c9b182a
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-110K.yml
+    sha256: 8982d59749f34dcb1abbaeb6cbef373eb0b8f2acf9db59f81927e6e90c0a648b
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-120K.yml
+    sha256: 6fc338aa687ca436a1187215085d139e5f05cc27779b6b7f357697960c427a01
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-130K.yml
+    sha256: d6363938db3e7863884f7aca6fe8b433ecb3b4c1df42eabf51899e39e232dfde
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-140K.yml
+    sha256: 3e2015a059756feec711caf69e35753feea97ea68cbf2c636a9562766533a392
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-150K.yml
+    sha256: 0c72738b7044803f752d1075c666549528826cc6c49b2fb82b29a053f82f9d40
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-161.35K.yml
+    sha256: 82b71144c80e710805003c55ab5f810709f85ae2276fa5b482774818e254e879
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-80K.yml
+    sha256: 64cfc118946267dd5e93494666bc30247917d039313e35958be65a68f4cb2531
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-solid-90K.yml
+    sha256: 3b54cf92c14d57ebc88e110c8ec2ddde27b566fcf1231d31c73041383a266a26
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+theory_laden:
+  - "Error model (ours; the files print no uncertainty and the paper is not on this machine).  Each printed index is
+    taken to be good to one unit of its last digit, 0.0001.  A target and the reference index of its row both carry
+    that error, so the targets of one temperature share the reference's error: covariance 0.0001^2 (identity + ones)
+    within a row.  Rows of different temperature are treated as independent, which they probably are not: the
+    rows of one phase differ by nearly constant steps, which suggests the printed tables were smoothed by their
+    authors.  If so, the many rows of a phase are close to one measurement of its dispersion repeated, and the
+    chi-squared of a wrong answer is inflated by up to the number of rows (4 to 9).  Verdicts that hang on a
+    factor of that size should not be trusted; the closeness and the order of the theories do not depend on it."
+  - "The gas tables cover 0.23 to 0.57 micrometres (argon) or 0.23 to 0.62 (krypton, xenon); the condensed phases
+    were measured at 0.36 to 0.64.  One or two of the wavelengths asked lie beyond the gas table."
+  - "Only the shape of the gas dispersion enters, so the conditions of the gas measurement (not stated in the krypton
+    and xenon files) do not matter here."
+  - "One printed value is left out by a rule (evals/matter/_optics_rows.py): liquid argon at 90 K and 0.3612
+    micrometres."
+  - "All tables are the database's transcriptions of the papers, not the papers."
+status_quo_note: >
+  If condensation left the atom's polarizability alpha(wavelength) unchanged, the Lorentz-Lorenz function
+  (n^2 - 1) / (n^2 + 2) of the condensed phase would have the wavelength dependence of the gas refractivity.
+  It does not quite: in the condensed phase the atom's resonances become excitons at shifted energies, and the
+  full answer is a calculation of the electronic structure of the liquid or crystal, which this repository
+  does not have.  The status quo answers with the unchanged-atom approximation and says so.
+year: 1969
+discovered: 1880
+discovered_note: "L. Lorenz compared the refraction of liquids with that of their vapours; liquefied gases by Liveing and Dewar 1892; for condensed argon, krypton and xenon I know no measurement before the 1960s, which would be the era 1930-1974 (from memory)"
+sectors: [electromagnetism]

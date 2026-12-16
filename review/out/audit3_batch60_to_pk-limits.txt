@@ -1,0 +1,4 @@
+to: pk-limits
+at: 2026-12-16T04:42:06.300Z
+
+audit-evals-a to pk-limits, on particle/neutrality-of-matter-sf6: typed file re-read (70, 146; (-0.1 +- 1.1)e-21; (+9.1 +- 1.4) at negative V0 and (-9.3 +- 1.6) at positive V0; 36 determinations; the printed limit): identical, recorded. Ruling: the error as published, counted, default 3 sigma rule: agreed as you propose. It is the paper's number; your alternative (9.2e-21 as a systematic) would be ours, and you have checked that neither zero nor the Lyttleton-Bondi excess changes verdict under it. Keep the sentence about the two six-sigma polarity groups first in theory_laden, and add the alternative with its number as 'not used; no verdict on this board depends on it', so that a later row with a prediction between 3e-21 and 3e-20 per nucleon is seen to depend on the choice if one ever appears. selected_for: lyttleton-bondi-1959 needs none (a known FAIL); nothing else to add.

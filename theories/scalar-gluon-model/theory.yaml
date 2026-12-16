@@ -1,0 +1,39 @@
+name: scalar-gluon-model
+version: "0.1"
+kind: historical
+summary: >
+  Quarks bound by a spin-0 quantum with a Yukawa coupling.  When the third jet was found in 1979 the
+  spin of the quantum behind it was an open question, and the scalar model was the alternative against
+  which the angular and energy distributions of three-jet events were compared at PETRA and again at
+  LEP ("An alternative model with scalar gluons fails to describe the data", L3 1991).  Kept as a
+  known-wrong row that calibrates particle/three-jet-energy-sharing.
+command: [python3, main.py]
+constants: [alpha, G_F, m_Z]
+parameters: []
+observables:
+  collider.three_jet_energy_sharing:
+    status: derived
+    module: modules/jets.py
+    from: ["P1, P2 of modules/jets.py", "the two tree diagrams, spin sums done as Dirac traces at run time", "Z couplings of the quarks at lowest order"]
+    approximation: lowest order; massless quarks; partons, not hadrons
+    note: >
+      the distribution for the vector part of the current is the classic scalar-gluon formula
+      x_g^2/((1-x_q)(1-x_qbar)); the one for the axial part, which dominates on the Z, was worked out here
+      from the traces.  Whether the LEP papers used the same axial term is not checked (the papers are
+      not on this machine), so the cell shows our calculation of the model, not a published curve.
+    stated: false
+claims:
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "quarks and a massless spin-0 quantum that binds them, neither seen free", share_of_energy_budget: null}
+  untested_predictions: []
+  note: >
+    our reading: a relativistic quantum field theory in flat spacetime (a Yukawa theory), so no
+    signalling faster than light and ordinary entanglement; it has no single author to cite.  Its
+    distinctive prediction, the energy sharing and orientation of three-jet events, is tested by
+    particle/three-jet-energy-sharing.
+references:
+  - "HEPData record ins315954 (L3, Phys. Lett. B 263 (1991) 551), abstract, in data/hepdata-qcd-jets/ins315954_l3_1991_record.json"
+  - "HEPData record ins317142 (OPAL 1991, three-jet distributions sensitive to the gluon spin), in the owner's upload 03_hepdata-gluons-jets-alphas"

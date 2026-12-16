@@ -1,0 +1,78 @@
+id: electromagnetism/quantum-hall-graphene-gaas-2011
+title: Is the quantised Hall resistance the same in graphene and in gallium arsenide?  (NPL and BIPM, 2011)
+question: >
+  Two sheets of conducting electrons, one in a GaAs/AlGaAs heterostructure and one in a single layer of
+  carbon atoms on silicon carbide, are cooled below 2 K in strong magnetic fields of different strength, each
+  on the flat step of its Hall resistance with the stated index.  By what fraction does the Hall resistance of
+  the first exceed that of the second?
+observable: hall.plateau_resistance_difference
+inputs:
+  material_a: the first device (a label)
+  carrier_density_a_per_m2: electrons per square metre in the first device at low field
+  magnetic_field_a_t: magnetic field through the first device, tesla
+  plateau_index_a: >
+    index of the step on which the first device sits (2; the symmetry-breaking handle of this null test: a
+    theory that derives equal resistances for equal indices says what the difference would be for unequal ones)
+  material_b: the second device (a label)
+  carrier_density_b_per_m2: electrons per square metre in the second device at low field
+  magnetic_field_b_t: magnetic field through the second device, tesla
+  plateau_index_b: index of the step on which the second device sits (2)
+outputs:
+  relative_resistance_difference:
+    unit: "1"
+    meaning: "[R_H(a) - R_H(b)] / R_H(b), the Hall resistances measured with the same bridge"
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: One number, (-4.7 +- 8.7)e-11, the published weighted mean and combined standard uncertainty.
+holdout_fraction: 0.0
+selected_for: []
+selftest:
+  noise: expected   # one number: a single blind draw is not a test, so the expectation is used
+probes:
+  null_handle: plateau_index_a
+  jitter: {inputs: [plateau_index_a, magnetic_field_a_t], rel: 0.001, cases: 1}
+probes_note: >
+  The jitter moves the plateau index of one device (a theory that derives the equality responds with 1 per unit
+  logarithm) and the field of one device (a theory with a plateau does not respond; a classical Hall
+  resistance does).  Four unscored questions ask about other steps and other fields.
+data:
+  - path: data/quantum-hall/janssen2012.yaml
+    sha256: 16d6a2cc9ca930e2962c956ad2282377f4b4a8a3e8efbd99b636eb6475feb8e7
+    source: typed from arXiv:1202.2985v1 (abstract; Table 2, PDF page 13; Table 4, page 23; Sec. 7, page 24); see data/quantum-hall/PROVENANCE.md
+    cite: "T. J. B. M. Janssen et al., arXiv:1202.2985; the result first in New J. Phys. 13, 093026 (2011)"
+theory_laden:
+  - "Stated on 2026-12-15, before any theory was run on this eval."
+  - "A ratio, not two resistances.  A cryogenic current comparator with a 1600:1600 winding ratio compares the
+    two devices directly; neither resistance is measured in ohms, and nothing here tests that the step equals
+    h / (2 e^2).  The authors say so: 'A direct comparison of the Hall resistance in two different substances
+    does not prove the exactness of the relationship R_K = h/e^2'."
+  - "The published number is normalised to R_K / 2; the eval asks for the difference over the second device's
+    resistance.  The two differ by the square of 1e-10."
+  - "One number from many runs.  The weighted mean combines about 100 hours of data: the graphene device
+    against the GaAs device PTB2 at four currents, with other contact pairs, with the field reversed and with
+    the cryostats exchanged, and one point against a second GaAs device (LEP, 10.5 T, 5.1e15 per m^2).  The
+    individual points are in a figure only.  The inputs describe PTB2."
+  - "'On the plateau' is a selection.  Each device was first characterised (contact resistances, vanishing
+    longitudinal resistance) and the fields were chosen inside the flat part; a device off its plateau would
+    not have been compared.  The eval therefore tests that the flat parts agree, not how flat they are."
+  - "Densities are low-field values.  In graphene on silicon carbide the carrier density rises with the field
+    (charge moves from the substrate), which the paper describes; a theory that needs the density at 14 T is
+    given the low-field one."
+  - "Error.  The combined standard uncertainty is almost all reproducibility (86 of 87 parts in 1e12); the
+    type B terms are the authors' estimates."
+  - "Who is favoured by this eval existing: any theory in which the Hall resistance of a two-dimensional
+    electron system on a plateau depends on the plateau index and on constants of nature alone, the status quo
+    first.  The status quo's answer was known (zero).  Exposed: a theory in which the Hall resistance is the
+    field over the carrier density times the charge, as for classical carriers (it then differs between these
+    two devices by tens of per cent), and any theory with a material-dependent correction above 3 parts in 1e10."
+status_quo_note: >
+  The Hall conductance of a filled set of Landau levels is an integer multiple of e^2 / h, and the integer
+  cannot change while the Fermi level lies in a gap of extended states (Laughlin's gauge argument; the
+  topological invariant of Thouless and collaborators).  Material, density, field and the peculiar Landau
+  levels of graphene do not enter.  The answer is index_b / index_a - 1, zero for equal indices.
+year: 2011
+discovered: 1980
+discovered_note: "von Klitzing, Dorda and Pepper, the quantised Hall resistance; equality between materials was first checked around 1990, in graphene 2011 (from memory)"
+sectors: [quantum, electromagnetism]

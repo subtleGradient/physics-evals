@@ -1,0 +1,22 @@
+(a), (b)  N = efolds;  M c in 1/s;  lambda = c / (M c) and l = lambda / sqrt(6) in metres
+N = 50:  M c = 2.272e+32   lambda = 1.320e-24   l = 5.387e-25
+    range asked, 2020          r = 3.860e-05 m   r / lambda = 2.93e+19   exp(-r / lambda) = 10^(-1.27e+19)   orders between r and lambda: 19.5
+    smallest separation, 2020  r = 5.200e-05 m   r / lambda = 3.94e+19   exp(-r / lambda) = 10^(-1.71e+19)   orders between r and lambda: 19.6
+    range asked, 2006          r = 5.600e-05 m   r / lambda = 4.24e+19   exp(-r / lambda) = 10^(-1.84e+19)   orders between r and lambda: 19.6
+N = 55:  M c = 4.992e+36   lambda = 6.005e-29   l = 2.451e-29
+    range asked, 2020          r = 3.860e-05 m   r / lambda = 6.43e+23   exp(-r / lambda) = 10^(-2.79e+23)   orders between r and lambda: 23.8
+    smallest separation, 2020  r = 5.200e-05 m   r / lambda = 8.66e+23   exp(-r / lambda) = 10^(-3.76e+23)   orders between r and lambda: 23.9
+    range asked, 2006          r = 5.600e-05 m   r / lambda = 9.33e+23   exp(-r / lambda) = 10^(-4.05e+23)   orders between r and lambda: 24.0
+N = 60:  M c = 1.097e+41   lambda = 2.732e-33   l = 1.115e-33
+    range asked, 2020          r = 3.860e-05 m   r / lambda = 1.41e+28   exp(-r / lambda) = 10^(-6.14e+27)   orders between r and lambda: 28.2
+    smallest separation, 2020  r = 5.200e-05 m   r / lambda = 1.90e+28   exp(-r / lambda) = 10^(-8.27e+27)   orders between r and lambda: 28.3
+    range asked, 2006          r = 5.600e-05 m   r / lambda = 2.05e+28   exp(-r / lambda) = 10^(-8.90e+27)   orders between r and lambda: 28.3
+strength of the term: 0.333333
+(c)  step 5, in units G m = M = 1
+    r =   0.1   laplacian(Phi) = -3.016125e+00   -R/6 = -3.016125e+00
+    r =   0.3   laplacian(Phi) = -8.231314e-01   -R/6 = -8.231314e-01
+    r =   1.0   laplacian(Phi) = -1.226265e-01   -R/6 = -1.226265e-01
+    r =   3.0   laplacian(Phi) = -5.531901e-03   -R/6 = -5.531896e-03
+    r =  10.0   laplacian(Phi) = -1.513344e-06   -R/6 = -1.513331e-06
+    largest relative difference: 8.3e-06
+    r^2 dPhi/dr at r = 1e-6: 1.333335  (4/3 expected)

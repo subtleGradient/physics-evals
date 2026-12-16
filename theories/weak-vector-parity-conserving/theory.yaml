@@ -1,0 +1,41 @@
+name: weak-vector-parity-conserving
+version: "0.1"
+kind: historical
+summary: >
+  A weak interaction that conserves parity: Fermi's vector coupling of 1934, modelled on electromagnetism,
+  written for muon decay as (e-bar gamma nu)(nu-bar gamma mu) with four-component fields, so that both
+  chiralities of each charged lepton couple with equal strength.  Every theory of the weak interaction
+  before 1956 conserved parity.  Its muon decay parameters are worked out here from the general formulas of
+  the PDG review; we do not claim that this set of numbers was printed in 1934 or in Michel's paper of 1950
+  (neither is on this machine).  Kept as a calibrated failure: no asymmetry, no polarization, and a spectrum
+  shape (rho = 3/8) far from the measured one.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  decay.michel_parameters:
+    status: derived
+    stated: false
+    module: modules/michel.py
+    from: ["four equal vector amplitudes g^V_LL = g^V_RR = g^V_LR = g^V_RL", "the general formulas of PDG 2026 review Sec. 57, Eqs. (57.7), (57.10) (modules/four_fermion.py)"]
+    note: >
+      rho = 3/8, eta = 0, xi = 0, xi' = 0, xi'' = 2; delta is undefined and is left unanswered.  Chain: a = 32, b = 8,
+      A = a + 4b = 64 (unnormalized), primes zero; rho = 3/4 - (3/4) a/A; 1 - xi = (a + 4b)/A = 1; 1 - xi'' = -2a/A.
+      Worked out here, not taken from a historical paper: hence stated: false.
+  decay.lepton_flavour_ratio:
+    status: derived
+    module: modules/michel.py
+    note: unanswered by construction (the theory has no pion decay); a definite miss that cannot be written as a ratio
+claims:
+  source: "our reading; cited from memory, not checked against a file here (Fermi 1934 and Michel 1950, the references of this manifest).  The measured number is not recalled: xi = 1.0009 +0.0016 -0.0007 is typed in data/pdg-2026-typed/muon_listing.yaml from the PDG 2026 muon listing (block '(xi PARAMETER) x (mu LONGITUDINAL POLARIZATION)', 'OUR AVERAGE').  The two experiments of 1957 are named from memory, not checked against a file here."
+  ftl: forbidden          # our reading: a relativistic local four-fermion interaction
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # our reading: the theory is a decay amplitude; it says nothing about it
+  unseen:
+    - {name: "neutrinos of both helicities, equally coupled", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left: parity conservation in the weak interaction was refuted in 1957 (Wu et al.; Garwin, Lederman and Weinrich); here xi = 0 against 1.0009 +0.0016 -0.0007"
+references:
+  - "E. Fermi, Z. Phys. 88, 161 (1934) (the vector coupling; from memory, not on this machine)"
+  - "L. Michel, Proc. Phys. Soc. A 63, 514 (1950) (Ref. [1] of the PDG review; the spectrum for general couplings; not on this machine)"
+  - "PDG 2026, review 'Muon Decay Parameters' (Sec. 57): ~/Uploads/10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-muon-decay-params.pdf"

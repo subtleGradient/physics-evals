@@ -1,0 +1,60 @@
+left out of the fit because the row answers them with 'stated: false': cosmology/cmb-temperature, cosmology/desi-dr2-bao
+joint fit on cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/pantheonplus-nodes, cosmology/shoes-distance-ladder
+  f_v0 = 0.8536 +- 0.0292   H0_km_s_mpc = 72.2701 +- 0.9857   chi2 = 68.03
+  declared (rounded): f_v0 = 0.85, H0_km_s_mpc = 72.0   (chi2 rises by 0.090)
+
+for the record, NOT used for the declared values:
+  with the implied evals (the rule until 2026-12-15): f_v0 = 0.7099  H0 = 72.071   chi2 = 204.15   (cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/shoes-distance-ladder)
+  supernova shape evals alone: f_v0 = 0.8556  H0 = 65.926   chi2 = 49.77   (cosmology/des-dovekie-nodes, cosmology/pantheonplus-nodes)
+  without cosmology/shoes-distance-ladder: f_v0 = 0.8549  H0 = 62.474   chi2 = 57.50   (cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/pantheonplus-nodes)
+  at the author's printed f_v0 = 0.759, H0 = 62.0 (Wiltshire 2007, p.37): chi2 = 205.24
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-spectrum-firas           not answered
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =     14.68  dof =    15   fitted on this
+  cosmology/dark-energy-density          not answered
+  cosmology/des-dovekie                  chi2 =   1633.40  dof =  1819   no fitted number enters (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     18.08  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1641.37  dof =  1828   no fitted number enters (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     24.36  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =    106.39  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =    279.35  dof =    12   out of sample (uncounted)
+  cosmology/desi-dr2-bao-absolute        not answered
+  cosmology/pantheonplus                 chi2 =   1408.06  dof =  1589   no fitted number enters (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     31.73  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    not answered
+  cosmology/planck2018-radiation-density not answered
+  cosmology/sdss-eboss-bao               chi2 =     62.00  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =      3.63  dof =     4   fitted on this
+  cosmology/supernova-spectral-aging     not answered
+  cosmology/supernova-time-dilation      not answered
+  cosmology/tolman-surface-brightness    not answered
+  cosmology/tolman-uv-surface-brightness not answered
+  cosmology/union3-nodes                 chi2 =     24.96  dof =    21   out of sample (uncounted)
+
+the same at the author's printed numbers, for comparison:
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-spectrum-firas           not answered
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      7.50  dof =    15   no fitted number enters
+  cosmology/dark-energy-density          not answered
+  cosmology/des-dovekie                  chi2 =   1641.20  dof =  1819   out of sample (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     25.89  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1642.77  dof =  1828   out of sample (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     25.76  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     53.15  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =    125.13  dof =    12   out of sample (uncounted)
+  cosmology/desi-dr2-bao-absolute        not answered
+  cosmology/pantheonplus                 chi2 =   1414.17  dof =  1589   out of sample (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     38.13  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    not answered
+  cosmology/planck2018-radiation-density not answered
+  cosmology/sdss-eboss-bao               chi2 =     26.90  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =    133.73  dof =     4   fitted on this
+  cosmology/supernova-spectral-aging     not answered
+  cosmology/supernova-time-dilation      not answered
+  cosmology/tolman-surface-brightness    not answered
+  cosmology/tolman-uv-surface-brightness not answered
+  cosmology/union3-nodes                 chi2 =     22.59  dof =    21   out of sample (uncounted)

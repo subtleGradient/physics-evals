@@ -58,3 +58,19 @@ references:
   - "M. M. Brouwer et al., Astron. Astrophys. 650, A113 (2021), arXiv:2106.11677, Sect. 2.4 and Sect. 5.4 (on this machine: Uploads/35_reference-pdfs-3/)"
   - "E. Verlinde, SciPost Phys. 2, 016 (2017), arXiv:1611.02269 (not on this machine; known here through Brouwer et al.)"
   - "M. M. Brouwer et al., Mon. Not. R. Astron. Soc. 466, 2547 (2017), arXiv:1612.03034 (first lensing test; not on this machine)"
+claims:
+  source: "our reading of Brouwer et al., arXiv:2106.11677, Sect. 2.4 (on this machine); Verlinde (2017) is known here through Brouwer et al. and otherwise from memory"
+  ftl: unspecified
+  ftl_note: "the tested form is a static law around an isolated mass; it says nothing about signals"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "Verlinde holds that space and gravity emerge from quantum entanglement (from memory); the tested law is written in ordinary space"
+  entanglement: real
+  entanglement_note: "it is the theory's starting point: gravity is the response of the entanglement of the vacuum to matter (Verlinde 2017, from memory)"
+  unseen:
+    - name: "the dark-energy medium: an elastic medium that fills space and responds to ordinary matter"
+      share_of_energy_budget: null
+      note: "the row takes H0 from outside and has no cosmology, so it states no share; no dark matter"
+  unexplained:
+    - "the expansion history, the microwave background and clusters: the law is stated for isolated, static, spherical masses only"
+  untested_predictions:
+    - "The acceleration scale is c H0 / 6 with no freedom; if it follows the expansion rate of the epoch (our reading; the source uses H0), galaxies at redshift 1 to 2 show a larger scale: decided by rotation curves and lensing at those redshifts"

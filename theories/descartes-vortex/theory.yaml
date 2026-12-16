@@ -1,0 +1,45 @@
+name: descartes-vortex
+version: "0.1"
+kind: historical
+summary: >
+  The vortex theory of planetary motion (Descartes, Principia Philosophiae, 1644; held on the Continent into
+  the 1730s): space is full of a fluid, the Sun's rotation drives it round in a vortex, and the planets are
+  carried by it; each planet has a smaller vortex that carries its moons.  Descartes gave no law of periods.
+  The one quantitative consequence on this board is the one Newton worked out against it (Principia, Book II,
+  Prop. LII): in a steady vortex driven by a rotating sphere the periodic times are as the squares of the
+  distances.  That calculation is a hostile witness's and rests on Newton's law of fluid friction; it is
+  adopted here as the theory's prediction because no defender supplied a better one that is on this machine.
+  Kept as the famous wrong answer that the third-law eval must rank below the inverse-square law.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "'ftl: allowed' rests on Descartes's opinion that light passes instantaneously, checked against a file here: C. Huygens, Treatise on Light (1690, tr. S. P. Thompson), Chapter I, 'Mr. Des Cartes, who was of opinion that it is instantaneous' (~/Uploads/19_gutenberg-history-of-physics-books/Huygens_Treatise-on-light_pg14725.txt, lines 459-461; also lines 3253-3255).  That the mechanism is a pressure in the plenum is our reading of Descartes, Principia Philosophiae (1644), cited from memory, not checked against a file here.  The plenum, its vortices and the comets are as Newton reports them: Principia, Book II, Section IX and the General Scholium (the file and lines of this manifest's reference; the comets are at lines 27719-27722)."
+  ftl: allowed                # light is an instantaneous pressure in the plenum (our reading of Descartes, from memory; see light.annual_aberration)
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "a subtle fluid filling all space (the plenum), whose vortices carry the planets", share_of_energy_budget: null}
+  untested_predictions:
+    - "Comets crossing the planetary orbits are deflected by the vortex: decided by comet orbits (they are not; Principia, Book III, General Scholium)."
+observables:
+  orbit.distance_from_period:
+    status: postulated
+    module: modules/vortex.py
+    from: ["a steady vortex driven by a uniformly rotating central sphere", "Newton's result for it: periodic times as the squares of the distances (Principia, Book II, Prop. LII and Cor. 7)"]
+    note: distance proportional to the square root of the periodic time; Newton's result, adopted, not derived here
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/vortex.py
+    note: abstains; weight is the pressure of the Earth's own vortex and the theory gives no relation between it and the Moon's period
+  light.annual_aberration:
+    status: derived
+    module: modules/vortex.py
+    from: ["light is a pressure transmitted through the plenum at once (Descartes, Dioptrique and Le Monde; cited from memory)"]
+    note: >
+      zero.  A light that takes no time has no aberration; the theory also denies the input, the light-time from the
+      eclipses of Jupiter's moons.  Descartes wrote that a finite speed of light would overturn his whole philosophy
+      (letter to Beeckman, 1634; from memory).
+references:
+  - "I. Newton, Principia (1726), Book II, Section IX, Prop. LII and Scholium to Prop. LIII; General Scholium (Uploads/19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm, lines 19575-19590, 19745-19752, 19925-19960, 27705-27716)"
+  - "R. Descartes, Principia Philosophiae (1644), Part III (not on this machine; cited from memory)"

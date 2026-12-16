@@ -12,3 +12,20 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: "the postulates in this row's README; the row was built in this repository, so the reading is the builders' own"
+  ftl: forbidden
+  ftl_note: "all matter is made of waves of the fluid with the one speed c relative to it (R2), so nothing outruns light locally; the fluid itself flows inward faster than c inside the horizon, as in the river picture of a black hole"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "an ideal fluid that fills space, flows into every mass, and of whose waves all matter is made; its state of rest cannot be detected"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "the inflow does not conserve a fluid of uniform density (README)"
+    - "why the inflow has the free-fall profile"
+    - "frame dragging, binaries, galaxies and cosmology"
+  untested_predictions: []
+  untested_note: "none is listed: the draft is superseded; its statements are tested by the gravity and dynamics packs"

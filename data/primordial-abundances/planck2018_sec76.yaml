@@ -1,0 +1,27 @@
+# Primordial abundances as quoted in Planck 2018 results VI, Sec. 7.6.1 ("Primordial element abundances").
+# Typed by pk-cross on 2026-12-16 (UTC) from ~/Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf,
+# PDF page 52 (printed page 51), read with pdftotext -layout.  Nothing is from memory.  See PROVENANCE.md.
+source: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, arXiv:1807.06209, Sec. 7.6.1, PDF page 52 (printed 51)"
+
+helium:
+  definition: "Y_P^BBN = 4 n_He / n_b, the fraction of nucleons in helium-4 (the paper's words: 'nucleon fraction'; the mass fraction Y_P differs in the third decimal)"
+  measurements:                       # 68 % CL, as printed
+    - {name: aver2015,     value: 0.2449, sigma: 0.0040, cite: "Aver et al. (2015)", note: "the paper's baseline: 'the more conservative Aver et al. (2015) results'"}
+    - {name: peimbert2016, value: 0.2446, sigma: 0.0029, cite: "Peimbert et al. (2016)", note: "'consistent with' Aver et al."}
+    - {name: izotov2014,   value: 0.2551, sigma: 0.0022, cite: "Izotov et al. (2014)", note: "'in moderate (2.2 sigma to 2.9 sigma) tension with the previous two'"}
+  combined_aver_peimbert: {value: 0.2447, sigma: 0.0023}
+  # What the professional codes give for the Planck baryon density; typed as a check of our module, NOT used by any theory.
+  standard_predictions:
+    - {code: "PArthENoPE 1.10", value: 0.24672, neutron_lifetime_s: 880.2, where: "Eq. (72a)"}
+    - {code: "PRIMAT",          value: 0.24714, neutron_lifetime_s: 879.5, where: "Eq. (72b)"}
+  theory_error_from_neutron_lifetime: {sigma_lifetime_s: 1.0, sigma_helium: 3.0e-4}
+
+deuterium:
+  definition: "y_DP = 10^5 n_D / n_H"
+  measurement: {name: cooke2018, value: 2.527, sigma: 0.030, cite: "Cooke et al. (2018)", note: "'their best seven measurements in metal-poor damped Ly alpha systems'"}
+
+inputs:
+  neutron_lifetime_s: {value: 880.2, sigma: 1.0, note: "'the average value tau_n = (880.2 +- 1.0) s (68 % CL) taken from the Particle Data Group summary (Patrignani et al. 2016)', used by PArthENoPE 1.10"}
+  neutron_lifetime_post2000_s: {value: 879.5, sigma: 0.8, note: "used by PRIMAT: 'average over post-2000 measurements only' (Serebrov et al. 2018)"}
+  omega_b_h2: {value: 0.02236, sigma_95: 0.00029, where: "Eq. (71), TT,TE,EE+lowE; 95 %", note: "the 68 % value of Table 2 with lensing, 0.02237 +- 0.00015, is in data/planck-2018/cmb_summary.yaml"}
+  n_eff_standard: {value: 3.046, where: "caption of Fig. 38: 'BBN results with N_eff = 3.046'"}

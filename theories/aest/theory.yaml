@@ -1,0 +1,59 @@
+name: aest
+version: "0.1"
+kind: alternative
+summary: >
+  The relativistic MOND theory of Skordis and Zlosnik (2021), often called AeST: the metric of general
+  relativity, a scalar field and a unit timelike vector field, with one free function.  It was constructed
+  to meet five requirements, and this row scores it on exactly those: general relativity where fields are
+  strong, the MOND law in galaxies, a Lambda-CDM-like expansion in which the scalar field behaves as dust,
+  lensing by the same potential that holds the stars, and gravitational waves at the speed of light.
+  Almost every answer is therefore another theory's, borrowed and drawn as borrowed: general relativity's
+  and flat Lambda-CDM's from status-quo, MOND's from mond.  Its own cells are the two on GW170817, which
+  its predecessor TeVeS (theories/teves) fails and which it was built to pass.  Nothing here could have
+  failed in a way the authors did not arrange; what would test it (the CMB and matter power spectra it
+  computes, the oscillatory force beyond r_C, its preferred-frame effects) has no eval on the board or is
+  not computed in the source.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    from: ["Skordis & Zlosnik, arXiv:2007.00082, p.2: the class of theories 'where the tensor mode speed equals the speed of light in all situations'", "p.5: 'the tensor mode action is as in GR'"]
+    note: a design requirement met after GW170817 (requirement (v), p.1), not a prediction made before it
+  gw.potential_delay:
+    status: derived
+    module: modules/waves.py
+    from: ["as gw.speed; one metric, to which matter and light couple (p.3)"]
+  gravity.preferred_frame: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  binary.orbital_decay: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  binary.post_keplerian: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  freefall.self_gravity: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  gravity.constant_drift: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  orbit.anomalous_acceleration: {status: derived, module: modules/waves.py, note: "abstains; depends on the free function"}
+  gw.polarization_content: {status: derived, module: modules/waves.py, note: "abstains; scalar radiation by binaries not computed in the source"}
+  bh.shadow_diameter: {status: derived, module: modules/waves.py, note: "abstains; no strong-field solution in the source"}
+  gyro.precession: {status: derived, module: modules/waves.py, note: "abstains; not computed in the source"}
+  cosmo.primordial_spectrum: {status: derived, module: modules/waves.py, note: "abstains; amplitude and tilt are free inputs (p.4)"}
+claims:
+  source: "C. Skordis and T. Zlosnik, arXiv:2007.00082 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf); PDF pages are given in the entries, and the quotations on pp. 2, 3 and 5 were re-read against the file for this line.  'ftl: forbidden' is our reading, as its note says.  The Lambda-CDM figures in the notes (about 0.25 and 0.7) are not the paper's: they are round values of the status quo's shares as computed in docs/CLAIMS.md (24.8% and 70.5%)."
+  ftl: forbidden              # our reading: tensor modes travel at the speed of light (p.5); vector modes are massive, omega^2 = k^2 + M^2 (p.5); the scalar-mode speed depends on parameters and the source does not discuss causality
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # a classical field theory; the source mentions quantum corrections only to estimate a cutoff (p.5)
+  unseen:
+    - name: "a scalar field phi whose cosmological energy density scales as dust and takes the place of cold dark matter (p.3: 'the density is not (classically) predicted'); in Lambda-CDM terms about Omega_c ~ 0.25 of the budget"
+      share_of_energy_budget: null    # not predicted: set by an initial condition I_0 (p.3); the figure in the name is the fitted Lambda-CDM value, not the theory's
+    - name: "a unit timelike vector field A_mu (a preferred frame for gravity), with massive vector modes (p.5)"
+      share_of_energy_budget: null
+    - name: "a cosmological constant, 'a freely specifiable parameter, just as in Lambda-CDM' (p.2)"
+      share_of_energy_budget: null    # as fitted in Lambda-CDM, about 0.7; not a prediction of this theory
+  untested_predictions:
+    - "Beyond r_C ~ (r_M mu^-2)^(1/3) from an isolated mass the potential stops following the MOND law and oscillates (p.3).  Decided by: weak lensing of isolated galaxies beyond about 200 kpc; galaxies/lensing-rar-deprojected reaches 2 Mpc, and this row answers it in the limit mu -> 0, where the effect is absent."
+    - "The CMB temperature and polarization spectra and the matter power spectrum follow from the theory's own linear equations and match Planck 2018 and SDSS for some functions K(Q) (Figs. 1 and 2, p.4).  Decided by: a likelihood analysis with the theory's Boltzmann code; the spectra are figures in the paper and no eval here asks for them."
+    - "Vector perturbations of A_mu 'may lead to imprints on the B-mode CMB polarization signal' (p.5).  Decided by: B-mode measurements (LiteBIRD, Simons Observatory, CMB-S4)."
+    - "Galaxy clusters: 'the theory presented here has additional features warranting its separate testing with clusters' (p.5), where MOND alone needs extra mass.  Decided by: cluster mass profiles from lensing and X-rays computed in the theory; not done in the source."
+    - "How virialized objects in the MOND regime emerge from the linear density field 'is an open problem' (p.5).  Decided by: N-body simulations of the theory."
+references:
+  - "C. Skordis and T. Zlosnik, Phys. Rev. Lett. 127, 161302 (2021), arXiv:2007.00082: ~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf"
+  - "S. Boran et al., arXiv:1710.06168 (why TeVeS fails GW170817): ~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/crit__1710.06168.pdf"

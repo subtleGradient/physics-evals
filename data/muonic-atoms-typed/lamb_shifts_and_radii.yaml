@@ -1,0 +1,159 @@
+# Numbers typed by hand from PDFs in the owner's folder ~/Uploads/11_arxiv-subatomic-data-papers (2026-12-15,
+# context pk-proton).  Every entry gives file, PDF page, and the printed text it was read from.  Nothing here is
+# from memory.  'what' says whether the number is a MEASUREMENT, an ADJUSTMENT of measurements, or a THEORY value.
+# Evals read measurements and adjustments as targets or inputs; theory values are here so that parameters declared
+# in theory manifests, and the slope used in the evals' error model, can be re-read against a page.
+# Files (sha256 in PROVENANCE.md):
+#   codata2022 = CODATA-2022_2409.03787.pdf                       (Mohr, Newell, Taylor, Tiesinga, arXiv:2409.03787)
+#   antognini  = muonic-hydrogen_proton-structure_review_Antognini_2205.10076.pdf
+#   mainz      = proton-radius_Mainz-A1_PRL2010_1007.5076.pdf     (Bernauer et al., A1 collaboration)
+#   prad2      = proton-radius_PRad-II-proposal_with-PRad-results_2009.10510.pdf
+#   pohl2016   = deuteron-radius_atomic-D-spectroscopy_Pohl_1607.03165.pdf
+#   he3        = muonic-helium3_CREMA_2305.11679.pdf               (Schuhmann et al., CREMA, arXiv:2305.11679)
+
+lamb_shifts:          # measured E(2P1/2) - E(2S1/2) of muonic atoms, meV
+  muonic_hydrogen:
+    value_milli_ev: 202.3706
+    error_milli_ev: 0.0023
+    year: 2013
+    what: "MEASUREMENT (CREMA; laser spectroscopy of two 2S-2P3/2 hyperfine transitions, reduced to the Lamb shift with calculated 2P fine and hyperfine structure)"
+    file: codata2022
+    page: 21
+    where: "Table XIV, item C1: 'E_L^(exp)(muH)  202.3706(23) meV  1.1e-5  CREMA-13  Antognini et al. (2013)'"
+    also: "antognini p. 17, Eq. 37: 'E^exp_2P-2S(muH) = 202.3706 (19)stat (12)syst meV = 202.3706 (23)total meV'"
+  muonic_deuterium:
+    value_milli_ev: 202.8785
+    error_milli_ev: 0.0034
+    year: 2016
+    what: "MEASUREMENT (CREMA)"
+    file: codata2022
+    page: 21
+    where: "Table XIV, item C3: 'E_L^(exp)(muD)  202.8785(34) meV  1.7e-5  CREMA-16  Pohl et al. (2016)'"
+  muonic_helium3:
+    value_milli_ev: 1258.612
+    error_milli_ev: 0.086
+    year: 2023
+    what: "MEASUREMENT (CREMA; three 2S-2P transitions of the muonic helium-3 ion solved for the Lamb shift, the 2S hyperfine splitting and the 2P fine splitting, with calculated 2P hyperfine constants only)"
+    file: he3
+    page: 5
+    where: "Eq. (11): 'E_LS^exp = 1258.612(86) meV'"
+    also: "Eq. (14), p. 5, and abstract, p. 1: 'E_LS^exp = 1258.598(48)exp(3)theo meV', obtained by putting in the THEORY value of the 2P fine splitting (144.979(5) meV) instead of the measured one (144.958(114) meV); not used as the target because it contains a calculated interval"
+    convention: "the Lamb shift 'follows the convention of Pachucki et al.' (p. 5); in the other convention the 2P1/2 centroid is 'E(2P1/2) = E(2S1/2) + E_LS - 0.1298 meV' (Eq. 23, p. 7)"
+
+theory_coefficients:  # THEORY values: E_L = E_QED + C r^2 + E_NS (CODATA 2022, Sec. IV.A; from Pachucki et al. 2024)
+  proton:
+    e_qed_milli_ev: 206.0344
+    e_qed_error_milli_ev: 0.0003
+    c_milli_ev_per_fm2: -5.2259
+    e_ns_milli_ev: 0.0289
+    e_ns_error_milli_ev: 0.0025
+    what: "THEORY"
+    file: codata2022
+    page: 21
+    where: "Table XV, row p: '206.034 4(3)   -5.2259   0.0289(25)' (columns E_QED(X) meV, C_X meV fm^-2, E_NS(X) meV)"
+  deuteron:
+    e_qed_milli_ev: 228.7440
+    e_qed_error_milli_ev: 0.0003
+    c_milli_ev_per_fm2: -6.1074
+    e_ns_milli_ev: 1.7503
+    e_ns_error_milli_ev: 0.0200
+    what: "THEORY"
+    file: codata2022
+    page: 21
+    where: "Table XV, row d: '228.744 0(3)   -6.1074   1.7503(200)'"
+  helion:
+    e_qed_milli_ev: 1644.348
+    e_qed_error_milli_ev: 0.008
+    c_milli_ev_per_fm2: -103.383
+    e_ns_milli_ev: 15.499
+    e_ns_error_milli_ev: 0.378
+    what: "THEORY"
+    file: he3
+    page: 5
+    where: "Eq. (16): 'E_LS^th(r_h^2) = 1644.348(8) meV - 103.383 r_h^2 meV/fm^2 + 15.499(378) meV' (from its ref. [28], Pachucki et al.); the last term is 'dominated by the nuclear two- and three-photon exchange contributions'"
+  proton_review_2022:   # the same formula as split in the review; not read by any eval
+    uehling_milli_ev: 205.0074
+    radius_independent_milli_ev: 1.0153
+    hadronic_vp_milli_ev: 0.0114
+    hadronic_vp_error_milli_ev: 0.0003
+    finite_size_constant_milli_ev: 0.0006
+    finite_size_constant_error_milli_ev: 0.0001
+    finite_size_r2_milli_ev_per_fm2: -5.2275
+    finite_size_r2_error_milli_ev_per_fm2: 0.0010
+    two_photon_exchange_2s_micro_ev: -33
+    two_photon_exchange_2s_error_micro_ev: 2
+    radius_from_muonic_hydrogen_fm: 0.84099
+    radius_from_muonic_hydrogen_error_fm: 0.00036
+    what: "THEORY (and, last two lines, the radius the review extracts from the measurement with it)"
+    file: antognini
+    page: 17
+    where: "Eq. 38: 'E_2P-2S(muH) = [205.0074 (Uehling) + 1.0153 (r_p indep.) + 0.0114(3) (hVP) + 0.0006(1) - 5.2275(10) (r_p/fm)^2 (f.s. corr.) - E_2S^(2gamma) (2gamma exchange)] meV'; the sentence after it: 'Delta E_2S^(2gamma) = -33(2) micro-eV'; Eq. 39: 'r_p(muH) = 0.84099(12)sys(23)stat(3)hVP(8)f.s.(23)2gamma fm = 0.84099(36) fm'"
+
+electron_side_radii:  # rms charge radii from data with ELECTRONS only (no muonic atom), fm
+  proton_codata2022_electronic_spectroscopy:
+    value_fm: 0.8529
+    error_fm: 0.0043
+    year: 2022
+    what: "ADJUSTMENT (CODATA 2022 least-squares adjustment repeated without the muonic-atom data; hydrogen and deuterium transition frequencies, uncertainties expanded by 1.7; no electron scattering)"
+    file: codata2022
+    page: 22
+    where: "Table XVI, row 'r_p/fm', column 'No muonic atom data': '0.8529(43) [51e-4]' (column 'Complete': 0.840 75(64); column 'No electronic atom data': 0.840 60(66))"
+    misprint_in_source: "the running text of p. 3 prints the same value as '0.8529(13) [51 x 10^-4]'; the table's (43) is used: the relative uncertainty printed at BOTH places is 51e-4 (0.8529 x 51e-4 = 0.0043), and only (43) gives the '2.8 sigma' that the paper states twice (pp. 3 and 22) for the difference from the muonic 0.840 60(66): (0.8529 - 0.8406)/hypot(0.0043, 0.00066) = 2.83; with (13) it would be 8.4"
+  deuteron_codata2022_electronic_spectroscopy:
+    value_fm: 2.1326
+    error_fm: 0.0017
+    year: 2022
+    what: "ADJUSTMENT (same adjustment as the proton line above; correlated with it through the H-D isotope shift)"
+    file: codata2022
+    page: 22
+    where: "Table XVI, row 'r_d/fm', column 'No muonic atom data': '2.1326(17) [8.1e-4]'"
+  proton_codata2006:
+    value_fm: 0.8768
+    error_fm: 0.0069
+    year: 2006
+    what: "ADJUSTMENT (CODATA 2006, 'based mostly on atomic measurements'); a SECONDARY printing, the CODATA 2006 report is not on this machine"
+    file: mainz
+    page: 4
+    where: "'The electric radius is in complete agreement with the CODATA06 [20] value of 0.8768(69) fm based mostly on atomic measurements.'"
+  proton_mainz2010_scattering:
+    value_fm: 0.879
+    error_components_fm: [0.005, 0.004, 0.002, 0.004]
+    error_component_names: [stat, syst, model, group]
+    year: 2010
+    what: "MEASUREMENT (elastic electron-proton scattering, MAMI A1; radius = slope of the fitted electric form factor at zero momentum transfer)"
+    file: mainz
+    page: 1
+    where: "abstract: '<r_E^2>^(1/2) = 0.879(5)stat.(4)syst.(2)model(4)group fm'; repeated p. 4"
+  proton_codata2010:
+    value_fm: 0.8775
+    error_fm: 0.0051
+    year: 2010
+    what: "ADJUSTMENT (CODATA 2010: hydrogen and deuterium spectroscopy and electron scattering); a SECONDARY printing, the CODATA 2010 report is not on this machine"
+    file: pohl2016
+    page: 1
+    where: "Eq. (2): 'r_p(CODATA-2010) = 0.8775 (51) fm'"
+  proton_hydrogen_spectroscopy_2010:
+    value_fm: 0.8764
+    error_fm: 0.0089
+    year: 2010
+    what: "ADJUSTMENT (CODATA 2010 'Adjustment 8': hydrogen spectroscopy alone, no scattering, no deuterium); a SECONDARY printing"
+    file: pohl2016
+    page: 2
+    where: "Eq. (6): 'r_p(H spectr., CODATA) = 0.8764(89) fm'; repeated as Eq. (19), p. 5"
+  proton_prad2019_scattering:
+    value_fm: 0.831
+    error_components_fm: [0.007, 0.012]
+    error_component_names: [stat, syst]
+    year: 2019
+    what: "MEASUREMENT (elastic electron-proton scattering at very small angles, PRad at Jefferson Lab; radius from a rational (1,1) fit of the form factor); printed in the collaboration's proposal for PRad-II, the 2019 paper itself is not on this machine"
+    file: prad2
+    page: 5
+    where: "'r_p = 0.831 +- 0.007stat. +- 0.012syst. fm. The Rational (1,1) function describes the data very well'; also p. 2"
+  helion_sick2014_scattering:
+    value_fm: 1.973
+    error_fm: 0.014
+    year: 2014
+    what: "MEASUREMENT (world data on elastic electron-helium-3 scattering, analysed by Sick; radius = slope of the fitted charge form factor at zero momentum transfer); a SECONDARY printing, Sick's paper is not on this machine"
+    file: he3
+    page: 5
+    where: "text after Eq. (17): 'the previous best value from elastic electron-3He scattering of 1.973(14) fm [8]'; caption of Fig. 4, p. 5: 'The value of Sick of 1.973(14) fm [8] is from the world data on elastic electron scattering'; the label in the figure reads 'Sick 2014'"

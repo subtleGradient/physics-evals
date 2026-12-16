@@ -1,0 +1,26 @@
+# Numbers typed from S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, "Underground test
+# of gravity-related wave function collapse", arXiv:2111.13490v1 (26 Nov 2021)
+# (file: ~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/test__2111.13490.pdf; page numbers are PDF pages;
+# "SI" is the Supplementary Information inside the same PDF).
+# Typed by pk-limits on 2026-12-16 from the text layer of the PDF (pdftotext -layout); to be re-read by a reviewer.
+# The spectrum itself is a figure (Fig. 3, Fig. 4) and is not digitised.  Only numbers printed in the text are here.
+source_pdf_sha256: b98f3e8f432eb4ced64a65412c292b19a78cc5c04a070e671c0b453435dd7cd4
+region_of_interest_kev: {lo: 1000, hi: 3800, page: 12, where: "'in the energy range Delta E = (1000 - 3800) keV'; also p.13 (caption of Fig. 3) and SI p.34"}
+measured_counts: {value: 576, page: 13, where: "'the measured number zc = 576 events'; also SI p.34: 'zc = 576'"}
+simulated_background_counts: {value: 506, page: 13, where: "'The total number of simulated background counts within Delta E is zb = 506 events'; also SI Eq. (34), p.38"}
+background_agreement_percent: {value: 88, page: 12, where: "'The experimental and the MC simulated spectra agree to 88% in the energy range Delta E = (1000 - 3800) keV, whereas in the low energy region there are larger deviations. This is mostly due to the impossibility to perfectly account for the residual cosmic rays and the bremsstrahlung caused by 210Pb and its daughters in the massive lead shield'; repeated SI p.34 and p.38.  Not used in the error model; quoted in the eval"}
+live_time_days: {value: 62, page: 12, where: "'a data taking period of about 62 days (August 2014 and August 2015)'.  Not an input: it is inside signal_coefficient_m3"}
+signal_coefficient_m3:       # a of zs(R0) = a / R0^3: expected detected signal counts in the region of interest
+  value: 1.756e-29
+  page: 37
+  where: "SI Eq. (31): 'zs(R0) = ... = 1.756 x 10^-29 m^3 / R0^3 = a / R0^3'; the main text rounds it: 'a ~ 1.8 x 10^-29 m^3' (p.15, after Eq. 5)"
+emission_rate_formula:       # Eq. (4), p.8; SI Eq. (32), p.37 defines beta
+  text: "dGamma_t/domega = (2/3) G e^2 N^2 N_a / (pi^(3/2) epsilon_0 c^3 R0^3 omega); beta = 2 G e^2 / (3 pi^(3/2) epsilon_0 c^3); N the atomic number, N_a the number of atoms"
+  page: 8
+debye_waller_b_angstrom2: {value: 0.20, page: 17, where: "'<u^2> = B/8 pi^2, where B = 0.20 A^2 is the Debye-Waller factor for the Germanium crystal, cooled down at the liquid Nitrogen temperature'"}
+penrose_r0_printed_m: {value: 0.05e-10, page: 17, where: "'One obtains R0 = 0.05 x 10^-10 m'; also caption of Fig. 5, p.16.  NOT an input: the eval hands over B and a theory computes what it needs"}
+# NOT targets, kept for the check of the reduction:
+upper_point_total_counts_95: {value: 617, page: 31, where: "'which yields Lambda_c < 617' (Eq. 23 and the line after); SI p.39"}
+expected_background_with_offset: {value: 508, page: 38, where: "SI Eq. (35): 'Lambda_c(R0) = Lambda_s + Lambda_b = a/R0^3 + 508' (506 + 1 for each of the two Poisson expectations)"}
+printed_bound_r0_m: {value: 0.54e-10, probability: 0.95, page: 15, where: "Eq. (6): 'R0 > 0.54 x 10^-10 m with probability 0.95'"}
+detector: {text: "coaxial p-type high-purity germanium, 8.0 cm diameter, 8.0 cm length, active volume 375 cm^3; sample 62 kg of copper in Marinelli geometry; shield of electrolytic copper and lead; Gran Sasso underground laboratory", page: 10, where: "pp.10-11 and caption of Fig. 2; not inputs"}

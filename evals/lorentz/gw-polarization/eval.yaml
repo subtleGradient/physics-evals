@@ -66,3 +66,7 @@ theory_laden:
 status_quo_note: >
   Linearized general relativity: two transverse-traceless tensor polarizations and nothing else; all three
   outputs zero.
+year: 2026
+discovered: 2017
+discovered_note: "GW170814, the first three-detector event, tensor against pure vector or scalar (from memory)"
+sectors: [gravity]

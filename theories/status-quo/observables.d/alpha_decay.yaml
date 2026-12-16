@@ -1,0 +1,32 @@
+# Alpha decay (evals/radiation/alpha-decay-half-lives).  Owner: pk-radiation.
+# Two fitted numbers, both from theories/status-quo/derivations/alpha_decay_fit.py on the dev split.
+constants: [alpha, hbar, c, e, m_u]
+parameters:
+  - name: alpha_decay_r0_fm
+    value: 1.16
+    status: fitted
+    fitted_on: [radiation/alpha-decay-half-lives (dev split)]
+    note: >
+      radius parameter of the barrier, R = r0 (A_d^(1/3) + 4^(1/3)) fm; least squares in log10 of the
+      half-life over 74 dev nuclides: 1.1585, rms residual 0.359; written with two decimals (rms 0.360)
+  - name: alpha_decay_log10_scatter
+    value: 0.36
+    status: fitted
+    fitted_on: [radiation/alpha-decay-half-lives (dev split)]
+    note: >
+      rms residual of the fit above in log10 of the half-life; returned as the stated uncertainty.  It
+      stands for the formation probability of the alpha particle and the shape of the nuclear surface,
+      which the module does not compute.
+observables:
+  nucleus.alpha_half_life:
+    status: fitted
+    module: modules/alpha_decay.py
+    from: ["Schroedinger equation for the relative motion of alpha particle and daughter, WKB approximation (Gamow 1928; Gurney and Condon 1928)",
+           "Coulomb potential of a point daughter outside a sharp nuclear radius", "assault frequency v/2R", "formation probability one (assumed)"]
+    approximation: >
+      one-body barrier model: sharp radius, no nuclear potential tail, no deformation, no formation
+      factor, atomic Q used for the nuclei, decays to excited states not separated
+    note: >
+      half-life = ln 2 (2R/v) exp(G), G the WKB exponent in closed form (chain in the module).  The slope
+      of log T against Z/sqrt(Q) comes from alpha, hbar, c and the atomic mass unit; one radius parameter is
+      fitted.  Good to a factor of about 2.3 (0.36 in log10) over 32 decades; not a percent-level prediction.

@@ -1,0 +1,72 @@
+id: particle/neutrality-of-matter-sf6
+title: Is ordinary matter electrically neutral?  The charge of a sulphur hexafluoride molecule by an acoustic method (Legnaro 2011)
+question: >
+  A body is made of a stated number of protons, electrons and neutrons.  What is its net electric charge,
+  in units of the elementary charge?  The scored case is a molecule of SF6: 70 protons, 70 electrons,
+  76 neutrons.  If the proton's charge and the electron's charge did not cancel exactly, or if the neutron
+  carried a small charge, the molecule would carry the sum.
+observable: matter.net_charge
+inputs:
+  protons: number of protons in the body
+  electrons: number of electrons
+  neutrons: number of neutrons
+outputs:
+  net_charge_zepto_e:
+    unit: 1e-21 e
+    meaning: net electric charge of the body in units of 1e-21 elementary charges (protons x q_p + electrons x q_e + neutrons x q_n, divided by 1e-21 e)
+    prior: {kind: uniform, lo: -1.0e+6, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    A null test with a published value and error: the paper's epsilon_q = (-0.1 +- 1.1) x 10^-21 per nucleon,
+    times the 146 nucleons of the molecule: -15 +- 161 in units of 1e-21 e.  The paper's headline is a limit
+    (epsilon_q <~ 1e-21); the limit is not scored.  The prior is several times the charge the molecule would
+    have under the 1959 proposal that a charge excess drives the expansion of the universe (about 3e5).
+holdout_fraction: 0.0
+split_note: one experiment, one number
+selected_for: [lyttleton-bondi-1959]    # the builder knew its answer fails here
+probes_note: >
+  The inputs are whole numbers, which the jitter probe cannot scale, and the answer of a theory with exact
+  neutrality is zero whatever they are.  Off-grid questions are asked instead and not scored: the same
+  molecule with one electron removed (a theory that adds up charges answers 1e21), a helium atom, a
+  hydrogen atom, a free neutron.  There is no symmetry-breaking handle.
+data:
+  - path: data/bressi-2011-neutrality/bressi2011.yaml
+    sha256: 99e8d48c970e920b61ac9a9284f66f68017f13e27f8642a9dec7b3573b8b717c
+    source: typed from arXiv:1102.2766v2, pp.2 and 13; page and sentence of each number in the file
+    cite: "G. Bressi, G. Carugno, F. Della Valle, G. Galeazzi, G. Ruoso and G. Sartori, arXiv:1102.2766 (Phys. Rev. A 83, 052101 (2011), journal reference from memory)"
+theory_laden:
+  - "The published error rests on a cancellation.  The 36 determinations fall into two groups by the sign of
+    the bias voltage, with averages (+9.1 +- 1.4) and (-9.3 +- 1.6) x 10^-21: each is six standard deviations
+    from zero.  The authors attribute this to 'another spurious effect of unknown origin' that changes sign
+    with the excitation, and take the half-sum (p.13).  The error 1.1 x 10^-21 is the statistical error of
+    that half-sum; it assumes the spurious effect cancels exactly between the two polarities.  If it does
+    not, the true uncertainty is larger by an amount the paper does not estimate.  An alternative, NOT
+    used: half the difference of the two groups, 9.2 x 10^-21 per nucleon, as a systematic error (1340 in the
+    eval's units instead of 161).  That would be our number, not the paper's.  No verdict on this board
+    depends on the choice (zero passes and the Lyttleton-Bondi excess fails under both); a row predicting
+    between 3 x 10^-21 and 3 x 10^-20 per nucleon would depend on it."
+  - "What is measured is the charge of the molecule.  The paper's epsilon_q is that charge divided by the
+    146 nucleons, under the assumption that the proton-electron charge difference and the neutron's charge
+    are equal (charge conservation in neutron decay with a neutral antineutrino, p.2).  The eval undoes the
+    division and asks for the molecule's charge, which needs no such assumption."
+  - "The conversion from an acoustic signal to a charge uses the electric polarizability of SF6 as the
+    calibration and a model of the resonator's modes (the paper's Sections II-IV); the paper shows that an
+    earlier experiment of the same kind had misjudged the mode structure by a large factor."
+  - "A molecule is assumed to carry the charge of its constituents and nothing else (no charge on the
+    binding energy); and free charges in the gas (ions) are a background the method is built to separate
+    by their different dependence on the bias."
+  - "Who is favoured by this eval existing: the status quo and every theory with exact neutrality.  It was
+    added on 2026-12-16 as an exclusion test from a paper no eval used.  The builder knew that the row
+    lyttleton-bondi-1959 fails; it is named under selected_for."
+status_quo_note: >
+  The Standard Model: the hypercharges of one generation are fixed, up to one normalization, by the
+  cancellation of the gauge and gravitational anomalies; with the electron's charge as the unit the
+  proton's is +1 and the neutron's 0, exactly.  The molecule's charge is protons minus electrons = 0.
+  (With a right-handed neutrino that has a Dirac mass only, the anomalies leave room for a neutron charge;
+  see the status quo's module.)
+year: 2011
+discovered: 1925
+discovered_note: "Piccard and Kessler, gas escaping from an insulated vessel, the first null at 1e-20 of the elementary charge per molecule; the acoustic method from 1973 (Dylla and King), same era as 1960 onwards (from memory)"
+sectors: [particle]

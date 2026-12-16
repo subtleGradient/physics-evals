@@ -1,0 +1,64 @@
+id: mechanics/cavendish-earth-density-1798
+title: The mean density of the Earth from the attraction of lead spheres (Cavendish 1798), asked without the constant of gravitation
+question: >
+  At the surface of a planet of a given diameter a pendulum of a given length beats seconds.  Matter attracts
+  matter in the laboratory as the planet attracts the pendulum.  How many times denser than water is the
+  planet on average?  The constant of gravitation is not given: it is what the experiment measured.
+observable: gravity.body_mean_density
+year: 1798
+discovered: 1798
+discovered_note: "Cavendish; the scored measurement is the first in the laboratory (Maskelyne's mountain, 1774, gave 4.5) (from memory)"
+sectors: [gravity]
+inputs:
+  seconds_pendulum_length_m: length of the simple pendulum whose swing from one side to the other takes one second at the surface, m (so that surface gravity is pi^2 times this length per second squared)
+  body_mean_diameter_m: mean diameter of the body, m
+  water_density_kg_m3: density of water, the unit of the answer, kg/m^3
+outputs:
+  mean_density_over_water:
+    unit: "1"
+    meaning: mean density of the body divided by the density of water
+    prior: {kind: loguniform, lo: 0.1, hi: 100.0}
+forbidden_constants: [G]
+forbidden_note: >
+  The experiment is a measurement of the constant of gravitation: with surface gravity g and radius R given,
+  the mean density is 3 g / (4 pi G R).  A theory that takes G from experiment cannot be said to predict the
+  answer; one that implements this observable while consuming G is refused as circular (harness/run.py).
+  GM_sun and GM_earth are not forbidden: they are products with G and do not give a density without it.
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number, 5.448 +- 0.050 (0.9 percent), statistical.  The prior is three decades: from lighter than cork
+    to denser than anything known.
+probes:
+  jitter: {inputs: [seconds_pendulum_length_m, body_mean_diameter_m, water_density_kg_m3], rel: 0.01, cases: 1}
+probes_note: one made-up body (roughly the Moon) is asked and not scored
+holdout_fraction: 0.0
+selected_for: [newton-earth-density-guess]   # a row (pk-history's) added after this eval, knowing that Newton's "five or six times" brackets the result
+split_note: one number; nothing is held out and nothing may be fitted to it
+data:
+  - path: data/tabletop-originals/cavendish1798.yaml
+    sha256: 52a941ef5726e20b0af27fc62ddba440f7fb4cbdb8ee75e67378d47549c392d2
+    source: typed from the page images of the scan in the owner's uploads (printed pp. 509, 510, 520, 521); see data/tabletop-originals/PROVENANCE.md
+    cite: H. Cavendish, Phil. Trans. R. Soc. 88, 469 (1798)
+theory_laden:
+  - "Newton's law is assumed twice: the attraction of the lead weights on the balls is taken to follow the
+    inverse square of the distance at 9 inches, and the Earth to attract as if its mass were at its centre.
+    Cavendish raises the first himself (p.522) and tests it by varying the distance in four experiments.  A
+    theory in which gravity departs from the inverse square between 0.2 m and 6000 km is not tested cleanly."
+  - "Our reduction.  The target is the mean of the 29 densities of the concluding table, 5.448.  Cavendish
+    prints 5.48 as the mean for each of his two wires; the table gives 5.31 for the six results with the first
+    wire and 5.48 for the 23 with the second.  We use all 29 with equal weight, as the table stands."
+  - "Error model, fixed before any theory was run: the standard error of the mean over the 17 experiments (an
+    experiment's two or three results share a set-up and enter as their mean).  It is statistical only.
+    Cavendish's own statement is much wider: 'very unlikely' to be wrong by 1/14 of the whole.  He suspected
+    air currents from temperature differences; a bias from them common to all experiments is not modelled."
+  - "The unit.  'Water' is taken as 1000 kg/m^3; Cavendish weighed his lead in grains against a 'spherical foot
+    of water' without stating a temperature (a part in a thousand).  The inch and the foot are converted with
+    today's definitions."
+  - "Who is favoured by this eval existing: nobody on the board, as far as we know.  Every row takes the constant
+    of gravitation from experiment, and this experiment is the first of the series that fixed it.  The eval gives
+    a claimed derivation of G a place to be checked, against the original numbers."
+status_quo_note: >
+  Out of scope: the constant of gravitation is an input of general relativity and of Newtonian gravity.  With
+  the CODATA value (which is the refinement of this very experiment) the formula gives 5.509, 1.2 standard errors above Cavendish's mean; that is a statement about his accuracy and not a prediction.

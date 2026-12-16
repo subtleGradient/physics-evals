@@ -37,3 +37,19 @@ references:
   - "G. F. FitzGerald, 'On the electromagnetic theory of the reflection and refraction of light', Phil. Trans. R. Soc. 171, 691 (1880) (not on this machine; from memory)"
   - "J. Larmor, 'A dynamical theory of the electric and luminiferous medium', Phil. Trans. R. Soc. A 185, 719 (1894); 'Aether and Matter' (Cambridge, 1900) (not on this machine; from memory)"
   - "E. T. Whittaker, 'A History of the Theories of Aether and Electricity' (1910), chapters V and IX (not on this machine; from memory)"
+claims:
+  source: "our reading of MacCullagh (1839), FitzGerald (1880) and Larmor (1894, 1900), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "with Larmor's matter, made of strain centres of the same medium, moving bodies contract and clocks slow as in Lorentz's theory, which is stated for speeds below that of light (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a rotationally elastic medium that fills space, whose state of rest cannot be detected"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "gravity"
+    - "what the medium is made of and why it resists rotation and nothing else"
+  untested_predictions: []
+  untested_note: "none: its equations are Maxwell's in vacuum and its kinematics are Lorentz's; what it adds cannot be tested"

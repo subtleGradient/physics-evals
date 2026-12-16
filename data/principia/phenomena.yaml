@@ -1,0 +1,45 @@
+# Typed from Newton's Principia (Motte's translation of the third edition of 1726), Book III, Phenomena I, II and IV.
+# File: Uploads/19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm  (see PROVENANCE.md)
+# 'line' is the line of that .htm file; 'page' is the printed page marker [Pg N] that precedes it.
+# Fractions are kept as printed: [whole, numerator, denominator].  Decimal commas are written as points.
+jupiter:
+  page: 386
+  periods:            # "The periodic times of the satellites of Jupiter", lines 20157-20160; [days, hours, minutes, seconds]
+    - [1, 18, 27, 34]
+    - [3, 13, 13, 42]
+    - [7, 3, 42, 36]
+    - [16, 16, 32, 9]
+  unit: semi-diameters of Jupiter, as each observer took that semi-diameter
+  distances:          # "The distances of the satellites from Jupiter's centre", lines 20168-20200
+    borelli:            {line: 20176, values: [[5, 2, 3], [8, 2, 3], [14, 0, 1], [24, 2, 3]]}
+    townly_micrometer:  {line: 20184, values: [5.52, 8.78, 13.47, 24.72]}
+    cassini_telescope:  {line: 20190, values: [5, 8, 13, 23]}
+    cassini_eclipses:   {line: 20196, values: [[5, 2, 3], [9, 0, 1], [14, 23, 60], [25, 3, 10]]}
+  newton_from_periods:  {line: 20202, values: [5.667, 9.017, 14.384, 25.299], note: "Newton's own row 'From the periodic times'; not a measurement, not scored, kept for the record"}
+  pound:              # lines 20212-20219; greatest elongations at Jupiter's mean distance, [arcmin, arcsec]
+    page: 386
+    unit: arcseconds
+    satellites: [3, 4]
+    values: [[4, 42], [8, 16]]
+    note: "Only the third and fourth were measured; the text gives the first and second as 'found from the periodic times' (2' 56'' 47''' and 1' 51'' 6'''), so they are not data."
+saturn:
+  page: 387
+  periods:            # lines 20263-20267
+    - [1, 21, 18, 27]
+    - [2, 17, 41, 22]
+    - [4, 12, 25, 12]
+    - [15, 22, 41, 14]
+    - [79, 7, 48, 0]
+  unit: semi-diameters of Saturn's ring
+  distances:
+    cassini:            {line: 20277, values: [[1, 19, 20], [2, 1, 2], [3, 1, 2], [8, 0, 1], [24, 0, 1]]}
+  newton_from_periods:  {line: 20284, values: [1.93, 2.47, 3.45, 8, 23.35], note: "not a measurement, not scored"}
+planets:
+  page: 388
+  order: [saturn, jupiter, mars, earth, venus, mercury]
+  periods_days: [10759.275, 4332.514, 686.9785, 365.2565, 224.6176, 87.9692]   # lines 20375-20380
+  unit: hundred-thousandths of the Earth's mean distance from the Sun (the Earth is 100000 by definition)
+  distances:          # lines 20395-20435 (the table is split over pages 388 and 389)
+    kepler:     {line: 20395, values: [951000, 519650, 152350, 100000, 72400, 38806]}
+    boulliau:   {line: 20400, values: [954198, 522520, 152350, 100000, 72398, 38585]}
+  newton_from_periods: {line: 20405, values: [954006, 520096, 152369, 100000, 72333, 38710], note: "not a measurement, not scored"}

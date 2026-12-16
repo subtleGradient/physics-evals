@@ -35,3 +35,7 @@ theory_laden:
 status_quo_note: >
   Not predicted by the status quo: the status-quo theory does not implement this observable and shows as
   ABSTAIN.  The eval records who claims the number and how far off they are.
+year: 2022
+discovered: 1897
+discovered_note: "J. J. Thomson: the cathode-ray carrier is about a thousand times lighter per charge than the hydrogen ion; near 1/1800 within a few years (from memory)"
+sectors: [particle]

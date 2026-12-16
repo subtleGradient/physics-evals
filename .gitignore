@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .cache/
 .venv/
+.venv-eng/
 tools/landrun
 theories/_oracle/answers.json
 theories/_oracle/answers.d/

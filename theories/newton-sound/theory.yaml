@@ -23,3 +23,16 @@ observables:
 references:
   - "I. Newton, Philosophiae Naturalis Principia Mathematica (1687), Book II, Section VIII, Propositions 48-50"
   - "P. S. Laplace, Ann. Chim. Phys. 3 (1816) 238 (the correction)"
+claims:
+  source: "our reading of Newton, Principia (1687), Book II, Propositions 48 to 50, the reference of this manifest"
+  ftl: unspecified
+  ftl_note: "a statement about sound in an elastic fluid; nothing about light"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "everything but the speed of sound"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

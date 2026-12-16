@@ -23,3 +23,19 @@ observables:
 references:
   - "P. A. M. Dirac, The Quantum Theory of the Electron, Proc. R. Soc. A 117, 610 (1928)"
   - "W. Gordon, Z. Phys. 48, 11 (1928); C. G. Darwin, Proc. R. Soc. A 118, 654 (1928) (the exact Coulomb levels)"
+claims:
+  source: "our reading of P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928), the reference of this manifest; the remark on the filled sea is Dirac's of 1930 (from memory)"
+  ftl: forbidden
+  ftl_note: "a Lorentz-covariant wave equation (our reading); the Coulomb field of the nucleus is static in this row"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "the row is a one-electron equation"
+  unseen:
+    - name: "the negative-energy solutions of the equation (read by Dirac in 1930 as a filled sea, whose holes are positrons)"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "the Lamb shift and the anomalous magnetic moment (the field is not quantized)"
+    - "atoms with more than one electron"
+  untested_predictions:
+    - "For a point nucleus of charge above 137 the lowest level has no solution: decided, for real nuclei of finite size, by the spectra of the short-lived quasi-atoms formed when two very heavy ions collide (no clean measurement exists)"

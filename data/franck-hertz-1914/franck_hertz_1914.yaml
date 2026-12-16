@@ -1,0 +1,30 @@
+# J. Franck and G. Hertz, "Ueber Zusammenstoesse zwischen Elektronen und den Molekuelen des Quecksilberdampfes und die
+# Ionisierungsspannung desselben", Verhandlungen der Deutschen Physikalischen Gesellschaft 16, 457-467 (1914)
+# (read at the meeting of 24 April 1914; dated Berlin, 5 May 1914).
+# File: ~/Uploads/13_archive-org-original-classic-papers/1914_Franck-Hertz_VerhDPG-vol16_full-volume.pdf
+# Found with the OCR text beside it; every number below was then read on the page image (pdftoppm -r 80).
+# Decimals are printed with commas.
+maxima_spacing_volt:
+  # printed p.463 (PDF p.477): "Die Werte fuer den Abstand zweier benachbarter Maxima liegen saemtlich zwischen 4,8 und 5,0 Volt,
+  # so dass wir 4,9 Volt als den richtigsten Wert fuer die Ionisierungsspannung des Quecksilberdampfes ansehen koennen."
+  # (The values of the distance between two neighbouring maxima all lie between 4.8 and 5.0 volt, so that we may regard
+  #  4.9 volt as the most correct value for the ionization potential of mercury vapour.)
+  value: 4.9
+  range: [4.8, 5.0]
+  # printed p.467 (PDF p.481), summary, point 2: "Es wird ein Verfahren beschrieben, diese kritische Geschwindigkeit auf ein
+  # Zehntel Volt genau zu messen.  Sie ist gleich der Geschwindigkeit, die Elektronen besitzen, die 4,9 Volt durchlaufen haben."
+  # (A method is described to measure this critical speed to a tenth of a volt.  It equals the speed of electrons that
+  #  have fallen through 4.9 volt.)
+  accuracy_volt: 0.1
+not_scored:
+  # printed p.465 (PDF p.479): "Resonanzlinie des Quecksilberdampfes lambda = 253,6 uu ... Rechnet man das Produkt h nu fuer diese
+  # Frequenz aus, so erhaelt man die Energie, die ein Elektron besitzt, das 4,84 Volt durchlaufen hat."
+  resonance_line_wavelength_nm_as_printed: 253.6
+  authors_h_nu_in_volt: 4.84
+  # printed p.462 (PDF p.476): the glowing wire had 1.3 volt between its ends, which smears each drop over about 1.3 volt
+  filament_drop_volt: 1.3
+  # printed p.464 (PDF p.478): helium by the same method, "21 Volt", against their earlier 20,5 Volt; they give it no higher accuracy
+  helium_by_the_same_method_volt: 21
+  helium_earlier_value_volt: 20.5
+  # printed p.467, summary, point 4: the authors read 4.9 volt as the ionization potential of mercury vapour
+  authors_reading: "4,9 Volt die Ionisierungsspannung des Quecksilberdampfes waere"

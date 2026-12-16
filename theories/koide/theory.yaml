@@ -24,3 +24,18 @@ observables:
     note: the tau only, from the electron and muon masses the eval supplies; abstains for every other particle
 references:
   - "Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983); Phys. Rev. D 28, 252 (1983) (cited from memory, not on this machine)"
+claims:
+  source: "our reading of Y. Koide (1982, 1983), the reference of this manifest (cited there from memory)"
+  ftl: unspecified
+  ftl_note: "an empirical relation between three masses; no statement"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "assumed, not claimed: the row says nothing about the number of dimensions"
+  entanglement: unspecified
+  entanglement_note: "no statement"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "why the relation should hold: there is no accepted theory behind it"
+    - "every other mass and coupling"
+  untested_predictions:
+    - "The relation holds exactly for the pole masses: decided by a measurement of the tau mass several times more precise than the present one (threshold scans at an electron-positron collider)"

@@ -1,0 +1,108 @@
+name: swampland-quintessence
+version: "0.1"
+kind: alternative
+summary: >
+  One testable claim of the string programme, scored on its own: the de Sitter swampland conjecture of
+  Obied, Ooguri, Spodyneiko and Vafa (arXiv:1806.08362v3).  It says that a consistent quantum theory of
+  gravity allows no positive cosmological constant: the scalar potential obeys |grad V| >= c V with c "of
+  order 1 in Planck units" (Eq. 1.1, p.2), so dark energy must be a rolling field, and the paper says the
+  bound "lends support to quintessence models" (p.3).  The row takes the case that saturates the bound
+  with c read literally as 1: one field with V = V0 exp(-phi), integrated in a flat Friedmann universe
+  (modules/cosmology.py).  Omega_m and H0 are fitted by script, as for every cosmology row; the slope is
+  not fitted.  Result: chi2 115.3 on the seven counted evals it answers, against 118.0 for a cosmological
+  constant (slope 0) fitted the same way.  With the slope free the data prefer 0.77 (chi2 110.7, Delta
+  chi2 = -7.3 for one number); slopes from 0.5 to 0.9 are within Delta chi2 = 4 of that; sqrt(2), the
+  smallest value in the paper's table of string constructions (p.9), is excluded by Delta chi2 = +65.
+  Out of sample, the uncounted absolute-BAO eval disfavours the row (chi2 69 on 13).  The counted
+  cosmology cells are in-sample fits of two numbers.  Gravity, dynamics and the lorentz pack are general
+  relativity's, borrowed on the assumption, which the paper does not discuss, that the field does not
+  couple to matter.  The programme's other answers are the row string-theory.
+command: [python3, main.py]
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: potential_slope
+    value: 1
+    status: postulated
+    note: >
+      lambda = |dV/dphi| / V in reduced Planck units, taken equal to the conjecture's constant c, which the
+      paper gives only as "of order 1" (p.2, p.4); one is that read literally.  Not fitted.  The implementer
+      knew, from the paper itself (p.3), that 2018 data were said to require c below about 0.6, and did not
+      know what the board's data would say; derivations/fit_cosmology.out has the profile (best 0.77).
+  - name: Omega_m
+    value: 0.284
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: matter density parameter today; joint fit at slope 1 (derivations/fit_cosmology.py).  A cosmological constant fitted to the same evals gives 0.295.
+  - name: H0_km_s_mpc
+    value: 68.27
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: Hubble constant, km/s/Mpc; joint fit at slope 1.  The distance ladder is misfitted as in Lambda-CDM (chi2 26.7 on 4).
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes (arXiv:1807.06209, abstract); as in theories/status-quo.
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["|grad V| >= c V (Eq. 1.1), saturated by one field with V = V0 exp(-lambda phi), lambda = 1", "Klein-Gordon and Friedmann equations, flat space", "field frozen by Hubble friction at 1 + z = 1000"]
+    note: shape fixed by the slope (postulated) and Omega_m (fitted); the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    note: shape fixed by the slope (postulated) and Omega_m (fitted); the eval profiles the scale
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: [sound horizon of the photon-baryon plasma at the drag epoch]
+    note: the ruler is computed from T_cmb, N_eff, Omega_m, H0 and the baryon density and drag redshift given by the eval; not fitted on this eval
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0 and Omega_m fitted
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: one of the numbers the two parameters are fitted to
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, "photon number conserved (the field does not couple to light)"]
+    note: T(z) = T_cmb (1 + z), no parameter; the same answer as every metric theory's
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/cosmology.py
+    note: returns N_eff; the field is frozen and below 1e-8 of the energy at last scattering
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+claims:
+  source: "Obied, Ooguri, Spodyneiko and Vafa, arXiv:1806.08362v3 (pages in the notes); the single-field exponential case is the paper's own illustration (Eqs. 1.2-1.3), applied to today's universe by us"
+  ftl: forbidden
+  ftl_note: "our reading: an effective field theory of a scalar in general relativity"
+  dimensions: {space: 9, time: 1}
+  dimensions_note: "the conjecture is argued from compactifications of ten- and eleven-dimensional theories (Sec. 2, pp.4-9); the row itself uses only four"
+  entanglement: real
+  entanglement_note: "our reading: string theory is a quantum theory; the paper does not discuss it"
+  unseen:
+    - name: a scalar field rolling down its potential (the dark energy), with mass of the order of the Hubble rate
+      share_of_energy_budget: 0.716
+      note: "1 - Omega_m - Omega_r at the fitted values; the height of the potential is fitted, not predicted"
+    - name: cold dark matter
+      share_of_energy_budget: 0.236
+      note: "our reading, added 2026-12-15 after review (audit-rows-b): the paper does not discuss dark matter, but the row fits Omega_m = 0.284, about six times the baryons it uses, so it needs it.  Omega_m - Omega_b = 0.284 - 0.0480, with Omega_b = omega_b_h2 / h^2; H0 = 68.27 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
+    - name: six or seven compact dimensions, and a tower of light states that appears if the field moves more than about a Planck mass (p.3, footnote 1)
+      share_of_energy_budget: null
+  untested_predictions:
+    - "Dark energy is not constant: w = -0.84 today at slope 1 (w > -1 for any slope above zero).  Decided by the equation of state against redshift from BAO and supernovae (DESI, Euclid, Rubin).  On this board's data the slope is 0.77 with 0.5 to 0.9 inside Delta chi2 = 4; zero (a cosmological constant) is 7.3 higher."
+    - "A field this light should mediate a long-range force unless it is decoupled from matter, which the paper does not discuss.  Decided by tests of the universality of free fall (lorentz/free-fall-universality) once a coupling is stated."
+    - "No metastable de Sitter vacuum exists in string theory (pp.2-3).  A mathematical claim, contested within the programme; no measurement decides it directly."
+references:
+  - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, De Sitter space and the swampland, arXiv:1806.08362v3 (~/Uploads/04b_arxiv-quantum-gravity-programs/string-m-theory/src__1806.08362.pdf): Eq. (1.1) p.2; quintessence and Eqs. (1.2)-(1.3) p.3; c ~ O(1) p.4; Table 1 p.9"
+  - "theories/string-theory (the programme's other answers; not touched)"

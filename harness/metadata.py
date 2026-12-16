@@ -139,11 +139,14 @@ def file_literals(path, data):
         return None, None, 0.0
     text = data.decode("utf-8", "replace")
     if path.suffix == ".py":
+        # As it is run (harness/staging.py): without comments and docstrings, which the running row cannot read.
+        from . import staging
+        text = staging._canonical(path, data)
         in_strings, blob_bits = string_charges(python_strings(text))
         return language, python_literals(text) + in_strings, blob_bits
     if language == "data":
         return language, NUMBER.findall(text), 0.0
-    code = LINE_COMMENT.sub("", text)
+    code = text                                  # other languages are staged as written, comments included: charge them so
     strings = ["".join(groups) for groups in QUOTED.findall(code)]
     in_strings, blob_bits = string_charges(strings)
     return language, NUMBER.findall(QUOTED.sub(" ", code)) + in_strings, blob_bits
@@ -174,16 +177,21 @@ def analyse(manifest):
         languages[language] = languages.get(language, 0) + len(data)
         blob.append(data)
         literals += found
+    # Digits in the names of the files: the names are in the stage, so they are told too.
+    for _, relative in runtime_files(manifest):
+        literals += re.findall(r"\d{2,}", relative.as_posix())
+    # Program text in the manifest's command is source too (complexity.command_text).
+    from . import complexity, staging
+    for argument in complexity.command_text(manifest):
+        literals += NUMBER.findall(argument)
+    # Borrowed files: those the row is granted and staged with (harness/staging.py), the same list the charge is for.
     borrowed_bits = 0.0
-    from .theory import borrowed_files
-    for other in manifest.get("borrows", []):
-        try:
-            entries = borrowed_files(manifest, other)
-        except Exception:
-            continue
-        lent = [path for entry in entries for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
-                if path.is_file() and "__pycache__" not in path.parts]
-        for path in lent:
+    try:
+        granted = staging.plan(manifest)["borrowed"]
+    except Exception:
+        granted = {}
+    for other in sorted(granted):
+        for _, path in granted[other]:
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
@@ -199,8 +207,13 @@ def analyse(manifest):
             value = parameter["value"]
             text = repr(value) if isinstance(value, (int, float)) else str(value)
             numbers = NUMBER.findall(text) if not isinstance(value, (int, float)) else [text]
-            # A number costs its digits (at least one digit's worth); a word costs what it would take to spell it.
-            parameter_bits += sum(max(literal_bits(number), math.log2(10.0)) for number in numbers) if numbers else 8.0 * len(text) / 4.0
+            # A number costs its digits (at least one digit's worth).  A word costs six bits a character: what a
+            # string of letters and digits can carry, so that a value spelled in letters is no cheaper than in digits.
+            parameter_bits += sum(max(literal_bits(number), math.log2(10.0)) for number in numbers) if numbers else 6.0 * len(text)
+        # The name is handed to the theory with the value, so it can carry information too: every digit in it is
+        # charged as a digit, and what it has beyond 24 characters as text.
+        label = str(parameter.get("name", ""))
+        parameter_bits += math.log2(10.0) * sum(character.isdigit() for character in label) + 6.0 * max(0, len(label) - 24)
     return {
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,

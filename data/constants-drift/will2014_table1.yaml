@@ -1,0 +1,41 @@
+# Bounds on the variation of the fine-structure constant with cosmic time.
+# Typed 2026-12-16 from C. M. Will, "The Confrontation between General Relativity and Experiment",
+# arXiv:1403.7377v1.  PDF: Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/scalar-tensor-horndeski/rev__1403.7377.pdf
+# Read with pdftotext (Table 1 with -layout).  Nothing from memory, nothing from a figure.
+# A review: none of the papers that made the measurements (its refs. in brackets) is on this machine.
+# Machine check: python3 evals/lorentz/fine-structure-drift/check_typed_numbers.py
+source: arXiv:1403.7377v1
+table_where: "Table 1, p.15: 'Bounds on cosmological variation of fundamental constants of non-gravitational physics'; columns: Constant k, Limit on k-dot/k (yr^-1), Redshift, Method"
+fine_structure_constant:
+  - id: clock-comparisons
+    limit_per_yr: 1.3e-16
+    redshift: [0, 0]
+    method: "Clock comparisons [55, 164, 227]"
+    text: "p.15: strontium against caesium '< 6e-16 yr^-1' [55, 2008]; rubidium against caesium fountains '< 2.3e-16 yr^-1' [164, 2012]; two isotopes of dysprosium '< 1.3e-16 yr^-1' [227, 2013]"
+  - id: oklo-natural-reactor
+    limit_per_yr: 0.5e-16
+    redshift: [0.15, 0.15]
+    method: "Oklo Natural Reactor [91, 151, 293]"
+    text: "p.16: natural fission reactors 'around 1.8 billion years ago'; the capture cross-section of 149Sm then 'agrees with the modern value'; 'a bound on alpha-dot at the level of around 5e-17 yr^-1'"
+  - id: rhenium-187-meteorites
+    limit_per_yr: 3.4e-16
+    redshift: [0.45, 0.45]
+    method: "187Re decay in meteorites [287]"
+    text: "p.16: 'decay rates of 187Re in ancient meteorites (4.5 billion years old) gave the bound alpha-dot/alpha < 3.4e-16 yr^-1'"
+  - id: quasar-spectra-webb
+    value_per_yr: [6.4e-16, 1.4e-16]
+    redshift: [0.2, 3.7]
+    method: "Spectra in distant quasars [376, 271, 199]"
+    text: "p.16: 'Delta alpha/alpha = (-0.72 +- 0.18)e-5, corresponding to alpha-dot/alpha = (6.4 +- 1.4)e-16 yr^-1 (assuming a linear drift with time)'; absorption lines 'in the redshift range 0.5 < Z < 3.5' (the table prints 0.2 - 3.7)"
+  - id: quasar-spectra-others
+    limit_per_yr: 1.2e-16
+    value_per_yr: [-0.6e-16, 0.6e-16]
+    redshift: [0.4, 2.3]
+    method: "Spectra in distant quasars [344, 67, 302, 192, 229]"
+    text: "p.16: 'Measurements by other groups have so far failed to confirm this non-zero effect [344, 67, 302]; An analysis of Mg absorption systems in quasars at 0.4 < Z < 2.3 gave alpha-dot/alpha = (-0.6 +- 0.6)e-16 yr^-1 [344]'"
+hubble_constant_km_s_mpc: [73, 3]      # p.48: "H0 = 73 +- 3 km s^-1 Mpc^-1 = 7.4 x 10^-11 yr^-1"
+hubble_rate_per_yr: 7.4e-11            # same sentence
+# Also in Table 1, typed and not used by any eval:
+other_constants:
+  weak_interaction_constant: [{limit_per_yr: 1.0e-11, redshift: 0.15, method: "Oklo Natural Reactor [91]"}, {limit_per_yr: 5.0e-12, redshift: 1.0e+9, method: "Big Bang nucleosynthesis [246, 307]"}]
+  electron_proton_mass_ratio: [{limit_per_yr: 3.3e-15, redshift: 0, method: "Clock comparisons [55]"}, {limit_per_yr: 3.0e-15, redshift: [2.6, 3.0], method: "Spectra in distant quasars [183]"}]

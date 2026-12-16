@@ -26,3 +26,17 @@ observables:
 references:
   - "Milgrom 1983, as cited by Fienga & Minazzoli (the modified dynamics)"
   - "Fienga & Minazzoli, arXiv:2303.01821, Sec. 4.7, Eq. (163): mu g = g_N, with mu a function of g/a0"
+claims:
+  source: "our reading of Fienga and Minazzoli, arXiv:2303.01821, Sec. 4.7 (the reference of this manifest) and of Milgrom (1983) as cited there"
+  ftl: unspecified
+  ftl_note: "not a relativistic theory: an algebraic law for accelerations, silent about signals"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  unseen_note: "no dark matter; the row has no cosmology, so the zero is what it invokes, not what it explains"
+  unexplained:
+    - "the mass missing in clusters of galaxies, which the law reduces and does not remove (from memory)"
+    - "the expansion history and the acoustic peaks of the microwave background: the row has no cosmology"
+  untested_predictions: []
+  untested_note: "none is listed: its one prediction, an extra acceleration in the solar system, is the question of dynamics/solar-system-extra-acceleration, which decides against it"

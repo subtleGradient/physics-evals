@@ -1,0 +1,71 @@
+id: electromagnetism/photoelectric-millikan-1916
+title: Stopping potential of photoelectrons against the frequency of the light (Millikan 1916, sodium and lithium)
+question: >
+  Light of one spectral line falls on a freshly cut surface of an alkali metal in a vacuum, and the retarding
+  potential that just stops the fastest electrons it ejects is found.  The light is changed to another line and
+  the potential is found again.  By how many volts do the two stopping potentials differ?
+observable: photoelectric.stopping_potential_difference
+year: 1916
+discovered: 1916
+discovered_note: "Millikan's straight line of stopping potential against frequency; Lenard 1902 was qualitative, Hughes and Richardson and Compton 1912 rougher (from memory)"
+sectors: [electromagnetism, quantum]
+inputs:
+  metal: the illuminated metal (a label; "sodium" or "lithium")
+  reference_wavelength_angstrom: wavelength in air of the first line, angstrom
+  wavelength_angstrom: wavelength in air of the second line, angstrom
+outputs:
+  stopping_potential_difference_v:
+    unit: V
+    meaning: >
+      stopping potential with the second line minus stopping potential with the first; positive when the
+      second line needs the larger retarding potential.  The contact potential between the metal and the
+      collector is the same for both lines and drops out.
+    prior: {kind: uniform, lo: -10.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Errors as Millikan states them, with one choice of ours for Table II (see theory_laden).  The prior spans
+    ten volts either way: a naive guess could put the whole energy of a few-volt electron on either side.
+probes:
+  jitter: {inputs: [wavelength_angstrom, reference_wavelength_angstrom], rel: 0.01, cases: 4}
+probes_note: >
+  Two other wavelengths on sodium and one other metal are asked and not scored.
+holdout_fraction: 0.0
+split_note: six numbers that all measure one slope; nothing is held out and nothing may be fitted to them
+data:
+  - path: data/tabletop-originals/millikan1916.yaml
+    sha256: 015c8970441e00114b9e4ec32808de43ed1bf39a13ce4d5c1ce01a92b8d29025
+    source: typed from the page images of the scan in the owner's uploads (printed pp. 374-376); see data/tabletop-originals/PROVENANCE.md
+    cite: R. A. Millikan, Phys. Rev. 7, 355 (1916)
+theory_laden:
+  - "What was measured.  Millikan measured photocurrents against retarding potential for each line, found the
+    potential at which the current vanishes, and printed the slope of that potential against frequency.  The
+    cases here multiply each printed slope by the frequency difference of the two lines it was taken between
+    (for the Fig. 5 and lithium cases: the extreme lines of the set).  The straight line is his finding, and
+    the reduction to a slope assumes it."
+  - "Where the current vanishes is a judgement.  Millikan extrapolates the foot of each current curve and, for
+    lithium, decided beforehand to ignore deflections under 3 mm.  Stray light of shorter wavelength lengthens
+    the foot; he filtered for it.  A theory in which there is no sharp maximum energy would contest the
+    extrapolation."
+  - "Error model.  Fig. 5: his 'maximum uncertainty' of 0.5 percent is used as one standard deviation.  Table II:
+    he prints that the uncertainties 'range from 1 per cent. to 4 per cent.' without assigning them to rows, so
+    every row gets 2.5 percent, the middle of the range, chosen before any theory was run; the scatter of the
+    nine rows about their mean is 2.1 percent.  Rows taken with the same line are averaged into one case
+    (four rows with 3126 A, two with 3650, two with 4047, one with 2535), with 2.5 percent over the square root
+    of their number.  Lithium: 1 percent, as printed.  The six cases are scored as independent; they share the
+    potentiometer, the wavelength scale and, for sodium, the tube."
+  - "Lithium is converted.  The paper prints h for lithium, computed with Millikan's own value of the electron
+    charge, which was 0.6 percent low.  The eval converts it back to a slope in volts per hertz with the pair he
+    prints for sodium on the same page, so his charge cancels."
+  - "Frequencies are c over the printed air wavelengths, with today's c."
+  - "Who is favoured by this eval existing: any theory with light quanta of energy h times frequency (Einstein
+    1905), and no theory without them.  The eval was added knowing that the wave theory fails it.  No row other than
+    the reference row was known to pass, so selected_for is empty."
+status_quo_note: >
+  Energy conservation for one quantum: the fastest electron leaves with h nu minus the work of escape, so the
+  stopping potential changes by (h/e) times the change of frequency, 4.1357e-15 V/Hz, whatever the metal.
+  Millikan's slopes are 4.124, 4.131 (mean of nine) and, for lithium, 4.137 in the same unit.
+# Added by the lead at integration: the row relativistic-light-quanta (a part of the status quo, written the same
+# evening for the radiation pack) answers this eval with the status quo's numbers, which were known to pass.
+selected_for: [relativistic-light-quanta]

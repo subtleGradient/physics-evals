@@ -1,0 +1,39 @@
+name: gamow-1967-varying-charge
+version: "0.1"
+kind: historical
+summary: >
+  George Gamow's 1967 variant of Dirac's large-numbers hypothesis: the coincidence between the ratio of
+  electric to gravitational forces in the hydrogen atom and the age of the universe in atomic units is kept
+  true at all times not by a weakening G (Dirac) but by an elementary charge whose square grows in
+  proportion to the age.  The fine-structure constant then grows by one part in the age of the universe per
+  year, about 1e-10.  It was refuted within months from the spectra of distant radio galaxies and from
+  nuclear and geological evidence; the measurements of lorentz/fine-structure-drift are a million times
+  below it.  Kept as the foil that shows the eval measures a drift and not merely its absence.  The history
+  is recalled from memory: neither Dirac's nor Gamow's paper is on this machine.  It answers one
+  observable and is out of scope everywhere else (it says nothing else that differs from the physics of
+  1967).
+command: [python3, main.py]
+constants: [pc, julian_year]
+parameters: []
+observables:
+  constants.alpha_drift:
+    status: derived
+    module: modules/drift.py
+    from: ["e^2 proportional to the age of the universe (Gamow 1967; from memory)", "hbar and c constant", "age = 1/H0 (the order of magnitude the hypothesis uses; our choice of the factor)"]
+    note: >
+      +H0, about 7.5e-11 per year, at every epoch.  The factor between the age and the Hubble time is not
+      fixed by the hypothesis; with 2/(3 H0) the rate is 1.5 times larger.
+references:
+  - "G. Gamow, 'Electricity, Gravity, and Cosmology', Phys. Rev. Lett. 19, 759 (1967) (from memory, not on this machine)"
+  - "P. A. M. Dirac, 'The Cosmological Constants', Nature 139, 323 (1937) (from memory, not on this machine)"
+  - "F. J. Dyson, Phys. Rev. Lett. 19, 1291 (1967); J. N. Bahcall and M. Schmidt, Phys. Rev. Lett. 19, 1294 (1967): the refutations (from memory, not on this machine)"
+  - "C. M. Will, arXiv:1403.7377, p.48: 'Where G does change with cosmic evolution, its rate of variation should be of the order of the expansion rate of the universe' (on this machine; the same scale for G)"
+claims:
+  source: "our reading, from memory of Gamow's 1967 letter; no file on this machine"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions:
+    - "None that is untested: the growth of the elementary charge is what lorentz/fine-structure-drift measures, and it is excluded by a factor of about a million."

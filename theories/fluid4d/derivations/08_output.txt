@@ -1,0 +1,27 @@
+135 galaxies read; redshift 0.60 to 2.53; a0 of this model 8.939e-11 m/s^2
+bound: log10(v_max / v_f) >= 0, v_f = (G M_bar a0)^(1/4); one-galaxy error on v_f from the masses alone: 0.0375 dex
+
+a0 from Lambda, constant (this model)
+    bin               n  median margin  below bound  below by > 2 sigma  lowest margin
+    z < 1.2          65         +0.203            2                   0         -0.013
+    1.2 < z < 1.9    24         +0.161            1                   0         -0.021
+    z > 1.9          46         +0.164            2                   0         -0.019
+    all             135         +0.186            5                   0         -0.021
+
+a0 = c H(z) / 2 pi (the other candidate of the 1-bit choice)
+    bin               n  median margin  below bound  below by > 2 sigma  lowest margin
+    z < 1.2          65         +0.133            7                   2         -0.089
+    1.2 < z < 1.9    24         +0.057            4                   2         -0.126
+    z > 1.9          46         +0.016           21                  11         -0.166
+    all             135         +0.069           32                  15         -0.166
+
+a0 = c H0 / 2 pi / (1 + z) (asymmetric-tensor as registered, PR-002)
+    bin               n  median margin  below bound  below by > 2 sigma  lowest margin
+    z < 1.2          65         +0.244            0                   0         +0.041
+    1.2 < z < 1.9    24         +0.238            0                   0         +0.057
+    z > 1.9          46         +0.270            0                   0         +0.089
+    all             135         +0.245            0                   0         +0.041
+
+Reading.  'margin' is log10 of the tabulated speed over the least speed the law allows for that baryonic mass.
+A law whose bound is violated by many galaxies, by more than the mass errors, is contradicted by this table;
+a law whose bound is met is not thereby confirmed, since any size of disc can raise v_max above v_f.

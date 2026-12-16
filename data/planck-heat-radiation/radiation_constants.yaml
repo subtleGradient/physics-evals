@@ -1,0 +1,51 @@
+# Typed from M. Planck, The Theory of Heat Radiation, tr. M. Masius (1914) of the second German edition (1913).
+# File: Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf  (see PROVENANCE.md)
+# 'pdf_page' is the page of the PDF file; 'printed_page' the page number printed in the running head.
+stefan_boltzmann:            # every determination of the constant of total radiation that the book prints
+  - id: kurlbaum_1898
+    printed: "S100 - S0 = 0.0731 watt/cm^2 = 7.31 x 10^5 erg/(cm^2 sec)   (eq. 79);  a = 7.061 x 10^-15 erg/(cm^3 degree^4)"
+    net_emission_100C_minus_0C_w_cm2: 0.0731
+    a_erg_cm3_deg4: 7.061e-15
+    pdf_page: [88, 89]
+    printed_page: [74, 75]
+    note: "F. Kurlbaum, Wied. Annalen 65, p. 759, 1898 (footnote 4).  Superseded by the next entry."
+  - id: kurlbaum_corrected_1912
+    printed: "Recently Kurlbaum has increased the value measured by him by 2.5 per cent., on account of the bolometer used being not perfectly black, whence it follows that a = 7.24 . 10^-15"
+    increase_percent: 2.5
+    a_erg_cm3_deg4: 7.24e-15
+    pdf_page: 89
+    printed_page: 75
+  - id: berlin_july_1912
+    printed: "ac/4 = sigma = 5.46 . 10^-12 watt/(cm^2 degree^4)   ...   a = 7.28 . 10^-15"
+    sigma_w_cm2_deg4: 5.46e-12
+    a_erg_cm3_deg4: 7.28e-15
+    pdf_page: [89, 90]
+    printed_page: [75, 76]
+    note: "'the most recent determination made in the physical laboratory of the University of Berlin' (private information from H. Rubens, July 1912; W. H. Westphal)"
+  - id: westphal_final_nov_1912
+    printed: "the value given above (79) has been replaced by a = 7.39 . 10^-15, obtained from sigma = ac/4 = 5.54 . 10^-5.  This is the final result of the newest measurements made by W. Westphal"
+    sigma_erg_cm2_s_deg4: 5.54e-5
+    a_erg_cm3_deg4: 7.39e-15
+    pdf_page: 217
+    printed_page: 203
+    note: "footnote to Sec. 162; the value the book uses to compute h and k"
+  - remark_printed: "Thus it was measured by Fery, Bauer and Moulin, Valentiner, Fery and Drecq, Shakespear, Gerlach, with in some cases very divergent results, so that a mean value may hardly be formed."
+    pdf_page: 89
+    note: "no numbers are given for these"
+temperatures_used_by_planck: {hot_k: 373, cold_k: 273}     # "S100 - S0 = (ac/4)(373^4 - 273^4)", pdf page 89
+displacement_constant:       # lambda_max T = b  (eq. 109-110)
+  - id: lummer_pringsheim
+    printed: "b = 0.294 cm degree   (110)"
+    b_cm_deg: 0.294
+    pdf_page: 116
+    printed_page: 102
+  - id: paschen
+    printed: "Paschen has found a slightly smaller value, about 0.292."
+    b_cm_deg: 0.292
+    pdf_page: 116
+    printed_page: 102
+not_scored:
+  planck_computed_b_cm_deg: 0.289        # eq. (291), pdf page 217: from c2 = 1.436 and beta = 4.9651; a computed value
+  second_radiation_constant_c2_cm_deg: 1.436   # eq. (277), pdf page 213: "approximately", Reichsanstalt, private information from Warburg
+  planck_h_erg_s: 6.415e-27              # eq. (293), pdf page 217-218; derived from the numbers above
+  planck_k_erg_deg: 1.34e-16

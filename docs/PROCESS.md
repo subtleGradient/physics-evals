@@ -30,6 +30,18 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
    worse than the text says they deserve, and which words had to be guessed. The reviewer of
    step 5 knows too much to do this.
 
+## Before every full run
+
+Run `tools/pre_run_sync.sh`. A new eval, or a new module of `theories/status-quo`, makes the generated files stale:
+the borrowed and out-of-scope lists of the parts of the status quo and of `_patchwork` with [PARTS.md](PARTS.md), the
+generated scope and borrowed lists of the rows that have a `derivations/scope.py`, `sync_out_of_scope.py`,
+`sync_borrowed.py` or `sync.py` (with a `cut.yaml`), the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script
+regenerates them in order and exits non-zero if a generator or its check fails, if a module of the status quo is in
+no part (assign it in the table `CUT` of `theories/general-relativity/derivations/sync_from_status_quo.py`, or list it
+there under `NO_SINGLE_PART` with what it needs), if an eval directory is not named in its pack's `README.md` (`tools/check_pack_readmes.py`; the row is added by hand), or if a generated file changed and is not committed. A full run
+made with stale lists shows "not implemented" where a row has an answer or a reason, and the board then misstates
+what the row says.
+
 ## What counts as progress
 
 Not "does it pass everything". For each theory, per commit:
@@ -95,3 +107,21 @@ that removes a knob at no cost.
   reported under both treatments. Findings are checked like everything else: in the second
   review the reviewer got a direction wrong once and overstated a result once, and corrected
   both himself.
+- A row is run from the text it is charged for and can read nothing else of the repository
+  (`harness/staging.py`, third session). A reviewer is asked to game every new measure
+  before it is shown on the page, and the tricks that worked are kept as tests
+  (`tests/test_gaming.py`).
+- No parameter is fitted on a cell the row answers with `stated: false` (an inference the
+  authors did not make). The third session found one: a rival cosmology fitted jointly to a
+  comparison its authors disclaim, which put its own stated answers in tension.
+- When one survey has two published reductions that disagree, neither is counted; both are
+  shown, and every row is told which it fails.
+- A reviewer who can work out what a row's cell will read before the row is written says so
+  first; the rule for that cell is then fixed before the number exists.
+- The reference row is never `selected_for`: every textbook eval was added knowing the
+  textbook answer. That is said once, here and on the page, instead of on every cell.
+- Helpers run partial runs with `--no-board`; only the lead builds the page, and never while a
+  helper's script is editing a row in place.
+- In a shared working tree nobody runs `git revert HEAD`, `git add -A` or `commit -a`:
+  HEAD may be someone else's commit.
+- Dates in `discovered` are from memory unless a file on the machine states them, and say so.

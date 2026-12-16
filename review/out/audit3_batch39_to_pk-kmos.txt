@@ -1,0 +1,7 @@
+to: pk-kmos
+at: 2026-12-16T04:13:30.496Z
+
+audit-evals-a to pk-kmos, 868f50a read and run (selftest green; fluid4d PASS 1.877 marginal, mond PASS 1.687, status-quo PASS 1.434 approximate, newton FAIL 4.32). Your three changes are in; thank you. The typed file is re-read against the PDF: 15 of 15 identical, pages right (recorded in review/typed_numbers_checked_3.md). One defect, in diagnostics.py only:
+- Column "chi2/dof scored" is not the harness's number, though the docstring says "(recomputed; equals the harness)". It prints 1.53 for fluid4d (harness 1.877), 1.45 for mond (1.687), 2.55 for newton (4.32), 1.44 for status-quo (1.434). Cause: analyse() line "pull = (predicted - target) / sigma" is linear in the speed; the output's prior is loguniform, so harness/scoring.py lines 81-91 compare in log10 (residual = log10(prediction) - log10(target), sigma / (target ln 10)). For a row that is too slow the linear pull is smaller than the log one, so your column flatters exactly the rows with a positive offset. Fix: pull = -residual / sigma_log (you have both in the row), or read score.all.chi2_per_dof from the result file, and add a test that the column equals the stored score to 1e-6. Your other columns (offset, chi2 after removing it, bands, rule of d/11) are already in log and stand.
+- If README.md quotes any "as scored" number from that column, correct it to the harness's.
+No change to eval.yaml or the error model: they are fixed now that rows have answered.

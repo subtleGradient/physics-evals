@@ -1,0 +1,52 @@
+# Quantum foundations pack (0.2): the model's own answer to the Bell tests.  It is a local model and it FAILS.
+# The reading of the manuscripts that leads to it is in modules/quantum.py; nothing is borrowed.
+observables:
+  bell.correlations:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "Q1 deterministic eigenstates at a measuring boundary"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926
+      - "Q2 an entangled pair is one continuous structure with a shared orientation; Q3 its claim of contextual boundaries cannot act across a space-like separation, because every disturbance of the medium travels at c or slower"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2267
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      E = -V (1 - 2 |theta|/pi) with theta the relative angle on the sphere: Bell's linear local model, obtained here
+      from the model's own statements, so the numbers equal those of theories/local-hidden-variables.  The manuscripts
+      assert that the model reproduces the quantum correlations (P#L2267, in the section labelled a roadmap) and
+      print no formula that gives a number; 'stated: false' marks that this answer is our consequence, not the
+      author's.  A contrast V <= 1 and an axis offset are taken from the calibration sample, as by every row.
+  bell.ch_ratio:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "Q1, Q2; the state a|HH> + b|VV> read as pairs that are both horizontal (a^2) or both vertical (b^2)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2267
+    note: >
+      The reading of a non-maximally entangled state as a mixture of orientations is ours: a model of orientations
+      has no amplitudes for pairs.  Any local reading gives R <= 1; this one gives about 0.6.
+  bell.correlation_scan:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "Q1, Q2, Q3 as for bell.correlations"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2267
+    note: >
+      The linear correlation against the bias voltage; the orientations at zero bias, the rotation per volt and the
+      contrast (five numbers) are taken from the calibration rows, with the four phases constrained to one
+      orientation per station and switch position, which is what makes the model local.
+  ghz.fourth_correlation:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "Q1, Q3: each particle arrives with a definite result for either measurement, independent of what is measured on the others"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      The relation every local model obeys, <d> >= <a> + <b> + <c> - 2; the fork answers its lower end.  The same
+      answer as theories/local-hidden-variables.

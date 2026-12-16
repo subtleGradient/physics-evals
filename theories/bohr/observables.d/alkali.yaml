@@ -1,0 +1,13 @@
+# The valence levels of sodium (evals/atomic/sodium-term-values).  Owner: pk-atomic2b.  Additive; no parameters.
+constants: [alpha, m_e, m_u, c, e]
+observables:
+  atom.valence_term_value:
+    status: postulated
+    module: modules/alkali.py
+    from: [Coulomb attraction, quantized angular momentum, "the valence electron moves around the nucleus screened completely by the core electrons"]
+    note: >
+      Ry (Z - N_core)^2 / n^2, the same rule this row uses for the excited levels of two-electron atoms.  Bohr's paper of
+      1913 makes the argument for orbits large compared with the rest of the atom (it is his explanation of why Rydberg's
+      constant is universal; recalled from memory) and does not claim it for the lowest levels; applying it to every
+      level is our step.  The eval names this row under selected_for: the failure at low l was known.
+    stated: false

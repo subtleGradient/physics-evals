@@ -19,3 +19,18 @@ observables:
       among states of equal mass has no observable meaning (the rule the eval fixed before it was run)
 references:
   - "S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967) (cited from memory, not on this machine)"
+claims:
+  source: "our reading of S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967), the reference of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "fields at spacelike separation commute"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity, so no share of the energy budget is assigned to anything"
+  untested_predictions:
+    - "Lepton number is conserved exactly, so neutrinoless double beta decay never happens: decided against it by one observed decay in the tonne-scale searches"
+  untested_note: "its other statement, that neutrinos do not oscillate, is tested on this board and fails"

@@ -1,0 +1,20 @@
+# P7 in the laboratory (eval gravity/short-range-inverse-square, counted).  The row's own calculation, stated in
+# the README before the first run (commit effc633).  The R^2 term of P7 has a scalar mode that adds a Yukawa
+# term of strength 1/3 to Newton's potential; its range follows from the e-folds N behind the tilt and the
+# radiation density today, with no new parameter: 6.0e-29 m for N = 55, 1.3e-24 m to 2.7e-33 m for N = 50
+# to 60.  Uses efolds, efolds_spread, H0_km_s_mpc and N_eff of cosmology.yaml and the constants below.
+constants: [c, G, k_B, hbar, pc, T_cmb]
+observables:
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/short_range.py
+    from: ["P7: the scalar of the R^2 term adds a Yukawa term of strength 1/3 to Newton's potential (five steps written out in the module; the known result of Stelle 1978 for every R^2 action, not this row's discovery)",
+           "P7: the same scalar drives inflation, and its mass sets the expansion rate on the plateau, H = M c / 2 (Starobinsky's potential; its height is taken from memory, not rederived here)",
+           "the e-folds N between the exit of the scale 0.05/Mpc and the end of inflation (postulated, the number behind the tilt)",
+           "ASSUMED: the medium reheats at once into the radiation seen today (T_cmb, N_eff), which dilutes as a^-4"]
+    note: >
+      0 at every range asked: the term's range is 6.0e-29 m, 24 orders of magnitude below the 38.6 and 56
+      micrometres of the eval (19 orders at N = 50, where the term at 38.6 micrometres is of order
+      exp(-3e19)).  Identical to the status quo's answer and not distinguishable from it on any bench: a
+      pass by distance, not a test.  The verdict does not depend on the 1/3.  The module answers 1/3 when
+      asked at a range below its own; the returned uncertainty is the change of the answer at N - 5.

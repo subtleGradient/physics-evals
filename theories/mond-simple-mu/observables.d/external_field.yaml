@@ -1,0 +1,26 @@
+# The simple interpolating function in the Galaxy's field (evals dynamics/saturn-external-field-quadrupole, counted, and
+# galaxies/wide-binaries-banik2024, galaxies/wide-binaries-chae2023, both disputed and not counted).
+# Additive fragment (fixer-2, session 3, at the reviewer's request).  The existing parameter a0_m_s2 is used unchanged.
+borrows: {mond: [modules/external_field.py, modules/solar_quadrupole.py]}
+observables:
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/external_field.py
+    borrows: mond
+    from: ["the QUMOND field equation (Milgrom 2010), adopted as the field equation behind the row's algebraic law, as theories/mond does",
+           "Milgrom's expression for the quadrupole in QUMOND, as printed in Hees et al. 2016, arXiv:1510.01369, Eqs. 10-12; taken over (mond's module), not re-derived",
+           "this row's interpolating function nu(y) = 1/2 + sqrt(1/4 + 1/y) and its a0"]
+    note: >
+      mond's double integral run with the simple function.  The paper's Tables 2 and B1 print no row for this
+      function (they start at nu_2); the integral is checked on nu_2 against Table B1.
+  binary.internal_acceleration_ratio:
+    status: postulated
+    module: modules/external_field.py
+    borrows: mond
+    from: ["the QUMOND field equation, as above",
+           "Gauss's theorem on a sphere about the binary (the chain is in mond's module)",
+           "this row's interpolating function and its a0"]
+    note: >
+      mond's flux integral run with the simple function.  Banik et al. (arXiv:2311.03436, Table 4) print the QUMOND
+      boost for the simple function at their own a0 and external field; theories/mond/derivations/check_external_field.py
+      reproduces that entry with the same code.

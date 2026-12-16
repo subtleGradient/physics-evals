@@ -1,0 +1,35 @@
+name: inverse-distance-attraction
+version: "0.1"
+kind: historical
+summary: >
+  Newton's laws of motion with an attraction that falls as the first power of the distance instead of the
+  square.  It is the alternative Newton lists beside the true one (Principia, Book I, Prop. IV, Cor. 5: periodic
+  times as the radii, forces reciprocally as the radii), and it is how Kepler described the Sun's moving virtue
+  (spreading in the plane of the orbits and weakening as the distance; Astronomia Nova, 1609, cited from memory).
+  Nobody defended it after 1687.  Kept as the foil that the two gravitational evals of the mechanics pack must
+  reject: it shows that the tables measure the exponent of the law and not merely that an attraction exists.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading; a foil built in this repository, with no author to cite for 'ftl: allowed' (action at a distance with no delay, as this repository reads Newton's own theory).  The law's consequence for the periodic times is checked against a file here (Principia, Book I, Prop. IV, Cor. 5: the file and lines of this manifest's reference).  Book I, Prop. XLV is in the same file; what its rule gives for a 1/r attraction was not worked out from the file for this line."
+  ftl: allowed                # our reading: action at a distance with no delay, as in Newton's theory
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions:
+    - "Orbits in a 1/r attraction do not close: the line of apsides turns by a large angle each revolution (Principia, Book I, Prop. XLV gives the rule); decided by the fixed aphelia of the planets."
+observables:
+  orbit.distance_from_period:
+    status: derived
+    module: modules/mechanics.py
+    from: [second law of motion, "attraction reciprocally as the distance", "uniform circular motion (Principia, Book I, Prop. IV, Cor. 5)"]
+    note: distance proportional to the periodic time (all bodies of a system have the same speed)
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/mechanics.py
+    from: [second law of motion, "attraction reciprocally as the distance, counted from the centre of the sphere", "the force on the satellite and the weight at the surface are the same force"]
+    note: "half of (2 pi / T)^2 n^2 R: gravity at the surface is n times, not n^2 times, the satellite's acceleration"
+references:
+  - "I. Newton, Principia (1726), Book I, Prop. IV, Cor. 5 and 7 (Uploads/19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm, lines 4753-4766)"

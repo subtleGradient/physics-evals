@@ -1,0 +1,90 @@
+id: matter/gas-dispersion-vacuum-uv-1976
+title: "Refractivity of krypton and hydrogen in the vacuum ultraviolet (Smith, Huber and Parkinson 1976) from their refractivity at longer wavelengths (Koch 1949, 1913)"
+question: >
+  The refractivity n - 1 of a gas has been measured at some twenty wavelengths from 0.23 micrometres to the
+  red.  The measurement is then pushed to shorter wavelengths, down to 0.164 micrometres (krypton) or 0.168
+  (hydrogen), towards the gas's first absorption lines.  Given the long-wavelength table, what is n - 1 at
+  the shorter wavelengths?
+observable: gas.refractivity_extrapolation
+counts: false
+counts_note: >
+  Shown, not summed (ruling of the independent reviewer, audit-evals-a, third session).  No uncertainty is printed
+  in the database file and the papers are not on this machine; the error model is ours, fixed before any run,
+  and the data themselves show it too tight (Koch's krypton gas table against two other laboratories' formulas
+  in the same database: 0.3 to 0.5 per cent, against 0.12 per cent allowed).  With these errors no row can pass: the verdict column says FAIL for every continuation.  To be counted when the original
+  tables with their stated uncertainties are here.  What the eval is good for meanwhile is the ranking of the
+  rows by closeness, not the verdict column.
+inputs:
+  gas: name of the gas (a label)
+  known_wavelength_um: wavelengths of the long-wavelength table, micrometres (array, ascending)
+  known_refractivity: n - 1 at those wavelengths, on the scale of the short-wavelength laboratory (array)
+  wavelength_um: the shorter wavelengths asked about, micrometres (array)
+outputs:
+  refractivity:
+    unit: dimensionless
+    meaning: n - 1 of the gas at each wavelength asked, at the density of the known table
+    prior: {kind: loguniform, lo: 1.0e-6, hi: 1.0e-1}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The files print no uncertainties; the error model is ours (theory_laden, first item), written before any
+    theory was run, and the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up
+    to 4, FAIL beyond.  The errors are small (a few parts in 10^4 of n - 1), so a formula that is merely a good
+    description will fail; what the eval ranks is how far each kind of continuation goes wrong.
+selected_for: [non-dispersive-ether, cauchy-dispersion-1836]
+known_when_added: >
+  No theory had been run.  The eval's author expected, from the algebra and not from a calculation, that a
+  medium without dispersion and a two-term Cauchy series fitted at long wavelengths fall short of the table
+  near 0.17 micrometres by tens of per cent and by several per cent, and that a single resonance fitted to the
+  long-wavelength table comes much closer without reaching the table's precision.
+probes:
+  jitter: {inputs: [known_refractivity], rel: 0.01, cases: 2}
+probes_note: >
+  A made-up gas is asked at two wavelengths, unscored.
+data:
+  - path: data/refractiveindex-info/Kr/nk/Smith.yml
+    sha256: 3e5fdb802a0421dcc2dc1ffeb05f2d6abab1243a68a9f5c59fe16eb680b5eaa4
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "P. L. Smith, M. C. E. Huber and W. H. Parkinson, Phys. Rev. A 13, 1422 (1976), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Koch.yml
+    sha256: 3da5acaeca94594fa1269adb1e8d3b412d4600a4a2addf7267603b5d91271b75
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/refractiveindex-info/H2/nk/Smith.yml
+    sha256: 376b0c81456b9cc03e71e78c2d8840d504ae7eff5975ade5ed83df7aeb8a10ea
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "P. L. Smith, M. C. E. Huber and W. H. Parkinson, Phys. Rev. A 13, 1422 (1976), as transcribed by the database"
+  - path: data/refractiveindex-info/H2/nk/Koch.yml
+    sha256: ca406de47186bcec42b4b5bda02e87d209ffb6122bfbb7a3afd02a7db6e1a8ce
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Ark. Mat. Astron. Fys. 8, 20 (1913), as transcribed by the database"
+theory_laden:
+  - "Error model (ours; the files print no uncertainty and the papers are not on this machine).  Point error: the
+    larger of one unit of the last printed digit of the 1976 table (1e-7 for both gases) and the scatter of that
+    table about a smooth curve through itself.  Common error: the standard deviation of the point-by-point ratio of
+    the two laboratories' tables where they overlap (0.014 per cent for krypton over 23 points, 0.065 per cent for
+    hydrogen over 11), as a fully correlated fractional error.  Computed in build.py."
+  - "The two laboratories are put on one scale by the mean ratio of their tables in the overlap (1976 over 1949 for
+    krypton: 0.9988; 1976 over 1913 for hydrogen: 0.9969 if the 1913 table is at 0 degrees Celsius and one
+    atmosphere, which its file does not say; the file says 14 degrees Celsius).  The known table given to a theory
+    is the older table multiplied by that ratio.  The ratio drifts slightly across the overlap in both gases, so
+    the two laboratories disagree a little about the slope as well; a theory that follows the older table's slope
+    exactly inherits that."
+  - "The older tables' wavelengths are in air and the 1976 table's below 0.2 micrometres are presumably in vacuum;
+    the difference, 3 parts in 10^4 of the wavelength, changes n - 1 by at most 2 parts in 10^4 at the shortest
+    wavelength of krypton and is not corrected."
+  - "Hydrogen is a molecule with band absorption beginning near 0.11 micrometres; krypton's first lines are near
+    0.12.  The eval does not tell a theory where the absorption lies: a theory that knows (from its own account of
+    the atom) may use it."
+  - "All tables are the database's transcriptions of the papers, not the papers."
+status_quo_note: >
+  The index of a dilute gas is a sum over the atom's transitions, each a resonance term f / (w0^2 - w^2)
+  (Sellmeier 1871, Lorentz's electron theory, and quantum mechanics with the same form and calculable
+  strengths).  Far below the first line the sum behaves as a power series in 1/wavelength^2 (Cauchy); towards
+  the line it rises faster than any short series.  The status quo here fits resonance terms to the known table
+  and continues them; it does not compute the oscillator strengths of krypton or hydrogen from first principles.
+year: 1976
+discovered: 1865
+discovered_note: "Ketteler, the dispersion of gases (hydrogen among them) with an interference refractometer; Mascart 1877; krypton by C. and M. Cuthbertson 1910, the next era (from memory)"
+sectors: [electromagnetism]

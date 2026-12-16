@@ -95,3 +95,7 @@ status_quo_note: >
   a concentration relation) plus the baryons; an NFW halo's circular speed peaks at about twice its scale radius and
   falls beyond.  The status-quo theory answers with the speed of one such halo at radius_outer_kpc.  It does not add
   the two-halo term, and it does not average over the scatter of halo mass at fixed stellar mass within a stack.
+year: 2024
+discovered: 1996
+discovered_note: "Brainerd, Blandford and Smail, the first detection of galaxy-galaxy weak lensing (from memory)"
+sectors: [gravity]

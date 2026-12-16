@@ -1,6 +1,7 @@
-# P5: the conserved excitations of the medium near equilibrium are Lambda plus pressureless matter
-# (derivations/02_one_fluid_lambda_plus_matter.py), so the expansion history is that of flat Lambda-CDM
-# and carries the same two fitted numbers; the calculations are borrowed from status-quo's module.
+# P5: the medium's conserved excitation is one cold, collisionless dark component; with the medium's tension
+# Lambda (P1-P3) the expansion history is that of flat Lambda-CDM and carries the same two fitted numbers; the
+# calculations are borrowed from status-quo's module.  (The condensate form P(X) of versions up to 0.4 is
+# withdrawn: derivations/09.)  N_eff and the black-body law of the radiation term are imports.
 # P7 (the next gradient order) replaces Lambda-CDM's fitted tilt by a derived one.
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
@@ -9,7 +10,7 @@ parameters:
     status: fitted
     fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
     fit: the values of theories/status-quo/observables.d/_shared.yaml, the expansion law being identical
-    note: today's share of the matter-like excitation (visible matter included) in the total density
+    note: today's share of matter, the dark component and visible matter together, in the total density
   - name: H0_km_s_mpc
     value: 68.85
     status: fitted

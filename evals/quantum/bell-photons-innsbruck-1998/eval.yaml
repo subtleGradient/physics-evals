@@ -1,0 +1,84 @@
+id: quantum/bell-photons-innsbruck-1998
+title: Polarization correlations of photon pairs as one analyser is rotated, with fast random switching (Innsbruck 1998)
+question: >
+  Two photons of an entangled pair go to stations 400 m apart.  Each station switches its polarization
+  analyser at random between two orientations while the photons are in flight, and records which of two
+  detectors fires.  A bias voltage on one station's modulator rotates both of that station's orientations
+  together, in proportion to the voltage.  Given the correlations E(i,j) = <A B> for the four combinations
+  of switch positions at some bias voltages (the calibration), what are they at the voltages in between?
+observable: bell.correlation_scan
+inputs:
+  particle: '"photon-polarization": a rotation of a polarization analyser by an angle is a rotation by twice that angle of the measurement direction on the sphere of a two-level system'
+  state: '"psi_minus": the polarization singlet (|H,V> - |V,H>)/sqrt(2), as the source is described (Weihs et al. 1998, p.2)'
+  bias_voltage_v: bias voltages at which the four correlations are asked for (volts); the rotation per volt and the orientations at zero bias are not given and have to be taken from the calibration
+outputs:
+  e_00:
+    unit: "1"
+    meaning: correlation of the two results for switch positions (0, 0), one value per voltage
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  e_01:
+    unit: "1"
+    meaning: the same for switch positions (0, 1); the first index is the station whose coincidence-matrix columns it labels in the experimenters' files
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  e_10:
+    unit: "1"
+    meaning: the same for switch positions (1, 0)
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  e_11:
+    unit: "1"
+    meaning: the same for switch positions (1, 1)
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Binomial errors of the counted correlations, sqrt((1 - E^2)/N) with N about 1600 coincidences per
+    combination and voltage (floored at one count); the 84 scored numbers are independent.  The verdict
+    takes the prediction as exact.  A theory that fits k numbers to the 84 calibration values carries their
+    noise into its prediction, which raises chi-squared by about k in 84: small for the handful of numbers
+    a smooth description needs.
+holdout_fraction: 0.0
+split_note: one scan, one case; the rows of the file alternate between calibration and scored (first row calibration)
+probes:
+  jitter: {inputs: [bias_voltage_v], rel: 0.01, cases: 1}
+data:
+  - path: data/weihs-1998/scanblue1_R.dat
+    sha256: 709711e841927292c9923d76f09aee7f6af886dfdcfac8af9502235182365e55
+    source: Zenodo record 7185335 (the experiment's original files), copied unchanged; see data/weihs-1998/PROVENANCE.md
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter and A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998); arXiv:quant-ph/9810080"
+theory_laden:
+  - "Analysis choices, fixed before any theory was run.  (1) The file 'scanblue1_R.dat' (42 voltages from
+    -100 V to +95 V in 5 V steps, 35 V three times), the only scan in the deposit with the step and range
+    of the scan the paper describes (p.3: 200 V in 5 V steps, 5 s per point; its Fig. 3).  (2) The sixteen
+    coincidence counts per voltage as the experimenters evaluated them on 9 February 1999; the
+    correlations are recomputed here from the counts and agree with the ones printed in the file.  The
+    printed S of the file is not used: it is a maximum over sign patterns.  (3) Every row is used: rows
+    0, 2, 4, ... are the calibration, rows 1, 3, 5, ... are scored."
+  - "Coincidences were identified by the experimenters after the run, with a time window and a shift they
+    chose (paper, p.3).  The time tags of this scan are not in the deposit, so this cannot be redone."
+  - "Fair sampling.  About 5 % of the photons are detected; the correlations are those of the detected
+    pairs, and E is normalized to the coincidences, not to the emitted pairs (paper, p.3).  A local model
+    in which detection depends on the hidden variable and the setting can reproduce these numbers; that
+    loophole was closed in 2015 (quantum/bell-photons-nist-2015, quantum/bell-atoms-munich-2016), not
+    here.  What this experiment closed is the locality loophole."
+  - "Accidental coincidences are not subtracted (paper, p.3)."
+  - "The angle of each analyser is not recorded; only the bias voltage is.  The question therefore cannot
+    give angles, and every theory has to take the rotation per volt, the orientations at zero bias and the
+    contrast from the calibration rows.  The test is then of the form of the dependence on the voltage
+    and of whether the four curves are jointly possible for the theory."
+  - "Model-independent reading, for the reader (not scored): with S(U) = |E00 - E10| + |E01 + E11| and its
+    seven relabellings, a local model has S <= 2 at every voltage; the case's meta gives the largest of
+    them at each scored voltage with its error."
+  - "Who is favoured by this eval existing: quantum theory.  It was added on 2026-12-15 at the owner's
+    request.  The builder knew that the paper reports a sinusoidal dependence with 97 % visibility and a
+    violation of the CHSH inequality; the rows whose pass was known in
+    advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
+status_quo_note: >
+  Quantum theory gives E_ij(U) = -V_ij cos(2 (beta_j - alpha_i - k U)) for the singlet: four sinusoids of the
+  same period whose phases are sums of one phase per station and switch position.  The contrast V_ij, the
+  rotation per volt k and the orientations are properties of the apparatus, fitted to the calibration rows.
+year: 1998
+discovered: 1972
+discovered_note: "Freedman and Clauser, the first violation in polarization correlations; Aspect's switched analysers 1982 and random switching 1998 are the next era (from memory)"
+sectors: [quantum, electromagnetism]

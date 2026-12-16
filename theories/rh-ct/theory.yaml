@@ -56,3 +56,18 @@ observables:
 references:
   - "F. Melia and A. S. H. Shevchuk, Mon. Not. R. Astron. Soc. 419, 2579 (2012), 'The R_h = ct universe' (not on this machine; cited from memory)"
   - "F. Melia, Mon. Not. R. Astron. Soc. 382, 1917 (2007), 'The cosmic horizon' (not on this machine; cited from memory)"
+claims:
+  source: "our reading of Melia and Shevchuk (2012), the reference of this manifest (cited there from memory); the share is computed from this row's fitted H0"
+  ftl: forbidden
+  ftl_note: "general relativity"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a total cosmic fluid at the critical density with rho + 3p = 0 at all times, which ordinary matter and radiation cannot supply by themselves"
+      share_of_energy_budget: 0.956
+      note: "1 - Omega_b (radiation neglected), with Omega_b = omega_b_h2 / h^2 = 0.0436 at this row's fitted H0 = 71.6; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
+  unexplained:
+    - "what the fluid is made of and why its pressure keeps rho + 3p = 0"
+  untested_predictions: []
+  untested_note: "none is listed: its one law, E(z) = 1 + z, is what the cosmology pack tests"

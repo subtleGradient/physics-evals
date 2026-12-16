@@ -53,3 +53,7 @@ theory_laden:
     cosmology/pantheonplus)."
   - "The three lower nodes overlap in redshift with cosmology/pantheonplus-nodes and use the same light
     curves; what this eval adds is the absolute scale."
+year: 2022
+discovered: 1929
+discovered_note: "Hubble's distance-redshift law from Cepheid-based distances (his scale was about seven times too short); Cepheid-calibrated supernovae from 1992 (Sandage, Saha et al.) (from memory)"
+sectors: [cosmology]

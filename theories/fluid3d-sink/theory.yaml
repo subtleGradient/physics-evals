@@ -12,3 +12,20 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: "the postulates in this row's README; the row was built in this repository, so the reading is the builders' own"
+  ftl: allowed
+  ftl_note: "space and time are absolute, rods are rigid and bodies are carried by the flow (S1, S3): nothing limits the speed of a body relative to the fluid, and light has speed c relative to the fluid only (S4)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "an ideal fluid that fills space and flows into every mass"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "where the fluid that enters a mass goes"
+    - "why the inflow has the free-fall profile (postulated)"
+    - "galaxies and cosmology"
+  untested_predictions: []
+  untested_note: "none is listed: the draft is superseded and its statements are tested by the gravity and Lorentz packs, where it fails"

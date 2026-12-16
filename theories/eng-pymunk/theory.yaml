@@ -1,0 +1,48 @@
+name: eng-pymunk
+version: "0.1"
+kind: engineering
+summary: >
+  Pymunk 7.4.0 (MIT), the Python binding of the Chipmunk2D rigid-body engine used in 2D games and teaching,
+  answering through an adapter.  Not a theory: an installed library, and not a model of gravitation.  A game
+  engine has a uniform gravity vector and no inverse-square law, so the adapter supplies the pull, as
+  Pymunk's own planet example does; the engine supplies Newton's second law in two dimensions and its
+  semi-implicit Euler stepping.  The row shows what a game engine's integrator makes of Kepler's third law,
+  the Moon test and Mercury's perihelion.
+library:
+  name: pymunk
+  version: "7.4.0"
+  licence: MIT
+  url: https://www.pymunk.org
+  installed_with: "uv pip install --only-binary :all: pymunk (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (a compiled engine); the description length shown is the adapter's, which here includes the inverse-square force the engine lacks"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of Newtonian mechanics with the adapter's instantaneous inverse-square pull (our reading); the engine itself claims nothing about nature."
+  ftl: allowed
+  ftl_note: "the pull acts instantaneously at any distance"
+  dimensions: {space: 2, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+observables:
+  orbit.perihelion_advance:
+    status: postulated
+    module: modules/orbits.py
+    from: ["Newton's second law as stepped by the engine; the inverse-square pull is supplied by the adapter", "ten revolutions at 8000 and at 16000 steps per revolution, extrapolated to zero step (the raw turning is a step-size artefact of second order)"]
+    same_physics_as: newton
+  orbit.distance_from_period:
+    status: postulated
+    module: modules/orbits.py
+    from: ["as above; for each period the radius of the circle whose simulated revolution takes that long, by the secant rule on simulated periods"]
+    same_physics_as: newton
+  gravity.surface_fall_from_orbit:
+    status: postulated
+    module: modules/orbits.py
+    from: ["as above; GM from the simulated orbit of the Moon, then a stone released at one radius and stepped for one second at 60 frames per second"]
+    same_physics_as: newton
+references:
+  - "V. Blomqvist, Pymunk, https://www.pymunk.org (2007-2026); S. Lembcke, Chipmunk2D"

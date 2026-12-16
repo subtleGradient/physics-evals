@@ -4,7 +4,8 @@ import math
 import subprocess
 import time
 
-from . import answer_scan, evalspec, metadata, paths, theory as theory_module
+from .theory import REFERENCE
+from . import answer_scan, complexity, ledger, evalspec, metadata, paths, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -88,7 +89,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         if available is None and cell is None:
             continue
         pack = packs.setdefault(eval_id.split("/")[0], {"matched": 0.0, "available": 0.0, "PASS": 0, "answered": 0, "evals": 0,
-                                                        "own_matched": 0.0, "own_PASS": 0, "own_answered": 0, "marginal": 0})
+                                                        "own_matched": 0.0, "own_PASS": 0, "own_answered": 0, "marginal": 0, "FAIL": 0})
         pack["evals"] += 1
         pack["available"] += available if available is not None else cell["score"]["all"]["available_bits"]
         if cell is None:
@@ -100,6 +101,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             pack["PASS"] += firm
             pack["marginal"] += score["verdict"] == "PASS" and bool(score.get("marginal"))
+            pack["FAIL"] += score["verdict"] == "FAIL"
             if not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
                 # A borrowed cell is the lender's answer: it shows consistency with the lender, not a result of the borrower.
                 pack["own_matched"] += score["matched_bits"]
@@ -111,7 +113,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
-        "built_here": bool(manifest.get("built_here")),
+        "built_here": bool(manifest.get("built_here")), "superseded_by": manifest.get("superseded_by"),
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
@@ -123,6 +125,53 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         "gdf_total": gdf, "flags": flags, "flags_all": flags_all, "gdf_all": gdf_all, "metadata": meta, "packs": packs,
         "theory_seconds": sum(cell.get("theory_seconds", 0.0) for cell in cells),
     }
+
+
+
+def _numbers(value, out):
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, (int, float)):
+        out.append(float(value))
+    elif isinstance(value, dict):
+        for key in sorted(value):
+            _numbers(value[key], out)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            _numbers(item, out)
+
+
+def same_answer(cell, other):
+    """Do two rows give the same answer on an eval?  The same count of numbers scored, chi-squared equal to a per cent,
+    and, where the results keep the answers, every number equal to a part in a thousand.  (The first rule compared
+    chi-squared to a part in 10^4 and nothing else: an answer retyped with its fifth digit changed was 'different', and
+    a row built here could take a published row's pass that way.  Reviewer's trick 12 of session 3.)"""
+    score, other_score = cell["score"]["all"], other["score"]["all"]
+    if score["n"] != other_score["n"] or score["answered"] != other_score["answered"]:
+        return False
+    gap, scale = abs(score["chi2"] - other_score["chi2"]), max(1.0, abs(other_score["chi2"]))
+    if not gap <= 1e-2 * scale:
+        return False
+    mine, theirs = [], []
+    _numbers(cell.get("answers"), mine)
+    _numbers(other.get("answers"), theirs)
+    if mine and len(mine) == len(theirs):
+        return all(abs(a - b) <= 1e-3 * max(abs(a), abs(b)) for a, b in zip(mine, theirs))
+    return gap <= 1e-4 * scale                                     # no answers on record to compare: the old rule
+
+
+def told_apart(cell, other, sigmas=3.0):
+    """Can the eval's data tell two rows' answers apart?  Not if the two predictions lie within three sigma of each
+    other: the sum over the scored numbers of the squared difference of their normalised residuals is below nine
+    (the results keep the residuals, in units of each number's error, for evals of up to 400 numbers).
+    A row built here whose answer cannot be told from a published row's has shown nothing of its own on that eval,
+    even when it is not a retyped copy: the published law with its scale moved by a tenth, or by three tenths, passes
+    the retyping test (reviewer's tricks b5 and b5b: mond's law on the KiDS lensing eval with a0 moved 10% and 30%,
+    firm passes both, 0.8 and 2.3 sigma from mond's own answer)."""
+    mine, theirs = cell["score"]["all"].get("z"), other["score"]["all"].get("z")
+    if not mine or not theirs or len(mine) != len(theirs) or None in mine or None in theirs:
+        return not same_answer(cell, other)
+    return sum((a - b) ** 2 for a, b in zip(mine, theirs)) >= sigmas ** 2
 
 
 def build(record=False):
@@ -163,14 +212,24 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        try:
+            described = complexity.description(manifest)
+        except Exception:                                           # a row being edited while the board is built
+            described = None
         for eval_id in eval_ids:
-            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
+            # The reference row is never 'selected': every eval on a textbook experiment was added knowing the textbook
+            # answer, and docking the status quo by each author's candour would make its count depend on who wrote the eval.
+            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results and manifest.get("kind") != "status-quo":
                 cell = results[(name, eval_id)]
                 if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
+        summaries[-1]["complexity"] = described
+        summaries[-1]["claims"] = ledger.normal_claims(manifest)
+        summaries[-1]["eras"] = ledger.eras_of_row(name, results, eval_ids, counted, specs)
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
-    reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
+    # The reference is one row by name (harness/theory.py lets no other row declare its kind).
+    reference = next((row["theory"] for row in summaries if row["theory"] == REFERENCE and row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
 
     def standing(score):
@@ -179,23 +238,21 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "insensitive"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
 
-    def same_answer(score, other_score):
-        return (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])))
-
-    # Twins: which other named rows give the identical answer on each eval (same chi-squared to one part in 10^4).
-    twins = {}
+    # Twins: which other named rows give the same answer on each eval (same_answer, above).
+    twins, close = {}, {}
     named = [row["theory"] for row in summaries if not row["theory"].startswith("_")]
     for eval_id in eval_ids:
-        scored_here = [(name, results[(name, eval_id)]["score"]["all"]) for name in named if (name, eval_id) in results]
-        scored_here = [(name, score) for name, score in scored_here if standing(score) is not None]
-        for name, score in scored_here:
-            twins[(name, eval_id)] = [other for other, other_score in scored_here if other != name and same_answer(score, other_score)]
+        scored_here = [(name, results[(name, eval_id)]) for name in named if (name, eval_id) in results]
+        scored_here = [(name, cell) for name, cell in scored_here if standing(cell["score"]["all"]) is not None]
+        for name, cell in scored_here:
+            twins[(name, eval_id)] = [other for other, other_cell in scored_here if other != name and same_answer(cell, other_cell)]
+            close[(name, eval_id)] = [other for other, other_cell in scored_here
+                                      if other != name and other not in twins[(name, eval_id)] and not told_apart(cell, other_cell)]
 
     def not_its_own(name, eval_id, cell, relation):
         """Why an answer is not counted as the row's own: a list of reasons, empty if it is."""
@@ -213,12 +270,16 @@ def build(record=False):
             for other in twins.get((name, eval_id), []):
                 if other != reference and other not in family and not manifests.get(other, {}).get("built_here"):
                     reasons.append("= " + other)
+            near = [other for other in close.get((name, eval_id), []) if other not in family and not manifests.get(other, {}).get("built_here")]
+            if near:
+                listed = ", ".join(near[:2]) + (f" and {len(near) - 2} more rows" if len(near) > 2 else "")
+                reasons.append(f"not told apart from {listed} by this eval (the answers are within three sigma of each other)")
         return reasons
 
     relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0, "unqualified_firm_pass": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -235,10 +296,10 @@ def build(record=False):
             other = results.get((reference, eval_id)) if reference else None
             other_score = other["score"]["all"] if other else None
             firm = score["verdict"] == "PASS" and not score.get("marginal")
+            versus["unqualified_firm_pass"] += bool(in_count and firm and not qualified(cell))
             if other_score is None or standing(other_score) is None:
                 relation = "reference_silent"
-            elif (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                  and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"]))):
+            elif same_answer(cell, other):
                 relation = "identical"
             else:
                 mine, theirs = standing(score), standing(other_score)
@@ -253,6 +314,22 @@ def build(record=False):
             reasons = not_its_own(row["theory"], eval_id, cell, relation)
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
+            # Whose answer it is, by the answer and not by who typed the code: identical to the status quo's, a twin of a
+            # published row, the status quo's calculation at lower order, or run from borrowed code.
+            taken = bool(reasons) or any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+            if in_count and taken:
+                versus["imported_answers"] += 1
+            if in_count and firm and (row["theory"] == reference or not taken):
+                versus["own_answer_firm_pass"] += 1          # firm passes on answers that are nobody else's (the badges rank on it)
+            # Firm passes the row computes itself: not run from another row's code and not declared a lower-order copy of
+            # the status quo's calculation.  (By declaration and code, so a theory that derives the status quo's answer
+            # from its own postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
+            declared_copy = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
+            if in_count and firm and not declared_copy and not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
+                versus["unimported_firm_pass"] += 1
+            if in_count and firm and not qualified(cell) and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
+                crossing = row["eras"]["cross-sector"]
+                crossing["own_PASS"] = crossing.get("own_PASS", 0) + 1
             is_reference = row["theory"] == reference
             if in_count and not reasons:
                 # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
@@ -282,11 +359,16 @@ def build(record=False):
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
-    order = {"status-quo": -2, "status-quo-part": -1, "fixture": 2}   # the reference, its parts, every other theory, fixtures
+        row["counted_FAIL"] = sum(pack.get("FAIL", 0) for pack in row["packs"].values())
+    order = {"status-quo": -2, "status-quo-part": -1, "engineering": -0.5, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
-                        "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
+                        "counts": bool(specs[eval_id].get("counts", True)), "year": specs[eval_id].get("year"), "discovered": specs[eval_id].get("discovered"),
+                        "era": ledger.era_of(ledger.dated(specs[eval_id])), "sectors": list(specs[eval_id].get("sectors") or [])}
+                       for eval_id in eval_ids],
+             "eras": [{"name": era[0], "what": era[3]} for era in ledger.ERAS],
+             "badges": ledger.badges(summaries, reference),
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],

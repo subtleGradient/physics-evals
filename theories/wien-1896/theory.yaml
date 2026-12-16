@@ -1,0 +1,31 @@
+name: wien-1896
+version: "0.1"
+kind: historical
+summary: >
+  Wien's law of the black-body spectrum (W. Wien, Ann. Phys. 58, 662, 1896; cited from memory): the energy per unit
+  wavelength is C lambda^-5 exp(-c2 / (lambda T)).  It fitted every spectrum measured until 1899 and was taken by
+  Planck himself as exact until the long-wavelength measurements of Rubens and Kurlbaum in 1900.  Wien's two
+  constants were fitted to spectra; here they are identified with 8 pi h c and h c / k, the values at which the law
+  coincides with Planck's at short wavelengths.  That identification is a choice made in this repository (it is
+  how the law is read today, and it gives the law its best case); it uses no radiation datum.  Kept as the famous
+  nearly-right answer that a black-body eval must rank below Planck's law.
+command: [python3, main.py]
+constants: [h, k_B, c]
+parameters: []
+claims:
+  source: "our reading.  The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 158, the limit of small lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf).  The same book cites Rubens and Kurlbaum (1900, 1901) in a footnote to Sec. 156 as a test of Planck's formula; that their data grow in proportion to T is from memory, not checked against a file here, and no number of theirs is quoted."
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions:
+    - "At wavelengths long compared with h c / (k T) the emitted power per unit wavelength stops growing with temperature and saturates: decided by the residual-ray measurements of Rubens and Kurlbaum (1900), where it grows in proportion to T (no table of them is on this machine)."
+observables:
+  blackbody.radiation:
+    status: postulated
+    module: modules/radiation.py
+    from: ["Wien's distribution law (1896), adopted", "its constants identified with 8 pi h c and h c / k (our choice)", "emitted power = c/4 times the energy density"]
+    note: "total emission (2 pi k^4 T^4 / (h^3 c^2)) * 6, which is 7.6 % below Planck's; peak at lambda T = h c / (5 k)"
+references:
+  - "M. Planck, The Theory of Heat Radiation (1914), Secs. 157-161, where Wien's law appears as the limit of large c2 / (lambda T) (Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf)"

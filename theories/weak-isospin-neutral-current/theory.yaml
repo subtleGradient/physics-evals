@@ -1,0 +1,34 @@
+name: weak-isospin-neutral-current
+version: "0.1"
+kind: historical
+summary: >
+  The weak interactions as an SU(2) gauge theory of the left-handed doublets with no mixing with
+  electromagnetism: three vector bosons, the neutral one coupled to the third component of weak isospin
+  (Bludman 1958; the step before Glashow's 1961 mixing with a U(1): from memory, neither paper is on this
+  machine).  Its neutral current is purely left-handed, as the charged current is, so every fermion's
+  asymmetry parameter at the neutral boson's pole is 1.  Kept as a calibrated failure of the Z-pole
+  polarization eval: the measured value, 0.145, is what the mixing with the photon (sin^2 theta = 0.23) does.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  collider.z_asymmetry_parameter:
+    status: derived
+    stated: false
+    module: modules/neutral_current.py
+    from: ["neutral boson coupled to T3 of the left-handed doublets only: gL = T3, gR = 0"]
+    note: >
+      A = (gL^2 - gR^2)/(gL^2 + gR^2) = 1 for every lepton.  Worked out here; the 1958 paper predates the Z and
+      could not have printed an asymmetry at its pole: hence stated: false.
+claims:
+  source: "our reading; cited from memory, not checked against a file here (Bludman 1958 and Glashow 1961, the references of this manifest).  The measured number is not recalled: A_tau = 0.143 +- 0.004 is the inverse-variance weighted mean of the ALEPH, DELPHI and OPAL values in data/hepdata-tau-polarization/ (0.1451, 0.1359, 0.1456), which is the target of particle/z-pole-tau-polarization; the mean was recomputed for this line.  'The Z is 11 GeV heavier than the W' is from memory, not checked against a file here."
+  ftl: forbidden          # our reading: a relativistic gauge theory
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # our reading
+  unseen:
+    - {name: "a neutral vector boson with purely left-handed couplings and the mass of the charged ones", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left: taus from Z decay would be fully polarized (A = 1); measured A_tau = 0.143 +- 0.004, and the Z is 11 GeV heavier than the W"
+references:
+  - "S. A. Bludman, Nuovo Cimento 9, 433 (1958) (from memory; not on this machine)"
+  - "S. L. Glashow, Nucl. Phys. 22, 579 (1961) (from memory; not on this machine)"

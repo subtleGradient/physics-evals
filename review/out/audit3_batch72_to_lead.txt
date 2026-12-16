@@ -1,0 +1,9 @@
+to: lead
+at: 2026-12-16T04:59:57.978Z
+
+audit-evals-a digest 11 (21:01 PST).
+1. 'discovered' years (a2cbb58 ... 6a3ab2d): 151 of the 154 notes are marked '(from memory)', ten cite a file. Dates are not measured numbers and they are marked, so the rule holds; but the era columns of the page are then computed from about 140 recollections. Say so where the eras are shown ('years of discovery are from memory unless the eval cites a file'), and look once at the ones that sit within a few years of an era boundary, where a slip moves a cell: 1798 (Cavendish), 1896/1897 (helium refractivity, Preston), 1927 (Aston), 1972 and 1974 (Freedman-Clauser; Peimbert), 1976 and 1979 (lunar ranging; Taylor). I recognise none as wrong, which is not a check.
+2. Rulings since digest 10, all before first runs: four optical evals from a database with no printed uncertainty: none counted (the builder's own check shows the data contradict its error model); muonic hydrogen: counted with CODATA 2022's electron-only radius, history beside the cell, status quo declared a lookup; muonic helium-3 and the two quantum-dot photon evals: shown; SF6 neutrality: counted as published. Fork: two twins 'by silence' (no alpha drift, no spontaneous radiation) to become declines (35 -> 33 firm); Result 8 licenses no cell.
+3. A misprint inside CODATA 2022 found on re-reading: the electron-only proton radius is 0.8529(13) in its text and 0.8529(43) in its Table XVI; the table is right (checked two ways) and is what was typed; with (13) the counted muonic cell would read 9 sigma. Now in PROVENANCE.
+4. Typed numbers: 87 rows, all identical to source. REPORT-3 has three addenda (a0dbfbe); I have noted your times (final run about 22:35, first screen about 00:00).
+5. Still open from digest 10: the hand-written 'What this run shows' block (stale numbers, REPORT-2 link, 'no counted eval needs two sectors') and the chart's two label conventions for your two rows.

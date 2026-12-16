@@ -1,0 +1,76 @@
+name: lerner-static-euclidean
+version: "0.1"
+kind: alternative
+summary: >
+  The hypothesis of Lerner, Falomo and Scarpa (2014): space is Euclidean and does not expand, the redshift
+  has some other (unnamed) cause, and the local Hubble law d = c z / H0 holds exactly at all redshifts.  A source
+  is dimmed by the inverse square of that distance and by one factor (1 + z) for the energy lost, so the
+  luminosity distance is (c z / H0) sqrt(1 + z); an object of size R subtends R/d, so surface brightness does
+  not change with redshift.  The authors claim that this fits the supernova Hubble diagram as well as the
+  concordance model and that it is "not a physical model".  Scored on the supernova and angular-size questions
+  it speaks to; everything that needs a cause for the redshift or an early universe is out of scope.  It is
+  not the tired-light row (theories/tired-light, d = (c/H0) ln(1 + z)), which the authors set aside.
+command: [python3, main.py]
+constants: [c]
+parameters:
+  - name: H0_km_s_mpc
+    value: 72.5
+    status: fitted
+    fitted_on: [cosmology/shoes-distance-ladder]
+    note: >
+      the slope of the distance-redshift law, km/s/Mpc; the hypothesis's only number.  Fitted by
+      derivations/fit_h0.py under the pack's common rule (every counted cosmology eval the row answers); only
+      the Cepheid distance ladder constrains it: 72.5 +- 1.0.  The authors use 70 (caption of Fig. 1, p.12).
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    from: ["Lerner, Falomo & Scarpa 2014, p.3: d = cz/H0 'holds for all z'; F = L/[4 pi d^2 (1+z)]", "caption of Fig. 1, p.12: m - M = 25 + 5 log(cz/H0) + 2.5 log(1+z)"]
+    note: no shape parameter; the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.bao:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["p.3: 'the true size R and the apparent size r of an object are linked by the standard relation r = R/d'", "our step: a length along the line of sight spans dz = H0 dd / c"]
+    note: >
+      the source does not mention baryon acoustic oscillations, and a universe with no hot early phase has no
+      reason to contain such a ruler; the cell asks only whether a ruler of fixed length, whatever its origin,
+      would look as the hypothesis's geometry says.  The ruler length is profiled by the eval.  Our inference.
+  cosmo.hubble_rate:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains; no expansion, and no statement on how distant galaxies age
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains; the source says nothing about the microwave background
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+claims:
+  source: "E. J. Lerner, R. Falomo and R. Scarpa, arXiv:1405.0275 (~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf); PDF pages are given in the entries.  Re-read against the file for this line: 'we are not here proposing any physical model' is on p. 3; 'space is assumed Euclidean' is on p. 2 of the PDF, not p. 3 as the note says.  The entries on supernova time dilation and on the temperature of the microwave background are our reading, as they say.  The two supernova papers are crit__0804.3595.pdf (Blondin et al. 2008: ageing rate 1/(1 + z)^b with b = 0.97 +- 0.10) and crit__2406.05050.pdf (White et al. 2024: light-curve width (1 + z)^(1.003 +- 0.005)) in the same folder, both opened for this line."
+  ftl: unspecified            # the source states no dynamics: "we are not here proposing any physical model" (p.3)
+  dimensions: {space: 3, time: 1}     # "space is assumed Euclidean" (p.3); time as usual, our reading
+  entanglement: unspecified
+  unseen:
+    - name: "a physical process other than expansion that reddens light in proportion to distance, with d = cz/H0 exactly (p.3); the source does not say what it is"
+      share_of_energy_budget: null
+  untested_predictions:
+    - "The surface brightness of identical galaxies in AB magnitudes is the same at every redshift, and galaxies of a given luminosity do not change in size (pp.3, 10).  Decided by: sizes and surface brightness of galaxies whose intrinsic properties are known independently of a cosmology; the authors' own sample is in the paper, as figures and tables not vendored here."
+    - "Supernova light curves are not stretched by (1 + z): a static universe has no time dilation.  The source does not state this, it follows from [H1] if the redshift process acts on photon energy only.  Decided by: widths of type Ia light curves and the ageing rate of their spectra against redshift (Blondin et al. 2008 and White et al. 2024, both in ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/, find (1 + z)^1; no eval of it is on the board yet)."
+    - "The temperature of the microwave background at the redshift of distant absorbers: the source is silent; a static universe would need T independent of z or a separate mechanism.  Decided by: cosmology/cmb-temperature, which this row cannot answer."
+references:
+  - "E. J. Lerner, R. Falomo and R. Scarpa, Int. J. Mod. Phys. D 23, 1450058 (2014), arXiv:1405.0275: ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf"

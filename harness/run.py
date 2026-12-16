@@ -1,5 +1,6 @@
 """Running one theory against one eval: questions, probes, score."""
 import copy
+import math
 import hashlib
 import time
 
@@ -58,6 +59,25 @@ def probe_determinism(process, evaluation, case):
     return bool(np.array_equal(a, b))
 
 
+DEAD_ELASTICITY = 1.0e-6     # below this elasticity a response is no response, whatever the eval
+DEAD_CEILING = 0.05          # and below the eval's own relative error too, up to this (a real dependence is of order one)
+
+
+def _relative_error(case):
+    """The relative error of a case's measurement: the size of its errors over the size of its targets.  An output that
+    changes by less than this when an input is doubled has a dependence on that input that the data cannot see."""
+    total, scale = 0.0, 0.0
+    for name, target in case["targets"].items():
+        target = np.atleast_1d(np.asarray(target, dtype=float)).ravel()
+        try:
+            covariance = np.asarray(scoring.case_covariance(case, name, target), dtype=float)
+            total += float(np.trace(covariance))
+        except Exception:
+            return DEAD_ELASTICITY
+        scale += float(target @ target)
+    return math.sqrt(total / scale) if scale > 0 and total >= 0 else DEAD_ELASTICITY
+
+
 def probe_jitter(process, evaluation, answers, settings):
     """Scale declared inputs by (1+eps) and (1+2 eps) and watch the response.
 
@@ -77,6 +97,7 @@ def probe_jitter(process, evaluation, answers, settings):
         for case in chosen:
             if name not in case["inputs"]:
                 continue
+            dead_below = max(DEAD_ELASTICITY, min(DEAD_CEILING, _relative_error(case)))
             base = _safe_flat(answers[case["id"]], evaluation, case)
             responses = []
             for factor in (1.0 + eps, 1.0 + 2.0 * eps):
@@ -91,7 +112,9 @@ def probe_jitter(process, evaluation, answers, settings):
             absolute[case["id"]] = float(np.linalg.norm(responses[0] - base)) / eps      # |d output / d ln input|
             d1 = float(np.linalg.norm(responses[0] - base)) / norm / eps
             d2 = float(np.linalg.norm(responses[1] - base)) / norm / (2.0 * eps)
-            if d1 == 0.0 and d2 == 0.0:
+            if d1 < dead_below and d2 < dead_below:
+                # No response, or one the measurement could not see if the input were doubled: a constant with a token
+                # dependence on the input is as dead as a constant.
                 kinds.append("dead")
             elif abs(d1 - d2) > 0.25 * max(d1, d2):
                 kinds.append("rough")
@@ -102,7 +125,7 @@ def probe_jitter(process, evaluation, answers, settings):
                 elasticities.append(float(np.nanmedian(ratio[np.isfinite(ratio)])) if np.any(np.isfinite(ratio)) else d1)
         if kinds:
             majority = max(set(kinds), key=kinds.count)
-            report[name] = {"kind": majority, "kinds": kinds, "absolute": absolute,
+            report[name] = {"kind": majority, "kinds": kinds, "absolute": absolute, "dead_below": dead_below,
                             "elasticity": float(np.median(elasticities)) if elasticities else None}
     return report
 
@@ -202,6 +225,8 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     started = time.time()
     result = {"theory": manifest["name"], "theory_version": str(manifest["version"]), "eval": evaluation.id,
               "observable": evaluation.observable, "started": started}
+    if manifest.get("kind") == "engineering":
+        result["library"] = True                                    # an installed library behind an adapter, not a theory
     declared = manifest["observables"].get(evaluation.observable)
     if declared is None and manifest.get("answers_everything"):
         declared = {"status": "lookup" if manifest["name"] == "_oracle" else "noise"}
@@ -213,9 +238,13 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     else:
         result["implemented"] = True
         result["status_declared"] = declared["status"]
-        if declared.get("approximation"):
+        approximation = declared.get("approximation")
+        if isinstance(approximation, dict):
+            # One observable can serve several evals: a mapping {eval id: text} flags only the evals it names.
+            approximation = approximation.get(evaluation.id)
+        if approximation:
             # The theory's implementer says this answer is a stand-in for the real calculation.
-            result["approximation"] = " ".join(str(declared["approximation"]).split())
+            result["approximation"] = " ".join(str(approximation).split())
         if declared.get("stated") is False:
             # An answer worked out here as a consequence of the theory's statements; its author never printed it.
             result["implied"] = True
@@ -304,7 +333,9 @@ def flags_of(result, evaluation):
         flags.append("nondeterministic")
     jitter = probes.get("jitter") or {}
     offgrid = probes.get("offgrid") or {}
-    kinds = [entry["kind"] for entry in jitter.values()]
+    # A response a million times smaller than proportional is no response (a guess with a token dependence on the input).
+    kinds = ["dead" if entry["kind"] == "smooth" and isinstance(entry.get("elasticity"), (int, float))
+             and abs(entry["elasticity"]) < float(entry.get("dead_below") or DEAD_CEILING) else entry["kind"] for entry in jitter.values()]
     silent_offgrid = bool(offgrid.get("asked")) and offgrid.get("answered") == 0
     unresponsive = bool(kinds) and all(kind in ("dead", "brittle") for kind in kinds)
     null_handle = (evaluation.spec.get("probes") or {}).get("null_handle")
@@ -334,7 +365,9 @@ def flags_of(result, evaluation):
     fit = probes.get("fit")
     if fit and fit["saturated"]:
         flags.append("fits-many-numbers")
-    if result.get("sandboxed") is False:
+    if result.get("library"):
+        flags.append("library")
+    elif result.get("sandboxed") is False:
         flags.append("unsandboxed")
     if result.get("circular"):
         flags.append("circular")

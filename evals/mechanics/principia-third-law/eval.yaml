@@ -1,0 +1,68 @@
+id: mechanics/principia-third-law
+title: Distances of moons and planets from their periods (the tables of Newton's Principia, Book III, 1726)
+question: >
+  Several bodies circle one centre.  Their periodic times are given.  What are their distances from the
+  centre, up to one common unit?  Asked of Jupiter's four moons as measured by five observers, of Saturn's five
+  moons as measured by Cassini, and of the five planets as measured by Kepler and by Boulliau.
+observable: orbit.distance_from_period
+inputs:
+  system: "label of the centre: jupiter, saturn or sun (a label, not a number)"
+  observer: "label of who measured the distances (a label; the same moons were measured by several observers, each in his own unit)"
+  periods_days: periodic times of the bodies with respect to the fixed stars, days (array, one per body)
+outputs:
+  log10_distance:
+    unit: "log10 of the mean distance from the centre; the unit of distance is free (one additive constant per case is profiled out)"
+    meaning: one value per body, in the order of periods_days
+    prior: {kind: uniform, lo: -2.0, hi: 8.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (the scatter between observers, see theory_laden), so the verdict is a band in
+    chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  One additive constant per
+    case (the observer's unit of length) is profiled out and costs one degree of freedom.
+holdout_fraction: 0.25
+selected_for: [newton]
+selected_note: >
+  Newton chose these tables as the evidence for his theory and printed his own answers under them (the rows
+  "From the periodic times").  His cell here is a check that the row reproduces the book, not a pass that could
+  have failed.
+probes:
+  jitter: {inputs: [periods_days], rel: 0.01, cases: 4}
+data:
+  - path: data/principia/phenomena.yaml
+    sha256: 905a2d1dfe63d791424d49fb060cb4adb1ad67ffd069e6d7afb8736bbe611436
+    source: "typed from Project Gutenberg ebook 76404 (Motte's translation of the third edition), Book III, Phenomena I, II and IV, printed pages 386-389; lines of the file per number in data/principia/PROVENANCE.md"
+    cite: "I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd ed. (1726), tr. A. Motte (1729), American edition (1846); observers as named there: Borelli, Townly, Cassini, Pound, Kepler, Boulliau"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The book prints no errors.  For Jupiter, four observers
+    measured the same four moons: sigma of log10(distance) is the residual scatter of that 4 x 4 table after removing
+    one constant per observer (his unit, the semi-diameter of Jupiter as he saw it) and one per moon, with 9 degrees
+    of freedom.  It comes to 1.6 % in distance.  The same number is used for Pound's two micrometer measurements and for
+    Cassini's table of Saturn's moons, for which there is no second observer: an assumption, since Pound's
+    123-foot telescope was better than that.  For the planets the same rule applied to Kepler's and Boulliau's
+    columns (2 x 5, 4 degrees of freedom) gives 0.30 %."
+  - "The unit is profiled out.  Each observer's distances are in his own unit (Jupiter's semi-diameter was
+    overestimated by the shorter telescopes, as the book says), so only ratios of distances are scored.  For
+    the planets the Earth is the unit by definition; it is left out of the targets and the free constant
+    stands for it, which costs one degree of freedom that a stricter treatment would keep."
+  - "Circular orbits.  'Distance' is the greatest elongation for the moons and the mean distance (semi-major
+    axis) for the planets.  Eccentricity, the mutual perturbations of the moons and the oblateness of Jupiter
+    and Saturn change the relation between period and distance by far less than the errors above."
+  - "Cassini's second row for Jupiter is 'by the eclipses of the satellites', a distance inferred from the duration
+    of eclipses; it assumes the size of Jupiter's shadow and uniform circular motion.  It is scored like the others."
+  - "The planetary distances of Kepler and Boulliau were reduced from observations with their own orbital
+    theories (ellipses; Boulliau's with a different law of motion on the ellipse).  Kepler published the
+    relation tested here; his distances were not derived from it, but he is not an independent witness to it."
+  - "The rows 'From the periodic times' are Newton's computed values.  They are in the data file and are never
+    scored.  Pound's first and second satellites are stated to be computed from the periods and are left out."
+status_quo_note: >
+  An inverse-square attraction gives period squared proportional to distance cubed (Principia, Book I, Prop. IV,
+  Cor. 6, and Prop. XV for ellipses); general relativity changes the ratio by parts in a hundred million here.
+  The historical rivals: a fluid vortex driven by the rotating central body has periods as the squares of the
+  distances (Book II, Prop. LII); a centripetal force falling as the distance has periods as the distances
+  (Book I, Prop. IV, Cor. 5).
+year: 1726
+discovered: 1619
+discovered_note: "Kepler, Harmonices Mundi, for the planets; Jupiter's and Saturn's moons later in the century (from memory)"
+sectors: [gravity]

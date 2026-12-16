@@ -1,0 +1,5 @@
+l = 0: 8 dev levels, delta = 1.36458, rms residual 2.60e-03 dex; level by level 1.3485 to 1.3729
+l = 1: 9 dev levels, delta = 0.86168, rms residual 6.77e-04 dex; level by level 0.8557 to 0.8666
+l = 2: 7 dev levels, delta = 0.01206, rms residual 2.95e-04 dex; level by level 0.0103 to 0.0145
+l = 3: 4 dev levels, delta = 0.00136, rms residual 3.16e-05 dex; level by level 0.0012 to 0.0017
+l = 4: 1 dev levels, delta = 0.00030, rms residual 1.60e-14 dex; level by level 0.0003 to 0.0003

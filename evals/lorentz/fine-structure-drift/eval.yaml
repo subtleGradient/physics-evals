@@ -1,0 +1,79 @@
+id: lorentz/fine-structure-drift
+title: Is the fine-structure constant changing with the age of the universe?  (atomic clocks, the Oklo reactor, meteorites, quasar spectra)
+question: >
+  The strength of the electromagnetic interaction, alpha = e^2 / (hbar c), is compared between an earlier
+  epoch and today: in atomic clocks over a few years, in a natural nuclear reactor 1.8 billion years old,
+  in meteorites 4.5 billion years old, and in the absorption lines of gas in front of distant quasars.  At
+  what fractional rate per year has alpha changed between the stated epoch and now (a linear drift)?
+observable: constants.alpha_drift
+inputs:
+  redshift_min: lower edge of the redshift window of the earlier epoch (0 for a laboratory comparison today; for the two geological cases the redshift the review assigns to the age)
+  redshift_max: upper edge of that window
+  hubble_constant_km_s_mpc: present expansion rate, km/s/Mpc (73 as quoted by the source; 7.4e-11 per year), the natural scale of any cosmological drift.  A theory with its own value may use that instead.
+outputs:
+  alpha_dot_over_alpha_per_yr:
+    unit: 1/yr
+    meaning: (alpha_now - alpha_then) / (alpha_now x elapsed time), per Julian year; positive when alpha was smaller in the past
+    prior: {kind: uniform, lo: -2.0e-10, hi: 2.0e-10}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The Gaussian errors are ours (limits without a stated confidence level; two discrepant results
+    combined), so the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4.
+    The prior spans about three Hubble rates either way, as in dynamics/g-dot.
+probes:
+  jitter: {inputs: [hubble_constant_km_s_mpc], rel: 0.001, cases: 2}
+holdout_fraction: 0.0
+data:
+  - path: data/constants-drift/will2014_table1.yaml
+    sha256: e77c17440eeb167e903f76324f4be7cba67ef929ea894c313a5816d4276f0742
+    source: "typed from arXiv:1403.7377v1, Table 1 (p.15) and the text of pp. 15-16 and 48; checked by evals/lorentz/fine-structure-drift/check_typed_numbers.py"
+    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014), Table 1 (a compilation; the measurements are his refs. [55, 164, 227], [91, 151, 293], [287], [376, 271, 199], [344, 67, 302, 192, 229])"
+selected_for: [gamow-1967-varying-charge]
+favoured: >
+  A constant alpha.  The one published result to the contrary (quasar absorption lines, Webb et al.) is kept
+  and combined with the result that contradicts it.  The row gamow-1967-varying-charge was written with
+  the eval, its failure known.
+theory_laden:
+  - "Secondary source.  The numbers are a reviewer's table.  The papers that made the measurements are not
+    on this machine."
+  - "Error model for the three limits (ours).  The table prints 'limits' with no confidence level.  We score
+    0 +- L/2, reading a limit as two standard deviations about zero.  The one row for which the review also
+    prints the measurement behind the limit fits that reading (limit 1.2e-16, measurement (-0.6 +- 0.6)e-16:
+    the limit is twice the error, and also the size of the central value plus one error).  The central
+    values of the other three are not printed."
+  - "The quasar case is two results that disagree (ours: how they are combined).  Webb et al.: (6.4 +- 1.4)e-16
+    per year from redshifts 0.2 to 3.7; Srianand et al.: (-0.6 +- 0.6)e-16 from 0.4 to 2.3.  They differ by
+    4.6 standard deviations.  We score their weighted mean with the error multiplied by the square root of
+    chi-squared (the Particle Data Group's scale factor): (0.5 +- 2.5)e-16.  Scoring Webb et al. alone would
+    put a constant alpha at 4.6 sigma; scoring Srianand et al. alone would put it at 1 sigma.  The review
+    says other groups 'have so far failed to confirm' the non-zero result."
+  - "A rate from a difference.  The geological and astronomical methods measure alpha at an earlier epoch;
+    the rate assumes a linear drift over the elapsed time, and for the quasars a standard expansion history
+    to turn redshift into time (which one, the review does not say).  A theory in which alpha oscillates or
+    changed only early is not tested by a mean rate."
+  - "Oklo.  The bound comes from one neutron-capture resonance of samarium-149 (about 0.1 eV).  Its
+    translation into alpha assumes that only the electromagnetic contribution to that nuclear level
+    changed, a model of the reactor's neutron spectrum and temperature, and present-day nuclear physics
+    for everything else.  A change of the strong interaction at the same time could cancel or mimic it."
+  - "Meteorites.  The age of the meteorites comes from other radioactive decays, assumed constant; the bound
+    uses the strong dependence of the small decay energy of rhenium-187 on alpha."
+  - "Clocks.  A drift of a frequency ratio is attributed to alpha with calculated sensitivities of each
+    atomic transition (relativistic atomic structure); hyperfine clocks also depend on the electron-proton
+    mass ratio and the nuclear moment, which the quoted bounds assume fixed or fit at the same time."
+  - "Quasars.  Wavelength calibration of the spectrographs, assumed isotopic abundances of magnesium, and
+    the choice of absorption systems differ between the two groups and are the usual explanations offered
+    for their disagreement."
+status_quo_note: >
+  In the Standard Model and general relativity the coupling constants are numbers in the Lagrangian: zero
+  drift, by postulate (local position invariance).  Nothing in the status quo computes this zero.
+year: 2013
+discovered: 1956
+discovered_note: "Savedoff, fine-structure splitting in the radio galaxy Cygnus A; quasar doublets 1967 (Bahcall, Sargent and Schmidt); Oklo 1976 (from memory)"
+sectors: [electromagnetism]
+sectors_note: >
+  Filed under one sector by the rule 'the sectors its calculation needs' (reviewer's ruling on the clock evals,
+  session 3): the status quo's answer is a constant zero and needs no calculation in cosmology.  A rival whose
+  constants follow the expansion needs both; the eval was first filed [electromagnetism, cosmology], which put
+  a postulated zero among the evals that need two sectors in one calculation (audit-rows-b, batch 3, D).

@@ -58,3 +58,7 @@ theory_laden:
 status_quo_note: >
   Lambda-CDM has no law g_obs(g_bar); the relation is a population average over halos.  The status-quo theory
   abstains here rather than invent a galaxy population, and is tested galaxy by galaxy in the rotation-curve evals.
+year: 2017
+discovered: 1970
+discovered_note: "the discrepancy itself, Rubin and Ford's flat rotation curve of M31 (accepted after Bosma 1978: next era); as a relation between accelerations 2004-2016 (McGaugh) (from memory)"
+sectors: [gravity]

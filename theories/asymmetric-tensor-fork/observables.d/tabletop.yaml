@@ -1,0 +1,136 @@
+# Table-top electromagnetism, mechanics and gamma rays (0.2).  Nothing is borrowed.  The answers given are Maxwell's
+# and Newton's, reached from statements the manuscripts make; they add nothing to the status quo.  Where the
+# manuscripts are silent the observable is declared with the reason.
+constants: [c, e, h, m_e, m_p, G]
+observables:
+  em.propagation_delay:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T1: light is a transverse wave of the medium with speed c", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1849-L1875"]
+    note: distance / c; the index of air is neglected
+  em.force_law_exponent:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T2: F = alpha hbar c / r^2 as printed", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1801",
+           "the static slip field is divergence-free outside a defect, in a flat background of D = 3 dimensions", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1870", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L107"]
+    note: >
+      q = D - 3.  The manuscripts print the inverse square and assert Maxwell's vacuum pair in 3 + 1 dimensions only;
+      the response to the number of dimensions is ours: Gauss's law redone in D dimensions, which is the status quo's
+      calculation applied to the asserted field.
+  em.light_speed_from_units_ratio:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T2 (Coulomb's law as printed) with T3 (bodies obey the Lorentz transformation of light)", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
+    note: the ratio of the units is the wave speed; the textbook argument from Coulomb's law and the Lorentz transformation, since the sourced Maxwell equations are not printed
+  light.annual_aberration:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T3: null result of interferometry by contraction of bodies, so the medium is not carried along", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
+    note: v/c of the Earth's orbit; an inference from the manuscripts' account of the Michelson-Morley result
+  light.moving_medium_fringe_shift:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T3: matter obeys the Lorentz transformation of light", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
+    note: Fresnel's coefficient with Lorentz's dispersion term, by the addition of velocities; the manuscripts say nothing about light in moving matter
+  orbit.distance_from_period:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T4: the Newtonian limit F = G M m / r^2", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L652"]
+    note: Kepler's third law; Newton's answer
+  gravity.surface_fall_from_orbit:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T4: the Newtonian limit F = G M m / r^2", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L652"]
+    note: the Moon test; Newton's answer
+  photon.pair_peaks:
+    status: postulated
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T5: an electron and a positron cancel into two transverse waves carrying 2 m c^2", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3408-L3410",
+           "E = m c^2 taken by the author as a boundary input", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179"]
+    note: >
+      The annihilation line, m_e c^2 per wave, is stated (pair cancellation into two waves).  The escape peaks are
+      not: the creation of a pair by a gamma ray in matter is not printed, and 'stated: false' is for them.  The
+      electron mass is an input.
+  photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts print the energy of the wave an atom takes up in a transition and nothing about photoemission from a metal (needs the author; see docs/GAPS.md)"}
+  scattering.scattered_wavelength: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about the scattering of a wave by a free electron (needs the author)"}
+  photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
+  photon.incoherent_cross_section: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
+  photon.delayed_choice_interferometer: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about a wave at a beam splitter (needs the author)"}
+  photon.pulsed_coincidence_ratio: {status: postulated, module: modules/tabletop.py, note: "abstains: the same open question (needs the author): a divided wave with detectors firing in proportion to intensity gives a ratio of at least 1 behind one beam splitter (in the delay interferometer 1/2 for pulses of unrelated phase), which fails; indivisible portions give quantum theory's answer; the manuscripts print neither"}
+  magnetism.rotation_field: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); what carries the magnetism of steel is not"}
+  atomic_beam.magnetic_splitting: {status: postulated, module: modules/tabletop.py, note: "abstains: two end states at a measuring boundary are stated (P#L1923); no rule for an atom in a field gradient, no shell structure"}
+  cathode_rays.mass_to_charge: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's mass and charge are inputs of the model"}
+  blackbody.radiation: {status: postulated, module: modules/tabletop.py, note: "abstains: no statistical mechanics of the medium's modes"}
+  contact.charge_density: {status: postulated, module: modules/tabletop.py, note: "abstains: no theory of condensed matter"}
+  contact.charge_sign: {status: postulated, module: modules/tabletop.py, note: "abstains: no theory of condensed matter"}
+  gas.sound_speed: {status: postulated, module: modules/tabletop.py, note: "abstains: no thermodynamics of a gas of atoms"}
+  gravity.body_mean_density: {status: postulated, module: modules/tabletop.py, note: "abstains: G is an input of the model"}
+  xray.k_alpha: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
+  atom.rydberg_frequency:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T6: the printed shell energies and the energy of the wave taken up in a transition", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4030", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039",
+           "E = hbar omega, used for a wave in another context and taken as an input", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179"]
+    note: >
+      Bohr's formula, N = 2 pi^2 m e^4 / h^3 with the reduced-mass factor: identical to the row bohr, which the eval
+      names under selected_for because the source prints the outcome.  Written knowing that it passes; it adds
+      nothing and could not have failed.  The frozen original row does not answer this eval.
+  nucleus.alpha_half_life: {status: postulated, module: modules/tabletop.py, note: "abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q"}
+  atom.collision_maxima_spacing:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T6, as for atom.rydberg_frequency", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833"]
+    note: >
+      h c / (e wavelength) of the resonance line.  The status quo's answer, written knowing that it passes; it adds
+      nothing.  The frozen original row does not answer this eval.
+  hall.plateau_resistance_difference:
+    status: postulated
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from:
+      - "printed: R_K = Z_0/(2 alpha); that it is the same in every material is read off the formula (nothing of a material is in it), not stated in words"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
+    note: two devices on steps i_a and i_b differ by i_b/i_a - 1; the steps themselves are not derived
+  matter.net_charge:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from:
+      - "printed: |Q_p + Q_e| = 0 and Q(n) = 0, from the conservation of the flux through the boundary of a closed vortex"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3470
+    note: (protons - electrons) e exactly
+  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement about whether matter at rest radiates, and no dynamics of a stationary bound state from which to derive it; a collapse at a measuring boundary is named (P#L1926) without a rate.  A first version answered zero; withdrawn on the reviewer's ruling"}
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/tabletop.py
+    from:
+      - "the printed fourth-order equation, nabla^2 Phi - r_c^2 nabla^4 Phi = 4 pi G rho, with the author's r_c = 2GM/c^2"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L813-L815
+    note: >
+      one Yukawa term of strength -1 and range r_c (derivations/FIELD_EQUATION.md, Result 6); r_c is 1.5e-27 m for
+      a kilogram, so the summed strength at any laboratory range is zero: Newton's answer in the tested window.
+  matterwave.newton_constant: {status: postulated, module: modules/tabletop.py, note: "abstains: gravity is stated, a wave equation for the atom is not (no de Broglie relation, no Schroedinger equation in the manuscripts); the eval asks rows to answer only with both"}
+  atom.valence_term_value: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
+  atom.fine_structure_interval: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons and no spin-orbit coupling (the Dirac equation is a roadmap entry, P#L2263)"}
+  atom.lande_g: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta of an atom's electrons"}
+  gas.refractivity: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing printed gives the response of atoms to light (no polarizability, no index of matter)"}
+  gas.refractivity_extrapolation: {status: postulated, module: modules/tabletop.py, note: "abstains: the same"}
+  dielectric.liquid_index_from_gas: {status: postulated, module: modules/tabletop.py, note: "abstains: the same; the sourced Maxwell equations, from which the local-field argument starts, are not printed"}
+  dielectric.condensed_dispersion_from_gas: {status: postulated, module: modules/tabletop.py, note: "abstains: the same"}

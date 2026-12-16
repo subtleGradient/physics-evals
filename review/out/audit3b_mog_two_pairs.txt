@@ -1,0 +1,3 @@
+galaxies/sparc-rotation-curves: 149 galaxies; median chi2/n  Eq. 59 for all 4.81 (FAIL) | Eq. 60 for all 5.05 (FAIL) | the better pair for each galaxy 4.13; Eq. 60 is the better for 75 galaxies
+galaxies/sparc-outer-from-inner: 113 galaxies; median chi2/n  Eq. 59 for all 4.26 (FAIL) | Eq. 60 for all 6.12 (FAIL) | the better pair for each galaxy 3.20; Eq. 60 is the better for 56 galaxies
+band of both evals: PASS up to 2.0, TENSION up to 4.0, FAIL above

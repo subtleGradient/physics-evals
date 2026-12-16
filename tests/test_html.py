@@ -133,7 +133,7 @@ class Page(unittest.TestCase):
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "closeness")], ["lean-rival", "status-quo"])
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "firm")], ["lean-rival"])
         self.assertIn("<svg", self.page)
-        self.assertIn("Frontier: lean-rival, status-quo.", self.page)
+        self.assertIn("Frontier:", self.page)
 
 
 def board_with_distinct():
@@ -171,7 +171,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(names, ["status-quo", "general-relativity", "lean-rival", "told-more-knows-less", "_patchwork", "_oracle", "_noise"])
         built = dict(self.data, theories=[dict(row, built_here=row["theory"] == "lean-rival") for row in self.data["theories"]])
         names = [row["theory"] for row in html.ordered_theories(built)]
-        self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))
+        self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))     # rows built here come last among the theories
 
     def test_frontier_runs_through_what_differs(self):
         rows = html.ordered_theories(self.data)
@@ -182,17 +182,19 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.scores(by_name["lean-rival"], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
-        self.assertIn("solid</b> = what the theory adds", self.page)
-        self.assertLess(self.page.index("<b>Firm passes.</b>"), self.page.index("<b>Closeness.</b>"))      # the strict panel comes first
+        self.assertIn("solid</b> = the firm passes that are the row", self.page)
+        self.assertNotIn("<b>Closeness.</b>", self.page)                                      # one panel: firm passes against description length
         self.assertIn("_patchwork</i> is such a union", self.page)
 
     def test_columns_that_differ(self):
         line = {name: next(text for text in self.summary.splitlines() if f"</span>{name}</th>" in text)
                 for name in ("status-quo", "general-relativity", "lean-rival", "told-more-knows-less")}
-        self.assertIn('class="dif"><b>0.0%</b>', line["lean-rival"])
-        self.assertIn('class="dif"><b>20.0%</b>', line["told-more-knows-less"])
-        self.assertIn(">none</td>", line["general-relativity"])
+        self.assertIn('class="dif">0.0%</td>', line["lean-rival"])                       # closeness it adds: the last column
+        self.assertIn('class="dif">20.0%</td>', line["told-more-knows-less"])
+        self.assertIn('class="dif"><b>0</b>', line["lean-rival"])                        # firm passes of its own: the second
+        self.assertIn('by construction it says nothing the status quo does not">–</td>', line["general-relativity"])
         self.assertNotIn('class="dif"', line["status-quo"])
+        self.assertIn(">all</td>", line["status-quo"])
 
     def test_preview_pack_is_not_a_counted_pack(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])

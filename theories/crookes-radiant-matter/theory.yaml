@@ -1,0 +1,38 @@
+name: crookes-radiant-matter
+version: "0.1"
+kind: historical
+summary: >
+  Cathode rays as "radiant matter" (Crookes 1879): molecules of the residual gas that touch the cathode
+  take up a negative charge and are thrown off at high speed.  With one elementary charge per molecule, as
+  for the ions of electrolysis, the ratio of mass to charge is that of the gas molecule: a few thousand
+  times Thomson's value, and different in every gas.  Kept as the calibration failure of
+  electromagnetism/cathode-rays-thomson-1897.  The other rival of 1897, rays as waves in the ether
+  (Hertz, Lenard), has no mass-to-charge ratio and is not a row.
+command: [python3, main.py]
+constants: [m_u, e]
+parameters:
+  - {name: molar_mass_hydrogen, value: 2.016, status: measured, note: "H2, g/mol, from memory"}
+  - {name: molar_mass_air, value: 28.96, status: measured, note: "dry air, mean, g/mol, from memory"}
+  - {name: molar_mass_carbonic_acid, value: 44.01, status: measured, note: "CO2, g/mol, from memory"}
+  - {name: molar_mass_helium, value: 4.003, status: measured, note: "He, g/mol, from memory"}
+  - {name: molar_mass_methyl_iodide, value: 141.94, status: measured, note: "CH3I, g/mol, from memory"}
+observables:
+  cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/rays.py
+    from: ["the carriers are molecules of the gas", "each carries one elementary charge, as a monovalent ion does in electrolysis"]
+    note: >
+      molecular mass over e.  The single charge is our reading: Crookes gave no number, and Thomson's paper
+      takes the hydrogen ion of electrolysis (1e-4 g/emu) as the smallest ratio known before his.
+    stated: false
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  note: our reading throughout; the theory posits nothing unseen (its carriers are the ordinary molecules of the gas)
+references:
+  - "J. J. Thomson, Phil. Mag. 44, 293 (1897): 'the value 10^-4, which is the smallest value of this quantity previously known, and which is the value for the hydrogen ion in electrolysis' (Wikisource transcription in the owner's uploads)"
+  - "W. Crookes, On radiant matter (1879) (from memory; not in the uploads)"

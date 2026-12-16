@@ -1,0 +1,56 @@
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
+
+profile of chi2 along x = 1/a0 (Omega_m and H0 re-fitted at each value; x -> 0 is flat Lambda-CDM):
+  x =  0.0001  a0 =  10000.00   Omega_m = 0.2950  H0 = 68.846   chi2 =     117.97
+  x =  0.0010  a0 =   1000.00   Omega_m = 0.2950  H0 = 68.846   chi2 =     117.97
+  x =  0.0030  a0 =    333.33   Omega_m = 0.2950  H0 = 68.846   chi2 =     117.97
+  x =  0.0050  a0 =    200.00   Omega_m = 0.2950  H0 = 68.847   chi2 =     117.97
+  x =  0.0070  a0 =    142.86   Omega_m = 0.2951  H0 = 68.847   chi2 =     117.97
+  x =  0.0100  a0 =    100.00   Omega_m = 0.2951  H0 = 68.850   chi2 =     117.95
+  x =  0.0130  a0 =     76.92   Omega_m = 0.2951  H0 = 68.855   chi2 =     117.91
+  x =  0.0170  a0 =     58.82   Omega_m = 0.2952  H0 = 68.869   chi2 =     117.77
+  x =  0.0200  a0 =     50.00   Omega_m = 0.2953  H0 = 68.888   chi2 =     117.58
+  x =  0.0300  a0 =     33.33   Omega_m = 0.2960  H0 = 69.046   chi2 =     115.97
+  x =  0.0500  a0 =     20.00   Omega_m = 0.3004  H0 = 70.347   chi2 =     104.56
+  x =  0.1000  a0 =     10.00   Omega_m = 0.4553  H0 = 84.329   chi2 =     520.92
+  x =  0.2000  a0 =      5.00   Omega_m = 0.9409  H0 = 72.484   chi2 =    2968.73
+  x =  0.3000  a0 =      3.33   Omega_m = 0.9895  H0 = 69.601   chi2 =    3253.33
+  x =  0.4000  a0 =      2.50   Omega_m = 0.9900  H0 = 100.000   chi2 =  395191.67
+  x =  0.5076  a0 =      1.97   Omega_m = 0.9900  H0 = 100.000   chi2 = 3467564.53
+
+  all three free:  x = 0.06505 (a0 = 15.37)   Omega_m = 0.3113   H0 = 73.116   chi2 = 94.33
+  Lambda-CDM limit (x = 0.0001): chi2 = 117.97;  Delta chi2 for the one extra number = 23.64
+  declared (rounded): a0_scale_factor_today = 15.4, Omega_m = 0.31, H0_km_s_mpc = 73.2   (chi2 rises by 0.053)
+  elastic share of the energy today: 0.6899;  its radiation-like early part, as a multiple of the photon+neutrino density: 0.158
+  bulk modulus B = 2.212e-07 Mpc^-2   (the paper's Eq. 39, from its supernova fit: (3 +- 2)e-7 Mpc^-2)
+
+the authors' printed values, a0 = 1.97, psi = 10.1 (Omega_m = 0.4442), H0 re-fitted to 100.00:  chi2 = 70859386.75 on the same evals
+    cosmology/cmb-temperature              chi2 =        24.64  dof = 40
+    cosmology/cosmic-chronometers          chi2 =        77.20  dof = 15
+    cosmology/des-dovekie-nodes            chi2 =        35.55  dof = 19
+    cosmology/desi-dr2-bao                 chi2 =       711.00  dof = 12
+    cosmology/pantheonplus-nodes           chi2 =        47.27  dof = 19
+    cosmology/planck2018-acoustic-scale    chi2 =  70858035.24  dof = 1
+    cosmology/shoes-distance-ladder        chi2 =       455.86  dof = 4
+
+supernova evals alone (cosmology/des-dovekie-nodes, cosmology/pantheonplus-nodes; H0 is profiled by those evals):
+  best: a0 = 853340.838  Omega_m = 0.3305  chi2 = 43.15;   at the authors' values: chi2 = 82.75;   Lambda-CDM limit: Omega_m = 0.3305  chi2 = 43.15
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      7.78  dof =    15   fitted on this
+  cosmology/dark-energy-density          not answered
+  cosmology/des-dovekie                  chi2 =   1633.86  dof =  1819   out of sample (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     18.55  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1647.70  dof =  1828   out of sample (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     30.67  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     13.31  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =     12.08  dof =    12   fitted on this
+  cosmology/desi-dr2-bao-absolute        chi2 =     22.37  dof =    13   out of sample (uncounted)
+  cosmology/pantheonplus                 chi2 =   1404.84  dof =  1589   out of sample (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     28.88  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    chi2 =      0.01  dof =     1   fitted on this
+  cosmology/planck2018-radiation-density chi2 =     52.84  dof =     1   out of sample (uncounted)
+  cosmology/sdss-eboss-bao               chi2 =     10.44  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =      2.45  dof =     4   fitted on this
+  cosmology/union3-nodes                 chi2 =     27.53  dof =    21   out of sample (uncounted)

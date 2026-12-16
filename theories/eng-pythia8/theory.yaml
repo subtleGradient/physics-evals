@@ -1,0 +1,71 @@
+name: eng-pythia8
+version: "0.1"
+kind: engineering
+summary: >
+  Pythia 8.317 (GPL-2 or later; Sjostrand et al., through the PyPI package pythia8mc 8.317.2), the event
+  generator used by every LHC experiment and most of collider phenomenology, answering through an adapter.
+  Not a theory: an installed library, and a mixture of things: matrix elements of the Standard Model,
+  parton showers, the Lund string model of hadronization, and a few hundred parameters its authors tuned
+  to collider data (the default "Monash 2013" tune).  Counting questions are answered by generating events
+  and counting, with the binomial error of the count as the only stated uncertainty.  The other answers are
+  parametrizations and settings the library carries, and are declared as such.
+library:
+  name: pythia8mc (Pythia 8)
+  version: "8.317.2"
+  licence: GPL-2.0-or-later
+  url: https://pythia.org
+  installed_with: "uv pip install --only-binary :all: pythia8mc (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (compiled C++, the tune, parton distributions, particle data, cross-section parametrizations); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of the Standard Model, whose matrix elements the generator samples (our reading); the hadronization model is phenomenology and claims nothing about space or time."
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "the generator samples probabilities; spin correlations are kept only in some decays"
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+observables:
+  collider.three_jet_fraction:
+    status: fitted
+    module: modules/collisions.py
+    fitted_on: ["the Monash 2013 tune of the shower and the string model (Skands, Carrazza and Rojo 2014), fitted by its authors to LEP event shapes and jet rates among other data; not fitted here"]
+    from: ["5000 generated e+ e- -> hadrons events per energy, final particles clustered with Pythia's ClusterJet('Jade') at the given y_cut; binomial error stated"]
+    note: >
+      The tune was fitted to LEP data at the Z, jet rates among them, so the point at 91 GeV is in-sample for the
+      library.  The lower energies are an extrapolation by the shower.  Pythia's JADE adds four-momenta (E
+      scheme) where the eval describes the E0 scheme.
+  collider.muon_pair_asymmetry:
+    status: postulated
+    module: modules/collisions.py
+    from: ["40000 generated e+ e- -> gamma*/Z -> mu+ mu- events per energy with Pythia's initial-state radiation and the s' cut applied to the gamma*/Z mass; lowest-order electroweak matrix element with Pythia's default couplings; binomial error stated"]
+    same_physics_as: status-quo
+  collider.r_ratio:
+    status: postulated
+    module: modules/collisions.py
+    from: ["Pythia's cross section for e+ e- -> gamma*/Z -> five flavours of quarks (lowest-order electroweak matrix element with its first-order QCD factor and quark-mass thresholds) over its cross section for muon pairs through the photon alone; no events are counted, the two cross sections are the generator's own numbers"]
+    same_physics_as: status-quo
+    note: "Declined below 10 GeV, where Pythia does not initialize: two of the four windows."
+  collider.total_cross_section:
+    status: fitted
+    module: modules/collisions.py
+    fitted_on: ["total cross-section data up to the 1990s (the Donnachie-Landshoff form with Schuler-Sjostrand's parameters, Pythia's default SigmaTotal:mode = 1) and Pythia's low-energy tables; fitted by their authors, not here"]
+    from: ["Pythia.getSigmaTotal(idA, idB, eCM)"]
+  qcd.alpha_s_running:
+    status: fitted
+    module: modules/collisions.py
+    fitted_on: ["a setting of the library: SigmaProcess:alphaSvalue = 0.13 at the Z mass with first-order running, chosen by the authors with the tune"]
+    from: ["Pythia.coupSM.alphaS(Q^2)"]
+    note: "An effective, leading-order coupling of a tuned generator, not a determination of the strong coupling."
+  collider.z_asymmetry_parameter:
+    status: lookup
+    module: modules/collisions.py
+    from: ["2 v a / (v^2 + a^2) with Pythia's CoupSM.vf and af, which contain the setting StandardModel:sin2thetaWbar = 0.2315"]
+    note: "A setting of the library put through a formula; lepton universality is built in, so every lepton gets the same value."
+references:
+  - "C. Bierlich et al., A comprehensive guide to the physics and usage of PYTHIA 8.3, SciPost Phys. Codebases 8 (2022)"
+  - "P. Skands, S. Carrazza, J. Rojo, Eur. Phys. J. C 74 (2014) 3024 (the Monash 2013 tune)"

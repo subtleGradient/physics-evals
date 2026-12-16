@@ -63,3 +63,7 @@ theory_laden:
 status_quo_note: >
   Special relativity and quantum electrodynamics: zero, because the electron's dispersion relation and the
   Coulomb law are invariant under the same transformations.  With the handle r: (v/c)^2 (1 - 1/r^2).
+year: 2018
+discovered: 1960
+discovered_note: "Hughes, Robinson and Beltran-Lopez, and Drever 1961: no anisotropy of inertia, for a bound nucleon; for the electron specifically 2013-2015, which is the last era (from memory)"
+sectors: [quantum]

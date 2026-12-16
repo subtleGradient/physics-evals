@@ -1,0 +1,38 @@
+name: elastic-until-ionization
+version: "0.1"
+kind: historical
+summary: >
+  The picture of collisions between slow electrons and gas molecules with which Franck and Hertz designed and
+  read their experiment of 1914: a collision is elastic until the electron has the energy to ionize the
+  molecule, and then it gives up all of it.  There is no excitation without ionization.  The maxima of the
+  collector current are then one ionization potential apart.  Franck and Hertz concluded that the ionization
+  potential of mercury is 4.9 V.  This row is given the ionization energy that the spectrum of mercury gives
+  (the series limit, 10.44 eV) and so predicts maxima 10.44 V apart.  Kept as the calibration failure of
+  atomic/franck-hertz-1914.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  atom.collision_maxima_spacing:
+    status: derived
+    module: modules/collisions.py
+    from: ["collisions of electrons with molecules are elastic below the ionization energy", "at the ionization energy the electron ionizes and loses all its energy"]
+    note: >
+      spacing = ionization energy / e.  The two premises are printed by the authors (Verh. DPG 16, 457 (1914), pp. 461-462
+      and summary).  Feeding the picture the spectroscopic series limit is our step, not theirs: they had no other value
+      of the ionization potential of mercury and took the spacing as its measurement.
+    stated: false
+claims:
+  source: our reading of Franck and Hertz (1914); the authors wrote before any of these questions was posed
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+  note: >
+    Nothing is left untested.  The picture was given up within a few years, when ionization of mercury was found to set
+    in near 10.4 V and the ultraviolet line was seen to appear at 4.9 V without ionization (the second statement is in
+    the authors' own note added in proof, p. 467).
+references:
+  - "J. Franck and G. Hertz, Verh. Dtsch. Phys. Ges. 16, 457 (1914) (scan in the owner's uploads, 13_archive-org-original-classic-papers)"

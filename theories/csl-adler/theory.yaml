@@ -1,0 +1,89 @@
+name: csl-adler
+version: "0.1"
+kind: alternative
+summary: >
+  Continuous spontaneous localization with white noise and the collapse rate proposed by Adler (2007):
+  lambda = 2.2e-8 per second per nucleon (stated range: two decades either way), nine orders of magnitude
+  above the standard value, so that collapse already happens when a latent image forms (review by Bassi et
+  al., arXiv:1204.4325, Eq. 89, p.53).  The same code as the row csl with one parameter changed.  Its own
+  cell is the radiation the noise makes matter emit, on quantum/collapse-radiation-gran-sasso: about
+  9e6 counts where 70 beyond the simulated background were seen.  The review says the same of earlier
+  X-ray data: the emission bound 'excludes the value lambda_Adler for white noise' and is relaxed if the
+  noise has a frequency cut-off (Table I caption, p.131; p.112).  This row is the white-noise version;
+  the coloured-noise version predicts no emission at these energies and is not a row.  On the Bell, GHZ
+  and delayed-choice evals the model is quantum theory (borrowed).  Everything else is out of scope.
+command: [python3, main.py]
+constants: [e, hbar, epsilon_0, m_p, c]
+parameters:
+  - name: collapse_rate_per_s
+    value: 2.2e-8
+    status: postulated
+    note: >
+      lambda: 'lambda_Adler ~ 2.2 x 10^(-8 +- 2) s^-1' (arXiv:1204.4325, Eq. 89, p.53), Adler's 2007 proposal from the formation of latent images; the central value is used.  The low end of the stated range, 2.2e-10, gives a hundred times fewer counts and the same verdict
+  - name: correlation_length_m
+    value: 1.0e-7
+    status: postulated
+    note: "r_C, the correlation length of the noise: 'r_C ~ 10^-7 m' (arXiv:1204.4325, Eq. 19, p.31; 10^-5 cm on p.48 and p.53)"
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+observables:
+  collapse.spontaneous_radiation_counts:
+    status: postulated
+    stated: false
+    module: modules/collapse_radiation.py
+    from: ["C2: the photon emission rate of a free charge under the collapse noise, Eq. (225) of arXiv:1204.4325 (p.112), Fu's result; adopted, not derived here, with a factor 1/r_C^2 that the printed equation lacks and dimensions require (our correction)",
+           "our application: the Z protons of a nucleus emit in phase at MeV photon energies, electrons left out (the assumptions built into the eval's input)"]
+    approximation: >
+      first order in the noise; white noise (no frequency cut-off); the coefficient 2 pi^2 as printed in the
+      review (4 pi^2 in the original papers, from memory): a factor of two that changes no verdict
+    note: >
+      implied, not printed: the authors computed the rate for free electrons and for hydrogen and compared
+      it with X-ray data at keV energies; the use at 1 to 3.8 MeV with nuclei as single charges is ours
+  bell.correlations:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): spin states of trapped atoms have the same mass density"]
+    note: identical to the status quo's answer
+  bell.ch_ratio:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons carry no mass density"]
+    note: identical to the status quo's answer
+  bell.correlation_scan:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons"]
+    note: identical to the status quo's answer
+  photon.delayed_choice_interferometer:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): two paths of one photon, which has no rest mass"]
+    note: identical to the status quo's answer
+  ghz.fourth_correlation:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons"]
+    note: identical to the status quo's answer
+claims:
+  source: "A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf; pages of that PDF); 'ftl' and 'entanglement' are our reading"
+  ftl: unspecified
+  ftl_note: "our reading: the model is non-relativistic; the collapse of an entangled state is non-local, as the projection postulate is, and cannot be used to signal"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "our reading: entangled states evolve as in quantum theory until the noise localizes one branch"
+  unseen:
+    - {name: "a classical noise field filling space, which localizes wave functions and shakes all matter (pp.46-48)", share_of_energy_budget: null}
+  energy_budget: not addressed
+  energy_budget_note: "the review gives the noise field no energy density; the model says nothing about the content of the universe (it suggests a cosmological origin of the field, pp.52-53, without a number)"
+  untested_predictions:
+    - "Interference of molecules heavier than about 1e5 daltons is lost (Table I caption, p.131): decided by matter-wave interferometry at that mass"
+    - "Spontaneous radiation from matter at nine orders of magnitude above the standard model's rate: TESTED, quantum/collapse-radiation-gran-sasso (FAIL for white noise); with a noise cut off below about 1e18 per second the prediction disappears (p.112) and the test says nothing"
+references:
+  - "A. Bassi, K. Lochan, S. Satin, T. P. Singh and H. Ulbricht, Rev. Mod. Phys. 85, 471 (2013), arXiv:1204.4325 (on this machine): parameters Eqs. (19), (79), (89), pp.31, 48, 53; emission rate Eq. (225), p.112; bounds Table I, p.131"
+  - "Q. Fu, Phys. Rev. A 56, 1806 (1997); S. L. Adler and F. M. Ramazanoglu, J. Phys. A 40, 13395 (2007); S. L. Adler, J. Phys. A 40, 2935 (2007) (cited by the review; not on this machine; journal references from memory)"
+  - "S. Donadi et al., arXiv:2111.13490 (on this machine): the germanium counts this row is scored on"

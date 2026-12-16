@@ -1,0 +1,63 @@
+name: logarithmic-nonlinear-vacuum
+version: "0.1"
+kind: continuum
+summary: >
+  Zloshchastiev's 2009 proposal (arXiv:0906.4282v5, Grav. Cosmol. 16, 288): quantum gravity adds to the
+  quantum wave equation a term proportional to ln|Psi|^2, the physical vacuum is a medium with a
+  characteristic energy E_0 of the size of the quantum-gravity scale, and a particle's clock runs at a rate
+  that depends on its energy.  The testable consequence the paper draws is a vacuum dispersion linear in
+  energy: v/c = 1 - xi E/E_QG, higher energies slower (Eqs. 16-19, p.5), so that photons from a distant
+  burst arrive late in proportion to their energy, Delta t = (L/c) Delta E/E_QG.  That is what this row
+  answers on lorentz/vacuum-dispersion-grb, with the paper's E_QG (1e19 GeV, p.4).  The paper says the
+  vacuum "creates a preferred frame" but that at low energies the effect is of relative size E/E_QG (p.4):
+  for laboratory tests (1e-28) and for the Bell tests the answers are special relativity's and linear
+  quantum theory's, borrowed from status-quo and drawn as imported.  The formula of the one own cell is the
+  same as that of the row lqg-linear-dispersion, with 1e19 GeV in place of the Planck energy.  The later
+  "superfluid vacuum theory" of the same author (gravity from a logarithmic Bose liquid) is not in the
+  uploads and is not scored.
+command: [python3, main.py]
+constants: [c, pc]
+parameters:
+  - name: E_QG_GeV
+    value: 1.0e+19
+    status: postulated
+    note: >
+      the energy scale of the vacuum, |E_0| = E_QG.  The paper prints "E_QG <~ 1e19 GeV" (p.4) and no other
+      number; the printed bound is used as the value.  A smaller E_QG gives a larger lag and a worse score.
+      The implementer knew the Fermi-LAT limits (E_QG above about 1.8 Planck energies when intrinsic lags
+      are allowed for) when typing this.
+  - name: xi_sign
+    value: 1
+    status: postulated
+    note: >
+      xi = -sign(E_0) = +-1 (p.5).  Plus one, high energies slower, is the case the abstract states
+      ("the particles with higher energy propagate slower than those with lower one").
+observables:
+  lorentz.photon_time_of_flight:
+    status: derived
+    stated: false
+    module: modules/dispersion.py
+    from: ["ratio of evolution times of two particles, d tau_2/d tau_1 = (E_2 - E_0)/(E_1 - E_0) (Eq. 14, p.4)",
+           "linear regime: v_1/v_2 = (E_2 - E_0)/(E_1 - E_0), v/c = 1 - xi E/E_QG (Eqs. 16, 19, p.5)",
+           "time of flight in an expanding universe (the eval's distance measure kappa_1; not in the paper, which sets cosmological corrections aside, p.5)"]
+    note: >
+      implied, not printed: the paper gives Delta t = (L/c) Delta E/E_QG in flat space and discusses GRB
+      080916C qualitatively; the redshift integral is the eval's.  Second order in E/E_QG is nineteen orders
+      below the data and is answered as zero.
+claims:
+  source: "Zloshchastiev, arXiv:0906.4282 (pages in the notes); 'entanglement' is our reading"
+  ftl: allowed
+  ftl_note: "abstract and pp.6-7: \"transluminal phenomena in the physical vacuum such as Cherenkov-type shock waves\"; no statement on signalling"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "our reading: the wave equation is quantum theory's plus a term that keeps product states uncorrelated (pp.1-2); entangled states are not denied"
+  unseen:
+    - name: the physical vacuum as a medium with proper energy E_0 of order 1e19 GeV and a preferred rest frame (p.4)
+      share_of_energy_budget: null
+  untested_predictions:
+    - "Arrival time of photons grows linearly with energy, Delta t = (L/c) Delta E/E_QG (p.5).  Tested: lorentz/vacuum-dispersion-grb (Fermi-LAT bursts)."
+    - "The photopion threshold of cosmic-ray protons on the microwave background is raised (p.6), so protons travel farther than the GZK distance.  Decided by the spectrum and composition of cosmic rays above 5e19 eV (Auger, Telescope Array) with sources identified."
+    - "Cherenkov-type radiation of particles in vacuum near E_QG (abstract, p.7).  No accelerator or cosmic-ray measurement reaches it."
+references:
+  - "K. G. Zloshchastiev, Logarithmic nonlinearity in theories of quantum gravity: origin of time and observational consequences, Grav. Cosmol. 16, 288 (2010), arXiv:0906.4282 (~/Uploads/05_arxiv-continuum-analogue-torsion/superfluid-vacuum/src__0906.4282.pdf): Eq. (14) and E_QG p.4; Eqs. (15)-(19) p.5; thresholds p.6"
+  - "theories/lqg-linear-dispersion (the same dispersion formula from a different argument)"

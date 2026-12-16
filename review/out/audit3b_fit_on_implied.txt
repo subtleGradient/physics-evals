@@ -1,0 +1,1 @@
+timescape: f_v0 = 0.71 is fitted on ['cosmology/desi-dr2-bao'], answered with stated: false

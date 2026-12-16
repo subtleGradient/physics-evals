@@ -12,3 +12,19 @@ parameters: []
 references:
   - C.F. von Weizsaecker, Z. Phys. 96, 431 (1935)
   - H.A. Bethe and R.F. Bacher, Rev. Mod. Phys. 8, 82 (1936)
+claims:
+  source: "our reading of Weizsaecker (1935) and Bethe and Bacher (1936), the references of this manifest"
+  ftl: unspecified
+  ftl_note: "a non-relativistic model of nuclear binding; no statement"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "assumed, not claimed: the row says nothing about the number of dimensions"
+  entanglement: unspecified
+  entanglement_note: "no statement"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "shell closures (the magic numbers)"
+    - "the origin of the asymmetry and pairing terms, which are not continuum mechanics"
+    - "the nuclear force itself"
+  untested_predictions:
+    - "The same five fitted numbers give the binding energies of nuclei not yet made, out to the neutron drip line: decided by mass measurements at the rare-isotope accelerators"

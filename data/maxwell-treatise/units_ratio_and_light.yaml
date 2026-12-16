@@ -1,0 +1,19 @@
+# Typed from J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Art. 787 (printed p. 397 = PDF p. 425).
+# Files: Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2.pdf and its OCR text (see PROVENANCE.md).
+# The table was read on the page image; the OCR text (lines 24730-24747) has the same digits with the columns interleaved.
+velocity_of_light_m_s:          # "Velocity of Light (metres per second)"
+  fizeau: 314000000
+  aberration_and_suns_parallax: 308000000
+  foucault: 298360000
+ratio_of_electric_units_m_s:    # "Ratio of Electric Units"
+  weber: 310740000              # Weber and Kohlrausch; reference printed at OCR line 23798: Pogg. Ann. xcix (Aug. 10, 1856)
+  maxwell: 288000000            # reference at OCR line 23961: Phil. Trans., 1868, p. 643
+  thomson: 282000000            # reference at OCR line 23959: Report of British Association, 1869, p. 434
+editor_footnote_printed: "[The experiments of the Committee of the British Association for the determination of the unit of resistance in absolute measure have recently been repeated by Lord Rayleigh and Dr. Schuster at the Cavendish Laboratory, with the result that the ohm is about one per cent. smaller than it was intended to be.  The effect of this upon the ratio of the electric units as given by Maxwell and Thomson would be to reduce them by one per cent.]"
+maxwell_on_the_comparison: "Neither of them can be said to be determined as yet with such a degree of accuracy as to enable us to assert that the one is greater or less than the other."   # Art. 787, printed p. 398
+not_scored:
+  paraffin:                     # Arts. 788-789, printed pp. 398-399 (PDF p. 426), OCR text only
+    dielectric_capacity_solid: 1.975          # Gibson and Barclay
+    square_root: 1.405
+    refractive_index_infinite_wavelength_melted: 1.422
+    maxwell_printed: "The difference between these numbers is greater than can be accounted for by errors of observation"

@@ -1,0 +1,93 @@
+id: particle/three-jet-rate-energy
+title: Fraction of three-jet events in electron-positron annihilation from 22 to 91 GeV (JADE 1988, OPAL 1991, L3 1990)
+question: >
+  Hadrons from electron-positron annihilation come out in jets.  With one fixed rule for counting jets,
+  22.0 percent of the events at a collision energy of 34.6 GeV have three jets.  What percentage has
+  three jets at 22, 30, 38 and 44 GeV, and at the Z resonance near 91 GeV, with the same rule?
+observable: collider.three_jet_fraction
+inputs:
+  sqrt_s_gev: centre-of-mass energies at which the fraction is asked, GeV (array)
+  ycut: >
+    jet resolution of the JADE algorithm: the pair of particles with the smallest scaled invariant mass
+    squared y = M_ij^2 / E_visible^2 is merged into one (energies and momenta added, "E0" scheme), again and
+    again, until every pair has y above ycut; what is left are the jets
+  reference_sqrt_s_gev: energy of the reference measurement, GeV (34.6)
+  reference_three_jet_percent: three-jet fraction measured there with the same rule, percent (22.0)
+outputs:
+  three_jet_percent:
+    unit: percent
+    meaning: events with exactly three jets as a percentage of all hadronic events, at hadron level, corrected for detector and initial-state radiation
+    prior: {kind: uniform, lo: 0.0, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published error of each point, uncorrelated, plus one fully correlated fractional error of 0.4/22.0
+    for the reference point that the theory was handed (a theory whose answers scale with the reference
+    inherits its error on every answer alike).  One case, six numbers, full covariance.
+holdout_fraction: 0.0
+split_note: >
+  Six numbers; nothing is held out.  Nothing may be fitted to them: the reference point is the only
+  handle, and it is an input.  A coupling fitted elsewhere (particle/alpha-s-running, dev split) may be used.
+probes:
+  jitter: {inputs: [sqrt_s_gev, reference_three_jet_percent], rel: 0.001, cases: 1}
+data:
+  - path: data/hepdata-qcd-jets/ins263579_jade_1988_Table-2.json
+    sha256: 95f023669a23f49ab2cc692deb84ebca750f5102b9100ab47f172314d2da995b
+    source: HEPData record ins263579, Table 2 (doi:10.17182/hepdata.29894.v1/t2), "Data from T 2,F 2"
+    cite: "JADE Collaboration, Experimental investigation of the energy dependence of the strong coupling strength, Phys. Lett. B 213 (1988) 235 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins299833_opal_1991_Table-1.json
+    sha256: f7f30bb37ee532c01745eca1ac48a9778e6f608264c642c35f643bd45257001e
+    source: HEPData record ins299833, Table 1 (E0 recombination scheme), "Data from T 1,F 1"
+    cite: "OPAL Collaboration, A study of the recombination scheme dependence of jet production rates and of alpha_s(M_Z) in hadronic Z decays, Z. Phys. C 49 (1991) 375 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins298078_l3_1990_Table-1.json
+    sha256: 05a96168914f219cf57f166a6c8e62f0ff4425e6e344ee49156989657c5de74a
+    source: HEPData record ins298078, Table 1, "Data from T 1"
+    cite: "L3 Collaboration, Determination of alpha_s from jet multiplicities measured on the Z resonance, Phys. Lett. B 248 (1990) 464 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins283783_opal_1990_Table-1.json
+    sha256: b20bfb2a10be18c3f914d45037070d73fe56b1e29d1623a5b296c66db8ae8a52
+    source: HEPData record ins283783, Table 1 (shown in the case's meta, not scored)
+    cite: "OPAL Collaboration, A study of jet production rates and a test of QCD on the Z resonance, Phys. Lett. B 235 (1990) 389 (as given in the HEPData record)"
+theory_laden:
+  - "What is measured is a count of events.  The rule for counting jets is part of the question, and it is
+    the rule the experiments chose because perturbative QCD can be computed for it; the description of the
+    rule under inputs is from memory of the JADE algorithm (the records only name it and say that y_cut of
+    0.005 and 0.200 correspond to jet-pair masses of 6.4 and 41 GeV at the Z, which fits y = M^2/E_vis^2)."
+  - "Hadrons, not partons.  None of the three tables is corrected for the turning of quarks and gluons into
+    hadrons (the JADE abstract says its rates are 'independent of fragmentation model calculations'; the OPAL
+    records say no hadronisation correction is applied).  That effect is expected to fall with energy and is
+    largest at 22 GeV.  It is NOT in the error model: a theory has to compute it, or state it as its own
+    uncertainty, or be wrong by it."
+  - "The reference point.  Handing the theory the 34.6 GeV measurement removes the need for a coupling
+    constant and for the overall size of the three-jet rate, which no theory here computes to better than
+    tens of percent.  The price: the eval tests only the change with energy, and the reference error
+    (1.8 percent) is common to all six answers and is modelled as such."
+  - "The choice y_cut = 0.08 is ours, made before any theory was run: the JADE table has eight values from
+    0.03 to 0.14 measured on the same events, and they are not independent, so one is scored.  At 0.08 the
+    four-jet fraction is below half a percent at every energy (so a three-jet event is a one-emission event
+    to a good approximation) while the statistics are still good.  The other columns are in the vendored file."
+  - "Errors.  The JADE record gives one unlabelled error per point and the comment that the net detector and
+    radiative corrections are small; we do not know whether it includes a systematic part.  The L3 errors are
+    'combined statistical and systematic'; the OPAL 1991 errors are unlabelled.  Differences between the
+    three detectors are not modelled."
+  - "Different initial states.  Below the Z the annihilation goes through a photon, at the Z through the Z:
+    the mix of quark flavours differs (more bottom quarks at the Z), and a heavy quark radiates a little
+    less.  The OPAL energy is a scan from 88.3 to 95.0 GeV entered as 91.2; the JADE point labelled 44.0 is
+    an average over a range of energies whose limits are not in the record."
+  - "One survey counted once.  OPAL's first jet-rate data (record ins283783, 17.5 +- 0.7 percent at this
+    y_cut) are a subset of the events in OPAL 1991 and are shown in the case's meta, not scored."
+  - "Who is favoured by this eval existing: quantum chromodynamics.  The measurements were made to show that
+    the coupling falls with energy, the abstracts say they succeeded, and the author had read them: the
+    status quo, the energy-independent coupling (excluded at 5.7 standard deviations according to the OPAL
+    1990 abstract) and the abelian model had foreseeable outcomes.  Rows other than the status quo whose
+    pass was foreseeable are named under selected_for."
+selected_for: [standard-model, sm-lowest-order]
+status_quo_note: >
+  To lowest order the three-jet fraction at fixed y_cut is proportional to the coupling at the collision
+  energy, so the answer is the reference times alpha_s(E)/alpha_s(34.6 GeV), with the status quo's own
+  running coupling (fitted once on particle/alpha-s-running).  The next order and the hadronisation are
+  not computed; what the module states as its uncertainty is written in its docstring.
+year: 1991
+discovered: 1979
+discovered_note: "TASSO, Mark J, PLUTO and JADE at PETRA, the first three-jet events (from memory)"
+sectors: [particle]

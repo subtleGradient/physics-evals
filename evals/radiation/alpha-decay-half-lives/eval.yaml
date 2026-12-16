@@ -1,0 +1,58 @@
+id: radiation/alpha-decay-half-lives
+title: Alpha-decay half-lives of even-even nuclei from neodymium to fermium, given the decay energy (ENSDF half-lives, AME2020 energies)
+question: >
+  A nucleus of atomic number Z and mass number A (both even) can emit an alpha particle, releasing the
+  energy Q.  What is its half-life against that decay?  The measured values span 32 orders of magnitude.
+observable: nucleus.alpha_half_life
+inputs:
+  atomic_number: Z of the parent
+  mass_number: A of the parent
+  q_alpha_kev: "Q value of the alpha decay, keV: the atomic mass of the parent minus those of the daughter and of helium-4, times c^2 (AME2020)"
+outputs:
+  alpha_half_life_s:
+    unit: s
+    meaning: partial half-life for alpha decay (the half-life divided by the alpha branching fraction)
+    prior: {kind: loguniform, lo: 1.0e-10, hi: 1.0e+30}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published uncertainties (median 4 percent).  Logarithmic prior, so residuals and chi-squared are in
+    log10.  No barrier-penetration formula is good to a percent: every row is expected to fail the strict
+    test, and closeness (how many of the 32 decades, and how much of the scatter within them) ranks them.
+probes:
+  jitter: {inputs: [q_alpha_kev, atomic_number], rel: 0.002, cases: 6}
+holdout_fraction: 0.3
+year: 2020
+discovered: 1911
+discovered_note: "Geiger and Nuttall, half-life against the range of the alpha particle (from memory)"
+sectors: [nuclear, quantum, electromagnetism]
+data:
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: "IAEA LiveChart data API, fields=ground_states, extraction date 2023-10-18 (data/iaea-livechart/PROVENANCE.md); columns half_life_sec, unc_hls, decay_n, decay_n_%, unc_n, qa, unc_qa, me_systematics"
+    cite: "ENSDF (half-lives and branching fractions; evaluators and cut-off dates per nuclide in the file) and M. Wang et al., The AME 2020 atomic mass evaluation, Chinese Phys. C 45, 030003 (2021) (Q values; citation from memory)"
+theory_laden:
+  - "Half-lives and branchings are ENSDF evaluations: averages of published measurements chosen by an
+    evaluator.  The year given (2020, the mass evaluation the Q values come from) is nominal; the
+    half-life measurements run from the 1950s to the 2010s."
+  - "The input Q is itself measured (to 5 keV or better, by selection) and the half-life depends on it
+    steeply: 5 keV moves a barrier-penetration estimate by a few percent, which is the size of the
+    half-life errors and is not added to them.  Q is the difference of atomic masses; the energy
+    available to the bare nuclei differs by the change in electron binding (tens of keV in heavy atoms; size
+    recalled from memory), and a theory has to say which it uses."
+  - "The target is the total alpha half-life.  Part of the decays (up to about 30 percent in deformed
+    heavy nuclei; recalled from memory, not taken from a file here) go to excited states of the daughter, with less energy and some angular momentum; the
+    question ignores this, as the one input Q is that of the ground-state transition."
+  - "Selection.  Even Z of 50 or more and even N, so that parent and daughter ground states are 0+ and
+    the alpha particle carries no angular momentum; odd nuclei, whose decays are hindered by large and irregular
+    factors for reasons of nuclear structure, are left out, and so is beryllium-8 (two alpha
+    particles, not a daughter and an alpha).  This favours any simple barrier model."
+  - "Who is favoured by this eval existing: quantum mechanics (tunnelling through the Coulomb barrier,
+    Gamow 1928; Gurney and Condon 1928).  In classical mechanics the alpha particle cannot leave at these
+    energies at all.  The builder knew that Gamow's formula with one radius parameter reproduces these
+    half-lives within a factor of a few over all 32 decades, and that it fails a one-percent test."
+status_quo_note: >
+  WKB penetration of the Coulomb barrier between the daughter and a point alpha particle, times an
+  assault frequency; one radius parameter fitted on the dev split.  The status quo has no calculation of
+  the formation of the alpha particle inside the nucleus that would make this a one-percent prediction.

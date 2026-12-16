@@ -1,0 +1,9 @@
+(a) Inc(S) / G_lin(S): min -0.500000 max -0.500000  (a constant => proportional)
+    Inc(S) symmetric: True   Inc(A) antisymmetric: True
+(b) Inc(A) / d_g H^{g mu nu}: min -0.250000 max -0.250000
+    Inc(A) for A = k ^ p (dA = 0): max |entry| = 1.35e-15
+(c) general symmetric h                          components 10  solutions off the cone 4 (gauge), on the cone 6  => waves 2
+(c) general antisymmetric A                      components  6  solutions off the cone 3 (gauge), on the cone 4  => waves 1
+(c) printed symmetric part: Phi and S_0i         components  4  solutions off the cone 0 (gauge), on the cone 0  => waves 0
+(d) <(nnQ)^2> Monte Carlo 0.5383   (2 Q:Q + tr^2)/15 = 0.5394
+    circular orbit, tr I''' = 0:  P_scalar/P_GR = [(1/16 pi)(4 pi/15) 2] / (1/5) = 0.16667

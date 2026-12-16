@@ -42,3 +42,21 @@ references:
   - "J. Alfaro, H. A. Morales-Tecotl and L. F. Urrutia, Phys. Rev. Lett. 84, 2318 (2000); Phys. Rev. D 65, 103509 (2002) (from memory)"
   - "G. Amelino-Camelia, J. Ellis, N. E. Mavromatos, D. V. Nanopoulos and S. Sarkar, Nature 393, 763 (1998): the gamma-ray-burst test and the parametrization (from memory)"
   - "V. Vasileiou et al., Phys. Rev. D 87, 122001 (2013), arXiv:1305.3463: the Fermi-LAT limits (the eval's source, on this machine as data/lorentz-tests/vasileiou2013.yaml)"
+claims:
+  source: "our reading of Gambini and Pullin (1999) and Alfaro, Morales-Tecotl and Urrutia (2000, 2002), the references of this manifest (cited there from memory)"
+  ftl: unspecified
+  ftl_note: "in the row photons of higher energy are slower than c; in Gambini and Pullin's paper the two circular polarisations depart from c in opposite directions (from memory), so one of them is faster: the row does not implement that.  The claim needs a preferred frame"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "a quantum theory (our reading)"
+  unseen:
+    - name: "a granular structure of space at the Planck length, with a preferred state of rest"
+      share_of_energy_budget: null
+    - name: "dark energy: a cosmological constant"
+      share_of_energy_budget: 0.705
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+    - name: "cold dark matter"
+      share_of_energy_budget: 0.248
+      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+  untested_predictions:
+    - "Empty space is birefringent: the two circular polarisations of light travel at speeds that differ in proportion to the energy (Gambini and Pullin 1999; from memory): decided by the polarisation of gamma rays from distant bursts (no eval here; the published limits are reported to be far stronger than the time-of-flight ones, from memory)"

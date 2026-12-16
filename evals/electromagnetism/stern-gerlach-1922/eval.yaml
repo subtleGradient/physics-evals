@@ -1,0 +1,62 @@
+id: electromagnetism/stern-gerlach-1922
+title: A beam of silver atoms in an inhomogeneous magnetic field (Gerlach and Stern 1922), number of beams and magnetic moment
+question: >
+  Silver atoms leave an oven as a narrow beam and pass along the knife-edge pole of a magnet, where the field
+  changes strongly across the beam.  Into how many separate beams is the beam split, counting an undeflected
+  one if there is one?  And how large is the magnetic moment of the atom along the field, in Bohr magnetons,
+  as the deflection of the outermost beam shows it?
+observable: atomic_beam.magnetic_splitting
+year: 1922
+discovered: 1922
+discovered_note: "Gerlach and Stern; the scored measurement is the discovery (from memory)"
+sectors: [quantum, electromagnetism]
+inputs:
+  atom: the element of the beam, in its normal state (a label; "silver").  The theory has to know the atom.
+  undeflected_beam_distance_from_edge_mm: "moment case only: distance of the undeflected beam from the knife edge in each exposure, mm (array); it tells the exposures apart and does not enter the answer of a theory with one moment"
+outputs:
+  beam_components:
+    unit: "1"
+    meaning: number of separate beams on the detector plate with the field on, an undeflected beam counting as one
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+  moment_along_field_bohr_magnetons:
+    unit: Bohr magneton
+    meaning: magnitude of the component of the atom's magnetic moment along the field for the outermost (repelled) beam, one value per exposure (array)
+    prior: {kind: uniform, lo: 0.0, hi: 5.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Three numbers: one count and two determinations of the moment.  The count is scored with a conventional
+    sigma (see theory_laden), so the verdict is a band in chi-squared per degree of freedom: PASS up to 2,
+    TENSION up to 4, FAIL beyond.  A theory that answers only one of the two cases is scored on that one.
+holdout_fraction: 0.0
+split_note: three numbers; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: the atom is a label, and the distance does not enter the answer.  Two other atoms
+  (hydrogen, zinc) are asked and not scored.
+data:
+  - path: data/tabletop-originals/gerlach_stern1922.yaml
+    sha256: 4257d9f03b2a3e8cd27c191ed4d45884ac0af646ea5f2738d4aa5a5962e3b239
+    source: typed from the page images of the scan in the owner's uploads (printed pp. 351, 354, 355); see data/tabletop-originals/PROVENANCE.md
+    cite: W. Gerlach and O. Stern, Z. Phys. 9, 349 and 353 (1922)
+theory_laden:
+  - "The moment is a ratio to a calculation.  The authors computed the deflection that one Bohr magneton would
+    give, from their measured field gradient along the path, the oven temperature and a mean-square speed of
+    the atoms in the beam; the target is observed over calculated deflection.  For the speed they took a factor
+    7 in the formula where an ordinary gas has 6 and an effusing beam 8, 'a value in between', on the strength
+    of Stern's earlier measurement; that choice alone moves the result by 14 percent either way."
+  - "Only the repelled beam was measured; the attracted one runs into the knife edge and is smeared."
+  - "Error model.  The authors 'estimate the error limit at about 10 percent'; it is used as one standard
+    deviation common to both exposures.  The independent error of each is half a unit of the last full printed
+    figure of the observed deflection (0.005 mm: 5 and 3 percent).  Chosen before any theory was run."
+  - "The count is a reading of a photograph: 'two discrete beams; no undeflected atoms are detectable'.  It is
+    scored as the number 2 with a conventional sigma of 0.25, so that one beam more or fewer costs 16 in
+    chi-squared.  A classical band without structure is to be answered as 1."
+  - "Who is favoured by this eval existing: any theory with quantized orientation and one Bohr magneton for
+    silver.  In 1922 that was Bohr's (two beams, an orbital moment), which was right for a reason later found
+    wrong; today it is the spin of the single outer electron.  The eval was added knowing that the classical
+    answer and the three-beam answer fail the count."
+status_quo_note: >
+  The normal silver atom is in a 2S1/2 state: no orbital angular momentum, one unpaired electron spin.  The
+  moment along the field is g m with g = 2 and m = +1/2 or -1/2: two beams, one Bohr magneton each way
+  (1.00116 with the radiative correction, which is not included).

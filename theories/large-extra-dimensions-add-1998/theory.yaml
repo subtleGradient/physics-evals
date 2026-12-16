@@ -1,0 +1,55 @@
+name: large-extra-dimensions-add-1998
+version: "0.1"
+kind: historical
+summary: >
+  Large extra dimensions as first proposed (Arkani-Hamed, Dimopoulos and Dvali, arXiv:hep-ph/9803315): the
+  weakness of gravity is explained by n compact space dimensions in which only gravity spreads, with one
+  fundamental scale near a TeV.  The row is the paper's most exposed case, two extra dimensions and a
+  scale of exactly 1 TeV, for which its Eq. (4) gives a radius of 0.1 mm and it predicts that "the
+  gravitational force law should change from 1/r^2 to 1/r^4 on distances ~ 100 um - 1 mm".  Kept as a
+  historical row because the torsion-balance experiments it called for were done and found the
+  inverse-square law down to 0.05 mm.  The idea survives with a higher scale or more dimensions (the
+  radius falls as the scale squared for n = 2); this row does not represent those.  It answers one
+  observable and is out of scope everywhere else: at long distance it is general relativity, which is not
+  implemented or borrowed here.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: extra_dimensions
+    value: 2
+    status: postulated
+    note: "the smallest number the paper allows (n = 1 gives R ~ 1e13 cm, 'empirically excluded', p.3)"
+  - name: fundamental_scale_tev
+    value: 1
+    status: postulated
+    note: "m_EW in the paper's Eq. (4); 1 TeV is the case it calls 'maximally dangerous' (p.7).  The radius for n = 2 goes as the inverse square of this number, so the row's failure is a statement about 1 TeV with Eq. (4) as printed: a scale above about 1.34 TeV in the same formula puts the radius below 56 um and this eval no longer sees it.  Kapner et al. (p.4) quote M* >= 3.2 TeV in another convention for the scale."
+observables:
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/short_range.py
+    from: ["n compact dimensions of radius R in which only gravity propagates (ADD 1998)", "R from the paper's Eq. (4), an order-of-magnitude relation, taken as printed", "tower of massive gravitons on a square torus; 4/3 per mode (half of the 8/3 printed by Kapner et al. 2007 for one dimension; from memory: Kehagias and Sfetsos 2000)"]
+    note: >
+      (4/3) x the number of modes with range at least the asked one.  The torus shape and the exact
+      coefficient of Eq. (4) are not fixed by the paper; with R = 100 um the answer is 32/3 at 56 um and
+      80/3 at 38.6 um.
+references:
+  - "N. Arkani-Hamed, S. Dimopoulos and G. Dvali, 'The Hierarchy Problem and New Dimensions at a Millimeter', arXiv:hep-ph/9803315v1 (Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/src__hep-ph_9803315.pdf): Eq. (4) and the n = 1, n = 2 statements p.3; the force-law statement p.5; 'maximally dangerous case' p.7; two-sphere and two-torus p.8"
+  - "D. J. Kapner et al., arXiv:hep-ph/0611184v1, p.4: 'A single extra dimension ... alpha = 8/3 and lambda = R' (same folder, crit__hep-ph_0611184.pdf)"
+  - "A. Kehagias and K. Sfetsos, Phys. Lett. B 472, 39 (2000): the Yukawa strengths for compact dimensions (from memory, not on this machine)"
+claims:
+  source: "arXiv:hep-ph/9803315 for the dimensions and the unseen gravitons; the rest is our reading"
+  ftl: forbidden
+  ftl_note: "our reading: a local field theory in six dimensions; the paper does not discuss it"
+  dimensions: {space: 5, time: 1}
+  entanglement: real
+  entanglement_note: "our reading: the Standard Model, a quantum field theory, lives on the three-dimensional wall"
+  unseen:
+    - name: "two compact space dimensions of radius about 0.1 mm in which only gravity propagates"
+      share_of_energy_budget: null
+    - name: "a tower of massive gravitons (mass spacing hbar/(R c), about 2 meV for R = 0.1 mm)"
+      share_of_energy_budget: null
+      note: "the mass spacing is hbar c / R computed here, not a number from the paper"
+  energy_budget: not addressed
+  untested_predictions:
+    - "Energy carried off into the extra dimensions by gravitons in collisions at TeV energies (hep-ph/9803315, p.7: 'missing energy'); decided by searches for a single jet or photon with missing momentum at hadron colliders.  No eval on this board."
+    - "Extra cooling of supernova cores by graviton emission (hep-ph/9803315, p.7, where SN 1987A is discussed); decided by the duration of the neutrino burst of a supernova.  No eval on this board."

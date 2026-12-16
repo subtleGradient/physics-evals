@@ -39,4 +39,13 @@ def alpha_s_running(inputs, ctx):
 
 @observable("particle.mass")
 def mass(inputs, ctx):
-    raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is excluded by the measured mass, and no other mass is stated")
+    if inputs.get("particle") == "H":
+        raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is excluded by the measured mass")
+    raise Abstain("out of scope: the manuscripts state no mass for this particle that the fork keeps")
+
+
+@observable("proton.decay_signal_events")
+def proton_decay_signal_events(inputs, ctx):
+    raise Abstain("out of scope: the manuscripts draw the proton as a three-lobed closed vortex and state that charge is conserved when vortices "
+                  "reconnect (Cheat Sheet L3470), but give no rule for which reconnections happen and no rates; whether the number of baryons "
+                  "is conserved is not stated")

@@ -1,0 +1,77 @@
+id: lorentz/vacuum-dispersion-lhaaso
+title: Energy dependence of the speed of light at TeV energies (LHAASO, GRB 221009A)
+question: >
+  Photons of different energies leave a source at a given redshift together.  How much later does a
+  photon arrive per GeV of its energy (if the theory's vacuum dispersion is linear in energy) and per
+  GeV squared (if it is quadratic)?
+observable: lorentz.photon_time_of_flight
+inputs:
+  redshift: redshift of the source
+  kappa_1: "distance measure for a delay linear in energy, dimensionless: integral from 0 to z of (1+z') / sqrt(Omega_L + Omega_M (1+z')^3) dz' with Omega_M = 0.315, Omega_L = 0.685"
+  kappa_2: the same with (1+z')^2 in the numerator, for a delay quadratic in energy
+  hubble_constant_km_s_mpc: Hubble constant that turns kappa into a light-travel time (67.36, as used in the analysis)
+outputs:
+  lag_linear_s_per_gev:
+    unit: s/GeV
+    meaning: coefficient of E in the arrival delay of a photon of observed energy E; positive when high energies arrive late
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  lag_quadratic_s_per_gev2:
+    unit: s/GeV^2
+    meaning: coefficient of E^2 in the arrival delay
+    prior: {kind: uniform, lo: -0.01, hi: 0.01}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The Gaussian errors are ours (built from a published best fit and 95% interval, see theory_laden), so
+    the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [kappa_1, kappa_2, hubble_constant_km_s_mpc], rel: 0.001, cases: 1}
+holdout_fraction: 0.0
+data:
+  - path: data/lhaaso-grb221009a/liv.yaml
+    sha256: 35799fbf35942bdbf99d3f3db818b5d94a87280b32ad52862513c49024ece838
+    source: "typed from arXiv:2402.06009v3, Table I (p.6), Eqs. (3)-(5) (p.2) and the text of pp. 2, 3, 5; checked by evals/lorentz/vacuum-dispersion-lhaaso/check_typed_numbers.py"
+    cite: "Z. Cao et al. (LHAASO Collaboration), Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A, arXiv:2402.06009"
+selected_for: [lqg-linear-dispersion]
+favoured: >
+  Lorentz invariance (a null result).  When the eval was added it was known that the row
+  lqg-linear-dispersion (linear dispersion at the Planck energy, eta_1 = 1) lies far outside the published
+  interval (|eta_1| < 0.12); it is named under selected_for.
+theory_laden:
+  - "Which of the paper's three results is scored (chosen before any theory was run).  Table I gives a
+    cross-correlation result and two likelihood results.  We score the likelihood fit with MINOS errors,
+    the only one printed with a best fit and limits after the bias correction: eta_1 = 0.003 in
+    [-0.11, 0.12], eta_2 = 0.01 in [-0.31, 0.32] at 95%.  The cross-correlation intervals are 1.65 and 1.8
+    times wider and are typed, not scored."
+  - "Error model (ours).  The 95% interval is read as the central 95% interval of a Gaussian: centre = the
+    printed best fit, sigma = half-width / 1.96.  The paper reports that two extreme models of the
+    extragalactic background light 'would enlarge the eta_1 limits by 18% (12%)' and reduce the eta_2
+    limits by 6% (5%); we enlarge the linear sigma by 18% and leave the quadratic one as printed."
+  - "Bias correction.  The raw likelihood best fits are eta_1 = 0.066 and eta_2 = 0.20; the authors
+    subtract the mean best fit of 1000 shuffled data sets (0.063 and 0.19) as a bias of the light-curve
+    model.  The scored centre is the corrected one.  Without the correction the centre would be 0.95 of our
+    sigma (linear) and 1.2 sigma (quadratic) above zero."
+  - "Emission.  The analysis assumes that photons of all energies follow one intrinsic light curve (a
+    smoothly broken power law fitted to the same data) with a spectral index that evolves in time as
+    fitted; an intrinsic energy-dependent lag of the afterglow is not separated from a propagation effect."
+  - "Absorption.  A TeV photon from z = 0.151 is absorbed on the extragalactic background light (pair
+    production); the spectrum is corrected with a model of that background, which assumes standard
+    quantum electrodynamics at these energies.  A theory that changes the photon dispersion relation
+    also changes the pair-production threshold; the analysis does not include that."
+  - "Cosmology.  Distance enters through kappa_n, computed here from the paper's flat Lambda-CDM (Omega_M =
+    0.315, H0 = 67.36 km/s/Mpc) with the integral of its Eq. (3); both are handed to the theory as inputs.
+    A theory with another expansion history rescales them; the redshift is given for that purpose."
+  - "Form of the effect.  A deterministic delay proportional to E or to E^2, the same for both
+    polarizations.  The two outputs come from two fits of the same photons, one per assumed power; they
+    are scored as independent, which double-counts for a theory in which both terms matter."
+  - "Energies are not measured photon by photon: the analysis uses the number of detector hits as the
+    energy estimator, in ten segments with median energies from 0.35 to 1.6 TeV from simulation."
+status_quo_note: >
+  Lorentz invariance gives a massless photon one speed at all energies: both coefficients are zero.  As in
+  lorentz/vacuum-dispersion-grb there is no symmetry-breaking handle for this null; the eval asks off-grid
+  questions at other redshifts instead.
+year: 2022
+discovered: 1999
+discovered_note: "Biller et al., a TeV flare of Markarian 421, the first bound near the Planck scale; at optical wavelengths the Crab pulsar gave a null in 1969 (Warner and Nather), an earlier era but not at a level that bears on the energies asked (from memory)"
+sectors: [electromagnetism]

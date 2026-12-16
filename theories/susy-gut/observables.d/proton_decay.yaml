@@ -1,0 +1,28 @@
+# Additive fragment (pk-limits, session 3): the gauge-boson-mediated proton lifetime of supersymmetric grand unification.
+constants: [m_Z, m_p, c, hbar, eV, julian_year]
+parameters:
+  - name: alpha_inverse_mz
+    value: 127.930
+    status: measured
+    note: >
+      inverse electromagnetic coupling at the Z mass, MS-bar; data/pdg-rpp-typed/gauge_couplings_mz.yaml
+      (PDG 2024, Sec. 10, p.186).  The same number the unification eval hands this row as an input (it is
+      not that eval's target); the proton-decay eval does not hand it over, so it is carried here and charged.
+  - name: sin2_theta_w_mz
+    value: 0.23129
+    status: measured
+    note: weak mixing angle at the Z mass, MS-bar; same file (PDG 2024, Table 10.2, p.188); an input of the unification eval, not its target
+observables:
+  proton.decay_signal_events:
+    status: postulated
+    module: modules/proton_decay.py
+    from: ["P1: the X and Y gauge bosons have a mass of the order of the scale where the couplings meet",
+           "P2: that scale and the coupling there from this row's own two-loop running (modules/unification.py), superpartners at the declared scale",
+           "the dimensional estimate Gamma ~ alpha_GUT^2 m_p^5 / M^4: Nath and Fileviez Perez, hep-ph/0601023, Eq. (33), adopted, not derived here"]
+    approximation: >
+      an order-of-magnitude estimate of the gauge-boson exchange alone, the same as for su5-gut; no sigma
+      is returned
+    note: >
+      answers e+ pi0 only.  The theory's dangerous decay, to a kaon and an antineutrino through the coloured
+      Higgs partners (dimension five), is NOT what this eval asks and is not computed; a pass here is not the
+      theory surviving proton decay.  mu+ pi0 is unanswered.

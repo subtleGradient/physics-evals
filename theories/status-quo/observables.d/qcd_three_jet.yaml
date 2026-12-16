@@ -1,0 +1,11 @@
+# Energy sharing among three jets (the gluon-spin measurement).  Owner: pk-qcd.  Additive; no new parameter.
+observables:
+  collider.three_jet_energy_sharing:
+    status: derived
+    module: modules/qcd_three_jet.py
+    from: ["postulate: the gluon is a massless spin-1 quantum coupled to the quark current", "the two tree diagrams, spin sums done as Dirac traces at run time"]
+    approximation: lowest order in alpha_s; massless quarks; partons, not hadrons
+    note: >
+      no free number: coupling and colour factor cancel in a normalised mean.  The stated sigma is a
+      relative alpha_s(M_Z)/pi for the missing next order and (1 GeV)/sqrt(s) for hadronisation, both
+      orders of magnitude chosen before the comparison.

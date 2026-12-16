@@ -1,0 +1,60 @@
+id: electromagnetism/cathode-rays-thomson-1897
+title: Mass-to-charge ratio of the carriers of cathode rays in air, hydrogen and carbonic acid (J. J. Thomson 1897)
+question: >
+  A discharge tube is filled with a named gas at low pressure and a beam of cathode rays is drawn from an
+  aluminium cathode.  The beam is bent by a magnet and either its heating effect and charge are measured, or
+  it is bent back by an electric field.  Treating the rays as particles, what is the ratio of their mass to
+  their charge?
+observable: cathode_rays.mass_to_charge
+year: 1897
+discovered: 1897
+discovered_note: "J. J. Thomson; the scored measurement is the discovery (from memory)"
+sectors: [electromagnetism]
+inputs:
+  method: '"heat-and-magnetic-deflection" (energy and charge delivered, and curvature in a magnetic field) or "electric-and-magnetic-deflection" (crossed fields)'
+  apparatus: which of Thomson's tubes (a label)
+  gas: the gases the tube was filled with (array of labels; "air", "hydrogen", "carbonic acid")
+  cathode: material of the cathode (a label)
+outputs:
+  mass_to_charge_g_per_emu:
+    unit: gram per electromagnetic unit of charge (1 g/emu = 1e-4 kg/C)
+    meaning: m/e of the carriers of the rays, one value per gas (array)
+    prior: {kind: loguniform, lo: 1.0e-10, hi: 1.0e-1}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Compared on a logarithmic scale.  The errors are ours (Thomson prints none, see theory_laden), so the
+    verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+    The prior runs from a thousand times below Thomson's value to a thousand times above the hydrogen
+    ion of electrolysis.
+holdout_fraction: 0.0
+split_note: four apparatus; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: every input is a label.  One made-up question (two other gases, an iron cathode) is asked
+  and not scored; a theory in which the carriers are molecules of the gas must answer it differently for each gas.
+data:
+  - path: data/tabletop-originals/thomson1897_tables.csv
+    sha256: 56afd7bcc175aec15541d0d93603db1849a7b3e0715e4f4ffd79340f8b4e8b9c
+    source: extracted by data/tabletop-originals/extract_thomson1897.py from the Wikisource transcription in the owner's uploads (the two tables of m/e, printed pp. 306-307 and 309); see data/tabletop-originals/PROVENANCE.md
+    cite: J. J. Thomson, "Cathode Rays", Phil. Mag. (5) 44, 293 (1897)
+theory_laden:
+  - "The question assumes particles.  The reduction to m/e takes the rays to be charged bodies with one speed,
+    obeying Newton's second law in the measured fields.  In 1897 a respectable school held them to be waves in
+    the ether; such a theory has no m/e and is out of scope here, which is not the same as being wrong here."
+  - "Thomson's own view of his errors.  First method: the curvature is uncertain by 'sometimes about 20 per cent'
+    because the beam spreads, and the collected charge leaks through the gas the rays make conducting, so that
+    'the values of m/e got from Tubes 1 and 2 are too small'.  Second method: the magnetic field outside the
+    coils makes 'the values of m/e larger' than the truth.  He prints no numbers for either."
+  - "Error model, invented here before any theory was run.  The four apparatus means differ by up to a factor of
+    three.  The standard deviation of log10 of the four means (0.22, a factor 1.7) is taken as an error common
+    to all gases of one apparatus; the scatter of single rows about their gas mean, divided by the square root
+    of the number of rows, as the independent error of each gas.  The four apparatus are scored as independent."
+  - "One slip in the source: a row of tube 1 (hydrogen) has W/Q printed as 6.00e12 where its own m/e and
+    velocity require 6.00e11.  The m/e column, which is what is scored, is consistent with the velocity column."
+  - "Who is favoured by this eval existing: a theory in which cathode rays are one kind of light particle whatever
+    the gas.  It was added knowing that the status quo's electron has m/e = 0.57e-7 g/emu, inside Thomson's
+    range, and that charged molecules fail by three orders of magnitude."
+status_quo_note: >
+  Cathode rays are electrons: m/e is the electron's mass over the elementary charge, 5.69e-8 g/emu, the same
+  in every gas and from every cathode.  Thomson's values run from 0.32e-7 to 1.5e-7; he adopted 1e-7.

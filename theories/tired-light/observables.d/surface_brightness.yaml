@@ -1,0 +1,11 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/tolman-surface-brightness, not counted).
+observables:
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/surface_brightness.py
+    from: ["P1 and P2: flux L/[4 pi d^2 (1 + z)] over solid angle pi R^2/d^2, surface brightness falling as (1 + z)^1",
+           "P3: no evolution subtracted (the row's own statement: a universe that looks the same at all times)",
+           "the row's own geometry, d = (c/H0) ln(1 + z), restated in the frame of the published reduction"]
+    note: >
+      1 - 0 + 3.1 log10(ln(1 + z) / D_A(q0 = 1/2)).  Answered in the row's geometry with no evolution; the eval
+      is not counted and its verdict is set by the evolution assumption, not by this law.

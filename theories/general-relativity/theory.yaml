@@ -1,16 +1,35 @@
 name: general-relativity
-version: "0.2"
+version: "0.3"
 kind: status-quo-part
 summary: >
   General relativity alone: Einstein's field equations and matter coupled to the metric only (the
   Einstein equivalence principle).  One part of the patchwork that theories/status-quo is.  It is the
-  theory of the gravity, dynamics and lorentz packs.  What the universe and the galaxies contain, and
+  theory of the gravity, dynamics and lorentz packs, and it contains Newton's law and special relativity
+  as limits, so it also answers the two Newtonian questions of the mechanics pack and two questions of
+  the electromagnetism pack that need only the kinematics of light (aberration, Fizeau's drag).  What the universe and the galaxies contain, and
   the value of the cosmological constant, are inputs to the equations and not predictions, so the
   cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
-  on those inputs.  It has nothing to say about atoms, nuclei or particles.
+  on those inputs.  It has nothing to say about atoms, nuclei, particles, charges or the constitution of matter.
 command: [python3, main.py]
 constants: [T_cmb]
 parameters: []
+claims:
+  source: our reading of the textbook theory (A. Einstein 1915; C. W. Misner, K. S. Thorne and J. A. Wheeler, Gravitation, 1973, from memory)
+  ftl: forbidden
+  ftl_note: >
+    locally nothing leaves the light cone.  The field equations themselves admit solutions with closed
+    timelike curves when the matter is chosen freely; with ordinary matter none is known to form.
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: a classical theory; it makes no statement
+  unseen: []
+  unseen_note: >
+    taken alone, with the visible matter only, the row declines the galaxy and cosmology packs; the dark
+    sector that the status quo adds there is declared by the row lambda-cdm
+  untested_predictions:
+    - "A black hole is described by mass and spin alone (no hair): decided by two or more ringdown tones of one merger measured to a few per cent (next-generation gravitational-wave detectors)"
+    - "The displacement left behind by a burst of gravitational waves (memory): decided by stacking many mergers in the present detectors or by one loud event in the next ones"
+    - "Frame dragging of an orbit close to a spinning black hole: decided by timing a pulsar in a tight orbit around Sagittarius A*"
 observables:
   lensing.mass_ratio:
     status: derived
@@ -24,4 +43,4 @@ observables:
     note: T(z) = T_cmb (1 + z) whatever the expansion history and the matter content
 references:
   - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz)"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, and single answers of history_mechanics, history_em, tabletop)"

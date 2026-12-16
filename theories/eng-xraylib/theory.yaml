@@ -1,0 +1,50 @@
+name: eng-xraylib
+version: "0.1"
+kind: engineering
+summary: >
+  xraylib 4.3.0 (BSD 3-clause; Schoonjans et al. 2011), the library of tabulated X-ray data used at
+  synchrotron beamlines and in X-ray fluorescence analysis, answering through an adapter.  Not a theory: a
+  table.  Every answer is a number read from it, declared 'lookup'.  It is here for what a table can do on a
+  board of theories: check the data of an eval against an independent compilation, and show how far an
+  engineering table is from metrology (its K-alpha energies are given to a tenth of an electronvolt).
+library:
+  name: xraylib
+  version: "4.3.0"
+  licence: BSD-3-Clause
+  url: https://github.com/tschoonj/xraylib
+  installed_with: "uv pip install --only-binary :all: xraylib (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (compiled tables of line energies and cross sections); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "A table of measured and evaluated numbers claims nothing about space, time or quantum mechanics; these are declarations of absence (our reading)."
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+observables:
+  xray.k_alpha:
+    status: lookup
+    module: modules/xrays.py
+    from: ["xraylib.LineEnergy(Z, KL3_LINE) and (Z, KL2_LINE): the library's table of line energies"]
+  photon.compton_edge:
+    status: postulated
+    module: modules/xrays.py
+    from: ["xraylib.ComptonEnergy(E, pi): energy and momentum conservation for a photon and a free electron at rest (Compton 1923), with the electron rest energy the library carries (510.998928 keV)"]
+    same_physics_as: status-quo
+  scattering.scattered_wavelength:
+    status: postulated
+    module: modules/xrays.py
+    from: ["xraylib.ComptonEnergy(E, theta) and the library's conversion constant KEV2ANGST"]
+    same_physics_as: status-quo
+  photon.incoherent_cross_section:
+    status: lookup
+    module: modules/xrays.py
+    from: ["xraylib.CSb_Compt(Z, E): the library's table of Compton cross sections per atom, divided by Z"]
+    note: "declined for the eval as asked: the table ends below 1 MeV and the question runs to 100 MeV"
+references:
+  - "T. Schoonjans et al., The xraylib library for X-ray-matter interactions, Spectrochim. Acta B 66 (2011) 776"

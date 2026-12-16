@@ -1,0 +1,72 @@
+id: atomic/sodium-doublets
+title: "Sodium: the fine-structure intervals of the p and d doublets (a view of atomic/sodium-term-values)"
+question: >
+  Every p and d level of the valence electron of sodium is double: the yellow D line is two lines 0.6 nm apart
+  because the 3p level is two levels 2.1 meV apart.  For a term n l, what is the energy of the level with
+  j = l + 1/2 minus that of the level with j = l - 1/2?  In hydrogen the level of higher j always lies higher.
+observable: atom.fine_structure_interval
+year: 2008
+discovered: 1814
+discovered_note: "Fraunhofer saw the yellow D line double; constant doublet intervals along the series by Hartley 1883 and Kayser and Runge 1890 (from memory)"
+sectors: [quantum]
+counts: false
+counts_note: >
+  The same rows of the same NIST table as atomic/sodium-term-values, taken as differences of pairs.  One table
+  is counted once; this eval shows what the term values hide (the intervals are a thousandth of the term values
+  or less).
+inputs:
+  nuclear_charge: charge of the nucleus in units of e (11)
+  nuclear_mass_u: mass of the nucleus, u (23Na)
+  core_electrons: number of electrons in the closed shells 1s2 2s2 2p6 (10)
+  n: principal quantum number of the term, as the spectroscopists number it
+  l: orbital angular momentum of the term (1 = p, 2 = d)
+outputs:
+  interval_ev:
+    unit: eV
+    meaning: E(j = l + 1/2) - E(j = l - 1/2), positive when the level of higher j lies higher
+    prior: {kind: uniform, lo: -0.005, hi: 0.005}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: Thirteen intervals (eight p terms, five d terms) with the database's uncertainties of the two levels in quadrature.
+holdout_fraction: 0.0
+split_note: thirteen numbers; nothing is held out and no row fits anything to them
+selected_for: [bohr]
+known_when_added: >
+  That a theory with one energy per n and l gives zero was known.  That sodium's d doublets are inverted, and
+  that a first-order spin-orbit interaction in a central field cannot give that sign, were known to the author
+  when the status quo's module was written: the failure there was expected, not discovered.
+probes:
+  jitter: {inputs: [nuclear_charge], rel: 0.001, cases: 4}
+probes_note: Four terms without a resolved measured doublet (9p, 12p, 7d, 4f) are asked and not scored.
+data:
+  - path: data/nist-asd-spectra/levels/Na_I_levels_eV_lande-g.csv
+    sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
+    source: "NIST ASD ver. 5.12, Levels form, Na I; owner's uploads, folder 08; see data/nist-asd-spectra/PROVENANCE.md"
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024), DOI 10.18434/T4W30F; primary source J. E. Sansonetti 2008 (as stated in the ASD output)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic mass of 23Na)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (electron mass in u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "Error model (the database's; fixed before any theory was run).  Sigma is the uncertainty of the two levels in
+    quadrature.  The two levels of a doublet are usually measured together and their errors are correlated, so
+    the true error of the interval is probably smaller than this; for 3p the table gives the levels to 5e-9 eV and
+    the sigma used is 8e-9 eV.  The table gives no covariance."
+  - "Only terms whose two levels are tabulated without brackets and with different values are used.  Terms given
+    one value for both j (7d, 8d, 9d, all f and g) are unresolved, not measured to be zero, and are left out."
+  - "The labels n, l, j presuppose one electron in a central field; 'the level of higher j' is the database's
+    assignment."
+  - "Intervals are differences of two numbers converted from wavenumbers to eV by the database."
+  - "Who is favoured by this eval existing: any theory with an electron spin coupled to its orbital motion.  The
+    d doublets are there because they are inconvenient for the simplest such calculation."
+status_quo_note: >
+  The spin of the electron, moving through the electric field of nucleus and core, sees a magnetic field; to
+  first order the two levels of a term are split by (l + 1/2) zeta with zeta = (alpha^2 / 2) <(1/r) dV/dr>.  With
+  the Hartree-Fock field this gives about three quarters of the measured 3p interval.  The rest, and the
+  inverted order of the d doublets, come from the exchange part of the spin-orbit interaction and from the
+  polarization of the core by the valence electron, which need a relativistic many-body calculation.

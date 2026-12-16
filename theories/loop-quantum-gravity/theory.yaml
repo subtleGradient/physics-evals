@@ -20,3 +20,23 @@ references:
   - "C. Rovelli and L. Smolin, Nucl. Phys. B 442, 593 (1995): discrete spectra of area and volume (from memory)"
   - "R. Gambini and J. Pullin, Phys. Rev. D 59, 124021 (1999), arXiv:gr-qc/9809038: nonstandard optics from quantum space-time (from memory)"
   - "C. Rovelli and S. Speziale, Phys. Rev. D 67, 064019 (2003), arXiv:gr-qc/0205108: a discrete area spectrum does not by itself break Lorentz invariance (from memory)"
+claims:
+  source: "our reading of Rovelli (2004), Rovelli and Smolin (1995) and Rovelli and Speziale (2003), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "the programme's present position is that the discreteness of area does not break Lorentz invariance, and its classical limit is assumed to be general relativity (this manifest's summary)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "the theory is a quantization of general relativity in three space dimensions and one of time and needs no others (textbook statement, from memory)"
+  entanglement: real
+  entanglement_note: "a quantum theory (our reading)"
+  unseen:
+    - name: "quanta of area and volume at the Planck scale (spin networks), far beyond any experiment"
+      share_of_energy_budget: null
+    - name: "dark energy: a cosmological constant"
+      share_of_energy_budget: 0.705
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+    - name: "cold dark matter"
+      share_of_energy_budget: 0.248
+      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+  untested_predictions:
+    - "The area of any surface is a sum of discrete quanta of the order of the Planck area (Rovelli and Smolin 1995): no proposed measurement reaches it"
+    - "The big bang is replaced by a bounce (loop quantum cosmology; from memory): decided, if at all, by a departure from the fitted primordial spectrum at the largest angular scales of the microwave background, where cosmic variance limits what can be learned"

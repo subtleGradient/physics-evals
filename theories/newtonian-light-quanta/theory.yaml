@@ -1,0 +1,45 @@
+name: newtonian-light-quanta
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  A calibration row constructed in this repository, not a theory anyone published as such: Einstein's
+  light quantum (energy h nu, momentum h nu / c) colliding with an electron that obeys Newton's
+  mechanics (kinetic energy p^2/2m, no rest energy).  Compton (1923) and Debye (1923) used relativistic
+  mechanics for the electron from the start; this row shows what the gamma-ray data say about that
+  choice.  It agrees with Compton's formula to first order in E/mc^2, so the X-ray line of 1923 cannot
+  tell them apart; above E = 2 mc^2 the largest energy it lets an electron take saturates at twice mc^2.
+command: [python3, main.py]
+constants: [m_e, c, e, h]
+parameters: []
+observables:
+  photon.compton_edge:
+    status: derived
+    module: modules/scattering.py
+    from: ["a light quantum of energy E has momentum E/c (Einstein 1916)", "Newton's mechanics for the electron: T = p^2/2m",
+           "conservation of energy and momentum"]
+    note: >
+      E - E'(180 degrees) below E = 2 m c^2, min(E, 2 m c^2) above; our construction, chain in the module
+  scattering.scattered_wavelength:
+    status: derived
+    module: modules/scattering.py
+    from: ["as above"]
+    note: >
+      the same collision at a given angle; within 3 percent of Compton's shift for the molybdenum K line,
+      and far from it for the gamma rays of RaC in the same 1923 paper
+  photon.pair_peaks:
+    status: derived
+    module: modules/scattering.py
+    note: "out of scope: Newtonian mechanics gives matter no rest energy; light cannot become an electron pair"
+claims:
+  source: our reading; a constructed baseline, no author to cite
+  ftl: allowed
+  ftl_note: Newton's mechanics sets no limit to the speed of the electron; in this row an electron given 1 MeV moves at twice c
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+references:
+  - "A. Einstein, Zur Quantentheorie der Strahlung, Phys. Z. 18, 121 (1917) (momentum of the light quantum; from memory)"
+  - "A. H. Compton, Phys. Rev. 21, 483 (1923); P. Debye, Phys. Z. 24, 161 (1923) (the relativistic calculation this row is the Newtonian limit of; from memory)"

@@ -1,0 +1,77 @@
+# Numbers typed from the PDG 2026 Particle Listings for the muon, which are on the owner's machine as PDF.
+# Typed 2026-12-15 by pk-hadrons from pdftotext -layout output; page = PDF page = the "Page n" printed in the footer.
+# Every value is the line the listing marks as its own result ("OUR AVERAGE", or the single entry above
+# the line "We do not use the following data for averages, fits, limits, etc.").
+source:
+  file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-muon.pdf
+  sha256: 9f1ca5e7aad7be8ac719e3cb61e81862646aad9ba5be15a75e7319d67bde892e
+  cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), Particle Listings, muon (created 6/1/2026)"
+values:
+  muon_anomaly:
+    value: 11659207.15
+    error: 1.45
+    scale: 1.0e-10
+    page: 3
+    year: 2025
+    where: "block 'mu MAGNETIC MOMENT ANOMALY', first line: '11659207.15 +- 1.45  AGUILLARD 25 MUG2 +-  Combined FNAL and BNL values' (units 10^-10)"
+    what: (g - 2)/2 of the muon, the Fermilab E989 final result (runs 1-6) combined with Brookhaven E821 (BENNETT 06)
+  muon_anomaly_fnal_only:
+    value: 11659207.05
+    error: 1.48
+    scale: 1.0e-10
+    page: 3
+    where: "same block, first line below 'We do not use the following data': '11659207.05 +- 1.48  AGUILLARD 25 MUG2 +  Storage ring'"
+    what: Fermilab alone, all runs; not used by the eval, typed for the README
+  muon_anomaly_sm_2020_as_quoted_by_listing:
+    value: 11659181.0
+    error: 4.3
+    scale: 1.0e-10
+    page: 4
+    where: "footnote 5 of the same block: 'ABI 21 also report that the difference of this combination with the standard model value of (11659181.0 +- 4.3) x 10^-10 (AOYAMA 20) has a significance of 4.2 sigma.'"
+    what: >
+      a THEORY value, not a measurement: the Standard Model prediction of the 2020 White Paper (hadronic vacuum
+      polarization from a dispersion integral over e+e- -> hadrons data).  Used by the row sm-hvp-dispersive-2020,
+      never by an eval.
+  michel_rho:
+    value: 0.74979
+    error: 0.00026
+    page: 9
+    year: 2011
+    where: "block 'rho PARAMETER': '0.74979 +- 0.00026 OUR AVERAGE' (BAYES 11 TWIST 0.74977 +- 0.00012 +- 0.00023; DERENZO 69 0.7518 +- 0.0026)"
+    what: Michel parameter rho of the isotropic positron spectrum
+  michel_eta:
+    value: 0.057
+    error: 0.034
+    page: 10
+    year: 2005
+    where: "block 'eta PARAMETER': '0.057 +- 0.034 OUR AVERAGE' (DANNEBERG 05 0.071 +- 0.037 +- 0.005; BURKARD 85B; DERENZO 69)"
+    what: low-energy spectrum parameter eta
+  michel_delta:
+    value: 0.75047
+    error: 0.00034
+    page: 10
+    year: 2011
+    where: "block 'delta PARAMETER': '0.75047 +- 0.00034 OUR AVERAGE' (BAYES 11 TWIST 0.75049 +- 0.00021 +- 0.00027; BALKE 88)"
+    what: energy dependence of the decay asymmetry
+  michel_xi_times_polarization:
+    value: 1.0009
+    error_plus: 0.0016
+    error_minus: 0.0007
+    page: 10
+    year: 2011
+    where: "block '(xi PARAMETER) x (mu LONGITUDINAL POLARIZATION)': '1.0009 +0.0016 -0.0007 OUR AVERAGE' (BUENO 11 TWIST 1.00084 +- 0.00029 +0.00165 -0.00063; BELTRAMI 87)"
+    what: decay asymmetry parameter xi times the polarization of the muon from pion decay
+  michel_xi_prime:
+    value: 1.00
+    error: 0.04
+    page: 11
+    year: 1985
+    where: "block \"xi' = LONGITUDINAL POLARIZATION OF e+\": '1.00 +- 0.04 OUR AVERAGE' (BURKARD 85 0.998 +- 0.045 and four older)"
+    what: longitudinal polarization of the decay positron (sign flipped for e- by the PDG)
+  michel_xi_double_prime:
+    value: 0.98
+    error: 0.04
+    page: 11
+    year: 2014
+    where: "block \"xi'' PARAMETER\": '0.98 +- 0.04 OUR AVERAGE' (PRIEELS 14 0.981 +- 0.045 +- 0.003; BURKARD 85 0.65 +- 0.36)"
+    what: energy dependence of the positron's longitudinal polarization

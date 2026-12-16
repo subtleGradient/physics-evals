@@ -7,18 +7,46 @@ from pathlib import Path
 from pe_theory import borrow
 
 
-def preload(theory, relative):
+def preload(theory, relative, name=None):
     """A borrowed module that imports a sibling by name: the sandbox shows the borrowed files but not the
     listing of their directory, so the import system cannot find the sibling.  Load it by path first."""
     path = Path(os.environ["PE_THEORIES"]) / theory / relative
-    spec = importlib.util.spec_from_file_location(path.stem, path)
+    spec = importlib.util.spec_from_file_location(name or path.stem, path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules[path.stem] = module
+    sys.modules[name or path.stem] = module
     spec.loader.exec_module(module)
 
 
 preload("status-quo", "modules/atomic_bethe.py")
 preload("status-quo", "modules/atomic_twoelectron.py")
+preload("status-quo", "modules/muon.py", "theory_module_muon")
+preload("status-quo", "modules/four_fermion.py")
 borrow("status-quo", "modules/atomic.py")
+borrow("status-quo", "modules/atomic_alkali.py")
+borrow("status-quo", "modules/atomic_collisions.py")
+borrow("status-quo", "modules/history_atomic.py")
+borrow("status-quo", "modules/zeeman.py")
+borrow("status-quo", "modules/xray_lines.py")
 borrow("status-quo", "modules/particle.py", only=['collider.r_ratio', 'decay.leptonic_rate', 'hadron.multiplet_mass', 'lepton.anomalous_magnetic_moment', 'particle.mass', 'qcd.alpha_s_running'])
+borrow("status-quo", "modules/muon_pairs.py")
+borrow("status-quo", "modules/z_pole.py")
+borrow("status-quo", "modules/weak_decays.py")
+borrow("status-quo", "modules/neutrino.py")
+borrow("status-quo", "modules/qcd_jets.py")
+borrow("status-quo", "modules/qcd_three_jet.py")
+borrow("status-quo", "modules/parton_sums.py")
+borrow("status-quo", "modules/glueballs.py")
+borrow("status-quo", "modules/proton_decay.py")
+borrow("status-quo", "modules/gamma_rays.py")
+borrow("status-quo", "modules/photon_cross_sections.py")
+borrow("status-quo", "modules/tabletop.py")
+borrow("status-quo", "modules/history_em.py")
 borrow("status-quo", "modules/lorentz.py", only=['lorentz.doppler_two_laser_resonance', 'lorentz.electron_kinetic_anisotropy', 'lorentz.light_speed_anisotropy', 'lorentz.photon_time_of_flight'])
+borrow("status-quo", "modules/quantum_foundations.py")
+borrow("status-quo", "modules/collapse_radiation.py")
+borrow("status-quo", "modules/photon_counting.py")
+borrow("status-quo", "modules/constants_drift.py")
+borrow("status-quo", "modules/charge_neutrality.py")
+borrow("status-quo", "modules/quantum_hall.py")
+borrow("status-quo", "modules/optics.py")
+borrow("status-quo", "modules/muonic_lamb_shift.py")

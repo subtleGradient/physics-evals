@@ -1,0 +1,51 @@
+name: abelian-gluon-model
+version: "0.1"
+kind: historical
+summary: >
+  Quarks in three copies bound by a neutral spin-1 quantum: an abelian gauge theory built like
+  electrodynamics, with no coupling of the force quantum to itself.  It was never anybody's theory of
+  the strong interaction; it is the alternative that the jet experiments of 1980-2000 set up in order
+  to show that the gluon carries colour, and it is kept here as a known-wrong row that calibrates the
+  jet evals: it predicts no triple-quantum vertex (C_A = 0) and a coupling that grows with energy.
+command: [python3, main.py]
+borrows: [status-quo]
+constants: []
+parameters: []
+observables:
+  collider.three_jet_energy_sharing:
+    status: derived
+    module: modules/three_jet.py
+    same_physics_as: status-quo
+    borrows: status-quo
+    from: ["P2: the quantum has spin 1", "the lowest-order vector-emission distribution, borrowed from theories/status-quo/modules/qcd_three_jet.py"]
+    approximation: lowest order; massless quarks; partons, not hadrons
+    note: identical to the status quo's answer at this order (the gauge group does not enter a normalised three-jet distribution); no sigma stated
+  qcd.colour_factors:
+    status: postulated
+    module: modules/qcd.py
+    from: ["postulate P2 of modules/qcd.py: C_F = 1, C_A = 0, T_F = 3, the values the LEP four-jet analyses quote for the abelian model (from memory)"]
+    note: the ratios C_A/C_F = 0 and T_F/C_F = 3 are the postulate itself
+  collider.three_jet_fraction:
+    status: derived
+    stated: false
+    module: modules/qcd.py
+    from: ["P1, P2", "lowest-order emission of one vector quantum, integrated over the JADE three-jet region at run time", "one-loop running of an abelian coupling with three charges per flavour (coefficient from memory)"]
+    approximation: lowest order; five massless flavours; capped at 100 percent where the one-loop coupling has grown out of the perturbative range
+    note: >
+      worked out here from the postulates; no publication printed this curve as far as we know.  The
+      reference measurement fixes the coupling, which then grows with energy as in electrodynamics.
+claims:
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "three copies (colours) of every quark and a neutral massless vector quantum", share_of_energy_budget: null}
+  untested_predictions: []
+  note: >
+    our reading throughout: the model is a relativistic quantum field theory in flat spacetime, so it
+    forbids signalling faster than light and has entanglement like any other; it has no authors to
+    cite.  Nothing is left untested: its two distinctive predictions (no three-gluon vertex, a coupling
+    that grows with energy) are what particle/colour-factors and particle/three-jet-rate-energy measure.
+references:
+  - "HEPData records ins301659 (DELPHI 1991), ins333127 (ALEPH 1992), ins440051 (ALEPH 1997): the four-jet analyses that test this model (files under data/hepdata-qcd-jets/)"
+  - "HEPData record ins283783 (OPAL 1990), abstract: the fall of the three-jet rate with energy 'as proposed by the nonabelian nature of QCD'"

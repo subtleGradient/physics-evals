@@ -1,0 +1,57 @@
+A. General post-Newtonian form, arbitrary functions (Cartesian; d/dT carries a factor e)
+   R_00 at e^2: -Derivative(U(T, x, y, z), (x, 2)) - Derivative(U(T, x, y, z), (y, 2)) - Derivative(U(T, x, y, z), (z, 2))   (= -Laplacian U: True )
+   R_00 at e^4 contains h_ij: False
+   R_00 at e^4 = -1/2 Lap (g4 + 2 U^2) + 4 U Lap U + d_T div g - 3 d_T^2 U: True
+      so outside the sources, for static fields: Lap (g4 + 2 U^2) = 0, whatever h_ij and g_i are
+   R_0i at e^3 = -1/2 Lap g_i + 1/2 d_i div g - 2 d_T d_i U: True
+   R_01 at e^3 contains h_ij: False
+   R_02 at e^3 contains h_ij: False
+   R_03 at e^3 contains h_ij: False
+   R_ij at e^4 contains h_ij: True   R_ij at e^2: [0, 0, 0, 0, 0, 0] (after adding delta_ij Laplacian U)
+   the printed tensor has this form with g4 = -a4 + 4 U w^2, g_i = -4 U w_i, h_ij = (4U^2 - a4) delta_ij + 4 U w_i w_j: True
+B. One static body: alpha_s^2 = 1 - 2 m/r + 3 m^2/r^2, radial flow w^2 = m/(4 r)
+   Ricci tensor through e^4, ten components: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+C. l = 1: a body of mass m in the field t (r^1 + q/r^2) P_1 of distant matter, first order in t
+   order t^0 (must vanish by B): [0, 0, 0, 0, 0, 0, 0]
+   tr = 0 gives  a = Derivative(b(r), r) - b(r)/r - q/(2*sqrt(m)*r**(3/2)) - r**(3/2)/(2*sqrt(m))
+   t theta then vanishes identically: True
+   tt = -1/2 Laplacian(g4 + 2U^2) at e^4, for any a, b: True
+      so g4 = -2 U^2 (Einstein's second-order potential, beta = 1), whatever the flow
+   remaining conditions on b(r):
+      r theta            : (4*m**(3/2)*r**6*Derivative(b(r), (r, 2)) - 10*m**(3/2)*r**5*Derivative(b(r), r) + 6*m**(3/2)*r**4*b(r) + 7*m*q*r**(7/2) + 4*m*r**(13/2))/(2*r**(15/2)) = 0
+      rr                 : -(-4*m**(3/2)*r**8*Derivative(b(r), (r, 3)) + 8*m**(3/2)*r**7*Derivative(b(r), (r, 2)) - 11*m**(3/2)*r**6*Derivative(b(r), r) + 9*m**(3/2)*r**5*b(r) + 14*m*q*r**(9/2) - 4*m*r**(15/2))/r**(19/2) = 0
+      angular trace      : m**(3/2)*(4*r**3*Derivative(b(r), (r, 3)) - 9*r*Derivative(b(r), r) + 3*b(r))/r**(5/2) = 0
+      angular trace-free : 0 = 0
+      r theta solved: Eq(b(r), C1*sqrt(r) + C2*r**3 - q/(2*sqrt(m)*sqrt(r)) + r**(5/2)/sqrt(m))
+      the other three then read: [0, -12*m, 0]  -> the angular trace is left with a constant: no solution.
+      Part D shows that general relativity has none either: a body held at rest in a uniform field is not in equilibrium.
+C. l = 2: a body of mass m in the field t (r^2 + q/r^3) P_2 of distant matter, first order in t
+   order t^0 (must vanish by B): [0, 0, 0, 0, 0, 0, 0]
+   tr = 0 gives  a = Derivative(b(r), r) - b(r)/r - q/(2*sqrt(m)*r**(5/2)) - r**(5/2)/(2*sqrt(m))
+   t theta then vanishes identically: True
+   tt = -1/2 Laplacian(g4 + 2U^2) at e^4, for any a, b: True
+      so g4 = -2 U^2 (Einstein's second-order potential, beta = 1), whatever the flow
+   remaining conditions on b(r):
+      r theta            : (4*m**(3/2)*r**7*Derivative(b(r), (r, 2)) - 10*m**(3/2)*r**6*Derivative(b(r), r) + 6*m**(3/2)*r**5*b(r) + 8*m*q*r**(7/2) + 3*m*r**(17/2))/(2*r**(17/2)) = 0
+      rr                 : -(-4*m**(3/2)*r**9*Derivative(b(r), (r, 3)) + 8*m**(3/2)*r**8*Derivative(b(r), (r, 2)) - 3*m**(3/2)*r**7*Derivative(b(r), r) - 3*m**(3/2)*r**6*b(r) + 24*m*q*r**(9/2) - 6*m*r**(19/2))/r**(21/2) = 0
+      angular trace      : m**(3/2)*(4*r**3*Derivative(b(r), (r, 3)) - 33*r*Derivative(b(r), r) + 15*b(r))/r**(5/2) = 0
+      angular trace-free : 3*m**(3/2)*(2*r*Derivative(b(r), r) - 3*b(r))*sin(theta)**2/r**(5/2) = 0
+      trace-free reduces to: 3*m**(3/2)*(2*r*Derivative(b(r), r) - 3*b(r))/r**(5/2) = 0
+      its general solution: b = beta*r**(3/2)
+      r theta with that b: (-6*beta*m**(3/2)*r**3 + 8*m*q + 3*m*r**5)/(2*r**5)  (must vanish for all r)
+      coefficients of the distinct powers of r: {r**6: 3*m/2, r**4: -3*beta*m**(3/2), r: 4*m*q}
+D. Control: the same configurations with all six spatial components free (general relativity)
+   l = 1: 5 algebraic conditions on (cH, cJ, cK, cG); solutions: NONE
+   l = 2: 8 algebraic conditions on (cH, cJ, cK, cG); solutions: [{cH: 2*cK - 12, cJ: cG/2 + cK/2 - 4}]
+   l = 1 has no solution in general relativity either: a body at rest in a uniform field is not in equilibrium.
+   l = 2 has a two-parameter family (the two parameters are the choice of spatial coordinates): the obstruction
+   found in part C for l = 2 is the printed tensor's, not the configuration's.
+E. The other one-body flows: w0^2 = m/(4r) + k solves the one-body equations for every constant k >= 0
+   (k is the square of a radial speed of the medium far from the body; k = 0 is a medium at rest there).
+   one body, all components at order t^0: [0, 0, 0, 0, 0, 0, 0]
+   l = 2, angular trace-free: 3*m*(8*k*r**2*Derivative(b(r), r) - 8*k*r*b(r) + 2*m*r*Derivative(b(r), r) - 3*m*b(r))/(2*Wv*r**3) = 0
+   l = 2, r theta           : -(8*Wv*k*r**5 - 3*Wv*m*r**4 - 8*k*m*r**3*Derivative(b(r), (r, 2)) + 16*k*m*r**2*Derivative(b(r), r) - 8*k*m*r*b(r) - 2*m**2*r**2*Derivative(b(r), (r, 2)) + 5*m**2*r*Derivative(b(r), r) - 3*m**2*b(r))/(2*Wv*r**4) = 0      (Wv stands for w0 = sqrt(m/(4r) + k))
+   trace-free is solved by b = beta r^(3/2)/sqrt(m + 4 k r) and by nothing else: True
+   r theta then reads beta x (homogeneous part) + (inhomogeneous part) = 0; homogeneous/inhomogeneous = 2*m*(32*k**2*r**2 + 24*k*m*r + 3*m**2)/(r**2*(4*k*r + m)**2*(8*k*r - 3*m))
+   its derivative with respect to r: -4*m*(1536*k**4*r**4 + 1280*k**3*m*r**3 - 72*k*m**3*r - 9*m**4)/(r**3*(4*k*r + m)**3*(8*k*r - 3*m)**2)
+   which is not zero for any k >= 0, so no constant beta solves it: no solution

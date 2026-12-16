@@ -1,0 +1,15 @@
+# Numbers typed from Fixsen et al. 1996, arXiv:astro-ph/9605054v1 (page = page of the PDF,
+# Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__astro-ph_9605054.pdf).
+source: arXiv:astro-ph/9605054v1
+temperature_K: 2.728                 # Table 2, p.27 ("CMBR Temp"); p.23: "The best fit temperature is 2.728 K"
+temperature_sigma_thermometry_K: 0.002   # Table 2, p.27 (systematic); p.23: "the systematic thermometry uncertainty of 2 mK (1 sigma)"
+temperature_sigma_earlier_K: 0.010   # p.14: "Mather et al. (1994) gave the absolute temperature of the CMBR as 2.726 +- 0.010 K"
+chi2_printed: 46                     # p.23: "The formal chi2 per degree of freedom = 46/40 = 1.15" (Galaxy and temperature fitted, no distortion)
+dof_printed: 40
+weighted_rms_ppm_of_peak: 50         # p.23
+frequency_range_per_cm: [2, 21]      # p.23
+# Table 2, p.27: two reductions of the same residuals to one number each (fitted separately; "too similar to fit
+# them simultaneously", p.22).  NOT scored by the eval, which scores the residuals themselves; kept for the README.
+y: {value: -1.0e-6, stat: 6.0e-6, sys: 4.0e-6, final: 7.0e-6}        # "y para"; text p.25: y = -1 +- 6 e-6, 95% limit 15e-6
+mu: {value: -1.0e-5, stat: 4.0e-5, sys: 1.0e-5, final: 4.0e-5}       # "mu para"; text p.24: mu = -1 +- 4 e-5, 95% limit 9e-5
+energy_release: "dU/U = 0.71 mu, dU/U = 4 y"                         # Sec. 7, p.25

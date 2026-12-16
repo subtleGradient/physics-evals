@@ -1,0 +1,36 @@
+name: fresnel-ether-drag
+version: "0.1"
+kind: historical
+summary: >
+  Fresnel's partial dragging of the ether (1818): the ether is at rest, and a transparent body of
+  refractive index n moving through it carries along only the excess of ether it contains over empty
+  space, so that light in the body is carried with the fraction 1 - 1/n^2 of the body's speed.
+  Proposed to explain why the Earth's motion does not show in refraction; confirmed by Fizeau in 1851
+  and by Michelson and Morley in 1886.  A historical theory that passes its eval: relativity gives the
+  same coefficient, plus a dispersion term, without an ether.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/moving_media.py
+    from: ["a stationary ether", "ether density in a body proportional to n^2; only the excess over the vacuum density moves with the body (Fresnel 1818)"]
+    note: light moves at c/n + w (1 - 1/n^2) in the laboratory; the derivation by conservation of ether is in the module, after Michelson and Morley's own account
+  light.annual_aberration:
+    status: derived
+    module: modules/moving_media.py
+    from: ["a stationary ether through which the Earth moves", "Galilean composition of the light's velocity c with the telescope's velocity v"]
+    note: arctan(v/c); the same number as special relativity's arcsin(v/c) to a part in 10^8
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "a stationary luminiferous ether, denser inside transparent bodies by the factor n^2", share_of_energy_budget: null}
+  untested_predictions:
+    - "an ether wind of the Earth's orbital speed at second order in v/c: decided by the Michelson-Morley interferometer; on this board as lorentz/light-speed-isotropy, where theories/ether-rigid carries that prediction and fails"
+  note: our reading throughout
+references:
+  - "A. A. Michelson and E. W. Morley, Am. J. Sci. 31, 377 (1886), printed pp. 377-379: Fresnel's hypothesis and its derivation (Wikisource transcription in the owner's uploads, 20_wikisource-original-papers)"
+  - "A. Fresnel, letter to Arago, Ann. Chim. Phys. 9, 57 (1818) (from memory; not in the uploads)"

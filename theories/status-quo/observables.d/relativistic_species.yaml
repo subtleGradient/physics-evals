@@ -1,0 +1,9 @@
+# Additive fragment (th-qg, session 3): the status quo's answer to cosmology/planck2018-radiation-density.
+observables:
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/relativistic_species.py
+    from: ["three neutrino families of the Standard Model; neutrino decoupling before electron-positron annihilation (the calculation is Mangano et al.'s, from memory; not done here)"]
+    note: >
+      returns the parameter N_eff = 3.046 declared in observables.d/cosmology.yaml, the value the Planck 2018
+      analysis assumes.  A consistency check of an input, not a computed prediction.

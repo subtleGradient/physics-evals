@@ -46,3 +46,7 @@ status_quo_note: >
   status-quo theory consumes the tau mass as a constant (for the running of alpha and the leptonic decay rates),
   so the harness refuses it here as circular; the honest reading of that cell is "out of scope: fermion masses
   are inputs".
+year: 2025
+discovered: 1975
+discovered_note: "Perl et al. at SPEAR, mass between 1.6 and 2.0 GeV; to a few MeV by 1978 (DASP, DELCO) (from memory)"
+sectors: [particle]

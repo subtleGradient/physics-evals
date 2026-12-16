@@ -1,0 +1,66 @@
+name: diosi-penrose
+version: "0.1"
+kind: alternative
+summary: >
+  Gravity-related collapse of the wave function (Diosi 1987-89, Penrose 1996): a superposition of two
+  different mass distributions is unstable and decays in a time hbar / Delta_E, with Delta_E the
+  gravitational self-energy of the difference, the mass density being smeared over a length R0.  For
+  atoms and photons the effect vanishes, so on the quantum pack the model answers as quantum theory does
+  (borrowed from status-quo and shown as borrowed).  Its own consequence is a diffusion of all matter
+  and, from charged matter, a faint radiation, with a rate proportional to 1/R0^3.  That was measured
+  underground at Gran Sasso (Donadi et al. 2021, on this machine): the bound R0 > 0.54e-10 m excludes
+  Penrose's parameter-free choice of R0 (the spread of the nuclear wave function, 0.05e-10 m in
+  germanium) and leaves Diosi's version with R0 as a free number.  That rate is scored on
+  quantum/collapse-radiation-gran-sasso, where the row answers with Penrose's choice of R0.
+command: [python3, main.py]
+constants: []
+parameters: []
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+claims:
+  source: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, Underground test of gravity-related wave function collapse, arXiv:2111.13490, and A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (both in ~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse); page numbers are of the first PDF"
+  ftl: unspecified
+  ftl_note: "our reading: the collapse of an entangled state is non-local, as the projection postulate is, and cannot be used to signal; the papers here do not discuss it"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "a universal collapse noise: a Brownian-like diffusion of every constituent of matter (p. 4) and the radiation it makes charged particles emit (Eq. 4, p. 8)", share_of_energy_budget: null}
+  untested_predictions:
+    - "A mirror of about 1e-12 kg in a superposition of two positions collapses in 0.002 to 0.013 s (p. 6): decided by a superposition of that mass kept coherent for that long, which the paper calls a 'huge technological challenge' (p. 6)"
+    - "Spontaneous radiation from matter at the rate of Eq. 4 (p. 8), proportional to 1/R0^3: TESTED at Gran Sasso, R0 > 0.54e-10 m with probability 0.95 (Eq. 6, p. 15); Penrose's R0 = 0.05e-10 m for germanium is excluded (pp. 16-17), a free R0 above the bound is not"
+    - "Steady heating of matter at dT/dt ~ 1e-4 K/s for R0 ~ 1e-15 m (p. 7), 'in contradiction with experimental evidence' unless dissipation is added"
+observables:
+  bell.correlations:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["Delta_E = 0 when the branches do not differ in mass distribution (Eqs. 1-2 of arXiv:2111.13490): spin states of trapped atoms"]
+    note: identical to the status quo's answer
+  bell.ch_ratio:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["Delta_E = 0: polarization states of photons carry no mass density"]
+    note: identical to the status quo's answer
+  bell.correlation_scan:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["Delta_E = 0: polarization states of photons"]
+    note: identical to the status quo's answer
+  photon.delayed_choice_interferometer:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["Delta_E = 0: two paths of one photon"]
+    note: identical to the status quo's answer
+  ghz.fourth_correlation:
+    status: derived
+    borrows: status-quo
+    module: modules/microscopic.py
+    from: ["Delta_E = 0: polarization states of photons"]
+    note: identical to the status quo's answer
+references:
+  - "S. Donadi et al., Nature Physics 17, 74 (2021), arXiv:2111.13490 (on this machine)"
+  - "A. Bassi, K. Lochan, S. Satin, T. P. Singh and H. Ulbricht, Rev. Mod. Phys. 85, 471 (2013), arXiv:1204.4325 (on this machine)"
+  - "L. Diosi, Phys. Lett. A 120, 377 (1987); Phys. Rev. A 40, 1165 (1989); R. Penrose, Gen. Relativ. Gravit. 28, 581 (1996) (refs. 14-18 of Donadi et al.; not on this machine)"

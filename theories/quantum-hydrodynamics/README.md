@@ -50,9 +50,9 @@ What is honest to say about this result:
 
 ## What it does not answer
 
-Every other observable on the board is out of scope and is left undeclared (the cells read "not
-implemented"; the generated out-of-scope declarations of the other status-quo parts were not produced
-for this one).
+Every other observable on the board is out of scope and is declared so with a reason
+(`observables.d/out_of_scope.yaml`, generated like the other parts' by
+`derivations/sync_from_status_quo.py`; see [docs/PARTS.md](../../docs/PARTS.md)).
 
 The same theory says that a flow which passes the speed of sound emits phonon pairs spontaneously with a
 thermal spectrum at T = ħκ/(2πk_B), κ being the flow's analogue of surface gravity (Unruh 1981). No

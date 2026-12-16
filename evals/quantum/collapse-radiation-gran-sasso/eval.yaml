@@ -1,0 +1,92 @@
+id: quantum/collapse-radiation-gran-sasso
+title: Does matter at rest radiate?  Counts of a shielded germanium detector between 1 and 3.8 MeV (Gran Sasso, 2014-2015)
+question: >
+  A germanium crystal inside a copper and lead shield deep underground counts photons between 1000 and
+  3800 keV for about two months.  The radioactivity of every material was measured and its contribution
+  simulated.  How many counts are there beyond that simulated background?  The input says how sensitive
+  the apparatus is: if every atom of atomic number Z emitted photons at a rate kappa Z^2 / E per unit of
+  photon energy E, the detector would count kappa times the input.  A theory in which matter in its
+  ground state does not radiate answers zero.
+observable: collapse.spontaneous_radiation_counts
+inputs:
+  energy_lo_kev: lower edge of the counting window, keV
+  energy_hi_kev: upper edge of the counting window, keV
+  z2_weighted_sensitivity_s: "seconds: the sum over the materials of the apparatus of Z^2 x number of atoms x live time x integral over the window of (detection efficiency / E) dE; counts = kappa x this, for an emission rate kappa Z^2 / E per atom"
+  debye_waller_b_angstrom2: Debye-Waller factor B of the germanium crystal at liquid-nitrogen temperature, in square angstrom; the mean square displacement of a nucleus is B / (8 pi^2)
+outputs:
+  excess_counts:
+    unit: counts
+    meaning: expected counts in the window beyond the simulated background of known radionuclides
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    An exclusion test.  The target is 576 measured counts minus 506 simulated background counts = 70, with
+    sigma = sqrt(576 + 506) = 32.9, the paper's own Poisson statistics for both numbers.  It is not the
+    published limit (R0 > 0.54e-10 m).  Read theory_laden before reading a verdict: the simulated
+    background is a lower bound, so the target is an upper bound on new radiation dressed as a measurement.
+    The prior's upper end is several times what the parameter-free Diosi-Penrose model predicts.
+holdout_fraction: 0.0
+split_note: one experiment, one number
+selected_for: [diosi-penrose, csl-adler, csl]     # diosi-penrose: the builder knew that its parameter-free prediction fails here.  The two CSL rows were built after this file was committed, by the same builder, who knew from the review (arXiv:1204.4325, Table I) that Adler's rate is excluded by emission data and the standard rate is not
+probes:
+  jitter: {inputs: [z2_weighted_sensitivity_s, debye_waller_b_angstrom2], rel: 0.01, cases: 1}
+probes_note: >
+  A theory without spontaneous radiation answers zero whatever the inputs; that is a constant and looks
+  like a table to the jitter probe.  There is no symmetry-breaking handle: a theory either has the extra
+  noise or has not.  Off-grid questions (a warmer crystal, ten times the sensitivity) are asked and not scored.
+data:
+  - path: data/gran-sasso-collapse-radiation/donadi2021.yaml
+    sha256: ad7903006b3303dc00ee9b5df671c70d91b8da081525d3dcf4ba56b99bc4ac40
+    source: typed from arXiv:2111.13490v1, main text pp.8-17 and Supplementary Information pp.31-38; page and sentence of each number in the file
+    cite: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, arXiv:2111.13490 (Nature Physics 17, 74 (2021), journal reference from memory)"
+theory_laden:
+  - "The simulated background is a LOWER bound, by the authors' own statement: 'The experimental and the MC
+    simulated spectra agree to 88% in the energy range (1000-3800) keV ... This is mostly due to the
+    impossibility to perfectly account for the residual cosmic rays and the bremsstrahlung caused by 210Pb
+    and its daughters in the massive lead shield' (p.12), and an improved description of the background
+    'would translate in a stronger bound' (p.32).  The target, 70 +- 33 counts, is therefore an UPPER bound
+    on any new radiation wearing the clothes of a measurement.  The harness has no one-sided scoring, so
+    the answer 'zero' is charged 2.1 sigma for background the simulation does not contain."
+  - "Consequently an answer near 70 counts gets a better closeness than zero.  That is an artefact of the
+    two-sided score and is not evidence of a signal.  The eval separates 'no new radiation' from 'more
+    than about 170 counts' (3 sigma above the target) and nothing finer.  A model with a free parameter
+    tuned to land near 70 has fitted one number and must not be read as doing better than quantum theory."
+  - "Error model.  sigma = sqrt(576 + 506) = 32.9: the measured count and the simulated count are both
+    treated as Poisson in the paper's statistics (SI Eqs. 29 and 34), and nothing is added.  An alternative
+    was put to the independent reviewer before any theory was run and refused: adding a systematic of
+    (1 - 0.88) x 576 = 69 counts for the unsimulated background (sigma 76.5, zero at 0.9 sigma).  The paper's
+    88% is 506/576, so that floor is the excess itself: an error model set by the datum.  With the Poisson
+    error the pass rule is the default one for a number with a published error (3 sigma)."
+  - "The sensitivity is simulated and assumes a form of emission.  It comes from the paper's coefficient a
+    (expected signal = a / R0^3, SI Eq. 31) divided by beta = 2 G e^2 / (3 pi^(3/2) epsilon_0 c^3), computed
+    here with CODATA 2022 constants.  Inside a are the detection efficiencies of each material from a
+    GEANT4 simulation (SI Fig. 6, a figure) and three assumptions of the model under test: a photon
+    spectrum proportional to 1/E, emission by the protons of a nucleus in phase (the factor Z^2), and no
+    emission by electrons (p.8: neglected 'to be conservative').  A theory with another spectrum or another
+    dependence on Z cannot use this input without redoing the sum over materials, which the paper does not
+    print."
+  - "One Debye-Waller factor, that of the cooled germanium crystal, is handed over, as in the paper (p.17);
+    most of the emitting material is copper and lead at other temperatures, for which the paper gives no
+    number."
+  - "Check of the reduction, not used for scoring: the paper's last step, a / R0^3 + 508 < 617, gives
+    R0 > 0.544e-10 m from the typed numbers; the paper prints 0.54e-10 m."
+  - "Who is favoured by this eval existing: quantum theory without collapse.  It was added on 2026-12-16 at
+    the owner's request for exclusion tests.  The builder knew that the parameter-free Diosi-Penrose
+    prediction fails; that row is named under selected_for.  The experiment was designed by proponents of
+    collapse models, one of them an author of the model tested."
+status_quo_note: >
+  Quantum theory: a crystal in its ground state, and the stable atoms of the shield, are in stationary
+  states and emit nothing; all counts are radioactivity and cosmic rays.  The answer is zero, which sits
+  2.1 sigma below the target because the simulated background is incomplete (see theory_laden).
+year: 2015
+discovered: 1995
+discovered_note: "Collett, Pearle, Avignone and Nussinov, the first limit on spontaneous radiation from a germanium detector's background; Fu 1997 (from memory)"
+sectors: [quantum]
+sectors_note: >
+  Filed under the sectors of the calculation of the answer, not of the rival under test (lead's ruling):
+  zero follows from unitary quantum mechanics alone.  The model this experiment was built to test needs
+  gravity, electromagnetism and a quantum collapse in one formula: its rate is proportional to G e^2 and to
+  a quantum spread of the mass density.  A pass here by a theory that answers zero is not a two-sector
+  calculation; a FAIL of the Diosi-Penrose row is the failure of one attempt to join gravity to quantum theory.

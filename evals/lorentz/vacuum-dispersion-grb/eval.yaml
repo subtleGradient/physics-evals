@@ -54,3 +54,7 @@ status_quo_note: >
   is no symmetry-breaking handle for this null (an invariant vacuum has no scale to vary), so the eval asks
   off-grid questions at other redshifts instead; a theory with a microscopic length shows it in its
   parameter list and in its response to kappa.
+year: 2013
+discovered: 1999
+discovered_note: "Biller et al., a TeV flare of Markarian 421, the first bound near the Planck scale; at optical wavelengths the Crab pulsar gave a null in 1969 (Warner and Nather), an earlier era but not at a level that bears on the energies asked (from memory)"
+sectors: [electromagnetism]

@@ -24,3 +24,16 @@ observables:
 references:
   - E. Wigner, Z. Phys. 83, 253 (1933)
   - H.A. Bethe and R. Peierls, Proc. R. Soc. A 149, 176 (1935)
+claims:
+  source: "our reading of Wigner (1933) and Bethe and Peierls (1935), the references of this manifest"
+  ftl: unspecified
+  ftl_note: "non-relativistic quantum mechanics of two nucleons; no statement"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "an estimate made within quantum mechanics; no statement of its own"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "the origin and the spin dependence of the nuclear force"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

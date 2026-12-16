@@ -1,0 +1,18 @@
+# The Zeeman effect: Lande g of atomic levels (evals/atomic/mercury-lande-g).  Owner: pk-atomic2b.  Additive; no parameters.
+constants: [alpha]
+observables:
+  atom.lande_g:
+    status: derived
+    module: modules/zeeman.py
+    from:
+      - "magnetic moment of the electrons mu = -mu_B (L + g_s S), with g_s = 2 from the Dirac equation"
+      - "g_s = 2 (1 + alpha / 2 pi): the first radiative correction of QED (Schwinger 1948), taken as a known result of the theory and not recomputed in this module"
+      - "projection theorem: within a level of given J a vector operator is proportional to J"
+      - "one-configuration model of (s)(nl): spin-orbit interaction zeta l.s and one exchange integral, both fixed by the measured level energies given as inputs"
+    note: >
+      The chain is written out in the module.  Approximations: pure coupling for levels that have no partner of equal J in
+      their configuration; one configuration, one radial spin-orbit parameter for the singlet-triplet mixing.  For a mixed
+      level the module returns as its uncertainty the difference between two ways of reading the mixing from the four
+      energies.  Relativistic and diamagnetic corrections to g and mixing between configurations are not computed and
+      not covered by that uncertainty; they are why unmixed levels miss by parts in 10,000 and the 5d9 6s2 6p levels by
+      0.05 to 0.11.

@@ -62,3 +62,17 @@ observables:
 references:
   - J. Schwinger, Phys. Rev. 73, 416 (1948)
   - S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967)
+claims:
+  source: "as theories/standard-model, of which this row is the first order; our reading of the textbook theory"
+  ftl: forbidden
+  ftl_note: "fields at spacelike separation commute"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity, so no share of the energy budget is assigned to anything"
+  untested_predictions: []
+  untested_note: "none of its own: every statement is the Standard Model's with the radiative corrections left out, and the board tests them"

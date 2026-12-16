@@ -1,0 +1,31 @@
+# Fletcher's nine oil drops (1911): the product N e from Brownian movements in air, as tabulated by Millikan in The Electron.
+# Typed from the second edition (1924), Table XIV, printed pp. 154-155:
+#   Uploads/19_gutenberg-history-of-physics-books/Millikan_The-electron-its-isolation-and-measurement-an_pg73297.htm, lines 7950-7997
+# and compared with the first edition (1917), where the same table is Table XIII, printed pp. 151-152:
+#   Uploads/13_archive-org-original-classic-papers/1917_Millikan_The-Electron_book_ocr.txt, lines 9041-9104
+# See PROVENANCE.md.
+table:                # [sqrt(N e) x 10^7 (electrostatic units), n = number of displacements used]; the same nine rows in both editions
+  - [1.68, 125]
+  - [1.67, 136]
+  - [1.645, 321]
+  - [1.695, 202]
+  - [1.73, 171]
+  - [1.65, 200]
+  - [1.66, 84]
+  - [1.785, 411]
+  - [1.65, 85]
+weighted_mean_printed:
+  sqrt_ne_1e7: 1.698                 # "for the weighted mean value which represents an average of 1,735 displacements, sqrt(Ne) = 1.698 x 10^7"
+  ne_esu: 2.88e+14                   # "or Ne = 2.88 x 10^14 electrostatic units"
+  displacements: 1735
+electrolysis_value_esu:
+  first_edition_1917: 2.896e+14      # "as against 2.896 x 10^14, the value found in electrolysis" (1917 OCR line 9103, printed p. 152)
+  second_edition_1924: 2.8896e+14    # "as against 2.8896 x 10^14" (Gutenberg .htm line 7994, printed p. 155)
+printed_comment: "The agreement between theory and experiment is then in this case about as good as one-half of 1 per cent, which is well within the limits of observational error."
+year_of_measurement: 1911            # "The 9 drops reported upon in Mr. Fletcher's paper in 1911" (footnote: Le Radium VIII (1911) 279; Phys. Rev. XXXIII (1911) 107)
+equation_29_printed: "Ne = (4/pi) R T (v1 + v2)_0 t_g / (F v1^2 mean(Delta t^2))"    # .htm line 7935; F is the electric field, v1 and v2 the speeds under gravity and in the field
+not_scored:                          # later tests mentioned on printed pp. 155-156 of the second edition (.htm lines 8008-8045)
+  fletcher_1914_avogadro: "N = 60.3 x 10^22 +- 1.2 (18,837 displacements; 'cannot be regarded as an altogether independent determination')"
+  eyring_1915_hydrogen: "within .6 per cent of the value found in electrolysis, the probable error being, however, some 2 per cent"
+  weiss_silver: "Ne = 10,700 electromagnetic units instead of 9,650"
+  przibram: "mean value came within 6 per cent of 9,650"

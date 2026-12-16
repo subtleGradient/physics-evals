@@ -1,15 +1,26 @@
 name: strong-phenomenology
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
   The fitted models that the status quo uses where the strong interaction cannot be computed from QCD in
   practice: a macroscopic-microscopic nuclear mass formula with shell corrections, a charge-radius formula,
-  the effective-range expansion of neutron-proton scattering, and the PDG/COMPETE Regge form of the total
-  proton-proton cross section.  One part of the patchwork that theories/status-quo is, with every answer
+  the effective-range expansion of neutron-proton scattering, the PDG/COMPETE Regge form of the total
+  proton-proton cross section, straight Regge trajectories for hadron masses, and barrier penetration with
+  one fitted radius for alpha decay.  One part of the patchwork that theories/status-quo is, with every answer
   borrowed from it unchanged.  These are not the Standard Model and not one theory: they are fits, with
   every coefficient declared.  Everything outside nuclei and hadron scattering is out of scope.
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: our reading; these are fits and rules of thumb, not one theory, and no author states claims for the set
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions:
+    - "Masses of neutron-rich nuclei not yet measured, by extrapolation of the mass formula: decided by new mass measurements at radioactive-beam facilities (a later atomic mass evaluation is a ready holdout)"
+    - "The total proton-proton cross section keeps rising as the square of the logarithm of the energy: decided by a collider above the LHC or by cosmic-ray air showers"
 references:
-  - "theories/status-quo (modules borrowed: nuclear, nuclear_nn, particle; fit scripts in its derivations/)"
+  - "theories/status-quo (modules borrowed: nuclear, nuclear_nn, neutron_skin, alpha_decay, regge, particle; fit scripts in its derivations/)"

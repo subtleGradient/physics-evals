@@ -1,0 +1,25 @@
+# Which mesons form the leading orbital families (n = 1, quark spins parallel, J = L + 1), typed from Table 15.2 of the
+# PDG 2026 review "Quark Model".  Typed 2026-12-15 by pk-hadrons from pdftotext -layout output.  No measured number
+# is typed here: only names.  The masses come from data/pdg-2025/mass_width_2025.txt by Monte Carlo number; the
+# numbers below are our mapping of the table's names to that file's particle numbers.
+source:
+  file: 10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-quark-model.pdf
+  sha256: 6aa98fa53857122f27b638c59081af1a2857d787c4205370d8fa38fcb6b70ff0
+  page: 4
+  where: "Table 15.2, 'Suggested q qbar quark-model assignments for the lightest mesons made of u, d and s quarks', rows 1 3S1 (1--), 1 3P2 (2++), 1 3D3 (3--), 1 3F4 (4++); columns I = 1, I = 1/2, I = 0 (f'), I = 0 (f)"
+  cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), Sec. 15"
+families:     # spin: [name as printed in the table, Monte Carlo numbers of the charge states averaged]
+  isovector:
+    column: "I = 1"
+    members: {1: ["rho(770)", [113, 213]], 2: ["a2(1320)", [115]], 3: ["rho3(1690)", [117]], 4: ["a4(1970)", [119]]}
+  strange:
+    column: "I = 1/2"
+    members: {1: ["K*(892)", [313, 323]], 2: ["K2*(1430)", [315, 325]], 3: ["K3*(1780)", [317]], 4: ["K4*(2045)", [319]]}
+  isoscalar-light:
+    column: "I = 0, f"
+    members: {1: ["omega(782)", [223]], 2: ["f2(1270)", [225]], 3: ["omega3(1670)", [227]], 4: ["f4(2050)", [229]]}
+  isoscalar-strange:
+    column: "I = 0, f'"
+    members: {1: ["phi(1020)", [333]], 2: ["f2'(1525)", [335]], 3: ["phi3(1850)", [337]]}
+not_used:
+  - "1 3G5 (5--): rho5(2350) and K5*(2380), and the f4(2300) of the f' column: not in the 2025 mass table used here (not in the Summary Table)"

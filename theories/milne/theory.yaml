@@ -40,3 +40,17 @@ observables:
     note: the same distances in megaparsecs, with the fitted H0
 references:
   - Milne 1935, Relativity, Gravitation and World-Structure (Oxford)
+claims:
+  source: "our reading of E. A. Milne, Relativity, Gravitation and World-Structure (1935), the reference of this manifest"
+  ftl: forbidden
+  ftl_note: "special relativity alone"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  unseen_note: "an empty universe: it invokes nothing unseen, and it does so by neglecting the gravity of the matter that is seen"
+  unexplained:
+    - "the gravity of the visible matter, which is set to zero"
+    - "the acoustic peaks of the microwave background and the abundances of the light elements"
+  untested_predictions: []
+  untested_note: "none is listed: the model has one number and the cosmology pack tests what follows from it"

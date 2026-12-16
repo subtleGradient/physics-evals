@@ -1,0 +1,35 @@
+name: hertz-electrodynamics
+version: "0.1"
+kind: historical
+summary: >
+  Hertz's electrodynamics of moving bodies (1890): Maxwell's equations hold in the rest frame of the
+  matter, and the ether inside and around a moving body shares its motion completely.  Light in moving
+  water is then carried along with the full speed of the water.  Kept as a calibration failure of
+  electromagnetism/fizeau-drag-1886: Fizeau's result was the known objection to the theory, and Hertz
+  said so himself.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/moving_media.py
+    from: ["Maxwell's equations in the rest frame of the medium", "the ether is fully carried along by matter", "Galilean addition of velocities"]
+    note: light moves at c/n + w in the laboratory; dragging coefficient 1
+  light.annual_aberration:
+    status: derived
+    module: modules/moving_media.py
+    from: ["the ether at the Earth's surface is fully carried along by the Earth"]
+    note: zero; the classic objection to a fully dragged ether
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "an ether that moves with the matter it pervades", share_of_energy_budget: null}
+  untested_predictions:
+    - "no ether wind at the surface of the Earth at any order (the ether is carried along): decided by interferometers of the Michelson-Morley kind, which are on this board as lorentz/light-speed-isotropy; the row does not answer that eval yet"
+  note: our reading throughout; absolute time and Galilean kinematics are assumed by the theory
+references:
+  - "H. Hertz, Ueber die Grundgleichungen der Elektrodynamik fuer bewegte Koerper, Ann. Phys. 41, 369 (1890) (from memory; the paper is reprinted in his 'Electric Waves', which is in the owner's uploads under 21_archive-org-history-of-physics-computing, not read for this row)"
+  - "A. A. Michelson and E. W. Morley, Am. J. Sci. 31, 377 (1886): the experiment that the full-drag answer fails (Wikisource transcription in the owner's uploads)"

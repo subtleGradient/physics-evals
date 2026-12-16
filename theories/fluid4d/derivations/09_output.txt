@@ -1,0 +1,31 @@
+(1) Held by the pressure of P(X): a polytrope of index 1, p = kappa rho^2.
+    matter-radiation equality of the fitted cosmology: 1 + z_eq = 3342
+    dust back to equality needs eps1 <= (1 + z_eq)^-3 = 2.68e-11
+    every halo then ends at or inside R = pi (c/H0) sqrt(eps1 / (3 Omega_d)) <= 82 kpc, whatever its mass
+    sound speed of the condensate at the mean density today: c sqrt(eps1 / 2) <= 1.10 km/s
+    dark mass that a visible point mass M induces on its own (no other condensate bound to it): (pi/2 - 1) M = 0.57 M
+    The lensing eval galaxies/kids-lensing-rar (counted; dev split, which holds all of its 29 points) reaches 285 kpc.
+    the model's law (what the cell answers): chi2/dof 1.54, PASS; radii of the points 36 to 285 kpc
+    points outside 82 kpc: 18 of 29
+        lenses of 1.38e+10 Msun: best enclosed total mass 25.2 times the visible
+        lenses of 3.72e+10 Msun: best enclosed total mass 20.9 times the visible
+        lenses of 6.03e+10 Msun: best enclosed total mass 15.2 times the visible
+        lenses of 9.12e+10 Msun: best enclosed total mass 13.3 times the visible
+    halos that end at 82 kpc, with 4 fitted masses and the law's own values inside: chi2/dof 5.67 (chi2 141.8, 29 points, 4 numbers fitted to them), harness verdict without the fitted numbers counted: FAIL
+    So the condensate of versions up to 0.4 is not the component of P6: its halos cannot reach where the lensing is measured.
+
+(2) Held by random motions: the dispersion P6's profile needs around a visible point mass (isotropic Jeans equation).
+     M_vis Msun   r kpc  v_circ km/s  sigma km/s  sigma/v_circ  w = sigma^2/c^2
+          1e+10      10        114.8        79.0         0.688          6.9e-08
+          1e+10      30        107.8        75.5         0.700          6.3e-08
+          1e+10     100        105.4        74.3         0.705          6.1e-08
+          1e+10     300        104.7        74.0         0.706          6.1e-08
+          1e+10    1000        104.5        73.8         0.707          6.1e-08
+          1e+11      10        245.6       164.5         0.670          3.0e-07
+          1e+11      30        205.2       141.0         0.687          2.2e-07
+          1e+11     100        191.4       134.0         0.700          2.0e-07
+          1e+11     300        187.5       132.1         0.705          1.9e-07
+          1e+11    1000        186.2       131.5         0.706          1.9e-07
+    Far out sigma -> v_f / sqrt(2).  w is a few times 1e-7: the expansion cannot tell such a component from dust.
+    So P5 and P6 are compatible if the component is collisionless and cold with that dispersion.  The model does not
+    derive the dispersion, nor why the component settles into the profile of P6; it no longer claims a condensate.

@@ -1,0 +1,67 @@
+id: cosmology/supernova-spectral-aging
+title: Rate at which distant supernovae are seen to age (spectra of 35 Type Ia supernovae, Blondin et al. 2008)
+question: >
+  The spectrum of a Type Ia supernova changes from day to day in a known way, so a spectrum tells the age of
+  the explosion in its own time.  A supernova at redshift z is observed on several nights.  How many days of
+  the supernova's own time pass per day of the observer's time?
+observable: cosmo.time_dilation
+inputs:
+  supernova: name of the supernova.  A label, so that two supernovae printed with the same three-decimal redshift are distinct questions; no theory needs it.
+  z: redshift of the supernova (array; one value per case)
+outputs:
+  aging_rate:
+    unit: dimensionless
+    meaning: >
+      (time elapsed at the source) / (time elapsed at the observer) between two signals from a source at
+      redshift z, as the observer receives them; 1 if distant clocks are seen to run at the local rate
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    35 numbers, one case per supernova, each with the published Gaussian error (the paper works in the aging
+    rate rather than its inverse because its errors are Gaussian there, Sec. 3.3 and Fig. 7).  The errors were
+    fixed by the paper; nothing in the error model is ours.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [z], rel: 0.01, cases: 4}
+data:
+  - path: data/supernova-time-dilation/blondin2008_table3.csv
+    sha256: 067fdfb427a61bf2294437ce771ae2e5e99151944cb67cd0d330f5a7ab2ee992
+    source: extracted from arXiv:0804.3595v1, Table 3 (p.8); checked against Table 4 (p.9) by data/supernova-time-dilation/check_typed_numbers.py
+    cite: "Blondin, Davis, Krisciunas, Schmidt, Sollerman, Wood-Vasey et al., ApJ 682, 724 (2008), arXiv:0804.3595"
+selected_for: [tired-light, lerner-static-euclidean, milne, rh-ct, eds]
+favoured: >
+  Every theory in which the redshift is a stretching of all time intervals (any expanding metric, whatever its
+  expansion history) is favoured by this eval existing, and all of them give the same parameter-free answer:
+  it cannot tell Lambda-CDM from Milne or R_h = ct.  It was added because the static rows of the board had
+  no decisive test; their answer (no dilation) and the expanding answer were known to the author beforehand,
+  hence selected_for.
+theory_laden:
+  - "The clock.  The age of each spectrum comes from cross-correlation (SNID) with a library of spectra of
+    nearby supernovae of known age.  The method assumes that a supernova at z = 0.5 runs through the same
+    sequence of spectra, at the same intrinsic rate, as the nearby ones: no evolution of the explosions with
+    cosmic time, and no dependence of the rate on the light-curve width beyond what the library spans.  A
+    theory in which distant supernovae are intrinsically slower contests the clock, not the measurement."
+  - "The library itself.  The ages of the library spectra 'have already been corrected for the expected
+    1/(1+z) time-dilation factor' (Sec. 4, p.7); all are at z <= 0.05, so the correction is at most about a
+    day.  The 22 nearby supernovae of the eval are drawn from the same library."
+  - "Redshifts.  The redshift of each distant supernova is the error-weighted mean of the redshifts that the
+    same code finds for its spectra (Sec. 3.1), held fixed when the ages are determined (Sec. 3.3); the
+    table prints them to three decimals and the eval passes those."
+  - "The aging rate is the slope of a least-squares line through (observer time, spectral age): 35 spectra
+    for the 13 distant supernovae.  SN 1996bj and SN 04D2an have two spectra each, about 10 and 6 observer
+    days apart, hence their errors of 0.37 and 0.34 (p.8)."
+  - "Selection.  A supernova needs at least two spectra to have a slope; the 13 distant ones come from the
+    literature, the ESSENCE and SNLS projects and a programme at the ESO Very Large Telescope (abstract)."
+  - "Independence.  The 35 slopes are scored as independent.  They share the template library, so a
+    common error of the age scale would move all of them together; the paper gives no number for one."
+status_quo_note: >
+  In any metric theory with light on null geodesics of an expanding Robertson-Walker metric, two signals
+  emitted dt apart arrive (1 + z) dt apart, for the same reason that wavelengths are stretched: aging rate
+  1/(1 + z), no parameter.  Tired light (Zwicky 1929) changes the photon's energy and nothing else: aging
+  rate 1.  The paper's own chi-squared values (Table 4): 27.0 for 35 points against 1/(1+z), 150.3 against 1.
+year: 2008
+discovered: 1997
+discovered_note: "Riess et al., the spectral age of SN 1996bj; the light-curve stretch was seen a year earlier (from memory)"
+sectors: [cosmology]

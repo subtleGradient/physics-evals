@@ -1,0 +1,156 @@
+id: matter/noble-liquids-clausius-mossotti-1969
+title: "Refractive index of liquid argon, krypton and xenon (Sinnock and Smith 1969) from the refractivity of the gas and the two densities"
+question: >
+  The refractivity n - 1 of a dilute gas is measured at several wavelengths, at a known number of atoms per
+  cubic metre.  The same substance is then condensed to a liquid some eight hundred times denser, of known number
+  density, at a stated temperature.  What is the refractive index of the liquid at each stated wavelength?
+observable: dielectric.liquid_index_from_gas
+counts: false
+counts_note: >
+  Shown, not summed (ruling of the independent reviewer, audit-evals-a, third session).  No uncertainty is printed
+  in the database file and the papers are not on this machine; the error model is ours, fixed before any run,
+  and the data themselves show it too tight (Koch's krypton gas table against two other laboratories' formulas
+  in the same database: 0.3 to 0.5 per cent, against 0.12 per cent allowed).  With these errors no row can pass: the verdict column says FAIL for every rule.  To be counted when the original
+  tables with their stated uncertainties are here.  What the eval is good for meanwhile is the ranking of the
+  rows by closeness, not the verdict column.
+inputs:
+  substance: name of the substance (a label)
+  gas_number_density_m3: atoms per cubic metre of the gas in which the refractivity was measured
+  gas_wavelength_um: wavelengths of the gas measurements, micrometres (array)
+  gas_refractivity: n - 1 of the gas at those wavelengths (array)
+  liquid_temperature_k: temperature of the liquid for each question, K (array; one entry per question)
+  liquid_number_density_m3: atoms per cubic metre of the liquid for each question (array)
+  wavelength_um: wavelength of each question, micrometres (array; some lie a little outside the gas table)
+outputs:
+  refractive_index:
+    unit: dimensionless
+    meaning: refractive index n of the liquid for each question (each pair of temperature and wavelength)
+    prior: {kind: uniform, lo: 1.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The files print no uncertainties, so the error model is ours, by rules written down before any theory was
+    run (theory_laden, first item), and the verdict is a band in chi-squared per degree of freedom: PASS up to
+    2, TENSION up to 4, FAIL beyond.  One case per substance: the temperatures of one substance share the gas
+    table and the equation of state, so they are one block with a common error.
+selected_for: [newton-emission-refraction, gladstone-dale-1863]
+known_when_added: >
+  Textbooks say the Lorentz-Lorenz relation holds for the condensed rare gases to about a per cent in the
+  Lorentz-Lorenz function; the eval's author knew that and no number.  The two historical rows named under
+  selected_for were written by the same author after the eval, to calibrate it: their failure or success was
+  expected from the algebra (the three rules differ by several per cent in n - 1 at these densities), so
+  their cells are checks, not passes that could have failed.
+probes:
+  jitter: {inputs: [liquid_number_density_m3, gas_number_density_m3, gas_refractivity], rel: 0.01, cases: 3}
+probes_note: >
+  The temperature is given for theories that use it and is not jittered: an answer that depends on the
+  density alone is a legitimate one.  A made-up substance is asked at two densities, unscored.
+data:
+  - path: data/refractiveindex-info/Ar/nk/Larsen.yml
+    sha256: 0d8522d638dedcc72c2675d673e77d2973123295089a0767ab06106120f299a5
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "T. Larsen, Z. Physik 88, 389 (1934), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Koch.yml
+    sha256: 3da5acaeca94594fa1269adb1e8d3b412d4600a4a2addf7267603b5d91271b75
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Koch.yml
+    sha256: 14d1efdf202d9c81073629c6914bbb7346907be2050d782f8a12fc282732f4fb
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "J. Koch, Kungl. Fysiogr. Sallsk. Lund Forh. 19, 173 (1949), as cited in P. J. Leonard, At. Data Nucl. Data Tables 14, 21 (1974), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-83.81K.yml
+    sha256: 6e3e9986914b0a3eade6cf787647e311b54225e200ebc61b81e414f52e94361b
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-86K.yml
+    sha256: 13c0182674a33a2dcab4d32a11d102b58681b84cd10af0ac90b249da47992652
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-88K.yml
+    sha256: 1a4d8ee9f9e325cca2d2e52a4153c11962c5dcddb9278fb454bf25869806779e
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Ar/nk/Sinnock-liquid-90K.yml
+    sha256: ef2aa6629ca36de07501c8f2d201ef698d111c1d30036506cbe22dbf339527fd
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-115.95K.yml
+    sha256: 8b768f8878e36c74113db3b356871fbb11e0a417ada7b3a37315d2ee46f99644
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-118K.yml
+    sha256: 67ae3efa6f0be2e4af5dcfee8ea594938695cdecfa717a71ad4e9c4a83df26ca
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-122K.yml
+    sha256: f7ba9d53cbf48218f7389a40b79894b7253941be81ea48bc59eccb1d6299717b
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Sinnock-liquid-126K.yml
+    sha256: 3c39e23a4f49ef2a789853a0eb965f00231f502d6442ff3c6aedd15da379abf4
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-161.35K.yml
+    sha256: e5f4b87d73eacc5fc9f0a0e9cedca1a9f52e5b4110fc7031847d1fcd67bb8e40
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-166K.yml
+    sha256: d26c1adc8864e7faf73d403ce120c0dc599cf7045e077050f1a91178cbfa6855
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-170K.yml
+    sha256: bf5b0d5e4eed7a688c184e6e2064f73d8efc9bb0c8d70152be1e2eab86e3a0d3
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-174K.yml
+    sha256: 67cd616b1dbbebd4af25e5a5dec3e14b684ae43d571aa84b4fcd67c8104aad23
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Xe/nk/Sinnock-liquid-178K.yml
+    sha256: 57db8928fa2eda65b4460c7d3ef5d0eb7aa5e0177c4130652a797350a82d4b22
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "A. C. Sinnock and B. L. Smith, Phys. Rev. 181, 1297 (1969), as transcribed by the database"
+  - path: data/refractiveindex-info/Kr/nk/Smith.yml
+    sha256: 3e5fdb802a0421dcc2dc1ffeb05f2d6abab1243a68a9f5c59fe16eb680b5eaa4
+    source: "copied unchanged from the refractiveindex.info database (CC0) in the owner's uploads, 02_refractiveindex-info-optical-constants; see data/refractiveindex-info/PROVENANCE.md"
+    cite: "P. L. Smith, M. C. E. Huber and W. H. Parkinson, Phys. Rev. A 13, 1422 (1976), as transcribed by the database"
+  - path: data/coolprop-noble-fluids/densities.csv
+    sha256: 2b2318c25ebeb49c8863a6c678d17f8f90c568a783f591cd9438e7d979c5cece
+    source: "generated by data/coolprop-noble-fluids/make_densities.py; see data/coolprop-noble-fluids/PROVENANCE.md"
+    cite: "values of the reference equations of state in CoolProp 8.1.0 (Tegeler, Span and Wagner 1999 for argon; Lemmon and Span 2006 for krypton and xenon; Ortiz-Vega et al. for helium)"
+theory_laden:
+  - "Error model (ours; the database files print no uncertainty and the paper is not on this machine).  Each printed
+    index of the liquid: one unit of its last digit, 0.0001, independent.  Common to all points of a substance: a
+    fractional error on n - 1 of 0.16 per cent, fully correlated, the quadrature sum of 0.12 per cent for the scale of
+    the gas refractivity (the difference between two laboratories' tables of krypton gas where they overlap, computed
+    in build.py) and 0.10 per cent for the liquid density (our allowance for the equations of state; nothing on this
+    machine prints it).  Not modelled: an error of the thermometer (the index of liquid argon falls by about 0.001
+    per kelvin), the purity of the samples, and any smoothing of the printed tables by their authors (the rows
+    of one substance differ from each other by nearly constant steps, which suggests the tables were smoothed)."
+  - "The liquid densities were not measured with the indices.  They are values of reference equations of state
+    (fits by their authors to other laboratories' measurements) evaluated on the saturation line at the printed
+    temperature, by CoolProp 8.1.0, a library installed from PyPI and not a file of the owner's.  The liquid is
+    assumed to have been under its own vapour pressure.  Xenon's first temperature, 161.35 K, is 0.05 K below the
+    triple point of the equation of state; the value there is that equation continued."
+  - "The gas densities are the same equations of state at 273.15 K and 101325 Pa, which are 0.09 (argon), 0.28
+    (krypton) and 0.69 (xenon) per cent above the ideal-gas value.  The argon file states those conditions.  The
+    krypton and xenon files (Koch 1949, quoted from a 1974 compilation) state only that the wavelengths are in air at
+    15 degrees Celsius; the same conditions are ASSUMED for them.  For krypton the assumption is supported by the
+    agreement with Smith et al. (1976), whose file states them, to 0.12 per cent; for xenon there is no such check in
+    tabulated data."
+  - "The gas was measured at 0.23 to 0.57 micrometres (argon) or 0.23 to 0.62 (krypton, xenon); the liquid at 0.36 to
+    0.64.  Two of the nine wavelengths of argon and one of krypton and xenon lie beyond the gas table, so a theory
+    must continue the gas dispersion over a short distance; the gas refractivity changes by 0.3 per cent over it."
+  - "One printed value is left out by a rule (evals/matter/_optics_rows.py): liquid argon at 90 K and 0.3612
+    micrometres, which is lower than its neighbour at 0.3650 in a region of normal dispersion, a probable misprint."
+  - "All tables are the database's transcriptions of the papers, not the papers."
+status_quo_note: >
+  In a dense medium each atom is polarized by the applied field plus the field of its neighbours, which for a
+  cubic or random arrangement is P / (3 epsilon_0) (Lorentz 1880, Lorenz 1869; Clausius and Mossotti for static
+  fields).  With the polarizability of the atom unchanged by condensation, (n^2 - 1) / (n^2 + 2) is proportional
+  to the number density.  That the polarizability is unchanged is an approximation, and the measurement tests it.
+year: 1969
+discovered: 1880
+discovered_note: "L. Lorenz compared the refraction of liquids with that of their vapours through the density; liquefied gases by Liveing and Dewar 1892; for liquid argon, krypton and xenon I know no measurement before the 1960s, which would be the era 1930-1974 (from memory)"
+sectors: [electromagnetism]

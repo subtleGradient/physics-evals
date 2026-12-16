@@ -65,3 +65,7 @@ theory_laden:
   - "Ten light curves of Cepheid-host supernovae with zHD > 0.01 remain in the sample as ordinary Hubble-flow
     objects, as in the authors' likelihood without SH0ES.  Light curves of the same supernova from two surveys
     are separate rows, correlated through the covariance (1590 rows, 1473 distinct supernovae above the cut)."
+year: 2022
+discovered: 1998
+discovered_note: "the curvature of the supernova Hubble diagram to z near 1 (Riess et al., Perlmutter et al.); the linear law is Hubble 1929 (from memory)"
+sectors: [cosmology]

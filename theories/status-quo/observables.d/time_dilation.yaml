@@ -1,0 +1,11 @@
+# Cosmological time dilation (evals cosmology/supernova-spectral-aging, cosmology/supernova-time-dilation).
+# Additive fragment, helper pk-decisive, session 3.  No constants, no parameters.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["light on null geodesics of a Robertson-Walker metric (general relativity with a homogeneous, isotropic universe)"]
+    note: >
+      two signals emitted dt apart from a comoving source arrive (1 + z) dt apart, by the same integral that
+      defines the redshift; independent of the expansion history, of curvature and of every fitted number.
+      The chain is written out in the module.

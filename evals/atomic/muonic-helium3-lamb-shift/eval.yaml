@@ -1,0 +1,85 @@
+id: atomic/muonic-helium3-lamb-shift
+title: The Lamb shift of the muonic helium-3 ion from the helion radius that electron scattering measures (CREMA 2023; radius of Sick 2014)
+question: >
+  A negative particle with the electron's charge and the muon's mass is bound to a helium-3 nucleus.  The
+  nucleus's rms charge radius is given as determined from elastic electron scattering.  How far does the 2P1/2
+  level lie above the 2S1/2 level?
+observable: muonic_atom.lamb_shift
+counts: false
+inputs:
+  nuclear_charge: charge number Z of the nucleus (2)
+  nuclear_mass_u: mass of the bare nucleus, u (the helion, CODATA 2022)
+  nuclear_charge_radius_fm: rms charge radius of the nucleus as determined with ELECTRONS only, fm
+  lepton_mass_u: mass of the bound negative lepton, u (the muon, CODATA 2022)
+outputs:
+  lamb_shift_milli_ev:
+    unit: meV
+    meaning: "E(2P1/2) - E(2S1/2) of the muonic ion, in milli-electronvolts (1e-3 eV); positive when 2S lies lower"
+    prior: {kind: uniform, lo: -10000.0, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = hypot(0.086 meV measured, |dE/dr| x 0.014 fm of the input radius) = 5.7 meV, with dE/dr = 2 C r and
+    C = -103.383 meV/fm^2 printed in the paper's Eq. 16.  The input's uncertainty is 66 times the measurement's:
+    the eval tests whether the muon sees the size of the helion that electrons see, to 0.7 per cent of the radius.
+    The prior is uniform and two-sided, a few times the n = 2 fine-structure scale of the ion.
+holdout_fraction: 0.0
+split_note: one number; nothing is held out and nothing may be fitted to it
+probes:
+  jitter: {inputs: [nuclear_charge_radius_fm, lepton_mass_u], rel: 0.01, cases: 1}
+probes_note: >
+  The radius and the lepton mass are jittered by one per cent.  Off-grid questions, asked and not scored: the
+  same ion with a radius of 1.5 fm and of 2.5 fm.
+counts_note: >
+  Shown, not counted, by the ruling of the reviewer (audit-evals-a) before the eval was committed.  (a) The test
+  is weak by construction: the electron-scattering radius carries 5.7 meV against a measurement good to 0.09 meV,
+  so a cell says 'the muon sees the helion's size to 0.7 per cent' and nothing about the Lamb shift.  (b) The
+  formula, the measurement and the quoted input radius all come from one paper, whose own sentence is the
+  outcome ('in perfect agreement'); the status quo restates that paper's comparison as a lookup.  (c) No other
+  row answers it, so counting could only add one firm pass to the reference for a transcription.  The hydrogen
+  case is counted because its three ingredients have three independent sources and its outcome was in doubt
+  for ten years; this one has neither property.  If a row appears that predicts another finite-size
+  coefficient for a heavier nucleus, the case is here to be promoted.
+selected_for: [muonic-leading-order]   # a row built after this eval by the person who built the eval, knowing its outcome here (a failure on hydrogen and deuterium; about 2.7 sigma on helium-3, estimated before its run)
+data:
+  - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
+    sha256: 1cc65b2d7455269727acec6fa48b161db18ac218c660b3172f450540ab96abde
+    source: typed from K. Schuhmann et al. (CREMA), arXiv:2305.11679, Eq. 11 (target), Eq. 16 (slope) and the text after Eq. 17 (input radius), PDF p. 5; file, page and printed text per number inside; see data/muonic-atoms-typed/PROVENANCE.md
+    cite: "K. Schuhmann et al. (CREMA collaboration), The helion charge radius from laser spectroscopy of muonic helium-3 ions, arXiv:2305.11679; the input radius is I. Sick's analysis of the world electron-scattering data (2014) as quoted there"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (helion mass in u, muon mass in u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The input radius is not a raw reading.  It is the slope at zero momentum transfer of a charge form factor
+    fitted to the world's elastic electron-helium-3 cross sections after Coulomb-distortion and radiative
+    corrections.  It presupposes that the nucleus has one charge distribution that every lepton sees.  The
+    number is typed from the CREMA paper that quotes it; the analysis itself is not on this machine."
+  - "The target is the Lamb shift that the paper obtains from its three measured transition frequencies alone
+    (Eq. 11), with only the small hyperfine constants of the 2P level calculated.  The paper's headline value
+    (Eq. 14, 1258.598(48) meV) replaces the measured 2P fine splitting by the calculated one and is not used.
+    The two differ by 0.014 meV."
+  - "Convention.  The paper's Lamb shift follows Pachucki et al.; in the convention of Karshenboim et al. the
+    2P1/2 centroid lies 0.1298 meV lower (the paper's Eq. 23, a term from hyperfine mixing).  The difference is
+    2 per cent of the eval's sigma and is ignored."
+  - "Error model, fixed before any theory was run: sigma = hypot(sigma_measured, |dE/dr| sigma_r) with
+    dE/dr = 2 C r and C from the paper's theory formula (Eq. 16).  The error therefore contains a number from
+    the theory under test; its form (a shift of S levels proportional to r^2 times the square of the wave
+    function at the origin) is first-order perturbation theory for any Coulomb bound state.  A row whose
+    finite-size coefficient differs is scored with this propagation."
+  - "Who is favoured by this eval existing: the status quo, whose outcome was known when the eval was added (the
+    paper states that its radius and the scattering radius agree).  It is the reference row and is not listed
+    under selected_for.  What could have failed: had the four per cent discrepancy of 2010 between the proton
+    radius of electrons and of muons been a property of the muon, the analogous shift of the helion radius
+    would be about six of this eval's sigma."
+  - "What a cell of the status quo tests here.  The status quo takes the three coefficients of the paper's
+    formula E = E_QED + C r^2 + E_NS and does not compute them; the third (15.5 meV, the two- and three-photon
+    exchange with the nucleus) rests on nuclear theory and on measured nuclear structure.  The cell tests the
+    arithmetic r -> E of that formula and the consistency of two radii, not bound-state QED computed here."
+status_quo_note: >
+  The formula of the paper's Eq. 16, quoted.  Expected before the run: agreement within about 0.2 sigma.
+year: 2023
+discovered: 2010
+discovered_note: "the first laser spectroscopy of a muonic atom (muonic hydrogen, CREMA 2010; see atomic/muonic-hydrogen-lamb-shift); for helium-3 this measurement is the first"
+sectors: [quantum, nuclear]

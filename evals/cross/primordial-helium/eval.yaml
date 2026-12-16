@@ -1,0 +1,118 @@
+id: cross/primordial-helium
+title: The fraction of nucleons bound in helium-4 before the first stars, from the baryon density, the radiation temperature and the neutron lifetime (three analyses of 2014 to 2016 as quoted by Planck 2018, combined)
+question: >
+  The universe today holds the stated mass density of baryons and black-body radiation at the stated
+  temperature.  A free neutron lives for the stated time, the deuteron is bound by the stated energy, and
+  there are three families of light neutrinos.  What fraction of all nucleons was bound in helium-4 when the
+  gas was still unprocessed by stars?
+observable: cosmo.primordial_helium
+inputs:
+  baryon_density_kg_m3: mass density of baryons today, kg/m^3 (from the acoustic peaks of the microwave background; see theory_laden)
+  cmb_temperature_k: temperature of the microwave background today, kelvin
+  neutron_lifetime_s: mean life of the free neutron, seconds
+  deuteron_binding_energy_mev: binding energy of the deuteron, MeV (AME2020)
+  neutrino_families: number of families of light neutrinos
+outputs:
+  helium_nucleon_fraction:
+    unit: "1"
+    meaning: "4 n_He / n_b before stellar processing: the number of nucleons in helium-4 over all nucleons (the 'nucleon fraction' Y_P^BBN of the source, not the mass fraction)"
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number: the random-effects combination of the three analyses the source quotes, 0.2486 +- 0.0039
+    (between-analysis scatter tau = 0.0060; see theory_laden).  The prior runs from no helium to nothing but
+    helium.  The three analyses are carried in the case's meta, and the README gives each row's distance from
+    each of them.
+selftest:
+  noise: expected   # one number with sigma 0.0039 on a prior 1 wide: a single blind draw is within 3 sigma (PASS) about once in 43 runs (2 x 3 x 0.0039 = 0.0234) and within 5 sigma (not FAIL) about once in 26; the expectation is used
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [neutron_lifetime_s, baryon_density_kg_m3], rel: 0.02, cases: 1}
+probes_note: >
+  One measured case: nothing to hold out.  A theory that computes the abundance responds to the neutron
+  lifetime (strongly) and to the baryon density (weakly); six unscored questions change the baryon density by
+  a factor of ten each way, the number of neutrino families to 2 and 4, and the lifetime.
+selected_for: [dirac-milne]
+selected_note: >
+  The author of the eval knew, when writing it, that the paper behind the row dirac-milne (arXiv:1110.3054,
+  Sec. 4) computes primordial abundances in a linearly expanding universe and reports an acceptable helium
+  abundance for a baryon density chosen there, more than ten times the one handed out here.  Its cell is a
+  place to check that claim, not a pass that could have failed.  (As it turned out the row declines the
+  question with a reason: its authors fit the baryon density to helium, so the claim is not checked here.)  The status quo's answer was known too
+  (the source prints the result of two professional codes, 0.2467 and 0.2471); that is true of every textbook
+  experiment and is not flagged.
+data:
+  - path: data/primordial-abundances/planck2018_sec76.yaml
+    sha256: 9cd98297d3eaa94d33e8470ebf35b5e9eba141ce7d1c2ee30ac0962439104695
+    source: typed from arXiv:1807.06209, Sec. 7.6.1, PDF page 52 (printed 51); see data/primordial-abundances/PROVENANCE.md
+    cite: "Planck Collaboration, Astron. Astrophys. 641, A6 (2020), quoting Aver, Olive and Skillman (2015), Peimbert, Peimbert and Luridiana (2016), Izotov, Thuan and Guseva (2014)"
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: "typed by pk-cosmo from arXiv:1807.06209, Table 2 (page 16) and Sec. 3.1 (page 14); omega_b h^2 and T0 are used as inputs"
+    cite: "Planck Collaboration, Astron. Astrophys. 641, A6 (2020)"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (see data/iaea-livechart/PROVENANCE.md); binding energy of the deuteron
+    cite: IAEA Nuclear Data Section, LiveChart of Nuclides; Wang et al., Chinese Physics C 45, 030003 (2021)
+theory_laden:
+  - "Stated on 2026-12-15, before any theory was run on this eval."
+  - "Nobody observes primordial gas.  The helium abundance is measured from emission lines of ionized gas in
+    dwarf galaxies poor in heavy elements and extrapolated to zero heavy-element content, with models of the
+    line emissivities, of collisional excitation, of underlying stellar absorption and of dust.  The assumption
+    is that stars only add helium, in step with oxygen."
+  - "The analyses disagree, and which one is scored would decide the verdict.  The source quotes three: Aver et
+    al. 0.2449 +- 0.0040, Peimbert et al. 0.2446 +- 0.0029 and Izotov et al. 0.2551 +- 0.0022, the last '2.2
+    sigma to 2.9 sigma' from the other two; it says the differences are 'caused by modelling differences' and
+    raise 'the issue ... of whether the systematic errors are accurately incorporated in the quoted
+    uncertainties', and that the standard prediction is in '3.6-3.8 sigma tension' with Izotov et al.  The
+    first version of this eval (commit 289f85c) scored Aver et al. alone because the source calls it the more
+    conservative; the reviewer (audit-evals-a) objected that this chooses the verdict by choosing the
+    reduction, and the eval was changed before any theory was run through the harness.  The target is now the
+    random-effects combination of the three printed values (DerSimonian and Laird, written out in
+    evals/cross/_shared.py, the same rule as cross/big-g-matter-wave): chi-squared about the weighted mean 10.4
+    for 2 degrees of freedom, tau = 0.0060, mean 0.2486, standard error 0.0039.  No analysis is preferred.  The
+    three are not independent (overlapping H II regions and, for two of them, largely the same spectra), so
+    tau is a lower bound on what is unrecognized."
+  - "Second-hand.  The three abundance papers are not on this machine; the numbers are as the Planck paper
+    prints them."
+  - "The baryon density is not theory-free.  omega_b h^2 = 0.02237 comes from a fit of flat Lambda-CDM to the
+    acoustic peaks of the microwave background (Planck 2018, Table 2), and is turned into kg/m^3 with the
+    measured G (the critical density for H0 = 100 km/s/Mpc).  That fit itself takes the helium abundance from
+    standard nucleosynthesis, a mild circularity (helium changes the damping tail).  A rival cosmology would
+    contest this input; it is handed to every row alike as an input, a row with another expansion history may
+    contest it, and its note must say whether it answered with the density given or with one of its own (it is
+    then answering a different question).  The answer depends on it weakly in the standard
+    calculation (about 0.04 per cent per per cent) and strongly in a coasting universe."
+  - "Assumed between then and now: baryons are conserved, and the photons of today are those left after the
+    electron-positron pairs annihilated, so that baryons per photon is the same today as when the nuclei formed."
+  - "Input errors are not propagated: the neutron lifetime (880.2 +- 1.0 s, the 2016 Particle Data Group
+    average the source uses; beam and bottle measurements disagree by more than that) moves the standard
+    answer by 3e-4 according to the source, and the error of the baryon density by less: both are below a
+    tenth of the error of the target."
+  - "Three neutrino families is handed to theories as a count, not as N_eff: the source's standard value 3.046
+    includes a small heating of the neutrinos that a theory may compute or neglect."
+  - "Sectors.  cosmology (the expansion rate of a radiation-filled universe, which needs gravity), particle
+    (the weak rates between neutrons and protons and the neutrino background) and nuclear (the binding of the
+    deuteron and the fusion that follows) enter one calculation: change any one law and the number changes.
+    Heat is filed under cosmology by the convention of evals/ERAS.md."
+  - "Who is favoured by this eval existing: the hot big bang with general relativity and the Standard Model,
+    which predicted a helium abundance near a quarter before it was measured well.  A theory without a hot
+    dense phase has no answer.  A theory with another expansion law at a temperature of 1 MeV to 0.05 MeV gets
+    another number, and this is the only eval on the board that reaches that epoch.  The combination's wide
+    error favours every row that lands between 0.237 and 0.260: the eval separates 'a quarter of the nucleons'
+    from rows that give no helium or twice as much, and does not test the third decimal.  Who can earn the
+    cell: a row whose answer is the status quo's calculation (borrowed, or the same number) is drawn as a twin
+    and does not count; a row with another expansion law or another weak interaction can pass or fail on its
+    own.  Rows that should decline: general relativity alone (no weak interaction, no nuclei), the Standard
+    Model alone (no expansion), a nuclear model alone, and any cosmology without a hot dense phase."
+status_quo_note: >
+  Neutrons and protons are kept in balance by the weak interaction until the expansion outruns it near 0.8
+  MeV; the neutrons left then decay until the deuteron survives the radiation, near 0.07 MeV, after which
+  nearly all of them end in helium-4.  The professional codes quoted by the source give 0.2467 (PArthENoPE)
+  and 0.2471 (PRIMAT) for this baryon density.
+year: 2015
+discovered: 1974
+discovered_note: "Peimbert and Torres-Peimbert extrapolated H II regions to zero metals; Hoyle and Tayler had argued in 1964 that helium is about a quarter everywhere (from memory)"
+sectors: [cosmology, nuclear, particle]

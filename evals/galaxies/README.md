@@ -11,9 +11,14 @@ from 0.2 kpc to 300 kpc and from 10⁻⁸ to 10⁻¹⁴ m/s².
 | [sparc-rar-binned](sparc-rar-binned/) | `galaxy.radial_acceleration` | 1 · 14 | Lelli+ 2017, data behind Fig. 2 | no |
 | [kids-lensing-rar](kids-lensing-rar/) | `lensing.galaxy_acceleration` | 1 · 29 (full covariance) | KiDS-1000, Brouwer+ 2021 | yes |
 | [slacs-light-vs-matter](slacs-light-vs-matter/) | `lensing.mass_ratio` | 1 · 5 bins of 71 lenses | SLACS, Treu+ 2009 / Bolton+ 2008 | yes |
+| [kmos3d-peak-speed](kmos3d-peak-speed/) | `galaxy.tully_fisher` at 2.2 scale lengths | 116 galaxies · 116 | KMOS3D discs at z = 0.6–2.6, Übler+ 2017 with sizes from Wisnioski+ 2019 | yes |
+| [wide-binaries-chae2023](wide-binaries-chae2023/) | `binary.internal_acceleration_ratio` | 1 · 2 | wide binary stars in Gaia DR3, Chae 2023 (arXiv:2305.04613), Table 2 | no (disputed) |
+| [wide-binaries-banik2024](wide-binaries-banik2024/) | `binary.internal_acceleration_ratio` | 1 · 1 | the same kind of sample analysed by Banik et al. 2024 (arXiv:2311.03436), Table 3 and Eq. 39 | no (disputed) |
 
 "counts: no" means the eval is shown but not summed into a theory's totals,
-because its numbers are a re-use of the rotation-curve points.
+because its numbers are a re-use of the rotation-curve points. The two wide-binary evals (session 3,
+pk-decisive) are not counted for another reason: the two analyses of the same kind of Gaia sample reach opposite
+conclusions, and the board shows both without choosing ([docs/session3/pk-decisive.md](../../docs/session3/pk-decisive.md)).
 
 Observable signatures: [OBSERVABLES.md](OBSERVABLES.md). Shared code:
 [_shared.py](_shared.py) (SPARC parsing, selection, error model),

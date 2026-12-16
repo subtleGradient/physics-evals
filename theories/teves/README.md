@@ -107,6 +107,24 @@ mass of 2.5 × 10¹¹ M☉ outside 100 kpc) and needs none of this theory's thre
 
 Every galaxy score is `mond`'s, by construction.
 
+## The Galaxy's field (added in session 3)
+
+dynamics/saturn-external-field-quadrupole names this row under `selected_for` and it had no answer there, nor on the
+two wide-binary evals (disputed, not counted). `modules/external_field.py` answers all three with the integrals of
+`theories/mond` for the quasi-linear formulation of MOND, borrowed and flagged, with the interpolating function and
+a₀ this row already takes from there. The row's own quasi-static equation is Bekenstein and Milgrom's, which is not
+solved here; for the Sun's quadrupole the borrowed number is a lower bound in magnitude (the Bekenstein-Milgrom
+quadrupole is "somewhat larger", Hees et al. 2016, p.7, as recorded in mond's module), and both cells are flagged
+approximate.
+
+**Expectation, written before the first run** (2026-12-15, fixer-2): the numbers are mond's by construction, so FAIL
+on the Saturn eval (mond: 8.4σ on the last board; the row's own equation would fail by more), FAIL on
+wide-binaries-banik2024 (mond: 13.8σ) and TENSION on wide-binaries-chae2023 (mond: 3.5σ).
+
+**Result** (2026-12-15 21:12 PST, without probes, not the board): FAIL at 8.4σ (χ²/dof 70.8), FAIL at 13.8σ and
+TENSION at 3.5σ, each equal to mond's cell to the digits printed, as they must be. The Saturn cell is a counted
+FAIL of this row that the board did not show before.
+
 ## Known failures and gaps
 
 - GW170817, above. It is not repairable within T1–T2: the separation of the two metrics is the theory.

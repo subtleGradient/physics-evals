@@ -1,0 +1,35 @@
+name: oscillator-quark-model
+version: "0.1"
+kind: historical
+summary: >
+  The non-relativistic quark model with a harmonic confining force, the working model of hadron
+  spectroscopy in the 1960s (Greenberg 1964; Dalitz 1965-66; Faiman and Hendry 1968: from memory, none on
+  this machine).  A quark and an antiquark in an oscillator well have levels equally spaced in energy, one
+  quantum per unit of orbital angular momentum, so the masses along a family of rising spin are equally
+  spaced.  Only that one consequence is implemented; the spacing is solved from the two members given in
+  each question.  We do not claim that those authors printed these numbers for the spin-3 and spin-4 mesons
+  (several of which were found later).  Kept as the calibrated rival of straight Regge trajectories: the
+  measured masses rise more slowly than equal spacing.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  hadron.trajectory_mass:
+    status: derived
+    stated: false
+    module: modules/spectrum.py
+    from: ["two-body Schroedinger equation with a harmonic potential: E = E0 + hbar omega (2n + L)", "mass = sum of rest masses + E; leading members have n = 0, L = J - 1"]
+    note: >
+      M_J = M_2 + (J - 2)(M_2 - M_1).  Spin-dependent forces, which the model adds as perturbations, are
+      taken to shift a whole family equally.  No uncertainty stated.
+claims:
+  source: "our reading; cited from memory, not checked against a file here (Greenberg 1964; Dalitz 1965; Faiman and Hendry 1968: the references of this manifest).  The figure '8 to 22%' is not from a paper: it is this row's miss on the eval particle/regge-trajectories as its builder recorded it, and was not recomputed for this line."
+  ftl: allowed            # our reading: an instantaneous potential between the quarks; the model is not relativistic
+  dimensions: {space: 3, time: 1}
+  entanglement: real      # our reading: ordinary quantum mechanics of two bodies
+  unseen:
+    - {name: "quarks of a few hundred MeV bound by a force that grows with distance (never seen free)", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left that separate it from its successors: equal mass spacing along a family misses the spin-3 and spin-4 mesons by 8 to 22% (particle/regge-trajectories)"
+references:
+  - "O. W. Greenberg, Phys. Rev. Lett. 13, 598 (1964); R. H. Dalitz, Les Houches lectures (1965); D. Faiman and A. W. Hendry, Phys. Rev. 173, 1720 (1968) (all from memory; not on this machine)"

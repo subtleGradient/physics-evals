@@ -28,3 +28,28 @@ references:
   - "C. G. Callan, D. Friedan, E. J. Martinec and M. J. Perry, Nucl. Phys. B 262, 593 (1985): Einstein's equations from the vanishing of the sigma-model beta functions (from memory)"
   - "T. Damour and A. M. Polyakov, Nucl. Phys. B 423, 532 (1994): a massless dilaton would violate the universality of free fall (from memory)"
   - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, arXiv:1806.08362: the de Sitter swampland conjecture (from memory)"
+claims:
+  source: "our reading of J. Polchinski, String Theory (1998), and Damour and Polyakov (1994), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a relativistic quantum theory whose low-energy limit is general relativity with gauge fields (this manifest's summary)"
+  dimensions: {space: 9, time: 1}
+  dimensions_note: "the critical superstring; eleven in all in the M-theory limit (textbook statement, from memory).  Six of the nine are taken to be curled up too small to see"
+  entanglement: real
+  entanglement_note: "a quantum theory (our reading)"
+  unseen:
+    - name: "six more dimensions of space, curled up too small to have been seen"
+      share_of_energy_budget: null
+    - name: "a superpartner for every known particle, at masses the theory does not fix"
+      share_of_energy_budget: null
+    - name: "moduli and the dilaton: scalar fields that set the shape of the extra dimensions and the couplings, assumed massive"
+      share_of_energy_budget: null
+    - name: "dark energy: a cosmological constant"
+      share_of_energy_budget: 0.705
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+    - name: "cold dark matter"
+      share_of_energy_budget: 0.248
+      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+  untested_predictions:
+    - "Every particle has a tower of heavier copies, the excited states of the string: decided by a collider that reaches the string scale, which the theory does not fix and which may lie near the Planck scale"
+    - "If a modulus or the dilaton is light, bodies of different composition fall at different rates (Damour and Polyakov 1994): decided by free-fall experiments in orbit; in the vacua this row assumes the effect is zero"
+    - "No vacuum with a positive cosmological constant is stable (a conjecture: Obied et al., arXiv:1806.08362), so the dark energy is not constant: decided by the same measurements as w = -1; the row theories/swampland-quintessence carries it"

@@ -1,0 +1,55 @@
+# Masses of the mesons that the PDG 2026 reviews name as candidates for glueballs, typed from the PDG 2026
+# Particle Listings on the owner's machine (PDF).  Typed 2026-12-15 by pk-hadrons from pdftotext -layout output;
+# page = PDF page = the "Page n" printed in the footer.  Each value is the listing's own line for the
+# Breit-Wigner mass ("OUR AVERAGE", or the single entry above "We do not use the following data").
+# Also, for the reader and for theory manifests: the lattice-QCD predictions printed in the two reviews
+# (THEORY values; no eval reads them).
+source_directory: 10_pdg-reviews-hadron-spectroscopy
+cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026)"
+named_as_candidates_in:
+  scalar: "review 'Quark Model' (reviews/rpp2026-rev-quark-model.pdf), Sec. 15.4.2, p. 12: 'The f0(1500) [23, 43] or, alternatively, the f0(1710) [36], have been proposed as candidates for the scalar glueball'"
+  tensor: "review 'Spectroscopy of Light Meson Resonances' (reviews/rpp2026-rev-light-mesons-spectroscopy.pdf), Sec. 63.3.2, pp. 7-8: f2(1950) 'often identified as a glueball'; f2(2010), f2(2150), f2(2300), f2(2340) 'could be due to the production of the 2++ glueball'; a pole 'around 2210 MeV'; fJ(2220) 'a tensor candidate' for which 'there is no evidence' in p pbar annihilation"
+  pseudoscalar: "same review, Sec. 63.4.1, pp. 9-10: eta(1405) 'a candidate for the 0-+ glueball in the fluxtube model'; eta(1760) 'has also been proposed'; eta(2370) 'a candidate for the ground state pseudoscalar glueball'"
+candidates:
+  scalar:
+    spin: 0
+    parity: 1
+    charge_parity: 1
+    states:
+      - {name: f0(1500), mass_mev: 1522, error_plus: 25, error_minus: 25, year: 1998, file: listings/rpp2026-list-f0-1500.pdf, sha256: a8a6810c96fec37e42d56ca32fcdb23e092e0035dcb100c06fac33fbf1df4fe0, page: 2,
+         where: "block 'f0(1500) MASS': '1522 +- 25  BERTIN 98 OBLX' (the one entry used; the T-matrix pole, p. 1, is '(1430-1530) - i(40-90) OUR ESTIMATE')"}
+      - {name: f0(1710), mass_mev: 1723, error_plus: 7, error_minus: 6, year: 2022, file: listings/rpp2026-list-f0-1710.pdf, sha256: 69b043f027fba53d2ffbae5b78fbec600389ef6ad6d06c5a2d3208f9eca47308, page: 1,
+         where: "block 'f0(1710) Breit-Wigner MASS': '1723 +7 -6 OUR AVERAGE  Error includes scale factor of 1.3'"}
+  tensor:
+    spin: 2
+    parity: 1
+    charge_parity: 1
+    states:
+      - {name: fJ(2220), mass_mev: 2231.1, error_plus: 3.5, error_minus: 3.5, year: 1996, file: listings/rpp2026-list-fj-2220.pdf, sha256: 5cd8d786fd9ed3c8b9155fafec1f153fd85f5ff0d85c1b11d61e7a55f8466600, page: 1,
+         where: "block 'fJ(2220) MASS': '2231.1 +- 3.5 OUR AVERAGE'; header: 'I^G(J^PC) = 0+(2++ or 4++)', 'OMITTED FROM SUMMARY TABLE'"}
+      - {name: f2(2300), mass_mev: 2297, error_plus: 28, error_minus: 28, year: 1988, file: listings/rpp2026-list-f2-2300.pdf, sha256: 00020337361d16ecea5b3e80d21d53b5ee60f31edfc2bf637ed97ad6e7b28ae9, page: 1,
+         where: "block 'f2(2300) MASS': '2297 +- 28  ETKIN 88 MPS' (the one entry used)"}
+      - {name: f2(2340), mass_mev: 2346, error_plus: 21, error_minus: 10, year: 2022, file: listings/rpp2026-list-f2-2340.pdf, sha256: 7050d14d8be0e433095a9c8e55709c74594f8cdfeed6d966d949f34ba414397b, page: 1,
+         where: "block 'f2(2340) MASS': '2346 +21 -10 OUR AVERAGE'"}
+  pseudoscalar:
+    spin: 0
+    parity: -1
+    charge_parity: 1
+    states:
+      - {name: eta(1405), mass_mev: 1408.0, error_plus: 1.8, error_minus: 1.2, year: 2025, file: listings/rpp2026-list-eta-1405.pdf, sha256: 559ccbc7b03cf8a91615f5803a57c065e8a242ffab936b855c72fdfe59bdc242, page: 1,
+         where: "block 'eta(1405) MASS': '1408.0 +1.8 -1.2 OUR AVERAGE ... Error includes scale factor of 2.1'"}
+      - {name: eta(2370), mass_mev: 2377, error_plus: 9, error_minus: 9, year: 2024, file: listings/rpp2026-list-eta-2370.pdf, sha256: ae777c286b6c89cfb51bb2cb42f8c43b29a4ed2a081bbfdfe6cc002f1e9edcd7, page: 1,
+         where: "block 'eta(2370) MASS': '2377 +- 9 OUR AVERAGE'; header: 'was X(2370)', 'J^PC = 0-+ determined by ABLIKIM 24', 'OMITTED FROM SUMMARY TABLE'"}
+not_used:
+  - {name: X(1835), mass_mev: 1834.0, error_plus: 4.0, error_minus: 3.0, file: listings/rpp2026-list-X-1835.pdf, sha256: 6e17636a5bb22b5b5bf121aa8e1dad4780bbc27b73fbb37e732b1eb1d675338c, page: 1,
+     where: "block 'X(1835) MASS': '1834.0 +4.0 -3.0 OUR AVERAGE'; I^G(J^PC) = 0+(0-+)", why: "not named as a glueball candidate in Sec. 63.4.1; it lies inside the range spanned by the two that are"}
+lattice_predictions_printed_in_the_reviews:   # THEORY values
+  quenched_scalar: {mass_mev: 1750, errors: [50, 80], file: reviews/rpp2026-rev-quark-model.pdf, sha256: 6aa98fa53857122f27b638c59081af1a2857d787c4205370d8fa38fcb6b70ff0, page: 11,
+                    where: "Sec. 15.4.2: 'From Ref. [34] one obtains 1750 (50) (80) MeV for the mass of the lightest 0++ glueball from quenched QCD.'"}
+  most_recent:
+    scalar: {mass_mev: 1653, error: 26}
+    tensor: {mass_mev: 2376, error: 32}
+    pseudoscalar: {mass_mev: 2561, error: 40}
+    file: reviews/rpp2026-rev-quark-model.pdf
+    page: 12
+    where: "Sec. 15.4.2: 'The most recent prediction [39] quotes the more precise masses 1653 +- 26, 2376 +- 32 and 2561 +- 40 MeV for the 0++, 2++ and 0-+ respectively.'  The same sentence is in reviews/rpp2026-rev-light-mesons-spectroscopy.pdf, Sec. 63.3, p. 5 (there Ref. [72])."

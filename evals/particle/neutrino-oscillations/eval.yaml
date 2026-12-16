@@ -87,3 +87,7 @@ status_quo_note: >
   The three-neutrino extension of the Standard Model has these five numbers (plus a phase and an overall
   mass scale) as free inputs.  It predicts the oscillation probabilities given them, not them.  The
   status-quo theory therefore leaves every case unanswered: out of scope.
+year: 2024
+discovered: 1998
+discovered_note: "Super-Kamiokande, atmospheric neutrinos, the first measured splitting and angle; Davis's solar deficit of 1968 (an earlier era) was not accepted as oscillation until 2001-02 (from memory)"
+sectors: [particle]

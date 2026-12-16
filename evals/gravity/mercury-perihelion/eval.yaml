@@ -66,3 +66,7 @@ status_quo_note: >
   General relativity gives 42.98 arcsec per century from the geodesics of the Schwarzschild metric, with no
   adjustable number.  Newtonian gravity gives zero; Nordstrom's scalar theory gives minus one sixth of the
   Einstein value.
+year: 2014
+discovered: 1859
+discovered_note: "Le Verrier; 'Leverrier: 1859; and Newcomb: 1895' (Einstein, Relativity, the Special and General Theory, Appendix III: ~/Uploads/19_gutenberg-history-of-physics-books/Einstein_Relativity-the-Special-and-General-Theory_pg5001.htm, line 4594); that Le Verrier's own figure was 38 arcseconds per century is from memory"
+sectors: [gravity]

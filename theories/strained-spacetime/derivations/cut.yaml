@@ -1,0 +1,59 @@
+# Read by derivations/sync.py.
+take:
+- lender: status-quo
+  module: modules/gravity.py
+  fragments:
+  - gravity
+  only:
+  - orbit.perihelion_advance
+  - light.deflection
+  - light.shapiro_delay
+  - clock.gravitational_redshift
+  status: postulated
+  basis: Postulated on the authors' assertion that the theory 'is indistinguishable from GR at the Solar system' with the
+    fitted bulk modulus (0903.4096 p.21); not re-derived from the elastic term.
+- lender: status-quo
+  module: modules/lorentz.py
+  fragments:
+  - lorentz
+  exclude:
+  - gw.polarization_content
+  status: postulated
+  basis: 'Postulated from the paper''s minimal coupling of matter to the metric (0903.4096 p.15): matter then sees only
+    the metric, as in general relativity.'
+observable_reasons:
+  cosmo.dark_energy_density: 'out of scope: the late-time elastic energy density is set by the bulk modulus B and a0, which
+    are fitted to the cosmology pack; it is an input here, not a prediction
+
+    '
+  gyro.precession: 'out of scope: only the static, spherically symmetric weak field is worked out (Sec. 6); nothing is stated
+    for a rotating body or for the transport of a spin'
+  bh.shadow_diameter: 'out of scope: only the weak-field limit is worked out (Sec. 6); the strong-field solution with the
+    elastic term is not given'
+  gw.polarization_content: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational
+    wave like a mass term with extra polarizations; the paper does not work out waves
+
+    '
+reasons:
+  mechanics: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has
+    the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
+
+    '
+  dynamics: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
+    like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries
+
+    '
+  galaxies: 'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only
+    that no dark matter was needed for its supernova fit, p.21)'
+default_reason: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs,
+  and it has no quantum theory of them'
+# Added by fixer-2 (session 3): left as plain abstentions.  The default reason ("matter, light and heat are inputs")
+# would be false for these: the row has a cosmology of its own (cosmology.py) and says it is general relativity's in
+# the solar system, so each of these is a question it could be made to answer; nobody has yet.
+no_reason:
+- cosmo.time_dilation
+- cosmo.surface_brightness_dimming
+- cosmo.surface_brightness_matched_pairs
+- cmb.monopole_spectrum
+- gravity.yukawa_strength
+- constants.alpha_drift

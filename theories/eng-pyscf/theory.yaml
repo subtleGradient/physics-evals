@@ -1,0 +1,50 @@
+name: eng-pyscf
+version: "0.1"
+kind: engineering
+summary: >
+  PySCF 2.15.1 (Apache-2.0; Sun et al. 2018, 2020), the open-source quantum chemistry package used for
+  electronic-structure calculations on molecules and solids, answering through an adapter.  Not a theory: an
+  installed library.  It is asked for the ionization energies of one- and two-electron atoms and ions as a
+  chemist would compute them: clamped point nucleus, spin-free X2C relativity, a Gaussian basis,
+  configuration interaction (exact within the basis for two electrons).  It comes within a few millielectronvolts
+  and fails every strict verdict: the measurements are a million times more precise than a finite
+  basis and a clamped nucleus.  That is the same lesson as the status quo's own atomic cells.
+library:
+  name: pyscf
+  version: "2.15.1"
+  licence: Apache-2.0
+  url: https://pyscf.org
+  installed_with: "uv pip install --only-binary :all: pyscf (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (integral and correlation code, and the hartree-to-eV factor from the library's table of constants); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of many-electron quantum mechanics with instantaneous Coulomb forces, which the library computes (our reading); the library itself claims nothing."
+  ftl: unspecified
+  ftl_note: "the Coulomb interaction in the Hamiltonian is instantaneous; the code makes no statement about signals"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+observables:
+  atom.ionization_energy:
+    status: postulated
+    module: modules/atoms.py
+    from: ["PySCF: Hartree-Fock with the spin-free X2C Hamiltonian, then CISD (exact for two electrons in the basis); even-tempered basis built by pyscf.gto.etbs with the adapter's recipe (14s8p5d3f, exponents scaled by Z^2), not fitted to data; hartree to eV with pyscf.data.nist"]
+    same_physics_as: status-quo
+    note: >
+      Ground levels of one- and two-electron systems only.  Left out because the code does not contain them:
+      nuclear motion, the Breit interaction, QED shifts, nuclear size.  No uncertainty is stated.
+  atom.valence_term_value:
+    status: postulated
+    module: modules/atoms.py
+    from: ["PySCF: Hartree-Fock for the closed-shell ion Na+ in an even-tempered basis (22s16p11d8f6g, the adapter's recipe, not fitted to data); the term value of the level (n, l) is minus the energy of the corresponding empty orbital of the ion (the valence electron in the field of the frozen core; Koopmans' theorem for attaching an electron)"]
+    note: >
+      Levels up to n = 6 only: the basis does not reach further.  Left out: core polarization and
+      correlation with the core (3.7 % of the 3s binding energy), spin-orbit splitting (both members of a
+      doublet get one value), nuclear motion.  No uncertainty is stated.
+references:
+  - "Q. Sun et al., WIREs Comput. Mol. Sci. 8 (2018) e1340; J. Chem. Phys. 153 (2020) 024109 (PySCF)"

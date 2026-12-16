@@ -23,3 +23,17 @@ parameters:
 references:
   - "C. M. Will, arXiv:1403.7377: Sec. 3.3.2 and Table 3 (PPN parameters), p.46 (Nordtvedt parameter), Sec. 5.4 and Table 6 (binaries)"
   - "The original papers are not on this machine and are not used: every formula implemented is from Will's review or derived in derivations/."
+claims:
+  source: "our reading of C. M. Will, arXiv:1403.7377, Sec. 3.3.2 and Sec. 5.4 (the reference of this manifest, on this machine)"
+  ftl: forbidden
+  ftl_note: "matter and light follow the metric alone, and the scalar is a massless field on the same light cone (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a massless scalar field that fills space and sets the local value of the gravitational constant"
+      share_of_energy_budget: null
+  unseen_note: "the row answers no galaxy or cosmology question, so it declares no share; with the visible matter only it would need the same dark sector as general relativity there"
+  untested_predictions:
+    - "Gravitational waves carry a third, scalar (breathing) polarisation: decided by a network of detectors with enough different orientations to separate the polarisations"
+    - "A pulsar orbiting a black hole loses energy to dipole scalar radiation faster than any pair of neutron stars does: decided by timing such a binary, none of which is known yet (at this row's coupling the solar-system evals of this board already decide against it)"

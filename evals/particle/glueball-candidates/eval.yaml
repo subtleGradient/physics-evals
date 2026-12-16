@@ -1,0 +1,71 @@
+id: particle/glueball-candidates
+title: Mesons beyond the quark-antiquark nonets (glueball candidates of the PDG 2026 reviews)
+question: >
+  Besides the mesons that fit into nonets of a quark and an antiquark, is there an isoscalar meson with
+  the given spin, parity and charge parity that is made of the binding field itself, and what is the mass
+  of the lightest one?  Asked for J^PC = 0++, 2++ and 0-+.
+observable: hadron.glueball_mass
+counts: false
+counts_note: >
+  Shown, not counted.  No meson has been identified as a glueball: the targets are the masses of the
+  candidates that the PDG 2026 reviews name, and the error is the spread of those candidates, not a
+  measurement error.  A pass says that a prediction falls among the candidates; it does not say that a
+  glueball with that mass exists.
+inputs:
+  spin: total angular momentum J
+  parity: P (+1 or -1)
+  charge_parity: C (+1 or -1)
+  isospin: 0
+outputs:
+  mass_mev:
+    unit: MeV
+    meaning: mass of the lightest such state
+    prior: {kind: loguniform, lo: 100.0, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error model is ours (see theory_laden), so the verdict is a band in chi-squared per degree of
+    freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  Target = midpoint of the lightest and the heaviest
+    named candidate; sigma^2 = (half their separation)^2 + (the two mass errors in quadrature)/4.
+holdout_fraction: 0.0
+split_note: three numbers; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: the inputs are quantum numbers.  Two off-grid questions are asked and not scored
+  (J^PC = 1+- and 2-+).  Three numbers cannot be probed in any serious way.
+data:
+  - path: data/pdg-2026-typed/glueball_candidates.yaml
+    sha256: cf535af373ac5c2957f2d8456c3e148079f4a5b927a51aca5ab9e6db08e09f18
+    source: typed from seven PDG 2026 Particle Listings, PDF p. 1 or 2 each (file, sha256, page and line per number inside); see data/pdg-2026-typed/PROVENANCE.md
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026)"
+theory_laden:
+  - "That there is something to predict is itself theory.  'Glueball' is a concept of QCD; what is observed is
+    a list of isoscalar mesons, and the statement that one of them is supernumerary depends on which of the
+    others are assigned to quark-antiquark nonets.  A theory without quarks and gluons has no stake here and
+    is out of scope."
+  - "Error model (ours, stated before any theory was run).  For each J^PC the target is the midpoint between
+    the lightest and the heaviest candidate named in the PDG 2026 reviews whose listing is on this machine, and
+    sigma is half their separation combined with the error of the midpoint.  0++: f0(1500) and f0(1710), target
+    1622 +- 101 MeV.  2++: fJ(2220), f2(2300), f2(2340), target 2289 +- 58 MeV.  0-+: eta(1405) and eta(2370),
+    target 1892 +- 485 MeV, which excludes almost nothing: that is the state of the identification."
+  - "The tensor case is narrower than the review's own list.  The review also names the f2(1950) ('often
+    identified as a glueball'), the f2(2010) and the f2(2150); their listings are not among the owner's files,
+    so their masses are not typed and they are left out.  With the f2(1950) included the tensor target would be
+    about 2150 +- 200 MeV.  The fJ(2220) is included although the review finds no evidence for it in p pbar
+    annihilation and its spin may be 4."
+  - "Real glueballs mix with quark-antiquark states of the same quantum numbers; a physical meson is then not
+    'the' glueball, and a prediction for the unmixed state (pure-gauge lattice QCD, a bag of gluons) is
+    compared here with mesons that are mixtures.  The review states that the shifts found so far with
+    dynamical quarks are small."
+  - "Masses are Breit-Wigner masses from fits with model-dependent line shapes; for the f0(1500) the listing's
+    T-matrix pole estimate is 1430-1530 MeV."
+  - "Who is favoured by this eval existing: lattice QCD, whose numbers are printed in the same reviews that
+    name the candidates, and whose predictions guided which states were proposed as candidates in the first
+    place.  The person who added the eval knew the lattice and the bag-model numbers.  The eval is not counted."
+status_quo_note: >
+  QCD has no analytic answer.  The status quo carries the pure-gauge lattice masses printed in the review
+  (1653(26), 2376(32), 2561(40) MeV), declared as a lookup.
+year: 2024
+discovered: 1980
+discovered_note: "the iota(1440) in radiative J/psi decay (Mark II), the first glueball candidate; the f0(1500) in 1995 (Crystal Barrel) (from memory)"
+sectors: [particle]

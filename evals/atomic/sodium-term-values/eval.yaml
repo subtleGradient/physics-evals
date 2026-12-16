@@ -1,0 +1,85 @@
+id: atomic/sodium-term-values
+title: "Sodium: term values of the valence electron, 3s to 12s, 3p to 11p, 3d to 10d, 4f to 9f, 5g (NIST ASD)"
+question: >
+  A sodium atom has eleven electrons.  Ten of them stay put in every line of its ordinary spectrum; the
+  eleventh moves between levels that the spectroscopists name n l and j.  How much energy does it take to
+  remove the eleventh electron from a given level, leaving the ion in its ground state?  For hydrogen the answer
+  is 13.6 eV / n^2 whatever l is; for sodium it is not (5.14 eV for 3s, 3.04 for 3p, 1.52 for 3d).
+observable: atom.valence_term_value
+year: 2008
+discovered: 1890
+discovered_note: "series limits and term values of sodium from Kayser and Runge's and Rydberg's series (Liveing and Dewar had the series from 1879) (from memory)"
+sectors: [quantum]
+inputs:
+  nuclear_charge: charge of the nucleus in units of e (11)
+  nuclear_mass_u: mass of the nucleus, u (23Na; atomic mass of AME2020 less eleven electron masses)
+  core_electrons: number of electrons that stay in the closed shells 1s2 2s2 2p6 (10)
+  n: principal quantum number of the valence level, as the spectroscopists number it (3 is the lowest for s, p and d)
+  l: orbital angular momentum of the valence level (0 = s)
+  j: "total angular momentum of the level (l + 1/2 or l - 1/2; where the table gives one value for both, the higher)"
+outputs:
+  term_value_ev:
+    unit: eV
+    meaning: energy to remove the valence electron from the level, leaving the ion in its ground level
+    prior: {kind: loguniform, lo: 0.001, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Forty-six numbers with the database's uncertainties (2.5e-7 to 9e-6 eV).  The prior is loguniform, so
+    residuals are taken in log10.  No calculation on the board reaches these errors; the closeness says how
+    many digits a theory gets.
+holdout_fraction: 0.3
+split_note: a theory with fitted numbers (quantum defects) fits them on the dev split; ./pe dev-data atomic/sodium-term-values prints it
+selected_for: [bohr, rydberg-1890]
+known_when_added: >
+  That a hydrogen-like formula fails for the s and p levels of sodium, and that Rydberg's formula with one fitted
+  constant per series describes them to a part in a thousand, are textbook facts and were known to the author.
+probes:
+  jitter: {inputs: [nuclear_charge, nuclear_mass_u], rel: 0.001, cases: 4}
+probes_note: >
+  The charge of the nucleus is moved by a part in a thousand with the ten core electrons kept: any calculation
+  responds (the net charge seen from far away changes by one per cent).  Eight levels that the database gives
+  only by interpolation (four with l <= 3, four of 6g and 6h) are asked and not scored.
+data:
+  - path: data/nist-asd-spectra/levels/Na_I_levels_eV_lande-g.csv
+    sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
+    source: "NIST ASD ver. 5.12, Levels form, Na I; owner's uploads, folder 08; see data/nist-asd-spectra/PROVENANCE.md"
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024), DOI 10.18434/T4W30F; primary source J. E. Sansonetti 2008 (as stated in the ASD output)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic mass of 23Na)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (electron mass in u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "What is measured.  Spectral lines give differences of levels.  The position of each level above the ground
+    level is measured; the term value is that position subtracted from the ionization limit, and the limit
+    (5.13907696 eV) is itself obtained by fitting series of levels with a quantum-defect formula and
+    extrapolating to n = infinity.  That step assumes that high levels approach hydrogen-like ones in the way
+    the formula says.  Only rows that the database marks as essentially experimental (no brackets) are scored."
+  - "Error model (the database's; fixed before any theory was run).  Sigma is the uncertainty of the level and
+    that of the limit in quadrature.  The limit's uncertainty, 2.5e-7 eV, is common to all cases and is the
+    whole error of the ground level; it is treated as independent.  Every answer on the board misses by a
+    hundred times that or more, so no verdict depends on the treatment."
+  - "Labels.  n, l and j are the spectroscopists' names for the levels.  They presuppose that one electron
+    moves in the field of a closed core; a theory without that picture still has to say which of its states
+    carries which name."
+  - "Unresolved doublets.  Where the table gives the same value for both j of a term (7d, 8d, 9d, every nf, 5g)
+    the two rows are one case, labelled with the higher j."
+  - "Energies are in eV, converted from wavenumbers by the database with h c / e."
+  - "The nucleus.  Sodium has one stable isotope, 23Na (recalled; the table does not name the isotope).  Its
+    nucleus has spin, and the levels are taken to be centres of the hyperfine structure (our reading; the file
+    does not say).  The nuclear mass neglects the binding energy of the electrons, which changes nothing at
+    the printed precision: the mass enters a term value through m/M = 2.4e-5."
+  - "Who is favoured by this eval existing: any theory with a shell structure in which ten electrons screen the
+    nucleus incompletely at short range, and any formula with a fitted constant per series."
+status_quo_note: >
+  The Schroedinger equation for eleven electrons, in the approximation of one Slater determinant (Hartree-Fock):
+  the ten core electrons are solved self-consistently for Na+, and the valence electron then moves in their
+  field, direct and exchange.  That gives the 3s term value to about 4 % (4.947 against 5.139 eV in this
+  repository's run) and the d, f and g levels much closer.  The remainder is the correlation of the valence
+  electron with the core (mostly its polarization) and small relativistic shifts; the fine-structure splitting
+  comes from the spin-orbit interaction in the same field.

@@ -1,0 +1,33 @@
+name: cauchy-dispersion-1836
+version: "0.1"
+kind: historical
+summary: >
+  Cauchy's theory of dispersion: the ether is a lattice of point molecules, the speed of its waves depends on
+  the ratio of the molecular spacing to the wavelength, and the refractive index is a series in
+  1/wavelength^2, n = A + B/wavelength^2 + ..., with no resonance anywhere.  It described the visible
+  dispersion of glasses and gases well and could not describe anomalous dispersion near an absorption line
+  (Le Roux 1862, Christiansen 1870, Kundt), which is what Sellmeier's resonances replaced it for.  Kept as
+  the "description without resonance" rival of the vacuum-ultraviolet eval.  It answers that eval only.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading of Cauchy's dispersion theory as summarized in histories of optics (from memory; no source text on this machine was used)"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "an ether made of point molecules at a finite spacing", share_of_energy_budget: null}
+  energy_budget: not addressed
+  untested_predictions: []
+  untested_note: "refuted by anomalous dispersion near absorption lines in the 1860s and 1870s (from memory)"
+observables:
+  gas.refractivity_extrapolation:
+    status: postulated
+    module: modules/cauchy.py
+    from: ["Cauchy's series for the index in powers of 1/wavelength^2, cut after two terms (the form in general use; adopted)"]
+    note: >
+      A and B by least squares on the long-wavelength table given in the question, then evaluated at the
+      shorter wavelengths.  Nothing is fitted to a scored value.
+references:
+  - "A.-L. Cauchy, Memoire sur la dispersion de la lumiere (Prague, 1836) (from memory; not in the uploads)"

@@ -1,0 +1,106 @@
+name: timescape
+version: "0.1"
+kind: alternative
+summary: >
+  Wiltshire's timescape cosmology (2007): general relativity with ordinary matter and no dark energy, in a
+  universe that is not homogeneous below about 100 Mpc/h.  The volume today is mostly voids; observers and
+  their clocks sit in dense "walls", where clocks run slower than the volume average (by 38% today in the
+  author's example).  Averaged with Buchert's equations, the expansion that a wall observer infers appears to
+  accelerate.  Implemented: the printed "tracker" solution for the dressed distances and Hubble rate (Dam,
+  Heinesen and Wiltshire 2017, Appendix A), with one shape number, the void fraction today, and the Hubble
+  constant.  It answers the supernova, chronometer, distance-ladder and BAO-shape questions, and declines the
+  two that need a sound horizon, which the printed solution (no radiation) does not give.  Outside cosmology
+  the theory is general relativity by its author's statement; the gravity, dynamics and lorentz answers are
+  general relativity's, borrowed from status-quo and drawn as borrowed.
+command: [python3, main.py]
+constants: [c, T_cmb]
+parameters:
+  - name: f_v0
+    value: 0.85
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      fraction of the present volume in voids; the theory's one shape number.  Joint fit of
+      derivations/fit_cosmology.py on the four evals listed: 0.854 +- 0.029, written 0.85 by the pack's rounding
+      rule.  They are every counted cosmology eval the theory answers EXCEPT those it answers with
+      'stated: false' (board rule of 2026-12-15: no parameter is fitted on a cell that is our inference and not
+      the authors' claim).  That leaves out cosmology/desi-dr2-bao, whose comparison the authors disclaim
+      (Seifert et al. 2024, p.2), and cosmology/cmb-temperature, which no fitted number enters.  Until
+      2026-12-15 the BAO eval was in the fit and the value was 0.71 (0.710 +- 0.009): our inference then moved
+      the theory's own supernova answers.  The supernova shape evals alone give 0.856.  The authors' own values:
+      0.759 (Wiltshire 2007, p.37), 0.778 +0.063 -0.056 (Dam et al. 2017, Table 2 caption), 0.737 +- 0.029
+      (Seifert et al. 2024, p.4).  Output in derivations/fit_cosmology.out.
+  - name: H0_km_s_mpc
+    value: 72.0
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      dressed Hubble constant, km/s/Mpc; the same joint fit on the same four evals: 72.3 +- 1.0, written 72.0 by
+      the rounding rule; set almost entirely by the Cepheid distance ladder (the supernova shape evals profile
+      the absolute magnitude, so H0 does not enter them directly).  Without the ladder the fit gives 62.5, close
+      to the author's own printed value (62.0, Wiltshire 2007, p.37): the theory as its author states it predicts
+      an all-sky Hubble constant near 62 and fails the ladder at 11 sigma (the RED commit of this row shows that
+      state).  The fitted value here follows the pack's rule, as for every other row, and is kinder to the theory
+      than its author.
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    from: ["Dam, Heinesen & Wiltshire 2017 (arXiv:1706.07236), Appendix A, Eqs. (A3)-(A7), p.13: the tracker solution of the Buchert equations for walls and voids, and its dressed luminosity distance"]
+    note: shape fixed by f_v0 (fitted); the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.hubble_rate:
+    status: derived
+    module: modules/cosmology.py
+    from: ["dressed Hubble parameter H = (4 f_v^2 + f_v + 4) Hbar / (2 (2 + f_v)), the same page", "our one line: since 1 + z = a0/a for the dressed scale factor, H = -(1+z)^-1 dz/dtau, the rate a wall clock measures (checked numerically in tests/test_tracker.py)"]
+  cosmo.bao:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["dressed geometry: D_M = (1 + z) d_A, D_H = c / H(z)"]
+    note: >
+      Wiltshire 2007 (p.50) compares the dressed geometry with the BAO scale of Eisenstein et al. and says it is
+      reproduced.  Seifert et al. 2024 (arXiv:2412.15143, p.2) say that published BAO distances come from a
+      pipeline with a Lambda-CDM calibration and that "purely geometric adjustments" are not the theory's
+      prediction; the re-extraction they ask for (Heinesen et al. 2019) is not on this machine.  The cell is
+      therefore the geometric comparison, marked as our inference; the ruler is profiled by the eval.
+  cosmo.cmb_temperature:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["photon conservation", "1 + z = abar0 gamma / (abar gamma0) (Dam et al. 2017, Eqs. A6, A9-A11)"]
+    note: T(z) = T_cmb (1 + z) for absorbers in walls; our derivation, three lines in the module
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains; needs the radiation-era solution (Wiltshire 2007 Sect. 7.2 claims agreement "at the level of a few percent" for his example, p.51)
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains, for the same reason
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+claims:
+  source: "D. L. Wiltshire, arXiv:gr-qc/0702082; L. H. Dam, A. Heinesen and D. L. Wiltshire, arXiv:1706.07236; A. Seifert et al., arXiv:2412.15143 (~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf, test__1706.07236.pdf, test__2412.15143.pdf); PDF pages are given in the entries.  Re-read against the first file for this line: the abstract (p. 1), Omega_M0 = 0.33 and 0.127 (p. 37), 14.7 Gyr (p. 39), the ellipticity of the CMB (p. 47).  The entries citing the other two papers were not re-read.  'ftl: forbidden' is our reading, as its note says."
+  ftl: forbidden            # our reading: "purely in general relativity with matter obeying the strong energy condition" (Wiltshire 2007, abstract, p.1)
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # a classical cosmology; the sources do not discuss quantum theory
+  unseen:
+    - name: "non-baryonic dark matter, about three times the baryonic matter (Wiltshire 2007, abstract p.1 and p.37: dressed Omega_M0 = 0.33).  No dark energy."
+      share_of_energy_budget: null    # the theory's budget is not a sum of densities: the bare matter fraction is 0.127 of the volume-average critical density (p.37), the rest is curvature and backreaction
+    - name: "gravitational energy of curvature gradients that cannot be localised (what dark energy is 'a misidentification' of, abstract p.1)"
+      share_of_energy_budget: null
+  untested_predictions:
+    - "The Hubble constant averaged over the whole sky beyond the homogeneity scale is about 62 km/s/Mpc (Wiltshire 2007, p.37), with larger values measured within about 100 Mpc/h toward voids (Sect. 7.5, 8.1).  Decided by: the distance ladder carried beyond z = 0.033 in all directions; cosmology/shoes-distance-ladder is the present form of it."
+    - "The dressed expansion rate H(z) and the distances differ from flat Lambda-CDM's by a few percent with a definite redshift dependence (Dam et al. 2017, Eq. A13).  Decided by: supernovae below and above z = 0.033 analysed without a Lambda-CDM calibration (Seifert et al. 2024), and a BAO scale re-extracted from galaxy clustering in the timescape geometry."
+    - "The universe is 14.7 Gyr old as measured by a wall clock (Wiltshire 2007, p.39), about a billion years older than in Lambda-CDM; at z = 2 it is 20% older.  Decided by: ages of the oldest stars and of galaxies at high redshift."
+    - "Non-trivial ellipticity of the CMB anisotropies from greater geodesic mixing (Wiltshire 2007, p.47; he says it is observed).  Decided by: a dedicated analysis of CMB maps."
+references:
+  - "D. L. Wiltshire, New J. Phys. 9, 377 (2007), arXiv:gr-qc/0702082: ~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf"
+  - "L. H. Dam, A. Heinesen and D. L. Wiltshire, MNRAS 472, 835 (2017), arXiv:1706.07236: ~/Uploads/06_arxiv-alt-cosmologies/timescape/test__1706.07236.pdf (Appendix A: every formula implemented)"
+  - "A. Seifert et al., MNRAS Lett. (2024), arXiv:2412.15143: ~/Uploads/06_arxiv-alt-cosmologies/timescape/test__2412.15143.pdf"

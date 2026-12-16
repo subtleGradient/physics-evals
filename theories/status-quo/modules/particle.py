@@ -233,6 +233,7 @@ def qed_universal_coefficients(ctx):
 
 @observable("lepton.anomalous_magnetic_moment")
 def anomaly(inputs, ctx):
+    if inputs["lepton"] == "mu" and "theory_module_muon" in __import__("sys").modules: return __import__("sys").modules["theory_module_muon"].muon_anomaly(inputs, ctx)   # modules/muon.py (additive); rows that borrow this file without it still abstain below
     if inputs["lepton"] != "e":
         raise Abstain("only the electron is implemented: the muon needs the hadronic vacuum polarization, which is not calculated here")
     a = ctx.constants["alpha"] / math.pi

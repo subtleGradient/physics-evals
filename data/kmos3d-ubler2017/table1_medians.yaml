@@ -1,0 +1,11 @@
+# Two more rows of Table 1 of Uebler et al. 2017 (arXiv:1703.04321v2, PDF p. 7), typed on 2026-12-16 AFTER the first
+# run of galaxies/kmos3d-peak-speed, for the cross-check in evals/galaxies/kmos3d-peak-speed/band_split.py.
+# Not used by the eval's build.  Format: median [16th percentile, 84th percentile] per band.
+source: arXiv:1703.04321v2
+values:
+  table1_median_log_baryonic_mass_msun:
+    value: {z09: [10.62, 10.29, 10.98], z15: [10.97, 10.42, 11.31], z23: [10.89, 10.59, 11.33]}
+    where: "p. 7, Table 1, row log(Mbar [Msun])"
+  table1_median_log_stellar_mass_msun:
+    value: {z09: [10.49, 10.03, 10.83], z15: [10.72, 10.08, 11.07], z23: [10.51, 10.18, 11.00]}
+    where: "p. 7, Table 1, row log(M* [Msun])"

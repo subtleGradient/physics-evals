@@ -72,7 +72,7 @@ Accuracy alone cannot tell a theory from a table of answers. These can:
 
 | measure | how it is obtained | what it exposes |
 |---|---|---|
-| **knob bits** | The rule is *what a theory can read, it pays for*. The sandbox shows a theory only its run-time files. In those, every numeric literal costs 3.32 bits per significant digit (one-digit numbers are free); every declared parameter value costs its digits whatever its status; a file that is not readable source costs 8 bits per compressed byte; literals in borrowed modules are charged to the borrower. | hard-coded results, hidden fits, tables in odd places |
+| **knob bits** | The rule is *what a theory can read, it pays for*. The sandbox shows a theory only its stage: its run-time files as they are charged (see 'Run what is charged' below). In those, every numeric literal costs 3.32 bits per significant digit (one-digit numbers are free); every declared parameter value costs its digits whatever its status; a file that is not readable source costs 8 bits per compressed byte; literals in borrowed modules are charged to the borrower. | hard-coded results, hidden fits, tables in odd places |
 | **elasticities** (jitter probe) | the harness scales one input by a small random step and twice that step, and watches the outputs | a table is `brittle`; a real theory is `smooth`, and its exponent (d ln v / d ln M = 0.5 or 0.25) is physics you can compare |
 | **off-grid questions** | the eval asks about objects that were never measured (unscored) | a table cannot answer them |
 | **numbers fitted** (fit-rank probe) | for evals that offer calibration data, the scored question is asked again with that data perturbed, each time as the only question of a fresh process; the rank of the response counts the independent numbers the prediction draws from the data | fitting at run time, whatever the manifest says |
@@ -153,6 +153,110 @@ differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and
 **A union is cheap.** A row that takes each sector from a different published theory costs
 few bits and covers much. The fixture `_patchwork` does exactly that with no postulates; read
 any row's position on the Pareto panels against it.
+
+**Description length: the one complexity score** (`harness/complexity.py`, third session). "Bits
+told" charges numbers only, so importing general relativity, which has no fitted number, was
+free, and a union of imports sat up and to the left of the theories it was made of. The cost
+axis of the chart is now the description length of everything a row runs, in bits of
+compressed text (gzip or xz, whichever is shorter):
+
+- its own source. Python in canonical form (comments and docstrings removed, so that length
+  measures content and not style); any other language as written; a build recipe; program text
+  in the manifest's command;
+- every file of another row that it is granted;
+- the physics helpers of the SDK it names;
+- its parameters (values, digits in their names, words at six bits a character) and declared
+  charges;
+- any file that is not readable source, at its compressed size.
+
+A row that incorporates another theory, by borrowing or by retyping, pays what that theory
+costs. **Imported** is shown two ways: by answers (identical to the status quo's, a twin of a
+published row, a lower order of the status quo's calculation, or run from borrowed code) and
+by code. The solid marker on the chart is still only what a row adds; for one commit it was
+"passes not run from borrowed code", which rewarded retyping a published answer and put the
+lead's own fork first, and the reviewer had it reverted within ten minutes.
+
+**Run what is charged** (`harness/staging.py`). The first version of this measure charged a
+list of files and ran the row from its directory, where it could read more than the list. The
+second reviewer of the third session wrote eleven rows that gave an honest row's answer for a
+fraction of its charge: code in a docstring run with `exec(__doc__)`, code in the comments of a
+shell wrapper, a program in the manifest's `command`, a build step that copied an uncharged
+file into its product, one literal `borrow()` of a tiny file to narrow the charge and a computed
+one to load the rest, a borrowed module that loads its lender's other modules, an SDK helper
+imported under a computed name, numbers carried in parameter names or spelled in letters, a
+pre-compressed blob, and a guess multiplied by (1 + 1e-12 x) to escape the word
+`insensitive`. They are kept as `tests/test_gaming.py`. The repair is one rule and not
+eleven: the harness no longer runs a row from its directory. It writes a **stage** that holds
+exactly the charged text (the row's files in the form they are charged in; of each lender only
+the files granted, which are those the manifest lists, or those the source names in
+`borrow("lender", "file")` calls closed under what those files import or name, or the whole
+lender if it names none; of the SDK the protocol module and the helpers named), and the
+sandbox lets the row read the stage and nothing else of the repository. What is not charged
+is not there to be read. A build step runs in a copy that holds the run-time files and the
+recipe only. The eleven rows now either fail to start or are charged like the honest row.
+
+The same reviewer then attacked the repair. A program cut into eight-character command
+arguments, digits in parameter names, a product left in the row's directory that no build had
+made, a program spelled in the names of empty files, a guess with an elasticity just above the
+"dead" threshold, and a published law with its constant moved by a tenth (not a retyped copy,
+and not told apart from the original by the data) each still worked, and a row with no declared
+constant could read the gravitational constant and a table of 3,438 nuclear masses from the
+TeX installation under `/usr/share`. So: every command argument that is not a file of the row
+is charged; parameter names are charged like values; products live only in the harness's own
+cache, keyed by a digest of what they were built from; file names are compressed with the
+contents; a response is "dead" if the measurement could not see it were the input doubled; a
+row built here gets no credit for an answer that lies within three sigma of a published row's
+answer under the eval's own errors ("not told apart"); and the sandbox grants the system's
+programs and libraries but not its documents.
+
+Known limits, stated so that nobody has to find them: the numbers-told column counts numbers
+and does not see text smuggled in file names (the description length does); the flag that a
+cell runs borrowed code is declared in the manifest and not measured by the harness (a script,
+`review/audit3b_borrow_flags.py`, measures it and is run before every full run); `built_here`
+is itself a declaration; a probe cannot tell a weak real dependence on an input from a token
+one (a guess with an exponent of 0.06 on any input is "smooth"), so on one-number evals the
+defence stays `selected_for` and a reader; the measure is of this implementation
+and not of the theory in the abstract (a terse programmer looks more elegant than a verbose
+one; canonical form and compression remove most of that, and what is left is the same for
+every row written here); a compressor stronger than gzip and xz could still save a row a few
+per cent on a blob it unpacks itself; taking the shorter of gzip and xz, which closed the
+pre-compressed blob, also shortened the longest rows, because xz gains most on long text (the
+status quo by 8%, the Standard Model part by 7%, the fork by 3%, `fluid4d` by 1%, against a
+median change of +3% and +10 to 20% for the smallest rows, whose file names are now charged:
+`review/out/audit3b_description_before_after.txt`), a change of the measure made on the same
+night as the board and in favour of long rows, two of them built here; the system's programs and libraries are readable and
+not charged, so the numerical libraries are free to every row (the libraries that carry
+measured constants are hidden behind stubs); rows of kind `engineering` are not staged
+or charged at all, and for that reason are never compared on this axis.
+
+**Eras.** Each eval carries two years: `discovered`, when the effect it asks about was first
+established by measurement, and `year`, of the measurement it scores. The page files an eval
+under the first (a 2020 measurement of the Balmer lines belongs to 1885) and counts, for each
+row, firm passes out of the counted evals of five eras (before 1800; 1800 to 1899; 1900 to
+1929; 1930 to 1974; 1975 to today): how far through the history of discovery a theory gets.
+Most dates are from memory and say so (`evals/ERAS.md`).
+
+**Cross-sector evals.** Each eval lists the `sectors` its calculation needs (gravity,
+electromagnetism, quantum, thermal, nuclear, particle, cosmology). It is cross-sector when they
+span two of three domains: spacetime (gravity, cosmology), fields (electromagnetism, quantum,
+nuclear, particle), statistical (thermal). Quantum with electromagnetism is one theory and not
+a crossing; quanta with heat (the black-body spectrum), quantum matter in its own gravity (a
+white dwarf), nuclei in an expanding universe (primordial abundances) are. Only such evals can
+tell a unified theory from a union of sector theories.
+
+**Claims.** A manifest's `claims:` block says what the theory holds about things no eval tests:
+faster-than-light influence, the number of dimensions, whether entanglement is real, what it
+needs to exist unseen and what share of the energy budget that is, and predictions that await a
+measurement. They are declarations with sources, shown as a table, and they are not scored.
+
+**Badges** are superlatives computed by fixed rules from the numbers (`harness/ledger.py`).
+They rank on what a row adds, not on what it imports; fixtures, superseded drafts, parts of the
+status quo and engineering libraries cannot win one.
+
+**Engineering rows** (kind `engineering`) are installed professional libraries answering through
+an adapter. They are implementations, not theories: they run outside the sandbox, their cells
+are flagged `library`, their knowledge is not charged, and they win nothing. They check the
+status quo's own implementation and show what off-the-shelf physics gets right and wrong.
 
 **Net bits** (gained bits − knob bits − 10 × numbers fitted) is kept as a
 diagnostic. A negative value means a theory carries more than it explains, which

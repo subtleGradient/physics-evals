@@ -1,0 +1,50 @@
+# Numbers typed from Uebler et al. 2017, ApJ 842, 121 = arXiv:1703.04321v2 for the eval galaxies/kmos3d-peak-speed.
+# Pages are PDF pages of the arXiv version (Uploads/12_reference-pdfs-papers-books/reference-pdfs/galaxies-cosmology/1703.04321.pdf),
+# read with pdftotext on 2026-12-16.  Nothing here was typed from memory.
+source: arXiv:1703.04321v2
+values:
+  cosmology:
+    value: {H0_km_s_mpc: 70.0, Omega_m: 0.3, Omega_Lambda: 0.7}
+    where: "p. 3, end of Sect. 1: 'we adopt a flat LambdaCDM cosmology with H0 = 70 km s-1 Mpc-1, Omega_Lambda = 0.7, and Omega_m = 0.3'"
+  intrinsic_axis_ratio_q0:
+    value: 0.25
+    where: "p. 4, Sect. 2.3: 'q0 = 0.25 is the assumed ratio of scale height to scale length, representing the intrinsic thickness of the disk'; the mass model is 'a thick exponential disk, following Noordermeer (2008), with a Sersic index of nS = 1'"
+  thick_disc_peak_below_freeman_percent:
+    value: [3, 8]
+    where: "p. 4, Sect. 2.3: 'the peak rotation velocity of a thick exponential disk is about 3 to 8 per cent lower than that of a Freeman disk'"
+  pressure_support_coefficient:
+    value: 2.0
+    where: "p. 4, Eq. (1): v_circ(r)^2 = v_rot(r)^2 + 2 sigma0^2 r / Rd, with Rd the disc scale length"
+  peak_radius_in_scale_lengths:
+    value: 2.2
+    where: "p. 5, Sect. 2.4: 'the radius of maximum rotation velocity, which is approximately at r = 2.2 Rd'; p. 14, Sect. 4.3.3: 'vcirc,2.2 equals vcirc,max ... with an average accuracy of <~ 1 km/s'"
+  rotation_dominated_cut:
+    value: 4.4
+    where: "p. 5, Sect. 2.4: cut vrot,max / sigma0 > sqrt(4.4)"
+  parent_sample_minimum_effective_radius_kpc:
+    value: 2.0
+    where: "p. 5, Sect. 2.4: the parent sample of Wuyts et al. 2016 has 'effective radii of Re >~ 2 kpc'"
+  outermost_aperture_in_effective_radii:
+    value: 2.5
+    where: "p. 4, Sect. 2.3: 'On average, the outermost apertures reach 2.5 times the effective H-band radius'"
+  velocity_uncertainty_median_kms:
+    value: 20.0
+    where: "p. 14, Sect. 4.3.2: 'We compute the uncertainties of the maximum circular velocity as the propagated errors on the observed velocity and sigma0, including an uncertainty on q of ~ 20 per cent ... The resulting median of the propagated circular velocity uncertainty is 20 km/s.'  The per-galaxy values are not in the published table."
+  axis_ratio_uncertainty_fraction:
+    value: 0.20
+    where: "p. 14, Sect. 4.3.2 (same sentence)"
+  baryonic_mass_uncertainty_dex:
+    value: 0.15
+    where: "p. 4, Sect. 2.2, and p. 14, Sect. 4.3.1: 'uncertainties of 0.15 dex for stellar masses, and 0.20 dex for gas masses. This translates into an average uncertainty of ~ 0.15 dex for baryonic masses.  These choices likely underestimate the systematic uncertainties in the error budget'"
+  bulge_effect_on_peak_speed_fraction:
+    value: 0.05
+    where: "p. 15, Sect. 4.3.3: 'the effect of including a bulge on our adopted velocity tracer, vcirc,max is on average no larger than 5 per cent'"
+  table1_subsample_sizes:
+    value: {z09: 65, z15: 24, z23: 46}
+    where: "p. 7, Table 1, header: z ~ 0.9 (65 galaxies), z ~ 1.5 (24 galaxies), z ~ 2.3 (46 galaxies)"
+  table1_median_peak_circular_speed_kms:
+    value: {z09: [239, 167, 314], z15: [263, 181, 348], z23: [260, 175, 315]}
+    where: "p. 7, Table 1, row vcirc,max [km/s]: median [central 68th percentile range]"
+  table1_median_effective_radius_5000A_kpc:
+    value: {z09: [4.8, 3.0, 7.6], z15: [4.9, 3.0, 7.0], z23: [4.0, 2.5, 5.2]}
+    where: "p. 7, Table 1, row Re5000 [kpc]: median [central 68th percentile range]; H-band radii corrected to rest-frame 5000 Angstrom (footnote b), so comparable to the catalogue's H-band radii only roughly"

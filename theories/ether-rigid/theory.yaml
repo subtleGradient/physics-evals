@@ -32,3 +32,16 @@ observables:
     note: zero; the variant with structure is theories/ether-lattice
 references:
   - "A. A. Michelson and E. W. Morley, Am. J. Sci. 34, 333 (1887), as cited in arXiv:1412.6954"
+claims:
+  source: "our reading of the stationary ether of Fresnel and Maxwell as Michelson and Morley (1887) set out to test it (the reference of this manifest)"
+  ftl: allowed
+  ftl_note: "light has speed c in the ether's frame only, and matter obeys Newtonian mechanics with rigid rods and absolute clocks: nothing in the theory stops a body from moving through the ether faster than its waves (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "the luminiferous ether: a medium that fills space and is at rest in one frame, through which the motion of the Earth should be detectable"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

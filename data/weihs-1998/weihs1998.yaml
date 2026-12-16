@@ -1,0 +1,10 @@
+# Numbers typed from G. Weihs, T. Jennewein, C. Simon, H. Weinfurter and A. Zeilinger, "Violation of Bell's
+# inequality under strict Einstein locality conditions", arXiv:quant-ph/9810080v1
+# (file: ~/Uploads/18_arxiv-quantum-foundations-papers/bell-tests/Weihs-1998_Einstein-locality_quant-ph-9810080.pdf).
+# Typed by pk-quantum on 2026-12-15; to be re-read by a reviewer.
+analyser_angles_deg:
+  alice: {value: [0.0, 45.0], page: 4, where: "left column, top: experimental runs with the settings 0, 45 degrees for Alice's and 22.5, 67.5 degrees for Bob's polarization analyzer"}
+  bob: {value: [22.5, 67.5], page: 4, where: "same sentence"}
+visibility: {value: 0.97, page: 3, where: "right column: 'the visibility of the perfect correlations in our experiment was about 97%' (no error printed); also 'Visibility was 97%' for the bias scan, lower in the same column, and 'polarization contrast of 97% (Bob) and 98% (Alice)' on page 2, right column"}
+published_run: {s: 2.73, s_error: 0.02, coincidences: 14700, seconds: 10, page: 4, where: "left column, top: 'S = 2.73 +- 0.02 for 14700 coincidence events collected in 10 s'; used only to identify the run file, not scored"}
+inequality: {page: 3, where: "Eq. (1): S = |E(a,b) - E(a',b)| + |E(a,b') + E(a',b')| <= 2"}

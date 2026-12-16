@@ -55,3 +55,7 @@ theory_laden:
 status_quo_note: >
   The Standard Model does not assume that its three gauge couplings meet; alpha_s is one of its inputs.  The
   status-quo theory has nothing to answer here: out of scope, no unification is assumed.
+year: 2025
+discovered: 1979
+discovered_note: "the quantity asked, the strong coupling, first measured at PETRA in 1979; at the Z mass itself 1989-90 (from memory)"
+sectors: [particle]

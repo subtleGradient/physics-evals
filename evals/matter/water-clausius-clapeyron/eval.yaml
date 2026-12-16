@@ -64,3 +64,7 @@ status_quo_note: >
   Equality of the Gibbs energy of the two phases along the coexistence line gives dp/dT = L/(T dv), with no
   number of its own (Clapeyron 1834, Clausius 1850).  It holds for any substance and any first-order
   transition.  The ideal-gas shortcut dp/dT = L p/(R T^2) is not asked: the pressure is not an input.
+year: 2002
+discovered: 1850
+discovered_note: "Clausius (and W. Thomson 1849) checked the relation on Regnault's steam measurements of 1847 (from memory)"
+sectors: [thermal]

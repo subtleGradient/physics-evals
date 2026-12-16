@@ -1,0 +1,79 @@
+A. The operator of eq. (29) on a general non-symmetric tensor
+------------------------------------------------------------------------------
+A1. symmetric part: Inc(S)^{mu nu} = c_1 G_lin^{mu nu}[S] with c_1 in {-1/2} (the printed 'identical to' holds up to this constant)
+    Inc(S) is symmetric: True    Inc(A) is antisymmetric: True
+A2. antisymmetric part: Inc(A)^{mu nu} = c_2 d_gamma H^{gamma mu nu} with c_2 in {-1/4}  (H = dA, the cyclic curl: the 'Bianchi' combination of P#L1860)
+A3. Inc(A) for an A that satisfies dA = 0 (A_{mu nu} = k_mu p_nu - k_nu p_mu, any p): identically zero
+    => a field strength that obeys the manuscript's own Bianchi identity drops out of eq. (29) exactly;
+       eq. (29) constrains neither d_mu A^{mu nu} (the sourced Maxwell equations) nor anything else about it.
+
+B. Plane waves allowed by Inc(h) = 0 in vacuum, k = (w, 0, 0, q): free solutions off the light cone are
+   gauge; the extra ones that appear on the light cone (w = q) are the waves.
+------------------------------------------------------------------------------
+B. general symmetric strain, 10 components        gauge (off shell) 4, on shell 6  => propagating modes: 2
+B. general antisymmetric strain, 6 components     gauge (off shell) 3, on shell 4  => propagating modes: 1
+B. the printed symmetric part (alpha_s and u: Phi and S_0i) gauge (off shell) 0, on shell 0  => propagating modes: 0
+   (printed S to first order in G: S_00 + 1 = -2 Phi, S_ij - delta_ij = -2 Phi delta_ij, S_0i = 4 Phi u_i =: w_i)
+   Inc of the scalar alone, h = -2 Phi delta:  00: phi*(k1**2 + k2**2 + k3**2)   03: -k0*k3*phi   11: k0**2*phi   33: k0**2*phi
+   => in vacuum both q^2 Phi = 0 and w^2 Phi = 0: the compression is a constraint (Poisson), not a wave.
+
+C. The other printed dynamics: the scalar ('longitudinal') wave of P#L773-L830, box Phi = 4 pi G rho
+------------------------------------------------------------------------------
+   L = -(1/8 pi G) [ (grad Phi)^2 - (dPhi/dt)^2 / c^2 ] - rho Phi      (normalised by the Newtonian limit)
+   far field   Phi = -(G/r) [ M + n.(dp/dt)/c + n_i n_j (d^2 I_ij/dt^2) / (2 c^2) + ... ],  I_ij = Int rho x_i x_j
+   flux        (1/4 pi G c) (dPhi/dt)^2
+   power       P_scalar = (G / 60 c^5) < 2 I'''_ij I'''_ij + (tr I''')^2 >       (M and dp/dt are constant)
+   Einstein    P_GR     = (G /  5 c^5) <   I'''_ij I'''_ij - (tr I''')^2 / 3 >
+   e       P_GR / P_GR(circular)   Peters f(e)    P_scalar / P_GR
+   0.0        1.00000               1.00000      0.16667
+   0.1        1.06735               1.06735      0.16675
+   0.3        1.77624               1.77624      0.16729
+   0.5        4.88431               4.88431      0.16796
+   0.7       27.26599              27.26599      0.16852
+   (Peters' f(e) is typed from memory and is reproduced by the orbit average: a check of the averaging.)
+   The source is taken to be the conserved rest-mass density.  If the source is the energy density instead,
+   the monopole M(t) varies at order e v^2/c^2 and adds to the quadrupole term for eccentric orbits; the
+   manuscripts do not fix this, so only the circular limit, P_scalar = P_GR / 6, is unambiguous.
+
+D. What source the printed cosmological metric needs under the author's eq. (32)
+------------------------------------------------------------------------------
+   T^t_t = -rho c^2, T^r_r = p_r, T^theta_theta = p_t, in units of the critical density 3 c^2 / (8 pi G K^2), x = r/K:
+   p_r + rho c^2 = 0  (exactly: the radial pressure is minus the energy density at every r)
+   rho / rho_crit at x -> 0: 1    p_t / (rho_crit c^2) at x -> 0: -1    (de Sitter with Lambda = 3/K^2; the manuscripts print Lambda = 2/R_h^2, P#L309)
+   series: rho/rho_crit = 1 - 4*x/3 + 35*x**2/36 + O(x**3)
+   z = 0.1  (x = ln(1+z) = 0.095):  rho/rho_crit =  0.881   p_t/(rho_crit c^2) =  -0.826
+   z = 0.5  (x = ln(1+z) = 0.405):  rho/rho_crit =  0.591   p_t/(rho_crit c^2) =  -0.439
+   z = 1.0  (x = ln(1+z) = 0.693):  rho/rho_crit =  0.414   p_t/(rho_crit c^2) =  -0.240
+   z = 2.0  (x = ln(1+z) = 1.099):  rho/rho_crit =  0.258   p_t/(rho_crit c^2) =  -0.098
+   => taken literally as the model's symmetric part, the printed static metric needs a source of the full critical
+      density around the observer, with pressure minus its energy density: a vacuum-energy-like medium centred
+      on us and thinning with distance.  Visible matter does not appear in it at all.
+      (If the static metric is only a map of the light cone of the linear expansion R_h = c t, CLE L117-L135,
+      Friedmann's equations for a ~ t need rho + 3p/c^2 = 0 and, if space is flat, rho = rho_crit as well.)
+
+E. The printed fourth-order equation near a compact body: laplacian(Phi) - r_c^2 laplacian^2(Phi) = 4 pi G rho  (P#L812)
+------------------------------------------------------------------------------
+   Phi = -(GM/r)(1 - exp(-r/r_c)) solves it outside the origin: True   and has the Newtonian flux at large r: True   Phi(0) = -GM/r_c
+   alpha_s^2 = 1 + 2 Phi/c^2 with r_c = 2GM/c^2, x = r/r_c: 1 - 1/x + exp(-x)/x   at x -> 0: 0   series: x/2 - x**2/6 + O(x**3)
+   d/dx (alpha_s^2 / x^2) = N(x) exp(-x) / x^4 with N(x) = -2*x*exp(x) - x + 3*exp(x) - 3
+   N(0) = 0   N'(x) = -2*x*exp(x) + exp(x) - 1  (negative for x > 0: exp(x) (1 - 2x) is 1 at x = 0 and decreases)  => alpha_s^2 / r^2 falls monotonically
+   x = r/r_c:                     0.25    0.50    1.00    1.50    2.00    3.00    5.00
+   alpha_s^2, fourth-order:      0.115   0.213   0.368   0.482   0.568   0.683   0.801
+   alpha_s^2, printed (1 - 1/x): -3.000  -1.000   0.000   0.333   0.500   0.667   0.800
+   impact parameter r/alpha_s:   0.737   1.083   1.649   2.160   2.655   3.629   5.585   (units of r_c; no minimum)
+   => with the printed r_c = 2GM/c^2 the admittance of the fourth-order solution reaches zero only at r = 0: there is
+      no horizon at r_c, and since alpha_s^2 / r^2 has no stationary point there is no circular light orbit and no
+      critical impact parameter, where the printed alpha_s^2 = 1 - r_c/r has them at 1.5 r_c and sqrt(27)/2 r_c.
+      At 1.5 r_c the two printed statements differ by 0.15 in alpha_s^2 (0.482 against 0.333).
+
+F. The printed covariant tensor, with the medium in radial motion, against the full field equation (vacuum: Ricci = 0)
+------------------------------------------------------------------------------
+   alpha_s = r / (r + m),  gamma^2 = 1 + r^2 m / (4 r^3 + 6 r^2 m + 4 r m^2 + m^3),  m = G M / c^2
+   u.u = -1    Ricci tensor of S identically zero: True
+   S_theta_theta = (areal radius)^2 = (m + r)**2    -S_tt = (-m + r)/(m + r)  = 1 - 2m/(r + m): True
+   far from the body: alpha_s^2 = 1 - 2*m/r + 3*m**2/r**2 + O(m**3)    gamma^2 - 1 = m/(4*r) + O(m**2)
+   => the printed form of the tensor, with the medium flowing radially at v^2 ~ G M / (4 r) and at rest at infinity,
+      is an exact vacuum solution of the author's eq. (32): Schwarzschild's geometry, with areal radius r + G M/c^2.
+      Its alpha_s^2 agrees with the printed 1 - 2 G M/(r c^2) to first order.  The printed static matrix (u = 0,
+      alpha_s^2 = 1 - 2 G M/(r c^2), Cartesian) is not a solution beyond first order.
+   R_tt of the printed static matrix diag(-a, 1/a, 1/a, 1/a), a = 1 - 2m/rho: -2*m**2/rho**4  (second order in m: not a vacuum solution)

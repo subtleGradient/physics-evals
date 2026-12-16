@@ -131,3 +131,20 @@ references:
   - "T. Mistele, S. McGaugh and S. Hossenfelder, JCAP 2023, 004, arXiv:2303.08560, 'Superfluid dark matter in tension with weak gravitational lensing data' (reference [35] of arXiv:2310.15248, which is on this machine; the paper itself is not)"
   - "M. M. Brouwer et al., Astron. Astrophys. 650, A113 (2021), arXiv:2106.11677 (on this machine): the canonical a0"
   - "R. Genzel et al., arXiv:2006.03046, Eq. A13 (on this machine): the stellar-to-halo mass relation, through theories/status-quo"
+claims:
+  source: "our reading of Berezhiani and Khoury (2015), the reference of this manifest (cited there from memory); the shares are computed from this row's declared parameters, which are copied from status-quo"
+  ftl: forbidden
+  ftl_note: "gravity is general relativity throughout (this manifest's summary)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "the condensate is a quantum state of matter; the row makes no statement of its own"
+  unseen:
+    - name: "dark energy: a cosmological constant (borrowed with the flat Lambda-CDM background of status-quo)"
+      share_of_energy_budget: 0.705
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected)"
+    - name: "dark matter: a light boson that condenses into a superfluid inside galaxies and behaves as cold dark matter elsewhere"
+      share_of_energy_budget: 0.248
+      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
+  untested_predictions:
+    - "In clusters of galaxies the dark matter is too hot to condense, so there is no phonon force there and galaxies in clusters do not follow the radial acceleration relation of field galaxies: decided by the dynamics and lensing of cluster galaxies (no eval here)"
+    - "Light does not feel the phonon force, so lensing by a galaxy shows less mass than its rotation curve: the lensing evals of this board are the start of that test"

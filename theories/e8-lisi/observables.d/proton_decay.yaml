@@ -1,0 +1,7 @@
+# Proton decay (eval particle/proton-decay-superkamiokande).  Additive fragment (fixer-2, session 3, at the reviewer's
+# request): the observable is declared so that the cell reads out of scope with its reason.
+observables:
+  proton.decay_signal_events:
+    status: derived
+    module: modules/proton_decay.py
+    note: "abstains: out of scope, the paper 'predicts proton decay, as does any grand unified theory' (0711.0770, p. 23) and gives no rate"

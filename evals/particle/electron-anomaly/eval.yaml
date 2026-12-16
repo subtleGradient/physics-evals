@@ -46,3 +46,7 @@ theory_laden:
 status_quo_note: >
   QED gives the anomaly as a power series in alpha/pi whose first coefficient is 1/2 (Schwinger 1948) and whose
   next four are known, the second and third in closed form.  Muon, tau, hadron and weak loops add about 4.5e-12.
+year: 2025
+discovered: 1947
+discovered_note: "Kusch and Foley (from memory)"
+sectors: [particle]

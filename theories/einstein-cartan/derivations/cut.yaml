@@ -1,0 +1,29 @@
+# What einstein-cartan answers with other rows' code, and why it declines the rest.  Read by derivations/sync.py.
+take:
+  - {lender: status-quo, module: modules/gravity.py, fragments: [gravity]}
+  - {lender: status-quo, module: modules/dynamics.py, fragments: [dynamics], exclude: [orbit.anomalous_acceleration], constants: [c, day, julian_year]}
+  - {lender: status-quo, module: modules/lorentz.py, fragments: [lorentz]}
+observable_reasons:
+  cosmo.primordial_spectrum: >
+    out of scope: Poplawski (arXiv:1007.0587) argues that the torsion bounce removes the flatness and horizon problems
+    without inflation, but computes no spectrum of perturbations; the theory has no stated tilt
+  orbit.anomalous_acceleration: >
+    out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to the field equations here as in
+    general relativity
+reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  Where this theory reduces to
+    general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
+    here (the general-relativity row does not borrow it either)
+  cosmology: >
+    out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23),
+    so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions
+  galaxies: "out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector"
+default_reason: "out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion"
+# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
+# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass, drift of alpha), on the same
+# footing as the three takes above (no status override there, none here).  Generated from general-relativity's list;
+# see the header of sync.py.
+general_relativity_cells:
+  basis: 'General relativity''s answer: by this row''s summary the theory differs from general relativity only inside matter
+    at densities far above nuclear, and torsion vanishes in vacuum.'

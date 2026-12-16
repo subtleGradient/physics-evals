@@ -96,3 +96,7 @@ status_quo_note: >
   tau = eta/G_inf: the loss peaks at w tau = 1, that is f = G_inf/(2 pi eta), with no free number.  Real
   viscous liquids have a broad, asymmetric loss peak and the model is known to be an idealization; the
   measured peak lies between 0.78 and 1.5 times the Maxwell frequency here.
+year: 2012
+discovered: 1949
+discovered_note: "Mason, Baker, McSkimin and Heiss, shear elasticity and viscosity of liquids at ultrasonic frequencies; supercooled liquids by Barlow, Lamb and others in the 1960s (from memory)"
+sectors: [thermal]

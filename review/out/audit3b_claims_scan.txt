@@ -1,0 +1,22 @@
+asymmetric-tensor [continuum]: no claims block
+asymmetric-tensor-fork: mixed null and numeric shares -> unseen_share 0.670 is a lower bound, shown as a number
+asymmetric-tensor-isotropic [continuum]: no claims block
+asymmetric-tensor-tables [continuum]: no claims block
+asymptotic-safety: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+causal-sets: mixed null and numeric shares -> unseen_share 0.330 is a lower bound, shown as a number
+conformal-gravity [alternative]: unseen_share 0.0 (eligible for 'pays cash'); ftl=forbidden dims=3+1 energy_budget=None
+dark-matter-emulator [alternative]: unseen_share 0.0 (eligible for 'pays cash'); ftl=unspecified dims=3+1 energy_budget=None
+einstein-cartan: mixed null and numeric shares -> unseen_share 0.000 is a lower bound, shown as a number
+fluid4d: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+general-relativity [status-quo-part]: unseen_share 0.0 (eligible for 'pays cash'); ftl=forbidden dims=3+1 energy_budget=None
+loop-quantum-gravity: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+lqg-linear-dispersion: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+milne [historical]: unseen_share 0.0 (eligible for 'pays cash'); ftl=forbidden dims=3+1 energy_budget=None
+mond [alternative]: unseen_share 0.0 (eligible for 'pays cash'); ftl=unspecified dims=3+1 energy_budget=None
+mond-simple-mu [alternative]: unseen_share 0.0 (eligible for 'pays cash'); ftl=unspecified dims=3+1 energy_budget=None
+newton [historical]: unseen_share 0.0 (eligible for 'pays cash'); ftl=allowed dims=3+1 energy_budget=None
+status-quo: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+strained-spacetime: mixed null and numeric shares -> unseen_share 0.690 is a lower bound, shown as a number
+string-theory: mixed null and numeric shares -> unseen_share 0.953 is a lower bound, shown as a number
+superfluid-vacuum: mixed null and numeric shares -> unseen_share 0.500 is a lower bound, shown as a number
+swampland-quintessence: mixed null and numeric shares -> unseen_share 0.716 is a lower bound, shown as a number

@@ -1,0 +1,52 @@
+# Numbers typed from K. Abe et al. (Super-Kamiokande Collaboration), "Search for proton decay via p -> e+ pi0 and
+# p -> mu+ pi0 in 0.31 megaton.years exposure of the Super-Kamiokande water Cherenkov detector", arXiv:1610.03597v2
+# (file: ~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/test__1610.03597.pdf; page numbers are PDF pages).
+# Typed by pk-limits on 2026-12-16 from the text layer of the PDF (pdftotext -layout); to be re-read by a reviewer.
+# Nothing here is a limit: these are exposures, simulated efficiencies, simulated backgrounds and observed counts.
+source_pdf_sha256: ed51fbcca02c7d3a163247e7dacc28a9569232da8d2e652159ebcd723175bdf1
+periods: [SK-I, SK-II, SK-III, SK-IV]
+exposure_kt_yr:               # Table I, p.6, row "Exp. kt.yrs"; also p.3 left column ("91.7, 49.2, 31.9, 133.5 kton.years")
+  values: [91.7, 49.2, 31.9, 133.5]
+  total_printed: 306.3        # p.3 left column and p.5 left column ("306.3 kiloton.years exposure")
+  page: 6
+modes:
+  e+ pi0:
+    efficiency_percent:       # Table I, p.6, rows "Low Ptot Eff.(%)" and "High Ptot Eff.(%)" under "p -> e+ pi0"
+      low_ptot:  {values: [18.8, 18.3, 19.6, 18.7], errors: [1.9, 1.9, 2.0, 1.9], page: 6}
+      high_ptot: {values: [20.4, 20.2, 20.5, 19.4], errors: [3.6, 3.6, 3.6, 3.4], page: 6}
+    background_events:        # Table I, p.6, rows "BKG"; "<0.01" is typed as the text "<0.01"
+      low_ptot:  {values: [0.03, "<0.01", "<0.01", 0.02], errors_plus: [0.03, null, null, 0.03], errors_minus: [0.02, null, null, 0.02], page: 6}
+      high_ptot: {values: [0.22, 0.12, 0.06, 0.15], errors: [0.08, 0.04, 0.02, 0.06], page: 6}
+    background_total:         # p.5, left column: "the expected background for p -> e+ pi0 is 0.61 events (0.07 and 0.54 events in lower and higher momentum box, respectively)"
+      {all: 0.61, low_ptot: 0.07, high_ptot: 0.54, page: 5}
+    observed_events:          # Table I, p.6, rows "OBS"
+      low_ptot:  {values: [0, 0, 0, 0], page: 6}
+      high_ptot: {values: [0, 0, 0, 0], page: 6}
+    systematic_percent:       # Table II, p.6, rows "Total" (efficiency) and "Total (I/II/III)", "(IV)" (background)
+      efficiency: {low_ptot: 10.2, high_ptot: 17.7, page: 6}
+      background_sk1_to_3: {low_ptot: 31.2, high_ptot: 29.4, page: 6}
+      background_sk4: {low_ptot: 32.7, high_ptot: 31.1, page: 6}
+    printed_limit_years:      # NOT a target.  Abstract (p.2) and p.7: "tau/B > 1.6 x 10^34 years" at 90% confidence level
+      {value: 1.6e+34, confidence: 0.90, page: 7}
+  mu+ pi0:
+    efficiency_percent:       # Table I, p.6, under "p -> mu+ pi0"
+      low_ptot:  {values: [16.4, 16.0, 16.4, 20.1], errors: [1.5, 1.5, 1.5, 1.9], page: 6}
+      high_ptot: {values: [15.3, 15.3, 16.5, 18.2], errors: [2.8, 2.8, 3.0, 3.3], page: 6}
+    background_events:
+      low_ptot:  {values: [0.03, "<0.01", "<0.01", 0.01], errors_plus: [0.02, null, null, 0.02], errors_minus: [0.02, null, null, 0.01], page: 6}
+      high_ptot: {values: [0.33, 0.14, 0.12, 0.23], errors: [0.10, 0.05, 0.04, 0.08], page: 6}
+    background_total:         # p.5, left column: "the estimated background is 0.87 events (0.05 and 0.82 events in lower and higher momentum box, respectively)"
+      {all: 0.87, low_ptot: 0.05, high_ptot: 0.82, page: 5}
+    observed_events:          # Table I, p.6; p.5: "two candidates have been observed in the higher momentum box" (both in SK-IV)
+      low_ptot:  {values: [0, 0, 0, 0], page: 6}
+      high_ptot: {values: [0, 0, 0, 2], page: 6}
+    systematic_percent:       # Table II, p.6
+      efficiency: {low_ptot: 9.4, high_ptot: 18.2, page: 6}
+      background_sk1_to_3: {low_ptot: 28.1, high_ptot: 28.1, page: 6}
+      background_sk4: {low_ptot: 29.9, high_ptot: 29.8, page: 6}
+    printed_limit_years:      # NOT a target.  Abstract (p.2) and p.7: "tau/B > 7.7 x 10^33 years"
+      {value: 7.7e+33, confidence: 0.90, page: 7}
+exposure_systematic_percent: {value: 1.0, page: 6}    # Table II, row "Exposure"; p.5 right column: "negligibly small (1%)"
+protons_per_water_molecule: 10       # counting, not a measurement: two hydrogen nuclei and the eight protons of oxygen
+minimal_su5_lifetime_quoted:         # NOT a target and not used by the build: what the experimenters say the model predicted.
+  {text: "In the minimal SU(5) GUT [4], the predicted proton lifetime to e+ pi0 is 10^(31+-1) years", page: 2}

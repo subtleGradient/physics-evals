@@ -1,0 +1,33 @@
+name: qed-one-photon-exchange
+version: "0.1"
+kind: historical
+summary: >
+  Muon-pair production in electron-positron annihilation as quantum electrodynamics described it before
+  the neutral weak current was known (1973): one virtual photon, lowest order.  The angular distribution is
+  1 + cos^2(theta), the same forwards and backwards, at every energy.  Kept as the calibrated failure of
+  particle/muon-pair-asymmetry: the asymmetry measured at PETRA from 1981 and at LEP is the interference of
+  this amplitude with the Z's, which this theory does not have.  Only that one statement is implemented
+  (the electron's anomalous moment and the rest of QED are status-quo's).
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  collider.muon_pair_asymmetry:
+    status: derived
+    module: modules/pairs.py
+    from: ["one-photon exchange between two vector currents, lowest order: d sigma/d Omega = alpha^2 (1 + cos^2 theta) / 4s"]
+    note: >
+      A_FB = 0 exactly at this order.  The order-alpha^3 terms of QED (two-photon exchange, interference of
+      initial- and final-state radiation) give an asymmetry of about one per cent, which the experiment
+      removes from the data; they are not computed here.
+claims:
+  source: "our reading; cited from memory, not checked against a file here (textbook QED; the manifest names Bjorken and Drell 1964).  The measured asymmetry is not recalled: data/hepdata-lep2-muon-pairs/opal_2004_ins628491_table8_afb_mumu.json (OPAL 2004, HEPData ins628491, Table 8, s'/s > 0.7225) gives 0.548 +- 0.039 at 189 GeV and 0.508 +- 0.050 at 207 GeV.  'Negative below the Z' is from memory, not checked against a file here."
+  ftl: forbidden          # our reading: a local relativistic quantum field theory
+  dimensions: {space: 3, time: 1}
+  entanglement: real      # our reading: standard quantum theory
+  unseen:
+    - {name: "nothing: photons and charged leptons only", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left: a symmetric muon angular distribution at every energy; measured A_FB = +0.55 near 200 GeV (OPAL) and negative below the Z"
+references:
+  - "the lowest-order cross section is textbook QED (for example Bjorken and Drell 1964; from memory, not on this machine)"

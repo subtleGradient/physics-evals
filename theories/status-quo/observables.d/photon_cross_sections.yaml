@@ -1,0 +1,15 @@
+# Compton cross section (evals/radiation/compton-cross-section-xcom).  Owner: pk-radiation.  No fitted number.
+constants: [m_e, c, e, alpha, hbar]
+observables:
+  photon.incoherent_cross_section:
+    status: postulated
+    module: modules/photon_cross_sections.py
+    from: ["Klein-Nishina differential cross section (Klein and Nishina 1929: lowest-order QED, free electron at rest); adopted, recalled from memory, not derived here",
+           "Compton kinematics (derived in modules/gamma_rays.py)"]
+    approximation: >
+      free electron at rest: no incoherent scattering function, so too large at low energy in heavy atoms
+      (by 16 percent in lead at 0.1 MeV according to the XCOM table); lowest order: no radiative corrections
+    note: >
+      total cross section by numerical integration over angle; the same for every element.  Stated
+      uncertainty: alpha/pi (1 + ln(1 + 2E/mc^2)) of the value, for the radiative corrections, which the
+      postulates contain and this module does not compute.  None is stated for binding.

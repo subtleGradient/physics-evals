@@ -1,5 +1,5 @@
 # Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
-constants: [c, T_cmb]
+constants: [c, G, hbar, pc]
 observables:
   cosmo.distance_modulus:
     status: postulated
@@ -37,11 +37,51 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
     note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
+  cosmo.time_dilation:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/cosmology.py
+    from:
+      - "kept: the redshift is the product of two clock-rate factors and a Doppler factor of a receding source, 1 + z = 1/(1 - v0/c)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L940-L966
+    note: >
+      observed duration = (1 + z) x emitted duration, exponent exactly 1.  An inference: the manuscripts do not
+      mention light curves, but each printed factor of the redshift is a ratio of rates that holds for any train of
+      signals.  Every expanding model gives this; the cell adds nothing to the status quo.  Independent of K and of F6.
+  cosmo.dark_energy_density:
+    status: postulated
+    module: modules/cosmology.py
+    from:
+      - "the author's vacuum term: the tension c^4/G spread over the causal area, Lambda = 2/R_h^2"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L294-L317
+    note: >
+      l_p^2/(4 pi K^2) with the row's own horizon K (R_h0_mpc), the same number that fixes a0 and the chronometer rate.
+      The author prints the formula and its comparison with Planck, so the eval names this row under selected_for: the
+      cell is a place to check a printed claim, not a prediction that could have failed unseen.  With the author's
+      quoted R_h = 1.37e26 m the answer would be 2.6% low; with the row's K it is 9.3% high.  The model has no
+      accelerated expansion and its Lambda falls as 1/t^2: the number compared is a vacuum pressure that does nothing in
+      the row's own expansion law.  Under the author's field equation the printed cosmological metric needs the full
+      critical density, not two thirds of it (derivations/FIELD_EQUATION.md, Result 5).
   cosmo.cmb_temperature:
     status: postulated
+    module: modules/cosmology.py
+    note: >
+      abstains: the manuscripts use the microwave background as a backlight at z ~ 1100 (CLE L277, L734) and do not
+      state T(z).  0.1 answered T0 on the premise of a static medium, which the text contradicts (linear expansion,
+      CLE L117-L135), and failed at 53 sigma; withdrawn.  T0 (1 + z) is not claimed either: the photon-conservation
+      argument for it implies distance duality, which F6 breaks.
+  cmb.monopole_spectrum: {status: postulated, module: modules/cosmology.py, note: "abstains: the manuscripts state neither the origin nor the spectrum of the microwave background; a Planck curve needs a thermal history"}
+  cosmo.primordial_helium: {status: postulated, module: modules/cosmology.py, note: "abstains: no thermal history of the early universe and no reaction rates; the synthesis of the light elements is not mentioned"}
+  cosmo.surface_brightness_dimming:
+    status: derived
     stated: false
     module: modules/cosmology.py
     from:
-      - "inference of the fork from the static law: a homogeneous static medium has the same radiation temperature everywhere"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242
-    note: T(z) = T_cmb for every z; fails against the measured rise with 1 + z, as theories/tired-light does.  T_cmb is a measured input.
+      - "kept: d_L = (1 + z) r_opt; changed (F6): D_M = r_true; flux per solid angle then falls as (1 + z)^4 (r_opt/r_true)^2"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L270
+    note: >
+      The consequence of the fork's own F6 (distance duality broken by r_opt/r_true), listed until now among the untested
+      predictions.  Exponent 4 + 2 ln(r_opt/r_true)/ln(1+z); with the author's listed D_M = r_opt it would be exactly 4.
+      The luminosity evolution is the eval's offered midpoint, not the model's.
+  cosmo.surface_brightness_matched_pairs: {status: postulated, module: modules/cosmology.py, note: "abstains: needs the size evolution of disc galaxies, which the model does not compute; the pairs are not matched samples in the fork's distances"}

@@ -1,0 +1,7 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/cmb-spectrum-firas).
+observables:
+  cmb.monopole_spectrum:
+    status: postulated
+    module: modules/sky_spectrum.py
+    from: ["Wien's distribution law (1896), adopted, with its constants identified as for blackbody.radiation", "the sky background taken as cavity radiation at the given temperature (nothing cosmological is assumed)"]
+    note: "intensity (2 h nu^3 / c^2) exp(-h nu / kT); below Planck's by the factor 1 - exp(-h nu / kT), 30% at the low end of the FIRAS band"

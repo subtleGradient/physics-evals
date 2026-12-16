@@ -29,3 +29,17 @@ observables:
 references:
   - "the enhancement function is that of theories/mond"
   - "LIGO, Virgo, Fermi GBM, INTEGRAL, arXiv:1710.05834, Sec. 4.3 (the test)"
+claims:
+  source: "our reading; the class is defined by the two postulates of this manifest and by LIGO, Virgo, Fermi GBM, INTEGRAL, arXiv:1710.05834, Sec. 4.3"
+  ftl: unspecified
+  ftl_note: "a class of theories, not one; its gravitational waves arrive before light that crossed the same galaxy (that is the row's one answer), and whether that counts as a signal outside the light cone depends on the member"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "assumed, not claimed: the row says nothing about the number of dimensions"
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  unseen_note: "no dark matter by construction; the row has no cosmology, so the zero is what it invokes, not what it explains"
+  unexplained:
+    - "everything outside the one eval it answers: cosmology, clusters, the microwave background"
+  untested_predictions: []
+  untested_note: "none is listed: its one distinctive prediction is the question of dynamics/gw170817-shapiro-delay, which decided against it"

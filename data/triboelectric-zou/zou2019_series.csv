@@ -1,0 +1,51 @@
+material,abbreviation,rank_in_sheet,strong_adhesion_to_mercury,charge_nc_sample1,charge_nc_sample2,charge_nc_sample3,tecd_uc_m2,stdev_uc_m2,alpha
+Chemical-Resistant Viton® Fluoroelastomer Rubber,,51,0,-175,-173,-169,-148.2042,2.6273,-1.3108
+Acetal,,50,0,-165,-170,-165,-143.331,2.4826,-1.2677
+Flame-Retardant Garolite,,49,0,-165,-168,-165,-142.7576,1.4895,-1.2627
+Garolite G-10,,48,0,-164,-163,-161,-139.891,1.3136,-1.2373
+Clear Cellulose,,47,0,-158,-154,-153,-133.2978,2.2753,-1.179
+Clear Polyvinyl Chloride,PVC,46,0,-137,-138,-135,-117.5314,1.3136,-1.0395
+Polytetrafluoroethylene,PTFE,45,0,-115,-113,-115,-113.0625,1.1419,-1.0
+Abrasion-Resistant Polyurethane Rubber,,43,0,-127,-128,-126,-109.2182,0.86,-0.966
+Acrylonitrile Butadiene Styrene,ABS,42,0,-126,-126,-125,-108.0715,0.4965,-0.9559
+Clear Polycarbonate (Glossy),PC,41,0,-124,-120,-121,-104.6316,1.7902,-0.9255
+Polystyrene,PS,40,0,-122,-122,-117,-103.4849,2.4826,-0.9153
+Ultem Polyetherimide,PEI,39,0,-122,-120,-117,-102.9116,2.1642,-0.9102
+Polydimethylsiloxane,PDMS,,1,-121,-119,-116,-102.0516,2.1642,-0.9026
+Polyester Fabric (Plain),,38,0,-116,-119,-119,-101.4783,1.4895,-0.8976
+Easy-to-Machine Electrical-Insulating Garolite,,37,0,-116,-115,-119,-100.3317,1.7902,-0.8874
+Food-Grade High-Temperature Silicone Rubber,,36,0,-108,-110,-110,-94.0251,0.993,-0.8316
+Polyimide Film,Kapton,,0,-105,-108,-111,-92.8785,2.58,-0.8215
+DuraLar Polyester Film,PET,35,0,-105,-104,-103,-89.4385,0.86,-0.7911
+Polyvinylidene Fluoride,PVDF,34,0,-90,-89,-86,-87.3515,2.0585,-0.7726
+Polyetheretherketone,PEEK,33,0,-90,-86,-90,-76.2521,1.9861,-0.6744
+Polyethylene,PE,32,0,-71,-74,-71,-71.1997,1.7128,-0.6298
+High-Temperature Silicone Rubber,,31,0,-82,-81,-81,-69.9455,0.4965,-0.6187
+Wear-Resistant Garolite,,30,0,-81,-81,-77,-68.5122,1.9861,-0.606
+Low-Density Polyethylene,LDPE,29,0,-78,-81,-78,-67.9389,1.4895,-0.6009
+High Impact Polystyrene,,28,0,-80,-76,-79,-67.3655,1.7902,-0.5958
+High-Density Polyethylene,HDPE,26,0,-72,-69,-68,-59.9123,1.7902,-0.5299
+Weather-Resistant EPDM Rubber,,25,0,-63,-63,-61,-53.6058,0.993,-0.4741
+Leather Strip (Smooth),,24,0,-61,-63,-60,-52.7458,1.3136,-0.4665
+Oil-Filled Cast Nylon 6,,23,0,-59,-57,-57,-49.5925,0.993,-0.4386
+Clear Cast Acrylic,PMMA,22,0,-57,-58,-55,-48.7325,1.3136,-0.431
+Silicone,,21,0,-57,-54,-54,-47.2992,1.4895,-0.4184
+Abrasion-Resistant SBR Rubber,,19,0,-47,-48,-45,-40.1327,1.3136,-0.355
+Flexibel Leather Strip (Smooth),,18,0,-41,-40,-39,-34.3994,0.86,-0.3043
+Noryl Polyphenyl Ether,,17,0,-38,-37,-36,-31.8195,0.86,-0.2814
+Poly(phenylene Sulfide),PPS,16,0,-37,-38,-36,-31.8195,0.86,-0.2814
+Pigskin (Smooth),,15,0,-35,-36,-34,-30.0995,0.86,-0.2662
+Polypropylene,PP,14,0,-33,-32,-30,-27.2329,1.3136,-0.2409
+Slippery Nylon 66,,13,0,-30,-31,-30,-26.0862,0.4965,-0.2307
+Weather- and Chemical-Resistant Santoprene Rubber,,12,0,-29,-30,-29,-25.2262,0.4965,-0.2231
+Chemical- and Steam-Resistant Aflas Rubber,,11,0,-28,-26,-25,-22.6463,1.3136,-0.2003
+Polysulfone,,10,0,-23,-22,-21,-18.9197,0.86,-0.1673
+Cast Nylon 6,,9,0,-22,-20,-22,-18.3464,0.993,-0.1623
+Copy Paper,,8,0,-21,-22,-21,-18.3464,0.4965,-0.1623
+Chemical-Resistant and Low-Temperature Fluorosilicone Rubber,,7,0,-21,-22,-20,-18.0597,0.86,-0.1597
+Delrin® Acetal Resin,,6,0,-17,-18,-17,-14.9064,0.4965,-0.1318
+Wood (Marine-grade Plywood),,5,0,-17,-15,-17,-14.0464,0.993,-0.1242
+Wear-Resistant Slippery Garolite,,4,0,-13,-14,-13,-11.4665,0.4965,-0.1014
+Super-Stretchable and Abrasion-Resistant Natural Rubber,,3,0,-13,-12,-12,-10.6065,0.4965,-0.0938
+Oil-Resistant Buna-N Rubber,,2,0,3,3.1,2.6,2.494,0.2275,0.0221
+Food-Grade Oil-Resistant Buna-N/Vinyl Rubber,,1,0,3.6,3.4,3.3,2.9526,0.1314,0.0261

@@ -1,0 +1,26 @@
+# Numbers typed from Hees, Famaey, Angus & Gentile, "Combined Solar System and rotation curve constraints on MOND",
+# arXiv:1510.01369v1 (MNRAS 455, 449 according to the reference list of arXiv:2311.03436).
+# PDF: Uploads/02a_arxiv-modified-gravity-dark-sector/mond-aqual/crit__1510.01369.pdf   (page = page of the PDF)
+source: arXiv:1510.01369v1
+# The measurement is not this paper's.  It quotes (Eq. 13, p.7): "Using 9 years of Cassini range and Doppler
+# tracking measurements, the value of the parameter Q2, for an external field assumed to point towards the
+# Galactic [c]enter, has been estimated by (Hees et al. 2014)  Q2 = (3 +- 3) x 10^-27 s^-2".  The primary paper
+# (Hees, Folkner, Jacobson & Park 2014, Phys. Rev. D 89, 102002, as cited there) is NOT on this machine.  The same
+# number is quoted by Fienga & Minazzoli (arXiv:2303.01821, p.112) and sits in data/gravity-tests/fienga2023.yaml.
+q2_s2: 3.0e-27                  # Eq. 13, p.7
+q2_sigma_s2: 3.0e-27            # Eq. 13, p.7; called "the 1 sigma Cassini estimation 0 <= Q2 <= 6e-27 s^-2" in the caption of Table 2, p.8
+# Definition (Eq. 9, p.6): Phi = -GM/r - (Q2/2) x^i x^j (e_i e_j - delta_ij/3), e the unit vector toward the Galactic centre.
+# Dimensionless form (Eq. 10, p.6): q = -2 Q2 (GM)^(1/2) / (3 a0^(3/2)); Eq. 11: eta = g_e / a0.
+# External field at the Sun, two "current estimations of galactic parameters" (p.7):
+external_field_min_m_s2: 1.9e-10
+external_field_max_m_s2: 2.4e-10
+# Checks of a theory's arithmetic, not scored.  Table 2, p.8, row "nu-hat_1" [the function 1/(1 - exp(-sqrt(y))), Eq. 5d, p.3]:
+# a0 = 1.48e-10 m/s^2, and for g_e min: eta = 1.30, -q = 13.1e-2, Q2 = 31e-27 s^-2; for g_e max: eta = 1.60, -q = 17.5e-2, Q2 = 41e-27.
+table2_nu_hat_1: {a0_m_s2: 1.48e-10, min: {eta: 1.30, minus_q: 0.131, q2_s2: 31.0e-27}, max: {eta: 1.60, minus_q: 0.175, q2_s2: 41.0e-27}}
+# Table B1, p.13, row "nu-hat_1": the printed magnitude of q at eta = 1, 1.25, 1.5, 1.75, 2, 2.25
+tableB1_nu_hat_1: {eta: [1.0, 1.25, 1.5, 1.75, 2.0, 2.25], minus_q: [0.095, 0.13, 0.16, 0.19, 0.22, 0.25]}
+# Table B1, p.13, row "nu_1" is not used.  Row "nu-bar_2" of Table 2 (the function the paper finds compatible):
+table2_nu_bar_2: {a0_m_s2: 0.815e-10, min: {eta: 2.30, minus_q: 0.062, q2_s2: 5.9e-27}, max: {eta: 2.90, minus_q: 0.0263, q2_s2: 2.52e-27}}
+# Distance of the Sun from the Galactic centre, for the Newtonian tide only.  Not in this paper: Banik et al.,
+# arXiv:2311.03436v4, p.12 ("8.2 kpc (McMillan 2017)"); the same value in Chae, arXiv:2305.04613, p.17.
+galactocentric_distance_kpc: 8.2

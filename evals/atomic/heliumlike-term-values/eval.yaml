@@ -101,3 +101,7 @@ status_quo_note: >
   uncertainties (it is what ASD uses for helium itself and for C4+).  The status-quo theory of this
   repository covers part of the table: the 2s levels by the Hylleraas calculation, levels with l >= 3 by
   the core-polarization model; it abstains elsewhere and says what it would take.
+year: 2001
+discovered: 1925
+discovered_note: "earliest of the ions asked: terms of Li+ (Schueler, Werner, 1924-25); Be2+ and B3+ by Edlen and Ericson from 1930, which is the next era (from memory)"
+sectors: [quantum]

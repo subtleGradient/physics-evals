@@ -75,3 +75,7 @@ status_quo_note: >
   The Dirac equation gives these intervals to about one part in a thousand; the rest is the electron's
   anomalous magnetic moment and smaller QED terms.  The truncated status-quo theory of this repository
   agrees with the 2p interval to a few kHz out of 10969 MHz.
+year: 2010
+discovered: 1887
+discovered_note: "Michelson and Morley saw that the red hydrogen line is double (from memory)"
+sectors: [quantum]

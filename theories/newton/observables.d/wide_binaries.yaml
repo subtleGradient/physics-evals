@@ -1,0 +1,13 @@
+# Wide binaries (evals galaxies/wide-binaries-banik2024 and galaxies/wide-binaries-chae2023, both disputed and not
+# counted; both name this row under selected_for).  Additive fragment (fixer-2, session 3, at the reviewer's request).
+# EXPECTATION, written before the first run: the answer is the evals' null, 0 dex.  Banik et al. measure no boost:
+# PASS.  Chae measures a boost in both bins (0.048 +- 0.010 and 0.154 +- 0.018 dex, as the reviewer read them from the
+# eval): FAIL.  The two reductions of the same stars contradict each other; that is why neither is counted.
+# RESULT (2026-12-15 21:14 PST, without probes, not the board): PASS at 0.4 sigma on Banik 2024, FAIL at 9.4 sigma
+# (chi2/dof 47) on Chae 2023.  As expected.
+observables:
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/wide_binaries.py
+    from: ["the second law and the law of gravitation for two bodies in a common external pull: the pull cancels from the relative acceleration (chain in the module)"]
+    note: 0 dex; the Galaxy's tide across the pair is not computed and is far below the errors

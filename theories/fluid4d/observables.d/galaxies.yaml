@@ -1,25 +1,26 @@
-# P6: critical response of the condensed medium.  No number per galaxy, and no number of
-# its own: the scale a0 is computed from Omega_m and H0 (modules/medium.py).  The form of
-# the response was selected among four candidates on the dev split
-# (derivations/03_choose_constitutive_law.py); that selection is a choice made with data
-# and is recorded as a postulated, two-bit parameter.
+# P5 + P6, one dark component.  The medium's conserved excitation (P5) is the only dark component.  Around
+# visible matter in equilibrium it is displaced toward the matter, with density
+#     rho_d - mean = div[(nu(|g_N|/a0) - 1) g_N] / (4 pi G)            (P6; derivations/07_one_dark_component.py)
+# and the extra attraction nu g_N - g_N is its gravity, through Einstein's equations, and nothing else: light
+# is bent by it as by any mass.  No number per galaxy and no number of its own: a0 is computed from Omega_m and
+# H0 (modules/medium.py).  nu and the 1/(2 pi) are postulated, not derived; the form of nu was selected among
+# four candidates on the dev split (derivations/03_choose_constitutive_law.py) and that selection is charged.
 constants: [c, pc]
 parameters:
   - name: response_law
     value: bose
     status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, "dynamics/solar-system-extra-acceleration (as a bound)"]
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, galaxies/sparc-btfr, "dynamics/solar-system-extra-acceleration (as a bound)"]
     note: >
       nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
-      best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
+      best and is the only one besides 'standard' that leaves no measurable extra radial acceleration at Saturn
+      around an isolated Sun.  The selection did not test the quadrupole the same function gives in the Galaxy's
+      field, which Cassini excludes at 7.6 sigma (observables.d/galactic_field.yaml); the function was not
+      reselected after that.  It
       is the function McGaugh, Lelli and Schombert (2016) fitted to these same galaxies, holdout included, so
       the holdout of the SPARC evals is not clean for this law.  The selection is charged as a fitted shape.
-  - name: upsilon_scatter_dex
-    value: 0.1
-    status: measured
-    note: >
-      galaxy-to-galaxy scatter of stellar mass-to-light ratios at 3.6 micron (Lelli, McGaugh & Schombert 2016,
-      Sec. 5.3); used only as the prior on the one stellar scale fitted per galaxy when part of a rotation curve is offered
+      galaxies/sparc-btfr is listed since 2026-12-15 22:12 PST (the reviewer's item): its galaxies are SPARC's,
+      so the cell is in-sample for the form of the function, as the fork's manifest already said of the same law.
 charges:
   - bits: 12
     reason: >
@@ -32,10 +33,12 @@ charges:
   - bits: 1
     reason: >
       a0 is tied to the equilibrium tension, sqrt(Lambda/3), where the known coincidence is stated with the
-      Hubble rate H0: a second choice between two candidates, not derived
+      Hubble rate H0: a second choice between two candidates (they differ by 0.84 in a0), made after galaxy
+      data had been seen.  There is an argument for it (a constitutive law may contain the medium's constants
+      c, G, Lambda and not the state H0; docs/KNOBS.md), written after the choice: the bit stays charged
 observables:
-  galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P6]}
-  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P6], note: projected with the suite's thin-lens routine (sdk/python/pe_lensing.py)}
-  lensing.mass_ratio: {status: derived, module: modules/galaxies.py, from: [P1, P2, P3, P4], note: "one metric with equal potentials: the ratio is 1"}
+  galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P5, P6]}
+  galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P5, P6]}
+  galaxy.tully_fisher: {status: postulated, module: modules/galaxies.py, from: [P5, P6]}
+  lensing.galaxy_acceleration: {status: postulated, module: modules/galaxies.py, from: [P4, P5, P6], note: "the dark component is mass and bends light as mass does; projected with the suite's thin-lens routine (sdk/python/pe_lensing.py)"}
+  lensing.mass_ratio: {status: derived, module: modules/galaxies.py, from: [P1, P2, P3, P4], note: "one metric with equal potentials, and the dark component is mass like any other: the ratio is 1 (general relativity's answer)"}

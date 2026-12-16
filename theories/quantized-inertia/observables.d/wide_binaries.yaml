@@ -1,0 +1,14 @@
+# Wide binaries (evals galaxies/wide-binaries-banik2024 and galaxies/wide-binaries-chae2023, both disputed and not
+# counted).  Additive fragment (fixer-2, session 3, at the reviewer's request).  No new constant, no new parameter.
+observables:
+  binary.internal_acceleration_ratio:
+    status: postulated
+    module: modules/wide_binaries.py
+    from: ["McCulloch and Lucio, arXiv:1908.01434, Eq. (13), p.4: (Delta v_QI)^2 = GM/d + sqrt(G^2 M^2/d^2 + 8 G M c^2/Theta) for two stars of mass M each; adopted as printed, not re-derived (the paper's chain is its Eqs. 10-12, from the inertial law of this row)",
+           "Newton's (Delta v_N)^2 = 2GM/d (the same paper, Eq. 5, p.3); the ratio of accelerations at a given separation is the ratio of the squared speeds"]
+    approximation: >
+      equal masses, as in the paper; the evals give only G M_total / d^2.  No external-field term: the paper
+      gives none for quantised inertia.
+    note: >
+      ratio = [1 + sqrt(1 + 8 a_QI / g_N)] / 2 with a_QI = 2 c^2 / Theta, the row's printed Theta.  This is the
+      measurement the row's authors name as the test (abstract of the paper).

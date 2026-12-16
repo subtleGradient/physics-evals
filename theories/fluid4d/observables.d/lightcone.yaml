@@ -1,0 +1,18 @@
+# The electromagnetism pack.  The model has NO electric charge and NO electromagnetic field of its own (see
+# out_of_scope.yaml for the cells it declines).  Three questions of the pack need only the one light cone of
+# P2 and P4, and the model answers them as special relativity does.  None of these cells is the model's own:
+# two run from the status quo's module, the third is the status quo's calculation retyped and declared.
+constants: [c]
+borrows: {status-quo: [modules/history_em.py]}
+observables:
+  light.annual_aberration: {status: derived, module: modules/lightcone.py, from: [P2, P4, "Lorentz transformation of a ray's direction (special relativity)"], borrows: status-quo}
+  em.propagation_delay: {status: derived, module: modules/lightcone.py, from: [P4, "every excitation travels on the one cone: distance over c"], borrows: status-quo, note: "that the action is electromagnetic plays no part in the answer; air taken as empty space, as by the lender"}
+  light.moving_medium_fringe_shift:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/lightcone.py
+    from: [P2, P4, "composition of velocities on the cone, first order in the water's speed (special relativity)"]
+    note: >
+      the refractive index and its dispersion are inputs; the model cannot compute them.  The status quo's
+      calculation (theories/status-quo/modules/tabletop.py), written again here because that module also
+      holds the photoelectric and Compton answers, which this model does not have

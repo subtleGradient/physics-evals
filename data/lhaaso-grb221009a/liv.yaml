@@ -1,0 +1,36 @@
+# Numbers typed from Z. Cao et al. (LHAASO Collaboration), "Stringent Tests of Lorentz Invariance Violation
+# from LHAASO Observations of GRB 221009A", arXiv:2402.06009v3.
+# PDF: Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/lorentz-violating-qg/crit__2402.06009.pdf
+# Typed 2026-12-16 from the PDF read with pdftotext (Table I with -layout).  Nothing from memory.
+# Machine check: python3 evals/lorentz/vacuum-dispersion-lhaaso/check_typed_numbers.py
+source: arXiv:2402.06009v3
+burst: GRB221009A
+redshift: 0.151                      # p.3: "This object is located at redshift z = 0.151 [25, 26]"
+photons: {count_more_than: 64000, energy_tev: [0.2, 7], window_s: 4000}     # p.3: "more than 64,000 photons in the energy range of 0.2-7 TeV ... within the first 4000 s"
+cosmology:                           # p.2, after Eq. (3): flat Lambda-CDM
+  hubble_constant_km_s_mpc: 67.36
+  omega_m: 0.315
+planck_energy_gev: 1.22e+19          # p.2: "E_Pl = sqrt(hbar c^5 / G) ~ 1.22e19 GeV"
+# Definitions, p.2:  Eq. (3)  Delta t = s (n+1)/2 (E_h^n - E_l^n)/E_QG,n^n  int_0^z (1+z')^n / H(z') dz'
+#                    Eq. (4)  eta_1 = s E_Pl / E_QG,1          Eq. (5)  eta_2 = 1e-15 s E_Pl^2 / E_QG,2^2
+# s = +1 is the subluminal case (high energies late), so a positive eta is a positive lag.
+eta_2_scale: 1.0e-15                 # the factor printed in Eq. (5)
+
+# Table I, p.6: best fit (BF) and "95% lower (LL) and upper (UL) limits" of eta_n.
+# CCF = cross-correlation of light curves in energy bands; ML = maximum likelihood on the events.
+table_where: Table I, p.6
+eta:
+  ccf:           {eta_1: [-0.18, 0.06, 0.20],  eta_2: [-0.47, 0.25, 0.66]}       # LL, BF, UL
+  ml_minos:      {eta_1: [-0.11, 0.003, 0.12], eta_2: [-0.31, 0.01, 0.32]}       # LL, BF, UL; bias-subtracted (see below)
+  ml_calibrated: {eta_1: [-0.12, 0.11],        eta_2: [-0.30, 0.29]}             # LL, UL
+energy_scale_limits_95:              # Table I, p.6, lower rows: superluminal, subluminal per method
+  e_qg_1_1e20_gev: {ccf: [0.7, 0.6], ml_minos: [1.1, 1.0], ml_calibrated: [1.0, 1.1]}
+  e_qg_2_1e11_gev: {ccf: [5.6, 4.7], ml_minos: [7.0, 6.9], ml_calibrated: [7.0, 7.2]}
+ml_raw_best_fit: {eta_1: 0.066, eta_2: 0.20}       # p.5: "The best-fit values are eta_1 = 0.066 and eta_2 = 0.20"
+ml_bias: {eta_1: 0.063, eta_2: 0.19}               # p.5: means of the best fits of 1000 shuffled data sets, subtracted
+ebl_systematic:                                    # p.5: two extreme models of the extragalactic background light
+  eta_1_limits_enlarged_by: {subluminal: 0.18, superluminal: 0.12}
+  eta_2_limits_reduced_by: {subluminal: 0.06, superluminal: 0.05}
+notes:
+  - "p.5: 'we set limits for eta_n by constructing 95% confidence intervals with the assistance of MINOS'"
+  - "p.5: 'The means of the 1000 best-fit values of eta_n from the shuffled data are considered as the biases.'"

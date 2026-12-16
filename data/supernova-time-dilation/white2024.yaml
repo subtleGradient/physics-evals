@@ -1,0 +1,16 @@
+# Numbers typed from White et al. (Dark Energy Survey), "The Dark Energy Survey Supernova Program: slow supernovae
+# show cosmological time dilation out to z ~ 1", arXiv:2406.05050v2 (20 Aug 2024; the preprint is in MNRAS style).
+# PDF: Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__2406.05050.pdf
+source: arXiv:2406.05050v2
+supernovae: 1504                 # abstract, p.1; p.4; caption of Fig. 8, p.9
+redshift_range: [0.1, 1.2]       # abstract, p.1: "spanning a redshift range 0.1 <~ z <~ 1.2"
+model: "observed duration = emitted duration * (1 + z)^b"      # abstract, p.1
+# Width-fitting method, widths averaged over the bands in which each supernova was observed.
+b: 1.003                         # abstract, p.1: "b = 1.003 +- 0.005 (stat) +- 0.010 (sys)"; Fig. 8 and its caption, p.9
+b_sigma_stat: 0.005              # abstract, p.1; caption of Fig. 8, p.9
+b_sigma_sys: 0.010               # abstract, p.1; Sec. 5, p.9: "a likely upper bound of sigma_b^sys ~ 0.01" (drift of stretch with redshift, Appendix A)
+b_sigma_total_upper: 0.015       # Sec. 5, p.9: "an upper limit to the uncertainty of sigma_b^sys + sigma_b^stat ~ 0.015" (the linear sum; the error scored)
+reduced_chi2_of_fit: 1.441       # caption of Fig. 8, p.9; not used for scoring
+# Printed but not scored (same supernovae): a linear fit w = (0.988 +- 0.016)(1 + z) + (0.020 +- 0.024), caption of
+# Fig. 8, p.9; per-band exponents in the panels of Fig. 7, p.8.  The per-supernova widths are not in the paper
+# (p.11 says they are available with the paper's data release, which is not on this machine).

@@ -26,6 +26,10 @@ that file; the knob count is an overestimate by that amount.
 
 ## Out of scope, by pack
 
+This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
+mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+same table as `observables.d/out_of_scope.yaml`.
+
 | pack | | reason |
 |---|---|---|
 | nuclear | answered | fits; `np-total-cross-section` is answered below 20 MeV only |
@@ -36,6 +40,18 @@ that file; the knob count is an overestimate by that amount.
 
 Most of the nuclear pack fails strictly: the mass formula is good to about 1 MeV and the masses are
 measured to a few keV. The closeness is what a fit with about twenty coefficients buys.
+
+## Added in session 3
+
+Three more modules of the status quo are fits or rules of thumb about hadrons and nuclei and are borrowed here: straight Regge trajectories (`modules/regge.py`, postulated, not derived from QCD), alpha-decay half-lives by barrier penetration with one fitted radius (`modules/alpha_decay.py`), and the neutron skin, which the status quo declines (`modules/neutron_skin.py`). The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+
+| eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
+|---|---|
+| nuclear/neutron-skin (not counted) | declined by the status quo itself: no neutron density in the nuclear module (charge-radius formula only);… |
+| particle/regge-trajectories | FAIL, 17.4 sigma |
+| radiation/alpha-decay-half-lives | FAIL, 176868.7 sigma [in-sample, approximate] |
+
+The tables further down are from the run with probes made before these packs existed; the next full run replaces them.
 
 ## Last run
 

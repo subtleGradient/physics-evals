@@ -73,3 +73,7 @@ status_quo_note: >
   recovered radius, 19.19 mas/yr for the Earth-Moon system), frame dragging GM j cos(delta)/(2 c^2 r^3)
   (39.2 mas/yr).  A theory whose field is a static metric answers the first and has to say something else,
   or nothing, about the second.
+year: 2011
+discovered: 1988
+discovered_note: "Shapiro et al., the geodetic precession of the Moon's orbit to 2 percent by laser ranging (Bertotti, Ciufolini and Bender 1987 to 10 percent); frame dragging 2004-2011 (from memory)"
+sectors: [gravity]

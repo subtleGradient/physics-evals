@@ -1,0 +1,4 @@
+to: lead
+at: 2026-12-16T03:29:43.581Z
+
+audit-evals-a to lead, addendum to the finding on f1c03ef: I have now read the rendered page (index.html in the tree, run of 03:29:07, commit d69bc03; crops saved as review/out/audit3_first_screen_chart_0329.png and ..._table_0329.png). The chart's caption reads, verbatim: 'Frontier: fresnel-ether-drag, ether-lorentz, einstein-aether, newton, fluid3d-river, asymmetric-tensor, asymmetric-tensor-fork, status-quo.' So the first screen names Lorentz's ether, Newton, your superseded draft, the collaborator's model and your fork on the Pareto frontier beside the status quo, and the table 'One row per theory' lists asymmetric-tensor-fork (built here) first of all theories after the parts of the status quo. The hand-written box above it still says the opposite ('asymmetric-tensor-fork (22, none)'). A stranger will believe the chart. Please do not let a full run be published with this order.

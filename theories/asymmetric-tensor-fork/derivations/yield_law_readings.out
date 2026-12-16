@@ -1,0 +1,99 @@
+galaxies/sparc-rotation-curves
+    fork as scored (F1: smooth function, a0/(1+z))           PASS marginal, chi2 11977.52 on 2700, median chi2/n over 149 cases 1.87
+    fork with the printed plateau law (with F3), a0/(1+z)    TENSION marginal, chi2 21638.79 on 2700, median chi2/n over 149 cases 2.28
+    the same, a0 constant                                    TENSION marginal, chi2 21638.79 on 2700, median chi2/n over 149 cases 2.28
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  TENSION, chi2 68561.06 on 2700, median chi2/n over 149 cases 2.52
+    frozen original (three zones as printed, two indices)    FAIL, chi2 50425.89 on 2700, median chi2/n over 149 cases 7.52
+    mond (the same smooth function, a0 fitted)               PASS marginal, chi2 11977.21 on 2700, median chi2/n over 149 cases 1.87
+    status quo                                               TENSION marginal, chi2 20955.07 on 2700, median chi2/n over 149 cases 2.11
+    newton (visible matter only)                             FAIL, chi2 56062.66 on 2700, median chi2/n over 149 cases 9.97
+galaxies/kids-lensing-rar
+    fork as scored (F1: smooth function, a0/(1+z))           PASS marginal, chi2 44.93 on 29, p 0.0299
+    fork with the printed plateau law (with F3), a0/(1+z)    PASS, chi2 38.36 on 29, p 0.114
+    the same, a0 constant                                    PASS, chi2 36.64 on 29, p 0.156
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  PASS marginal, chi2 51.72 on 29, p 0.00586
+    frozen original (three zones as printed, two indices)    TENSION marginal, chi2 59.98 on 29, p 0.000622
+    mond (the same smooth function, a0 fitted)               PASS, chi2 42.69 on 29, p 0.0486
+    status quo                                               FAIL, chi2 132.50 on 29, p 3.53e-15
+    newton (visible matter only)                             FAIL, chi2 723.82 on 29, p 1.04e-133
+galaxies/sparc-rar-binned
+    fork as scored (F1: smooth function, a0/(1+z))           PASS, chi2 9.60 on 14, p 0.791
+    fork with the printed plateau law (with F3), a0/(1+z)    FAIL, chi2 146.86 on 14, p 3.05e-24
+    the same, a0 constant                                    FAIL, chi2 146.86 on 14, p 3.05e-24
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  FAIL, chi2 150.32 on 14, p 6.2e-25
+    frozen original (three zones as printed, two indices)    FAIL, chi2 146.86 on 14, p 3.05e-24
+    mond (the same smooth function, a0 fitted)               PASS, chi2 9.72 on 14, p 0.782
+    status quo                                               ABSTAIN
+    newton (visible matter only)                             FAIL, chi2 3382.50 on 14
+galaxies/sparc-outer-from-inner
+    fork as scored (F1: smooth function, a0/(1+z))           TENSION, chi2 13724.11 on 1247, median chi2/n over 113 cases 2.85
+    fork with the printed plateau law (with F3), a0/(1+z)    FAIL, chi2 39728.36 on 1247, median chi2/n over 113 cases 6.36
+    the same, a0 constant                                    FAIL, chi2 39728.36 on 1247, median chi2/n over 113 cases 6.36
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  FAIL marginal, chi2 51144.77 on 1247, median chi2/n over 113 cases 4.43
+    frozen original (three zones as printed, two indices)    FAIL, chi2 37342.70 on 1247, median chi2/n over 113 cases 5.34
+    mond (the same smooth function, a0 fitted)               TENSION marginal, chi2 7802.31 on 1247, median chi2/n over 113 cases 2.13
+    status quo                                               PASS marginal, chi2 16256.77 on 1247, median chi2/n over 113 cases 1.93
+    newton (visible matter only)                             FAIL, chi2 289715.97 on 1247, median chi2/n over 113 cases 105.62
+galaxies/sparc-btfr
+    fork as scored (F1: smooth function, a0/(1+z))           PASS, chi2 138.69 on 123, median chi2/n over 123 cases 0.55, p 0.158
+    fork with the printed plateau law (with F3), a0/(1+z)    PASS, chi2 174.37 on 123, median chi2/n over 123 cases 0.60, p 0.0016
+    the same, a0 constant                                    PASS, chi2 174.37 on 123, median chi2/n over 123 cases 0.60, p 0.0016
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  PASS, chi2 192.75 on 123, median chi2/n over 123 cases 0.75, p 5.94e-05
+    frozen original (three zones as printed, two indices)    PASS marginal, chi2 237.34 on 123, median chi2/n over 123 cases 0.66, p 2.82e-09
+    mond (the same smooth function, a0 fitted)               PASS, chi2 138.52 on 123, median chi2/n over 123 cases 0.54, p 0.16
+    status quo                                               FAIL marginal, chi2 537.66 on 123, median chi2/n over 123 cases 1.45, p 3.39e-53
+    newton (visible matter only)                             FAIL, chi2 6365.88 on 123, median chi2/n over 123 cases 29.78
+galaxies/lensing-btfr
+    fork as scored (F1: smooth function, a0/(1+z))           TENSION marginal, chi2 23.36 on 7, median chi2/n over 7 cases 2.54, p 0.00148
+    fork with the printed plateau law (with F3), a0/(1+z)    FAIL marginal, chi2 30.86 on 7, median chi2/n over 7 cases 3.60, p 6.61e-05
+    the same, a0 constant                                    TENSION marginal, chi2 16.79 on 7, median chi2/n over 7 cases 1.62, p 0.0188
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  TENSION, chi2 17.67 on 7, median chi2/n over 7 cases 2.02, p 0.0136
+    frozen original (three zones as printed, two indices)    FAIL marginal, chi2 30.86 on 7, median chi2/n over 7 cases 3.60, p 6.61e-05
+    mond (the same smooth function, a0 fitted)               PASS marginal, chi2 12.27 on 7, median chi2/n over 7 cases 1.22, p 0.0921
+    status quo                                               FAIL, chi2 70.89 on 7, median chi2/n over 7 cases 5.96, p 9.76e-13
+    newton (visible matter only)                             FAIL, chi2 2210.60 on 7, median chi2/n over 7 cases 292.81
+galaxies/lensing-circular-velocity
+    fork as scored (F1: smooth function, a0/(1+z))           FAIL marginal, chi2 30.19 on 7, median chi2/n over 7 cases 3.36, p 8.76e-05
+    fork with the printed plateau law (with F3), a0/(1+z)    FAIL, chi2 34.79 on 7, median chi2/n over 7 cases 3.53, p 1.22e-05
+    the same, a0 constant                                    TENSION, chi2 19.53 on 7, median chi2/n over 7 cases 1.97, p 0.00667
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  TENSION marginal, chi2 26.19 on 7, median chi2/n over 7 cases 3.20, p 0.000466
+    frozen original (three zones as printed, two indices)    FAIL, chi2 34.79 on 7, median chi2/n over 7 cases 3.53, p 1.22e-05
+    mond (the same smooth function, a0 fitted)               TENSION marginal, chi2 16.79 on 7, median chi2/n over 7 cases 1.88, p 0.0188
+    status quo                                               FAIL, chi2 67.69 on 7, median chi2/n over 7 cases 10.70, p 4.33e-12
+    newton (visible matter only)                             FAIL, chi2 3551.02 on 7, median chi2/n over 7 cases 464.71
+galaxies/lensing-rar-deprojected
+    fork as scored (F1: smooth function, a0/(1+z))           PASS, chi2 8.53 on 15, p 0.901
+    fork with the printed plateau law (with F3), a0/(1+z)    PASS, chi2 7.84 on 15, p 0.93
+    the same, a0 constant                                    PASS, chi2 7.84 on 15, p 0.93
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  PASS, chi2 9.73 on 15, p 0.836
+    frozen original (three zones as printed, two indices)    PASS, chi2 7.84 on 15, p 0.93
+    mond (the same smooth function, a0 fitted)               PASS, chi2 8.54 on 15, p 0.9
+    status quo                                               ABSTAIN
+    newton (visible matter only)                             FAIL, chi2 670.16 on 15, p 4.22e-133
+galaxies/slacs-light-vs-matter
+    fork as scored (F1: smooth function, a0/(1+z))           PASS, chi2 2.00 on 5, p 0.849
+    fork with the printed plateau law (with F3), a0/(1+z)    PASS, chi2 2.00 on 5, p 0.849
+    the same, a0 constant                                    PASS, chi2 2.00 on 5, p 0.849
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  PASS, chi2 2.00 on 5, p 0.849
+    frozen original (three zones as printed, two indices)    PASS, chi2 2.00 on 5, p 0.849
+    mond (the same smooth function, a0 fitted)               PASS, chi2 2.00 on 5, p 0.849
+    status quo                                               PASS, chi2 2.00 on 5, p 0.849
+    newton (visible matter only)                             TENSION, chi2 23.68 on 5, p 0.000251
+galaxies/kmos3d-peak-speed
+    fork as scored (F1: smooth function, a0/(1+z))           TENSION marginal, chi2 276.02 on 116, median chi2/n over 116 cases 1.33, p 4.55e-15
+    fork with the printed plateau law (with F3), a0/(1+z)    TENSION marginal, chi2 426.62 on 116, median chi2/n over 116 cases 2.39, p 4.37e-37
+    the same, a0 constant                                    TENSION, chi2 366.15 on 116, median chi2/n over 116 cases 2.06, p 1.03e-27
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  TENSION marginal, chi2 389.78 on 116, median chi2/n over 116 cases 2.10, p 2.63e-31
+    frozen original (three zones as printed, two indices)    FAIL, chi2 1014.98 on 116, median chi2/n over 116 cases 7.60, p 1.79e-143
+    mond (the same smooth function, a0 fitted)               PASS marginal, chi2 195.67 on 116, median chi2/n over 116 cases 0.74, p 5.34e-06
+    status quo                                               PASS, chi2 166.31 on 116, median chi2/n over 116 cases 0.67, p 0.00153
+    newton (visible matter only)                             FAIL marginal, chi2 501.00 on 116, median chi2/n over 116 cases 2.43, p 2.78e-49
+dynamics/solar-system-extra-acceleration
+    fork as scored (F1: smooth function, a0/(1+z))           PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    fork with the printed plateau law (with F3), a0/(1+z)    PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    the same, a0 constant                                    PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    fork with the printed sum of step 5 (with F3), a0/(1+z)  PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    frozen original (three zones as printed, two indices)    PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    mond (the same smooth function, a0 fitted)               ABSTAIN
+    status quo                                               PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1
+    newton (visible matter only)                             PASS, chi2 0.00 on 6, median chi2/n over 6 cases 0.00, p 1

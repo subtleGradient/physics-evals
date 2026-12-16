@@ -1,0 +1,38 @@
+name: classical-carrier-hall
+version: "0.1"
+kind: historical
+summary: >
+  The Hall effect as the nineteenth century left it and as J. J. Thomson wrote it down for ions in 1906:
+  carriers of charge e drifting with the current are pushed sideways by the magnetic force until the field of
+  the piled-up charge balances it.  For one kind of carrier the Hall resistance of a sheet is the field over
+  the number of carriers per area times the charge.  It is proportional to the field, depends on the sample,
+  and has no steps.  Kept as the calibration failure of electromagnetism/quantum-hall-graphene-gaas-2011: it
+  is the theory the quantised Hall effect replaced for cold two-dimensional electrons, and it is still right
+  for an ordinary metal strip at room temperature.
+command: [python3, main.py]
+constants: []
+parameters: []
+built_here: false
+observables:
+  hall.plateau_resistance_difference:
+    status: derived
+    stated: false
+    module: modules/hall.py
+    from: ["C1-C3: carriers of charge e with drift velocity V; sideways force H e V; balanced by the field of the accumulated charge (Thomson 1906, Art. 127)",
+           "one kind of carrier, n per unit area of a sheet (our application)"]
+    note: >
+      R = H / (n e) for each device, so the ratio is (H_a / n_a) / (H_b / n_b) and the charge cancels.  Our
+      inference: the source predates two-dimensional electron sheets by seventy years and treats ions of both
+      signs in a gas.  The theory has no plateau, so it does not respond to the step index.
+references:
+  - "J. J. Thomson, Conduction of Electricity through Gases, 2nd ed. (Cambridge, 1906), Art. 127, printed pp. 244-245; on this machine: ~/Uploads/21_archive-org-history-of-physics-computing/1906_Thomson_conduction-through-gases_ocr.txt, lines 14332-14365"
+claims:
+  source: "our reading of J. J. Thomson, Conduction of Electricity through Gases (1906), Art. 127; the book predates most of these questions"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory of charged particles; it makes no statement"
+  unseen:
+    - {name: "the carriers themselves: charged particles inside the conductor, inferred from the current and the transverse force", share_of_energy_budget: null}
+  untested_predictions: []
+  untested_note: "none: its one statement here is tested by the eval it is kept for, and fails"

@@ -1,0 +1,26 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/cmb-spectrum-firas).
+constants: [h, k_B, c]
+parameters:
+  - name: transparent_to_redshift
+    value: 6.34
+    status: measured
+    source: >
+      data/cmb-temperature/tcmb_measurements.csv, row absorber-6.34: water-vapour absorption against the
+      microwave background observed in a galaxy at z = 6.34 at millimetre wavelengths (Riechers et al. 2022,
+      arXiv:2202.00693, via Gelo et al. 2022, Table 1).  A source seen through the intervening universe at
+      these frequencies.
+    note: >
+      the universe is transparent at millimetre wavelengths at least to this redshift; sets the shortest
+      absorption length the row may assume.  An input of the cosmology/cmb-temperature eval (a redshift), not
+      a scored number.
+observables:
+  cmb.monopole_spectrum:
+    status: postulated
+    stated: false
+    module: modules/sky_spectrum.py
+    from: ["P2 and P3 of the row", "A1 (added here): the background is thermal emission of matter at one temperature, absorbed and re-emitted with one absorption length",
+           "A2 (added here): that length is at least the distance to the farthest source seen through the universe at these frequencies; the equality is taken, the case most favourable to the row"]
+    note: >
+      Our inference, not a prediction of Zwicky's: the hypothesis predates the microwave background.  The
+      result is a mixture of Planck curves from different distances, each reddened by a different amount and
+      none diluted; it is not a Planck curve.  This is the textbook objection to tired light turned into 43 numbers.

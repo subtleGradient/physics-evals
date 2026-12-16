@@ -1,0 +1,48 @@
+name: eng-mujoco
+version: "0.1"
+kind: engineering
+summary: >
+  MuJoCo 4.1.0 (Apache-2.0; Todorov, Erez and Tassa 2012, now maintained by Google DeepMind), the physics
+  engine of robotics research and reinforcement learning, answering through an adapter.  Not a theory: an
+  installed library, and not a model of gravitation.  Its gravity is one uniform vector, so the adapter
+  switches that off and supplies an inverse-square pull through the engine's passive-force callback; the
+  engine supplies the equations of motion and its fourth-order Runge-Kutta stepping.  The row shows what a
+  robotics engine's integrator makes of Kepler's third law, the Moon test and Mercury's perihelion.
+library:
+  name: mujoco
+  version: "4.1.0"
+  licence: Apache-2.0
+  url: https://mujoco.org
+  installed_with: "uv pip install --only-binary :all: mujoco (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (a compiled engine); the description length shown is the adapter's, which here includes the inverse-square force the engine lacks"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of Newtonian mechanics with the adapter's instantaneous inverse-square pull (our reading); the engine itself claims nothing about nature."
+  ftl: allowed
+  ftl_note: "the pull acts instantaneously at any distance"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+observables:
+  orbit.perihelion_advance:
+    status: postulated
+    module: modules/orbits.py
+    from: ["Newton's second law as stepped by the engine; the inverse-square pull is supplied by the adapter", "ten revolutions at 4000 Runge-Kutta steps per revolution, line of apsides read from the final state"]
+    same_physics_as: newton
+  orbit.distance_from_period:
+    status: postulated
+    module: modules/orbits.py
+    from: ["as above; for each period the radius of the circle whose simulated revolution takes that long, by the secant rule on simulated periods"]
+    same_physics_as: newton
+  gravity.surface_fall_from_orbit:
+    status: postulated
+    module: modules/orbits.py
+    from: ["as above; GM from the simulated orbit of the Moon, then a stone released at one radius and stepped for one second at the engine's default time step of 2 ms"]
+    same_physics_as: newton
+references:
+  - "E. Todorov, T. Erez, Y. Tassa, MuJoCo: a physics engine for model-based control, IROS 2012, p. 5026"

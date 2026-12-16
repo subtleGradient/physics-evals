@@ -1,0 +1,8 @@
+# Dispersion of gravitational waves (eval dynamics/gw-graviton-mass).
+# Additive fragment, helper pk-gravity2b, session 3.  No constants, no parameters.
+observables:
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/gw_dispersion.py
+    from: ["linearized Einstein equations in vacuum: the wave operator of the metric that light follows, with no mass term and no length"]
+    note: zero for every power of the momentum; the graviton is massless

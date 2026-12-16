@@ -65,7 +65,7 @@ def targets():
 
 def carried(manifest, min_digits=MIN_DIGITS):
     """[(value, text as written, where)] for every number of min_digits or more digits the theory can read."""
-    from .theory import borrowed_files
+    from . import staging
     numbers = []
 
     def scan(path, label):
@@ -79,15 +79,14 @@ def carried(manifest, min_digits=MIN_DIGITS):
 
     for path, relative in metadata.runtime_files(manifest):
         scan(path, str(relative))
-    for other in manifest.get("borrows", []):
-        try:
-            entries = borrowed_files(manifest, other)
-        except Exception:
-            continue
-        for entry in entries:
-            for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-                if path.is_file() and "__pycache__" not in path.parts:
-                    scan(path, f"borrowed {path.parent.parent.name}/{path.name}" if path.parent.name == "modules" else f"borrowed {path.name}")
+    # Of each lender: the files the row is granted and staged with (harness/staging.py), no more.
+    try:
+        granted = staging.plan(manifest)["borrowed"]
+    except Exception:
+        granted = {}
+    for other in sorted(granted):
+        for _, path in granted[other]:
+            scan(path, f"borrowed {path.parent.parent.name}/{path.name}" if path.parent.name == "modules" else f"borrowed {path.name}")
     for parameter in manifest.get("parameters", []):
         value = parameter.get("value")
         # A declared value loses its trailing zeros on the way through YAML (0.1180 arrives as 0.118), so parameters

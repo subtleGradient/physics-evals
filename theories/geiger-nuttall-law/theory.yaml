@@ -1,0 +1,39 @@
+name: geiger-nuttall-law
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  The Geiger-Nuttall law as one straight line for all even-even alpha emitters: log10 of the half-life
+  is linear in Z_d / sqrt(Q).  Two numbers fitted here to the dev split; no mechanism.  A calibration
+  row for the alpha-decay eval: what an empirical rule with two fitted numbers does over 32 decades,
+  next to Gamow's tunnelling formula with one.  Geiger and Nuttall's own relation (1911) was between
+  decay constant and range within one radioactive series; a single line for all elements is a cruder
+  statement than theirs, and it is ours.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: slope
+    value: 1.46
+    status: fitted
+    fitted_on: [radiation/alpha-decay-half-lives (dev split)]
+    note: "coefficient of Z_d / sqrt(Q in MeV) in log10 of the half-life in seconds; derivations/fit_line.py: 1.4624"
+  - name: intercept
+    value: -45.4
+    status: fitted
+    fitted_on: [radiation/alpha-decay-half-lives (dev split)]
+    note: "derivations/fit_line.py: -45.394; rms residual of the line on the dev split 2.49 in log10"
+observables:
+  nucleus.alpha_half_life:
+    status: fitted
+    module: modules/alpha.py
+    note: one fitted straight line; no derivation
+claims:
+  source: our construction; an empirical rule has no claims about the world beyond its formula
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  energy_budget: not addressed
+  untested_predictions: []
+references:
+  - "H. Geiger and J. M. Nuttall, Phil. Mag. 22, 613 (1911); 23, 439 (1912) (the original relation between range and decay constant; from memory)"

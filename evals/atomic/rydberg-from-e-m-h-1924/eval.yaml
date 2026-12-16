@@ -1,0 +1,63 @@
+id: atomic/rydberg-from-e-m-h-1924
+title: "The Rydberg constant of hydrogen from the electron's charge, its charge-to-mass ratio and Planck's constant, none of them measured on a spectrum (Millikan, The Electron, 2nd ed. 1924)"
+question: >
+  The charge of the electron is measured with oil drops, its charge-to-mass ratio by deflecting beta rays,
+  and Planck's constant from the short-wavelength limit of X-rays.  None of the three is a measurement on a spectrum.  What is the
+  constant N of hydrogen's Balmer series, frequency = N (1/4 - 1/n^2)?
+observable: atom.rydberg_frequency
+inputs:
+  electron_charge_esu: charge of the electron in electrostatic units (4.774e-10; Millikan's oil drops)
+  charge_to_mass_emu_per_g: charge-to-mass ratio of the electron in electromagnetic units per gram (1.767e7; Bucherer)
+  planck_constant_erg_s: "Planck's constant, erg s (6.555e-27; Duane's X-ray method)"
+outputs:
+  rydberg_frequency_hz:
+    unit: Hz
+    meaning: "N, where the lines of atomic hydrogen have frequency N (1/n1^2 - 1/n2^2)"
+    prior: {kind: loguniform, lo: 1.0e+12, hi: 1.0e+18}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number.  The error is the published accuracy of the three inputs, carried to the answer with the powers
+    with which they enter Bohr's formula (see theory_laden); the spectroscopic value itself is far more precise.
+selected_for: [bohr]
+known_when_added: >
+  The source prints the outcome: Millikan evaluates Bohr's formula on the same page and finds agreement within a
+  quarter of one per cent.  The row bohr (another helper's) would pass if its owner adds the observable.
+selftest:
+  noise: expected   # one number with a 0.7 % error: a single blind draw passes about once in a thousand runs; the expectation is used
+probes:
+  jitter: {inputs: [electron_charge_esu, charge_to_mass_emu_per_g, planck_constant_erg_s], rel: 0.001, cases: 1}
+data:
+  - path: data/millikan-the-electron/rydberg_test.yaml
+    sha256: a6ca5c0827c2a5aa164c002b4d1b50bc701559a7f68cb670994b7d6b81380ad4
+    source: "typed from Project Gutenberg ebook 73297, printed p. 214 (lines 9730-9750 of the .htm file; the numbers are in the data-tex attributes of the formula images); see data/millikan-the-electron/PROVENANCE.md"
+    cite: "R. A. Millikan, The Electron, 2nd ed. (University of Chicago Press, 1924), chapter IX, p. 214, quoting his own e (1917), Duane's h from X-rays and Bucherer's e/m"
+theory_laden:
+  - "Error model (from the source; fixed before any theory was run).  Millikan gives the accuracy of each input: e to one part
+    in 1,000, Duane's h to one part in 700, Bucherer's e/m to 0.1 per cent.  In Bohr's formula N = 2 pi^2 e^5 / (h^3 (e/m))
+    they enter with powers 5, 3 and 1, so the prediction is uncertain by 0.67 per cent (in quadrature), and that is sigma.
+    The powers are those of the theory under test: a theory with another dependence on the inputs would carry their
+    errors differently, and is scored with this sigma all the same."
+  - "The inputs are not independent, although they are treated so.  Duane's method measures h/e (the voltage at which
+    X-rays of a given frequency appear), and Bucherer's e/m rests on the relativistic variation of mass with speed.  If
+    h is written as (h/e) e, the formula goes as e^2 and the error is smaller than stated; sigma is the larger."
+  - "Millikan's e is 0.6 per cent below today's value (the viscosity of air he used was too low; a statement from the
+    later literature, not from a file here) and his h is low by a similar amount through h/e; the two errors cancel
+    to a large extent in the formula.  The eval scores the inputs and the target as printed."
+  - "Units.  e is in electrostatic units and e/m in electromagnetic units per gram, as printed; their ratio involves
+    the speed of light, which a theory takes from its constants."
+  - "Two misprints (a comma for a decimal point in e, which is the book's own in both editions; the exponent of Millikan's
+    computed N) are corrected as described in the provenance file."
+  - "Edition.  The numbers are those of the second edition (1924).  The first edition (1917) makes the same test with
+    other numbers: observed N = 3.290e15, h = 6.545e-27 (the mean of two determinations), computed 3.294e15.  The computed
+    value was 0.12 % above the observed one in 1917 and is 0.27 % below it in 1924; both are well inside the error.  The
+    first-edition numbers are in the data file and are not scored."
+status_quo_note: >
+  The ground-state energy of hydrogen is m e^4 / (2 hbar^2) in Gaussian units, so N = 2 pi^2 m e^4 / h^3, times
+  1/(1 + m/M) for the motion of the proton.  With the inputs as given: 3.279e15 Hz, 0.3 per cent below the
+  spectroscopic 3.2888e15.
+year: 1924
+discovered: 1890
+discovered_note: "the quantity asked, Rydberg's constant, from Rydberg's series formulae; Balmer's constant of 1885 is equivalent for hydrogen (from memory)"
+sectors: [quantum]

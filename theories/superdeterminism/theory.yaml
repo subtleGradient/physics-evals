@@ -1,0 +1,48 @@
+name: superdeterminism
+version: "0.1"
+kind: alternative
+summary: >
+  The way out of Bell's theorem that keeps locality and definite outcomes by giving up the free choice of
+  settings: the settings of the analysers and the hidden state of the particles share a common past and
+  are correlated ('t Hooft's cellular-automaton interpretation; Hossenfelder and Palmer's invariant-set
+  proposals).  As a class it forbids nothing in a Bell test, because any correlations can be arranged if
+  the settings are not free; and no published model of this kind computes the measured correlations from
+  its own dynamics.  The row is therefore out of scope on every eval of the quantum pack, by construction,
+  and scores zero there.  It is on the board so that this is drawn and not left unsaid.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our reading of J. S. Bell's remarks on the 'free variables' assumption (1977, 1985 BBC interview) and of G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (2016) (citations from memory)"
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: denied
+  entanglement_note: the correlations are attributed to a common past of source and settings, not to a non-separable state
+  unseen:
+    - {name: "correlations between every setting-choosing device (random number generators, photons from distant quasars, human choices) and the hidden state of every source", share_of_energy_budget: null}
+  untested_predictions:
+    - "Repeated measurements on one system in near-identical conditions at low temperature should show less randomness than quantum theory predicts (Hossenfelder 2011, from memory): decided by such a time-series experiment; none has been reported"
+observables:
+  bell.correlations:
+    status: derived
+    module: modules/out_of_scope.py
+    note: "out of scope by construction: with settings that are not free any correlations are possible, and no model computes these"
+  bell.ch_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: "out of scope by construction"
+  bell.correlation_scan:
+    status: derived
+    module: modules/out_of_scope.py
+    note: "out of scope by construction"
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/out_of_scope.py
+    note: "out of scope by construction: the 'delayed' choice is not free in such a theory, and no model computes these numbers"
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: "out of scope by construction"
+references:
+  - "G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (Springer, 2016) (from memory)"
+  - "S. Hossenfelder and T. Palmer, Rethinking superdeterminism, Front. Phys. 8, 139 (2020) (from memory)"

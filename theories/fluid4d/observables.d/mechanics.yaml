@@ -1,0 +1,8 @@
+# The mechanics pack (Kepler's third law, Newton's Moon test).  P1-P3 give Einstein's equations; their weak-field,
+# slow-motion limit in the three space dimensions of P1 is an inverse-square attraction, and the calculation from
+# there is Newton's.  Run from the status quo's module: these cells are general relativity's and Newton's, not
+# this model's.  The speed of sound in air (the same module) is bulk matter and is declined.
+borrows: {status-quo: [modules/history_mechanics.py]}
+observables:
+  orbit.distance_from_period: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, "weak-field limit: inverse-square attraction; circular orbit"], borrows: status-quo}
+  gravity.surface_fall_from_orbit: {status: derived, module: modules/relativity.py, from: [P1, P2, P3, "weak-field limit: inverse-square attraction; a sphere attracts as a point"], borrows: status-quo}

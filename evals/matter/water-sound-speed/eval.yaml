@@ -79,3 +79,7 @@ status_quo_note: >
   so w^2 = cp (cp - cv) / (cv T alpha^2), with no constant and no model of the fluid; for an ideal gas it
   reduces to gamma R T / M.  Newton's isothermal sound (w^2 = (dp/d rho)_T) is low by sqrt(cp/cv): 15 % in
   steam, 0.5 % to 5 % in the liquid.
+year: 2002
+discovered: 1826
+discovered_note: "Colladon and Sturm, the speed of sound in the water of Lake Geneva (from memory)"
+sectors: [thermal]

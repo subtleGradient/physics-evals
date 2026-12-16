@@ -1,0 +1,21 @@
+# Numbers typed from G. Bressi, G. Carugno, F. Della Valle, G. Galeazzi, G. Ruoso and G. Sartori, "Testing the
+# neutrality of matter by acoustic means in a spherical resonator", arXiv:1102.2766v2 (18 Mar 2011)
+# (file: ~/Uploads/12_arxiv-tabletop-classic-experiments/millikan-fractional-charge/neutrality-of-matter_acoustic-resonator_1102.2766.pdf;
+# page numbers are PDF pages).  Typed by pk-limits on 2026-12-16 from the text layer; to be re-read by a reviewer.
+source_pdf_sha256: 1d249a8c5a09ac33e7cf905c1919000e797754375ec5604e576b8d7182fe9759
+molecule: {name: SF6, protons: 70, nucleons: 146, page: 2, where: "Table I, rows 'SF6 70 146' (columns Z and Z + N)"}
+definition:
+  text: "epsilon_p-e = (q_p + q_e)/e, epsilon_n = q_n/e; a body with Z protons, Z electrons and N neutrons has charge (Z epsilon_p-e + N epsilon_n) e; assuming charge conservation in the beta decay of the neutron and a neutral antineutrino, epsilon_p-e = epsilon_n = epsilon_q and |epsilon_q| <= delta_q / ((Z + N) e)"
+  page: 2
+charge_asymmetry_1e-21:        # epsilon_q, the charge per nucleon of the SF6 molecule in units of e
+  value: -0.1
+  error: 1.1
+  page: 13
+  where: "right column: 'Finally, we find for the charge asymmetry of electron and proton as well as for the charge of the neutron epsilon_q = (-0.1 +- 1.1) 10^-21'"
+polarity_groups_1e-21:         # NOT targets: the two averages whose half-sum is the result
+  negative_bias: {value: 9.1, error: 1.4}
+  positive_bias: {value: -9.3, error: 1.6}
+  determinations: 36
+  page: 13
+  where: "caption of Fig. 15: 'thirtysix determinations of the charge asymmetry ... The two average values are (+9.1 +- 1.4) 10^-21 and (-9.3 +- 1.6) 10^-21, respectively'; text: 'at least another spurious effect of unknown origin must be present which ... changes sign with the sign of the excitation signal. We get rid of this unwanted effect ... by making the half-sum of the two values'"
+printed_limit: {text: "epsilon_q <~ 1 x 10^-21", page: 13, where: "Conclusions; also the abstract (p.1).  NOT a target"}
