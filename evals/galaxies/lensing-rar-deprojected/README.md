@@ -22,8 +22,8 @@ change, at accelerations up to a thousand times smaller.
 
 **Scoring and error model (written before any theory was run).** Residuals in log₁₀ g_obs. Covariance =
 diag(statistical² + systematic²) from the table, plus the authors' fixed 0.1 dex (stellar-mass scale) as one
-mode common to all points. Per-point errors are 0.05 to 0.08 dex for the first twelve points and 0.15, 0.26
-and 0.68 dex for the last three. Verdict band on χ²/dof: PASS ≤ 2, TENSION ≤ 4, FAIL beyond. Not in the error:
+mode common to all points. Without the common mode the per-point errors are 0.05 to 0.10 dex for the first twelve points and 0.15,
+0.26 and 0.68 dex for the last three. Verdict band on χ²/dof: PASS ≤ 2, TENSION ≤ 4, FAIL beyond. Not in the error:
 failure of the isolation criterion, and the correlation between neighbouring points.
 
 **Not counted.** `counts: false`: same lenses as galaxies/kids-lensing-rar; shown for reference, not summed.
@@ -55,6 +55,38 @@ galaxies/lensing-btfr and galaxies/lensing-circular-velocity.
 - The covariance between points is not published. Neighbouring points share data through the deprojection.
 - The seven points above 10⁻¹³ m/s² repeat, in another reduction, what galaxies/kids-lensing-rar counts.
 - The last three points have errors of 0.15 to 0.68 dex and decide nothing; the weight of the "beyond
-  0.3 Mpc" range rests on five points (10⁻¹³·¹ to 10⁻¹⁴·¹ m/s²).
+  0.3 Mpc" range rests on five points (log g_bar from −13.13 to −14.12).
 - With one input, a theory whose law depends on mass or on redshift (the fork's a₀/(1+z)) answers with
   whatever it assumes for them; the lenses are at redshift 0.1 to 0.5.
+
+## First run (2026-12-15, after the eval and its error model were committed; nothing was changed afterwards)
+
+log₁₀ g_obs at the 15 points (g_bar decreasing), with probes.
+
+| theory | points 1–7 (g_bar > 10⁻¹³) | points 8–12 | points 13–15 | χ²/dof | verdict |
+|---|---|---|---|---|---|
+| **measured** | −10.65 −10.78 −10.88 −11.00 −11.11 −11.21 −11.29 | −11.47 −11.59 −11.76 −11.93 −12.08 | −12.27 −12.44 −12.85 | | |
+| mond (teves borrows it) | −10.64 −10.77 −10.91 −11.04 −11.16 −11.29 −11.42 | −11.54 −11.67 −11.79 −11.91 −12.04 | −12.16 −12.28 −12.41 | 0.57 | PASS |
+| asymmetric-tensor-fork | −10.64 −10.77 −10.91 −11.04 −11.16 −11.29 −11.42 | −11.54 −11.66 −11.79 −11.91 −12.04 | −12.16 −12.28 −12.41 | 0.57 | PASS |
+| fluid4d | −10.68 −10.82 −10.95 −11.08 −11.20 −11.33 −11.46 | −11.58 −11.71 −11.84 −11.96 −12.08 | −12.21 −12.33 −12.45 | 0.62 | PASS |
+| superfluid-dark-matter | −10.59 −10.73 −10.87 −11.00 −11.13 −11.26 −11.39 | −11.51 −11.64 −11.77 −11.89 −12.02 | −12.14 −12.26 −12.39 | 0.63 | PASS |
+| verlinde-emergent | −10.60 −10.74 −10.88 −11.01 −11.14 −11.27 −11.40 | −11.53 −11.65 −11.78 −11.90 −12.03 | −12.16 −12.28 −12.40 | 0.64 | PASS |
+| newton | −11.41 −11.65 −11.90 −12.15 −12.39 −12.64 −12.89 | −13.13 −13.38 −13.63 −13.87 −14.12 | −14.37 −14.61 −14.86 | 44.7 | FAIL |
+| status-quo | abstains: "Lambda-CDM has no law g_obs(g_bar)" | | | | OUT OF SCOPE |
+
+What this does and does not show:
+
+- **It is the paper's own claim, reproduced, and no more.** The authors state that the fit function of the
+  kinematic relation, extrapolated, "matches the weak lensing data well"; a law fitted to SPARC rotation curves
+  and asked here about accelerations a thousand times smaller lands within 0.13 dex of the first twelve
+  points. χ²/dof of 0.6 is below 1 because the 0.1 dex common mode absorbs the mean offset; it is not evidence
+  of anything finer. We checked that no theory sees the targets: the only input is g_bar, and mond's a₀ is
+  fitted to galaxies/sparc-rotation-curves.
+- **It does not rank the √g_bar laws against each other.** Five theories with different physics pass with
+  the same score; their answers differ by at most 0.09 dex, less than the common mode.
+- **It does not test ΛCDM.** The status quo is out of scope by the form of the question. The one theory that
+  fails is gravity of the visible matter alone. So the eval establishes that *something* continues the
+  rotation-curve relation to about 1 Mpc around these lenses, if they are isolated, and does not say what.
+- The residuals of the √g_bar laws are not random: the data lie above them by 0.03 to 0.13 dex at points 3 to
+  10 and below them at points 11 to 15 (by 0.44 dex at the last, whose error is 0.68). Without the covariance
+  between points that pattern cannot be weighed.
