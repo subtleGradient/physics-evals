@@ -1,0 +1,63 @@
+id: particle/neutrino-oscillation
+title: Neutrino oscillation, the mass splittings and mixing angles of the global fit (NuFIT 6.0)
+question: >
+  Do neutrinos change flavour in flight, and by how much?  Two cases: the two mass-squared
+  splittings that set the oscillation lengths, and the three mixing angles that set the
+  amplitudes.  No input beyond the mass ordering is given: a theory that has no neutrino
+  masses answers zero; a theory with fitted masses and angles restates them; a flavour model
+  predicts the angles.
+observable: neutrino.oscillation_parameters
+inputs:
+  ordering: 'the mass ordering the fit assumes, here "normal"'
+outputs:
+  dm2_21_ev2:
+    unit: eV^2
+    meaning: m2^2 - m1^2, the solar splitting
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e-3}
+  dm2_31_ev2:
+    unit: eV^2
+    meaning: m3^2 - m1^2, the atmospheric splitting (positive for the normal ordering)
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e-2}
+  sin2_theta12:
+    unit: "1"
+    meaning: sin^2 of the solar mixing angle
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta23:
+    unit: "1"
+    meaning: sin^2 of the atmospheric mixing angle
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta13:
+    unit: "1"
+    meaning: sin^2 of the reactor mixing angle
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Five numbers from one global fit, the asymmetric errors taken at their larger side, treated as
+    independent (the paper's correlations are not on this machine).  The uniform priors are the
+    physical ranges: a splitting below 1e-3 (1e-2) eV^2, a sin^2 between 0 and 1.
+holdout_fraction: 0.0
+data:
+  - path: data/nufit-6.0/table1.yaml
+    sha256: e05b13efb3d6b31a31b67be51f0c86751e0d7694524084a3ddb96cf198c87cce
+    source: "typed from arXiv:2410.05380, Table 1, p.5 (IC24 with SK atmospheric data, normal ordering, best fit); checked by data/nufit-6.0/check.py"
+    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, NuFit-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380"
+theory_laden:
+  - "The numbers are the parameters of the three-flavour oscillation formula fitted to solar, atmospheric,
+    reactor and accelerator data at once.  They exist as numbers only inside that framework: a theory in
+    which flavour change is not oscillation (decoherence, decay, non-standard interactions) has to say
+    what its own parameters would be for the same experiments."
+  - "The normal ordering and the 'IC24 with SK atmospheric' variant are the paper's best fit; the inverted
+    ordering is disfavoured by delta chi^2 = 6.1 in that variant and by 0.6 in the other.  The choice moves
+    sin^2 theta23 from 0.470 to 0.550 between orderings."
+  - "delta_CP is not asked: its 3-sigma range covers two thirds of the circle."
+status_quo_note: >
+  The Standard Model as written in 1975 has massless neutrinos and no mixing: it answers zero for both
+  splittings and fails (theories/sm-massless-neutrinos keeps that answer on the board).  The status quo
+  of today adds neutrino masses and a mixing matrix with the measured values as fitted parameters, so
+  its answer is a restatement and is flagged as such, not counted as a pass.  The eval exists so that
+  the board shows, in the Standard Model's own sector, a measurement that the model as originally
+  written got wrong and that its extension does not predict.  A flavour model (tribimaximal mixing,
+  theories/tribimaximal) predicts the angles with no parameter; it passed on two of them for a decade
+  and failed on theta13 in 2012.

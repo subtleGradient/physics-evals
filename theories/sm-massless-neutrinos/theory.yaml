@@ -1,0 +1,23 @@
+name: sm-massless-neutrinos
+version: "0.1"
+kind: historical
+summary: >
+  The Standard Model as written in the 1970s: three left-handed neutrinos with no right-handed
+  partners and no mass term, so no mass splittings and no flavour change in flight.  Kept as a
+  calibrated failure in the Standard Model's own sector: the solar and atmospheric neutrino
+  anomalies (Homestake 1968 onwards, Super-Kamiokande 1998) and the reactor and accelerator
+  experiments since are the measurements it got wrong.  Only the neutrino sector is implemented;
+  everything else of the Standard Model is the status quo's and is not borrowed here.
+command: [python3, main.py]
+constants: []
+parameters: []
+# Scope, as the theory's authors stated it: the Standard Model claims the particle sector.
+scope: [particle]
+observables:
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/neutrino.py
+    from: ["no right-handed neutrino field, no Higgs coupling, no Majorana term: m_nu = 0 exactly"]
+    note: "both splittings are zero; with degenerate massless states the mixing angles are unobservable, so the angles case is abstained"
+references:
+  - README.md

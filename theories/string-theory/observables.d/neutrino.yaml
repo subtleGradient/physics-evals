@@ -1,0 +1,47 @@
+# Copied from theories/status-quo/observables.d/neutrino.yaml by borrow_status_quo.py.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  String theory accommodates neutrino masses and does not fix them.
+parameters:
+- name: dm2_21_ev2
+  value: 7.49e-05
+  status: fitted
+  fitted_on:
+  - particle/neutrino-oscillation
+  note: solar splitting, NuFIT 6.0 Table 1 (7.49 +- 0.19) x 1e-5 eV^2
+- name: dm2_31_ev2
+  value: 0.002513
+  status: fitted
+  fitted_on:
+  - particle/neutrino-oscillation
+  note: atmospheric splitting, normal ordering, (2.513 +0.021 -0.019) x 1e-3 eV^2
+- name: sin2_theta12
+  value: 0.308
+  status: fitted
+  fitted_on:
+  - particle/neutrino-oscillation
+  note: 0.308 +0.012 -0.011
+- name: sin2_theta23
+  value: 0.47
+  status: fitted
+  fitted_on:
+  - particle/neutrino-oscillation
+  note: 0.470 +0.017 -0.013 (normal ordering, IC24 with SK atmospheric)
+- name: sin2_theta13
+  value: 0.0222
+  status: fitted
+  fitted_on:
+  - particle/neutrino-oscillation
+  note: 0.02215 +0.00056 -0.00058
+borrows:
+  status-quo:
+  - modules/neutrino.py
+observables:
+  neutrino.oscillation_parameters:
+    status: fitted
+    restates:
+    - particle/neutrino-oscillation
+    module: modules/neutrino.py
+    note: 'Five fitted numbers for five measured ones: the Standard Model does not predict neutrino masses or mixing; its
+      extension carries them.  The answer restates the eval and is flagged so.
+
+      '
+    borrows: status-quo

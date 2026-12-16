@@ -1,0 +1,24 @@
+name: tribimaximal
+version: "0.1"
+kind: historical
+summary: >
+  Tribimaximal mixing (Harrison, Perkins and Scott 2002): the neutrino mixing matrix fixed by a
+  flavour symmetry, sin^2 theta12 = 1/3, sin^2 theta23 = 1/2, theta13 = 0, with no parameter.  It
+  fitted the solar and atmospheric angles for a decade and was excluded when Daya Bay and RENO
+  measured theta13 = 8.6 degrees in 2012.  Says nothing about the masses.  Kept as a calibrated
+  failure: a parameter-free prediction in the one sector of the Standard Model where such a thing
+  was possible, right on two numbers and wrong on the third.
+command: [python3, main.py]
+constants: []
+parameters: []
+# Scope, as the theory's authors stated it: a pattern for the neutrino mixing matrix, nothing else.
+scope: [particle/neutrino-oscillation]
+observables:
+  neutrino.oscillation_parameters:
+    status: postulated
+    module: modules/neutrino.py
+    from: ["the mixing matrix U_TB with columns (2,-1,-1)/sqrt(6), (1,1,1)/sqrt(3), (0,1,-1)/sqrt(2)"]
+    note: "angles only; the mass splittings are outside the pattern and that case is abstained"
+references:
+  - README.md
+  - "P. F. Harrison, D. H. Perkins and W. G. Scott, Tri-bimaximal mixing and the neutrino oscillation data, Phys. Lett. B 530, 167 (2002); cited from memory, the paper is not on this machine"
