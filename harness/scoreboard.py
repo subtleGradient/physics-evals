@@ -192,6 +192,8 @@ def build(record=False):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
         summaries[-1]["sharing"] = sharing.measure(manifest, results, counted)
+        if summaries[-1]["metadata"].get("reads_own_text"):
+            summaries[-1]["flags"] = sorted(set(summaries[-1]["flags"]) | {"reads-own-text"})
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
@@ -226,9 +228,12 @@ def build(record=False):
             return []
         reasons = ["= " + reference] if relation == "identical" else []
         manifest = manifests.get(name, {})
-        declared = (manifest.get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
+        entry = (manifest.get("observables", {}).get(cell.get("observable"), {}) or {})
+        declared = entry.get("same_physics_as")
         if declared and relation != "identical":
-            reasons.append(f"same calculation as {declared} at lower order (declared)")
+            reasons.append(f"same calculation as {declared} (declared)")
+        for other in ([entry["same_law_as"]] if isinstance(entry.get("same_law_as"), str) else (entry.get("same_law_as") or [])):
+            reasons.append(f"the law of {other} up to a constant (declared)")
         if manifest.get("built_here"):
             # A row constructed in this repository is held to the stricter test: an answer identical to a
             # published theory's is that theory's.  Its own lineage is excepted.
@@ -289,6 +294,9 @@ def build(record=False):
             if any(reason.startswith("= ") and reason != "= " + str(reference) for reason in reasons) or (
                     manifests.get(row["theory"], {}).get("built_here") and relation == "identical"):
                 own_code = False
+            declared_here = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {})
+            if declared_here.get("same_physics_as") or declared_here.get("same_law_as"):
+                own_code = False                                     # another row's calculation or law, by the manifest's own word
             own_cells[(row["theory"], eval_id)] = own_code
             if in_count and own_code:
                 versus["own_code_answers"] += 1
@@ -322,6 +330,24 @@ def build(record=False):
         # Closeness over the answers that are not identical to the status quo's: what the row adds to, or changes in, the status quo.
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
+        # By sector: half of the packs are gravitation, so a mean over packs weighs gravitation five times.  The mean
+        # over sectors (sharing.SECTORS) gives each area of physics one vote.
+        sectors = {}
+        for pack_name in pack_names:
+            pack = row["packs"].get(pack_name)
+            if not pack:
+                continue
+            entry = sectors.setdefault(sharing.SECTORS.get(pack_name, pack_name), {"matched": 0.0, "available": 0.0, "PASS": 0, "evals": 0, "answered": 0})
+            entry["matched"] += max(0.0, pack["matched"])
+            entry["available"] += pack["available"]
+            entry["PASS"] += pack["PASS"]
+            entry["evals"] += pack["evals"]
+            entry["answered"] += pack["answered"]
+        for entry in sectors.values():
+            entry["closeness"] = entry["matched"] / entry["available"] if entry["available"] > 0 else 0.0
+        row["sectors"] = sectors
+        all_sectors = sorted({sharing.SECTORS.get(pack_name, pack_name) for pack_name in pack_names})
+        row["sector_breadth"] = sum(sectors.get(sector, {}).get("closeness", 0.0) for sector in all_sectors) / len(all_sectors) if all_sectors else 0.0
         # The same by age of discovery: which theory passes the measurements of which age.
         eras = {}
         for eval_id in sorted(counted):
@@ -342,7 +368,7 @@ def build(record=False):
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
                         "counts": eval_id in counted, "era": era_of[eval_id]} for eval_id in eval_ids],
-             "preview_packs": preview_packs, "eras": [era for era in ERAS if era in set(era_of.values())],
+             "preview_packs": preview_packs, "sectors": sorted({sharing.SECTORS.get(pack_name, pack_name) for pack_name in pack_names}), "eras": [era for era in ERAS if era in set(era_of.values())],
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],

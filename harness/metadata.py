@@ -122,11 +122,50 @@ def python_strings(source):
 QUOTED = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
 
 
+# A file that can reach its own text (a docstring read back, eval of a string, a file opened) may keep its
+# calculation in what the skeleton would strip.  Such a file is charged whole, comments and all.
+READS_OWN_TEXT = ("__doc__", "__file__", "open(", "inspect", "getsource", "linecache", "eval(", "exec(", "compile(", "importlib")
+BORROW_CALL = re.compile(r"""borrow\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']""")
+LOCAL_IMPORT = re.compile(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", re.M)
+
+
+def reads_own_text(path, data):
+    if path.suffix != ".py":
+        return False
+    text = data.decode("utf-8", "replace")
+    return any(marker in text for marker in READS_OWN_TEXT)
+
+
+def loaded_lender_files(lender_directory, own_texts, other):
+    """The lender's files that this theory's own source loads with borrow(), with the sibling modules those import.
+
+    None when no borrow() call for that lender can be read off the source (another language, a loop over names):
+    the theory is then charged every file it declared."""
+    names = {match.group(2) for text in own_texts for match in BORROW_CALL.finditer(text) if match.group(1) == other}
+    if not names:
+        return None
+    found, queue = set(), [Path(lender_directory) / name for name in sorted(names)]
+    while queue:
+        path = queue.pop()
+        if path in found or not path.is_file():
+            continue
+        found.add(path)
+        if path.suffix == ".py":
+            for module in LOCAL_IMPORT.findall(path.read_text(encoding="utf-8", errors="replace")):
+                sibling = path.parent / f"{module}.py"
+                if sibling.is_file():
+                    queue.append(sibling)
+    return sorted(found)
+
+
 def skeleton(path, data):
     """The executable content of a source file: comments and docstrings removed, blank lines dropped.
 
-    Used for the description length, so that prose about a calculation is not charged as the calculation."""
+    Used for the description length, so that prose about a calculation is not charged as the calculation.
+    A file that can read its own text is returned whole."""
     text = data.decode("utf-8", "replace")
+    if reads_own_text(path, data):
+        return data
     if path.suffix == ".py":
         try:
             kept, previous = [], tokenize.INDENT
@@ -187,7 +226,7 @@ def analyse(manifest):
     """
     from .theory import load_manifest
     total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
-    skeletons, lent_skeletons = [], []
+    skeletons, lent_skeletons, own_texts, self_reading = [], [], [], []
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
         language, found, dense_bits = file_literals(path, data)
@@ -201,6 +240,9 @@ def analyse(manifest):
             continue
         languages[language] = languages.get(language, 0) + len(data)
         blob.append(data)
+        own_texts.append(data.decode("utf-8", "replace"))
+        if reads_own_text(path, data):
+            self_reading.append(str(relative))
         if path.stem != "out_of_scope":                          # generated refusals are not part of the calculation
             skeletons.append(skeleton(path, data))
         literals += found
@@ -213,6 +255,15 @@ def analyse(manifest):
             continue
         lent = [path for entry in entries for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
                 if path.is_file() and "__pycache__" not in path.parts]
+        # Charge what is loaded, not what the manifest's syntax happens to declare: a bare 'borrows: [x]' and a
+        # list of files are the same act when the same modules are run.
+        try:
+            loaded = loaded_lender_files(load_manifest(other)["directory"], own_texts, other)
+        except Exception:
+            loaded = None
+        if loaded is not None:
+            allowed = set(lent)
+            lent = [path for path in loaded if path in allowed] or lent
         for path in lent:
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
@@ -240,6 +291,7 @@ def analyse(manifest):
     description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge
     return {
         "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
+        "reads_own_text": self_reading,
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,
         "languages": languages,

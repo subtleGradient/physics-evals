@@ -1,20 +1,51 @@
-"""How much of a theory's working code is shared between packs, and how much of it is another theory's.
+"""Which lines of a theory's code ran for which sector of physics, and how much of the running code is borrowed.
 
 The Python SDK can record, for one question per eval, which lines of the theory's files ran (own files and
-borrowed ones; see sdk/python/pe_theory.py, _traced).  From those traces, over the counted evals a theory answers:
+borrowed ones; see sdk/python/pe_theory.py, _traced).  From those traces, over the counted evals on which a theory
+passes or is in tension (code that ran for a failing answer is not evidence of anything):
 
-shared core     the share of its executed code (by size of the stripped source lines) that ran for two or more
-                packs.  A union of sector theories shares nothing: each pack runs its own lines.  A theory in which
-                one mechanism serves several areas of physics runs the same lines for all of them.
-imported share  the share of its executed code that sits in files borrowed from other theories.
+lines shared between sectors   the share of its executed code (by size of the stripped source lines) that ran for
+                               two or more SECTORS.  Packs of one sector (gravity and dynamics, say) running the
+                               same lines is not unification; atoms and cosmology running the same lines would be.
+imported share                 the share of its executed code that sits in files borrowed from other theories.
 
-Both are measurements of the implementation, not of the idea, and both can be fooled: formulas stored as data and
-run by one interpreter would look shared (the strings are charged as knob bits instead; see redteam/).  A theory in
-another language than Python is not traced and shows no number.
+Read these as what they are: a description of the implementation, reported by the SDK running inside the theory's
+own process.  They are not a measure of the idea.  A helper function that every module calls raises the shared
+share; formulas kept as data and run by one interpreter would look wholly shared.  A theory that installs its own
+tracer, or does not use the stock SDK loop, or is written in another language, is not traced and shows no number.
 """
 from pathlib import Path
 
-from . import paths
+from . import metadata, paths
+
+# Packs that are one area of physics for this purpose.
+SECTORS = {
+    "gravity": "gravitation", "dynamics": "gravitation", "lorentz": "gravitation", "mechanics": "gravitation",
+    "cosmology": "cosmos", "galaxies": "cosmos",
+    "quantum": "quantum", "atomic": "quantum",
+    "electromagnetism": "electromagnetism", "devices": "electromagnetism",
+    "nuclear": "nuclear and particle", "particle": "nuclear and particle",
+    "matter": "matter and heat", "thermal": "matter and heat",
+}
+UNTRUSTED = ("settrace", "setprofile", "_traced", '"trace"', "'trace'", "sys.stdin")
+
+
+def sector_of(eval_id):
+    pack = eval_id.split("/")[0]
+    return SECTORS.get(pack, pack)
+
+
+def trusted(manifest):
+    """False if any of the theory's own run-time files could produce or alter the trace it reports."""
+    try:
+        for path, _ in metadata.runtime_files(manifest):
+            if path.suffix == ".py":
+                text = path.read_text(encoding="utf-8", errors="replace")
+                if any(marker in text for marker in UNTRUSTED):
+                    return False
+    except OSError:
+        return False
+    return True
 
 
 def _weight(cache, root, label, number):
@@ -29,40 +60,41 @@ def _weight(cache, root, label, number):
     lines = cache[label]
     if not 1 <= number <= len(lines):
         return 0
-    text = lines[number - 1].split("#", 1)[0].strip()
-    return len(text)
+    return len(lines[number - 1].split("#", 1)[0].strip())
 
 
 def measure(manifest, results, counted):
-    """{"packs", "executed_bytes", "shared_core", "imported_share"} for one theory, or None if nothing was traced."""
+    """{"sectors", "executed_bytes", "shared_bytes", "shared_core", "imported_share"} for one theory, or None."""
+    if not trusted(manifest):
+        return None
     name = manifest["name"]
-    by_pack = {}
+    by_sector = {}
     for eval_id in counted:
         cell = results.get((name, eval_id))
-        if not cell or cell["score"]["all"]["verdict"] in ("ABSTAIN", "ERROR"):
+        if not cell or cell["score"]["all"]["verdict"] not in ("PASS", "TENSION"):
             continue
         trace = (cell.get("probes") or {}).get("trace")
         if not isinstance(trace, dict):
             continue
-        lines = by_pack.setdefault(eval_id.split("/")[0], set())
+        lines = by_sector.setdefault(sector_of(eval_id), set())
         for label, numbers in trace.items():
             lines.update((label, int(number)) for number in numbers)
-    if not by_pack:
+    if not by_sector:
         return None
     cache, served = {}, {}
-    for lines in by_pack.values():
+    for lines in by_sector.values():
         for line in lines:
             served[line] = served.get(line, 0) + 1
     total = shared = imported = 0
-    for (label, number), packs_served in served.items():
+    for (label, number), sectors_served in served.items():
         weight = _weight(cache, manifest["directory"], label, number)
         total += weight
-        shared += weight if packs_served >= 2 else 0
+        shared += weight if sectors_served >= 2 else 0
         imported += weight if label.startswith("borrowed:") else 0
     if total == 0:
         return None
-    return {"packs": len(by_pack), "executed_bytes": total,
-            "shared_core": (shared / total) if len(by_pack) >= 2 else None,
+    return {"sectors": sorted(by_sector), "executed_bytes": total, "shared_bytes": shared,
+            "shared_core": (shared / total) if len(by_sector) >= 2 else None,
             "imported_share": imported / total}
 
 
@@ -79,4 +111,3 @@ def cell_imported_share(manifest, cell, cache=None):
             total += weight
             imported += weight if label.startswith("borrowed:") else 0
     return (imported / total) if total else None
-
