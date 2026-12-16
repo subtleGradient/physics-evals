@@ -283,3 +283,24 @@ masses and measured radii; cluster profiles; Planck's binned spectra; nuclear ra
 the first minutes; rotation curves at redshift one to two and a half that reach the flat part;
 gravity on quantum probes as numbers; black-body spectra with errors; an interference pattern as
 a table.
+
+## Open at the end
+
+- The first reviewer's report ends with a dated line asking for two sentences of the findings to be
+  reworded ("no row added since the last board has a firm pass of its own that the status quo
+  lacks"; the Fizeau cell of `fluid4d` is the status quo's calculation retyped, not Fresnel's
+  coefficient). Both are in the committed text (55fdbd8). The reviewers' sessions ended before
+  they could read that commit, the list of the rows built here on the chart, or the last page;
+  those are checked only by the lead.
+- `mog-stvg` and the status quo carry no in-sample flag on SPARC cells whose parameters or
+  priors were chosen on overlapping galaxies. No pass is involved. Left for the next session
+  (docs/session3/fixer-2.md).
+- The quantum-gravity programme rows neither answer nor decline the new cells of the Standard
+  Model part; what they say there is their authors' statement to make.
+- About twenty of the hundred and fifty claims blocks were read against a source; the rest are
+  our reading, most from memory, and say so.
+- Decisions that are the owner's: whether to send the collaborator the eighteen questions as
+  they stand; whether to try another interpolating function in `fluid4d`'s galaxy law (one
+  published function lies inside Cassini's bound; choosing it now would be a choice made after
+  seeing the data and would have to be refitted to the rotation curves and charged); whether the
+  mass that MOND leaves missing in clusters counts as "unseen", which decides two badges.
