@@ -14,3 +14,14 @@ Every typed value is a mapping `{value, printed}`, where `printed` is the string
 | quantum_hall.yaml | 12_…/quantum-hall/QHE-thirty-years_von-Klitzing_1102.5250.pdf; 12_…/quantum-hall/graphene-vs-GaAs-comparison_Janssen_1202.2985.pdf | Table 1, nine values with errors; the graphene-GaAs difference and its uncertainty | pdftotext. The caption of von Klitzing's Table 1 prints 25818.807 where the table's last row has 25 812.80700; the caption is a misprint and is not used. |
 
 Not used, and why: the two modern Franck-Hertz papers in the upload (physics/0106029, physics/0402012) print no spacing with an error; the two Compton laboratory papers (arXiv:1801.07786, 1711.06510) measure polarisation asymmetries, not the shift of wave-length.
+
+## Figure readings
+
+Two evals have targets that no paper prints. They are read off figures by scripts kept here, so that anyone can rerun the reading; the YAML values are typed from the scripts' output.
+
+| file | source | what was typed from the text | what was read off a figure, and how |
+|---|---|---|---|
+| bach2013.yaml | 18_arxiv-quantum-foundations-papers/matter-wave-double-slit/Bach-2013_controlled-double-slit-electrons_1210.6243.pdf | electron energy, slit width and separation, mask distance (p. 3) | `digitise_bach_fig2.py`: the spacing of the maxima of panel P12 and the half-maximum width of panels P1 and P2 of Fig. 2 (bitmaps on p. 7), in pixels. The images are false-colour and saturated; the script uses unsaturated rows, and the YAML records how far other choices move the width. |
+| juffmann2012.yaml | 18_…/matter-wave-double-slit/Juffmann-2012_single-molecule-buildup_1402.1867.pdf | masses (p. 8), grating period and distance to the screen (p. 13), width of the velocity band (p. 11) | `digitise_juffmann_fig4.py`: positions of the first-order maxima in Fig. 4c and 4d against the axis ticks. The velocity band (160 to 140 m/s) was read by eye from the axis labels of Fig. 4a,b level with the dashed box. |
+
+Both evals are `counts: false` for this reason.

@@ -1,0 +1,56 @@
+id: quantum/molecule-diffraction
+title: Diffraction of phthalocyanine molecules of 514 and 1298 atomic mass units by a 100 nm grating (Juffmann et al. 2012)
+question: >
+  A collimated beam of molecules of given mass and speed passes a grating of parallel slits with a given period
+  and lands on a distant screen, where each molecule is located singly.  At what angle from the straight-through
+  direction is the first maximum beside the central one?  (Zero if the beam simply casts the shadow of the
+  grating and there is no such maximum.)
+observable: matterwave.grating_first_order_angle
+era: einstein
+era_note: de Broglie's relation lambda = h/(m v), 1924; the data are its test on molecules of 58 and 114 atoms (2012).
+counts: false
+counts_note: >
+  The paper prints no positions of the diffraction orders.  The targets were read off its Fig. 4c and 4d by a
+  script in data/quantum-lab/, the speed off the axis of Fig. 4a/b, and the errors are ours.  A figure reading
+  is shown and not summed.
+inputs:
+  mass_u: mass of one molecule, atomic mass units
+  speed_m_s: speed of the molecules along the beam, m/s (centre of the selected band)
+  grating_period_m: period of the grating, metres
+outputs:
+  first_order_angle_rad:
+    unit: rad
+    meaning: angle between the central maximum and the first maximum beside it, as seen from the grating; 0 if there is none
+    prior: {kind: loguniform, lo: 1.0e-7, hi: 1.0e-3}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: the errors are ours, so the verdict is a band in chi-squared per degree of freedom; logarithmic prior, an answer of zero is at the bottom of the scale.
+probes:
+  jitter: {inputs: [mass_u, speed_m_s, grating_period_m], rel: 0.001, cases: 2}
+data:
+  - path: data/quantum-lab/juffmann2012.yaml
+    sha256: 2f3dd1978eceffa19f2e11a0d779265a3de49a17a00de2084ad6102d2cf5211c
+    source: masses and geometry typed from arXiv:1402.1867, pp. 8, 11 and 13; positions read off Fig. 4c,d (p. 11) by data/quantum-lab/digitise_juffmann_fig4.py; the velocity band read by eye off the axis of Fig. 4a,b
+    cite: T. Juffmann, A. Milic, M. Muellneritsch, P. Asenbaum, A. Tsukernik, J. Tuexen, M. Mayor, O. Cheshnovsky and M. Arndt, Nature Nanotechnology 7, 297 (2012), arXiv:1402.1867
+theory_laden:
+  - "Figure readings.  First orders at 26.2 micrometres (PcH2, 514 u) and 10.9 micrometres (F24PcH2, 1298 u) from
+    the central maximum, as the mean of the left and right maxima of the drawn curve; reading error 1.0
+    micrometre.  The angle is that position over the printed distance from grating to screen, 564 mm."
+  - "Speed.  Gravity sorts the molecules by speed down the screen; panels c and d integrate a band that the
+    figure's axis labels 160 to 140 m/s ('most probable velocity'), and the caption gives the band as
+    Delta v / v = 0.27.  The question passes on 150 m/s.  Which speed belongs to the maximum of the first order
+    in that band is not printed; the relative error of the speed is taken as 0.27/sqrt(12) = 7.8 per cent and
+    carried into the angle.  It is common to both molecules and is treated as independent: a theory that is
+    right for one mass and wrong for the other is still caught by the ratio, a common shift of speed is not."
+  - "The speed scale of the figure comes from free fall over the length of the machine and the authors' fit of the
+    height distribution; a theory in which these molecules do not fall as Galileo says would contest it."
+  - "The molecules interact with the grating walls (van der Waals); the authors fit that to get the heights of the
+    orders.  It changes the intensities of the orders and not their angles."
+  - "A molecule of 114 atoms at 750 K is internally hot; the question treats it as a point mass."
+status_quo_note: >
+  lambda = h / (m v) and sin(theta) = lambda / d: 5.18e-5 rad for 514 u and 2.05e-5 rad for 1298 u at 150 m/s,
+  against readings of 4.65e-5 and 1.93e-5.  Both readings are lower, by 10 and 6 per cent, as if the molecules
+  at the maxima were nearer 160 m/s than 150.  Classical particles cast a shadow of the grating (the answer 0).
+  The eval favours de Broglie's relation by existing.
+selected_for: [status-quo, classical-particle]

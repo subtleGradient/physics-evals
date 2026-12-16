@@ -1,0 +1,26 @@
+# R. Bach, D. Pope, S.-H. Liou and H. Batelaan, "Controlled double-slit electron diffraction", arXiv:1210.6243v1
+# (New J. Phys. 15, 033018 (2013)).  The geometry is typed from the PDF text.  The paper prints no fringe spacing,
+# no angle and no magnification of its detector; the two lengths under figure_2 were read off the bitmaps of its
+# Fig. 2 by data/quantum-lab/digitise_bach_fig2.py and are in pixels of that figure.
+source_file: 18_arxiv-quantum-foundations-papers/matter-wave-double-slit/Bach-2013_controlled-double-slit-electrons_1210.6243.pdf
+geometry:
+  page: 3
+  electron_energy_ev: {value: 600, printed: "with energy of 600 eV"}
+  slit_width_nm: {value: 50, printed: "two 50-nm-wide slits"}
+  slit_separation_nm: {value: 280, printed: "center-to-center separation of 280 nm"}
+  mask_distance_um: {value: 230, printed: "placed 230 µm away from the double-slit"}
+figure_2:
+  page: 7
+  read_by: data/quantum-lab/digitise_bach_fig2.py
+  note: >
+    Thirteen panels on one scale; P1, P12 and P2 are the fourth, seventh and tenth from the top.  The panels
+    are false-colour images that saturate along the middle of the stripe, so the profiles are built from the
+    image rows whose brightest pixel is between 30 and 90 per cent of full scale.  The fringe spacing is
+    robust (21.0 to 21.6 pixels under every choice tried).  The single-slit width is not: other reasonable
+    choices (rows between 20 and 80 per cent, or 40 and 95; one colour channel instead of the sum) move it
+    between 77 and 92 pixels, and using all rows, saturated ones included, gives 97 to 115.  The ratio
+    therefore carries a reading error of 0.5, ours, set from that spread before any theory was run.
+  fringe_spacing_pixels: 21.4            # six maxima of P12 at pixels 124, 147, 167, 189, 210, 231
+  single_slit_fwhm_pixels: {P1: 84.9, P2: 85.1}
+  ratio_fwhm_over_spacing: 3.97
+  ratio_reading_sigma: 0.5

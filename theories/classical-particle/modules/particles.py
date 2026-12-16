@@ -42,9 +42,9 @@ def inelastic_collision_spacing(inputs, ctx):
 def two_slit_fringes(inputs, ctx):
     """P1.  With both slits open the arrivals are the sum of the arrivals through each slit alone.  Each slit
     alone gives one broad maximum, and on a distant screen the two coincide (the slits are a fraction of a
-    micrometre apart, the pattern is far wider): one maximum, no fringes, contrast zero."""
-    answer = {"bright_fringes_in_central_envelope": 1.0, "fringe_visibility": 0.0, "both_over_sum_at_centre": 1.0}
-    return {name: answer[name] for name in ctx.outputs}
+    micrometre apart, the pattern is far wider): one maximum, no fringes.  No fringe spacing fits in its
+    width: the answer the question prescribes for that case is 0."""
+    return {"single_slit_fwhm_over_fringe_spacing": 0.0}
 
 
 @observable("matterwave.grating_first_order_angle")

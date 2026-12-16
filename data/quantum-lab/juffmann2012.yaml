@@ -1,0 +1,33 @@
+# T. Juffmann et al., "Real-time single-molecule imaging of quantum interference", arXiv:1402.1867
+# (Nature Nanotechnology 7, 297 (2012)).  Geometry and masses are typed from the PDF text.  The positions of the
+# first diffraction orders are not printed; they were read off Fig. 4c and 4d by
+# data/quantum-lab/digitise_juffmann_fig4.py, and the velocity band off the right-hand axis of Fig. 4a/b by eye.
+source_file: 18_arxiv-quantum-foundations-papers/matter-wave-double-slit/Juffmann-2012_single-molecule-buildup_1402.1867.pdf
+molecules:
+  page: 8
+  pch2_mass_amu: {value: 514, printed: "mass m=514 amu"}
+  f24pch2_mass_amu: {value: 1298, printed: "m= 1298 amu"}
+figure_4_setup:
+  page: 13
+  grating_period_nm: {value: 100, printed: "d = 100 nm, s=75 nm"}
+  grating_to_screen_mm: {value: 564, printed: "L1=566 mm, L2=564 mm"}
+  velocity_band_fraction: {value: 0.27, printed: "corresponding to Δv/v = 0.27", page: 11}
+figure_4:
+  page: 11
+  read_by: data/quantum-lab/digitise_juffmann_fig4.py
+  note: >
+    Panels c and d are projections of the images a and b over the band of heights marked by the dashed box.
+    The box runs from -160 to -240 micrometres on the left-hand axis, which the right-hand axis labels as most
+    probable velocities 160 and 140 m/s (read by eye on the figure; the labels are at the ticks level with the
+    box edges).  The centre, 150 m/s, is used as the speed.  The positions are where the drawn curve and
+    points are highest on each side of the central maximum; the axis ticks fix the scale to 0.2 micrometre.
+  band_velocity_m_s: [160, 140]
+  first_order_position_um:
+    pch2: {left: -26.0, right: 26.4, half_separation: 26.2}
+    f24pch2: {left: -11.4, right: 10.4, half_separation: 10.9}
+  position_reading_sigma_um: 1.0
+typical:
+  page: 4
+  note: "for the effusive source of Fig. 3, not the band of Fig. 4; quoted in the README only"
+  velocity_m_s: {value: 150, printed: "A typical velocity of 150"}
+  de_broglie_wavelength_pm: {value: 5.2, printed: "=5.2 pm"}

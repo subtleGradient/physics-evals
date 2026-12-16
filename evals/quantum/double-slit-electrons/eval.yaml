@@ -1,0 +1,65 @@
+id: quantum/double-slit-electrons
+title: Electrons through two slits that can be closed one at a time (Bach, Pope, Liou and Batelaan 2013)
+question: >
+  Electrons of a given kinetic energy arrive one at a time at a wall with two parallel slits of given width and
+  separation, and are counted on a distant screen.  With one slit closed the pattern is a single broad maximum;
+  call its full width at half maximum W.  With both slits open, how many fringe spacings fit in W: what is W
+  divided by the distance between neighbouring maxima of the two-slit pattern?  (Zero if the two-slit pattern
+  has no fringes.)
+observable: matterwave.two_slit_fringes
+era: einstein
+era_note: de Broglie's matter wave (1924) and the superposition of amplitudes; the data are the first two-slit experiment with slits closed one at a time (2013).
+counts: false
+counts_note: >
+  The paper prints no fringe spacing and no width.  The target was read off the bitmaps of its Fig. 2 by a
+  script in data/quantum-lab/, and the error is the spread between reasonable ways of reading a saturated
+  false-colour image.  A figure reading with our own error is shown and not summed.
+inputs:
+  slit_width_m: width of each slit, metres (the nominal 50 nm of the paper)
+  slit_separation_m: centre-to-centre separation of the slits, metres
+  kinetic_energy_ev: kinetic energy of the electrons, eV
+  particle: what is sent through the slits (a label)
+outputs:
+  single_slit_fwhm_over_fringe_spacing:
+    unit: "1"
+    meaning: full width at half maximum of the one-slit pattern divided by the spacing of the maxima of the two-slit pattern; 0 if there are no fringes
+    prior: {kind: loguniform, lo: 0.1, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error is ours, so the verdict is a band in chi-squared per degree of freedom (one case: PASS within
+    1.4 sigma, TENSION within 2 sigma, FAIL beyond).  Logarithmic prior; an answer of zero (no fringes) is at
+    the bottom of the scale.
+probes:
+  jitter: {inputs: [slit_width_m, slit_separation_m, kinetic_energy_ev], rel: 0.001, cases: 1}
+probes_note: >
+  All three are jittered and a theory is flagged only if it responds to none.  The wave answer depends on the
+  ratio of separation to width and not on the energy: the wavelength cancels in the ratio, which is why a
+  figure without a scale can be used at all.
+data:
+  - path: data/quantum-lab/bach2013.yaml
+    sha256: d25358ea473befb3fdced8eb4abfde469412158ebc46a1194b82c8849017e439
+    source: geometry typed from arXiv:1210.6243v1, p. 3; two lengths read off the bitmaps of Fig. 2 (p. 7) by data/quantum-lab/digitise_bach_fig2.py
+    cite: R. Bach, D. Pope, S.-H. Liou and H. Batelaan, New J. Phys. 15, 033018 (2013), arXiv:1210.6243
+theory_laden:
+  - "A figure reading.  The fringe spacing (21.4 pixels) is the mean distance between six maxima of panel P12;
+    the one-slit width (85 pixels) is the mean of panels P1 and P2.  The images are false-colour and saturate
+    along the middle of the stripe; the profiles use only the unsaturated rows.  Other reasonable choices move
+    the width between 77 and 92 pixels (and to 97 or more if saturated rows are kept).  Target 3.97, error 0.5."
+  - "The slit width is the nominal one.  The arXiv version gives '50 nm wide' for the slits milled with a focused
+    ion beam; a slit of thin coated membrane need not transmit over exactly its milled width.  The question
+    passes the nominal width on; a wave theory's answer is inversely proportional to it."
+  - "The mask that closes one slit sits 230 micrometres behind the slits, not in them, and the paper notes weak
+    two-slit fringes in the wings of the one-slit patterns.  The half-maximum width is not affected."
+  - "Far field, small angles, a detector that is linear in position: the paper magnifies the pattern with an
+    electrostatic quadrupole lens and prints no scale, so only a ratio of two lengths in one figure is used."
+  - "The beam is not a plane wave (a 2 micrometre collimating slit 30.5 cm upstream); partial coherence lowers
+    the contrast of the fringes and does not move them."
+status_quo_note: >
+  Amplitudes through the two slits add.  The one-slit pattern is sinc^2 with half-maximum full width 0.886
+  lambda/a; the two-slit maxima are lambda/d apart; the ratio is 0.886 d/a = 4.96 for the nominal 50 nm and
+  280 nm.  The reading is 3.97 +- 0.5, two standard deviations below.  The reading corresponds to a
+  slit that transmits over 62 nm; the eval does not decide whether the nominal width or the reading is off.  Classical particles
+  give no fringes at all (the answer 0).  The eval favours any wave theory of matter by existing.
+selected_for: [status-quo, classical-particle]

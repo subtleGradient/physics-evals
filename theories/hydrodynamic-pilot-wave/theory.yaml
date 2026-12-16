@@ -1,0 +1,56 @@
+name: hydrodynamic-pilot-wave
+version: "0.1"
+kind: continuum
+summary: >
+  The walking-droplet system of Couder and Fort taken as a theory of the electron: a particle is a localised
+  object that moves deterministically, guided by the local slope of a real wave in a medium, a wave that the
+  particle itself excites and that remembers its past path.  It is de Broglie's double-solution idea made
+  concrete, and it is not the de Broglie-Bohm theory (row pilot-wave), whose guiding wave is the wave function
+  in configuration space.  The row states what the droplet experiments in the owner's upload found: the
+  single-particle interference statistics claimed in 2006 were not reproduced under controlled conditions,
+  and the one Bell violation reported (2.49 with static settings) comes from waves passing between the
+  stations.  Its one sharp statement that an eval here scores is locality: with the stations separated so
+  that no wave can pass, correlations obey Bell's bound.
+command: [python3, main.py]
+constants: []
+parameters: []
+borrows:
+  local-hidden-variables: [modules/local_models.py]
+invokes:
+  - {what: "a medium filling space whose waves guide particles", share_of_cosmic_energy: null, note: "the analogue of the vibrated oil bath; never observed for electrons"}
+  - {what: "a periodic drive that keeps the medium near its wave-forming threshold (the analogue of the shaker)", share_of_cosmic_energy: null, note: "without it a walker's waves die away and there is no memory; de Broglie's internal clock of the particle is the usual candidate"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the guiding wave is a wave in a medium with a finite speed (Papatryfonos et al. 2022 attribute their correlations to wave-mediated coupling between stations)"}
+  entanglement: {value: local-hidden-variables, because: "two walkers are correlated only through waves that have travelled between them (Papatryfonos et al. 2022, arXiv:2208.08940, conclusion)"}
+  determinism: {value: deterministic, because: "'the situation is strictly causal with a sharp correlation and no sign of the randomness' (Ellegaard & Levinsen 2020, arXiv:2005.12335, conclusion)"}
+  spacetime_dimensions: {value: 3 space + time, because: "a classical fluid picture; the experiments are two-dimensional baths"}
+  dark_matter: {value: not-addressed, because: "no source in the upload discusses it"}
+  quantum_gravity: {value: not-addressed, because: "no source in the upload discusses it"}
+observables:
+  bell.chsh:
+    status: derived
+    module: modules/bell.py
+    borrows: local-hidden-variables
+    stated: false
+    from: ["H1 definite positions", "H2 deterministic guidance by the local wave", "H3 the wave travels at finite speed", "Bell 1964"]
+    note: >
+      the local bound, computed by the borrowed local model.  No paper in the upload prints this prediction for a
+      loophole-free test; it is our inference from the theory's postulates (stated: false).  Papatryfonos et al.
+      ask for exactly this test to be done on the droplet system.
+  matterwave.two_slit_fringes:
+    status: derived
+    module: modules/slits.py
+    from: ["the experiments of Andersen et al. 2014 and Ellegaard & Levinsen 2020"]
+    note: declines with the reason; recorded as out of scope
+  matterwave.grating_first_order_angle:
+    status: derived
+    module: modules/slits.py
+    from: ["the guiding wavelength is the Faraday wavelength of the bath"]
+    note: declines with the reason; recorded as out of scope
+references:
+  - "Y. Couder and E. Fort, Phys. Rev. Lett. 97, 154101 (2006), as discussed in the papers below (the original is not in the upload)"
+  - "A. Andersen et al., arXiv:1405.0466 (comment on Couder and Fort; owner's Uploads/18_arxiv-quantum-foundations-papers/walking-droplets)"
+  - "C. Ellegaard and M. T. Levinsen, arXiv:2005.12335 (same folder)"
+  - "C. D. Richardson, P. Schlagheck, J. Martin, N. Vandewalle and T. Bastin, arXiv:1410.1373 (same folder)"
+  - "V. Frumkin, D. Darrow, J. W. M. Bush and W. Struyve, arXiv:2205.10628 (same folder)"
+  - "K. Papatryfonos, L. Vervoort, A. Nachbin, M. Labousse and J. W. M. Bush, arXiv:2208.08940 (same folder)"

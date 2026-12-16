@@ -92,6 +92,39 @@ def beam_deflection(inputs, ctx):
     return {name: answer[name] for name in ctx.outputs}
 
 
+def half_width_of_sinc_squared():
+    """x > 0 with (sin x / x)^2 = 1/2, by bisection: the half-maximum of one-slit diffraction in units of pi a sin(theta) / lambda."""
+    low, high = 1.0, 2.0
+    for _ in range(60):
+        middle = 0.5 * (low + high)
+        if (math.sin(middle) / middle) ** 2 > 0.5:
+            low = middle
+        else:
+            high = middle
+    return 0.5 * (low + high)
+
+
+@observable("matterwave.two_slit_fringes")
+def two_slit_fringes(inputs, ctx):
+    """Q2 in the far field.  One slit of width a gives the intensity (sin x / x)^2 with x = pi a sin(theta)/lambda,
+    whose full width at half maximum is 2 x_half lambda / (pi a) = 0.886 lambda / a.  Two slits d apart add
+    amplitudes with phase difference 2 pi d sin(theta)/lambda: maxima lambda/d apart under the same envelope.
+    The ratio is (2 x_half / pi) d / a; the wavelength, and with it the energy and the mass, cancel."""
+    ratio = 2.0 * half_width_of_sinc_squared() / math.pi * inputs["slit_separation_m"] / inputs["slit_width_m"]
+    return {"single_slit_fwhm_over_fringe_spacing": ratio}
+
+
+@observable("matterwave.grating_first_order_angle")
+def grating_first_order_angle(inputs, ctx):
+    """Q2: lambda = h / (m v) for the centre of mass of any body, and maxima behind a grating of period d where
+    the path difference between neighbouring slits is a whole number of wavelengths, sin(theta_n) = n lambda / d."""
+    wavelength = ctx.constants["h"] / (inputs["mass_u"] * ctx.constants["m_u"] * inputs["speed_m_s"])
+    sine = wavelength / inputs["grating_period_m"]
+    if sine >= 1.0:
+        raise Abstain("the wavelength exceeds the grating period: there is no first order")
+    return {"first_order_angle_rad": math.asin(sine)}
+
+
 @observable("atom.lande_g_factor")
 def lande_g_factor(inputs, ctx):
     """Q3 and Q4 for a level that is one Russell-Saunders term.  Mixing of terms by the spin-orbit interaction

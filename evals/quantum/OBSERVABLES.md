@@ -22,6 +22,8 @@ Conventions:
 
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
+| `matterwave.two_slit_fringes` | `slit_width_m`, `slit_separation_m`, `kinetic_energy_ev`, `particle` (label) | `single_slit_fwhm_over_fringe_spacing` = width at half maximum of the one-slit pattern over the spacing of the two-slit maxima; 0 if there are no fringes | quantum/double-slit-electrons |
+| `matterwave.grating_first_order_angle` | `mass_u`, `speed_m_s`, `grating_period_m` | `first_order_angle_rad`; 0 if the grating only casts a shadow | quantum/molecule-diffraction |
 | `photon.scattered_wavelength_shift` | `incident_wavelength_m`, `scattering_angle_deg` | `wavelength_shift_m` = scattered minus incident wave-length | quantum/compton-shift |
 | `photoelectric.stopping_potential_difference` | `frequency_low_hz`, `frequency_high_hz`, `irradiance_w_m2` (the same at both frequencies), `measurement` (label) | `stopping_potential_difference_v` = stopping potential at the higher frequency minus that at the lower | quantum/photoelectric-h |
 | `electron.inelastic_collision_spacing` | `resonance_wavelength_m` (resonance line of the vapour) | `current_maxima_spacing_v` = volts between neighbouring maxima of the collector current | quantum/franck-hertz |

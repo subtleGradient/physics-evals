@@ -14,7 +14,7 @@ Matter as classical particles, before 1913. It is here as the **known-wrong theo
 |---|---|---|
 | `atom.beam_magnetic_deflection` | one band; mean repelled component J/2 Bohr magnetons | the component along the field is uniform between −μ and +μ |
 | `atom.lande_g_factor` | 1 for every level | Larmor's theorem; Lorentz's normal Zeeman effect |
-| `matterwave.two_slit_fringes` | one maximum, visibility 0 | P12 = P1 + P2 |
+| `matterwave.two_slit_fringes` | one maximum, no fringes (0) | P12 = P1 + P2 |
 | `matterwave.grating_first_order_angle` | 0 | straight paths; a grating casts a shadow |
 | `electron.inelastic_collision_spacing` | declines | the current rises smoothly; there are no maxima to space |
 

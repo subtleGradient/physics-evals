@@ -1,6 +1,6 @@
 # The quantum-era laboratory (evals/quantum, single-particle experiments): light quanta, matter waves, discrete
 # levels with space quantisation, spin.  Owner: pk-interference.  No parameters.
-constants: [h, c, e, m_e, alpha]
+constants: [h, c, e, m_e, alpha, m_u]
 observables:
   photon.scattered_wavelength_shift:
     status: derived
@@ -26,6 +26,15 @@ observables:
     module: modules/quantum_lab.py
     from: ["2J + 1 states along a field", "Lande g-factor in Russell-Saunders coupling", "electron spin g = 2 (1 + alpha / 2 pi)"]
     note: number of beams 2J + 1; repelled component g_J m_J Bohr magnetons
+  matterwave.two_slit_fringes:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["amplitudes through the two slits add", "far-field (Fraunhofer) diffraction of a slit"]
+    note: 0.886 d/a; the wavelength cancels
+  matterwave.grating_first_order_angle:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["de Broglie's relation lambda = h / (m v) for the centre of mass", "grating equation"]
   atom.lande_g_factor:
     status: derived
     module: modules/quantum_lab.py
