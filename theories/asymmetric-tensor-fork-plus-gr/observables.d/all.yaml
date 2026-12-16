@@ -50,6 +50,7 @@ parameters:
   - galaxies/sparc-rar-binned
   - galaxies/sparc-rotation-curves
   - galaxies/sparc-outer-from-inner
+  - galaxies/sparc-btfr
   note: 'The form of the smooth law, nu(y) = 1/(1 - exp(-sqrt(y))).  It is the function McGaugh, Lelli and Schombert (2016)
     fitted to the SPARC galaxies, holdout included, so no split of the SPARC evals is clean for it: those cells are in-sample.  I
     did not fit it again (derivations/compare_yield_laws.py only compares), but I chose it knowing that.  The shape is charged
@@ -190,6 +191,9 @@ observables:
     module: modules/stapled.py
     from:
     - 'kept as printed: v_rot^4 = a0(z) G M_bar with a0(z) = a0/(1+z), the far limit of F1'
+    - 'when the case names a radius and the Newtonian speed of the baryons there: the speed at that radius by F1 with a0(z),
+      as for galaxy.rotation_curve (written before galaxies/kmos3d-peak-speed was in the tree; committed after its number
+      had been seen by accident; three older uncounted evals carry the same inputs and moved: README)'
     - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
     borrows: asymmetric-tensor-fork
   lensing.galaxy_acceleration:

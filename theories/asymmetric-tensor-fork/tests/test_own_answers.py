@@ -100,6 +100,31 @@ class TransitionWave(unittest.TestCase):
         self.assertAlmostEqual(answer / bohr, 1.0 / (1.0 + mass / (constants["m_p"] * 1000.0)), places=12)
 
 
+class SpeedAtARadius(unittest.TestCase):
+    def setUp(self):
+        import galaxies
+        self.galaxies = galaxies
+        self.ctx = context(constants={"c": 299792458.0, "pc": 3.0857e16, "GM_sun": 1.327e20})
+        self.ctx.parameters = {"R_h0_mpc": 4200.0}
+
+    def test_far_limit_without_a_radius_is_the_printed_plateau(self):
+        inputs = {"stellar_mass_msun": 5e10, "gas_mass_msun": 1e10, "redshift": 1.0}
+        a0 = 299792458.0 ** 2 / (2.0 * math.pi * 4200.0e6 * 3.0857e16 * 2.0)
+        answer = self.galaxies.tully_fisher(inputs, self.ctx)["v_flat_kms"]
+        self.assertAlmostEqual(answer, (a0 * 1.327e20 * 6e10) ** 0.25 / 1e3, places=9)
+
+    def test_with_a_radius_it_is_the_local_law_and_newtonian_far_above_a0(self):
+        inputs = {"stellar_mass_msun": 5e10, "gas_mass_msun": 1e10, "redshift": 2.0,
+                  "radius_outer_kpc": 2.0, "v_baryon_outer_kms": 300.0}     # g_N = 1.5e-9 m/s^2, forty times a0(z)
+        answer = self.galaxies.tully_fisher(inputs, self.ctx)["v_flat_kms"]
+        self.assertGreater(answer, 300.0)
+        self.assertLess(answer, 300.0 * 1.001)
+        low = dict(inputs, radius_outer_kpc=200.0, v_baryon_outer_kms=20.0)  # far below a0(z): v^4 -> a0 g_N r^2 = a0 V^2 r
+        a0 = 299792458.0 ** 2 / (2.0 * math.pi * 4200.0e6 * 3.0857e16 * 3.0)
+        deep = (a0 * (20.0e3) ** 2 * 200.0e3 * 3.0857e16) ** 0.25 / 1e3
+        self.assertAlmostEqual(self.galaxies.tully_fisher(low, self.ctx)["v_flat_kms"] / deep, 1.0, delta=0.12)
+
+
 class ComparisonRow(unittest.TestCase):
     def test_plus_gr_manifest_is_in_step_with_the_fork(self):
         import yaml

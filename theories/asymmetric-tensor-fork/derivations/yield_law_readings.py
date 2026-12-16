@@ -15,6 +15,9 @@ touched), and prints the result beside the scored fork, the frozen original,
 MOND and the status quo, on every galaxy eval and the solar-system bound.
 
 What the swapped law is, eval by eval:
+  * On galaxies/kmos3d-peak-speed (one speed at 2.2 scale lengths per galaxy)
+    it is Newtonian wherever g_N > a0(z), which is what the author says of
+    high-redshift discs (preprint L1702), and the plateau term elsewhere.
   * For a point-mass lens beyond r_t it IS the printed plateau,
     g = sqrt(a0 G M)/r.  All 29 KiDS points lie beyond r_t, so the KiDS line
     is "the author's printed plateau with the fork's single index (F3)".
@@ -48,7 +51,8 @@ EVALS = ["galaxies/sparc-rotation-curves", "galaxies/kids-lensing-rar",
          "galaxies/sparc-rar-binned", "galaxies/sparc-outer-from-inner",
          "galaxies/sparc-btfr", "galaxies/lensing-btfr",
          "galaxies/lensing-circular-velocity", "galaxies/lensing-rar-deprojected",
-         "galaxies/slacs-light-vs-matter", "dynamics/solar-system-extra-acceleration"]
+         "galaxies/slacs-light-vs-matter", "galaxies/kmos3d-peak-speed",
+         "dynamics/solar-system-extra-acceleration"]
 
 POINTWISE = '''def nu(y):
     return np.maximum(1.0, 1.0 / np.sqrt(np.asarray(y, dtype=float)))
@@ -121,7 +125,7 @@ def main():
         shutil.copy(ROOT / "pe", scratch / "pe")
         for name in ("evals", "data", "tools"):
             (scratch / name).symlink_to(ROOT / name)
-        for name in ("asymmetric-tensor", "asymmetric-tensor-fork", "mond", "status-quo"):
+        for name in ("asymmetric-tensor", "asymmetric-tensor-fork", "mond", "status-quo", "newton"):
             shutil.copytree(ROOT / "theories" / name, scratch / "theories" / name,
                             ignore=shutil.ignore_patterns("__pycache__"))
         medium = scratch / "theories/asymmetric-tensor-fork/modules/medium.py"
@@ -145,6 +149,7 @@ def main():
         columns.append(("frozen original (three zones as printed, two indices)", run(scratch, "asymmetric-tensor")))
         columns.append(("mond (the same smooth function, a0 fitted)", run(scratch, "mond")))
         columns.append(("status quo", run(scratch, "status-quo")))
+        columns.append(("newton (visible matter only)", run(scratch, "newton")))
         for e in EVALS:
             print(e)
             for label, col in columns:
