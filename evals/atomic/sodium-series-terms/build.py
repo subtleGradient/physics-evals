@@ -20,7 +20,7 @@ import re
 SOURCE = "08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv"
 VALENCE = re.compile(r"^2p6\.(\d+)([spdf])$")          # one electron outside the closed neon core
 L_OF = {"s": 0, "p": 1, "d": 2, "f": 3}
-NUCLEAR_CHARGE, CORE_ELECTRONS = 11.0, 10.0
+NUCLEAR_CHARGE, CORE_ELECTRONS, MASS_NUMBER = 11.0, 10.0, 23      # 23Na is the only stable isotope
 LIMIT_LABEL = "Na II (2p6 1S<0>)"
 
 
@@ -58,8 +58,8 @@ def read_levels(path):
     return levels, limit
 
 
-def inputs_for(n, l, twice_j, near, far, limit):
-    return {"nuclear_charge": NUCLEAR_CHARGE, "core_electrons": CORE_ELECTRONS,
+def inputs_for(n, l, twice_j, near, far, limit, atomic_mass_u):
+    return {"nuclear_charge": NUCLEAR_CHARGE, "core_electrons": CORE_ELECTRONS, "atomic_mass_u": atomic_mass_u,
             "n": float(n), "l": float(l), "j": twice_j / 2.0,
             "known_n_near": float(near["n"]), "known_binding_ev_near": limit["level_ev"] - near["level_ev"],
             "known_n_far": float(far["n"]), "known_binding_ev_far": limit["level_ev"] - far["level_ev"]}
@@ -67,6 +67,7 @@ def inputs_for(n, l, twice_j, near, far, limit):
 
 def build(ctx):
     levels, limit = read_levels(ctx.uploads(SOURCE))
+    atomic_mass_u = ctx.pack_module().ame_atomic_mass_u(ctx, int(NUCLEAR_CHARGE), MASS_NUMBER)      # AME2020, neutral 23Na
     if limit is None or not limit["measured"]:
         raise ValueError("the first ionization limit of Na I is missing or bracketed")
     cases, probes, skipped = [], [], []
@@ -82,7 +83,7 @@ def build(ctx):
             name = f"na-{member['n']}{letter}-j{twice_j}half"
             if not member["measured"]:
                 if not first_unmeasured_asked and twice_j == 2 * l + 1:       # one off-grid question per series: the first bracketed member
-                    probes.append({"inputs": inputs_for(member["n"], l, twice_j, near, far, limit), "n": {"binding_energy_ev": 1}})
+                    probes.append({"inputs": inputs_for(member["n"], l, twice_j, near, far, limit, atomic_mass_u), "n": {"binding_energy_ev": 1}})
                     first_unmeasured_asked = True
                 continue
             same = partner.get(member["n"])
@@ -92,7 +93,7 @@ def build(ctx):
             sigma = math.sqrt(member["unc_ev"] ** 2 + limit["unc_ev"] ** 2 + near["unc_ev"] ** 2 + far["unc_ev"] ** 2)
             cases.append({
                 "id": name,
-                "inputs": inputs_for(member["n"], l, twice_j, near, far, limit),
+                "inputs": inputs_for(member["n"], l, twice_j, near, far, limit, atomic_mass_u),
                 "targets": {"binding_energy_ev": limit["level_ev"] - member["level_ev"]},
                 "sigma": {"binding_energy_ev": sigma},
                 "meta": {"level_ev_printed": member["printed"], "limit_ev_printed": limit["printed"],

@@ -11,6 +11,7 @@ era_note: the series of the alkali spectra (Rydberg 1890, Ritz 1903) were the fa
 inputs:
   nuclear_charge: charge number Z of the nucleus (11)
   core_electrons: number of electrons in the closed shells under the valence electron (10)
+  atomic_mass_u: mass of the neutral atom 23Na, u (AME2020); the same in every case
   n: principal quantum number of the level asked for, as spectroscopists label it (3s is the ground level)
   l: orbital angular-momentum label of the valence electron (0 = s, 1 = p, 2 = d, 3 = f)
   j: total angular momentum J of the level (l + 1/2 or l - 1/2)
@@ -43,6 +44,10 @@ data:
     sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
     source: NIST Atomic Spectra Database ver. 5.12, levels of Na I in eV with uncertainties, as downloaded by the owner on 2026-12-15 (the HTML of the same query is next to it)
     cite: "A. Kramida, Yu. Ralchenko, J. Reader and the NIST ASD Team (2024), NIST Atomic Spectra Database (ver. 5.12), doi:10.18434/T4W30F; primary source named by ASD for Na I: Sansonetti 2008 (not on this machine)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic mass of 23Na, given as an input)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
 theory_laden:
   - "What is measured.  Spectroscopy measures wavelengths of transitions.  A level list is a least-squares
     adjustment of level energies to those wavelengths, and the ionization limit is not observed directly: it
@@ -67,8 +72,9 @@ theory_laden:
     which is counted once.  Many printed uncertainties (2.5e-6, 2.5e-7 eV) are a fixed number of units in the
     last decimal of the eV listing and look like conversion rounding of a cm-1 table."
   - "Isotope and nucleus.  Sodium has one stable isotope (23Na); hyperfine structure (below 1e-6 eV in excited
-    levels) is taken as averaged by the compiler.  No nuclear mass is given as an input: the given energies
-    of the same atom carry it."
+    levels) is taken as averaged by the compiler.  The atomic mass is given as an input so that a row can
+    use the Rydberg constant of sodium instead of that of an infinitely heavy nucleus (a difference of 2.4e-5,
+    larger than the errors); the input was added in a second commit, before any row was run."
 status_quo_note: >
   Written before any row was run.  An ab initio calculation of these energies to the precision of the table
   does not exist: many-body calculations of sodium reach about 1e-4 of a binding energy, the table 1e-6.  What
