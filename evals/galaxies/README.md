@@ -55,9 +55,14 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS (marginal)** | 93.7% | 4.44 | 1.87 | FAIL | PASS | 3.83 |  | in-sample |
 | _spline | abstain | | | | | | | | |
 | _halofit | **PASS** | 99.6% | 3.01 | 0.735 | TENSION | PASS | 2.22 |  |  |
-| _noise | **FAIL** | -0.1% | 1.46e+04 | 2.19e+03 | FAIL | FAIL | 6.74e+03 |  | nondeterministic, rough-response |
+| _noise | **FAIL** | 0.5% | 1.6e+04 | 2.27e+03 | FAIL | FAIL | 7.62e+03 |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 | 0 | PASS | PASS | 0 |  | lookup-like |
+| asymmetric-tensor-fork | **PASS (marginal)** | 91.4% | 5.06 | 1.85 | FAIL | PASS | 4.14 |  |  |
+| conformal-gravity | **TENSION (marginal)** | 84.9% | 8.41 | 2.01 | FAIL | TENSION | 5.35 |  | in-sample |
 | fluid4d | **PASS (marginal)** | 93.0% | 4.47 | 1.82 | FAIL | PASS | 3.82 |  | in-sample |
+| general-relativity | **TENSION (marginal)** | 86.7% | 7.76 | 2.11 | FAIL | TENSION | 5.28 |  | approximate, borrows:status-quo |
+| mog | **FAIL** | 71.2% | 13.7 | 5.08 | FAIL | FAIL | 10.1 |  | approximate |
+| string-theory | **TENSION (marginal)** | 86.7% | 7.76 | 2.11 | FAIL | TENSION | 5.28 |  | approximate, borrows:status-quo |
 | superfluid-dark-matter | **TENSION (marginal)** | 90.3% | 5.76 | 2.26 | FAIL | TENSION | 4.28 |  | borrows:status-quo |
 | teves | **PASS (marginal)** | 93.7% | 4.44 | 1.87 | FAIL | PASS | 3.83 |  | in-sample, borrows:mond |
 | verlinde-emergent | **FAIL (marginal)** | 85.0% | 11.3 | 4.23 | FAIL | FAIL | 12.5 |  |  |
@@ -68,13 +73,18 @@ median rule, for the reasons and with the cautions given in
 |---|---|---|---|---|---|---|---|---|---|
 | newton | **FAIL** | 25.9% | 232 | 106 | FAIL | FAIL | 255 | 0.00 of 7.6 points |  |
 | asymmetric-tensor | **FAIL** | 65.5% | 29.9 | 5.34 | FAIL | FAIL | 17.4 | 0.00 of 7.6 points |  |
-| status-quo | **PASS (marginal)** | 80.2% | 13 | 1.93 | FAIL | PASS | 4.12 | 1.75 of 7.6 points | in-sample, approximate |
+| status-quo | **PASS (marginal)** | 80.2% | 13 | 1.93 | FAIL | PASS | 4.12 | 1.88 of 7.6 points | in-sample, approximate |
 | mond | **TENSION (marginal)** | 82.5% | 6.26 | 2.13 | FAIL | TENSION | 5.8 | 0.75 of 7.6 points |  |
 | _spline | **PASS** | 84.2% | 6.25 | 1.55 | FAIL | PASS | 3.34 | 1.00 of 7.6 points | insensitive |
 | _halofit | abstain | | | | | | | | |
-| _noise | **FAIL** | -1.1% | 3.18e+04 | 4.5e+03 | FAIL | FAIL | 1.58e+04 | 3.75 of 7.6 points | nondeterministic, rough-response, fits-many-numbers |
+| _noise | **FAIL** | 0.0% | 2.6e+04 | 3.94e+03 | FAIL | FAIL | 1.43e+04 | 3.88 of 7.6 points | nondeterministic, rough-response, fits-many-numbers |
 | _oracle | **PASS** | 100.0% | 0 | 0 | PASS | PASS | 0 | 0.00 of 7.6 points | lookup-like |
+| asymmetric-tensor-fork | **PASS (marginal)** | 79.8% | 8.07 | 1.96 | FAIL | PASS | 6.36 | 0.75 of 7.6 points |  |
+| conformal-gravity | **FAIL (marginal)** | 71.8% | 16 | 4.57 | FAIL | FAIL | 7.65 | 0.75 of 7.6 points | in-sample |
 | fluid4d | **PASS (marginal)** | 81.6% | 6.34 | 1.97 | FAIL | PASS | 5.22 | 0.88 of 7.6 points |  |
+| general-relativity | **PASS (marginal)** | 80.2% | 13 | 1.93 | FAIL | PASS | 4.12 | 1.75 of 7.6 points | in-sample, approximate, borrows:status-quo |
+| mog | **FAIL** | 63.0% | 51.6 | 11.3 | FAIL | FAIL | 18.1 | 0.50 of 7.6 points | approximate |
+| string-theory | **PASS (marginal)** | 80.2% | 13 | 1.93 | FAIL | PASS | 4.12 | 1.75 of 7.6 points | in-sample, approximate, borrows:status-quo |
 | superfluid-dark-matter | **TENSION** | 79.4% | 10.2 | 2.78 | FAIL | TENSION | 9.75 | 0.88 of 7.6 points | borrows:status-quo |
 | teves | **TENSION (marginal)** | 82.5% | 6.26 | 2.13 | FAIL | TENSION | 5.8 | 0.75 of 7.6 points | borrows:mond |
 | verlinde-emergent | **FAIL** | 76.0% | 22.1 | 5.91 | FAIL | FAIL | 28.3 | 0.75 of 7.6 points |  |
@@ -89,9 +99,14 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 94.1% | 1.13 | 0.541 | 1.01 |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | 2.6% | 477 | 178 | 649 |  | nondeterministic, rough-response |
+| _noise | **FAIL** | 3.9% | 464 | 163 | 552 |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 | 0 | 0 |  | lookup-like |
+| asymmetric-tensor-fork | **PASS** | 93.7% | 1.26 | 0.553 | 0.975 |  |  |
+| conformal-gravity | **TENSION** | 84.4% | 3.22 | 1.62 | 2.59 |  | in-sample |
 | fluid4d | **PASS** | 93.8% | 1.2 | 0.342 | 0.896 |  |  |
+| general-relativity | **FAIL (marginal)** | 82.6% | 4.37 | 1.45 | 4.45 |  | approximate, borrows:status-quo |
+| mog | **FAIL** | 63.4% | 22.9 | 6.27 | 22.1 |  | approximate |
+| string-theory | **FAIL (marginal)** | 82.6% | 4.37 | 1.45 | 4.45 |  | approximate, borrows:status-quo |
 | superfluid-dark-matter | **TENSION** | 85.7% | 2.8 | 1.41 | 2.89 |  | borrows:status-quo |
 | teves | **PASS** | 94.1% | 1.13 | 0.541 | 1.01 |  | borrows:mond |
 | verlinde-emergent | **PASS** | 91.6% | 1.56 | 0.778 | 1.72 |  |  |
@@ -106,8 +121,9 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 99.9% | 0.694 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -6.6% | 7.6e+03 |  |  |  | nondeterministic |
+| _noise | **FAIL** | -7.6% | 6.73e+03 |  |  |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  | lookup-like |
+| asymmetric-tensor-fork | **FAIL (marginal)** | 90.6% | 4.18 |  |  |  |  |
 | fluid4d | **PASS (marginal)** | 98.0% | 1.85 |  |  |  |  |
 | superfluid-dark-matter | **PASS** | 91.5% | 1.1 |  |  |  |  |
 | teves | **PASS** | 99.9% | 0.694 |  |  |  | borrows:mond |
@@ -123,9 +139,13 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 93.8% | 1.47 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -6.6% | 711 |  |  |  | nondeterministic, rough-response |
+| _noise | **FAIL** | -6.2% | 593 |  |  |  | nondeterministic, rough-response |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  | lookup-like |
+| asymmetric-tensor-fork | **PASS** | 87.2% | 1.35 |  |  |  |  |
 | fluid4d | **PASS (marginal)** | 90.3% | 1.54 |  |  |  |  |
+| general-relativity | **FAIL** | 89.8% | 4.57 |  |  |  | approximate, borrows:status-quo |
+| mog | **FAIL** | 70.4% | 10.7 |  |  |  |  |
+| string-theory | **FAIL** | 89.8% | 4.57 |  |  |  | approximate, borrows:status-quo |
 | superfluid-dark-matter | **FAIL** | 69.4% | 13.2 |  |  |  | borrows:status-quo |
 | teves | **PASS** | 93.8% | 1.47 |  |  |  | borrows:mond |
 | verlinde-emergent | **PASS (marginal)** | 94.8% | 1.68 |  |  |  |  |
@@ -140,9 +160,13 @@ median rule, for the reasons and with the cautions given in
 | mond | **PASS** | 100.0% | 0.399 |  |  |  |  |
 | _spline | abstain | | | | | | |
 | _halofit | abstain | | | | | | |
-| _noise | **FAIL** | -15.1% | 1.02e+03 |  |  |  | nondeterministic |
+| _noise | **FAIL** | 12.9% | 135 |  |  |  | nondeterministic |
 | _oracle | **PASS** | 100.0% | 0 |  |  |  |  |
+| asymmetric-tensor-fork | **PASS** | 100.0% | 0.399 |  |  |  |  |
 | fluid4d | **PASS** | 100.0% | 0.399 |  |  |  |  |
+| general-relativity | **PASS** | 100.0% | 0.399 |  |  |  | borrows:status-quo |
+| mog | **PASS** | 100.0% | 0.399 |  |  |  |  |
+| string-theory | **PASS** | 100.0% | 0.399 |  |  |  | borrows:status-quo |
 | teves | **PASS** | 100.0% | 0.399 |  |  |  | borrows:mond |
 | verlinde-emergent | **PASS** | 100.0% | 0.399 |  |  |  |  |
 
