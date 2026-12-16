@@ -58,7 +58,10 @@ emitting in phase, electrons neglected). A collapse model with another spectrum 
 Quantum theory without collapse is favoured by this eval existing. `status-quo` answers zero. `diosi-penrose`
 answers with the paper's Eq. 4 and Penrose's R0 from the Debye-Waller factor, about 1.4 × 10⁵ counts; its failure
 was known to the builder and the row is named under `selected_for`. Diosi's version with R0 free predicts
-nothing until R0 is given, and is bounded, not tested, by these data.
+nothing until R0 is given, and is bounded, not tested, by these data. Two rows added after the eval was
+committed: `csl` (white-noise CSL with the standard collapse rate) answers 0.01 counts and is not told apart
+from zero; `csl-adler` (the rate Adler proposed in 2007, nine orders of magnitude higher) answers 9 × 10⁶
+counts and fails. Both are named under `selected_for`.
 
 ## Known weaknesses
 
@@ -66,6 +69,7 @@ nothing until R0 is given, and is bounded, not tested, by these data.
 - The two-sided score of a one-sided datum, as said above.
 - The eval lists three sectors (quantum, gravity, electromagnetism) because the model tested needs G, e and a
   quantum spread in one formula. The status quo's zero is not such a calculation.
-- Continuous spontaneous localization (CSL, GRW) also predicts a 1/E spectrum, but with its own dependence on Z
-  and on the electrons; the review on this machine (arXiv:1204.4325, Eq. 225) prints the free-particle rate only.
-  No CSL row was built on this input.
+- Continuous spontaneous localization (CSL) also predicts a 1/E spectrum. The review on this machine
+  (arXiv:1204.4325, Eq. 225) prints the rate for a free charge only, and prints it without the factor 1/r_C²
+  that dimensions require. The rows `csl` and `csl-adler` apply it to nuclei as single charges Ze, which is
+  what this eval's input assumes; that application is ours and their cells are flagged `implied`.

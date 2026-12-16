@@ -29,7 +29,7 @@ scoring:
     The prior's upper end is several times what the parameter-free Diosi-Penrose model predicts.
 holdout_fraction: 0.0
 split_note: one experiment, one number
-selected_for: [diosi-penrose]     # the builder knew that its parameter-free prediction fails here
+selected_for: [diosi-penrose, csl-adler, csl]     # diosi-penrose: the builder knew that its parameter-free prediction fails here.  The two CSL rows were built after this file was committed, by the same builder, who knew from the review (arXiv:1204.4325, Table I) that Adler's rate is excluded by emission data and the standard rate is not
 probes:
   jitter: {inputs: [z2_weighted_sensitivity_s, debye_waller_b_angstrom2], rel: 0.01, cases: 1}
 probes_note: >
