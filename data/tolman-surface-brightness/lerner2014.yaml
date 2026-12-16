@@ -1,0 +1,29 @@
+# Numbers typed from E. J. Lerner, R. Falomo & R. Scarpa, "UV surface brightness of galaxies from the local Universe
+# to z ~ 5", arXiv:1405.0275 (the source of the row theories/lerner-static-euclidean).   Page = page of the PDF:
+# Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf
+source: arXiv:1405.0275
+reduction: "static Euclidean: d = c z / H0; AB magnitudes, F = L/(4 pi d^2), M - m = 5 - 5 log(cz/H0); r = R/d; mu = m + 2.5 log(2 pi r^2)"   # Sec. 2, p.2-3
+selection: "disc galaxies (Sersic index < 2.5) with -17.5 > M > -19.0 in the static model; pairs matched in rest wavelength, in mean M (to 0.02 mag) and in minimum measurable physical radius, all computed with d = cz/H0"   # Sec. 3, p.3-4
+resolution_ratio: 38               # p.3: ratio of the minimum measurable angular radii, GALEX / HUDF: "38 +- 3"
+resolution_ratio_sigma: 3
+sb_per_dex_of_resolution: 2.2      # p.7: "the slope of SB on the log of the resolution in the GALEX sample is 2.2 +- 0.2 mag/arcsec^2"
+sb_per_mag_of_luminosity: 1.0      # p.7: "the slope of SB on M is close to 1.0"
+# Table 1, p.21: mean redshift and number of galaxies of each sample.  Table 5, p.26: mean surface brightness (AB mag/arcsec^2)
+# of the HUDF and GALEX members of each pair, their difference (HUDF - GALEX) and "the chi square for this difference".
+#         pair    <z> HUDF  N HUDF  <z> GALEX  N GALEX  <mu> HUDF  <mu> GALEX  difference  chi2
+pairs:
+  - [NUVB,  0.99,  17,  0.027,  13,  24.41, 24.47, -0.06, 0.06]
+  - [NUVV,  1.70,  23,  0.045,  43,  24.45, 24.53, -0.08, 0.16]
+  - [NUVi,  2.61,  53,  0.070,  64,  24.56, 24.54,  0.02, 0.01]
+  - [NUVz,  3.31,  73,  0.089,  80,  25.19, 24.88,  0.31, 3.73]
+  - [FUVB,  2.00,  28,  0.053,  87,  24.70, 24.60,  0.10, 0.27]
+  - [FUVV,  3.14,  86,  0.083,  73,  24.75, 24.93, -0.18, 1.62]
+  - [FUVi,  4.45,  52,  0.114, 148,  25.34, 25.52, -0.18, 1.81]
+  - [FUVz,  5.18,  12,  0.137, 115,  25.98, 25.72,  0.26, 1.38]
+chi2_total_printed: 9.04           # Table 5, p.26 ("Total"); text p.6: "9.0 using the mean SB method" for 7 degrees of freedom
+# Printed summaries, not scored: weighted mean difference 0.027 +- 0.033 mag/arcsec^2 and slope on <z> 0.04 +- 0.06 (p.5).
+mean_difference_printed: [0.027, 0.033]
+slope_on_z_printed: [0.04, 0.06]
+# What the paper says the other side needs (p.8): to fit constant surface brightness "any expanding universe model must
+# require that the radii of galaxies with constant absolute luminosity evolve exactly as (1+z)^-1.5"; "size evolution
+# proportional to H(z)^-1, advocated by Hathi et al, among others, predicts a difference in SB ... of ~1 mag/arcsec^2, at z=1".

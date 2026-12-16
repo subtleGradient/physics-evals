@@ -1,0 +1,83 @@
+id: cosmology/tolman-uv-surface-brightness
+title: Ultraviolet surface brightness of disc galaxies at z = 1 to 5 against nearby ones, eight matched pairs in a static-universe reduction (Lerner, Falomo & Scarpa 2014) - not counted
+question: >
+  Disc galaxies of the same ultraviolet luminosity are selected at high redshift (Hubble Ultra Deep Field)
+  and nearby (GALEX), with luminosities and sizes computed as if space were static and Euclidean with
+  distance c z / H0.  By how many magnitudes per square arcsecond (AB) does the mean surface brightness of
+  the distant sample differ from that of the nearby one, in each of eight pairs?
+observable: cosmo.surface_brightness_matched_pairs
+counts: false
+counts_note: >
+  The mirror image of cosmology/tolman-surface-brightness, built at the lead's word so that the board does
+  not carry only the expanding side's reduction.  This is the static side's own reduction: samples selected
+  and matched with the static model's distances, no evolution assumed.  The verdict is set by that selection
+  and by the assumption about how galaxies change, not by the photometry.  This eval must not be cited as a
+  refutation of expansion: an expanding row cannot be asked in this reduction without a size evolution of
+  galaxies that no row computes, and is out of scope here for that stated reason.
+inputs:
+  pair: names of the eight pairs, comma separated, in the order of the outputs (labels)
+  redshift_high: mean redshift of the distant sample of each pair (array)
+  redshift_low: mean redshift of the nearby sample of each pair (array)
+  reduction_distance: the distance the reduction used for luminosities and radii, "c z / H0" (a label)
+  sb_per_mag_of_luminosity: how much fainter in surface brightness nearby galaxies are per magnitude of lower luminosity (1.0 mag/arcsec^2 per mag; source p.7)
+  sb_per_dex_of_resolution: change of the mean surface brightness of a nearby sample per factor of ten in its minimum measurable radius (2.2 mag/arcsec^2 per dex; source p.7; sign as read here - a coarser limit removes small bright galaxies, so the mean is fainter)
+outputs:
+  sb_difference_mag:
+    unit: mag/arcsec^2
+    meaning: >
+      mean surface brightness (AB magnitudes per square arcsecond, so larger is fainter) of the distant sample
+      minus that of the nearby sample of each pair, as this reduction measures it.  A theory with other
+      distances must restate its prediction for samples selected with c z / H0: the two slopes are offered
+      for that.  0 if surface brightness in AB units does not depend on redshift and galaxies do not evolve.
+    prior: {kind: uniform, lo: -3.0, hi: 8.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Eight numbers in one case.  The error of each difference is |difference| / sqrt(chi2) from the paper's
+    Table 5 (0.13 to 0.24 mag; the paper prints the chi-squared, not the error).  One systematic common to
+    all pairs: the ratio of the two telescopes' resolution limits, 38 +- 3, worth 2.2 log10(41/38) = 0.07 mag.
+    Fixed before any theory was run.
+probes:
+  jitter: {inputs: [redshift_high, redshift_low, sb_per_mag_of_luminosity, sb_per_dex_of_resolution], rel: 0.01, cases: 1}
+data:
+  - path: data/tolman-surface-brightness/lerner2014.yaml
+    sha256: f4dd24df0fd9d0924fb1665fdfbe2da5047e30c47feb5f7dcdc3c3441272ba0b
+    source: typed from arXiv:1405.0275, Sec. 2-3 (p.2-4), p.5-8, Table 1 (p.21), Table 5 (p.26); checked by data/tolman-surface-brightness/check_lerner.py
+    cite: "E. J. Lerner, R. Falomo & R. Scarpa, arXiv:1405.0275 (2014)"
+selected_for: [lerner-static-euclidean, tired-light]
+favoured: >
+  The static Euclidean hypothesis with d = c z / H0, by construction: the paper is the source of the row
+  lerner-static-euclidean, the samples were selected and matched 'in accord with our test model', and the
+  reduction assumes the answer's premise (no evolution).  Its zero is a restatement of how the data were
+  reduced, not a prediction that could have failed in this reduction.  Expanding models are not favoured or
+  disfavoured: they cannot be asked.
+theory_laden:
+  - "Selection uses the model.  Absolute magnitudes (the window -17.5 to -19), the matching of mean luminosity
+    between the two samples of a pair, and the matching of their minimum measurable physical radius are all
+    computed with d = c z / H0 (p.3-4).  In any other geometry the pairs are not matched: in flat Lambda-CDM
+    the physical resolution of the distant sample at z = 5 is finer than the nearby one's by a factor of
+    more than ten, far outside the range over which the paper's sensitivities (1.0 per magnitude, 2.2 per
+    dex) were measured."
+  - "Evolution.  The reduction compares distant galaxies with nearby ones as the same population: 'we
+    therefore do not expect any evolutionary effects either in size or luminosity' (p.8).  The paper itself
+    states what an expanding model needs to fit the same numbers: radii at fixed luminosity shrinking as
+    (1 + z)^-1.5 (p.8).  Whether galaxies did shrink is a question of galaxy formation that nothing on this
+    board computes; the paper leaves 'to further work' whether such an evolution is plausible."
+  - "Different telescopes.  The distant samples are Hubble optical images of rest-frame ultraviolet light;
+    the nearby ones are GALEX images with a resolution limit 38 +- 3 times coarser in angle; the distant
+    redshifts are photometric (p.4)."
+  - "Errors are reconstructed.  The paper prints each difference and 'the chi square for this difference';
+    the eval takes error = |difference| / sqrt(chi2).  Both are rounded to two decimals, so the smallest
+    chi-squared (0.01) leaves its error uncertain by a factor of two.  The implied scatter per galaxy is 0.7
+    to 1.1 mag in all eight pairs, which supports the reading.  The paper's error for the weighted mean
+    difference (0.033) is half of what these eight errors propagate to (0.064); the eval does not use it."
+  - "Unresolved galaxies are excluded from the means; the paper repeats the test with medians that include
+    them and finds the same (Table 5, chi-squared 12.4 for the eight)."
+status_quo_note: >
+  Out of scope, for a stated reason.  In an expanding metric surface brightness per unit frequency falls as
+  (1 + z)^3, 2.2 to 5.5 mag for these pairs; what the reduction would measure is that dimming minus the
+  change in the sizes of galaxies at fixed ultraviolet luminosity, which the model implies through galaxy
+  formation and which no row here computes; and in its geometry the pairs are not matched samples.
+year: 2014
+sectors: [cosmology]
