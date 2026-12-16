@@ -5,12 +5,16 @@ constants: [c, m_p, m_n, m_e, m_u]
 observables:
   lorentz.electron_kinetic_anisotropy:
     status: postulated
+    stated: false
     module: modules/lorentz.py
     from:
       - "the author's assertion: no finite force takes a defect past the medium's wave speed, which is the speed of light"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L573
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
-    note: Zero.  Asserted; the model has no calculation of what a different matter speed would do, so the eval's handle is not used.
+    note: >
+      Zero.  An inference from the author's sentence to the measured quantity, hence 'stated: false'; the original
+      row abstains on the same sentence.  The model has no calculation of what a different matter speed would do,
+      so the eval's handle is not used.
   lorentz.light_speed_anisotropy:
     status: postulated
     module: modules/lorentz.py

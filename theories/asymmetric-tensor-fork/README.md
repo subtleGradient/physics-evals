@@ -155,12 +155,12 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | cosmology/sdss-eboss-bao (not counted) | FAIL 79% (10.6σ) | TENSION 91% m (3.5σ) | changed F6 |  | D_M = r_true; now the same functions as rh-ct and tired-light |
 | cosmology/shoes-distance-ladder | PASS 96% | PASS 96% | kept | in-sample | K fitted by the author to these data; in-sample |
 | cosmology/union3-nodes (not counted) | TENSION 97% m (3.5σ) | TENSION 97% m (3.5σ) | kept |  | d_L = (1+z) r_opt |
-| dynamics/binary-pulsar-orbital-decay | — | FAIL 7% (1.3e4σ) (0.1: PASS 99%, borrowed) | own, 0.2 | implied | the scalar wave radiates a sixth of Einstein's power; the double pulsar only (B1913+16 needs the two-body periastron advance) |
+| dynamics/binary-pulsar-orbital-decay | — | FAIL 7% (1.3e4σ) (0.1: PASS 99%, borrowed) | own, 0.2 | implied | the scalar wave radiates a sixth of Einstein's power. One of the two pulsars is answered (the double pulsar); B1913+16 needs the two-body periastron advance |
 | dynamics/double-pulsar-post-keplerian | — | PARTIAL 70% (0.1: PASS 100%, borrowed) | own, 0.2 | implied | Einstein delay and Shapiro range from the one-body clock rate and index on a Newtonian orbit (χ²/dof 0.24); periastron advance unanswered |
-| dynamics/g-dot | — | PASS 100% | own, 0.2: the author's assertion |  | c⁴/G "an invariant geometric constant" (P#L294); the same answer as the status quo |
-| dynamics/gw170817-shapiro-delay (not counted) | — | PASS 99% | own, 0.2: the author's assertion |  | longitudinal perturbations bounded by the optical phase speed α_s²c (P#L424); asserted, not derived |
+| dynamics/g-dot | — | PASS 100% | own, 0.2: the author's assertion |  | c⁴/G "an invariant geometric constant" (P#L294); the same answer as the status quo. The original abstains only because its extraction did not use that line |
+| dynamics/gw170817-shapiro-delay (not counted) | — | — (0.1: PASS 99%, borrowed) | out of scope, 0.2 |  | two sentences of the manuscripts point in opposite directions (P#L424, P#L820); the original abstains too |
 | dynamics/gw170817-speed | PASS 100% | PASS 100% | kept |  | one wave operator, speed c |
-| dynamics/llr-nordtvedt | — | PASS 100% | own, 0.2: the author's assertion |  | every defect is accelerated alike (P#L573); nothing derived about the weight of field energy |
+| dynamics/llr-nordtvedt | — | — (0.1: PASS 100%, borrowed) | out of scope, 0.2 |  | the weak equivalence principle is asserted for defects; nothing is said about gravitational self-energy; the original abstains too |
 | dynamics/preferred-frame-gravity | — | PARTIAL 12% (0.1: PASS 100%, borrowed) | own, 0.2 | implied | α₁ = 0 in a weak field from the 0i component of eq. 29 (Einstein's linear equation: same physics as the status quo); α₂, ξ and neutron stars unanswered |
 | dynamics/solar-system-extra-acceleration | PASS 100% | PASS 100% | changed F1 |  | exponentially small excess instead of an abrupt zero |
 | galaxies/kids-lensing-rar | TENSION 79% m (3.4σ) | PASS 90% m | changed F1, F3 |  | own projection of the apparent mass |
@@ -178,7 +178,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | gravity/gyroscope-precession | PARTIAL 85% | PASS 100% | kept + own, 0.2 | implied | geodetic own; frame dragging from the 0i component of the author's eq. 29 on his printed S_0i, which is Lense and Thirring's rate (same physics as the status quo; 0.1 borrowed it) |
 | gravity/mercury-perihelion | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/solar-light-deflection | PASS 100% | PASS 100% | kept |  | refraction in 1/α_s² |
-| lorentz/electron-isotropy | — | PASS 100% | own, 0.2: the author's assertion | asserted null | no finite force takes a defect past c (P#L573); the eval's handle is not used (0.1 borrowed the status quo's calculation) |
+| lorentz/electron-isotropy | — | PASS 100% | own, 0.2: an inference from the author's sentence | implied, asserted null | no finite force takes a defect past c (P#L573); the original abstains on the same sentence; the eval's handle is not used (0.1 borrowed the status quo's calculation) |
 | lorentz/free-fall-universality | PASS 100% | PASS 100% | kept | asserted-null |  |
 | lorentz/gw-polarization | FAIL 37% (9.0σ) | FAIL 37% (9.0σ) (0.1: PASS 100% by F2) | kept, 0.2 |  | the manuscripts' own longitudinal wave: scalar only |
 | lorentz/light-speed-isotropy | PASS 100% | PASS 100% | kept | asserted-null |  |
@@ -210,10 +210,11 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
   four null tests, the speed of gravitational waves, the scalar polarization of gravitational waves (FAILS),
   supernovae, chronometers and the distance ladder (K was fitted by the author to the same supernovae: those
   cells are in-sample), the strong-lensing ratio, the Tully–Fisher relation, helium.
-- **The author's assertions, answered as assertions** (0.2): the constancy of G, the equal fall of
-  self-gravitating bodies, the equal delay of gravitational waves and light in a potential, the one limiting
-  speed of matter and light. Each is a sentence of the manuscripts, not a calculation; each equals the status
-  quo's answer and adds nothing to it.
+- **The author's assertions, answered as assertions** (0.2): the constancy of G (a positive statement, P#L294)
+  and the one limiting speed of matter and light (an inference from P#L573, flagged implied). Each is a sentence
+  of the manuscripts, not a calculation; each equals the status quo's answer and adds nothing to it. The
+  author's own row abstains on both, and a reader comparing the two rows should not count these as physics the
+  fork has and the original lacks.
 - **Worked out here from the author's equations** (0.2; [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md)):
   the orbital decay from his scalar wave (FAILS, a sixth of the observed rate); the Einstein delay and the Shapiro
   range of the double pulsar from his one-body clock rate and index; frame dragging and α₁ = 0 from the 0i
@@ -224,7 +225,10 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
   (F4), BAO (F6; equal to `rh-ct` and `tired-light`).
 - **Not answered because the manuscripts give no equation for it**: the periastron advance of two comparable
   masses and the masses of PSR B1913+16 that depend on it, the preferred-frame coefficients α₂ and ξ, the
-  temperature of the background radiation at redshift z.
+  temperature of the background radiation at redshift z, the fall of gravitational self-energy (Nordtvedt), and
+  the delay of a gravitational wave in a potential. On the last two a first draft of 0.2 answered "as the status
+  quo" from sentences that do not say so; the reviewer pointed out that the author's own row abstains on the
+  same text, and they are out of scope here too.
 
 ## What a unified model buys here
 
@@ -233,7 +237,7 @@ With F1 that number, and nothing fitted to any galaxy, gives the SPARC rotation 
 relation and the Tully–Fisher relation at the level at which `mond` gives them with an a0 fitted to the
 galaxies (1.1 × 10⁻¹⁰). On weak lensing, where the lenses are at redshift 0.2 and the model's a0 is lower by
 1/(1+z), the shape holds and the zero point is worse than `mond`'s in every reduction (see below). That link between the cosmological and the galactic scale is
-the model's strongest card and the fork keeps it whole. Two caveats, both declared: the factor 1/(2π) is
+the model's strongest card; it holds at redshift zero only, since the printed epoch dependence fails where it is tested (section "a0(z): two printed forms"). Two caveats, both declared: the factor 1/(2π) is
 asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed
 by data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10
 bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so. What the fork adds over
@@ -281,9 +285,8 @@ with redshift, fails (PR-002, below).
 - **The atom** is Bohr's with reduced mass: every atomic cell FAILS the strict verdict; fine structure and the
   Lamb shift are out of scope; the 9/160 term in the helium closure is asserted.
 - **The electron anomaly** FAILS.
-- **Asserted nulls.** The isotropy of light, the universality of free fall, the isotropy of the electron's inertia,
-  the constancy of G, the fall of self-gravitating bodies and the equal delay of waves and light are the author's
-  assertions. None is derived from the medium; GAPS.md states, for each, the equation that a derivation would
+- **Asserted nulls.** The isotropy of light, the universality of free fall, the isotropy of the electron's inertia
+  and the constancy of G are the author's assertions. None is derived from the medium; GAPS.md states, for each, the equation that a derivation would
   have to produce.
 - **Out of scope**: nuclei, hadrons, cross sections, decay rates, the W mass, α and m_p/m_e, the CMB acoustic
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
@@ -396,7 +399,8 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | | lorentz/gw-polarization | PASS 100% (= status quo) → **FAIL 37%**, 9.0σ: the manuscripts' longitudinal wave |
 | | dynamics/double-pulsar-post-keplerian | PASS 100% (borrowed) → PARTIAL 70%: Einstein delay and Shapiro range own (χ²/dof 0.24), periastron advance unanswered |
 | | dynamics/preferred-frame-gravity | PASS 100% (borrowed) → PARTIAL 12%: α₁ from eq. 29, the rest unanswered |
-| | dynamics/g-dot, dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay, lorentz/electron-isotropy | PASS (borrowed) → PASS on the author's assertions; the same answers as the status quo, nothing added |
+| | dynamics/g-dot, lorentz/electron-isotropy | PASS (borrowed) → PASS on the author's assertions; the same answers as the status quo, nothing added; the original row abstains on both |
+| | dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay | PASS (borrowed) → out of scope: the manuscripts do not say (reviewer's finding: the original row abstains on the same text) |
 | | gravity/gyroscope-precession (frame dragging) | PASS (borrowed rate) → PASS (the rate from the 0i component of the author's eq. 29; same physics as the status quo) |
 | The inference T(z) = T0 is withdrawn (its premise, a static medium, contradicts the manuscripts); T0(1+z) is not claimed (reviewer's ruling) | cosmology/cmb-temperature | FAIL 46%, 53σ → out of scope |
 | The Bell tests are answered with the model's own local numbers | quantum/bell-atoms-munich-2016, bell-photons-innsbruck-1998, bell-photons-nist-2015 | (new evals) → **FAIL** 5.7σ, 63σ, 36σ |

@@ -38,9 +38,10 @@ This row has no answer of its own anywhere.
 | dynamics/double-pulsar-post-keplerian | PARTIAL 70% (two of three parameters) | PASS 100% (borrowed) |
 | dynamics/preferred-frame-gravity | PARTIAL 12% (α₁ only) | PASS 100% (borrowed) |
 | lorentz/gw-polarization | FAIL 37% (9.0σ) | PASS 100% (= status quo) |
-| dynamics/g-dot, dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay, lorentz/electron-isotropy | PASS by the author's assertions | PASS (borrowed calculation) |
+| dynamics/llr-nordtvedt, dynamics/gw170817-shapiro-delay | out of scope (the manuscripts do not say) | PASS (borrowed) |
+| dynamics/g-dot, lorentz/electron-isotropy | PASS on the author's assertions | PASS (borrowed calculation) |
 
-Bought: four cells that fail or are incomplete become passes, every one of them general relativity's answer.
+Bought: six cells that fail, are incomplete or are unanswered become passes, every one of them general relativity's answer.
 Cost: the row now contains another theory. The board charges the borrowed files in its description length and
 draws these cells pale; none of them counts as something the model adds. Two of the fork's sectors then
 contradict each other inside one row: Einstein's equations for everything that moves, and an expansion law

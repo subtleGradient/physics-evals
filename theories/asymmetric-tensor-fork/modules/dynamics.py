@@ -41,12 +41,15 @@ def gw_speed(inputs, ctx):
 
 @observable("gw.potential_delay")
 def potential_delay(inputs, ctx):
-    """The author's assertion, not a derivation: on a loaded background (alpha_s < 1) longitudinal
-    perturbations are bounded by "the optical phase speed v_c = alpha_s^2 c" (P#L424), and both kinds of wave
-    have "the identical acoustic phase limit" (P#L844).  Read together: the wave and the light are held back
-    alike by a potential.  (P#L820 applies the wave operator "across the Minkowski baseline"; read literally
-    that would leave the wave undelayed, hundreds of days ahead of the light.)"""
-    return {"gw_minus_light_delay_s": 0.0}
+    """Not answered.  Two sentences of the manuscripts bear on it and point in opposite directions:
+    on a loaded background "longitudinal perturbations [stay] below the optical phase speed v_c = alpha_s^2 c"
+    (P#L424, said of the divergence of the stress tensor, not of a wave crossing a galaxy), which read
+    generously would delay the wave as light is delayed; and the wave operator is applied "across the
+    Minkowski baseline" (P#L820), which read literally leaves the wave undelayed, hundreds of days ahead of the
+    light.  Version 0.2 first answered "equal delay" from the first sentence; the reviewer pointed out that the
+    choice between the two was made knowing which one passes.  The original row abstains for the same reason."""
+    raise Abstain("out of scope: the manuscripts give gravitational waves a speed in vacuum and no statement about their delay in a potential "
+                  "(P L424 and P L820 point in opposite directions)")
 
 
 @observable("orbit.anomalous_acceleration")
@@ -146,19 +149,18 @@ def post_keplerian_parameters(inputs, ctx):
 
 @observable("freefall.self_gravity")
 def self_gravity(inputs, ctx):
-    """The author's assertion: "gravity accelerates all topological defects identically regardless of mass or
-    velocity" (P#L573).  A body is an aggregate of defects, each accelerated alike by the ambient gradient, so
-    the model's own Nordtvedt parameter is zero; nothing is derived about the weight of field energy.  The
-    eval's handle is added as the eval prescribes."""
-    own_nordtvedt_parameter = 0.0
-    return {"acceleration_difference": (inputs["self_energy_weight_ratio"] - 1.0 + own_nordtvedt_parameter) * inputs["self_energy_fraction_difference"]}
+    """Not answered.  "Gravity accelerates all topological defects identically regardless of mass or velocity"
+    (P#L573) is the weak equivalence principle for test bodies.  The Nordtvedt test asks whether gravitational
+    binding energy falls like other mass, and nothing in the manuscripts says so; the linear scalar equation
+    cannot decide it (GAPS.md).  The original row abstains with the same reason."""
+    raise Abstain("out of scope: the weak equivalence principle is asserted for defects; nothing is said about gravitational self-energy")
 
 
 @observable("gravity.constant_drift")
 def constant_drift(inputs, ctx):
     """The author's assertion: "the total tension of the spacetime manifold (c^4/G) acts as an invariant
     geometric constant" while the horizon grows (P#L294).  The quantities that depend on epoch are Lambda
-    (P#L309) and a0 (P#L1677), not G."""
+    (P#L309) and a0 (P#L1677), not G.  (The original row abstains here; its extraction did not use P#L294.)"""
     return {"gdot_over_g_per_yr": 0.0}
 
 
