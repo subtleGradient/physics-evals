@@ -198,3 +198,29 @@ declines, and that of cosmology/dark-energy-density says the frozen row asymmetr
   `unseen_note`; the dimensions note says the 13 + 1 split is our reading. CLAIMS.md regenerated.
 - cross/primordial-helium: `selftest: noise: expected` (section 6 to 8).
 - tools/pre_run_sync.sh also runs two reviewer checks that must print nothing (asked by fix-rows-b).
+
+## Last sync before the final run (21:38 PST, on the harness after fe0cc24, "run what is charged")
+
+- `tools/pre_run_sync.sh`: exit 0, "everything generated is current and committed". It now runs, in order: the parts
+  generator; the borrow scripts of timescape and aest; every `scope.py`, `sync_out_of_scope.py`, `sync_borrowed.py`
+  and `sync.py`; the ERAS rows and CLAIMS.md; the checks of the parts, of the ten `cut.yaml` rows, of ERAS and
+  CLAIMS; `tools/check_pack_readmes.py`; the two reviewer checks that must print nothing; and the test that no
+  generated file is uncommitted.
+- `./pe oracle`: 13768 answers. `./pe scan`: 182 matches, 172 of them the fixture; the ten row matches are the old
+  ones (section 6 to 8), none on an eval added tonight. `./pe scan --weak`: 15 matches (the five through
+  superfluid-dark-matter's borrow are gone: from a stage the row no longer reads the status quo's atomic and particle
+  modules).
+- Spot runs from stages, without probes, of every row changed in this pass (30 rows, 117 answered cells, 21:28 to
+  21:36 PST): no cell in error; the verdicts are those recorded above.
+- Not generated and not checked by the sync: `theories/mog-stvg/derivations/borrow_general_relativity.py` (hand-kept
+  list, see section 3); the standings tables typed in pack READMEs.
+
+## What I would do next
+
+- Give the quantum-gravity rows that borrow the status quo wholesale a stated position on the standard-model part's
+  cells (answer as their low-energy limit, or decline in words); it needs each row's source, not a rule.
+- Replace the hand-kept list in mog-stvg's borrow script by the rule timescape now uses, after deciding which
+  constants it may declare.
+- Move the three copies of "take every cell general-relativity has" (fixer-1's `sync_borrowed.py` in five rows, the
+  `cut.yaml` key in four, timescape's script) into one helper.
+- Type the simple-function quadrupole from a paper that prints it, if the owner has one (Hees et al. 2016 do not).
