@@ -1,0 +1,64 @@
+id: quantum/photoelectric-h
+title: Photoelectric stopping potential against frequency (Millikan 1916 on sodium; a photomultiplier with LEDs, 2016)
+question: >
+  A clean metal surface in vacuum is lit with monochromatic light, first of one frequency and then of a higher
+  one, at the same irradiance.  For each, the retarding potential that just stops the fastest photoelectrons is
+  found.  By how many volts does that stopping potential rise from the lower frequency to the higher?
+observable: photoelectric.stopping_potential_difference
+era: einstein
+era_note: Einstein's light-quantum equation of 1905, tested by Millikan in 1912-1916; the second data set is a teaching experiment of 2016.
+inputs:
+  frequency_low_hz: the lower frequency of the light, Hz
+  frequency_high_hz: the higher frequency of the light, Hz
+  irradiance_w_m2: power of the light per unit area of the surface, W/m^2, the same at both frequencies (a nominal value stipulated by the eval)
+  measurement: which measurement is being asked about (a label; it carries no physics and only tells repeated measurements of the same pair of lines apart)
+outputs:
+  stopping_potential_difference_v:
+    unit: V
+    meaning: stopping potential at the higher frequency minus stopping potential at the lower frequency; positive when higher frequency gives faster electrons
+    prior: {kind: loguniform, lo: 1.0e-3, hi: 1.0e+3}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: logarithmic prior; an answer of zero or of the wrong sign is placed at the bottom of the scale.
+probes:
+  jitter: {inputs: [frequency_low_hz, frequency_high_hz, irradiance_w_m2], rel: 0.001, cases: 4}
+probes_note: >
+  All three inputs are jittered and a theory is flagged only if it responds to none.  The quantum answer
+  responds to the two frequencies and not to the irradiance; a classical answer responds to all three.
+data:
+  - path: data/quantum-lab/millikan1916.yaml
+    sha256: 962dac1b5764779716b9d92e1b273a836c80309b6ba36428f9c936ac0093b526
+    source: typed from the OCR text of Phys. Rev. 7, 355 (1916), journal pages 374-375, and read again on the page images; quotations in the file
+    cite: R. A. Millikan, Phys. Rev. 7, 355 (1916)
+  - path: data/quantum-lab/loparco2016.yaml
+    sha256: f7156b1a2ba06cc303dae6c1ab67daa86a7e0eb76ba73f15190d77afec10b20e
+    source: typed from arXiv:1611.04310v1, Table I (page 5) and Fig. 4 (page 12)
+    cite: F. Loparco, M. S. Malagoli, S. Raino and P. Spinelli, arXiv:1611.04310 (2016)
+theory_laden:
+  - "The published numbers are slopes of a straight line of stopping potential against frequency, not potential
+    differences.  Each target is the printed slope times the frequency span over which it was measured (the two
+    extreme lines for Millikan's Fig. 5; the named line and 5461 A for each row of his Table II; the red and the
+    violet LED for the photomultiplier).  That the relation is a straight line is the authors' reading of their
+    points; a theory with a curved relation is tested on the chord."
+  - "Irradiance is stipulated, not measured: 1 W/m^2 at both frequencies.  No source prints one.  Millikan reports
+    that the stopping potential did not depend on the intensity, and the question is put at equal irradiance so
+    that a theory in which the electron's energy comes from the intensity has what it needs to answer."
+  - "Errors.  Fig. 5: Millikan's 'maximum uncertainty in the slope', 1 in 200, is taken as one standard deviation
+    (stricter than he meant).  Table II: he says the uncertainties of the rows 'range from 1 per cent to 4 per cent'
+    without giving each; every row gets 4 per cent, the upper end, which makes the nine rows weak.  Photomultiplier:
+    the fit error as printed (16 per cent); the authors say their error bars are overestimated."
+  - "Table II is nine measurements on the same sodium surface as Fig. 5, on other days, each a pair of lines.
+    Four rows use the same pair (3126 and 5461 A).  They are kept as nine cases because they are printed as nine
+    measurements; their errors are taken as independent."
+  - "Frequencies are c over the printed wave-lengths in air; the refractive index of air (3 parts in 10^4) is
+    neglected, against errors of 5 parts in 10^3 or more."
+  - "The stopping potential is read from the foot of a current-voltage curve; contact potentials shift all
+    feet together and cancel in a difference, which is why the question asks for a difference."
+status_quo_note: >
+  Einstein's equation: each electron takes the energy h nu of one quantum, so the stopping potential rises by
+  (h/e)(nu_high - nu_low), 4.1357e-15 V per Hz, whatever the irradiance and whatever the metal.  Millikan's
+  Fig. 5 gives 4.124e-15 with 0.5 per cent.  Since 2019 h and e are exact by definition of the units; in 1916
+  this was a measurement of h.  The eval favours the light quantum by existing and was selected knowing the
+  answer of both rows named below.
+selected_for: [status-quo, classical-wave-light]

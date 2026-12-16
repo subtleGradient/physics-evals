@@ -1,0 +1,36 @@
+# Observables of the quantum pack
+
+Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). One row per observable; add yours at the end of the table
+of your section (foundations, single-particle interference, the quantum-era laboratory).
+
+## Foundations (Bell, GHZ, Leggett, delayed choice, the eraser)
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `bell.chsh` | `setting_a_deg` = [a0, a1], `setting_b_deg` = [b0, b1] (directions in the Z-X plane of the Bloch or Poincaré sphere, degrees from Z; twice the polarizer angle for photons), `correlation_zz`, `correlation_xx` (correlation of the source with both stations along Z, along X), `readout_fidelity_a`, `readout_fidelity_b` | `chsh_s` = \|E(a0,b0) + E(a0,b1) + E(a1,b0) − E(a1,b1)\| | quantum/bell-chsh |
+
+Conventions:
+
+- Outcomes are ±1 (or "click"/"no click" where one detector per side is used); E is the average of the product.
+- Directions are angles on the Bloch (Poincaré) sphere, so that spins and photon polarizations are asked in the
+  same language. A linear polarizer at angle φ is the direction 2φ.
+- A source is described by what the experimenters measured on it before the test (correlations, visibilities,
+  detection efficiencies, background rates), never by a state vector alone: a theory without state vectors must
+  be able to read the question.
+
+## The quantum-era laboratory and single-particle interference (owner: pk-interference)
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `photon.scattered_wavelength_shift` | `incident_wavelength_m`, `scattering_angle_deg` | `wavelength_shift_m` = scattered minus incident wave-length | quantum/compton-shift |
+| `photoelectric.stopping_potential_difference` | `frequency_low_hz`, `frequency_high_hz`, `irradiance_w_m2` (the same at both frequencies), `measurement` (label) | `stopping_potential_difference_v` = stopping potential at the higher frequency minus that at the lower | quantum/photoelectric-h |
+| `electron.inelastic_collision_spacing` | `resonance_wavelength_m` (resonance line of the vapour) | `current_maxima_spacing_v` = volts between neighbouring maxima of the collector current | quantum/franck-hertz |
+| `atom.beam_magnetic_deflection` | `orbital_l`, `spin_s`, `total_j` (quantum numbers of the ground level), `photograph` (label) | `number_of_beams`; `repelled_beam_moment_bohr_magnetons` = moment component along the field that gives the mean deflection of the repelled atoms | quantum/stern-gerlach |
+| `hall.quantized_resistance` | `plateau_index` (integer), `laboratory` (label) | `hall_resistance_ohm` | quantum/quantum-hall |
+| `hall.plateau_resistance_difference` | `material_a`, `material_b` (labels), `plateau_index_a`, `plateau_index_ratio_b_over_a` (1 in the experiment; the null handle) | `relative_resistance_difference` = [R_H(A) − R_H(B)]/R_H(A) | quantum/quantum-hall-universality |
+
+Conventions of this section:
+
+- A label input (`measurement`, `laboratory`, `photograph`) carries no physics. It tells apart repeated measurements of the same question, which the harness would otherwise merge.
+- Differences are asked where an offset of the apparatus would otherwise enter (contact potentials in the photoelectric effect).
+- The Bohr magneton is e ħ / 2 m_e; a moment "component" is along the field direction.

@@ -1,0 +1,28 @@
+# A. H. Compton, "A quantum theory of the scattering of X-rays by light elements", Phys. Rev. 21, 483 (1923).
+# Typed from the supplied OCR text; every value was then read again on the page image of the PDF
+# (pdftoppm, PDF pages 15 and 16 = journal pages 495 and 496).  No uncertainty is printed anywhere in the paper.
+source_file: 13_archive-org-original-classic-papers/1923_Compton_x-ray-scattering_PhysRev-21-483_full-issue_ocr.txt
+pdf: 13_archive-org-original-classic-papers/1923_Compton_x-ray-scattering_PhysRev-21-483_full-issue.pdf
+molybdenum_k_alpha_on_graphite:
+  journal_page: 495
+  pdf_page: 15
+  scattering_angle_deg: {value: 90, printed: "scattered at 90° by graphite", note: "'at right angles with the primary beam' in the text"}
+  primary_wavelength_angstrom: {value: 0.708, printed: "has a wave-length 0.708 A"}
+  scattered_wavelength_angstrom: {value: 0.730, printed: "to be 0.730 A"}
+  shift_angstrom: {value: 0.022, printed: "Ao = 0.022 A (experiment)"}
+  shift_theory_printed_angstrom: {value: 0.024, printed: "45° = 0.024 A (theory)", note: "Compton's own calculation; not used as a target"}
+gamma_rays_of_radium_c:
+  journal_page: 496
+  pdf_page: 16
+  table: "Table I, Wave-length of Primary and Scattered gamma-rays; columns Angle, mu/rho, tau/rho, lambda obs., lambda calc."
+  note: >
+    The wave-lengths are not measured with a spectrometer.  Compton measured the mass absorption coefficient
+    in lead of the rays scattered at each angle (mean of iron, aluminium and paraffin scatterers) and
+    converted it to a wave-length by an extrapolation from Hull and Rice's coefficient at 0.122 A with
+    tau/rho proportional to lambda cubed.  The OCR text lost the angle column; the angles 0, 45, 90, 135
+    degrees were read on the page image.
+  primary_wavelength_angstrom: {value: 0.022, printed: "0.022 A | (0.022 A)"}
+  rows:
+    - {angle_deg: 45, observed_angstrom: {value: 0.030, printed: ".030 0.029"}, compton_calculated_angstrom: 0.029}
+    - {angle_deg: 90, observed_angstrom: {value: 0.043, printed: ".043 | 0.047"}, compton_calculated_angstrom: 0.047}
+    - {angle_deg: 135, observed_angstrom: {value: 0.068, printed: ".068 0.063"}, compton_calculated_angstrom: 0.063}

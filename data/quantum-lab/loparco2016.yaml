@@ -1,0 +1,17 @@
+# F. Loparco, M. S. Malagoli, S. Raino, P. Spinelli, "Measurement of the ratio h/e with a photomultiplier tube
+# and a set of LEDs", arXiv:1611.04310v1.  Typed from the PDF text (pdftotext -layout for Table I).
+source_file: 12_arxiv-tabletop-classic-experiments/compton-photoelectric/photoelectric-h-over-e-lab_1611.04310.pdf
+layout: true
+leds:   # Table I, PDF page 5: peak frequency in 1e14 Hz, standard deviation of the Gaussian fit to the spectrum in brackets
+  page: 5
+  red: {frequency_1e14_hz: {value: 4.75, printed: "4.75(0.13)"}, wavelength_nm: {value: 631, printed: "631(17)"}}
+  yellow: {frequency_1e14_hz: {value: 5.11, printed: "5.11(0.13)"}, wavelength_nm: {value: 585, printed: "585(15)"}}
+  green: {frequency_1e14_hz: {value: 5.32, printed: "5.32(0.11)"}, wavelength_nm: {value: 563, printed: "563(12)"}}
+  blue: {frequency_1e14_hz: {value: 6.34, printed: "6.34(0.18)"}, wavelength_nm: {value: 472, printed: "472(14)"}}
+  violet: {frequency_1e14_hz: {value: 7.42, printed: "7.42(0.08)"}, wavelength_nm: {value: 403, printed: "403(6)"}}
+fit:    # Fig. 4, PDF page 12: straight line through the five stopping potentials against frequency
+  page: 12
+  slope_volt_per_hz: {value: 4.218e-15, printed: "4.218e-15"}
+  slope_sigma_volt_per_hz: {value: 6.924e-16, printed: "6.924e-16"}
+  chi2_over_dof: {value: "0.037/3", printed: "0.037/3", note: "the authors say their error bars are overestimated"}
+  photocathode: "Sb-Cs (Hamamatsu photomultiplier), retarding potential between cathode and first dynode"

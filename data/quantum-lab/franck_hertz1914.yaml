@@ -1,0 +1,15 @@
+# J. Franck and G. Hertz, "Ueber Zusammenstoesse zwischen Elektronen und den Molekuelen des Quecksilberdampfes und
+# die Ionisierungsspannung desselben", Verh. Dtsch. Phys. Ges. 16, 457 (1914).  Typed from the supplied OCR text;
+# the sentence was read again on the page image (PDF page 477 = journal page 463).
+source_file: 13_archive-org-original-classic-papers/1914_Franck-Hertz_VerhDPG-vol16_full-volume_ocr.txt
+pdf: 13_archive-org-original-classic-papers/1914_Franck-Hertz_VerhDPG-vol16_full-volume.pdf
+mercury:
+  journal_page: 463
+  pdf_page: 477
+  spacing_range_volt: {value: [4.8, 5.0], printed: "lich zwischen 4,8 und 5,0 Volt", note: "'the distances between two neighbouring maxima all lie between 4.8 and 5.0 volts'"}
+  spacing_adopted_volt: {value: 4.9, printed: "so daß wir 4,9 Volt als den rich"}
+  resonance_line_nm: {value: 253.6, printed: "Linie 253,6", note: "the ultraviolet resonance line of mercury as the authors write it (in 'uu', millionths of a millimetre), journal page 467"}
+  note: >
+    Franck and Hertz read 4.9 V as the ionisation potential of mercury.  It is the excitation of the
+    resonance line, as they showed within the month (note added in proof, 16 May) and as Bohr argued; the
+    measured number is not affected by the reading.

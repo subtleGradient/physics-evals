@@ -1,0 +1,51 @@
+id: quantum/quantum-hall-universality
+title: Is the quantised Hall resistance the same in graphene and in gallium arsenide? (Janssen et al. 2012)
+question: >
+  Two devices of different materials, each holding a two-dimensional electron gas, are each set on a Hall
+  plateau and their Hall resistances are compared with a cryogenic current comparator.  By what fraction
+  does the Hall resistance of device A exceed that of device B?
+observable: hall.plateau_resistance_difference
+era: modern
+era_note: a precision test of 2012 of the universality of an effect discovered in 1980.
+inputs:
+  material_a: the material of device A (a label)
+  material_b: the material of device B (a label)
+  plateau_index_a: number of the plateau on which device A sits
+  plateau_index_ratio_b_over_a: plateau number of device B divided by that of device A (1 in the experiment)
+outputs:
+  relative_resistance_difference:
+    unit: "1"
+    meaning: "[R_H(A) - R_H(B)] / R_H(A)"
+    prior: {kind: uniform, lo: -1.0e-6, hi: 1.0e-6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    A null test.  The prior is about the accuracy to which graphene had been compared before this experiment
+    (parts in 10^7, the paper's introduction).
+probes:
+  null_handle: plateau_index_ratio_b_over_a
+  jitter: {inputs: [plateau_index_ratio_b_over_a], rel: 0.001, cases: 1}
+probes_note: >
+  Zero is the cheapest answer.  The handle is the ratio of the two plateau numbers: a theory that derives the
+  equality from a resistance inversely proportional to the plateau number must answer 1 - 1/ratio when the
+  ratio is moved off 1.  A constant zero is flagged asserted-null.
+data:
+  - path: data/quantum-lab/quantum_hall.yaml
+    sha256: f713048560ce504996f248bc1dd19170eb9d1a3e0c0f2b3f45b1589d57876d23
+    source: typed from arXiv:1202.2985v1, Sec. 7 (page 24) and the caption of Fig. 10 (page 19); quotations in the file
+    cite: T. J. B. M. Janssen, J. M. Williams, N. E. Fletcher, R. Goebel, A. Tzalenchuk, R. Yakimova, S. Lara-Avila, S. Kubatkin and V. I. Fal'ko, Metrologia 49, 294 (2012)
+theory_laden:
+  - "The paper defines the difference over R_K/2, the nominal resistance of plateau 2, and the question over R_H(A).
+    The two differ by a relative 1e-10 of a number that is itself 1e-10."
+  - "The result is a weighted mean over several currents, contact pairs, two GaAs devices and one graphene device
+    (the authors' Fig. 13), with their type-B uncertainty added; one number, one case."
+  - "The comparator assumes that a ratio of currents set by a ratio of turns is exact, and the devices are taken to
+    be fully quantised because the longitudinal resistance was checked to vanish; both are in the authors' budget."
+  - "Charge carriers in graphene obey a different wave equation from those in GaAs (the plateaus sit at other
+    filling factors).  The eval asks only whether plateau 2 has the same resistance in both."
+status_quo_note: >
+  Zero: the plateau resistance h/(i e^2) holds no property of the material.  Measured (-4.7 +- 8.7)e-11.  The eval
+  favours the status quo by existing; it is the place where a theory in which the charge or the quantum of action
+  depends on the host material would fail.  No row in the repository is such a theory.
+selected_for: [status-quo]

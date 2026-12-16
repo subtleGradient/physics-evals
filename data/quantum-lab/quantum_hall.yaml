@@ -1,0 +1,31 @@
+# K. von Klitzing, "Quantum Hall effect: discovery and application" (thirty years), arXiv:1102.5250, Table 1 (PDF page 2),
+# and T. J. B. M. Janssen et al., "Precision comparison of the quantum Hall effect in graphene and gallium arsenide",
+# arXiv:1202.2985 (Metrologia 49, 294 (2012)), Sec. 7 (PDF page 24).  Typed from the PDF text.
+von_klitzing2011:
+  source_file: 12_arxiv-tabletop-classic-experiments/quantum-hall/QHE-thirty-years_von-Klitzing_1102.5250.pdf
+  page: 2
+  table: "Table 1: Summary of high precision data for the quantized Hall resistance until 1988"
+  note: >
+    Each row is the laboratory's value of the quantised Hall resistance expressed for the first plateau
+    (R_H times the plateau number), in the SI ohm as each laboratory realised it at the time.  The table
+    does not say which plateau or which material each laboratory used.  The caption prints the adopted
+    value as 25818.807, a misprint of the 25 812.80700 in the last row.
+  rows:
+    - {laboratory: "PRL 45, 494 (1980)", ohm: {value: 25812.68, printed: "25 812.68 (8)"}, sigma_ohm: 0.08}
+    - {laboratory: "BIPM (France)", ohm: {value: 25812.809, printed: "25 812.809 (3)"}, sigma_ohm: 0.003}
+    - {laboratory: "PTB (Germany)", ohm: {value: 25812.802, printed: "25 812.802 (3)"}, sigma_ohm: 0.003}
+    - {laboratory: "ETL (Japan)", ohm: {value: 25812.804, printed: "25 812.804 (8)"}, sigma_ohm: 0.008}
+    - {laboratory: "VSL (The Netherlands)", ohm: {value: 25812.802, printed: "25 812.802 (5)"}, sigma_ohm: 0.005}
+    - {laboratory: "NRC (Canada)", ohm: {value: 25812.814, printed: "25 812.814 (6)"}, sigma_ohm: 0.006}
+    - {laboratory: "EAM (Switzerland)", ohm: {value: 25812.809, printed: "25 812.809 (4)"}, sigma_ohm: 0.004}
+    - {laboratory: "NBS (USA)", ohm: {value: 25812.810, printed: "25 812.810 (2)"}, sigma_ohm: 0.002}
+    - {laboratory: "NPL (UK)", ohm: {value: 25812.811, printed: "25 812.811 (2)"}, sigma_ohm: 0.002}
+  conventional_1990_ohm: {value: 25812.807, printed: "25 812.80700"}
+janssen2012:
+  source_file: 12_arxiv-tabletop-classic-experiments/quantum-hall/graphene-vs-GaAs-comparison_Janssen_1202.2985.pdf
+  page: 24
+  definition: {value: "[R_H(GaAs/AlGaAs) - R_H(graphene)] / (R_K/2)", printed: "= [RH (GaAs/AlGaAs) − RH (Graphene)]/(RK /2)"}
+  plateau: {value: 2, printed: "graphene against GaAs/AlGaAs heterostructure at ν = 2", page: 19}
+  difference: {value: -4.7e-11, printed: "(−4.7 ± 8.6) × 10−11"}
+  statistical_sigma: {value: 8.6e-11, printed: "(−4.7 ± 8.6) × 10−11"}
+  combined_sigma: {value: 8.7e-11, printed: "8.7 × 10−11 as a final combined uncertainty"}

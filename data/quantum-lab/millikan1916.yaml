@@ -1,0 +1,29 @@
+# R. A. Millikan, "A direct photoelectric determination of Planck's h", Phys. Rev. 7, 355 (1916).
+# Typed from the supplied OCR text and read again on the page images (PDF pages 94 and 95 = journal pages 374 and 375).
+# The OCR dropped several decimal points in Table II ("414" for 4.14); the values below are those of the page image.
+source_file: 13_archive-org-original-classic-papers/1916_Millikan_photoelectric-h_PhysRev-7-355_full-issue_ocr.txt
+pdf: 13_archive-org-original-classic-papers/1916_Millikan_photoelectric-h_PhysRev-7-355_full-issue.pdf
+sodium_figure_5:
+  journal_page: 374
+  pdf_page: 94
+  lines_angstrom: {value: [5461, 4339, 4047, 3651, 3125], printed: "lines 5,461, 4,339, 4,047, 3,651 and 3,125"}
+  slope_volt_per_hz: {value: 4.124e-15, printed: "volt-frequencies is 4.124 X", note: "the exponent is lost in the OCR; 10^-15 as in Table II and on the page image"}
+  slope_max_uncertainty_fraction: {value: 0.005, printed: "about I in 200 or 0.5 per cent"}
+sodium_table_2:
+  journal_page: 375
+  pdf_page: 95
+  reference_line_angstrom: {value: 5461, printed: "with 5,461"}
+  unit: "slope in volt-frequencies, 1e-15 V/Hz"
+  rows:   # wave-length compared with 5461, slope; OCR string as found (decimal points restored from the image)
+    - {line_angstrom: 3126, slope_1e15: {value: 4.11, printed: "3,126 4.11"}}
+    - {line_angstrom: 3650, slope_1e15: {value: 4.14, printed: "3,650 414", ocr_garbled: true}}
+    - {line_angstrom: 3126, slope_1e15: {value: 4.10, printed: "3,126 410", ocr_garbled: true}}
+    - {line_angstrom: 3650, slope_1e15: {value: 4.12, printed: "3,650 412", ocr_garbled: true}}
+    - {line_angstrom: 3126, slope_1e15: {value: 4.24, printed: "3,126 4.24"}}
+    - {line_angstrom: 4047, slope_1e15: {value: 3.98, printed: "4,047 3.98"}}
+    - {line_angstrom: 2535, slope_1e15: {value: 4.04, printed: "2,535 404", ocr_garbled: true}}
+    - {line_angstrom: 3126, slope_1e15: {value: 4.24, printed: "3,126 4.24"}}
+    - {line_angstrom: 4047, slope_1e15: {value: 4.21, printed: "4,047 4.21"}}
+  mean_1e15: {value: 4.131, printed: "4.131"}
+  uncertainty_range_fraction: {value: [0.01, 0.04], printed: "range from I per cent. to 4 per cent.", in_words: true, note: "the OCR reads the figure 1 as the letter I"}
+  adopted_mean_1e15: {value: 4.128, printed: "namely 4.128 X"}

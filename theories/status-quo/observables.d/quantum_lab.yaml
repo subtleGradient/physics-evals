@@ -1,0 +1,33 @@
+# The quantum-era laboratory (evals/quantum, single-particle experiments): light quanta, matter waves, discrete
+# levels with space quantisation, spin.  Owner: pk-interference.  No parameters.
+constants: [h, c, e, m_e, alpha]
+observables:
+  photon.scattered_wavelength_shift:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["light quantum with energy h nu and momentum h/lambda", "conservation of energy and momentum", "relativistic energy of the electron"]
+    note: (h / m c)(1 - cos theta); electron free and at rest
+  photoelectric.stopping_potential_difference:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["light quantum with energy h nu", "one quantum is absorbed by one electron (Einstein 1905)"]
+    note: (h/e)(nu_high - nu_low); work function and contact potentials cancel in the difference
+  hall.quantized_resistance:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["Landau levels of electrons in two dimensions", "gauge invariance (Laughlin 1981)"]
+    note: h / (i e^2); the chain from Landau levels to the exact integer is the textbook argument and is not redone in code
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["h / (i e^2) holds no property of the material"]
+  atom.beam_magnetic_deflection:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["2J + 1 states along a field", "Lande g-factor in Russell-Saunders coupling", "electron spin g = 2 (1 + alpha / 2 pi)"]
+    note: number of beams 2J + 1; repelled component g_J m_J Bohr magnetons
+  electron.inelastic_collision_spacing:
+    status: derived
+    module: modules/quantum_lab.py
+    from: ["discrete atomic levels", "Bohr's frequency condition E = h c / lambda"]
+    note: h c / (e lambda) for the level reached by the resonance line; the gain over a mean free path is not computed

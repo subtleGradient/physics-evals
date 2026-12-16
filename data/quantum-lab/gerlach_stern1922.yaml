@@ -1,0 +1,34 @@
+# W. Gerlach and O. Stern, "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld", Z. Phys. 9, 349 (1922),
+# and "Das magnetische Moment des Silberatoms", Z. Phys. 9, 353 (1922).  Typed from the supplied OCR text; the table
+# was read on the page image (PDF page 362 = journal page 354): the OCR lost the subscript digits and garbled row II.
+source_file: 13_archive-org-original-classic-papers/1922_Gerlach-Stern_ZPhys-vol9_full-volume_ocr.txt
+pdf: 13_archive-org-original-classic-papers/1922_Gerlach-Stern_ZPhys-vol9_full-volume.pdf
+ground_level_of_silver:   # an input of the eval, not a result of Gerlach and Stern
+  source_file: 12_arxiv-tabletop-classic-experiments/stern-gerlach/SG-history_Pakvasa_1805.09412.pdf
+  page: 4
+  orbital_l: {value: 0, printed: "one electron in the outer shell had zero orbital angular momentum", in_words: true}
+  spin_s: {value: 0.5, printed: "due to the spin of the single electron", in_words: true}
+  total_j: 0.5     # L = 0 and S = 1/2 leave J = 1/2
+splitting:
+  source_file: 13_archive-org-original-classic-papers/1922_Gerlach-Stern_ZPhys-vol9_full-volume_ocr.txt
+  journal_page: 351
+  pdf_page: 359
+  beams: {value: 2, printed: "erfolgt in zwei diskrete Strahlen", in_words: true, note: "'the splitting of the atomic beam in the magnetic field is into two discrete beams'"}
+  undeflected: {value: 0, printed: "gelenkten Atome nachweisbar", note: "'no undeflected atoms are detectable'"}
+moment:
+  source_file: 13_archive-org-original-classic-papers/1922_Gerlach-Stern_ZPhys-vol9_full-volume_ocr.txt
+  journal_page: 354
+  pdf_page: 362
+  table: "Aufnahme; Entfernung des unabgelenkten Strahles von der Schneide; Mittlere Ablenkung des abgestossenen Strahles, beob. and ber."
+  note: >
+    'ber.' is the deflection computed for one Bohr magneton ('unter Zugrundelegung des Bohrschen Magnetons von
+    5600', gauss cm per mole) from the measured field gradient, with the root-mean-square speed of the atoms
+    taken with the factor 7 between the thermal 6 and the beam's 8 (their words).  The third figure of each
+    number is printed as a subscript (an uncertain digit).
+  rows:
+    - {photograph: I, distance_from_edge_mm: {value: 0.32, printed: "0,32 mm"},
+       observed_mm: {value: 0.103, printed: "0,103 mm"}, calculated_one_bohr_magneton_mm: {value: 0.111, printed: "0,11, mm", ocr_garbled: true}}
+    - {photograph: II, distance_from_edge_mm: {value: 0.21, printed: "0.21 O15", ocr_garbled: true},
+       observed_mm: {value: 0.15, printed: "0.21 O15", ocr_garbled: true}, calculated_one_bohr_magneton_mm: {value: 0.145, printed: "0,14, ,", ocr_garbled: true}}
+  error_limit_fraction: {value: 0.10, printed: "auf etwa 10 Proz", note: "'we estimate the limit of error at about 10 per cent', journal page 355"}
+  conclusion: {value: 1, printed: "Bohrsches Magneton ist", in_words: true, note: "'the magnetic moment of the normal silver atom in the gas is one Bohr magneton'"}

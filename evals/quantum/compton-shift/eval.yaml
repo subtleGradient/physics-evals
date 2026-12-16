@@ -1,0 +1,60 @@
+id: quantum/compton-shift
+title: Change of wave-length of X-rays and gamma-rays scattered by light elements (Compton 1923)
+question: >
+  Radiation of a given wave-length falls on a light element (graphite, paraffin, aluminium, iron), whose outer
+  electrons are nearly free.  The radiation scattered at a given angle to the incident beam is analysed.  By how
+  much is its wave-length longer than that of the incident radiation?
+observable: photon.scattered_wavelength_shift
+era: einstein
+era_note: the measurement that made physicists accept the light quantum (1923); the data are Compton's own.
+counts: false
+counts_note: >
+  Compton printed no uncertainties.  The errors are ours, chosen from how the numbers were obtained and stated
+  in the README before any theory was run; such an eval is shown and not summed (docs/SESSION3_CONVENTIONS.md).
+  It becomes a counted eval when a spectrometer measurement of the shift against angle with published errors is
+  in the data (Compton's later paper with the three angles on the molybdenum line is not in the upload).
+inputs:
+  incident_wavelength_m: wave-length of the incident radiation, metres
+  scattering_angle_deg: angle between the incident and the analysed scattered beam, degrees
+outputs:
+  wavelength_shift_m:
+    unit: m
+    meaning: wave-length of the scattered radiation minus that of the incident radiation (the shifted line, where there are two)
+    prior: {kind: loguniform, lo: 1.0e-14, hi: 1.0e-10}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours, so the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up
+    to 4, FAIL beyond.  Logarithmic prior; an answer of zero (no shift) is placed at the bottom of the scale.
+probes:
+  jitter: {inputs: [scattering_angle_deg, incident_wavelength_m], rel: 0.001, cases: 4}
+probes_note: >
+  Both inputs are jittered and a theory is flagged only if it responds to neither.  The quantum answer does not
+  depend on the incident wave-length, which is the point of the experiment.  A theory that says "no shift"
+  responds to nothing and is flagged insensitive; that flag is correct and is part of the record.
+data:
+  - path: data/quantum-lab/compton1923.yaml
+    sha256: 46fe831672dea3540a62a912b91c5f7bc196dc5d48413495687a38670b157a0f
+    source: typed from the OCR text of Phys. Rev. 21, 483 (1923), journal pages 495-496, and read again on the page images; quotations in the file
+    cite: A. H. Compton, Phys. Rev. 21, 483 (1923)
+theory_laden:
+  - "No printed errors.  Ours: 0.003 A on the shift of the molybdenum line (the two line positions are printed
+    to 0.001 A; in Compton's Fig. 4 the shift is a fraction of the width of either line), and
+    15 per cent of the scattered wave-length for the gamma rays."
+  - "The gamma-ray wave-lengths are not spectrometer readings.  Compton measured how strongly lead absorbs the rays
+    scattered at each angle and turned the absorption coefficient into a wave-length by extrapolating a law
+    (photoelectric absorption proportional to the cube of the wave-length) from 0.122 A down to 0.02 A, with his
+    own estimate of the part due to scattering.  The estimate of that part uses his scattering theory.  The
+    three gamma cases are therefore weak and share one systematic; they show the trend with angle."
+  - "The gamma rays of radium C are not one line; 0.022 A is an effective wave-length."
+  - "The scattered beam also holds an unshifted line (scattering by electrons bound tightly enough that the whole
+    atom recoils).  The question asks for the shifted one."
+  - "Electrons are treated by the questioner as free and at rest; binding and motion broaden the shifted line and
+    do not move it at this precision."
+status_quo_note: >
+  A quantum of energy hc/lambda and momentum h/lambda scattering from a free electron at rest: the shift is
+  (h / m c)(1 - cos theta), 0.0243 A at 90 degrees, whatever the incident wave-length.  A classical wave is
+  scattered without change of wave-length (Thomson).  The eval favours the light quantum by existing: it is
+  the experiment that was designed to decide for it, and it was selected for that reason.
+selected_for: [status-quo, classical-wave-light]

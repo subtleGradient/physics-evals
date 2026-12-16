@@ -1,0 +1,46 @@
+id: quantum/franck-hertz
+title: Spacing of the current maxima for electrons in mercury vapour (Franck and Hertz 1914)
+question: >
+  Electrons from a hot wire are accelerated through a vapour of atoms towards a grid and must then climb a small
+  retarding potential to reach a collector.  As the accelerating potential is raised, the collector current
+  rises and falls periodically.  The vapour absorbs and emits light most strongly at one ultraviolet wave-length,
+  its resonance line.  How many volts apart are successive maxima of the current?
+observable: electron.inelastic_collision_spacing
+era: einstein
+era_note: the first direct evidence for discrete energy levels of atoms (1914), read with Bohr's frequency condition.
+inputs:
+  resonance_wavelength_m: wave-length of the resonance line of the vapour, metres (253.6 nm for mercury, as Franck and Hertz give it)
+outputs:
+  current_maxima_spacing_v:
+    unit: V
+    meaning: difference in accelerating potential between neighbouring maxima of the collector current
+    prior: {kind: loguniform, lo: 0.1, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [resonance_wavelength_m], rel: 0.001, cases: 1}
+data:
+  - path: data/quantum-lab/franck_hertz1914.yaml
+    sha256: f1107f3c8cc2e2a065e14a08c9887f09d2e73f198bbef942e0596f9b997a21d2
+    source: typed from the OCR text of Verh. Dtsch. Phys. Ges. 16 (1914), journal pages 463 and 467, and read on the page image; quotations in the file
+    cite: J. Franck and G. Hertz, Verh. Dtsch. Phys. Ges. 16, 457 (1914)
+theory_laden:
+  - "One number.  'The values of the distance between two neighbouring maxima all lie between 4.8 and 5.0 volts,
+    so that we take 4.9 volts as the right value.'  Target 4.9 V; error 0.1 V, half the printed range, taken as
+    one standard deviation (the authors give a range that holds every value, which is wider than one sigma)."
+  - "The question names the resonance line and so tells the theory which transition matters.  Mercury has a level
+    0.22 eV lower (6s6p 3P0 at 4.667 eV under 3P1 at 4.886 eV in the NIST level list of the upload) and others above; why the maxima follow the
+    resonance level is part of the modern account and is not asked.  Franck and Hertz themselves read 4.9 V as
+    the ionisation potential in this paper."
+  - "From memory, unchecked (no source in the upload says it): in modern tubes the spacing grows slowly with
+    the order of the maximum, because an electron gains some energy over a mean free path before it collides.
+    The 1914 range of 0.2 V covers the maxima Franck and Hertz saw; a tube measured to 0.01 V would need
+    the mean free path as an input."
+  - "The wave-length is the authors' value in air."
+status_quo_note: >
+  An atom takes energy from an electron only in the amount that lifts it to an excited level; the level that
+  the resonance line connects to the ground level lies hc/lambda above it, so the maxima are hc/(e lambda)
+  apart, 4.89 V for 253.6 nm.  A classical atom takes any amount, and an elastic collision with a heavy atom
+  takes almost none: no periodic structure.  The eval favours quantised levels by existing.
+selected_for: [status-quo, classical-particle]
