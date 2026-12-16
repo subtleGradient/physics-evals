@@ -67,8 +67,9 @@ counts and fails. Both are named under `selected_for`.
 
 - One number; no holdout; the spectrum itself is a figure.
 - The two-sided score of a one-sided datum, as said above.
-- The eval lists three sectors (quantum, gravity, electromagnetism) because the model tested needs G, e and a
-  quantum spread in one formula. The status quo's zero is not such a calculation.
+- The eval is filed under one sector, quantum: the answer zero follows from unitary quantum mechanics alone. The
+  model tested needs G, e and a quantum spread in one formula, so its FAIL is the failure of one attempt to join
+  gravity to quantum theory; a pass by a theory that answers zero is not a two-sector calculation.
 - Continuous spontaneous localization (CSL) also predicts a 1/E spectrum. The review on this machine
   (arXiv:1204.4325, Eq. 225) prints the rate for a free charge only, and prints it without the factor 1/r_C²
   that dimensions require. The rows `csl` and `csl-adler` apply it to nuclei as single charges Ze, which is

@@ -81,8 +81,10 @@ status_quo_note: >
   states and emit nothing; all counts are radioactivity and cosmic rays.  The answer is zero, which sits
   2.1 sigma below the target because the simulated background is incomplete (see theory_laden).
 year: 2015
-sectors: [quantum, gravity, electromagnetism]
+sectors: [quantum]
 sectors_note: >
-  The model this experiment was built to test needs all three in one formula: the rate is proportional to
-  G e^2 and to a quantum spread of the mass density.  The status quo's answer (zero) needs only quantum
-  mechanics and electromagnetism.  A pass here by a theory that answers zero is not a multi-sector calculation.
+  Filed under the sectors of the calculation of the answer, not of the rival under test (lead's ruling):
+  zero follows from unitary quantum mechanics alone.  The model this experiment was built to test needs
+  gravity, electromagnetism and a quantum collapse in one formula: its rate is proportional to G e^2 and to
+  a quantum spread of the mass density.  A pass here by a theory that answers zero is not a two-sector
+  calculation; a FAIL of the Diosi-Penrose row is the failure of one attempt to join gravity to quantum theory.

@@ -78,6 +78,8 @@ claims:
   entanglement_note: "our reading: entangled states evolve as in quantum theory until the noise localizes one branch"
   unseen:
     - {name: "a classical noise field filling space, which localizes wave functions and shakes all matter (pp.47-48)", share_of_energy_budget: null}
+  energy_budget: not addressed
+  energy_budget_note: "the review gives the noise field no energy density; the model says nothing about the content of the universe (it suggests a cosmological origin of the field, p.52, without a number)"
   untested_predictions:
     - "Interference of molecules heavier than about 1e5 daltons is lost (Table I caption, p.131): decided by matter-wave interferometry at that mass"
     - "Spontaneous radiation from matter at nine orders of magnitude above the standard model's rate: TESTED, quantum/collapse-radiation-gran-sasso (FAIL for white noise); with a noise cut off below about 1e18 per second the prediction disappears (p.112) and the test says nothing"

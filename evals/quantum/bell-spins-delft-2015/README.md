@@ -1,5 +1,9 @@
 # quantum/bell-spins-delft-2015
 
+**This eval separates nothing at three sigma.** Quantum theory and a local model on the CHSH bound both pass
+it; the experiment's own p-value against local realism is 0.039. The pass of `local-hidden-variables` here is
+real. Read it as the record of the first loophole-free experiment, not as a test that ranks.
+
 **What is asked.** The four spin correlators of the Delft 2015 Bell test: two electron spins in diamonds
 1.3 km apart, heralded into the singlet state, each read out along one of two directions chosen at random.
 The existing observable `bell.correlations`; one case, four numbers.
