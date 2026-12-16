@@ -7,7 +7,7 @@ question: >
 observable: planet.flattening_from_rotation
 era: newton
 era_note: "the figure of a rotating, gravitating fluid body (Principia 1687; Pound's measurements of 1719 are in the third edition of 1726)"
-selected_for: [status-quo]
+selected_for: [status-quo, newton]
 inputs:
   rotation_period_s: time of one turn of the planet with respect to the stars, seconds
   satellite_period_s: sidereal period of a small satellite on a nearly circular orbit, seconds
@@ -27,7 +27,7 @@ probes_note: >
   means more flattening).  Three invented planets are asked as well.
 data:
   - path: data/hist2-principia/jupiter_figure.yaml
-    sha256: b679ced7e9e3627feeb6e6f86690ca0f0eebc3d0e455ef814ce5623e0c0c537f
+    sha256: c520b6a76435bfb11a2a5f4fec48add9f23b8abc5ce8b4e1ac8a24fb8fcc9985
     source: typed from the Project Gutenberg HTML of Motte's translation (ebook 76404), Book III, Proposition XIX; checked by data/hist2-principia/check_typed_numbers.py
     cite: I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd edition (1726), translated by A. Motte (1729)
   - path: data/hist-principia/book3.yaml
@@ -58,6 +58,12 @@ theory_laden:
     / (distance in radii)^3 by the third law, and for a slowly turning body the flattening is proportional to
     it in every theory of a gravitating fluid.  A theory in which the flattening is not proportional to that
     ratio would be scored with an input error that is not its own."
+  - "The data leave the interior free (added on the reviewer's finding, a minute after the first answers): the
+    target accepts any coefficient flattening / m from 0.53 to 0.85 at three standard deviations, and theories of
+    a gravitating fluid can say anything from 0.50 to 1.25.  A row that picks a density law rather than computing
+    the equation of state is choosing a number in that range with the answer in view; its cell must say
+    'postulated'.  Three typed numbers that only the row 'newton' uses were appended to the data file after the
+    red commit (the file's hash changed; no number of the target or the inputs did)."
   - "Cassini's observation of 1691 ('greater by about a fifteenth part', a flattening of 1/16 = 0.0625) is
     printed in the same place without replicates.  It is not in the target; the README gives the verdicts
     with it as a fifth value."

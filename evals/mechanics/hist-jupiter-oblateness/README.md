@@ -38,22 +38,48 @@ The inputs give a ratio of centrifugal force to gravity at the equator of 0.112.
 
 The eval is counted: both terms come from replicates printed in the source.
 
-## Results (2026-12-15, first run)
+## The data leave the interior free (reviewer audit-3, on the red commit)
 
-| row | how the interior is described | flattening | distance from 0.0753 ± 0.0059 (scored on the logarithmic scale of the prior) |
+The inputs give m = 0.1116, and the target accepts any coefficient f/m from 0.53 to 0.85 at three standard
+deviations. Theories of a gravitating fluid can say anything from 0.50 (all the mass at the centre) to 1.25
+(uniform density). The question does not say what the planet is made of. A row that computes the equation of
+state of the planet's matter answers a two-sector question; a row that picks a density law is choosing a
+number in [0.5, 1.25] with the answer in view. The status quo here does the second: its interior (pressure ∝
+density², a cold planet of hydrogen and helium) is **postulated**, and its cell is marked `selected`. This
+paragraph was asked for before any theory answered; it was written a minute after the first answers were
+committed, and nothing in the eval was changed by it.
+
+## Results (2026-12-15)
+
+Scored on the logarithmic scale of the prior, against 0.0753 ± 0.0059 (7.8 %).
+
+| row | how the interior is described | flattening | distance |
 |---|---|---|---|
-| status-quo | pressure ∝ density² (postulated), figure derived to first order: f = 15 m/(2π²) | 0.0848 ± 0.0095 (its own truncation error, not used in the score) | 1.5 σ, PASS |
-| newton | uniform fluid, as the *Principia* supposes: excess (5/4) m of the polar diameter | 0.1224 | 6.2 σ, FAIL |
+| status-quo | pressure ∝ density² (postulated); figure derived to first order, f = 15 m/(2π²) = 0.76 m | 0.0848 (± 0.0095, its own truncation error, not used in the score) | 1.5 σ above, PASS |
+| newton | uniform fluid, **as Newton printed it**: by proportion from the Earth with his own density of Jupiter (diameters as 10⅓ to 9⅓) | 0.0969 | 3.2 σ above, TENSION (3.7 σ on a linear scale) |
 | every other row | | | out of scope |
 
-Not rows, for orientation: Newton's printed figure for a uniform Jupiter (he uses a density from another
-proposition, which amounts to a satellite distance near 26.8 radii) is 0.0968, 3.2 σ on the same scale; all the
-mass at the centre would give m/2 = 0.056, 3.8 σ below. Pound's nights sit between the two extremes, where a
-planet that grows denser inward should be.
+Not rows, not scored, for orientation:
 
-The status quo's cell is `postulated`: the equation of state of the interior is adopted, not derived, and its
-stated uncertainty covers only the truncation at first order in the rotation. Newton's FAIL is the failure of
-the supposition of uniform density, which the *Principia* itself flags; it is not a failure of the inverse-square law.
+| what | flattening | distance |
+|---|---|---|
+| the uniform fluid with this eval's satellite input (m = 0.1116): (5/4) m read as the flattening | 0.140 | 7.9 σ (10.9 on a linear scale) |
+| the same read as the excess over the polar diameter | 0.122 | 6.2 σ |
+| all the mass at the centre, m/2 | 0.056 | 3.8 σ below |
+| **status quo with the modern satellite distance** (about 26.3 radii, from memory, unchecked; m = 0.089) | 0.068 | 1.3 σ **below** |
+| uniform fluid with that distance, (5/4) m | 0.112 | 5.1 σ |
+
+The fourth line matters: the bias of the seventeenth-century distances is larger than the error of the eval
+and moves every prediction by a fifth. The status quo's answer goes from 1.5 σ above Pound to 1.3 σ below; no
+verdict flips. Newton's printed figure misses Pound by 3 to 4 σ, not by 6 to 11: he used a density of Jupiter
+from another proposition (equivalent to a satellite near 26.8 radii), and the first run of this eval, in
+which the `newton` row was given the uniform-fluid formula with the eval's inputs (0.122, FAIL at 6.2 σ),
+overstated how badly he missed. On the reviewer's ruling the row now answers what Newton printed; it does not
+move with the satellite inputs and is flagged for that.
+
+Newton's TENSION is the failure of the supposition of uniform density, which the *Principia* itself flags
+("if its body be denser ... its diameters may be to each other as 12 to 11, or 13 to 12, or perhaps as 14 to
+13"); it is not a failure of the inverse-square law.
 
 ## Who is favoured by its existing
 
@@ -66,11 +92,9 @@ fluid and fail, or decline.
 ## Known weaknesses
 
 - One case, one planet.
-- **A bias common to the four observers is not in the error.** The satellite distances are in semi-diameters
-  of a disc that seventeenth-century telescopes enlarged. If the true distance is larger than 24.4 radii (from
-  memory, unchecked: the modern value is near 26), every theory's prediction falls by the cube of the ratio,
-  about a fifth. That would move a centrally condensed planet from above Pound's value to below it, and
-  would not rescue the uniform one.
+- **A bias common to the four observers is not in the error**, and it is larger than the error: see the
+  second table of the results. The satellite distances are in semi-diameters of a disc that
+  seventeenth-century telescopes enlarged.
 - Pound's ratio is taken as it stands; an enlargement common to both diameters would make the true flattening
   larger than the measured one.
 - Cassini's "about a fifteenth part" (1691) is left out of the target because it has no replicates. With it

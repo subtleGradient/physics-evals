@@ -3,6 +3,9 @@ observables:
   planet.flattening_from_rotation:
     status: derived
     module: modules/eras2_mechanics.py
-    from: ["inverse-square attraction", "a fluid planet of uniform density in equilibrium under gravity and centrifugal force (Principia, Book III, Prop. XIX)"]
-    approximation: first order in the ratio of centrifugal force to gravity
-    note: excess of the equatorial diameter (5/4) m of the polar one; uniform density is the Principia's stated supposition
+    from: ["inverse-square attraction", "a fluid planet of uniform density in equilibrium under gravity and centrifugal force (Principia, Book III, Prop. XIX)", "Newton's density of Jupiter (Prop. VIII), typed from the text"]
+    approximation: first order in the ratio of centrifugal force to gravity, by proportion from Newton's figure of the Earth
+    note: >
+      answers what Newton printed (diameters as 10 1/3 to 9 1/3, a flattening of 0.097); uses Newton's own density of
+      Jupiter and ignores the satellite inputs of the question, with which the same uniform fluid gives 0.122 (0.140 as
+      an excess over the polar diameter)
