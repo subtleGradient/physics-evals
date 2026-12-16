@@ -6,8 +6,9 @@ often does the μ⁻ continue in the direction of the incoming e⁻ than go back
 **Why this eval.** A muon pair made by one photon has a forward–backward symmetric distribution.
 The measured asymmetry, about +0.55, is the interference of the photon's amplitude with the Z's:
 one calculation needs the electromagnetic and the weak interaction together. Below the Z the same
-interference is negative (−9% at 34 GeV, where it was first seen at PETRA); the owner's upload has
-that TASSO record, but its table holds only fitted couplings, so the eval uses the LEP 2 energies.
+tree-level formula gives a negative asymmetry (−9% at 34 GeV; from memory, that is where it was
+first seen, at PETRA). The owner's upload has a TASSO record of 1982, but its table holds only
+fitted couplings, so the eval uses the LEP 2 energies.
 
 **Data.** OPAL 2004, HEPData Table 8, the sample with s′/s > 0.7225, seven energies; mean energies
 from Table 1. Copied unmodified ([`data/hepdata-lep2-muon-pairs/`](../../../data/hepdata-lep2-muon-pairs/)).
@@ -27,4 +28,13 @@ photon along the beam. See `eval.yaml`.
 measures one number (the asymmetry near 200 GeV) seven times. The asymmetry's strong energy
 dependence around the Z, which would test more, needs a treatment of initial-state radiation.
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs; the eval was committed before any row answered).**
+
+| row | A_FB at 188.6 … 206.6 GeV | verdict | closeness |
+|---|---|---|---|
+| measured | 0.548, 0.341, 0.683, 0.637, 0.489, 0.512, 0.508 | | |
+| `status-quo` (tree-level γ and Z, no radiation) | 0.565 falling to 0.546 | PASS, χ²/dof 1.77 (7 points) | 86.7% |
+| `qed-one-photon-exchange` | 0 | FAIL, χ²/dof 91 | −6.2% |
+
+The status quo's χ² comes mostly from two points (191.6 GeV low by 1.9σ, 195.5 GeV high by 2.3σ);
+the scatter of the seven measurements about any smooth curve is of that size.
