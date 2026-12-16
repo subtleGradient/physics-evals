@@ -82,3 +82,8 @@ status_quo_note: >
   differences from measurement (parts in 10,000 for unmixed levels) come from relativistic and diamagnetic
   corrections and from mixing with other configurations; the full calculation is a relativistic many-electron
   one.
+counts: false
+counts_note: >
+  The source prints the g-factors without errors; the error used here (one unit of the last printed digit)
+  is invented, and with it no row can pass.  Shown for the ranking by closeness; not counted until measured
+  errors are supplied.  (Set by the lead at integration.)
