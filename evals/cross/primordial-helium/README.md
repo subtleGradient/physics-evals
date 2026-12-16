@@ -72,7 +72,18 @@ and most of that 2.6 per cent is the fusion rate, which is bracketed over two de
 is on this machine. The cell is therefore flagged approximate and is not a firm unqualified pass. A nuclear reaction
 network with measured rates would remove the flag; it is the largest thing missing here.
 
-**No rival row answers yet.** Three kinds of row could, and the eval was written to receive them:
+**Registered before the run: strained-spacetime.** The row [strained-spacetime](../../../theories/strained-spacetime/)
+(built in this repository from Tartaglia and Radicella's elastic space-time) gains on the distance ladder through an early
+radiation-like elastic energy worth about 1.2 extra neutrino families, and already fails cosmology/planck2018-radiation-density
+for it. The same energy speeds up the expansion in the first minutes. Expected, written before its helium module was run:
+the sign is more helium; the size is the status quo's response to one more family (+0.0125) times 1.18, about +0.015, so
+about 0.258 against the status quo's 0.2436; that is about 2.5 σ above the target of 0.2486 ± 0.0039, inside the 3 σ
+rule: a tension, not a failure. Helium is too coarsely measured to reject one extra family. Two things to read with
+the cell: the module it borrows sits 1.3 per cent below the professional codes, so a professional calculation of this
+row would land near 0.262 (3.4 σ); and of the three analyses the highest (Izotov et al., 0.2551) would favour this row
+over the status quo.
+
+**Rows that decline, with the reason.** Three kinds of row could answer, and the eval was written to receive them:
 
 - The coasting universes (`milne`, `dirac-milne`, `rh-ct`). The paper behind `dirac-milne` (arXiv:1110.3054, Sec. 4.1
   and Eq. 11, PDF page 5) computes helium in a linearly expanding universe and states that the observed abundance

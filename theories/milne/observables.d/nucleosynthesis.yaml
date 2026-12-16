@@ -1,0 +1,10 @@
+# Additive fragment, helper pk-cross, session 3 (eval cross/primordial-helium): declined, with the reason.
+observables:
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/nucleosynthesis.py
+    note: >
+      out of scope: the coasting expansion is the row's own, but the helium it makes is decided by slow nuclear
+      reactions that need measured rates (not on this machine); the status quo's module, which brackets one fast
+      fusion rate, cannot stand in.  Published calculations for linear expansion exist (cited in arXiv:1110.3054,
+      p.4) and none prints a number at the baryon density of the eval in a file on this machine.

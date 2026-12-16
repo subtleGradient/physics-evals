@@ -1,0 +1,29 @@
+# Additive fragment, helper pk-cross, session 3 (eval cross/primordial-helium), at the lead's request.
+# The expansion rate is the row's own; neutrons, protons, the weak rates and the deuteron are the status quo's (borrowed).
+constants: [G, hbar, c, k_B, eV, m_e, m_p, m_n, alpha, T_cmb]
+borrows:
+  status-quo:
+  - modules/nucleosynthesis.py
+parameters:
+  - name: dd_fusion_fraction_of_unitarity
+    value: 0.1
+    status: postulated
+    note: >
+      the status quo's bracket for the D + D fusion rate (see theories/status-quo/observables.d/nucleosynthesis.yaml),
+      taken over unchanged with the borrowed module; its range is in the stated uncertainty.
+observables:
+  cosmo.primordial_helium:
+    status: derived
+    stated: false
+    module: modules/helium.py
+    borrows: status-quo
+    from: ["the row's expansion law, H^2 = (3B/16)(1 - a^2)^2/a^4 + matter and radiation (arXiv:0903.4096 Eqs. 30, 32): early on the elastic term scales as radiation",
+           "matter minimally coupled (p.15): the weak rates, the pair plasma and the deuteron are the status quo's, integrated by its module (borrowed)"]
+    approximation: >
+      the status quo's integration with its bracketed fusion rate and Born-level weak rates (see that row); the
+      elastic energy is counted as a smooth radiation-like density, 1.18 neutrino families with the row's fitted
+      a0, Omega_m and H0.
+    note: >
+      Our inference: the authors compute no nucleosynthesis.  Out of sample: the row's three numbers are fitted to
+      distances and to the acoustic scale, not to any abundance.  Registered before the run (eval README): about
+      0.015 more helium than the status quo's module, near 0.258.

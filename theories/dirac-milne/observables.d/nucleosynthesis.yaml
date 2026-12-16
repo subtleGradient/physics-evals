@@ -1,0 +1,12 @@
+# Additive fragment, helper pk-cross, session 3 (eval cross/primordial-helium): declined, with the reason.
+observables:
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/nucleosynthesis.py
+    note: >
+      out of scope at the baryon density of the eval.  The authors compute helium in this universe with a reaction
+      network and FIT the baryon-to-photon ratio to it (arXiv:1110.3054, Eq. 11, p.5: 8.8e-9 to 9.6e-9; the
+      parameter baryon_to_photon of this manifest), about 15 times the density the eval hands out.  Helium is
+      therefore an input of the row, not a prediction; answering with the fitted density would restate the datum.
+      At the eval's density the paper prints no number (its Fig. 4 is a figure and is not read by eye), and the
+      network of measured reaction rates needed to compute it is not on this machine.
