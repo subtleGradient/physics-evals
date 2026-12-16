@@ -1,0 +1,10 @@
+# galaxies/wide-binaries.  Owner: th-gravity (session 3).  Additive: no parameter, no constant; a0 and nu are the row's.
+observables:
+  binary.gravity_boost:
+    status: postulated
+    module: modules/wide_binaries.py
+    from: ["the quasi-linear field equation div g = div[nu(g_N/a0) g_N] (QUMOND), adopted because the algebraic law has no external-field effect of its own", "first-order field of a point mass in a dominant uniform external field, averaged over a sphere: nu_e (1 + K_e/3) (derived in modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 37, PDF p.35)"]
+    note: >
+      about 1.36 at the Sun's place in the Galaxy with the row's exponential interpolating function; the limit of
+      a dominant external field, applied at the wide end of the samples, where the internal field is a
+      few tenths of the external one

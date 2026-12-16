@@ -12,5 +12,6 @@ scans; no OCR was involved.
 | short_range.yaml | Lee et al., arXiv:2002.11761v1; Kapner et al., arXiv:hep-ph/0611184v1 | gravity/inverse-square-short-range |
 | graviton_mass.yaml | LIGO–Virgo–KAGRA, arXiv:2112.06861 | dynamics/graviton-mass-bound |
 | wide_binaries.yaml | Chae, arXiv:2305.04613; Banik et al., arXiv:2311.03436v4 | galaxies/wide-binaries |
+| theory_coefficients.yaml | the source papers of seven theory rows (ADD, Randall–Sundrum, de Rham's review, Moffat, Skordis–Złośnik, Sakstein–Jain, Gümrükçüoğlu et al.) and Table 4 of Banik et al. | the manifests of those rows quote these numbers; `theories/mond/derivations/check_external_field.py` reads the table. No eval target comes from this file. |
 
 What was typed by the same context that wrote the evals; an independent reviewer re-reads it.

@@ -1,0 +1,91 @@
+name: add-large-extra-dimensions
+version: "0.1"
+kind: historical
+summary: >
+  Large extra dimensions (Arkani-Hamed, Dimopoulos and Dvali 1998): gravity is weak because it spreads into n
+  compact extra space dimensions of size R, while the particles of the Standard Model are stuck on a
+  four-dimensional wall; the only fundamental scale is the weak scale.  Declared here in the version the
+  paper itself calls "particularly exciting": n = 2 and a fundamental scale of 1 TeV, for which its Eq. (4)
+  gives R of a tenth of a millimetre to a millimetre, so that gravity changes from 1/r^2 to 1/r^4 just below
+  the distances measured in 1998.  That version is excluded by the Eot-Wash torsion balances
+  (gravity/inverse-square-short-range); with three or more dimensions or a scale of several TeV the
+  proposal escapes those experiments and is tested at colliders instead, which no eval here covers.
+command: [python3, main.py]
+constants: [c]
+borrows:
+  status-quo: [modules/gravity.py]
+parameters:
+  - name: n_extra_dimensions
+    value: 2
+    status: postulated
+    note: "number of large extra dimensions.  arXiv:hep-ph/9803315 PDF p.3: 'For n = 1, R ~ 10^13 cm ... so this case is empirically excluded ... The case n = 2 (R ~ 100 um - 1 mm) is particularly exciting'"
+  - name: fundamental_scale_tev
+    value: 1
+    status: postulated
+    note: "the (4+n)-dimensional Planck scale, TeV: 'Putting M_Pl(4+n) ~ m_EW' (PDF p.3), with Eq. (4) normalised at 1 TeV"
+  - name: log10_radius_cm_per_inverse_n
+    value: 30
+    status: derived
+    note: "Eq. (4), PDF p.3: R ~ 10^(30/n - 17) cm x (1 TeV / m_EW)^(1 + 2/n).  The paper's rounding of M_Pl^2 ~ M^(2+n) R^n; checked against its own examples (n = 1: 10^13 cm; n = 2: 100 um) in data/modified-gravity-tests/theory_coefficients.yaml"
+  - name: log10_radius_cm_offset
+    value: 17
+    status: derived
+    note: "the same equation"
+invokes:
+  - {what: "two compact extra space dimensions of about 0.1 mm, felt by gravity alone", share_of_cosmic_energy: null, note: "arXiv:hep-ph/9803315 abstract and Eq. (4); never observed"}
+  - {what: "a four-dimensional wall (brane) of weak-scale thickness on which all Standard Model fields are localised", share_of_cosmic_energy: null, note: "same, PDF p.3: 'the SM particles cannot freely propagate in the extra n dimension, but must be localized to a 4 dimensional submanifold'"}
+  - {what: "a tower of Kaluza-Klein gravitons with masses spaced by 1/R (about a milli-electronvolt for n = 2)", share_of_cosmic_energy: null, note: "same, PDF p.3; their cosmological abundance is a constraint on the model, not a prediction of it"}
+stances:
+  spacetime_dimensions: {value: 6, because: "4 + n with n = 2 as declared (arXiv:hep-ph/9803315 abstract: 'n >= 2 new compact spatial dimensions')"}
+  quantum_gravity: {value: addressed, because: "arXiv:hep-ph/9803315 abstract: 'the gravitational and gauge interactions become united at the weak scale'; the theory above that scale is left unspecified (PDF p.4)"}
+  dark_matter: {value: not-addressed, because: "not discussed in arXiv:hep-ph/9803315"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in arXiv:hep-ph/9803315"}
+  singularities: {value: not-addressed, because: "not discussed in arXiv:hep-ph/9803315"}
+observables:
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/short_range.py
+    from: ["Eq. (4) of arXiv:hep-ph/9803315 for the size R", "the lightest Kaluza-Klein gravitons have mass 1/R and there are 2n of them on a torus: a Yukawa term of range R", "each couples with gravitational strength times 4/3 for a massive spin-2 exchange: strength 8n/3, which is the 8/3 that Kapner et al. (arXiv:hep-ph/0611184, PDF p.4) use for n = 1"]
+    note: >
+      R = 1e-2 cm = 100 micrometres for n = 2 at 1 TeV, for any asked strength up to 16/3; zero for a stronger
+      one.  Eq. (4) is an order-of-magnitude relation ('~'); the paper's own range for n = 2 is 100 um to 1 mm,
+      all of it above the measured limits.
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9803315 PDF p.3: at distances far above R the potential is the usual 1/r with the observed Planck mass (Eq. 2-3); the four-dimensional effective theory is general relativity"]
+    note: borrowed unchanged from theories/status-quo (modules/gravity.py); drawn as the status quo's answer, not this row's
+  light.deflection:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  light.shapiro_delay:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  gyro.precession:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  bh.shadow_diameter:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+references:
+  - "N. Arkani-Hamed, S. Dimopoulos and G. Dvali, Phys. Lett. B 429, 263 (1998), arXiv:hep-ph/9803315v1 (~/Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/src__hep-ph_9803315.pdf); journal reference from memory, unchecked"
+  - "D. J. Kapner et al., arXiv:hep-ph/0611184 and J. G. Lee et al., arXiv:2002.11761 (same folder): the tests"

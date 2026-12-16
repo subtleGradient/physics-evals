@@ -1,0 +1,77 @@
+name: randall-sundrum
+version: "0.1"
+kind: alternative
+summary: >
+  The warped extra dimension of Randall and Sundrum (1999, the two-wall model): one extra dimension that
+  is small but strongly curved, ds^2 = exp(-2 k r_c |phi|) eta dx dx + r_c^2 dphi^2, so that mass scales on
+  our wall are red-shifted by exp(-k r_c pi) ~ 1e-15 from the Planck scale.  Unlike large extra dimensions it
+  has no light Kaluza-Klein gravitons: their masses and their couplings are set by the TeV scale.  Its
+  statement for the laboratory is therefore that Newton's law holds at every distance a torsion balance can
+  reach, and the row computes that.  Its distinctive predictions, spin-2 resonances at colliders, are not
+  covered by any eval here.
+command: [python3, main.py]
+constants: [c, hbar, eV]
+borrows:
+  status-quo: [modules/gravity.py]
+parameters:
+  - name: kk_scale_tev
+    value: 1
+    status: postulated
+    note: "mass scale of the Kaluza-Klein gravitons, TeV.  arXiv:hep-ph/9905221 PDF p.2: 'There are no light Kaluza-Klein modes. The excitation scale is of order a TeV.'  One is the order, not a printed digit; the answer is zero for any value above 40 meV"
+  - name: k_rc
+    value: 50
+    status: postulated
+    note: "curvature times size of the extra dimension: 'in fact, we only require k r_c ~ 50' (PDF p.7).  Quoted as printed; the hierarchy exp(k r_c pi) ~ 1e15 of the same page needs k r_c pi ~ 35.  Not used in any answer."
+invokes:
+  - {what: "one extra space dimension, an interval between two walls, with anti-de Sitter curvature near the Planck scale", share_of_cosmic_energy: null, note: "arXiv:hep-ph/9905221 Eq. (12), PDF p.5: 'the spacetime in between the two 3-branes is simply a slice of an AdS5 geometry' (PDF p.4); never observed"}
+  - {what: "two walls (3-branes) with tensions tuned against the bulk cosmological constant", share_of_cosmic_energy: null, note: "same, Eq. (11), PDF p.4-5: V_hid = -V_vis = 24 M^3 k and Lambda = -24 M^3 k^2, relations 'required in order to obtain a solution that respects four-dimensional Poincare invariance'"}
+  - {what: "spin-2 Kaluza-Klein resonances at the TeV scale, coupled with weak-scale strength", share_of_cosmic_energy: null, note: "same, PDF p.7; searched for at colliders, not seen"}
+stances:
+  spacetime_dimensions: {value: 5, because: "arXiv:hep-ph/9905221 PDF p.2: 'There is one additional dimension, as opposed to n >= 2'"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:hep-ph/9905221 is a classical solution of five-dimensional Einstein gravity; strings are 'expected to appear at the TeV scale' (PDF p.2) but not used"}
+  dark_matter: {value: not-addressed, because: "not discussed in arXiv:hep-ph/9905221"}
+  singularities: {value: not-addressed, because: "not discussed in arXiv:hep-ph/9905221"}
+observables:
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/short_range.py
+    from: ["the lightest Kaluza-Klein graviton has a mass of order a TeV (arXiv:hep-ph/9905221 PDF p.2 and p.7)", "its exchange is a Yukawa term of range hbar c / (m c^2) = 2e-19 m, far below the scanned ranges"]
+    note: zero in the scanned interval; the same answer as Newton's for a reason of its own
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9905221 PDF p.5: 'the fifth dimension cannot be resolved in present (or future) gravity experiments; spacetime appears four-dimensional'; the massless mode of the five-dimensional metric 'is the physical graviton of the four-dimensional effective theory'"]
+    note: borrowed unchanged from theories/status-quo (modules/gravity.py); drawn as the status quo's answer, not this row's
+  light.deflection:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  light.shapiro_delay:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  gyro.precession:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  bh.shadow_diameter:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+references:
+  - "L. Randall and R. Sundrum, Phys. Rev. Lett. 83, 3370 (1999), arXiv:hep-ph/9905221 (~/Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/src__hep-ph_9905221.pdf); journal reference from memory, unchecked"

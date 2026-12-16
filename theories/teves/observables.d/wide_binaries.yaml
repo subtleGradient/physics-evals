@@ -1,0 +1,8 @@
+# galaxies/wide-binaries.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
+observables:
+  binary.gravity_boost:
+    status: postulated
+    module: modules/wide_binaries.py
+    borrows: mond
+    from: ["quasi-static scalar equation of AQUAL type (Bekenstein 2004, arXiv:astro-ph/0403694, Sect. IV)", "a point mass in a dominant uniform external field: atan(sqrt L_e)/(mu_e sqrt L_e) (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 38, PDF p.35)", "interpolating function of theories/mond (the source leaves F free)"]
+    note: postulated because the function is borrowed; the Newtonian potential's own rescaling by the scalar coupling is absorbed in the measured G

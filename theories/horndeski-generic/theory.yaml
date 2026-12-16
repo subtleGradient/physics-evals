@@ -1,0 +1,43 @@
+name: horndeski-generic
+version: "0.1"
+kind: historical
+summary: >
+  Scalar-tensor dark energy of the Horndeski class in which the scalar's derivatives couple to curvature
+  (the quartic and quintic terms), represented by what Sakstein and Jain call its "quintessential
+  paradigm": the covariant quartic galileon, with the quartic term supplying the dark energy.  In such
+  theories the scalar field that accelerates the universe is a medium for gravitational waves and
+  changes their speed by a fraction of order the dark-energy share.  GW170817 measured that fraction to
+  be below 1e-15.  The row is on the board to show what that one measurement did to a whole class of
+  models; it answers the speed of gravitational waves and nothing else.  The Horndeski theories that
+  survive (a function of the scalar times the Ricci scalar, plus the cubic terms) have c_T = c and are
+  not this row.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: omega_phi
+    value: 0.705
+    status: fitted
+    fitted_on: ["1 - Omega_m with Omega_m = 0.295 as fitted by theories/status-quo (observables.d/_shared.yaml) to the cosmology pack"]
+    note: "share of the cosmic energy density in the galileon today: all of the dark energy.  Copied, not refitted (value as of 2026-12-15)."
+  - name: quartic_share
+    value: 1
+    status: postulated
+    note: "fraction of omega_phi that comes from the quartic term, 15 c4 x^2 / 2 in Eq. (8) of arXiv:1710.05893 (PDF p.3); one means the term that modifies the wave speed is the one that drives the acceleration.  Any share above 1e-14 fails the measurement."
+invokes:
+  - {what: "a scalar field (galileon) with derivative self-interactions that accelerates the expansion", share_of_cosmic_energy: 0.705, note: "arXiv:1710.05893 Eq. (5)-(8), PDF p.3; the share is the declared omega_phi"}
+  - {what: "the Vainshtein mechanism, which hides the scalar's force inside the solar system", share_of_cosmic_energy: null, note: "arXiv:1710.05893 PDF p.1-2; not computed in this row"}
+stances:
+  spacetime_dimensions: {value: 4, because: "arXiv:1710.05893 Eq. (5): a four-dimensional scalar-tensor Lagrangian"}
+  dark_matter: {value: not-addressed, because: "arXiv:1710.05893 PDF p.1: the theories are 'dark energy candidates and alternatives to Lambda-CDM'; dark matter is kept"}
+  faster_than_light_signals: {value: allowed, because: "arXiv:1710.05893 Eq. (7): c_T^2 - c^2 = 4 c4 x^2 c^2 / (1 - 3 c4 x^2) > 0 for c4 > 0; gravitational waves outrun light on the cosmological background"}
+  determinism: {value: deterministic, because: "a classical field theory with second-order equations (Horndeski's condition; arXiv:1710.05893 footnote 5)"}
+  quantum_gravity: {value: not-addressed, because: "an effective field theory of dark energy (arXiv:1710.05877 PDF p.1)"}
+observables:
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    from: ["Eq. (7) of arXiv:1710.05893 (PDF p.3): (c_T^2 - c^2)/c^2 = 4 c4 x^2 / (1 - 3 c4 x^2)", "Eq. (8): Omega_phi = c0 x^2 + x^2/6 + 15 c4 x^2 / 2, with the quartic term supplying the declared share"]
+    note: c4 x^2 = 0.094, c_T^2/c^2 - 1 = 0.52, c/v - 1 = -0.19; independent of frequency and distance
+references:
+  - "J. Sakstein and B. Jain, Phys. Rev. Lett. 119, 251303 (2017), arXiv:1710.05893v3 (~/Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/scalar-tensor-horndeski/crit__1710.05893.pdf); journal reference from memory, unchecked"
+  - "P. Creminelli and F. Vernizzi, arXiv:1710.05877; J. M. Ezquiaga and M. Zumalacarregui, arXiv:1710.05901; T. Baker et al., arXiv:1710.06394 (same folder): the same conclusion in the effective-field-theory language (alpha_T = 0)"

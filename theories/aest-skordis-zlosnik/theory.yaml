@@ -1,0 +1,122 @@
+name: aest-skordis-zlosnik
+version: "0.1"
+kind: alternative
+summary: >
+  The relativistic MOND theory of Skordis and Zlosnik (2020), also called AeST: a metric, a unit timelike
+  vector and a scalar, built to meet five stated requirements: general relativity in strong fields, the
+  MOND law in weak quasi-static fields, the measured cosmology, lensing without dark matter, and
+  gravitational waves at the speed of light.  It is the successor of TeVeS designed after GW170817, and the
+  two cells in which it differs from theories/teves are the two wave cells, which it passes by construction.
+  In galaxies it is MOND with a free function, taken here from theories/mond.  Its fit to the microwave
+  background and the matter power spectrum, which is the paper's main result, needs a Boltzmann code with the
+  theory's perturbation equations and is not reproduced here.
+command: [python3, main.py]
+constants: [c, pc, GM_sun]
+borrows:
+  status-quo: [modules/gravity.py]
+  mond: [modules/galaxies.py, modules/external_field.py]
+lineage: [teves]
+parameters:
+  - name: a0_m_s2
+    value: 1.2e-10
+    status: fitted
+    fitted_on: ["galaxy rotation curves, by the MOND literature the paper cites (its refs. [21, 22])"]
+    note: "MOND acceleration scale, m/s^2: 'a0 ~ 1.2 x 10^-10 m/s^2' (arXiv:2007.00082 PDF p.1).  Not refitted here; theories/mond fits 1.1e-10 to SPARC with the same interpolating function."
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2"
+    note: prior width of the one stellar mass-to-light scale fitted per galaxy when calibration data are offered (used by the module borrowed from theories/mond)
+invokes:
+  - {what: "a unit timelike vector field (a preferred direction of time at every point)", share_of_cosmic_energy: null, note: "arXiv:2007.00082 Eq. (5), PDF p.2; never observed"}
+  - {what: "a scalar field with a free function F(Y, Q) whose cosmological oscillation behaves as pressureless dust", share_of_cosmic_energy: 0.26, note: "arXiv:2007.00082 PDF p.2-3: the scalar's energy density scales as 1/a^3 and takes the place of cold dark matter in the background and in the fit to the microwave background; the share is the cold-dark-matter share of the fit it replaces (Omega_c h^2 near 0.12: from memory, unchecked), not a number printed in the paper"}
+  - {what: "a cosmological constant", share_of_cosmic_energy: 0.69, note: "arXiv:2007.00082 Eq. (3): K = -2 Lambda + ...; the share is Lambda-CDM's (from memory, unchecked)"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:2007.00082 abstract and PDF p.1: MOND phenomenology in galaxies without dark matter; on cosmological scales the scalar field's oscillation acts as a dust-like medium, so 'medium' is as fair a word there"}
+  faster_than_light_signals: {value: forbidden, because: "arXiv:2007.00082 PDF p.2: 'the tensor mode speed equals the speed of light in all situations'; the speeds of the scalar and vector modes are constrained to be subluminal or luminal in the follow-up stability analysis (not on this machine)"}
+  spacetime_dimensions: {value: 4, because: "arXiv:2007.00082 Eq. (5): an action on four-dimensional spacetime"}
+  determinism: {value: deterministic, because: "a classical field theory"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:2007.00082 is classical"}
+  singularities: {value: not-addressed, because: "not discussed in arXiv:2007.00082"}
+observables:
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    from: ["the action is built from the class of vector-scalar theories 'where the tensor mode speed equals the speed of light in all situations' (arXiv:2007.00082 PDF p.2, requirement (v))"]
+    note: zero, by construction of the action; the cell in which TeVeS fails
+  gw.potential_delay:
+    status: derived
+    module: modules/waves.py
+    from: ["one metric: matter, light and tensor waves all couple to g (arXiv:2007.00082 Eq. 5)", "in the quasi-static limit Psi = Phi (PDF p.3), so light and waves are delayed by the same potential that moves matter"]
+    note: zero
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["quasi-static weak-field limit: the MOND law when the gradient of the potential is below a0 (arXiv:2007.00082 Eq. 1-2 and requirement (ii))", "interpolating function of theories/mond (the paper leaves its function J free)"]
+    note: "identical to theories/mond's apart from a0; with calibration data, one stellar mass-to-light scale per galaxy is fitted.  The paper's 'mass term' mu^2 Phi^2 (PDF p.3) changes the law beyond r_C, which depends on a parameter it only bounds (1/mu > 1 Mpc); not included."
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["as galaxy.rotation_curve"]
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["as galaxy.rotation_curve, at the outermost radius"]
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["Psi = Phi: 'leads to the right lensing whenever the solution for Phi mimics DM' (arXiv:2007.00082 PDF p.3)", "the MOND law for Phi (function borrowed)"]
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["Psi = Phi in the quasi-static limit (arXiv:2007.00082 PDF p.3): the mass that bends light is the mass that holds the stars"]
+    note: one
+  binary.gravity_boost:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["the scalar's quasi-static equation is of the aquadratic-Lagrangian type, div[(dJ/dY) grad phi] = 4 pi G rho (arXiv:2007.00082 Eq. 2 and the text after it, PDF p.1-2)", "a point mass in a dominant uniform external field (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 38)", "interpolating function of theories/mond, applied to the total potential (the paper's two-potential split Phi = Phi-hat + phi is not followed)"]
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["arXiv:2007.00082 PDF p.1, requirement (i): the theory must 'return to GR (hence, Newtonian gravity) when the gradient of Phi >> a0 in quasistatic situations'; with tracking or screening of the scalar the residual at Mercury is a constraint on the free function (PDF p.2), not a prediction"]
+    note: borrowed unchanged from theories/status-quo (modules/gravity.py); drawn as the status quo's answer, not this row's
+  light.deflection:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  light.shapiro_delay:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  gyro.precession:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+  bh.shadow_diameter:
+    status: derived
+    module: modules/general_relativity.py
+    borrows: status-quo
+    from: ["the same"]
+    note: borrowed unchanged from theories/status-quo
+references:
+  - "C. Skordis and T. Zlosnik, A new relativistic theory for Modified Newtonian Dynamics, Phys. Rev. Lett. 127, 161302 (2021), arXiv:2007.00082 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf); journal reference from memory, unchecked"
+  - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, arXiv:1710.06168 (same folder): why TeVeS fails the two wave cells"

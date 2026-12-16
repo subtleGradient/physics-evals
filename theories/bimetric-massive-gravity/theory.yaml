@@ -1,0 +1,49 @@
+name: bimetric-massive-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Ghost-free massive gravity (de Rham, Gabadadze and Tolley 2010) and its bimetric extension (Hassan and
+  Rosen): the graviton has a small rest mass, given by a potential built so that the sixth, ghostly
+  polarization is absent.  The mass is a free parameter; the theory is of interest for cosmic acceleration
+  when it is of the order of the Hubble rate today, and the row is declared there.  It answers the two
+  questions in which a graviton mass shows directly, the dispersion of gravitational waves and their speed
+  against light, and passes both by ten and by twenty-six orders of magnitude: the existing bounds do not
+  touch the theory at the mass where it matters.  Where it differs from general relativity near a source
+  (the Vainshtein mechanism) nothing is computed here.
+command: [python3, main.py]
+constants: [c, hbar, h, eV, pc]
+parameters:
+  - name: graviton_mass_in_hubble_units
+    value: 1
+    status: postulated
+    note: "m c^2 / (hbar H0).  arXiv:1401.4173 PDF p.7: 'the graviton mass is typically bounded to be a few times the Hubble parameter today, that is m <~ 10^-30 - 10^-33 eV depending on the exact models ... if the graviton had a mass much smaller than 10^-33 eV, its effect would be unseen in the observable Universe'.  One is the lower end of that window; the upper end is a thousand times larger and changes no verdict here."
+  - name: H0_km_s_mpc
+    value: 70
+    status: measured
+    source: "Brouwer et al. 2021 (arXiv:2106.11677), Sect. 1: 'H0 = 70 km/s/Mpc'; the round value theories/verlinde-emergent also uses"
+    note: "Hubble constant, km/s/Mpc.  Used only where an eval supplies none (gw.speed), to turn the declared ratio into a mass; the answer there is forty orders of magnitude below the measurement for any value."
+invokes:
+  - {what: "a rest mass of the graviton of the order of the Hubble rate (1e-33 eV), with five polarizations instead of two", share_of_cosmic_energy: null, note: "arXiv:1011.1232 abstract; arXiv:1401.4173 PDF p.7.  In the self-accelerating solutions the mass term plays the part of dark energy, but the single-metric theory has no flat or closed homogeneous solutions (arXiv:1401.4173 Sec. 12.2.1, 'Absence of flat/closed FLRW solutions'), so no share is entered"}
+  - {what: "a second metric (a fixed reference metric in massive gravity, a second dynamical one in bigravity)", share_of_cosmic_energy: null, note: "arXiv:1401.4173 Sec. 2.4, 'On the need for a reference metric' (PDF p.20), and Sec. 8.2 (massive gravity as a limit of bi-gravity); never observed"}
+  - {what: "the Vainshtein mechanism: nonlinear screening that hides the extra polarizations near masses", share_of_cosmic_energy: null, note: "arXiv:1401.4173 Sec. 10.1; needed to pass every solar-system test, not computed in this row"}
+stances:
+  spacetime_dimensions: {value: 4, because: "arXiv:1011.1232 Sec. 1: a four-dimensional covariant theory of a massive spin-2 field"}
+  dark_matter: {value: not-addressed, because: "arXiv:1011.1232 and arXiv:1401.4173 address the cosmological constant problem and cosmic acceleration, not dark matter"}
+  faster_than_light_signals: {value: allowed, because: "arXiv:1401.4173 Sec. 10.6: superluminal group and phase velocities exist on some backgrounds of massive gravity and galileons; the review argues that this need not imply acausality, so the question is open inside the theory"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:1401.4173 Sec. 10 ('Massive Gravity Field Theory': strong-coupling scale versus cutoff, Sec. 10.5): an effective field theory; no ultraviolet completion is given"}
+  determinism: {value: deterministic, because: "a classical field theory (arXiv:1011.1232)"}
+observables:
+  gravity.graviton_mass:
+    status: postulated
+    module: modules/waves.py
+    from: ["the mass is a free parameter of the action (arXiv:1011.1232 Eq. 1)", "declared at one Hubble rate: m c^2 = hbar H0 with the Hubble constant the eval supplies"]
+    note: 1.6e-33 eV at 73 km/s/Mpc; the review's window extends to 1e-30 eV
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    from: ["helicity-2 waves of a massive field: E^2 = p^2 c^2 + m^2 c^4 on a flat background", "group velocity at frequency f: c/v - 1 = (1/2)(m c^2 / h f)^2"]
+    note: 7e-42 at 100 Hz for one Hubble rate; positive (the wave is slower than light)
+references:
+  - "C. de Rham, G. Gabadadze and A. J. Tolley, Resummation of massive gravity, arXiv:1011.1232 (~/Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/massive-bimetric-gravity/src__1011.1232.pdf)"
+  - "C. de Rham, Massive gravity, Living Rev. Relativity 17, 7 (2014), arXiv:1401.4173 (same folder, rev__1401.4173.pdf)"
+  - "LIGO-Virgo-KAGRA, arXiv:2112.06861 (same folder): the test"

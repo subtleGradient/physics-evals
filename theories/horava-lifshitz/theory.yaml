@@ -1,0 +1,46 @@
+name: horava-lifshitz
+version: "0.1"
+kind: alternative
+summary: >
+  Horava's gravity at a Lifshitz point (2009): space and time scale differently at short distances
+  (time as the cube of length), which makes gravity power-counting renormalizable at the price of a
+  preferred slicing of spacetime into space and time.  Lorentz invariance is meant to emerge at long
+  distances.  Its low-energy limit (Blas, Pujolas and Sibiryakov's extension) is general relativity plus
+  a scalar "khronon" that labels the slices, with three couplings alpha, beta, gamma; it is the
+  Einstein-aether theory with the vector forced to be orthogonal to the slices.  The theory fixes none
+  of the three couplings.  The row is declared at a point that was viable before 2017 and is on the
+  board for its stances and for one cell: the speed of tensor waves, c_T^2 = 1/(1 - beta), which GW170817
+  pushed to |beta| < 1e-15.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: beta
+    value: 0.01
+    status: postulated
+    note: "coupling of the term grad_mu u_nu grad^nu u^mu in the infrared action (arXiv:1711.08845 Eq. 2, PDF p.1).  By its Eq. (A3) (PDF p.6) beta = c1 + c3 of Einstein-aether theory; 0.01 is the value of c1 + c3 at which theories/einstein-aether-2008 is declared (Jacobson's 2008 'viable' point), taken over so that the two rows can be compared.  The theory does not predict it.  GW170817 requires |beta| <~ 1e-15 (Eq. 14)."
+  - name: alpha
+    value: 0.02
+    status: postulated
+    note: "coupling of the acceleration term; set to 2 beta, the plane on which both preferred-frame parameters vanish (arXiv:1711.08845 Eq. 12 and the text after it, PDF p.2), which was the standard choice before 2017.  Not used in any answer of this row."
+invokes:
+  - {what: "a preferred foliation of spacetime into space and time (an absolute simultaneity), carried at low energy by a scalar field, the khronon", share_of_cosmic_energy: null, note: "arXiv:0901.3775 Sec. 2.1 (PDF p.7): 'our spacetime M carries an extra structure - that of a codimension-one foliation'; arXiv:0909.3525 abstract.  Never observed"}
+  - {what: "Lorentz invariance as an accident of low energies, with a violation scale M* between about an eV-scale lower bound and the Planck mass", share_of_cosmic_energy: null, note: "arXiv:1711.08845 PDF p.3: 'a very mild lower bound on M* of the order of eV'; arXiv:0909.3525 PDF p.4: the scale 'is naturally of order the Planck mass' and a mechanism is needed to keep the violation out of the matter sector"}
+stances:
+  spacetime_dimensions: {value: "3 + 1, with a preferred foliation into space and time", because: "arXiv:0901.3775 abstract and Sec. 2: anisotropic scaling with dynamical exponent z = 3 in 3 + 1 dimensions"}
+  quantum_gravity: {value: addressed, because: "arXiv:0901.3775 abstract: 'a quantum field theory of gravity with dynamical critical exponent equal to z = 3 in the UV ... power-counting renormalizable in 3 + 1 dimensions'"}
+  faster_than_light_signals: {value: allowed, because: "arXiv:1711.08845 Eq. (4), PDF p.1: c_T^2 = 1/(1 - beta) and c_S^2 are free and may exceed one; at high energy the propagator is 1/(omega^2 - c^2 k^2 - G (k^2)^z) with z = 3 (arXiv:0901.3775 Eq. 1.7, PDF p.5), which has no limiting speed"}
+  dark_matter: {value: not-addressed, because: "not addressed in arXiv:0901.3775 or arXiv:0909.3525"}
+  determinism: {value: not-addressed, because: "the sources treat the classical action and power counting; no statement"}
+  singularities: {value: not-addressed, because: "not discussed in the sources on this machine"}
+observables:
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    same_physics_as: einstein-aether-2008
+    from: ["infrared speed of the tensor modes, c_T^2 = 1/(1 - beta) (arXiv:1711.08845 Eq. 4, PDF p.1)"]
+    note: "c/v - 1 = sqrt(1 - beta) - 1 = -0.005 at the declared beta; the same number as einstein-aether-2008's, by the map beta = c1 + c3"
+references:
+  - "P. Horava, Quantum gravity at a Lifshitz point, Phys. Rev. D 79, 084008 (2009), arXiv:0901.3775 (~/Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/horava-lifshitz/src__0901.3775.pdf)"
+  - "D. Blas, O. Pujolas and S. Sibiryakov, Consistent extension of Horava gravity, arXiv:0909.3525 (same folder)"
+  - "C. Charmousis, G. Niz, A. Padilla and P. M. Saffin, Strong coupling in Horava gravity, arXiv:0905.2579 (same folder, crit__0905.2579.pdf)"
+  - "A. E. Gumrukcuoglu, M. Saravani and T. P. Sotiriou, Horava gravity after GW170817, arXiv:1711.08845v2 (same folder, crit__1711.08845.pdf)"

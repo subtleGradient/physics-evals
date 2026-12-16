@@ -1,0 +1,19 @@
+# Answers to the evals built from the test papers of modified gravity and extra dimensions
+# (gravity/inverse-square-short-range, dynamics/graviton-mass-bound, galaxies/wide-binaries).
+# Owner: th-gravity.  No parameters, no constants.
+observables:
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["static weak-field limit of Einstein's equations: Poisson's equation in three space dimensions", "no other long-range force between neutral bodies in the Standard Model"]
+    note: zero; a null that responds to no input of the eval (the eval has no symmetry-breaking handle)
+  gravity.graviton_mass:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["linearized Einstein equations: a massless wave equation; gauge invariance forbids a mass term"]
+    note: zero
+  binary.gravity_boost:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["Newtonian limit of general relativity, linear in its sources: a uniform external field does not change the mutual attraction"]
+    note: one; cold dark matter adds a negligible mass inside a stellar binary

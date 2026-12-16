@@ -1,0 +1,73 @@
+# Coefficients and statements of the theories' own source papers, typed for the rows
+# add-large-extra-dimensions, randall-sundrum, bimetric-massive-gravity, mog-stvg, aest-skordis-zlosnik,
+# horndeski-generic and horava-lifshitz.  Format as in short_range.yaml; the PDF paths are given from ~/Uploads.
+# These are not targets of any eval: they are what the rows' manifests quote, kept here so that the same
+# script checks them against the PDFs.
+root: "."
+
+add1998:
+  pdf: 03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/src__hep-ph_9803315.pdf
+  cite: "N. Arkani-Hamed, S. Dimopoulos and G. Dvali, The hierarchy problem and new dimensions at a millimeter, arXiv:hep-ph/9803315v1"
+  numbers:
+    radius_one_dimension_log10_cm: {value: 13, digits: "13", printed: "For n = 1, R ∼ 1013 cm", page: 3, note: "Eq. (4): R ~ 10^(30/n - 17) cm (1 TeV / m_EW)^(1 + 2/n); 30 - 17 = 13"}
+    radius_two_dimensions_low_um: {value: 100, digits: "100", printed: "The case n = 2 (R ∼ 100µm −1 mm)", page: 3, note: "30/2 - 17 = -2: 1e-2 cm = 100 um"}
+    radius_two_dimensions_high_mm: {value: 1, digits: "1", printed: "The case n = 2 (R ∼ 100µm −1 mm)", page: 3}
+    force_law_transition: {value: "1/r^2 -> 1/r^4", printed: "may observe the transition from 1/r 2 → 1/r 4 Newtonian gravitation", page: 1}
+
+rs1999:
+  pdf: 03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/src__hep-ph_9905221.pdf
+  cite: "L. Randall and R. Sundrum, A large mass hierarchy from a small extra dimension, arXiv:hep-ph/9905221"
+  numbers:
+    k_rc: {value: 50, digits: "50", printed: "in fact, we only require krc ≈ 50", page: 7}
+    excitation_scale_tev: {value: 1, printed: "There are no light Kaluza-Klein modes. The excitation scale is of order a TeV.", page: 2, note: "'of order a TeV': the value 1 is the order, not a printed digit"}
+
+derham2014:
+  pdf: 03a_arxiv-gravity-tests-lorentz-extra-dims/massive-bimetric-gravity/rev__1401.4173.pdf
+  cite: "C. de Rham, Massive Gravity, Living Rev. Relativity 17, 7 (2014), arXiv:1401.4173"
+  numbers:
+    mass_window_high_ev: {value: 1.0e-30, digits: "10−30", printed: "a few times the Hubble parameter today, that is m . 10−30 − 10−33 eV depending on the exact models", page: 7}
+    mass_window_low_ev: {value: 1.0e-33, digits: "10−33", printed: "a few times the Hubble parameter today, that is m . 10−30 − 10−33 eV depending on the exact models", page: 7}
+
+moffat2005:
+  pdf: 02c_arxiv-modified-gravity-dark-sector/mog-stvg/src__gr-qc_0506021.pdf
+  cite: "J. W. Moffat, Scalar-tensor-vector gravity theory, arXiv:gr-qc/0506021"
+  numbers:
+    M0_galaxies_msun: {value: 9.60e+11, digits: "9.60", printed: "M0 = 9.60 × 1011 M⊙", page: 10, note: "Eq. (59)"}
+    r0_galaxies_kpc: {value: 13.92, digits: "13.92", printed: "r0 = 13.92 kpc = 4.30 × 1022 cm", page: 10, note: "Eq. (59)"}
+    M0_dwarfs_msun: {value: 2.40e+11, digits: "2.40", printed: "M0 = 2.40 × 1011 M⊙", page: 10, note: "Eq. (60); not used by the row"}
+    r0_dwarfs_kpc: {value: 6.96, digits: "6.96", printed: "r0 = 6.96 kpc = 2.15 × 1022 cm", page: 10, note: "Eq. (60); not used by the row"}
+
+skordis2020:
+  pdf: 02c_arxiv-modified-gravity-dark-sector/teves-aest/src__2007.00082.pdf
+  cite: "C. Skordis and T. Zlosnik, A new relativistic theory for Modified Newtonian Dynamics, arXiv:2007.00082"
+  numbers:
+    a0_m_s2: {value: 1.2e-10, digits: "1.2", printed: "a0 ∼ 1.2 × 10−10 m/s2", page: 1}
+
+sakstein2017:
+  pdf: 03a_arxiv-gravity-tests-lorentz-extra-dims/scalar-tensor-horndeski/crit__1710.05893.pdf
+  cite: "J. Sakstein and B. Jain, Implications of the neutron star merger GW170817 for cosmological scalar-tensor theories, arXiv:1710.05893v3"
+  numbers:
+    speed_numerator_coefficient: {value: 4, digits: "4", printed: "4c4 x2", page: 3, note: "Eq. (7): (c_T^2 - c^2)/c^2 = 4 c4 x^2 / (1 - 3 c4 x^2)"}
+    speed_denominator_coefficient: {value: 3, digits: "3", printed: "1 − 3c4 x2", page: 3, note: "Eq. (7)"}
+    density_quartic_coefficient: {value: 15, digits: "15", printed: "15c4 x2", page: 3, note: "Eq. (8): Omega_phi = c0 x^2 + x^2/6 + 15 c4 x^2 / 2"}
+    speed_bound: {value: 6.0e-15, digits: "6", printed: "< 6 × 10−15", page: 3}
+
+gumrukcuoglu2018:
+  pdf: 03a_arxiv-gravity-tests-lorentz-extra-dims/horava-lifshitz/crit__1711.08845.pdf
+  cite: "A. E. Gumrukcuoglu, M. Saravani and T. P. Sotiriou, Horava gravity after GW170817, arXiv:1711.08845v2"
+  numbers:
+    coupling_map: {value: "beta = c1 + c3", printed: "α = c1 + c4 , β = c1 + c3 , γ = c2 .", page: 6, note: "Eq. (A3)"}
+    beta_bound: {value: 1.0e-15, digits: "10−15", printed: "|β| . 10−15", page: 3, note: "Eq. (14)"}
+
+banik2024_table4:
+  pdf: 02a_arxiv-modified-gravity-dark-sector/mond-aqual/crit__2311.03436.pdf
+  cite: "I. Banik et al., arXiv:2311.03436v4, Table 4: enhancement of the radial gravity of a wide binary by MOND for an external field of 1.785 a0 (a0 = 1.2e-10 m/s^2)"
+  what: "used by theories/mond/derivations/check_external_field.py to check the module the MOND rows answer galaxies/wide-binaries with; not read by any theory at run time"
+  numbers:
+    eta_qumond_simple: {value: 1.4228, digits: "1.4228", printed: "1.4228", page: 35}
+    eta_aqual_simple: {value: 1.4056, digits: "1.4056", printed: "1.4056", page: 35}
+    eta_qumond_mls: {value: 1.3692, digits: "1.3692", printed: "1.3692", page: 35}
+    eta_aqual_mls: {value: 1.3508, digits: "1.3508", printed: "1.3508", page: 35}
+    eta_qumond_standard: {value: 1.0726, digits: "1.0726", printed: "1.0726", page: 35}
+    eta_aqual_standard: {value: 1.0661, digits: "1.0661", printed: "1.0661", page: 35}
+    external_field_in_a0: {value: 1.785, digits: "1.785", printed: "which implies that ge = 1.785 a0", page: 12}

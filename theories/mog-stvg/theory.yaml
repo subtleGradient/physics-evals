@@ -1,0 +1,75 @@
+name: mog-stvg
+version: "0.1"
+kind: alternative
+summary: >
+  Moffat's scalar-tensor-vector gravity (2005), "MOG": general relativity with a massive vector field
+  coupled to matter and with the gravitational coupling, the vector's mass and its coupling promoted to
+  scalar fields.  Its working content is one weak-field acceleration law: Newton's with a stronger constant
+  at large distance, G_infinity = G0 (1 + sqrt(M0/M)), minus a repulsive Yukawa term of range r0 that
+  restores Newton's constant at short distance.  No dark matter.  Declared with the two numbers the paper
+  prints for galaxies (M0 = 9.60e11 solar masses, r0 = 13.92 kpc) and applied to every galaxy here.  The
+  strength of the Yukawa term "is based on phenomenology and is not at present derivable from the STVG
+  action" (the paper's words), so every answer of this row is the fitted law and not the field theory.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: M0_msun
+    value: 9.60e+11
+    status: fitted
+    fitted_on: ["rotation curves of about a hundred galaxies, by Brownstein and Moffat (the paper's refs. [2, 3]); the overlap of that sample with SPARC is not known here"]
+    note: "arXiv:gr-qc/0506021 Eq. (59), PDF p.10: 'M0 = 9.60 x 10^11 M_sun'.  The paper gives another value for dwarf galaxies (2.40e11, Eq. 60) and another for clusters (3.6e15, PDF p.13) and no rule for choosing between them; this row uses the first for all galaxies.  A galaxy of 1e9 solar masses rotates about a quarter too slowly with it."
+  - name: r0_kpc
+    value: 13.92
+    status: fitted
+    fitted_on: ["the same fits"]
+    note: "arXiv:gr-qc/0506021 Eq. (59), PDF p.10: 'r0 = 13.92 kpc'.  6.96 kpc for dwarfs (Eq. 60), not used."
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: "width of the prior on the one stellar mass-to-light scale fitted per galaxy when an eval offers calibration data (the paper: 'only the mass-to-light ratio <M/L> is employed' as a fit parameter, PDF p.10); as in theories/mond"
+invokes:
+  - {what: "a massive vector field (phion) coupled to matter with a charge proportional to mass, giving a repulsive fifth force of range about 14 kpc", share_of_cosmic_energy: null, note: "arXiv:gr-qc/0506021 Eq. (50)-(53), PDF p.8-9; never observed.  The paper proposes that its energy density can stand in for dark matter in cosmology, without a number"}
+  - {what: "three scalar fields: the gravitational coupling G, the vector's mass and its coupling, all varying in space and time", share_of_cosmic_energy: null, note: "same, Sec. 2; PDF p.14: 'The spatial variations of G, the coupling constant omega and the range r0 are required to guarantee consistency with solar system observations'"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:gr-qc/0506021 abstract: the acceleration law fits 'galaxy rotation curves and cluster data without non-baryonic dark matter'"}
+  spacetime_dimensions: {value: 4, because: "arXiv:gr-qc/0506021 Sec. 2: an action on four-dimensional pseudo-Riemannian spacetime"}
+  determinism: {value: deterministic, because: "a classical field theory (arXiv:gr-qc/0506021 Sec. 2)"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:gr-qc/0506021 is classical; the 'running' of the constants is modelled by classical scalar fields"}
+  singularities: {value: not-addressed, because: "not discussed in arXiv:gr-qc/0506021"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in arXiv:gr-qc/0506021; the critique arXiv:1710.06168 (PDF p.2) counts the theory among those in which gravitational waves and light follow different metrics, which its author disputes (reply not on this machine)"}
+observables:
+  galaxy.rotation_curve:
+    status: fitted
+    module: modules/galaxies.py
+    from: ["Eq. (55) of arXiv:gr-qc/0506021: v^2 = (G0 M(r)/r) {1 + sqrt(M0/M) [1 - exp(-r/r0)(1 + r/r0)]}", "G0 M(r)/r read as the Newtonian V^2 of the visible matter in the plane (the paper's replacement of M by M(r))", "M the total visible mass from the luminosities and the gas mass (Brownstein & Moffat, arXiv:astro-ph/0702146, Eq. 11: the integral of the density)"]
+    note: with calibration data, one stellar mass-to-light scale per galaxy is fitted (reported as fitted = 1)
+  galaxy.tully_fisher:
+    status: fitted
+    module: modules/galaxies.py
+    from: ["the same law at the outermost radius, M the stellar plus gas mass given", "for lens stacks: light responds to the same G(r) (Brownstein & Moffat, arXiv:astro-ph/0702146, Sec. II.C, PDF p.5: the convergence is the surface density weighted by G(r)/G_N)"]
+    note: far beyond r0 the law is Newton's with G_infinity, so the speed falls as 1/sqrt(r); at 134 kpc it is well below the measured flat speed
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: "abstains: the law is a function of the mass and the radius separately, not of the Newtonian acceleration alone; the eval gives only g_bar"
+  binary.gravity_boost:
+    status: derived
+    module: modules/small_scales.py
+    note: "abstains: the parameters run with scale (arXiv:gr-qc/0506021 PDF p.14) and no value is printed between the solar system and galaxies.  With the galaxy values the boost would be 1 + 4e-5; with a shorter range it could be anything up to G_infinity/G0."
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/small_scales.py
+    note: "abstains: in the solar system the paper chooses the strength of its Yukawa term to satisfy the bound of its Eq. (71) (PDF p.11) and lets the range vary (PDF p.14); that is an accommodation, not a prediction.  With the galaxy values the law would give 3.5e-16 m/s^2 at every planet."
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/small_scales.py
+    note: "abstains: the range of the Yukawa term at laboratory scales is not given (the same running)"
+  gw.potential_delay:
+    status: derived
+    module: modules/small_scales.py
+    note: "abstains: arXiv:gr-qc/0506021 says nothing on gravitational waves.  Boran et al. (arXiv:1710.06168, PDF p.2) class the theory with TeVeS as a 'dark matter emulator' excluded by GW170817; its author has replied that waves and light follow the same metric in it (reply not on this machine, recalled from memory, unchecked).  Not decided here."
+references:
+  - "J. W. Moffat, Scalar-tensor-vector gravity theory, JCAP 0603, 004 (2006), arXiv:gr-qc/0506021 (~/Uploads/02c_arxiv-modified-gravity-dark-sector/mog-stvg/src__gr-qc_0506021.pdf); journal reference from memory, unchecked"
+  - "J. R. Brownstein and J. W. Moffat, The Bullet Cluster 1E0657-558 evidence shows modified gravity in the absence of dark matter, arXiv:astro-ph/0702146 (same folder, test__astro-ph_0702146.pdf)"
+  - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, GW170817 falsifies dark matter emulators, arXiv:1710.06168 (~/Uploads/02c_.../teves-aest/crit__1710.06168.pdf)"
