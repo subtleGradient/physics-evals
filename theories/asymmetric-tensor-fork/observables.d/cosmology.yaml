@@ -27,7 +27,8 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L263-L272
     note: >
       CHANGED (F6): D_M = r_true, the transverse distance that the manuscript's own D_V implies, in place of the
-      listed D_M = r_opt; D_H = K/(1 + z) and D_V from r_true as listed.  The manuscript fixes
+      listed D_M = r_opt; D_H = K/(1 + z) and D_V from r_true as listed.  The three distances are then the same
+      functions as those of theories/rh-ct and theories/tired-light, and the BAO cells equal theirs.  The manuscript fixes
       K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.
   cosmo.hubble_rate:
     status: fitted
@@ -38,8 +39,9 @@ observables:
     note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
   cosmo.cmb_temperature:
     status: postulated
+    stated: false
     module: modules/cosmology.py
     from:
-      - "F7 (added): the background radiation is in equilibrium in the static medium; Tolman's relation with the achromatic redshift 1 + z = exp(r/K)"
+      - "inference of the fork from the static law: a homogeneous static medium has the same radiation temperature everywhere"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242
-    note: T(z) = T_cmb (1 + z); T_cmb is a measured input.  Same formula as the status quo's, different reason.
+    note: T(z) = T_cmb for every z; fails against the measured rise with 1 + z, as theories/tired-light does.  T_cmb is a measured input.

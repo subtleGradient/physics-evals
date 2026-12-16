@@ -1,5 +1,5 @@
 """The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below)
-and one addition (the temperature of the background radiation, at the end).
+and one inference that fails (the temperature of the background radiation, at the end).
 
 Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
@@ -62,6 +62,10 @@ def luminosity(z_cmb, z_hel):
 # only if D_M = r_true.  In an index that is spherically symmetric about the observer the rays are radial and
 # straight, so a transverse ruler at coordinate distance r_true subtends ruler / r_true; the fork therefore uses
 # the D_M that the manuscript's own D_V implies.  The supernova law d_L = (1 + z) r_opt is kept as printed.
+# With F6 the three BAO distances are D_M = K ln(1 + z), D_H = K/(1 + z) and their volume average: the same
+# functions as theories/rh-ct and theories/tired-light, whose BAO cells the fork's now equal.  The same geometric
+# argument applied to supernovae would give d_L = (1 + z) K ln(1 + z), which fits the supernovae worse than the
+# printed law; the fork does not do that, so its BAO and supernova distances are still not one geometry.
 LAWS = Distances(dm=r_true, dh=radial, dv=volume, dl=luminosity)
 
 
@@ -99,13 +103,13 @@ def hubble_rate(inputs, ctx):
 
 @observable("cosmo.cmb_temperature")
 def cmb_temperature(inputs, ctx):
-    """Added in the fork (postulate F7); the manuscripts make no statement.
+    """What the static law implies (the manuscripts make no statement; this is the fork's inference, and it FAILS).
 
-    In the CLE the redshift is a property of the static medium: light from coordinate distance r arrives with
-    every frequency divided by 1 + z(r) = exp(r/K), whatever the frequency (one index for all colours, L242).
-    If the background radiation is in equilibrium in that static medium, Tolman's relation holds: a black body
-    stays a black body along the ray and the temperature read by a local thermometer times the local frequency
-    scale is the same everywhere, T(z) = T0 (1 + z).  T0 is the measured temperature today, an input.
-    The formula is the same as the expanding universe's; the reason is not (equilibrium in a static field
-    instead of adiabatic cooling)."""
-    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
+    In the CLE nothing expands: the redshift of a source at coordinate distance r is exp(r/K) for whoever
+    observes it, and every observer is the centre of his own potential.  The medium is homogeneous and
+    static, so a thermometer placed in a cloud at redshift z is bathed in the same radiation as one placed
+    here: T(z) = T0.  The measured temperatures rise as 1 + z.  (A first version of this fork argued
+    T0 (1 + z) from Tolman's relation in a static potential; the independent review pointed out that this
+    needs a potential centred on us and nowhere else.  It was withdrawn.)  T0 is the measured temperature
+    today, an input.  The same answer, for the same reason, is theories/tired-light's."""
+    return {"T_K": ctx.constants["T_cmb"] * np.ones_like(np.asarray(inputs["z"], dtype=float))}
