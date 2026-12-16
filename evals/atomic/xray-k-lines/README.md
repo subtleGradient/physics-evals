@@ -38,8 +38,12 @@ be FAIL, and closeness, graded on the logarithm of the energy, carries the ranki
 
 ## Standings (2026-12-15)
 
-Every row fails the strict verdict by many orders of magnitude, as expected; the table gives what each
-gets wrong, in per cent of the measured value.
+Every row fails the strict verdict by many orders of magnitude. The data are good to parts in a million
+and nobody here computes a many-electron atom to that order: the status quo's module is a statistical
+potential, not the self-consistent relativistic calculation of the consensus, and is flagged
+`approximate` on the board. The failure is of the implementations at the data's precision, not a
+measured contradiction of quantum electrodynamics. The table gives what each row gets wrong, in per
+cent of the measured value.
 
 | row | closeness | K-alpha-1: Mg, Fe, Mo, W, U | splitting: Mg, Fe, Mo, W, U | what it is |
 |---|---|---|---|---|
