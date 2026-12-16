@@ -72,4 +72,6 @@ status_quo_note: >
   whatever the bodies are made of (the strong equivalence principle).  The expected values are -2.75e-14,
   -2.59e-13 and -1.09e-14.
 year: 2013
+discovered: 1979
+discovered_note: "the phenomenon, orbital decay of a binary pulsar, is Taylor, Fowler and McCulloch 1979; first for a pulsar with a white dwarf about 2008 (PSR J1141-6545) (from memory)"
 sectors: [gravity]

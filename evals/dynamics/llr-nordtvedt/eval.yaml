@@ -56,4 +56,6 @@ status_quo_note: >
   Brans-Dicke theory: eta = 1/(2 + omega), so the Earth would fall 6e-11 slower for omega = 5.  Nordstrom's
   scalar theory also gives zero (beta = 1/2, gamma = -1).
 year: 2004
+discovered: 1976
+discovered_note: "Williams et al. and Shapiro et al., the first lunar-laser-ranging nulls of the Nordtvedt effect (from memory)"
 sectors: [gravity]

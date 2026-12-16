@@ -75,4 +75,6 @@ status_quo_note: >
   every alpha.  There is no symmetry-breaking handle (a massless field has no scale); the eval asks the
   other seven powers of the table as off-grid questions instead.
 year: 2021
+discovered: 2016
+discovered_note: "the first bound from the dispersion of a gravitational wave, GW150914 (from memory)"
 sectors: [gravity]

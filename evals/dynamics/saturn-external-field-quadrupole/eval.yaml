@@ -64,4 +64,6 @@ status_quo_note: >
   orders below the error.  MOND: a quadrupole of order a0^(3/2)/sqrt(GM) = 1e-25 s^-2 times a number q that
   depends on the interpolating function (Milgrom 2009; the source's Eq. 12).
 year: 2014
+discovered: 2011
+discovered_note: "Blanchet and Novak, the first null from planetary perihelia; Cassini ranging by Hees et al. 2014 (from memory)"
 sectors: [gravity]

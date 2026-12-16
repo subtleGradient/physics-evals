@@ -52,4 +52,6 @@ status_quo_note: >
   expansion, G-dot/G of order H0 = 7e-11 per year (Dirac's large numbers; Brans-Dicke with omega of order one,
   -H0/(1 + omega) in a matter-dominated universe), fails by three to four orders of magnitude.
 year: 2021
+discovered: 1971
+discovered_note: "Shapiro et al., planetary radar ranging, |Gdot/G| below 4e-10 per year; lunar ranging and Viking followed from 1976 (from memory)"
 sectors: [gravity]

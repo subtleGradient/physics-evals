@@ -70,4 +70,6 @@ status_quo_note: >
   Newtonian gravity with absolute time: no advance, no clock term; scalar gravity: a retreat of one sixth
   and no propagation delay.
 year: 2021
+discovered: 1975
+discovered_note: "the relativistic periastron advance of PSR B1913+16 (Hulse and Taylor; Taylor et al.), the first post-Keplerian parameter; the double pulsar itself was found in 2003-04 (from memory)"
 sectors: [gravity]

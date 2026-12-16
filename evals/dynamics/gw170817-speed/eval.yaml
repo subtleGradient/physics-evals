@@ -71,4 +71,6 @@ status_quo_note: >
   spin-2 wave speed differs from c by a coupling constant (Einstein-aether: c/v - 1 = sqrt(1 - c13) - 1)
   must set that coupling below 1e-15 to survive.
 year: 2017
+discovered: 2017
+discovered_note: "GW170817 with GRB 170817A; the scored event is the first (from memory)"
 sectors: [gravity]

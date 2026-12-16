@@ -71,4 +71,6 @@ status_quo_note: >
   formula averaged over the orbit.  The papers find observed/predicted = 0.9983(16) and 0.999963(63).
   Newtonian gravity does not radiate: zero, and fails by 600 and 16,000 sigma.
 year: 2021
+discovered: 1979
+discovered_note: "Taylor, Fowler and McCulloch, the orbital period of PSR B1913+16 shortening (from memory)"
 sectors: [gravity]
