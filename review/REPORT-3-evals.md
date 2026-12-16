@@ -126,8 +126,8 @@ New evals only. "Answered" leaves out the evals the status quo declines.
 
 Old evals changed tonight: dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration went
 from counted to shown (finding 17). No other old eval changed except for its era tag and note (checked with git diff
-against 3d709f0), and no build.py of an old eval changed. harness/scoring.py did not change at 19:43; what
-changed later in the harness is audit-4's part.
+against 3d709f0), and no build.py of an old eval changed. harness/scoring.py, evalspec.py and selftest.py are unchanged since
+3d709f0; the changes to the scoreboard code are audit-4's part.
 
 ## 4. Findings that were accepted, and what was done
 
