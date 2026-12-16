@@ -1,0 +1,87 @@
+id: particle/muon-decay-parameters
+title: The shape of muon decay (Michel parameters; TWIST and the polarization experiments)
+question: >
+  A polarized muon at rest decays into an electron and two unseen neutral particles.  What are the
+  shape of the electron's energy spectrum (rho, eta), the size and energy dependence of its angular
+  asymmetry about the muon spin (xi, delta), and the electron's longitudinal polarization and its
+  energy dependence (xi', xi'')?  Each case asks for one of the six numbers.
+observable: decay.michel_parameters
+inputs:
+  parent: '"mu" (the decaying lepton)'
+  daughter: '"e" (the charged lepton in the final state)'
+outputs:
+  rho:
+    unit: "1"
+    meaning: >
+      Michel parameter of the isotropic spectrum: d Gamma / dx ~ x^2 [3(1 - x) + (2 rho / 3)(4x - 3) + 3 eta x0 (1 - x)/x],
+      x = electron energy / maximum energy, x0 = m_e / maximum energy
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  eta:
+    unit: "1"
+    meaning: the low-energy spectrum parameter in the same expression
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  delta:
+    unit: "1"
+    meaning: "energy dependence of the asymmetry: the angular term is P xi cos(theta) x^2 [1 - x + (2 delta / 3)(4x - 3)]"
+    prior: {kind: uniform, lo: 0.0, hi: 1.5}
+  xi_times_polarization:
+    unit: "1"
+    meaning: >
+      the asymmetry parameter xi times the polarization P of muons from pion decay at rest.  Sign convention,
+      in terms of what is observed: positive when the decay positrons of highest energy are emitted
+      preferentially opposite to the direction in which the mu+ left the pion decay (which is what is seen).
+      A theory must answer for the product: the two factors are not separately measured here.
+    prior: {kind: uniform, lo: -3.0, hi: 3.0}
+  xi_prime:
+    unit: "1"
+    meaning: longitudinal polarization (helicity) of the positron from mu+ decay, averaged over the spectrum; for e- from mu- the sign is flipped
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+  xi_double_prime:
+    unit: "1"
+    meaning: parameter of the energy and angle dependence of the positron's longitudinal polarization (PDG 2026, Eq. 57.6d)
+    prior: {kind: uniform, lo: -3.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Target and sigma = the PDG 2026 average and its error, per parameter; for the one asymmetric error
+    (xi times polarization, +0.0016 -0.0007) sigma is the mean of the two sides.
+holdout_fraction: 0.0
+split_note: six numbers from one listing; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: the inputs are names.  One off-grid question is asked and not scored (the same six numbers
+  for tau -> mu).  Six numbers cannot be probed in any serious way; the eval is guarded by the answer scan
+  (./pe scan) and by reading the theory's source.
+data:
+  - path: data/pdg-2026-typed/muon_listing.yaml
+    sha256: e253d370f5bcad5e5698c9b599383a8d9e427e1ac4306af760dda5f38bc5154e
+    source: typed from the PDG 2026 Particle Listings for the muon, PDF pp. 9-11 (file, page and line per number inside); see data/pdg-2026-typed/PROVENANCE.md
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026); dominant inputs: R. Bayes et al. (TWIST) 2011, J. F. Bueno et al. (TWIST) 2011, N. Danneberg et al. 2005, H. Burkard et al. 1985, R. Prieels et al. 2014"
+theory_laden:
+  - "The six numbers are parameters of a form, not raw counts.  The form is the most general spectrum of a
+    local, derivative-free, lepton-number-conserving four-fermion interaction with massless neutrinos (Michel
+    1950; Kinoshita and Sirlin 1957).  A theory in which the decay is not of that kind (a non-local
+    interaction, a massive unseen particle, three unseen particles) is not tested cleanly: its spectrum was
+    projected onto this form by the experiments."
+  - "Radiative corrections of QED (the emission of photons, which changes the spectrum shape by several per
+    cent near the end point) were computed with the V-A interaction and removed by the experiments before the
+    parameters were fitted.  The quoted rho and delta include an allowance for that step (0.00013 and
+    0.00006, listing footnotes)."
+  - "The parameters are scored as independent.  rho, delta and xi times polarization come mostly from one
+    experiment (TWIST) and one data set, and are correlated; the listing prints no correlation.  eta is the
+    average of measurements of the positron's transverse polarization, not a fit to the spectrum."
+  - "xi is measured only as a product with the muon's polarization, which is itself a consequence of the
+    interaction in pion decay.  The eval asks for the product and defines its sign by what is observed."
+  - "A known blind spot, stated in the PDG review (Sec. 57.3): these parameters cannot tell the V-A interaction
+    from a purely scalar coupling of left-handed charged leptons.  That alternative is excluded by the rate of
+    inverse muon decay, which is not in this eval."
+  - "Who is favoured by this eval existing: the Standard Model, whose V-A values (3/4, 0, 3/4, 1, 1, 1) every
+    physicist knows the data to agree with.  The eval is here to rank the other Lorentz structures, and
+    because a theory of the weak interaction that cannot say what an electron from muon decay looks like has
+    nothing to say about the best-measured weak process."
+status_quo_note: >
+  The muon and its neutrino, and the electron and its neutrino, are left-handed doublets coupled to the W:
+  one amplitude, vector, left-left.  The parameters follow by algebra from the general formulas of the
+  review: rho = delta = 3/4, eta = 0, xi = xi' = xi'' = 1.
+year: 2011
+sectors: [particle]
