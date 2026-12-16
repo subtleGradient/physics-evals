@@ -120,6 +120,15 @@ equation gives for the author's tensor, not on a choice between two printed form
 - The flow it needs, v² ≈ GM/(4r), is an eighth of the |dh|² = 2GM/r that the manuscripts attach to a body, and
   its α_s² = 1 − 2m/r + 3m²/r² − … agrees with the printed scalar law to first order only. Both are questions
   for the author (items 9 and 14 of [docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md)).
+- **It does not survive a second body** (Result 8, 15 December; [derivations/two_bodies_post_newtonian.py](derivations/two_bodies_post_newtonian.py)).
+  To first order in the tidal field of a distant mass the printed tensor cannot satisfy the spatial equations at
+  order 1/c⁴: two conditions on one function, which contradict each other, for every one-body flow. With all six
+  spatial components free the same configuration has a solution, so the obstruction is the tensor's. The
+  equations it can satisfy are those of first post-Newtonian order, and there they give Einstein's potentials
+  (the second-order potential is −2U² whatever the flow). Read as "the equation wherever the four functions can
+  meet it", the motion of bodies at that order would be Einstein's; that is a reading of an equation which as a
+  whole has no solution here, and **no cell is changed on it**: the Nordtvedt effect and the periastron advance
+  of a binary stay out of scope.
 
 Which one the cells carry, and why. Readings 2 and 3 agree in the near zone (Newton's potential, and in reading 2 a
 gravitomagnetic potential from the 0i component) and disagree about radiation: none under 2 with the printed tensor,
@@ -708,6 +717,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | Two cells moved from "needs the author" to "implied twin of Bohr's answer" on a second reading of C L1833 and C L4036-L4039 (with the reviewer): the printed energy of the wave taken up in a transition, over h. The frozen original row does not answer them; they add nothing and could not have failed | atomic/rydberg-from-e-m-h-1924, atomic/franck-hertz-1914 | (new evals) → PASS, PASS |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
+| Class B, attempted, negative: with a second body the printed tensor cannot satisfy the full field equation at order 1/c⁴ (Result 8: two contradictory conditions on one function in a tidal field, for every one-body flow; with six spatial components the same configuration is solvable). The first post-Newtonian equations can be satisfied and give Einstein's potentials, which is recorded as a reading and changes no cell | none | no change |
 | Class B, done: the printed covariant tensor with the medium in radial motion solves the full field equation exactly, and the solution is Schwarzschild's geometry (Result 7); the static matrix does not | the six gravity cells | unchanged (twins of general relativity); K2 is now a consequence of the author's equation for his tensor, not a choice between two printed forms |
 | The printed fourth-order equation near a collapsed body has no horizon and no light ring (Result 6); recorded next to the shadow cell, which carries the other printed statement | none | |
 | What source the printed cosmological metric needs under the author's eq. 32 (Result 5); the vacuum term Λ = 2/R_h² declared under `unseen` with share 0.67 | none | |

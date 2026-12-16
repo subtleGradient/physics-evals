@@ -263,7 +263,75 @@ What follows, and what does not. (Re-derived independently by the reviewer: revi
   Visser 2018 for the form without the conformal factor). Here the index is n = 1/α_s², the one the manuscripts
   give light (Cheat Sheet L1009).
 
-## 8. What this means for the row
+## 8. Two bodies: the one-body solution does not survive a second body
+
+Result 7 is exact for one body. The next question is whether the printed tensor can satisfy the same equation
+when a second body is present. [two_bodies_post_newtonian.py](two_bodies_post_newtonian.py) answers it to order
+1/c⁴, with the medium flowing at speeds of the order of the orbital ones, as in Result 7 (output:
+[two_bodies_post_newtonian.out](two_bodies_post_newtonian.out)). Write e for 1/c, α_s² = 1 − 2e²U + e⁴a₄ and
+u_i = e w_i. The printed tensor is then (script, A)
+
+    S_00 = −1 + 2e²U + e⁴ g₄,              g₄ = −a₄ + 4U w²
+    S_0i = e³ g_i,                          g_i = −4U w_i
+    S_ij = (1 + 2e²U) δ_ij + e⁴ h_ij,       h_ij = (4U² − a₄) δ_ij + 4U w_i w_j.
+
+**What the four functions can do.** For a metric of this form with U, g₄, g_i and h_ij arbitrary, the Ricci tensor
+has (script, A)
+
+    R_00 at e⁴ = −½∇²(g₄ + 2U²) + 4U∇²U + ∂_t ∂_i g_i − 3∂_t²U,        R_0i at e³ = −½∇²g_i + ½∂_i ∂_j g_j − 2∂_t ∂_i U,
+
+and neither contains h_ij. These are four equations for g₄ and g_i, which the printed tensor leaves free (a₄ and
+w_i); they are the equations of the first post-Newtonian approximation of general relativity, and the factor
+1 + 2e²U in S_ij, which general relativity obtains from the ij equations at order e², is built into the printed
+form (1/α_s² in space against α_s² in time). Outside static sources the first one reads ∇²(g₄ + 2U²) = 0, so
+g₄ = −2U²: Einstein's second-order potential, whatever the flow.
+
+**What they cannot do.** The spatial equations at order e⁴ contain h_ij, of which the printed form supplies one
+function of position and the products w_i w_j. Take one body of mass m at rest and the field of distant matter,
+U = m/r + t r^l P_l(cos θ), to first order in t. The unknowns are the perturbations of the radial flow, a(r) P_l, of
+the tangential flow, b(r) ∂_θ P_l, and of a₄, A(r) P_l. Then (script, C):
+
+- the 0i equations give a in terms of b; the 00 equation is ∇²(g₄ + 2U²) = 0 for any a and b and fixes A;
+- what remains is four spatial equations for the one function b(r), two of them independent.
+- For l = 2, the tidal field, the trace-free angular equation gives b = β r^(3/2), and the rθ equation then requires
+  3m r⁵ − 6β m^(3/2) r³ + 8mq = 0 for all r (q is a quadrupole moment of the body, allowed for generality). It
+  cannot hold.
+- Control (script, D): with all six components of h_ij free, the same l = 2 configuration has a solution (a
+  two-parameter family, the two parameters being the choice of spatial coordinates). So the obstruction is the
+  printed tensor's. For l = 1, a body held at rest in a uniform field, there is no solution with six components
+  either, as there should not be: such a body is not in equilibrium. The script shows both.
+- The one-body flow is not unique: w₀² = m/(4r) + k solves the one-body equations for every constant k ≥ 0 (k is the
+  square of a radial speed of the medium far from the body). The obstruction is there for every k (script, E).
+
+> **Result 8.** With a second body present, the printed tensor cannot satisfy the full field equation at order
+> 1/c⁴: to first order in the tidal field of a distant mass, the spatial equations leave two conditions on one
+> function and they contradict each other. The equations it can satisfy are those of the first post-Newtonian
+> order, and there they give Einstein's potentials: g₄ = −2U², and the 0i equation of section 3.
+
+What this does and does not license.
+
+- It sharpens the remark under Result 2. The printed tensor is too small for the printed equation not only for
+  radiation but already for two bodies at rest, at the order 1/c⁴ of the spatial part. Result 7 is special to one
+  body. Since the one failing condition in this configuration is a trace-free spatial one, and the axisymmetric
+  problem has one of the two transverse-traceless polarizations, the count fits the two missing components of
+  section 3; that identification is a count, not something the script proves.
+- **If** the model's law is read as "equation (32), order by order, wherever the four functions can satisfy it",
+  then its motion of bodies at first post-Newtonian order is Einstein's (the equations of motion at that order use
+  S_00 to e⁴, S_0i to e³ and S_ij to e²; textbook, from memory), and the flow is not an independent velocity of
+  the medium: w_i = −g_i/(4U) is fixed by the sources, up to a gradient that a choice of the time coordinate absorbs. On that reading the periastron advance of a binary and the
+  absence of a Nordtvedt effect and of preferred-frame terms at that order would be Einstein's values, and the
+  first departures would be at the second post-Newtonian order and in radiation.
+- That "if" is a reading, made on 15 December 2026, of an equation that as a whole has no solution for two bodies
+  with this tensor. The equations that fail are of the same order in 1/c as the equation that fixes g₄. I have not
+  shown that a flow exists for two moving bodies which satisfies every equation except the transverse-traceless
+  ones; for the static tidal case the script shows that the equations which fix g₄ and g_i do not involve the
+  part that fails. **No cell of the row is changed on the strength of this section.** The cells for the
+  Nordtvedt effect, the periastron advance and the preferred-frame coefficient α₂ stay as they were (out of scope,
+  or partial), and the question goes to the author as items 1 and 2 of
+  [../docs/QUESTIONS_FOR_THE_AUTHOR.md](../docs/QUESTIONS_FOR_THE_AUTHOR.md): if the symmetric part has ten
+  components, all of this is general relativity; if it has four, equation (32) cannot hold near two bodies.
+
+## 9. What this means for the row
 
 | question | the model's own answer | where it is scored |
 |---|---|---|
@@ -274,5 +342,6 @@ What follows, and what does not. (Re-derived independently by the reviewer: revi
 | Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
 | What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
 | Which static geometry around one body? | Schwarzschild's: the printed tensor with the medium flowing radially solves the full equation exactly (Result 7); the printed static matrix does not. | the gravity pack: PASS, twins of general relativity |
+| Does that survive a second body? | No. At order 1/c⁴ the spatial equations cannot be satisfied in the tidal field of another mass (Result 8). The equations of first post-Newtonian order can, and give Einstein's potentials. | no cell: dynamics/llr-nordtvedt and the periastron advance stay out of scope; a question for the author |
 | Is there a horizon and a shadow? | Two printed answers: yes, at r_c, with Schwarzschild's shadow (the line element); no (the fourth-order equation, Result 6). | gravity/black-hole-shadows carries the first: PASS, a twin of general relativity; the second would fail |
 | What does the expansion law need as a source? | The critical density with p_r = −ρc² (Result 5); the printed Λ = 2/R_h² is two thirds of it. | not an eval; declared under `claims: unseen` |

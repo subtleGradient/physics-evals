@@ -19,13 +19,16 @@ Part A  (any sources, Cartesian).  The Ricci tensor of a metric of this post-New
         and h_ij arbitrary functions: R_00 through e^4 and R_0i through e^3 do not contain h_ij.
 Part B  One static body: the flow of Result 7 makes every component vanish through e^4 (a check of the machinery).
 Part C  One static body in the field of a distant one, to first order in that field, multipole by multipole
-        (l = 1: a uniform field; l = 2: the tidal field).  Unknowns: the perturbations of the radial and the
+        (l = 1: a uniform field, in which a body at rest is not in equilibrium; l = 2: the tidal field).  Unknowns: the perturbations of the radial and the
         tangential flow and of a4, three functions of r.  Every component of the Ricci tensor must vanish outside
         the body.
 
+Part D  Control: the same two configurations with all six spatial components free (general relativity).
+Part E  The other one-body flows, w0^2 = m/(4r) + k, and the same obstruction for every k.
+
 Nothing is fitted and no measurement is used.  Run:
-    python3 theories/asymmetric-tensor-fork/derivations/two_bodies_post_newtonian.py
-(about two minutes).
+    PYTHONHASHSEED=0 python3 theories/asymmetric-tensor-fork/derivations/two_bodies_post_newtonian.py
+(about two minutes with that seed; sympy's simplification times depend on the hash seed, the results do not).
 """
 import sympy as sp
 
@@ -202,7 +205,8 @@ for l in (1, 2):
         print("      r theta solved:", solution)
         b_solution = solution.rhs
         residuals = [sp.simplify(expr.subs(b, b_solution).doit()) for expr in (rr, angular_trace, angular_tracefree)]
-        print("      the other three then read:", residuals, " -> all ten equations hold: a uniform field is no obstacle")
+        print("      the other three then read:", residuals, " -> the angular trace is left with a constant: no solution.")
+        print("      Part D shows that general relativity has none either: a body held at rest in a uniform field is not in equilibrium.")
     else:
         beta = sp.Symbol("beta")
         tracefree_ode = sp.simplify(angular_tracefree / sp.sin(th) ** 2)
@@ -256,3 +260,56 @@ for l in (1, 2):
 print("   l = 1 has no solution in general relativity either: a body at rest in a uniform field is not in equilibrium.")
 print("   l = 2 has a two-parameter family (the two parameters are the choice of spatial coordinates): the obstruction")
 print("   found in part C for l = 2 is the printed tensor's, not the configuration's.")
+
+
+# ---------------------------------------------------------------- Part E
+print("E. The other one-body flows: w0^2 = m/(4r) + k solves the one-body equations for every constant k >= 0")
+print("   (k is the square of a radial speed of the medium far from the body; k = 0 is a medium at rest there).")
+k = sp.Symbol("k", positive=True)
+W = sp.Function("W")(r)                                      # W^2 = m/(4r) + k, kept as a symbol until the end
+d1 = -m / (8 * r ** 2 * W)
+d2 = sp.diff(d1, r).subs(sp.Derivative(W, r), d1)
+d3 = sp.diff(d2, r).subs(sp.Derivative(W, r), d1)
+d4 = sp.diff(d3, r).subs(sp.Derivative(W, r), d1)
+Wv = sp.Symbol("Wv", positive=True)
+
+
+def reduce_derivatives(expr):
+    return expr.subs(sp.Derivative(W, (r, 4)), d4).subs(sp.Derivative(W, (r, 3)), d3).subs(sp.Derivative(W, (r, 2)), d2).subs(sp.Derivative(W, r), d1)
+
+
+def reduce_powers(expr):
+    expr = sp.expand(reduce_derivatives(sp.expand(expr))).subs(W, Wv)
+    numerator, denominator = sp.fraction(sp.together(expr))
+    numerator = sp.rem(sp.Poly(sp.expand(numerator), Wv), sp.Poly(Wv ** 2 - m / (4 * r) - k, Wv)).as_expr()
+    return sp.simplify(numerator / denominator)
+
+
+c = sp.cos(th)
+P = (3 * c ** 2 - 1) / 2
+dP = sp.diff(P, th)
+a, b, A = (sp.Function(name)(r) for name in "abA")
+U = m / r + t * r ** 2 * P
+S = printed_tensor(flat_sph, 1 - 2 * e ** 2 * U + e ** 4 * (2 * (m / r) ** 2 + 4 * (m / r) * (m / (4 * r) + k) + t * A * P),
+                   [e * (W + t * a * P), e * t * b * dP, 0], inverse_space)
+S = S.applyfunc(lambda expr: sp.expand(sp.series(series(expr), t, 0, 2).removeO()))
+R = ricci(S, flat_sph, sph, linear_in_t=True)
+print("   one body, all components at order t^0:", [reduce_powers(sp.expand(R[i, j]).coeff(t, 0)) for (i, j) in names])
+first = {name: sp.expand(R[i, j]).coeff(t, 1) for (i, j), name in names.items()}
+a_solution = sp.solve(sp.simplify(reduce_derivatives(first["tr"]) / P / e ** 3), a)[0]
+with_a = lambda expr: reduce_derivatives(reduce_derivatives(expr).subs(a, a_solution).doit())
+rth = sp.simplify(reduce_powers(with_a(first["r theta"])) / dP / e ** 4)
+tracefree = sp.simplify((reduce_powers(with_a(first["theta theta"])) - reduce_powers(with_a(first["phi phi"])) / sp.sin(th) ** 2) / e ** 4 / sp.sin(th) ** 2)
+print("   l = 2, angular trace-free:", sp.factor(tracefree), "= 0")
+print("   l = 2, r theta           :", sp.factor(rth), "= 0      (Wv stands for w0 = sqrt(m/(4r) + k))")
+f = r ** sp.Rational(3, 2) / sp.sqrt(m + 4 * k * r)
+w0 = sp.sqrt((m + 4 * k * r) / (4 * r))
+print("   trace-free is solved by b = beta r^(3/2)/sqrt(m + 4 k r) and by nothing else:",
+      sp.simplify(tracefree.subs(Wv, w0).subs(b, f).doit()) == 0)
+numerator = sp.numer(sp.together(rth)).subs(Wv, w0)
+inhomogeneous = sp.simplify(numerator.subs(b, 0).doit())
+homogeneous = sp.simplify(numerator.subs(b, f).doit() - inhomogeneous)       # the equation is linear in b
+ratio = sp.simplify(homogeneous / inhomogeneous)
+print("   r theta then reads beta x (homogeneous part) + (inhomogeneous part) = 0; homogeneous/inhomogeneous =", sp.factor(ratio))
+print("   its derivative with respect to r:", sp.factor(sp.simplify(sp.diff(ratio, r))))
+print("   which is not zero for any k >= 0, so no constant beta solves it: no solution")
