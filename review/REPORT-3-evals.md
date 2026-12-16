@@ -24,7 +24,7 @@ Each finding: what, where (file:line or section), what it changes, the correctio
 - Even the proton case that was kept passes only on the factor 1.7 by which CODATA expands its input errors.
 - Reported to the lead at 19:32; withdrawn before commit at 19:33 (235c363: six cases, TENSION, counts: false).
 
-### 2. particle/three-jet-angular is counted on an error model chosen after the theories' numbers were seen. OPEN
+### 2. particle/three-jet-angular was counted on an error model chosen after the theories' numbers were seen. FIXED (9599f31)
 
 README, "Error model": "The error model was chosen after seeing those numbers"; "What is honest to claim":
 "the status quo's pass here rests on the wide reading of the input error". With the published errors alone the
@@ -40,7 +40,7 @@ that is ours? No" is wrong in the sense that matters: that pass could not have f
 failure (0 Hz against 280 Hz) is solid. Correction: name the passing rows in selected_for, one sentence in
 the README.
 
-### 4. selected_for is missing where the builder knew the answer. OPEN
+### 4. selected_for is missing where the builder knew the answer. PARTLY FIXED (a54b1c7 for gamma-spectrum-features; the four electromagnetism evals open)
 
 pk-interference and pk-eras flag every textbook cell; pk-classic-em and pk-gamma do not. At 19:37 the only
 new counted status-quo PASSes not marked "selected", and so the only ones the board shows as passes that
@@ -56,7 +56,7 @@ uncounted after a status-quo non-pass (mechanics/newtonian-constant, atomic/muon
 quantum/bell-nist-raw), one after a pass (mechanics/cavendish-1798). A pack percentage near 100 for the
 status quo on the new packs is partly this sorting. The page should print the second tally beside the first.
 
-### 6. quantum/ghz-mermin and quantum/leggett-inequality treat the same kind of error in opposite ways. OPEN
+### 6. quantum/ghz-mermin and quantum/leggett-inequality treat the same kind of error in opposite ways. PARTLY FIXED (leggett-inequality no longer counted)
 
 Both ways favour quantum mechanics; both are declared in the READMEs. ghz-mermin: with the printed errors
 only, the status quo has chi-squared 12.8 for 2 numbers (p = 0.0017, not a PASS); the added 0.8 % for the
@@ -102,3 +102,68 @@ says so; the abelian row fails on any reading), three-jet-rate-running (left at 
 choice of the lattice value is declared and the cell is selected); nuclear/gamma-lines;
 matter/triboelectric-series; quantum/quantum-hall, quantum-hall-universality, photoelectric-h, stern-gerlach;
 electromagnetism/hist-cathode-ray-rigidity and -crossed-fields, hist-light-speed-from-units.
+
+## Batch 2 (19:38 to 19:45 PST)
+
+### 10. electromagnetism/michelson-morley gives 17 rows a counted pass at chi-squared zero, the two conflicted rows among them. OPEN
+
+Commit 74c38f1. eval.yaml, theory_laden, first item: "The targets are zero, the authors' conclusion ... not a
+fitted amplitude"; the errors are the words "probably less than the fortieth part" read as one standard
+deviation. So the target is not a measurement with a published error, and every row that answers 0 scores
+exactly 0. The eval reuses the observable of lorentz/light-speed-isotropy on purpose (README: "every row that
+answers that eval answers this one") and says itself that the modern eval asks the same question ten million
+times more sharply. For every row it is one claim scored a second time, in a new pack. At 19:38 it was the only
+new eval that fluid4d (flag borrows:status-quo) or asymmetric-tensor-fork (flag asserted-null) passed.
+selected_for names three rows; the builder knew the answer of all twenty.
+Correction: counts: false (history; dominated by the modern eval for every row). Reported to the lead 19:38.
+
+### 11. One number asked N times under a label and counted as N cases. OPEN
+
+quantum/quantum-hall, build.py line 14: every case has inputs {plateau_index: 1.0, laboratory: name}. The nine
+cases are one question told apart by the name of the laboratory. The status quo's result file shows
+available_bits 214.8 and matched_bits 211.8 for one constant of about 24 bits. The same device is used in
+quantum/photoelectric-h (input "measurement" is the case id; four of the nine rows of Table II are the same
+pair of lines), quantum/stern-gerlach ("photograph"), particle/colour-factors ("analysis"),
+quantum/bell-munich-raw and mechanics/cavendish-1798 ("wire"). Other builders merged repeats into one case
+(nuclear/gamma-spectrum-features, "One case per question"; particle/tau-polarisation, "a question is asked
+once"). Anything on the page that sums cases or matched bits is inflated by these, and the case id reaches the
+theory as an input. Correction: one case per distinct question, repeated measurements as one array target or
+as a weighted mean with the error scaled by the scatter.
+
+### 12. For 30 of the 52 new evals git cannot show that the error model came before the theory. OPEN
+
+The commit that adds eval.yaml also adds the module that answers it (all evals of pk-classic-em,
+pk-interference, pk-bell, pk-qcd, pk-leptons; for example 9280cd8, ef7e6a4, 87967e4, 7cd1dac, 1090583).
+docs/WRITING_AN_EVAL.md, step 8, asks for a separate "red:" commit. pk-eras, pk-gamma and the authors of
+atomic/xray-k-lines and the thermal eval did that. For the thirty, "fixed before any theory was run" is the
+builder's statement; quantum/bell-chsh's README itself says the Delft answer was computed first.
+Correction: from now on a "red:" commit holds evals/ and data/ only; FINDINGS says which evals rest on the
+builder's word. Script: review/eval_history.py.
+
+### 13. particle/tau-polarisation: the pooled verdict hides the precise data. OPEN
+
+README: chi-squared 27.4 for 15 numbers (2.2 sigma, PASS), of which the nine coarse bins of L3 give 6.0 and the
+three precise experiments 21.4 for 6, which alone is p = 0.0016, below the line of 0.0027. The README prints
+21.4 for 6 and does not say what it means. The cell is "selected", so no total moves.
+
+### 14. devices/hist-condenser-discharge-wavelength: the error is the scatter about the law under test. OPEN (minor)
+
+Declared in eval.yaml; the README adds that the 3 % trend is inside the error "only because that error is
+generous". Same kind as finding 3. The pack has one counted eval and is a preview either way.
+
+### Checked in this batch and fine
+
+- atomic/xray-k-lines build.py reads the column "Experimental, Direct" (copper K-L3 8047.8227(26) against the
+  page) and never the theoretical column; it is counted with the status quo failing.
+- Munich S values against Tables S4 to S10 of arXiv:1611.04604, PDF pages 24 to 27 (4 of 4, with dates).
+- CODATA 2022, Table XVI, column "No muonic atom data" (0.8529(43), 2.1326(17)) and the factor 1.7 on p.21.
+- Principia, Phaenomena I, II and IV (read, not recounted); glueball candidates against the PDG listings.
+- No data file is shared between a new counted eval and an old counted one (review/shared_data.py).
+  particle/three-jet-rate-running shares nothing with particle/alpha-s-running.
+- Counted with no row, or only a failing historical row, answering: electromagnetism/faraday-rotation,
+  matter/triboelectric-polymers, particle/exotic-hadrons, nuclear/gamma-lines. They lower every row alike.
+- Read at the level of the README only, all not counted: electromagnetism/kaufmann-1906, quantum/compton-shift,
+  delayed-choice, bell-munich-raw, bell-nist-raw, double-slit-electrons, molecule-diffraction,
+  photon-attenuation, zeeman-lande-g, matter/kramers-kronig, drude-metals, devices/hist-coupled-circuit-wavelengths,
+  hist-cyclotron-resonance, hist-tesla-oscillator-frequency, particle/glueball-spectrum, muon-lifetime,
+  atomic/proton-radius, deuteron-radius.
