@@ -6,6 +6,11 @@ question: >
   wavelength greatest?  No radiation measurement is given: the answer has to come from the theory's own
   account of heat, light and (if it has one) the quantum.
 observable: blackbody.radiation
+counts: false
+counts_note: >
+  The error model of the peak was widened once after a first run, on review; the status quo reads TENSION under
+  the first rule and PASS under the second.  Shown under the adopted rule, not summed.  It becomes countable when a
+  radiometric measurement with a published error budget is on this machine.
 inputs:
   hot_temperature_k: "case 1: absolute temperature of the emitter, K (373, the boiling point of water as the book writes it)"
   cold_temperature_k: "case 1: absolute temperature of the second state, K (273)"

@@ -13,6 +13,10 @@ bounds_printed: "This result only holds good as far as the order of magnitude is
 upper_bound_factor: 1.5
 lower_bound_factor: [2, 3]
 conclusion_1_printed: "The interference does not change sign every 2.8 metres.  Therefore the electromagnetic actions are not propagated with infinite velocity."   # lines 7084-7086, p. 120
-hertz_1892_on_this_measurement:   # Introduction, lines 1008-1012 and 1102-1107 (pp. 11-13)
-  - "the part of the research which relates to the measurements is doubtful, inasmuch as it also leads to the very unlikely result that the velocity in air is considerably greater than that of waves in wires"
-  - "if the experiments furnish information which is ambiguous and contradictory, they obviously contain sources of error which are not understood"
+hertz_1892_on_this_experiment:     # Introduction, pp. 9-10, on paper VII itself
+  - "In the first place, the research is disfigured by an error of calculation.  The time of oscillation is overestimated in the ratio of sqrt(2) : 1.  M. Poincare first drew attention to this error."   # lines 886-890
+  - "one of the principal conclusions of the investigation can scarcely be regarded as correct - namely, that the velocities in air and in the wire are different"   # lines 902-904
+  - "it would then prove without measurement the finite velocity of propagation of the waves in air, and at the same time the equality between this and the velocity of the waves in the wire"   # lines 944-947, of the experiment repeated in a large room
+hertz_1892_on_the_later_reflection_experiment:   # Introduction, pp. 11-13, on paper VIII ('On Electromagnetic Waves in Air, and their Reflection')
+  - "the part of the research which relates to the measurements is doubtful, inasmuch as it also leads to the very unlikely result that the velocity in air is considerably greater than that of waves in wires"   # lines 1009-1012
+  - "if the experiments furnish information which is ambiguous and contradictory, they obviously contain sources of error which are not understood"   # lines 1103-1106

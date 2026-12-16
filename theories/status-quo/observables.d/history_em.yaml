@@ -1,0 +1,11 @@
+# Hertz's delay of electromagnetic action in air (evals/electromagnetism/hertz-wave-speed-air).  Owner: pk-history.  Additive; no parameters.
+constants: [c]
+observables:
+  em.propagation_delay:
+    status: derived
+    module: modules/history_em.py
+    from: ["Maxwell's equations in empty space: every component of the field obeys the wave equation with speed 1/sqrt(epsilon_0 mu_0) = c", "air treated as empty space"]
+    note: >
+      distance over c, for the label 'air' only.  The refractive index of air (larger than one by parts in ten thousand)
+      is neglected; the near-field terms of an oscillating dipole, which do not simply travel at c close to the source, are
+      not computed (the question is asked at several half-wavelengths).

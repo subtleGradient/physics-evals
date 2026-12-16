@@ -4,6 +4,13 @@ question: >
   An oscillating electric current acts on a detector some metres away through the air.  By how much later
   does its action arrive at a given distance than at the source?
 observable: em.propagation_delay
+counts: false
+counts_note: >
+  An exhibit more than a measurement, shown and not summed.  The printed speed is the product of a period that
+  Hertz later said was overestimated by the square root of two and a ratio of velocities that he later said was
+  not correct; it lands near the speed of light because the two errors nearly cancel.  What he kept is that the
+  action is not instantaneous.  Every row that contains Maxwell's equations gives the same answer here, and with a
+  21 % error none of them could fail.
 inputs:
   medium: "label of what fills the space between source and detector: air (a label, not a number)"
   distance_m: distance from the source along the base-line, m (7.5, the distance over which Hertz saw the interference reverse)
@@ -28,7 +35,7 @@ probes:
   jitter: {inputs: [distance_m], rel: 0.05, cases: 1}
 data:
   - path: data/hertz-electric-waves/finite_velocity.yaml
-    sha256: 5185063c7eb126669b299ddfdb35af18791322dcb5310041263e5941d6b6b860
+    sha256: 040141a1b12957773ceb9b1c344dc4daffe978f883052813e5a7fa53f1c95c01
     source: "typed from the OCR text of H. Hertz, Electric Waves (1893), paper VII, printed pages 109-121, and the Introduction, pages 11-13; lines of the file in data/hertz-electric-waves/PROVENANCE.md"
     cite: "H. Hertz, 'On the Finite Velocity of Propagation of Electromagnetic Actions' (Sitzungsber. Berl. Akad., 1888; Wied. Ann. 34, 551), in Electric Waves, tr. D. E. Jones (Macmillan, 1893)"
 theory_laden:
@@ -36,13 +43,16 @@ theory_laden:
     be greater than half as much again, and can scarcely be less than two-thirds' of it.  The target is the delay at his value
     over the given distance; his two bounds, turned into delays, are read as plus and minus two standard deviations
     (sigma is a quarter of the interval between them, 21 % of the target).  Reading 'can scarcely be' as two sigma is our choice."
-  - "The number is a product of three things, and Hertz came to doubt two of them.  (1) The period, 1.4 hundred-millionths
-    of a second for the half oscillation, was computed from the capacity and self-induction of the conductor with what he
-    calls a doubtful theory.  (2) The speed on the wire, 200,000 km/s, follows from that period and the measured nodes.
-    (3) The speed in air is 75/47 of it, from the distance at which the interference between the action through the air
-    and the wave on the wire reverses.  In the Introduction of 1892 he calls the quantitative part doubtful, attributes
-    the ratio to the resonances of the room, and notes that Sarasin and de la Rive found the two speeds equal.  What he
-    maintains is the first conclusion: the action through air is not instantaneous."
+  - "The number is a product of three things, and Hertz disowned two of them in the Introduction of 1892.  (1) The period,
+    1.4 hundred-millionths of a second for the half oscillation, was computed from the capacity and self-induction of
+    the conductor; 'the time of oscillation is overestimated in the ratio of sqrt(2) : 1' (Poincare's correction).
+    (2) The speed on the wire, 200,000 km/s, follows from that period and the measured nodes.  (3) The speed in air is
+    75/47 of it, from the distance at which the interference between the action through the air and the wave on the wire
+    reverses; 'one of the principal conclusions of the investigation can scarcely be regarded as correct - namely, that
+    the velocities in air and in the wire are different', which he puts down to the walls and an iron stove.  With
+    the corrected period alone the printed speed would be 453,000 km/s (our arithmetic), at the edge of his bounds; with
+    equal velocities as well it would be 280,000 km/s.  What he maintains is the first conclusion: the action through air
+    is not instantaneous."
   - "The delay is that of the 'electromagnetic' (induction) part of the action at some metres from the source.
     Close to the source Hertz found the interference to behave as if the 'electrostatic' part were not delayed; he
     gives the reason (a change of sign of the amplitude) and it is not scored."

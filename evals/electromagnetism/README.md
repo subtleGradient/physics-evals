@@ -48,3 +48,16 @@ scope on it; that dark column is the result.
   (1922) and Franck and Hertz (1914): one number each, in German scans; left for a later round.
   Michelson and Morley 1887: the table of fringe readings is in the uploads; reducing it to an anisotropy needs
   a fit of ours and the observable exists already in `evals/lorentz`; left for a later round.
+
+## Evals from the history-of-physics books (added by another helper)
+
+| eval | year | observable | data | cases | counted |
+|---|---|---|---|---|---|
+| [hertz-wave-speed-air](hertz-wave-speed-air/README.md) | 1888 | `em.propagation_delay` | Hertz, *Electric Waves*, paper VII: the delay of electromagnetic action through 7.5 m of air, with his own bounds | 1 number | no (an exhibit: the printed speed rests on a period and a ratio that Hertz later disowned; it tests "not instantaneous" and nothing finer) |
+| [blackbody-radiation-constants](blackbody-radiation-constants/README.md) | 1912 | `blackbody.radiation` | Planck, *The Theory of Heat Radiation*: total emission (Kurlbaum 1898, 1912; Westphal 1912) and spectral peak (Lummer and Pringsheim; Paschen) | 2 numbers | no (the error model of the peak was widened once after a first run, on review; both verdicts are in its README) |
+
+The first ranks Maxwell's field against the action-at-a-distance electrodynamics of Weber and Neumann (row
+`weber-action-at-a-distance`). The second needs heat, light and the quantum in one calculation
+(`sectors: [thermal, quantum, electromagnetism]`) and ranks Planck's law above Wien's law of 1896 (row
+`wien-1896`) and classical equipartition (row `rayleigh-jeans`). Neither moves a total; what each would need to be
+counted is in its README.

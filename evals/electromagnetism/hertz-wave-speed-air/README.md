@@ -13,12 +13,16 @@ found one of the right order. The eval ranks those two on the number he printed.
 **Error model, stated before any theory was run.** Hertz's two bounds are read as plus and minus two standard
 deviations of the delay. That reading is ours.
 
-**How far the number can be trusted.** Not far, and Hertz says so. It rests on a period computed with a theory
-he calls doubtful, and on a ratio of the speed in air to the speed on a wire (75 : 47) that he later attributed
-to the resonances of his lecture room. In 1892 he called the quantitative part of this research doubtful and kept
-only the first conclusion, that the action is not instantaneous. The eval is built to test exactly that much:
-with a sigma of 21 %, it separates "no delay" (4.8 sigma) from "delayed at about the speed of light" (0.3 sigma) and
-nothing finer. The passages are quoted in [the data file](../../../data/hertz-electric-waves/finite_velocity.yaml).
+**Shown, not counted** (`counts: false`). The number is an exhibit more than a measurement, and Hertz says
+so in the Introduction he wrote in 1892. The period it rests on was "overestimated in the ratio of sqrt(2) : 1"
+(Poincare found the error). The ratio of the speed in air to the speed on the wire, 75 : 47, he came to regard
+as not correct and put down to the walls of the room and an iron stove. The printed 320,000 km/s is near the
+speed of light because the two errors nearly cancel: with the corrected period alone it would be 453,000 km/s
+(our arithmetic), with equal velocities as well 280,000 km/s. What he kept is the first conclusion, that the
+action is not instantaneous, and the eval is built to test that much: with a sigma of 21 % it separates "no
+delay" (4.8 sigma) from "delayed at about the speed of light" (0.3 sigma) and nothing finer. Every row that
+contains Maxwell's equations gives the same answer and none of them could fail, which is the second reason it
+moves no total. The passages are quoted in [the data file](../../../data/hertz-electric-waves/finite_velocity.yaml).
 
 **Who is favoured.** Maxwell's theory and everything that contains it; both answers were known when the eval was added (`known_when_added` in eval.yaml).
 

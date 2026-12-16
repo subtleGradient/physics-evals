@@ -3,8 +3,14 @@
 **What is asked.** Two properties of the radiation of a black body, with no radiation measurement given:
 how much more power a square metre emits at 373 K than at 273 K, and at what wavelength its spectrum
 peaks at 1000 K. A theory has to bring its own account of heat, of light and of the quantum, in one
-calculation. This is the first counted eval on the board that needs three sectors at once
-(`sectors: [thermal, quantum, electromagnetism]`).
+calculation (`sectors: [thermal, quantum, electromagnetism]`).
+
+**Shown, not counted** (`counts: false`). The error model of the second number was changed once after a first
+run, on review, and the change turns the status quo's TENSION into a PASS; an eval in that state moves no total.
+It becomes countable when an error model exists that nobody here set: the published calibration uncertainty of
+the original papers (Kurlbaum 1898 and 1912 and Westphal 1912 for the bolometer and its blackness; Lummer and
+Pringsheim 1899-1901 and Paschen 1901 for the temperature scale of the spectral peak), or a later radiometric
+measurement with an error budget. None of those papers is on this machine.
 
 **Data.** The determinations printed in Planck's *Theory of Heat Radiation* (Masius's translation, 1914, of the
 second edition of 1913): for the total emission, Kurlbaum 1898 (0.0731 W/cm^2 between 100 and 0 degrees C), his
@@ -27,7 +33,7 @@ emission 2.3 % above the 1912 value and a peak 1.1 % below the 1899-1901 mean. I
 | rule for the peak's sigma | status quo | wien-1896 | rayleigh-jeans |
 |---|---|---|---|
 | scatter of two values, 0.5 % (first version, run once) | TENSION, chi2/dof 3.43 (1.3 and 2.3 sigma) | FAIL, 11.65 | FAIL |
-| scatter and a 1 % scale allowance, 1.1 % (adopted) | see the board (expected 1.3 and 1.0 sigma) | FAIL expected (about 3.0 and 1.6 sigma) | FAIL |
+| scatter and a 1 % scale allowance, 1.1 % (adopted) | PASS, chi2/dof 1.30 (1.3 and 1.0 sigma) | FAIL, 5.97 (3.0 and 1.6 sigma) | FAIL |
 
 The independent reviewer (audit-evals-a, finding H1) objected that a verdict set by the scatter of two readings
 measures the thermometers of 1899, pointed to the scale error that this file's own `theory_laden` names and to

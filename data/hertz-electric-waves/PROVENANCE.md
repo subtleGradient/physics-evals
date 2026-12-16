@@ -10,13 +10,15 @@ velocity through space*, translated by D. E. Jones (Macmillan, 1893). Nothing wa
 |---|---|---|
 | half period 1.4 hundred-millionths of a second | 5968-5971 | 109 |
 | half wave-length in the wire 2.8 m; 200,000 km/s in wires | 6181-6195 | 113-114 |
-| conclusions 1 to 4: reversal every 7.5 m, ratio 75 : 47, 4.5 m, 320,000 km/s, the bounds | 7084-7117 | 120-121 |
-| Hertz's later judgment of the measurement | 1008-1012, 1102-1107 | 11-13 (Introduction) |
+| conclusions 1 to 4: reversal every 7.5 m, ratio 75 : 47, 4.5 m, 320,000 km/s, the bounds | 7084-7117 | 120-121 (page 121 is PDF page 145 of the scan) |
+| Hertz's judgment of this experiment in 1892 (the period overestimated by sqrt 2; the difference of velocities not correct) | 886-890, 902-904, 944-947 | 9-10 (Introduction) |
+| his judgment of the later reflection experiment (paper VIII) | 1009-1012, 1103-1106 | 11-13 (Introduction) |
 
-How to re-read: `sed -n '7084,7117p' <file>`. The OCR writes decimal points as hyphens or apostrophes ("7-5 metres",
-"4'7 metres", "1-4 hundred-millionths") and doubles every space. The scan should be consulted for the page (PDF page not
-recorded; search the text layer for "320,000"). The typing was checked against the OCR text by the context that typed it;
-**a second reader has not yet checked it**, and nobody has compared the OCR with the page image.
+How to re-read: `sed -n '7084,7117p' <file>`. The OCR prints the square-root sign of the Introduction's "ratio of sqrt(2) : 1" as ">s/2:l" (line 888); it is read here as the square root of two,
+which is also what the arithmetic of the passage requires, and has not been compared with the page image. The OCR writes decimal points as hyphens or apostrophes ("7-5 metres",
+"4'7 metres", "1-4 hundred-millionths") and doubles every space. The typing was checked against the OCR text by the context that typed it. The independent reviewer (audit-evals-a)
+re-read the numbers in the OCR text and, for conclusions 3-4 and the bounds, on the page image (PDF page 145);
+the Introduction's quotations have been compared with the OCR text only.
 
 The table of interference signs that precedes the conclusions (OCR lines 6880-7075) is a grid of +, 0 and - marks that the OCR
 has scrambled into one symbol per line; it is not used.

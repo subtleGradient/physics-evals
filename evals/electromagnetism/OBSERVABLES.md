@@ -16,3 +16,10 @@ Conventions:
 - Wavelengths are as the source prints them (ångström in air for the spectral lines of 1916 and 1923; metres for 1886).
 - A label names a substance and carries no number. Where the physics needs a property of the substance (a refractive
   index, a work function) it is an input of its own; where it is not supplied, a theory has to know the substance.
+
+Observables of the two evals from the history-of-physics books:
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `em.propagation_delay` | `medium` (label: air), `distance_m` (from an oscillating current, along the line of observation) | `arrival_delay_s`: time by which the electromagnetic action arrives later at that distance; zero for an action felt at once | electromagnetism/hertz-wave-speed-air |
+| `blackbody.radiation` | case 1: `hot_temperature_k`, `cold_temperature_k`; case 2: `temperature_k` | case 1: `net_emitted_power_w_m2` (power per area emitted by a black surface at the hot temperature minus that at the cold one); case 2: `peak_wavelength_m` (wavelength of greatest emitted power per unit wavelength). A case asks for one of the two; see `ctx.outputs` | electromagnetism/blackbody-radiation-constants |
