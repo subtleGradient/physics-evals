@@ -55,13 +55,17 @@ it states for the missing order and hadronisation). The scalar gluon FAILS five 
 that a lowest-order parton calculation is 5 to 17 % below the data everywhere. The author expected
 the spin-1 rows to pass (they are named under `selected_for`) and was wrong.
 
-A likely reason, found after the run in the table's own columns: for massless jets ⟨x2⟩ + ⟨x3⟩ must
-equal 1 + ⟨y23⟩, but the printed means add up to 1.026, 1.060, 1.108, 1.159, 1.208 and 1.252, which is
-0.01 to 0.03 below what the ranges of y23 allow in the middle ranges. So the measured M23² is not the
-massless-parton quantity (1 − x1)s; it probably includes the masses of the jets, which moves events to
-higher y23 at the same energy sharing. If the same calculation is evaluated at x1 = 2 − ⟨x2⟩ − ⟨x3⟩
-instead of over the range of y23, the spin-1 values are 0.669, 0.565, 0.453, 0.348, 0.253, 0.168:
-closer, still 2 to 9 % low in five ranges. The eval was NOT changed to that form: doing so after a
-failure, with an error model for the new inputs invented on the spot, would be tuning. What would
-settle it is the L3 paper (definitions, level of correction) and a second-order calculation with
-hadronisation, which is what the paper itself compared with.
+A possible reason, found after the run in the table's own columns. For massless jets whose energy
+fractions add up to 2, ⟨x2⟩ + ⟨x3⟩ − 1 is the mean of 1 − x1, which for massless partons is the mean
+of y23. The printed means give 0.026, 0.060, 0.108, 0.159, 0.208 and 0.252 (each ± 0.007 or 0.008):
+inside every range of y23, but near its lower edge, and below the means that the lowest-order
+distribution has in the same ranges (0.032, 0.070, 0.122, 0.172, 0.222, 0.277) in all six, by one to
+three of the table's standard errors each. So either the events are distributed within the ranges
+unlike the lowest-order calculation, or the measured M23² is not the massless-parton quantity (1 − x1)s
+(jet masses would move events to higher M23² at the same energy sharing). This is a suggestion, not a
+demonstration. If the same calculation is evaluated at x1 = 2 − ⟨x2⟩ − ⟨x3⟩ instead of over the range
+of y23, the spin-1 values are 0.669, 0.565, 0.453, 0.348, 0.253, 0.168: closer, still 2 to 9 % low in
+five ranges and high in the last. The eval was NOT changed to that form: doing so after a failure,
+with an error model for the new inputs invented on the spot, would be tuning. What would settle it is
+the L3 paper (definitions, level of correction) and a second-order calculation with hadronisation,
+which is what the paper's abstract says the data were compared with.
