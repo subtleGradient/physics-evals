@@ -72,6 +72,7 @@ observables:
       W only: from alpha, G_F, M_Z with the running of alpha and the top-quark loop (PDG 2024 Eqs. 10.22-10.23);
       abstains for the Higgs, whose mass the Standard Model does not predict
   lepton.anomalous_magnetic_moment:
+    approximation: {particle/muon-anomaly: "muon: the hadronic vacuum polarisation is an input taken from lattice QCD (2025 White Paper, PDG 2026 review Table 56.3), and the QED coefficients and the two-loop weak term are quoted (observables.d/muon.yaml); with the dispersive hadronic input of 2020 the same sum fails at about 5 sigma (row sm-hvp-dispersive-2020)"}
     status: derived
     module: modules/particle.py
     note: electron only; QED through five loops plus the muon loop; hadronic and weak loops left out
