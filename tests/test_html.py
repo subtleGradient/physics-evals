@@ -374,8 +374,8 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 1.0)       # a part is counted in full
         page = html.render(board)
         line = line_of(table(page, "summary"), "told-more-knows-less")
-        self.assertIn('<b>1</b><span class="of">/2</span> <span class="tw" title="of these 1, 1 are on answers identical to the status quo&#39;s', line)
-        self.assertIn("(1 = status quo)</span>", line)
+        self.assertIn('<b>0</b><span class="of">/2</span> <span class="tw" title="1 further firm pass by its own code on answers identical to the status quo&#39;s', line)
+        self.assertIn("(+1 = status quo)</span>", line)
         self.assertIn("No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.", page)
         # A leader whose passes are refits of data the status quo already fits is named as that in the caption (reviewer PG1).
         rows["told-more-knows-less"]["metadata"] = {"parameters": {"fitted": 3}}
@@ -402,6 +402,41 @@ class PageWithDistinct(unittest.TestCase):
         for index, (x, y, length) in enumerate(boxes):
             for other_x, other_y, other_length in boxes[index + 1:]:
                 self.assertFalse(abs(y - other_y) < 12 and x < other_x + 6.3 * other_length and other_x < x + 6.3 * length, (x, y, other_x, other_y))
+
+    def test_a_constant_that_nothing_probes_is_counted_apart(self):
+        # For every row alike, the status quo and its parts included: a pass whose answer no probe moved is not height on the
+        # Elegance chart; the table prints it after the number, as '(+K constants nothing probes)'.
+        board = board_with_distinct()
+        board["cells"]["status-quo::gravity/mercury"]["flags"] = ["insensitive"]
+        board["cells"]["general-relativity::gravity/mercury"]["flags"] = ["borrows:status-quo", "asserted-null"]
+        tally = html.tallies(board)
+        self.assertEqual([(tally[name]["own_firm"], tally[name]["own_new"], tally[name]["own_unprobed"], tally[name]["own_twin"]) for name in ("status-quo", "general-relativity")],
+                         [(1, 0, 1, 0), (1, 0, 1, 0)])
+        by_name = {row["theory"]: row for row in board["theories"]}
+        self.assertEqual(html.elegance(by_name["status-quo"], tally, "status-quo"), 0.0)
+        self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 0.0)
+        page = html.render(board)
+        quo = line_of(table(page, "summary"), "status-quo")
+        self.assertIn('class="ps own"><b>0</b><span class="of">/2</span><small class="np"', quo)
+        self.assertIn("(+1 constant nothing probes)</small>", quo)
+        self.assertIn("because the harness cannot tell a derived constant from a typed one", quo)
+        self.assertIn("<li><b>Constants.</b> A pass whose answer is a constant that does not respond to any change of the question is counted apart, for every row alike", page)
+        mercury = next(line for line in table(page, "board").splitlines() if ">mercury</th>" in line)
+        self.assertIn("a constant that nothing probes: the answer does not respond to any change of the question", mercury)
+        self.assertEqual(html._own_count({"own_firm": 5, "own_twin": 1, "own_unprobed": 2}), "5 firm passes by its own code (1 = status quo, 2 constants nothing probes)")
+        self.assertEqual(html._own_count({"own_firm": 1, "own_twin": 0}), "1 firm pass by its own code (0 = status quo)")
+
+    def test_what_the_board_says_about_a_cell_is_in_its_tooltip(self):
+        board = board_with_distinct()
+        board["cells"]["status-quo::gravity/mercury"].update(withheld_constants=["m_W", "alpha"], note="derived  from the\n geodesic equation", flags=["circular-pair"])
+        board["cells"]["lean-rival::atomic/hydrogen"].update(withheld_constants=["alpha"])
+        body = table(html.render(board), "board")
+        mercury = next(line for line in body.splitlines() if ">mercury</th>" in line)
+        self.assertIn("this row reads the measured m_W, alpha in another module; the constant was withheld from it for this question", mercury)
+        self.assertIn("one relation read in both directions by two modules of this theory; not a pass without caveat", mercury)
+        self.assertIn("the theory&#x27;s note: derived from the geodesic equation", mercury)
+        hydrogen = next(line for line in body.splitlines() if ">hydrogen</th>" in line)
+        self.assertIn("in its own words: atoms are not gravity&#10;this row reads the measured alpha in another module", hydrogen)   # an abstention keeps its reason
 
     def test_headline_closeness_is_the_mean_over_sectors(self):
         self.assertIn("<b>90.0%</b>", line_of(self.packs, "status-quo"))
@@ -478,7 +513,7 @@ class PageWithDistinct(unittest.TestCase):
         board["cells"]["told-more-knows-less::gravity/mercury"] = cell("PASS", 1.0, versus_reference="identical", own_code=True)
         page = html.render(board)
         self.assertIn("told-more-knows-less<span>historical</span>", table(page, "ages"))
-        self.assertIn("The last column is the other theory with the most passes of its own: <i>told-more-knows-less</i>, 1 firm passes by its own code (1 = status quo).", page)
+        self.assertIn("The last column is the other theory with the most passes of its own: <i>told-more-knows-less</i>, 1 firm pass by its own code (1 = status quo).", page)
         self.assertNotIn('id="ages"', html.render(tiny_board()))    # a board without ages: no empty section
 
     def test_one_question_worked(self):
