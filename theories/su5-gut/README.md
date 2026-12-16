@@ -64,3 +64,4 @@ P. Nath and P. Fileviez Perez, hep-ph/0601023 (Eq. 33 on p.22 and the benchmark 
 
 - 0.2 (2026-12-15): answers `particle/proton-lifetime` (positron mode) from the row's own unification scale;
   three postulated parameters hold the literature's benchmark lifetime, with the page.
+- 0.3 (2026-12-15): `invokes` and `stances` added (the heavy gauge bosons cited to the review in the upload folder; the rest to the row's own postulates, the original papers being cited from memory).

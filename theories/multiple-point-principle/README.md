@@ -68,3 +68,7 @@ Cited from memory; none is on this machine.
 - C. D. Froggatt and H. B. Nielsen, Phys. Lett. B 368, 96 (1996), arXiv:hep-ph/9511371.
 - M. Shaposhnikov and C. Wetterich, Phys. Lett. B 683, 196 (2010), arXiv:0912.0208.
 - D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
+
+## Changelog
+
+- 0.2 (2026-12-15): `invokes` and `stances` added; the Shaposhnikov-Wetterich paper it refers to is now on this machine (see theories/asymptotic-safety for its page references).

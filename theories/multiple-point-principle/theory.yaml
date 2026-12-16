@@ -1,5 +1,5 @@
 name: multiple-point-principle
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   Froggatt and Nielsen's multiple-point principle (1996): the Higgs potential of the Standard Model has a
@@ -29,6 +29,14 @@ parameters:
     note: >
       coefficient of (alpha_s/pi)^3 in the ratio of the pole mass to the MS-bar mass of a heavy quark with five
       light flavours; copied from theories/asymptotic-safety, where its source is given.  FROM MEMORY.
+invokes:
+  - {what: "a second minimum of the Higgs potential at the Planck scale, degenerate with the one we live in", share_of_cosmic_energy: null, note: "row summary (Froggatt and Nielsen 1996, cited from memory); not observable directly"}
+  - {what: "no new particles between the weak scale and the Planck scale", share_of_cosmic_energy: null, note: "needed for the Standard Model's running to hold that far (row summary)"}
+stances:
+  spacetime_dimensions: {value: 4, because: "the Standard Model in ordinary space-time up to the Planck scale (row summary)"}
+  quantum_gravity: {value: not-addressed, because: "a condition on the Higgs potential at the Planck scale; no theory of gravity is given (row summary; the original papers are cited from memory and are not on this machine)"}
+  dark_matter: {value: not-addressed, because: "the Standard Model's content and nothing else is assumed (row summary)"}
+  entanglement: {value: real-nonlocal-correlations, because: "the Standard Model, an ordinary quantum field theory; quantum mechanics is not modified"}
 observables:
   particle.mass:
     status: derived

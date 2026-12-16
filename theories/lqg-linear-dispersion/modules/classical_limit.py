@@ -24,3 +24,4 @@ borrow("status-quo", "modules/lorentz.py", exclude=["lorentz.photon_time_of_flig
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/dynamics.py")
 borrow("status-quo", "modules/cosmology.py")
+borrow("status-quo", "modules/quantum_foundations.py")      # quantum mechanics is not modified: the foundations evals, flagged as borrowed

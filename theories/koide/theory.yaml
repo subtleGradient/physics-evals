@@ -1,5 +1,5 @@
 name: koide
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   Koide's relation (1981-83) between the pole masses of the three charged leptons:
@@ -16,6 +16,9 @@ charges:
       symmetric ratio) and the value 2/3 were selected with the tau mass known to about two parts in a thousand
       (1784 +- 3 MeV at the time, from memory), which is some nine bits of the answer, plus the choice of form
       among comparably simple ones.  The figure is the implementer's estimate.
+invokes: []
+stances:
+  quantum_gravity: {value: not-addressed, because: "a relation among the three charged-lepton masses and nothing else (row summary: 'there is no accepted theory behind it')"}
 observables:
   particle.mass:
     status: postulated

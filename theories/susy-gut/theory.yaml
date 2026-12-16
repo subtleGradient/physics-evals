@@ -1,5 +1,5 @@
 name: susy-gut
-version: "0.2"
+version: "0.3"
 kind: alternative
 summary: >
   Supersymmetric grand unification: the particle content of the minimal supersymmetric standard model
@@ -41,6 +41,14 @@ parameters:
     status: postulated
     source: "the same sentence, p.117"
     note: heavy gauge boson mass of the benchmark, GeV; the lifetime scales as its fourth power (Eq. 33, p.22)
+invokes:
+  - {what: "a superpartner for every known particle and a second Higgs doublet, at a common mass this row sets to 1 TeV", share_of_cosmic_energy: null, note: "this row's parameter superpartner_mass_scale_gev; none observed"}
+  - {what: "superheavy gauge bosons that turn quarks into leptons, and a coloured partner of the Higgs doublets", share_of_cosmic_energy: null, note: "hep-ph/0601023 (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf) Eq. (33), p.22, and Sec. 4.5 (p.42-47) for the coloured triplet, whose superpartner mediates the proton's decay to kaons; none observed"}
+stances:
+  spacetime_dimensions: {value: 4, because: "a supersymmetric gauge theory in ordinary space-time (row summary; the original papers are cited from memory and are not on this machine)"}
+  quantum_gravity: {value: not-addressed, because: "unifies the strong and electroweak forces only (row summary; the original papers are cited from memory and are not on this machine)"}
+  dark_matter: {value: not-addressed, because: "the lightest superpartner is often proposed as dark matter, but that needs a further assumption (a conserved R-parity) that is no postulate of this row; from memory, unchecked"}
+  entanglement: {value: real-nonlocal-correlations, because: "an ordinary quantum field theory; quantum mechanics is not modified (no source on this machine discusses Bell tests for it)"}
 observables:
   unification.alpha_s:
     status: derived
@@ -66,7 +74,7 @@ observables:
     note: >
       NOT computed: decay through the superpartner of the coloured Higgs triplet (dimension five, mainly
       p -> K+ antineutrino), the dominant mode of minimal supersymmetric SU(5) and the one on which it is in
-      trouble (hep-ph/0601023, Sec. 4); no eval here has that mode, so this cell shows the easier half.
+      trouble (hep-ph/0601023 p.47: one analysis concludes it 'is ruled out', others that the prediction is uncertain by 10^3); no eval here has that mode, so this cell shows the easier half.
 references:
   - "S. Dimopoulos and H. Georgi, Nucl. Phys. B 193, 150 (1981); S. Dimopoulos, S. Raby and F. Wilczek, Phys. Rev. D 24, 1681 (1981): supersymmetric SU(5) and its coupling unification (cited from memory, not on this machine)"
   - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991); J. Ellis, S. Kelley and D. V. Nanopoulos, Phys. Lett. B 260, 131 (1991); P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991): unification of the LEP couplings in the MSSM (from memory)"

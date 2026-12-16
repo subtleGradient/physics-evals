@@ -65,3 +65,7 @@ Cited from memory; none is on this machine.
 - J. Ellis, G. Ridolfi and F. Zwirner, Phys. Lett. B 257, 83 (1991).
 - H. E. Haber and R. Hempfling, Phys. Rev. Lett. 66, 1815 (1991).
 - M. Carena, S. Heinemeyer, C. E. M. Wagner and G. Weiglein, Eur. Phys. J. C 26, 601 (2003).
+
+## Changelog
+
+- 0.4 (2026-12-15): `invokes` and `stances` added.

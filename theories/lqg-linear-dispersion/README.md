@@ -76,3 +76,7 @@ Cited from memory unless noted.
 - J. Alfaro, H. A. Morales-Tecotl and L. F. Urrutia, Phys. Rev. Lett. 84, 2318 (2000); Phys. Rev. D 65, 103509 (2002).
 - G. Amelino-Camelia, J. Ellis, N. E. Mavromatos, D. V. Nanopoulos and S. Sarkar, Nature 393, 763 (1998).
 - V. Vasileiou et al., Phys. Rev. D 87, 122001 (2013), arXiv:1305.3463 (the eval's source; its Eq. 3 is the formula above).
+
+## Changelog
+
+- 0.3 (2026-12-15): `invokes` and `stances` added; the foundations evals of the quantum pack borrowed from `status-quo` (`modules/quantum_foundations.py`) and flagged, as in theories/loop-quantum-gravity.

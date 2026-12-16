@@ -1,5 +1,5 @@
 name: lqg-linear-dispersion
-version: "0.2"
+version: "0.3"
 kind: historical
 summary: >
   The early phenomenological claim drawn from loop quantum gravity (Gambini and Pullin 1999; Alfaro,
@@ -25,6 +25,15 @@ parameters:
       (E_QG = E_Planck), not a number from a paper.  Positive = high energies late.  The implementer knew the
       Fermi-LAT limits (E_QG above a few E_Planck for GRB 090510) when writing this; the value was not chosen
       to pass or to fail them.
+invokes:
+  - {what: "a granular space whose structure makes the vacuum dispersive at first order in energy over the Planck energy", share_of_cosmic_energy: null, note: "row summary (Gambini and Pullin 1999, cited from memory); the Fermi-LAT limits disfavour it (lorentz/vacuum-dispersion-grb)"}
+  - {what: "quanta of space and the Barbero-Immirzi parameter, as in theories/loop-quantum-gravity", share_of_cosmic_energy: null, note: "arXiv:1012.4707 p.2 and p.4 (see that row)"}
+stances:
+  quantum_gravity: {value: addressed, because: "an early phenomenological consequence drawn from loop quantum gravity (row summary); the programme's present position is the opposite one, 'It is Lorentz invariant' (arXiv:1012.4707 p.2)"}
+  spacetime_dimensions: {value: 4, because: "as theories/loop-quantum-gravity"}
+  faster_than_light_signals: {value: not-addressed, because: "the speed of light depends on energy in this row (slower at high energy for the declared sign); signalling is not discussed in any source on this machine"}
+  entanglement: {value: real-nonlocal-correlations, because: "quantum mechanics is not modified; the quantum-pack cells of this row are quantum mechanics', borrowed"}
+  determinism: {value: stochastic, because: "quantum mechanics is not modified (as for entanglement)"}
 observables:
   lorentz.photon_time_of_flight:
     status: postulated

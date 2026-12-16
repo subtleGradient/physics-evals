@@ -78,7 +78,9 @@ muon mode is not answered.
 
 This is the easier half. In minimal supersymmetric SU(5) the proton decays mainly into a kaon and an antineutrino
 through the superpartner of the coloured Higgs triplet (dimension-five operators), and that mode is the one on
-which the minimal model is in trouble (the same review, Sec. 4). Its rate depends on the triplet mass and the
+which the minimal model is in trouble: the same review reports (p.47) that one analysis concluded from this mode that
+minimal supersymmetric SU(5) "is ruled out", and that others put the uncertainty of the prediction at a factor of
+a thousand or more. Its rate depends on the triplet mass and the
 superpartner spectrum, which this row does not have, and the search for it is not in the upload folder. The cell
 must not be read as "supersymmetric unification passes proton decay".
 
@@ -86,3 +88,4 @@ must not be read as "supersymmetric unification passes proton decay".
 
 - 0.2 (2026-12-15): answers `particle/proton-lifetime` (positron mode, gauge-boson exchange only); three
   postulated parameters hold the literature's benchmark lifetime, with the page.
+- 0.3 (2026-12-15): `invokes` and `stances` added.

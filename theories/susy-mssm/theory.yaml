@@ -1,5 +1,5 @@
 name: susy-mssm
-version: "0.3"
+version: "0.4"
 kind: alternative
 summary: >
   The minimal supersymmetric standard model, scored on the one number of this board that supersymmetry
@@ -32,6 +32,13 @@ parameters:
     status: measured
     source: "Particle Data Group world average, alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024, QCD review); FROM MEMORY, to be checked against the review"
     note: strong coupling at the Z mass; enters only the conversion of the top pole mass to the running mass (one loop)
+invokes:
+  - {what: "a superpartner for every known particle, and a second Higgs doublet", share_of_cosmic_energy: null, note: "row summary and the declared benchmark (stops at 1 TeV, tan beta = 10); none observed"}
+stances:
+  spacetime_dimensions: {value: 4, because: "a supersymmetric gauge theory in ordinary space-time (row summary; the original papers are cited from memory and are not on this machine)"}
+  quantum_gravity: {value: not-addressed, because: "global supersymmetry of the Standard Model's fields; gravity is not part of the model (row summary; the original papers are cited from memory and are not on this machine)"}
+  dark_matter: {value: not-addressed, because: "the lightest superpartner is often proposed as dark matter, but that needs a further assumption (a conserved R-parity) that is no postulate of this row; from memory, unchecked"}
+  entanglement: {value: real-nonlocal-correlations, because: "an ordinary quantum field theory; quantum mechanics is not modified (no source on this machine discusses Bell tests for it)"}
 observables:
   particle.mass:
     status: derived

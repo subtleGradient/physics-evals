@@ -75,3 +75,7 @@ Cited from memory; none is on this machine.
 - A. A. Starobinsky, Phys. Lett. B 91, 99 (1980).
 - V. F. Mukhanov and G. V. Chibisov, JETP Lett. 33, 532 (1981).
 - Planck Collaboration 2020, A&A 641, A10 (arXiv:1807.06211).
+
+## Changelog
+
+- 0.2 (2026-12-15): `invokes` and `stances` added.

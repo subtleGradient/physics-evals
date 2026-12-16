@@ -19,6 +19,7 @@ borrows:
   - modules/gravity.py
   - modules/dynamics.py
   - modules/cosmology.py
+  - modules/quantum_foundations.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -203,3 +204,28 @@ observables:
     module: modules/classical_limit.py
     borrows: status-quo
     note: borrowed unchanged from theories/status-quo (modules/lorentz.py)
+  bell.chsh:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  bell.ch_ratio:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  ghz.four_photon:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  bell.leggett:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  interference.delayed_choice:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)

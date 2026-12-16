@@ -48,3 +48,7 @@ Everything else: the relation says nothing about any other observable on the boa
 Cited from memory; none is on this machine.
 
 - Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983); Phys. Rev. D 28, 252 (1983).
+
+## Changelog
+
+- 0.2 (2026-12-15): `invokes` (empty: the relation invokes nothing unobserved) and `stances` added.

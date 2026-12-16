@@ -1,5 +1,5 @@
 name: starobinsky-inflation
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   Starobinsky's R + R^2 gravity (1980), the simplest f(R) extension of general relativity and the
@@ -25,6 +25,13 @@ parameters:
     value: 5
     status: postulated
     note: half-width of that range; propagated into the stated sigma of n_s (about 0.003) and r (about 0.0007)
+invokes:
+  - {what: "a term quadratic in the curvature in the gravitational action, equivalent to a scalar field (the scalaron) that drove an early period of inflation", share_of_cosmic_energy: null, note: "row summary (Starobinsky 1980, cited from memory); the field is not observed, and its energy has long since decayed"}
+  - {what: "the number of e-folds between horizon exit and the end of inflation", share_of_cosmic_energy: null, note: "this row's postulated parameter N, with its conventional range as the stated uncertainty"}
+stances:
+  spacetime_dimensions: {value: 4, because: "general relativity with one more term in four dimensions (row summary)"}
+  quantum_gravity: {value: not-addressed, because: "a classical modification of the action; the primordial fluctuations are quantum fields on a classical background (row summary; the original papers are cited from memory and are not on this machine)"}
+  dark_matter: {value: not-addressed, because: "the model concerns the early universe only (row summary)"}
 observables:
   cosmo.primordial_spectrum:
     status: derived

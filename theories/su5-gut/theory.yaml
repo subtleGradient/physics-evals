@@ -1,5 +1,5 @@
 name: su5-gut
-version: "0.2"
+version: "0.3"
 kind: historical
 summary: >
   Minimal SU(5) grand unification (Georgi and Glashow 1974) with the Standard Model's particle content and
@@ -30,6 +30,14 @@ parameters:
     status: postulated
     source: "the same sentence, p.117"
     note: heavy gauge boson mass of the benchmark, GeV; the lifetime scales as its fourth power (Eq. 33, p.22)
+invokes:
+  - {what: "superheavy gauge bosons that turn quarks into leptons, with a mass at the unification scale", share_of_cosmic_energy: null, note: "hep-ph/0601023 (~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf) Eq. (33), p.22; never observed; their exchange is the proton decay that particle/proton-lifetime excludes"}
+  - {what: "no new particles between the Z mass and the unification scale (the desert)", share_of_cosmic_energy: null, note: "this row's third postulate (observables, unification.alpha_s)"}
+stances:
+  spacetime_dimensions: {value: 4, because: "a gauge theory in ordinary space-time (row summary; the original papers are cited from memory and are not on this machine)"}
+  quantum_gravity: {value: not-addressed, because: "unifies the strong and electroweak forces only; gravity is not part of the model (row summary; the original papers are cited from memory and are not on this machine)"}
+  dark_matter: {value: not-addressed, because: "the model has the Standard Model's particles and the heavy bosons of SU(5) and nothing else (row summary)"}
+  entanglement: {value: real-nonlocal-correlations, because: "an ordinary quantum field theory; quantum mechanics is not modified (no source on this machine discusses Bell tests for it)"}
 observables:
   unification.alpha_s:
     status: derived
