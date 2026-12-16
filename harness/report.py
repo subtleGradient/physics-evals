@@ -9,7 +9,7 @@ VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAI
 # Cells without an answer: an abstention inside the theory's scope is light grey, an eval the theory does not
 # claim (OUT_OF_SCOPE, see docs/SCORING.md) is a muted purple-grey, so that a narrow theory is not read as a silent one.
 NO_ANSWER_COLOUR, NO_ANSWER_TEXT = "#eeeeee", "no answer"
-OUT_OF_SCOPE_COLOUR, OUT_OF_SCOPE_TEXT = "#d9d3e3", "out of scope"
+OUT_OF_SCOPE_COLOUR, OUT_OF_SCOPE_TEXT = "#cfc6db", "out of scope"
 
 
 def _load():
