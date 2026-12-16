@@ -53,7 +53,7 @@ Two things a reader should know about Eq. 8:
 
 - Eq. 8 with one printed number describes the SPARC acceleration relation to within the tension band of the
   evals. Its low-acceleration limit is the same as MOND's with a0 replaced by 2 c^2 / Theta; the printed value is
-  1.7 times the a0 that `theories/mond` fits, and the square-root interpolation is slower than MOND's, and the
+  1.9 times the a0 that `theories/mond` fits (1.1e-10 m/s^2), and the square-root interpolation is slower than MOND's, and the
   two differences partly cancel over the range of the data.
 - **The lensing cells are not a test of the theory as published.** Three evals ask the same observables from the
   bending of light (they carry the name of the rotation-curve observable). The row answers them with the
@@ -80,7 +80,7 @@ outside gravity and inertia.
 ## The measurement that would decide it
 
 - The Tully-Fisher relation at redshift 1 to 2 with measured baryonic masses: Eq. 12 predicts v^4 proportional
-  to (1 + z) at fixed mass. The paper cites Genzel et al. 2017 and Uebler et al. 2017 as first data (p. 5); neither
+  to (1 + z) at fixed mass. The paper cites Uebler et al. 2017 and Genzel et al. 2017 as first data (pp. 5-6); neither
   is on this machine.
 - Wide binary stars (arXiv:1908.01434).
 - The planetary ephemerides, which are on the board and which the printed law fails unless bound orbits are

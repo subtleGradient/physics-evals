@@ -1,0 +1,61 @@
+name: wolfram-model
+version: "0.1"
+kind: alternative
+summary: >
+  The Wolfram model (Wolfram 2020; Gorard 2020): space is a hypergraph rewritten by one fixed rule, time
+  is the sequence of rewritings, and space-time is their causal graph.  The rule of our universe is not
+  known.  What the authors claim for whole classes of rules is that the continuum limit obeys special
+  and general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
+  modules, borrowed from status-quo and flagged as borrowed; nothing in those cells is computed from a
+  hypergraph, and nothing there distinguishes the model from general relativity.  Particle masses and
+  couplings depend on the unknown rule, the cosmological inputs are not fixed, and no quantum correlation
+  function is derived in the papers on this machine: all declined, with that reason.  The model's own
+  quantitative statements are order-of-magnitude estimates (an elementary length of 1e-93 m, particles
+  of about 1e-30 eV, a maximum entanglement speed) that no eval on this board reaches.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+claims:
+  source: "S. Wolfram, A Class of Models with the Potential to Represent Fundamental Physics, arXiv:2004.08210, and J. Gorard, Some Relativistic and Gravitational Properties of the Wolfram Model, arXiv:2004.14810 (both in ~/Uploads/01a_arxiv-outsider-toes/wolfram-physics); page numbers are of those PDFs"
+  ftl: forbidden
+  ftl_note: "the speed of light is the maximum rate at which an observer can sample new parts of the spatial hypergraph (2004.08210, p. 418); discrete Lorentz covariance from causal invariance (2004.14810, abstract)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: >
+    not derived.  The dimension of space is the growth-rate exponent of the hypergraph (2004.08210, p. 357): it
+    is emergent, need not be an integer, and depends on the rule; three is assumed for our universe when scales
+    are estimated (p. 414).  Quantum states live in a further 'branchial' space that is not a dimension of space
+  entanglement: real
+  entanglement_note: "our reading: branches of the multiway system play the part of quantum states, and there is a 'maximum entanglement speed' (2004.08210, p. 418).  Aaronson (quant-ph/0206089, p. 9) shows the 2002 deterministic 'thread' version cannot give both relativity and Bell violations"
+  unseen:
+    - {name: "the elements of the spatial hypergraph, at an elementary length estimated as 1e-93 m (2004.08210, p. 417)", share_of_energy_budget: null}
+    - {name: "'oligons', particles of a few hypergraph elements with masses of small multiples of 1e-30 eV, which 'could play a role in dark matter' (2004.08210, p. 418)", share_of_energy_budget: null}
+  untested_predictions:
+    - "A maximum entanglement speed of about 1e5 solar masses per second (2004.08210, p. 418): the author suggests mergers of galactic black holes; no measurement is proposed in detail"
+    - "Relic oligons as an ideal gas of particles of about 1e-30 eV (2004.08210, p. 418): the same page quotes a lower bound of about 1e-22 eV on dark-matter particle masses from current data, which would exclude them as the bulk of dark matter; decided by the small-scale structure bounds it cites"
+    - "Local variations of the dimension of space (2004.08210, p. 357; 2004.14810, Sect. 3.4): no magnitude is given"
+references:
+  - "S. Wolfram, arXiv:2004.08210 (on this machine)"
+  - "J. Gorard, arXiv:2004.14810 (on this machine)"
+  - "S. Aaronson, Book review on A New Kind of Science, Quantum Inf. Comput. 2, 410 (2002), arXiv:quant-ph/0206089 (on this machine)"
+observables:
+  particle.mass: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  constants.alpha: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  constants.proton_electron_mass_ratio: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  qcd.alpha_s_running: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  neutrino.oscillation_parameters: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  lepton.anomalous_magnetic_moment: {status: derived, module: modules/declined.py, note: "abstains: out of scope, depends on the underlying rule, which is not known"}
+  bell.correlations: {status: derived, module: modules/declined.py, note: "abstains: out of scope, no correlation function is derived from the multiway system in the papers on this machine"}
+  bell.ch_ratio: {status: derived, module: modules/declined.py, note: "abstains: out of scope, no correlation function is derived from the multiway system in the papers on this machine"}
+  bell.correlation_scan: {status: derived, module: modules/declined.py, note: "abstains: out of scope, no correlation function is derived from the multiway system in the papers on this machine"}
+  ghz.fourth_correlation: {status: derived, module: modules/declined.py, note: "abstains: out of scope, no correlation function is derived from the multiway system in the papers on this machine"}
+  photon.delayed_choice_interferometer: {status: derived, module: modules/declined.py, note: "abstains: out of scope, no correlation function is derived from the multiway system in the papers on this machine"}
+  cosmo.distance_modulus: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.bao: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.hubble_rate: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.distance_modulus_absolute: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.cmb_acoustic_scale: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.bao_absolute: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.primordial_spectrum: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.dark_energy_density: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  cosmo.cmb_temperature: {status: derived, module: modules/declined.py, note: "abstains: out of scope, the model fixes neither the matter content nor the cosmological constant"}
+  galaxy.rotation_curve: {status: derived, module: modules/declined.py, note: "abstains: out of scope, dark matter is '(possibly) relic oligons', nothing computed"}

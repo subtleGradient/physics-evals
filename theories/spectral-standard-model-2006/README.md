@@ -54,8 +54,8 @@ harness's W mass). Stated uncertainty: the difference from the top-only case, 9.
 
 | eval | answer | measured (PDG 2025, from the eval) | strict verdict |
 |---|---|---|---|
-| particle/higgs-mass | 169.1 +- 10.1 GeV | 125.20 +- 0.11 | FAIL |
-| particle/top-mass | 183.1 +- 9.3 GeV | 172.56 +- 0.31 | FAIL (about 1.1 of its own sigma) |
+| particle/higgs-mass | 169.1 +- 10.1 GeV | 125.20 +- 0.11 | FAIL; within its own +-: FAIL (4.3 of its own sigma) |
+| particle/top-mass | 183.1 +- 9.3 GeV | 172.56 +- 0.31 | FAIL; within its own +-: PASS (1.1 of its own sigma, vagueness 49%) |
 
 ## What is honest to claim, and what is not
 
@@ -64,7 +64,7 @@ harness's W mass). Stated uncertainty: the difference from the top-only case, 9.
   abstract). The Tevatron had excluded 170 GeV at 95% confidence in 2008 (0808.0534, abstract).
 - The 2012 repair is not scored. It adds the real scalar field sigma, "already present in the spectral model and
   ... wrongly neglected", and finds that a Higgs mass of about 125.5 GeV "is reached" along a curve in the plane of
-  a free parameter n and the unification scale (1208.1030, p. 9-10 of the PDF). That accommodates the measured
+  a free parameter n and the unification scale (1208.1030, p. 8). That accommodates the measured
   mass; it does not predict it. Under the rules of this board it would be a parameter fitted to
   `particle/higgs-mass` and a cell that cannot fail.
 - The top mass was not a prediction in time (the top was found in 1995) and the paper claims only "an acceptable
