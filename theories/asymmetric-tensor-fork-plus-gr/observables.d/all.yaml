@@ -525,7 +525,7 @@ observables:
   photoelectric.stopping_potential_difference:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see GAPS.md)'
+    note: 'abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see docs/GAPS.md)'
     borrows: asymmetric-tensor-fork
   scattering.scattered_wavelength:
     status: postulated
