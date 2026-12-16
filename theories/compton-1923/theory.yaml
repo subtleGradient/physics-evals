@@ -1,0 +1,42 @@
+name: compton-1923
+version: "0.1"
+kind: historical
+summary: >
+  Arthur Compton's quantum theory of scattering as he published it in May 1923: an X-ray quantum gives all
+  of its momentum and energy to one free electron and is re-emitted in some direction; energy and momentum
+  are conserved with the relativistic electron.  The kinematics (the change of wave-length, the recoil
+  energy) is the one still used.  The intensity was obtained "by an indirect and not quite rigid method"
+  (his words): the classical radiation of an electron moving forward at the recoil speed, Doppler-shifted,
+  which makes the total scattering fall below Thomson's value by the factor 1/(1 + 2 alpha).  Klein and
+  Nishina replaced that law in 1929.  Kept as the row that has the right kinematics and the wrong rate.
+command: [python3, main.py]
+constants: [h, c, m_e, e, epsilon_0, eV]
+parameters: []
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "the paper leaves open in which direction a given quantum is scattered ('in some definite direction')"}
+  entanglement: {value: not-addressed, because: "one quantum and one electron; written before quantum mechanics"}
+observables:
+  photon.scattered_wavelength_shift:
+    status: derived
+    module: modules/compton.py
+    from: ["an X-ray quantum has energy h nu and momentum h nu / c", "it is scattered by one free electron at rest",
+           "conservation of energy and momentum with the relativistic electron"]
+    note: "lambda_theta - lambda_0 = (2h/mc) sin^2(theta/2): abstract, p. 483; it is Eq. (3), p. 486, written in wave-length."
+  photon.spectrum_feature:
+    status: derived
+    module: modules/compton.py
+    from: ["the same kinematics at 180 degrees: the recoil electron takes h nu - h nu / (1 + 2 alpha)"]
+    stated: false
+    note: >
+      Compton edge only: the largest energy of a recoil electron, from Eq. (3), p. 486, at theta = 180 degrees
+      (the paper gives the largest recoil velocity, p. 496; a pulse-height spectrum is a later instrument).
+      Abstains on escape peaks and the annihilation line: in 1923 there is no positron.
+  photon.incoherent_cross_section:
+    status: derived
+    module: modules/compton.py
+    from: ["n quanta are scattered per second, each by an electron moving forward at beta = alpha / (1 + alpha)",
+           "in the forward direction the intensity is the classical one (Eq. 26)", "Eq. (28), p. 493"]
+    note: "sigma = sigma_0 / (1 + 2 alpha), alpha = h nu / m c^2, per electron; sigma_0 is Thomson's value.  Binding is not treated (light elements)."
+references:
+  - "A. H. Compton, A quantum theory of the scattering of X-rays by light elements, Phys. Rev. 21, 483 (1923): abstract p. 483; Eqs. (1)-(3) p. 486; Eq. (28) p. 493; Eqs. (29), (30) p. 494 (owner's Uploads/13_archive-org-original-classic-papers; Eq. (28) read on the page image, the OCR text garbles it)"

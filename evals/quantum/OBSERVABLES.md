@@ -35,3 +35,12 @@ Conventions of this section:
 - A label input (`measurement`, `laboratory`, `photograph`) carries no physics. It tells apart repeated measurements of the same question, which the harness would otherwise merge.
 - Differences are asked where an offset of the apparatus would otherwise enter (contact potentials in the photoelectric effect).
 - The Bohr magneton is e ħ / 2 m_e; a moment "component" is along the field direction.
+
+## Photons in matter (owner: pk-gamma)
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `photon.incoherent_cross_section` | `Z`, `photon_energy_mev` (array) | `cross_section_b_per_electron` (array): incoherent (Compton) scattering cross-section of the atom divided by Z, barn | quantum/photon-attenuation (a preview; the targets are the NIST XCOM calculation) |
+
+The measured features of gamma-ray spectra (escape peaks, the annihilation line, a Compton edge) are in the nuclear
+pack: `photon.spectrum_feature`, nuclear/gamma-spectrum-features.

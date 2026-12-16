@@ -1,0 +1,33 @@
+name: thomson-scattering
+version: "0.1"
+kind: historical
+summary: >
+  J. J. Thomson's classical theory of the scattering of X-rays (1906): a free electron is shaken by the
+  electric field of the passing wave and radiates, as any accelerated charge does, at the frequency of the
+  wave.  The energy it removes from the beam is the same fraction at every wave-length, a cross-section of
+  8 pi/3 times the square of the classical electron radius, and the scattered radiation has the wave-length
+  of the incident one.  It was the accepted account of scattering until the 1920s and is still the correct
+  low-energy limit.  Kept as the known-wrong answer for hard X-rays and gamma rays; it says nothing else.
+command: [python3, main.py]
+constants: [e, epsilon_0, m_e, c]
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "Maxwell's field equations and Newton's second law for the electron"}
+  entanglement: {value: not-addressed, because: "a classical field theory; there are no quanta"}
+observables:
+  photon.incoherent_cross_section:
+    status: derived
+    module: modules/scattering.py
+    from: ["Maxwell's equations", "Newton's second law for a free electron in the wave's electric field (magnetic force and recoil neglected)",
+           "radiation of an accelerated charge (Larmor)"]
+    note: sigma_0 = (8 pi / 3) (e^2 / 4 pi epsilon_0 m c^2)^2 per electron, at every energy and for every element.
+  photon.spectrum_feature:
+    status: derived
+    module: modules/scattering.py
+    note: >
+      abstains.  A classical wave gives its energy to an electron continuously and in any amount; the theory has
+      no quanta, so no event deposits "the energy of one photon minus something", and it has no pair creation.
+      It predicts no edge and no escape peak, and no position for either.
+references:
+  - "J. J. Thomson, Conduction of Electricity through Gases, 2nd ed. (1906), p. 325, as cited by Compton, Phys. Rev. 21, 483 (1923), p. 493 footnote 1 and Eq. (26) (owner's Uploads/13_archive-org-original-classic-papers)"

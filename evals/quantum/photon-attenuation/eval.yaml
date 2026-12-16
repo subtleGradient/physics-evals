@@ -1,0 +1,132 @@
+id: quantum/photon-attenuation
+title: Scattering of X-rays and gamma rays by the electrons of an atom, per electron, 10 keV to 100 MeV (NIST XCOM; a calculation, not counted)
+question: >
+  A narrow beam of photons of one energy crosses a thin layer of one element.  Some
+  photons are scattered out of the beam by the atom's electrons with a loss of energy
+  (incoherent, or Compton, scattering).  What is the cross-section for that, per
+  electron of the atom, in barn?  Fourteen elements from hydrogen to uranium,
+  thirty-four energies each.
+observable: photon.incoherent_cross_section
+counts: false
+counts_note: >
+  The targets are not measurements.  XCOM's incoherent column is the Klein-Nishina formula integrated with a
+  calculated incoherent scattering function of each atom (plus radiative corrections); the pages print no
+  uncertainty; the error model is ours.  A theory that contains the Klein-Nishina formula is being compared
+  with a table built on it.  The eval shows whether a theory contains this piece of physics and grades
+  approximate rivals against a consistent account of it; it is shown and not summed.  It would count with
+  measured narrow-beam attenuation coefficients and their errors; none are in the uploads (README).
+inputs:
+  Z: atomic number of the element
+  photon_energy_mev: photon energies, MeV (array)
+outputs:
+  cross_section_b_per_electron:
+    unit: b
+    meaning: incoherent scattering cross-section of the atom divided by its number of electrons, barn, at each energy
+    prior: {kind: loguniform, lo: 0.001, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    1 % of the tabulated value at every point, ours (README).  The table is smooth and its points are not
+    independent; the verdict is a band in chi-squared per degree of freedom and closeness carries the ranking.
+holdout_fraction: 0.0
+split_note: Nothing is offered for fitting.
+probes:
+  jitter: {inputs: [photon_energy_mev], rel: 0.001, cases: 4}
+probes_note: >
+  Off-grid questions: lithium, calcium, silver and gold at 66.2 keV, 662 keV and 6.13 MeV (no page of theirs is
+  read).  Z is an integer and is not jittered; a theory of free electrons does not respond to it, and says so.
+data:
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_01_H_cm2-per-g.html
+    root: uploads
+    sha256: 95a23a727d47d13cc755b3ed0dea4df1b49ecc332126c9b3713365422eb36d7d
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_06_C_cm2-per-g.html
+    root: uploads
+    sha256: 3780d18344082f04d60ae9043b717c0f1ffaf43cd1244972a2cb76a672fe9823
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_07_N_cm2-per-g.html
+    root: uploads
+    sha256: 54027aac66e756b44bc8ee25b2006655790fdf7d19b26ff275e71911f427d254
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_08_O_cm2-per-g.html
+    root: uploads
+    sha256: 8a29a060db2f6a21b780a3e7839a248ea7cd120fc541d9e38579285771be0519
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_13_Al_cm2-per-g.html
+    root: uploads
+    sha256: 7911dbc3b05d7e6421399f74d542f5e438c63c9b7a4943cba1565dcdb1994289
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_14_Si_cm2-per-g.html
+    root: uploads
+    sha256: 803e1bbf385a5183a88d982cdbb880a31599014912a2b33735f2e571b521abff
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_26_Fe_cm2-per-g.html
+    root: uploads
+    sha256: 6805875a7396a8b4d90b26a6aee6b58020af7775d9a7e629d4019379670fe985
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_29_Cu_cm2-per-g.html
+    root: uploads
+    sha256: cbde84635292a1638899afb654a16bde2a7a09b74b2ea34fb29da5f43f89197a
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_32_Ge_cm2-per-g.html
+    root: uploads
+    sha256: 883fb89e168ce6a8fb5b85c2da3d125e5eb22afbb9d83bd259680e6a7f26cf8a
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_53_I_cm2-per-g.html
+    root: uploads
+    sha256: 783c2a88649ee50c75bcd3070411d445f79e99a72b3b7a05e4d3a8660620056c
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_55_Cs_cm2-per-g.html
+    root: uploads
+    sha256: 9102a18e70f8a0866e49a7a4047db4b774b5eb2029eefa249d74829f24723f3d
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_74_W_cm2-per-g.html
+    root: uploads
+    sha256: 07a00e6a9262bb696f1e363ec602303b667d4c25e6e12d6e594a692fed732cc1
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_82_Pb_cm2-per-g.html
+    root: uploads
+    sha256: f0726bc9c45b3182f4c451236855560deb11f2b5cac571aa58c2062d35025bad
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xcom/element_92_U_cm2-per-g.html
+    root: uploads
+    sha256: 6690000d4672077b8327a9e76af35e5d914aa2c8d5b9e72ae31a13c4141d4f1d
+    source: NIST XCOM photon cross sections database (physics.nist.gov/PhysRefData/Xcom), element page as uploaded
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8"
+  - path: 07_nist-photon-cross-sections-xcom/xray-mass-attenuation/tab1.html
+    root: uploads
+    sha256: 4c6f5fa7851fb399b30e5869077b70885cebdca4f7e072640498caf6da075545
+    source: NIST X-Ray Mass Attenuation Coefficients (NISTIR 5632), Table 1, as uploaded (Z/A of the elements)
+    cite: "J. H. Hubbell and S. M. Seltzer, Tables of X-Ray Mass Attenuation Coefficients and Mass Energy-Absorption Coefficients, NIST Standard Reference Database 126"
+theory_laden:
+  - "THE TARGETS ARE A CALCULATION.  Per the documentation in the same upload (NISTIR 5632, section 2): the
+    incoherent cross-sections 'are from Hubbell et al. (1975), obtained from numerical integration of the
+    Klein-Nishina (1929) differential formula weighted by the incoherent scattering function S(q, Z)', with
+    S from Hartree-Fock-type atomic wave functions, and with radiative and double-Compton corrections."
+  - "So quantum electrodynamics at lowest order, the independent-atom picture and non-relativistic atomic
+    structure are all inside the targets.  What could still surprise a theory that has the Klein-Nishina formula
+    is only the size of the binding and radiative corrections."
+  - "Conversion from cm^2/g to barn per electron uses Z/A from Table 1 of NISTIR 5632 (natural isotopic
+    composition) and the Avogadro constant."
+  - "Error model (ours): 1 % of the value.  The pages print four digits and no uncertainty."
+  - "The same smooth function is sampled 34 times per element and counted as 34 independent points."
+status_quo_note: >
+  The Klein-Nishina formula for a free electron at rest, integrated over angles, times the number of
+  electrons; in practice multiplied by tabulated incoherent scattering functions for binding, which is how
+  the table was made.  Thomson's classical result (0.665 barn whatever the energy) is its low-energy limit.
+era: einstein
+era_note: "The fall of the scattering below Thomson's value for hard rays was the puzzle of the 1910s and 1920s (Compton 1923, Klein and Nishina 1929)."
