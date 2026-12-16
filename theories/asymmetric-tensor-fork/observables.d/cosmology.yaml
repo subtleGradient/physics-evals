@@ -1,5 +1,5 @@
 # Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
-constants: [c]
+constants: [c, T_cmb]
 observables:
   cosmo.distance_modulus:
     status: postulated
@@ -26,7 +26,8 @@ observables:
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L263-L272
     note: >
-      D_M = r_opt, D_H = K/(1 + z), D_V from r_true, as listed in the manuscript.  The manuscript fixes
+      CHANGED (F6): D_M = r_true, the transverse distance that the manuscript's own D_V implies, in place of the
+      listed D_M = r_opt; D_H = K/(1 + z) and D_V from r_true as listed.  The manuscript fixes
       K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.
   cosmo.hubble_rate:
     status: fitted
@@ -35,3 +36,10 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
     note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
+  cosmo.cmb_temperature:
+    status: postulated
+    module: modules/cosmology.py
+    from:
+      - "F7 (added): the background radiation is in equilibrium in the static medium; Tolman's relation with the achromatic redshift 1 + z = exp(r/K)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242
+    note: T(z) = T_cmb (1 + z); T_cmb is a measured input.  Same formula as the status quo's, different reason.

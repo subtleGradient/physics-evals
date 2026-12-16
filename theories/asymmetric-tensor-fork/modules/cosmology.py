@@ -1,4 +1,5 @@
-"""The "Cosmological Lensing Effect" distance laws, as written in the CLE Preprint.
+"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below)
+and one addition (the temperature of the background radiation, at the end).
 
 Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
@@ -56,7 +57,12 @@ def luminosity(z_cmb, z_hel):
     return (1 + z_cmb) * r_opt(z_cmb)
 
 
-LAWS = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity)
+# Departure F6 (transverse BAO distance).  The manuscript lists D_M = r_opt next to D_H = d r_true/dz and
+# D_V = (z r_true^2 d r_true/dz)^(1/3).  The three are not consistent: D_V is the volume average of D_M and D_H
+# only if D_M = r_true.  In an index that is spherically symmetric about the observer the rays are radial and
+# straight, so a transverse ruler at coordinate distance r_true subtends ruler / r_true; the fork therefore uses
+# the D_M that the manuscript's own D_V implies.  The supernova law d_L = (1 + z) r_opt is kept as printed.
+LAWS = Distances(dm=r_true, dh=radial, dv=volume, dl=luminosity)
 
 
 @observable("cosmo.distance_modulus")
@@ -68,7 +74,7 @@ def distance_modulus(inputs, ctx):
 def distance_modulus_absolute(inputs, ctx):
     """mu = 5 log10[(1 + z) r_opt(z; K) / Mpc] + 25 with the author's fitted K.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
     K = R_h0 = 4200.4 Mpc was fitted to Pantheon+ with the SH0ES calibration   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377"""
-    laws = Distances(dm=r_opt, dh=radial, dv=volume, dl=luminosity, unit_mpc=ctx.parameters["R_h0_mpc"])
+    laws = Distances(dm=r_true, dh=radial, dv=volume, dl=luminosity, unit_mpc=ctx.parameters["R_h0_mpc"])
     return answer_distance_modulus_absolute(laws, inputs)
 
 
@@ -89,3 +95,17 @@ def hubble_rate(inputs, ctx):
     z = np.asarray(inputs["z"], dtype=float)
     h0 = ctx.constants["c"] / 1000 / ctx.parameters["R_h0_mpc"]          # km/s/Mpc
     return {"H_km_s_Mpc": h0 * (1 + z)}
+
+
+@observable("cosmo.cmb_temperature")
+def cmb_temperature(inputs, ctx):
+    """Added in the fork (postulate F7); the manuscripts make no statement.
+
+    In the CLE the redshift is a property of the static medium: light from coordinate distance r arrives with
+    every frequency divided by 1 + z(r) = exp(r/K), whatever the frequency (one index for all colours, L242).
+    If the background radiation is in equilibrium in that static medium, Tolman's relation holds: a black body
+    stays a black body along the ray and the temperature read by a local thermometer times the local frequency
+    scale is the same everywhere, T(z) = T0 (1 + z).  T0 is the measured temperature today, an input.
+    The formula is the same as the expanding universe's; the reason is not (equilibrium in a static field
+    instead of adiabatic cooling)."""
+    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}

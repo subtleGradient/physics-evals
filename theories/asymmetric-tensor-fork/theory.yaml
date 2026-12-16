@@ -20,6 +20,16 @@ charges:
       departure F1: the smooth yield law nu(y) = 1/(1 - exp(-sqrt(y))) is the function McGaugh, Lelli and
       Schombert (2016) fitted to the SPARC galaxies, holdout included: one continuous shape parameter
       (the same charge theories/mond carries for the same function)
+  - bits: 3
+    reason: >
+      kept from the manuscripts: the factor 1/(2 pi) in a0 = c^2/(2 pi R_h0) is asserted, and the near-equality of the
+      galactic acceleration scale with c H0/(2 pi) was known before the model (Milgrom 1983): a choice among a handful
+      of simple factors, informed by galaxy data
+  - bits: 2
+    reason: >
+      departure F6: D_M = r_true for BAO is one of about three self-consistent readings of the manuscript's list of
+      distances; it was chosen on a geometric argument, but the score of the same distance law (theories/rh-ct) on
+      the same BAO data was known to me when I chose
 references:
   - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
   - ../asymmetric-tensor/README.md
