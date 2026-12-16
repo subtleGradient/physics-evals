@@ -49,7 +49,10 @@ particles, so a theory in which the proton decays mostly to a kaon and a neutrin
 Every theory that conserves baryon number is favoured by this eval existing. The status quo answers zero
 (baryon number is an accidental symmetry of the Standard Model) and passes, as any null passes: cheaply.
 The eval earns its place by failing `su5-gut`, whose unification scale gives a lifetime many orders of
-magnitude too short. Both grand-unified rows are named under `selected_for`: their outcomes were known to
+magnitude too short: 6.4 × 10²³ years from the row's own meeting scale, 1.5 × 10³⁰ years by the historical
+route. The row returns no uncertainty, on purpose. The prediction the experimenters quote for the model is
+10^(31±1) years (p.2 of the paper), a band of two decades; its upper end, 10³² years, would still be about
+400 events. The FAIL is of the central value by many decades and does not hang on the missing error bar. Both grand-unified rows are named under `selected_for`: their outcomes were known to
 the builder.
 
 ## Known weaknesses

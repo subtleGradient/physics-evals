@@ -10,8 +10,8 @@ summary: >
   and, from charged matter, a faint radiation, with a rate proportional to 1/R0^3.  That was measured
   underground at Gran Sasso (Donadi et al. 2021, on this machine): the bound R0 > 0.54e-10 m excludes
   Penrose's parameter-free choice of R0 (the spread of the nuclear wave function, 0.05e-10 m in
-  germanium) and leaves Diosi's version with R0 as a free number.  No eval on this board asks for
-  that rate, so the decisive test is reported in the README and not scored.
+  germanium) and leaves Diosi's version with R0 as a free number.  That rate is scored on
+  quantum/collapse-radiation-gran-sasso, where the row answers with Penrose's choice of R0.
 command: [python3, main.py]
 constants: []
 parameters: []

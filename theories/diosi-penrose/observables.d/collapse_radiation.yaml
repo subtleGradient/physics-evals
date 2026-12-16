@@ -1,0 +1,15 @@
+# Additive fragment (pk-limits, session 3): the radiation the collapse noise makes matter emit.
+constants: [G, e, epsilon_0, c]
+observables:
+  collapse.spontaneous_radiation_counts:
+    status: postulated
+    module: modules/collapse_radiation.py
+    from: ["R2: the emission rate of Eq. (4) of Donadi et al., arXiv:2111.13490 p.8, the authors' own first-order result from the model's master equation; adopted, not re-derived here",
+           "R3: Penrose's choice R0 = spread of the nuclear wave function = sqrt(B / 8 pi^2) from the Debye-Waller factor (same paper, p.17)"]
+    approximation: >
+      one R0 (cooled germanium) for every material of the apparatus, as in the paper; emission by electrons
+      neglected, as in the paper
+    note: >
+      no free parameter in Penrose's version; Diosi's version, with R0 free, predicts no number here and
+      is only bounded by these data (R0 > 0.54e-10 m in the paper).  The answer is about 1.4e5 counts
+      where 70 +- 33 beyond the simulated background were seen.
