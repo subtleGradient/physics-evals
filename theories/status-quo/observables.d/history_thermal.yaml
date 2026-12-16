@@ -1,0 +1,10 @@
+# Brownian movement of a charged drop (evals/matter/brownian-ne-fletcher-1911).  Owner: pk-history.  Additive; no parameters, no constants.
+observables:
+  brownian.avogadro_times_charge:
+    status: derived
+    module: modules/history_thermal.py
+    from: ["equipartition: a suspended body has mean kinetic energy kT/2 per direction, whatever its size", "Langevin's equation with a friction linear in the speed: mean square displacement 2 (kT / friction) t (Einstein 1905)", "the same friction sets the drift in a field: speed = charge x field / friction", "the charge on the drop is a whole number of the charge an ion carries in electrolysis", "k = R / N"]
+    note: >
+      eliminating the friction, the Brownian measurement yields N e, and N e is the charge per gram-equivalent of
+      electrolysis: the answer is the input.  The content is the chain, not the arithmetic; corrections to the linear
+      friction (Cunningham's slip) cancel with it.
