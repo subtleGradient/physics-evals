@@ -82,6 +82,8 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
     'lorentz.photon_time_of_flight':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they contain no theory of gravity, of light or of spacetime',
+    'neutrino.oscillation_parameters':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nn.np_total_cross_section':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.binding_energy':
@@ -91,6 +93,8 @@ REASONS = {
     'nucleus.excitation_energy':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.mirror_binding_difference':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'nucleus.neutron_skin':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.separation_energies':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
@@ -103,6 +107,8 @@ REASONS = {
     'particle.mass':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'qcd.alpha_s_running':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'unification.alpha_s':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
 }
 

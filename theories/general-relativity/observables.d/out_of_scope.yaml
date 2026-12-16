@@ -84,6 +84,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
+      matter'
   nn.np_total_cross_section:
     status: derived
     module: modules/out_of_scope.py
@@ -109,6 +114,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  nucleus.neutron_skin:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
+      matter'
   nucleus.separation_energies:
     status: derived
     module: modules/out_of_scope.py
@@ -130,6 +140,11 @@ observables:
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
   qcd.alpha_s_running:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
+      matter'
+  unification.alpha_s:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of

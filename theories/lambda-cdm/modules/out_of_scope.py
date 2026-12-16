@@ -18,6 +18,8 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'lepton.anomalous_magnetic_moment':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'neutrino.oscillation_parameters':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.binding_energy':
@@ -28,6 +30,8 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.mirror_binding_difference':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'nucleus.neutron_skin':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.separation_energies':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.shell_gaps':
@@ -35,6 +39,8 @@ REASONS = {
     'particle.mass':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'qcd.alpha_s_running':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'unification.alpha_s':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
 }
 

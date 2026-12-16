@@ -152,6 +152,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   orbit.anomalous_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -165,6 +169,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   qcd.alpha_s_running:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  unification.alpha_s:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'

@@ -200,6 +200,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they contain no theory of gravity, of light or of spacetime'
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
   nn.np_total_cross_section:
     status: derived
     module: modules/out_of_scope.py
@@ -221,6 +226,11 @@ observables:
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they say nothing about what matter is made of'
   nucleus.mirror_binding_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
+  nucleus.neutron_skin:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
@@ -251,6 +261,11 @@ observables:
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they say nothing about what matter is made of'
   qcd.alpha_s_running:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
+  unification.alpha_s:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;

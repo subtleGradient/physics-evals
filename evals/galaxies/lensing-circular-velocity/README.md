@@ -137,3 +137,23 @@ include it the weight w, and with it every number in the fourth column, is off b
 early-type row at 10.97 rising by 19% is also what imperfect isolation would look like. The numbers are
 shown so that a reader sees what is at stake in the full Table 1 and its covariance, which is the data this
 eval wishes for.
+
+## Sensitivity to the treatment of the mass-to-light systematic (added after the first run; the eval is unchanged)
+
+The authors' 0.1 dex stellar mass-to-light systematic is scored here per stack, as if independent
+(see "theory-laden" above; fixed before any theory was run). It is in fact common to the stacks
+of a type, and the independent reviewer redid the score with one common offset profiled with that
+prior (`review/lensing_btfr_common_mode.py`). χ²/dof as scored, then with the common offset:
+
+| theory | lensing-btfr | lensing-circular-velocity |
+|---|---|---|
+| mond | 1.75 → 1.06 | 2.40 → 1.60 |
+| fluid4d | 3.64 → 1.64 | 4.68 → 2.13 |
+| asymmetric-tensor-fork | 4.41 → 1.98 | 4.97 → 2.34 |
+| status-quo (approximate halo recipe) | 10.1 → 13.8 | 9.7 → 22.2 |
+
+What holds under both treatments: every V⁴ = a₀ G M law answers low, mond by 9 to 10% in speed,
+fluid4d by 14%, the fork by 15%, which is 1.7 to 2.9 times the quoted systematic; the status quo's
+failure is one of shape and gets worse. The verdict of the MOND family on these two evals therefore
+depends on how the systematic is treated, and neither treatment was chosen with the answers in view
+for the scored version.

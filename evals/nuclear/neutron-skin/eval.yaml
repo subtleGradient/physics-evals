@@ -56,3 +56,7 @@ status_quo_note: >
   0.30 fm for 208Pb depending on the slope of the symmetry energy; ab initio calculations give 0.14 to 0.20
   fm (both ranges from memory, not from a file on this machine).  The status-quo theory on this board has only a formula for the charge radius and no neutron
   density, so it does not declare the observable: out of scope.
+counts: false
+counts_note: >
+  Two numbers with errors of 25 to 30 per cent: a blind draw from the prior passes about one time in 24,
+  so this eval cannot be shown to be a test at the standard of the others.  Shown for reference, not summed.

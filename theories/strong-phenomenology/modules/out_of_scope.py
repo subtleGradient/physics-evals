@@ -78,6 +78,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'lorentz.photon_time_of_flight':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'neutrino.oscillation_parameters':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.anomalous_acceleration':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.perihelion_advance':
@@ -85,6 +87,8 @@ REASONS = {
     'particle.mass':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'qcd.alpha_s_running':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'unification.alpha_s':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
 }
 

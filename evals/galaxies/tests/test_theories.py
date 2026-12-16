@@ -95,10 +95,14 @@ class Mond(unittest.TestCase):
         self.assertAlmostEqual(out[0] / math.sqrt(a0 * 1e-15), 1.0, places=2)       # deep regime: isothermal, exact conversion
         self.assertAlmostEqual(out[1] / (4.0 / math.pi * 1e-6), 1.0, places=2)      # Newtonian regime: point mass
 
-    def test_tully_fisher_is_the_deep_limit(self):
+    def test_tully_fisher_tends_to_the_deep_limit(self):
+        # The law is evaluated at the outermost measured radius; far outside the mass it tends to V^4 = a0 G M.
         gm = self.ctx.constants["GM_sun"] * 1e10
-        v = self.registry["galaxy.tully_fisher"]({"stellar_mass_msun": 6e9, "gas_mass_msun": 4e9, "redshift": 0.0}, self.ctx)["v_flat_kms"]
-        self.assertAlmostEqual((v * 1e3) ** 4 / (self.ctx.parameters["a0_m_s2"] * gm), 1.0, places=9)
+        radius_kpc = 1e4
+        v_newton = math.sqrt(gm / (radius_kpc * 1e3 * self.ctx.constants["pc"])) / 1e3
+        inputs = {"stellar_mass_msun": 6e9, "gas_mass_msun": 4e9, "redshift": 0.0, "radius_outer_kpc": radius_kpc, "v_baryon_outer_kms": v_newton}
+        v = self.registry["galaxy.tully_fisher"](inputs, self.ctx)["v_flat_kms"]
+        self.assertAlmostEqual((v * 1e3) ** 4 / (self.ctx.parameters["a0_m_s2"] * gm), 1.0, places=2)
 
 
 class StatusQuo(unittest.TestCase):

@@ -58,6 +58,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'light.shapiro_delay':
         'out of scope: the Standard Model contains no gravity',
+    'neutrino.oscillation_parameters':
+        "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
     'nn.np_total_cross_section':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.binding_energy':
@@ -68,6 +70,8 @@ REASONS = {
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.mirror_binding_difference':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
+    'nucleus.neutron_skin':
+        "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.separation_energies':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.shell_gaps':
@@ -76,6 +80,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'orbit.perihelion_advance':
         'out of scope: the Standard Model contains no gravity',
+    'unification.alpha_s':
+        "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
 }
 
 
