@@ -191,13 +191,19 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
         taken.append((x, y - 3, following, y + 3))
         if index:
             taken.append((x - 3, y, x + 3, corners[index - 1][1]))
-    labels, unlabelled = [], 0
+    labels, numbered = [], []
     angles = [20, -20, 0, 50, -50, 160, -160, 180, 130, -130, 90, -90, 70, -70, 110, -110]
-    for row, x, y in order:
+    # A point with no room for its name gets a number instead, and the caption spells the numbers out.
+    for attempt, (row, x, y) in [(0, item) for item in order] + [(1, item) for item in order]:
         name = row["theory"]
+        if attempt and any(entry[0] is row for entry in labels):
+            continue
+        if attempt:
+            numbered.append(name)
+            name = str(len(numbered))
         text_w, text_h = (7.0 if name in on_edge else 6.3) * len(name) + 4, 13
         done = False
-        for radius in (10, 22, 36, 52, 70, 92, 118):
+        for radius in ((8, 14, 20, 28, 40, 56) if attempt else (10, 22, 36, 52, 70, 92)):
             for angle in angles:
                 cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
                 ax, ay = x + radius * cosine, y - radius * sine
@@ -209,13 +215,14 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
                 if any(_overlap(box, other) for other in taken):
                     continue
                 taken.append(box)
-                labels.append((row, x, y, box, radius))
+                labels.append((row, x, y, box, radius, name))
                 done = True
                 break
             if done:
                 break
-        unlabelled += not done
-    for row, x, y, box, radius in labels:
+        if attempt and not done:                                    # no room even for a number: write it over the point
+            labels.append((row, x, y, (x + 5, y - 14, x + 5 + text_w, y - 1), 0, name))
+    for row, x, y, box, radius, text in labels:
         if radius > 12:
             tx, ty = min(max(x, box[0]), box[2]), min(max(y, box[1]), box[3])
             out.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="#888" stroke-width="0.7"/>')
@@ -231,13 +238,14 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
         else:
             shape = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{colour}" fill-opacity="0.85" stroke="#fff" stroke-width="1">'
         out.append(f'{shape}<title>{_esc(title)}</title></{"path" if kind == "fixture" else "circle"}>')
-    for row, x, y, box, radius in labels:
+    for row, x, y, box, radius, text in labels:
         name = row["theory"]
         weight = ' font-weight="bold"' if name in on_edge else ""
         style = ' font-style="italic"' if _kind(row) == "fixture" else ""
-        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{KIND_COLOUR[_kind(row)]}"{weight}{style}>{_esc(name)}</text>')
+        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{KIND_COLOUR[_kind(row)]}"{weight}{style}>{_esc(text)}</text>')
     out.append("</svg>")
-    return "\n".join(out), [row["theory"] for row in edge], unlabelled
+    key = "; ".join(f"{index + 1} {name}" for index, name in enumerate(numbered))
+    return "\n".join(out), [row["theory"] for row in edge], key
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -330,7 +338,9 @@ def _cell(name, eval_id, cell):
 
 def board_table(board, rows):
     cells = board.get("cells", {})
-    headline = set(HEADLINE) | {board.get("reference")}
+    # Behind the 'headline theories only' switch: the short list, the status quo and its parts, and whatever is on a frontier.
+    headline = set(HEADLINE) | {board.get("reference")} | {row["theory"] for row in rows if _kind(row) in ("status-quo", "status-quo-part")}
+    headline |= {row["theory"] for row in frontier(rows)} | {row["theory"] for row in frontier(rows, _firm)}
     hidden = {row["theory"]: ("" if row["theory"] in headline else " nh") for row in rows}
     head = ['<th class="corner">eval <span>↓</span> &nbsp; theory <span>→</span><small>cell: closeness in %, and σ when the eval has 3 numbers or fewer</small></th>']
     for row in rows:
@@ -415,7 +425,9 @@ table.board th,table.board td{border-right:1px solid #fff;border-bottom:1px soli
 table.board td{width:28px;min-width:28px;max-width:28px;height:25px;padding:0;text-align:center;line-height:1.05;position:relative;overflow:hidden;white-space:nowrap;background:#ddd}
 table.board td small{display:block;font-size:8px;line-height:1}
 table.board td i{font-style:normal;font-weight:700;background:#33415c;color:#fff;padding:0 2px;margin-right:1px;border-radius:2px}
-table.board td:nth-child(2),table.board thead th:nth-child(2){border-right:3px solid #111}
+/* the status quo's column also stays, next to the eval names, so that every answer can be read against it */
+table.board td:nth-child(2),table.board thead th:nth-child(2){border-right:3px solid #111;position:sticky;left:262px;z-index:2}
+table.board thead th:nth-child(2){z-index:4}
 table.board thead th{position:sticky;top:0;z-index:3;background:#fff;height:176px;vertical-align:bottom;padding:0;font-weight:600;border-bottom:6px solid #111}
 table.board thead th.th div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11.5px;line-height:27px;width:27px;max-height:168px;overflow:hidden;text-align:left;padding:4px 0}
 table.board thead th.corner{left:0;z-index:5;text-align:left;padding:6px 8px 8px 18px;font-size:12px;min-width:262px}
@@ -488,12 +500,12 @@ def render(board):
     rows = ordered_theories(board)
     evals = board.get("evals", [])
     counted = sum(1 for entry in evals if entry.get("counts", True))
-    svg, edge, unlabelled = pareto_svg(board, rows)
+    svg, edge, key = pareto_svg(board, rows)
     counted_evals = max([_counted(row) for row in rows] + [1])
     step = 5 if counted_evals <= 60 else 10 if counted_evals <= 120 else 20
-    svg_firm, edge_firm, unlabelled_firm = pareto_svg(board, rows, value=_firm, top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
+    svg_firm, edge_firm, key_firm = pareto_svg(board, rows, value=_firm, top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
                                                       axis=f"firm passes of the strict test, out of {counted_evals} counted evals")
-    unlabelled = max(unlabelled, unlabelled_firm)
+    key, key_firm = (f" Numbered points, where there is no room for the name: {_esc(text)}." if text else "" for text in (key, key_firm))
     real = [row for row in rows if _kind(row) != "fixture"]
     kinds = [kind for kind in KIND_ORDER if any(_kind(row) == kind for row in rows)]
     kind_legend = "".join(f'<span><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{kind}</span>' for kind in kinds)
@@ -521,11 +533,11 @@ A theory is also charged for what it had to be told: the numbers in its source, 
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier</span></div>
 <div class="panels">
-<figure>{svg}<figcaption><b>Closeness.</b> Graded: a wrong answer that is near the measurement still earns most of its bits. Frontier: {_esc(", ".join(edge))}.</figcaption></figure>
-<figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it. Frontier: {_esc(", ".join(edge_firm))}.</figcaption></figure>
+<figure>{svg}<figcaption><b>Closeness.</b> Graded: a wrong answer that is near the measurement still earns most of its bits. Frontier: {_esc(", ".join(edge))}.{key}</figcaption></figure>
+<figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it. Frontier: {_esc(", ".join(edge_firm))}.{key_firm}</figcaption></figure>
 </div>
 <p class="meta">Up and to the left is better. A theory is on a frontier when no other real theory is both told less (or the same) and scores more.
-{f"{unlabelled} crowded point{'s are' if unlabelled != 1 else ' is'} not labelled: hover over a point for its name, or read the table below." if unlabelled else "Hover over a point for its numbers."}</p>
+Hover over a point for its numbers.</p>
 
 <h2>One row per theory</h2>
 <p>Each pack cell gives the closeness over the whole pack, an unanswered eval counting as zero, and under it the firm passes out of the
