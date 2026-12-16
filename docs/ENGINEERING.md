@@ -99,7 +99,8 @@ Each row's README has the numbers, what the library got right and wrong, and why
 | skyfield, jplephem | installed, unusable | need ephemeris files from JPL, which this machine cannot reach |
 | ase, openmm, MDAnalysis, lammps | installed, no row | molecular dynamics; no eval on the board asks for a property of a simulated liquid or solid |
 | lbmpy, pystencils, pylbm, XLB, fipy, scikit-fem, fluidsim, pyfr, taichi, warp-lang, jax, brax, dm_control, pychrono, pyccl | installed, no row | see the next section for the fluid codes; pyccl (cosmology, LSST) would duplicate eng-camb |
-| pyclaw | wrong package | the PyPI name `pyclaw` is an unrelated program; the real PyClaw is part of `clawpack` |
+| pyclaw, libxsmm | wrong packages, removed | the PyPI name `pyclaw` is an unrelated program (the real PyClaw is part of `clawpack`); `libxsmm` on PyPI is an empty placeholder |
+| mpich, gmsh | installed | for PyFR; mpich works, gmsh needs the system library libGLU |
 | pybullet, box2d-py | no wheel for Python 3.12 | the two best-known game engines with Python bindings; Pymunk and MuJoCo stand in |
 | lhapdf | no wheel | parton distributions; the grids are in ~/Uploads/09 but the library must be built with its C++ toolchain |
 | classy (CLASS), clawpack, dedalus, shenfun, phiflow, rapier, meep, nbodykit, pyne | no usable wheel | CLASS is the second Boltzmann code and would be the independent check of CAMB |
@@ -116,10 +117,10 @@ and they need different codes.
 |---|---|---|---|
 | small disturbances of a fluid at rest or in a given steady flow (sound speed, dispersion, rays bent or dragged by a flow) | linear hyperbolic system, smooth fields | **py-pde** (finite differences, any equations written as text) | done for sound: `eng-pypde` |
 | a superfluid with quantized vortices (Gross-Pitaevskii equation) | complex field, 2D or 3D, long integration, ideally split-step spectral | **py-pde** (explicit Runge-Kutta; slow but correct), **taichi** or **warp** or **jax** (write a split-step solver in about 40 lines, compiled), **fluidsim** (pseudo-spectral, other equations built in) | one stationary vortex done (below); the vortex-dipole eval not attempted |
-| weakly compressible viscous flow at low Mach number (a vortex, a slow sink, flow past a body) | lattice Boltzmann | **lbmpy** + **pystencils** (Erlangen; generates C kernels, needs gcc: present), **pylbm**, **XLB** (JAX) | installed, not run |
-| compressible flow with a sonic surface or shocks (a sink with a horizon, a transonic vortex) | shock-capturing finite volume or high-order flux reconstruction | **PyFR** (Imperial College; Euler and Navier-Stokes on unstructured meshes, used in aerospace research); needs a mesh (gmsh has a wheel) and an MPI library (the `mpi4py` wheel is present, `libmpi` is not; PyPI has `mpich` wheels) | installed, not run |
+| weakly compressible viscous flow at low Mach number (a vortex, a slow sink, flow past a body) | lattice Boltzmann | **lbmpy** + **pystencils** (Erlangen; generates C kernels, needs gcc: present), **pylbm**, **XLB** (JAX) | lbmpy runs and is right on a standard test: the kinetic energy of a Taylor-Green vortex array after 400 steps is 0.5243 of its start against 0.5259 from exp(-4 nu k^2 t) (`theories/eng-pypde/derivations/taylor_green_lbmpy.py`, 7 s); pylbm and XLB not run |
+| compressible flow with a sonic surface or shocks (a sink with a horizon, a transonic vortex) | shock-capturing finite volume or high-order flux reconstruction | **PyFR** (Imperial College; Euler and Navier-Stokes on unstructured meshes, used in aerospace research) | tried, does not run here: it starts once the `mpich` wheel supplies an MPI library and it imports a hand-written Gmsh mesh of a periodic box, but its CPU backend then needs the C library `libxsmm.so`, which has no wheel (the PyPI package of that name is an empty placeholder) and whose source this machine cannot reach; the `gmsh` wheel itself needs `libGLU`, a system library that is absent |
 | steady potential or diffusion problems | finite volume or finite elements, implicit | **FiPy** (NIST), **scikit-fem** | installed, not run |
-| the standard tools: OpenFOAM, Clawpack, Dedalus, FEniCS, SU2, Athena++ | | none: no wheel, or not on PyPI | would need the owner to install system packages or a Fortran compiler |
+| the standard tools: OpenFOAM, Clawpack, Dedalus, FEniCS, SU2, Athena++ | | none: no wheel, or not on PyPI | would need the owner to install system packages or a Fortran compiler (and libxsmm for PyFR) |
 
 **What a classical continuum model has to get from such a code.** Sound rays in a steady flow follow the
 geodesics of an "acoustic metric", so a sink or a vortex deflects and delays sound as a mass deflects and

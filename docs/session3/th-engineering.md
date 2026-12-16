@@ -65,9 +65,12 @@ machine; the library versions and licences are those in the installed packages' 
   status quo's answer there uses an interaction factor b = 1.35 taken from someone's numerical study; a
   direct Gross-Pitaevskii run would replace that number by the field equation, which is the strongest
   case on the board for a simulation row.
-- **A compressible flow into a sink with a sonic surface.** PyFR is installed and is the right tool; it
-  needs a mesh generator (gmsh: wheel exists), an MPI library (mpich: wheel exists) and an afternoon.
-- **Lattice-Boltzmann example** (lbmpy, pylbm, XLB installed): not run.
+- **A compressible flow into a sink with a sonic surface.** PyFR is the right tool among the installed
+  ones and was tried: it starts (with the mpich wheel) and imports a mesh, then stops for want of
+  `libxsmm.so`, which pip cannot supply. It needs the owner to install libxsmm (and libGLU for gmsh).
+- **A lattice-Boltzmann flow round a vortex or sink.** lbmpy runs here and passes a Taylor-Green decay
+  test to 0.3 %; no sink or single-vortex case was set up. Lattice Boltzmann is limited to low Mach number,
+  so it cannot make a sonic surface.
 - **CLASS** as the independent check of CAMB, **LHAPDF**, **Rivet**: no wheels; source builds not attempted.
 - **A second, independent water**: Cantera's water (not IAPWS-95) has no speed-of-sound method for pure
   fluids in the installed version; the cubic equations of state in `thermo` were not tried.
