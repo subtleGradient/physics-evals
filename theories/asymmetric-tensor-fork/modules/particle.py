@@ -1,56 +1,42 @@
-"""Particle-physics statements of the Cheat Sheet, implemented as written.
+"""Particle sector of the fork: one statement kept, two dropped.
 
-Source (pinned): Continuum Mechanics/Cheat Sheet - Condensed.tex
-  https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex
+Cheat Sheet (C): https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex
 
-None of the three statements below is made in the main Preprint or proved in the
-Lean library; the Preprint's Section 16 calls the related material a roadmap.
-They are the Cheat Sheet's, and are marked 'postulated' in the manifest.
+Kept (F5):  a_e = alpha / (2 pi)                                      C#L727, C#L1803
+            The fork reads it as the first term of a series in alpha/pi and states an uncertainty of
+            (alpha/pi)^2, the natural size of the next term.  It is then an approximation that says how
+            approximate it is; against a measurement of twelve digits the strict verdict still fails.
+Dropped:    alpha_s = m_e c^2 / E as the strong coupling              C#L1855, C#L1863-L1867
+            It falls as 1/E where the measured coupling falls as 1/ln E, and is low by three to six
+            orders of magnitude over the measured range.  I found no repair inside the model: nothing in
+            it carries a colour charge or a scale near 0.2 GeV.  The Preprint's own statement
+            (alpha_s = 1/gamma for a moving boundary, Sec. 9.9) is not about the strong force and is
+            untouched.
+Dropped:    lambda_EW = 1/8, mu_EW = v/(2 sqrt 2), hence a scalar of mass v/2 = 123.1 GeV   C#L3817-L3821
+            Low by 1.7 per cent, eighteen standard deviations.  The value 1/8 is asserted, not derived,
+            and the fork has no mechanism that would correct it.
 
-  strong coupling   alpha_s = m_e c^2 / E                            [L1863-L1867]
-                    "the ratio of the baseline rest mass to the applied
-                    interaction energy", identified with g^2/4pi      [L1855]
-  electron anomaly  a_e = alpha / (2 pi)                             [L727, L1803]
-  electroweak scale G_F = 1/(sqrt(2) v^2), lambda_EW = 1/8,
-                    mu_EW = v/(2 sqrt(2))                            [L3817-L3821]
-
-The manuscripts give no cross section for electron-positron annihilation, no
-total hadronic cross section, no W mass and no decay rate; those observables are
-not implemented and the theory abstains.
+The fork answers nothing else in this pack: no cross sections, no W mass, no decay rates.
 """
 import math
 
-import numpy as np
 from pe_theory import Abstain, observable
-
-
-@observable("qcd.alpha_s_running")
-def alpha_s_running(inputs, ctx):
-    """alpha_s(E) = m_e c^2 / E.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867"""
-    electron_rest_energy_gev = ctx.constants["m_e"] * ctx.constants["c"] ** 2 / ctx.constants["eV"] / 1e9
-    return {"alpha_s": electron_rest_energy_gev / np.asarray(inputs["scale_gev"], dtype=float)}
 
 
 @observable("lepton.anomalous_magnetic_moment")
 def anomaly(inputs, ctx):
-    """a_e = alpha / (2 pi).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727"""
+    """a_e = alpha / (2 pi) +- (alpha / pi)^2.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727"""
     if inputs["lepton"] != "e":
         raise Abstain("the Cheat Sheet states the anomaly of the electron only")
-    return {"anomaly": ctx.constants["alpha"] / (2 * math.pi)}
+    alpha = ctx.constants["alpha"]
+    return {"anomaly": alpha / (2 * math.pi)}, {"sigma": {"anomaly": (alpha / math.pi) ** 2}}
+
+
+@observable("qcd.alpha_s_running")
+def alpha_s_running(inputs, ctx):
+    raise Abstain("dropped in the fork: the manuscripts' alpha_s = m_e c^2 / E fails by orders of magnitude and the model has no strong sector to repair it with")
 
 
 @observable("particle.mass")
 def mass(inputs, ctx):
-    """The scalar of the quartic potential with lambda_EW = 1/8 and mu_EW = v/(2 sqrt 2).
-
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821
-    The Cheat Sheet prints lambda_EW and mu_EW and stops there.  The mass of the
-    scalar excitation of a potential -mu^2 phi^2 + lambda phi^4 is sqrt(2) mu =
-    sqrt(2 lambda) v, which with the printed values is v/2.  That last step is the
-    textbook relation, supplied here; the manuscript does not print m_H.
-    """
-    if inputs["particle"] != "H":
-        raise Abstain("the manuscripts state no mass for this particle")
-    vev = 1 / math.sqrt(math.sqrt(2) * ctx.constants["G_F"])
-    mu_ew = vev / (2 * math.sqrt(2))
-    return {"mass_gev": math.sqrt(2) * mu_ew}
+    raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is 18 sigma low, and no other mass is stated")

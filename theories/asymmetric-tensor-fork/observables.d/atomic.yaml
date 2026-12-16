@@ -1,34 +1,26 @@
-# Atomic statements of the Cheat Sheet (evals/atomic/).  Owner: pk-atomic.
-# The Preprint (L2269) and the Lean library (rydberg_energy_quantization) state only E_n ~ 1/n^2;
-# every absolute number below is the Cheat Sheet's, hence 'postulated'.
-# alpha is an input of the manuscripts (Cheat Sheet L4468-L4476 calls e^2/(4 pi epsilon_0 hbar c) its classical
-# definition; Cavitation Mechanics L135 gives it the measured value), so constants.alpha is not declared.
+# Atomic sector of the fork (departure F4).  alpha and m_e are inputs, as in the manuscripts.
 constants: [alpha, m_e, m_u, c, h, e]
 observables:
   atom.level_energy:
     status: postulated
     module: modules/atomic.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4030
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4039
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1131-L1133
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2269
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/FutureTargets.lean#L586-L593
+      - "kept: circulation quantization in the force alpha hbar c / r^2, and E_bind = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)) for the ground level"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4031
+      - "kept: the reduced-mass factor the author applies to helium, here applied to every nucleus"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
+      - "changed (F4): Sommerfeld's relativistic quantization for all (n, k), k = j + 1/2 postulated; replaces the shell formula https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4030"
     note: >
-      E_n = -Z^2 alpha^2 m_e c^2 / (2 n^2): Bohr's quantization conditions (circulation m v r = n hbar,
-      centripetal balance with the force alpha hbar c / r^2) in the vocabulary of the medium, with alpha
-      and m_e as inputs and no reduced mass (the printed 1 -> 2 energy, 1.6349e-18 J, is the
-      infinite-nuclear-mass value).  Abstains on intervals within a shell.
+      Numerically the Dirac-Sommerfeld levels with reduced mass (the same numbers as theories/dirac, written here from
+      the manuscripts' own ground-level formula).  nS1/2 and nP1/2 coincide: the Lamb shift is answered with zero.
   atom.ionization_energy:
     status: postulated
     module: modules/atomic.py
     from:
+      - "one electron: the same formula (for n = 1 it is the printed one)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4031
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cavitation%20Mechanics/Cavitation%20Mechanics.tex#L1140
+      - "two electrons, ground shell: the printed closure [(Z - 5/16)^2 + 9/160 - Z^2/2] mu_M alpha^2 m_e c^2, evaluated at the Z it is written with"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
     note: >
-      One electron, ground level: E_bind(Z) = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)).  The shell formula at n = 1
-      is a second, inequivalent statement of the same quantity (smaller by the fraction (Z alpha)^2 / 4); the
-      one the manuscript labels as the binding energy is used.  Two electrons: the closure
-      [(Z - 5/16)^2 + 9/160] alpha^2 m_e c^2 with the reduced-mass factor, which the manuscript evaluates at
-      Z = 2 only (24.5932 eV); abstains for other Z.
+      The author evaluates the two-electron closure at Z = 2 only; its use at other Z is the fork's.  The term 9/160
+      is asserted in the manuscripts, not derived.  Abstains for excited two-electron levels.
