@@ -1,0 +1,77 @@
+id: particle/tau-polarisation
+title: The polarisation of tau leptons produced at the Z resonance, by production angle (four LEP experiments)
+question: >
+  Electrons and positrons annihilate at 91.2 GeV into a pair of tau leptons.  What is the mean helicity of
+  the negative tau, averaged over each given range of the angle between it and the incoming electron?
+observable: collider.tau_polarisation
+era: modern
+era_note: >
+  parity violation in the neutral current at the Z pole, measured at LEP 1989-1995: the precision test of the
+  electroweak mixing angle
+inputs:
+  sqrt_s_gev: centre-of-mass energy, GeV
+  cos_theta_lo: lower edges of the bins of cos(theta), theta between the tau- and the incoming e-
+  cos_theta_hi: upper edges of the bins (a bin may be asked more than once when several experiments measured it)
+outputs:
+  polarisation:
+    unit: "1"
+    meaning: cross-section-weighted mean helicity of the tau- in each bin, [sigma(h=+1) - sigma(h=-1)] / [sigma(h=+1) + sigma(h=-1)], between -1 and 1
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    L3: statistical errors independent between bins, each of the three named systematic sources fully
+    correlated between bins.  ALEPH, DELPHI, OPAL: the 2x2 covariance of the two hemisphere means from the
+    published errors of A_tau and A_e (statistical and systematic in quadrature, A_tau and A_e uncorrelated).
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [sqrt_s_gev, cos_theta_hi], rel: 0.01, cases: 2}
+probes_note: >
+  Off-grid questions: the two hemispheres at 89.4 and 93.0 GeV, where the interference of the photon with the
+  Z moves the answer.
+data:
+  - path: 05_hepdata-muons-leptons/ins467929_L3_1998_Measurement-of-tau-polarisation-at-LEP/001_Table-1.json
+    root: uploads
+    sha256: 33ee7e84d4c44090a910a19a2b017344b4d7845bc0b32a28dee1897140e4a5f1
+    source: HEPData record ins467929, table 1 (tau- polarisation in nine bins of cos theta)
+    cite: "L3 Collaboration, Phys. Lett. B 429, 387 (1998), doi:10.1016/S0370-2693(98)00406-7"
+  - path: 05_hepdata-muons-leptons/ins555653_ALEPH_2001_Measurement-of-the-tau-polarisation-at-LEP/001_Table-1.json
+    root: uploads
+    sha256: 712724d09daefcc8ef3f3f2a5cea62c571857f82fbd31118e4c1b8d262361b31
+    source: HEPData record ins555653, table 1 (A_tau, A_e)
+    cite: "ALEPH Collaboration, Eur. Phys. J. C 20, 401 (2001), arXiv:hep-ex/0104038"
+  - path: 05_hepdata-muons-leptons/ins511443_DELPHI_2000_A-precise-measurement-of-the-tau-polarisation/002_Table-2.json
+    root: uploads
+    sha256: 9655e41bacf6d012995a6dd49aa793e6276ca0504414e63c8981b88bddd91094
+    source: HEPData record ins511443, table 2 (A_tau, A_e)
+    cite: "DELPHI Collaboration, Eur. Phys. J. C 14, 585 (2000), doi:10.1007/s100520000363"
+  - path: 05_hepdata-muons-leptons/ins554583_OPAL_2001_Precision-neutral-current-asymmetry-parameter/001_Table-1.json
+    root: uploads
+    sha256: 3afd6377ca89668dc245ef1a6190e50aefbcef713081acf08d792f4d4512852b
+    source: HEPData record ins554583, table 1 (A_tau, A_e)
+    cite: "OPAL Collaboration, Eur. Phys. J. C 21, 1 (2001), arXiv:hep-ex/0103045"
+theory_laden:
+  - "The helicity of a tau is not observed.  It is inferred from the energy and angular distributions of its
+    decay products (pion, rho, a1, electron, muon), assuming the V-A structure of the tau's charged-current
+    decay and a model of the hadronic decays.  A theory in which the tau decays differently would read a
+    different polarisation from the same events."
+  - "For ALEPH, DELPHI and OPAL the targets are not measured bins: they are the hemisphere means implied by
+    the two numbers A_tau and A_e that each experiment fitted to its angular distribution, through the
+    angular form that defines those numbers (a photon or a Z with vector and axial couplings; no helicity flip).
+    The experiments corrected A_tau and A_e for photon exchange, photon-Z interference and initial-state
+    radiation with the Standard Model (corrections of order 0.001 to 0.003), so those targets are pole
+    quantities, while the question is asked at 91.2 GeV with everything included.  The difference is a tenth
+    of the errors."
+  - "The correlation between A_tau and A_e within an experiment (a few per cent) and the systematic errors
+    common to the four experiments (tau decay modelling, about 0.001 on A) are ignored."
+  - "L3's three systematic sources are taken as fully correlated between its nine bins; the record gives their
+    size per bin and not their correlation.  With them uncorrelated the chi2 of a smooth prediction changes by
+    less than one unit."
+  - "L3's bins leave out 0.72 < |cos theta| < 0.83 and everything beyond 0.94; the question gives the bin
+    edges, so nothing is extrapolated for that experiment."
+status_quo_note: >
+  Photon and Z exchange with effective couplings; the polarisation at the pole is -A_l = -2x/(1+x^2) with
+  x = 1 - 4 sin^2(theta_eff).  status-quo derives the angle from alpha, G_F, M_Z and m_t with the leading
+  corrections (0.2298 +- 0.0008 against 0.2315 measured), so its polarisation is about 10% too large in
+  magnitude and its stated uncertainty is 4%.

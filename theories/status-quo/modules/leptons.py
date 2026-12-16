@@ -35,6 +35,19 @@ decay.lifetime_from_boson_masses computes G_F that way from the masses in the qu
 it to particle.py's decay-rate formula (two-loop QED).  The stated uncertainty is that of Delta r,
 alpha/(4 pi sin^2), the bosonic one-loop terms left out: 0.5% on the lifetime.
 
+The polarisation of taus made at the Z
+-------------------------------------
+e+ e- -> tau+ tau- through a photon and a Z, at tree level with effective couplings: for each
+helicity of the incoming electron and of the outgoing tau the amplitude is
+Q_e Q_tau + chi(s) c_e c_tau, c_L = 2 sin^2 - 1, c_R = 2 sin^2, chi the Z propagator relative to the
+photon's in the G_F scheme (the one modules/particle.py uses for R); equal helicities go as
+(1 + cos theta)^2, opposite ones as (1 - cos theta)^2.  The weak mixing angle is not an input: the
+on-shell one follows from the W mass that particle.py predicts from alpha, G_F, M_Z and m_t, and the
+effective leptonic one is sin^2_eff = sin^2_W + cos^2_W rho_t (the leading top-quark term).  Left
+out: the remaining one-loop corrections to the angle and photon radiation from the initial state.
+The stated uncertainty is what the W mass's stated uncertainty does to the angle (0.0008), which is
+4% of the polarisation.
+
 Charge radii seen by electrons
 ------------------------------
 In the status quo the rms charge radius is a property of the nucleus: an electron and a muon see
@@ -173,3 +186,43 @@ def lifetime_from_boson_masses(inputs, ctx):
     rate = float(answer["rate_per_s"][0])
     qed = float(extras["sigma"]["rate_per_s"][0]) / rate
     return {"mean_life_s": 1.0 / rate}, {"sigma": {"mean_life_s": math.hypot(2.0 * relative, qed) / rate}}
+
+
+# ---------------------------------------------------------------- tau polarisation at the Z
+
+def effective_weak_mixing(ctx):
+    """(sin^2 theta_eff for charged leptons, its uncertainty) from alpha, G_F, M_Z and m_t."""
+    c, particle = ctx.constants, _particle_module()
+    w, w_sigma = particle.w_mass(ctx)
+    cos2 = (w / c["m_Z"]) ** 2
+    rho_top = 3 * c["G_F"] * c["m_t"] ** 2 / (8 * math.sqrt(2) * math.pi ** 2)
+    return (1.0 - cos2) + cos2 * rho_top, 2.0 * cos2 * w_sigma / w
+
+
+def tau_polarisation_in_bins(sqrt_s, lows, highs, sin2, ctx):
+    """Mean helicity of the tau- in each bin of cos(theta), theta between the tau- and the incoming e-."""
+    c, particle = ctx.constants, _particle_module()
+    s = sqrt_s ** 2
+    chi = c["G_F"] * c["m_Z"] ** 2 / (2 * math.sqrt(2) * math.pi * float(particle.alpha_running(s, ctx))) \
+        * s / complex(s - c["m_Z"] ** 2, c["m_Z"] * c["Gamma_Z"])
+    coupling = {"L": 2.0 * sin2 - 1.0, "R": 2.0 * sin2}
+    weight = {(i, f): abs(1.0 + chi * coupling[i] * coupling[f]) ** 2 for i in "LR" for f in "LR"}     # Q_e Q_tau = 1
+    result = []
+    for low, high in zip(lows, highs):
+        same = ((1 + high) ** 3 - (1 + low) ** 3) / 3.0           # integral of (1 + cos)^2
+        opposite = ((1 - low) ** 3 - (1 - high) ** 3) / 3.0       # integral of (1 - cos)^2
+        right = weight[("R", "R")] * same + weight[("L", "R")] * opposite
+        left = weight[("L", "L")] * same + weight[("R", "L")] * opposite
+        result.append((right - left) / (right + left))
+    return result
+
+
+@observable("collider.tau_polarisation")
+def tau_polarisation(inputs, ctx):
+    lows = [float(x) for x in inputs["cos_theta_lo"]]
+    highs = [float(x) for x in inputs["cos_theta_hi"]]
+    sqrt_s = float(inputs["sqrt_s_gev"])
+    sin2, sin2_sigma = effective_weak_mixing(ctx)
+    central = tau_polarisation_in_bins(sqrt_s, lows, highs, sin2, ctx)
+    shifted = tau_polarisation_in_bins(sqrt_s, lows, highs, sin2 + sin2_sigma, ctx)
+    return {"polarisation": central}, {"sigma": {"polarisation": [abs(a - b) for a, b in zip(central, shifted)]}}

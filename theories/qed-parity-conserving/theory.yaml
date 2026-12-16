@@ -1,0 +1,23 @@
+name: qed-parity-conserving
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  Quantum electrodynamics alone, as the whole theory of charged leptons at high energy: electrons and
+  positrons annihilate through one photon, whose coupling conserves parity, and there is no neutral weak
+  current and no Z.  This was the working theory of e+e- -> lepton pairs until neutral currents were found
+  in 1973 and the forward-backward asymmetry was seen at PETRA around 1981.  It has no parameter.  It is a
+  known-wrong comparator for the parity-violating observables at the Z: every polarisation it predicts is
+  zero, by symmetry.
+command: [python3, main.py]
+invokes: []
+constants: []
+parameters: []
+observables:
+  collider.tau_polarisation:
+    status: derived
+    module: modules/qed.py
+    from: ["one-photon exchange with a vector coupling: the amplitude is the same for both helicities of the outgoing lepton, in every direction"]
+    note: zero in every bin and at every energy; it does not respond to the energy or to the bin edges, and the probe says so (insensitive)
+references:
+  - "the statement is a symmetry of the QED Lagrangian (parity); no source is needed beyond it"

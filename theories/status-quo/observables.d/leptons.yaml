@@ -1,7 +1,7 @@
 # Precision lepton physics of the status quo (modules/leptons_g2.py).  Owner: pk-leptons.  Additive.
 # The muon anomaly is answered through the existing observable lepton.anomalous_magnetic_moment
 # (modules/particle.py delegates its muon branch to modules/leptons_g2.py), so no observable is declared for it here.
-constants: [alpha, G_F, m_Z, m_W, m_t, m_e, m_mu, m_tau, c, eV, hbar]
+constants: [alpha, G_F, m_Z, Gamma_Z, m_W, m_t, m_e, m_mu, m_tau, c, eV, hbar]
 parameters:
   # The Standard Model value of the muon anomaly is typed, piece by piece, from the white paper of the Muon g-2
   # Theory Initiative (arXiv:2505.21476, Table 1, p.8; data/muon-g2/typed.yaml holds the same numbers with the
@@ -72,6 +72,14 @@ observables:
       G_F is not read: it is computed from alpha and the W and Z masses given in the question (the constant G_F
       that the merged manifest lists is consumed by other observables).  Truncated at the leading corrections;
       the stated 0.5% is the bosonic one-loop remainder of Delta r.
+  collider.tau_polarisation:
+    status: derived
+    module: modules/leptons.py
+    from: ["photon and Z exchange at tree level with effective couplings (helicity amplitudes)", "sin^2 theta_eff = sin^2 theta_W + cos^2 theta_W rho_t, with the on-shell angle from the W mass predicted by modules/particle.py (alpha, G_F, M_Z, m_t)"]
+    note: >
+      no weak mixing angle is read or fitted.  Truncated at the leading top-quark correction: the angle comes
+      out 0.2298 against 0.2315 measured, and the stated uncertainty (0.0008 on the angle, 4% of the
+      polarisation) is that of the predicted W mass.  Initial-state radiation is left out.
   nucleus.charge_radius_electron_probe:
     status: derived
     module: modules/leptons.py
