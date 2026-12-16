@@ -622,6 +622,11 @@ observables:
     module: modules/stapled.py
     note: 'abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q'
     borrows: asymmetric-tensor-fork
+  atom.collision_maxima_spacing:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: needs the frequency condition for light, which the manuscripts do not state (needs the author)'
+    borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated
     module: modules/stapled.py

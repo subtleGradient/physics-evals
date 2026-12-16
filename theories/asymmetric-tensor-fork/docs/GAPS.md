@@ -140,6 +140,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
 | atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
 | atomic/rydberg-from-e-m-h-1924 | out of scope | **needs the author** | The shell energies are printed (C L4026-4039), so with the frequency condition hν = ΔE this is Bohr's formula and would pass as a twin of `bohr`. The manuscripts take E = ħω as an input for a defect's own oscillation and do not say that the light an atom emits has frequency ΔE/h: the same open question as for the photoelectric law, and answered the same way. |
+| atomic/franck-hertz-1914 | out of scope | **needs the author** | The same question again: that an electron hands an atom exactly hc/λ of its resonance line is the frequency condition for light. With it the answer is the status quo's. |
 | atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
 
 ## Nuclei

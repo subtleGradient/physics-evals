@@ -85,7 +85,7 @@ class KeptStatements(unittest.TestCase):
     def test_declined_observables_raise_abstain(self):
         from pe_theory import Abstain
         for function in (tabletop.stopping_potential_difference, tabletop.scattered_wavelength, tabletop.delayed_choice_interferometer,
-                         tabletop.rydberg_frequency, dynamics.self_gravity, dynamics.potential_delay):
+                         tabletop.rydberg_frequency, tabletop.collision_maxima_spacing, dynamics.self_gravity, dynamics.potential_delay):
             with self.assertRaises(Abstain):
                 function({}, context())
 

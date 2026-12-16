@@ -207,3 +207,9 @@ def rydberg_frequency(inputs, ctx):
 def alpha_half_life(inputs, ctx):
     raise Abstain("out of scope: tunnelling through the barrier is a roadmap entry of the manuscripts (Preprint L2238) with no formula in Z, A and Q")
 
+
+@observable("atom.collision_maxima_spacing")
+def collision_maxima_spacing(inputs, ctx):
+    raise Abstain("out of scope: that an electron gives an atom exactly the energy h c / wavelength of the atom's resonance line needs the frequency "
+                  "condition for light, which the manuscripts do not state (same question as for the photoelectric law: needs the author)")
+
