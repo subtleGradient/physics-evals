@@ -180,6 +180,11 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        for eval_id in (manifest.get("changed_after_data") or []):
+            # The theory's answer to this eval was changed after its score had been seen (the manifest says so).
+            cell = results.get((name, eval_id))
+            if cell is not None and cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
+                cell["flags"] = sorted(set(cell.get("flags", [])) | {"changed-after-data"})
         for eval_id in eval_ids:
             if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
                 cell = results[(name, eval_id)]
@@ -197,7 +202,7 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "changed-after-data"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
