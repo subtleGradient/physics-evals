@@ -48,7 +48,14 @@ See `theory_laden` in [eval.yaml](eval.yaml). The two that matter most:
 
 General relativity (all three agree with the quadrupole formula; the source compiled them to bound
 an alternative). `brans-dicke` and `newton` are named under `selected_for`: that they fail was
-known when the eval was added.
+known when the eval was added, from the physics (a theory with dipole radiation at a coupling of order
+one; a theory with no radiation) and not from a run. The order was: error model and eval committed
+(0d8e269); then the two rows' modules written and run for the first time (1a42881). No number of
+either row was computed before the error model was fixed, beyond an order-of-magnitude estimate of the
+Brans–Dicke dipole term made while deciding whether the row could answer at all (about 10⁻¹¹ against a
+measured 10⁻¹⁴). `einstein-aether` was not computed, before or after: its dipole term needs
+neutron-star sensitivities that Gupta et al. compute numerically and that are not tabulated in a form a
+row could use; it does not answer this eval.
 
 ## Known weaknesses
 

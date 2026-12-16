@@ -6,6 +6,10 @@
 
 For α = 0 (a rest energy, i.e. a graviton mass, m_g c² = √A₀), how large is A₀?
 
+**What it can and cannot do.** No row on the board fails this eval; it cannot change any comparison
+between rows. It adds a pass to every row with a massless graviton and takes one from nobody. It is a
+gate for future rows that give gravity a mass or a dispersive medium.
+
 **Why.** [dynamics/gw170817-speed](../gw170817-speed/README.md) compares the speed of gravitational
 waves with that of light at one frequency. This eval asks whether gravitational waves of *different*
 frequencies travel at the same speed: a massive graviton, or a medium with a length scale, makes the
