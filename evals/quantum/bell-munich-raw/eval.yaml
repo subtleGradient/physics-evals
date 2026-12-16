@@ -21,6 +21,7 @@ inputs:
   correlation_xx: "the same along the direction 90: minus the contrast for events heralded as Psi-, plus the contrast for Psi+"
   readout_fidelity_a: 1 (the contrast given already includes the readout)
   readout_fidelity_b: 1
+  measurement: "a label (run and heralded state).  It carries no physics; it tells this question apart from the case of quantum/bell-chsh that has the same directions and contrast and a different subset of the events"
 outputs:
   chsh_s:
     unit: dimensionless
