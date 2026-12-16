@@ -55,10 +55,9 @@ prediction). Not a precision test: the weak box diagrams and second-order radiat
 leaves out are 1 to 2%, below what these data resolve.
 
 **Who is favoured by this eval existing.** The electroweak theory, whose shape of σ(s) and A_FB(s) above
-the Z is fixed by quantities measured elsewhere. The eval is not marked `selected_for`: the error model
-and the case list were written before the status quo's module for this observable existed, and its
-numbers (3.20 pb, 0.569) were first seen after. I did expect the Standard Model to agree with LEP2 data;
-a cell that could have failed through my own implementation is still a weaker test than a blind one.
+the Z is fixed by quantities measured elsewhere. The eval names `status-quo` and `standard-model` under `selected_for`: the status quo's module was written and its numbers at 189 GeV (3.20 pb, 0.569) were seen before the
+case list and the error model were written down, and that the Standard Model describes the LEP2 lepton
+data was known to me beforehand. What could still have failed is this repository's implementation.
 
 **Known weaknesses.**
 

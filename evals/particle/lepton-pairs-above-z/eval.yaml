@@ -33,6 +33,7 @@ scoring:
 holdout_fraction: 0.0
 probes:
   jitter: {inputs: [sqrt_s_gev, min_sprime_over_s], rel: 0.01, cases: 3}
+selected_for: [status-quo, standard-model]
 data:
   - path: 05_hepdata-muons-leptons/ins699726_DELPHI_2006_Measurement-and-interpretation-of-fermion-pai/010_Table-10.json
     root: uploads
@@ -97,6 +98,8 @@ theory_laden:
   - "The systematic error of each table is taken as fully correlated between its energies.  The records do
     not say.  It is below the statistical error everywhere, so the choice moves chi2 by a few units in 104 numbers."
   - "The cross section and the asymmetry of one sample come from the same events; their correlation is ignored."
+  - "The eval was added after the status quo's answer at 189 GeV had been computed and found to agree with
+    the data; see selected_for."
   - "The three experiments share the LEP beam-energy calibration and the theoretical uncertainty of the
     luminosity (small-angle Bhabha scattering), about 0.1 to 0.2%; ignored."
 status_quo_note: >
