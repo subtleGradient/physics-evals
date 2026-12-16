@@ -1,0 +1,35 @@
+# Numbers typed from LIGO Scientific, Virgo and KAGRA Collaborations, "Tests of General Relativity with GWTC-3",
+# arXiv:2112.06861v3.  PDF: Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/massive-bimetric-gravity/test__2112.06861.pdf
+# Typed 2026-12-16 from the PDF read with pdftotext (Table VII with -layout).  Nothing from memory, nothing from a figure.
+# Machine check: python3 evals/dynamics/gw-graviton-mass/check_typed_numbers.py
+source: arXiv:2112.06861v3
+dispersion_relation: "Eq. (9), p.22: E^2 = p^2 c^2 + A_alpha p^alpha c^alpha"
+graviton_mass_relation: "p.23: 'alpha = 0 with A_alpha > 0 corresponds to the dispersion effect of a massive graviton with mass m_g c^2 = sqrt(A_0)'"
+events: {total: 43, before_o3b: 31, o3b: 12}          # p.23: "all 43 selected events (31 events from pre-O3b and 12 O3b events)"
+graviton_mass_bound_90_ev: 2.42e-23                   # p.23 (and abstract, p.10): "m_g <= 2.42e-23 eV/c^2"; prior re-weighted to uniform in m_g (p.23)
+solar_system_bound_ev: 3.16e-23                       # p.23: "the Solar System bound of 3.16e-23 eV/c^2 [240]"
+# Table VII, p.24: "90%-credible upper bounds on the graviton mass m_g and the absolute value of the dimensionless
+# phenomenological parameter A-bar_alpha = A_alpha / eV^(2-alpha).  Q_GR = P(A_alpha < 0) ...  The < and > labels
+# denote the bounds on |A-bar_alpha| for A_alpha > 0 and A_alpha < 0 respectively."
+# Columns per alpha as printed, left to right: the column headed "<", the column headed ">", Q_GR in per cent.
+table_where: Table VII, p.24
+alpha: [0, 0.5, 1, 1.5, 2.5, 3, 3.5, 4]
+unit_log10: [-45, -38, -32, -26, -14, -8, -2, 4]       # the bracketed unit under each pair of columns
+rows:
+  gwtc2:
+    graviton_mass_1e-23_ev: 3.09
+    bounds: [[1.75, 1.37, 66], [0.46, 0.28, 66], [1.00, 0.52, 79], [3.35, 1.47, 83], [1.74, 2.43, 31], [1.08, 2.17, 17], [0.76, 1.57, 12], [0.64, 0.88, 25]]
+  gwtc3_43_events:
+    graviton_mass_1e-23_ev: 2.42
+    bounds: [[1.88, 0.89, 86], [0.51, 0.19, 91], [1.16, 0.32, 96], [3.69, 0.93, 98], [1.16, 2.95, 13], [0.66, 2.33, 2], [0.45, 1.16, 7], [0.30, 0.74, 15]]
+column_reading:
+  used: "the column headed '<' is the bound for A_alpha < 0, the column headed '>' the bound for A_alpha > 0"
+  caption_says: "the opposite ('The < and > labels denote the bounds on |A-bar_alpha| for A_alpha > 0 and A_alpha < 0 respectively')"
+  why: >
+    Two checks inside the table, run by evals/dynamics/gw-graviton-mass/check_reduction.py.  (1) A Gaussian fixed by
+    the two conditional 90% bounds alone reproduces the printed Q_GR = P(A < 0) of all sixteen entries to within 9
+    percentage points with the reading used (e.g. 85% for a printed 86%, 98% for 98%, 3% for 2%), and gives the
+    complement (15%, 2%, 97%) with the caption's reading.  (2) The graviton mass exists only for A_0 > 0; the
+    square root of the column headed '>' is 1.2 times the printed mass bound in both rows (2.98 against 2.42,
+    3.70 against 3.09, in 1e-23 eV), while the square root of the column headed '<' is 1.8 and 1.35 times it.
+biased_events: "p.23: 'We have identified the events GW200219_094415 and GW200225_060421 as having the strongest impact in biasing the combined posterior.  These are the events with the lowest residual SNR p-values among all the O3b events'; the bounds without them are shown only in a figure (Fig. 12)"

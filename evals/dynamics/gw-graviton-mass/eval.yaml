@@ -1,0 +1,78 @@
+id: dynamics/gw-graviton-mass
+title: Do gravitational waves of different frequencies travel at the same speed?  The mass term (43 binary mergers, GWTC-3)
+question: >
+  Write the relation between the energy and the momentum of a gravitational wave in vacuum as
+  E^2 = p^2 c^2 + A p^alpha c^alpha.  For the stated power alpha, how large is A?  (alpha = 0 is a graviton
+  with rest energy sqrt(A).)
+observable: gw.dispersion_amplitude
+inputs:
+  momentum_power: the power alpha of the momentum in the extra term (0 in the scored case)
+outputs:
+  dispersion_amplitude:
+    unit: eV^(2 - alpha)
+    meaning: >
+      A_alpha in E^2 = p^2 c^2 + A_alpha p^alpha c^alpha for gravitational waves between about 20 Hz and
+      1 kHz that have travelled hundreds to thousands of megaparsecs; for alpha = 0 it is the square of the
+      graviton's rest energy, in eV^2.  Zero for waves that all travel at the speed of light.
+    prior: {kind: uniform, lo: -1.0e-43, hi: 1.0e-43}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The Gaussian is ours (reconstructed from two published one-sided bounds, see theory_laden), so the
+    verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  With
+    one scored number that is 1.41 and 2 sigma.
+probes:
+  jitter: {inputs: [momentum_power], rel: 0.001, cases: 1}
+holdout_fraction: 0.0
+data:
+  - path: data/lvk-gwtc3-dispersion/table7.yaml
+    sha256: b02e8916716bce243ee495b2c0ca2ecb2a13e8a1715a05a4f096def7100cb46b
+    source: "typed from arXiv:2112.06861v3, Table VII (p.24), Eq. (9) (p.22) and the text of p.23; checked by evals/dynamics/gw-graviton-mass/check_typed_numbers.py; the reduction by check_reduction.py"
+    cite: "LIGO Scientific, Virgo and KAGRA Collaborations, Tests of General Relativity with GWTC-3, arXiv:2112.06861"
+selected_for: []
+favoured: >
+  General relativity, mildly: the analysis reports no dispersion, but the combined posterior of the alpha = 0
+  term has 86% of its weight on the side that a graviton mass cannot reach.  No row on the board was known
+  to fail when the eval was added; no famous theory predicts a graviton mass near the bound.
+counts_note: >
+  Counted.  The same catalogue of mergers is used by lorentz/gw-polarization (through a later release), but
+  that eval uses how the signal divides between detectors (antenna patterns) and this one how its phase
+  evolves with frequency; neither number can be computed from the other.  If the lead counts one catalogue
+  once, this is the one to uncount (one number).
+theory_laden:
+  - "What is scored.  Table VII gives, for eight powers alpha, 90% upper bounds on |A_alpha| for each sign
+    and the posterior probability that A_alpha < 0.  Only alpha = 0 is scored.  The eight fits use the same
+    43 signals and are not independent: their offsets from zero are nearly the same number of sigma (1.0
+    to 2.0, sample variance 0.12 where independent fits would give 1), one fluctuation seen eight times.
+    Their correlations are not published.  Scoring all eight as independent would count that fluctuation
+    eight times (chi-squared 18.8 for zero); the other seven are typed, asked as unscored questions, and
+    shown in the README."
+  - "Error model (ours).  The published numbers are conditional bounds: P(A < -1.88e-45 | A < 0) = 10% and
+    P(A > 0.89e-45 | A > 0) = 10% (eV^2).  We take the Gaussian that satisfies both: mean -0.805e-45, sigma
+    0.783e-45.  It implies P(A < 0) = 85%; the paper prints 86%, which was not used.  The true posterior
+    need not be Gaussian."
+  - "Which column is which sign (our reading against the printed caption).  The caption assigns the column
+    headed '<' to A > 0.  The table's own quantiles and its graviton-mass bound say the opposite (two
+    checks in data/lvk-gwtc3-dispersion/table7.yaml, run by check_reduction.py); the eval uses the
+    reading the numbers support.  With the caption's reading the scored mean would be +0.805e-45."
+  - "Generation is assumed to be as in general relativity.  The waveform in the local wave zone is a
+    general-relativistic template (IMRPhenomXP) whose phase is then modified by the dispersion accumulated
+    over the distance; source parameters and A are fitted together.  A theory that changes the emission
+    as well is not described by this analysis."
+  - "Distance.  The accumulated effect scales with a distance measure that depends on the source's luminosity
+    distance, inferred from the signal's amplitude with general relativity, and on a Lambda-CDM expansion
+    history."
+  - "Combination.  The 43 events are combined by multiplying their likelihoods for one common A, with a
+    prior uniform in A and the two signs sampled separately.  The paper names two events (GW200219_094415
+    and GW200225_060421, the two with the lowest residual p-values) as pulling the combined posteriors
+    away from zero; the bounds without them are given only in a figure."
+  - "The graviton-mass bound printed in the paper (m_g <= 2.42e-23 eV/c^2 at 90%) uses a prior uniform in
+    the mass and only A > 0; it is typed and not scored.  In this eval's Gaussian a mass at that bound
+    (A = 0.586e-45) is 1.78 sigma from the mean."
+status_quo_note: >
+  General relativity: the linearized vacuum equations give every frequency the speed of light, so A = 0 for
+  every alpha.  There is no symmetry-breaking handle (a massless field has no scale); the eval asks the
+  other seven powers of the table as off-grid questions instead.
+year: 2021
+sectors: [gravity]
