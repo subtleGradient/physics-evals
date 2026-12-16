@@ -202,6 +202,8 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     started = time.time()
     result = {"theory": manifest["name"], "theory_version": str(manifest["version"]), "eval": evaluation.id,
               "observable": evaluation.observable, "started": started}
+    if manifest.get("kind") == "engineering":
+        result["library"] = True                                    # an installed library behind an adapter, not a theory
     declared = manifest["observables"].get(evaluation.observable)
     if declared is None and manifest.get("answers_everything"):
         declared = {"status": "lookup" if manifest["name"] == "_oracle" else "noise"}
@@ -334,7 +336,9 @@ def flags_of(result, evaluation):
     fit = probes.get("fit")
     if fit and fit["saturated"]:
         flags.append("fits-many-numbers")
-    if result.get("sandboxed") is False:
+    if result.get("library"):
+        flags.append("library")
+    elif result.get("sandboxed") is False:
         flags.append("unsandboxed")
     if result.get("circular"):
         flags.append("circular")

@@ -4,7 +4,7 @@ import math
 
 from . import paths
 
-KIND_ORDER = ["status-quo", "status-quo-part", "continuum", "alternative", "historical", "fixture"]
+KIND_ORDER = ["status-quo", "status-quo-part", "engineering", "continuum", "alternative", "historical", "fixture"]
 VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
 
 
@@ -110,7 +110,7 @@ def economy(board, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    colours = {"status-quo": "#1b7837", "status-quo-part": "#7fbf7b", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
+    colours = {"status-quo": "#1b7837", "status-quo-part": "#7fbf7b", "engineering": "#2a9d8f", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
     figure, axis = plt.subplots(figsize=(9.5, 6.2))
     for row in board["theories"]:
         if row["theory"].startswith("_cheat_") or row["theory"] in ("_spline", "_halofit"):

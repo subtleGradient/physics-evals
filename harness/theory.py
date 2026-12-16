@@ -299,6 +299,10 @@ class TheoryProcess:
             "PE_SDK": str(paths.SDK), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONPATH": str(paths.SDK / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
             "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(paths.THEORIES)})
+        # An engineering row (kind 'engineering') wraps an installed library: it is an implementation, not a theory, and
+        # is run outside the sandbox so that it can load that library.  Its results are flagged 'library'.
+        if self.manifest.get("kind") == "engineering":
+            self.sandbox_requested = False
         prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
         self.process = subprocess.Popen(

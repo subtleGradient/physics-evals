@@ -289,7 +289,7 @@ def build(record=False):
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
-    order = {"status-quo": -2, "status-quo-part": -1, "fixture": 2}   # the reference, its parts, every other theory, fixtures
+    order = {"status-quo": -2, "status-quo-part": -1, "engineering": -0.5, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
