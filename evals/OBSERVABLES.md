@@ -21,7 +21,7 @@ eval that uses a new observable.
 | cross | [cross/OBSERVABLES.md](cross/OBSERVABLES.md) | questions that need two sectors in one calculation: the radius of a white dwarf from its mass (a slot; no data yet) |
 | mechanics | [mechanics/OBSERVABLES.md](mechanics/OBSERVABLES.md) | the tables of Newton's Principia: distances from periods, the Moon test, the speed of sound in air |
 | electromagnetism | [electromagnetism/OBSERVABLES.md](electromagnetism/OBSERVABLES.md) | table-top electricity, magnetism and light from the original papers: magnetization by rotation, the photoelectric slope, light in moving water, the Compton shift, the triboelectric series |
-| radiation | [radiation/OBSERVABLES.md](radiation/OBSERVABLES.md) | gamma rays in matter, from raw detector spectra: the Compton edge, the pair-escape peaks and the annihilation line |
+| radiation | [radiation/OBSERVABLES.md](radiation/OBSERVABLES.md) | radiation and matter: the Compton edge, the pair-escape peaks and the annihilation line from raw detector spectra; K X-ray lines against Z; alpha-decay half-lives; the Compton cross section (a calculation, not counted) |
 | quantum | [quantum/OBSERVABLES.md](quantum/OBSERVABLES.md) | foundations of quantum mechanics: correlations of entangled pairs measured far apart (Bell tests with atoms and photons), from counts; the fourth GHZ correlation of four photons; one photon in a two-path interferometer with delayed choice |
 
 `./pe list` prints every eval with its observable.
