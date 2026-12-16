@@ -21,10 +21,18 @@ scoring:
   pass: {chi2_per_dof_max: 2.0}
   note: >
     Published errors (median 0.003 nuclear magnetons).  The one sharp prediction that needs nothing but the
-    inputs, the single-particle (Schmidt) value, is known since the 1930s to miss by up to one or two nuclear
-    magnetons, so the strict verdict of every row that answers is expected to be FAIL.  Closeness ranks:
-    on the 16-magneton prior a typical miss of 1 is near, a miss of 3 (a nucleon without an anomalous
-    moment, or no orbital part) is not.  A theory that states its own error is judged with it.
+    inputs, the single-particle (Schmidt) value, misses by 1.7 nuclear magnetons rms, so the strict verdict of
+    every row that answers is FAIL and closeness is all this eval contributes.  The reviewer's baselines
+    (review/r3e_schmidt.py, all 549 cases, computed before any row was run) show that closeness does not
+    separate the single-particle model from a constant here: zero for every nucleus 14.8 percent; +1 for an
+    odd proton and -0.5 for an odd neutron 18.5; Schmidt values with the free-nucleon g-factors 18.8; point
+    Dirac nucleons (g_s = 2 and 0) 24.0; Schmidt with the spin g-factors times 0.7, 28.4.  Hence counts: false.
+counts: false
+counts_note: >
+  closeness on this eval does not separate the single-particle model from a constant; shown until a row
+  exists that it can rank (ruling of the lead on audit-3's baselines; the baselines were computed before any
+  row was run, and the ruling reached the author as the first run of the status quo finished at 18.8 percent,
+  the reviewer's number)
 holdout_fraction: 0.3
 split_note: >
   The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw as for every

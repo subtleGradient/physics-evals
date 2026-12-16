@@ -41,7 +41,7 @@ probes_note: >
   half-life by a quarter to a half of a decade); a table of half-lives keyed on Z and N does not.
   Off-grid questions: 40 even-even nuclides with Z >= 52 and a positive measured Q that are not in the
   sample (no measured alpha branch, a limit only, or an error too large), spread over the chart.
-selected_for: [status-quo, gamow-1928]
+selected_for: [status-quo, geiger-nuttall-1911]
 data:
   - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
     sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795

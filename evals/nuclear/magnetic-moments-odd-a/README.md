@@ -9,9 +9,10 @@ equation, an odd proton would give moments on one pair of lines and an odd neutr
 none at all. Measured moments are of both signs and of similar size for odd protons and odd neutrons. With
 the measured moments of the free proton and neutron the single-particle values (the Schmidt lines) bracket
 nearly all the data, and nearly every nucleus falls inside the bracket, not on a line: the part that is
-missing is nuclear structure (mixing of configurations, currents between nucleons). The eval therefore
-separates three kinds of row: one that has nothing to say about nuclei, one that has a nucleon with spin
-and an orbit and gets within about a magneton, and one that computes the structure.
+missing is nuclear structure (mixing of configurations, currents between nucleons). The hope was that the eval would
+separate three kinds of row: one that has nothing to say about nuclei, one that has a nucleon with spin
+and an orbit, and one that computes the structure. The reviewer's baselines below show that it separates
+only the last from the rest, and no row computes the structure yet.
 
 **Data.** `data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv` (IAEA LiveChart, all
 ground states, extraction of 2023-10-18), columns `jp`, `magnetic_dipole`, `unc_md`. The pack uses
@@ -29,12 +30,25 @@ sign; the error is the tabulated uncertainty (median 0.003 μ_N), independent be
 added. The correlations along isotopic chains and the unknown provenance of some signs are listed under
 `theory_laden` and are not in the error.
 
-**What the verdicts will say.** The strict verdict of the Schmidt values will be FAIL by a very large
-chi-squared, because they miss by tenths to two magnetons and the errors are thousandths. That is the
-honest outcome: the single-particle picture is a zeroth order. Closeness on the 16-magneton prior says how
-near a row is, and the "stated" verdict judges a row that returns its own error. A row that returns the
-Schmidt value with an error as large as the distance between the two Schmidt lines will pass the stated
-test and learn little; its closeness is what should be read.
+**What the eval can and cannot say (reviewer's baselines, computed on all 549 cases before any row was
+run; `review/r3e_schmidt.py`).** The strict verdict is FAIL for every answer anyone can write down today,
+so closeness is all the eval contributes, and closeness does not do what the paragraph above hoped:
+
+| answer | closeness |
+|---|---|
+| zero for every nucleus | 14.8 % |
+| +1 for an odd proton, −0.5 for an odd neutron (two made-up numbers) | 18.5 % |
+| Schmidt values with the free-nucleon g-factors (the status quo's answer; rms miss 1.68 μ_N) | 18.8 % |
+| Schmidt values for point Dirac nucleons (g_s = 2 and 0) | 24.0 % |
+| Schmidt values with the spin g-factors multiplied by 0.7 | 28.4 % |
+
+The textbook single-particle answer is indistinguishable from two made-up constants, barely above answering
+zero, and below a nucleon with no anomalous moment. The reason is physics and worth stating: measured moments
+lie inside the Schmidt lines, nearer to quenched values, so the free-nucleon single-particle model is no
+better than a constant at the precision of these data. With integer and half-integer inputs there is no
+jitter probe to flag a constant either. The eval is therefore **shown and not counted** (`counts: false`)
+until a row exists that it can rank: a shell-model calculation with configuration mixing, or an ab initio
+calculation for the light nuclei.
 
 **Who is favoured.** Quantum mechanics with spin, and the shell model; the status quo's nuclear part answers
 with the textbook single-particle value, which we knew to be roughly right when we built the eval
