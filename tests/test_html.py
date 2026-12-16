@@ -150,8 +150,7 @@ class Page(unittest.TestCase):
         own = lambda row: float(tally[row["theory"]]["own_firm"])       # noqa: E731
         self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["status-quo"])
         self.assertIn("<svg", self.page)
-        self.assertIn("Frontier (no real theory is both shorter and passes more): status-quo.", self.page)
-        self.assertIn("Own is not the same as new", self.page)
+        self.assertIn("Frontier (no theory is both shorter and passes more): status-quo.", self.page)
         self.assertNotIn('id="stances"', self.page)                # nobody states a stance: no empty table
 
     def test_shown_but_not_counted_is_tallied_apart(self):
@@ -177,7 +176,7 @@ def board_with_distinct():
     board["evals"][0]["era"], board["evals"][1]["era"], board["evals"][2]["era"] = "einstein", "newton", "newton"
     rows["lean-rival"]["distinct_breadth"] = 0.0                     # its one answer is the status quo's
     rows["lean-rival"]["versus_reference"].update(distinct_firm_pass=0, own_code_firm_pass=0)
-    rows["lean-rival"].update(description_bits=30000.0, metadata={"own_code_bits": 2000.0, "borrowed_code_bits": 27000.0}, sector_breadth=0.5,
+    rows["lean-rival"].update(description_bits=30000.0, metadata={"own_code_bits": 2000.0, "borrowed_code_bits": 27000.0}, sector_mean=0.5, sector_mean_own=0.0,
                               sectors={"gravitation": {"closeness": 1.0, "answered": 1}, "quantum": {"closeness": 0.0, "answered": 0}},
                               stances={"faster_than_light_signals": {"value": "allowed", "because": "its source says so on p. 3"}, "spacetime_dimensions": 11},
                               invokes=[{"what": "a medium", "share_of_cosmic_energy": 0.95, "note": "the whole dark sector"},
@@ -254,10 +253,13 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual((self.tally["lean-rival"]["own_firm"], self.tally["lean-rival"]["firm"]), (0, 1))
         rows = html.ordered_theories(self.data, self.tally)
         own = lambda row: float(self.tally[row["theory"]]["own_firm"])      # noqa: E731
-        self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["status-quo"])
+        # The parts of the status quo are candidates for the frontier like any row: general relativity passes as much with a tenth of the length.
+        self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["general-relativity"])
         self.assertEqual([row["theory"] for row in html.frontier(rows, lambda row: html.adds(row, "status-quo"), "status-quo", with_reference=False)], [])
+        self.assertIn("◆ frontier", line_of(self.summary, "general-relativity"))
+        self.assertNotIn("◆ frontier", line_of(self.summary, "lean-rival"))
         rival = line_of(self.summary, "lean-rival")
-        self.assertIn('<td data-v="0" class="ps own"><b>0</b><span class="of">/2</span></td><td data-v="1" class="ps"><b>1</b>', rival)
+        self.assertIn('class="ps own"><b>0</b><span class="of">/2</span></td><td data-v="1.001" class="ps"><b>1</b>', rival)
         self.assertIn("<b>30.0</b><small>90% borrowed</small>", rival)
         self.assertIn("own code 2.0 kbit + borrowed code 27.0 kbit (charged in full)", rival)
         self.assertIn("<small>420 B ran, 1 sector</small>", rival)                # one sector: nothing to share, and it says so
@@ -270,14 +272,41 @@ class PageWithDistinct(unittest.TestCase):
         self.assertLess(self.page.index("<h3>Elegance</h3>"), self.page.index("<h3>Beyond the status quo</h3>"))
         self.assertIn("status-quo (the baseline)", self.page)
 
+    def test_retyping_the_status_quo_is_not_height_on_the_chart(self):
+        # A row whose own code gives the status quo's answer again: the pass is its own code (the column says so, with '=')
+        # and is left out of the height on the Elegance chart, of the order of the rows and of the frontier (reviewer PG1).
+        board = board_with_distinct()
+        rows = {row["theory"]: row for row in board["theories"]}
+        rows["told-more-knows-less"]["versus_reference"].update(own_code_firm_pass=1, own_code_firm_identical=1)
+        rows["told-more-knows-less"]["packs"]["gravity"].update(PASS=1)
+        rows["told-more-knows-less"]["counted_PASS"] = 1
+        board["cells"]["told-more-knows-less::gravity/mercury"] = cell("PASS", 1.0, versus_reference="identical", own_code=True)
+        tally = html.tallies(board)
+        mine = tally["told-more-knows-less"]
+        self.assertEqual((mine["own_firm"], mine["own_new"], mine["own_twin"]), (1, 0, 1))
+        ordered = html.ordered_theories(board, tally)
+        by_name = {row["theory"]: row for row in ordered}
+        self.assertEqual(html.elegance(by_name["told-more-knows-less"], tally, "status-quo"), 0.0)
+        self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 1.0)       # a part is counted in full
+        page = html.render(board)
+        line = line_of(table(page, "summary"), "told-more-knows-less")
+        self.assertIn('<b>1</b><span class="of">/2</span> <span class="tw" title="of these 1, 1 are on answers identical to the status quo&#39;s', line)
+        self.assertIn("(1 = status quo)</span>", line)
+        self.assertIn("No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.", page)
+
     def test_headline_closeness_is_the_mean_over_sectors(self):
         self.assertIn("<b>90.0%</b>", line_of(self.packs, "status-quo"))
         self.assertIn('title="gravitation 100%; quantum 80%"', line_of(self.packs, "status-quo"))
         head = self.packs.split("</thead>", 1)[0]
         self.assertLess(head.index('class="sec">gravitation<'), head.index('class="sec">quantum<'))
         self.assertLess(head.index(">gravity "), head.index(">atomic "))          # the packs stand under their sectors, in that order
-        self.assertIn("none</td>", line_of(self.packs, "general-relativity"))
-        self.assertNotIn('class="dif"', line_of(self.packs, "status-quo"))
+        # The sector mean is never shown without the part of it that is the row's own (reviewer P1).
+        rival = line_of(self.packs, "lean-rival")
+        self.assertIn('<span class="bar" style="width:50.0%"></span><span class="bar own" style="width:0.0%"></span><b>50.0%</b>', rival)
+        self.assertIn('class="dif"><b>0.0%</b>', rival)
+        self.assertIn("closeness, mean over sectors, 50.0%, of which its own 0.0%", self.board)
+        self.assertIn('<span class="bar own" style="width:90.0%">', line_of(self.packs, "status-quo"))      # the reference: all its own
+        self.assertIn("does not say which part", line_of(self.packs, "general-relativity"))
 
     def test_preview_pack_is_shown_and_not_counted(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
@@ -337,25 +366,53 @@ class PageWithDistinct(unittest.TestCase):
         awards = {title: (who, rule) for title, who, rule in html.badges(self.data, html.ordered_theories(self.data, self.tally), self.tally)}
         self.assertIn("<b>status-quo</b>", awards["Least likely to get you fired if you pretend to believe it"][0])
         self.assertIn("1 (+1 selected) of 2", awards["Least likely to get you fired if you pretend to believe it"][0])
+        self.assertIn("<b>status-quo</b>: 200 kbit", awards["Hardest to explain at a cocktail party"][0])
+        self.assertIn("nobody yet", awards["Easiest to explain at a cocktail party"][0])      # nobody is three high on the chart
+        self.assertIn("<b>lean-rival</b>: declines 1 evals", awards["Most reasons given for not answering"][0])
+        self.assertIn("light-hearted", self.page)
+        self.assertIn("not eligible for a badge that reads as praise", self.page)
+        # A badge that sorts on stances or invokes waits until every theory in the table has filled them in.
+        self.assertIn("not awarded: 2 of the 4 theories have not stated their stances", awards["Most science fiction"][0])
+        self.assertIn("not awarded: 2 of the 4 theories have not said what they invoke", awards["Needs the most unseen universe"][0])
+        full = board_with_distinct()
+        for row in full["theories"]:
+            row.setdefault("stances", {"faster_than_light_signals": "forbidden", "spacetime_dimensions": 4})
+            row["stances"] = row["stances"] or {"faster_than_light_signals": "forbidden", "spacetime_dimensions": 4}
+            if row.get("unseen_share") is None:
+                row.update(invokes=[{"what": "dark matter and dark energy", "share_of_cosmic_energy": 0.5}], unseen_share=0.5)
+        tally = html.tallies(full)
+        awards = {title: (who, rule) for title, who, rule in html.badges(full, html.ordered_theories(full, tally), tally)}
         self.assertIn("<b>lean-rival</b>: faster-than-light signals allowed, 11 spacetime dimensions", awards["Most science fiction"][0])
         self.assertIn("<b>told-more-knows-less</b>", awards["Least science fiction"][0])
         self.assertIn("<b>lean-rival</b>: 95%", awards["Needs the most unseen universe"][0])
-        self.assertIn("<b>status-quo</b>: 200 kbit", awards["Hardest to explain at a cocktail party"][0])
-        self.assertIn("nobody yet", awards["Easiest to explain at a cocktail party"][0])      # nobody has three firm passes of its own
-        self.assertIn("<b>lean-rival</b>: declines 1 evals", awards["Most honest about its limits"][0])
-        self.assertIn("light-hearted", self.page)
-        # A badge won by a row built here names the first row that was not.
-        built = dict(self.data, theories=[dict(row, built_here=row["theory"] == "lean-rival") for row in self.data["theories"]])
+        # A row built here cannot win a badge that reads as praise; when it wins another, the first row that was not built here is named.
+        built = dict(full, theories=[dict(row, built_here=row["theory"] in ("lean-rival", "told-more-knows-less")) for row in full["theories"]])
         tally = html.tallies(built)
         awards = {title: (who, rule) for title, who, rule in html.badges(built, html.ordered_theories(built, tally), tally)}
-        self.assertIn("(built here)", awards["Needs the most unseen universe"][0])
-        self.assertIn("Every candidate was built in this repository", awards["Needs the most unseen universe"][1])
-        self.assertIn("the first row that was not: <b>told-more-knows-less</b>", awards["Most science fiction"][1].replace("Every candidate was built in this repository.", "the first row that was not: <b>told-more-knows-less</b>"))
+        self.assertNotIn("lean-rival", awards["Most reasons given for not answering"][0])
+        self.assertNotIn("told-more-knows-less", awards["Least science fiction"][0])
+        self.assertIn("rows built here are not eligible", awards["Least science fiction"][1])
+        self.assertIn("<b>lean-rival</b> <small>(built here)</small>: 95%", awards["Needs the most unseen universe"][0])
+        self.assertIn("The winner was built in this repository; the first row that was not: <b>status-quo</b>, 50%", awards["Needs the most unseen universe"][1])
+
+    def test_stale_findings_are_not_shown(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "FINDINGS.md"
+            path.write_text("# What this run shows (77 counted evals)\n\nWritten by hand after [the run](journal/0008.md).\n\n"
+                            "- **Nothing is unified.** The status quo has " + chr(96) + "30 (+19 selected)" + chr(96) + ".\n", encoding="utf-8")
+            fresh = html.findings(77, path)
+            self.assertIn('<li><b>Nothing is unified.</b> The status quo has <code>30 (+19 selected)</code>.</li>', fresh)
+            self.assertIn('<a href="journal/0008.md">the run</a>', fresh)
+            stale = html.findings(131, path)
+            self.assertIn("being rewritten for this run (131 counted evals)", stale)
+            self.assertNotIn("Nothing is unified", stale)
+            path.write_text("# What this run shows\n\n- **Session two's text.**\n", encoding="utf-8")
+            self.assertNotIn("Session two", html.findings(77, path))       # no number on the first line: not shown either
 
     def test_words_are_defined_where_first_used(self):
         gloss = self.page.split('<ul class="gloss">', 1)[1].split("</ul>", 1)[0]
         for word in ("Eval", "sectors", "Firm pass", "N (+S selected)", "Own code", "Description length", "Lines shared between sectors",
-                     "Imported share", "Closeness", "Out of scope", "Era", "Unseen share", "Stance", "Fixture", "Kinds"):
+                     "Imported or retyped share", "Closeness", "Out of scope", "Era", "Unseen share", "Stance", "Fixture", "Kinds"):
             self.assertIn(f"<b>{word}</b>", gloss)
         self.assertLess(self.page.index('<ul class="gloss">'), self.page.index("<svg"))
 
