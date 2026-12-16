@@ -45,6 +45,21 @@ observables:
     borrows: status-quo
     from: ["quantum equilibrium"]
     note: identical to the status quo's answer
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["quantum equilibrium"]
+    note: >
+      identical to the status quo's answer.  The theory's own account: the quantum takes one path, the wave
+      takes both, and recombining the paths lets the empty branch guide it; worked out for massive particles
+      (Bohm 1952), asserted here for photons, for which no agreed pilot-wave theory exists
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["quantum equilibrium"]
+    note: identical to the status quo's answer
 references:
   - "L. de Broglie, J. Phys. Radium 8, 225 (1927); D. Bohm, Phys. Rev. 85, 166 and 180 (1952) (from memory)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

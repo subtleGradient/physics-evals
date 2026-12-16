@@ -115,3 +115,31 @@ def bell_correlation_scan(inputs, ctx):
     curves = np.clip(curves, -1.0, 1.0)
     local = np.array([nearest_local(curves[:, k]) for k in range(asked.size)]).T
     return {name: local[index] for index, name in enumerate(names)}, {"fitted": 9}
+
+
+@observable("photon.delayed_choice_interferometer")
+def delayed_choice_interferometer(inputs, ctx):
+    raise Abstain("out of scope: local realism puts no bound on an experiment with one particle; any one-particle "
+                  "statistics have a local model (a particle guided by a wave that travels both paths is one)")
+
+
+@observable("ghz.fourth_correlation")
+def ghz_fourth_correlation(inputs, ctx):
+    """Each particle carries a value +-1 for x and one for y.  If the asked combination of letters is the
+    letter-by-letter 'product' of the given ones (each particle's letter appears an odd number of times in
+    total, the others cancelling because a value squared is 1), the asked product of results is, event by
+    event, the product of the given products: d = a b c.  For numbers +-1, a b c >= a + b + c - 2, so the
+    average obeys <d> >= <a> + <b> + <c> - 2 (and <d> <= 1).  The row answers the lower end of that
+    interval: the end nearest to what is measured, which it is told by nobody and chooses as the most
+    generous answer a local model can give against a negative result."""
+    given = inputs["given_bases"].split(",")
+    asked = inputs["asked_basis"]
+    if len(given) != 3 or any(len(bases) != len(asked) for bases in given):
+        raise Abstain("out of scope: the local relation used here needs three given measurements")
+    for position, letter in enumerate(asked):
+        letters = [bases[position] for bases in given]
+        odd = [candidate for candidate in set(letters) if letters.count(candidate) % 2 == 1]
+        if odd != [letter]:
+            raise Abstain("out of scope: the asked measurement is not the product of the three given ones, "
+                          "so local realism does not bound it by them")
+    return {"correlation": max(-1.0, float(sum(inputs["given_correlations"])) - 2.0)}

@@ -6,6 +6,8 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'atom.level_energy':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'atomic_beam.magnetic_splitting':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'bh.shadow_diameter':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'binary.orbital_decay':
@@ -14,13 +16,21 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'blackbody.radiation':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'cathode_rays.mass_to_charge':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'clock.gravitational_redshift':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
+    'collider.muon_pair_asymmetry':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'collider.r_ratio':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'collider.three_jet_energy_sharing':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'collider.three_jet_fraction':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'collider.total_cross_section':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'collider.z_asymmetry_parameter':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'constants.alpha':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
@@ -52,6 +62,12 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'decay.michel_parameters':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'em.force_law_exponent':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'em.light_speed_from_units_ratio':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'em.propagation_delay':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'fluid.sound_speed':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
     'freefall.eotvos_parameter':
@@ -65,6 +81,8 @@ REASONS = {
     'galaxy.tully_fisher':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'gas.sound_speed':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
+    'gravity.body_mean_density':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'gravity.constant_drift':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
@@ -83,6 +101,8 @@ REASONS = {
     'hadron.glueball_mass':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'hadron.multiplet_mass':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'hadron.trajectory_mass':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'lensing.galaxy_acceleration':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
@@ -140,6 +160,8 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'photon.pair_peaks':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'proton.parton_sums':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'qcd.alpha_s_running':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'qcd.colour_factors':
@@ -154,6 +176,8 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'viscoelastic.shear_loss_peak':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
+    'xray.k_alpha':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
 }
 
 

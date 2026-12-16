@@ -49,3 +49,33 @@ observables:
     - Q2
     note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): four sinusoids of one period whose
       phases are differences of one orientation per station and switch position; declines without a calibration sample'
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'an ideal single-photon source and ideal optics: no background light, perfect overlap of the two beams.
+      The experiment''s imperfections (described in the paper in words only) are not modelled
+
+      '
+    from:
+    - Q1
+    - Q2
+    - 'the source emits one photon per pulse (an input: ''single-emitter-pulsed'')'
+    - a beam splitter acts as a unitary on the two path modes
+    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): one excitation in two modes: no
+      joint detections (alpha = 0), full interference when the paths are recombined, none when they are not; independent
+      of when the choice is made and of the path length'
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'the imperfect state is the ideal one mixed with white noise: one visibility for all four measurements,
+      taken from the three given correlations (inputs of the question)
+
+      '
+    from:
+    - Q1
+    - Q2
+    note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): expectation value of the asked
+      product of Pauli operators in the stated four-photon state, by 16x16 matrices, times the visibility; the stated sigma
+      is the uncertainty of that visibility'

@@ -23,14 +23,18 @@ fitted to it, and the harness counts them.
 | `bell.correlations` | E(a,b) = V ⟨ψ| σ(a) ⊗ σ(b + η) |ψ⟩ by 4×4 matrices; V and η fitted to the calibration sample | derived; 2 numbers fitted per case |
 | `bell.ch_ratio` | click probabilities of a|HH⟩ + b|VV⟩ behind two polarizers with the given efficiencies and backgrounds | derived, first order in the pair and background probabilities |
 | `bell.correlation_scan` | four sinusoids of one period with additive phases; 8 apparatus numbers fitted to the calibration rows | derived; 8 numbers fitted |
+| `ghz.fourth_correlation` | ⟨ψ| σ ⊗ σ ⊗ σ ⊗ σ |ψ⟩ by 16×16 matrices, times one visibility taken from the three given correlations | derived |
+| `photon.delayed_choice_interferometer` | one excitation in two modes: α = 0, visibility 1 (paths recombined), 0 (apart), whenever the choice is made | derived, ideal source and optics |
 
-## Scores (2026-12-15, quantum pack, no probes; all three cells are flagged `selected`)
+## Scores (2026-12-15, quantum pack, no probes; every cell is flagged `selected`)
 
 | eval | verdict |
 |---|---|
 | quantum/bell-atoms-munich-2016 | PASS, χ²/dof 2.64 (2.7σ); marginal: the June run's four correlators are described less well by one visibility and one offset than the April run's |
 | quantum/bell-photons-innsbruck-1998 | PASS, χ²/dof 1.12 |
 | quantum/bell-photons-nist-2015 | PASS, 0.6σ (R = 1.096 against 1.109 ± 0.020) |
+| quantum/ghz-four-photons-2003 | PASS, 1.2σ (−0.803 against −0.789 ± 0.012) |
+| quantum/delayed-choice-single-photon-2006 (not counted) | PASS, χ²/dof 0.6 with the eval's allowance of 0.1; with the printed error of α (0.01) the ideal answer 0 would be 12σ from the measured 0.12 |
 
 ## What is honest to say
 

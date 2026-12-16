@@ -3,7 +3,7 @@
 De Broglie–Bohm theory. Particles have definite positions; a wave function on configuration space guides
 them; the guidance is non-local.
 
-**What it answers.** The three evals of the quantum pack, with the status quo's module borrowed unchanged:
+**What it answers.** The five evals of the quantum pack, with the status quo's module borrowed unchanged:
 in quantum equilibrium the theory's statistics are those of quantum theory, and the Bell experiments
 measure statistics. Every cell is drawn as borrowed. It is out of scope everywhere else on the board: no
 relativistic pilot-wave theory of the Standard Model's fields is implemented here, and none is agreed on.

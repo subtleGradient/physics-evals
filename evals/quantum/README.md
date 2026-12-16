@@ -10,8 +10,16 @@ with its own numbers or is drawn as out of scope.
 | [bell-atoms-munich-2016](bell-atoms-munich-2016/README.md) | `bell.correlations` | event tables of two runs of the Munich atom-atom experiment (every valid event; counted here) | 8 (2 runs x 4 correlators) | yes |
 | [bell-photons-nist-2015](bell-photons-nist-2015/README.md) | `bell.ch_ratio` | NIST's counts per setting pair for the published run | 1 | yes |
 | [bell-photons-innsbruck-1998](bell-photons-innsbruck-1998/README.md) | `bell.correlation_scan` | the experimenters' coincidence counts for a scan of one analyser | 84 (21 voltages x 4 correlations) | yes |
+| [ghz-four-photons-2003](ghz-four-photons-2003/README.md) | `ghz.fourth_correlation` | four visibilities typed from Zhao et al. 2003 (three given, one scored) | 1 | yes |
+| [delayed-choice-single-photon-2006](delayed-choice-single-photon-2006/README.md) | `photon.delayed_choice_interferometer` | three numbers typed from Jacques et al. (anticorrelation, visibility closed, visibility open) | 3 | no (error allowance set by the builder knowing the numbers) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
+
+The first three are counted from event or count tables. The last two are typed from papers, each number
+with its page; the GHZ eval uses the printed error, the delayed-choice eval an allowance of ours and is
+therefore shown and not counted. The delayed-choice eval is the nearest thing to the double-slit
+experiment for which the uploads hold numbers: one quantum, two paths, and the choice between
+"which path" and "interference" made after the quantum is inside.
 
 ## What the three Bell evals have in common
 
@@ -43,7 +51,8 @@ needs fair sampling; NIST 2015 and Munich 2016 close locality and detection toge
   holds diffraction images (TIFF) and multislice simulations, not a fringe table with errors; turning
   images into a fringe visibility needs an image analysis that was not attempted here. The papers in
   `18_arxiv.../matter-wave-double-slit` (Bach 2013, Juffmann 2012, Shayeghi 2019) and the delayed-choice
-  papers (Kim 2000, Jacques 2007) give their results as figures; nothing was digitised by eye.
+  paper of Kim et al. (2000) give their results as figures; nothing was digitised by eye. (Jacques et al.
+  print three numbers in their text; those are the delayed-choice eval.)
 - **Quantum eraser kit** (`quantum-eraser_open-source-kit_18001275`): results are PNG pictures only.
 - **NIST raw time tags**: the one processed HDF5 file supplied is a run NIST marks "BAD SET, DO NOT
   ANALYZE" and has no clicks; see [data/nist-bell-2015/PROVENANCE.md](../../data/nist-bell-2015/PROVENANCE.md).
@@ -54,12 +63,16 @@ needs fair sampling; NIST 2015 and Munich 2016 close locality and detection toge
 - Not yet used, usable: the quantum-dot g2 and Hong–Ou–Mandel histograms
   (`HOM_quantum-dot_hollow-core-fibre_18234291`), two-photon tomography counts
   (`multiphoton-interference_entanglement-induced_10927445`), the typed results of the NV-centre tests
-  (Hensen 2015, 2016), the four-photon GHZ test (Zhao 2003) and the Leggett-inequality test (Gröblacher 2007).
+  (Hensen 2015, 2016: S = 2.42 ± 0.20 and 2.35 ± 0.18 as printed) and of the Leggett-inequality test
+  (Gröblacher 2007), and the four-photon Bell value of Zhao 2003.
 
 ## What a classical continuum model of space has to say here
 
 See the section of the same name in each eval's README. In one sentence: a medium with local dynamics
 and signals no faster than light is a local realistic model, so it is bound by S ≤ 2 and R ≤ 1, and these
-three experiments exceed those bounds by 5 to 30 standard deviations; it must either contain a
+three experiments exceed those bounds by 5 standard deviations and more; in the GHZ test its elements of
+reality give a correlation of the wrong sign; and if its light is a wave with detectors that fire on
+intensity, two detectors behind a beam splitter must fire together at least as often as chance, against
+a measured 0.12 of chance; it must either contain a
 non-local element (and declare `ftl` and `entanglement` accordingly), deny the free choice of settings,
 or fail these evals with its own numbers.

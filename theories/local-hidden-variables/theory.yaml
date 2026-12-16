@@ -48,6 +48,17 @@ observables:
     note: >
       nine numbers drawn from the calibration rows (a common period and two coefficients per curve); the
       values at each asked voltage are then moved to the nearest point that satisfies all eight CHSH inequalities
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/local_realism.py
+    note: "out of scope: local realism puts no bound on an experiment with one particle"
+  ghz.fourth_correlation:
+    status: postulated
+    module: modules/local_realism.py
+    from: ["elements of reality X_i, Y_i = +-1 for each particle (Greenberger, Horne and Zeilinger 1989; Mermin 1990; as used in Zhao et al. 2003, p.2)"]
+    note: >
+      the asked product is the product of the three given ones, so its average is at least their sum minus
+      2; the row answers that lower end (the end nearest to the measurement: the most generous local answer)
 references:
   - "A. Einstein, B. Podolsky and N. Rosen, Phys. Rev. 47, 777 (1935) (from memory)"
   - "J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964) (from memory)"

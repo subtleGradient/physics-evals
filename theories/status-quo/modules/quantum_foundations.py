@@ -196,3 +196,82 @@ def bell_correlation_scan(inputs, ctx):
     asked = np.asarray(inputs["bias_voltage_v"], dtype=float)
     curves = scan_model(fit.x, asked, state, factor)
     return {name: curves[index] for index, name in enumerate(names)}, {"fitted": 8}
+
+
+# ---- one photon in a two-path interferometer ----------------------------------------------------------------
+
+def two_path_statistics(phases):
+    """One excitation in two modes (paths 1 and 2), basis (|1,0>, |0,1>); a beam splitter is the unitary
+    [[1, 1], [1, -1]]/sqrt(2) on that space.  Returns, for the paths kept apart and for the paths recombined,
+    the probability of a click in detector 1 at each phase difference, and the probability that both
+    detectors click (Q1, Q2)."""
+    splitter = np.array([[1.0, 1.0], [1.0, -1.0]]) / math.sqrt(2.0)
+    entering = np.array([1.0, 0.0])
+    open_port, closed_port = [], []
+    for phase in phases:
+        inside = np.diag([1.0, np.exp(1j * phase)]) @ (splitter @ entering)
+        open_port.append(abs(inside[0]) ** 2)
+        closed_port.append(abs((splitter @ inside)[0]) ** 2)
+    # The state space holds one excitation: the projector on "a click in both detectors" is zero on it.
+    both = 0.0
+    return np.array(open_port), np.array(closed_port), both
+
+
+def visibility(curve):
+    return float((curve.max() - curve.min()) / (curve.max() + curve.min()))
+
+
+@observable("photon.delayed_choice_interferometer")
+def delayed_choice_interferometer(inputs, ctx):
+    if inputs.get("source") != "single-emitter-pulsed":
+        raise Abstain(f"no calculation for the source {inputs.get('source')!r}")
+    # The probabilities depend on the state and on the measurement that is finally made (Q2), not on when
+    # the choice between the two measurements was taken, nor on the length of the paths.
+    open_port, closed_port, both = two_path_statistics(np.linspace(0.0, 2.0 * math.pi, 361))
+    click_1, click_2 = float(open_port.mean()), 1.0 - float(open_port.mean())
+    alpha = both / (click_1 * click_2)
+    return {"anticorrelation_alpha": alpha, "visibility_closed": visibility(closed_port),
+            "visibility_open": visibility(open_port)}
+
+
+# ---- four photons in a GHZ state ----------------------------------------------------------------------------
+
+PAULI = {"x": np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex), "y": np.array([[0.0, -1.0j], [1.0j, 0.0]])}
+H_POL, V_POL = np.array([1.0, 0.0], dtype=complex), np.array([0.0, 1.0], dtype=complex)
+# In the basis (H, V): sigma_x has eigenvectors (H +- V)/sqrt(2) with eigenvalues +-1 (linear at 45 degrees),
+# sigma_y has eigenvectors (H +- iV)/sqrt(2) with eigenvalues +-1 (circular): the convention of the eval.
+
+
+def kron_all(factors):
+    out = np.array([1.0 + 0.0j])
+    for factor in factors:
+        out = np.kron(out, factor)
+    return out
+
+
+GHZ_STATES = {"ghz4_hvvh": (kron_all([H_POL, V_POL, V_POL, H_POL]) + kron_all([V_POL, H_POL, H_POL, V_POL])) / math.sqrt(2.0)}
+
+
+def product_expectation(state, bases):
+    """<psi| s_1 x s_2 x ... |psi> for one Pauli letter per particle (Q1, Q2)."""
+    operator = kron_all([PAULI[letter] for letter in bases])
+    return float(np.real(np.conj(state) @ operator @ state))
+
+
+@observable("ghz.fourth_correlation")
+def ghz_fourth_correlation(inputs, ctx):
+    if inputs.get("convention") != "x-linear45-y-circular" or inputs.get("state") not in GHZ_STATES:
+        raise Abstain("no calculation for this state or convention")
+    state = GHZ_STATES[inputs["state"]]
+    ideal_given = np.array([product_expectation(state, bases) for bases in inputs["given_bases"].split(",")])
+    measured = np.asarray(inputs["given_correlations"], dtype=float)
+    errors = np.asarray(inputs["given_errors"], dtype=float)
+    if np.any(np.abs(ideal_given) < 0.5):
+        raise Abstain("a given measurement has no definite value in this state: it says nothing about the visibility")
+    # White noise mixed into the state multiplies every correlation by one visibility; it is taken from
+    # the given measurements (inputs of the question, weighted by their errors).
+    weights = 1.0 / errors ** 2
+    visibility = float(np.sum(weights * measured / ideal_given) / np.sum(weights))
+    sigma = float(abs(product_expectation(state, inputs["asked_basis"])) / math.sqrt(np.sum(weights)))
+    return ({"correlation": visibility * product_expectation(state, inputs["asked_basis"])},
+            {"sigma": {"correlation": sigma}})
