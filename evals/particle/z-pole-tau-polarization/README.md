@@ -31,4 +31,20 @@ and radiation are corrected with the Standard Model. See `eval.yaml`.
 **Known weaknesses.** Two numbers. L3 is missing (its record here has only the binned
 polarization). No probe beyond one off-grid question (the muon).
 
-**Results.** At the end of this file, filled in after the rows were written.
+**Results (2026-12-15, first runs; the eval was committed before any row answered).**
+
+| row | A (same for τ and e) | verdict | closeness |
+|---|---|---|---|
+| measured | τ: 0.1432 ± 0.0045; e: 0.1469 ± 0.0052 | | |
+| `status-quo` | 0.1543 ± 0.005 | PASS strictly at 2.4σ (χ²/dof 4.1); χ²/dof 1.8 with its own ±; flagged `approximate` | 85.5% |
+| `weak-isospin-neutral-current` | 1 | FAIL | −19% |
+
+The status quo's value is 0.008 to 0.011 above the measurements. Its manifest says why: the effective
+mixing angle is built from its leading-order W mass and the running of α alone, sin²θ_eff = 0.2307,
+where the measurements (and the full Standard Model calculation quoted in the PDG review) give
+about 0.2315; A moves by −7.9 times that difference. The cell measures this repository's
+implementation of the electroweak loops, not the reach of the theory, and is marked as an
+approximation so that it is not counted as an unqualified pass.
+
+A row that would calibrate this eval better than the pure-isospin current is `sm-lowest-order`
+(tree-level angle from α, G_F, M_Z: A = 0.30); it does not implement this observable yet.
