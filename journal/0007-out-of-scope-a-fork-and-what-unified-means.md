@@ -146,6 +146,9 @@ the finished calculation and is then drawn as the status quo's.
   were ordered by a column of 0.2, 0.1 and 0.0, which floated the rows built here to the top; the
   status quo's zero on atoms read as a bug; five words were undefined where first used. A reviewer who
   knows the repository cannot see these. The cold read is now a step of its own, after the review.
+  A second cold reader, after the first round of changes, still took the rows built here for runners-up:
+  their labels were the saturated ones and every legible point was a borrowed score. The charts now name
+  only the status quo, its parts, the fixtures and rows that add something; the rest are grey circles.
 - What did not work: a commit message cannot be corrected. The message of `fluid4d` 0.4 still says
   "nothing borrowed"; the README changelog records the correction.
 
