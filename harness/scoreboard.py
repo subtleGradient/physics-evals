@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import evalspec, metadata, paths, theory as theory_module
+from . import answer_scan, evalspec, metadata, paths, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -36,11 +36,10 @@ def _reason(result):
     """Why a theory gave no answer (its own words), for cells drawn as out of scope."""
     if result["score"]["all"]["verdict"] != "ABSTAIN":
         return None
-    answers = result.get("answers") or {}
-    for answer in (answers.values() if isinstance(answers, dict) else answers):
-        if isinstance(answer, dict) and (answer.get("abstain") or answer.get("reason")):
-            return str(answer.get("abstain") or answer.get("reason"))[:200]
-    return "observable not implemented by this theory" if not result.get("implemented", True) else None
+    for row in result["score"].get("per_case") or []:
+        if row.get("reason"):
+            return str(row["reason"])[:200]
+    return "observable not implemented by this theory"
 
 
 def cell_text(result):
@@ -142,11 +141,19 @@ def build(record=False):
         score = cell["score"]["all"]
         if score["cases"] and score["available_bits"] > 0:
             available_bits[eval_id] = max(available_bits.get(eval_id, 0.0), score["available_bits"])
+    scan_targets = answer_scan.targets()
     for name in names:
         try:
             manifest = theory_module.load_manifest(name)
         except Exception:
             continue
+        # Answer-shaped numbers (harness/answer_scan.py): a small eval whose scored number is written in the theory.
+        for match in answer_scan.matches(manifest, scan_targets):
+            cell = results.get((name, match["eval"]))
+            if cell is None or match["prefix"] != 0 or cell["score"]["all"]["verdict"] in ("ABSTAIN", "ERROR"):
+                continue
+            cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
+            cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
@@ -224,6 +231,7 @@ def build(record=False):
                                                 "holdout": cell["score"].get("holdout"),
                                                 "flags": cell.get("flags", []),
                                                 "reason": _reason(cell),
+                                                "carried": cell.get("carried"),
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
