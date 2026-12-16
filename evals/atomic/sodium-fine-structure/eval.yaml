@@ -1,0 +1,62 @@
+id: atomic/sodium-fine-structure
+title: Fine-structure doublets of neutral sodium, 3p to 11p and 3d to 10d (differences of NIST ASD levels)
+question: >
+  A sodium atom (nuclear charge 11, ten electrons in closed shells) has its eleventh electron in the shell
+  n, l with l = 1 or 2.  The level is a doublet, J = l + 1/2 and J = l - 1/2.  What is the energy of the
+  J = l + 1/2 level minus the energy of the J = l - 1/2 level?  (3p: the splitting of the yellow D lines.)
+observable: atom.valence_doublet_splitting
+era: einstein
+era_note: the alkali doublets were the anomaly that the relativistic orbits of Sommerfeld (1916) could not scale to, and that electron spin with Thomas's factor (1925-26) explained; the values are the modern compilation.
+counts: false
+counts_note: >
+  A view: the targets are differences of the levels that atomic/sodium-valence-levels counts (same file, same
+  rows).  Shown, not summed.
+inputs:
+  nuclear_charge: charge number Z of the nucleus (11)
+  core_electrons: number of electrons in the closed shells under the valence electron (10)
+  atomic_mass_u: mass of the neutral atom 23Na, u (AME2020); the same in every case
+  n: principal quantum number of the shell, as spectroscopists label it
+  l: orbital angular-momentum label of the valence electron (1 = p, 2 = d)
+outputs:
+  splitting_ev:
+    unit: eV
+    meaning: E(n, l, J = l + 1/2) - E(n, l, J = l - 1/2); negative if the level of larger J lies lower
+    prior: {kind: uniform, lo: -0.01, hi: 0.01}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    13 doublets: eight of p (3p to 8p, 10p, 11p) and five of d (3d to 6d, 10d).  The error is the quadrature
+    sum of the printed uncertainties of the two levels: 8e-9 eV for 3p (4 parts in a million of the splitting),
+    3.5e-6 eV for 4p to 8p (0.5 to 6 per cent), 3.5e-7 eV for the rest (1 to 2 per cent for p, 6 per cent
+    to 90 per cent for d).  The two levels of a doublet come from one compilation and their errors are
+    surely correlated; the file gives no covariance, so the errors of the differences are probably too large.
+probes_note: >
+  Integer inputs, no jitter probe.  Off-grid questions: 9p and 11d, whose levels are bracketed in the file.
+data:
+  - path: 08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv
+    root: uploads
+    sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
+    source: NIST Atomic Spectra Database ver. 5.12, levels of Na I in eV with uncertainties, as downloaded by the owner on 2026-12-15
+    cite: "A. Kramida, Yu. Ralchenko, J. Reader and the NIST ASD Team (2024), NIST Atomic Spectra Database (ver. 5.12), doi:10.18434/T4W30F; primary source named by ASD for Na I: Sansonetti 2008 (not on this machine)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic mass of 23Na, given as an input)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+theory_laden:
+  - "A splitting is the difference of two tabulated levels, each a least-squares value from many measured
+    lines.  Only pairs of unbracketed rows with different printed values are used; 7d, 8d and 9d are printed
+    as one value for both J and are left out (an unresolved doublet is not a measured splitting of zero)."
+  - "Error model, fixed before any theory was run: sigma = sqrt(u_upper^2 + u_lower^2) as printed, no
+    correlation.  Many printed uncertainties look like conversion rounding of a cm-1 table."
+  - "The labels n, l, J are the shell model's.  The sign convention (larger J minus smaller J) makes the d
+    doublets of sodium negative: they are inverted in the file, 3d by 6.2e-6 eV."
+  - "Hyperfine structure (23Na has nuclear spin 3/2) is taken as averaged by the compiler."
+status_quo_note: >
+  Written before any row was run.  Spin-orbit coupling of one electron in a central field gives a positive
+  splitting (l + 1/2) (alpha^2 / 2) <(1/r) dV/dr> (atomic units), large where the electron penetrates the
+  core: it should give the p doublets within some tens of per cent.  It cannot give the inverted d doublets,
+  whose sign comes from exchange with the core polarized by the valence spin (a many-body effect); a central-field
+  row is expected to have the wrong sign there.  A row with no spin has no splitting and answers zero.
+  The eval favours, by existing, quantum mechanics with spin; within it, it is a test that the central-field
+  rows are expected to fail on the five d cases.

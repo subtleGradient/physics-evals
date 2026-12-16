@@ -13,6 +13,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `atom.k_alpha_xray` | `nuclear_charge` (Z; neutral atom with a vacancy in the K shell), `mass_number` (uranium only) | `k_alpha1_ev` = energy of the K-L3 line, or `k_alpha_splitting_ev` = K-L3 minus K-L2; each case asks for one | atomic/xray-k-lines |
 | `atom.series_member_binding_energy` | `nuclear_charge`, `core_electrons` (closed shells under one valence electron), `atomic_mass_u` (neutral atom), `n`, `l`, `j` of the level asked for; `known_n_near`, `known_binding_ev_near`, `known_n_far`, `known_binding_ev_far`: the two nearest lower measured members of the same series | `binding_energy_ev`: energy that removes the valence electron from the level, leaving the ion in its ground level, eV | atomic/sodium-series-terms |
 | `atom.valence_level_binding_energy` | `nuclear_charge`, `core_electrons` (closed shells under one valence electron), `atomic_mass_u` (neutral atom), `n`, `l`, `j` of the valence electron; nothing else measured on the atom | `binding_energy_ev`: energy that removes the valence electron from the level, leaving the ion in its ground level, eV | atomic/sodium-valence-levels |
+| `atom.valence_doublet_splitting` | `nuclear_charge`, `core_electrons`, `atomic_mass_u` (neutral atom), `n`, `l` of the valence electron | `splitting_ev` = E(J = l + 1/2) − E(J = l − 1/2), eV; negative for an inverted doublet | atomic/sodium-fine-structure (a view, not counted) |
 
 Conventions:
 
