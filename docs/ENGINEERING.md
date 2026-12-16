@@ -172,9 +172,10 @@ to the equations and not to the code: from continuity and Bernoulli,
 dv/dr = 2 c^2 v / (r (v^2 - c^2)), which diverges where |v| = c. **A barotropic flow into a sink with no
 body force has no steady continuation inside its sonic sphere.** A fluid model that wants a horizon (a
 surface where the inflow exceeds the wave speed) has to supply what makes the flow pass through it: a
-body force, a different equation of state, or a sink of finite size. The river model of a black hole
-prescribes v = -sqrt(2GM/r) and does not ask whether any fluid flows that way; this is the first
-question a CFD code would put to it.
+body force, a different equation of state, or a sink of finite size. The rows `fluid3d-sink` and
+`fluid3d-river` prescribe the inflow (the speed of free fall from infinity, by their summaries); whether
+a fluid with a stated equation of state and force law flows that way is the first question a CFD code
+would put to such a model.
 
 **What the vortex-dipole eval would take.** The experiment's condensate has a Thomas-Fermi radius of
 9.4 oscillator lengths (from the eval's inputs: 17 micrometres, 35.8 Hz, rubidium-87) and a healing length
