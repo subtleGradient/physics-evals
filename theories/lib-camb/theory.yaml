@@ -1,0 +1,64 @@
+name: lib-camb
+version: "0.1"
+kind: engineering
+libraries: [camb]
+summary: >
+  CAMB 2.0.5 (Lewis, Challinor and Lasenby), the Einstein-Boltzmann code behind the Planck analysis and most
+  of precision cosmology, as it installs from PyPI (compiled Fortran).  Run with the Planck 2018 base
+  Lambda-CDM parameters and its own defaults otherwise (one 0.06 eV neutrino, its own recombination history).
+  Asked the cosmology pack's questions, including the two that need a sound horizon, which it computes itself.
+  The status quo of cosmology as the professionals run it: not a theory, and its parameters are fitted (by
+  the Planck Collaboration, to the microwave background).
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: H0_km_s_mpc
+    value: 67.36
+    status: fitted
+    fitted_on: [cosmology/planck2018-acoustic-scale, "Planck 2018 TT,TE,EE+lowE+lensing, by the Planck Collaboration"]
+    note: Planck 2018 VI (arXiv:1807.06209) Table 2, column TT,TE,EE+lowE+lensing, page 16, as typed with its page in data/planck-2018/cmb_summary.yaml; fitted by Planck to the CMB spectra, of which the acoustic angle is the best-measured summary
+  - name: Omega_m
+    value: 0.3153
+    status: fitted
+    fitted_on: [cosmology/planck2018-acoustic-scale, "Planck 2018 TT,TE,EE+lowE+lensing, by the Planck Collaboration"]
+    note: same table and file
+  - name: omega_b_h2
+    value: 0.02237
+    status: fitted
+    fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing, by the Planck Collaboration"]
+    note: same table and file; the two evals that need it give the same number as an input, and then the input is used
+invokes:
+  - {what: cold dark matter, share_of_cosmic_energy: 0.26, note: "omch2 = 0.120 of the total 0.143 at h = 0.6736"}
+  - {what: dark energy (a cosmological constant), share_of_cosmic_energy: 0.68, note: "1 - Omega_m"}
+observables:
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: "CAMB's derived parameter thetastar, with its own recombination (its z_star, not the eval's); H0 and Omega_m were fitted by Planck to the spectra this angle summarizes, so the cell is in sample"
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: "distances over CAMB's derived rdrag (its own drag redshift); parameters fitted to the CMB, not to BAO"
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances; the eval profiles the ruler
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    note: comoving_radial_distance with the (1 + z) factor at the observed redshift as the eval instructs
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same, absolute
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: hubble_parameter(z)
+  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, note: abstains (inputs of the code)}
+  cosmo.dark_energy_density: {status: derived, module: modules/cosmology.py, note: abstains}
+  cosmo.cmb_temperature: {status: derived, module: modules/cosmology.py, note: abstains (no such method)}
+  cosmo.time_dilation: {status: derived, module: modules/cosmology.py, note: abstains (no such method)}
+references:
+  - "A. Lewis, A. Challinor and A. Lasenby, Astrophys. J. 538, 473 (2000): CAMB (cited from the package's documentation); camb 2.0.5 from PyPI"
+  - "Planck Collaboration, Planck 2018 results VI, arXiv:1807.06209, Table 2 (numbers from data/planck-2018/cmb_summary.yaml)"
