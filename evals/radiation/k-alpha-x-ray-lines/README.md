@@ -38,5 +38,10 @@ line beyond 3σ is hafnium. That calculation is not in this repository. The `sta
 therefore out of scope on this eval, and says so. This is a gap in the implementation, not in the
 theory; a row that carried the printed column as a table would be a lookup.
 
+**Who answers (first run, 2026-12-16, no probes; both failures were expected by the builder).**
+`moseley-1913`: FAIL, closeness 12 %. `sommerfeld-1916`: FAIL, closeness 57 %. `status-quo`: out of
+scope (see above). The ranking is by closeness only; the χ² values (10¹⁰ and 10⁷ per degree of
+freedom) say that a percent is not a part per million and nothing more.
+
 **Weaknesses.** No row on the board can pass. The closeness scale is logarithmic and generous: a
 formula that is 1 % off keeps most of the bits. The doublet and the line share one measurement.

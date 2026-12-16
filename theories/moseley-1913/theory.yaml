@@ -1,0 +1,39 @@
+name: moseley-1913
+version: "0.1"
+kind: historical
+summary: >
+  Moseley's law of 1913-14 for the K-alpha X-ray line, read with Bohr's theory: the frequency is
+  (3/4) of the Rydberg frequency times (Z - 1)^2.  It put the elements in order of nuclear charge and
+  predicted the missing ones.  No relativity, no spin: one L level, so one K-alpha line and no doublet.
+  Kept as the calibration failure of the K-alpha eval: right to a percent or two for the light
+  elements Moseley measured, low by a tenth at lead.
+command: [python3, main.py]
+constants: [alpha, m_e, c, e]
+parameters:
+  - name: k_alpha_screening
+    value: 1
+    status: fitted
+    fitted_on: ["Moseley's photographic wavelengths of 1913-14 (aluminium to gold), not this repository's data"]
+    note: >
+      the screening constant of the K-alpha line; Moseley's empirical value, which he read as one unit of
+      nuclear charge hidden from the jumping electron (from memory: H. G. J. Moseley, Phil. Mag. 26, 1024
+      (1913) and 27, 703 (1914); neither paper is on this machine)
+observables:
+  xray.k_alpha:
+    status: fitted
+    module: modules/xray.py
+    from: ["Bohr 1913: circular orbits, E_n = -Ry Z_eff^2 / n^2, frequency condition", "Moseley: Z_eff = Z - 1 for the K-alpha jump (empirical)"]
+    note: >
+      k_alpha1 = (3/4) Ry (Z - 1)^2.  The doublet splitting is zero: Bohr's circular orbits have one energy
+      per n.  The zero is a consequence of the 1913 theory, not a statement Moseley printed about the
+      doublet (which his plates resolved for the heavier elements).
+claims:
+  source: our reading of Bohr (1913) and Moseley (1913, 1914), both from memory
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+references:
+  - "H. G. J. Moseley, The High-Frequency Spectra of the Elements, Phil. Mag. 26, 1024 (1913); Part II, Phil. Mag. 27, 703 (1914) (from memory)"
+  - "N. Bohr, On the Constitution of Atoms and Molecules, Phil. Mag. 26, 1 (1913)"

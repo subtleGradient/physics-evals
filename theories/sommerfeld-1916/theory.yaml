@@ -1,0 +1,46 @@
+name: sommerfeld-1916
+version: "0.1"
+kind: historical
+summary: >
+  Sommerfeld's relativistic Bohr atom of 1916: Kepler ellipses with two quantum numbers and
+  relativistic mechanics.  Its fine-structure formula is, level for level, the one Dirac's equation
+  gave twelve years later, and with an empirical screening constant it accounts for the K-alpha
+  doublet of the heavy elements to better than a percent.  No spin, no electron-electron interaction
+  beyond a screening constant.  Kept next to moseley-1913 on the K-alpha eval: what relativity adds,
+  and what a screening constant cannot do.
+command: [python3, main.py]
+constants: [alpha, m_e, c, e]
+parameters:
+  - name: k_alpha_screening
+    value: 1
+    status: fitted
+    fitted_on: ["Moseley's photographic wavelengths of 1913-14, not this repository's data"]
+    note: Moseley's screening constant for the K-alpha line (from memory)
+  - name: l_doublet_screening
+    value: 3.5
+    status: fitted
+    fitted_on: ["the L-doublet separations known to Sommerfeld in 1916, not this repository's data"]
+    note: >
+      Sommerfeld's screening constant for the regular doublet of the L shell (from memory: 3.50; A.
+      Sommerfeld, Ann. Phys. 51, 1 and 125 (1916), and Atombau und Spektrallinien; neither is on this machine)
+observables:
+  xray.k_alpha:
+    status: fitted
+    module: modules/xray.py
+    from: ["relativistic Kepler motion with the quantum conditions for the radial and azimuthal action (Sommerfeld 1916)",
+           "frequency condition (Bohr)", "two empirical screening constants"]
+    note: >
+      k_alpha1 = E(2,2; Z-1) - E(1,1; Z-1); doublet = E(2,2; Z-3.5) - E(2,1; Z-3.5).  The doublet is
+      Sommerfeld's own application.  Using the relativistic levels with Moseley's screening for the line
+      energy is our combination, not a formula he printed.
+claims:
+  source: our reading of Sommerfeld (1916), from memory
+  ftl: forbidden
+  ftl_note: the electron obeys special-relativistic mechanics
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+references:
+  - "A. Sommerfeld, Zur Quantentheorie der Spektrallinien, Ann. Phys. 51, 1-94 and 125-167 (1916) (from memory)"
+  - "H. G. J. Moseley, Phil. Mag. 26, 1024 (1913); 27, 703 (1914) (from memory)"
