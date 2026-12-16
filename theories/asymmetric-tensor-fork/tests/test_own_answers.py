@@ -85,9 +85,19 @@ class KeptStatements(unittest.TestCase):
     def test_declined_observables_raise_abstain(self):
         from pe_theory import Abstain
         for function in (tabletop.stopping_potential_difference, tabletop.scattered_wavelength, tabletop.delayed_choice_interferometer,
-                         tabletop.rydberg_frequency, tabletop.collision_maxima_spacing, dynamics.self_gravity, dynamics.potential_delay):
+                         tabletop.compton_edge, dynamics.self_gravity, dynamics.potential_delay):
             with self.assertRaises(Abstain):
                 function({}, context())
+
+
+class TransitionWave(unittest.TestCase):
+    def test_rydberg_frequency_is_bohrs_formula_in_the_units_given(self):
+        constants = {"c": 299792458.0, "m_p": 1.67262192e-27}
+        inputs = {"electron_charge_esu": 4.8e-10, "charge_to_mass_emu_per_g": 1.76e7, "planck_constant_erg_s": 6.6e-27}   # round numbers, not the eval's
+        mass = inputs["electron_charge_esu"] / (constants["c"] * 100.0 * inputs["charge_to_mass_emu_per_g"])
+        bohr = 2.0 * math.pi ** 2 * mass * inputs["electron_charge_esu"] ** 4 / inputs["planck_constant_erg_s"] ** 3
+        answer = tabletop.rydberg_frequency(inputs, context(constants=constants))["rydberg_frequency_hz"]
+        self.assertAlmostEqual(answer / bohr, 1.0 / (1.0 + mass / (constants["m_p"] * 1000.0)), places=12)
 
 
 class ComparisonRow(unittest.TestCase):

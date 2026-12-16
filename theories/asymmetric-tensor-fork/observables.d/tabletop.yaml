@@ -1,7 +1,7 @@
 # Table-top electromagnetism, mechanics and gamma rays (0.2).  Nothing is borrowed.  The answers given are Maxwell's
 # and Newton's, reached from statements the manuscripts make; they add nothing to the status quo.  Where the
 # manuscripts are silent the observable is declared with the reason.
-constants: [c, e, m_e]
+constants: [c, e, h, m_e, m_p]
 observables:
   em.propagation_delay:
     status: derived
@@ -63,11 +63,11 @@ observables:
       The annihilation line, m_e c^2 per wave, is stated (pair cancellation into two waves).  The escape peaks are
       not: the creation of a pair by a gamma ray in matter is not printed, and 'stated: false' is for them.  The
       electron mass is an input.
-  photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see docs/GAPS.md)"}
-  scattering.scattered_wavelength: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
-  photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
-  photon.incoherent_cross_section: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
-  photon.delayed_choice_interferometer: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
+  photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts print the energy of the wave an atom takes up in a transition and nothing about photoemission from a metal (needs the author; see docs/GAPS.md)"}
+  scattering.scattered_wavelength: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about the scattering of a wave by a free electron (needs the author)"}
+  photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
+  photon.incoherent_cross_section: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}
+  photon.delayed_choice_interferometer: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about a wave at a beam splitter (needs the author)"}
   magnetism.rotation_field: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); what carries the magnetism of steel is not"}
   atomic_beam.magnetic_splitting: {status: postulated, module: modules/tabletop.py, note: "abstains: two end states at a measuring boundary are stated (P#L1923); no rule for an atom in a field gradient, no shell structure"}
   cathode_rays.mass_to_charge: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's mass and charge are inputs of the model"}
@@ -77,6 +77,24 @@ observables:
   gas.sound_speed: {status: postulated, module: modules/tabletop.py, note: "abstains: no thermodynamics of a gas of atoms"}
   gravity.body_mean_density: {status: postulated, module: modules/tabletop.py, note: "abstains: G is an input of the model"}
   xray.k_alpha: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
-  atom.rydberg_frequency: {status: postulated, module: modules/tabletop.py, note: "abstains: shell energies are printed, the frequency of emitted light is not (needs the author; with E = hbar omega for the emitted light it is Bohr's formula)"}
+  atom.rydberg_frequency:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T6: the printed shell energies and the energy of the wave taken up in a transition", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4030", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039",
+           "E = hbar omega, used for a wave in another context and taken as an input", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179"]
+    note: >
+      Bohr's formula, N = 2 pi^2 m e^4 / h^3 with the reduced-mass factor: identical to the row bohr, which the eval
+      names under selected_for because the source prints the outcome.  Written knowing that it passes; it adds
+      nothing and could not have failed.  The frozen original row does not answer this eval.
   nucleus.alpha_half_life: {status: postulated, module: modules/tabletop.py, note: "abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q"}
-  atom.collision_maxima_spacing: {status: postulated, module: modules/tabletop.py, note: "abstains: needs the frequency condition for light, which the manuscripts do not state (needs the author)"}
+  atom.collision_maxima_spacing:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/tabletop.py
+    from: ["T6, as for atom.rydberg_frequency", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833"]
+    note: >
+      h c / (e wavelength) of the resonance line.  The status quo's answer, written knowing that it passes; it adds
+      nothing.  The frozen original row does not answer this eval.

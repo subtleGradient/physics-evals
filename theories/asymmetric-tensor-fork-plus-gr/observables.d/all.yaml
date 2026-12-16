@@ -543,27 +543,28 @@ observables:
   photoelectric.stopping_potential_difference:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see docs/GAPS.md)'
+    note: 'abstains: the manuscripts print the energy of the wave an atom takes up in a transition and nothing about photoemission
+      from a metal (needs the author; see docs/GAPS.md)'
     borrows: asymmetric-tensor-fork
   scattering.scattered_wavelength:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: same reason'
+    note: 'abstains: nothing is printed about the scattering of a wave by a free electron (needs the author)'
     borrows: asymmetric-tensor-fork
   photon.compton_edge:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: same reason'
+    note: 'abstains: same reason as scattering.scattered_wavelength'
     borrows: asymmetric-tensor-fork
   photon.incoherent_cross_section:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: same reason'
+    note: 'abstains: same reason as scattering.scattered_wavelength'
     borrows: asymmetric-tensor-fork
   photon.delayed_choice_interferometer:
     status: postulated
     module: modules/stapled.py
-    note: 'abstains: same reason'
+    note: 'abstains: nothing is printed about a wave at a beam splitter (needs the author)'
     borrows: asymmetric-tensor-fork
   magnetism.rotation_field:
     status: postulated
@@ -612,10 +613,22 @@ observables:
     note: 'abstains: no statement on atoms with more than two electrons'
     borrows: asymmetric-tensor-fork
   atom.rydberg_frequency:
-    status: postulated
+    status: derived
+    stated: false
+    same_physics_as: status-quo
     module: modules/stapled.py
-    note: 'abstains: shell energies are printed, the frequency of emitted light is not (needs the author; with E = hbar omega
-      for the emitted light it is Bohr''s formula)'
+    from:
+    - 'T6: the printed shell energies and the energy of the wave taken up in a transition'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4030
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039
+    - E = hbar omega, used for a wave in another context and taken as an input
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179
+    note: 'Bohr''s formula, N = 2 pi^2 m e^4 / h^3 with the reduced-mass factor: identical to the row bohr, which the eval
+      names under selected_for because the source prints the outcome.  Written knowing that it passes; it adds nothing and
+      could not have failed.  The frozen original row does not answer this eval.
+
+      '
     borrows: asymmetric-tensor-fork
   nucleus.alpha_half_life:
     status: postulated
@@ -623,9 +636,18 @@ observables:
     note: 'abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q'
     borrows: asymmetric-tensor-fork
   atom.collision_maxima_spacing:
-    status: postulated
+    status: derived
+    stated: false
+    same_physics_as: status-quo
     module: modules/stapled.py
-    note: 'abstains: needs the frequency condition for light, which the manuscripts do not state (needs the author)'
+    from:
+    - T6, as for atom.rydberg_frequency
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4036-L4039
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1833
+    note: 'h c / (e wavelength) of the resonance line.  The status quo''s answer, written knowing that it passes; it adds
+      nothing.  The frozen original row does not answer this eval.
+
+      '
     borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated

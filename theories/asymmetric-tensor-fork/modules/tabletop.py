@@ -14,19 +14,24 @@ Newton's answers, reached from the model's kept statements):
   T4  The Newtonian limit: a body is pulled toward a mass M with G M m / r^2 (P#L652).
   T5  An electron and a positron cancel and release 2 m c^2 "as two transverse S-waves" (C#L3408-L3410).
 
-Not answered, because the manuscripts do not say how light and one electron exchange energy.  They describe light
-as a continuous transverse wave (C#L3505) and take E = hbar omega as an input for a defect's own oscillation
-(P#L1179).  If the exchange is in portions hbar omega with momentum hbar k (Einstein's postulate, which would be an
-import of the quantum), the photoelectric law, the Compton shift and the anticorrelation at a beam splitter follow
-as in the status quo; if it is continuous, the answers are those of theories/classical-wave-light, which fail.
-The choice is the author's (docs/GAPS.md, class 'needs the author').
+  T6  A transition of one atom takes up or gives off one transverse wave of the energy between its shells
+      (C#L4036-L4039), and a wave of energy E has the frequency E / hbar (used at C#L1833; an input at P#L1179).
+
+Not answered: photoemission from a metal, the scattering of a wave by a free electron, and a wave at a beam
+splitter.  The manuscripts describe light as a transverse wave (C#L3505) and print the energy an atom takes up in a
+transition; they say nothing about these three.  If light is taken up by any electron in indivisible portions
+hbar omega with momentum hbar k (Einstein's postulate, which would be an import of the quantum), the photoelectric
+law, the Compton shift and the anticorrelation at a beam splitter follow as in the status quo; if not, the answers
+are those of theories/classical-wave-light, which fail.  The choice is the author's (docs/GAPS.md, class 'needs the
+author').
 """
 import math
 
 from pe_theory import Abstain, observable
 
-LIGHT_QUANTA = ("out of scope: the manuscripts describe light as a continuous transverse wave and do not say how it exchanges energy "
-                "and momentum with one electron (in portions hbar omega: Einstein's postulate; continuously: the classical answer, which fails)")
+LIGHT_QUANTA = ("out of scope: the manuscripts print the energy of the wave an atom takes up in a transition and nothing about photoemission "
+                "from a metal, the scattering of a wave by a free electron, or a wave at a beam splitter (in indivisible portions with "
+                "momentum hbar k: Einstein's postulate; otherwise the classical answers, which fail)")
 ARCSEC = math.pi / 648000.0
 
 
@@ -197,19 +202,38 @@ def k_alpha(inputs, ctx):
     raise Abstain("out of scope: no statement on atoms with more than two electrons")
 
 
-@observable("atom.rydberg_frequency")
-def rydberg_frequency(inputs, ctx):
-    raise Abstain("out of scope: the manuscripts give the shell energies (Cheat Sheet L4026-L4039) but not the frequency of the light an atom emits; "
-                  "with E = hbar omega applied to that light this would be Bohr's formula (same question as for the photoelectric law: needs the author)")
-
-
 @observable("nucleus.alpha_half_life")
 def alpha_half_life(inputs, ctx):
     raise Abstain("out of scope: tunnelling through the barrier is a roadmap entry of the manuscripts (Preprint L2238) with no formula in Z, A and Q")
 
 
+# --- T6: the energy of the wave given off in a transition --------------------------------------------------
+# The manuscripts print the shell energies, E_n = -Z^2 alpha^2 m c^2 / (2 n^2) (C#L4030), and the energy of the
+# "S-wave" taken up in n = 1 -> 2, Delta E = (3/8) alpha^2 m c^2 (C#L4036-L4039); and they use E = hbar omega for
+# a wave in another context (C#L1833, a remark inside an argument about relaxation times; P#L1179 takes the
+# relation as an input).  One step each gives a line frequency, Delta E / h, and an excitation energy.  Both
+# answers below are Bohr's; they were written knowing that they pass, add nothing and could not have failed.
+
+@observable("atom.rydberg_frequency")
+def rydberg_frequency(inputs, ctx):
+    """N = E_1 / h with E_1 = alpha^2 m c^2 / 2 and alpha = e^2 / (hbar c), the constant of the printed force law
+    alpha hbar c / r^2 (C#L4021-L4022), in the units the inputs come in: N = 2 pi^2 m e^4 / h^3 with e in
+    electrostatic units and m = e / (c (e/m)) from the charge-to-mass ratio in electromagnetic units.  Times the
+    reduced-mass factor the fork applies to every atom (F4)."""
+    centimetre = 1.0e-2
+    light_speed_cgs = ctx.constants["c"] / centimetre
+    charge = inputs["electron_charge_esu"]
+    mass_g = charge / (light_speed_cgs * inputs["charge_to_mass_emu_per_g"])
+    reduced = 1.0 / (1.0 + mass_g / (ctx.constants["m_p"] * 1.0e3))
+    return {"rydberg_frequency_hz": reduced * 2.0 * math.pi ** 2 * mass_g * charge ** 4 / inputs["planck_constant_erg_s"] ** 3}
+
+
 @observable("atom.collision_maxima_spacing")
 def collision_maxima_spacing(inputs, ctx):
-    raise Abstain("out of scope: that an electron gives an atom exactly the energy h c / wavelength of the atom's resonance line needs the frequency "
-                  "condition for light, which the manuscripts do not state (same question as for the photoelectric law: needs the author)")
-
+    """An atom takes up energy in the amounts of its transitions.  The least amount a mercury atom in its normal
+    state takes up is the energy of its resonance line, h c / wavelength, so an electron loses that much at each
+    collision that excites, and the maxima of the current are that many volts apart.  The wavelength given is
+    the one in air; the index of air (3 parts in 10^4) is not computed by the model and is neglected."""
+    nanometre = 1.0e-9
+    energy_joule = ctx.constants["h"] * ctx.constants["c"] / (inputs["resonance_line_air_wavelength_nm"] * nanometre)
+    return {"maxima_spacing_volt": energy_joule / ctx.constants["e"]}

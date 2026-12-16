@@ -420,7 +420,9 @@ row would take is in [docs/GAPS.md](docs/GAPS.md).
 | electromagnetism/units-ratio-light-speed | PASS 94% | twin, implied: Coulomb's law with the Lorentz transformation |
 | electromagnetism/stellar-aberration-1729 | PASS 99% | twin, implied: the medium is not carried along |
 | electromagnetism/fizeau-drag-1886 | PASS 100% | twin, implied: matter obeys the Lorentz transformation of light |
-| electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: light quanta are not in the manuscripts (needs the author) |
+| atomic/rydberg-from-e-m-h-1924 | PASS 100% | implied twin of `bohr`: the printed transition energy over h; written knowing that it passes (the eval names bohr under selected_for) |
+| atomic/franck-hertz-1914 | PASS 100% | implied twin of the status quo: hc/(eλ) of the resonance line |
+| electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: nothing is printed about photoemission from a metal or scattering by a free electron (needs the author) |
 | electromagnetism/gyromagnetic-barnett-1915, stern-gerlach-1922, cathode-rays-thomson-1897 | — | out of scope: the electron's moment is asserted, its angular momentum and the atom's shells are not; m_e and e are inputs |
 | electromagnetism/blackbody-radiation-constants, triboelectric-series-polymers, triboelectric-sign-inorganic | — | out of scope |
 | mechanics/principia-third-law | PASS 99% | twin of Newton, from the printed Newtonian limit |
@@ -486,6 +488,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | The GHZ test is answered as a local model | quantum/ghz-four-photons-2003 | (new eval) → **FAIL** 100σ |
 | The author's printed vacuum term Λ = 2/R_h² is answered with the row's one horizon K (lead's ruling, made before the cell was written; the eval names the row under selected_for) | cosmology/dark-energy-density | (new eval) → TENSION 3.3σ, 9.3% high (with the R_h the author quotes: 2.6% low) |
 | The new electromagnetism, mechanics and radiation evals are answered where a kept statement gives Newton's or Maxwell's answer, and declared out of scope with a reason elsewhere | electromagnetism (6 of 14 answered), mechanics (2 of 4), radiation (1 of 4) | (new evals) → 9 PASS, all twins, nothing added; the rest out of scope |
+| Two cells moved from "needs the author" to "implied twin of Bohr's answer" on a second reading of C L1833 and C L4036-L4039 (with the reviewer): the printed energy of the wave taken up in a transition, over h. The frozen original row does not answer them; they add nothing and could not have failed | atomic/rydberg-from-e-m-h-1924, atomic/franck-hertz-1914 | (new evals) → PASS, PASS |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
 | The printed fourth-order equation near a collapsed body has no horizon and no light ring (Result 6); recorded next to the shadow cell, which carries the other printed statement | none | |
@@ -496,7 +499,7 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 83 counted evals of the board as it stood at 19:45 PST (run of this row alone, without
+Four numbers, on the 86 counted evals of the board as it stood at 19:55 PST (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
@@ -506,14 +509,14 @@ probes; the lead's full run is the reference):
 - **Evals where the model's own answer fails: 11**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
   ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
   tests and the GHZ test (the last six are new in 0.2). Besides these: one TENSION (DES nodes), two partial
-  answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, and PR-002 off the
-  board.
-- **Firm passes that are identical to Newton's, Maxwell's, Lorentz's or Einstein's answer by a kept or asserted
-  statement: 23 of the 24 firm passes** (the static line element: 6; null tests and kinematics: 5; the new
-  electromagnetism, mechanics and radiation evals: 7; G constant, the wave speed, the solar-system excess, the
-  chronometers, the strong-lensing ratio). They show that the model does not contradict those measurements.
-  None is a result of the medium. The 24th is the in-sample distance ladder. Two more passes are marginal
-  (rotation curves, the lensing relation) and are MOND's with a computed a0.
+  answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, the uncounted
+  vacuum term (TENSION), and PR-002 off the board.
+- **Firm passes that are identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept,
+  asserted or implied statement: 25 of the 26 firm passes** (the static line element: 6; null tests and
+  kinematics: 5; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
+  the solar-system excess, the chronometers, the strong-lensing ratio). They show that the model does not
+  contradict those measurements. None is a result of the medium. The 26th is the in-sample distance ladder.
+  Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
 - Out of scope: 43.
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in

@@ -10,20 +10,20 @@ or fail. What general relativity would add if it were stapled in is a second row
 
 ## The answer in short
 
-Counted evals on the board at 19:50 PST on 2026-12-15: 85. What it would take to turn each into a firm pass of
+Counted evals on the board at 19:55 PST on 2026-12-15: 86. What it would take to turn each into a firm pass of
 this row:
 
 | | counted evals | which |
 |---|---|---|
-| firm pass now | 24 | all but one identical to Newton's, Maxwell's, Lorentz's or Einstein's answer by a kept or asserted statement; the one is the in-sample distance ladder. None is a pass that the status quo lacks. |
+| firm pass now | 26 | all but one identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept, asserted or implied statement; the one is the in-sample distance ladder. None is a pass that the status quo lacks. |
 | **B**: a derivation inside the core could do it | 2 | the Nordtvedt effect; the rotation curves (now a marginal pass that is MOND's) if the yield law were derived. More class B work would turn asserted passes into derived ones without adding a pass. |
 | **C**: a new postulate in the spirit of the core | 6 | α, m_p/m_e, the electron's m/e, the Earth's density without G, Barnett's field, the Stern–Gerlach splitting |
-| **needs the author** | 6 | T(z); the lensing zero point (which a0(z)); the photoelectric law, the Compton shift, the Compton edge and the Rydberg frequency, which if answered through light quanta would be imports of the quantum |
+| **needs the author** | 5 | T(z); the lensing zero point (which a0(z)); the photoelectric law, the Compton shift and the Compton edge, which if answered through indivisible light quanta would be imports of the quantum |
 | a port of the author's nuclear scripts and a rule from him | 5 | the counted nuclear evals he computes |
 | **D**: only by importing another theory whole | 42 | the binary pulsar, the polarization of gravitational waves, the periastron advance, preferred frames (general relativity's ten-component field); the four Bell and GHZ tests (quantum mechanics); atoms beyond Bohr; the shape of the expansion, BAO and the CMB (a matter era and an early universe); the rest of the nuclear, particle and condensed-matter evals |
 
 So the row cannot get near 100% on the core concepts alone. With every class B and C item done and every
-question answered in its favour it would reach 43 of 85, and all of those cells would be answers that
+question answered in its favour it would reach 44 of 86, and all of those cells would be answers that
 the status quo already gives. The cells that separate this model from the status quo are the ones where its own
 statements differ, and there it fails: a scalar gravitational wave, a local account of entangled pairs, an
 expansion with no matter era, an acceleration scale that falls with redshift.
@@ -139,8 +139,8 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | atomic/hydrogen-fine-structure, hydrogen-lamb-shift (not counted) | out of scope | **D** | Dirac; then quantum electrodynamics. |
 | atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
 | atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
-| atomic/rydberg-from-e-m-h-1924 | out of scope | **needs the author** | The shell energies are printed (C L4026-4039), so with the frequency condition hν = ΔE this is Bohr's formula and would pass as a twin of `bohr`. The manuscripts take E = ħω as an input for a defect's own oscillation and do not say that the light an atom emits has frequency ΔE/h: the same open question as for the photoelectric law, and answered the same way. |
-| atomic/franck-hertz-1914 | out of scope | **needs the author** | The same question again: that an electron hands an atom exactly hc/λ of its resonance line is the frequency condition for light. With it the answer is the status quo's. |
+| atomic/rydberg-from-e-m-h-1924 | PASS, implied twin of `bohr` (selected: the source prints the outcome) | A as an inference | The shell energies and the energy of the wave taken up in a transition are printed (C L4030, L4036-4039), and E = ħω is used for a wave elsewhere (C L1833); one step gives the line frequency. It is Bohr's formula, was written knowing that it passes, and adds nothing. First declared "needs the author"; moved on a second reading of those lines, with the reviewer. The frozen original row does not answer it. |
+| atomic/franck-hertz-1914 | PASS, implied twin of the status quo | A as an inference | The same step: an atom takes up the energy of its transitions, so the maxima are hc/(eλ) apart. Adds nothing. |
 | atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
 
 ## Nuclei
@@ -184,8 +184,8 @@ cell is declared `same_physics_as` and adds nothing.
 | electromagnetism/units-ratio-light-speed | PASS, twin | A | The textbook argument from Coulomb's law and the Lorentz transformation; the sourced Maxwell equations are not printed. **B** as above. |
 | electromagnetism/stellar-aberration-1729 | PASS, twin (inference: the medium is not carried along) | A | Nothing more; the manuscripts' account of the Michelson–Morley result (contraction, P L2240) implies a medium at rest. |
 | electromagnetism/fizeau-drag-1886 | PASS, twin (inference from the asserted Lorentz transformation of matter) | A as inference; **B** open | Target: the phase speed of the transverse wave in a medium loaded with moving defects, from the medium's own equations: c/n + w(1 − 1/n² − (λ/n)dn/dλ). Nothing printed gives the index of water, moving or not. |
-| electromagnetism/photoelectric-millikan-1916 | out of scope | **needs the author**, then **C → D** | The manuscripts describe light as a continuous transverse wave (C L3505) and take E = ħω as an input for a defect's own oscillation (P L1179). They do not say how light and one electron exchange energy. In portions ħω: Einstein's postulate, NEW to the model and an import of the quantum; the answer is then the status quo's. Continuously: the classical-wave answer (no linear law), which fails. |
-| electromagnetism/compton-shift-1923 | out of scope | **needs the author**, then **C → D** | The same, with momentum ħk for the portion and a relativistic recoil. A continuous wave gives no shift and fails. |
+| electromagnetism/photoelectric-millikan-1916 | out of scope | **needs the author**, then **C → D** | The manuscripts describe light as a transverse wave (C L3505) and print the energy of the wave an atom takes up in a transition (C L4036-4039). Nothing is printed about photoemission from a metal. If any electron takes up light in indivisible portions ħω (Einstein's postulate, NEW to the model and an import of the quantum) the answer is the status quo's; if not, the classical-wave answer (no linear law), which fails. |
+| electromagnetism/compton-shift-1923 | out of scope | **needs the author**, then **C → D** | Nothing is printed about the scattering of a wave by a free electron. With indivisible portions of momentum ħk and a relativistic recoil: the status quo's answer. A continuous wave gives no shift and fails. |
 | electromagnetism/gyromagnetic-barnett-1915 | out of scope | **C** | The manuscripts assert the moment μ_B(1 + α/2π) (C L725-727). Missing: the angular momentum of the electron defect (ħ/2 is not derived; the Dirac entry is in the roadmap section, P L2263) and what carries the magnetism of iron. A circulating charged fluid whose charge and mass are distributed alike gives e/2m and fails by a factor two. |
 | electromagnetism/stern-gerlach-1922 | out of scope | **C** | The manuscripts give two end states for a defect at a measuring boundary (P L1923). Missing: the rule for an atom in a field gradient, and a shell structure that says which electrons of silver count. |
 | electromagnetism/cathode-rays-thomson-1897 | out of scope: m_e and e are inputs | **C** | A NEW postulate that fixes the electron's mass or charge from the medium. |
