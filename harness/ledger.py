@@ -1,0 +1,140 @@
+"""Eras, sectors, claims and badges: what the board says beyond pass and fail.
+
+eras       every eval carries the year of the measurement it scores; the board shows, for each row, how
+           much of each age of physics it answers and passes.
+sectors    every eval names the sectors of physics a calculation of its answer needs; an eval that needs two
+           or more in one calculation is 'cross-sector': the only kind that can tell a unified theory from a
+           union of sector theories.
+claims     what a theory says about things no eval here tests (faster than light, dimensions, entanglement,
+           what must exist unseen).  Declarations from its manifest, not scores.
+badges     playful superlatives, each computed from the numbers by a stated rule.
+"""
+import math
+
+ERAS = [
+    ("before 1800", None, 1799, "mechanics and gravitation"),
+    ("1800-1899", 1800, 1899, "electricity, light and heat"),
+    ("1900-1929", 1900, 1929, "quanta and relativity"),
+    ("1930-1974", 1930, 1974, "nuclei and particles"),
+    ("1975-today", 1975, None, "precision and cosmology"),
+]
+SECTORS = ("gravity", "electromagnetism", "quantum", "thermal", "nuclear", "particle", "cosmology")
+
+
+def era_of(year):
+    if not isinstance(year, (int, float)):
+        return None
+    for name, first, last, _ in ERAS:
+        if (first is None or year >= first) and (last is None or year <= last):
+            return name
+    return None
+
+
+def eras_of_row(name, results, eval_ids, counted, specs):
+    """{era: {evals, answered, PASS (firm), matched, available, closeness}} over the counted evals of each era."""
+    table = {era[0]: {"evals": 0, "answered": 0, "PASS": 0, "matched": 0.0, "available": 0.0} for era in ERAS}
+    table["cross-sector"] = {"evals": 0, "answered": 0, "PASS": 0, "matched": 0.0, "available": 0.0}
+    for eval_id in eval_ids:
+        if eval_id not in counted:
+            continue
+        spec = specs[eval_id]
+        groups = [era_of(spec.get("year"))]
+        if len(spec.get("sectors") or []) >= 2:
+            groups.append("cross-sector")
+        cell = results.get((name, eval_id))
+        for group in groups:
+            if group is None:
+                continue
+            entry = table[group]
+            entry["evals"] += 1
+            if cell is None:
+                continue
+            score = cell["score"]["all"]
+            entry["available"] += score.get("available_bits") or 0.0
+            if score["verdict"] in ("PASS", "PARTIAL", "TENSION", "FAIL"):
+                entry["answered"] += 1
+                entry["matched"] += score.get("matched_bits") or 0.0
+                entry["PASS"] += score["verdict"] == "PASS" and not score.get("marginal")
+    for entry in table.values():
+        entry["closeness"] = entry["matched"] / entry["available"] if entry["available"] > 0 else 0.0
+    return table
+
+
+def normal_claims(manifest):
+    """The manifest's claims block with the keys the page expects; None where the theory says nothing."""
+    claims = manifest.get("claims") or {}
+    if not isinstance(claims, dict):
+        return None
+    unseen = [item for item in (claims.get("unseen") or []) if isinstance(item, dict) and item.get("name")]
+    shares = [item.get("share_of_energy_budget") for item in unseen if isinstance(item.get("share_of_energy_budget"), (int, float))]
+    dimensions = claims.get("dimensions") if isinstance(claims.get("dimensions"), dict) else {}
+    return {
+        "declared": bool(claims),
+        "ftl": claims.get("ftl"), "entanglement": claims.get("entanglement"),
+        "space": dimensions.get("space"), "time": dimensions.get("time"),
+        "unseen": unseen, "unseen_share": float(sum(shares)) if shares else (0.0 if claims and not unseen else None),
+        "untested_predictions": [str(item) for item in (claims.get("untested_predictions") or [])],
+        "source": claims.get("source"),
+    }
+
+
+def badges(rows, reference):
+    """[{badge, theory, why}]: superlatives with their rule and number.  Fixtures, parts of the status quo and
+    engineering libraries are not eligible (the status quo itself is)."""
+    eligible = [row for row in rows if row["kind"] not in ("fixture", "status-quo-part", "engineering") and not row.get("superseded_by")]
+    awarded = []
+
+    def award(badge, candidates, key, why, largest=True):
+        candidates = [row for row in candidates if key(row) is not None and not (isinstance(key(row), float) and math.isnan(key(row)))]
+        if not candidates:
+            return
+        best = (max if largest else min)(candidates, key=key)
+        awarded.append({"badge": badge, "theory": best["theory"], "why": why(best)})
+
+    def versus(row):
+        return row.get("versus_reference") or {}
+
+    def bits(row):
+        return (row.get("complexity") or {}).get("description_bits")
+
+    def scifi(row):
+        claims = row.get("claims") or {}
+        if not claims.get("declared"):
+            return None
+        extra = max(0, (claims.get("space") or 3) - 3) + max(0, (claims.get("time") or 1) - 1)
+        return 2 * (claims.get("ftl") == "allowed") + extra + len(claims.get("unseen") or [])
+
+    award("least likely to get you fired if you pretend to believe it", eligible, lambda row: row["counted_PASS"],
+          lambda row: f"most firm passes on the board: {row['counted_PASS']}")
+    answered = [row for row in eligible if versus(row).get("answers", 0) >= 10 and row["theory"] != reference]
+    award("most boring", answered, lambda row: versus(row).get("identical", 0) / max(1, versus(row).get("answers", 0)),
+          lambda row: f"{versus(row).get('identical', 0)} of its {versus(row).get('answers', 0)} answers are identical to the status quo's")
+    award("least boring", answered, lambda row: versus(row).get("better", 0) + versus(row).get("same", 0) + versus(row).get("worse", 0),
+          lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} answers that differ from the status quo's "
+                      f"({versus(row).get('worse', 0)} of them worse)")
+    declared = [row for row in eligible if scifi(row) is not None]
+    award("most real-world sci-fi", declared, scifi,
+          lambda row: f"declares {'faster-than-light travel allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
+                      f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(row['claims'].get('unseen') or [])} unseen ingredient(s)")
+    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: row["counted_PASS"],
+          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen, and {row['counted_PASS']} firm passes")
+    passing = [row for row in eligible if row["counted_PASS"] >= 5 and bits(row)]
+    award("easiest to explain at a cocktail party", passing, bits,
+          lambda row: f"shortest description among rows with five or more firm passes: {bits(row) / 1000:.0f} kbit", largest=False)
+    award("hardest to explain at a cocktail party", [row for row in eligible if bits(row)], bits,
+          lambda row: f"longest description on the board: {bits(row) / 1000:.0f} kbit")
+    award("best value", passing, lambda row: (row["counted_PASS"] - row.get("FAIL", 0)) / (bits(row) / 1000.0),
+          lambda row: f"{row['counted_PASS']} firm passes against {row.get('FAIL', 0)} strict failures for {bits(row) / 1000:.0f} kbit of description")
+    iou = [row for row in eligible if (row.get("claims") or {}).get("unseen_share") is not None]
+    award("biggest IOU", iou, lambda row: row["claims"]["unseen_share"],
+          lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
+    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: row["counted_PASS"],
+          lambda row: f"posits nothing unseen and has {row['counted_PASS']} firm passes")
+    award("most falsified", eligible, lambda row: row.get("FAIL", 0),
+          lambda row: f"{row.get('FAIL', 0)} strict failures")
+    award("most imported", [row for row in answered if row.get("complexity")], lambda row: row["complexity"].get("imported_share", 0.0),
+          lambda row: f"{100 * row['complexity'].get('imported_share', 0.0):.0f}% of what it runs is borrowed from other rows")
+    cross = [row for row in eligible if (row.get("eras") or {}).get("cross-sector", {}).get("evals")]
+    award("most unified, so far", cross, lambda row: row["eras"]["cross-sector"]["PASS"],
+          lambda row: f"{row['eras']['cross-sector']['PASS']} firm passes on the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation")
+    return awarded

@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import answer_scan, evalspec, metadata, paths, theory as theory_module
+from . import answer_scan, complexity, ledger, evalspec, metadata, paths, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -111,7 +111,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
-        "built_here": bool(manifest.get("built_here")),
+        "built_here": bool(manifest.get("built_here")), "superseded_by": manifest.get("superseded_by"),
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
@@ -163,12 +163,19 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        try:
+            described = complexity.description(manifest)
+        except Exception:                                           # a row being edited while the board is built
+            described = None
         for eval_id in eval_ids:
             if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
                 cell = results[(name, eval_id)]
                 if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
+        summaries[-1]["complexity"] = described
+        summaries[-1]["claims"] = ledger.normal_claims(manifest)
+        summaries[-1]["eras"] = ledger.eras_of_row(name, results, eval_ids, counted, specs)
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
@@ -286,7 +293,11 @@ def build(record=False):
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
-                        "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
+                        "counts": bool(specs[eval_id].get("counts", True)), "year": specs[eval_id].get("year"),
+                        "era": ledger.era_of(specs[eval_id].get("year")), "sectors": list(specs[eval_id].get("sectors") or [])}
+                       for eval_id in eval_ids],
+             "eras": [{"name": era[0], "what": era[3]} for era in ledger.ERAS],
+             "badges": ledger.badges(summaries, reference),
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
