@@ -1,0 +1,70 @@
+name: superfluid-vacuum
+version: "0.1"
+kind: continuum
+summary: >
+  Volovik's programme, as reviewed in "Superfluid analogies of cosmological phenomena"
+  (arXiv:gr-qc/0005091v3): the physical vacuum is a quantum liquid, and relativistic quantum field theory,
+  gauge fields and an effective metric emerge at low energy as they do for quasiparticles in superfluid
+  3He-A.  It is an argument by analogy and says so; it states few numbers for the real vacuum.  Two
+  statements can be scored.  (1) Vacuum energy: a self-sustained liquid in equilibrium has zero pressure,
+  so the gravitating vacuum energy is zero, not the zero-point sum, and out of equilibrium or at non-zero
+  temperature it "must be of order of the energy density of matter" (p.11, p.107).  Read as equality in a
+  flat universe this is half the critical density; the review states no spread, so the cell is scored
+  strictly and is an order-of-magnitude statement.  (2) Lorentz invariance holds at low energy and the
+  first correction is quartic, E^2 = c^2 p^2 + gamma p^4, superluminal in 3He-A (pp.79, 89): no lag linear
+  in energy, and a quadratic one of Planck size, nineteen orders below the gamma-ray-burst data.
+  Laboratory Lorentz tests and the Bell tests are those of the emergent relativistic quantum theory
+  (abstract): borrowed from status-quo.  Gravity is out of scope: the effective metric's dynamics in the
+  superfluids reviewed is not Einstein's (pp.12, 107).
+command: [python3, main.py]
+constants: [c, G, hbar, pc, eV]
+parameters:
+  - name: vacuum_to_matter_ratio
+    value: 1
+    status: postulated
+    note: >
+      vacuum energy density over matter energy density today.  The review says "of order" (p.11); one is
+      that statement read literally.  The implementer knew the measured ratio (about 2.2) when typing this.
+  - name: quartic_dispersion_coefficient
+    value: 1
+    status: postulated
+    note: >
+      gamma in E^2 = c^2 p^2 + gamma p^4, in units of c^2 / p_Planck^2.  The review gives gamma for 3He-A
+      quasiparticles (p.89) and none for the real vacuum; one, positive (superluminal, as in 3He-A), is a
+      benchmark.  Any value within many orders of magnitude gives the same verdict.
+observables:
+  cosmo.dark_energy_density:
+    status: postulated
+    stated: false
+    module: modules/vacuum.py
+    from: ["the vacuum is a self-sustained liquid: zero pressure and zero gravitating energy in equilibrium (Eq. 23, p.10; p.11)",
+           "out of equilibrium or at T > 0 the vacuum energy is of the order of the energy density of matter (p.11, p.16, p.107)",
+           "flat universe: vacuum plus matter make up the critical density (ours; the review does not say it)"]
+    note: >
+      vacuum density = matter density = half the critical density at the H0 given.  Implied: the equality
+      and the flatness are ours.  No uncertainty is returned because the review states none.
+  lorentz.photon_time_of_flight:
+    status: postulated
+    stated: false
+    module: modules/vacuum.py
+    from: ["quasiparticle spectrum E^2 = c^2 p^2 + gamma p^4, gamma > 0 (Eq. 260 and p.79; p.89)",
+           "the same form assumed for photons of the real vacuum with the Planck momentum as the scale (ours)",
+           "time of flight in an expanding universe (the eval's Eq. 3, n = 2)"]
+    note: >
+      no term linear in energy; high energies early by (3/2)(E/E_Planck)^2 kappa_2/H0.  Implied: the review
+      never applies the dispersion to photons from gamma-ray bursts.
+claims:
+  ftl: allowed              # "quasiparticles with high enough energy are superluminal" (pp.76-77, 89); low-energy causal horizons can be crossed
+  dimensions: {space: 3, time: 1}
+  entanglement: real        # our reading: the vacuum is a quantum many-body system and relativistic quantum field theory is its low-energy limit (abstract)
+  unseen:
+    - name: the trans-Planckian constituents ("atoms") of the vacuum liquid, and its rest frame
+      share_of_energy_budget: null
+    - name: vacuum energy that responds to matter (zero in equilibrium, of order the matter density otherwise)
+      share_of_energy_budget: 0.5       # the review's "of order the energy density of matter" read as equality in a flat universe
+  untested_predictions:
+    - "The vacuum energy is not a constant: it relaxes toward zero and tracks the matter density (p.11, p.16).  Decided by the dark-energy equation of state against redshift (DESI, Euclid): a tracking density differs from w = -1."
+    - "Dispersion E^2 = c^2 p^2 + gamma p^4 at the Planck scale, superluminal if the real vacuum resembles 3He-A (pp.79, 89).  Decided by time-of-flight of photons at energies a billion times those of Fermi-LAT; out of reach."
+    - "Non-covariant terms suppressed by the Planck energy, among them a graviton mass (p.107).  Decided by gravitational-wave dispersion; no size is stated."
+references:
+  - "G. E. Volovik, Superfluid analogies of cosmological phenomena, Phys. Rep. 351, 195 (2001), arXiv:gr-qc/0005091v3 (~/Uploads/05_arxiv-continuum-analogue-torsion/superfluid-vacuum/src__gr-qc_0005091.pdf): abstract; pp.5, 10-12, 16, 76-79, 89, 107"

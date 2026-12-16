@@ -58,9 +58,10 @@ perfect, mutation detected).
 | row | answer as a fraction of the critical density | strict, 2.7% footing | strict, 1.07% footing | with the row's own stated spread |
 |---|---|---|---|---|
 | causal-sets | 0.225 (median of a zero-mean Gaussian of s.d. 1/3) | FAIL, 41.7 sigma | FAIL, 104 sigma | PASS, 1.1 sigma (spread 0.42 dex; vagueness 44%) |
-| superfluid-vacuum | see theories/superfluid-vacuum/README.md | | | states no spread |
+| superfluid-vacuum | 0.5 ("of order the matter density" read as equality, flat universe; implied) | FAIL, 11.8 sigma | FAIL, 29 sigma | states no spread |
 | vacuum-zero-point-planck-cutoff | 1.4e120 | FAIL, 10363 sigma (120 decades) | not applicable: does not use H0 | states no spread |
 | status-quo | declines: Lambda is an input | | | |
 
-The 1.07% column is computed by hand from the log-residual (0.483 dex for causal-sets, over
-0.00465 dex); the harness prints the 2.7% column.
+The 1.07% column is computed by hand from the log-residual (0.483 dex for causal-sets, 0.137 dex for
+superfluid-vacuum, over 0.00465 dex); the harness prints the 2.7% column.  Rows owned by others that
+answer this eval (the asymmetric-tensor family) report their numbers in their own READMEs.
