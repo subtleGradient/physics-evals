@@ -12,8 +12,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "sdk" / "python"))
 
-from harness import evalspec  # noqa: E402
+from harness import constants, evalspec  # noqa: E402
 
 
 def built(eval_name):
@@ -88,6 +89,61 @@ class View(unittest.TestCase):
                 self.assertIn("file", entry, name)
                 self.assertIsInstance(entry["page"], int, name)
                 self.assertTrue(entry["where"], name)
+
+
+
+class StatusQuoModule(unittest.TestCase):
+    """The status quo's module: which part is its own calculation and which is the printed formula."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = ROOT / "theories" / "status-quo" / "modules" / "muonic_lamb_shift.py"
+        spec = importlib.util.spec_from_file_location("sq_muonic_lamb_shift", path)
+        cls.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.module)
+        fragment = yaml.safe_load((ROOT / "theories/status-quo/observables.d/muonic_lamb_shift.yaml").read_text(encoding="utf-8"))
+
+        class Context:
+            constants = {name: constants.CONSTANTS[name][0] for name in fragment["constants"]}
+            parameters = {entry["name"]: entry["value"] for entry in fragment["parameters"]}
+            outputs, calibration = {}, None
+        cls.ctx, cls.fragment = Context, fragment
+
+    def answer(self, **changes):
+        (case,) = built("muonic-hydrogen-lamb-shift")["cases"]
+        function = self.module.lamb_shift
+        function = getattr(function, "__wrapped__", function)
+        return function(dict(case["inputs"], **changes), self.ctx)
+
+    def test_own_vacuum_polarization_integral_reproduces_the_printed_leading_term(self):
+        c = self.ctx.constants
+        own = self.module.uehling_2p_minus_2s_milli_ev(1, c["m_mu"] / c["m_u"], c["m_p"] / c["m_u"], c)
+        printed = TYPED["theory_coefficients"]["proton_review_2022"]["uehling_milli_ev"]   # 205.0074, review Eq. 38
+        self.assertAlmostEqual(own, printed, delta=1e-4)
+
+    def test_declared_parameters_are_the_typed_coefficients(self):
+        p = self.ctx.parameters
+        for short, nucleus in (("p", "proton"), ("d", "deuteron")):
+            typed = TYPED["theory_coefficients"][nucleus]
+            for key in ("e_qed_milli_ev", "e_qed_error_milli_ev", "c_milli_ev_per_fm2", "e_ns_milli_ev", "e_ns_error_milli_ev"):
+                self.assertEqual(p[f"muonic_{short}_{key}"], typed[key])
+
+    def test_at_the_reference_masses_the_answer_is_the_printed_formula(self):
+        outputs, extra = self.answer()
+        printed = 206.0344 - 5.2259 * 0.8529 ** 2 + 0.0289
+        self.assertAlmostEqual(outputs["lamb_shift_milli_ev"], printed, delta=2e-6)   # the eval's masses are the reference masses to 1e-9
+        self.assertAlmostEqual(extra["sigma"]["lamb_shift_milli_ev"], math.hypot(0.0003, 0.0025))
+
+    def test_it_responds_to_the_radius_and_to_the_lepton_mass(self):
+        base = self.answer()[0]["lamb_shift_milli_ev"]
+        self.assertAlmostEqual(self.answer(nuclear_charge_radius_fm=0.8529 * 1.01)[0]["lamb_shift_milli_ev"] - base,
+                               -5.2259 * 0.8529 ** 2 * (1.01 ** 2 - 1), delta=1e-9)
+        heavier = self.answer(lepton_mass_u=0.1134289257 * 1.01)[0]["lamb_shift_milli_ev"]
+        self.assertGreater(heavier - base, 1.0)      # about 1.5 per cent of 205 meV minus the finite-size change
+        self.assertLess(heavier - base, 4.0)
+
+    def test_the_observable_is_declared_a_lookup(self):
+        self.assertEqual(self.fragment["observables"]["muonic_atom.lamb_shift"]["status"], "lookup")
 
 
 if __name__ == "__main__":
