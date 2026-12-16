@@ -455,7 +455,7 @@ class PageWithDistinct(unittest.TestCase):
     def test_preview_pack_is_shown_and_not_counted(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
         self.assertIn('class="pkh pv"', self.packs)
-        self.assertIn('class="sec">matter and heat<span> · preview, not in the mean</span></th>', self.packs)     # a sector of previews is not one of the sectors of the mean
+        self.assertIn('>matter and heat<span> (preview)</span></th>', self.packs)     # a sector of previews is not one of the sectors of the mean
         self.assertIn('class="sec">gravitation</th>', self.packs)
         self.assertIn('<td class="pk pv" data-v="1"', line_of(self.packs, "status-quo"))
         self.assertIn("not counted: 1 of 1 pass", line_of(self.packs, "status-quo"))

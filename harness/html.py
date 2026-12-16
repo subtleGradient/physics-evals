@@ -1034,7 +1034,8 @@ def pack_table(board, rows, tally):
     own_part = ("the part of it that is the row&#39;s own: from answers by its own code that pass or are only in tension and are not identical to the status quo&#39;s, "
                 "not borrowed and not declared as another row&#39;s physics. For the status quo and its parts: from their passing answers")
     # A sector whose packs are all previews is shown and is not one of the sectors of the mean: its band says so.
-    group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}' + ("" if sector in sectors else '<span> · preview, not in the mean</span>') + "</th>"
+    group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}</th>' if sector in sectors else
+              f'<th colspan="{len(members)}" class="sec pv" title="every pack of this sector is a preview: it is shown and is not one of the {len(sectors)} sectors of the mean">{_esc(sector)}<span> (preview)</span></th>'
               for sector, members in grouped]
     head = ['<th class="name" data-sort="text">theory</th>',
             '<th data-sort="num" title="the headline closeness: the closeness of each sector (its packs pooled, an unanswered eval counting as zero), then the mean over the sectors, so that each area of physics has one vote however many packs it has">closeness, mean<br>over sectors</th>',
@@ -1637,6 +1638,7 @@ table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#ff
 table.summary thead tr.grp th{height:22px;line-height:14px;padding:4px 5px;font-size:11px;font-weight:400;background:#444;border-right:2px solid #fff;overflow:hidden}
 table.summary thead tr.grp th.sec{background:#5b4a1e;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}
 table.summary thead tr.grp th.sec span{text-transform:none;letter-spacing:0}
+table.summary thead tr.grp th.sec.pv{background:#666}
 table.summary thead tr.grp + tr th{top:22px}
 table.summary thead th[data-sort]{cursor:pointer}
 table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
@@ -2176,7 +2178,7 @@ A paler cell with <b style="background:#33415c;color:#fff;padding:0 3px;font-siz
 <p><b>{CLOSENESS_WORDS.split(":", 1)[0]}</b>:{CLOSENESS_WORDS.split(":", 1)[1]}</p>
 <p>In each pack cell the large number is the closeness over the whole pack, an unanswered eval counting as zero, and the colour follows that number. The small lines under it: the firm passes out of the counted evals of the pack;
 <i>+S known beforehand</i>, further passes on evals whose author knew the answer; <i>n out of scope</i>, the evals the theory does not answer; <i>not counted: p of a pass</i>, of the evals of the pack that are shown but not counted the theory answers a and passes p firmly.
-Whether an eval is counted is a decision made in this repository, so both tallies are printed. The packs stand under their sector; the first column is the mean over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
+Whether an eval is counted is a decision made in this repository, so both tallies are printed. The packs stand under their sector; a sector marked “(preview)” has no counted pack yet and is not in the mean. The first column is the mean over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
 is the part that is the row's own: from answers by its own code that are not identical to the status quo's. A high first column with an empty second is agreement with the status quo, not a result.</p>
 </div>
 {pack_table(board, rows, tally)}
