@@ -21,4 +21,7 @@ nobody defends it; it is a row because an eval that cannot rank it below QCD mea
 **What fails.** Everything it answers, by construction: the measured C_A/C_F is 2.2 and the measured
 three-jet fraction falls with energy. It answers nothing else; every other eval is out of scope.
 
-**Borrowed.** Nothing.
+**Borrowed.** `collider.three_jet_energy_sharing`: the quantum has spin 1, so the lowest-order energy
+sharing among three jets is the status quo's, and the row borrows that module
+(`theories/status-quo/modules/qcd_three_jet.py`, declared under `borrows`, `same_physics_as: status-quo`).
+That cell is not something this model adds.

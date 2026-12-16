@@ -37,3 +37,31 @@ are out of sequence); TASSO 1990 (ins282845) has no numbers. Neither is used.
 
 **Who answers.** The status quo and `abelian-gluon-model` (spin-1 gluon, the same lowest-order
 distribution), and the historical row `scalar-gluon-model` (spin-0).
+
+**First run (2026-12-15, after the eval was committed; nothing in the eval was changed afterwards).**
+
+| y23 | measured | spin 1, lowest order | spin 0, lowest order |
+|---|---|---|---|
+| 0.02–0.05 | 0.681 ± 0.010 | 0.649 | 0.497 |
+| 0.05–0.10 | 0.596 ± 0.010 | 0.540 | 0.455 |
+| 0.10–0.15 | 0.500 ± 0.010 | 0.424 | 0.385 |
+| 0.15–0.20 | 0.373 ± 0.010 | 0.322 | 0.306 |
+| 0.20–0.25 | 0.263 ± 0.011 | 0.225 | 0.221 |
+| > 0.25 | 0.142 ± 0.011 | 0.118 | 0.117 |
+
+Nobody passes. The status quo FAILS (chi²/dof 23.7 on the published errors; 7.1 with the uncertainty
+it states for the missing order and hadronisation). The scalar gluon FAILS five times worse
+(chi²/dof 122). So the eval ranks spin 1 above spin 0, mainly in the three lowest ranges, and it shows
+that a lowest-order parton calculation is 5 to 17 % below the data everywhere. The author expected
+the spin-1 rows to pass (they are named under `selected_for`) and was wrong.
+
+A likely reason, found after the run in the table's own columns: for massless jets ⟨x2⟩ + ⟨x3⟩ must
+equal 1 + ⟨y23⟩, but the printed means add up to 1.026, 1.060, 1.108, 1.159, 1.208 and 1.252, which is
+0.01 to 0.03 below what the ranges of y23 allow in the middle ranges. So the measured M23² is not the
+massless-parton quantity (1 − x1)s; it probably includes the masses of the jets, which moves events to
+higher y23 at the same energy sharing. If the same calculation is evaluated at x1 = 2 − ⟨x2⟩ − ⟨x3⟩
+instead of over the range of y23, the spin-1 values are 0.669, 0.565, 0.453, 0.348, 0.253, 0.168:
+closer, still 2 to 9 % low in five ranges. The eval was NOT changed to that form: doing so after a
+failure, with an error model for the new inputs invented on the spot, would be tuning. What would
+settle it is the L3 paper (definitions, level of correction) and a second-order calculation with
+hadronisation, which is what the paper itself compared with.

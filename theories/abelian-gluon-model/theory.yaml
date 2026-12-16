@@ -8,9 +8,17 @@ summary: >
   to show that the gluon carries colour, and it is kept here as a known-wrong row that calibrates the
   jet evals: it predicts no triple-quantum vertex (C_A = 0) and a coupling that grows with energy.
 command: [python3, main.py]
+borrows: [status-quo]
 constants: []
 parameters: []
 observables:
+  collider.three_jet_energy_sharing:
+    status: derived
+    module: modules/three_jet.py
+    same_physics_as: status-quo
+    from: ["P2: the quantum has spin 1", "the lowest-order vector-emission distribution, borrowed from theories/status-quo/modules/qcd_three_jet.py"]
+    approximation: lowest order; massless quarks; partons, not hadrons
+    note: identical to the status quo's answer at this order (the gauge group does not enter a normalised three-jet distribution); no sigma stated
   qcd.colour_factors:
     status: postulated
     module: modules/qcd.py
