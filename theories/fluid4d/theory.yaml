@@ -4,17 +4,60 @@ kind: continuum
 built_here: true
 lineage: [fluid3d-sink, fluid3d-river]
 summary: >
-  The vacuum as one four-dimensional second-gradient fluid: a medium with no
-  reference configuration whose state is its internal metric.  Lovelock's theorem
-  then gives Einstein's equations as its equations of motion; its conserved
-  excitations give a cosmological constant plus pressureless matter; its critical
-  response at low stress gives galactic dynamics with no number per galaxy.
-  Atoms and nuclei are not derived from the medium: they are answered by postulating
-  textbook quantum mechanics at low order (Dirac, Bethe-Welton, Hylleraas) and by
-  borrowing the liquid-drop model; particle physics is out of scope.
-  Built here by invalidation; see README.md.
+  The vacuum as one four-dimensional second-gradient fluid: a medium with no reference configuration whose
+  state is its internal metric.  Lovelock's theorem then gives Einstein's equations as its equations of motion
+  (the gravity cells are general relativity's, run from the status quo's code); its conserved excitation is
+  the one dark component, uniform in cosmology (flat Lambda-CDM's expansion with the same two fitted numbers)
+  and displaced toward visible matter in galaxies by a postulated response law (MOND's function with a0 tied
+  to Lambda).  It is a local classical field theory: it fails the Bell tests, and atoms, nuclei, particles,
+  electromagnetism and bulk matter are out of scope.  Version 0.5 removed every imported quantum and nuclear
+  postulate.  Built here by invalidation; see README.md and docs/KNOBS.md.
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: >
+    our reading of this row's own postulates (README.md); the model was built in this repository and has no
+    other author
+  ftl: forbidden
+  ftl_note: every excitation of the medium travels on one light cone (P2, P4), and no postulate adds an influence outside it
+  dimensions: {space: 3, time: 1}
+  dimensions_note: >
+    "four-dimensional" means spacetime.  P1 postulates that one of the medium's four directions is time-like;
+    static fields therefore spread over spheres in three dimensions and the medium's own static field,
+    gravity, is inverse-square at second-gradient order
+  entanglement: denied
+  entanglement_note: >
+    by construction and not by conviction: P1-P7 are local classical field equations, so correlations
+    between distant results can only come from the fields' common past.  The Bell and GHZ evals of this
+    board refute that, and the row is scored as failing them
+  unseen:
+    - {name: "the medium's conserved excitation, the one dark component (Omega_m fitted, less the baryon density the cosmology evals supply)", share_of_energy_budget: 0.248}
+    - {name: "the medium's equilibrium tension Lambda (1 - Omega_m, fitted)", share_of_energy_budget: 0.705}
+    - {name: "the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum", share_of_energy_budget: null}
+  untested_predictions:
+    - >
+      The dark component is conserved, so a galaxy's halo is gathered from its surroundings: the lensing
+      acceleration relation must fall below the response law beyond a mean radius r_h with
+      r_h * sum(n v_f^2) <= (3/8 pi) Omega_d H0^2 = 140 (km/s)^2/Mpc^2, n and v_f the number density and flat
+      speed of galaxies (derivations/07).  MOND has no such budget and a halo model has its own profile.
+      Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
+    - >
+      a0 is made of Lambda and does not change with redshift (a0 = cH(z)/2 pi would): the baryonic
+      Tully-Fisher zero point at redshift 1 to 2 equals today's.  Decided by rotation curves of
+      high-redshift galaxies with measured gas masses.
+    - >
+      In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1
+      to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07).  Decided by mass
+      profiles of clusters with their gas masses.  Expected to FAIL: MOND-like laws are known to fall short
+      in clusters (literature, from memory; no cluster data on this machine).
+    - >
+      Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50).
+      This is Starobinsky's prediction, not this model's own.  Decided by B-mode polarization of the
+      microwave background at a sensitivity of 0.001; here only an upper limit is scored.
+  untested_note: >
+    Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's
+    expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict.
 references:
   - README.md
+  - docs/KNOBS.md

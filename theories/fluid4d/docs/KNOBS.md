@@ -113,15 +113,17 @@ have. Dropped.
 ### One statement of the dark component (P5 and P6)
 
 At 0.4 the cosmology cells used the medium's excitation as cold dark matter and the galaxy cells
-used a response law with no dark matter: two models sharing a name. At 0.5 both sectors use this:
+used a response law with no dark matter: two models sharing a name. At 0.5 both sectors use the
+statement below. **It is not a derivation.** P6 remains a postulate, and its function ν was chosen
+with galaxy data; the statement only says that P6 is about where the P5 component sits, not a second
+mechanism.
 
 > The only dark component is the medium's conserved excitation (P5). Its mean density is
 > (Ω_m − Ω_b) ρ_crit and dilutes as a⁻³. Where visible matter is in equilibrium the component is
 > displaced toward it, with density ρ_d − mean = ∇·[(ν(g_N/a₀) − 1) **g**_N]/4πG (P6). The extra
 > attraction is the gravity of that density, through Einstein's equations, and nothing else.
 
-P6 is still a postulate: it is now a postulate about where the P5 component sits, not a second
-mechanism. Numbers, from one script, [derivations/07_one_dark_component.py](../derivations/07_one_dark_component.py)
+Numbers, from one script, [derivations/07_one_dark_component.py](../derivations/07_one_dark_component.py)
 (output in 07_output.txt; inputs read from the manifest and from dev data, none typed):
 
 - **The profile it implies.** Around six SPARC galaxies of the dev split (the three largest and the
@@ -131,9 +133,11 @@ mechanism. Numbers, from one script, [derivations/07_one_dark_component.py](../d
   measurement) it is 2.1 times the visible mass inside 1 Mpc and 4.6 times inside 2 Mpc, where the
   cosmic ratio is 5.25: **the law is short in clusters** if they hold about the cosmic share. No cluster
   data are on this machine; this is expected to be a failure.
-- **No second counting.** Poisson's equation with visible matter plus that density returns ν g_N
-  (checked numerically for a sphere to 4 × 10⁻¹⁰). The rotation and lensing cells use ν g_N, so they
-  contain the component's gravity once; there is no separate halo to add. In a disc ν g_N is an
+- **No second counting.** The density is defined as the divergence of (ν − 1)**g**_N, so for a sphere
+  Poisson's equation with visible matter plus that density returns ν g_N by construction; the script
+  checks its own arithmetic on this (4 × 10⁻¹⁰), which is a consistency check of the code and not a
+  result. What it means: the rotation and lensing cells use ν g_N, so they contain the component's
+  gravity once, and there is no separate halo to add. In a disc ν g_N is an
   approximation to the solution of that Poisson equation; the difference is not computed here.
 - **Conservation, and a budget that can fail.** The excess is a divergence, so it leaves the cosmic
   mean untouched: what a halo gains its surroundings lose, and the density cannot fall below zero. A
@@ -192,3 +196,18 @@ the status quo's or a published row's answer**). The last number is the one to w
 | P8, P9, P10 (Dirac, Bethe-Welton, Hylleraas): dropped with their cells | 99,378 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | three textbook postulates, three modules (27,960 bits alone), the 3-bit cutoff charge, a 17-bit grid literal and the constants h, alpha, eV gone. Three counted atomic FAILs (hydrogen levels 80%, helium 57%, term values 74% closeness) become out of scope. The particle pack was already out of scope; its reasons moved to `modules/out_of_scope.py`. The imported share of code rises to 58% because own code fell, not because anything was borrowed. |
 | `matter/*` (the status quo's thermodynamic identities, borrowed): dropped with its cells | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | `status-quo/modules/matter.py` (5,032 bits alone) gone. The two cells it answered were shown, not counted, and identical to the status quo's. The white-dwarf slot and the other bulk-matter observables are declared out of scope with reasons; reasons are kept to one short line each because they are charged as own source. |
 | P5 and P6: one statement of the dark component | 95,714 | 7 (3) | 16 | 30 of 85 | 26 (24 / 2 / **0**) | 0 | no scored value changes. Shown cell added: `dynamics/gw170817-shapiro-delay` PASS (status quo's code). New failure stated with a number: the law gives a cluster 2.1 to 4.6 times its visible mass where the cosmic ratio is 5.25. New prediction that can fail: r_h Σ n v_f² ≤ 140 (km/s)²/Mpc². Not resolved: no dynamics for the component (Known failure 1, reworded). derivations/06 is replaced by derivations/07, which reads its inputs. |
+
+### What the model is on a Bell test
+
+After the cut of P8 to P10 nothing in the model is quantum. P1 to P7 are fields with definite values,
+local partial differential equations with an initial-value problem, and one light cone for every
+excitation. With freely chosen settings that is a local realistic model, and Bell's theorem applies.
+The model has no atoms, photons or detectors with which to say where inside the local bounds it
+lies, so it answers the most favourable local values, which are the row `local-hidden-variables`'s,
+borrowed and declared, and it **fails**: Munich atoms 5.7σ, NIST photons 5.7σ, Innsbruck scan
+χ²/dof 47, the fourth GHZ correlation χ²/dof 9950. The delayed-choice cell (shown, not counted) is
+answered in this directory as a classical wave and fails on the anticorrelation (χ²/dof 26). The
+manifest's claims say `ftl: forbidden`, `entanglement: denied` (by construction, and refuted here).
+Stating this failure costs 13.6 kbit of borrowed code; leaving the cells dark would have been
+cheaper and would have hidden the model's largest failure.
+| the quantum question: decided (a local classical field theory), Bell and GHZ cells answered with the local bounds | 110,026 | 7 (3) | 16 | 34 of 85 | 26 (24 / 2 / **0**) | 4 | `local-hidden-variables/modules/local_realism.py` borrowed (+13,568 bits): four counted FAILs (Munich 5.7σ, NIST 5.7σ, Innsbruck χ²/dof 47, GHZ χ²/dof 9950), all = `local-hidden-variables`. Delayed choice (shown) from this directory's code: FAIL, = `semiclassical-radiation`. `claims:` block added: ftl forbidden, 3 + 1 dimensions, entanglement denied and refuted, unseen 95% of the energy budget, four untested predictions. |
