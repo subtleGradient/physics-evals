@@ -1,16 +1,18 @@
 # Third review, part 1: the new evals and their typed numbers
 
-Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). 2026-12-15, 19:30 to 21:20 PST, while
-the evals were being written. State described: commit 078df17, scoreboard of 20:50 PST (a partial run; the
-full run had not finished). A second reviewer (audit-4, review/REPORT-3-theories.md) has the theories, the
-scoring and the page. Typed numbers: review/typed_numbers_checked.md, section "Session 3".
+Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). 2026-12-15, from 19:30 PST, while the
+evals were being written. State described: commit c835af8 (21:30 PST); status-quo verdicts are those of
+results/status-quo as the full run had left them at that time. A second reviewer (audit-4,
+review/REPORT-3-theories.md) has the theories, the scoring and the page. Typed numbers:
+review/typed_numbers_checked.md, section "Session 3".
 
 ## 1. Summary
 
-**What was read.** Every eval added in the session: 81, of which 36 are counted and 45 are shown and not
+**What was read.** Every eval added in the session: 85, of which 38 are counted and 47 are shown and not
 counted. For each: the typed numbers against their sources; what kind of thing the target is; when the
 error model was written and whether a verdict turns on it; double counting; circularity; who is favoured;
-the selftest; the era tag.
+the selftest; the era tag. Late in the night, on the lead's request, every counted eval of the repository,
+old and new, was scored with three trivial answers (addendum 2).
 
 **What was found.** The builders typed carefully and wrote down their own weaknesses. No typed number was
 found wrong: about 1,250 strings are machine-checked in 30 data directories, eight tables or figures were
@@ -26,22 +28,27 @@ joints:
   was asked nine times under nine labels (finding 11). A pack reached the three counted evals it needs by
   asking one relation twice (finding 23). The column "firm passes" counted cells on evals added by people who
   knew the answer (finding 15).
+- Closeness was not checked against trivial answers. One eval paid 94 % to a two-point extrapolation rule of
+  1903 (finding 24); on another the textbook model scored 19 % and "zero for every nucleus" 15 % (finding 25);
+  and on nine counted evals, old and new, a constant is a firm pass with no handle to tell an asserted
+  constant from a derived one (finding 26).
 
 Each was reported while the work was in flight and was corrected or ruled on the same night (section 4).
 
 **What the board may say after the corrections.** All 29 of the status quo's PASS cells on the new counted
 evals are on evals whose author knew its answer ("selected"). Nothing the status quo gained tonight could have
 come out otherwise on the day the eval was added. What did come out otherwise is in the evals it fails or is
-in tension with: atomic/xray-k-lines and particle/three-jet-rate-running (counted), and, shown and not counted,
-the muonic Lamb shift, the proton radius, Kaufmann, the laboratory values of G, the NIST Bell runs, the
-Zeeman levels, photon attenuation, the wide binaries. At 20:50 fluid4d had 3 new counted passes and
-asymmetric-tensor-fork 6; all are "selected" and all are another row's physics. The fork answered the two evals
-that test its own galactic law near the Sun and fails both (finding 20).
+in tension with: atomic/xray-k-lines, nuclear/alpha-decay-half-lives and particle/three-jet-rate-running
+(counted), and, shown and not counted, the muonic Lamb shift, the proton radius, Kaufmann, the laboratory
+values of G, the NIST Bell runs, the Zeeman levels, photon attenuation, the wide binaries, the nuclear
+magnetic moments. At 20:50 fluid4d had 3 new counted passes and asymmetric-tensor-fork 6; all are "selected"
+and all are another row's physics. The fork answered the two evals that test its own galactic law near the Sun
+and fails both (finding 20).
 
 **Where I was wrong.** Finding 8: I repeated a README's word "tension" for Wien's law at a 5 % error without
-computing it. It is a pass. Corrected there. In two messages I wrote "I read both" of numbers I had at that
-moment only seen in the typed file; I opened the PDFs afterwards and they are right (rows 14, 15 and 18 of
-the typed-number list).
+computing it. It is a pass. In two messages I wrote "I read both" of numbers I had at that moment only seen in
+the typed file; I opened the PDFs afterwards and they are right (rows 14, 15 and 18 of the typed-number
+list). In the message that carried finding 26 I wrote that the dynamics pack has 5 counted evals; it has 7.
 
 ## 2. What I would not trust yet
 
@@ -49,66 +56,69 @@ the typed-number list).
    "selected". They show that the implementation reproduces textbook results; they could not have failed on
    the day they were added. The page must print them apart (it now does: N (+S selected)), and no sentence
    should add them to the 30 firm passes of the last session.
-2. **The counted evals whose error model is the builder's and not a published one.** They are tests at the
+2. **A pass on an eval that a constant passes.** Addendum 2: on nine counted evals (four of the seven in
+   dynamics, three of the seven in lorentz, and quantum/millikan-charge-quantization and
+   galaxies/slacs-light-vs-matter) answering zero, or one, is a firm pass, and the eval has no handle that
+   tells an asserted constant from a derived one. Seventeen to twenty-three rows pass each of the older ones.
+   Such a pass says "this row predicts no effect". Until the page prints them apart, the dynamics and lorentz
+   columns overstate every row that contains general relativity or simply says nothing happens.
+3. **Closeness, wherever a trivial answer scores high.** The table of addendum 2 gives, for every counted
+   eval, what zero, the centre of the prior and an input handed back score. Eight evals give a trivial answer
+   more than half the status quo's closeness without a pass. A row's closeness on an eval should be read
+   against that column.
+4. **The counted evals whose error model is the builder's and not a published one.** They are tests at the
    precision the builder assigned, by a rule stated beforehand, and in every one the rival row fails by a
    wide margin, but the status quo's pass says little:
    mechanics/hist-kepler-third-law, hist-moon-test, hist-jupiter-oblateness;
    electromagnetism/hist-cathode-ray-rigidity, hist-light-speed-from-units, sagnac-earth-rotation (the error
-   is the residual), barnett (its 1915 case), fizeau-drag (in part);
+   is the residual), barnett (its 1915 case), fizeau-drag (in part; "half drag" also passes it);
    thermal/radiation-constants-to-electron-charge, hist-brownian-charge-per-mol;
    quantum/franck-hertz, stern-gerlach (the beam count), millikan-charge-quantization, photoelectric-h (Table
    II), ghz-mermin and bell-chsh (the added term for the source);
    nuclear/gamma-spectrum-features (the builder's own reduction of raw spectra);
    dynamics/solar-system-perihelion-residuals (intervals read as standard deviations; scored as a band).
-3. **"Fixed before any theory was run" for 44 of the 81 evals, 23 of the 36 counted.** The commit that adds
-   the eval also touches theories/, so git cannot show the order; it rests on the builder's statement. The
-   23 counted ones: electromagnetism barnett, charge-neutrality, faraday-rotation, fizeau-drag,
-   hist-light-speed-from-units, sagnac-earth-rotation; matter/triboelectric-polymers; mechanics
-   hist-kepler-third-law, hist-moon-test; particle colour-factors, exotic-hadrons, lepton-pairs-above-z,
-   muon-anomaly, tau-polarisation, three-jet-rate-running; quantum bell-chsh, bell-human-choices, franck-hertz,
-   ghz-mermin, photoelectric-h, quantum-hall, quantum-hall-universality, stern-gerlach. Where it was checkable
-   it did not always hold (findings 1, 2; bell-chsh's README says one answer was computed first). The evals
-   added after 20:00 PST have separate red commits. Script: review/eval_history.py.
-4. **The new packs as packs.** quantum (9 counted), electromagnetism (7) and mechanics (3) enter the means.
+5. **"Fixed before any theory was run" for 44 of the 85 evals, 23 of the 38 counted.** The commit that
+   adds the eval also touches theories/, so git cannot show the order; it rests on the builder's statement.
+   The 23 counted ones: electromagnetism/barnett, electromagnetism/charge-neutrality, electromagnetism/faraday-rotation, electromagnetism/fizeau-drag, electromagnetism/hist-light-speed-from-units, electromagnetism/sagnac-earth-rotation, matter/triboelectric-polymers, mechanics/hist-kepler-third-law, mechanics/hist-moon-test, particle/colour-factors, particle/exotic-hadrons, particle/lepton-pairs-above-z, particle/muon-anomaly, particle/tau-polarisation, particle/three-jet-rate-running, quantum/bell-chsh, quantum/bell-human-choices, quantum/franck-hertz, quantum/ghz-mermin, quantum/photoelectric-h, quantum/quantum-hall-universality, quantum/quantum-hall, quantum/stern-gerlach.
+   Where it was checkable it did not always hold (findings 1, 2; bell-chsh's README says one answer was
+   computed first). The evals added after 20:00 PST have separate red commits. Script: review/eval_history.py.
+6. **The new packs as packs.** quantum (9 counted), electromagnetism (7) and mechanics (3) enter the means.
    In each, every pass of the status quo is "selected", and its failures in the same subjects are among the
    evals shown and not counted (section 3). mechanics became a counted pack at 20:26 on its third eval, one
    number whose answer depends on a postulated interior of Jupiter. thermal (2 counted), matter (2 counted,
    nobody answers) and devices (none counted) are previews: thermal because its third eval asked the second
    one's question; devices because its errors are rounding steps or scatter about the law under test; matter
    because no row computes a contact charge and the optical evals use tabulated constants.
-5. **Eleven counted evals are one number.** dynamics/solar-system-quadrupole,
-   electromagnetism/charge-neutrality and sagnac-earth-rotation, mechanics/hist-jupiter-oblateness and
-   hist-moon-test, particle/muon-anomaly, quantum/franck-hertz, quantum-hall and quantum-hall-universality,
-   thermal/hist-brownian-charge-per-mol and radiation-constants-to-electron-charge. For three of them (franck-hertz,
-   hist-moon-test, radiation-constants) a blind draw from the prior is not a FAIL 2 to 3.5 % of the time, and
-   their READMEs now say so.
-6. **Evals where the answer is the input.** electromagnetism/hist-light-speed-from-units,
+7. **11 counted evals are one number.** dynamics/solar-system-quadrupole, electromagnetism/charge-neutrality, electromagnetism/sagnac-earth-rotation, mechanics/hist-jupiter-oblateness, mechanics/hist-moon-test, particle/muon-anomaly, quantum/franck-hertz, quantum/quantum-hall-universality, quantum/quantum-hall, thermal/hist-brownian-charge-per-mol, thermal/radiation-constants-to-electron-charge.
+   For three of them (franck-hertz, hist-moon-test, radiation-constants) a blind draw from the prior is not a
+   FAIL 2 to 3.5 % of the time, and their READMEs now say so.
+8. **Evals where the answer is the input.** electromagnetism/hist-light-speed-from-units,
    thermal/hist-brownian-charge-per-mol, quantum/bell-human-choices, and the Munich cases of quantum/bell-chsh.
    A row that returns what it is given passes. They test an equality between two measurements, which is real
    physics, but they cannot tell a derivation from an assertion.
-7. **Targets that are fits or reductions, not measurements.** particle/colour-factors (parameters of a gauge
+9. **Targets that are fits or reductions, not measurements.** particle/colour-factors (parameters of a gauge
    theory), particle/tau-polarisation (hemisphere means rebuilt from fitted asymmetries; the pooled pass hides
    3.2 sigma on the three precise experiments), cosmology/supernova-time-dilation (one fitted exponent, plus 35
    measured rates), dynamics/solar-system-quadrupole and -perihelion-residuals (parameters fitted inside a
    general-relativistic ephemeris). Each eval says so. And particle/muon-anomaly: the status quo's answer is
    typed from the 2025 white paper with the lattice value; the data-driven value fails.
-8. **The sorting of finding 5.** On the new evals the status quo passes 29 of the 31 counted ones it answers
-   and 27 of the 41 shown ones. Every uncounted eval has a stated reason and I accept them one by one. The
-   pattern remains, and a reader who sees only pack percentages does not see it.
-9. **Typed numbers read by the typist and a script only.** Rows 26 to 29 of the typed-number list: the Planck,
-   Maxwell, Millikan and Thomson (cathode rays) numbers, the two patents, Pierce's Table XII, the glueball
-   masses, the muon g-2 pieces, the quantum-gravity claims. The checker proves the string is in the source,
-   not that it is the right quantity.
-10. **Anything quoted from the board before the full run finishes.** My tallies are from the partial
-    scoreboard of 20:50 PST.
+10. **The sorting of finding 5.** On the new evals the status quo passes 29 of the 32 counted ones it answers
+    and 27 of the 43 shown ones. Every uncounted eval has a stated reason and I accept them one by one. The
+    pattern remains, and a reader who sees only pack percentages does not see it.
+11. **Typed numbers read by the typist and a script only.** Rows 26 to 29 of the typed-number list: the Planck,
+    Maxwell, Millikan and Thomson (cathode rays) numbers, the two patents, Pierce's Table XII, the glueball
+    masses, the muon g-2 pieces, the quantum-gravity claims. The checker proves the string is in the source,
+    not that it is the right quantity.
+12. **Anything quoted from the board before the full run finishes.** My tallies are from result files written
+    during the run.
 
-## 3. Counted and shown, by pack, at 078df17
+## 3. Counted and shown, by pack, at c835af8
 
-New evals only. "Answered" leaves out the evals the status quo declines.
+New evals only. "Answered" leaves out the evals the status quo declines or has not yet been run on.
 
 | pack | new evals: counted / shown | status quo on the counted: PASS of answered | status quo on the shown: PASS of answered |
 |---|---|---|---|
-| atomic | 1 / 3 | 0 of 1 (xray-k-lines: fail) | 1 of 3 (muonic-lamb-shift: tension; proton-radius: fail) |
+| atomic | 2 / 4 | 0 of 1 (xray-k-lines: fail) | 1 of 4 (muonic-lamb-shift: tension; proton-radius: fail; sodium-series-terms: fail) |
 | cosmology | 1 / 2 | 1 of 1 | 0 of 1 (tolman-surface-brightness: fail) |
 | devices (preview) | 0 / 4 | none counted | 3 of 4 (hist-coupled-circuit-wavelengths: fail) |
 | dynamics | 2 / 1 | 2 of 2 | 1 of 1 |
@@ -118,16 +128,16 @@ New evals only. "Answered" leaves out the evals the status quo declines.
 | lorentz | 1 / 0 | 1 of 1 | none |
 | matter (preview) | 2 / 2 | 0 of 0 | 1 of 1 |
 | mechanics | 3 / 5 | 3 of 3 | 2 of 5 (boys-1895: fail; newtonian-constant: fail; pipe-friction-oregon: fail) |
-| nuclear | 2 / 0 | 1 of 1 | none |
+| nuclear | 3 / 1 | 1 of 2 (alpha-decay-half-lives: fail) | 0 of 1 (magnetic-moments-odd-a: fail) |
 | particle | 6 / 5 | 4 of 5 (three-jet-rate-running: tension) | 4 of 4 |
 | quantum | 9 / 14 | 9 of 9 | 9 of 13 (bell-nist-raw: fail; double-slit-electrons: tension; photon-attenuation: fail; zeeman-lande-g: fail) |
 | thermal (preview) | 2 / 4 | 2 of 2 | 3 of 4 (hist-mechanical-equivalent: tension) |
-| all | 36 / 45 | 29 of 31 | 27 of 41 |
+| all | 38 / 47 | 29 of 32 | 27 of 43 |
 
 Old evals changed tonight: dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration went
-from counted to shown (finding 17). No other old eval changed except for its era tag and note (checked with git diff
-against 3d709f0), and no build.py of an old eval changed. harness/scoring.py, evalspec.py and selftest.py are unchanged since
-3d709f0; the changes to the scoreboard code are audit-4's part.
+from counted to shown (finding 17). No other old eval changed except for its era tag and note (checked with
+git diff against 3d709f0), and no build.py of an old eval changed. harness/scoring.py, evalspec.py and
+selftest.py are unchanged since 3d709f0; the changes to the scoreboard code are audit-4's part.
 
 ## 4. Findings that were accepted, and what was done
 
@@ -156,9 +166,12 @@ against 3d709f0), and no build.py of an old eval changed. harness/scoring.py, ev
 | 21 | thermal/hist-latent-heat-steam counted on an unstated choice of calorie | not counted (fb94cce) |
 | 22 | mechanics/hist-jupiter-oblateness: three notes | in its README (ea30a5b); counted |
 | 23 | thermal reached three counted evals by asking one relation twice | hist-ion-diffusion-charge not counted (332592a); the pack stays a preview |
+| 24 | atomic/sodium-series-terms: the two given members carry the answer (Ritz's rule scores 94 %) | not counted, the table in its README; replaced by atomic/sodium-valence-levels, which gives no neighbour (d606935) |
+| 25 | nuclear/magnetic-moments-odd-a: closeness does not separate the textbook model from a constant | not counted, the table in its README; "Score the trivial answers first" is now a rule in docs/PROCESS.md |
+| 26 | a trivial answer is a firm pass on 18 counted evals, 9 of them without a handle | sent 21:27; display to be decided by the lead before the board is final |
 
-Not accepted or not acted on: none. Two were answered rather than changed (7: the cases stay three, with the
-chain stated; 5: the sorting stands, displayed).
+Not accepted: none. Two were answered rather than changed (7: the cases stay three, with the chain stated;
+5: the sorting stands, displayed).
 
 ## 5. Every eval of the session, one line each
 
@@ -169,10 +182,12 @@ not, so the order is on record).
 
 | eval | counted | status quo | red commit without a theory | verdict of this review |
 |---|---|---|---|---|
+| sodium-valence-levels | yes | not run yet | yes | Sound. The replacement for sodium-series-terms: no neighbour is given. Trivial answers: hydrogen with sodium's labels 30 %, the centre of the prior 8 %; three typed quantum defects would reach 58 % and must be charged as fitted. |
 | xray-k-lines | yes | FAIL | yes | Sound. NIST direct measurements read by script (column checked), published errors. Every row fails at parts in a million; that measures the implementations. |
 | deuteron-radius | no | PASS | no | Radii by method, a view of the same comparison as the muonic Lamb shift. Fine as shown. |
 | muonic-lamb-shift | no | TENSION | no | Finding 1. Six cases stand; the status quo is in tension (4.8 sigma against the Mainz radius). The verdict depends on which electron-based radius is asked, so it is rightly not counted. |
 | proton-radius | no | FAIL | no | The record of the electron-based radii that disagree. Fine as shown. |
+| sodium-series-terms | no | FAIL | yes | Finding 24. The two given members carry the answer to a part in ten thousand or better; an extrapolation test. Shown. |
 
 **cosmology**
 
@@ -258,8 +273,10 @@ not, so the order is on record).
 
 | eval | counted | status quo | red commit without a theory | verdict of this review |
 |---|---|---|---|---|
+| alpha-decay-half-lives | yes | FAIL | yes | Sound. 133 emitters read by script, published errors, stated selection; closeness separates a constant (4 %) from Gamow (48 %) from a fit (60 %). |
 | gamma-lines | yes | declines | yes | ENSDF evaluated energies; nobody answers. One of 59 cases is also a case of nuclear/excitation-energies. |
 | gamma-spectrum-features | yes | PASS | yes | The builder's own reduction of raw spectra, with search windows centred on the status quo's answers (selected). Careful; chi-squared 0.16 per degree of freedom examined in the README. |
+| magnetic-moments-odd-a | no | FAIL | yes | Finding 25. Closeness does not separate the single-particle model (19 %) from zero (15 %). Shown. |
 
 **particle**
 
@@ -328,7 +345,7 @@ pages) and whether a number is a value or a limit.
 
 ## 7. The record of the night
 
-The batches below are as they were written, with the state of each finding in its heading.
+The batches and addenda below are as they were written, with the state of each finding in its heading.
 
 ## Batch 1 (19:30 to 19:40 PST): 50 new evals read
 
@@ -709,7 +726,7 @@ thermal/hist-mechanical-equivalent, thermal/hist-steam-specific-heat.
 
 ## Addendum 1 (21:21 to 21:30 PST): two late evals
 
-### 24. atomic/sodium-series-terms: the question hands over most of the answer. OPEN (sent 21:24)
+### 24. atomic/sodium-series-terms: the question hands over most of the answer. FIXED (shown, not counted; replaced by atomic/sodium-valence-levels, d606935)
 
 pk-atomic2, red commit 4535df8, counted, selected_for empty. Each of 33 cases gives the measured binding
 energies of the two lower members of a series of sodium and asks for the next. I scored three recipes with
@@ -740,7 +757,7 @@ rms); four coefficients fitted on the dev split 60 % (0.33 dex on the holdout). 
 coefficients must show as in-sample. By the rule for era tags it is "einstein" (1928), as the eval's own note
 says.
 
-### 25. nuclear/magnetic-moments-odd-a: its closeness does not separate the textbook model from a constant. OPEN (sent 21:25)
+### 25. nuclear/magnetic-moments-odd-a: its closeness does not separate the textbook model from a constant. FIXED (shown, not counted; the table is in its README)
 
 pk-nuclear2, red commit f23cef9, counted, 549 cases, strict verdict expected to FAIL for every row, so that
 closeness is all the eval contributes. Scored by me before any row answered (review/r3e_schmidt.py):
@@ -894,3 +911,11 @@ print the best trivial closeness beside a row's.
 | thermal/hist-brownian-charge-per-mol (preview pack) | PASS 100 % | FAIL -37 % | TENSION 70 % | PASS 100 % [electrolysis_charge_per_mol_esu, same unit] |
 | thermal/radiation-constants-to-electron-charge (preview pack) | PASS 100 % | FAIL -34 % | FAIL 3 % | FAIL -34 % [faraday_constant_emu_mol] |
 
+
+### Counted, read, sound: atomic/sodium-valence-levels (21:28)
+
+pk-atomic2, red commit d606935. The repair of finding 24: 46 levels asked from the atom alone, no neighbour
+given; the NIST file is counted once, here. Trivial answers scored before any row (review/r3e_sodium_valence.py):
+the centre of the prior 8 %; hydrogen with sodium's labels 30 % (283 of 930 bits); Rydberg with three
+remembered quantum defects 58 %. So the eval ranks. A row with hydrogen levels gets the 30 % for nothing, and a
+row that types quantum defects is fitting three numbers to this eval.
