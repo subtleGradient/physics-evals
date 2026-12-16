@@ -18,5 +18,6 @@ eval that uses a new observable.
 | nuclear | [nuclear/OBSERVABLES.md](nuclear/OBSERVABLES.md) | binding energies, radii, separation energies, nucleon scattering |
 | particle | [particle/OBSERVABLES.md](particle/OBSERVABLES.md) | cross sections, the running coupling, electroweak relations |
 | matter | [matter/OBSERVABLES.md](matter/OBSERVABLES.md) | ordinary matter in bulk: phase coexistence and sound in a fluid from its measured thermodynamic response; the shear relaxation of viscous liquids; a vortex pair in a trapped superfluid |
+| cross | [cross/OBSERVABLES.md](cross/OBSERVABLES.md) | questions that need two sectors in one calculation: the radius of a white dwarf from its mass (a slot; no data yet) |
 
 `./pe list` prints every eval with its observable.
