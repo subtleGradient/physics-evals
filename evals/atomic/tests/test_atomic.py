@@ -100,8 +100,20 @@ class ForbiddenConstants(unittest.TestCase):
     def test_a_theory_that_consumed_alpha_and_claimed_it_would_be_refused(self):
         claimed = dict(theory_module.load_manifest("asymmetric-tensor"))
         claimed["observables"] = dict(claimed["observables"], **{"constants.alpha": {"status": "postulated"}})
+        # Declared in the same fragment as the constant it reads: refused, as before.
+        claimed["_fragment_constants"] = dict(claimed.get("_fragment_constants", {}), **{"constants.alpha": ["alpha"]})
         result, _ = run.run_cell(claimed, self.alpha, process_factory=lambda: Refuses(0.0))
         self.assertIn("alpha", result["circular"])
+
+    def test_a_constant_read_by_another_module_is_withheld_not_refused(self):
+        # Third session: a theory that reads the measured constant in one module and is asked to predict it by
+        # another is run with the constant withheld for this eval (harness/run.py), and the cell says so.
+        claimed = dict(theory_module.load_manifest("asymmetric-tensor"))
+        claimed["observables"] = dict(claimed["observables"], **{"constants.alpha": {"status": "postulated"}})
+        claimed["_fragment_constants"] = dict(claimed.get("_fragment_constants", {}), **{"constants.alpha": []})
+        result, _ = run.run_cell(claimed, self.alpha, process_factory=lambda: Answers(0.0), probes=False)
+        self.assertFalse(result.get("circular"))
+        self.assertEqual(result.get("withheld_constants"), ["alpha"])
 
     def test_mass_ratio_forbids_the_proton_mass(self):
         ratio = evalspec.load("atomic/proton-electron-mass-ratio")
