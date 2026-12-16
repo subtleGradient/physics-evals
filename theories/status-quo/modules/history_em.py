@@ -13,6 +13,12 @@ through any closed surface equals the charge inside over epsilon_0.  For a point
 field is radial and the same in all directions, so E times the area of a sphere of radius r is
 constant.  In d dimensions of space that area grows as r^(d-1); the field, and the force on a
 second charge, fall as r^-(d-1).  Written as r^-(2+q), q = d - 3.
+
+Ratio of the units.  The force between two charges at rest is q q' / (4 pi epsilon_0 r^2); the force
+per length between two parallel currents is mu_0 I I' / (2 pi r).  A charge measured in the unit
+defined by the first law and in the unit defined by the second (as current times time) gives two
+numbers whose ratio is 1 / sqrt(epsilon_0 mu_0), a velocity.  The wave equation above has the same
+1 / (epsilon_0 mu_0): the waves travel at the ratio of the units.  Light is such a wave.
 """
 from pe_theory import Abstain, observable
 
@@ -27,3 +33,8 @@ def propagation_delay(inputs, ctx):
 @observable("em.force_law_exponent")
 def force_law_exponent(inputs, ctx):
     return {"exponent_excess": inputs["space_dimensions"] - 3.0}
+
+
+@observable("em.light_speed_from_units_ratio")
+def light_speed_from_units_ratio(inputs, ctx):
+    return {"light_speed_m_s": [float(v) for v in inputs["units_ratio_m_s"]]}

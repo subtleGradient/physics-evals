@@ -25,6 +25,13 @@ observables:
     module: modules/electrodynamics.py
     from: ["forces between electric particles act at a distance without delay (Weber's fundamental law)"]
     note: zero at every distance, in air as in empty space
+  em.light_speed_from_units_ratio:
+    status: derived
+    module: modules/electrodynamics.py
+    note: >
+      abstains.  The ratio of the units is a constant of Weber's force law (his own constant is larger by the square
+      root of two), and waves of current on a wire travel at it (Kirchhoff 1857); but the theory contains no light,
+      and that the two speeds agree is, in it, a coincidence without a reason.
 references:
   - "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Part IV, chapter XXIII, 'Theories of action at a distance' (Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt)"
   - "H. Hertz, Electric Waves (1893), Introduction and paper VII (Uploads/21_archive-org-history-of-physics-computing/1893_Hertz_electric-waves_ocr.txt)"

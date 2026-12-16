@@ -11,6 +11,9 @@ that is asked on this board, because on all of it the theory agrees with Maxwell
 **What it predicts here.** `electromagnetism/hertz-wave-speed-air`: no delay. Hertz measured a delay of the
 order of the light-travel time; the row fails by 4.8 sigma of a generous error.
 
+`electromagnetism/units-ratio-light-speed`: no answer. The theory has the velocity (it is a constant of the force
+law) and no light for it to be the speed of.
+
 **Scope.** Everything else on the board is out of scope: the theory has no light, no radiation and no field
 energy. Helmholtz's family of theories, which interpolates between this one and Maxwell's through the
 polarizability of the ether, is not implemented.

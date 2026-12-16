@@ -109,3 +109,20 @@ and are listed by `./pe list`. Years come from the citations inside each `eval.y
 | particle/top-mass | 2025 | 1975 to today | particle | PDG 2025 update |
 | particle/total-cross-section-pp | 2022 | 1975 to today | particle | PDG 2022 compilation |
 | particle/w-mass | 2025 | 1975 to today | particle | PDG 2025 update |
+
+## Added from the history-of-physics books (2026-12-16)
+
+The first evals on the board from before 1975. Years are those printed in the sources (see each eval's data file).
+
+| eval | year | era | sectors | why this year, why these sectors |
+|---|---|---|---|---|
+| mechanics/principia-third-law | 1726 | before 1800 | gravity | the tables of the third edition of the Principia (observations from Kepler's to Pound's of 1719) |
+| mechanics/moon-test | 1726 | before 1800 | gravity | the numbers of Book III, Prop. IV as printed in the third edition |
+| mechanics/sound-speed-air | 1726 | before 1800 | thermal | the measured speed as printed in the third edition; the missing factor in Newton's calculation is the ratio of heat capacities |
+| electromagnetism/inverse-square-cavendish-1773 | 1773 | before 1800 | electromagnetism | Cavendish's experiment, dated 1773 in Maxwell's Treatise (Art. 74 a) |
+| electromagnetism/units-ratio-light-speed | 1869 | 1800-1899 | electromagnetism | the latest of the three electrical determinations (Thomson, B.A. Report 1869); in 1869 it joined electricity and optics, which are one sector in this list |
+| electromagnetism/inverse-square-maxwell-1879 | 1879 | 1800-1899 | electromagnetism | reported as recent in the Cavendish volume of 1879 |
+| electromagnetism/hertz-wave-speed-air | 1888 | 1800-1899 | electromagnetism | Hertz's paper of 1888 |
+| electromagnetism/blackbody-radiation-constants | 1912 | 1900-1929 | thermal, quantum, electromagnetism | the latest determination scored (Westphal, November 1912); heat, light and the quantum in one formula |
+
+Evals added by other helpers in the same session carry their own keys and are not listed here.
