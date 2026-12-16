@@ -1,9 +1,14 @@
 # evals/matter — ordinary matter in bulk (a preview: shown, not counted)
 
-**Status.** All three evals of this pack are marked `counts: false`. The pack is drawn on the board and
-moves no total and no theory's unified closeness. It becomes a counted pack when it holds evals on
-measured data with error models that were not set by someone who had seen the answer; the last section
-says which data that takes.
+**Status.** The pack holds eight evals. Two are counted, the triboelectric ones (measured charges with
+published standard deviations); the other six are marked `counts: false`, each for the reason in the last
+column of the table. A pack enters the means with three counted evals, so the pack is still a preview: it
+is drawn on the board and moves no total and no theory's unified closeness. It becomes a counted pack with
+one more eval on measured data whose error model was not set by someone who had seen the answer; the last
+section says which data that takes. (`bec-vortex-dipole` has two measured numbers with published errors
+and is held back by its own note only because the pack was a preview when it was written; whether it now
+counts, which would bring the pack into the means, is a decision for the integration and was not taken
+here.) The standings table below covers the first three evals; the others' results are in their READMEs.
 
 Every other pack asks about fundamental physics. This one asks about a kettle and a jar of oil: matter
 in bulk, where the working theory is classical thermodynamics and the mechanics of continua, and where
@@ -16,6 +21,11 @@ has no answer.
 | [glass-maxwell-loss-peak](glass-maxwell-loss-peak/README.md) | `viscoelastic.shear_loss_peak` | measured shear spectra of four glass-forming liquids (Roskilde, 2012 and 2021) | 4 liquids, 42 temperatures (+2 off-grid) | no (measured; error model set after seeing the data) |
 | [water-clausius-clapeyron](water-clausius-clapeyron/README.md) | `phase.coexistence_slope` | NIST WebBook, water on the saturation line, 278 K to 638 K | 37 (+4) | no (table obeys the identity by construction) |
 | [water-sound-speed](water-sound-speed/README.md) | `fluid.sound_speed` | NIST WebBook, water at 0.1 MPa, liquid and steam, 290 K to 590 K | 30 (+4) | no (the same) |
+| [kramers-kronig](kramers-kronig/README.md) | `optics.index_from_absorption` | n and k of eleven metals and eight semiconductors (Johnson and Christy; Aspnes and Studna), as tabulated in a database | 19 materials, 649 values (+2) | no (the tables carry no uncertainties; the error model is the eval author's) |
+| [drude-metals](drude-metals/README.md) | `optics.metal_index_extrapolation` | n and k of ten metals from the far infrared to the visible (Ordal et al. compilations) | 30 (ten metals, three bands; 726 values) (+1) | no (compiled tables without published errors; the error model is the eval author's) |
+| [triboelectric-series](triboelectric-series/README.md) | `triboelectric.charge_density` | Zou et al. 2020: charge left on 27 inorganic solids by contact with liquid mercury, standard deviations published | 27 (+2), 30 % held out | **yes** (the answer of `work-function-rule` was known: its cell is `selected`) |
+| [triboelectric-polymers](triboelectric-polymers/README.md) | `triboelectric.charge_density` | Zou et al. 2019: charge left on 50 polymers, rubbers and other everyday sheets by contact with liquid mercury, standard deviations published | 50 (+3) | **yes** |
+| [bec-vortex-dipole](bec-vortex-dipole/README.md) | `superfluid.vortex_dipole` | Middelkamp et al. 2011, Freilich et al. 2010: rest separation and oscillation frequency of a vortex dipole in a rubidium-87 condensate | 1 (+4) | no (two measured numbers with published errors; held back by its author until the pack has three such evals) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 
@@ -53,7 +63,9 @@ weighs as much as any other in a theory's average. So it is shown and not summed
 
 ## Known weaknesses of the pack
 
-- One eval on measured data, four liquids, one laboratory, and an error model that is not published.
+- Two counted evals, both from one laboratory's contact-charging method (Zou et al.); one more is needed
+  before the pack enters the means. The glass eval has four liquids, one laboratory, and an error model
+  that is not published.
 - The two water evals cannot fail thermodynamics (see above).
 - Nothing here tests transport (viscosity, heat conduction), surfaces, solids or cavitation, although
   the tables carry viscosity, thermal conductivity and surface tension and the uploads hold cavitation
