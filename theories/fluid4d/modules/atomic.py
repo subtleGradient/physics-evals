@@ -31,9 +31,10 @@ and shakes the electron through <dr^2> = (2 alpha / pi) (hbar / m c)^2 ln(omega_
 
 zero for l > 0.  The lower cutoff is computed (fluctuations.py: Bethe's mean excitation energy).  The
 upper cutoff is CHOSEN: omega_max = m c^2 / hbar, Bethe's choice of 1947; the argument fixes it only to
-a factor of order one, and a factor 2 moves the shift by (4/3) ln 2 of the unit below.  That, and what
-the argument leaves out (vacuum polarization, the anomalous magnetic moment, both QED's), is the
-stated uncertainty.
+a factor of order one, and a factor 2 moves the shift by (4/3) ln 2 of the unit alpha (Z alpha)^4 mu c^2 / (pi n^3).  That
+freedom, which is intrinsic to P9, is the stated uncertainty of an s level, and the only one.  What
+P8 and P9 do not contain (vacuum polarization, the anomalous magnetic moment, retardation recoil: all
+QED's) is not covered by any stated uncertainty: where it matters the answer is simply wrong by it.
 
 P10 (postulated): two electrons, see twoelectron.py.
 """
@@ -82,17 +83,14 @@ def binding(inputs, ctx, n, l, j):
     # (M + m) - sqrt(M^2 + m^2 + 2 M m f) in units of m, written without cancellation; 1 - ratio = m / (M + m)
     value = 2.0 * ratio * free / (1.0 + math.sqrt(1.0 - 2.0 * ratio * (1.0 - ratio) * free))
     unit = fluctuation_unit(z_alpha, alpha, n, ratio)
+    sigma = 0.0
     if l == 0:
-        # P9.  The upper cutoff is known to a factor 2: (4/3) ln 2 of the unit.  Left out: vacuum polarization
-        # and the anomalous moment, each a pure number of order one half times the unit (no logarithm).
+        # P9.  The stated uncertainty is what P9 itself leaves open and nothing else: its upper cutoff is fixed
+        # only to a factor of about 2, i.e. (4/3) ln 2 of the unit.  What P8-P9 do not contain (vacuum
+        # polarization, the anomalous moment, retardation recoil: QED's) is NOT covered by it.
         value -= 4.0 / 3.0 * unit * fluctuations.log_frequency_ratio(z_alpha, n, ratio)
         value -= 2.0 / 3.0 * z_alpha ** 4 * ratio ** 3 / n ** 3 * nuclear_radius(inputs, ctx) ** 2
-        sigma = unit * math.hypot(4.0 / 3.0 * math.log(2.0), 1.0 / 2.0)
-    else:
-        # the anomalous magnetic moment changes the spin-orbit energy by alpha / 2 pi of itself: QED's, not computed
-        sigma = unit / (4.0 * l * (l + 1))
-    # two-body terms beyond the invariant mass (retardation), of order (Z alpha)^5 m/M, not computed
-    sigma = math.hypot(sigma, z_alpha ** 5 * ratio * (1.0 - ratio) / n ** 3)
+        sigma = 4.0 / 3.0 * math.log(2.0) * unit
     return value, sigma
 
 
@@ -123,11 +121,13 @@ def ionization_energy(inputs, ctx):
         except ValueError as reason:
             raise Abstain(str(reason))
         ratio = reduced_mass_ratio(inputs, ctx)
-        # P10 is non-relativistic: relativistic (Breit-Pauli) and radiative terms, (Z alpha)^2 of the energy, are
-        # not in the postulate and are stated as the uncertainty, not computed.
-        relative = (inputs["nuclear_charge"] * alpha) ** 2
+        # P10 is non-relativistic.  Relativistic (Breit-Pauli) and radiative terms, (Z alpha)^2 of the energy, are
+        # not in the postulate: they are neither computed nor covered by the stated uncertainty, which holds only
+        # what P10's own content leaves uncomputed here (basis size, the order of perturbation theory, and the
+        # correlated motion of the nucleus where the method does not give it).
+        relative = 0.0
         if momenta is None:
-            relative = math.hypot(relative, 1.0 - ratio)      # correlated motion of the nucleus not computed by this method
+            relative = 1.0 - ratio                            # correlated motion of the nucleus not computed by this method
         else:
             hartree -= (1.0 - ratio) * momenta                # correlated motion of the nucleus: (mu / M) <p1.p2>
         value = ratio * alpha ** 2 * hartree

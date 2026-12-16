@@ -22,9 +22,10 @@ observables:
     from: ["P8 (postulated): Dirac's equation", "P9 (postulated): the zero-point electromagnetic field on the electron (Bethe, Welton)"]
     note: >
       Dirac levels with invariant-mass recoil and the finite-size shift of s levels, plus the Bethe-Welton
-      shift of s levels: lower cutoff computed (modules/fluctuations.py), upper cutoff chosen.  Left out and
-      stated as the uncertainty: the factor-2 freedom of the upper cutoff, vacuum polarization, the anomalous
-      magnetic moment, retardation recoil.  Those are QED's; this is QED at lower order, reimplemented.
+      shift of s levels: lower cutoff computed (modules/fluctuations.py), upper cutoff chosen.  The stated
+      uncertainty is the factor-2 freedom of that cutoff, for s levels, and nothing else.  Vacuum polarization,
+      the anomalous magnetic moment and retardation recoil are QED's, are not in P8-P9, and are not covered
+      by the stated uncertainty.  This is QED at lower order, reimplemented.
   atom.ionization_energy:
     status: postulated
     same_physics_as: status-quo
@@ -35,4 +36,5 @@ observables:
       the nuclear motion (mass polarization) computed, first-order penetration and exchange (plus core
       polarization for l >= 2) for 1s.nl, quantum defect for higher s (modules/twoelectron.py).  The same
       algorithms as status-quo's, truncated: no Breit-Pauli and no radiative terms, which P10 does not
-      contain; their size, (Z alpha)^2 of the energy, is the stated uncertainty
+      contain and which the stated uncertainty does not cover (it holds only basis convergence, the
+      truncation of the first-order methods, and the mass polarization where not computed)
