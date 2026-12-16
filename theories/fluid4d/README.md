@@ -225,8 +225,11 @@ Its range follows from numbers the row already carries, with no new parameter:
   exponentially, and a number postulated to ±5 leaves e^(±10) in λ. The spread of N is the
   reheating history, which the row does not compute; instant reheating, the neglect of any change in
   the number of radiation species, and the order-one factors at the end of slow roll are all inside
-  it. The usual way to fix M, from the measured amplitude of the primordial spectrum, needs ħ and a
-  number this row does not carry, and is not used.
+  it. The usual way to fix M, from the measured amplitude of the primordial spectrum, needs the
+  quantum fluctuations of the scalar and a measured number this row does not carry, and is not used.
+  (Corrected 21:12 PST: the first version of this sentence said that route "needs ħ", as if this one
+  did not. It does: the radiation density today is the black-body law at T_cmb, with ħ and k_B, the
+  same import the cosmology cells already carry. The model has no ħ of its own in either route.)
 
 **Expected answer, stated before the run: 0, a PASS identical to the status quo's.** The eval asks for
 the summed strength of the Yukawa terms whose range is at least 38.6 µm (2020) or 56 µm (2006); the

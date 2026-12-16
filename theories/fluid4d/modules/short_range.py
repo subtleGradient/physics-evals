@@ -22,7 +22,7 @@ is H = (M c / 2)(1 - 1/x), x the field variable of modules/cosmology.py (Einstei
 of the plateau, V0 = (3/4) M^2 / (8 pi G), is Starobinsky's and is taken from memory, not rederived).  The
 scale k left the horizon (k c = a H) N e-folds before the end of inflation, and N is the postulated number
 behind the tilt.  If the medium then reheats at once into the radiation seen today (Omega_r from T_cmb and
-N_eff, diluting as a^-4), the scale factor at the end is a_end = Omega_r^(1/4) (H0 / H_end)^(1/2), with
+N_eff by the black-body law, an import with hbar and k_B that the cosmology cells already carry; diluting as a^-4), the scale factor at the end is a_end = Omega_r^(1/4) (H0 / H_end)^(1/2), with
 H_end = (M c / 2) sqrt(x_end) (1 - 1/x_end) the physical (Jordan-frame) rate there, and a_end is
 exp(N) / sqrt(x_end) times the Einstein-frame scale factor at the exit.  Solving k c = a H for M:
 
