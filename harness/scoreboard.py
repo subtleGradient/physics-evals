@@ -384,6 +384,39 @@ def build(record=False):
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
             entry["own_part_matched"] = own_part.get(pack, 0.0)
 
+    # What a row invokes through the theories it borrows from.  A share of the cosmic energy budget that a lender
+    # needs (dark matter, dark energy) comes with the lender's cosmology and galaxy cells: a row that shows those
+    # cells needs it as much as the lender does, whether or not its own manifest says so.  The row's share is the
+    # larger of what it declares and what it inherits (not the sum: the same dark sector is not counted twice).
+    by_name = {row["theory"]: row for row in summaries}
+    cosmic_lenders = {}
+    for (theory, eval_id), cell in results.items():
+        if sharing.sector_of(eval_id) == "cosmos" and cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
+            for flag in cell.get("flags", []):
+                if flag.startswith("borrows:"):
+                    cosmic_lenders.setdefault(theory, set()).add(flag.split(":", 1)[1])
+
+    def effective_share(name, seen=()):
+        row = by_name.get(name)
+        if row is None or name in seen:
+            return None, []
+        own = row.get("unseen_share_declared", row.get("unseen_share"))
+        best, through = own, []
+        for lender in sorted(cosmic_lenders.get(name, ())):
+            share, _ = effective_share(lender, seen + (name,))
+            if share is not None and share > 0:
+                through.append({"through": lender, "share_of_cosmic_energy": share})
+                if best is None or share > best:
+                    best = share
+        return best, through
+
+    for row in summaries:
+        row["unseen_share_declared"] = row.get("unseen_share")
+    for row in summaries:
+        share, through = effective_share(row["theory"])
+        row["invokes_inherited"] = through
+        row["unseen_share"] = share
+
     for row in summaries:
         row["sharing"] = sharing.measure(manifests[row["theory"]], results, counted, own_cells) if row["theory"] in manifests else None
 
