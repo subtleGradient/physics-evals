@@ -1,0 +1,39 @@
+name: wolfram-physics
+version: "0.1"
+kind: alternative
+summary: >
+  The Wolfram Physics Project (Wolfram, arXiv:2004.08210; Gorard, arXiv:2004.14810): the universe is a
+  hypergraph updated by a simple rewriting rule; space-time, relativity and quantum mechanics are to
+  emerge from it (causal invariance gives Lorentz covariance, the continuum limit of the causal graph
+  gives Einstein's equations, the multiway system gives quantum amplitudes).  The rule is not known, the
+  limits are argued rather than proved, and the papers compute no number that an experiment here
+  could contradict; their order-of-magnitude estimates of an elementary length and of a "maximum
+  entanglement speed" are far from any measurement.  The row is out of scope on every eval and is on
+  the board for its stances.  Nothing here tests it.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a discrete hypergraph underlying space, and one rewriting rule (not yet identified) that generates the universe", share_of_cosmic_energy: null, note: "arXiv:2004.08210 Secs. 2-8; 'elementary length' L = c T for an elementary time T (p.413)"}
+  - {what: "a multiway system of all possible update orders, with a 'maximum entanglement speed'", share_of_cosmic_energy: null, note: "arXiv:2004.08210 p.418: an estimate of about 1e62 GeV per second; not measured by anything"}
+stances:
+  spacetime_dimensions: {value: "emergent; not fixed at 3 + 1 by the model", because: "arXiv:2004.08210 Sec. 8 and arXiv:2004.14810 abstract: dimension is a property of the limiting hypergraph, and 'hypergraphs of varying local dimensionality' are considered"}
+  determinism: {value: deterministic, because: "arXiv:2004.08210: a fixed rule applied to a hypergraph; all update orders are followed in the multiway system, so nothing is random at the level of the model"}
+  entanglement: {value: not-addressed, because: "arXiv:2004.08210 Sec. 8 lists 'violation of Bell's inequalities' among features to be explained by branchlike connections; the earlier proposal of long-range threads 'cannot be made compatible with both special relativity and Bell inequality violations' (Aaronson, quant-ph/0206089 p.3).  No worked account, so no stance is entered"}
+  faster_than_light_signals: {value: not-addressed, because: "the model has a maximum speed c for effects in the spatial hypergraph (arXiv:2004.08210 p.413); whether branchlike connections can signal is not settled in the papers"}
+  quantum_gravity: {value: addressed, because: "arXiv:2004.14810 abstract: a discrete structure whose causal graph 'leads to a discrete form of the Einstein field equations', with quantum mechanics from the multiway system"}
+  singularities: {value: not-addressed, because: "not discussed as a prediction in the two papers"}
+  dark_matter: {value: not-addressed, because: "arXiv:2004.08210 p.357 lists 'dark matter: (possibly) relic oligons / dimension changes of space'; no computed claim"}
+observables:
+  bell.chsh:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: a qualitative account only; no number (arXiv:2004.08210 Sec. 8)"
+  gw.speed:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: the claimed continuum limit is general relativity; no rule is chosen and no correction is computed (arXiv:2004.14810)"
+references:
+  - "S. Wolfram, A Class of Models with the Potential to Represent Fundamental Physics, arXiv:2004.08210 (~/Uploads/01a_arxiv-outsider-toes/wolfram-physics/src__2004.08210.pdf): scales pp.413-418"
+  - "J. Gorard, Some Relativistic and Gravitational Properties of the Wolfram Model, arXiv:2004.14810 (same folder, src__2004.14810.pdf)"
+  - "S. Aaronson, Book review on A New Kind of Science, arXiv:quant-ph/0206089 (same folder, crit__quant-ph_0206089.pdf): Sec. 3 on the physics, p.3 on Bell"

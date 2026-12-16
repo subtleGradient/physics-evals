@@ -1,0 +1,36 @@
+name: hydrino-gutcp
+version: "0.1"
+kind: alternative
+summary: >
+  R. Mills's "grand unified theory of classical quantum mechanics" and its hydrinos, as described in
+  Rathke's critical analysis (arXiv:quant-ph/0505150): a deterministic model in which the electron of
+  hydrogen is a charged spherical shell ("orbit sphere") of the Bohr radius, the ordinary ground state is
+  metastable, and states of radius q a_H with q a pure fraction exist below it, with binding energy
+  13.6 eV / q^2, reachable only by non-radiative transfer to a catalyst.  Rathke shows that the model's own
+  wave equation does not have the stated solutions (so it does not predict hydrinos), that it gives no
+  excited states and is not Lorentz invariant, and that in quantum mechanics solutions with n < 1 are not
+  square integrable.  No source by the model's author is on this machine.  The row is out of scope on
+  every eval; nothing here tests it.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "states of the hydrogen atom below the ground state ('hydrinos') with binding energy 13.6 eV / q^2 for fractional q", share_of_cosmic_energy: null, note: "quant-ph/0505150 p.2; the claimed evidence is spectroscopic and calorimetric (its refs. 1-22), none of it on this machine"}
+  - {what: "a non-radiative transition from ordinary hydrogen to those states in collisions with a catalyst", share_of_cosmic_energy: null, note: "quant-ph/0505150 p.2"}
+stances:
+  determinism: {value: deterministic, because: "quant-ph/0505150 p.2-3: 'a new deterministic theory of quantum mechanics', claimed by its author to be 'a consistent, deterministic, and Lorentz invariant replacement of standard quantum mechanics'"}
+  entanglement: {value: not-addressed, because: "not discussed in quant-ph/0505150"}
+  dark_matter: {value: not-addressed, because: "quant-ph/0505150 cites a paper of Mills and Ray whose title proposes hydrinos as dark matter (its ref. 8); the claim itself is not described"}
+  spacetime_dimensions: {value: 4, because: "a classical wave equation in ordinary space and time (quant-ph/0505150 Sec. 2)"}
+observables:
+  atom.level_energy:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: by Rathke's analysis the model's equations yield the Bohr ground state only; the model's own book is not on this machine"
+  atom.ionization_energy:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: same reason; hydrino states are not among the measured quantities here"
+references:
+  - "A. Rathke, A critical analysis of the hydrino model, New J. Phys. 7 (2005) 127, arXiv:quant-ph/0505150 (~/Uploads/09_arxiv-hydrino-critique/hydrino-gutcp/crit__quant-ph_0505150.pdf): the model p.2, its wave equation and the check of its solutions pp.3-6, quantum mechanics pp.6-7, conclusion p.7"
+  - "No text by R. Mills is on this machine; the model is described here as its critic describes it."

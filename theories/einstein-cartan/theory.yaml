@@ -17,7 +17,7 @@ parameters: []
 borrows:
   status-quo: [modules/gravity.py]
 invokes:
-  - {what: "torsion of spacetime, tied to the quantum spin of fermions", share_of_cosmic_energy: -8.6e-70, note: "never observed; the share is Poplawski's torsion density parameter Omega_S today (arXiv:1007.0587 Eq. 23, p.4), negative and far below anything measurable"}
+  - {what: "torsion of spacetime, tied to the quantum spin of fermions", share_of_cosmic_energy: null, note: "never observed; Poplawski's torsion density parameter today is Omega_S = -8.6e-70 (arXiv:1007.0587 Eq. 23, p.4), negative and far below anything measurable"}
   - {what: "a closed universe that bounced from a contracting phase, possibly the interior of a black hole in another universe", share_of_cosmic_energy: null, note: "arXiv:1007.0587 abstract and p.5; no observable consequence is computed in the paper"}
 stances:
   spacetime_dimensions: {value: 4, because: "arXiv:1007.0587 p.1-2: Riemann-Cartan geometry on four-dimensional spacetime"}

@@ -1,0 +1,34 @@
+name: thooft-cellular-automaton
+version: "0.1"
+kind: alternative
+lineage: [superdeterminism]
+summary: >
+  G. 't Hooft's cellular automaton interpretation of quantum mechanics (arXiv:1405.1548): the world is a
+  deterministic, local, classical system at the Planck scale; quantum mechanics is 'a tool, not a theory'
+  for analysing it; Bell's theorem is met by superdeterminism.  The general position is already on the
+  board as theories/superdeterminism, which borrows the quantum statistics for the Bell evals.  This row
+  exists for what 't Hooft's version says in addition: a 'firm prediction' that no quantum computer will
+  outperform a classical computer scaled to one memory site per Planck volume and one operation per
+  Planck time, so that 'factoring a number with millions of digits into its prime factors will not be
+  possible'.  No eval here can hold that, and no experiment has reached it.  The row is out of scope
+  everywhere and borrows nothing.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a deterministic cellular automaton at the Planck scale underlying all of quantum field theory and gravity", share_of_cosmic_energy: null, note: "arXiv:1405.1548 abstract: 'even the Standard Model, together with gravitational interactions, might be viewed as a quantum mechanical approach to analyse a system that could be classical at its core'"}
+  - {what: "correlations between the settings of every experiment and the state of the system measured (superdeterminism)", share_of_cosmic_energy: null, note: "arXiv:1405.1548 Secs. 5.7.3 and 10.3"}
+stances:
+  determinism: {value: deterministic, because: "arXiv:1405.1548 abstract: models 'that are classical in essence'"}
+  entanglement: {value: superdeterministic, because: "arXiv:1405.1548 abstract: 'how such thoughts can conceivably be reconciled with Bell's theorem, and how the usual objections voiced against the notion of superdeterminism can be overcome'"}
+  faster_than_light_signals: {value: forbidden, because: "the automaton is local; Bell correlations are attributed to correlations in the initial state, not to signals (arXiv:1405.1548 Secs. 5.7.3, 10.3)"}
+  quantum_gravity: {value: addressed, because: "arXiv:1405.1548 Sec. 6 and abstract: gravity is to be part of the same classical system; memory of 'one per Planckian volume element' (p.79)"}
+  spacetime_dimensions: {value: 4, because: "the models are cellular automata in ordinary space and time (arXiv:1405.1548)"}
+observables:
+  bell.chsh:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: no number of its own; the quantum statistics it reproduces are scored on theories/superdeterminism"
+references:
+  - "G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics, arXiv:1405.1548 (version of December 2015; ~/Uploads/01b_arxiv-outsider-toes/thooft-cellular-automaton/src__1405.1548.pdf): abstract p.1, the quantum computer Sec. 5.8 p.79"
+  - "tests filed with it in the same folder: Hensen et al., arXiv:1508.05949 (loophole-free Bell test) and arXiv:1805.04431; both are scored by the Bell evals of evals/quantum, which a superdeterministic theory passes by construction"

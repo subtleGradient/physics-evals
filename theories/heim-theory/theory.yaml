@@ -1,0 +1,33 @@
+name: heim-theory
+version: "0.1"
+kind: alternative
+summary: >
+  Burkhard Heim's unified theory and its extension by Droescher and Haeuser.  No source of the theory is
+  on this machine: the upload folder holds two experimental papers by Tajmar and collaborators, who looked
+  for gravitomagnetic and acceleration fields near rotating superconductors (gr-qc/0610015: 'first signs
+  ... within a factor of 2 of our theoretical prediction', a prediction of Tajmar and de Matos, not of
+  Heim) and then found that the gyroscope signals appear above any spinning cold ring and are 'probably
+  connected to the rotating helium' (arXiv:0806.2271), placing 'strong limits on all proposed theories
+  suggesting frame-dragging or vertical gravitational fields generated from spinning superconductors',
+  among which they cite Droescher and Haeuser.  The row is out of scope on every eval; nothing here
+  tests Heim theory, and nothing on this machine states what it predicts.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "extra dimensions and additional gravity-like interactions that would let spinning matter produce laboratory gravitational fields", share_of_cosmic_energy: null, note: "from memory, unchecked (six dimensions in Heim's papers, eight or twelve in the extension); the only link on this machine is the citation of Droescher and Haeuser 2007 in arXiv:0806.2271 (its ref. 12)"}
+stances:
+  spacetime_dimensions: {value: "6 (8 or 12 in the extended theory)", because: "from memory, unchecked: no source of the theory is on this machine"}
+observables:
+  particle.mass:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: the mass formula is not in any source on this machine"
+  gyro.precession:
+    status: postulated
+    module: modules/scope.py
+    note: "abstains: the papers filed under the theory concern rotating rings in a cryostat, not Gravity Probe B"
+references:
+  - "M. Tajmar, F. Plesescu, B. Seifert and K. Marhold, Measurement of Gravitomagnetic and Acceleration Fields Around Rotating Superconductors, arXiv:gr-qc/0610015 (~/Uploads/05_arxiv-continuum-analogue-torsion/heim-theory/test__gr-qc_0610015.pdf)"
+  - "M. Tajmar, F. Plesescu and B. Seifert, Anomalous Fiber Optic Gyroscope Signals Observed above Spinning Rings at Low Temperature, arXiv:0806.2271 (same folder, test__0806.2271.pdf): conclusions p.8"
+  - "No paper by Heim, Droescher or Haeuser is on this machine."
