@@ -66,5 +66,6 @@ def build(ctx):
                  / (4 * 10.0 * adopted["index_squared"] * 1.0),
                  "index_from_sellmeier_20C": modern_index},
     }
-    probe = {"inputs": dict(case["inputs"], column_length_m=[1.5, 10.0], medium_speed_m_s=[3.0, 1.0])}
+    probe = {"inputs": dict(case["inputs"], column_length_m=[1.5, 10.0], medium_speed_m_s=[3.0, 1.0]),
+             "n": {"fringe_displacement_on_reversal": 2}}          # two tubes asked: two numbers expected back
     return {"cases": [case], "probe_inputs": [probe]}
