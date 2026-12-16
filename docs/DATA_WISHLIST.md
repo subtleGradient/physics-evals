@@ -49,7 +49,17 @@ references and for the error model. Identifiers below are from memory and need c
 | H0 without the ladder or the CMB: TRGB and JAGB (CCHP 2024), lens time delays (TDCOSMO), the GW170817 siren | `cosmology/h0-independent` | whether the Hubble tension is the status quo's failure or one team's |
 | What string theory, supersymmetry and grand unification are tested on: LHC superpartner mass limits (the summary plots as tables), proton-decay limits (Super-Kamiokande), electron EDM (ACME, JILA), direct dark-matter limits (LZ, XENONnT), axion haloscopes | a `beyond` pack of exclusion tests | they have no cell of their own today; most of their testable content is limits |
 
-## 4. For the harness
+## 4. Asked for by the contexts that built the rows of the second session
+
+Each was asked what data would let its own row shine or fail. Only what is not already above:
+
+- **For the fork of the Asymmetric Metric-Tensor model.** Rotation curves with baryonic masses at redshift 0.6 to 2.5 (Genzel 2020 RC100; the KMOS3D and SINS tables with velocity errors and radii): the fork's one distinctive prediction is a0(z) = a0/(1+z), where MOND's is constant. The weak-lensing acceleration relation split by lens redshift (KiDS, DES) for the same test. A joint compressed BAO and supernova likelihood, so that an expansion law is scored once.
+- **For `fluid4d`.** The KiDS lensing points from 0.3 to 3 Mpc with an isolation model, and a baryon census (stellar mass function), to score how much dark mass its galaxy law implies against its own cosmology. Directly measured transition frequencies (1S-2S, 2S-2P, the He I level table as measurements and not as a compilation), and Lamb shifts of high-Z hydrogen-like ions, to test the Z scaling of a truncated calculation.
+- **For the parts of the status quo.** The neutron lifetime (beam and bottle); the observed vacuum energy against the field-theory estimate, which is where the parts of the status quo contradict each other at their interface, if a statement of the estimate can be agreed that is not a straw man.
+- **For the popular alternatives**: [WISHLIST_alternatives.md](WISHLIST_alternatives.md), theory by theory. Its cheapest three need no new data and are being built: the tau mass from the electron and muon masses (Koide), the top mass (asymptotic safety), and the strong coupling from unification (where supersymmetry is said to shine and minimal SU(5) to fail).
+- **For the matter pack** (a preview today; no eval of it is counted). The primary measurements behind the water formulation: saturation pressures and separately measured latent heats (Osborne, Stimson and Ginnings), measured sound speeds and p-rho-T with uncertainties (Wagner and Pruss 2002 list them; NIST ThermoML holds such data). The two Roskilde papers with the authors' error bars, independently measured viscosities and G_inf(T) for the same samples. Anything measured with a prediction that can fail: elastic constants against sound speeds in crystals, pipe friction against Reynolds number, critical exponents of fluids.
+
+## 5. For the harness
 
 - A second, independent source for every typed number that now has one (the reviewer checked 270 against PDFs; about 20 came from memory).
 - Any held-back data the owner can keep off this machine until a prediction is registered: the only complete protection against memorised answers.
