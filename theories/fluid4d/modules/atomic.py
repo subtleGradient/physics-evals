@@ -1,36 +1,41 @@
-"""P8-P10: atoms as stationary flows of a second-gradient (Korteweg) fluid.
+"""P8-P10, all three postulated: one- and two-electron atoms by textbook quantum mechanics at low order.
 
-One electron (P8).  The Madelung form of the wave equation is a Korteweg fluid with
-capillarity hbar^2/(4 m^2 rho).  Its Lorentz-covariant version for a flow that carries
-intrinsic rotation is the hydrodynamic form of Dirac's equation (Takabayasi 1957), whose
-stationary states around a Coulomb centre have
+None of this follows from P1-P7.  It is the status quo's calculation stopped at a lower order and
+written again in this theory's files; no answer here can differ from QED's except by omission.
+
+P8 (postulated): Dirac's equation for one electron.  The Madelung form of Schroedinger's equation is a
+Korteweg fluid with capillarity hbar^2/(4 m^2 rho), which is why a second-gradient model adopts it, but
+the relativistic equation with spin is Dirac's and is taken as such (Takabayasi's hydrodynamic variables
+are a rewriting of it).  Levels around a Coulomb centre (Gordon, Darwin 1928):
 
     E(n, j) = m c^2 f(n, j),   f = [1 + (Z alpha)^2 / (n - k + sqrt(k^2 - (Z alpha)^2))^2]^(-1/2),  k = j + 1/2.
 
-The nucleus moves.  The rest energy of the pair is the invariant mass of two bodies whose
-relative motion has the energy factor f (P2 and P4: one light cone for both),
+The nucleus moves.  The rest energy of the pair is taken as the invariant mass of two bodies whose
+relative motion has the energy factor f,
 
     E = sqrt(M^2 + m^2 + 2 M m f) c^2,
 
 which to first order in the binding is the reduced-mass rule, binding = mu c^2 (1 - f), and
 contains the leading relativistic recoil -mu^2 c^2 (1 - f)^2 / 2(M + m) (Brezin, Itzykson and
-Zinn-Justin 1970; Todorov 1971).  The nucleus has a size: an s flow sees the charge spread over
-the given rms radius r_N, which binds it less by (2/3) (Z alpha)^4 mu c^2 (mu r_N c / hbar)^2 / n^3.
+Zinn-Justin 1970; Todorov 1971; a known result, adopted).  The nucleus has a size: an s state sees the
+charge spread over the given rms radius r_N, which binds it less by
+(2/3) (Z alpha)^4 mu c^2 (mu r_N c / hbar)^2 / n^3.
 
-Fluctuations (P9).  Each transverse mode of the medium carries hbar omega / 2.  A flow of
-mass m is shaken by them through <dr^2> = (2 alpha / pi) (hbar / m c)^2 ln(omega_max / omega_min)
-(Welton 1948), and sees the Coulomb potential smeared: dE = <dr^2> <laplacian V> / 6, i.e.
+P9 (postulated): the electromagnetic field, with coupling alpha, and its zero-point motion.  The field is
+an additional field, not a mode of the medium (the medium's own transverse modes are gravitational and
+would couple with G m^2 / hbar c, forty-odd orders of magnitude weaker).  Each mode carries hbar omega / 2
+and shakes the electron through <dr^2> = (2 alpha / pi) (hbar / m c)^2 ln(omega_max / omega_min)
+(Welton 1948), which smears the Coulomb potential, dE = <dr^2> <laplacian V> / 6:
 
     dE(n, l = 0) = (4 / 3) (alpha / pi) (Z alpha)^4 mu c^2 (mu / m)^2 / n^3 * ln(omega_max / omega_min),
 
-zero for l > 0.  omega_max = m c^2 / hbar (above it the flow is relativistic and does not
-follow); omega_min is computed in fluctuations.py as the frequency below which the bound
-flow no longer responds as a free one (the logarithmic mean of its own excitation
-frequencies, Bethe 1947).  What the argument leaves out (the medium's polarization, the
-shaking of the intrinsic rotation) is of the order of the coefficient of the logarithm and
-is stated as the uncertainty.
+zero for l > 0.  The lower cutoff is computed (fluctuations.py: Bethe's mean excitation energy).  The
+upper cutoff is CHOSEN: omega_max = m c^2 / hbar, Bethe's choice of 1947; the argument fixes it only to
+a factor of order one, and a factor 2 moves the shift by (4/3) ln 2 of the unit below.  That, and what
+the argument leaves out (vacuum polarization, the anomalous magnetic moment, both QED's), is the
+stated uncertainty.
 
-Two electrons (P10): see twoelectron.py.
+P10 (postulated): two electrons, see twoelectron.py.
 """
 import math
 
@@ -78,13 +83,13 @@ def binding(inputs, ctx, n, l, j):
     value = 2.0 * ratio * free / (1.0 + math.sqrt(1.0 - 2.0 * ratio * (1.0 - ratio) * free))
     unit = fluctuation_unit(z_alpha, alpha, n, ratio)
     if l == 0:
-        # P9.  Left out: polarization of the medium and the shaking of the intrinsic rotation, each a
-        # pure number of order one half times the unit (no logarithm).
+        # P9.  The upper cutoff is known to a factor 2: (4/3) ln 2 of the unit.  Left out: vacuum polarization
+        # and the anomalous moment, each a pure number of order one half times the unit (no logarithm).
         value -= 4.0 / 3.0 * unit * fluctuations.log_frequency_ratio(z_alpha, n, ratio)
         value -= 2.0 / 3.0 * z_alpha ** 4 * ratio ** 3 / n ** 3 * nuclear_radius(inputs, ctx) ** 2
-        sigma = unit / 2.0
+        sigma = unit * math.hypot(4.0 / 3.0 * math.log(2.0), 1.0 / 2.0)
     else:
-        # the fluctuation also shakes the intrinsic rotation: alpha / 2 pi of the spin-orbit energy, not computed
+        # the anomalous magnetic moment changes the spin-orbit energy by alpha / 2 pi of itself: QED's, not computed
         sigma = unit / (4.0 * l * (l + 1))
     # two-body terms beyond the invariant mass (retardation), of order (Z alpha)^5 m/M, not computed
     sigma = math.hypot(sigma, z_alpha ** 5 * ratio * (1.0 - ratio) / n ** 3)
@@ -113,14 +118,19 @@ def ionization_energy(inputs, ctx):
     elif electrons == 2:
         alpha = ctx.constants["alpha"]
         try:
-            hartree, sigma_hartree = twoelectron.removal_energy(
+            hartree, sigma_hartree, momenta = twoelectron.removal_energy(
                 inputs["nuclear_charge"], round(inputs["n"]), round(inputs["l"]), round(inputs["multiplicity"]))
         except ValueError as reason:
             raise Abstain(str(reason))
         ratio = reduced_mass_ratio(inputs, ctx)
+        # P10 is non-relativistic: relativistic (Breit-Pauli) and radiative terms, (Z alpha)^2 of the energy, are
+        # not in the postulate and are stated as the uncertainty, not computed.
+        relative = (inputs["nuclear_charge"] * alpha) ** 2
+        if momenta is None:
+            relative = math.hypot(relative, 1.0 - ratio)      # correlated motion of the nucleus not computed by this method
+        else:
+            hartree -= (1.0 - ratio) * momenta                # correlated motion of the nucleus: (mu / M) <p1.p2>
         value = ratio * alpha ** 2 * hartree
-        # left out: relativity and fluctuations, (Z alpha)^2 of the energy; the correlated motion of the nucleus, m/M
-        relative = math.hypot((inputs["nuclear_charge"] * alpha) ** 2, 1.0 - ratio)
         sigma = math.hypot(alpha ** 2 * sigma_hartree, relative * value)
     else:
         raise Abstain("flows of three or more excitations are not computed")

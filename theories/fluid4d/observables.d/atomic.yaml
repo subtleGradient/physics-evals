@@ -1,25 +1,36 @@
-# P8: a bound matter excitation is a stationary flow of a second-gradient (Korteweg) fluid with
-# capillarity hbar^2/(4 m^2 rho) and circulation quantized in units of h/m (Madelung 1927); its
-# covariant form with intrinsic rotation is Dirac's equation in hydrodynamic variables (Takabayasi 1957).
-# P9 (NEW in 0.4): the zero-point motion of the medium's transverse modes shakes the flow (Welton 1948).
-# P10 (NEW in 0.4): two electrons are one flow in the six-dimensional space of their positions.
-# hbar, alpha and the masses are consumed, not derived.  All code is this theory's own: nothing is borrowed.
+# Atoms.  P8, P9 and P10 are POSTULATED, and each is a textbook result adopted whole; none follows from P1-P7:
+#   P8  = Dirac's equation for one electron (Dirac 1928; levels of Gordon and Darwin 1928), with the
+#         invariant-mass recoil rule (Brezin, Itzykson and Zinn-Justin 1970) and the finite-size shift
+#   P9  = the electromagnetic field with coupling alpha and its zero-point motion (Welton 1948, Bethe 1947);
+#         an additional field, NOT a mode of the medium
+#   P10 = the two-electron Schroedinger equation with Pauli's exchange rule (Hylleraas 1929, Heisenberg 1926)
+# This is the status quo's calculation at lower order, reimplemented in this theory's files (the algorithms
+# are the same as status-quo's atomic_bethe.py and atomic_twoelectron.py, truncated): no cell here can differ
+# from QED except by omission.  hbar, alpha and the masses are consumed, not derived.
 constants: [c, h, alpha, m_e, m_u, eV]
+charges:
+  - bits: 3
+    reason: >
+      the upper cutoff of the fluctuation spectrum (P9) is a chosen form, omega_max = m c^2 / hbar (Bethe's
+      choice of 1947) among the natural candidates within a factor of a few; a factor 2 moves the
+      2s - 2p1/2 interval by 8 to 10 percent
 observables:
   atom.level_energy:
-    status: derived
+    status: postulated
     module: modules/atomic.py
-    from: [P8, P9]
+    from: ["P8 (postulated): Dirac's equation", "P9 (postulated): the zero-point electromagnetic field on the electron (Bethe, Welton)"]
     note: >
-      Dirac levels times the reduced mass, plus the fluctuation shift of s levels with its lower cutoff
-      computed (modules/fluctuations.py).  Left out and stated as the uncertainty: polarization of the
-      medium, the shaking of the intrinsic rotation (both need the quantized field), two-body recoil beyond
-      the reduced mass, nuclear size.
+      Dirac levels with invariant-mass recoil and the finite-size shift of s levels, plus the Bethe-Welton
+      shift of s levels: lower cutoff computed (modules/fluctuations.py), upper cutoff chosen.  Left out and
+      stated as the uncertainty: the factor-2 freedom of the upper cutoff, vacuum polarization, the anomalous
+      magnetic moment, retardation recoil.  Those are QED's; this is QED at lower order, reimplemented.
   atom.ionization_energy:
-    status: derived
+    status: postulated
     module: modules/atomic.py
-    from: [P8, P9, P10]
+    from: ["P8 (postulated): Dirac's equation", "P9 (postulated): Bethe-Welton", "P10 (postulated): two-electron Schroedinger equation with exchange (Hylleraas)"]
     note: >
-      one electron as above; two electrons by a variational calculation in Hylleraas coordinates for 1s^2
-      and 1s2s, by first-order penetration and exchange (plus core polarization for l >= 2) for 1s.nl,
-      non-relativistic (modules/twoelectron.py); each with its own stated error
+      one electron as above; two electrons non-relativistically: Hylleraas variational for 1s^2 and 1s2s with
+      the nuclear motion (mass polarization) computed, first-order penetration and exchange (plus core
+      polarization for l >= 2) for 1s.nl, quantum defect for higher s (modules/twoelectron.py).  The same
+      algorithms as status-quo's, truncated: no Breit-Pauli and no radiative terms, which P10 does not
+      contain; their size, (Z alpha)^2 of the energy, is the stated uncertainty

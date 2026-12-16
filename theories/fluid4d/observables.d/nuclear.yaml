@@ -1,9 +1,10 @@
-# P11 (NEW in 0.4): a nucleus is a drop of the condensed medium: incompressible, uniformly charged, with
-# surface tension.  That is the liquid-drop model of Weizsaecker and Bethe, and nothing in P1-P10 fixes its
-# coefficients: the calculation AND the fitted numbers are theories/liquid-drop's, borrowed whole.  The
-# parameters below are copies of theories/liquid-drop/observables.d/nuclear.yaml (fit script:
-# theories/liquid-drop/derivations/fit.py, dev splits only); the asymmetry and pairing terms are not
-# continuum mechanics in that theory and are not in this one.
+# P11 (NEW in 0.4, postulated): a nucleus is a drop of the condensed medium: incompressible, uniformly
+# charged, with surface tension.  That is the liquid-drop model of Weizsaecker and Bethe, and nothing in
+# P1-P10 fixes its coefficients: the calculation AND the fitted numbers are theories/liquid-drop's, borrowed
+# whole.  The parameters below are copies of theories/liquid-drop/observables.d/nuclear.yaml (fit script:
+# theories/liquid-drop/derivations/fit.py, dev splits only).  The asymmetry and pairing terms are used, and
+# are not continuum mechanics.  The sigma_* parameters are rms residuals of the fit on the dev splits, so
+# agreement "within its own +-" on these evals is true by construction and is not a pass.
 constants: [e, epsilon_0, eV, hbar, c, m_p, m_n]
 parameters:
   - name: r0_fm

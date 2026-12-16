@@ -1,9 +1,12 @@
-"""P10: two electrons as one flow in the six-dimensional space of their positions.
+"""P10 (postulated): the non-relativistic Schroedinger equation of two electrons, with Pauli's exchange rule.
 
-The second-gradient law of P8 is applied to the density of the pair in configuration space,
-with the Coulomb repulsion between the two; the flow is symmetric under exchange of the
-positions for a singlet and antisymmetric for a triplet (the exchange rule is postulated with
-P10, not derived).  Energies in hartree, infinite nuclear mass; the caller scales by mu/m.
+This is textbook quantum mechanics, not a consequence of P1-P7: a wave function in the six-dimensional
+space of the two positions, Coulomb repulsion between the electrons, symmetric under exchange for a
+singlet and antisymmetric for a triplet.  The methods are the standard ones (Hylleraas 1929; Heisenberg
+1926 for first-order penetration and exchange; the Rydberg-Ritz quantum defect) and are the same
+algorithms as theories/status-quo/modules/atomic_twoelectron.py, written again here and stopped at the
+non-relativistic order: no Breit-Pauli terms and no radiative terms, because P10 does not contain them.
+Energies in hartree, infinite nuclear mass; the caller scales by mu/m and adds the nuclear motion.
 
 Three methods, in decreasing rigour, each with its own stated error:
 
@@ -54,10 +57,10 @@ def derivatives(a, b, c):
 
 @functools.lru_cache(maxsize=None)
 def matrices(order, odd):
-    """Kinetic, nuclear-attraction (per unit Z), repulsion and overlap matrices at scale k = 1."""
+    """Kinetic, nuclear-attraction (per unit Z), repulsion, overlap and p1.p2 matrices at scale k = 1."""
     basis = [(a, 2 * m + odd, c) for a, m, c in itertools.product(range(order + 1), repeat=3) if a + 2 * m + c <= order]
     size = len(basis)
-    kinetic, attraction, repulsion, overlap = (np.zeros((size, size)) for _ in range(4))
+    kinetic, attraction, repulsion, overlap, momenta = (np.zeros((size, size)) for _ in range(5))
     volume = [(1.0, 2, 0, 1), (-1.0, 0, 2, 1)]                      # u (s^2 - t^2)
     for i, j in itertools.combinations_with_replacement(range(size), 2):
         f, fs, ft, fu = derivatives(*basis[i])
@@ -65,24 +68,33 @@ def matrices(order, odd):
         overlap[i, j] = polynomial_integral(times(volume, times(f, g)))
         attraction[i, j] = polynomial_integral(times([(4.0, 1, 0, 1)], times(f, g)))
         repulsion[i, j] = polynomial_integral(times([(1.0, 2, 0, 0), (-1.0, 0, 2, 0)], times(f, g)))
-        kinetic[i, j] = polynomial_integral(
-            times(volume, times(fs, gs) + times(ft, gt) + times(fu, gu))
-            + times([(1.0, 1, 0, 2), (-1.0, 1, 2, 0)], times(fu, gs) + times(fs, gu))      # s (u^2 - t^2)
-            + times([(1.0, 2, 1, 0), (-1.0, 0, 1, 2)], times(fu, gt) + times(ft, gu)))     # t (s^2 - u^2)
+        cross = (times([(1.0, 1, 0, 2), (-1.0, 1, 2, 0)], times(fu, gs) + times(fs, gu))      # s (u^2 - t^2)
+                 + times([(1.0, 2, 1, 0), (-1.0, 0, 1, 2)], times(fu, gt) + times(ft, gu)))    # t (s^2 - u^2)
+        kinetic[i, j] = polynomial_integral(times(volume, times(fs, gs) + times(ft, gt) + times(fu, gu)) + cross)
+        # grad_1 psi . grad_2 psi in the same measure (the correlated motion of the nucleus needs <p1.p2>)
+        momenta[i, j] = polynomial_integral(
+            times([(1.0, 2, 0, 1), (1.0, 0, 2, 1), (-2.0, 0, 0, 3)], times(fs, gs) + [(-x, a, b, c) for x, a, b, c in times(ft, gt)])
+            + [(-x, a, b, c) for x, a, b, c in times(volume, times(fu, gu)) + cross])
     lower = np.tril_indices(size, -1)
-    for matrix in (kinetic, attraction, repulsion, overlap):
+    for matrix in (kinetic, attraction, repulsion, overlap, momenta):
         matrix[lower] = matrix.T[lower]
-    return kinetic, attraction, repulsion, overlap
+    return kinetic, attraction, repulsion, overlap, momenta
 
 
-def stationary(z, order, odd, root):
-    """Energy of the root-th symmetric (odd = 0) or antisymmetric (odd = 1) flow, scale k optimized for it."""
-    kinetic, attraction, repulsion, overlap = matrices(order, odd)
+def stationary(z, order, odd, root, with_momenta=False):
+    """Energy of the root-th symmetric (odd = 0) or antisymmetric (odd = 1) flow, scale k optimized for it;
+    with_momenta: also <p1.p2> in that flow."""
+    kinetic, attraction, repulsion, overlap, momenta = matrices(order, odd)
 
     def energy(k):
         return eigh(k * k * kinetic - k * (z * attraction - repulsion), overlap, eigvals_only=True)[root]
 
-    return minimize_scalar(energy, bounds=(z / 4, 4 * z), method="bounded", options={"xatol": 1e-10}).fun
+    best = minimize_scalar(energy, bounds=(z / 4, 4 * z), method="bounded", options={"xatol": 1e-10})
+    if not with_momenta:
+        return best.fun
+    k = best.x
+    vector = eigh(k * k * kinetic - k * (z * attraction - repulsion), overlap)[1][:, root]      # normalized on the overlap
+    return best.fun, k * k * vector @ momenta @ vector
 
 
 ORDER = 8          # polynomials up to this total degree in s, t, u
@@ -90,9 +102,9 @@ ORDER = 8          # polynomials up to this total degree in s, t, u
 
 @functools.lru_cache(maxsize=None)
 def variational(z, odd, root=0):
-    """(energy, change from the next smaller basis)."""
-    best = stationary(z, ORDER, odd, root)
-    return best, abs(stationary(z, ORDER - 1, odd, root) - best)
+    """(energy, change from the next smaller basis, <p1.p2>)."""
+    best, momenta = stationary(z, ORDER, odd, root, with_momenta=True)
+    return best, abs(stationary(z, ORDER - 1, odd, root) - best), momenta
 
 
 # ---------------------------------------------------------------- outer flow around a screened centre
@@ -133,21 +145,22 @@ def outer_binding(z, n, l, multiplicity):
 
 
 def removal_energy(z, n, l, multiplicity):
-    """(energy to remove the electron n l from the level 1s.nl of the given multiplicity, error), hartree."""
+    """(energy to remove the electron n l from the level 1s.nl of the given multiplicity, error, <p1.p2>), hartree,
+    infinite nuclear mass; <p1.p2> (atomic units) is None where the method does not give it."""
     z = round(z)
     if multiplicity not in (1, 3) or n <= l or (n == 1 and multiplicity == 3) or z < 2:
         raise ValueError(f"no 1s.nl level with n = {n}, l = {l}, multiplicity {multiplicity}")
     ion = -z * z / 2
     if n == 1:
-        energy, error = variational(z, 0)
-        return ion - energy, error
+        energy, error, momenta = variational(z, 0)
+        return ion - energy, error, momenta
     if l >= 1:
-        return outer_binding(z, n, l, multiplicity)
-    energy, anchor_error = variational(z, 1) if multiplicity == 3 else variational(z, 0, 1)
+        return outer_binding(z, n, l, multiplicity) + (None,)
+    energy, anchor_error, momenta = variational(z, 1) if multiplicity == 3 else variational(z, 0, 1)
     anchor = ion - energy
     if n == 2:
-        return anchor, anchor_error
+        return anchor, anchor_error, momenta
     defect = 2 - (z - 1) / math.sqrt(2 * anchor)
     value = (z - 1) ** 2 / (2 * (n - defect) ** 2)
     hydrogenic = (z - 1) ** 2 / (2 * n * n)
-    return value, math.hypot(abs(value - hydrogenic) / z, anchor_error * (2 / n) ** 3)
+    return value, math.hypot(abs(value - hydrogenic) / z, anchor_error * (2 / n) ** 3), None

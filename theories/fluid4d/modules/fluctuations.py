@@ -1,14 +1,16 @@
-"""P9, the lower end of the fluctuation spectrum that shakes a bound flow.
+"""P9, the lower end of the spectrum of field fluctuations that shakes a bound electron: the Bethe logarithm.
 
-A free flow of mass m follows every mode of the medium below m c^2 / hbar, and the mean
-square displacement is logarithmic in the frequency.  A bound flow does not follow modes
-slower than its own motion.  Summing its linear response over its excitations m (energies
-E_m, matrix elements of the force between the level and the l = 1 flows) replaces the lower
-limit by a mean excitation energy K (Bethe 1947):
+A free electron follows every mode of the electromagnetic field below the upper cutoff (chosen
+as m c^2 / hbar, see atomic.py), and its mean square displacement is logarithmic in the
+frequency.  A bound electron does not follow modes slower than its own motion.  Summing its
+linear response over its excitations m (energies E_m, matrix elements of the force between the
+level and the l = 1 states) replaces the lower limit by a mean excitation energy K (Bethe 1947).
+This is the quantity theories/status-quo/modules/atomic_bethe.py also computes; the method here
+(a grid) was written independently and is checked in derivations/04_fluctuation_cutoff.py:
 
     ln K = sum_m |<m| grad V |n>|^2 ln|E_m - E_n| / (E_m - E_n)  /  sum_m |<m| grad V |n>|^2 / (E_m - E_n).
 
-The sum is done here on a radial grid: the l = 1 flows in a box are the eigenvectors of a
+The sum is done here on a radial grid: the l = 1 states in a box are the eigenvectors of a
 tridiagonal matrix (coordinate r = x^2, so that the fast modes near the centre, which
 dominate, are resolved).  Nothing is tabulated.  K scales as Z^2 times the reduced mass.
 """

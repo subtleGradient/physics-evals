@@ -8,7 +8,7 @@ parameters:
   - name: response_law
     value: bose
     status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split)", "dynamics/solar-system-extra-acceleration (as a bound)"]
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, "dynamics/solar-system-extra-acceleration (as a bound)"]
     note: >
       nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
       best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
