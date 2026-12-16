@@ -1,5 +1,5 @@
-# The Lamb shift of muonic hydrogen and deuterium (evals/atomic/muonic-hydrogen-lamb-shift, counted, and the view
-# evals/atomic/muonic-lamb-shift-by-radius-source).  Additive fragment; owner: pk-proton.  Part: standard-model
+# The Lamb shift of muonic hydrogen, deuterium and helium-3 (evals/atomic/muonic-hydrogen-lamb-shift, counted, and the
+# views evals/atomic/muonic-lamb-shift-by-radius-source and evals/atomic/muonic-helium3-lamb-shift).  Additive fragment; owner: pk-proton.  Part: standard-model
 # (bound-state QED with one nuclear charge radius for every lepton).
 # A LOOKUP of a published formula, E = E_QED + C r^2 + E_NS: the three coefficients are quoted, not computed.
 # Computed here: the one-loop vacuum-polarization term, as a check (205.007 meV against the printed 205.0074) and
@@ -16,7 +16,13 @@ parameters:
   - {name: muonic_d_c_milli_ev_per_fm2, value: -6.1074, status: postulated, note: "coefficient of r_d^2, meV/fm^2; Table XV, row d"}
   - {name: muonic_d_e_ns_milli_ev, value: 1.7503, status: postulated, note: "nuclear-structure part for the deuteron (mostly its polarizability), 1.7503(200) meV; Table XV, row d"}
   - {name: muonic_d_e_ns_error_milli_ev, value: 0.0200, status: postulated, note: its quoted uncertainty}
-  - {name: muonic_reference_deuteron_mass_u, value: 2.013553212544, status: measured, note: "deuteron mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt, line 'deuteron mass in u'); the mass at which the quoted deuterium coefficients hold; the harness hands out no deuteron mass"}
+  - {name: muonic_reference_d_mass_u, value: 2.013553212544, status: measured, note: "deuteron mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt, line 'deuteron mass in u'); the mass at which the quoted deuterium coefficients hold; the harness hands out no deuteron mass"}
+  - {name: muonic_h_e_qed_milli_ev, value: 1644.348, status: postulated, note: "radius-independent QED part of the Lamb shift of the muonic helium-3 ion, 1644.348(8) meV; a result by others (Pachucki et al.) not recomputed here; Schuhmann et al. (CREMA), arXiv:2305.11679, Eq. 16, PDF p. 5 (data/muonic-atoms-typed/lamb_shifts_and_radii.yaml)"}
+  - {name: muonic_h_e_qed_error_milli_ev, value: 0.008, status: postulated, note: its quoted uncertainty}
+  - {name: muonic_h_c_milli_ev_per_fm2, value: -103.383, status: postulated, note: "coefficient of r_h^2, meV/fm^2; same equation"}
+  - {name: muonic_h_e_ns_milli_ev, value: 15.499, status: postulated, note: "nuclear-structure part (two- and three-photon exchange), 15.499(378) meV; same equation; rests on nuclear theory, a calculation by others"}
+  - {name: muonic_h_e_ns_error_milli_ev, value: 0.378, status: postulated, note: its quoted uncertainty}
+  - {name: muonic_reference_h_mass_u, value: 3.014932246932, status: measured, note: "helion mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt, line 'helion mass in u'); the mass at which the quoted helium-3 coefficients hold"}
 observables:
   muonic_atom.lamb_shift:
     status: lookup

@@ -145,7 +145,7 @@ class StatusQuoModule(unittest.TestCase):
 
     def test_declared_parameters_are_the_typed_coefficients(self):
         p = self.ctx.parameters
-        for short, nucleus in (("p", "proton"), ("d", "deuteron")):
+        for short, nucleus in (("p", "proton"), ("d", "deuteron"), ("h", "helion")):
             typed = TYPED["theory_coefficients"][nucleus]
             for key in ("e_qed_milli_ev", "e_qed_error_milli_ev", "c_milli_ev_per_fm2", "e_ns_milli_ev", "e_ns_error_milli_ev"):
                 self.assertEqual(p[f"muonic_{short}_{key}"], typed[key])
@@ -163,6 +163,14 @@ class StatusQuoModule(unittest.TestCase):
         heavier = self.answer(lepton_mass_u=0.1134289257 * 1.01)[0]["lamb_shift_milli_ev"]
         self.assertGreater(heavier - base, 1.0)      # about 1.5 per cent of 205 meV minus the finite-size change
         self.assertLess(heavier - base, 4.0)
+
+    def test_helium3_is_the_quoted_formula_and_other_nuclei_are_declined(self):
+        (case,) = built("muonic-helium3-lamb-shift")["cases"]
+        function = getattr(self.module.lamb_shift, "__wrapped__", self.module.lamb_shift)
+        outputs, _ = function(case["inputs"], self.ctx)
+        self.assertAlmostEqual(outputs["lamb_shift_milli_ev"], 1644.348 - 103.383 * 1.973 ** 2 + 15.499, delta=1e-5)
+        with self.assertRaises(self.module.Abstain):
+            function(dict(case["inputs"], nuclear_mass_u=4.001506179129), self.ctx)   # the alpha particle: no coefficients carried
 
     def test_the_observable_is_declared_a_lookup(self):
         self.assertEqual(self.fragment["observables"]["muonic_atom.lamb_shift"]["status"], "lookup")

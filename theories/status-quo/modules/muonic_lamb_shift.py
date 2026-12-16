@@ -1,12 +1,13 @@
-"""The 2P1/2 - 2S1/2 interval of muonic hydrogen and deuterium.  Additive module; owner: pk-proton.
+"""The 2P1/2 - 2S1/2 interval of muonic hydrogen, deuterium and helium-3.  Additive module; owner: pk-proton.
 
 WHAT IS QUOTED.  The answer is the published formula of bound-state QED with one nuclear charge
 radius for every lepton,
 
     E(2P1/2) - E(2S1/2) = E_QED + C r^2 + E_NS ,
 
-with the three coefficients of CODATA 2022, Table XV (p. 21; from Pachucki et al. 2024), carried
-as declared parameters.  Nothing in this repository computes E_QED (the electron-loop vacuum
+with the three coefficients of CODATA 2022, Table XV (p. 21; from Pachucki et al. 2024) for the
+proton and the deuteron, and of Eq. 16 of Schuhmann et al. (CREMA, arXiv:2305.11679, p. 5; the same
+theory) for the helion, carried as declared parameters.  Nothing in this repository computes E_QED (the electron-loop vacuum
 polarization to two loops, the muon's self-energy, recoil), C beyond leading order, or E_NS (two-photon
 exchange with the structure of the nucleus).  The observable is declared a lookup.  The cell tests
 the arithmetic from radius to energy of that formula and whether the radius that electrons measure
@@ -32,7 +33,7 @@ import math
 
 from pe_theory import Abstain, observable
 
-NUCLEI = {1: "p", 2: "d"}   # mass number -> row of Table XV
+NUCLEI = {(1, 1): "p", (1, 2): "d", (2, 3): "h"}   # (charge number, mass number) -> set of quoted coefficients
 
 
 def reduced_mass_u(lepton_mass_u, nuclear_mass_u):
@@ -57,14 +58,14 @@ def uehling_2p_minus_2s_milli_ev(z, lepton_mass_u, nuclear_mass_u, constants, st
 @observable("muonic_atom.lamb_shift")
 def lamb_shift(inputs, ctx):
     z, mass, radius, lepton = (float(inputs[name]) for name in ("nuclear_charge", "nuclear_mass_u", "nuclear_charge_radius_fm", "lepton_mass_u"))
-    nucleus = NUCLEI.get(round(mass)) if z == 1 else None
+    nucleus = NUCLEI.get((round(z), round(mass))) if z == round(z) else None
     if nucleus is None:
-        raise Abstain("out of scope: the quoted formula is carried for the proton and the deuteron only")
+        raise Abstain("out of scope: the quoted formula is carried for the proton, the deuteron and the helion only")
     p, c = ctx.parameters, ctx.constants
     reference_lepton = c["m_mu"] / c["m_u"]
-    reference_nucleus = c["m_p"] / c["m_u"] if nucleus == "p" else p["muonic_reference_deuteron_mass_u"]
+    reference_nucleus = c["m_p"] / c["m_u"] if nucleus == "p" else p[f"muonic_reference_{nucleus}_mass_u"]
     if abs(lepton / reference_lepton - 1) > 0.05 or abs(mass / reference_nucleus - 1) > 0.05:
-        raise Abstain("out of scope: the quoted coefficients are for a muon on a proton or deuteron; only masses within 5 per cent are extrapolated")
+        raise Abstain("out of scope: the quoted coefficients are for a muon on a proton, deuteron or helion; only masses within 5 per cent are extrapolated")
     mass_response = (uehling_2p_minus_2s_milli_ev(z, lepton, mass, c)
                      - uehling_2p_minus_2s_milli_ev(z, reference_lepton, reference_nucleus, c))
     size_scale = (reduced_mass_u(lepton, mass) / reduced_mass_u(reference_lepton, reference_nucleus)) ** 3
