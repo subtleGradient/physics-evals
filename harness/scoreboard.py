@@ -227,6 +227,27 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        # One relation read in both directions.  A cell answered with a constant withheld (another fragment of the
+        # theory reads the measured value that this eval asks for) is paired with every cell of the same theory
+        # whose own fragment reads that constant while its eval forbids something the first cell's fragment reads:
+        # the W mass from G_F in one module, G_F (the muon lifetime) from the W mass in another.  Both are flagged
+        # and neither is an unqualified pass.
+        fragments = manifest.get("_fragment_constants", {})
+        answered = {eval_id: results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results
+                    and results[(name, eval_id)]["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR")}
+        for eval_id, cell in answered.items():
+            withheld = set(cell.get("withheld_constants") or [])
+            if not withheld:
+                continue
+            mine = set(fragments.get(cell.get("observable"), []))
+            for other_id, other in answered.items():
+                if other_id == eval_id:
+                    continue
+                theirs = set(fragments.get(other.get("observable"), []))
+                asked = set(specs[other_id].get("forbidden_constants") or []) | set(specs[other_id].get("scores_constant") or [])
+                if withheld & theirs and asked & mine:
+                    for pair in (cell, other):
+                        pair["flags"] = sorted(set(pair.get("flags", [])) | {"circular-pair"})
         if manifest.get("lookup"):
             # The row says of itself that it is a table of measured values (an engineering code that ships them):
             # every answer it gives is a lookup, whether or not a probe happens to catch it.
@@ -266,7 +287,7 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "changed-after-data"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "changed-after-data", "circular-pair"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
@@ -509,6 +530,7 @@ def build(record=False):
                                                 "flags": cell.get("flags", []),
                                                 "reason": _reason(cell),
                                                 "carried": cell.get("carried"),
+                                                "withheld_constants": cell.get("withheld_constants"),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
                                                 "own_code": own_cells.get((theory, eval_id)),
                                                 "versus_reference": relations.get((theory, eval_id)),

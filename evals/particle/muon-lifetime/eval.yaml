@@ -6,6 +6,10 @@ question: >
   theory that answers from the Fermi constant is not predicting (the Fermi constant is defined from this
   lifetime) and shows no response to the W mass.
 observable: decay.lifetime_from_boson_masses
+# The muon lifetime is the Fermi constant in other units: a theory that reads G_F elsewhere and computes this from
+# the W mass, while computing the W mass from G_F on particle/w-mass, reads one relation in both directions.  The
+# scoreboard pairs the two cells (flag circular-pair); this eval is shown, not counted.
+scores_constant: [G_F]
 era: nuclear
 era_note: >
   the muon's decay and the universal Fermi interaction are physics of the 1940s and 1950s; that the rate
