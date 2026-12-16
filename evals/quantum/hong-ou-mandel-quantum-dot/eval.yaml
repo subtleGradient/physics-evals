@@ -93,7 +93,7 @@ theory_laden:
     ideal identical photons (0): those pass only with the allowance.  A classical-wave row whose pulses have unrelated phases fails
     whatever the allowance (its least answer is 1/2).  The builder knew both outcomes; the
     rows expected on either side are named under selected_for."
-selected_for: [quantum-theory, standard-model, pilot-wave, semiclassical-radiation, classical-wave-light, maxwell-electrodynamics, fluid4d, asymmetric-tensor-fork]
+selected_for: [quantum-theory, standard-model, pilot-wave, semiclassical-radiation, classical-wave-light]     # the first three pass (0), the last two fail (1/2 for unrelated phases); fluid4d, maxwell-electrodynamics, asymmetric-tensor-fork and local-hidden-variables decline
 status_quo_note: >
   Quantum theory of the field: two identical photons entering the two inputs of a 50:50 beam splitter leave
   together (the two amplitudes for one photon in each output cancel), so the zero-delay peak is empty;

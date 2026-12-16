@@ -79,7 +79,7 @@ theory_laden:
     whatever the allowance, because ratio >= 1 is a theorem for it.  Added at the owner's request for evals
     on quantum interference; the builder knew both outcomes, so the rows expected on either side are named
     under selected_for."
-selected_for: [quantum-theory, standard-model, pilot-wave, semiclassical-radiation, classical-wave-light, maxwell-electrodynamics, fluid4d, asymmetric-tensor-fork]
+selected_for: [quantum-theory, standard-model, pilot-wave, semiclassical-radiation, classical-wave-light, fluid4d]     # the first three pass (0, borrowed from or equal to the status quo), the last three fail (the classical minimum 1); maxwell-electrodynamics, asymmetric-tensor-fork and local-hidden-variables decline
 status_quo_note: >
   Quantum theory of the field: the emitter holds one excitation per pulse, the field state is one photon,
   and the probability that two detectors both absorb from it is <1| a+ a+ a a |1> = 0.  Ratio 0 for the

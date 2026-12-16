@@ -14,6 +14,8 @@ with its own numbers or is drawn as out of scope.
 | [ghz-four-photons-2003](ghz-four-photons-2003/README.md) | `ghz.fourth_correlation` | four visibilities typed from Zhao et al. 2003 (three given, one scored) | 1 | yes |
 | [delayed-choice-single-photon-2006](delayed-choice-single-photon-2006/README.md) | `photon.delayed_choice_interferometer` | three numbers typed from Jacques et al. (anticorrelation, visibility closed, visibility open) | 3 | no (error allowance set by the builder knowing the numbers) |
 | [collapse-radiation-gran-sasso](collapse-radiation-gran-sasso/README.md) | `collapse.spontaneous_radiation_counts` | two counts typed from Donadi et al. (measured and simulated background, 1 to 3.8 MeV, germanium underground); an exclusion test of spontaneous collapse, scored on the counts and not on the published limit | 1 | yes (error model ruled on by the reviewer before any theory ran) |
+| [photon-antibunching-quantum-dot](photon-antibunching-quantum-dot/README.md) | `photon.pulsed_coincidence_ratio` | a raw coincidence histogram of a pulsed single emitter behind a beam splitter (Zenodo record 18234291, here without any description): zero-delay peak over the mean of 26 side peaks, 0.0214; any classical wave gives at least 1 | 1 | no (reviewer's ruling before the target was computed: the record is undescribed, and the allowance of 0.1 that lets an ideal emitter's 0 pass is ours) |
+| [hong-ou-mandel-quantum-dot](hong-ou-mandel-quantum-dot/README.md) | `photon.pulsed_coincidence_ratio` | the sister histogram: successive pulses meeting in an interferometer with one period of delay (layout **inferred** from the histogram); zero-delay peak over the far peaks, 0.0351; classical pulses of unrelated phase give at least 1/2 | 1 | no (the same record; the layout is our reading; allowance 0.05 ours) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 
@@ -47,6 +49,23 @@ Loopholes, as the experiments state them: Innsbruck 1998 closes locality (fast r
 needs fair sampling; NIST 2015 and Munich 2016 close locality and detection together. None closes
 "superdeterminism" (settings not free), which no experiment can.
 
+## The two photon-counting evals
+
+Both ask one question of one observable: in a histogram of delays between two detectors, how large is the
+coincidence peak at zero delay relative to the peaks where the detected light comes from different pulses?
+Behind one beam splitter a classical wave of any statistics gives at least 1 (Cauchy–Schwarz) and one
+photon gives 0: `photon-antibunching-quantum-dot` is the cleanest evidence on this board that light is
+detected in quanta, and the statement against classical waves is a theorem. In the interferometer
+(`hong-ou-mandel-quantum-dot`) identical photons give 0 and classical pulses of unrelated phase at least
+1/2; that bound is **not** a theorem for every classical wave (a train with phase steps of 0 or π empties
+the zero-delay peak too), and the eval says so. Both are shown and not counted: the record they come from
+is on this machine without its description, so the apparatus is our reading of file names and histograms,
+and the allowance that covers the real source's imperfection (measured 0.021 and 0.035, ideal 0) is ours.
+Rows: the status quo (a Fock-space calculation of its own), `quantum-theory`, `standard-model` and
+`pilot-wave` (borrowed from it) answer 0 and pass by the allowance; `semiclassical-radiation`,
+`classical-wave-light` and `fluid4d` (antibunching only) answer the classical minimum and fail whatever
+the allowance; `local-hidden-variables`, `asymmetric-tensor-fork` and `maxwell-electrodynamics` (which has no theory of a detector) decline with their reasons.
+
 ## What is in the uploads and is not an eval, and why
 
 - **Double slit with electrons or molecules.** `17_zenodo.../electron_atomic-scale-double-slit_18189081`
@@ -62,8 +81,10 @@ needs fair sampling; NIST 2015 and Munich 2016 close locality and detection toge
   "typical run" (S = 2.73 ± 0.02) is identified and vendored (`data/weihs-1998/longdist35_R.dat`; S
   recounted from its matrix: 2.728 ± 0.024) but is one number from the same experiment as the scan, and
   one survey is counted once.
-- Not yet used, usable: the quantum-dot g2 and Hong–Ou–Mandel histograms
-  (`HOM_quantum-dot_hollow-core-fibre_18234291`), two-photon tomography counts
+- The quantum-dot g2 and Hong–Ou–Mandel histograms (`HOM_quantum-dot_hollow-core-fibre_18234291`) are now
+  the two photon-counting evals above; the BB84 count rates and the fibre attenuation table of that folder
+  are not used. Not yet used, usable: the Hong–Ou–Mandel scans of `HOM_hyperentangled-photons_18833943`
+  (coincidences against delay with settings files; a dip whose baseline is in the data), two-photon tomography counts
   (`multiphoton-interference_entanglement-induced_10927445`), the typed results of the NV-centre tests
   (Hensen 2015, 2016: S = 2.42 ± 0.20 and 2.35 ± 0.18 as printed) and of the Leggett-inequality test
   (Gröblacher 2007), and the four-photon Bell value of Zhao 2003.
