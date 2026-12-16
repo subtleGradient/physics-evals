@@ -1,0 +1,26 @@
+name: lib-xraydb
+version: "0.1"
+kind: engineering
+libraries: [xraydb, scipy.constants]      # the package imports scipy.constants for unit conversions
+summary: >
+  XrayDB 4.6.2 (Newville and others): the reference tables of X-ray edges, lines and cross-sections that
+  synchrotron beamline software (Larch, and many analysis scripts) looks up, shipped as an SQLite file with a
+  Python interface.  Asked the K-alpha lines of the elements: a lookup in the compilation of Elam, Ravel and
+  Sieber, scored against the direct wavelength measurements of the NIST database.  It shows how good a working
+  engineering table is (tenths of an eV to a few eV), not any theory of the atom.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  atom.k_alpha_xray:
+    status: lookup
+    module: modules/lines.py
+    note: "xray_lines(Z)['Ka1'] and ['Ka2'] (Elam, Ravel and Sieber 2002, a compilation of measurements); a different table from the eval's NIST source, with less precision"
+  photon.incoherent_cross_section:
+    status: lookup
+    module: modules/lines.py
+    note: abstains (the tables stop at 1 MeV)
+references:
+  - "M. Newville et al., XrayDB 4.6.2 (documentation of the package)"
+  - "W. T. Elam, B. D. Ravel and J. R. Sieber, Radiat. Phys. Chem. 63, 121 (2002) (cited from the package's documentation)"
