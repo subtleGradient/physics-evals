@@ -5,7 +5,7 @@ board with sticky headers and the Pareto frontier, whose screenshot is the READM
 theory scored on every eval, so that a theory of half of physics looks like one; a fork of the
 collaborator's model that passes more without losing its core; the frontier pushed by the fork and by
 `fluid4d`; and a standing audit of the process. This entry records what was done, with the numbers
-of the full run at commit 1308ecc, and what the numbers say.
+of the full run at commit 1308ecc (and, for the neutrino eval, 58c34e0), and what the numbers say.
 
 ## Done
 
@@ -53,6 +53,15 @@ of the full run at commit 1308ecc, and what the numbers say.
   fixed times; an independent helper reviewed the fork and `mog` before they were counted.
 - **docs/DATA_WANTED.md**: the data to ask for next, by what each would decide, led by the
   gravity–quantum interface, which is the only place a unified theory would have to answer alone.
+
+- **One eval the Standard Model as written got wrong**: \`particle/neutrino-oscillation\`, from NuFIT 6.0
+  Table 1 (typed from the PDF on this machine and checked against its text). The status quo carries
+  the masses and angles as fitted numbers, so its pass is a restatement and is not counted; the
+  Standard Model of 1975 (\`sm-massless-neutrinos\`) fails at 126σ, and the one parameter-free flavour
+  prediction there ever was (\`tribimaximal\`) is right on two angles and wrong on θ₁₃ at 38σ, with a
+  closeness of 31%. It is the first counted eval in the status quo's own sector where the board shows
+  it does not predict the number. It follows the rule of journal 0008: the error model is the fit's
+  own 1σ, written before any theory was run on it.
 
 ## What the frontier says
 
