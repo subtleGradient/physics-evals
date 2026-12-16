@@ -1,0 +1,164 @@
+id: matter/kramers-kronig
+title: Refractive index of eleven metals and eight semiconductors from their measured absorption (Johnson and Christy; Aspnes and Studna)
+question: >
+  Light of a given vacuum wavelength enters a material.  The extinction coefficient k (the imaginary part of
+  the complex refractive index, which sets how fast the wave dies away) was measured at some fifty
+  wavelengths across the visible and the near ultraviolet, and the refractive index n (the real part, which
+  sets the phase velocity) was measured on the same sample at the same wavelengths.  Given k at every
+  wavelength and n at four of them, what is n at the others?
+observable: optics.index_from_absorption
+era: electric
+era_note: >
+  That the refractive index bends where a medium absorbs (anomalous dispersion) was found by Le Roux (1862),
+  Christiansen (1870) and Kundt (1871) and explained by Sellmeier and Helmholtz within the wave theory of
+  light; the general relation between the two, which needs only that a medium cannot respond before it is
+  driven, is of 1926-27 (Kronig, Kramers).  The data are of 1972 to 1986.
+counts: false
+counts_note: >
+  A preview, not summed.  The database these tables come from carries no uncertainties, and the papers that
+  state them (Johnson and Christy 1972, 1974; Aspnes and Studna 1983) are not on this machine.  The error
+  model is the eval author's; it was written and committed before any theory was run, but it is not a
+  published error.  The statement that n and k were obtained independently at each wavelength, without a
+  Kramers-Kronig step, is from the author's memory of those papers and is unchecked.  The eval is to be
+  counted when the papers are at hand, the method is confirmed and the published errors replace ours.
+inputs:
+  material: chemical symbol of the material (a label; nothing else about the substance is given)
+  wavelength_um: "vacuum wavelengths of the measured points, micrometres, longest first (array)"
+  extinction_coefficient: "measured k at each of those wavelengths (array, same length)"
+  anchor_wavelength_um: "four of those wavelengths, longest first: the ends of the scored band and two inside it"
+  anchor_refractive_index: "measured n at the four anchor wavelengths"
+  target_wavelength_um: "the other measured wavelengths between the outer anchors, longest first (array)"
+outputs:
+  refractive_index:
+    unit: "1"
+    meaning: real part n of the complex refractive index at each target wavelength
+    prior: {kind: loguniform, lo: 0.02, hi: 20.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (see theory_laden and the README), so the verdict is a band in chi-squared per degree
+    of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  The prior spans the refractive indices that
+    appear anywhere in the database for solids at optical wavelengths, about 0.03 to 10, with room.
+probes:
+  jitter: {inputs: [extinction_coefficient, anchor_refractive_index], rel: 0.01, cases: 4}
+probes_note: >
+  Scaling every k by one per cent must move the answer of a theory that uses the absorption; scaling the four
+  anchors must move any answer.  Two made-up absorbers (a bell-shaped band in k) are asked and not scored.
+data:
+  - path: data/refractiveindex-info/main/Ag/nk/Johnson.yml
+    sha256: 8c79d5e2529e4d3a51e1502b42f2e96e63b3cb49e1036c66b86eb9dbdd0c65a5
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ag/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of the noble metals, Phys. Rev. B 6, 4370 (1972)"
+  - path: data/refractiveindex-info/main/Au/nk/Johnson.yml
+    sha256: 9f4bdab6bd49f7c6a1c48b5fb5482c7448caf4b6de39594a34ecd66dcf592774
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Au/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of the noble metals, Phys. Rev. B 6, 4370 (1972)"
+  - path: data/refractiveindex-info/main/Co/nk/Johnson.yml
+    sha256: c6acdadfefb53e41ce5d648ef00fd8bea21fe1c7276e8326a8a2ea09d7ccc706
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Co/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/Cr/nk/Johnson.yml
+    sha256: 756f5c6be6c19c46dc3fb1580db069aafef1bb3b914293e141d7fc4b738ee5e4
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Cr/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/Cu/nk/Johnson.yml
+    sha256: 265ef243207866361daff0544b5d11fe7142bb2ec79681913546d4334f81a009
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Cu/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of the noble metals, Phys. Rev. B 6, 4370 (1972)"
+  - path: data/refractiveindex-info/main/Fe/nk/Johnson.yml
+    sha256: 8d774beaac808662370242790c18b9998a9856ba850d9f35c45f6db3da31a7cd
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Fe/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/GaAs/nk/Aspnes.yml
+    sha256: 45565b33ad36fc8e65d3b0d63a1db6e8aed1e64177e7c6b0e53968c105b4fc9c
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/GaAs/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes, S. M. Kelso, R. A. Logan and R. Bhat, Optical properties of AlxGa1-xAs, J. Appl. Phys. 60, 754 (1986)"
+  - path: data/refractiveindex-info/main/GaP/nk/Aspnes.yml
+    sha256: 7450cc12a39db7ad3eed0e7b28eaef2e92a0087f1582cbc6493b05db134193c6
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/GaP/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/GaSb/nk/Aspnes.yml
+    sha256: 321fa020b48dfa06f99805048c3989c1ff88b0fbb47123fe5a04515e78fbf1bf
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/GaSb/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/Ge/nk/Aspnes.yml
+    sha256: 66faa4887d443a058ab53422db783bbf9090d22752036f0c826bbd073f7746bf
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ge/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/InAs/nk/Aspnes.yml
+    sha256: 75689e71f870afabad11c514d8fdf63faf6042297e3313cef1fb9140e1aafb9b
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/InAs/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/InP/nk/Aspnes.yml
+    sha256: 0c74f50c223eaf8d488da74d9292667c926c7566b15cf556e8f0ae11e6505540
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/InP/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/InSb/nk/Aspnes.yml
+    sha256: 30e20d1a6c66882029f5e43f081e2681dafdf2cba1e95ba1a2aba79f935d1f1f
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/InSb/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/Mn/nk/Johnson.yml
+    sha256: 8699e71acd4bcd83e952682cf29cc360a87dc1ada3c7995e97a2c9de2c9f35e3
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Mn/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/Ni/nk/Johnson.yml
+    sha256: 76423eb6a66de6eddb21214a862920356e31d1608a4098931c04cfed0019002c
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ni/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/Pd/nk/Johnson.yml
+    sha256: e331ba7b55a0c119fcaa927e18e2927c8674ace4712cb4d36a2147bc14ab4ffc
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Pd/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/Si/nk/Aspnes.yml
+    sha256: 766489862d0d4dc6011e9f078e556a4a24fe79622bec0b1f1a80b297c84ce00d
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Si/nk/Aspnes.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "D. E. Aspnes and A. A. Studna, Dielectric functions and optical parameters of Si, Ge, GaP, GaAs, GaSb, InP, InAs, and InSb from 1.5 to 6.0 eV, Phys. Rev. B 27, 985 (1983)"
+  - path: data/refractiveindex-info/main/Ti/nk/Johnson.yml
+    sha256: 99f8599b60e1dcd056ac6c18cd0c7fb401fd8218bfeaeba2be8c250580305328
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ti/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+  - path: data/refractiveindex-info/main/V/nk/Johnson.yml
+    sha256: 77d3af8515e2058aeaae71548505a288a5b94670ab316959982e0972395e561d
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/V/nk/Johnson.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "P. B. Johnson and R. W. Christy, Optical constants of transition metals: Ti, V, Cr, Mn, Fe, Co, Ni, and Pd, Phys. Rev. B 9, 5056 (1974)"
+theory_laden:
+  - "Independence of n and k (from memory, unchecked; the papers are not on this machine).  Johnson and
+    Christy obtained n and k of evaporated films at each photon energy separately, from the reflectance and
+    transmittance at normal incidence and the transmittance of p-polarized light at 60 degrees.  Aspnes and
+    Studna measured the complex reflectance ratio of a cleaned bulk crystal with a rotating-analyser
+    ellipsometer and converted it at each photon energy to a dielectric function with the two-phase
+    (bare surface) model.  Neither used a Kramers-Kronig transform.  If either did, the eval is an identity
+    for that source.  The database itself does not say how its tables were reduced, and many of its other
+    tables are Kramers-Kronig transforms of a reflectance; those were left out for that reason."
+  - "n and k are not raw measurements.  Both come out of one inversion of measured intensities or polarization
+    states through the Fresnel equations for a homogeneous, isotropic, local, linear medium with a sharp flat
+    boundary.  A surface oxide, roughness, or a film that is not uniform moves n and k together and in a
+    way that need not respect the relation tested here."
+  - "Error model (ours; no uncertainties are in the database).  Per target wavelength, uncorrelated:
+    2 per cent of the modulus sqrt(n^2 + k^2) of the complex index there, and the rounding of the printed n.
+    The reasoning: an inversion of photometric or polarimetric data fixes the complex index as a whole, so an
+    error of relative size d in the measured quantity moves n by about d times the modulus, whatever the size
+    of n itself; d is taken as 1 per cent for instruments of this kind; and the same error sits in the target,
+    in the k values any theory must use, and in the four anchors, three contributions of that size, rounded up
+    to 2 per cent.  Written and committed before any theory was run.  The README gives the sensitivity of the
+    verdicts to this number."
+  - "A finite band.  The refractive index at one wavelength depends on the absorption at all wavelengths, and
+    the absorption outside 0.19 to 1.9 micrometres (metals) or 0.21 to 0.83 micrometres (semiconductors) is
+    not given.  The four anchors are there so that a theory can fix what the unseen absorption contributes, which varies
+    slowly inside the band; how it does so, and what uncertainty it states for what is left, is the theory's
+    business.  The tenth of the measured points at each end of the band are never targets."
+  - "One laboratory and one method per family: eleven metals are films from one evaporator and one
+    spectrometer, eight semiconductors are crystals on one ellipsometer.  An error common to a family
+    (an angle of incidence, a detector nonlinearity) is not averaged away by the number of materials."
+status_quo_note: >
+  Linear response and causality: the polarization of a medium is a linear functional of the earlier field
+  only, so the complex refractive index is analytic in the upper half of the complex frequency plane and its
+  real and imaginary parts are Hilbert transforms of each other (Kramers-Kronig).  No model of the material
+  enters.  With a finite band the relation is used in its subtractive form, the anchors fixing the slowly
+  varying contribution of the absorption outside the band.
+favours: >
+  Any theory in which matter responds linearly and causally to light, which is every field theory on the
+  board that has matter and light in it at all; it discriminates only against a rule that ignores absorption
+  (Cauchy's dispersion formula) and against a table.  Most rows will be out of scope because they have no
+  module for optics of media, not because they disagree.
