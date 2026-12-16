@@ -7,8 +7,10 @@ is not endorsed by him.** The author's own statements, implemented as written an
 The fork asks one question: how far does the model get on this repository's evals if its failing
 formulas are repaired with the smallest changes that leave it recognisably the same theory?
 
-**Since version 0.2 this row carries the model's own answers only, pass or fail.** Nothing is borrowed from
-another theory. What general relativity would add if it were stapled in is a separate row,
+**Since version 0.2 this row carries the model's own answers only, pass or fail**: what follows from the author's
+statements and from the fork's four declared repairs (F1, F3, F4, F6 below). Nothing is borrowed from another
+theory's code, and no other theory's field equations are adopted. One repair, F1, is a function taken from the
+MOND literature; it is charged, and the cells it fills are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
 [docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the thirteen places where the manuscripts
