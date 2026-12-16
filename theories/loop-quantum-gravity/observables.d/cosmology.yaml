@@ -1,0 +1,88 @@
+# Copied from theories/status-quo/observables.d/cosmology.yaml by borrow_status_quo.py.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  See README.md.
+constants:
+- c
+- G
+- k_B
+- hbar
+- pc
+- T_cmb
+parameters:
+- name: N_eff
+  value: 3.046
+  status: postulated
+  note: 'effective number of relativistic neutrino species: three families, plus the small heating of the neutrinos by electron-positron
+    annihilation.  A Standard-Model calculation, not done here; the value is the one the Planck 2018 analysis assumes (arXiv:1807.06209,
+    abstract).
+
+    '
+- name: n_s
+  value: 0.965
+  status: fitted
+  fitted_on:
+  - Planck 2018 TT,TE,EE+lowE+lensing (the number cosmology/planck2018-primordial quotes)
+  note: 'scalar spectral index of base Lambda-CDM, one of its six fitted parameters (0.9649 +- 0.0042, rounded to the coarsest
+    place with rounding error below a fifth of the error).  The theory does not predict it.
+
+    '
+borrows:
+  status-quo:
+  - modules/cosmology.py
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from:
+    - general relativity
+    - Friedmann equation for matter + radiation + Lambda
+    - flatness
+    note: shape fixed by Omega_m (fitted); the absolute magnitude of a supernova is not predicted
+    borrows: status-quo
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted to the CMB acoustic scale)
+    borrows: status-quo
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from:
+    - general relativity
+    - Friedmann equation for matter + radiation + Lambda
+    - flatness
+    note: shape fixed by Omega_m (fitted); the eval profiles the scale
+    borrows: status-quo
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from:
+    - sound horizon of the photon-baryon plasma at the drag epoch
+    note: 'the ruler r_d is computed from T_cmb, N_eff, Omega_m, H0 and the baryon density and drag redshift given by the
+      eval; no number is fitted to BAO scales
+
+      '
+    borrows: status-quo
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: H0 and Omega_m fitted
+    borrows: status-quo
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from:
+    - expansion of a black body with photon number conserved
+    note: T(z) = T_cmb (1 + z), no parameter
+    borrows: status-quo
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: 'H0 is fitted to this number (given Omega_m): the standard model does not predict theta_*, it uses it'
+    borrows: status-quo
+  cosmo.primordial_spectrum:
+    status: fitted
+    restates:
+    - cosmology/planck2018-primordial
+    module: modules/cosmology.py
+    note: n_s is a fitted parameter of the model, fitted to the data the eval quotes; r = 0 is assumed
+    borrows: status-quo

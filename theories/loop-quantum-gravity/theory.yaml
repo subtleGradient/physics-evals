@@ -1,0 +1,21 @@
+name: loop-quantum-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Loop quantum gravity as it bears on this suite: a canonical quantization of general relativity in which
+  areas and volumes have discrete spectra at the Planck scale.  Its classical limit is general relativity,
+  so gravity, gravity that moves and the late-time expansion are the status quo's, borrowed.  It has no
+  matter content of its own (atoms, nuclei, particles are out of its scope).  One cell is its own: the
+  linear Planck-scale dispersion of light that its early semiclassical states suggested (xi = 1), which the
+  Fermi gamma-ray bursts exclude; most practitioners now say the theory makes no such sharp prediction.
+command: [python3, main.py]
+constants: []
+parameters: []
+scope: [gravity, dynamics, cosmology, lorentz]
+references:
+  - README.md
+  - "R. Gambini and J. Pullin, Nonstandard optics from quantum space-time, Phys. Rev. D 59, 124021 (1999)"
+  - "G. Amelino-Camelia, J. Ellis, N. E. Mavromatos, D. V. Nanopoulos and S. Sarkar, Tests of quantum gravity from observations of gamma-ray bursts, Nature 393, 763 (1998)"
+  - "A. A. Abdo et al. (Fermi LAT and GBM), A limit on the variation of the speed of light arising from quantum gravity effects, Nature 462, 331 (2009)"
+  - "C. Rovelli and S. Speziale, Reconcile Planck-scale discreteness and the Lorentz-Fitzgerald contraction, Phys. Rev. D 67, 064019 (2003)"
+  - "V. Vasileiou et al., Constraints on Lorentz invariance violation from Fermi-Large Area Telescope observations of gamma-ray bursts, Phys. Rev. D 87, 122001 (2013), arXiv:1305.3463 (the eval's data)"

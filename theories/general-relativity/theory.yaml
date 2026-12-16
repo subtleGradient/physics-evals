@@ -1,0 +1,17 @@
+name: general-relativity
+version: "0.1"
+kind: component
+summary: >
+  General relativity alone, as one component of the status quo: Einstein's equations for the gravity of
+  one body, for gravity that moves, for the expansion of the universe (with the dark matter and dark
+  energy that Lambda-CDM adds as sources) and for galaxies (with a dark halo per galaxy).  Every cell
+  is the status quo's module, borrowed unchanged, so that the board shows which part of the status quo
+  answers which eval: general relativity says nothing about atoms, nuclei or particles, and the cells
+  there are out of its scope, not abstentions.
+command: [python3, main.py]
+constants: []
+parameters: []
+scope: [gravity, dynamics, cosmology, galaxies, lorentz/gw-polarization, lorentz/free-fall-universality]
+references:
+  - README.md
+  - theories/status-quo/README.md (the modules borrowed, and the fitted numbers they carry)

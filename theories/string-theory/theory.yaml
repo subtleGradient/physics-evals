@@ -1,0 +1,19 @@
+name: string-theory
+version: "0.1"
+kind: alternative
+summary: >
+  String theory as it bears on this suite: a candidate quantum theory of gravity and matter whose
+  low-energy limit, in a vacuum chosen to look like ours, is general relativity plus the Standard
+  Model with a cosmological constant and a dark matter it accommodates but does not fix.  Every eval here is at energies below 10^4 GeV and distances
+  above 10^-19 m, where the theory's own content (strings, extra dimensions, supersymmetry, the
+  landscape of vacua) makes no difference to any answer.  Every cell is therefore the status quo's,
+  borrowed unchanged, and none is the theory's own; see README.md for what that means and does not.
+command: [python3, main.py]
+constants: []
+parameters: []
+scope: all
+references:
+  - README.md
+  - "M. B. Green, J. H. Schwarz and E. Witten, Superstring Theory (Cambridge, 1987), vol. 1, ch. 1 (the low-energy limit is supergravity plus gauge fields)"
+  - "J. Polchinski, String Theory (Cambridge, 1998), vol. 2, ch. 18-19 (compactification; the Standard Model is accommodated, not derived)"
+  - "Particle Data Group, Review of Particle Physics (2024), 'Extra dimensions' and 'Supersymmetry' reviews (collider and tabletop limits: no signal at the energies of this suite)"

@@ -1,0 +1,52 @@
+# Copied from theories/status-quo/observables.d/nuclear_nn.yaml by borrow_status_quo.py.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  See README.md for what this theory claims.
+constants:
+- c
+- hbar
+- eV
+- m_p
+- m_n
+parameters:
+- name: nn_a_singlet_fm
+  value: -23.13
+  status: fitted
+  fitted_on:
+  - nuclear/np-total-cross-section (dev split
+  - T <= 20 MeV)
+  note: 'np spin-singlet S-wave scattering length (effective value: fitted to the total cross section alone)'
+- name: nn_r_singlet_fm
+  value: 2.23
+  status: fitted
+  fitted_on:
+  - nuclear/np-total-cross-section (dev split
+  - T <= 20 MeV)
+  note: np spin-singlet effective range
+- name: nn_a_triplet_fm
+  value: 5.398
+  status: fitted
+  fitted_on:
+  - nuclear/np-total-cross-section (dev split
+  - T <= 20 MeV)
+  note: np spin-triplet S-wave scattering length
+- name: nn_r_triplet_fm
+  value: 1.687
+  status: fitted
+  fitted_on:
+  - nuclear/np-total-cross-section (dev split
+  - T <= 20 MeV)
+  note: np spin-triplet effective range
+- name: nn_ere_max_t_lab_mev
+  value: 20
+  status: postulated
+  note: upper limit of the S-wave effective-range description; the module abstains above it
+borrows:
+  status-quo:
+  - modules/nuclear_nn.py
+observables:
+  nn.np_total_cross_section:
+    status: fitted
+    module: modules/nuclear_nn.py
+    from:
+    - effective-range expansion of the two S waves
+    note: 4 fitted numbers; answers T_lab <= 20 MeV (11 of 24 cases), abstains above
+    borrows: status-quo

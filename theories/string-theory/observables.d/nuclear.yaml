@@ -1,0 +1,209 @@
+# Copied from theories/status-quo/observables.d/nuclear.yaml by borrow_status_quo.py.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  See README.md: at the energies of every eval here the theory reduces to this.
+parameters:
+- name: nuc_shell_closure_1
+  value: 2
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_2
+  value: 8
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_3
+  value: 20
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_4
+  value: 28
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_5
+  value: 50
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_6
+  value: 82
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_7
+  value: 126
+  status: postulated
+  note: magic number, put in by hand (in the shell model it follows from a mean field with a fitted spin-orbit strength, which
+    is not computed here)
+- name: nuc_shell_closure_8
+  value: 184
+  status: postulated
+  note: next neutron shell closure predicted by the spherical shell model; used only to count valence holes above 126
+- name: nuc_a_volume_mev
+  value: 15.568
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: volume energy per nucleon
+- name: nuc_a_surface_mev
+  value: 18.335
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: surface energy, times A^(2/3)
+- name: nuc_a_coulomb_mev
+  value: 0.72108
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: direct Coulomb energy, times Z(Z-1)/A^(1/3)
+- name: nuc_a_coulomb_exchange_mev
+  value: 1.039
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: 'term in Z^(4/3)/A^(1/3): Coulomb exchange and whatever else the fit puts there'
+- name: nuc_a_symmetry_mev
+  value: 29.199
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: symmetry energy, times 4T(T+1)/A (contains the Wigner term)
+- name: nuc_a_surface_symmetry_mev
+  value: 43.316
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: surface correction to the symmetry energy, times 4T(T+1)/A^(4/3)
+- name: nuc_a_pairing_mev
+  value: 11.155
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: pairing, +-a/sqrt(A)
+- name: nuc_shell_s2_mev
+  value: -1.2403
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: shell correction, coefficient of S2 (valence particles times holes)
+- name: nuc_shell_s2_squared_mev
+  value: 0.013081
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: shell correction, coefficient of S2^2
+- name: nuc_shell_s3_mev
+  value: 0.0035306
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: shell correction, coefficient of S3 (particle-hole asymmetry)
+- name: nuc_shell_snp_mev
+  value: 0.081098
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: shell correction, coefficient of Snp (neutron-proton valence product; deformation)
+- name: nuc_r0_fm
+  value: 0.95
+  status: fitted
+  fitted_on:
+  - nuclear/charge-radii (dev split
+  - A >= 17)
+  note: rms charge radius constant, times A^(1/3)
+- name: nuc_r_size_fm
+  value: 2.33
+  status: fitted
+  fitted_on:
+  - nuclear/charge-radii (dev split
+  - A >= 17)
+  note: finite-size correction, times A^(1/3)/A
+- name: nuc_r_isospin_fm
+  value: -0.154
+  status: fitted
+  fitted_on:
+  - nuclear/charge-radii (dev split
+  - A >= 17)
+  note: isospin correction, times A^(1/3)(N-Z)/A
+- name: nuc_r_shell_fm
+  value: 0.0372
+  status: fitted
+  fitted_on:
+  - nuclear/charge-radii (dev split
+  - A >= 17)
+  note: deformation term, times Snp/A^(2/3)
+- name: nuc_sigma_binding_mev
+  value: 1.1
+  status: fitted
+  fitted_on:
+  - nuclear/ame2020-binding-energies (dev split)
+  note: stated 1-sigma model error = rms residual on the dev split
+- name: nuc_sigma_radius_fm
+  value: 0.027
+  status: fitted
+  fitted_on:
+  - nuclear/charge-radii (dev split)
+  note: stated 1-sigma model error = rms residual on the dev split
+- name: nuc_sigma_mirror_mev
+  value: 0.61
+  status: fitted
+  fitted_on:
+  - nuclear/mirror-energy-differences (dev split)
+  note: stated 1-sigma model error = rms residual on the dev split
+- name: nuc_sigma_separation_mev
+  value: 0.49
+  status: fitted
+  fitted_on:
+  - nuclear/separation-energies (dev split)
+  note: stated 1-sigma model error = rms residual on the dev split
+- name: nuc_sigma_gap_mev
+  value: 0.74
+  status: fitted
+  fitted_on:
+  - nuclear/shell-gaps (dev split)
+  note: stated 1-sigma model error = rms residual on the dev split
+borrows:
+  status-quo:
+  - modules/nuclear.py
+observables:
+  nucleus.binding_energy:
+    status: fitted
+    module: modules/nuclear.py
+    from:
+    - macroscopic-microscopic mass formula
+    note: 11 fitted coefficients and 8 postulated shell closures; abstains below A = 17
+    borrows: status-quo
+  nucleus.charge_radius:
+    status: fitted
+    module: modules/nuclear.py
+    from:
+    - r0 A^(1/3) with size
+    - isospin and deformation corrections
+    note: 4 fitted coefficients; abstains below A = 17
+    borrows: status-quo
+  nucleus.mirror_binding_difference:
+    status: derived
+    module: modules/nuclear.py
+    from:
+    - Coulomb terms of nucleus.binding_energy
+    note: no number fitted to mirror pairs except the stated error; abstains below A = 17
+    borrows: status-quo
+  nucleus.excitation_energy:
+    status: postulated
+    module: modules/nuclear.py
+    note: 'abstains: needs a shell-model or cluster calculation that is not implemented'
+    borrows: status-quo
+  nucleus.separation_energies:
+    status: derived
+    module: modules/nuclear.py
+    from:
+    - first differences of nucleus.binding_energy
+    borrows: status-quo
+  nucleus.shell_gaps:
+    status: derived
+    module: modules/nuclear.py
+    from:
+    - second differences of nucleus.binding_energy
+    borrows: status-quo

@@ -1,0 +1,78 @@
+# Lorentz pack.  Five observables are the status quo's (general relativity / special relativity), borrowed.  The sixth,
+# lorentz.photon_time_of_flight, is this theory's own: the LQG-inspired linear vacuum dispersion with xi = 1 (README.md).
+constants:
+- c
+- m_p
+- m_n
+- m_e
+- m_u
+- hbar
+- G
+- eV
+- pc
+parameters:
+- name: xi
+  value: 1.0
+  status: postulated
+  note: >
+    coefficient of the linear term in the photon's dispersion relation, E^2 = p^2 c^2 (1 - xi E / E_Planck), with E_Planck
+    computed from hbar, c and G.  The representative value of the 1998-2009 literature: the Planck length as the only scale
+    and a coefficient of order one, high energies arriving late (Amelino-Camelia et al. 1998; Gambini & Pullin 1999 found
+    a term of this form and size in loop quantum gravity's semiclassical weave states).  Most practitioners now say the
+    theory fixes neither the coefficient nor its existence; see README.md.
+borrows:
+  status-quo:
+  - modules/lorentz.py
+observables:
+  lorentz.photon_time_of_flight:
+    status: postulated
+    module: modules/lorentz.py
+    from: ["loop-quantum-gravity weave states give Maxwell's equations a correction linear in the Planck length (Gambini & Pullin 1999, Eq. 16-17)",
+           "a coefficient of order one, taken as xi = 1 with high energies late (Amelino-Camelia et al. 1998)",
+           "delay over the expansion history, arXiv:1305.3463 Eq. (3) with n = 1"]
+    note: >
+      tau_1 = xi kappa_1 / (H0 E_Planck) = 0.035 s/GeV for GRB 090510; zero quadratic term.  Abdo et al. 2009 (Fermi,
+      GRB 090510) bound E_QG,1 > 1.2 E_Planck in the most conservative reading, i.e. xi < 0.84: the representative
+      prediction is excluded by that burst.
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - Lorentz invariance of matter and of light with one invariant speed
+    - round-trip times in the rest frame (docstring)
+    note: 'Zero.  Computed for a general ratio r of the limiting speed of matter to the speed of light: q - q^2 with q^2 =
+      (1 - b^2)/(1 - b^2/r^2); relativity is r = 1.
+
+      '
+    borrows: status-quo
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - Lorentz invariance of the electron and of Maxwell's equations with one invariant speed
+    note: Zero.  For general r, 1/q^2 - 1 (anisotropic Coulomb field in the electron's coordinates).
+    borrows: status-quo
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - relativistic Doppler shift
+    note: nu_a = nu_1 nu_2 / nu_p, independent of the speed.
+    borrows: status-quo
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+    - 'Einstein equivalence principle: all matter couples to one metric'
+    note: 'Zero by the founding assumption of general relativity, not by calculation.  The response to the handle is the standard
+      parametrization (weight of binding energy), not a prediction.
+
+      '
+    borrows: status-quo
+  gw.polarization_content:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - linearized Einstein equations in transverse-traceless gauge
+    note: Tensor modes only.
+    borrows: status-quo

@@ -1,0 +1,17 @@
+name: standard-model
+version: "0.1"
+kind: component
+summary: >
+  The Standard Model alone, as one component of the status quo: quantum electrodynamics for atoms,
+  the nuclear many-body models the consensus uses where QCD cannot yet be computed (a mass formula,
+  a nucleon-nucleon phase-shift model), and the electroweak and QCD calculations for particles.
+  Every cell is the status quo's module, borrowed unchanged, so that the board shows which part of
+  the status quo answers which eval: the Standard Model says nothing about gravity, the expansion
+  of the universe or galaxies, and the cells there are out of its scope, not abstentions.
+command: [python3, main.py]
+constants: []
+parameters: []
+scope: [atomic, nuclear, particle, lorentz/light-speed-isotropy, lorentz/electron-isotropy, lorentz/time-dilation-ives-stilwell, lorentz/vacuum-dispersion-grb]
+references:
+  - README.md
+  - theories/status-quo/README.md (the modules borrowed, and the fitted numbers they carry)

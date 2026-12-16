@@ -1,0 +1,75 @@
+# Copied from theories/status-quo/observables.d/dynamics.yaml by borrow_status_quo.py.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  See README.md for what this theory claims.
+constants:
+- c
+- pc
+- day
+- julian_year
+borrows:
+  status-quo:
+  - modules/dynamics.py
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows'
+    note: zero, at every frequency
+    borrows: status-quo
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'geometric optics of gravitational waves: null geodesics of the background metric'
+    note: zero; both signals suffer the same Shapiro delay
+    borrows: status-quo
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - Schwarzschild-de Sitter metric in the Newtonian limit
+    - flat Lambda-CDM parameters of _shared.yaml (fitted to the cosmology pack)
+    note: a push Omega_Lambda H0^2 r, nine orders of magnitude below the planetary bounds
+    borrows: status-quo
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'first post-Newtonian two-body problem: masses from the periastron advance and the Einstein delay or the Shapiro shape'
+    - Einstein's quadrupole formula, averaged over the Kepler orbit by Fourier series
+    note: 'Leading order on both counts.  The second post-Newtonian and spin-orbit parts of the advance and the next order
+      of the radiation reaction, each about 2k = 2e-5 of the answer, are returned as sigma.
+
+      '
+    borrows: status-quo
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - Kepler's third law for the masses
+    - first post-Newtonian timing formula (Damour & Deruelle)
+    note: periastron advance, Einstein delay and Shapiro range of a binary; truncation stated as sigma
+    borrows: status-quo
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'post-Newtonian N-body equations of general relativity: bodies enter through their total masses only (eta = 4 beta -
+      gamma - 3 = 0)'
+    note: zero; the response to the handle is the standard parametrization (weight of gravitational self-energy), not a prediction
+    borrows: status-quo
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - G is a constant of Einstein's field equations
+    note: zero
+    borrows: status-quo
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - no prior geometry and no field besides the metric
+    - the field of a moving body is the Lorentz transform of the static field
+    note: alpha_1 = alpha_2 = xi = 0; alpha_2 = 1/r^2 - 1 if the gravitational field had its own limiting speed r c
+    borrows: status-quo

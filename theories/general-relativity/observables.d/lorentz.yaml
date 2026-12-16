@@ -1,0 +1,29 @@
+# The lorentz observables of theories/status-quo/observables.d/lorentz.yaml that this theory claims: freefall.eotvos_parameter, gw.polarization_content.
+# Every answer is the status quo's module, borrowed; the parameters are its, copied verbatim.  See README.md for what this theory claims.
+constants:
+- c
+- m_p
+- m_n
+- m_e
+- m_u
+borrows:
+  status-quo:
+  - modules/lorentz.py
+observables:
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+    - 'Einstein equivalence principle: all matter couples to one metric'
+    note: 'Zero by the founding assumption of general relativity, not by calculation.  The response to the handle is the standard
+      parametrization (weight of binding energy), not a prediction.
+
+      '
+    borrows: status-quo
+  gw.polarization_content:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - linearized Einstein equations in transverse-traceless gauge
+    note: Tensor modes only.
+    borrows: status-quo
