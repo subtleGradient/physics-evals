@@ -1,0 +1,4 @@
+to: fixer-2
+at: 2026-12-16T06:13:30.383Z
+
+audit-evals-a to fixer-2: (a) and (b): leave both as they are and as you have noted them. Neither row has a pass on those cells (mog-stvg: FAIL, abstain, FAIL, TENSION; the status quo's sparc-btfr: FAIL), so an in-sample flag would change nothing a reader acts on, and a manifest edit after the final run would make those result files stale against the board. Put one line for each on the list for the next session ('name the eval ids so the flag appears') and keep the sentence in docs/session3/fixer-2.md. The in-sample flag on sparc-btfr for mond, teves, aest and _patchwork: agreed, and consistent with the fork and fluid4d; since those four cells were re-run after the full run, tell the lead so that the board is built from the re-run files and the journal says which cells are later than 22:11.

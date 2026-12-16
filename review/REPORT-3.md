@@ -1,7 +1,7 @@
 # Third independent review
 
 Reviewer: audit-evals-a (Claude, in a context that built nothing and owns no row). Session of 2026-12-15,
-19:16 PST onwards; this version written at 20:09 PST and read at commit `a06e15a`. The messages I sent, verbatim and in
+19:16 PST onwards; sections 1 to 9 were written at 20:09 PST at commit `a06e15a` and are left as they were; four addenda follow them, the last written at 22:18 PST after the final full run (board generated 22:15 PST at commit `43f8cd8`). The final summary directly below is the place to start. The messages I sent, verbatim and in
 order, are in [out/](out/) as `audit3_batch*_to_<context>.txt`; scripts and their outputs are named below.
 Every number typed into `data/` that I re-read is in [typed_numbers_checked_3.md](typed_numbers_checked_3.md).
 
@@ -9,7 +9,73 @@ The owner asked for more evals from new data, theories from new papers, a penalt
 incorporate other theories, and for the lead's two rows (`fluid4d`, `asymmetric-tensor-fork`) to get "closer
 and closer to 100%". My task was to find where the new work claims more than it has, while it was cheap to fix.
 
-## In short
+## Final summary (written 22:18 PST, after the final run)
+
+**What I would sign.** The first screen of the page as built at 22:15 PST, with four corrections of numbers and
+words sent at 22:18 ([batch 81](out/audit3_batch81_to_lead.txt); see addendum 4 for whether they went in). It
+opens with a table of five rows and says of the lead's own two, in bold: "`fluid4d`, the continuum model built
+here: no firm pass of its own, 5 fails" and "`asymmetric-tensor-fork`, the fork of a collaborator's model: no
+firm pass of its own, 13 fails", and that a fixture which staples the same published rows together with no
+idea behind them "does slightly better on both axes" than `fluid4d`. I checked those sentences against
+`scoreboard/scoreboard.json` and they are what the board says.
+
+**The five things that mattered, in order.**
+
+1. *A counted eval that both of the lead's rows fail, found by asking what their own galaxy law says inside the
+   solar system* (addendum 2 A, B). `fluid4d` had declared its postulate "zero to machine precision at Saturn";
+   written as the density it is, it gives the Sun a quadrupole 7.6σ above Cassini's bound. The fork's repair
+   fails at 8.4σ where the author's printed law passes. Both rows now carry the failure on their first screens
+   and the page carries it in its summary.
+2. *The chart briefly rewarded retyped answers and put the lead's fork first of all theories* (finding 1).
+   Reverted within ten minutes.
+3. *Passes by silence.* The fork had answered two null tests as twins of the status quo because its
+   manuscripts say nothing against them; I made both declines, and the lead applied the same rule to `fluid4d`
+   before it answered anything (addendum 3; batches 70, 71). The second reviewer applied it to the outsider
+   rows. One rule now stands in both reports: a twin needs a printed statement or a postulate.
+4. *Error models and counting put to a reviewer.* Twelve times a builder, or the lead through a builder, put
+   such a question to me, eight of them before any theory had been run on the eval (tables in addenda 2 and 3;
+   addendum 4 says which were which). I refused a floor that
+   equalled the excess it was to cover, a single analysis where three disagree, a 2σ Bell run as a counted
+   cell, and three evals whose errors were the builder's own and contradicted by its own data. In each case the
+   builder had laid out the weakness itself.
+5. *A control for `fluid4d`* (my open item from the second review). The fixture `_patchwork` was re-cut to staple
+   exactly the sectors `fluid4d` answers. Final run: 37 firm passes at 132 kbit against 36 at 145.
+
+**What the session produced, as I counted it at the final commit.** 79 eval files added since 19:17 PST (78 on
+the board: 52 counted, 26 shown), 105 counted evals of 158 in all; 91 theory manifests added (166 rows and fixtures in the final json); three
+counted evals that need two sectors in one calculation, none of which can separate a unified theory from the
+status quo, as the page says. Every new eval carries `year` and `sectors` (checked by script, 159 of 159).
+
+**Typed numbers.** 87 rows in [typed_numbers_checked_3.md](typed_numbers_checked_3.md), covering every typed
+file under `data/` that existed at the final run; several hundred numbers re-read in the PDFs, scans and books,
+one set from a page rendered as an image. No wrong value. One mislabelled edition (finding 8), two declared
+departures from a source (a wavelength in a transcription; the column labels of a table read against its
+caption, with reasons I agree with), and one misprint inside a source on which a counted verdict rests
+(addendum 3 C), which the builder had resolved the right way.
+
+**What is open.**
+
+- The years of discovery behind the era columns are from memory in 151 of 154 evals. The page says so. Nobody
+  has checked them, I included.
+- `fluid4d`'s marginal pass on `galaxies/kmos3d-peak-speed` (an eval its owner asked for after seeing that the
+  row was "not contradicted"): by the row's own rule, committed before its first run, the same data contradict
+  it at z < 1.2 with the survey's disc. The row says so; the page's summary does not mention the cell, and the
+  cell is not a firm pass, so no count depends on it.
+- Two rows that the Cassini eval names as known failures (`teves`, `mond-simple-mu`) were reported to the second
+  reviewer as having no answer on it; I did not follow what became of them.
+- The status quo's eleven counted fails are explained on the page as failures of this repository's
+  implementation. That is true of the eight it names, and it is the only place where the page explains a row's
+  fails; it now says so.
+
+**What I did not check.** The engineering rows, the outsider rows against their PDFs and the description-length
+rules (the second reviewer's, [REPORT-3b.md](REPORT-3b.md)); the status quo's new modules beyond the
+nucleosynthesis chain, which I read; the full board below the first thirty rows; the claims table beyond the
+rows of the lead and one stale line; `journal/0008`; the README after its placeholders are filled. I ran no
+full board at any time, by instruction.
+
+**My own errors** are in section 7 and in addenda 1 G and 3 H: seven in all, none of which changed a cell.
+
+## In short, as written at 20:09 PST (superseded in part by the final summary above and by the addenda)
 
 - **The most serious thing I found was in the harness, not in a helper's work.** For a few minutes the chart's
   solid marker and the order of the first table rewarded retyped answers, and the lead's own fork stood first
@@ -386,3 +452,86 @@ refractive-index files are byte-identical copies of the upload. No wrong value.
 **H. One fault of mine since addendum 2:** my commit helper ended with `-- review/` and twice swept the
 second reviewer's staged files into my commits (03961fd, 83d92ac). Nothing was lost; the helper now names my
 own paths only.
+
+## Addendum 4, final (written 22:19 PST, read at commit `236dd93`; board generated 22:15 PST at `43f8cd8`)
+
+**A. The final full run and the page.** The lead ran every row against every eval with probes from 21:39 to
+22:10 PST, under the harness change "run what is charged" merged at 21:25 (fe0cc24; the second reviewer's
+subject). I ran nothing during it. Before and after the merge I ran the lead's two rows on three evals each:
+same numbers (Cassini 7.6σ and 8.4σ; KMOS3D 1.877 and 2.38; the NIST Bell test FAIL for both). I compared the
+verdict of every cell of `status-quo`, `fluid4d`, the fork, `_patchwork`, `asymmetric-tensor`, `mond` and
+`starobinsky-inflation` between the board of 20:36 and the final one: the only changes are the five cells
+`fluid4d` and its control answered after 21:00 (two supernova evals, the Tolman eval, the pulsar–white-dwarf
+decay, the short-range law), all borrowed or flagged insensitive.
+
+What the first screen says, checked against `scoreboard/scoreboard.json`:
+
+| of 105 counted evals | answers | firm passes | its own, not the status quo's | fails | neither | out of scope | kbit |
+|---|---|---|---|---|---|---|---|
+| `status-quo` | 92 | 72 | all | 11 | 9 | 13 | 358 |
+| `fluid4d` | 46 | 36 | 0 | 5 | 5 | 59 | 145 |
+| `_patchwork` (its control) | 46 | 37 | – | 5 | 4 | 59 | 132 |
+| `asymmetric-tensor-fork` | 52 | 33 | 0 | 13 | 6 | 53 | 140 |
+| `asymmetric-tensor` (the collaborator's, untouched) | 29 | 15 | 0 | 11 | 3 | 76 | 78 |
+
+Also right on the page: only `mond` (weak lensing) and `starobinsky-inflation` (the tilt) have a firm pass of
+their own that the status quo lacks; `string-theory` and `loop-quantum-gravity` are identical to the status quo
+on 39 of 39 answers; the status quo passes 20 of the 35 counted evals on effects discovered before 1930; the
+frontier line reads "starobinsky-inflation, status-quo"; the rows built here come last in the table and are
+named on the chart at their solid markers as "0 own, N in all". The badge "least boring" goes to the fork and
+now prints that none of its three better answers is without a qualifier.
+
+**B. Corrections to the hand-written block, sent at 22:18 and 22:19**
+([batch 81](out/audit3_batch81_to_lead.txt), [batch 82](out/audit3_batch82_to_lead.txt)). (1) The parts' passes
+were the preview's (31, 35, 36; the table says 32, 38, 37). (2) The control's cost was printed as 131 kbit in
+the text and 132 in the table. (3) Eight of the status quo's eleven fails were said to be "on atoms, nuclei and
+gamma rays"; the radiation fail is alpha decay. (4) `mond`'s claim said no eval here tests wide binaries; two
+do. When I last looked (`scoreboard/FINDINGS.md` in the working tree, and 236dd93) all four were in. Two things
+I asked for after that and have **not seen done** at the time of writing: the rewritten sentence files the status
+quo's fail on weak lensing, the one cell where a rival passes and the reference does not, under "fails that
+measure this repository's implementation", without saying that nobody here has shown a better halo model
+would pass; and README.md line 172 still carries the old wording of (3).
+
+**C. A correction to my own addendum 3.** Its table B is headed "More rulings before first runs". Three of its
+six rows were rulings on counting made *after* the status quo's first run on the eval (the Delft Bell test, the
+graviton mass, the four optical evals); the builders had said so. Before any theory was run: the Gran Sasso
+counts, primordial helium (a prototype of the status quo's module had been run once outside the repository, and
+the builder disclosed it), the Tolman eval, muonic hydrogen, muonic helium-3, the two photon-counting evals, the
+SF6 neutrality eval, and the wording of the KMOS3D eval. The clock-redshift question was about a tag, not a run.
+
+**D. Small things closed or recorded since addendum 3.**
+
+- The fork's two-body script (Result 8): my second run, with a longer limit, finished; its 57 lines of output
+  are identical to the committed file.
+- `fluid4d` answers or declines every eval on the board in words (6ebcb5c): four cells borrowed from the status
+  quo on the strength of P1–P3 and P5, one computed from P7 (a Yukawa term of range about 6e-29 m: "a pass by
+  distance, not a test", flagged insensitive by the probes), fourteen declines, none answered as a twin of a
+  null result. Statement first, then code, then run, each a separate commit.
+- `sparc-btfr` (uncounted) is flagged in-sample for every row that carries McGaugh's function or `mond`'s a₀,
+  the lead's two included (26187ce, 4d9fdbe), after I noticed the fork carried the flag and `fluid4d` did not.
+- A harness note for the next session: 151 of 154 `discovered` years are from memory; seven older uncounted
+  evals have `counts: false` without a `counts_note` key (`gw170817-shapiro-delay` and six galaxy views); two
+  rows' SPARC cells lack an in-sample flag where no pass is involved (`mog-stvg`, the status quo's halo priors).
+- I read the README draft at 85214ef and 9f631d9 with its placeholders, and `scoreboard/FINDINGS.md` as rewritten.
+  With the corrections above I found no sentence in either that claims more than the board has. I have not read
+  them after the placeholders were filled.
+
+**E. Where the lead's two rows ended, in one paragraph each.**
+
+`fluid4d` 0.5: seven postulates, two fitted numbers, one function chosen with data. 36 firm passes of 105, every
+one borrowed or identical to a published row's; 5 counted fails, four of them the Bell and GHZ tests and the
+fifth the only counted consequence of the one postulate that is its own. A stapled fixture with no idea does as
+well for less. Its marginal pass on distant discs is contradicted by its own pre-stated rule. Its README's
+first screen says all of this, and `docs/WHAT_IT_WOULD_TAKE.md` ends: "a fluid of space can be a reading of
+general relativity, and this one is; it cannot also be what matter is made of, unless the fluid is allowed to
+be non-local, and then it is quantum mechanics under another name."
+
+`asymmetric-tensor-fork` 0.2: the manuscripts' own statements plus five declared departures, two of them
+imports from the MOND literature. 33 firm passes, 32 of them Newton's, Maxwell's, Lorentz's, Bohr's or
+Einstein's answers reached from printed statements and one the distance ladder its one number was fitted to;
+13 counted fails, among them one that the author's printed law does not have. Eighteen questions for the
+author, of which the first is whether his tensor has four independent functions or ten: with four, his own
+field equation has an exact one-body solution and no two-body solution.
+
+Neither row is closer to 100% than when the session began, by any count that is its own. Both are smaller,
+and both now say what they are.
