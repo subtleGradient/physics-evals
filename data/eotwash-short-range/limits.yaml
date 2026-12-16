@@ -1,0 +1,46 @@
+# Numbers typed from two papers of the Eot-Wash group (University of Washington) on the gravitational
+# inverse-square law at short range.  Typed 2026-12-16 from the PDFs named below, read with pdftotext.
+# Nothing here is from memory and nothing was read off a figure: both papers give their exclusion
+# curves only as figures (Kapner Fig. 6, Lee Fig. 5 bottom), and only the points that the text states
+# in words are typed.  Machine check: python3 evals/gravity/short-range-inverse-square/check_typed_numbers.py
+#
+# Convention of both papers (Kapner p.1, Lee p.1):  V(r) = V_N(r) [1 + alpha exp(-r/lambda)].
+kapner2007:
+  source: "arXiv:hep-ph/0611184v1; Kapner, Cook, Adelberger, Gundlach, Heckel, Hoyle & Swanson, Phys. Rev. Lett. 98, 021101 (2007)"
+  pdf: Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/crit__hep-ph_0611184.pdf
+  year: 2006            # date of the preprint (arXiv number 0611: November 2006); published 2007 (Lee et al. ref. [5])
+  separation_m: {min: 55.0e-6, max: 9.53e-3}      # p.1, abstract: "separations between 9.53 mm and 55 um"
+  newtonian_fit: {chi2: 407, dof: 421}            # p.4: "A combined Newtonian fit to the data from all 3 experiments gave chi2 = 407 for nu = 421"
+  best_yukawa: {alpha: -0.0037, range_m: 2.0e-3, delta_chi2: 3.5}    # p.4: "improved the chi2 by 3.5 for alpha = -0.0037, lambda = 2 mm"; not scored (the largest excursion of a scan over lambda)
+  no_two_sigma_effect: "p.4: 'The combined data showed no evidence for a 2 sigma effect at any lambda.'"
+  limits_95:
+    - id: eotwash-2006-gravitational-strength
+      range_m: 56.0e-6
+      alpha_abs_max: 1.0
+      where: "p.4 (and abstract, p.1): 'at 95 % confidence, we find that any gravitational-strength (|alpha| = 1) Yukawa interaction must have lambda <= 56 um'"
+      scored: true
+    - id: eotwash-2006-one-extra-dimension
+      range_m: 44.0e-6
+      alpha_abs_max_fraction: [8, 3]
+      where: "p.4: 'A single extra dimension with R <~ s_min would give a signal corresponding to a Yukawa interaction with alpha = 8/3 and lambda = R [9], leading to a 95%-confidence upper bound of R <= 44 um'"
+      scored: false          # a second point of the same exclusion curve from the same data; superseded at this range by Lee et al.
+  quoted_not_scored:
+    unification_mass_two_extra_dimensions_tev: 3.2   # p.4: "a 2 sigma lower limit on unification mass M* >= 3.2 TeV/c2, where M* is defined in Ref. [11]"
+lee2020:
+  source: "arXiv:2002.11761v1; Lee, Adelberger, Cook, Fleischer & Heckel (submitted 26 Feb 2020)"
+  pdf: Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions/crit__2002.11761.pdf
+  year: 2020            # date of the preprint (26 Feb 2020, p.1 margin)
+  separation_m: {min: 52.0e-6, max: 3.0e-3}       # p.1, abstract: "separations between 52 um and 3.0 mm"
+  newtonian_fit: {chi2: 275.0, dof: 285}          # p.4: "chi2 = 275.0 with nu = 285"
+  scan: {ranges: 66, range_min_m: 5.0e-6, range_max_m: 9.0e-3, two_sigma_delta_chi2: 6.2}    # p.4: "66 assumed values of lambda between 5 um and 9 mm ... None of these Yukawas improved chi2 at the 2 sigma level (Delta chi2 = 6.2)"
+  best_yukawa: {range_m: 7.1e-6, delta_chi2: 3.3}  # p.5: "the best fit Delta chi2 = 3.3 occurred for lambda = 7.1 um" (no alpha printed)
+  limits_95:
+    - id: eotwash-2020-gravitational-strength
+      range_m: 38.6e-6
+      alpha_abs_max: 1.0
+      where: "p.5 (and abstract, p.1): 'We find that any gravitational-strength Yukawa interaction must have lambda < 38.6 um'; abstract: 'limiting with 95% confidence any gravitational-strength Yukawa interactions to ranges < 38.6 um'; p.5: 'our 2 sigma constraints on |alpha|'"
+      scored: true
+  quoted_not_scored:
+    largest_extra_dimension_toroidal_radius_m: 30.0e-6     # p.5: "the largest extra dimension[2] must have a toroidal radius less than 30 um" (the alpha assumed is in their ref. [2], not in this paper)
+    dilaton_or_heavy_graviton_mass_mev: 5.1                # p.5, in meV (milli-electronvolt)
+    radion_unification_mass_tev: 7.1                       # p.5

@@ -1,0 +1,81 @@
+id: gravity/short-range-inverse-square
+title: Does gravity follow the inverse-square law below a tenth of a millimetre?  (Eot-Wash torsion balances, 2006 and 2020)
+question: >
+  Two laboratory bodies attract each other across a gap between the stated smallest and largest separations.
+  Write the potential energy of two point masses as Newton's, -G m1 m2 / r with the G measured at large
+  distance, times [1 + sum_i alpha_i exp(-r / lambda_i)].  What is the sum of the strengths alpha_i of all
+  terms whose range lambda_i is at least the stated range?
+observable: gravity.yukawa_strength
+inputs:
+  range_m: the range lambda at which the question is asked, metres
+  min_separation_m: smallest separation between the facing surfaces of the test bodies in the experiment, metres
+  max_separation_m: largest separation at which data were taken, metres
+outputs:
+  yukawa_strength:
+    unit: "1"
+    meaning: >
+      summed strength alpha of every Yukawa correction to the Newtonian potential with range >= range_m
+      (in units of the Newtonian potential; positive = stronger attraction at short distance).  Zero for
+      an exact inverse-square law.
+    prior: {kind: uniform, lo: -10.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The Gaussian errors are ours (built from published 95% limits, see theory_laden), so the verdict is a
+    band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [range_m], rel: 0.001, cases: 2}
+holdout_fraction: 0.0
+data:
+  - path: data/eotwash-short-range/limits.yaml
+    sha256: 4dd8f4e8686e421eb431afbbf6c0f8afaf9b408c4f768e40b91cbaa3eb84ca69
+    source: "typed from arXiv:hep-ph/0611184v1 (pp. 1, 4) and arXiv:2002.11761v1 (pp. 1, 4, 5); pages and sentences in the file; checked by evals/gravity/short-range-inverse-square/check_typed_numbers.py"
+    cite: "Kapner, Cook, Adelberger, Gundlach, Heckel, Hoyle & Swanson, Phys. Rev. Lett. 98, 021101 (2007); Lee, Adelberger, Cook, Fleischer & Heckel, arXiv:2002.11761 (2020)"
+selected_for: [large-extra-dimensions-add-1998, dilaton-gravitational-strength]
+favoured: >
+  The inverse-square law: both experiments report null results, so the eval exists because nothing was
+  found.  The two rival rows named under selected_for were written with the eval, their answers known.
+theory_laden:
+  - "What is scored is two sentences, not two curves.  Each paper publishes its 95% exclusion curve
+    |alpha|(lambda) only as a figure.  The scored numbers are the two points of those curves that the text
+    states in words: |alpha| = 1 is excluded for lambda > 56 um (2006) and for lambda > 38.6 um (2020).  A
+    third stated point (alpha = 8/3 at 44 um, 2006) is from the same data as the first and is typed but
+    not scored.  Nothing was read off a figure."
+  - "Error model (ours).  The published statement is |alpha| <= L at 95% confidence.  We score
+    alpha = 0 +- L/1.96: a Gaussian centred on zero whose central 95% interval is the published one.  The
+    fitted central value at these ranges is not published.  Both papers say that no Yukawa term improved
+    the fit by 2 sigma at any range (2006: best improvement 3.5 in chi2 at 2 mm; 2020: 3.3 at 7.1 um, of
+    66 ranges tried), so the centre is within 2 sigma of zero, and our sigma may overstate the true width
+    by up to a factor of two.  A theory with alpha = 1 at the stated range therefore scores 1.96 sigma in
+    that case by construction."
+  - "The cumulative question is our reduction.  The experiments fit ONE Yukawa term of the stated range.
+    The eval asks for the summed strength of all terms with at least that range.  This is a valid reading
+    of the limit only because the exclusion curves fall with increasing range throughout the window (the
+    three typed points of 2006 show it: 8/3 at 44 um, 1 at 56 um, and a best fit of -0.0037 with
+    delta chi2 = 3.5 at 2 mm), so a longer-ranged term of the same strength is excluded at least as
+    strongly.  It is conservative for such a theory and it is NOT a fit of the theory's own potential to
+    the torque data, which are not published in numbers.  Terms with range beyond the largest separation
+    (3 mm to 1 cm) are constrained by other experiments that are not in this eval."
+  - "Form of the deviation.  A single exponential is exact for the exchange of one massive boson and is
+    the far-field form for compact extra dimensions (valid for separations larger than the dimension,
+    Lee et al. p.1).  A theory whose deviation is a power law, or whose extra dimension is larger than the
+    smallest separation, is not tested by these two numbers; it should say so and abstain."
+  - "The torques are gravitational only after subtractions and shielding that assume standard
+    electromagnetism: a stretched conducting foil between attractor and detector (electrostatic and Casimir
+    forces), magnetic shields, and in 2020 a subtraction of a measured magnetic torque of about 1% in the
+    120-fold signal.  The separation comes from capacitance measurements.  The Newtonian torque is computed
+    from the measured geometry and densities of the test bodies, with 17 experimental parameters floated
+    within their measured errors (2020); the absolute torque scale is calibrated with an external
+    gravitational source (2020: 0.988 +- 0.005), so G at large distance enters through that calibration."
+  - "Composition.  The test bodies are metals (molybdenum and tantalum in 2006, platinum in 2020); a
+    force that couples to something other than mass (baryon number, charge) would be seen with a
+    composition-dependent strength.  The eval asks about a coupling to mass."
+status_quo_note: >
+  General relativity in three space dimensions with a massless graviton has a static weak-field potential
+  exactly proportional to 1/r, and the Standard Model has no field of this range that couples to neutral
+  bulk matter: zero.  The zero is a consequence of postulates (the number of dimensions, the masslessness
+  of the graviton, the field content), not a calculation with a length scale in it, so there is no
+  symmetry-breaking handle; the eval asks off-grid questions at other ranges instead.
+year: 2020
+sectors: [gravity]
