@@ -33,4 +33,5 @@ combinations is biased upward by about one standard deviation where the true val
 every voltage if it is local and the switches are free; the best such answer is the one
 `local-hidden-variables` gives. A model that reproduces Malus's law for each beam separately (any wave
 theory does) has not thereby reproduced the joint correlations: classical waves with a shared random
-polarization give a contrast of at most 1/2 in E, that is S ≤ √2.
+polarization give a contrast of at most 1/2 in E, that is S ≤ √2 (a textbook result of semiclassical optics,
+recalled from memory and not derived in this repository).

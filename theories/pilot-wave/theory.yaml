@@ -1,0 +1,50 @@
+name: pilot-wave
+version: "0.1"
+kind: alternative
+summary: >
+  De Broglie-Bohm theory (de Broglie 1927, Bohm 1952): particles have positions at all times and are guided
+  by a wave function that obeys the Schroedinger equation; the guidance of one particle depends on the
+  position of the other at once, however far away.  With positions distributed as |psi|^2 it reproduces
+  the statistics of quantum theory exactly, so on every eval of the quantum pack its answer is the status
+  quo's, borrowed unchanged and shown as such.  The row is on the board to say that a realistic theory
+  can pass the Bell tests, and what it has to give up to do so: locality.  It adds nothing the status quo
+  lacks.
+command: [python3, main.py]
+constants: []
+parameters: []
+borrows:
+  status-quo: [modules/quantum_foundations.py]
+claims:
+  source: "our reading of D. Bohm, Phys. Rev. 85, 166 and 180 (1952), and of J. S. Bell, Rev. Mod. Phys. 38, 447 (1966) (citations from memory)"
+  ftl: allowed
+  ftl_note: the guidance equation is non-local (instantaneous in a preferred frame); in quantum equilibrium it cannot be used to signal
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "the wave function on configuration space, as a real field that guides the particles", share_of_energy_budget: null}
+    - {name: "the actual positions of all particles, never known more precisely than |psi|^2 allows", share_of_energy_budget: null}
+    - {name: "a preferred frame in which the guidance is instantaneous, undetectable in quantum equilibrium", share_of_energy_budget: null}
+  untested_predictions:
+    - "Matter out of quantum equilibrium would allow signals faster than light and violations of the uncertainty relation (Valentini): decided by finding relic non-equilibrium, for example in the statistics of primordial perturbations"
+observables:
+  bell.correlations:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["quantum equilibrium: positions distributed as |psi|^2 give the Born-rule statistics (Bohm 1952)"]
+    note: identical to the status quo's answer
+  bell.ch_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["quantum equilibrium"]
+    note: identical to the status quo's answer
+  bell.correlation_scan:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["quantum equilibrium"]
+    note: identical to the status quo's answer
+references:
+  - "L. de Broglie, J. Phys. Radium 8, 225 (1927); D. Bohm, Phys. Rev. 85, 166 and 180 (1952) (from memory)"
+  - "theories/status-quo (module borrowed: quantum_foundations)"

@@ -78,8 +78,9 @@ theory_laden:
     1.108 +- 0.031, 1.105 +- 0.031) is in the case's meta: the excess over 1 is not carried by one slot."
   - "Who is favoured by this eval existing: quantum theory.  It was added on 2026-12-15 at the owner's
     request, to force theories that deny entanglement to give their own number.  The builder knew that
-    R > 1 in the published run before writing it, hence selected_for."
-selected_for: [status-quo, quantum-theory, local-hidden-variables]
+    R > 1 in the published run before writing it; the rows whose pass was known in
+    advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
 status_quo_note: >
   Quantum theory computes the four probabilities from the state, the polarizer projections, the
   efficiencies and the backgrounds, and gives R of about 1.10 for these inputs.  The state is deliberately

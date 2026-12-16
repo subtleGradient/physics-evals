@@ -79,8 +79,9 @@ theory_laden:
   - "Who is favoured by this eval existing: quantum theory, and every theory that reproduces its
     correlations.  It was added on 2026-12-15 at the owner's request, to force theories that deny
     entanglement to give their own numbers.  The builder knew that the data violate the CHSH bound
-    (S = 2.24 and 2.13 for the scored samples) before writing it, hence selected_for."
-selected_for: [status-quo, quantum-theory, local-hidden-variables]
+    (S = 2.24 and 2.13 for the scored samples) before writing it; the rows whose pass was known in
+    advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
 status_quo_note: >
   Quantum theory gives E = -V cos(alpha - beta - eta) for psi_minus and -V cos(alpha + beta + eta) for
   psi_plus, where the visibility V and the offset eta between the two laboratories' axes are properties of

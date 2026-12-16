@@ -71,8 +71,9 @@ theory_laden:
     them at each scored voltage with its error."
   - "Who is favoured by this eval existing: quantum theory.  It was added on 2026-12-15 at the owner's
     request.  The builder knew that the paper reports a sinusoidal dependence with 97 % visibility and a
-    violation of the CHSH inequality, hence selected_for."
-selected_for: [status-quo, quantum-theory, local-hidden-variables]
+    violation of the CHSH inequality; the rows whose pass was known in
+    advance (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
 status_quo_note: >
   Quantum theory gives E_ij(U) = -V_ij cos(2 (beta_j - alpha_i - k U)) for the singlet: four sinusoids of the
   same period whose phases are sums of one phase per station and switch position.  The contrast V_ij, the

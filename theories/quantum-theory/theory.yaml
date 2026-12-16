@@ -1,0 +1,37 @@
+name: quantum-theory
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The general framework of quantum theory alone, as one part of the patchwork that theories/status-quo is:
+  states are density matrices, a composite system lives on the tensor product of its parts, and the
+  probability of a measurement outcome is given by the Born rule.  No Hamiltonian of any particular
+  system, no constants, no parameters.  Every answer is borrowed unchanged from the status quo's module
+  modules/quantum_foundations.py.  It answers the foundations pack (correlations of entangled pairs measured
+  far apart) and is out of scope everywhere else; the quantum mechanics of the atom is the row
+  quantum-mechanics, and the field theories built on this framework are standard-model and
+  strong-phenomenology.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: >
+    our reading of the textbook formulation (P. A. M. Dirac, The Principles of Quantum Mechanics, 1930;
+    J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932; J. S. Bell, Physics 1, 195 (1964),
+    for what it implies about locality)
+  ftl: forbidden
+  ftl_note: >
+    no signal faster than light: the statistics at one station do not depend on the other station's
+    setting.  The correlations themselves cannot be produced by any local model with free settings (Bell);
+    the framework does not say how they come about.
+  dimensions: {space: 3, time: 1}
+  dimensions_note: the framework is indifferent to the dimension of space; 3 + 1 is where it is used here
+  entanglement: real
+  unseen:
+    - {name: "the state vector (wave function) of the pair: it is never observed itself, only the frequencies it gives", share_of_energy_budget: null}
+  untested_predictions:
+    - "Bell-inequality violation persists for arbitrarily massive and arbitrarily distant systems: decided by loophole-free Bell tests with mechanical objects, or over interplanetary baselines"
+    - "No deviation from the Born rule in three-path interference (the Sorkin term is exactly zero): decided by triple-slit experiments at higher precision than the present 1e-2 to 1e-3 (from memory)"
+references:
+  - "P. A. M. Dirac, The Principles of Quantum Mechanics (Oxford, 1930); J. von Neumann, Mathematische Grundlagen der Quantenmechanik (Springer, 1932)"
+  - "J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Phys. Rev. Lett. 23, 880 (1969) (both from memory)"
+  - "theories/status-quo (module borrowed: quantum_foundations)"

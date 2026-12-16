@@ -29,8 +29,9 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
   `local-hidden-variables` therefore answers with the most generous local answer: the correlations a
   smooth fit of the calibration gives, moved to the nearest point that satisfies every CHSH inequality.
   Where that fails, every local model fails (given the eval's stated assumptions).
-- **All three are flagged `selected_for`** the status quo, the quantum part and the local row: the builder
-  knew the outcome. The cells are places to check a claim, not passes that could have failed.
+- **All three name `quantum-theory` and `pilot-wave` under `selected_for`**: the builder knew they would pass
+  (and that the local row would fail). Those cells are places to check a claim, not passes that could
+  have failed.
 
 Loopholes, as the experiments state them: Innsbruck 1998 closes locality (fast random switching) and
 needs fair sampling; NIST 2015 and Munich 2016 close locality and detection together. None closes
