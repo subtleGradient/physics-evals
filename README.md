@@ -15,6 +15,8 @@ records not only how close each answer is but how it was produced.**
     ./pe run                       # every theory against every eval -> index.html, scoreboard/SCOREBOARD.md
     ./pe run -t newton -e 'galaxies/*' --no-probes      # some theories, some evals: cells only, the page is left alone
     ./pe scan                      # numbers a theory carries that equal a number it is scored on
+    ./pe skeleton                  # re-ask every Python theory from its code without comments: does it compute from its prose?
+    ./pe report --screenshot       # redraw index.html and the pictures from the stored results
 
 The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the last full run. Per-case results go to
 `results/`, which is not tracked; `./pe run` regenerates it (about two hours on four cores for the whole board with probes).
@@ -129,63 +131,78 @@ and switches that need no script reduce the columns to the headline theories, hi
 group the board by age instead of by pack, or show one pack alone without the theories that answer nothing in it.
 [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text.
 
-What is on it:
+## What is on it
 
-- **Evals** in eight counted packs: the static gravity of one body; gravity that moves (waves, binary
-  pulsars, preferred frames); the null tests that kill medium theories (isotropy, time dilation,
-  dispersion, free fall, polarization); cosmology (supernovae, BAO, the CMB acoustic scale, the
-  distance ladder); galaxies (rotation curves, lensing); atoms; nuclei; particles. A ninth pack,
-  ordinary matter (thermodynamic identities, a glass, a superfluid), is a preview where noted.
-- **The status quo and its parts.** `status-quo` is a patchwork: general relativity, ΛCDM, the Standard
-  Model, fits for the strong interaction. Each part is also a row of its own (`general-relativity`,
-  `lambda-cdm`, `standard-model`, `strong-phenomenology`, `thermodynamics`, `quantum-hydrodynamics`), so
-  that the page shows which part earns which cells and where each is out of scope.
-- **Famous failures** that calibrate the suite: Newton, a rigid ether, Nordström's scalar gravity,
-  Einstein–de Sitter, tired light, Bohr, the quark model without colour, minimal SU(5), the Standard
-  Model with massless neutrinos.
-- **Published alternatives**: MOND, TeVeS, Verlinde's emergent gravity, superfluid dark matter,
-  Einstein-aether, Brans–Dicke, a Chaplygin gas, R_h = ct, a polarizable vacuum, conformal gravity,
-  w0wa dark energy, Starobinsky inflation, string theory, loop quantum gravity, asymptotic safety,
-  supersymmetry, the Koide relation, the multiple-point principle, tri-bimaximal mixing. Each is scored on what it predicts for
-  these evals and is out of scope elsewhere.
-- **The continuum models**: a minimal extraction of the Asymmetric Metric-Tensor model with permalinks
-  to its manuscripts, untouched; `asymmetric-tensor-fork`, a fork of it made here and not endorsed by
-  its author; and `fluid4d`, built here by invalidation, with its failed drafts kept on the board
-  ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
-- **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
-  ceiling and the reference cheat), `_patchwork` (other theories' answers stapled together with no
-  idea behind them: where a union lands), and the red team's cheats (`theories/_cheat_*`,
+- **Evals** in eleven counted packs and three previews. Gravitation: the static gravity of one body; gravity that
+  moves (waves, binary pulsars, preferred frames); the null tests that kill medium theories (isotropy, time dilation,
+  dispersion, free fall); mechanics from Kepler to Jupiter's figure. The cosmos: supernovae, BAO, the CMB acoustic
+  scale, the distance ladder, time dilation; rotation curves and lensing of galaxies. Quantum: atoms from hydrogen to
+  sodium; the Bell tests, GHZ, the double slit, Stern–Gerlach, the photoelectric effect, Millikan's drops.
+  Electromagnetism: Fizeau, Sagnac, Barnett, Faraday rotation, cathode rays. Nuclei and particles: masses, radii,
+  gamma lines, alpha decay; the muon's anomaly, jets and colour factors, the W and Higgs masses. Previews (fewer than
+  three counted evals): heat, ordinary matter, devices. Every eval carries the **age** of the physics it first
+  decided, from Newton's to the modern.
+- **The status quo and its parts.** `status-quo` is a patchwork: general relativity, ΛCDM, the Standard Model, fits
+  for the strong interaction. Each part is also a row of its own (`general-relativity`, `lambda-cdm`,
+  `standard-model`, `classical-electrodynamics`, `quantum-theory`, `strong-phenomenology`, `thermodynamics` and
+  others), so that the page shows which part earns which cells and where each is out of scope.
+- **Famous failures** that calibrate the suite: Newton, rigid and dragged ethers, Nordström's scalar gravity,
+  Einstein–de Sitter, tired light, Bohr, Wien's and the Rayleigh–Jeans radiation laws, a classical wave and a
+  classical particle for light, local hidden variables, a continuous electric charge, the quark model without colour,
+  a gluon without colour charge, minimal SU(5).
+- **Theories from the literature**, each scored on what it predicts for these evals and out of scope elsewhere: MOND,
+  TeVeS and its successors, emergent gravity, superfluid dark matter, Einstein-aether, Brans–Dicke, Horndeski and
+  Hořava gravity, extra dimensions, a Chaplygin gas, R_h = ct, timescape, conformal gravity, w0wa dark energy,
+  Starobinsky inflation, string theory and the swampland, loop quantum gravity, asymptotic safety, causal sets,
+  noncommutative geometry, supersymmetry, pilot waves, superdeterminism, objective collapse, and a shelf of
+  outsiders (quantized inertia, a static plasma cosmology, Wolfram's model, geometric unity, hydrinos and more) with
+  what each says and what, if anything, here tests it.
+- **The continuum models**: a minimal extraction of the Asymmetric Metric-Tensor model with permalinks to its
+  manuscripts, untouched since the first session; `asymmetric-tensor-fork`, a fork of it made here and not endorsed
+  by its author, with its [ledger](theories/asymmetric-tensor-fork/LEDGER.md), [roadmap](theories/asymmetric-tensor-fork/ROADMAP.md)
+  and [stress test](theories/asymmetric-tensor-fork/STRESS_TEST.md); and `fluid4d`, built here by invalidation, with its
+  [knobs](theories/fluid4d/docs/KNOBS.md) removed one at a time and its failed drafts kept on the board.
+- **Off-the-shelf codes** run as they ship (`lib-*`): astropy, CAMB, REBOUND, PySCF, CoolProp, four game engines and
+  others: what an engineer can already compute, not a theory ([docs/ENGINEERING_CODES.md](docs/ENGINEERING_CODES.md)).
+- **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers), `_nothing_happens`
+  (answers zero to everything, and passes the null tests), `_patchwork` (other theories' answers stapled together
+  with no idea behind them: where a union lands), and the entries built to fool the scoring (`theories/_cheat_*`,
   [redteam/](redteam/)).
 
 ## What the board says about unification
 
-No row is unified. The status quo reproduces the most and is a patchwork by construction; each of
-its parts alone covers a corner. The two continuum models that answer the most (`fluid4d` and the
-fork) do so by borrowing or re-deriving published theories sector by sector, and the fixture
-`_patchwork`, which does only that, lands where they land. What they add is one relation each, a
-variant of the long-known coincidence between the galactic acceleration scale and cH₀/2π, which
-saves one fitted number and fits no better than fitting it. No eval on the board needs two sectors in
-one calculation, so the board cannot yet tell a unified theory from a stapled one; the measurements
-that could are the first section of [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md)
-([journal/0007](journal/0007-out-of-scope-a-fork-and-what-unified-means.md)). The first slot for one
-exists, without data: `cross/white-dwarf-mass-radius` (degenerate electrons and gravity in one
-integration). The harness skips it until measured masses and radii are supplied; of the rows on the
-board only the status quo has a calculation for it.
+No row is unified. Each row carries a strip of squares, one per area of physics, green where it has a pass of its
+own: the status quo is green in three areas of five and is a patchwork by construction; each of its parts covers one
+or two; no other theory is green in two. The two continuum rows built here answer the most and own the least:
+`fluid4d`, with its knobs removed, is general relativity and ΛCDM read as one medium, plus the failures of a local
+classical medium on the Bell tests; the fork's one contribution, a tie between the galactic acceleration scale and
+the Hubble radius, fails the two tests of the same law near home. The fixture `_patchwork`, which staples published
+theories together with no idea, lands where they land and higher.
+
+The page charges a theory for everything it runs (its description length, borrowed code in full) and credits it only
+with passes of its own, so a row that imports moves right and gains no height. What it cannot do is reward
+unification, because no eval on the board needs two areas of physics in one calculation and no row has passes of its
+own in two areas through the same code. The first slot for such an eval exists without data:
+`cross/white-dwarf-mass-radius` (degenerate electrons and gravity in one integration); the measurements that would
+let the board tell a unified theory from a stapled one are the first section of
+[docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md). The measures themselves were attacked the night they were built and
+can still be fooled by a row built to fool them ([docs/SCORING.md](docs/SCORING.md), section 4;
+[journal/0008](journal/0008-ages-entanglement-codes-and-what-a-complexity-score-can-punish.md)).
 
 ## Where to look
 
 | | |
 |---|---|
-| [index.html](index.html) | the board: what the run shows, the rows this repository was built around, one chart (passes of its own against description length), one row per theory, every eval against every theory |
-| [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) | the same standings as text, with how each answer was produced |
-| [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md), [docs/WISHLIST_alternatives.md](docs/WISHLIST_alternatives.md) | the data that would let the board say more |
-| [docs/SCORING.md](docs/SCORING.md) | closeness, tension, probes, net bits |
-| [docs/PROTOCOL.md](docs/PROTOCOL.md) | the interface a theory implements |
-| [docs/WRITING_AN_EVAL.md](docs/WRITING_AN_EVAL.md), [docs/WRITING_A_THEORY.md](docs/WRITING_A_THEORY.md) | how to add either |
-| [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |
+| [index.html](index.html) | the board: what the run shows, the rows this repository was built around, one chart (passes of its own against description length), the ages of discovery, one row per theory, what each theory says where nothing decides, every eval against every theory |
+| [scoreboard/FINDINGS.md](scoreboard/FINDINGS.md), [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) | what the last run shows, in sentences; the same standings as text, with how each answer was produced |
+| [journal/](journal/) | what was tried, in order; [0008](journal/0008-ages-entanglement-codes-and-what-a-complexity-score-can-punish.md) is the third session |
+| [review/](review/), [redteam/](redteam/) | independent reviews of each session (the third: [evals](review/REPORT-3-evals.md), [theories, scoring and the page](review/REPORT-3-theories.md)); entries built to fool the harness and what each taught |
+| [docs/SCORING.md](docs/SCORING.md) | closeness, tension, probes, and the measures of the third session with what each cannot do |
+| [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor, invalidation-driven development, and the rules each review added |
+| [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/WRITING_AN_EVAL.md](docs/WRITING_AN_EVAL.md), [docs/WRITING_A_THEORY.md](docs/WRITING_A_THEORY.md) | the interface a theory implements; how to add an eval or a theory |
+| [docs/ENGINEERING_CODES.md](docs/ENGINEERING_CODES.md) | off-the-shelf codes as rows: how they are installed, granted and charged |
+| [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md), [docs/UPLOADS_COVERAGE.md](docs/UPLOADS_COVERAGE.md), [docs/WISHLIST_alternatives.md](docs/WISHLIST_alternatives.md) | the data that would let the board say more; what each upload folder was used for and what in it was not opened |
 | [evals/OBSERVABLES.md](evals/OBSERVABLES.md) | the vocabulary shared by evals and theories |
-| [journal/](journal/) | what was tried, in order |
-| [redteam/](redteam/), [review/](review/) | attempts to game the harness; two independent reviews: the first of fairness and of every number typed in its round ([REPORT.md](review/REPORT.md)); the second of the rows and evals added in the second session, with the typed numbers it re-read listed there ([REPORT-2.md](review/REPORT-2.md)) |
 
 ## Requirements
 
