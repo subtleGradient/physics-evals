@@ -43,6 +43,7 @@ The experiments of 1914 to 1923 that a classical particle and a classical wave c
 | [photoelectric-h](photoelectric-h/README.md) | `photoelectric.stopping_potential_difference` | Millikan 1916 (sodium, Fig. 5 and Table II); Loparco et al. 2016 (Sb-Cs photomultiplier) | 11 (+4) | yes |
 | [franck-hertz](franck-hertz/README.md) | `electron.inelastic_collision_spacing` | Franck and Hertz 1914, mercury | 1 (+4) | yes |
 | [stern-gerlach](stern-gerlach/README.md) | `atom.beam_magnetic_deflection` | Gerlach and Stern 1922, silver: two photographs and the count of beams | 3 (+4) | yes |
+| [zeeman-lande-g](zeeman-lande-g/README.md) | `atom.lande_g_factor` | NIST ASD: 17 levels of Hg I with measured g | 17 (+5) | no: no errors in the file |
 | [quantum-hall](quantum-hall/README.md) | `hall.quantized_resistance` | von Klitzing's table of nine absolute measurements to 1988 | 9 (+5) | yes |
 | [quantum-hall-universality](quantum-hall-universality/README.md) | `hall.plateau_resistance_difference` | Janssen et al. 2012, graphene against GaAs | 1 | yes |
 

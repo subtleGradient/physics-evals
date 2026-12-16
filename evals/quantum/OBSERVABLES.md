@@ -26,6 +26,7 @@ Conventions:
 | `photoelectric.stopping_potential_difference` | `frequency_low_hz`, `frequency_high_hz`, `irradiance_w_m2` (the same at both frequencies), `measurement` (label) | `stopping_potential_difference_v` = stopping potential at the higher frequency minus that at the lower | quantum/photoelectric-h |
 | `electron.inelastic_collision_spacing` | `resonance_wavelength_m` (resonance line of the vapour) | `current_maxima_spacing_v` = volts between neighbouring maxima of the collector current | quantum/franck-hertz |
 | `atom.beam_magnetic_deflection` | `orbital_l`, `spin_s`, `total_j` (quantum numbers of the ground level), `photograph` (label) | `number_of_beams`; `repelled_beam_moment_bohr_magnetons` = moment component along the field that gives the mean deflection of the repelled atoms | quantum/stern-gerlach |
+| `atom.lande_g_factor` | `orbital_l`, `spin_s`, `total_j` (the term label and J), `level` (label) | `g_factor` = sublevel spacing over (Bohr magneton × field) | quantum/zeeman-lande-g |
 | `hall.quantized_resistance` | `plateau_index` (integer), `laboratory` (label) | `hall_resistance_ohm` | quantum/quantum-hall |
 | `hall.plateau_resistance_difference` | `material_a`, `material_b` (labels), `plateau_index_a`, `plateau_index_ratio_b_over_a` (1 in the experiment; the null handle) | `relative_resistance_difference` = [R_H(A) − R_H(B)]/R_H(A) | quantum/quantum-hall-universality |
 

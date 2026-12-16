@@ -1,0 +1,58 @@
+id: quantum/zeeman-lande-g
+title: Lande g-factors of seventeen levels of neutral mercury (NIST Atomic Spectra Database)
+question: >
+  An atom in a level labelled by orbital, spin and total angular-momentum quantum numbers L, S, J is put in a
+  weak magnetic field B.  The level splits into 2J + 1 equally spaced sublevels, g mu_B B apart (mu_B the Bohr
+  magneton).  What is g?
+observable: atom.lande_g_factor
+era: einstein
+era_note: the anomalous Zeeman effect, unexplained from 1897 until Lande's formula (1921-1923) and spin (1925); the values are the modern compilation.
+counts: false
+counts_note: >
+  The file gives no uncertainty for the g-factors.  The error used (one unit in the last printed decimal) is
+  ours, and the person who chose it had already seen how far Lande's formula is from each value.  Shown and
+  not summed.
+inputs:
+  orbital_l: orbital quantum number L of the term label (S = 0, P = 1, D = 2)
+  spin_s: spin quantum number S of the term label (singlet 0, triplet 1)
+  total_j: total angular-momentum quantum number J of the level
+  level: the level as NIST names it (a label; it tells apart levels that share L, S and J)
+outputs:
+  g_factor:
+    unit: "1"
+    meaning: splitting between neighbouring magnetic sublevels in units of (Bohr magneton times field)
+    prior: {kind: uniform, lo: -1.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (see counts_note), so the verdict is a band in chi-squared per degree of freedom.  With
+    errors of 1e-3 to 1e-6 every theory that labels a level by one L and one S is expected to fail here on the
+    levels where two terms mix; closeness, which does not use the errors, is the informative number.
+probes:
+  jitter: {inputs: [orbital_l, spin_s, total_j], rel: 0.001, cases: 4}
+data:
+  - path: 08_nist-atomic-spectra-zeeman-franck-hertz/levels/Hg_I_levels_eV_lande-g.csv
+    root: uploads
+    sha256: 73007f0abb80f7c512257ec779f0035f2b7121eaf8c541d6f39f97400b7a2546
+    source: NIST Atomic Spectra Database, levels of Hg I with the column of Lande g-factors, as downloaded by the owner (the HTML of the same query is next to it)
+    cite: "A. Kramida, Yu. Ralchenko, J. Reader and the NIST ASD Team, NIST Atomic Spectra Database, https://physics.nist.gov/asd"
+theory_laden:
+  - "The term label is an approximation.  NIST names each level by its leading Russell-Saunders component; in
+    mercury (Z = 80) the spin-orbit interaction mixes the singlet and the triplet of the same J in one
+    configuration (6s6p 3P1 with 1P1, 6s6d 3D2 with 1D2), and higher levels are mixed with levels of 5d9 6s2 6p.
+    A theory told only L, S and J cannot know the mixing.  The sum of g over the levels of one J in one
+    configuration does not depend on the mixing (the g-sum rule) and is not asked here."
+  - "Three of the twenty levels with a measured g have no L and S (5d9 6s2 6p in J1K coupling) and are left out,
+    by the rule 'the term label matches multiplicity-letter', fixed before looking at their values."
+  - "Error: one unit in the last printed decimal (1e-3 to 1e-6), ours.  The values are measurements collected
+    from several papers; their own uncertainties are not in the file."
+  - "The field is weak (splitting small against the fine structure) and the splitting is read as linear in B."
+status_quo_note: >
+  Lande's formula with the spin g-factor 2(1 + alpha/2 pi): g = [J(J+1) + L(L+1) - S(S+1)]/2J(J+1) +
+  g_s [J(J+1) - L(L+1) + S(S+1)]/2J(J+1).  It is within 2e-4 of the measured value for 6s6p 3P2 and 6s6d 3D1 and 3D3 and
+  within 5e-4 for 6s7s 3S1 (levels with no partner of the same J in their configuration), and off by up to
+  0.06 for the mixed pairs.  A classical orbiting charge gives g = 1 for every level.  The eval favours
+  quantum mechanics with spin by existing, and within it a full intermediate-coupling calculation, which no
+  row has.
+selected_for: [status-quo, classical-particle]

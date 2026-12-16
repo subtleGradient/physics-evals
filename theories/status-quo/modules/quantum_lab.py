@@ -92,6 +92,14 @@ def beam_deflection(inputs, ctx):
     return {name: answer[name] for name in ctx.outputs}
 
 
+@observable("atom.lande_g_factor")
+def lande_g_factor(inputs, ctx):
+    """Q3 and Q4 for a level that is one Russell-Saunders term.  Mixing of terms by the spin-orbit interaction
+    (strong in heavy atoms) is not computed: the answer is for the label as given, without a stated
+    uncertainty, and is expected to be off where the label is a poor description."""
+    return {"g_factor": lande_g(inputs["orbital_l"], inputs["spin_s"], inputs["total_j"], electron_spin_g(ctx))}
+
+
 @observable("electron.inelastic_collision_spacing")
 def inelastic_collision_spacing(inputs, ctx):
     """Q3 with Bohr's frequency condition (Q1).  The level reached from the ground level by the resonance line
