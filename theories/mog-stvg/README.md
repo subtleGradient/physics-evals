@@ -32,7 +32,8 @@ theory and the law implemented here, and Brownstein & Moffat 2007 (arXiv:astro-p
 | orbit.anomalous_acceleration | out of scope | no M0, r0 for the Sun in the sources here |
 | everything else | not answered | the sources on this machine do not state it |
 
-Nothing is fitted in this repository.  M0 and r0 are the authors' fit to their own galaxy sample, which shares
+No parameter of the theory is fitted in this repository (where an eval offers calibration data, one stellar
+mass-to-light scale per galaxy is fitted at run time and reported, as for `mond`).  M0 and r0 are the authors' fit to their own galaxy sample, which shares
 galaxies with SPARC; the SPARC cells are therefore not clean out-of-sample tests of those two numbers.
 
 ## Results of the last run (no probes)

@@ -63,6 +63,7 @@ observables:
       therefore the geometric comparison, marked as our inference; the ruler is profiled by the eval.
   cosmo.cmb_temperature:
     status: derived
+    stated: false
     module: modules/cosmology.py
     from: ["photon conservation", "1 + z = abar0 gamma / (abar gamma0) (Dam et al. 2017, Eqs. A6, A9-A11)"]
     note: T(z) = T_cmb (1 + z) for absorbers in walls; our derivation, three lines in the module

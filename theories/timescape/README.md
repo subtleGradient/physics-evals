@@ -28,7 +28,7 @@ z = 0 against the printed series (A13); the dressed H(z) against -(1+z)^-1 dz/dt
 | cosmo.hubble_rate | derived | one line: the dressed H is the rate a wall clock measures |
 | cosmo.distance_modulus_absolute | fitted (H0) | nothing |
 | cosmo.bao (shape) | derived, **our inference** (`stated: false`) | that published BAO distances can be compared with the dressed D_M and c/H |
-| cosmo.cmb_temperature | derived | three lines: T(z) = T0 (1 + z) for absorbers in walls |
+| cosmo.cmb_temperature | derived, **our inference** (`stated: false`) | three lines: T(z) = T0 (1 + z) for absorbers in walls |
 | cosmo.cmb_acoustic_scale, cosmo.bao_absolute, cosmo.primordial_spectrum | out of scope | the printed solution has no radiation |
 
 Two numbers are fitted under the pack's common rule (`derivations/fit_cosmology.py`, output next to it):
