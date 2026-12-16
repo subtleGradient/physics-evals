@@ -18,6 +18,7 @@ docs/PROCESS.md requires.
 | `barnett_1915.yaml` | Barnett, Phys. Rev. 6, 239 (1915): §5 (p.242), §29 (p.261), eq. (13) (p.268), summary (pp.269-270) | deflection per unit speed, calibration, field per unit speed, classical value, scatter of a single set | typed from the OCR text; **each entry read on the page image** (PDF pages 5, 23, 30, 31 of the scan of the issue), because the OCR drops exponent signs |
 | `gyromagnetic_2022.yaml` | arXiv:2211.02241, text below Fig. 17 | g′ of Gd, Tb, Dy, FeCo nanogranules with errors; bulk FeCo without | typed from `pdftotext -layout` |
 | `cavendish_1798.yaml` | Cavendish, Phil. Trans. 88, 469 (1798): pp.509-511 (apparatus, reduction), p.520 (table of results), pp.521-522 | apparatus numbers; 29 rows of the table of results; the printed mean and bound | apparatus from the OCR text; **the table typed from the page image** (PDF page 52, read at 110 and 200 dpi), because its OCR is garbled; 15 of 29 densities are legible in the OCR and machine-checked |
+| `kaufmann_planck_1906.yaml` | Planck, Phys. Z. 7, 753 (1906), Wikisource translation (HTML), sections 1, 2, 6 | apparatus constants; the table of nine observed deflections with two theory columns; the remark β = 1,034 | typed; cells of a column run together in the HTML and are split into nine rows |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 

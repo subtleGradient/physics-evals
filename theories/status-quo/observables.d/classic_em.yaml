@@ -1,6 +1,6 @@
 # Electromagnetism pack (evals/electromagnetism): Maxwell-Lorentz electrodynamics with special relativity,
 # and the electron's spin where magnetism needs it.  Owner: pk-classic-em.  No parameters.
-constants: [c]
+constants: [c, e, m_e]
 observables:
   light.drag_coefficient:
     status: derived
@@ -19,3 +19,8 @@ observables:
       complete quenching in the iron group; the residual orbital moment (a few per cent in iron, more at
       surfaces) needs a band-structure calculation that is not done here
     note: Gd 2, Tb 3/2, Dy 4/3; iron group 2.  Abstains elsewhere and for J = 0.
+  electron.speed_from_magnetic_rigidity:
+    status: derived
+    module: modules/classic_em.py
+    from: ["Lorentz force", "relativistic momentum m v / sqrt(1 - v^2/c^2)"]
+    note: beta = w / sqrt(1 + w^2), w = e B rho / (m c).

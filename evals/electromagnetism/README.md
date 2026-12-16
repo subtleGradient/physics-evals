@@ -14,6 +14,7 @@ has one row in the table below; add rows at the end.
 | [fizeau-drag](fizeau-drag/README.md) | `light.drag_coefficient` | Michelson and Morley's repetition of Fizeau's experiment, 1886 (three series, water) | 1 (3 values, common error) | yes |
 | [hist-light-speed-from-units](hist-light-speed-from-units/README.md) | `light.speed_from_unit_ratio` | the table of Maxwell's *Treatise*, art. 787: three electrical determinations of the ratio of the units against three optical determinations of the velocity of light | 1 (3 values, full covariance) | yes; errors from the printed replicates (5 %); the answer was known (cells `selected`) |
 | [barnett](barnett/README.md) | `magnet.gyromagnetic_g_factor` | Barnett 1915 (steel); Gd, Tb, Dy and FeCo granules from arXiv:2211.02241 | 5 (+5 unscored materials) | yes |
+| [kaufmann-1906](kaufmann-1906/README.md) | `electron.speed_from_magnetic_rigidity` | Kaufmann's nine points for radium β rays as re-reduced by Planck (1906) | 1 (9 values) | no: a historical record; no published errors, and the data put the fastest rays above c |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the

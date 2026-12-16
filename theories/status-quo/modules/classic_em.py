@@ -14,6 +14,22 @@ def add_velocities(u, w, c):
     return (u + w) / (1.0 + u * w / c ** 2)
 
 
+def momentum_over_mc(ctx, rigidity_t_m):
+    """p/(m c) of an electron from its magnetic rigidity B rho: the Lorentz force e v B bends the path
+    to the radius rho with p = e B rho, whatever the law that connects p with v."""
+    return ctx.constants["e"] * rigidity_t_m / (ctx.constants["m_e"] * ctx.constants["c"])
+
+
+@observable("electron.speed_from_magnetic_rigidity")
+def speed_from_magnetic_rigidity(inputs, ctx):
+    """Relativistic momentum p = m v / sqrt(1 - v^2/c^2), so with w = p/(m c): v/c = w / sqrt(1 + w^2).
+    The electric deflection measures v because the force e E acts for a time (path)/v on momentum p."""
+    rigidities = inputs["magnetic_rigidity_t_m"]
+    rigidities = rigidities if isinstance(rigidities, list) else [rigidities]
+    ws = [momentum_over_mc(ctx, rigidity) for rigidity in rigidities]
+    return {"speed_over_c": [w / math.sqrt(1.0 + w * w) for w in ws]}
+
+
 @observable("light.drag_coefficient")
 def drag_coefficient(inputs, ctx):
     """Light has speed c/n in the rest frame of the water; the water moves at w.  In the laboratory

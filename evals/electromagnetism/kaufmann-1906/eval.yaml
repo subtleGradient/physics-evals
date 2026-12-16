@@ -1,0 +1,65 @@
+id: electromagnetism/kaufmann-1906
+title: Speed of the beta rays of radium against their magnetic rigidity (Kaufmann's 1906 curve as Planck re-reduced it) - a historical record
+question: >
+  Electrons from radium fly through a magnetic field and, along part of the path, an electric field, both
+  across their motion, and strike a photographic plate.  The magnetic deflection of a ray fixes its
+  magnetic rigidity (field times radius of curvature, which is its momentum per unit charge).  The electric
+  deflection of the same ray then fixes its speed.  For nine points along the curve on the plate the
+  rigidity is given.  What speed, as a fraction of the speed of light, does the electric deflection give
+  for each?
+observable: electron.speed_from_magnetic_rigidity
+era: einstein
+era_note: The experiments of 1901-1906 on fast electrons were the first test of how inertia grows with speed; they were read as favouring Abraham's rigid electron over Lorentz's and Einstein's.
+counts: false
+counts_note: >
+  Shown, not counted.  No errors are published with these points (Planck says only that they are too large
+  for the outer points to be used), so the error model is ours; and the data carry a systematic error that
+  is visible without any theory of the electron's mass: the fastest rays come out faster than light.  The
+  eval is kept as the record of a famous measurement that disagreed with every theory of its day and with
+  today's, in the same direction.  The measurements that settled the question (Bucherer 1908, Neumann 1914,
+  Guye and Lavanchy 1915) are not in the owner's files.
+inputs:
+  magnetic_rigidity_t_m: "magnetic rigidity B rho of each ray, tesla metres (array of 9): the momentum of the particle divided by its charge, from the magnetic deflection"
+outputs:
+  speed_over_c:
+    unit: "1"
+    meaning: speed of each ray divided by the speed of light, as the electric deflection gives it (array of 9)
+    prior: {kind: uniform, lo: 0.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (see theory_laden), so the verdict is a band in chi-squared per degree of freedom:
+    PASS up to 2, TENSION up to 4, FAIL beyond.  The prior reaches 3 because momentum over mass, the
+    Newtonian speed, reaches 2.4 c for the stiffest ray.
+probes:
+  jitter: {inputs: [magnetic_rigidity_t_m], rel: 0.01, cases: 1}
+data:
+  - path: data/classic-experiments/kaufmann_planck_1906.yaml
+    sha256: 4601b7e5615029a830c2c89fac7bde00933e28cd59491575caa0fde894cb8f4d
+    source: "typed from the Wikisource translation of Phys. Z. 7, 753 (1906), sections 1, 2 and 6 (owner's file Uploads/20_wikisource-original-papers/Translation_The_Measurements_of_Kaufmann.html); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "M. Planck, Die Kaufmannschen Messungen der Ablenkbarkeit der beta-Strahlen in ihrer Bedeutung fuer die Dynamik der Elektronen, Phys. Z. 7, 753-761 (1906); data of W. Kaufmann, Ann. Phys. 19, 487 (1906), Table VI"
+theory_laden:
+  - "The rigidity is computed from the observed magnetic deflection with Planck's model of the apparatus: a
+    uniform field of 142.8 gauss chosen to reproduce Kaufmann's measured field integral, and a circular path
+    through source, diaphragm and plate.  It reproduces Planck's printed u to 0.1 %."
+  - "The speed is computed from the observed electric deflection with Planck's eq. (18): deflection = (a
+    function of the path) / speed.  The function is taken from his two printed theory columns, which must and
+    do give the same value (to 0.3 % in the first row, 0.1 % or better in the others).  It contains Kaufmann's
+    electric field integral and his calibration of the field, the part of the experiment later suspected."
+  - "No charge-to-mass ratio enters the data.  A theory supplies its own.  Planck's table was computed with
+    1.878e7 (Kaufmann's extrapolation); the modern value is 6 % lower, which moves every theory's curve further
+    from the points."
+  - "Error model (ours; the source prints none): 3.4 % of the speed on every point.  This is the amount by which
+    the fastest ray exceeds the speed of light in Kaufmann's own reduction (beta = 1.034, which Planck calls
+    'a priori not compatible with any of the theoretical formulas'), the one error of the data that can be
+    read off without a theory of the electron's mass, if rays faster than light are excluded.  It was fixed
+    before any theory was run.  The nine points share the calibration, so their errors are correlated; they
+    are treated as independent, which makes the verdict harsher."
+  - "The particles are taken to be electrons with the charge-to-mass ratio of slow cathode rays."
+status_quo_note: >
+  Special relativity: momentum m v / sqrt(1 - v^2/c^2), so beta = w / sqrt(1 + w^2) with w = e B rho / (m c).
+  The points lie 10 % to 12 % above it throughout (0.92 predicted against 1.03 observed for the stiffest ray,
+  0.53 against 0.59 for the softest).  Abraham's rigid sphere lies closer and also fails.  Newton's constant
+  mass gives 2.4 c for the stiffest ray.  The data are wrong by about a tenth in a way nobody could explain
+  in 1906; Planck's paper, the source used here, is the demonstration of that.

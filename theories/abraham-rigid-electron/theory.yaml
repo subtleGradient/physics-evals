@@ -1,0 +1,28 @@
+name: abraham-rigid-electron
+version: "0.1"
+kind: historical
+summary: >
+  Max Abraham's electron (1902-03): a rigid sphere of charge whose whole inertia is the momentum of its own
+  electromagnetic field in a stationary ether.  The sphere keeps its shape at every speed, and its momentum
+  grows with speed by a law different from Lorentz's and Einstein's: p = (3 m0 c / 4 beta)((1 + beta^2)/(2 beta)
+  ln((1 + beta)/(1 - beta)) - 1).  It was the purely electromagnetic rival of the principle of relativity and
+  was favoured by Kaufmann's measurements of 1906; later measurements decided against it.
+command: [python3, main.py]
+constants: [c, e, m_e]
+parameters: []
+invokes:
+  - {what: "a stationary ether in which the electron's field momentum is reckoned", share_of_cosmic_energy: null, note: "the rigid sphere is rigid in the ether frame; its motion through the ether is in principle detectable"}
+stances:
+  faster_than_light_signals: {value: not-addressed, because: "the momentum of the sphere diverges at the speed of light; signals are not discussed in the source used"}
+  spacetime_dimensions: {value: 3 space + absolute time, because: "an ether frame with Galilean kinematics for the rigid sphere"}
+  determinism: {value: deterministic, because: "Maxwell's equations with a rigid charge distribution"}
+observables:
+  electron.speed_from_magnetic_rigidity:
+    status: postulated
+    module: modules/electron.py
+    from: ["Abraham's momentum of a rigid spherical electron, as Planck prints it: Phys. Z. 7, 753 (1906), eqs. (19), (20), (24)", "Lorentz force"]
+    note: >
+      1/u = p/(m0 c) = (3/(4 beta)) ((1 + beta^2)/(2 beta) ln((1 + beta)/(1 - beta)) - 1), solved for beta.
+      The formula is taken from Planck's paper and not re-derived from the field of a moving sphere.
+references:
+  - "M. Abraham, Ann. Phys. 10, 105 (1903), as quoted by M. Planck, Phys. Z. 7, 753 (1906), eqs. (19)-(24) (owner's Uploads/20_wikisource-original-papers/Translation_The_Measurements_of_Kaufmann.html)"

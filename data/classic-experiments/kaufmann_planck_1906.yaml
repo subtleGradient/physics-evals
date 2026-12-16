@@ -1,0 +1,29 @@
+# M. Planck, "Die Kaufmannschen Messungen der Ablenkbarkeit der beta-Strahlen in ihrer Bedeutung fuer die
+# Dynamik der Elektronen", Phys. Z. 7, 753-761 (1906), in the English translation on Wikisource supplied by
+# the owner (HTML).  Planck takes the observed deflections from Kaufmann, Ann. Phys. 19, 487 (1906), Table VI
+# (p.524), and integrates the equations of motion through Kaufmann's apparatus for two theories of the electron.
+# Kaufmann's paper itself is not in the owner's files.  Decimal commas as printed; the cells of a column run
+# together in the transcription and are split here in the obvious way (nine rows).
+source_file: 20_wikisource-original-papers/Translation_The_Measurements_of_Kaufmann.html
+text: html
+apparatus:
+  diaphragm_x_cm: {value: 1.994, printed: "x=x1=1,994", where: "section 1, p.754"}
+  plate_x_cm: {value: 3.963, printed: "x=x2=3,963", where: "section 1, p.754"}
+  magnetic_field_gauss: {value: 142.8, printed: "ℌ=142,8.", where: "section 2: the constant field that reproduces Kaufmann's magnetic field integral 557,1"}
+charge_to_mass_used: {value: 1.878, printed: "ϵμ0=1,878⋅107", exponent: 7, where: "eq. (27): Kaufmann's extrapolation from Simon's 1,865e7, electromagnetic units per gram"}
+table:
+  where: "section 6, p.757-758"
+  magnetic_deflection_cm: {printed: "0,13540,19300,24230,29300,34230,39300,44460,49260,5522", values: [0.1354, 0.1930, 0.2423, 0.2930, 0.3423, 0.3930, 0.4446, 0.4926, 0.5522], what: "observed z-bar, Kaufmann's Table VI"}
+  angle_deg: {printed: "1,977°2,8103,5174,2314,9255,6236,3256,6927,735", what: "phi_1 from eq. (10); not used (build.py recomputes it from z-bar)"}
+  u: {printed: "0,3871(0,3870)0,5502(0,5502)0,6883(0,6881)0,8290(0,8286)0,9634(0,9630)1,100(1,099)1,23(1,234)1,360(1,358)1,510(1,506)", values: [0.3871, 0.5502, 0.6883, 0.8290, 0.9634, 1.100, 1.23, 1.360, 1.510], what: "u = m0 c / p from eq. (26) with the charge-to-mass ratio above; bracketed values are Kaufmann's method; the seventh is printed with three digits"}
+  beta_sphere: {printed: "0,97470,92380,86890,80960,75420,70130,65260,61240,5685", values: [0.9747, 0.9238, 0.8689, 0.8096, 0.7542, 0.7013, 0.6526, 0.6124, 0.5685], what: "speed over c for that u in Abraham's theory, eq. (24)"}
+  y_sphere_cm: {printed: "0,0262(0,0262)0,0394(0,0394)0,0526(0,0526)0,0682(0,0682)0,0853(0,0855)0,1054(0,1055)0,1280(0,1281)0,1511(0,1512)0,1823(0,1822)", values: [0.0262, 0.0394, 0.0526, 0.0682, 0.0853, 0.1054, 0.1280, 0.1511, 0.1823], what: "electric deflection computed for Abraham's theory, eq. (18)"}
+  beta_relative: {printed: "0,93260,87620,82370,76990,72020,67280,62890,59240,5521", values: [0.9326, 0.8762, 0.8237, 0.7699, 0.7202, 0.6728, 0.6289, 0.5924, 0.5521], what: "speed over c in the Lorentz-Einstein theory, eq. (25)"}
+  y_relative_cm: {printed: "0,0273(0,0274)0,0415(0,0415)0,0555(0,0554)0,0717(0,0717)0,0893(0,0895)0,1099(0,1099)0,1328(0,1328)0,1562(0,1561)0,1878(0,1874)", values: [0.0273, 0.0415, 0.0555, 0.0717, 0.0893, 0.1099, 0.1328, 0.1562, 0.1878], what: "electric deflection computed for the Lorentz-Einstein theory"}
+  y_observed_cm: {printed: "0,02470,03780,05060,06530,08250,10250,12420,14570,1746", values: [0.0247, 0.0378, 0.0506, 0.0653, 0.0825, 0.1025, 0.1242, 0.1457, 0.1746], what: "observed y-bar, Kaufmann's Table VI"}
+planck_on_the_fastest_rays:
+  value: 1.034
+  printed: "β=0,1884⋅0,13500,0246=1,034,"
+  where: "section 6, p.758-759"
+  what: "the speed over c of the fastest rays from Kaufmann's own reduced deflections and apparatus constant, 'a priori not compatible with any of the theoretical formulas'"
+planck_on_the_errors: {printed: "The errors, however, are already so great that one can not use the values", where: "discussion, reply to Runge, p.760-761"}
