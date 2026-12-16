@@ -1,0 +1,10 @@
+# What the harness and the evals import.  The sandbox also needs the landrun binary (README, Requirements).
+numpy
+scipy
+pyyaml
+mpmath
+pandas
+astropy
+h5py
+matplotlib
+pytest

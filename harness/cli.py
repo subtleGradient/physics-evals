@@ -101,8 +101,12 @@ def command_run(arguments):
         for line in lines:
             if line:
                 print(line, flush=True)
-    if arguments.no_board:
-        print(f"cells written to results/ ({time.time() - started:.1f} s); scoreboard not rebuilt (--no-board)")
+    partial = bool(arguments.theory or arguments.eval)
+    if arguments.no_board or (partial and not arguments.board):
+        # A run of some theories or some evals does not rewrite the page: results/ is not tracked, so in a fresh
+        # clone a small run would replace the committed board of the last full run by a board of a few cells.
+        why = "--no-board" if arguments.no_board else "a partial run; add --board, or run ./pe scoreboard, to rebuild it from results/"
+        print(f"cells written to results/ ({time.time() - started:.1f} s); scoreboard and index.html not rebuilt ({why})")
         return 0
     _write_page(scoreboard.build(record=arguments.record))
     print(f"scoreboard written to scoreboard/SCOREBOARD.md and index.html ({time.time() - started:.1f} s)")
@@ -150,7 +154,7 @@ def command_dev_data(arguments):
 
 def command_doctor(arguments):
     landrun = paths.landrun_binary()
-    print(f"sandbox (landrun): {landrun or 'NOT FOUND -- theories would run unsandboxed; see docs/SANDBOX.md'}")
+    print(f"sandbox (landrun): {landrun or 'NOT FOUND -- theories would run unsandboxed and every result is flagged; see Requirements in README.md'}")
     print(f"uploads root:      {paths.uploads_root()} ({'present' if paths.uploads_root().exists() else 'absent'})")
     for eval_id in evalspec.discover():
         try:
@@ -198,6 +202,7 @@ def main(argv=None):
     run.add_argument("--jobs", "-j", type=int, default=1, help="theories run in parallel per eval")
     run.add_argument("--quiet", "-q", action="store_true", help="do not list abstentions")
     run.add_argument("--no-board", action="store_true", help="write the cells and stop: do not rebuild scoreboard/ and index.html (the rebuild reads every theory and takes a while)")
+    run.add_argument("--board", action="store_true", help="rebuild scoreboard/ and index.html after a run of some theories or some evals (a full run always does)")
     run.set_defaults(function=command_run)
     test = commands.add_parser("selftest", help="prove that evals are tests: noise fails, the oracle is caught")
     test.add_argument("--eval", "-e", action="append")

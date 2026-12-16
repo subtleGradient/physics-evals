@@ -292,8 +292,14 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                     except (TheoryError, TimeoutError) as error:
                         result["probes"]["error"] = str(error)[:300]
             except (TheoryError, TimeoutError, OSError) as error:
+                missing = isinstance(error, TheoryError) and "is not installed" in str(error)
                 for case in evaluation.cases:
-                    answers.setdefault(case["id"], {"error": f"could not run theory: {error}"})
+                    if missing:
+                        # An off-the-shelf code that this machine does not have: not an error of the row.
+                        answers.setdefault(case["id"], {"abstain": "not run on this machine: " + str(error).split(":")[0].strip()
+                                                        + "; how to install it is in docs/ENGINEERING_CODES.md"})
+                    else:
+                        answers.setdefault(case["id"], {"error": f"could not run theory: {error}"})
                 result.update({"sandboxed": None, "probes": {}, "requests": 0, "theory_seconds": 0.0})
     fitted = [answer.get("fitted") for answer in answers.values() if isinstance(answer.get("fitted"), (int, float))]
     if fitted:

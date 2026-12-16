@@ -13,11 +13,12 @@ records not only how close each answer is but how it was produced.**
     ./pe list                      # evals and theories
     ./pe selftest                  # prove each eval is a test: noise fails, a lookup table is caught
     ./pe run                       # every theory against every eval -> index.html, scoreboard/SCOREBOARD.md
-    ./pe run -t newton -e 'galaxies/*' --no-probes
+    ./pe run -t newton -e 'galaxies/*' --no-probes      # some theories, some evals: cells only, the page is left alone
     ./pe scan                      # numbers a theory carries that equal a number it is scored on
 
 The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the last full run. Per-case results go to
-`results/`, which is not tracked (about 190 MB for a full run); `./pe run` regenerates it.
+`results/`, which is not tracked; `./pe run` regenerates it (about two hours on four cores for the whole board with probes).
+A run of some theories or some evals writes cells only; the page is rebuilt by a full run, by `--board` or by `./pe scoreboard`.
 
 ## The idea in five lines
 
@@ -172,10 +173,13 @@ board only the status quo has a calculation for it.
 
 ## Requirements
 
-Python 3.12 with numpy, scipy and PyYAML; some evals also need mpmath, pandas, astropy (with
-pyerfa) or h5py to build their cases. For the sandbox, a Linux kernel with
-Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); without it
-theories run unsandboxed and every result is flagged. Large datasets are referenced
+Python 3.12 with the packages in [requirements.txt](requirements.txt) (numpy, scipy and PyYAML for the
+harness; mpmath, pandas, astropy with pyerfa, h5py to build some evals' cases; matplotlib for the pictures). For
+the sandbox, a Linux kernel with Landlock and the `landrun` binary (a small Go program; not tracked here) at
+`tools/landrun`, or named by `PE_LANDRUN`, or among the uploads; without it theories run unsandboxed and every
+result is flagged. The rows named `lib-*` run off-the-shelf codes that are installed apart, under `.libraries/`
+([docs/ENGINEERING_CODES.md](docs/ENGINEERING_CODES.md) has the one command per code); where a code is not
+installed its row says so and is out of scope. Large datasets are referenced
 under `PE_UPLOADS` (default `~/Uploads`); evals whose data are absent are skipped.
 
     python3 -m unittest discover -s tests     # harness self-checks
