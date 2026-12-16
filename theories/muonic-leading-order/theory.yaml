@@ -1,0 +1,40 @@
+name: muonic-leading-order
+version: "0.1"
+kind: historical
+summary: >
+  The Lamb shift of a muonic atom at leading order, with every number computed in this repository: the one-loop
+  polarization of the electron field around the nucleus (Uehling's potential of 1935) in first order, plus the
+  first-order shift of the 2S level by a nucleus of finite size.  This is the level at which muonic atoms were
+  treated when they were first studied (1950s; from memory), and it is the part of the status quo's answer that
+  is derived here rather than quoted: the status quo's own cell on these evals is a lookup of a published
+  formula.  The row is the calibrated failure of atomic/muonic-hydrogen-lamb-shift: it leaves out about 1 meV
+  of two-loop, recoil and self-energy terms, some thirty times that eval's error.  Built after the evals by the
+  person who built them, knowing that it fails the hydrogen cases.  It answers the three muonic evals only.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, eV, hbar]
+parameters: []
+built_here: true
+claims:
+  source: "our reading; leading-order bound-state QED, a truncation of the status quo and not a theory anyone holds"
+  ftl: forbidden          # our reading: quantum electrodynamics
+  dimensions: {space: 3, time: 1}
+  entanglement: real      # our reading: standard quantum theory
+  unseen:
+    - {name: "virtual electron-positron pairs around the nucleus (their effect on the level is 99.5 per cent of the interval; they are not seen directly)", share_of_energy_budget: null}
+  untested_predictions: []
+  untested_note: "a truncation; its next order is known and measured"
+observables:
+  muonic_atom.lamb_shift:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/lamb_shift.py
+    from: ["the Schroedinger equation for the muon in the Coulomb field of the nucleus (reduced mass)", "the Uehling potential (one-loop vacuum polarization of QED; the potential is taken as known, its expectation values are computed in the module)", "first-order perturbation theory for a nucleus with an rms charge radius", "lepton universality: the muon sees the radius that electrons measure"]
+    approximation: "first order in the polarization potential and in the nuclear size; non-relativistic wave functions; no two-loop polarization, no muon self-energy, no recoil beyond the reduced mass, no nuclear polarizability"
+    note: >
+      For muonic hydrogen: 205.0074 meV - 5.1975 meV/fm^2 r^2.  The first number is the one the review of Antognini,
+      Hagelstein and Pascalutsa prints for the Uehling term (Eq. 38); the status quo's quoted formula has
+      206.0633 - 5.2259 r^2.  The same calculation as the leading term inside theories/status-quo/modules/muonic_lamb_shift.py,
+      reimplemented, hence same_physics_as.  No uncertainty is stated.
+references:
+  - "A. Antognini, F. Hagelstein and V. Pascalutsa, arXiv:2205.10076, Eq. 38 (the Uehling term 205.0074 meV against which the integral is checked; ~/Uploads/11_arxiv-subatomic-data-papers)"
+  - "E. A. Uehling, Phys. Rev. 48, 55 (1935) (from memory; not in the uploads)"

@@ -37,6 +37,7 @@ split_note: nothing is fitted to these numbers and nothing is held out; the eval
 probes:
   jitter: {inputs: [nuclear_charge_radius_fm, lepton_mass_u], rel: 0.01, cases: 3}
 probes_note: the radius and the lepton mass are jittered by one per cent
+selected_for: [muonic-leading-order]   # a row built after this eval by the person who built the eval, knowing its outcome here (a failure on hydrogen and deuterium; about 2.7 sigma on helium-3, estimated before its run)
 data:
   - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
     sha256: 1cc65b2d7455269727acec6fa48b161db18ac218c660b3172f450540ab96abde

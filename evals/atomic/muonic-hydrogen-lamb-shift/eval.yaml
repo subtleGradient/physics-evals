@@ -42,6 +42,7 @@ counts_note: >
   the inputs of 2010 the same question failed by several sigma, and that failure is the 'proton radius puzzle'.
   The counted cell does not say the puzzle never existed; it says that the electron-side data as adjusted in
   2022 no longer exclude the muonic value at three sigma.
+selected_for: [muonic-leading-order]   # a row built after this eval by the person who built the eval, knowing its outcome here (a failure on hydrogen and deuterium; about 2.7 sigma on helium-3, estimated before its run)
 data:
   - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
     sha256: 1cc65b2d7455269727acec6fa48b161db18ac218c660b3172f450540ab96abde

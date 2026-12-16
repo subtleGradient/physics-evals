@@ -31,6 +31,12 @@ whose own sentence is the outcome; no other row answers it, so counting would ad
 the reference for a transcription. The hydrogen case is counted because its three ingredients have
 three independent sources and its outcome was in doubt for ten years.
 
+**First runs (2026-12-15; eval and modules committed first).** `status-quo` 1257.41 meV against
+1258.61 ± 5.7: 0.2 σ. `muonic-leading-order` (one-loop vacuum polarization and the leading
+finite-size term only, computed here) 1242.79 meV: 2.8 σ, which also passes. The eval cannot tell the
+leading order from the full formula, although they differ by 15 meV; the hydrogen eval separates them by
+30 σ. That is the weakness the ruling above describes, measured.
+
 **Known weaknesses.** One number; a weak test; the outcome known; the input radius is a secondary
 printing; the theory formula's third term depends on nuclear theory. The paper's more precise
 Lamb shift (Eq. 14) is not used because it contains a calculated fine splitting; the choice moves

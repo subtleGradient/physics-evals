@@ -39,6 +39,19 @@ in advance: CODATA prints "2.8 σ" next to the table.
 seven sigma (see the view). The counted cell does not say that the puzzle never existed. It says
 that the electron-side data as adjusted in 2022 no longer exclude the muonic value at three sigma.
 
+**First runs (2026-12-15; eval and modules committed before the status quo was run).**
+
+| row | answer, meV | distance | verdict |
+|---|---|---|---|
+| measured (CREMA 2013) | 202.3706 ± 0.0023; eval sigma 0.0384 with the input radius | | |
+| `status-quo` (lookup of the published formula) | 202.2618 ± 0.0025 (its own) | 2.83 σ | PASS, marginal: TENSION if the errors were 10 % smaller |
+| `muonic-leading-order` (one-loop vacuum polarization + leading finite size, computed here) | 201.2266 | 29.8 σ | FAIL |
+| `asymmetric-tensor-fork` | declines: "no statement on intervals within a shell, no vacuum polarization and no effect of the proton's size" | | out of scope |
+
+The second row is what this repository can derive by itself; the 1.04 meV between it and the first
+is quoted. `muonic-leading-order` was run once before it was committed, by oversight; nothing in it
+was changed afterwards.
+
 **Known weaknesses.** One number. The input and the slope are theory-laden. The radius "from
 electrons" of 2022 rests on a set of hydrogen measurements that disagree among themselves (hence the
 expansion factor). No rival theory on the board is expected to answer.

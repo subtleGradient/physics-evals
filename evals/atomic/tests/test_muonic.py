@@ -17,6 +17,16 @@ sys.path.insert(0, str(ROOT / "sdk" / "python"))
 from harness import constants, evalspec  # noqa: E402
 
 
+def load_theory_module(path, name):
+    """Import a theory module for a direct call; the SDK's registry holds one function per observable, so it is emptied first."""
+    import pe_theory
+    pe_theory._REGISTRY.pop("muonic_atom.lamb_shift", None)
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def built(eval_name):
     directory = ROOT / "evals" / "atomic" / eval_name
     spec = importlib.util.spec_from_file_location("build_" + eval_name.replace("-", "_"), directory / "build.py")
@@ -120,9 +130,7 @@ class StatusQuoModule(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         path = ROOT / "theories" / "status-quo" / "modules" / "muonic_lamb_shift.py"
-        spec = importlib.util.spec_from_file_location("sq_muonic_lamb_shift", path)
-        cls.module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(cls.module)
+        cls.module = load_theory_module(path, "sq_muonic_lamb_shift")
         fragment = yaml.safe_load((ROOT / "theories/status-quo/observables.d/muonic_lamb_shift.yaml").read_text(encoding="utf-8"))
 
         class Context:
@@ -174,6 +182,31 @@ class StatusQuoModule(unittest.TestCase):
 
     def test_the_observable_is_declared_a_lookup(self):
         self.assertEqual(self.fragment["observables"]["muonic_atom.lamb_shift"]["status"], "lookup")
+
+
+
+class LeadingOrderRow(unittest.TestCase):
+    """theories/muonic-leading-order: everything computed, nothing quoted."""
+
+    def test_hydrogen_is_the_printed_uehling_term_plus_the_leading_finite_size_term(self):
+        path = ROOT / "theories" / "muonic-leading-order" / "modules" / "lamb_shift.py"
+        module = load_theory_module(path, "lo_lamb_shift")
+        manifest = yaml.safe_load((ROOT / "theories/muonic-leading-order/theory.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["parameters"], [])
+        self.assertEqual(manifest["observables"]["muonic_atom.lamb_shift"]["same_physics_as"], "status-quo")
+
+        class Context:
+            constants = {name: constants.CONSTANTS[name][0] for name in manifest["constants"]}
+            parameters, outputs, calibration = {}, {}, None
+        (case,) = built("muonic-hydrogen-lamb-shift")["cases"]
+        function = getattr(module.lamb_shift, "__wrapped__", module.lamb_shift)
+        answer = function(case["inputs"], Context)
+        answer = answer[0] if isinstance(answer, tuple) else answer
+        printed_uehling = TYPED["theory_coefficients"]["proton_review_2022"]["uehling_milli_ev"]
+        reduced = module.reduced_mass_u(case["inputs"]["lepton_mass_u"], case["inputs"]["nuclear_mass_u"])
+        size = module.finite_size_milli_ev(1, reduced, 1.0, Context.constants)
+        self.assertAlmostEqual(size, -5.1975, delta=2e-4)          # leading coefficient; the full one is -5.2259 (CODATA 2022, Table XV)
+        self.assertAlmostEqual(answer["lamb_shift_milli_ev"], printed_uehling + size * 0.8529 ** 2, delta=2e-4)
 
 
 if __name__ == "__main__":
