@@ -22,7 +22,7 @@ import numpy as np
 from pe_theory import observable
 
 import defect
-from medium import admittance, compose
+from medium import compose
 
 
 @observable("light.speed_from_unit_ratio")

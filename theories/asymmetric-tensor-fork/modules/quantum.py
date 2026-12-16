@@ -44,13 +44,10 @@ def half_maximum_of_one_slit():
 @observable("matterwave.two_slit_fringes")
 def two_slit_fringes(inputs, ctx):
     """The phase wave of the electron (defect.phase_wavelength) passes both slits.  One slit of width a gives
-    (sin x / x)^2 with x = pi a sin(theta) / lambda; two slits d apart give maxima lambda / d apart.  The ratio asked
-    for does not contain the wavelength.  That the electron lands where its wave is strong is assumed, not derived."""
-    electron_volts = ctx.constants["m_e"] * ctx.constants["c"] ** 2 / ctx.constants["e"]
-    wavelength = defect.phase_wavelength(ctx, ctx.constants["m_e"], defect.speed_from_kinetic_energy(inputs["kinetic_energy_ev"] / electron_volts))
-    width = 2.0 * half_maximum_of_one_slit() * wavelength / (math.pi * inputs["slit_width_m"])
-    spacing = wavelength / inputs["slit_separation_m"]
-    return {"single_slit_fwhm_over_fringe_spacing": width / spacing}
+    (sin x / x)^2 with x = pi a sin(theta) / lambda, of full width 2 x_half lambda / (pi a) at half maximum; two slits d
+    apart give maxima lambda / d apart.  The wavelength cancels in the ratio asked for, so the energy does not enter.
+    That the electron lands where its wave is strong is assumed, not derived."""
+    return {"single_slit_fwhm_over_fringe_spacing": 2.0 * half_maximum_of_one_slit() * inputs["slit_separation_m"] / (math.pi * inputs["slit_width_m"])}
 
 
 @observable("matterwave.grating_first_order_angle")
@@ -157,11 +154,12 @@ def lande_g_factor(inputs, ctx):
     (J = L + S) or opposed (J = |L - S|); the medium's rule has no other arrangement, so a level with J in between
     has no counterpart in the fork."""
     orbit, cores, total = circulation_quanta(inputs["orbital_l"], inputs["spin_s"]), inputs["spin_s"], inputs["total_j"]
-    if total == 0:
-        raise Abstain("a level with J = 0 does not split")
     core_moment = 2.0 * cores * defect.core_moment_bohr_magnetons(ctx)
-    if total == orbit + cores:
+    quarter = 1.0 / 4.0                                   # quantum numbers are told apart to a quarter of a unit
+    if total < quarter:
+        raise Abstain("a level with J = 0 does not split")
+    if abs(total - (orbit + cores)) < quarter:
         return {"g_factor": (orbit + core_moment) / total}
-    if total == abs(orbit - cores):
-        return {"g_factor": abs(orbit - core_moment) / total if orbit < cores else (orbit - core_moment) / total}
+    if abs(total - abs(orbit - cores)) < quarter:
+        return {"g_factor": (orbit - core_moment) / total * (1.0 if orbit > cores else -1.0)}
     raise Abstain("the medium's rule aligns or opposes the orbital and the core moment; a level with J between L + S and |L - S| has no counterpart (a failure of the model, not a question outside it)")

@@ -31,11 +31,6 @@ def speed_from_momentum(momentum_over_mc):
     return momentum_over_mc / np.hypot(1.0, momentum_over_mc)
 
 
-def speed_from_kinetic_energy(kinetic_over_mc2):
-    """beta of a defect with kinetic energy T = m c^2 (1 / alpha_s - 1)."""
-    return np.sqrt(1.0 - 1.0 / np.square(1.0 + kinetic_over_mc2))
-
-
 def rigidity_per_momentum(ctx):
     """B rho for the momentum m_e c of an electron, tesla metres: a defect of charge e in a field B circles with
     p = e B rho (the magnetic part of the force of chain E)."""

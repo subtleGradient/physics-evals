@@ -26,8 +26,8 @@ implements the line element above, in which r is the areal radius; with
 alpha_s^2 = 1 - 2GM/(r c^2) it is the Schwarzschild solution.  The other form,
 the Cartesian matrix diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2)
 of the Preprint's Section 3.1 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186, matrix at #L199-L204) and of
-the Lean library, is theories/asymmetric-tensor-isotropic, which borrows
-isotropic_metric from this file.
+the Lean library, is theories/asymmetric-tensor-isotropic.  The line element itself is in modules/medium.py
+(areal_metric), because the binary-pulsar calculation of modules/dynamics.py uses it too.
 
 The author draws no perihelion advance, no shadow size, no delay for a ray
 passing a mass and no gyroscope precession from either form.  The numbers
@@ -42,25 +42,9 @@ of Einstein's linearized equations (F2) at the end of this file; the number is g
 import math
 
 import numpy as np
-from pe_geodesics import StaticMetric
 from pe_gravity import ARCSEC, JULIAN_YEAR_S, register
 
-
-def alpha_s_squared(gm, c):
-    rs = 2 * gm / c ** 2
-    return lambda r: 1 - rs / r
-
-
-def areal_metric(gm, c):
-    """ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2, the line element the manuscripts print."""
-    admittance = alpha_s_squared(gm, c)
-    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r, "asymmetric tensor, areal line element")
-
-
-def isotropic_metric(gm, c):
-    """diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2) in Cartesian coordinates, r = |x| (Preprint Sec. 3.1, Lean)."""
-    admittance = alpha_s_squared(gm, c)
-    return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
+from medium import areal_metric
 
 
 def frame_dragging(inputs, ctx):

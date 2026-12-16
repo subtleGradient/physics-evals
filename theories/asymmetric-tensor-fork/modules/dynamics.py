@@ -14,17 +14,24 @@ and not a separate scalar), (L3) is of second order, (L4) conserves stress.  By 
 equations are Einstein's, and the author's printed static line element is already their solution outside one body.
 Everything that follows is general relativity's number.
 
-What this module computes itself, in a line or two each, because it is a direct reading of a postulate: the speed
-and the path of gravitational waves (K1), the constancy of G, the absence of preferred-frame and Nordtvedt effects
-(L2).  What it still BORROWS from theories/status-quo, because the calculation is Einstein's and long: the orbital
-decay of binary pulsars (the quadrupole formula) and the post-Keplerian parameters (the two-body problem at first
-post-Newtonian order).  The fork's one statement of its own here is the excess of the yield law F1.
+What this module computes itself:
+  in a line or two each, because it is a direct reading of a postulate: the speed and the path of gravitational
+  waves (K1), the constancy of G, the absence of preferred-frame and Nordtvedt effects (L2);
+  from the fork's own line element and clock factors (K2, K3): the three post-Keplerian timing parameters of a
+  binary pulsar, with one adopted result about two bodies (below).  The numbers are general relativity's.
+What it still BORROWS from theories/status-quo: the orbital decay of binary pulsars.  That needs the energy carried
+by the waves, the quadrupole formula, which is a consequence of Einstein's equations and not of K2's line element.
+The fork's one statement of its own here is the excess of the yield law F1.
 """
+import math
+
+import numpy as np
+import pe_geodesics as geodesics
 from pe_theory import borrow, observable
 
 import medium
 
-borrow("status-quo", "modules/dynamics.py", only=["binary.orbital_decay", "binary.post_keplerian"])
+borrow("status-quo", "modules/dynamics.py", only=["binary.orbital_decay"])
 
 
 @observable("gw.speed")
@@ -76,3 +83,71 @@ def preferred_frame(inputs, ctx):
     ratio = inputs.get("gravity_to_light_speed_ratio", 1.0)
     values = {"alpha_1": 0.0, "alpha_2": 1.0 / ratio ** 2 - 1.0, "xi": 0.0}
     return {name: values[name] for name in ctx.outputs}
+
+
+# --- a binary pulsar in the fork's own line element ---------------------------------------------------------------------
+# Units: G = c = 1 with the second as the only unit; a mass is the time G m / c^3 and a length a light travel time.
+
+def binary_from_timing(inputs, ctx):
+    """(orbital frequency, relative semi-major axis, m_A, m_B) from the period, the projected orbit of A, the ratio
+    of the two projected orbits and the inclination: a = x_A (1 + R) / sin i, and the weak field of K2 gives
+    Kepler's law n^2 a^3 = M for the relative orbit."""
+    n = 2.0 * math.pi / (inputs["orbital_period_d"] * ctx.constants["day"])
+    ratio = inputs["mass_ratio"]
+    a = inputs["projected_semi_major_axis_s"] * (1.0 + ratio) / inputs["shapiro_shape"]
+    total = n * n * a ** 3
+    return n, a, total * ratio / (1.0 + ratio), total / (1.0 + ratio)
+
+
+def periastron_advance_per_orbit(total, a, e):
+    """Adopted, and it is a result about the field equations, not about K2: at first post-Newtonian order the relative
+    orbit of two bodies advances as the orbit of a test body in the field of their total mass (Robertson 1938).  The
+    advance of that test orbit is then the exact geodesic of the printed line element."""
+    return float(geodesics.perihelion_advance(medium.areal_metric(total, 1.0), a * (1.0 - e), a * (1.0 + e)))
+
+
+def einstein_delay(n, a, e, pulsar, companion, samples=4096):
+    """Amplitude of the periodic part of (coordinate time - the pulsar's own time) over an orbit.
+
+    The pulsar's clock runs at alpha_s(r) of the companion's field (K2) times alpha_s(v) of its own motion (K3), with
+    r = a (1 - e cos u) and v = (m_B / M) times the relative speed, v_rel^2 = M (2 / r - 1 / a).  The accumulated lag
+    minus its mean drift is gamma sin(u); gamma is read off by projecting on sin(u)."""
+    total = pulsar + companion
+    u = np.linspace(0.0, 2.0 * math.pi, samples + 1)
+    r = a * (1.0 - e * np.cos(u))
+    time_per_u = (1.0 - e * np.cos(u)) / n
+    speed = companion / total * np.sqrt(total * (2.0 / r - 1.0 / a))
+    lag_rate = (1.0 - np.sqrt(1.0 - 2.0 * companion / r) * medium.admittance(speed)) * time_per_u
+    step = u[1] - u[0]
+    lag = np.concatenate([[0.0], np.cumsum((lag_rate[1:] + lag_rate[:-1]) / 2.0) * step])
+    time = (u - e * np.sin(u)) / n
+    periodic = lag - lag[-1] * time / time[-1]
+    weights = periodic * np.sin(u)
+    return float(np.sum((weights[1:] + weights[:-1]) / 2.0) * step / math.pi)
+
+
+def shapiro_range(companion):
+    """Light passing the companion at impact parameter b is late by -2 r ln(b) + constant in the timing model.  The
+    coefficient is read off from the null geodesics of the printed line element at two impact parameters, far
+    enough out for the weak field and far enough in from the end points (the one-way excess goes as 4 r ln(1 / b))."""
+    metric = medium.areal_metric(companion, 1.0)
+    far, near, wide = 1e9 * companion, 1e5 * companion, 2e5 * companion
+    excess = [float(geodesics.shapiro_excess(metric, far, far, b, 1.0)) for b in (near, wide)]
+    return (excess[0] - excess[1]) / (4.0 * math.log(wide / near))
+
+
+@observable("binary.post_keplerian")
+def post_keplerian(inputs, ctx):
+    """The three timing parameters from K2 and K3, computed here.  They equal general relativity's first-order
+    values, as they must: the printed line element is Schwarzschild's.  The next order is smaller by about twice the
+    advance per radian, and that is the stated uncertainty (the same allowance the status quo states)."""
+    n, a, pulsar, companion = binary_from_timing(inputs, ctx)
+    e = inputs["eccentricity"]
+    advance = periastron_advance_per_orbit(pulsar + companion, a, e)
+    values = {
+        "periastron_advance_deg_per_yr": math.degrees(advance) * n / (2.0 * math.pi) * ctx.constants["julian_year"],
+        "einstein_delay_s": einstein_delay(n, a, e, pulsar, companion),
+        "shapiro_range_s": shapiro_range(companion),
+    }
+    wanted = {name: values[name] for name in ctx.outputs}
+    return wanted, {"sigma": {name: advance / math.pi * abs(value) for name, value in wanted.items()}}
