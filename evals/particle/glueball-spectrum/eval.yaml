@@ -1,0 +1,64 @@
+id: particle/glueball-spectrum
+title: "Glueballs: the masses of seven experimental candidates against a theory's lightest gluon-only states"
+question: >
+  If gluons bind to one another, there are mesons made of gluons alone.  What is the mass of the lightest one
+  with spin 0 and positive parity, with spin 2 and positive parity, with spin 0 and negative parity?  The answer
+  is compared with the measured masses of the resonances that the Particle Data Group's 2026 review names as
+  candidates, among them the X(2370), found by BESIII in radiative J/psi decays and shown in 2024 to have
+  spin-parity 0-+.
+observable: hadron.glueball_mass
+inputs:
+  spin: spin J of the state
+  parity: parity P (+1 or -1)
+  c_parity: charge-conjugation parity C (+1 or -1)
+  candidate: 'a label: the measured resonance this answer will be compared with ("f0(1500)", "eta(2370)", ...); a theory has one answer per J, P, C and may ignore it'
+outputs:
+  mass_mev:
+    unit: MeV
+    meaning: mass of the lightest state with these quantum numbers that is made of gluons alone (isoscalar, flavour-blind)
+    prior: {kind: loguniform, lo: 100.0, hi: 100000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Each candidate's mass with its PDG error; where the PDG gives a range for the pole position, the middle of the
+    range with half its width as one standard deviation (this eval's own choice).  The verdict is FAIL for any
+    theory by construction, because rival candidates with the same quantum numbers are all asked; read the cases.
+counts: false
+counts_note: >
+  The targets are measured masses, but that any of these resonances is the glueball asked for is an
+  identification, not a measurement: several rival candidates share each set of quantum numbers, a glueball in
+  nature mixes with quark-antiquark states of the same quantum numbers, and a miss can always be read as "not
+  the glueball".  The error model for the pole ranges is this eval's own.  Shown, not counted.
+holdout_fraction: 0.0
+split_note: seven numbers; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: the inputs are integers and a label.  Two off-grid questions (2-+ and 1+-, which have no
+  candidate here) are asked and not scored.  The one row that answers carries typed lattice results and is
+  expected to be flagged as a lookup: it is one.
+data:
+  - path: data/glueballs-typed/typed.yaml
+    sha256: aa606fc3296de5d3a4cbcebc120dcc9dbd4cbb6c8431b51aced39a177d859c3f
+    source: "typed from PDFs under ~/Uploads/10_pdg-reviews-hadron-spectroscopy and 11_arxiv-subatomic-data-papers (file, page and printed string per number inside; data/glueballs-typed/check_typed_numbers.py finds every string)"
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026): listings of f0(1370), f0(1500), f0(1710), f2(2300), f2(2340), eta(1405), eta(2370) and review 63; BESIII, arXiv:2312.05324"
+theory_laden:
+  - "No experiment measures 'made of gluons'.  A candidate is a resonance that is produced where gluons are
+    plentiful (radiative J/psi decay, central production, proton-antiproton annihilation) or that the quark model's
+    nonets have no room for.  Both criteria are the quark model's and QCD's."
+  - "The masses come from fits of resonance shapes (Breit-Wigner or pole positions of a K-matrix) to partial waves
+    of multi-meson final states.  The X(2370)'s mass moved from 2341.6 to 2395 between two BESIII analyses of
+    different final states; the PDG average of 2377 +- 9 is used."
+  - "A glueball in QCD with quarks is not a pure state: it mixes with quark-antiquark mesons of the same quantum
+    numbers, and its mass is shifted by an amount nobody has computed reliably.  The lattice masses this eval
+    was built to show are for a world without quarks."
+  - "The list of candidates is the PDG review's, cut down to those whose listings are in the upload folder: the
+    f2(1950), f2(2010) and eta(1760) are named there and are not asked here."
+  - "For the three scalars the PDG gives a range for the pole, not a value with an error; the eval takes the middle
+    and half the width."
+status_quo_note: >
+  QCD predicts glueballs and their masses in principle; the only method is lattice simulation, which is not run in
+  this repository.  The status quo declines.  The row lattice-qcd carries the published results of a simulation of
+  SU(3) gauge theory without quarks (Athenodorou and Teper 2020), typed with page references.
+selected_for: [lattice-qcd]
+era: modern
+era_note: "glueballs were proposed in 1972-75 with QCD; the lattice spectrum dates from the 1990s and the X(2370)'s quantum numbers from 2024"

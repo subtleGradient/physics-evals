@@ -1,0 +1,42 @@
+name: lattice-qcd
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The part of the status quo that nobody here can recompute: QCD solved numerically on a space-time lattice.
+  This row carries published lattice results, typed with the page they are printed on, for the questions
+  where the status quo itself has to decline.  At present one table: the glueball masses of SU(3) gauge
+  theory without quarks (Athenodorou and Teper 2020), in the physical units the paper assigns through the
+  scale r0 = 0.472(5) fm.  It is a lookup of someone else's calculation and is flagged as one.
+command: [python3, main.py]
+constants: []
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "QCD is a relativistic quantum field theory; the lattice is a regulator removed in the continuum limit (Athenodorou and Teper, Sec. 2)"}
+  spacetime_dimensions: {value: 4, because: "'SU(3) gauge theory in 3+1 dimensions' (title of arXiv:2007.06422)"}
+parameters:
+  - {name: glueball_0pp_gev, value: 1.653, status: postulated, note: "lightest 0++ glueball, GeV; arXiv:2007.06422 Table 18 (PDF p.47), row '0 gs', column P=+,C=+: '1.653(26)'"}
+  - {name: glueball_0pp_sigma_gev, value: 0.026, status: postulated, note: "its error as printed ('Errors are statistical only')"}
+  - {name: glueball_0mp_gev, value: 2.561, status: postulated, note: "lightest 0-+ glueball; same table, row '0 gs', column P=-,C=+: '2.561(40)'"}
+  - {name: glueball_0mp_sigma_gev, value: 0.040, status: postulated, note: "its error as printed"}
+  - {name: glueball_2pp_gev, value: 2.376, status: postulated, note: "lightest 2++ glueball; same table, row '2 gs', column P=+,C=+: '2.376(32)'"}
+  - {name: glueball_2pp_sigma_gev, value: 0.032, status: postulated, note: "its error as printed"}
+  - {name: glueball_2mp_gev, value: 3.07, status: postulated, note: "lightest 2-+ glueball; same table, row '2 gs', column P=-,C=+: '3.07(6)'"}
+  - {name: glueball_2mp_sigma_gev, value: 0.06, status: postulated, note: "its error as printed"}
+  - {name: glueball_1pm_gev, value: 2.944, status: postulated, note: "lightest 1+- glueball; same table, row '1 gs', column P=+,C=-: '2.944(42)'"}
+  - {name: glueball_1pm_sigma_gev, value: 0.042, status: postulated, note: "its error as printed"}
+observables:
+  hadron.glueball_mass:
+    status: lookup
+    module: modules/glueballs.py
+    from: ["SU(3) gauge theory without quarks, simulated on lattices with the plaquette action and extrapolated to the continuum (arXiv:2007.06422); results typed, not recomputed"]
+    approximation: >
+      no quarks (so no mixing with quark-antiquark mesons and no decays); the conversion to MeV imports a scale
+      from the world with quarks, which the authors call "strictly speaking ... not possible".  The stated
+      uncertainty is the printed one, statistical only; it does not cover either of these.
+    note: >
+      a table of five published masses.  The earlier calculations (Morningstar and Peardon 1999; Chen et al. 2006)
+      are in data/glueballs-typed/typed.yaml and in the eval's README; this row uses the most recent one, which is
+      also the one the PDG's 2026 review quotes.
+references:
+  - "A. Athenodorou and M. Teper, The glueball spectrum of SU(3) gauge theory in 3+1 dimensions, arXiv:2007.06422, Table 18 (PDF p.47)"
+  - "data/glueballs-typed/typed.yaml (the same numbers with printed strings; check_typed_numbers.py)"

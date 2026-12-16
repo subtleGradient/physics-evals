@@ -1,0 +1,249 @@
+# Glueball masses from three lattice papers and the masses of the experimental candidates from the PDG's 2026
+# listings, typed from pdftotext -layout output of PDFs under ~/Uploads (born-digital PDFs, not OCR).
+# Page numbers are pages of the PDF files.  'printed' is the exact string on that page (whitespace collapsed);
+# check_typed_numbers.py looks for each.  Nothing here was typed from memory.  Typed 2026-12-15 by pk-qcd; to be
+# checked against the PDFs by someone else (docs/PROCESS.md).
+sources:
+  mp1999:
+    file: 11_arxiv-subatomic-data-papers/glueball-spectrum_Morningstar-Peardon_hep-lat-9901004.pdf
+    sha256: 96e322b86a350f07f9b63ca7194d4282135080804ae4a4ff2715eaa74408223f
+    cite: "C. J. Morningstar and M. Peardon, 'The glueball spectrum from an anisotropic lattice study', arXiv:hep-lat/9901004 (Phys. Rev. D 60, 034509)"
+  chen2006:
+    file: 11_arxiv-subatomic-data-papers/glueball-spectrum_Chen-et-al_hep-lat-0510074.pdf
+    sha256: 66973cf81063071cf5c58d93cff86d4778b7d8f11e83eb1f3b89a21be3047f22
+    cite: "Y. Chen et al., 'Glueball spectrum and matrix elements on anisotropic lattices', arXiv:hep-lat/0510074 (Phys. Rev. D 73, 014516)"
+  at2020:
+    file: 11_arxiv-subatomic-data-papers/glueball-spectrum_Athenodorou-Teper_2007.06422.pdf
+    sha256: f2d3b1703be1e3f46068b64e59895b4796c68a1bb83e0c0c53cdba0e14c45f02
+    cite: "A. Athenodorou and M. Teper, 'The glueball spectrum of SU(3) gauge theory in 3+1 dimensions', arXiv:2007.06422 (JHEP 11 (2020) 172)"
+  bes2024:
+    file: 11_arxiv-subatomic-data-papers/BESIII_X2370_spin-parity_2312.05324.pdf
+    sha256: e096d1f1033404d12730e58f84b1bf4f1a6ccb63bc4e77a3729a091c78e7b1ea
+    cite: "BESIII Collaboration (M. Ablikim et al.), 'Determination of spin-parity quantum numbers of X(2370) as 0-+ from J/psi -> gamma K0S K0S eta-prime', arXiv:2312.05324v2 (Phys. Rev. Lett. 132, 181901)"
+  pdg_eta2370:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-eta-2370.pdf
+    sha256: ae777c286b6c89cfb51bb2cb42f8c43b29a4ed2a081bbfdfe6cc002f1e9edcd7
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), listing eta(2370)"
+  pdg_eta1405:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-eta-1405.pdf
+    sha256: 559ccbc7b03cf8a91615f5803a57c065e8a242ffab936b855c72fdfe59bdc242
+    cite: "same, listing eta(1405)"
+  pdg_f01370:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-f0-1370.pdf
+    sha256: ade35eec27b34f5ecf4de77f6495826eb9242f02693fb41f06f777c89e7031c9
+    cite: "same, listing f0(1370)"
+  pdg_f01500:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-f0-1500.pdf
+    sha256: a8a6810c96fec37e42d56ca32fcdb23e092e0035dcb100c06fac33fbf1df4fe0
+    cite: "same, listing f0(1500)"
+  pdg_f01710:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-f0-1710.pdf
+    sha256: 69b043f027fba53d2ffbae5b78fbec600389ef6ad6d06c5a2d3208f9eca47308
+    cite: "same, listing f0(1710)"
+  pdg_f22300:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-f2-2300.pdf
+    sha256: 00020337361d16ecea5b3e80d21d53b5ee60f31edfc2bf637ed97ad6e7b28ae9
+    cite: "same, listing f2(2300)"
+  pdg_f22340:
+    file: 10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-f2-2340.pdf
+    sha256: 7050d14d8be0e433095a9c8e55709c74594f8cdfeed6d966d949f34ba414397b
+    cite: "same, listing f2(2340)"
+  pdg_review:
+    file: 10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-light-mesons-spectroscopy.pdf
+    sha256: e90ef4b8c6aa7a98515eeea59fe246610aefa13b3924e13de1f0945003e7fbf4
+    cite: "same, review 63 'Spectroscopy of Light Meson Resonances' (1st June 2026)"
+values:
+  # ------------------------------------------------------------ experimental candidates (targets of the eval)
+  eta_2370:
+    jpc: [0, -1, 1]
+    value: 2377
+    plus: 9
+    minus: 9
+    source: pdg_eta2370
+    page: 1
+    where: "eta(2370) MASS, 'OUR AVERAGE'; quantum numbers in the header line and the note 'J PC = 0-+ determined by ABLIKIM 24'"
+    printed: ["2377 ± 9 OUR AVERAGE", "J PC = 0 − + determined by ABLIKIM 24", "was X (2370)"]
+    named_by: pdg_review_eta2370
+  eta_1405:
+    jpc: [0, -1, 1]
+    value: 1408.0
+    plus: 1.8
+    minus: 1.2
+    source: pdg_eta1405
+    page: 1
+    where: "eta(1405) MASS, 'OUR AVERAGE' (error includes scale factor of 2.1)"
+    printed: ["1408.0 + 1.8 − 1.2 OUR AVERAGE"]
+    named_by: pdg_review_eta1405
+  f0_1370:
+    jpc: [0, 1, 1]
+    range: [1250, 1440]
+    source: pdg_f01370
+    page: 1
+    where: "f0(1370) T-MATRIX POLE sqrt(s), real part of 'OUR ESTIMATE'"
+    printed: ["(1250–1440) −i (60–300) OUR ESTIMATE"]
+    named_by: pdg_review_scalars
+  f0_1500:
+    jpc: [0, 1, 1]
+    range: [1430, 1530]
+    source: pdg_f01500
+    page: 1
+    where: "f0(1500) T-MATRIX POLE sqrt(s), real part of 'OUR ESTIMATE'"
+    printed: ["(1430–1530) − i (40–90) OUR ESTIMATE"]
+    named_by: pdg_review_scalars
+  f0_1710:
+    jpc: [0, 1, 1]
+    range: [1680, 1820]
+    source: pdg_f01710
+    page: 1
+    where: "f0(1710) T-MATRIX POLE sqrt(s), real part of 'OUR ESTIMATE'"
+    printed: ["(1680–1820) − i (50–180) OUR ESTIMATE"]
+    named_by: pdg_review_scalars
+  f2_2300:
+    jpc: [2, 1, 1]
+    value: 2297
+    plus: 28
+    minus: 28
+    source: pdg_f22300
+    page: 1
+    where: "f2(2300) MASS, the one value used (ETKIN 88); the listing gives no average"
+    printed: ["2297± 28"]
+    named_by: pdg_review_tensors
+  f2_2340:
+    jpc: [2, 1, 1]
+    value: 2346
+    plus: 21
+    minus: 10
+    source: pdg_f22340
+    page: 1
+    where: "f2(2340) MASS, 'OUR AVERAGE'"
+    printed: ["2346 + 21 − 10 OUR AVERAGE"]
+    named_by: pdg_review_tensors
+  # ------------------------------------------------------------ why each is a candidate (sentences of the PDG review)
+  pdg_review_eta2370:
+    source: pdg_review
+    page: 10
+    where: "Sec. 63.4.1.  The same paragraph prints the mass as 2317 +- 9 MeV; the listing (used here) and BESIII give 2377 +- 9 and 2395."
+    printed: ["According to Ref. [177] the η(2370) would be a candidate for the ground state pseudoscalar glueball", "mass of 2317±9 MeV"]
+  pdg_review_eta1405:
+    source: pdg_review
+    page: 10
+    where: "Sec. 63.4.1"
+    printed: ["The η(1405) would be a candidate for the 0−+ glueball in the fluxtube model"]
+  pdg_review_scalars:
+    source: pdg_review
+    page: 6
+    where: "Sec. 63.3.1"
+    printed: ["One of the three isoscalars, the f0 (1370), f0 (1500) or f0 (1710), appears to be supernumerary"]
+  pdg_review_tensors:
+    source: pdg_review
+    page: 8
+    where: "Sec. 63.3.2: the f2(2010), f2(2300) and f2(2340) in J/psi -> gamma phi phi, and the claim of compatibility with the lattice production rate for f2(2340).  The listings of f2(1950) and f2(2010), also named there, are not in the upload folder."
+    printed: ["have been reported by BESIII in J/ψ(1S) → γφφ", "f2 (2340) → ηη [111], and f2 (2340) → φφ [121]"]
+  pdg_review_lattice:
+    source: pdg_review
+    page: 5
+    where: "Sec. 63.3: the review quotes the Athenodorou-Teper numbers as 'the most recent prediction'"
+    printed: ["1653 ± 26, 2376 ± 32 and 2561 ± 40"]
+  bes2024_mass:
+    jpc: [0, -1, 1]
+    value: 2395
+    stat: 11
+    source: bes2024
+    page: 6
+    where: "summary: mass 2395 +- 11 (stat) +26 -94 (syst) MeV/c^2; not used as a target (the PDG average is)"
+    printed: ["2395±11(stat)", "greater than 11.7σ"]
+  # ------------------------------------------------------------ lattice results (inputs of theories/lattice-qcd)
+  at2020_0pp_gev:
+    jpc: [0, 1, 1]
+    value: 1.653
+    sigma: 0.026
+    source: at2020
+    page: 47
+    where: "Table 18, row '0 gs', column P=+,C=+ (GeV; r0 = 0.472(5) fm; 'Errors are statistical only')"
+    printed: ["0 gs 1.653(26) 2.561(40)", "Errors are statistical only", "r0 = 0.472(5)f m"]
+  at2020_0mp_gev:
+    jpc: [0, -1, 1]
+    value: 2.561
+    sigma: 0.040
+    source: at2020
+    page: 47
+    where: "Table 18, row '0 gs', column P=-,C=+"
+    printed: ["0 gs 1.653(26) 2.561(40)"]
+  at2020_2pp_gev:
+    jpc: [2, 1, 1]
+    value: 2.376
+    sigma: 0.032
+    source: at2020
+    page: 47
+    where: "Table 18, row '2 gs', column P=+,C=+"
+    printed: ["2 gs 2.376(32) 3.07(6)"]
+  at2020_2mp_gev:
+    jpc: [2, -1, 1]
+    value: 3.07
+    sigma: 0.06
+    source: at2020
+    page: 47
+    where: "Table 18, row '2 gs', column P=-,C=+"
+    printed: ["2 gs 2.376(32) 3.07(6)"]
+  at2020_1pm_gev:
+    jpc: [1, 1, -1]
+    value: 2.944
+    sigma: 0.042
+    source: at2020
+    page: 47
+    where: "Table 18, row '1 gs', column P=+,C=-"
+    printed: ["1 gs 4.12(8) 2.944(42) 4.03(7)"]
+  mp1999_0pp_mev:
+    jpc: [0, 1, 1]
+    value: 1730
+    sigma_stat: 50
+    sigma_scale: 80
+    source: mp1999
+    page: 12
+    where: "Table VII, row 0++: r0 mG = 4.21(11)(4), mG = 1730(50)(80) MeV with r0^-1 = 410(20) MeV"
+    printed: ["4.21 (11)(4) 1730 (50) (80)", "410(20) MeV"]
+  mp1999_2pp_mev:
+    jpc: [2, 1, 1]
+    value: 2400
+    sigma_stat: 25
+    sigma_scale: 120
+    source: mp1999
+    page: 12
+    where: "Table VII, row 2++"
+    printed: ["5.85 (2) (6) 2400 (25) (120)"]
+  mp1999_0mp_mev:
+    jpc: [0, -1, 1]
+    value: 2590
+    sigma_stat: 40
+    sigma_scale: 130
+    source: mp1999
+    page: 12
+    where: "Table VII, row 0-+"
+    printed: ["6.33 (7) (6) 2590 (40) (130)"]
+  chen2006_0pp_mev:
+    jpc: [0, 1, 1]
+    value: 1710
+    sigma_stat: 50
+    sigma_scale: 80
+    source: chen2006
+    page: 21
+    where: "Table XXI, row 0++: r0 MG = 4.16(11)(4), MG = 1710(50)(80) MeV with r0^-1 = 410(20) MeV"
+    printed: ["4.16(11)(4) 1710(50)(80)", "410(20) MeV"]
+  chen2006_2pp_mev:
+    jpc: [2, 1, 1]
+    value: 2390
+    sigma_stat: 30
+    sigma_scale: 120
+    source: chen2006
+    page: 21
+    where: "Table XXI, row 2++"
+    printed: ["5.83(5)(6) 2390(30)(120)"]
+  chen2006_0mp_mev:
+    jpc: [0, -1, 1]
+    value: 2560
+    sigma_stat: 35
+    sigma_scale: 120
+    source: chen2006
+    page: 21
+    where: "Table XXI, row 0-+"
+    printed: ["6.25(6)(6) 2560(35)(120)"]
