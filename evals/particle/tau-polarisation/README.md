@@ -51,6 +51,9 @@ the χ² of every theory is the same number either way (status-quo: 27.37).
 | status-quo | 27.4 (L3: 6.0 for 9 bins; the other three: 21.4 for 6) | 2.2σ PASS | 1.0σ PASS | 92.0% |
 | qed-parity-conserving | 2238 | 46σ FAIL, `insensitive` | | 44.8% |
 
+On ALEPH, DELPHI and OPAL alone (21.4 for 6 numbers) the status quo does not pass: 3.2σ; its sin²θ_eff is
+0.2298 against 0.2315; the pooled pass owes to L3's nine coarse bins.
+
 `status-quo` computes photon and Z exchange at tree level with an effective mixing angle that it derives,
 not reads: the on-shell angle from the W mass it predicts (α, G_F, M_Z, m_t), plus the leading top-quark
 term, sin²θ_eff = 0.2298 ± 0.0008. The experiments' own angle from these data is 0.2313 to 0.2328. So the
