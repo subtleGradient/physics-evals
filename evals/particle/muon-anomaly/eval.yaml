@@ -23,7 +23,7 @@ probes_note: >
   No jitter probe: the only input is the name of the lepton.  One number cannot be probed; the eval is guarded
   by the answer scan (./pe scan) and by reading the theory's source.  The electron's anomaly
   (particle/electron-anomaly) asks the same observable of the same code with another mass.
-selected_for: [status-quo, sm-hvp-lattice-2025, sm-hvp-dispersive-2020, standard-model]   # their answers were known to the person who added the eval
+selected_for: [sm-hvp-lattice-2025]   # a row created knowing that it passes (the status quo, whose answer it copies, is the reference row and is not listed)
 data:
   - path: data/pdg-2026-typed/muon_listing.yaml
     sha256: e253d370f5bcad5e5698c9b599383a8d9e427e1ac4306af760dda5f38bc5154e
@@ -44,8 +44,8 @@ theory_laden:
     from lattice QCD, which agrees with the measurement, against the same model with that one input taken
     from a dispersion integral over e+e- -> hadrons data, which disagrees by about five standard deviations.
     The person who added the eval on 2026-12-15 knew both outcomes, and chose the lattice input for the status
-    quo's row knowing it; hence selected_for.  The cell is a place to read the tension, not a pass that
-    could have failed."
+    quo's row knowing it; the row sm-hvp-lattice-2025, created to show that choice, is under selected_for.  The cells are
+    a place to read the tension, not passes that could have failed."
   - "No theory on the board computes the hadronic part.  Both Standard Model values carry it as a number
     taken from others' work (a lattice average; an integral over measured cross sections).  The eval
     therefore tests QED and the weak loops to about 6e-10 and, beyond that, the quoted hadronic input."

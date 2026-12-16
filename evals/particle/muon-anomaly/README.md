@@ -28,8 +28,8 @@ from others' work.
 
 The status quo carries the lattice input because the 2026 review gives no data-driven value at all
 ("Estimates not provided at this point", Table 56.3): the e⁺e⁻ data sets disagree among themselves.
-That choice was made knowing it agrees with the measurement, so all of these rows are named under
-`selected_for`.
+That choice was made knowing it agrees with the measurement; the row created to show it,
+`sm-hvp-lattice-2025`, is named under `selected_for` (the status quo is the reference row and is never listed).
 
 **Results.** See the end of this file; filled in after the rows were written (the eval was committed first).
 
