@@ -1,0 +1,31 @@
+# Particle-physics statements of the Cheat Sheet (evals/particle/).  Owner: pk-particle.
+# None of these is in the main Preprint or the Lean library; all three are 'postulated'.
+constants: [m_e, c, eV, alpha, G_F]
+observables:
+  qcd.alpha_s_running:
+    status: postulated
+    module: modules/particle.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1855
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867
+    note: >
+      alpha_s = m_e c^2 / E, the Cheat Sheet's identification of the scalar admittance with the strong
+      coupling g^2/4pi.  The Preprint (Sec. 9.9) has alpha_s = 1/gamma for a moving boundary and does not
+      call it the strong coupling.  No free parameter.
+  lepton.anomalous_magnetic_moment:
+    status: postulated
+    module: modules/particle.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
+    note: a_e = alpha/(2 pi), stated for the electron; asserted, not derived from the tensor; abstains for the muon
+  particle.mass:
+    status: postulated
+    stated: false
+    module: modules/particle.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821
+    note: >
+      Higgs only.  The Cheat Sheet prints lambda_EW = 1/8 and mu_EW = v/(2 sqrt 2) = 87.05 GeV with
+      G_F = 1/(sqrt 2 v^2); the scalar mass sqrt(2) mu_EW = v/2 is the textbook consequence and is not printed
+      in the manuscript.  Abstains for every other particle.

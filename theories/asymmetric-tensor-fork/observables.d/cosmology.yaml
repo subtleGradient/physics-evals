@@ -1,0 +1,37 @@
+# Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
+constants: [c]
+observables:
+  cosmo.distance_modulus:
+    status: postulated
+    module: modules/cosmology.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L269
+    note: >
+      d_L = (1 + z) K [z/2 + ln(2z + 1)/4].  Postulated: the manuscript assigns the optical path length to the
+      luminosity distance; it is not the luminosity distance of the model's own metric.  No shape parameter;
+      K is degenerate with the supernova absolute magnitude and drops out.
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377
+    note: >
+      the same law in megaparsecs with K = R_h0_mpc.  K was fitted by the author to the Pantheon+ magnitudes
+      with the SH0ES calibration (column MU_SH0ES), that is, to the data behind cosmology/shoes-distance-ladder.
+  cosmo.bao:
+    status: postulated
+    module: modules/cosmology.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L263-L272
+    note: >
+      D_M = r_opt, D_H = K/(1 + z), D_V from r_true, as listed in the manuscript.  The manuscript fixes
+      K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
+    note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)

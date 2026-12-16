@@ -1,0 +1,26 @@
+name: asymmetric-tensor-fork
+version: "0.1"
+kind: continuum
+lineage: [asymmetric-tensor]
+summary: >
+  Claude's fork of the Asymmetric Metric-Tensor continuum model (extraction in
+  theories/asymmetric-tensor, manuscripts at github.com/lilalittle/asymmetric-tensor,
+  commit 1e07bee).  Not endorsed by the model's author.  Kept: the continuum with a
+  non-symmetric metric, the scalar admittance and the areal static line element, light
+  as refraction, one acceleration scale a0 = c^2/(2 pi R_h0) and no number per galaxy.
+  Changed: a smooth yield law in galaxies, Einstein's equations for the symmetric part
+  (two transverse wave modes), Sommerfeld's quantization in the atom.  Dropped: the
+  strong-coupling and Higgs formulas.  See README.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+charges:
+  - bits: 10
+    reason: >
+      departure F1: the smooth yield law nu(y) = 1/(1 - exp(-sqrt(y))) is the function McGaugh, Lelli and
+      Schombert (2016) fitted to the SPARC galaxies, holdout included: one continuous shape parameter
+      (the same charge theories/mond carries for the same function)
+references:
+  - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
+  - ../asymmetric-tensor/README.md
+  - "McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the form of the smooth yield law)"
