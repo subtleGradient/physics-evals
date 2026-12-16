@@ -159,3 +159,15 @@ def cmb_temperature(inputs, ctx):
     (d_L = (1 + z) r_opt with D_M = r_true).  So the fork cannot claim it, and does not."""
     raise Abstain("out of scope: the manuscripts do not state T(z); the photon-conservation argument for T0 (1 + z) "
                   "is closed to the fork by its own F6, which breaks distance duality")
+
+
+@observable("cmb.monopole_spectrum")
+def cmb_monopole_spectrum(inputs, ctx):
+    raise Abstain("out of scope: the manuscripts use the microwave background as a backlight at z ~ 1100 (CLE L277, L734) and state neither its "
+                  "origin nor its spectrum; a Planck curve needs a thermal history of the early universe, which the model does not have")
+
+
+@observable("cosmo.primordial_helium")
+def primordial_helium(inputs, ctx):
+    raise Abstain("out of scope: no thermal history of the early universe and no reaction rates; the manuscripts do not mention the synthesis "
+                  "of the light elements (with their linear expansion the standard calculation would not apply unchanged)")

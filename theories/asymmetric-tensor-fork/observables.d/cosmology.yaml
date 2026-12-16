@@ -71,3 +71,5 @@ observables:
       state T(z).  0.1 answered T0 on the premise of a static medium, which the text contradicts (linear expansion,
       CLE L117-L135), and failed at 53 sigma; withdrawn.  T0 (1 + z) is not claimed either: the photon-conservation
       argument for it implies distance duality, which F6 breaks.
+  cmb.monopole_spectrum: {status: postulated, module: modules/cosmology.py, note: "abstains: the manuscripts state neither the origin nor the spectrum of the microwave background; a Planck curve needs a thermal history"}
+  cosmo.primordial_helium: {status: postulated, module: modules/cosmology.py, note: "abstains: no thermal history of the early universe and no reaction rates; the synthesis of the light elements is not mentioned"}

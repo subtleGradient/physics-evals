@@ -16,3 +16,4 @@ observables:
     status: postulated
     module: modules/particle.py
     note: "abstains: DROPPED in the fork (Higgs mass v/2 from lambda_EW = 1/8, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)"
+  proton.decay_signal_events: {status: postulated, module: modules/particle.py, note: "abstains: charge conservation under reconnection is printed (C#L3470); a rule for which reconnections happen, rates, and the conservation of baryon number are not"}

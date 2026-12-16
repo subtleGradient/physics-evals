@@ -8,6 +8,9 @@ packs:            # default for every eval of a pack not named below
   particle: D
   matter: D
 evals:
+  cosmology/cmb-spectrum-firas: D
+  cross/primordial-helium: D
+  particle/proton-decay-superkamiokande: author
   cross/big-g-matter-wave: D
   atomic/fine-structure-constant: C
   atomic/proton-electron-mass-ratio: C

@@ -170,6 +170,18 @@ observables:
 
       '
     borrows: asymmetric-tensor-fork
+  cmb.monopole_spectrum:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the manuscripts state neither the origin nor the spectrum of the microwave background; a Planck curve
+      needs a thermal history'
+    borrows: asymmetric-tensor-fork
+  cosmo.primordial_helium:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no thermal history of the early universe and no reaction rates; the synthesis of the light elements is
+      not mentioned'
+    borrows: asymmetric-tensor-fork
   gw.speed:
     status: derived
     module: modules/stapled.py
@@ -438,6 +450,12 @@ observables:
     status: postulated
     module: modules/stapled.py
     note: 'abstains: DROPPED in the fork (Higgs mass v/2 from lambda_EW = 1/8, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)'
+    borrows: asymmetric-tensor-fork
+  proton.decay_signal_events:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: charge conservation under reconnection is printed (C#L3470); a rule for which reconnections happen, rates,
+      and the conservation of baryon number are not'
     borrows: asymmetric-tensor-fork
   bell.correlations:
     status: derived

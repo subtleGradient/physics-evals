@@ -11,10 +11,10 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 94 counted evals this row had answered or declined by 20:30 PST on
-2026-12-15 it has 29 firm passes, none of which the status quo lacks; 2 more could come from derivations
-inside the core, 6 from new postulates, 7 depend on answers only the author can give, 5 on a port of his nuclear
-scripts, and 45 cannot be had without importing another theory whole. The closing section,
+It cannot get near 100% on the core concepts alone. Of the 98 counted evals on the board at 20:35 PST on
+2026-12-15 it has 30 firm passes, none of which the status quo lacks; 2 more could come from derivations
+inside the core, 6 from new postulates, 8 depend on answers only the author can give, 5 on a port of his nuclear
+scripts, and 47 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
 
@@ -63,6 +63,8 @@ Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md),
 | dynamics/binary-pulsar-orbital-decay | 0.1: borrowed PASS. 0.2: **own FAIL** (7%, 1.3 × 10⁴σ): the scalar wave radiates 1/6 of the observed decay (J0737); B1913+16 unanswered (its masses need the two-body periastron advance) | **D** | Two transverse-traceless modes. The printed symmetric part has no such components; with a general symmetric strain eq. 29 is linearised general relativity (2 modes, quadrupole formula). That is an import and is the plus-gr row. |
 | dynamics/double-pulsar-post-keplerian | 0.1: borrowed PASS. 0.2: PARTIAL 70%: Einstein delay and Shapiro range own (K2, K3 on a Newtonian orbit; χ²/dof 0.24); periastron advance unanswered | A for two outputs, **D** for the advance | The advance of two comparable masses needs the field of two bodies at second order. Eq. 29 is linear; its consistent non-linear completion is Einstein's equations (Deser 1970, from memory). |
 | dynamics/g-dot | 0.2: PASS by the author's assertion (c⁴/G "an invariant geometric constant", P L294), twin of the status quo; the original row abstains (its extraction did not use that line) | A as an assertion | **B** to make it more than a sentence: target: G as a function of the medium's constants alone, with no dependence on R_h. The manuscripts define the medium's density from G (P L287), so G is an input. |
+| lorentz/vacuum-dispersion-lhaaso (new on 15 December) | PASS, twin of the status quo: no dispersion | A | Nothing. The printed wave equation of light has no term that depends on the wavelength (P L825-L844, L1855-L1873), so photons of all energies arrive together. The manuscripts speak of a cell of the Planck length but print no dispersive term; if one were added this eval would bound it. |
+| particle/proton-decay-superkamiokande (new on 15 December) | out of scope | **needs the author** | The proton is drawn as a three-lobed closed vortex and charge is conserved when vortices reconnect (C L3470). Whether the number of baryons is conserved, and at what rate a reconnection that changes it would happen, is not stated. Question 17. |
 | dynamics/gw170817-shapiro-delay (not counted) | 0.1: borrowed PASS. 0.2: out of scope | **B** | P L424 (perturbations bounded by the optical phase speed α_s²c on a loaded background) and P L820 (the wave operator "across the Minkowski baseline") point in opposite directions; the second, read literally, leaves the wave about 1.4 × 10⁷ s (160 days) ahead of the light for the eval's inputs (2GM/c³ · ln(D/r)) and fails. Target: a wave equation for S on a loaded background, □ built with S itself, from which the delay follows. A first draft of 0.2 answered "equal delay"; withdrawn on review. |
 | dynamics/gw170817-speed | own PASS (one wave operator, P L842) | A | Nothing. Note that the waves seen in 2017 were not scalar (see lorentz/gw-polarization). |
 | dynamics/llr-nordtvedt | 0.1: borrowed PASS. 0.2: out of scope | **B** | P L573 asserts equal acceleration for defects (test bodies) and says nothing about gravitational self-energy. Target: show that the field energy of a body's own α_s field adds the same amount to its inertia and to its response to an external gradient. The linear scalar equation cannot decide it. A first draft of 0.2 answered zero; withdrawn on review. |
@@ -104,6 +106,7 @@ supernovae. One fitted number, K.
 | cosmology/desi-dr2-bao-absolute (not counted), planck2018-acoustic-scale | out of scope: no sound horizon | **C → D** | With a ∝ t the comoving sound horizon ∫c_s dt/a diverges at t → 0. A ruler needs a NEW postulate for the early medium (a start of the plasma era, a sound speed); fitted to the CMB it would be ΛCDM's early universe by another name. |
 | cosmology/dark-energy-density | own TENSION 3.3σ (9.3% high): the author's printed Λ = 2/R_h² with the row's one horizon K; selected_for (the author prints the comparison) | A as printed; **needs the author** | With the R_h he quotes (the CMB's expansion rate, not his K) it would be 2.6% low and pass. The model has no accelerated expansion and its Λ falls as 1/t², so the density the eval asks for is, on the model's own account, not there; and under his own field equation his metric needs the full critical density, not two thirds ([Result 5](../derivations/FIELD_EQUATION.md)). Which horizon, and what the vacuum term does in the expansion law, are his to say. Not a cross-sector success. |
 | cosmology/planck2018-radiation-density (not counted) | out of scope | **D** | A thermal history of the early universe. |
+| cosmology/cmb-spectrum-firas, cross/primordial-helium (new on 15 December) | out of scope | **D** | The same: a thermal history. The manuscripts use the microwave background as a backlight and state neither its origin nor its spectrum; the synthesis of the light elements is not mentioned. With the model's linear expansion the standard calculation of the helium fraction would not apply unchanged, and nothing printed replaces it. |
 | cosmology/planck2018-primordial | out of scope | **D** | A mechanism for the primordial spectrum. The manuscripts have none. |
 
 Known inconsistency, kept visible: BAO use D_M = r_true (F6) and supernovae d_L = (1+z) r_opt. Together they
@@ -226,31 +229,32 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:30 PST on
-2026-12-15: 141 evals, of which this row had answered or declined 136 (94 counted). The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:35 PST on
+2026-12-15: 141 evals, 98 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
 |---|---|---|---|
-| nothing: it is a firm pass now | 29 | 5 | 34 |
+| nothing: it is a firm pass now | 30 | 5 | 35 |
 | **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
-| **needs the author**: the manuscripts contradict themselves or are silent | 7 | 7 | 14 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 8 | 7 | 15 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 45 | 24 | 69 |
-| | 94 | 42 | 136 |
+| **D**: importing another theory whole | 47 | 24 | 71 |
+| | 98 | 42 | 140 |
 
-(The white-dwarf slot has no data yet; it is class C. Four evals that landed at 20:30 are not in the table yet.
+(The 141st eval is the white-dwarf slot, which has no data yet; it is class C.
 Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
 author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
-fourth-order equation; Cassini's quadrupole, a counted FAIL of the fork's repair F1; the atom gravimeter, out of
-scope; and the two disputed wide-binary analyses, not counted. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
+fourth-order equation; Cassini's quadrupole, a counted FAIL of the fork's repair F1; the atom gravimeter, the FIRAS spectrum, the primordial helium
+fraction and proton decay, all out of scope; the absence of vacuum dispersion, a twin and a firm pass; and the two
+disputed wide-binary analyses, not counted. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
 in-sample.)
 
-What the 29 firm passes are. Twenty-eight are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
+What the 30 firm passes are. Twenty-nine are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
 the two supernova time-dilation evals, every expanding model's),
-reached from a statement the manuscripts keep, assert or imply; the twenty-ninth is the distance ladder, to which
+reached from a statement the manuscripts keep, assert or imply; the thirtieth is the distance ladder, to which
 the author fitted his one number. The status quo passes every one of them. Where the model's own statements
 differ from the status quo's, its answer fails: 12 counted FAILs.
 
@@ -267,7 +271,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 49 of 94 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 51 of 98 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 
