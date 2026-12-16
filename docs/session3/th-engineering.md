@@ -79,9 +79,12 @@ machine; the library versions and licences are those in the installed packages' 
   the scored numbers of an eval; `eng-xraylib` and `eng-radioactivedecay` stand for the type.
 - **eng-pythia8 on the three-jet energy sharing, the parton sums, and the R ratio below 10 GeV**: see its README.
 - **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels and on sodium's term values.**
-- **Probes.** The rows were developed and run without probes. The counting rows (Pythia) fix their seed
-  from the energy, so a jittered energy gets a different random sample: the jitter response is real but
-  noisy at the level of the stated Monte Carlo error.
+- **Probes.** One run with probes was made (2026-12-16 UTC, before the last three rows existed). Flags it
+  raised, all expected: `lookup-like` on the four water cells of `eng-coolprop` and `eng-iapws97` (they
+  ignore most inputs); `insensitive` on `eng-pyscf` (it ignores the nuclear mass and radius) and on
+  `eng-rebound`'s two zero answers; `rough-response` on the two Pythia counting cells (the seed is fixed
+  from the energy, so a jittered energy gets a different random sample) and on the Mercury cells of
+  `eng-pymunk` and `eng-mujoco` (numerical noise of a thousandth of an arcsecond round zero).
 
 ## What a classical continuum model would have to say, and which code would check it
 
