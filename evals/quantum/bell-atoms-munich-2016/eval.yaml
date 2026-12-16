@@ -1,0 +1,90 @@
+id: quantum/bell-atoms-munich-2016
+title: Spin correlations of two atoms 398 m apart, heralded and measured with space-like separation (Munich 2016)
+question: >
+  Two rubidium atoms in separate laboratories are prepared, by a heralding signal, in one of two entangled spin
+  states.  Each laboratory then measures its atom's spin along one of two directions chosen at random while
+  the other side's choice cannot be known.  Given the four pairs of directions and the heralded state: what
+  is the correlation E = <A B> of the two results (each +1 or -1) for each pair of directions?  The
+  correlations measured in the same run on the other heralded state are offered as calibration of the
+  apparatus.
+observable: bell.correlations
+inputs:
+  run: 'label of the measurement run (its starting date); a label only, it tells a theory which calibration sample belongs to which question'
+  particle: '"spin-1/2": a two-level system; analyser angles are angles of the measurement direction in spin space'
+  state: >
+    heralded state of the pair: "psi_minus" = (|up,down> - |down,up>)/sqrt(2), "psi_plus" = (|up,down> + |down,up>)/sqrt(2),
+    with up/down along the axis x from which the analyser angles are measured (Rosenfeld et al. 2017, p.2)
+  alice_angles_deg: the two directions of laboratory 1, as angles from x in a plane containing x (0 and 90)
+  bob_angles_deg: the two directions of laboratory 2, in the same plane (-45 and 45)
+outputs:
+  correlators:
+    unit: "1"
+    meaning: >
+      E(a,b) = P(equal results) - P(unequal results) for the four pairs of directions, in the order
+      (alice[0], bob[0]), (alice[0], bob[1]), (alice[1], bob[0]), (alice[1], bob[1])
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Binomial errors of the counted correlators, sqrt((1 - E^2)/N) with N about 1250 events per pair of
+    directions; the four are independent (different events).  The verdict takes the prediction as exact:
+    a theory that draws numbers from the calibration sample (5000 events, the same size as the scored
+    one) carries that sample's noise into its prediction, which by itself raises chi-squared by about one
+    per number drawn.  With two cases and eight scored numbers this is inside the PASS band for up to
+    about four drawn numbers per case.
+holdout_fraction: 0.0
+split_note: two runs, two cases; nothing is held out, and the calibration offered is a different sample (the other heralded state) of the same run
+probes:
+  jitter: {inputs: [alice_angles_deg, bob_angles_deg], rel: 0.01, cases: 2}
+data:
+  - path: data/munich-bell-2016/Bell_2016-04-15_9_pairs.csv
+    sha256: 1351c0a73ee84dccbb74f2a7086d72350d4e4690fcb3c32adc04ee547603845f
+    source: Zenodo record 22936124 (the group's archive of its public server), copied unchanged; see data/munich-bell-2016/PROVENANCE.md
+    cite: "W. Rosenfeld, D. Burchardt, R. Garthoff, K. Redeker, N. Ortegel, M. Rau and H. Weinfurter, Phys. Rev. Lett. 119, 010402 (2017); arXiv:1611.04604"
+  - path: data/munich-bell-2016/Bell_2016-06-14_16_pairs.csv
+    sha256: be7b68b47444b1488a1aa2efe61769a3b2c0effd72709ed776741d4e56894b71
+    source: the same record; the run whose start was announced in public and whose events were published as they came in
+    cite: the same
+theory_laden:
+  - "Analysis choices, fixed before any correlator was computed here.  (1) The events are those of the
+    '_pairs.csv' files as the group published them: valid atom-atom events; attempts the group excluded
+    (maintenance, laser or detector malfunction, recorded with reasons in the '_lab' files) are not
+    re-examined.  (2) The first 5000 events of each heralded state in each run, in time order: the number
+    the experimenters fixed before each run (paper, p.4).  (3) No event is dropped and no sign is chosen
+    after the fact: the four signed correlators are scored, not a combination of them.  With these choices
+    the counts reproduce every integer of Tables S8 and S10 of the paper's Supplemental Material."
+  - "Which sample is scored.  For each run the Psi-minus sample is scored and the Psi-plus sample of the
+    same run is the calibration.  The reverse assignment would give the same residuals with the roles
+    exchanged, so only one is counted.  The choice of which one was arbitrary and was made after the
+    builder had read the paper's tables of both samples (both violate the CHSH bound in April; in June
+    Psi-minus by 2.8 and Psi-plus by 1.2 standard deviations, paper p.4): the scored sample is the one
+    with the larger violation in June.  Scoring the other would weaken the case against local models in
+    that run."
+  - "Why a calibration at all.  The paper gives no independent measure of the fidelity of the heralded
+    state or of the read-out; the measured correlations are about 0.78 of the ideal ones and differ
+    between the two runs (the runs are two months apart).  A theory is not asked to predict the quality
+    of this apparatus.  It is given a second sample from the same apparatus in the same days, and what it
+    does with it is measured by the harness (numbers drawn per case)."
+  - "That the two heralded states share the apparatus's imperfections (visibility, a misalignment between
+    the two laboratories' axes) is an assumption of whoever uses the calibration.  The heralding patterns
+    differ, so it need not hold exactly."
+  - "Event-ready scheme: the sample is defined by the heralding signal before the settings are chosen, so
+    no fair-sampling assumption is needed, and the paper shows the setting choices and read-outs to be
+    space-like separated.  Both are taken from the paper, not re-derived here.  A theory in which the
+    settings are not free (superdeterminism) contests the premise of the question."
+  - "The analyser angles are nominal (0, 90, -45, 45 degrees in spin space).  The atoms are read out by
+    state-selective ionisation after a laser pulse whose polarisation sets the direction; the actual
+    directions are not independently reported."
+  - "Who is favoured by this eval existing: quantum theory, and every theory that reproduces its
+    correlations.  It was added on 2026-12-15 at the owner's request, to force theories that deny
+    entanglement to give their own numbers.  The builder knew that the data violate the CHSH bound
+    (S = 2.24 and 2.13 for the scored samples) before writing it, hence selected_for."
+selected_for: [status-quo, quantum-theory, local-hidden-variables]
+status_quo_note: >
+  Quantum theory gives E = -V cos(alpha - beta - eta) for psi_minus and -V cos(alpha + beta + eta) for
+  psi_plus, where the visibility V and the offset eta between the two laboratories' axes are properties of
+  the apparatus that it does not predict; it fits both to the calibration sample.  Any local model obeys
+  |E(a,b) + E(a,b')| + |E(a',b) - E(a',b')| <= 2.
+year: 2016
+sectors: [quantum]

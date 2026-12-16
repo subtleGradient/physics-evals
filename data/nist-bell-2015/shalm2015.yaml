@@ -1,0 +1,33 @@
+# Numbers typed from L. K. Shalm et al., "A strong loophole-free test of local realism", arXiv:1511.03189v2
+# (file: ~/Uploads/18_arxiv-quantum-foundations-papers/bell-tests/Shalm-2015_NIST-loophole-free_1511.03189.pdf).
+# Each entry: value, PDF page, where on the page.  Typed by pk-quantum on 2026-12-15; to be re-read by a reviewer.
+state:
+  amplitude_hh: {value: 0.961, page: 4, where: "Eq. (2), right column: |psi> = 0.961|H_A H_B> + 0.276|V_A V_B>"}
+  amplitude_vv: {value: 0.276, page: 4, where: "Eq. (2)"}
+angles_deg_from_vertical:
+  alice_a: {value: 4.2, page: 4, where: "right column below Eq. (2): Alice's optimal polarization measurement angles, relative to a vertical polarizer, are {a = 4.2, a' = -25.9}"}
+  alice_a_prime: {value: -25.9, page: 4, where: "same sentence"}
+  bob_b: {value: -4.2, page: 4, where: "same sentence: Bob's are {b = -4.2, b' = 25.9}"}
+  bob_b_prime: {value: 25.9, page: 4, where: "same sentence"}
+system_efficiency:
+  alice: {value: 0.747, error: 0.003, page: 4, where: "right column: Alice and Bob have system detection efficiencies of 74.7 +- 0.3 % and 75.6 +- 0.3 %"}
+  bob: {value: 0.756, error: 0.003, page: 4, where: "same sentence"}
+background_probability_per_window:
+  alice: {value: 8.9e-7, page: 4, where: "right column: probability of observing a background count during a single window is 8.9 x 10^-7 for Alice and 3.2 x 10^-7 for Bob"}
+  bob: {value: 3.2e-7, page: 4, where: "same sentence"}
+pair_probability_per_pulse: {value: 5.0e-4, page: 4, where: "right column: the probability that a single pump pulse downconverts into a photon pair is ~ 5 x 10^-4 (printed with an 'approximately' sign, no error)"}
+visibility:
+  hv_basis: {value: 0.999, error: 0.001, page: 4, where: "left column: visibility of coincidence detections for a maximally entangled state 0.999 +- 0.001 in the H/V basis"}
+  diagonal_basis: {value: 0.996, error: 0.001, page: 4, where: "same sentence: 0.996 +- 0.001 in the diagonal/antidiagonal basis"}
+inequality: {page: 3, where: "Eq. (1): P(++|ab) <= P(+0|ab') + P(0+|a'b) + P(++|a'b')"}
+aggregate: {pulses: 5, page: 6, where: "right column: five pulses (pulses 4 through 8); Table I (page 8) gives its p-value 5.9e-9, the smallest of the four aggregates"}
+table_1_n_stop:   # page 8, Table I, column N_stop; used only to identify the published run among the six in the deposit
+  1: 2376
+  3: 7211
+  5: 12127
+  7: 16979
+table_1_n_pp_ab:  # page 8, Table I, column N(++|ab), counted up to N_stop
+  1: 1257
+  3: 3800
+  5: 6378
+  7: 8820
