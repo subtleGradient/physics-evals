@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import evalspec, paths, run, scoreboard
+from . import evalspec, metadata, paths, run, scoreboard
 from .metadata import skeleton_source
 from .theory import TheoryError, TheoryProcess, load_manifest, runtime_entries
 
@@ -160,6 +160,10 @@ def main(names, sandbox=True, jobs=4):
                 print(f"  {name:28s} {problem}")
                 continue
             directory = paths.RESULTS / name
+            try:
+                outcome["files"] = metadata.files_digest(theory_module.load_manifest(name))    # what was checked
+            except Exception:
+                outcome["files"] = None
             if directory.is_dir():
                 (directory / "_skeleton.json").write_text(json.dumps(outcome, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             mark = "ok  " if outcome["status"] == "ok" else "DIFF" if outcome["different"] else "--  "

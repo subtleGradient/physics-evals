@@ -175,14 +175,47 @@ def skeleton_source(text):
     return ast.unparse(tree) + chr(10)
 
 
-def skeleton(path, data):
+def files_digest(manifest):
+    """One hash over every file the theory runs from, its own and the lenders' it loads: what a check was made of."""
+    import hashlib
+    from .theory import borrowed_files
+    digest = hashlib.sha256()
+    paths_seen = [path for path, _ in runtime_files(manifest)]
+    for other in manifest.get("borrows", []):
+        try:
+            for entry in borrowed_files(manifest, other):
+                paths_seen += [entry] if entry.is_file() else [path for path in sorted(entry.rglob("*")) if path.is_file() and "__pycache__" not in path.parts]
+        except Exception:
+            continue
+    for path in sorted(set(paths_seen)):
+        digest.update(str(path.name).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def cleared_by_run(manifest):
+    """True if './pe skeleton' has run these very files without their prose and every answer asked came out the same.
+
+    Then the list of suspicious words is overruled: a file that opens a data file or names __file__ to find its
+    neighbours is charged for its code like any other."""
+    import json
+    from . import paths
+    try:
+        note = json.loads((paths.RESULTS / manifest["name"] / "_skeleton.json").read_text(encoding="utf-8"))
+        return (note.get("status") == "ok" and int(note.get("checked", 0)) > 0 and not note.get("different")
+                and note.get("files") == files_digest(manifest))
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def skeleton(path, data, trust_words=True):
     """The executable content of a source file: comments and docstrings removed.
 
     Used for the description length, so that prose about a calculation is not charged as the calculation.
     For Python it is exactly the text that './pe skeleton' runs in place of the file.  A file that can read its
     own text by the word list, or that does not parse, is returned whole."""
     text = data.decode("utf-8", "replace")
-    if reads_own_text(path, data):
+    if trust_words and reads_own_text(path, data):
         return data
     if path.suffix == ".py":
         try:
@@ -234,6 +267,7 @@ def analyse(manifest):
     from .theory import load_manifest
     total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
     skeletons, lent_skeletons, own_texts, self_reading = [], [], [], []
+    cleared = cleared_by_run(manifest)
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
         language, found, dense_bits = file_literals(path, data)
@@ -248,10 +282,10 @@ def analyse(manifest):
         languages[language] = languages.get(language, 0) + len(data)
         blob.append(data)
         own_texts.append(data.decode("utf-8", "replace"))
-        if reads_own_text(path, data):
+        if reads_own_text(path, data) and not cleared:
             self_reading.append(str(relative))
         if path.stem != "out_of_scope":                          # generated refusals are not part of the calculation
-            skeletons.append(skeleton(path, data))
+            skeletons.append(skeleton(path, data, trust_words=not cleared))
         literals += found
     borrowed_bits = 0.0
     from .theory import borrowed_files
@@ -268,7 +302,7 @@ def analyse(manifest):
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
-            lent_skeletons.append(skeleton(path, data))
+            lent_skeletons.append(skeleton(path, data, trust_words=not cleared))
     code_bits = sum(literal_bits(text) for text in literals)
     # Choices made with data that no literal records (a functional form selected among candidates):
     # the manifest states them as 'charges: [{bits, reason}]'.
@@ -291,7 +325,7 @@ def analyse(manifest):
     description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge
     return {
         "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
-        "reads_own_text": self_reading,
+        "reads_own_text": self_reading, "cleared_by_run": cleared,
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,
         "languages": languages,
