@@ -1,0 +1,7 @@
+# Newton's pendulum collision trials (evals/mechanics/hist-pendulum-collisions).  Owner: pk-libs.  Additive.
+observables:
+  collision.motion_after:
+    status: derived
+    module: modules/libs_mechanics.py
+    from: ["third law of motion: action and reaction are equal and opposite", "second law: change of motion is proportional to the force and its duration"]
+    note: the signed sum of the two motions is unchanged; no mass and no elasticity is needed

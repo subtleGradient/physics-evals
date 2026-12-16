@@ -1,0 +1,23 @@
+name: lib-box2d
+version: "0.1"
+kind: engineering
+libraries: [box2d]
+summary: >
+  Box2D 2.3 through pybox2d 2.3.10 (Erin Catto's two-dimensional rigid-body engine), as it installs from PyPI.  Used for two-dimensional games (it is the engine of Angry Birds and of most 2D game frameworks).
+  A rigid-body engine with uniform gravity only: it has no law of gravitation, no fields and no atoms, so almost
+  every eval is out of scope.  Asked Newton's pendulum collision trials by simulation: two equal bodies, the
+  engine's own elasticity setting searched until the first body leaves as the trial says, and the second body's
+  motion read off.  The row shows what a game or robotics engine gets right about impact as shipped (the sum of
+  the motions) and what it does not contain (how elastic a material is).
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  collision.motion_after:
+    status: derived
+    module: modules/collisions.py
+    from: ["the engine's contact solver", "two equal bodies of unit mass chosen by the adapter", "the engine's elasticity setting found by bisection so that the first body leaves as given (an inverse search, one number per question)"]
+    note: the answer is the simulated second body's motion; it does not depend on the adapter's choices if the engine keeps the sum of the motions
+references:
+  - "Box2D 2.3 manual and pybox2d 2.3.10 (documentation of the package)"

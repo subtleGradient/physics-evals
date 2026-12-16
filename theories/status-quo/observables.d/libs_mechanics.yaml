@@ -1,0 +1,7 @@
+# Mechanics questions added with the engineering codes (evals/mechanics/hist-pendulum-collisions).  Owner: pk-libs.  Additive.
+observables:
+  collision.motion_after:
+    status: derived
+    module: modules/libs_mechanics.py
+    from: ["conservation of momentum for two bodies that act only on each other (Newtonian limit)"]
+    note: the signed sum of the two motions is unchanged; the same answer as theories/newton
