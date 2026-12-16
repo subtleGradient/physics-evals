@@ -14,7 +14,7 @@ model is about:
 
 No parameter of this fork is fitted to data (the one run-time fit, a mass-to-light scale per galaxy
 where an eval offers its inner rotation curve, is counted by the harness).  One functional form was
-*selected* on a dev split and is charged (2 bits).  Two cells borrow code from the status quo and are flagged on the board.  Three packs are
+*selected* on a dev split and is charged (2 bits).  The cosmology cells and the gyroscope cell borrow code from the status quo and are flagged on the board.  Three packs are
 declared out of scope.  The author's own cells are not touched: the original stays on the board as
 it was extracted; this directory is the fork's and only the fork's.
 
@@ -50,6 +50,7 @@ the median over galaxies of χ²/n, the statistic of the rotation-curve evals (P
 | particle/alpha-s-running, electron-anomaly, higgs-mass | α_s = m_ec²/E, a_e = α/2π, m_H = v/2 (implied). **FAIL** ×3 (χ²/dof 6e4, 6.5e12, 336) | out of scope (abstain with the reason) | the particle pack declared outside the fork's scope (`theory.yaml: scope`) | no reading of the tensor supplies a β-function, the higher orders of the anomaly or the quartic coupling; answering wrongly serves no one | coverage: three fewer cells answered |
 | atomic/hydrogen-levels, hydrogenlike-ionization, helium-ionization | Bohr's shell formula without reduced mass; helium closure. **FAIL** ×3 (flagged insensitive) | out of scope | the atomic pack declared outside the fork's scope | same | coverage: three fewer cells answered |
 | nuclear/* | abstain (the manuscripts print per-nuclide outputs, no formula) | out of scope | – | – | – |
+| dynamics/binary-pulsar-orbital-decay, double-pulsar-post-keplerian, g-dot, llr-nordtvedt, preferred-frame-gravity; lorentz/electron-isotropy | abstain (no two-body equations, no G-dot, no moving-body field, no moving-atom levels in the manuscripts) | unchanged: abstain, in scope (counts against coverage) | nothing; a reading would need equations the manuscripts do not give | – | – |
 
 ## What a fork cannot fix
 
