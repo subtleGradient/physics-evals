@@ -60,6 +60,15 @@ def cell_text(result):
     return text
 
 
+def _same_answer(score, other_score):
+    """Two cells give the same answer: the same chi-squared to one part in 10^4 on the same numbers."""
+    try:
+        return (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
+                and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])))
+    except (KeyError, TypeError):
+        return False
+
+
 MIN_COUNTED_PER_PACK = 3
 ERAS = ["newton", "electric", "einstein", "nuclear", "modern", "untagged"]
 
@@ -103,6 +112,8 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
             pack["answered"] += 1
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             pack["PASS"] += firm
+            # Firm passes on evals added by someone who knew this answer: shown apart wherever passes are counted.
+            pack["PASS_selected"] = pack.get("PASS_selected", 0) + (firm and "selected" in cell.get("flags", []))
             pack["marginal"] += score["verdict"] == "PASS" and bool(score.get("marginal"))
             if not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
                 # A borrowed cell is the lender's answer: it shows consistency with the lender, not a result of the borrower.
@@ -166,6 +177,20 @@ def build(record=False):
             available_bits[eval_id] = max(available_bits.get(eval_id, 0.0), score["available_bits"])
     scan_targets = answer_scan.targets()
     manifests = {}
+    # 'selected': the eval names the rows whose answer its author knew.  A row that gives the identical answer
+    # (borrowed, or a twin) inherits the flag: the same answer was just as known.
+    by_eval = {}
+    for (theory_name, eval_id), cell in results.items():
+        by_eval.setdefault(eval_id, []).append(cell)
+    for eval_id in eval_ids:
+        chosen = set(specs[eval_id].get("selected_for") or [])
+        if not chosen:
+            continue
+        scored_cells = [cell for cell in by_eval.get(eval_id, []) if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR")]
+        marked = [cell for cell in scored_cells if cell["theory"] in chosen]
+        for cell in scored_cells:
+            if cell["theory"] in chosen or any(_same_answer(cell["score"]["all"], other["score"]["all"]) for other in marked):
+                cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
     for name in names:
         try:
             manifest = theory_module.load_manifest(name)
@@ -185,11 +210,6 @@ def build(record=False):
             cell = results.get((name, eval_id))
             if cell is not None and cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                 cell["flags"] = sorted(set(cell.get("flags", [])) | {"changed-after-data"})
-        for eval_id in eval_ids:
-            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
-                cell = results[(name, eval_id)]
-                if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
-                    cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
         summaries[-1]["sharing"] = sharing.measure(manifest, results, counted)
         if summaries[-1]["metadata"].get("reads_own_text"):
@@ -363,6 +383,7 @@ def build(record=False):
             entry["closeness"] = entry["matched"] / entry["available"] if entry["available"] > 0 else 0.0
         row["eras"] = eras
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
+        row["counted_PASS_selected"] = sum(pack.get("PASS_selected", 0) for pack in row["packs"].values())
     order = {"status-quo": -2, "status-quo-part": -1, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
