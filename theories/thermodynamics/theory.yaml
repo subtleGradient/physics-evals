@@ -1,0 +1,17 @@
+name: thermodynamics
+version: "0.1"
+kind: status-quo-part
+summary: >
+  Classical thermodynamics and the mechanics of continua alone: the first and second laws for matter in
+  bulk, and conservation of mass and momentum for a fluid.  One part of the patchwork that
+  theories/status-quo is, with every answer borrowed from it unchanged.  It relates measured properties of
+  matter to each other (the slope of a vapour-pressure curve to the latent heat, the speed of sound to the
+  heat capacities) with no constant and no fitted number.  It is the theory of the matter pack and has
+  nothing to say about gravity, light, atoms, nuclei or particles.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - "E. Clapeyron, Memoire sur la puissance motrice de la chaleur, J. Ec. Polytech. 14 (1834) 153; R. Clausius, Ann. Phys. 155 (1850) 368"
+  - "P. S. Laplace, Sur la vitesse du son dans l'air et dans l'eau, Ann. Chim. Phys. 3 (1816) 238"
+  - "theories/status-quo (module borrowed: matter)"
