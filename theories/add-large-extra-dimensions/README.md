@@ -12,7 +12,7 @@ are typed with their page in `data/modified-gravity-tests/theory_coefficients.ya
 
 **Its sharp claim, computed.** `gravity.inverse_square_deviation_range`: a Yukawa departure of range
 R = 100 µm and strength 8n/3 = 16/3. The Eöt-Wash experiments allow at most 38.6 µm (strength 1) and 44 µm
-(strength 8/3) at 95%: the row fails, at about 5 of the eval's standard deviations. The eval is shown and
+(strength 8/3) at 95%: the row fails, at 5.2 and 4.5 of the eval's standard deviations on the two cases. The eval is shown and
 not counted (its Gaussian is ours).
 
 **What is honest to say.** Only this version is excluded. Eq. (4) is an order-of-magnitude relation; the

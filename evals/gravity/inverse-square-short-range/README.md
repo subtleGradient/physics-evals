@@ -25,7 +25,8 @@ assumed; the limits on unification masses (3.2 TeV in 2007, 7.1 TeV in 2020), wh
 of the mass in the authors' references.
 
 **What the theory sees.** The strength, the smallest and largest gap, and the interval of ranges the 2020
-analysis scanned (5 µm to 9 mm). Three further strengths (0.01, 100, 10⁴) are asked and not scored.
+analysis scanned (5 µm to 9 mm; the 2007 paper does not print its own interval, so the same one is given
+for both cases). Three further strengths (0.01, 100, 10⁴) are asked and not scored.
 
 **Error model (fixed before any theory was run; it is ours).** The papers give one-sided limits. We score a
 Gaussian centred on zero with σ = limit/2 (the authors call their 95% limits "2σ"): 19.3 µm and 22 µm.
