@@ -41,3 +41,8 @@ to about 3 per cent, and the plain calculation (15.04 Paris feet) lands a third 
 - The target leans on the mechanics of the pendulum.
 - The Moon's mass, the Sun's perturbation and the Earth's rotation are left out on both sides (each a per
   cent or less).
+- **A blind draw from the prior is not a FAIL about one time in 45.** In detail: one number with an error of
+  3 per cent on a logarithmic prior six decades wide, so 2.2 per cent of the prior is PASS or TENSION and
+  1.3 per cent is PASS (computed from the window and checked with 20 000 draws through the scoring code; the
+  independent reviewer's Monte Carlo gave 2.2 per cent for not-FAIL). The prior was not widened to hide
+  this. A PASS on this eval alone is weak evidence.

@@ -32,3 +32,8 @@ Nobody is disfavoured. It is the absolute form of Kelvin's formula on numbers fr
 
 - One case; every number is a round figure in words; the frequency may have been computed by the inventor
   from the other two. The eval then checks his arithmetic and nothing else.
+- **A blind draw from the prior is not a FAIL about one time in 50.** In detail: one number with an error of
+  4.6 per cent on a logarithmic prior ten decades wide, so 2 per cent of the prior is PASS or TENSION and
+  1.2 per cent is PASS (computed from the window and checked with 20 000 draws through the scoring code; the
+  independent reviewer's Monte Carlo gave 2.3 per cent for not-FAIL). The prior was not widened to hide
+  this. A PASS on this eval alone is weak evidence.

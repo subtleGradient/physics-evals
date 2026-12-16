@@ -87,3 +87,8 @@ generally regarded as the most reliable value", 38 % higher.
 - Millikan's value is itself low by about 0.6 % by today's knowledge (from memory, unchecked), inside the
   error used.
 - The target and the question are in the CGS units of the sources.
+- **A blind draw from the prior is not a FAIL about one time in 63.** In detail: one number with an error of
+  1.4 per cent on a logarithmic prior four decades wide, so 1.6 per cent of the prior is PASS or TENSION and
+  0.9 per cent is PASS (computed from the window and checked with 20 000 draws through the scoring code; the
+  independent reviewer's Monte Carlo gave 1.9 per cent for not-FAIL). The prior was not widened to hide
+  this. A PASS on this eval alone is weak evidence.
