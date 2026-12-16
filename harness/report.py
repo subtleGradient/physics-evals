@@ -162,9 +162,16 @@ def progress(path):
 
 def build():
     board = _load()
-    matrix(board, paths.SCOREBOARD / "matrix.png")
+    names = ["matrix_headline.png", "economy.png", "net_bits.png", "progress.png"]
+    if len(board["theories"]) <= 60:
+        matrix(board, paths.SCOREBOARD / "matrix.png")
+        names.insert(0, "matrix.png")
+    else:
+        # With this many rows the full matrix is a picture of several megabytes that nobody can read: the full
+        # board is the table at the bottom of index.html (and scoreboard/index_board.png).
+        (paths.SCOREBOARD / "matrix.png").unlink(missing_ok=True)
     matrix(board, paths.SCOREBOARD / "matrix_headline.png", only=HEADLINE, counted_only=True)
     net_bits(board, paths.SCOREBOARD / "net_bits.png")
     economy(board, paths.SCOREBOARD / "economy.png")
     progress(paths.SCOREBOARD / "progress.png")
-    return ["matrix.png", "matrix_headline.png", "economy.png", "net_bits.png", "progress.png"]
+    return names

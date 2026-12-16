@@ -324,6 +324,23 @@ def build(record=False):
         return reasons
 
     relations, borrowed_from, own_cells, pass_kinds = {}, {}, {}, {}
+    # A fork made here may declare that an answer is another row's physics or law.  The row it was forked from may
+    # be kept untouched and declare nothing; where the two give the same answer the declaration holds for the
+    # parent too, or the parent would be scored by a looser rule than its own fork.
+    declared_by_fork = {}
+    for fork_name, fork_manifest in manifests.items():
+        if not fork_manifest.get("built_here"):
+            continue
+        for parent in fork_manifest.get("lineage", []) or []:
+            for eval_id in eval_ids:
+                fork_cell, parent_cell = results.get((fork_name, eval_id)), results.get((parent, eval_id))
+                if not fork_cell or not parent_cell:
+                    continue
+                entry = (fork_manifest.get("observables", {}).get(fork_cell.get("observable")) or {})
+                named = entry.get("same_law_as") or entry.get("same_physics_as")
+                if named and standing(fork_cell["score"]["all"]) is not None and standing(parent_cell["score"]["all"]) is not None                         and _same_cells(fork_cell, parent_cell):
+                    named = [named] if isinstance(named, str) else list(named)
+                    declared_by_fork[(parent, eval_id)] = f"the same answer as its fork {fork_name}, which declares it the physics or law of {', '.join(named)}"
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
                   "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0,
@@ -385,6 +402,9 @@ def build(record=False):
             declared_here = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {})
             if declared_here.get("same_physics_as") or declared_here.get("same_law_as"):
                 own_code = False                                     # another row's calculation or law, by the manifest's own word
+            if (row["theory"], eval_id) in declared_by_fork:
+                own_code = False
+                borrowed_from.setdefault((row["theory"], eval_id), []).append(declared_by_fork[(row["theory"], eval_id)])
             own_cells[(row["theory"], eval_id)] = own_code
             # What a firm pass counts as, one word per cell, so that every number and bar on the page is the same
             # count: 'own' (the row's N), 'known' (known beforehand: the eval was added by someone who knew this
@@ -503,8 +523,19 @@ def build(record=False):
         row["invokes_inherited"] = through
         row["unseen_share"] = share
 
+    # For the shares of executed code, an answer is the row's own when its firm pass counts as own, known beforehand
+    # or constant, for every row alike; an answer identical to the status quo's is not (its lines are retyped),
+    # whether or not the row was built here.  Answers that are not firm passes keep the own-code test.
+    kinds_of_row = {row["theory"]: row["kind"] for row in summaries}
+    own_for_share = {}
+    for key, own_code in own_cells.items():
+        kind = pass_kinds.get(key)
+        if kind:
+            own_for_share[key] = kind in ("own", "known", "constant")
+        else:
+            own_for_share[key] = bool(own_code) and (relations.get(key) != "identical" or kinds_of_row.get(key[0]) in ("status-quo", "status-quo-part"))
     for row in summaries:
-        row["sharing"] = sharing.measure(manifests[row["theory"]], results, counted, own_cells) if row["theory"] in manifests else None
+        row["sharing"] = sharing.measure(manifests[row["theory"]], results, counted, own_for_share) if row["theory"] in manifests else None
 
     def mean_over_packs(row, key):
         values = [max(0.0, row["packs"].get(pack, {}).get(key, 0.0) or 0.0) for pack in pack_names]
