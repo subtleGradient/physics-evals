@@ -22,14 +22,18 @@ claims:
   dimensions: {space: 13, time: 1}
   dimensions_note: >
     14 in all: space-time is a four-manifold X, and the fields live on U = Met(X), the 14-dimensional bundle of
-    metrics over X (4 + 10; p. 2).  The split 13 + 1 is ours, so that the board shows 14: the critique works in
+    metrics over X (4 + 10; p. 2).  The split of 14 into 13 of space and 1 of time is our reading,
+    not the author's or the critique's statement, made so that the board shows 14: the critique works in
     Euclidean signature and gives none for the ten extra directions.  It reports as an open issue of the author's
     own that it is unclear how to recover a theory applicable to four dimensions (p. 8)
   entanglement: unspecified
   entanglement_note: "'The theory is not quantum' (p. 1)"
   unseen:
     - {name: "Rarita-Schwinger spin-3/2 fields, claimed in the presentation (p. 7)", share_of_energy_budget: null}
-    - {name: "by the critique's argument, not the author's claim: an infinite tower of higher-spin fields, forced by supersymmetry in 14 dimensions (p. 7)", share_of_energy_budget: null}
+  unseen_note: >
+    not listed above, because it is the critique's argument and not the author's claim: an infinite tower of
+    higher-spin fields, forced by supersymmetry in 14 dimensions (p. 7).  A theory known here only through its
+    critic is not charged with the critic's inference (the reviewer's ruling on hydrino-gutcp).
   untested_predictions: []
   untested_note: >
     the source identifies no quantitative prediction.  What would make the row answerable is a written

@@ -115,7 +115,7 @@ every other block is its row author's.
 | [einstein-aether-2008](#einstein-aether-2008) † | alternative | allowed | 3+1 | unspecified | no share stated | 1 | 1 |
 | [einstein-cartan](#einstein-cartan) | alternative | forbidden | 3+1 | unspecified | 0.0% | 2 | 3 |
 | [ether-lattice](#ether-lattice) † | alternative | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
-| [geometric-unity](#geometric-unity) | alternative | unspecified | 13+1 | unspecified | no share stated | 2 | 0 |
+| [geometric-unity](#geometric-unity) | alternative | unspecified | 13+1 | unspecified | no share stated | 1 | 0 |
 | [hydrino-gutcp](#hydrino-gutcp) | alternative | forbidden | 3+1 | denied | no share stated | 1 | 2 |
 | [koide](#koide) † | alternative | unspecified | 3+1 | unspecified | not addressed | 0 | 1 |
 | [lerner-static-euclidean](#lerner-static-euclidean) | alternative | unspecified | 3+1 | unspecified | no share stated | 1 | 3 |
@@ -687,11 +687,11 @@ Kind: alternative. Block written by claims-existing (session 3).
 Kind: alternative.
 
 - Faster than light: **unspecified**.
-- Dimensions: **13 of space, 1 of time**. 14 in all: space-time is a four-manifold X, and the fields live on U = Met(X), the 14-dimensional bundle of metrics over X (4 + 10; p. 2). The split 13 + 1 is ours, so that the board shows 14: the critique works in Euclidean signature and gives none for the ten extra directions. It reports as an open issue of the author's own that it is unclear how to recover a theory applicable to four dimensions (p. 8).
+- Dimensions: **13 of space, 1 of time**. 14 in all: space-time is a four-manifold X, and the fields live on U = Met(X), the 14-dimensional bundle of metrics over X (4 + 10; p. 2). The split of 14 into 13 of space and 1 of time is our reading, not the author's or the critique's statement, made so that the board shows 14: the critique works in Euclidean signature and gives none for the ten extra directions. It reports as an open issue of the author's own that it is unclear how to recover a theory applicable to four dimensions (p. 8).
 - Entanglement: **unspecified**. 'The theory is not quantum' (p. 1).
 - Unseen (no share stated):
   - Rarita-Schwinger spin-3/2 fields, claimed in the presentation (p. 7)
-  - by the critique's argument, not the author's claim: an infinite tower of higher-spin fields, forced by supersymmetry in 14 dimensions (p. 7)
+  - Note: Not listed above, because it is the critique's argument and not the author's claim: an infinite tower of higher-spin fields, forced by supersymmetry in 14 dimensions (p. 7). A theory known here only through its critic is not charged with the critic's inference (the reviewer's ruling on hydrino-gutcp).
 - Untested predictions: none listed.
   - Note: The source identifies no quantitative prediction. What would make the row answerable is a written derivation of the four-dimensional field content and couplings (the critique's closing request, p. 8).
 - Source: T. Nguyen and T. Polya, A Response to Geometric Unity (23 February 2021), ~/Uploads/08_timothynguyen-org/geometric-unity/crit__geometric_unity.pdf, reporting E. Weinstein's video presentation; page numbers are of that PDF. No text by Weinstein is on this machine.
@@ -1069,7 +1069,7 @@ Kind: continuum. Built in this repository.
   - Compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects.
   - Proper age tau_0/(1+z): 913 Myr at z = 14 (C L906); decided by stellar ages of galaxies at z above 10.
   - A global refractive convergence of the microwave background, with a dipole if we are off centre (CLE L276-L281, L729-L763); decided by a lensing reconstruction without the low-multipole filter.
-  - Violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1; decided by supernova and BAO distances at one redshift (the author's own D_M = r_opt keeps duality and fails BAO).
+  - Violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1 (the author's own D_M = r_opt keeps duality and fails BAO). One indecisive test since 15 December: cosmology/tolman-surface-brightness (not counted), where it makes surface brightness fall as (1+z)^4.3 instead of (1+z)^4; the cell passes at 2.5 sigma and the status quo at 2.6, so these data do not tell the two apart. Decided by supernova and BAO distances at one redshift.
   - The vacuum refracts light in proportion to local field energy, n - 1 = u/P_c with P_c = c^7/(4 pi hbar G^2) (from P L155 and L233): about 3e-113 per J/m^3, far below anything measurable and far below the light-by-light scattering of quantum electrodynamics, which has been observed (from memory).
 - Source: The manuscripts at commit 1e07bee, read by the fork's author; every entry is 'our reading' unless it quotes. P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex (line numbers).
 
