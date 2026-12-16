@@ -91,9 +91,9 @@ What this does and does not show:
 
 - **Nobody is tested on flatness here.** Every verdict above is decided by normalisation and by the slope with
   mass. The laws with V⁴ ∝ M all answer too low (mond by 3 to 16%). The sign and size are those of the known
-  zero-point offset: V⁴ = a₀ G M with a₀ = 1.2 × 10⁻¹⁰ m/s² is 63 M☉ (km/s)⁻⁴, against 47 to 49 measured in
-  SPARC (the "measured" column of PR-001 in [../prereg/](../prereg/README.md)), 0.11 to 0.13 dex in mass or 6 to
-  8% in speed. The variants with a smaller effective a₀ (fluid4d; the fork, whose a₀/(1+z) at z = 0.2 costs it
+  zero-point offset: V⁴ = a₀ G M with the mond theory's fitted a₀ = 1.1 × 10⁻¹⁰ m/s² is 68 M☉ (km/s)⁻⁴, against
+  47 to 49 measured in SPARC (the "measured" column of PR-001 in [../prereg/](../prereg/README.md)), 0.14 to
+  0.17 dex in mass or 8 to 10% in speed. The variants with a smaller effective a₀ (fluid4d; the fork, whose a₀/(1+z) at z = 0.2 costs it
   another 4.5%) are moved from PASS to TENSION or FAIL by that alone.
 - **The status quo fails on its halo masses, not on the shape of its halos.** Its abundance-matching recipe
   gives the heaviest late-type stack a halo that moves at 376 km/s where 236 is measured, and the lightest one

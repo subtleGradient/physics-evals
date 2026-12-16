@@ -91,9 +91,9 @@ What this does and does not show:
 
 - **Nobody is tested on flatness here.** Every verdict above is decided by normalisation and by the slope with
   mass. The laws with V⁴ ∝ M all answer too low (mond by 3 to 16%). The sign and size are those of the known
-  zero-point offset: V⁴ = a₀ G M with a₀ = 1.2 × 10⁻¹⁰ m/s² is 63 M☉ (km/s)⁻⁴, against 47 to 49 measured in
-  SPARC (the "measured" column of PR-001 in [../prereg/](../prereg/README.md)), 0.11 to 0.13 dex in mass or 6 to
-  8% in speed. The variants with a smaller effective a₀ (fluid4d; the fork, whose a₀/(1+z) at z = 0.2 costs it
+  zero-point offset: V⁴ = a₀ G M with the mond theory's fitted a₀ = 1.1 × 10⁻¹⁰ m/s² is 68 M☉ (km/s)⁻⁴, against
+  47 to 49 measured in SPARC (the "measured" column of PR-001 in [../prereg/](../prereg/README.md)), 0.14 to
+  0.17 dex in mass or 8 to 10% in speed. The variants with a smaller effective a₀ (fluid4d; the fork, whose a₀/(1+z) at z = 0.2 costs it
   another 4.5%) are moved from PASS to TENSION or FAIL by that alone.
 - **The status quo fails on its halo masses, not on the shape of its halos.** Its abundance-matching recipe
   gives the heaviest late-type stack a halo that moves at 349 km/s where 239 is measured, and the lightest one
@@ -109,3 +109,31 @@ What this does and does not show:
   (mond, fluid4d), 0.98 (verlinde-emergent), 1.00 (fork), 0.86 to 0.93 (status-quo) and 0.74 (newton).
   The two columns share six of ten radial bins, so the ratio has no usable error without the covariance, and
   it is not scored.
+
+## Beyond 0.3 Mpc alone: a diagnostic, not scored
+
+[outer_range_diagnostic.py](outer_range_diagnostic.py) (output in [outer_range_diagnostic.out](outer_range_diagnostic.out))
+does the one piece of arithmetic the two nested columns allow. If the printed errors are the plain errors of
+inverse-variance means over independent radial bins, the mean speed over the four bins between 300 and 1000 kpc
+alone follows exactly: B = (C − wA)/(1 − w) with w = σ_C²/σ_A².
+
+| sample | log₁₀ M_b | 50–300 kpc | 300–1000 kpc (implied) | ratio |
+|---|---|---|---|---|
+| LTG | 10.08 | 137.4 ± 11.9 | 114 ± 21 | 0.83 ± 0.17 |
+| LTG | 10.66 | 180.1 ± 13.6 | 129 ± 27 | 0.71 ± 0.16 |
+| LTG | 10.95 | 200.5 ± 11.9 | 190 ± 19 | 0.95 ± 0.11 |
+| LTG | 11.23 | 236.1 ± 15.9 | 244 ± 22 | 1.03 ± 0.11 |
+| ETG | 10.68 | 197.4 ± 17.7 | 204 ± 25 | 1.03 ± 0.16 |
+| ETG | 10.97 | 211.0 ± 11.3 | 251 ± 14 | 1.19 ± 0.09 |
+| ETG | 11.30 | 266.5 ± 6.7 | 261 ± 10 | 0.98 ± 0.05 |
+
+The weighted mean ratio is 0.99 ± 0.03 (χ² about the mean 9.2 for 6 degrees of freedom). A flat curve gives
+1.00 and a point mass alone 0.46 between the mean radii of the two ranges (134 and 620 kpc). No theory in
+this repository has been asked for its speed at 620 kpc, so no theory is compared with this table here.
+
+Why it is not an eval: the paper does not say how the errors of the averages were computed. Neighbouring
+radial bins are correlated by the deprojection, the covariance is not published, and if the printed errors
+include it the weight w, and with it every number in the fourth column, is off by an unknown amount. The
+early-type row at 10.97 rising by 19% is also what imperfect isolation would look like. The numbers are
+shown so that a reader sees what is at stake in the full Table 1 and its covariance, which is the data this
+eval wishes for.
