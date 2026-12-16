@@ -219,7 +219,7 @@ corrected out-of-sample sentence; the first screen apart from O1 and O2.
 ---
 Read at commit 6485761 (final run of the second session) with 87cb657 on top. Batches 1 to 12 as sent are in [out/](out/) (audit2_batch*.txt); outputs of the scripts on the final results are audit2_*.txt in the same folder.
 
-## Addendum, 17:12 PST: re-read at fbb7dd7
+## Addendum, 17:10 PST: re-read at fbb7dd7
 
 After this report was committed the lead changed the items of batch 12 (fbb7dd7, "One rule for what a row
 adds, on both panels; findings and journal as the reviewer would sign them"). I re-read
@@ -242,3 +242,27 @@ journal/0007, `scoreboard/scoreboard.json` and `scoreboard/index.png` at that co
 - **Still open:** O4 (I did not read the new harness code, only its output), O5, O6, O7, O8.
 
 The first screen at fbb7dd7 says, in its first words, "No row is unified", and I would sign it.
+
+## Addendum, 17:19 PST: the white-dwarf slot (9b12761), and one thing that was not built
+
+The lead asked my judgement on a plan to add the first eval that needs two sectors in one calculation, a
+white-dwarf mass–radius relation, as an uncounted preview whose four targets would be typed from his memory
+(no such data are on this machine), and to have me check them against my memory of the same papers.
+
+I advised against it (batch 13) and it was dropped before anything was committed. The reasons, for the
+record: a coloured cell is read as a result whatever its label; every other data file of the session says
+"nothing here was typed from memory"; and I cannot check such numbers, because the reviewer and the builder
+are the same model, so agreement between our memories is one reading made twice, not two.
+
+What was committed instead (9b12761), which I read: `evals/cross/white-dwarf-mass-radius` as a slot that every
+run skips until `data/white-dwarfs/measured.yaml` exists; `data/white-dwarfs/TEMPLATE.yaml`, which names four
+stars and the papers to fetch by author and year and holds no value; and the status quo's zero-temperature
+Chandrasekhar integration with checks that need no data (limiting mass 5.825/μ_e² solar masses from the
+module and from the closed form with the Lane–Emden constant integrated in the repository, not typed;
+R ∝ M^(−1/3) at low mass; the exact n = 1 solution as a test of the integrator). I searched the new files, the
+journal, the wish list and the findings box for measured white-dwarf masses, radii or temperatures: there is
+none. The one recalled number, 5.83/μ_e² for the limiting mass, is mine, is a property of the theory and not
+a measurement, is labelled as recalled in the test that uses it, and agrees with the computed value to 0.1%.
+Small: docs/DATA_WISHLIST.md calls the eval `stars/white-dwarf-mass-radius`; the slot is `cross/…`.
+
+So the board still has no eval that needs two sectors, and says so. That is the right state to end in.
