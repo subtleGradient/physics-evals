@@ -66,7 +66,8 @@ S = 2.726 ± 0.024. The paper prints S = 2.73 ± 0.02 for 14700 coincidences of 
 | 10 ns | 16253, 2.616 | 16108, 2.656 | 16279, 2.686 | 16248, 2.698 |
 | 20 ns | 17186, 2.591 | 17109, 2.622 | 17412, 2.654 | 17412, 2.640 |
 
-Each entry has a counting error of 0.023 to 0.028. No window brings any run near 2.
+Each entry has a counting error of 0.023 to 0.028. The paper gives the width of the coincidence peak as about
+2 ns (FWHM). No window brings any run near 2.
 
 **Error model (fixed before any theory was run).** Binomial errors of the correlations; weighted mean of the
 two runs of a configuration with the error scaled by √(χ²/dof) when that exceeds 1; in quadrature with the

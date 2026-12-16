@@ -12,8 +12,9 @@ era_note: Bell tests with fast random switching are of 1982 (Aspect) and 1998 (t
 counts: false
 counts_note: >
   Shown, not summed.  This is the experiment behind the case weihs-1998-innsbruck of quantum/bell-chsh, which
-  is counted with the printed S of the paper; longdist35 is, by its coincidence count and S, the run the paper
-  prints.  One experiment is counted once.  In addition, which run has which setting is read from headers
+  is counted with the printed S of the paper; longdist35 is probably the run the paper prints (the
+  experimenters' evaluation file of it gives 2.728 +- 0.024 with 14573 coincidences, the paper 2.73 +- 0.02
+  with 14700).  One experiment is counted once.  In addition, which run has which setting is read from headers
   that are wrong for one run, and the rule was rewritten after a first look at the correlations (README).
 selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
 inputs:
@@ -300,7 +301,7 @@ theory_laden:
     the counted pairs and is not excluded by these data.  local-hidden-variables here answers for all pairs, 2,
     and its failure is a failure of local realism with fair sampling."
   - "The coincidence window.  The paper's 6 ns, read as 3 ns either side of the coincidence peak, whose position
-    is found for each run from the data (the two stations' clocks have an unknown offset of up to 17 ns).  S of
+    is found for each run from the data (the two stations' clocks have an offset that differs from run to run, between -14 and +4 ns in these eight).  S of
     the four target runs falls by 0.05 to 0.07 as the half width goes from 2 ns to 20 ns (table in the README):
     accidental pairs dilute the correlations.  Accidentals are not subtracted, as in the paper."
   - "Which run is which configuration.  The headers of the runs say 'offset: off off', 'on off', 'off on', 'on on'
