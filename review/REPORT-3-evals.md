@@ -1,7 +1,7 @@
 # Third review, part 1: the new evals and their typed numbers
 
 Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). 2026-12-15, from 19:30 PST, while the
-evals were being written. State described: commit a79ceac (21:40 PST); status-quo verdicts are those of
+evals were being written. State described: commit 953f4bb (22:07 PST, the final board); status-quo verdicts are those of
 results/status-quo as the full run had left them at that time. A second reviewer (audit-4,
 review/REPORT-3-theories.md) has the theories, the scoring and the page. Typed numbers:
 review/typed_numbers_checked.md, section "Session 3".
@@ -103,7 +103,7 @@ list). In the message that carried finding 26 I wrote that the dynamics pack has
    general-relativistic ephemeris). Each eval says so. And particle/muon-anomaly: the status quo's answer is
    typed from the 2025 white paper with the lattice value; the data-driven value fails.
 10. **The sorting of finding 5.** On the new evals the status quo passes 29 of the 33 counted ones it answers
-    and 27 of the 43 shown ones. Every uncounted eval has a stated reason and I accept them one by one. The
+    and 27 of the 44 shown ones. Every uncounted eval has a stated reason and I accept them one by one. The
     pattern remains, and a reader who sees only pack percentages does not see it.
 11. **Typed numbers read by the typist and a script only.** Rows 26 to 29 of the typed-number list: the Planck,
     Maxwell, Millikan and Thomson (cathode rays) numbers, the two patents, Pierce's Table XII, the glueball
@@ -112,13 +112,13 @@ list). In the message that carried finding 26 I wrote that the dynamics pack has
 12. **Anything quoted from the board before the full run finishes.** My tallies are from result files written
     during the run.
 
-## 3. Counted and shown, by pack, at a79ceac
+## 3. Counted and shown, by pack, at 953f4bb
 
 New evals only. "Answered" leaves out the evals the status quo declines or has not yet been run on.
 
 | pack | new evals: counted / shown | status quo on the counted: PASS of answered | status quo on the shown: PASS of answered |
 |---|---|---|---|
-| atomic | 2 / 5 | 0 of 2 (sodium-valence-levels: fail; xray-k-lines: fail) | 1 of 4 (muonic-lamb-shift: tension; proton-radius: fail; sodium-series-terms: fail) |
+| atomic | 2 / 5 | 0 of 2 (sodium-valence-levels: fail; xray-k-lines: fail) | 1 of 5 (muonic-lamb-shift: tension; proton-radius: fail; sodium-fine-structure: fail; sodium-series-terms: fail) |
 | cosmology | 1 / 2 | 1 of 1 | 0 of 1 (tolman-surface-brightness: fail) |
 | devices (preview) | 0 / 4 | none counted | 3 of 4 (hist-coupled-circuit-wavelengths: fail) |
 | dynamics | 2 / 1 | 2 of 2 | 1 of 1 |
@@ -132,7 +132,7 @@ New evals only. "Answered" leaves out the evals the status quo declines or has n
 | particle | 6 / 5 | 4 of 5 (three-jet-rate-running: tension) | 4 of 4 |
 | quantum | 9 / 14 | 9 of 9 | 9 of 13 (bell-nist-raw: fail; double-slit-electrons: tension; photon-attenuation: fail; zeeman-lande-g: fail) |
 | thermal (preview) | 2 / 4 | 2 of 2 | 3 of 4 (hist-mechanical-equivalent: tension) |
-| all | 38 / 48 | 29 of 33 | 27 of 43 |
+| all | 38 / 48 | 29 of 33 | 27 of 44 |
 
 Old evals changed tonight: dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration went
 from counted to shown (finding 17). No other old eval changed except for its era tag and note (checked with
@@ -187,7 +187,7 @@ not, so the order is on record).
 | deuteron-radius | no | PASS | no | Radii by method, a view of the same comparison as the muonic Lamb shift. Fine as shown. |
 | muonic-lamb-shift | no | TENSION | no | Finding 1. Six cases stand; the status quo is in tension (4.8 sigma against the Mainz radius). The verdict depends on which electron-based radius is asked, so it is rightly not counted. |
 | proton-radius | no | FAIL | no | The record of the electron-based radii that disagree. Fine as shown. |
-| sodium-fine-structure | no | not run yet | yes | A view of the levels that sodium-valence-levels counts (13 doublet splittings). Fine as shown. |
+| sodium-fine-structure | no | FAIL | yes | A view of the levels that sodium-valence-levels counts (13 doublet splittings). Fine as shown. |
 | sodium-series-terms | no | FAIL | yes | Finding 24. The two given members carry the answer to a part in ten thousand or better; an extrapolation test. Shown. |
 
 **cosmology**
@@ -927,3 +927,50 @@ Thirteen doublet splittings of sodium, differences of levels that sodium-valence
 first answers to sodium-valence-levels (092567f) put the status quo's central-field calculation at 34 %, the
 bare charge at 30 % and a frozen-core Hartree-Fock library at 44 %: the eval ranks, and the status quo is
 barely above the trivial answer there, which its README says.
+
+## Addendum 3 (22:06 PST): spot check of the final board
+
+Board: scoreboard/scoreboard.json generated 06:04 UTC at commit 953f4bb, 84 counted evals. Twelve cells of
+tonight's evals compared with the READMEs of their evals; verdict, sigma and flags agree in all twelve.
+
+| cell | on the board | in the README or ledger |
+|---|---|---|
+| status-quo, nuclear/alpha-decay-half-lives | FAIL, closeness 33.8 %, approximate, selected | first run: 34 %, FAIL |
+| status-quo, atomic/sodium-valence-levels | FAIL, 34.1 % (complete-screening 30.4 %, lib-pyscf 43.9 %) | 34.1, 30.4, 44 |
+| status-quo, quantum/millikan-charge-quantization | PASS, 0.18 sigma, known beforehand | 0.2 sigma |
+| status-quo, mechanics/hist-jupiter-oblateness | PASS, 1.53 sigma, known beforehand | 1.5 sigma |
+| newton, mechanics/hist-jupiter-oblateness | TENSION, 3.24 sigma, marginal | 3.2 sigma |
+| local-hidden-variables, quantum/bell-chsh | FAIL, 29.8 sigma | 30 sigma |
+| asymmetric-tensor-fork, dynamics/solar-system-quadrupole | FAIL, 8.43 sigma, borrows mond, not its own | ledger: about 8.4, expected FAIL |
+| status-quo, electromagnetism/sagnac-earth-rotation | PASS, 1.30 sigma, known beforehand | 1.3 sigma, "could not have failed" |
+| status-quo, quantum/ghz-mermin | PASS, 1.96 sigma, known beforehand | 2.0 sigma with the added term |
+| fluid4d, cosmology/supernova-time-dilation | PASS, counted as borrowed, selected, identical to the status quo | 1 + z, the status quo's statement |
+| status-quo, dynamics/solar-system-perihelion-residuals | PASS, chi-squared/dof 0.265, known beforehand | 0.27, band verdict |
+| status-quo, particle/tau-polarisation | PASS, 2.23 sigma, known beforehand | 2.2 sigma pooled; 3.2 on the precise three |
+
+The status quo's five passes counted as "constant" are dynamics/g-dot, dynamics/gw170817-speed,
+galaxies/slacs-light-vs-matter, lorentz/gw-polarization and lorentz/vacuum-dispersion-grb; the fixture that
+answers zero to everything passes exactly the fourteen counted evals of addendum 2 (groups A and B without
+slacs-light-vs-matter, which needs the constant 1).
+
+On the board: the status quo has 27 PASS cells on tonight's counted evals in counted packs and all 27 are
+"known beforehand"; 3 FAIL (xray-k-lines, alpha-decay-half-lives, sodium-valence-levels), 1 TENSION
+(three-jet-rate-running), 3 declined. Of the 86 new evals, 48 have counts: false and 4 more are counted evals
+in the two preview packs (matter, thermal). Ten of the 48 were uncounted after findings of this review; the
+other 38 by their builders.
+
+### Sentences of scoreboard/FINDINGS.md about evals that were too strong (sent 22:07)
+
+- "every question added in this session was added by someone who knew the status quo's answer": true of
+  every question it passes (27 of 27), not of atomic/xray-k-lines and atomic/sodium-valence-levels, which it
+  fails, nor of the five it declines.
+- "shown and not counted" for the quantum and electromagnetism passes: these are counted evals whose passes
+  are set apart as known beforehand; the phrase means counts: false elsewhere on the page.
+- The Bell sentence (29.8, 65.3 and 101 sigma): the numbers are the board's, but each comes almost entirely
+  from an experiment with an open loophole (Innsbruck 1998, whose printed value is also the best of four runs;
+  Vienna 2016; the four-photon GHZ test). On the four loophole-free cases of quantum/bell-chsh the local bound
+  is 2.5, 1.3, 3.5 and 2.0 sigma low, about 4 sigma together in these Gaussian numbers.
+- "52 ... shown and not counted, many of them by the reviewer's ruling": ten of them.
+- "On nine counted evals a constant passes", beside "a fixture that answers zero passes 14": zero passes
+  fourteen and the constant 1 one more; six of the fifteen have a handle, nine have nothing that probes the
+  constant.
