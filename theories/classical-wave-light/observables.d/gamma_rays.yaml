@@ -1,0 +1,15 @@
+# Gamma rays in a detector (evals/radiation).  Added by pk-radiation; additive to the row.
+observables:
+  photon.compton_edge:
+    status: derived
+    module: modules/gamma_rays.py
+    from: ["Maxwell's equations", "a free classical electron at rest, driven by the wave (J. J. Thomson's scattering)",
+           "our reading: radiation scattered without change of frequency carries away all the energy it brought"]
+    note: >
+      zero: scattering gives the electron nothing, so a line has no scattering continuum below it and no
+      edge.  Not a printed prediction (no classical author discussed pulse-height spectra).
+    stated: false
+  photon.pair_peaks:
+    status: derived
+    module: modules/gamma_rays.py
+    note: "out of scope: a wave theory of light with classical electrons has no creation or annihilation of matter"

@@ -1,0 +1,21 @@
+# Gamma rays in a detector (evals/radiation).  Owner: pk-radiation.  No fitted number, no parameter.
+constants: [m_e, c, e]
+observables:
+  photon.compton_edge:
+    status: derived
+    module: modules/gamma_rays.py
+    from: ["a light quantum of energy E has momentum E/c (Einstein 1916)", "relativistic energy and momentum of the electron",
+           "conservation of both in a two-body collision"]
+    note: >
+      T_max = E (2E/mc^2)/(1 + 2E/mc^2), for a free electron at rest; the chain is in the module.  The
+      electron's binding and motion in the detector material, which smear the edge, are not computed.
+  photon.pair_peaks:
+    status: derived
+    module: modules/gamma_rays.py
+    from: ["rest energy m c^2 (special relativity)", "the positron has the electron's mass (Dirac 1931; CPT)",
+           "energy and momentum conservation in pair creation and in two-photon annihilation at rest"]
+    note: >
+      escape peaks at E - m c^2 and E - 2 m c^2; annihilation photons of m c^2 each.  The electron mass is
+      an input constant (CODATA), so the annihilation energy is the statement that rest mass turns into
+      radiation at the rate c^2, not a prediction of the mass.  Binding of the annihilating electron (eV)
+      is left out.

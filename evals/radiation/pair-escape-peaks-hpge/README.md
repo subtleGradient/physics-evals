@@ -84,6 +84,11 @@ pair creation gives the same answer, and the measurement checks it to about 1 pa
 (0.03 keV on the annihilation line in the best spectrum). A theory without rest energy, or in which
 light cannot make matter, has no answer and is shown as out of scope.
 
+**Who answers (first run, 2026-12-16, no probes).** `status-quo` (E − mc², E − 2mc², mc²): PASS,
+χ²/dof 0.26 on five cases; the largest residual is 0.8 σ. `newtonian-light-quanta` and
+`classical-wave-light`: out of scope, each with its reason (no rest energy; no creation of matter).
+The builder expected the pass.
+
 **Weaknesses.** The energy scale rests on the evaluated energies of gamma lines, including the two
 parent lines. The builder knew the textbook answer. The nonlinearity term is treated as independent
 from peak to peak. The spectra are treated as independent of each other.

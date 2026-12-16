@@ -35,6 +35,12 @@ E·(2E/mc²)/(1 + 2E/mc²). The same photon with a Newtonian electron gives a li
 2mc² for E > 2mc². Scattering without recoil (Thomson's classical wave) gives the electron nothing.
 The three are more than 200 keV apart at this energy.
 
+**Who answers (first run, 2026-12-16, no probes; all three outcomes were expected by the builder).**
+`status-quo` (relativistic kinematics, 1243.3 keV): PASS, 0.1 σ. `newtonian-light-quanta` (a
+baseline built here: the same quantum, a Newtonian electron; 1022 keV): FAIL, 36 σ, closeness 21 %.
+`classical-wave-light` (Thomson scattering, no change of frequency; our reading: no energy to the
+electron, 0 keV): FAIL, 203 σ.
+
 **What was looked at and is not scored.**
 
 - *The lead-cave background, annihilation peak.* An earlier form of rule 2 (strongest peak, no factor
