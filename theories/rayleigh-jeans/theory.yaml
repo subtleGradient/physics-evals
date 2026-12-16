@@ -1,0 +1,30 @@
+name: rayleigh-jeans
+version: "0.1"
+kind: historical
+summary: >
+  Classical statistical mechanics applied to the electromagnetic field (Rayleigh 1900, Jeans 1905; cited from
+  memory): every mode of the field in a cavity is an oscillator with mean energy kT, as the equipartition theorem
+  requires of any classical system.  The energy per unit wavelength is 8 pi k T / lambda^4.  It agrees with
+  measurement at long wavelengths and has no maximum and no finite total: the ultraviolet catastrophe.  It is not
+  a strawman: it is what Maxwell's field and Boltzmann's statistics give together, with no further assumption, and any
+  theory that treats the vacuum as a classical continuum in thermal equilibrium inherits it.
+command: [python3, main.py]
+constants: [k_B, c]
+parameters: []
+claims:
+  ftl: forbidden              # our reading: Maxwell's equations
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  blackbody.radiation:
+    status: derived
+    module: modules/radiation.py
+    from: ["the modes of the electromagnetic field in a cavity: 8 pi / lambda^4 per unit volume and wavelength", "equipartition: mean energy kT per mode"]
+    note: >
+      the total emission is infinite and the spectrum has no maximum at any wavelength above zero.  The module
+      returns the largest finite number for the emission and the smallest positive number for the peak wavelength,
+      which stand for 'infinite' and 'zero': the theory does answer, and the answer is wrong without limit.
+references:
+  - "M. Planck, The Theory of Heat Radiation (1914), Secs. 154 and 159-160 (the Rayleigh-Jeans formula as the limit of small c2 / (lambda T)) (Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf)"
