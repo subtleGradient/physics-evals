@@ -86,9 +86,26 @@ outside gravity and inertia.
 - The Tully-Fisher relation at redshift 1 to 2 with measured baryonic masses: Eq. 12 predicts v^4 proportional
   to (1 + z) at fixed mass. The paper cites Uebler et al. 2017 and Genzel et al. 2017 as first data (pp. 5-6); neither
   is on this machine.
-- Wide binary stars (arXiv:1908.01434).
+- Wide binary stars (arXiv:1908.01434). On the board since session 3: see the next section.
 - The planetary ephemerides, which are on the board and which the printed law fails unless bound orbits are
   exempted by a rule the papers do not give.
+
+## Wide binaries: the row's own test (added in session 3)
+
+The claims block of this row lists "wide binary stars orbit faster than Newton and than MOND predict" as an untested
+prediction, decided by Gaia wide binaries. The board has two reductions of those binaries
+(galaxies/wide-binaries-banik2024 and galaxies/wide-binaries-chae2023, both disputed and shown, not counted), and the
+row had no answer on either. `modules/wide_binaries.py` now answers with the formula the paper prints (Eq. 13, p.4),
+adopted as printed (`postulated`): the acceleration holding the pair exceeds Newton's by the factor
+[1 + sqrt(1 + 8 a_QI/g_N)]/2, with a_QI = 2c²/Θ and g_N the Newtonian acceleration between the stars.
+
+**Expectation, written before the first run** (2026-12-15, fixer-2; the reviewer audit-rows-b evaluated the formula
+on the evals' inputs by hand and sent the numbers, which I have not reproduced yet): the formula gives a large boost
+at the low accelerations the evals probe, because a_QI is of the order of 2 × 10⁻¹⁰ m/s² and the binaries sit at
+10⁻⁹ to 10⁻¹² m/s². Banik et al. measure no boost, so the row should FAIL there by a wide margin (the reviewer's
+figure: about +1.2 dex against −0.004 ± 0.009). Chae measures a boost of 0.05 and 0.15 dex in his two bins; the
+reviewer's figures for the row are +0.10 and +0.47 dex, so FAIL there as well. If the run disagrees with these
+figures the module is wrong or the reviewer's arithmetic is, and that is said below.
 
 ## Why the lensing cells are out of scope, and what that hides
 

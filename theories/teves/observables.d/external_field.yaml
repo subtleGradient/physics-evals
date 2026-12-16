@@ -1,0 +1,22 @@
+# TeVeS in the Galaxy's field (evals dynamics/saturn-external-field-quadrupole, counted, and the two wide-binary evals,
+# disputed and not counted).  Additive fragment (fixer-2, session 3, at the reviewer's request).  No new parameter.
+observables:
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/external_field.py
+    borrows: mond
+    from: ["quasi-static limit of the scalar equation: the Bekenstein-Milgrom equation with the interpolating function of theories/mond (the source leaves F free)",
+           "ANSWERED WITH the quadrupole of the quasi-linear formulation (QUMOND; Milgrom's expression as printed in Hees et al. 2016, arXiv:1510.01369, Eqs. 10-12; mond's module), not with a solution of the row's own equation"]
+    approximation: >
+      a lower bound in magnitude: in Bekenstein-Milgrom MOND the quadrupole is 'somewhat larger' than in QUMOND
+      (Hees et al. 2016, p.7, as recorded in mond's module).  The row's own field equation is not solved.
+    note: the same number as theories/mond gives, by construction (same function, same a0)
+  binary.internal_acceleration_ratio:
+    status: postulated
+    module: modules/external_field.py
+    borrows: mond
+    from: ["as above: the QUMOND flux integral of theories/mond with the borrowed interpolating function and a0"]
+    approximation: >
+      QUMOND in place of the Bekenstein-Milgrom equation; Banik et al. 2024 find the two to differ by about 1% in
+      the boost (as recorded in mond's module)
+    note: the same numbers as theories/mond gives, by construction
