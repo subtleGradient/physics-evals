@@ -1,0 +1,14 @@
+causal-sets: 'Particles diffuse in momentum space ('swerves') because of the discreteness (Surya p.67). Decided by limits on anomalous heating of cold gases or on the spectral distortion of relic neutrinos and the CMB; the diffusion constant is'
+      -> cosmology/cmb-spectrum-firas (no result)
+dirac-milne: 'Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances, for which this board has no eval'
+      -> cross/primordial-helium (out of scope)
+e8-lisi: 'Proton decay, through the x.Phi field (0711.0770, p. 23: 'predicts proton decay, as does any grand unified theory'): no rate is given; decided by the Super-Kamiokande lifetime limits (a paper with them is in ~/Uploads/01c_arxiv-ou'
+      -> particle/proton-decay-superkamiokande (no result)
+lambda-cdm: 'The black-body spectrum of the microwave background is distorted by the damping of small-scale sound waves at a level below present limits: decided by an absolute spectrometer in space'
+      -> cosmology/cmb-spectrum-firas (out of scope)
+quantized-inertia: 'Wide binary stars orbit faster than Newton and than MOND predict (McCulloch and Lucio, arXiv:1908.01434, abstract): decided by Gaia wide binaries with separations above about 7000 AU'
+      -> galaxies/wide-binaries-banik2024 (no result), galaxies/wide-binaries-chae2023 (no result)
+sm-hvp-lattice-2025: 'the lattice vacuum polarization implies e+e- -> hadrons cross sections below 1 GeV higher than most measured sets: new measurements (CMD-3 has one; BaBar, KLOE, Belle II, BESIII are analysing) decide it'
+      -> quantum/bell-photons-nist-2015 (out of scope), quantum/bell-atoms-munich-2016 (out of scope)
+superfluid-vacuum: 'Non-covariant terms suppressed by the Planck energy, among them a graviton mass (p.107). Decided by gravitational-wave dispersion; no size is stated.'
+      -> dynamics/gw-graviton-mass (out of scope)
