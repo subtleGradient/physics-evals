@@ -173,8 +173,8 @@ de Broglie and Bohm, which is non-local and lives in configuration space.
 eighteen, nothing fitted at run time. It has no firm pass of its own. It has <<fluid4d_counted_fails>> counted
 failures: three Bell tests, the GHZ test, and Cassini's bound on the Sun's quadrupole, which the one postulate that is
 its own fails at 7.6σ with no free number. The fixture `_patchwork`, which staples the same published rows together
-with no postulates, answers the same evals at about the same description length: the board does not tell the two
-apart.
+with no postulates, answers the same evals, fails the same tests and has the shorter description: the board does
+not tell the two apart.
 
 The fork now carries only the model's own answers: what follows from the manuscripts and from the fork's declared
 departures. It has no firm pass of its own that the status quo lacks and <<fork_counted_fails>> counted failures. On

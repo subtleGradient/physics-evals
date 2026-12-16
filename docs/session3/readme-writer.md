@@ -55,7 +55,9 @@ The script below prints each next to what the text says.
 - "fail every local model that answers them": the rows whose claims say `entanglement: denied`. At 04:36 fluid4d, the
   two fork rows, local-hidden-variables, semiclassical-radiation and _patchwork fail all four; hydrino-gutcp,
   light-corpuscles and superdeterminism decline.
-- "_patchwork answers the same evals at about the same description length": 41 and 41 answered, 124 and 127 kbit at 04:36.
+- "_patchwork answers the same evals, fails the same tests and has the shorter description": 41 and 41 answered, the
+  same five counted FAILs, 124 and 127 kbit on the board of 04:36; 46 and 46, the same five, 131.6 and 144.8 kbit in
+  the spot run from stages of 21:25 to 21:30 PST (theories/fluid4d/README.md, "The control").
 - "None of the added rows has a firm pass of its own that the status quo lacks": at 04:36 the only rows with one
   are mond and starobinsky-inflation, both from earlier sessions.
 
