@@ -25,6 +25,11 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
    within minutes, before anything was built on the mistake
    ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
 
+6. **Cold read.** A reader who has seen nothing else looks at the first screen of
+   [index.html](../index.html) for a minute and says what it claims, which rows look better or
+   worse than the text says they deserve, and which words had to be guessed. The reviewer of
+   step 5 knows too much to do this.
+
 ## What counts as progress
 
 Not "does it pass everything". For each theory, per commit:

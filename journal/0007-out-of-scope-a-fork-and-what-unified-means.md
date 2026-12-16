@@ -140,6 +140,12 @@ the finished calculation and is then drawn as the status quo's.
   team's cheats showed the harness could be gamed; `_patchwork` shows what a union scores. When a
   number on the board needs a caveat, a fixture that earns the same number is the caveat.
 - Every builder was asked what data would make its own row shine or fail. The answers are the wish list.
+- A cold read. After the reviewer had signed the first screen, a context that had seen nothing but the
+  two pictures and the README was asked what the page claims and what misleads. It got the claim right
+  and was still misled: the visible, labelled points on the charts were the borrowed scores; the rows
+  were ordered by a column of 0.2, 0.1 and 0.0, which floated the rows built here to the top; the
+  status quo's zero on atoms read as a bug; five words were undefined where first used. A reviewer who
+  knows the repository cannot see these. The cold read is now a step of its own, after the review.
 - What did not work: a commit message cannot be corrected. The message of `fluid4d` 0.4 still says
   "nothing borrowed"; the README changelog records the correction.
 
