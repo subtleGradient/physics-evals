@@ -53,6 +53,9 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: abstains
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A cosmological model and nothing else (Melia; README.md).
+scope: [cosmology]
 references:
   - "F. Melia and A. S. H. Shevchuk, Mon. Not. R. Astron. Soc. 419, 2579 (2012), 'The R_h = ct universe' (not on this machine; cited from memory)"
   - "F. Melia, Mon. Not. R. Astron. Soc. 382, 1917 (2007), 'The cosmic horizon' (not on this machine; cited from memory)"

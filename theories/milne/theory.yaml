@@ -38,5 +38,8 @@ observables:
     status: fitted
     module: modules/cosmology.py
     note: the same distances in megaparsecs, with the fitted H0
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A cosmological model and nothing else (Milne 1935; README.md).
+scope: [cosmology]
 references:
   - Milne 1935, Relativity, Gravitation and World-Structure (Oxford)

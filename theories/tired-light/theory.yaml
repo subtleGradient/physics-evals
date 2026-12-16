@@ -35,5 +35,8 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: a universe that is the same at all times has the same radiation temperature at all redshifts
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A statement about the redshift of distant light and nothing else (Zwicky 1929; README.md).
+scope: [cosmology]
 references:
   - Zwicky 1929, Proc. Natl. Acad. Sci. 15, 773 ("On the red shift of spectral lines through interstellar space")

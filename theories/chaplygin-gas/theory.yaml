@@ -83,6 +83,9 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: abstains
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A dark fluid for the expansion history, background only (README.md).
+scope: [cosmology]
 references:
   - "A. Kamenshchik, U. Moschella and V. Pasquier, Phys. Lett. B 511, 265 (2001) (the Chaplygin gas as dark energy; not on this machine, cited from memory)"
   - "M. C. Bento, O. Bertolami and A. A. Sen, Phys. Rev. D 66, 043507 (2002) (the generalized gas, p = -A/rho^alpha; not on this machine, cited from memory)"
