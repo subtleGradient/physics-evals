@@ -170,7 +170,8 @@ def badges(rows, reference):
           lambda row: f"{versus(row).get('identical', 0)} of its {versus(row).get('answers', 0)} answers are identical to the status quo's")
     award("least boring", answered, lambda row: versus(row).get("better", 0) + versus(row).get("same", 0) + versus(row).get("worse", 0),
           lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} of its answers differ from the status quo's, "
-                      f"{versus(row).get('worse', 0)} of them for the worse and {versus(row).get('better', 0)} for the better")
+                      f"{versus(row).get('worse', 0)} of them for the worse and {versus(row).get('better', 0)} for the better "
+                      f"({versus(row).get('better_unqualified', 0)} of the better ones without a qualifier such as in-sample or marginal)")
     declared = [row for row in eligible if scifi(row) is not None]
     award("most real-world sci-fi", declared, scifi,
           lambda row: f"its manifest lists {'faster-than-light influence allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
