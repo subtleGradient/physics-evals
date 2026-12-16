@@ -79,7 +79,7 @@ def polarization_content(inputs, ctx):
     return {name: 0.0 for name in ctx.outputs}
 
 
-# The electron is a vortex of the same medium (K6) and the fork quantizes it with the medium's own c (F4), so
-# its limiting speed is that of light.  The calculation of what a trapped ion would show if the two speeds
-# differed is the status quo's and is borrowed.
+# Postulated with F2: the electron is a vortex of the same medium (K6), so its limiting speed is the medium's one
+# wave speed (K1), that of light.  The manuscripts make no statement.  The calculation of what a trapped ion would
+# show if the two speeds differed is special relativity's, borrowed from theories/status-quo.
 borrow("status-quo", "modules/lorentz.py", only=["lorentz.electron_kinetic_anisotropy"])

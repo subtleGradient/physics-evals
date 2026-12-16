@@ -127,7 +127,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | gravity/gyroscope-precession | PARTIAL 85% | PASS 100% | kept + borrowed (F2) | implied, borrows:status-quo | geodetic own; frame-dragging rate from status-quo |
 | gravity/mercury-perihelion | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/solar-light-deflection | PASS 100% | PASS 100% | kept |  | refraction in 1/α_s² |
-| lorentz/electron-isotropy | — | PASS 100% | borrowed (K6, F4) | borrows:status-quo | status-quo |
+| lorentz/electron-isotropy | — | PASS 100% | borrowed (postulate, with F2) | borrows:status-quo | matter has the medium's one wave speed; status-quo's calculation |
 | lorentz/free-fall-universality | PASS 100% | PASS 100% | kept | asserted-null |  |
 | lorentz/gw-polarization | FAIL 37% (9.0σ) | PASS 100% | changed F2 |  | two transverse modes; equals the status quo |
 | lorentz/light-speed-isotropy | PASS 100% | PASS 100% | kept | asserted-null |  |

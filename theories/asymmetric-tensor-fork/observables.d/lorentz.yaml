@@ -1,5 +1,5 @@
 # Lorentz pack.  The four null statements are kept from the manuscripts; gw.polarization_content is changed (F2);
-# lorentz.electron_kinetic_anisotropy is added (K6 + F4) with the status quo's calculation, borrowed.
+# lorentz.electron_kinetic_anisotropy is added by postulate (matter has the medium's one wave speed) with the status quo's calculation, borrowed.
 constants: [c, m_p, m_n, m_e, m_u]
 borrows: {status-quo: [modules/lorentz.py]}
 observables:
@@ -7,7 +7,7 @@ observables:
     status: postulated
     module: modules/lorentz.py
     borrows: status-quo
-    from: ["K6 + F4: the electron is a vortex of the medium, quantized with the medium's own wave speed"]
+    from: ["postulated with F2: the electron is a vortex of the medium (K6) and has the medium's one wave speed (K1) as its limiting speed"]
     note: Zero. The manuscripts make no statement; the response to a different matter speed is the status quo's calculation.
   lorentz.light_speed_anisotropy:
     status: postulated
