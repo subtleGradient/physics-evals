@@ -33,3 +33,9 @@ Added with the evals on heavier atoms (third session, `pk-atomic2b`):
 | `atom.lande_g` | `nuclear_charge`, `coupling` ('LS' or 'J1K'), labels `n`, `l`, `j`; LS: `multiplicity`, `triplet_energies_ev` (J = l-1, l, l+1), `singlet_energy_ev` (measured energies of the configuration 6s nl); J1K: `core_l`, `core_multiplicity`, `core_j`, `k` | `g_factor`: splitting of neighbouring magnetic sublevels in a weak field, in units of mu_B B | atomic/mercury-lande-g |
 | `atom.valence_term_value` | `nuclear_charge`, `nuclear_mass_u`, `core_electrons` (electrons in closed shells), labels `n`, `l`, `j` of the valence level | `term_value_ev`: energy to remove the valence electron from that level, leaving the ion in its ground level, eV. (Not `atom.ionization_energy`: that observable's inputs describe one- and two-electron atoms by `electrons` and `multiplicity`, and the rows that implement it decline more than two electrons.) | atomic/sodium-term-values |
 | `atom.fine_structure_interval` | `nuclear_charge`, `nuclear_mass_u`, `core_electrons`, labels `n`, `l` of the valence term | `interval_ev`: E(j = l + 1/2) − E(j = l − 1/2), eV; negative for an inverted doublet | atomic/sodium-doublets |
+
+Added with the evals on muonic atoms (third session, `pk-proton`):
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `muonic_atom.lamb_shift` | `nuclear_charge`, `nuclear_mass_u`, `nuclear_charge_radius_fm` (as determined with electrons only), `lepton_mass_u` (mass of the bound negative lepton; the muon) | `lamb_shift_milli_ev`: E(2P1/2) − E(2S1/2), hyperfine centroids, in meV (10⁻³ eV); positive when 2S lies lower. (Not `atom.level_energy`: that observable has no input for the mass of the bound particle, and every row that implements it would answer for an electron.) | atomic/muonic-hydrogen-lamb-shift, atomic/muonic-lamb-shift-by-radius-source |

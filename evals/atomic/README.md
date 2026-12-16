@@ -66,3 +66,18 @@ What they show, from the first runs with probes (2026-12-16 UTC; every number is
   9.5 % for a 2p electron outside 1s2 2s2.
 
 None of these FAILs says anything against quantum mechanics; each measures how far a few hundred lines of it go.
+
+## Muonic atoms (added in the third session by `pk-proton`)
+
+Two evals from the owner's folder 11 (CODATA 2022, the Mainz and PRad proton radii, Pohl et al. 2016, the review of
+Antognini, Hagelstein and Pascalutsa). Observable: `muonic_atom.lamb_shift`. Data:
+[data/muonic-atoms-typed](../../data/muonic-atoms-typed/PROVENANCE.md). Tests: `tests/test_muonic.py`.
+
+| eval | observable | cases | targets are | sectors | counted |
+|---|---|---|---|---|---|
+| [muonic-hydrogen-lamb-shift](muonic-hydrogen-lamb-shift/README.md) | `muonic_atom.lamb_shift` | 1 | measured (CREMA 2013); the input is the proton radius from electronic spectroscopy alone (CODATA 2022) and its uncertainty dominates the error | quantum, nuclear | yes |
+| [muonic-lamb-shift-by-radius-source](muonic-lamb-shift-by-radius-source/README.md) | `muonic_atom.lamb_shift` | 7 | the same measurement asked from six electron-side radii of 2006 to 2022, and muonic deuterium | quantum, nuclear | no (view) |
+
+The proton radius puzzle is the second eval: the question fails with the radii of 2006 to 2010 and does not fail with
+those of 2019 and 2022. The status quo answers through a published formula whose coefficients it does not compute; its
+cells test the consistency of two radii, not bound-state QED computed here.

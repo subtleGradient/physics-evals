@@ -1,0 +1,97 @@
+id: atomic/muonic-hydrogen-lamb-shift
+title: The Lamb shift of muonic hydrogen from the proton radius that electrons see (CREMA 2013; radius from CODATA 2022, electronic spectroscopy only)
+question: >
+  A negative particle with the electron's charge and the muon's mass is bound to a proton.  The proton's rms
+  charge radius is given as determined from ordinary (electronic) hydrogen and deuterium spectroscopy alone.
+  How far does the 2P1/2 level lie above the 2S1/2 level?
+observable: muonic_atom.lamb_shift
+inputs:
+  nuclear_charge: charge number Z of the nucleus (1)
+  nuclear_mass_u: mass of the bare nucleus, u (CODATA 2022)
+  nuclear_charge_radius_fm: rms charge radius of the nucleus as determined with ELECTRONS only, fm
+  lepton_mass_u: mass of the bound negative lepton, u (the muon, CODATA 2022)
+outputs:
+  lamb_shift_milli_ev:
+    unit: meV
+    meaning: "E(2P1/2) - E(2S1/2) of the muonic atom, hyperfine centroids, in milli-electronvolts (1e-3 eV); positive when 2S lies lower"
+    prior: {kind: uniform, lo: -2000.0, hi: 2000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = hypot(0.0023 meV measured, |dE/dr| x 0.0043 fm of the input radius) = 0.038 meV; see theory_laden
+    for the slope.  The prior is uniform and two-sided: in ordinary hydrogen the 2S level lies ABOVE 2P1/2, in
+    muonic hydrogen below, so the sign is part of the question; its width is a few times the n = 2 fine
+    structure scale of the atom.
+holdout_fraction: 0.0
+split_note: one number; nothing is held out and nothing may be fitted to it
+probes:
+  jitter: {inputs: [nuclear_charge_radius_fm, lepton_mass_u], rel: 0.01, cases: 1}
+probes_note: >
+  The radius and the lepton mass are jittered by one per cent; any calculation must respond to both (the
+  measured value moves by 0.07 meV per per cent of radius).  Off-grid questions, asked and not scored: the same
+  interval for a deuteron and for a proton of radius 0.5 fm and 1.2 fm.
+counts_note: >
+  Counted, one case.  Which electron-side radius is handed over decides the status quo's verdict, so the counted
+  input must not be picked by the builder among single analyses.  It is the latest adjustment of ALL electronic
+  hydrogen and deuterium spectroscopy by the body that makes such adjustments (CODATA 2022, Table XVI, 'No muonic
+  atom data'), with its own expansion factor of 1.7 for the scatter among those measurements.  It leaves out
+  electron scattering, which CODATA dropped in 2022 for lack of an agreed analysis (p. 3).  Every other
+  electron-side radius printed in the owner's papers, and muonic deuterium, are in the view
+  atomic/muonic-lamb-shift-by-radius-source, which is not counted.  History, to be read next to the cell: with
+  the inputs of 2010 the same question failed by several sigma, and that failure is the 'proton radius puzzle'.
+  The counted cell does not say the puzzle never existed; it says that the electron-side data as adjusted in
+  2022 no longer exclude the muonic value at three sigma.
+data:
+  - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
+    sha256: 87fbc14a123112122b293ecb940f17e9519fc2632488d5796d6cad9a72a86ca9
+    source: typed from CODATA 2022 (arXiv:2409.03787), Tables XIV, XV (PDF p. 21) and XVI (p. 22); file, page and printed text per number inside; see data/muonic-atoms-typed/PROVENANCE.md
+    cite: "P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, arXiv:2409.03787; the measurement is A. Antognini et al. (CREMA), 2013"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (proton mass in u, deuteron mass in u, muon mass in u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The input radius is not a raw reading.  A charge radius from hydrogen spectroscopy is what is left of
+    measured transition frequencies after bound-state QED for the ELECTRON has been subtracted and the Rydberg
+    constant solved for at the same time; a radius from scattering is the slope at zero momentum transfer of a
+    function fitted to cross sections after radiative and two-photon corrections.  Both presuppose that the
+    proton has one charge distribution that every lepton sees.  A theory in which the muon and the electron see
+    different radii contests the question itself; it may still answer, and its answer is scored."
+  - "The target is not a raw reading either.  Two laser frequencies were measured (2S1/2 F=1 to 2P3/2 F=2 and
+    2S1/2 F=0 to 2P3/2 F=1); the Lamb shift E(2P1/2) - E(2S1/2) printed by CODATA was obtained from them with
+    the calculated fine and hyperfine structure of the 2P level, which is far more exact than the measurement."
+  - "Error model, fixed before any theory was run and agreed with the reviewer (audit-evals-a) beforehand:
+    sigma = hypot(sigma_measured, |dE/dr| sigma_r), where sigma_r is the printed uncertainty of the input radius
+    and dE/dr = 2 C r with C the coefficient of r^2 printed in CODATA 2022 Table XV (-5.2259 meV/fm^2 for the
+    proton).  The error therefore contains a number from the theory under test.  Its form, a shift of S levels
+    proportional to r^2 times the square of the wave function at the origin, is first-order perturbation theory
+    for any Coulomb bound state with a small extended nucleus and is not special to QED.  A row whose
+    finite-size coefficient differs is still scored with this propagation; the effect on sigma is of the size
+    of the relative difference of the coefficients (a row whose coefficient is 10 per cent larger is scored
+    with an error 10 per cent too small), so it matters only if the coefficient differs by tens of per cent.
+    The input error dominates: 0.038 meV against 0.0023 meV measured for the counted case."
+  - "The source misprints the uncertainty of the counted input radius once: CODATA 2022 has 0.8529(43) in Table XVI
+    (p. 22) and 0.8529(13) in the running text of p. 3.  The table's value is used; it is confirmed by the
+    relative uncertainty printed at both places (51e-4) and by the paper's own '2.8 sigma'.  With (13) the
+    status quo would fail."
+  - "Who is favoured by this eval existing: nobody cleanly.  The status quo (bound-state QED with one proton
+    radius for both leptons) is the only row expected to answer, and its outcome was known when the eval was
+    added: CODATA 2022 prints, next to the table the input is typed from, that the electronic value exceeds the
+    muonic one by 2.8 sigma (p. 22).  The status quo is the reference row and is not listed under
+    selected_for.  With the radii of 2010 the same question fails by several sigma; that failure is the
+    'proton radius puzzle', and a lepton-non-universal force fitted to it would have passed in 2010 in-sample."
+  - "What a cell of the status quo tests here.  The status quo does not compute the radius-independent part
+    (about 206.03 meV, mostly the electron-loop vacuum polarization) to the needed accuracy in this repository;
+    it takes the three coefficients of a published formula (E = E_QED + C r^2 + E_NS).  Its cell therefore
+    tests the arithmetic r -> E of that formula and the consistency of an electron-side radius with the muonic
+    measurement, not bound-state QED computed here."
+status_quo_note: >
+  Bound-state QED with lepton universality: the formula E = E_QED + C r^2 + E_NS with the coefficients of
+  CODATA 2022 Table XV, quoted and not recomputed; the leading term (one-loop electron vacuum polarization) is
+  recomputed as a check.  Expected before the run from CODATA's own statement: about 2.8 sigma low, a marginal
+  pass.
+year: 2013
+discovered: 2010
+discovered_note: "Pohl et al. (CREMA), the first laser spectroscopy of muonic hydrogen, 2010: the review on this machine calls the apparatus 'the CREMA-2010 setup' (Antognini, Hagelstein and Pascalutsa, p. 17); the discrepancy with the electron-side radius was the finding"
+sectors: [quantum, nuclear]

@@ -1,0 +1,95 @@
+id: atomic/muonic-lamb-shift-by-radius-source
+title: The muonic Lamb shift from each electron-side radius printed in the owner's papers, 2006 to 2022 (the proton radius puzzle as it stood, and muonic deuterium)
+question: >
+  The same question as atomic/muonic-hydrogen-lamb-shift, asked once for every determination of the proton's
+  charge radius with electrons that is printed in the owner's papers (scattering and spectroscopy, 2006 to
+  2022), and once for muonic deuterium from the deuteron radius of electronic spectroscopy.  Which of the
+  electron-side radii agree with what the muon measures?
+observable: muonic_atom.lamb_shift
+counts: false
+counts_note: >
+  Shown, not counted.  Six of the seven cases have the same target (the one CREMA measurement of muonic
+  hydrogen that atomic/muonic-hydrogen-lamb-shift counts), and their inputs overlap: CODATA 2006 and 2010
+  adjust largely the same hydrogen data, 'hydrogen spectroscopy 2010' is a subset of CODATA 2010, and the
+  Mainz scattering result entered CODATA 2010.  The deuterium case is a second measurement, but its input
+  radius comes from the same 2022 adjustment as the counted proton case and is tied to it by the H-D isotope
+  shift (CODATA 2022, p. 22: both exceed their muonic values by 2.8 sigma).  The cases are therefore not
+  independent and the eval's summed chi2 means nothing; each case is to be read alone, as 'this electron-side
+  radius does or does not agree with the muon'.
+inputs:
+  nuclear_charge: charge number Z of the nucleus (1)
+  nuclear_mass_u: mass of the bare nucleus, u (CODATA 2022)
+  nuclear_charge_radius_fm: rms charge radius of the nucleus as determined with ELECTRONS only, fm
+  lepton_mass_u: mass of the bound negative lepton, u (the muon, CODATA 2022)
+outputs:
+  lamb_shift_milli_ev:
+    unit: meV
+    meaning: "E(2P1/2) - E(2S1/2) of the muonic atom, hyperfine centroids, in milli-electronvolts (1e-3 eV); positive when 2S lies lower"
+    prior: {kind: uniform, lo: -2000.0, hi: 2000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Per case, sigma = hypot(sigma measured, |dE/dr| x the printed uncertainty of that input radius); where a
+    paper prints separate error components (Mainz: four; PRad: two) they are added in quadrature here.
+holdout_fraction: 0.0
+split_note: nothing is fitted to these numbers and nothing is held out; the eval is a view
+probes:
+  jitter: {inputs: [nuclear_charge_radius_fm, lepton_mass_u], rel: 0.01, cases: 3}
+probes_note: the radius and the lepton mass are jittered by one per cent
+data:
+  - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
+    sha256: 87fbc14a123112122b293ecb940f17e9519fc2632488d5796d6cad9a72a86ca9
+    source: typed from five PDFs in ~/Uploads/11_arxiv-subatomic-data-papers; file, page and printed text per number inside; see data/muonic-atoms-typed/PROVENANCE.md
+    cite: "CODATA 2022 (arXiv:2409.03787); Bernauer et al. (A1), arXiv:1007.5076; Pohl et al., arXiv:1607.03165; PRad-II proposal, arXiv:2009.10510"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (proton mass in u, deuteron mass in u, muon mass in u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The input radius is not a raw reading.  A charge radius from hydrogen spectroscopy is what is left of
+    measured transition frequencies after bound-state QED for the ELECTRON has been subtracted and the Rydberg
+    constant solved for at the same time; a radius from scattering is the slope at zero momentum transfer of a
+    function fitted to cross sections after radiative and two-photon corrections.  Both presuppose that the
+    proton has one charge distribution that every lepton sees.  A theory in which the muon and the electron see
+    different radii contests the question itself; it may still answer, and its answer is scored."
+  - "The target is not a raw reading either.  Two laser frequencies were measured (2S1/2 F=1 to 2P3/2 F=2 and
+    2S1/2 F=0 to 2P3/2 F=1); the Lamb shift E(2P1/2) - E(2S1/2) printed by CODATA was obtained from them with
+    the calculated fine and hyperfine structure of the 2P level, which is far more exact than the measurement."
+  - "Error model, fixed before any theory was run and agreed with the reviewer (audit-evals-a) beforehand:
+    sigma = hypot(sigma_measured, |dE/dr| sigma_r), where sigma_r is the printed uncertainty of the input radius
+    and dE/dr = 2 C r with C the coefficient of r^2 printed in CODATA 2022 Table XV (-5.2259 meV/fm^2 for the
+    proton).  The error therefore contains a number from the theory under test.  Its form, a shift of S levels
+    proportional to r^2 times the square of the wave function at the origin, is first-order perturbation theory
+    for any Coulomb bound state with a small extended nucleus and is not special to QED.  A row whose
+    finite-size coefficient differs is still scored with this propagation; the effect on sigma is of the size
+    of the relative difference of the coefficients (a row whose coefficient is 10 per cent larger is scored
+    with an error 10 per cent too small), so it matters only if the coefficient differs by tens of per cent.
+    The input error dominates: 0.038 meV against 0.0023 meV measured for the counted case."
+  - "The source misprints the uncertainty of the counted input radius once: CODATA 2022 has 0.8529(43) in Table XVI
+    (p. 22) and 0.8529(13) in the running text of p. 3.  The table's value is used; it is confirmed by the
+    relative uncertainty printed at both places (51e-4) and by the paper's own '2.8 sigma'.  With (13) the
+    status quo would fail."
+  - "Who is favoured by this eval existing: nobody cleanly.  The status quo (bound-state QED with one proton
+    radius for both leptons) is the only row expected to answer, and its outcome was known when the eval was
+    added: CODATA 2022 prints, next to the table the input is typed from, that the electronic value exceeds the
+    muonic one by 2.8 sigma (p. 22).  The status quo is the reference row and is not listed under
+    selected_for.  With the radii of 2010 the same question fails by several sigma; that failure is the
+    'proton radius puzzle', and a lepton-non-universal force fitted to it would have passed in 2010 in-sample."
+  - "What a cell of the status quo tests here.  The status quo does not compute the radius-independent part
+    (about 206.03 meV, mostly the electron-loop vacuum polarization) to the needed accuracy in this repository;
+    it takes the three coefficients of a published formula (E = E_QED + C r^2 + E_NS).  Its cell therefore
+    tests the arithmetic r -> E of that formula and the consistency of an electron-side radius with the muonic
+    measurement, not bound-state QED computed here."
+  - "Three of the radii are typed from a paper that quotes them (CODATA 2006 from the Mainz letter; CODATA 2010
+    and its hydrogen-only adjustment from Pohl et al. 2016; PRad from the collaboration's PRad-II proposal),
+    because the originals are not on this machine.  The three hydrogen measurements made after 2016 are not
+    printed with numbers in any paper here and are absent; they enter only through the 2022 adjustment."
+status_quo_note: >
+  Expected before the run, from the printed statements of the papers themselves: a failure by four to seven
+  sigma with the radii of 2006 to 2010 (Pohl et al. 2016 print 4.0 sigma for hydrogen spectroscopy alone and
+  about 7 sigma for CODATA 2010), agreement with PRad 2019, 2.8 sigma for both 2022 cases.
+year: 2016
+discovered: 2010
+discovered_note: "Pohl et al. (CREMA), the first laser spectroscopy of muonic hydrogen, 2010 (the review on this machine calls the apparatus 'the CREMA-2010 setup', p. 17)"
+sectors: [quantum, nuclear]
