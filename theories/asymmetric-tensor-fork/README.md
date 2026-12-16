@@ -19,8 +19,8 @@ contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
 
-**Where the row stands** (board of 21:00 PST on 15 December, 105 counted evals; this row alone, without probes;
-the lead's full run is the reference):
+**Where the row stands** (the final full run with probes, 22:10 PST on 15 December 2026: 159 evals, 105 counted;
+the run-time files were frozen at commit 580f771):
 
 - 33 firm passes. None is a pass that the status quo lacks. Thirty-two give Newton's, Maxwell's, Lorentz's,
   Bohr's or Einstein's answer (or every expanding model's) from a statement the manuscripts keep, assert or
@@ -716,7 +716,17 @@ is that its background is three-dimensional and flat, which is an assumption, no
 
 ## Cost
 
-From the last run with probes **of version 0.1** (the original's numbers are from the final run of the second session's board). Version 0.2 borrows nothing, so its borrowed bits are zero; its own numbers will be in the board of the next full run, which the lead makes.
+**Version 0.2 in the final run of 15 December** (scoreboard/scoreboard.json): knob bits 157.9, of which the
+declared charges 17.0, the parameters (the author's K and the label of the fitted form of F1) 37.9, and 13
+counted literals 103.0; the original has 43.2. The literals are the two fractions of the helium closure and the
+limits and grid sizes of the numerical integrals written on 15 December (the quadrupole integral, the flux
+integral, the projection for lensing): numbers of method, not of physics, and charged all the same. Nothing is
+borrowed (borrowed bits 0). Bits of the measurements reproduced 11293 (the original 9228). On the 52 cells it
+answers, against the status quo: identical 30, the same within errors 4, worse 15, better 3, of which none
+without a qualification (marginal, in-sample or selected); firm passes that differ from the status quo's
+answer and that the status quo lacks: 0.
+
+The table below is from the last run with probes **of version 0.1** (the original's numbers there are from the final run of the second session's board); it is kept to show what the borrowed general relativity of 0.1 was worth.
 
 | | original | fork |
 |---|---|---|
@@ -796,8 +806,8 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 105 counted evals of the board as it stood at 21:00 PST (runs of this row alone, without
-probes; the lead's full run is the reference):
+Four numbers, on the 105 counted evals of the final full run with probes (22:10 PST on 15 December 2026; they are
+the numbers my own runs without probes gave at the freeze):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
   the distance ladder; K was fitted by the author to those data, so it is in-sample and could not have failed.)

@@ -11,8 +11,8 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 105 counted evals on the board at 21:00 PST on
-2026-12-15 it has 33 firm passes, none of which the status quo lacks; 2 more could come from derivations
+It cannot get near 100% on the core concepts alone. Of the 105 counted evals of the final full run (22:10 PST on
+2026-12-15) it has 33 firm passes, none of which the status quo lacks; 2 more could come from derivations
 inside the core, 6 from new postulates, 10 depend on answers only the author can give, 5 on a port of his nuclear
 scripts, and 49 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
@@ -239,9 +239,9 @@ cell is declared `same_physics_as` and adds nothing.
 
 ## What it would take
 
-Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 21:00 PST on
-2026-12-15: 159 evals, 105 of them counted. The script lists any eval that has no class, so the table can be
+Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row in the final full run with
+probes (version 0.2, 22:10 PST on 2026-12-15) and the classes in [gaps_classes.yaml](gaps_classes.yaml):
+159 evals, 105 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
@@ -354,4 +354,5 @@ derivations where the status quo has none (the only ones that would be progress)
 to Newton's, Maxwell's, Bohr's, Einstein's or MOND's answer by a kept or asserted statement, which show
 consistency and add nothing.
 
-Last run: every pack, version 0.2, without probes, 2026-12-15 (the lead's full run with probes is the board).
+Last run: the lead's final full run with probes, every row against every eval, 22:10 PST on 2026-12-15; the
+run-time files of this row were frozen at commit 580f771.
