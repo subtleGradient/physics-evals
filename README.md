@@ -27,60 +27,83 @@ The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the la
 3. Scores are **graded** (closeness, 0–100%) and **strict** (χ² verdict), side by side.
 4. The harness **measures how answers are produced**: numbers carried in the source,
    numbers fitted at run time, response to perturbed inputs, constants consumed.
-5. Two axes, not one number: **how much a theory reproduces with its own answers**, and **how
-   much it had to be told** (numbers carried, numbers fitted). Noise is low on both; a lookup
-   table is high on both; the zone between memorizing and saying nothing is the upper left of
-   the Pareto panels at the top of [index.html](index.html).
+5. Two axes, not one number: **how much a theory passes with answers of its own**, and **how much
+   it takes to write the theory down** (its description length: the code that runs, borrowed code
+   charged in full, and its parameters). Noise passes nothing; a lookup table of the answers is long
+   to describe; a theory that passes much and is described briefly stands in the upper left of the
+   first chart of [index.html](index.html).
 
 ## The board
 
-![what the run shows, the two charts (firm passes by a theory's own code against its description length; own firm passes the status quo lacks), the badges, and one row per theory](scoreboard/index.png)
+![the top of the page: what this run shows, one question worked, the two charts (passes of a theory's own against its description length; own firm passes the status quo lacks), the badges, the ages of discovery, and one row per theory](scoreboard/index.png)
 
 ![one row per theory by sector and pack, and what each theory says where no eval decides](scoreboard/index_packs.png)
 
-![the full board: every eval against every theory, coloured by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
+![the full board: every eval against every theory, sign and colour by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
 
-The pictures are screenshots of [index.html](index.html), a single self-contained file in the root of the repository:
-**open index.html for the live page** (double-click it; it fetches nothing). `./pe run` and `./pe report` rewrite it, and
-`./pe report --screenshot` (or `tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
+The three pictures ([scoreboard/index.png](scoreboard/index.png), [scoreboard/index_packs.png](scoreboard/index_packs.png),
+[scoreboard/index_board.png](scoreboard/index_board.png)) are screenshots of [index.html](index.html), a single
+self-contained file in the root of the repository: **open index.html for the live page** (double-click it; it fetches
+nothing and stays readable with scripts off). `./pe run` and `./pe report` rewrite it, and `./pe report --screenshot` (or
+`tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
 [scoreboard/index_full.png](scoreboard/index_full.png). From top to bottom:
 
 - **In one minute**: what is asked, what a firm pass is, what the status quo is, and the three marks that are easy to
-  miss. The words the page uses are one click below it (closed by default). Then **what this run shows**: a few sentences
-  written by hand after the run ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)); the box stays empty rather than show
-  the notes of an earlier run.
+  miss. The words the page uses are one click below it (closed by default).
+- **What this run shows**: a few sentences written by hand after the run
+  ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)). The box is never empty: while the notes on file are of an earlier
+  run it prints sentences computed from the board in their place, and says so (how many counted questions the status quo
+  passes, the most passes of its own that any other theory has, which theories pass something the status quo does not,
+  how many theories have no pass of their own). Under them: what is new since the previous recorded run. The time of
+  the run is printed in UTC and in PST.
+- **One question, worked**: the question of one eval (the perihelion of Mercury), the measurement with its error, and
+  three answers with their verdicts, so that a first-time reader sees what a cell of the board is. Beside it, **Add
+  your own theory**: where the instructions are, and the one line that starts the smallest theory on the board.
 - **Two charts.** Across, in both: the *description length* of a theory, the compressed size of the code that runs, its own
-  plus every file it borrows from another theory in full, plus its parameters. Up, on the left (*Elegance*): the firm
-  passes by the theory's own code on answers that are not identical to the status quo's (typing the status quo's formula
-  again is a theory's own code and not its own result; those passes are a faint whisker above the point). Up, on the right
-  (*Beyond the status quo*): the own firm passes that the status quo lacks. A theory that incorporates another mostly as
-  it is pays for all of the borrowed code and is credited with none of the borrowed answers, so it lands at the bottom
-  right, next to the fixture `_patchwork`, which does exactly that with no idea behind it. The status quo and its parts
-  are hollow and counted in full (their answers are the status quo's by definition); the frontier runs through every
-  theory, the parts included; the fixtures are reference marks.
-- **Firm passes are printed as N (+S selected)** everywhere. S are passes on evals whose author knew that answer when
-  adding the eval; they are kept out of N, out of the charts and out of the order of the rows.
+  plus every file it borrows from another theory in full, plus its parameters. Up, on the left (*Elegance*): the passes
+  of its own that differ from the status quo's answer (typing the status quo's formula again is a theory's own code and
+  not its own result; those passes are a faint whisker above the point). Up, on the right (*Beyond the status quo*):
+  the own firm passes that the status quo lacks. A theory that incorporates another mostly as it is pays for all of the
+  borrowed code and is credited with none of the borrowed answers, so it lands at the bottom right, next to the fixture
+  `_patchwork`, which does exactly that with no idea behind it. The status quo and its parts are hollow and counted in
+  full: a part is the status quo restricted to one of the theories it is made of, so its answers are the status quo's
+  by construction. The y axis is scaled to the theories. A fixture or an off-the-shelf code that would stand above it
+  (the lookup table `_oracle`) or on the frontier line is not drawn: it is a note at the top edge with its number. A
+  name is written only where it collides with nothing; every point has its name in a tooltip.
+- **Firm passes are printed as N (+S known beforehand)** everywhere. *Known beforehand*: a pass on a question that was
+  added by someone who already knew this theory's answer to it; shown, never counted. Such passes are kept out of N, out
+  of the charts and out of the order of the rows.
 - **Badges**, light-hearted, each a sort of the table by the rule printed under it. A row built in this repository cannot
-  win one that reads as praise; a badge that sorts on stances or on what a theory invokes is not awarded until every
-  theory has stated them.
-- **One row per theory**, twice. First: firm passes by its own code and in all, the description length with the share that
-  is borrowed, the lines shared between sectors and the imported share (a description of the implementation, reported by
-  the SDK inside the theory's own process; not a measure of the idea), the unseen share of the cosmic energy budget that
-  the theory's manifest invokes, and the firm passes by age of discovery (Newton's, the electric age, Einstein's, the
-  nuclear age, the modern). Second: closeness by sector and pack, the headline being the mean over sectors so that each
-  area of physics has one vote; each pack cell also carries the tally of the evals that are shown but not counted.
-  Order: the status quo, its parts, the theories with a firm pass of their own that the status quo lacks, the other
-  theories from the literature by the firm passes of their own code on answers not identical to the status quo's (ties
-  by name), then the rows built in this repository next to the fixtures they are to be read against. The closeness over
-  sectors is never printed without the part of it that is the row's own.
-- **What each theory says where nothing here decides**: faster-than-light signals, the number of dimensions, entanglement,
-  determinism, dark matter, singularities, quantum gravity, in the words of each row's manifest. Not scored.
-- **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, yellow-green with
-  "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in percent. A paler cell marked "=" is not the
-  theory's own answer (identical to the status quo's, or borrowed from another theory): it shows consistency and cannot
-  favour the theory. A magenta corner marks a cell where a measured value of the eval was found in the theory's files; a
-  blue corner one whose answer the eval's author knew, or that was changed after its score was seen. Each eval carries the
-  tag of its age of discovery.
+  win one that reads as praise. A badge that sorts on stances or on what a theory invokes is not awarded until every
+  theory has stated them; until then it is shown in grey as provisional, among the theories that have.
+- **By age of discovery**: one row per age (Newton to 1800, electricity 1800–1895, Einstein 1895–1930, nuclear
+  1930–1975, modern 1975 on); one column for the status quo, for each of its main parts, for the continuum rows, and for
+  the two other theories with the most passes of their own. Each cell: firm passes out of the counted evals of that age.
+- **One row per theory**, twice. First: firm passes by its own code and in all, the description length with a two-tone
+  bar (own code, borrowed code), the lines shared between sectors and the imported share (a description of the
+  implementation, reported by a line tracer that runs inside the theory's own process; not a measure of the idea), the unseen share of
+  the cosmic energy budget that the theory's manifest invokes, and the firm passes by age of discovery. A row that runs
+  mostly on other rows' code or answers carries the tag *mostly imported* after its name. Second: closeness by sector
+  and pack, the headline being the mean over sectors so that each area of physics has one vote; each pack cell also
+  carries the tally of the evals that are shown but not counted. Order: the status quo, its parts, the theories with a
+  firm pass of their own that the status quo lacks, the other theories from the literature by the passes of their own
+  that differ from the status quo's answer (ties by name), then the rows built in this repository next to the fixtures
+  they are to be read against. In each block the rows with no firm pass of their own are folded behind one line that
+  counts them; a click on it opens them (no script needed), and nothing is left out. The closeness over sectors is
+  never printed without the part of it that is the row's own.
+- **What each theory says where nothing here decides**: the unseen share of the cosmic energy, faster-than-light
+  signals, the number of dimensions, entanglement, determinism, dark matter, singularities, quantum gravity, in the
+  words of each row's manifest. Not scored. A long answer is cut in its cell and printed in full under the table.
+- **The full board**, every eval against every theory. The large sign and the colour of a cell are the strict verdict:
+  ✓ on green a firm PASS, ✓? on yellow-green a marginal pass, ~ on amber a tension, ✗ on red a FAIL. The small number is
+  the closeness in percent; it is not the verdict (an answer can be 98% close and still fail, when the measurement is
+  more precise than the answer). A paler cell marked "=" is not the theory's own answer (identical to the status quo's,
+  or borrowed from another theory): it shows consistency and cannot favour the theory. A magenta corner marks a cell
+  where a measured value of the eval was found in the theory's files; a blue corner one whose answer the eval's author
+  knew, or that was changed after its score was seen. Each eval carries the tag of its age of discovery.
+
+In every coloured cell of the page the large number or sign is the thing the colour follows: the closeness in the pack
+cells, the firm passes in the age cells, the verdict on the full board.
 
 A dark hatched cell is **out of scope**: the theory gives no answer there, and the cell scores zero. A theory that covers one
 corner of physics is shown as covering one corner. On the live page the header rows, the names and the status quo's
@@ -136,7 +159,7 @@ board only the status quo has a calculation for it.
 
 | | |
 |---|---|
-| [index.html](index.html) | the board: Pareto frontiers, one row per theory, every eval against every theory |
+| [index.html](index.html) | the board: what the run shows, two charts (passes of its own against description length), one row per theory, every eval against every theory |
 | [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) | the same standings as text, with how each answer was produced |
 | [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md), [docs/WISHLIST_alternatives.md](docs/WISHLIST_alternatives.md) | the data that would let the board say more |
 | [docs/SCORING.md](docs/SCORING.md) | closeness, tension, probes, net bits |
