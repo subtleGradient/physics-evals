@@ -145,7 +145,7 @@ def command_doctor(arguments):
 def command_report(arguments):
     from . import report
     scoreboard.build()
-    written = ["scoreboard/" + name for name in report.build()]
+    written = [os.path.normpath("scoreboard/" + name) for name in report.build()]     # '../scoreboard.html' is the HTML board at the root
     if arguments.screenshot:
         sys.path.insert(0, str(paths.ROOT / "tools"))
         import screenshot_board
