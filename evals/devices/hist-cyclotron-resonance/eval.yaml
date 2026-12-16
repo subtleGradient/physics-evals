@@ -1,0 +1,50 @@
+id: devices/hist-cyclotron-resonance
+title: "Cyclotron resonance of protons and hydrogen molecule ions (Lawrence's patent of 1934: two magnetic fields, one oscillator)"
+question: >
+  Ions of known charge-to-mass ratio circle in a uniform magnetic field between two hollow electrodes to
+  which an oscillating voltage is applied.  They gain energy turn after turn, and reach a collector at the
+  edge, only if the oscillation keeps step with their revolution.  Given the magnetic field at which the
+  collector current appears, what is the wave length of the oscillator?
+observable: cyclotron.resonant_wavelength
+era: nuclear
+era_note: "the cyclotron (Lawrence and Livingston, 1931-32), the first of the machines of nuclear physics; the physics is the Lorentz force of 1895"
+counts: false
+counts_note: >
+  Shown, not summed.  The source is a patent: it prints two fields and one wave length, says that the
+  observed fields 'are those calculated from the theory', and gives no errors.  The error model is the
+  rounding of the printed digits, which is ours.
+selected_for: [status-quo]
+inputs:
+  magnetic_field_gauss: magnetic field at which ions reach the collector, gauss
+  charge_to_mass_esu_per_g: "charge over mass of the ion, electrostatic units per gram (as listed in the patent, from Birge 1929)"
+outputs:
+  resonant_wavelength_m:
+    unit: m
+    meaning: free-space wave length of the oscillation that stays in step with the ions (fundamental resonance)
+    prior: {kind: loguniform, lo: 0.01, hi: 1.0e+5}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [magnetic_field_gauss, charge_to_mass_esu_per_g], rel: 0.01, cases: 2}
+data:
+  - path: data/hist-lawrence-cyclotron-patent/numbers.yaml
+    sha256: 2ad9b86a3a67f4a1ba4589bd072bf72771feeafa0f31ae1bd3e5de4e443b4292
+    source: typed from the OCR text of the patent and read against the page image (page 7 of the PDF); checked by data/hist-lawrence-cyclotron-patent/check_typed_numbers.py
+    cite: E. O. Lawrence, U.S. Patent 1,948,384 (1934), specification p. 5
+theory_laden:
+  - "The patent does not print an observed and a calculated field side by side.  It says collector currents
+    were obtained 'in two very restricted regions only, that of 5250 and 10,500 gauss', and that 'these
+    magnetic fields are those calculated from the theory'.  How the field was calibrated is not said.  The
+    eval can only check that the three printed numbers and the listed constants are consistent with the
+    resonance condition; the patent says the resonance is sharp to 0.2 per cent."
+  - "The charge-to-mass ratios are Birge's values of 1929 as the patent lists them, the H2+ value marked
+    '(calc.)' (half the proton's).  They are inputs."
+  - "Error model (ours): the wave length is printed as 37 1/2 m, taken as rounded to half a metre; the
+    fields as rounded to 50 and 100 gauss; uniform rounding errors, step over the square root of 12.
+    Total 0.5 per cent."
+  - "The ions are slow (175 and 350 kilovolts at the collector); the relativistic change of the frequency
+    is two parts in 10000 and is inside the error."
+status_quo_note: >
+  The Lorentz force makes a slow ion circle at the angular frequency (e/m) B / c (Gaussian units) whatever
+  its speed; the oscillator is in step when its wave length is 2 pi c^2 / ((e/m) B).

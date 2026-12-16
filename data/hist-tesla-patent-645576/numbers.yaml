@@ -1,0 +1,19 @@
+# Numbers typed from Tesla's patent on the transmission of electrical energy.  Typed by pk-eras,
+# 2026-12-15.  The patent writes its numbers in words; 'printed' is the phrase as it stands in the OCR
+# text of the Google Patents HTML (with the OCR's own spacing), and the phrases were read on the page
+# images (pages 4 and 5 of the PDF: specification p. 3, lines 117-133, and p. 4, lines 1-2).
+source: >
+  N. Tesla, "System of transmission of electrical energy", U.S. Patent 645,576 (filed 2 September 1897,
+  granted 20 March 1900), specification pp. 3-4: "the following particulars of a model plant which has
+  been long in use".
+file: 22_google-patents-electricity-radio-computing/US645576_1900_Tesla_transmission-system.html
+extract: html
+numbers:
+  - {id: condenser_capacity_microfarad, value: 0.04, printed: "a condenser of a capacity of about four one-h undredths of a microfarad", parse: none, where: "p. 3, lines 119-121: 'about four one-hundredths of a microfarad'"}
+  - {id: primary_loop_inductance_cm, value: 8000, printed: "an inductance of about eight thousand centimeters", parse: none, where: "p. 3, lines 127-129: the single turn of cable alone (not used)"}
+  - {id: primary_loop_diameter_cm, value: 244, printed: "very nearly two hundred and forty-four cent", parse: none, where: "p. 3, lines 129-131 (not used)"}
+  - {id: primary_circuit_inductance_cm, value: 10000, printed: "The total inductance of the primary circuit was approximately ten thousand centimeters", parse: none, where: "p. 3, lines 131-133; one centimetre of inductance is 1e-9 henry"}
+  - {id: frequency_low_per_second, value: 230000, printed: "from two hundred and thirty thousand to two hundred and fifty thousand times per second", parse: none, where: "p. 4, lines 1-2: 'the primary circuit vibrated generally, according to adjustment, from ...'"}
+  - {id: frequency_high_per_second, value: 250000, printed: "to two hundred and fifty thousand times per second", parse: none, where: "p. 4, lines 1-2"}
+  - {id: charging_pressure_volts, value: 50000, printed: "fifty thousand volts pressure", parse: none, where: "p. 3, lines 122-123 (not used)"}
+  - {id: breaks_per_second, value: 5000, printed: "five thousand times per second through the primary", parse: none, where: "p. 3, lines 124-125 (not used)"}

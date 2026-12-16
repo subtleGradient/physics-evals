@@ -1,0 +1,51 @@
+# Tables XII and XIII of G. W. Pierce, Principles of Wireless Telegraphy (1910), chapter XVIII.
+# Typed by pk-eras, 2026-12-15, from the OCR text and read against the page images of the scan
+# (1910_Pierce_wireless-telegraphy.pdf, pages 242 and 255 of the PDF = pp. 224 and 237 of the book).
+# The OCR text has one cell per line, row by row; 'printed' is the row with the cells separated by spaces.
+# The first row of each table carries the power of ten (10^-5 henry, 10^-6 farad) for its column; the
+# values below are the mantissas as printed, and build.py applies the factor.
+source: >
+  G. W. Pierce, Principles of Wireless Telegraphy (McGraw-Hill, New York, 1910), pp. 224 (Table XII,
+  "Determination of capacity by the wave meter. Leyden jar No. 45") and 237 (Table XIII, "Inductively
+  connected system").
+file: 21_archive-org-history-of-physics-computing/1910_Pierce_wireless-telegraphy_ocr.txt
+extract: text
+numbers:
+  # ---- Table XII: one Leyden jar discharged through eight inductances measured on a bridge.
+  - {id: jar45_row1, value: [3.1, 690, 0.00432], printed: '3.10X It)"5 690 . 00432 X 10~6', parse: none, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 1: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)", note: "the OCR garbles the exponents of the first row; read on the page image as 3.10 x 10^-5 and .00432 x 10^-6"}
+  - {id: jar45_row2, value: [4.9, 865, 0.00432], printed: '4.90 865 .00432', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 2: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row3, value: [6.61, 1005, 0.00430], printed: '6.61 1005 .00430', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 3: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row4, value: [8.35, 1130, 0.00432], printed: '8.35 1130 .00432', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 4: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row5, value: [10, 1235, 0.00430], printed: '10.0 1235 .00430', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 5: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row6, value: [12, 1345, 0.00427], printed: '12.0 1345 .00427', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 6: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row7, value: [14.05, 1450, 0.00418], printed: '14.05 1450 .00418', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 7: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_row8, value: [16.1, 1560, 0.00423], printed: '16.1 1560 .00423', parse: list, near: "LEYDEN  JAR  NO.  45", window: 400, where: "Table XII, row 8: inductance (1e-5 henry), wave length (m), capacity by Thomson's formula (1e-6 farad)"}
+  - {id: jar45_mean_capacity_1e-6_farad, value: 0.00428, printed: "Mean,  .  00428", parse: none, where: "Table XII, last line: 'Mean, .00428 x 10^-6 +- 1 per cent.' (the OCR puts a space inside the number)"}
+  - {id: jar45_capacity_error_per_cent, value: 1, printed: "1  per  cent.", near: "Mean,  .  00428", window: 40, where: "Table XII, last line; the text below says 'eight independent determinations of the capacity with an average error of only 1%'"}
+  # ---- Table XIII: two condenser circuits coupled by mutual inductance.
+  - {id: coupled_primary_capacity_microfarad, value: 0.00432, printed: "Primary  capacity  .00432  microfarad.", where: "Table XIII, heading"}
+  - {id: coupled_secondary_capacity_microfarad, value: 0.00482, printed: "Secondary  capacity  .00482.", where: "Table XIII, heading"}
+  - {id: coupled_secondary_inductance_1e-5_henry, value: 6.60, printed: "=  6.60  X  10", near: "Secondary  inductance  24  turns  outer  coil", window: 60, where: "Table XIII, heading: L2 = 6.60 x 10^-5 henry"}
+  - {id: coupled_secondary_wavelength_m, value: 1060, printed: "X2  =  1060  meters.", parse: none, near: "Wave  length  of  secondary", window: 40, where: "Table XIII, heading: lambda2 = 1060 meters (the OCR prints lambda as X)"}
+  - {id: coupled_bridge_50, value: [50, 15.85, 6.52, 0.412], printed: "50 15.85X 10~5 6.52X 10~5 .412", parse: none, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 50 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2", note: "the OCR garbles the exponents of the first row (10~5 for 10^-5); read on the page image"}
+  - {id: coupled_waves_50, value: [50, 1560, 1740, 727, 1750, 710], printed: "50 1560 1740 727 1750 710", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 50 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_45, value: [45, 13.9, 6.14, 0.421], printed: "45 13.9 6.14 .421", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 45 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_45, value: [45, 1460, 1670, 712, 1650, 685], printed: "45 1460 1670 712 1650 685", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 45 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_40, value: [40, 11.8, 5.8, 0.43], printed: "40 11.8 5.80 .430", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 40 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_40, value: [40, 1350, 1567, 686, 1570, 465], printed: "40 1350 1567 686 1570 465", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 40 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_35, value: [35, 10, 5.12, 0.397], printed: "35 10.0 5.12 .397", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 35 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_35, value: [35, 1230, 1462, 680, 1480, 660], printed: "35 1230 1462 680 1480 660", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 35 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_30, value: [30, 8.2, 4.45, 0.36], printed: "30 8.20 4.45 .360", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 30 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_30, value: [30, 1130, 1390, 660, 1370, 660], printed: "30 1130 1390 660 1370 660", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 30 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_25, value: [25, 6.5, 3.56, 0.295], printed: "25 6.50 3.56 .295", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 25 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_25, value: [25, 1000, 1273, 685, 1280, 660], printed: "25 1000 1273 685 1280 660", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 25 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_20, value: [20, 4.82, 2.7, 0.228], printed: "20 4.82 2.70 .228", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 20 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_20, value: [20, 870, 1185, 680, 1185, 630], printed: "20 870 1185 680 1185 630", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 20 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_15, value: [15, 3.15, 1.95, 0.183], printed: "15 3.15 1.95 .183", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 15 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_15, value: [15, 700, 1127, 595, 1125, 565], printed: "15 700 1127 595 1125 565", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 15 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_10, value: [10, 1.72, 1.2, 0.128], printed: "10 1.72 1.20 .128", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 10 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_10, value: [10, 510, 1080, 467, 1090, 460], printed: "10 510 1080 467 1090 460", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 10 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_5, value: [5, 0.69, 0.47, 0.048], printed: "5 .69 .47 .048", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 5 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_5, value: [5, 300, 1060, 292, 1040, 285], printed: "5 300 1060 292 1040 285", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 5 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}
+  - {id: coupled_bridge_3, value: [3, 0.32, 0.23, 0.0277], printed: "3 .32 .23 .0277", parse: list, near: "Turns  Primary.", window: 600, where: "Table XIII, upper part, 3 turns: turns, L1 (1e-5 henry), M (1e-5 henry), tau^2"}
+  - {id: coupled_waves_3, value: [3, 210, 1062, 193, 1075, 210], printed: "3 210 1062 193 1075 210", parse: list, near: "Calculated.", window: 500, where: "Table XIII, lower part, 3 turns: turns, lambda1 (primary alone), calculated lambda1' and lambda2', observed lambda1' and lambda2', metres"}

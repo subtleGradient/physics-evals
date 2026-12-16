@@ -1,0 +1,18 @@
+# Numbers typed from E. O. Lawrence's cyclotron patent.  Typed by pk-eras, 2026-12-15, from the OCR text
+# of the Google Patents HTML and read against the page image (page 7 of the PDF, p. 5 of the
+# specification, right column, lines 75-150).  The OCR drops exponents and fractions ("37 1/2" appears
+# as "37" in two places and as "37.5" in one); the values below are as read on the page image.
+source: >
+  E. O. Lawrence, "Method and apparatus for the acceleration of ions", U.S. Patent 1,948,384 (filed
+  26 January 1932, granted 20 February 1934), specification p. 5.
+file: 22_google-patents-electricity-radio-computing/US1948384_1934_Lawrence_cyclotron.html
+extract: html
+numbers:
+  - {id: wavelength_m, value: 37.5, printed: "oscillating electric field of 37.5 meters wave length", where: "p. 5, lines 143-145; also 'obtained with 37 1/2 meter oscillations' (lines 103-104) and 'wave length 37 1/2 meters' (line 120)"}
+  - {id: field_protons_gauss, value: 5250, printed: "magnetic field of 5250 gauss", where: "p. 5, lines 105-106 (curve labelled H+); and 'two very restricted regions only, that of 5250 and 10,500 gauss' (lines 140-141)"}
+  - {id: field_h2_ions_gauss, value: 10500, printed: "magnetic field of 10,500 gauss", where: "p. 5, lines 117-118 (curve labelled H2+); and lines 140-141"}
+  - {id: resonance_half_width_per_cent, value: 0.2, printed: "a variation of the magnetic field of .2 of a percent from the resonant value", where: "p. 5-6: at low dee voltages such a variation 'has caused the ion beam arriving at the collector to diminish practically to zero'"}
+  - {id: e_over_m_proton_esu_per_g, value: 2.875e+14, printed: "e/m (proton) =2,875 10 ab. esu.", parse: none, where: "p. 5, line 80: 'e/m (proton) = 2,875 x 10^14 ab. esu.' (decimal comma; exponent read on the page image; from Birge's constants of 1929)"}
+  - {id: e_over_m_h2_ion_esu_per_g, value: 1.4375e+14, printed: "=1.4375 l0 ab. esu (calc.)", parse: none, where: "p. 5, line 81: 'e/m (H2+ ion) = 1.4375 x 10^14 ab. esu (calc.)' (exponent read on the page image)"}
+  - {id: light_speed_cm_s, value: 2.99796e+10, printed: "c (vel. light) =2,99796 l0 cm/sec.", parse: none, where: "p. 5, line 78: 'c (vel. light) = 2,99796 x 10^10 cm/sec.' (not used: the theories bring their own c)"}
+  - {id: radius_to_collector_cm, value: 4.50, printed: "r (radius of the tube to collector) =4.50 cm.", where: "p. 5, line 83 (not used)"}

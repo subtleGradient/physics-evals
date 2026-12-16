@@ -69,11 +69,11 @@ def extract(relative, how, pages=None):
 
 
 def _token(token):
-    token = token.strip("{}.;:")
+    token = token.strip("{}").rstrip(".;:,")
     if "/" in token:
         whole, numerator, denominator = re.search(r"(\d*)\+?(\d+)/(\d+)", token).groups() if "+" in token else ("", *re.search(r"(\d+)/(\d+)", token).groups())
         return int(whole or 0) + int(numerator) / int(denominator)
-    return float(re.search(r"-?\d+(\.\d+)?", token.replace(",", ".")).group(0))
+    return float(re.search(r"-?(\d+\.?\d*|\.\d+)", token.replace(",", ".")).group(0))
 
 
 def _cell(cell):
@@ -112,7 +112,7 @@ def parse(printed, rule):
         text = text.replace(",", ".")
     else:
         text = text.replace(",", "")
-    match = re.search(r"-?\d+(\.\d+)?", text)
+    match = re.search(r"-?(\d+\.?\d*|\.\d+)", text)
     if not match:
         raise ValueError(f"no number in {printed!r}")
     return float(match.group(0))

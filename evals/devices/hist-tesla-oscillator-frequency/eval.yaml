@@ -1,0 +1,46 @@
+id: devices/hist-tesla-oscillator-frequency
+title: "Frequency of the primary circuit of Tesla's oscillator from its capacity and inductance (U.S. Patent 645,576, the 'model plant')"
+question: >
+  A condenser of known capacity discharges through a single turn of heavy cable; the total inductance of
+  the circuit is known and its resistance is negligible.  How many times per second does the circuit
+  vibrate?
+observable: circuit.natural_frequency
+era: electric
+era_note: "Tesla's oscillators (1891-1899): the condenser discharge of Kelvin's formula as a power device"
+counts: false
+counts_note: >
+  Shown, not summed.  The source is a patent: three numbers in words ('about', 'approximately', a range
+  'according to adjustment') and no errors.  The error model is the rounding of those words, which is ours.
+selected_for: [status-quo]
+inputs:
+  inductance_h: total self-inductance of the discharge circuit, henry
+  capacitance_f: capacity of the condenser, farad
+outputs:
+  frequency_hz:
+    unit: Hz
+    meaning: number of complete oscillations of the discharge per second
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+10}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [inductance_h, capacitance_f], rel: 0.01, cases: 1}
+data:
+  - path: data/hist-tesla-patent-645576/numbers.yaml
+    sha256: 572361a431084e1f62a25f957d977239a5e43bf246f0b584a2df3c6a43b62203
+    source: typed from the words of the patent (OCR text), read on the page images (pages 4 and 5 of the PDF); the phrases are checked by data/hist-tesla-patent-645576/check_typed_numbers.py
+    cite: N. Tesla, U.S. Patent 645,576 (1900), specification p. 3 line 117 to p. 4 line 2
+theory_laden:
+  - "The patent does not say how the capacity, the inductance or the frequency were found.  'One centimetre'
+    of inductance is the electromagnetic unit, 1e-9 henry.  Tesla may have computed the frequency from the
+    other two by Kelvin's formula; the patent reads as a description of a plant 'long in use', and the
+    frequency is given as a range 'according to adjustment'."
+  - "Error model (ours), from the wording only.  Frequency: the middle of the stated range, uniform over
+    it (2.4 per cent).  Capacity: 'about four one-hundredths', taken as known to one figure, uniform over
+    0.035 to 0.045 (7.2 per cent, half of it in the frequency).  Inductance: 'approximately ten thousand
+    centimeters', taken as rounded to a thousand (2.9 per cent, half of it in the frequency).  Total 4.6 per cent."
+  - "The secondary coil is coupled to this primary and shifts its frequency; the patent says the two were
+    'carefully synchronized' and gives no coupling.  Not modelled."
+status_quo_note: >
+  Kelvin's formula for a condenser circuit of small resistance: f = 1 / (2 pi sqrt(LC)).  With 1e-5 henry
+  and 0.04 microfarad it gives 252 thousand per second, at the upper end of Tesla's range.

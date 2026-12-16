@@ -1,0 +1,46 @@
+id: devices/hist-condenser-discharge-wavelength
+title: "Wave length of the discharge of a condenser through eight inductances (Pierce 1910, Table XII: a Leyden jar and a wave meter)"
+question: >
+  A condenser is charged and discharges across a spark gap through a coil.  The inductance of the coil is
+  known from a bridge measurement, and the experiment is repeated with coils of different inductance and
+  the same condenser.  What is the wave length of the oscillation for each coil, up to one factor common
+  to all (the capacity of the condenser is not given)?
+observable: circuit.discharge_wavelength
+era: electric
+era_note: "the oscillatory discharge of the Leyden jar (Kelvin 1853, Feddersen 1859), the circuit behind every spark transmitter and every tuner"
+selected_for: [status-quo]
+inputs:
+  inductance_h: "self-inductance of the discharge circuit, henry (array, one entry per coil)"
+outputs:
+  wavelength_m:
+    unit: metres (a common factor is free)
+    meaning: wave length in air of the oscillation of the circuit, one value per coil (array)
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: Scored in logarithms with one free additive constant, that is, one free factor (the unknown capacity).  Eight numbers, seven degrees of freedom.
+probes:
+  jitter: {inputs: [inductance_h], rel: 0.01, cases: 1}
+data:
+  - path: data/hist-pierce-wireless/tables.yaml
+    sha256: 999d3a85b26bbd2c9f226ddde0f6f805eb1beeb98f96bef8784568d8fea7a4c3
+    source: typed from the OCR text and read against the page image (p. 224 of the book, page 242 of the PDF); checked by data/hist-pierce-wireless/check_typed_numbers.py
+    cite: G. W. Pierce, Principles of Wireless Telegraphy (McGraw-Hill, 1910), Table XII
+theory_laden:
+  - "The wave meter is itself a condenser circuit, calibrated with a revolving mirror above 200 m and with
+    parallel wires below (Pierce, pp. 222-223).  Its readings assume that a wave length is a period times
+    3e8 m/s and that resonance of two condenser circuits means equal periods."
+  - "The inductances are bridge measurements at low frequency; the oscillation is at 200 to 400 kilocycles.
+    Leads, the spark gap and the distributed capacity of the coil are not in the bridge value."
+  - "Error model, fixed before any theory was run.  Pierce computes the capacity of the jar from each row
+    and prints 'Mean, .00428 x 10^-6 +- 1 per cent', 'eight independent determinations of the capacity with
+    an average error of only 1%'.  The capacity goes as the square of the wave length at fixed inductance,
+    so each wave length is given 0.5 per cent.  That error is the scatter of these eight rows about the
+    very law under test, reported by the author; a law with another exponent would have shown up as a
+    larger scatter and a trend."
+  - "The capacity is left free because no independent measurement of it is printed.  The eval therefore
+    tests how the wave length scales with inductance, not the absolute formula with the speed of light."
+status_quo_note: >
+  Kirchhoff's laws for a condenser and a coil in series give an oscillation of period 2 pi sqrt(LC) when
+  the resistance is small (Kelvin 1853), so the wave length goes as the square root of the inductance.

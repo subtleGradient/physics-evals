@@ -1,0 +1,61 @@
+id: devices/hist-coupled-circuit-wavelengths
+title: "The two wave lengths of two coupled condenser circuits (Pierce 1910, Table XIII: eleven settings of the coupling)"
+question: >
+  Two condenser circuits each oscillate at their own wave length when alone.  Their coils are then placed
+  so that they share magnetic flux; the self-inductance of each coil and their mutual inductance are known
+  from a bridge.  The first circuit is made to spark.  What two wave lengths does the coupled pair emit?
+observable: circuit.coupled_wavelengths
+era: electric
+era_note: "coupled oscillating circuits (Oberbeck 1895, Wien 1897), the tuned transmitter of Braun and Marconi; the measurement is of 1907"
+counts: false
+counts_note: >
+  Shown, not summed.  The error model is incomplete: it has the reproducibility of the wave meter, which
+  the author states, and not the errors of the bridge measurements of the three inductances, which he does
+  not print.  The verdict depends on that missing term (see the README).
+selected_for: [status-quo]
+inputs:
+  primary_inductance_h: self-inductance of the coil of the first (sparking) circuit, henry (bridge)
+  secondary_inductance_h: self-inductance of the coil of the second circuit, henry (bridge)
+  mutual_inductance_h: mutual inductance of the two coils, henry (bridge)
+  primary_wavelength_m: wave length of the first circuit oscillating alone, metres (wave meter)
+  secondary_wavelength_m: wave length of the second circuit oscillating alone, metres (wave meter)
+outputs:
+  longer_wavelength_m:
+    unit: m
+    meaning: the longer of the two wave lengths of the coupled pair
+    prior: {kind: loguniform, lo: 10.0, hi: 1.0e+5}
+  shorter_wavelength_m:
+    unit: m
+    meaning: the shorter of the two wave lengths of the coupled pair
+    prior: {kind: loguniform, lo: 10.0, hi: 1.0e+5}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [primary_inductance_h, secondary_inductance_h, mutual_inductance_h, primary_wavelength_m, secondary_wavelength_m], rel: 0.01, cases: 4}
+data:
+  - path: data/hist-pierce-wireless/tables.yaml
+    sha256: 999d3a85b26bbd2c9f226ddde0f6f805eb1beeb98f96bef8784568d8fea7a4c3
+    source: typed from the OCR text and read against the page image (p. 237 of the book, page 255 of the PDF); checked by data/hist-pierce-wireless/check_typed_numbers.py
+    cite: G. W. Pierce, Principles of Wireless Telegraphy (McGraw-Hill, 1910), Table XIII; the experiments are in Pierce, Phys. Rev. 24, 152 (1907)
+theory_laden:
+  - "The wave meter assumes that a wave length is a period times 3e8 m/s and picks out each of the two
+    periods by resonance.  The uncoupled wave lengths were taken with a spark gap in each circuit; when
+    coupled, the secondary is closed without a gap."
+  - "The inductances are bridge measurements at low frequency.  Leads, the spark and the capacity between
+    the coils are not in them, and no error is printed for them."
+  - "Error model, fixed before any theory was run.  A wave-meter reading: 0.5 per cent, half of the +-1 per
+    cent that Pierce states for a capacity found with the same meter (Table XII; capacity goes as the
+    square of the wave length).  Each target is one reading, and the two uncoupled wave lengths given to
+    the theory are readings whose errors add at most as much again.  Each target: 0.71 per cent.  The
+    settings share the secondary circuit and its wave length; that common error is not modelled."
+  - "One of the 22 observed numbers is dropped as a misprint of the book (40 turns, shorter wave, printed
+    465 between 685 and 660).  The rule used the column, not a theory."
+  - "The two capacities printed in the heading of the table are not given to the theories: they were found
+    with the same wave meter through the formula and add nothing to the uncoupled wave lengths."
+status_quo_note: >
+  Kirchhoff's laws for two LC circuits with mutual inductance M give two normal modes; in terms of the
+  uncoupled wave lengths, 2 lambda'^2 = lambda1^2 + lambda2^2 +- sqrt((lambda1^2 - lambda2^2)^2 +
+  4 k^2 lambda1^2 lambda2^2), with k^2 = M^2 / (L1 L2) (Rayleigh; Oberbeck; Wien).  Ideal lumped elements
+  without resistance.  Pierce calls the agreement with his observations satisfactory; his observed shorter
+  wave lies 1 to 5 per cent below the formula in most rows, several times the error of a reading.
