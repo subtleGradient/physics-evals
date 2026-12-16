@@ -52,3 +52,11 @@ pooled χ²/dof of 4.4 on the rotation curves (the ceiling for any smooth model 
 about 3, see that eval's README); the asymptotic formula V⁴ = a0 G M alone is 8% low
 on the Tully-Fisher relation (χ²/dof 1.94); evaluated at the outermost measured radius,
 as the theory now answers, the law passes there at 1.13.
+
+**On lensing.** The lensing cells rest on an assumption that is not part of Milgrom's law: that
+light follows the same potential as in general relativity. It is declared in the manifest
+(`lensing.galaxy_acceleration`, status `postulated`). The row `quantized-inertia` was denied the
+same evals for want of any such statement by its author; the difference is that relativistic
+completions of MOND are built to lens this way, and it is a difference of documentation, not of
+evidence.
+

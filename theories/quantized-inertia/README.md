@@ -89,3 +89,16 @@ outside gravity and inertia.
 - Wide binary stars (arXiv:1908.01434).
 - The planetary ephemerides, which are on the board and which the printed law fails unless bound orbits are
   exempted by a rule the papers do not give.
+
+## Why the lensing cells are out of scope, and what that hides
+
+Version 0.1 of this row answered the three uncounted weak-lensing evals
+(`galaxies/lensing-rar-deprojected`, `lensing-btfr`, `lensing-circular-velocity`) because they reuse
+the galaxy observables, and it passed all three, better than the two rows built in this repository
+(`fluid4d`, `asymmetric-tensor-fork`) do. The lead ruled those cells out of scope: the papers on this
+machine print no law for how light moves, and a lensing measurement is a statement about light.
+The row `mond` answers the same evals on a declared assumption (light follows the same potential
+as in general relativity), which relativistic MOND theories are built to satisfy and which the
+lensing papers themselves use to draw the MOND line; no such statement by the author of quantised
+inertia is on this machine. If he has made one, the cells come back, and they pass.
+
