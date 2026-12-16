@@ -56,6 +56,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   binary.post_keplerian:
     status: derived
     module: modules/out_of_scope.py
@@ -77,6 +81,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
@@ -161,6 +169,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'

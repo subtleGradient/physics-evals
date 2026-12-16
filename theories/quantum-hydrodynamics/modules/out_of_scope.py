@@ -30,6 +30,8 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'binary.orbital_decay':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'binary.orbital_decay_from_masses':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'binary.post_keplerian':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'blackbody.radiation':
@@ -41,6 +43,8 @@ REASONS = {
     'clock.gravitational_redshift':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'cmb.monopole_spectrum':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'collider.muon_pair_asymmetry':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
@@ -83,6 +87,10 @@ REASONS = {
     'cosmo.primordial_spectrum':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'cosmo.relativistic_species':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'cosmo.surface_brightness_matched_pairs':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'cosmo.time_dilation':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',

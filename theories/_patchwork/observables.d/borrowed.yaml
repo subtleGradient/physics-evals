@@ -24,7 +24,9 @@ borrows:
   fresnel-ether-drag:
   - modules/moving_media.py
   mond:
+  - modules/external_field.py
   - modules/galaxies.py
+  - modules/solar_quadrupole.py
   starobinsky-inflation:
   - modules/inflation.py
   semiclassical-radiation:
@@ -408,6 +410,31 @@ observables:
     from:
     - light follows the same potential as in general relativity (assumed, not derived)
     note: borrowed unchanged from theories/mond (modules/galaxies.py)
+  binary.internal_acceleration_ratio:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: mond
+    from:
+    - the QUMOND field equation div g = div[nu(|g_N|/a0) g_N] (Milgrom 2010; Banik et al. 2024, arXiv:2311.03436, Eq. 12),
+      adopted as the field equation behind the row's algebraic law
+    - 'Gauss''s theorem on a sphere about the binary: the angle-averaged radial gravity is the angle average of nu g_N (chain
+      in the module)'
+    note: 'borrowed unchanged from theories/mond (modules/external_field.py): The algebraic law of this row does not define
+      the external-field effect; Milgrom''s QUMOND is adopted for it and named. With it the boost is one quadrature, exact
+      for the angle-averaged radial gravity, and reproduces the two QUMOND entries of Banik et al.''s Table 4 that can be
+      checked. In the solar neighbourhood it saturates at about 1.34 for this row''s a0 and interpolating function.'
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: mond
+    from:
+    - the QUMOND field equation (Milgrom 2010), adopted as the field equation behind the row's algebraic law, as for binary.internal_acceleration_ratio
+    - Milgrom's exact expression for the quadrupole in QUMOND (Milgrom 2009), as printed in Hees et al. 2016, arXiv:1510.01369,
+      Eqs. 10-12; taken over, not re-derived
+    note: 'borrowed unchanged from theories/mond (modules/solar_quadrupole.py): One double integral with the row''s interpolating
+      function and a0; reproduces the paper''s Tables 2 and B1 for that function to 2%. The known outcome, stated in the
+      paper: with the interpolating function of the radial acceleration relation the quadrupole is about ten times the Cassini
+      value.'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/borrowed.py

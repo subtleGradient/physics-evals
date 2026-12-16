@@ -40,7 +40,7 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
-  binary.internal_acceleration_ratio:
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
@@ -61,6 +61,11 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
@@ -121,6 +126,16 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
@@ -246,11 +261,6 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   nucleus.shell_gaps:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
-      one'
-  orbit.external_field_quadrupole:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this

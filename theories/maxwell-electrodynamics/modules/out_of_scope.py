@@ -30,6 +30,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'binary.orbital_decay':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'binary.orbital_decay_from_masses':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'binary.post_keplerian':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'blackbody.radiation':
@@ -40,6 +42,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cmb.monopole_spectrum':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'collapse.spontaneous_radiation_counts':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; as a local field theory it is bound by Bell's inequalities, and the answers of that class are the rows semiclassical-radiation and local-hidden-variables (both fail)",
     'collider.muon_pair_asymmetry':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'collider.r_ratio':
@@ -81,6 +85,10 @@ REASONS = {
     'cosmo.primordial_spectrum':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cosmo.relativistic_species':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'cosmo.surface_brightness_dimming':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'cosmo.surface_brightness_matched_pairs':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cosmo.time_dilation':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",

@@ -32,6 +32,8 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'cmb.monopole_spectrum':
         "out of scope: Lambda-CDM carries free photons along null geodesics, so a thermal spectrum keeps its form as the universe expands; the form itself, Planck's distribution, is quantum statistics of radiation, which it does not contain (row thermodynamics). The status quo answers with both",
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.muon_pair_asymmetry':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.r_ratio':
@@ -51,7 +53,7 @@ REASONS = {
     'contact.charge_sign':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'cosmo.primordial_helium':
-        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) supplies the gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)',
+        "out of scope: Lambda-CDM gives the expansion rate of the hot early universe; the rates that turn neutrons into protons and the fusion of nuclei are the Standard Model's and nuclear physics, which it does not contain. The status quo answers with all of them",
     'decay.lepton_flavour_ratio':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'decay.leptonic_rate':

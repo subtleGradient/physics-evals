@@ -108,7 +108,9 @@ def relativity(who, whole_dynamics):
             # the inverse-square law down to 52 micrometres: Poisson's equation of the linearized field equations.  The
             # module's second premise (no light boson coupled to bulk matter) is the Standard Model's; the part that
             # predicts the law of gravity is this one.  Doubt recorded in docs/session3/fixer-1.md.
-            sq("short_range_gravity")]
+            sq("short_range_gravity"),
+            # the quadrupole formula for a pulsar with a white-dwarf companion, and no dipole radiation
+            sq("white_dwarf_binaries")]
     reasons = {pack: NO_QUANTUM.format(who=who) for pack in QUANTUM_PACKS}
     # A question of one of its own packs that the status quo does not answer yet, or answers in a module not yet
     # taken above, gets no generated reason (it shows as a plain abstention until someone assigns it): the
@@ -138,7 +140,14 @@ THERMO_NO_EXPANSION = ("out of scope: Planck's distribution at a given temperatu
 NO_SINGLE_PART = {
     "modules/cmb_spectrum.py": "Planck's distribution (thermodynamics) and free photons in an expanding metric (lambda-cdm) in one calculation",
     "modules/matter_wave_gravity.py": "the phase of a matter wave (quantum theory) in the field of a source mass (general relativity) in one calculation",
+    "modules/nucleosynthesis.py": "the expansion rate of a universe filled with radiation (general relativity), the weak rates between neutrons "
+                                  "and protons (standard-model) and the law of mass action (thermodynamics) in one calculation",
 }
+GR_NO_RATES = ("out of scope: {who} gives the expansion rate of the hot early universe; the rates that turn neutrons into protons "
+               "and the fusion of nuclei are the Standard Model's and nuclear physics, which it does not contain. The status quo "
+               "answers with all of them")
+SM_NO_EXPANSION = ("out of scope: the weak rates between neutrons and protons are in scope, but how fast the universe expands and "
+                   "cools is gravity, which this row does not contain. The status quo answers with both")
 
 
 GR_TAKE, GR_REASONS = relativity("general relativity", whole_dynamics=False)
@@ -149,6 +158,7 @@ LCDM_TAKE, LCDM_REASONS = relativity(LCDM, whole_dynamics=True)
 # ('only' or 'exclude'), 'files' (siblings the module imports, preloaded; 'preload_as' gives a sibling the module
 # name the borrowed code looks for).  'constants' and 'parameters' override the fragment's lists.  'call': False
 # declares the observables and the file without a borrow() call, for a module reached through another take.
+# 'also_as' enters the borrowed module in sys.modules under a second name, for a later take that looks it up there.
 # Reasons: 'reasons' by pack, 'observable_reasons' by observable (these win), 'default' for any other pack; a pack
 # whose reason is "" gets none.
 # 'is': one line for docs/PARTS.md.
@@ -160,6 +170,7 @@ CUT = {
         "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="general relativity"),
                                "cmb.monopole_spectrum": GR_NO_PLANCK.format(who="general relativity"),
                                "matterwave.newton_constant": GR_NO_MATTER_WAVES.format(who="general relativity"),
+                               "cosmo.primordial_helium": GR_NO_RATES.format(who="general relativity"),
                                "orbit.anomalous_acceleration":
                                    "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's "
                                    "equations, not a prediction; see lambda-cdm"},
@@ -167,13 +178,17 @@ CUT = {
     },
     "lambda-cdm": {
         "is": "general relativity with cold dark matter and a cosmological constant, six numbers fitted to the sky",
-        "take": LCDM_TAKE + [sq("cosmology", "_shared", "cosmology"), sq("galaxies"), sq("dark_energy"),
+        "take": LCDM_TAKE + [sq("cosmology", "_shared", "cosmology", also_as="theory_module_cosmology"), sq("galaxies"), sq("dark_energy"),
+                             # Tolman's test: (1 + z)^4 from the metric, with the angular-size distance of the fitted background,
+                             # which the module reads from the cosmology module under the name the status quo gives it
+                             sq("surface_brightness"),
                              # N_eff: a number of the Standard Model's neutrinos that the fitted cosmology carries as a parameter
                              sq("relativistic_species", constants=[])],
         "reasons": LCDM_REASONS,
         "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="Lambda-CDM"),
                                "cmb.monopole_spectrum": GR_NO_PLANCK.format(who="Lambda-CDM"),
-                               "matterwave.newton_constant": GR_NO_MATTER_WAVES.format(who="Lambda-CDM")},
+                               "matterwave.newton_constant": GR_NO_MATTER_WAVES.format(who="Lambda-CDM"),
+                               "cosmo.primordial_helium": GR_NO_RATES.format(who="Lambda-CDM")},
         "default": NO_QUANTUM.format(who=LCDM),
     },
     "standard-model": {
@@ -190,7 +205,8 @@ CUT = {
             sq("proton_decay"),
             sq("gamma_rays"), sq("photon_cross_sections"), sq("tabletop"), sq("history_em"),
             sq("lorentz", only=SR, constants=["c"]),
-            sq("quantum_foundations"),
+            # a quantum field theory is a quantum theory: the Bell tests, and unitary evolution with no collapse term
+            sq("quantum_foundations"), sq("collapse_radiation"),
         ],
         "reasons": {
             "gravity": NO_GRAVITY,
@@ -213,6 +229,7 @@ CUT = {
                                       "Standard Model (QCD at long distance); the status quo's answer is a rule of thumb: row "
                                       "strong-phenomenology",
             "matterwave.newton_constant": QUANTUM_NO_SOURCE,
+            "cosmo.primordial_helium": SM_NO_EXPANSION,
             "unification.alpha_s": "out of scope: the three gauge couplings of the Standard Model are independent inputs; it predicts "
                                    "no relation among them",
             "gas.sound_speed": SM_BULK,
@@ -236,7 +253,9 @@ CUT = {
     },
     "quantum-theory": {
         "is": "the general framework alone: states, the Born rule, tensor products; no Hamiltonian of any particular system",
-        "take": [sq("quantum_foundations")],
+        "take": [sq("quantum_foundations"),
+                 # unitary evolution is the only dynamics: matter at rest in its ground state emits nothing
+                 sq("collapse_radiation")],
         "reasons": dict(
             {pack: KINEMATICS.format(what="it contains no gravity and no spacetime dynamics")
              for pack in ("gravity", "dynamics", "lorentz", "cosmology", "galaxies", "mechanics")},
@@ -316,7 +335,11 @@ CUT = {
             # seven answers this fixture does not use and would add 8.5 kbit to the description (126.0 against 117.5).
             # Chosen by length, not by score: both pass (0.6 sigma here, 0.7 for the status quo and for fluid4d).
             {"lender": "fresnel-ether-drag", "module": "modules/moving_media.py", "fragments": ["theory"], "only": FIZEAU},
-            {"lender": "mond", "module": "modules/galaxies.py", "fragments": ["theory"]},
+            {"lender": "mond", "module": "modules/galaxies.py", "fragments": ["theory"], "also_as": "theory_module_galaxies"},
+            # MOND's external-field effect for wide binaries and for Saturn: fluid4d answers both from its galaxy law
+            # (added 20:31 PST), so the staple takes mond's answers to both; they read nu() from the module above
+            {"lender": "mond", "module": "modules/external_field.py", "fragments": ["theory"]},
+            {"lender": "mond", "module": "modules/solar_quadrupole.py", "fragments": ["theory"]},
             {"lender": "starobinsky-inflation", "module": "modules/inflation.py", "fragments": ["theory"]},
             # light as a classical wave at a beam splitter (fluid4d writes the same three numbers itself).  This module
             # itself borrows the Bell and GHZ answers of local-hidden-variables, so the next take declares them and the
@@ -412,12 +435,14 @@ def build(name):
             copied["note"] = f"borrowed unchanged from theories/{lender} ({take['module']})" + (f": {note}" if note else "")
             observables[observable] = copied
         everything = set(manifest["observables"][o].get("module") == take["module"] and o for o in manifest["observables"]) - {False}
+        # 'also_as': the borrowed module is also entered in sys.modules under the name another borrowed module looks for
+        alias = f'sys.modules["{take["also_as"]}"] = ' if take.get("also_as") else ""
         if not take.get("call", True):
             pass            # reached through a module borrowed above, which makes the call itself
         elif set(names) == everything:
-            calls.append(f'borrow("{lender}", "{take["module"]}")')
+            calls.append(f'{alias}borrow("{lender}", "{take["module"]}")')
         else:
-            calls.append(f'borrow("{lender}", "{take["module"]}", only={sorted(names)!r})')
+            calls.append(f'{alias}borrow("{lender}", "{take["module"]}", only={sorted(names)!r})')
         keep = take.get("parameters") or (lambda parameter_name: True)
         for fragment_name in take["fragments"]:
             source = fragment(lender, fragment_name)
@@ -456,7 +481,8 @@ def build(name):
     dump = lambda data: yaml.safe_dump(data, sort_keys=False, width=118, allow_unicode=True)  # noqa: E731
     module_header = '"""Generated by derivations/sync_from_status_quo.py; do not edit."""\n'
     preloads = [(take["lender"], extra, take.get("preload_as", {}).get(extra)) for take in cut["take"] for extra in take.get("files", [])]
-    borrowed_module = module_header + "from pe_theory import borrow\n\n"
+    borrowed_module = module_header + ("import sys\n\n" if any(take.get("also_as") for take in cut["take"]) else "") \
+        + "from pe_theory import borrow\n\n"
     if preloads:
         borrowed_module = module_header + PRELOAD + "\n".join(
             f'preload("{lender}", "{extra}"' + (f', "{alias}")' if alias else ")") for lender, extra, alias in preloads) + "\n"

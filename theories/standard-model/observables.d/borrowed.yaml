@@ -23,6 +23,7 @@ borrows:
   - modules/atomic_bethe.py
   - modules/atomic_collisions.py
   - modules/atomic_twoelectron.py
+  - modules/collapse_radiation.py
   - modules/four_fermion.py
   - modules/gamma_rays.py
   - modules/glueballs.py
@@ -691,3 +692,14 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/quantum_foundations.py): expectation value of the asked
       product of Pauli operators in the stated four-photon state, by 16x16 matrices, times the visibility; the stated sigma
       is the uncertainty of that visibility'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - unitary evolution is the only dynamics (no collapse term in the equation of motion)
+    - matter that is not radioactive is in a stationary state of lowest energy of matter plus field, which cannot emit
+    note: 'borrowed unchanged from theories/status-quo (modules/collapse_radiation.py): zero. The chain is in the module.
+      The answer makes no allowance for the cosmic rays and the bremsstrahlung that the experiment''s background simulation
+      leaves out, so it sits 2.1 sigma below the target (576 - 506 counts); see the eval''s theory_laden. A constant zero:
+      the cheap pass of a null.'

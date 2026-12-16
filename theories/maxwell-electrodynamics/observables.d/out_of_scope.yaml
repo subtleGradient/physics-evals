@@ -70,6 +70,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
   binary.post_keplerian:
     status: derived
     module: modules/out_of_scope.py
@@ -92,6 +96,12 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) has no single quanta and
+      no rule for a detector''s clicks; as a local field theory it is bound by Bell''s inequalities, and the answers of
+      that class are the rows semiclassical-radiation and local-hidden-variables (both fail)'
   collider.muon_pair_asymmetry:
     status: derived
     module: modules/out_of_scope.py
@@ -183,6 +193,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'

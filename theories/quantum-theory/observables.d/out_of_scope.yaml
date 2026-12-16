@@ -63,6 +63,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   binary.post_keplerian:
     status: derived
     module: modules/out_of_scope.py
@@ -206,6 +211,16 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)

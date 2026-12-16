@@ -30,6 +30,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'binary.orbital_decay':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'binary.orbital_decay_from_masses':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'binary.post_keplerian':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'cathode_rays.mass_to_charge':
@@ -38,6 +40,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'cmb.monopole_spectrum':
         "out of scope: Planck's distribution at a given temperature is this row's (see blackbody.radiation); that radiation released in the early universe still has that form today needs free photons in an expanding metric, which is cosmology (row lambda-cdm). The status quo answers with both",
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'collider.muon_pair_asymmetry':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'collider.r_ratio':
@@ -79,6 +83,10 @@ REASONS = {
     'cosmo.primordial_spectrum':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'cosmo.relativistic_species':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'cosmo.surface_brightness_matched_pairs':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'cosmo.time_dilation':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',

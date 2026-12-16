@@ -8,6 +8,7 @@ constants:
 - m_e
 - m_u
 - pc
+- GM_sun
 borrows:
   status-quo:
   - modules/dynamics.py
@@ -19,6 +20,7 @@ borrows:
   - modules/short_range_gravity.py
   - modules/tabletop.py
   - modules/time_dilation.py
+  - modules/white_dwarf_binaries.py
   - modules/wide_binaries.py
 parameters: []
 observables:
@@ -265,3 +267,14 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/short_range_gravity.py): Zero. The chain is two lines and
       is written in the module. What carries the answer is three postulates of the status quo (three space dimensions, one
       massless graviton, no light scalar or vector coupled to mass); the eval is a test of those, not of a calculation.'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - Kepler's third law for the two-body problem
+    - Einstein's quadrupole formula for a circular orbit
+    - energy balance between the orbit and the radiated power (four steps in the module)
+    note: 'borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py): Leading order. No dipole radiation
+      whatever the two bodies are (strong equivalence principle). The next post-Newtonian order, about 1e-5 of the answer,
+      is returned as sigma.'

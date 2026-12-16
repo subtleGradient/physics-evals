@@ -18,6 +18,7 @@ light-cone, Newtonian-limit, Bell and delayed-choice cells that fluid4d now answ
 | cosmology, background | status-quo | `modules/cosmology.py` without the primordial spectrum: flat Lambda-CDM with the fitted Omega_m and H0 |
 | cosmology, primordial tilt | [starobinsky-inflation](../starobinsky-inflation/) | `modules/inflation.py`, with its postulated number of e-folds |
 | galaxies | [mond](../mond/) | `modules/galaxies.py`, with its fitted a0 |
+| the Galaxy's field inside a wide binary and inside the solar system | mond | `modules/external_field.py` and `modules/solar_quadrupole.py`: MOND's external-field effect, which fluid4d answers from its galaxy law since 20:31 PST; both rows fail the Saturn bound |
 | mechanics: Kepler's third law, the Moon test | status-quo | two observables of `modules/history_mechanics.py` (the Newtonian limit) |
 | electromagnetism: aberration, the delay of a signal | status-quo | two observables of `modules/history_em.py` (kinematics of the light cone) |
 | electromagnetism: light in moving water | [fresnel-ether-drag](../fresnel-ether-drag/) | one observable of `modules/moving_media.py` (Fresnel's partial drag) |
@@ -55,32 +56,36 @@ to a relation between sectors that the staple does not have.
 ## Last run, next to fluid4d
 
 `./pe run -t _patchwork --no-probes --no-board -q -j 1` and the same for fluid4d, 2026-12-15 between 20:24
-and 20:30 PST, while evals were still being added: 144 evals were on disk at the end, 100 of them counted;
-the fixture's run covers 140 and fluid4d's 138, and neither row answers any of the evals its run missed
-(the newest; each row declines them). Without probes the flags that need probes are absent. A firm pass is
-a strict PASS that is not marginal. Description length: `harness/complexity.py`, in bits.
+and 20:30 PST, with the evals and the two external-field answers that landed up to 20:32 PST run afterwards
+for both rows. 145 evals were on disk at the end, 100 of them counted; each row has a result for 143 (one of
+the other two has no data on this machine, and the last arrived after the runs and neither row answers its
+observable). Without probes the flags that need probes are absent. A firm pass is a strict PASS that is not
+marginal. Description length: `harness/complexity.py`, in bits.
 
-| | _patchwork 0.2 | fluid4d 0.5 |
+| | _patchwork 0.2 | fluid4d 0.5 (working tree at 20:32 PST) |
 |---|---|---|
-| counted evals answered | 40 | 40 |
+| counted evals answered | 41 | 41 |
 | firm passes on counted evals | 32 | 31 |
 | marginal passes | 3 (sparc-rotation-curves, kmos3d-peak-speed, planck2018-acoustic-scale) | 4 (the same three and kids-lensing-rar) |
-| strict FAIL, TENSION on counted evals | 4 (the Bell and GHZ cells), 1 | 4 (the same), 1 |
-| description length | 117,784 bits | 117,871 bits |
-| of which its own source / borrowed / SDK helpers | 11,872 / 54,368 / 51,488 | 23,864 / 40,648 / 53,288 |
+| strict FAIL, TENSION on counted evals | 5 (the Bell and GHZ cells, Saturn's quadrupole), 1 | 5 (the same), 1 |
+| description length | 123,320 bits | 126,655 bits |
+| of which its own source / borrowed / SDK helpers | 12,168 / 59,608 / 51,488 | 29,640 / 43,656 / 53,288 |
 | parameters and declared charges | 56 bits | 55 + 16 bits |
 
-Firm passes by pack (the two rows are equal except on galaxies): cosmology 6 of 11 counted, dynamics 7 of 8,
+Before fluid4d added its two external-field answers (20:31 PST) and the fixture mond's, the same table read
+40 and 40 answered, 32 and 31 firm passes, 117,784 and 117,871 bits.
+
+Firm passes by pack (the two rows are equal except on galaxies): cosmology 6 of 11 counted, dynamics 7 of 9,
 electromagnetism 2 of 10, gravity 6 of 7, lorentz 7 of 7, mechanics 2 of 4, galaxies 2 of 4 for the fixture
 and 1 of 4 for fluid4d, and none in the atomic, nuclear, particle, quantum, radiation and cross packs.
 
-**What this says.** The staple and fluid4d cover the same cells, pass the same number of them to within
-one, and cost the same to within 0.1 kbit in 118. The one firm pass between them is the weak-lensing cell,
+**What this says.** The staple and fluid4d cover the same cells and pass the same number of them to within
+one; the staple is 3.3 kbit shorter in 125 (it was 0.1 kbit shorter in 118 before the external-field answers). The one firm pass between them is the weak-lensing cell,
 where mond's fitted a0 passes firmly and fluid4d's a0 derived from Lambda passes marginally; fluid4d carries
 one fitted number fewer for it. On this run, then, the board does not distinguish fluid4d from a union of
 published sector theories. Had the fixture borrowed the Fizeau cell from
-the status quo's file it would cost 8 kbit more than fluid4d; that difference is an artefact of which file
-a cell is borrowed from, and is not evidence for fluid4d.
+the status quo's file it would cost about 8.5 kbit more than it does, and so more than fluid4d; a difference
+of that size is an artefact of which file a cell is borrowed from, and is evidence neither for nor against fluid4d.
 
 **What it does not say.** The description length measures this repository's code, not the theories. The
 run is without probes. The fixture contradicts itself (cold dark matter in its cosmology, none in its

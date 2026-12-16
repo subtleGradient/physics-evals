@@ -56,6 +56,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   binary.post_keplerian:
     status: derived
     module: modules/out_of_scope.py
@@ -77,6 +81,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
@@ -149,6 +157,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'

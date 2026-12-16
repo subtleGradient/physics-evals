@@ -18,7 +18,7 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'atomic_beam.magnetic_splitting':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'binary.internal_acceleration_ratio':
+    'binary.orbital_decay_from_masses':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'blackbody.radiation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -27,6 +27,8 @@ REASONS = {
     'cathode_rays.mass_to_charge':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cmb.monopole_spectrum':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'collider.muon_pair_asymmetry':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -51,6 +53,10 @@ REASONS = {
     'cosmo.primordial_helium':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.relativistic_species':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.surface_brightness_matched_pairs':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.time_dilation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -101,8 +107,6 @@ REASONS = {
     'nucleus.separation_energies':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'nucleus.shell_gaps':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'orbit.external_field_quadrupole':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'particle.mass':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',

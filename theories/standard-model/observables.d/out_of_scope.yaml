@@ -12,6 +12,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity'
   binary.post_keplerian:
     status: derived
     module: modules/out_of_scope.py
@@ -83,13 +87,24 @@ observables:
   cosmo.primordial_helium:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model contains no gravity'
+    note: 'out of scope: the weak rates between neutrons and protons are in scope, but how fast the universe expands and
+      cools is gravity, which this row does not contain. The status quo answers with both'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
       energy'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
+      energy'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
+      energy'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark

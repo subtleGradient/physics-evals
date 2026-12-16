@@ -32,6 +32,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'cmb.monopole_spectrum':
         "out of scope: general relativity carries free photons along null geodesics, so a thermal spectrum keeps its form as the universe expands; the form itself, Planck's distribution, is quantum statistics of radiation, which it does not contain (row thermodynamics). The status quo answers with both",
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.muon_pair_asymmetry':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'collider.r_ratio':
@@ -65,10 +67,14 @@ REASONS = {
     'cosmo.hubble_rate':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.primordial_helium':
-        'out of scope: general relativity supplies the gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)',
+        "out of scope: general relativity gives the expansion rate of the hot early universe; the rates that turn neutrons into protons and the fusion of nuclei are the Standard Model's and nuclear physics, which it does not contain. The status quo answers with all of them",
     'cosmo.primordial_spectrum':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.relativistic_species':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.surface_brightness_dimming':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.surface_brightness_matched_pairs':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'decay.lepton_flavour_ratio':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',

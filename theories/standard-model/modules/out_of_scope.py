@@ -8,6 +8,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'binary.orbital_decay':
         'out of scope: the Standard Model contains no gravity',
+    'binary.orbital_decay_from_masses':
+        'out of scope: the Standard Model contains no gravity',
     'binary.post_keplerian':
         'out of scope: the Standard Model contains no gravity',
     'blackbody.radiation':
@@ -37,10 +39,14 @@ REASONS = {
     'cosmo.hubble_rate':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.primordial_helium':
-        'out of scope: the Standard Model contains no gravity',
+        'out of scope: the weak rates between neutrons and protons are in scope, but how fast the universe expands and cools is gravity, which this row does not contain. The status quo answers with both',
     'cosmo.primordial_spectrum':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.relativistic_species':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'cosmo.surface_brightness_matched_pairs':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.time_dilation':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',

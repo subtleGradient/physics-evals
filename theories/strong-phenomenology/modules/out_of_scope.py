@@ -30,6 +30,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.orbital_decay':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'binary.orbital_decay_from_masses':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.post_keplerian':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'blackbody.radiation':
@@ -41,6 +43,8 @@ REASONS = {
     'clock.gravitational_redshift':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cmb.monopole_spectrum':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'collider.muon_pair_asymmetry':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -77,6 +81,10 @@ REASONS = {
     'cosmo.primordial_spectrum':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.relativistic_species':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.surface_brightness_matched_pairs':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.time_dilation':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

@@ -30,6 +30,16 @@ On `time_dilation.py` the lead and the module's author suggested lambda-cdm only
 because `general-relativity` already answers cosmology/cmb-temperature in its own module by the same argument (photons on
 null geodesics of a homogeneous metric, whatever the expansion history), and a part cannot consistently have one and
 decline the other. lambda-cdm contains general-relativity, so it has the cell either way. One line in `relativity()` moves it.
+| `white_dwarf_binaries.py` (`binary.orbital_decay_from_masses`: dynamics/pulsar-white-dwarf-orbital-decay; pk-gravity2b) | `general-relativity` and `lambda-cdm` | Kepler's law and Einstein's quadrupole formula, no dipole radiation. |
+| `surface_brightness.py` (`cosmo.surface_brightness_dimming`: cosmology/tolman-surface-brightness, not counted; pk-decisive) | `lambda-cdm` only | The (1 + z)^4 law is the metric's, but the module needs the angular-size distance of the fitted background (Omega_m), which general-relativity alone does not have. The module looks the cosmology module up by the name the status quo gives it; the generator enters the borrowed module under that name (`also_as`). |
+| `collapse_radiation.py` (`collapse.spontaneous_radiation_counts`: quantum/collapse-radiation-gran-sasso; pk-limits) | `quantum-theory` and `standard-model` | Unitary evolution with no collapse term; a quantum field theory is a quantum theory, so the Standard Model has the cell for the same reason it has the Bell cells. |
+| `nucleosynthesis.py` (`cosmo.primordial_helium`: cross/primordial-helium; pk-cross) | no single part | The Friedmann equation (general relativity), the weak rates (Standard Model) and the law of mass action (thermodynamics) in one calculation. lambda-cdm as cut here is the expansion history and its fitted densities and contains no weak interaction, so it declines too. |
+
+Spot checks after these assignments (no probes, 20:31 PST): general-relativity and lambda-cdm PASS the pulsar-white-dwarf
+decay (0.1 sigma), the Saturn quadrupole (1.0), the short-range law (0.0) and wide-binaries-banik2024 (0.4), and FAIL
+wide-binaries-chae2023 (9.4 sigma, not counted), as the status quo does; lambda-cdm PASSes the Tolman test (2.6 sigma, not
+counted); standard-model PASSes proton decay (0.1) and, with quantum-theory, the collapse-radiation null (2.1); every
+part declines the three no-single-part evals with its own reason.
 
 One change to how reasons are generated came with this. A new eval in one of relativity's own packs (gravity,
 dynamics, lorentz, cosmology, galaxies) that no taken module answers used to be declined with the default reason, "no
@@ -115,6 +125,11 @@ Runs without probes, 20:24 to 20:30 PST, evals still landing (144 on disk at the
 | counted evals answered | 40 | 40 |
 | firm passes | 32 | 31 |
 | description length | 117,784 bits | 117,871 bits |
+
+At 20:31 PST fluid4d gained answers to the wide binaries and to Saturn's quadrupole (MOND's external-field effect from
+its own galaxy law); the fixture now takes mond's two modules for the same cells. Rerun on those evals for both rows
+(20:32 PST): 41 counted evals answered each, firm passes 32 against 31, five strict FAILs each (the four Bell and GHZ
+cells and Saturn), description length 123,320 bits for the fixture against 126,655 for fluid4d.
 
 The one choice that moves the comparison: with the Fizeau cell borrowed from the status quo's `tabletop.py` (fluid4d's
 exact answer, in a file with seven unused answers) the fixture costs 126.0 kbit; with Fresnel's module 117.5. I took
