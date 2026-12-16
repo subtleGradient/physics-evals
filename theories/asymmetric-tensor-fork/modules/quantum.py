@@ -146,3 +146,24 @@ def bell_correlation_scan(inputs, ctx):
     asked = np.asarray(inputs["bias_voltage_v"], dtype=float)
     curves = contrast * linear_correlation(phi[:, None] + rate * asked[None, :])
     return {name: curves[index] for index, name in enumerate(names)}, {"fitted": 5}
+
+
+@observable("ghz.fourth_correlation")
+def ghz_fourth_correlation(inputs, ctx):
+    """Four particles, each measured in one of two bases.  By Q1 each particle arrives with a definite result for
+    either measurement, and by Q3 that result cannot depend on what is measured on the others.  When the asked
+    combination of bases is, particle by particle, the odd one out of the three given combinations, the asked
+    product of results is, event by event, the product of the three given products (every other value appears
+    twice and squares to one): d = a b c.  For numbers +-1, a b c >= a + b + c - 2, so <d> >= <a> + <b> + <c> - 2.
+    The model's statements fix no more than this; the fork answers the end of the allowed interval that lies
+    nearest to a negative result, the most favourable it can give.  This is the relation every local model
+    obeys, and the same answer as theories/local-hidden-variables."""
+    given = inputs["given_bases"].split(",")
+    asked = inputs["asked_basis"]
+    if len(given) != 3 or any(len(bases) != len(asked) for bases in given):
+        raise Abstain("out of scope: the relation needs three given combinations of the asked length")
+    for position, letter in enumerate(asked):
+        letters = [bases[position] for bases in given]
+        if [candidate for candidate in sorted(set(letters)) if letters.count(candidate) % 2 == 1] != [letter]:
+            raise Abstain("out of scope: the asked combination is not the product of the three given ones")
+    return {"correlation": max(-1.0, float(sum(inputs["given_correlations"])) - 2.0)}

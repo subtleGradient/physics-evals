@@ -25,6 +25,7 @@ borrows:
   - modules/nuclear.py
   - modules/particle.py
   - modules/quantum.py
+  - modules/tabletop.py
   status-quo:
   - modules/dynamics.py
   - modules/lorentz.py
@@ -415,6 +416,182 @@ observables:
       and switch position, which is what makes the model local.
 
       '
+    borrows: asymmetric-tensor-fork
+  ghz.fourth_correlation:
+    status: derived
+    stated: false
+    module: modules/stapled.py
+    from:
+    - 'Q1, Q3: each particle arrives with a definite result for either measurement, independent of what is measured on the
+      others'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: 'The relation every local model obeys, <d> >= <a> + <b> + <c> - 2; the fork answers its lower end.  The same answer
+      as theories/local-hidden-variables.
+
+      '
+    borrows: asymmetric-tensor-fork
+  em.propagation_delay:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T1: light is a transverse wave of the medium with speed c'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1849-L1875
+    note: distance / c; the index of air is neglected
+    borrows: asymmetric-tensor-fork
+  em.force_law_exponent:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T2: F = alpha hbar c / r^2 as printed'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1801
+    - the static slip field is divergence-free outside a defect, in a flat background of D = 3 dimensions
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1870
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L107
+    note: 'q = D - 3.  The manuscripts print the inverse square and assert Maxwell''s vacuum pair in 3 + 1 dimensions only;
+      the response to the number of dimensions is ours: Gauss''s law redone in D dimensions, which is the status quo''s calculation
+      applied to the asserted field.
+
+      '
+    borrows: asymmetric-tensor-fork
+  em.light_speed_from_units_ratio:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - T2 (Coulomb's law as printed) with T3 (bodies obey the Lorentz transformation of light)
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
+    note: the ratio of the units is the wave speed; the textbook argument from Coulomb's law and the Lorentz transformation,
+      since the sourced Maxwell equations are not printed
+    borrows: asymmetric-tensor-fork
+  light.annual_aberration:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T3: null result of interferometry by contraction of bodies, so the medium is not carried along'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
+    note: v/c of the Earth's orbit; an inference from the manuscripts' account of the Michelson-Morley result
+    borrows: asymmetric-tensor-fork
+  light.moving_medium_fringe_shift:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T3: matter obeys the Lorentz transformation of light'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
+    note: Fresnel's coefficient with Lorentz's dispersion term, by the addition of velocities; the manuscripts say nothing
+      about light in moving matter
+    borrows: asymmetric-tensor-fork
+  orbit.distance_from_period:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T4: the Newtonian limit F = G M m / r^2'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L652
+    note: Kepler's third law; Newton's answer
+    borrows: asymmetric-tensor-fork
+  gravity.surface_fall_from_orbit:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T4: the Newtonian limit F = G M m / r^2'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L652
+    note: the Moon test; Newton's answer
+    borrows: asymmetric-tensor-fork
+  photon.pair_peaks:
+    status: postulated
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'T5: an electron and a positron cancel into two transverse waves carrying 2 m c^2'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3408-L3410
+    - E = m c^2 taken by the author as a boundary input
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179
+    note: 'The annihilation line, m_e c^2 per wave, is stated (pair cancellation into two waves).  The escape peaks are not:
+      the creation of a pair by a gamma ray in matter is not printed, and ''stated: false'' is for them.  The electron mass
+      is an input.
+
+      '
+    borrows: asymmetric-tensor-fork
+  photoelectric.stopping_potential_difference:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see GAPS.md)'
+    borrows: asymmetric-tensor-fork
+  scattering.scattered_wavelength:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: same reason'
+    borrows: asymmetric-tensor-fork
+  photon.compton_edge:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: same reason'
+    borrows: asymmetric-tensor-fork
+  photon.incoherent_cross_section:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: same reason'
+    borrows: asymmetric-tensor-fork
+  photon.delayed_choice_interferometer:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: same reason'
+    borrows: asymmetric-tensor-fork
+  magnetism.rotation_field:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the electron''s moment is asserted (C#L725-L727); what carries the magnetism of steel is not'
+    borrows: asymmetric-tensor-fork
+  atomic_beam.magnetic_splitting:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: two end states at a measuring boundary are stated (P#L1923); no rule for an atom in a field gradient,
+      no shell structure'
+    borrows: asymmetric-tensor-fork
+  cathode_rays.mass_to_charge:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the electron''s mass and charge are inputs of the model'
+    borrows: asymmetric-tensor-fork
+  blackbody.radiation:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no statistical mechanics of the medium''s modes'
+    borrows: asymmetric-tensor-fork
+  contact.charge_density:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no theory of condensed matter'
+    borrows: asymmetric-tensor-fork
+  contact.charge_sign:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no theory of condensed matter'
+    borrows: asymmetric-tensor-fork
+  gas.sound_speed:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no thermodynamics of a gas of atoms'
+    borrows: asymmetric-tensor-fork
+  gravity.body_mean_density:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: G is an input of the model'
+    borrows: asymmetric-tensor-fork
+  xray.k_alpha:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no statement on atoms with more than two electrons'
     borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated

@@ -39,4 +39,6 @@ def alpha_s_running(inputs, ctx):
 
 @observable("particle.mass")
 def mass(inputs, ctx):
-    raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is excluded by the measured mass, and no other mass is stated")
+    if inputs.get("particle") == "H":
+        raise Abstain("dropped in the fork: the scalar mass v/2 implied by the asserted lambda_EW = 1/8 is excluded by the measured mass")
+    raise Abstain("out of scope: the manuscripts state no mass for this particle that the fork keeps")

@@ -149,20 +149,64 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | quantum/bell-photons-innsbruck-1998 | **own FAIL** 63σ | **D** | The same. (This experiment leaves the detection loophole open; a local model that lets detection depend on the hidden orientation could fit it. The manuscripts give no such rule, and the two later experiments close that loophole.) |
 | quantum/bell-photons-nist-2015 | **own FAIL** 36σ (R ≈ 0.6; any local model has R ≤ 1) | **D** | The same. |
 
-## Packs that landed tonight and are not answered yet
+## Classical electromagnetism and table-top experiments (new pack)
 
-Classical electromagnetism, mechanics, gamma radiation and the new particle evals: rows are added as the fork
-answers or declines each. What to expect, from the manuscripts: the speed of electromagnetic waves, Kepler's
-third law and the inverse-square law follow from the kept statements (A, twins of Maxwell and Newton);
-the photoelectric law, the Compton shift and the escape peaks use E = ħω and E = mc², which the author takes as
-"boundary inputs" (P L1179), with ordinary kinematics (A as assertions, the status quo's physics); the
-gyromagnetic ratio uses the asserted moment μ_B(1 + α/2π) (C L725-727); the black-body constants, the sound
-speed of air, the triboelectric series and every new particle eval are out of scope (**D**).
+"Twin" here means Maxwell's, Lorentz's or Einstein's answer reached from a kept statement of the manuscripts; such a
+cell is declared `same_physics_as` and adds nothing.
 
-## Three numbers
+| eval | state | class | what it would take |
+|---|---|---|---|
+| electromagnetism/hertz-wave-speed-air (not counted) | PASS, twin: delay = distance/c | A | Nothing. |
+| electromagnetism/inverse-square-cavendish-1773, inverse-square-maxwell-1879 | PASS, twin: q = D − 3 | A | The manuscripts print αħc/r² and assert Maxwell's vacuum pair in 3 + 1 dimensions; the response to the number of dimensions is Gauss's law redone here. **B** to make it the medium's own: target: the static field of a defect from the medium's equations with sources, ∂_μ A^{μν} = J^ν with J the defect's current. The printed field equation cannot supply it (it vanishes on any A with dA = 0). |
+| electromagnetism/units-ratio-light-speed | PASS, twin | A | The textbook argument from Coulomb's law and the Lorentz transformation; the sourced Maxwell equations are not printed. **B** as above. |
+| electromagnetism/stellar-aberration-1729 | PASS, twin (inference: the medium is not carried along) | A | Nothing more; the manuscripts' account of the Michelson–Morley result (contraction, P L2240) implies a medium at rest. |
+| electromagnetism/fizeau-drag-1886 | PASS, twin (inference from the asserted Lorentz transformation of matter) | A as inference; **B** open | Target: the phase speed of the transverse wave in a medium loaded with moving defects, from the medium's own equations: c/n + w(1 − 1/n² − (λ/n)dn/dλ). Nothing printed gives the index of water, moving or not. |
+| electromagnetism/photoelectric-millikan-1916 | out of scope | **needs the author**, then **C → D** | The manuscripts describe light as a continuous transverse wave (C L3505) and take E = ħω as an input for a defect's own oscillation (P L1179). They do not say how light and one electron exchange energy. In portions ħω: Einstein's postulate, NEW to the model and an import of the quantum; the answer is then the status quo's. Continuously: the classical-wave answer (no linear law), which fails. |
+| electromagnetism/compton-shift-1923 | out of scope | **needs the author**, then **C → D** | The same, with momentum ħk for the portion and a relativistic recoil. A continuous wave gives no shift and fails. |
+| electromagnetism/gyromagnetic-barnett-1915 | out of scope | **C** | The manuscripts assert the moment μ_B(1 + α/2π) (C L725-727). Missing: the angular momentum of the electron defect (ħ/2 is not derived; the Dirac entry is in the roadmap section, P L2263) and what carries the magnetism of iron. A circulating charged fluid whose charge and mass are distributed alike gives e/2m and fails by a factor two. |
+| electromagnetism/stern-gerlach-1922 | out of scope | **C** | The manuscripts give two end states for a defect at a measuring boundary (P L1923). Missing: the rule for an atom in a field gradient, and a shell structure that says which electrons of silver count. |
+| electromagnetism/cathode-rays-thomson-1897 | out of scope: m_e and e are inputs | **C** | A NEW postulate that fixes the electron's mass or charge from the medium. |
+| electromagnetism/blackbody-radiation-constants (not counted) | out of scope | **D** | Quantised modes (Planck's postulate) and statistical mechanics. A continuous medium with equipartition gives Rayleigh and Jeans's law and fails. |
+| electromagnetism/triboelectric-series-polymers, triboelectric-sign-inorganic | out of scope | **D** | A theory of condensed matter. |
+
+## Mechanics (new pack)
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| mechanics/principia-third-law | PASS, twin of Newton (from the printed Newtonian limit, P L652) | A | Nothing. |
+| mechanics/moon-test | PASS, twin of Newton | A | Nothing. |
+| mechanics/cavendish-earth-density-1798 | out of scope: G is an input | **C** | The eval forbids G. The manuscripts call c⁴/G invariant and define the medium's density from G (P L287, L294); nothing yields G from the medium without G, c⁴/G or the Planck length as input. A NEW postulate fixing the medium's density independently would make this the first place the model's gravity could be checked in strength. |
+| mechanics/sound-speed-air | out of scope | **D** | Thermodynamics of a gas of atoms. |
+
+## Gamma radiation (new pack)
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| radiation/pair-escape-peaks-hpge | PASS, twin: the annihilation line is stated (C L3408-3410: two waves carrying 2mc²); the escape peaks are an inference (pair creation by a gamma ray is not printed) | A as stated and inferred | Nothing more for the line positions. |
+| radiation/compton-edge-hpge, compton-cross-section-xcom | out of scope | **needs the author**, then **C → D** | As for the Compton shift. |
+| radiation/k-alpha-x-ray-lines | out of scope | **D** | Many-electron atoms: screening and, for the doublet, spin-orbit coupling. |
+
+## Quantum foundations, the other two evals
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| quantum/ghz-four-photons-2003 | **own FAIL**, 100σ: a local model's fourth correlation has the opposite sign to the measured one; identical to local-hidden-variables | **D** | As for the Bell tests. |
+| quantum/delayed-choice-single-photon-2006 | out of scope | **needs the author**, then **C → D** | A continuous wave divides at a beam splitter and both detectors can fire together (anticorrelation 1, which fails); indivisible portions give 0. The manuscripts do not say which. |
+
+## Particle evals added tonight
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| particle/alpha-s-jets, colour-factors, three-jet-rate-energy, parton-sums, regge-trajectories, glueball-candidates | out of scope | **D** | Quantum chromodynamics. |
+| particle/muon-decay-parameters, lepton-universality | out of scope | **D** | The electroweak theory. |
+| particle/muon-anomaly | out of scope: the manuscripts state the anomaly of the electron only | **D** | Quantum electrodynamics and the hadronic vacuum polarization. |
+
+## Three numbers, and a fourth
 
 Filled in after each run, in the changelog of [README.md](README.md): firm passes that are the fork's own
-derivations, firm passes that are imported, and evals where the model's own answer fails.
+derivations where the status quo has none (the only ones that would be progress); firm passes that are imported
+(none since 0.2); evals where the model's own answer fails; and, as a bucket of its own, passes that are identical
+to Newton's, Maxwell's, Einstein's or MOND's answer by a kept or asserted statement, which show consistency and
+add nothing.
 
-Last run: dynamics, lorentz, gravity and quantum packs and cosmology/cmb-temperature, version 0.2, without probes, 2026-12-15;
-the other packs as on the final board of the second session.
+Last run: every pack, version 0.2, without probes, 2026-12-15 (the lead's full run with probes is the board).

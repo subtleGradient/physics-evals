@@ -39,3 +39,14 @@ observables:
       The linear correlation against the bias voltage; the orientations at zero bias, the rotation per volt and the
       contrast (five numbers) are taken from the calibration rows, with the four phases constrained to one
       orientation per station and switch position, which is what makes the model local.
+  ghz.fourth_correlation:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "Q1, Q3: each particle arrives with a definite result for either measurement, independent of what is measured on the others"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1926
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: >
+      The relation every local model obeys, <d> >= <a> + <b> + <c> - 2; the fork answers its lower end.  The same
+      answer as theories/local-hidden-variables.

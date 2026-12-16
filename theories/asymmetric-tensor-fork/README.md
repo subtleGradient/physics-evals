@@ -358,6 +358,40 @@ the model reproduces the quantum correlations is declared as `entanglement: deni
 because what it denies is that the correlations need anything beyond a classical field. To pass these evals the
 model would need either an influence faster than light, which it forbids, or settings that are not free.
 
+## The packs added in the third session
+
+Runs without probes, 2026-12-15. "Twin" means the answer is Newton's, Maxwell's, Lorentz's or Einstein's, reached
+from a statement the manuscripts make; it is declared `same_physics_as` and adds nothing. What each out-of-scope
+row would take is in [GAPS.md](GAPS.md).
+
+| eval | the fork | how |
+|---|---|---|
+| quantum/bell-atoms-munich-2016 | FAIL 72% (5.7σ) | own: local model (section above) |
+| quantum/bell-photons-innsbruck-1998 | FAIL 53% (63σ) | own: local model |
+| quantum/bell-photons-nist-2015 | FAIL 21% (36σ) | own: local model |
+| quantum/ghz-four-photons-2003 | FAIL (100σ) | own: a local model's fourth correlation; identical to `local-hidden-variables` |
+| quantum/delayed-choice-single-photon-2006 | — | out of scope: the manuscripts do not say whether light is absorbed in indivisible portions |
+| electromagnetism/hertz-wave-speed-air (not counted) | PASS 100% | twin: delay = distance/c |
+| electromagnetism/inverse-square-cavendish-1773, inverse-square-maxwell-1879 | PASS 100% | twin: q = D − 3 (the printed inverse square; the response to the number of dimensions is Gauss's law redone here) |
+| electromagnetism/units-ratio-light-speed | PASS 94% | twin, implied: Coulomb's law with the Lorentz transformation |
+| electromagnetism/stellar-aberration-1729 | PASS 99% | twin, implied: the medium is not carried along |
+| electromagnetism/fizeau-drag-1886 | PASS 100% | twin, implied: matter obeys the Lorentz transformation of light |
+| electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: light quanta are not in the manuscripts (needs the author) |
+| electromagnetism/gyromagnetic-barnett-1915, stern-gerlach-1922, cathode-rays-thomson-1897 | — | out of scope: the electron's moment is asserted, its angular momentum and the atom's shells are not; m_e and e are inputs |
+| electromagnetism/blackbody-radiation-constants, triboelectric-series-polymers, triboelectric-sign-inorganic | — | out of scope |
+| mechanics/principia-third-law | PASS 99% | twin of Newton, from the printed Newtonian limit |
+| mechanics/moon-test | PASS 100% | twin of Newton |
+| mechanics/cavendish-earth-density-1798, sound-speed-air | — | out of scope: G is an input; no thermodynamics of a gas |
+| radiation/pair-escape-peaks-hpge | PASS 100% | twin: the annihilation line is stated (two waves carrying 2mc²); the escape peaks are implied |
+| radiation/compton-edge-hpge, compton-cross-section-xcom, k-alpha-x-ray-lines | — | out of scope |
+| particle/* added tonight (jets, colour factors, Michel parameters, lepton universality, the muon anomaly, parton sums, Regge trajectories, glueballs) | — | out of scope |
+
+What the new packs show about the model. The one place where tonight's evals ask a medium model something only
+it can answer is the Bell and GHZ tests, and there its own answer fails. Everywhere else it either repeats
+Newton and Maxwell from statements it keeps, or is silent because the manuscripts never say how light and
+matter exchange energy. The inverse-square evals ask why a field spreads in three dimensions: the model's answer
+is that its background is three-dimensional and flat, which is an assumption, not an explanation.
+
 ## Cost
 
 From the last run with probes **of version 0.1** (the original's numbers are from the final run of the second session's board). Version 0.2 borrows nothing, so its borrowed bits are zero; its own numbers will be in the board of the next full run, which the lead makes.
@@ -404,6 +438,8 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | | gravity/gyroscope-precession (frame dragging) | PASS (borrowed rate) → PASS (the rate from the 0i component of the author's eq. 29; same physics as the status quo) |
 | The inference T(z) = T0 is withdrawn (its premise, a static medium, contradicts the manuscripts); T0(1+z) is not claimed (reviewer's ruling) | cosmology/cmb-temperature | FAIL 46%, 53σ → out of scope |
 | The Bell tests are answered with the model's own local numbers | quantum/bell-atoms-munich-2016, bell-photons-innsbruck-1998, bell-photons-nist-2015 | (new evals) → **FAIL** 5.7σ, 63σ, 36σ |
+| The GHZ test is answered as a local model | quantum/ghz-four-photons-2003 | (new eval) → **FAIL** 100σ |
+| The new electromagnetism, mechanics and radiation evals are answered where a kept statement gives Newton's or Maxwell's answer, and declared out of scope with a reason elsewhere | electromagnetism (6 of 14 answered), mechanics (2 of 4), radiation (1 of 4) | (new evals) → 9 PASS, all twins, nothing added; the rest out of scope |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; GAPS.md; derivations/FIELD_EQUATION.md | none | |
 
@@ -411,12 +447,25 @@ What was found while doing it (details above): the author's field equation conta
 printed symmetric part cannot radiate under it; his scalar wave radiates a sixth of Einstein's power; the
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms.
 
-Three numbers, on the counted evals answered by this row. Firm passes that are the fork's own derivations and
-that the status quo lacks: **0**. Firm passes that are imported: **0** in this row (in 0.1: six borrowed counted cells, the polarization answer
-and the frame-dragging rate; they are in the plus-gr row). Evals where the model's own answer fails: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
-ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves and the three Bell
-tests: **10** counted (the last five are new in 0.2), besides the uncounted BAO and ion evals and PR-002 off
-the board.
+Four numbers, on the 83 counted evals of the board as it stood at 19:45 PST (run of this row alone, without
+probes; the lead's full run is the reference):
+
+- **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
+  the distance ladder; K was fitted by the author to those data, so it is in-sample and could not have failed.)
+- **Firm passes that are imported: 0** in this row (in 0.1: six borrowed counted cells, the polarization
+  answer and the frame-dragging rate; they are in the plus-gr row).
+- **Evals where the model's own answer fails: 11**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
+  ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
+  tests and the GHZ test (the last six are new in 0.2). Besides these: one TENSION (DES nodes), two partial
+  answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, and PR-002 off the
+  board.
+- **Firm passes that are identical to Newton's, Maxwell's, Lorentz's or Einstein's answer by a kept or asserted
+  statement: 23 of the 24 firm passes** (the static line element: 6; null tests and kinematics: 5; the new
+  electromagnetism, mechanics and radiation evals: 7; G constant, the wave speed, the solar-system excess, the
+  chronometers, the strong-lensing ratio). They show that the model does not contradict those measurements.
+  None is a result of the medium. The 24th is the in-sample distance ladder. Two more passes are marginal
+  (rotation curves, the lensing relation) and are MOND's with a computed a0.
+- Out of scope: 43.
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.
