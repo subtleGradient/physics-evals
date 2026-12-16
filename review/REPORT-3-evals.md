@@ -297,7 +297,7 @@ nuclear/excitation-energies. One of 59 cases; nobody answers gamma-lines.
 
 ## Batch 6 (20:18 to 20:30 PST)
 
-### 21. thermal/hist-latent-heat-steam is counted on a choice its error model leaves out. OPEN (sent 20:23, before its README existed)
+### 21. thermal/hist-latent-heat-steam was counted on a choice its error model leaves out. FIXED (not counted when committed)
 
 eval.yaml, theory_laden, second item: the book does not say in which calorie Regnault's 536 is given; with
 Joule's other printed value (422e5 erg in place of 419e5) "the predicted slope rises by 0.7 per cent, which is
@@ -329,3 +329,32 @@ All three counted mechanics evals are "selected" for the status quo: N = 0 (+3).
   advances with their fitted central values from Table II of arXiv:1702.04358, in place of the same
   half-widths centred on zero. This is the repair of finding 17 done properly. The half-widths are intervals
   of a degraded fit read as standard deviations, and the eval says so.
+
+## Batch 7 (20:30 to 20:40 PST)
+
+### 23. The thermal pack reaches three counted evals by asking one relation twice. OPEN (sent 20:38; the lead's call)
+
+thermal/hist-ion-diffusion-charge (pk-eras2, counted) is the third counted thermal eval, so the pack enters
+the means. Its data are sound: the twenty quotients of Thomson's p.77 (read by me on the page image, 20 of 20,
+with NE = 1.22e10 and the printed mean 1.24e10), four gases as the replicates, 6.3 %. But it asks the relation
+of thermal/hist-brownian-charge-per-mol (drift over diffusion equals charge over kT), as its own eval.yaml
+says, and in both the status quo's answer is the single input returned unchanged (chi-squared 0.12 and 0.001).
+All three counted thermal evals are "selected" for the status quo and no other row answers them. A pack made
+of "Planck's constants give e" and one relation asked twice would weigh in every mean over packs like
+cosmology or dynamics. Proposed: count one of the two, show the other, and let the pack stay a preview until
+it has three counted evals that ask three different things; or write the opposite rule down on the page.
+
+### Counted, read, fine
+
+- thermal/hist-brownian-charge-per-mol: nine drops with the book's weights; any row that returns its input
+  passes, which the README should say as electromagnetism/hist-light-speed-from-units does.
+- quantum/millikan-charge-quantization: thirteen charges of one drop against the unit from captures; the
+  choice of scale (mean square against its root) is declared and the continuous-charge row fails on both.
+  One drop, chosen by Millikan, and the README says so.
+- Both have red commits separate from the green ones.
+
+### Not counted, read, fine
+
+quantum/hom-quantum-dot, quantum/bell-innsbruck-raw (the rule for which run has which setting was rewritten
+after a first look, and the README says so), mechanics/hist-pendulum-collisions, mechanics/pipe-friction-oregon,
+thermal/hist-mechanical-equivalent, thermal/hist-steam-specific-heat.
