@@ -15,7 +15,7 @@ summary: >
   MOND's with a0 computed from the Hubble radius), reduced mass in the atom, one BAO
   distance.  Dropped: the strong-coupling and Higgs formulas.  What general relativity
   would add if stapled in is the separate row asymmetric-tensor-fork-plus-gr.
-  See README.md and GAPS.md.
+  See README.md and docs/GAPS.md.
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -42,11 +42,18 @@ claims:
         construction does not gravitate (stress is counted as the deviation from the unloaded state, P L233, L270)
       share_of_energy_budget: null
     - name: >
+        a vacuum term: "the epoch-dependent cosmological parameter" Lambda = 2/R_h^2 (P L294-L317), which with
+        H0 = c/R_h is two thirds of the critical density.  Under the author's own field equation the printed
+        cosmological metric needs more, the full critical density with pressure minus its energy density
+        (derivations/FIELD_EQUATION.md, Result 5).  The share given is the author's own figure.
+      share_of_energy_budget: 0.67
+    - name: >
         detached wakes: lensing structures of the medium that have left their baryons, invoked for the Bullet Cluster
         (P L2294); the fork has no calculation of them and no eval here asks for one
       share_of_energy_budget: null
   unseen_note: >
-    No dark matter (P L1605, Sec. 11) and no dark energy (CLE L229-L238).  The acoustic peaks of the microwave background are not
+    No dark matter (P L1605, Sec. 11) and no accelerated expansion (CLE L229-L238); but a vacuum term is printed
+    (above), so "no dark energy" means no acceleration, not no unseen source.  The acoustic peaks of the microwave background are not
     addressed: with R_h = c t the sound horizon diverges and the manuscripts use the background only as a backlight
     (CLE L277).  Clusters are not addressed beyond the wake sentence.  The share is null because the medium's own
     rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120

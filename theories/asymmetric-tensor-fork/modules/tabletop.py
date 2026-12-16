@@ -19,7 +19,7 @@ as a continuous transverse wave (C#L3505) and take E = hbar omega as an input fo
 (P#L1179).  If the exchange is in portions hbar omega with momentum hbar k (Einstein's postulate, which would be an
 import of the quantum), the photoelectric law, the Compton shift and the anticorrelation at a beam splitter follow
 as in the status quo; if it is continuous, the answers are those of theories/classical-wave-light, which fail.
-The choice is the author's (GAPS.md, class 'needs the author').
+The choice is the author's (docs/GAPS.md, class 'needs the author').
 """
 import math
 

@@ -10,7 +10,7 @@ formulas are repaired with the smallest changes that leave it recognisably the s
 **Since version 0.2 this row carries the model's own answers only, pass or fail.** Nothing is borrowed from
 another theory. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
-[GAPS.md](GAPS.md) lists every eval on the board with what it would take to pass it;
+[docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
 
@@ -258,9 +258,15 @@ with redshift, fails (PR-002, below).
   at 9σ. Under the other printed dynamics there is no wave at all. Passing either needs two transverse-traceless
   modes, which the printed tensor does not have; with them, the author's eq. 29 is general relativity.
 - **The unification itself.** The field equation contains no electromagnetism (it vanishes identically on any
-  field strength that obeys the author's own Bianchi identity), and the expansion law is not shown to be a
-  solution of any of the three printed dynamics. Gravity, electromagnetism and cosmology are held side by
-  side, not unified.
+  field strength that obeys the author's own Bianchi identity). Gravity, electromagnetism and cosmology are held
+  side by side, not unified.
+- **The expansion law needs an unseen source.** Put into the author's own eq. 32, the printed cosmological
+  metric requires the full critical density around the observer with radial pressure equal to minus the energy
+  density at every radius (de Sitter with Λ = 3/K² at the origin, thinning outward: 0.41 of the critical
+  density at z = 1), and visible matter does not enter it at all
+  ([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), Result 5). The manuscripts print a vacuum
+  term, Λ = 2/R_h², which is two thirds of that. So "no dark energy" in this model means "no acceleration", not
+  "no unseen ingredient"; the manifest's claims block lists the vacuum term with the author's own share, 0.67.
 - **The printed tensor is too small for the printed equation.** Eq. 29 is ten equations; the symmetric part has
   four functions. The 00 and 0i components can be satisfied; the rest cannot for moving sources.
 - **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
@@ -286,7 +292,7 @@ with redshift, fails (PR-002, below).
   Lamb shift are out of scope; the 9/160 term in the helium closure is asserted.
 - **The electron anomaly** FAILS.
 - **Asserted nulls.** The isotropy of light, the universality of free fall, the isotropy of the electron's inertia
-  and the constancy of G are the author's assertions. None is derived from the medium; GAPS.md states, for each, the equation that a derivation would
+  and the constancy of G are the author's assertions. None is derived from the medium; docs/GAPS.md states, for each, the equation that a derivation would
   have to produce.
 - **Out of scope**: nuclei, hadrons, cross sections, decay rates, the W mass, α and m_p/m_e, the CMB acoustic
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
@@ -362,7 +368,7 @@ model would need either an influence faster than light, which it forbids, or set
 
 Runs without probes, 2026-12-15. "Twin" means the answer is Newton's, Maxwell's, Lorentz's or Einstein's, reached
 from a statement the manuscripts make; it is declared `same_physics_as` and adds nothing. What each out-of-scope
-row would take is in [GAPS.md](GAPS.md).
+row would take is in [docs/GAPS.md](docs/GAPS.md).
 
 | eval | the fork | how |
 |---|---|---|
@@ -441,11 +447,13 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | The GHZ test is answered as a local model | quantum/ghz-four-photons-2003 | (new eval) → **FAIL** 100σ |
 | The new electromagnetism, mechanics and radiation evals are answered where a kept statement gives Newton's or Maxwell's answer, and declared out of scope with a reason elsewhere | electromagnetism (6 of 14 answered), mechanics (2 of 4), radiation (1 of 4) | (new evals) → 9 PASS, all twins, nothing added; the rest out of scope |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
-| `claims:` block in the manifest; GAPS.md; derivations/FIELD_EQUATION.md | none | |
+| `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
+| What source the printed cosmological metric needs under the author's eq. 32 (Result 5); the vacuum term Λ = 2/R_h² declared under `unseen` with share 0.67 | none | |
 
 What was found while doing it (details above): the author's field equation contains no electromagnetism; his
 printed symmetric part cannot radiate under it; his scalar wave radiates a sixth of Einstein's power; the
-manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms.
+manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
+under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
 Four numbers, on the 83 counted evals of the board as it stood at 19:45 PST (run of this row alone, without
 probes; the lead's full run is the reference):

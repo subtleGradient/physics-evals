@@ -34,3 +34,19 @@ C. The other printed dynamics: the scalar ('longitudinal') wave of P#L773-L830, 
    The source is taken to be the conserved rest-mass density.  If the source is the energy density instead,
    the monopole M(t) varies at order e v^2/c^2 and adds to the quadrupole term for eccentric orbits; the
    manuscripts do not fix this, so only the circular limit, P_scalar = P_GR / 6, is unambiguous.
+
+D. What source the printed cosmological metric needs under the author's eq. (32)
+------------------------------------------------------------------------------
+   T^t_t = -rho c^2, T^r_r = p_r, T^theta_theta = p_t, in units of the critical density 3 c^2 / (8 pi G K^2), x = r/K:
+   p_r + rho c^2 = 0  (exactly: the radial pressure is minus the energy density at every r)
+   rho / rho_crit at x -> 0: 1    p_t / (rho_crit c^2) at x -> 0: -1    (de Sitter with Lambda = 3/K^2; the manuscripts print Lambda = 2/R_h^2, P#L309)
+   series: rho/rho_crit = 1 - 4*x/3 + 35*x**2/36 + O(x**3)
+   z = 0.1  (x = ln(1+z) = 0.095):  rho/rho_crit =  0.881   p_t/(rho_crit c^2) =  -0.826
+   z = 0.5  (x = ln(1+z) = 0.405):  rho/rho_crit =  0.591   p_t/(rho_crit c^2) =  -0.439
+   z = 1.0  (x = ln(1+z) = 0.693):  rho/rho_crit =  0.414   p_t/(rho_crit c^2) =  -0.240
+   z = 2.0  (x = ln(1+z) = 1.099):  rho/rho_crit =  0.258   p_t/(rho_crit c^2) =  -0.098
+   => taken literally as the model's symmetric part, the printed static metric needs a source of the full critical
+      density around the observer, with pressure minus its energy density: a vacuum-energy-like medium centred
+      on us and thinning with distance.  Visible matter does not appear in it at all.
+      (If the static metric is only a map of the light cone of the linear expansion R_h = c t, CLE L117-L135,
+      Friedmann's equations for a ~ t need rho + 3p/c^2 = 0 and, if space is flat, rho = rho_crit as well.)

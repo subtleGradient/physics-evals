@@ -157,3 +157,43 @@ print("""   (Peters' f(e) is typed from memory and is reproduced by the orbit av
    The source is taken to be the conserved rest-mass density.  If the source is the energy density instead,
    the monopole M(t) varies at order e v^2/c^2 and adds to the quadrupole term for eccentric orbits; the
    manuscripts do not fix this, so only the circular limit, P_scalar = P_GR / 6, is unambiguous.""")
+
+print()
+print("D. What source the printed cosmological metric needs under the author's eq. (32)")
+print("-" * 78)
+# ds^2 = -f c^2 dt^2 + dr^2 / f + r^2 dOmega^2 with f = alpha_s^2 = 1 - v0^2/c^2, v0 = c (1 - exp(-r/K))   (Cheat Sheet L971, L1001, L1016)
+r, Kc = sp.symbols("r K", positive=True)
+tt, th, ph = sp.symbols("t theta phi")
+f = 1 - (1 - sp.exp(-r / Kc)) ** 2
+coords = (tt, r, th, ph)
+metric = sp.diag(-f, 1 / f, r ** 2, r ** 2 * sp.sin(th) ** 2)           # c = 1
+inverse = metric.inv()
+christoffel = [[[sum(inverse[a, d] * (sp.diff(metric[d, b], coords[c_]) + sp.diff(metric[d, c_], coords[b]) - sp.diff(metric[b, c_], coords[d]))
+                     for d in IDX) / 2 for c_ in IDX] for b in IDX] for a in IDX]
+ricci = sp.zeros(4, 4)
+for b in IDX:
+    for c_ in IDX:
+        ricci[b, c_] = sum(sp.diff(christoffel[a][b][c_], coords[a]) - sp.diff(christoffel[a][b][a], coords[c_])
+                           + sum(christoffel[a][a][d] * christoffel[d][b][c_] - christoffel[a][c_][d] * christoffel[d][b][a] for d in IDX)
+                           for a in IDX)
+scalar = sum(inverse[a, a] * ricci[a, a] for a in IDX)
+mixed = [sp.simplify(inverse[a, a] * (ricci[a, a] - metric[a, a] * scalar / 2)) for a in IDX]          # G^a_a, no sum
+x = sp.Symbol("x", positive=True)
+critical = 3 / Kc ** 2                                                    # 8 pi G rho_crit / c^2 with H0 = c/K
+density = sp.simplify((-mixed[0] / critical).subs(r, x * Kc))
+radial = sp.simplify((mixed[1] / critical).subs(r, x * Kc))
+tangential = sp.simplify((mixed[2] / critical).subs(r, x * Kc))
+print("   T^t_t = -rho c^2, T^r_r = p_r, T^theta_theta = p_t, in units of the critical density 3 c^2 / (8 pi G K^2), x = r/K:")
+print("   p_r + rho c^2 =", sp.simplify(radial + density), " (exactly: the radial pressure is minus the energy density at every r)")
+print("   rho / rho_crit at x -> 0:", sp.limit(density, x, 0), "   p_t / (rho_crit c^2) at x -> 0:", sp.limit(tangential, x, 0),
+      "   (de Sitter with Lambda = 3/K^2; the manuscripts print Lambda = 2/R_h^2, P#L309)")
+print("   series: rho/rho_crit =", sp.series(density, x, 0, 3))
+for redshift in (0.1, 0.5, 1.0, 2.0):
+    point = float(sp.log(1 + redshift))
+    print(f"   z = {redshift:3.1f}  (x = ln(1+z) = {point:5.3f}):  rho/rho_crit = {float(density.subs(x, point)):6.3f}   p_t/(rho_crit c^2) = {float(tangential.subs(x, point)):7.3f}")
+print("""   => taken literally as the model's symmetric part, the printed static metric needs a source of the full critical
+      density around the observer, with pressure minus its energy density: a vacuum-energy-like medium centred
+      on us and thinning with distance.  Visible matter does not appear in it at all.
+      (If the static metric is only a map of the light cone of the linear expansion R_h = c t, CLE L117-L135,
+      Friedmann's equations for a ~ t need rho + 3p/c^2 = 0 and, if space is flat, rho = rho_crit as well.)""")
+

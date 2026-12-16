@@ -6,7 +6,7 @@ It is kept current; the state column is the last run named at the bottom.
 
 **Rule of the row since 0.2 (lead's ruling, 2026-12-15):** this row carries the model's own answers only, pass
 or fail. What general relativity would add if it were stapled in is a second row,
-[asymmetric-tensor-fork-plus-gr](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
+[asymmetric-tensor-fork-plus-gr](../../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 
 ## The four classes
 
@@ -24,8 +24,8 @@ P, C and CLE are the Preprint, the Cheat Sheet and the lensing paper at commit 1
 
 ## What the manuscripts give as dynamics (the ground for every class below)
 
-Worked out in [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), checked by
-[derivations/linearised_field_equation.py](derivations/linearised_field_equation.py).
+Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md), checked by
+[derivations/linearised_field_equation.py](../derivations/linearised_field_equation.py).
 
 | printed statement | what it is | what follows at linear order |
 |---|---|---|
@@ -203,7 +203,7 @@ cell is declared `same_physics_as` and adds nothing.
 
 ## Three numbers, and a fourth
 
-Filled in after each run, in the changelog of [README.md](README.md): firm passes that are the fork's own
+Filled in after each run, in the changelog of [README.md](../README.md): firm passes that are the fork's own
 derivations where the status quo has none (the only ones that would be progress); firm passes that are imported
 (none since 0.2); evals where the model's own answer fails; and, as a bucket of its own, passes that are identical
 to Newton's, Maxwell's, Einstein's or MOND's answer by a kept or asserted statement, which show consistency and

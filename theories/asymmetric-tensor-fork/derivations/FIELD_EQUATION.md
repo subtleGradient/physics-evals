@@ -7,7 +7,7 @@ follows from it? Every step is either a quotation with a line number or a line o
 `AsymmetricTensor/Asymmetric Tensor Preprint.tex` at commit 1e07bee; permalink base
 https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex
 
-Nothing here is measured or fitted. Three results are recalled from the literature and marked "from memory".
+Nothing here is measured or fitted. Results recalled from the literature are marked "from memory".
 
 ## 1. What is printed
 
@@ -146,7 +146,32 @@ Choices made here and not fixed by the manuscripts, all declared in the manifest
   is the longitudinal wave. Under (c) with the printed tensor the answer is no radiation at all (Result 2).
   Both fail; the choice was made knowing the data and is charged one bit.
 
-## 5. What this means for the row
+## 5. The cosmological metric under the same equation
+
+The fork keeps the author's expansion law as the static metric he prints for it,
+ds² = −α_s² c²dt² + dr²/α_s² + r²dΩ² with α_s² = 1 − v0²/c² and v0 = c(1 − e^(−r/K))
+(Cheat Sheet L971, L1001, L1016). Version 0.1 said it had not been shown to be a solution of any field equation
+with any source. Under the author's own eq. (32) the source it needs can simply be read off (script, D):
+
+> **Result 5.** For this metric T^r_r = T^t_t exactly: the radial pressure is minus the energy density at every
+> radius. Around the observer the density is the critical density 3c²/(8πGK²), with isotropic pressure −ρc²
+> (de Sitter, Λ = 3/K²), and it thins outward: ρ/ρ_crit = 1 − (4/3)(r/K) + …, 0.59 at z = 0.5, 0.41 at z = 1,
+> 0.26 at z = 2.
+
+So, taken literally, the model's cosmology is not empty of unseen ingredients: under its own field equation it
+needs a vacuum-energy-like source of the full critical density, centred on the observer. Visible matter does
+not enter the metric at all. The manuscripts do print a vacuum term, Λ = 2/R_h² (P L309), "the epoch-dependent
+cosmological parameter"; that is two thirds of the critical density, and the metric needs three thirds at the
+origin, so the two printed statements do not agree with each other through eq. (32).
+
+The author calls the static metric an "effective static mapping" of a linearly expanding background, R_h = ct
+(CLE L117-L135), not a literal static spacetime. Read that way the conclusion is the same in kind: in
+Friedmann's equations a ∝ t needs ρ + 3p/c² = 0 (the "w = −1/3" the lensing paper names, CLE L118), and with
+flat space the total density is again the critical one, of which visible matter is a few percent. Either way
+the claim "no dark energy" means "no acceleration", not "no unseen source": the manifest's claims block lists
+the source under `unseen`.
+
+## 6. What this means for the row
 
 | question | the model's own answer | where it is scored |
 |---|---|---|
@@ -156,3 +181,4 @@ Choices made here and not fixed by the manuscripts, all declared in the manifest
 | Frame dragging | The 0i component of (c) on the printed S_0i is Einstein's linear equation: the Lense-Thirring rate. | gravity/gyroscope-precession, marked same_physics_as |
 | Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
 | What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
+| What does the expansion law need as a source? | The critical density with p_r = −ρc² (Result 5); the printed Λ = 2/R_h² is two thirds of it. | not an eval; declared under `claims: unseen` |

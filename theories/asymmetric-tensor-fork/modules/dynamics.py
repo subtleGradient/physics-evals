@@ -152,7 +152,7 @@ def self_gravity(inputs, ctx):
     """Not answered.  "Gravity accelerates all topological defects identically regardless of mass or velocity"
     (P#L573) is the weak equivalence principle for test bodies.  The Nordtvedt test asks whether gravitational
     binding energy falls like other mass, and nothing in the manuscripts says so; the linear scalar equation
-    cannot decide it (GAPS.md).  The original row abstains with the same reason."""
+    cannot decide it (docs/GAPS.md).  The original row abstains with the same reason."""
     raise Abstain("out of scope: the weak equivalence principle is asserted for defects; nothing is said about gravitational self-energy")
 
 

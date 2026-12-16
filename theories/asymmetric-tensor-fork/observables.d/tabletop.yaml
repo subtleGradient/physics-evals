@@ -63,7 +63,7 @@ observables:
       The annihilation line, m_e c^2 per wave, is stated (pair cancellation into two waves).  The escape peaks are
       not: the creation of a pair by a gamma ray in matter is not printed, and 'stated: false' is for them.  The
       electron mass is an input.
-  photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see GAPS.md)"}
+  photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts do not say how light and one electron exchange energy (needs the author; see docs/GAPS.md)"}
   scattering.scattered_wavelength: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
   photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
   photon.incoherent_cross_section: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason"}
