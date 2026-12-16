@@ -1,0 +1,36 @@
+name: cosmic-fabric
+version: "0.1"
+kind: continuum
+summary: >
+  Tenev and Horstemeyer's "cosmic fabric" (arXiv:1603.07655v9, Int. J. Mod. Phys. D): physical space is the
+  mid-hypersurface of an elastic hyperplate with a small thickness along a fourth spatial dimension;
+  matter acts as inclusions that stretch and bend it; proper time runs at a rate proportional to the
+  shear-wave speed.  For small strains and nearly static fields the plate's Lagrangian outside inclusions
+  has the form of the Einstein-Hilbert Lagrangian, so the model is by its authors' statement an analogy of
+  linearized general relativity, and the three first-order static tests are general relativity's:
+  borrowed.  Its statements about waves are the ones a medium model of space has to make: Poisson's ratio
+  must be exactly 1, which leaves shear waves and no longitudinal wave (p.17); shear waves have two
+  polarizations and travel at c (pp.17-19); with a thickness of one Planck length the fabric has Young's
+  modulus 4.4e113 N/m^2 and density 1.3e96 kg/m^3 (p.19).  The wave results rest on an assumption the
+  authors leave "for a future article" (p.17) and coincide with general relativity's, so those two cells
+  are borrowed as well.  The row has no cell of its own: nothing it says differs from general relativity
+  where a measurement exists.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables: {}
+claims:
+  ftl: forbidden            # "why the speed of light is the fastest entity of the universe": the longitudinal wave speed is zero (p.17)
+  dimensions: {space: 4, time: 1}     # a hyperplate with "a small thickness along a fourth spatial dimension" (pp.4, 8); thickness taken as the Planck length (p.19)
+  entanglement: unspecified # classical solid mechanics; matter's wave nature is mentioned (p.9) and not modelled
+  unseen:
+    - name: an elastic solid filling space, of density 1.3e96 kg/m^3 and Young's modulus 4.4e113 N/m^2 (p.19)
+      share_of_energy_budget: null      # 120 orders above the measured budget if it gravitated; the paper does not say that it does
+    - name: a fourth spatial dimension of Planck thickness into which the fabric bends
+      share_of_energy_budget: null
+  untested_predictions:
+    - "Poisson's ratio of space is exactly 1, so there is no longitudinal (scalar) gravitational wave (p.17).  Tested in part by lorentz/gw-polarization; a scalar mode below a per cent of the tensor ones would need more detectors."
+    - "The fabric's density equals the zero-point energy density of quantum field theory, 1e96 kg/m^3 (p.19).  If that density gravitates it is excluded by the measured expansion by 120 orders (the eval cosmology/dark-energy-density); the paper does not say whether it does.  The owner of a medium model has to say."
+    - "Departures from general relativity beyond small strain and slow fields (Sec. 3.5) are not worked out.  Decided by the perihelion of Mercury and binary pulsars once the nonlinear plate theory is written."
+references:
+  - "T. G. Tenev and M. F. Horstemeyer, The mechanics of spacetime - a solid mechanics perspective on the theory of general relativity, Int. J. Mod. Phys. D 27, 1850083 (2018), arXiv:1603.07655v9 (~/Uploads/05_arxiv-continuum-analogue-torsion/elastic-spacetime/src__1603.07655.pdf): abstract, pp.2, 4, 8-9, 17-19"
