@@ -24,7 +24,7 @@ STYLE = {
     "FAIL": ("#c0392b", "#ffffff", "FAIL", "FAIL: beyond 5σ"),
     "ERROR": ("#b3b3b3", "#1a1a1a", "error", "ERROR: malformed, late or circular answers"),
     "IDENTICAL": ("#dbe3ee", "#3a4a5a", "=", "identical to the status quo's answer (borrowed or re-derived): cannot favour either theory"),
-    "OUT_OF_SCOPE": ("#d9d3e3", "#6f6486", "out of scope", "OUT_OF_SCOPE: the theory declares it does not cover this eval"),
+    "OUT_OF_SCOPE": ("#cfc6db", "#6f6486", "out of scope", "OUT_OF_SCOPE: the theory declares it does not cover this eval"),
     "ABSTAIN": ("#ececec", "#777777", "no answer", "ABSTAIN: in scope, no answer"),
     "OTHER": ("#e8dcc8", "#1a1a1a", "", "any other verdict, written as it is"),
 }
