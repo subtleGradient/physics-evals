@@ -63,13 +63,13 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 146 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- 151 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 18, forbidden 69, unspecified 59.
-- Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
+- Faster than light: allowed 19, forbidden 69, unspecified 63.
+- Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newton-emission-refraction, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
 - A stated unseen share of the energy budget, largest first: strained-spacetime 95.8%, rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, swampland-quintessence 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
@@ -157,6 +157,7 @@ every other block is its row author's.
 | [abelian-gluon-model](#abelian-gluon-model) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [bohr](#bohr) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [bohr-lean](#bohr-lean) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
+| [cauchy-dispersion-1836](#cauchy-dispersion-1836) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [classical-carrier-hall](#classical-carrier-hall) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [classical-fluid](#classical-fluid) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [classical-orbital-magnetism](#classical-orbital-magnetism) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
@@ -173,9 +174,11 @@ every other block is its row author's.
 | [fresnel-ether-drag](#fresnel-ether-drag) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [gamow-1967-varying-charge](#gamow-1967-varying-charge) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 1 |
 | [geiger-nuttall-law](#geiger-nuttall-law) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [gladstone-dale-1863](#gladstone-dale-1863) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [gravity-cutoff-dark-energy-length](#gravity-cutoff-dark-energy-length) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hayashi-shirafuji-teleparallel](#hayashi-shirafuji-teleparallel) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hertz-electrodynamics](#hertz-electrodynamics) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
+| [independent-electron-atom](#independent-electron-atom) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [inverse-distance-attraction](#inverse-distance-attraction) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 1 |
 | [lande-1923](#lande-1923) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [large-extra-dimensions-add-1998](#large-extra-dimensions-add-1998) | historical | forbidden | 5+1 | real | no share stated | 2 | 2 |
@@ -189,9 +192,11 @@ every other block is its row author's.
 | [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newton](#newton) † | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [newton-earth-density-guess](#newton-earth-density-guess) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
+| [newton-emission-refraction](#newton-emission-refraction) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newton-sound](#newton-sound) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newtonian-light-quanta](#newtonian-light-quanta) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
 | [nn-spin-independent](#nn-spin-independent) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [non-dispersive-ether](#non-dispersive-ether) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [nordstrom](#nordstrom) † | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 1 |
 | [oscillator-quark-model](#oscillator-quark-model) | historical | allowed | 3+1 | real | no share stated | 1 | 1 |
 | [qed-one-photon-exchange](#qed-one-photon-exchange) | historical | forbidden | 3+1 | real | no share stated | 1 | 1 |
@@ -1317,6 +1322,19 @@ Kind: historical. Block written by claims-existing (session 3).
   - Note: None is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure.
 - Source: Our reading of N. Bohr, Phil. Mag. 26, 1 and 476 (1913), the reference of this manifest; the same declarations as theories/bohr, whose physics this row repeats in another language.
 
+### cauchy-dispersion-1836
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen (no share stated):
+  - an ether made of point molecules at a finite spacing
+- Untested predictions: none listed.
+  - Note: Refuted by anomalous dispersion near absorption lines in the 1860s and 1870s (from memory).
+- Source: Our reading of Cauchy's dispersion theory as summarized in histories of optics (from memory; no source text on this machine was used).
+
 ### classical-carrier-hall
 
 Kind: historical.
@@ -1517,6 +1535,18 @@ Kind: historical. Built in this repository.
 - Untested predictions: none listed.
 - Source: Our construction; an empirical rule has no claims about the world beyond its formula.
 
+### gladstone-dale-1863
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen: nothing (not addressed).
+- Untested predictions: none listed.
+  - Note: A rule of thumb with a known range of validity, not a theory with consequences beyond it.
+- Source: Our reading; an empirical rule makes no statement about space, time or quanta.
+
 ### gravity-cutoff-dark-energy-length
 
 Kind: historical.
@@ -1555,6 +1585,18 @@ Kind: historical.
 - Untested predictions:
   - No ether wind at the surface of the Earth at any order (the ether is carried along): decided by interferometers of the Michelson-Morley kind, which are on this board as lorentz/light-speed-isotropy; the row does not answer that eval yet.
 - Source: Our reading throughout; absolute time and Galilean kinematics are assumed by the theory.
+
+### independent-electron-atom
+
+Kind: historical. Built in this repository.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**. It is quantum mechanics with one term of the Hamiltonian deleted; the two electrons are in a product state apart from the spin singlet.
+- Unseen: nothing (not addressed).
+- Untested predictions: none listed.
+  - Note: Refuted by the ionization energy of helium before it was ever used for anything else.
+- Source: Our reading; the model is a textbook zeroth-order approximation, not a theory anyone proposed as final.
 
 ### inverse-distance-attraction
 
@@ -1723,6 +1765,18 @@ Kind: historical.
 - Untested predictions: none listed.
 - Source: Our reading for 'ftl: allowed' (Newton's gravitation as action at a distance with no delay; no passage is cited, and the Principia states no speed of gravity). The row's one statement, 'five or six times', is checked against a file here: Principia, Book III, Prop. X (the file and lines of this manifest's reference).
 
+### newton-emission-refraction
+
+Kind: historical.
+
+- Faster than light: **allowed**. Prop. X begins 'If Light be swifter in Bodies than in Vacuo, in the proportion of the Sines which measure the Refraction': light in water or glass moves faster than in empty space.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen: nothing (not addressed).
+- Untested predictions: none listed.
+  - Note: Its prediction that light is faster in water than in air was tested and refuted by Foucault in 1850 (from memory).
+- Source: I. Newton, Opticks, Book II, Part III, Prop. X (Gutenberg ebook 33504 in the owner's uploads, lines 6085-6240 of the text file); the rest is our reading.
+
 ### newton-sound
 
 Kind: historical. Block written by claims-existing (session 3).
@@ -1759,6 +1813,19 @@ Kind: historical. Block written by claims-existing (session 3).
 - Untested predictions: none listed.
   - Note: None is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure.
 - Source: Our reading of Wigner (1933) and Bethe and Peierls (1935), the references of this manifest.
+
+### non-dispersive-ether
+
+Kind: historical.
+
+- Faster than light: **unspecified**. A Galilean medium: waves move at a fixed speed relative to it; nothing is said about a limiting speed.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen (no share stated):
+  - a luminiferous ether filling space and transparent bodies
+- Untested predictions: none listed.
+  - Note: Its one prediction here, no dispersion, was refuted before it was made (Newton's prism).
+- Source: Our reading of the elastic-solid theory of light as summarized in histories of optics (from memory; no source text on this machine was used).
 
 ### nordstrom
 
