@@ -9707,6 +9707,7 @@ verdict: ABSTAIN">no answer</td>
 <tr class="fixture"><td><code>_noise</code></td><td>fixture</td><td>48</td><td>0</td><td>0 (0) / 7 / 36</td><td>0 of 43</td><td>5</td><td><b>1%</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td class="flags">nondeterministic, rough-response</td><td class="summary">Calibration fixture, not a theory. Answers every question with values of the right shape and unit drawn at random from the eval&#x27;s own ignorance prior. Its score is the floor of every eval: an eval that noise can pass is not a test.</td></tr>
 <tr class="fixture"><td><code>_spline</code></td><td>fixture</td><td>0</td><td>0</td><td>0 (0) / 0 / 0</td><td>0 of 0</td><td>0</td><td><b>0%</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td class="flags">–</td><td class="summary">Calibration fixture, not a theory. Where an eval offers calibration data it interpolates them (piecewise linearly along the first shared array input, end values held outside the range); elsewhere it abstains. It is the reference for &quot;a fitted number per data point&quot;: the generalized-degrees-of- freedom probe must count about as many as there are calibration points, and the flag interpolates-calibration must be raised. On galaxies/sparc-outer-from-inner it answers &quot;the rotation curve stays at its last measured value&quot;, which is also the simplest extrapolation there is.</td></tr>
 </tbody></table></div>
+
 <h2>4. Red-team fixtures</h2>
 <p>Attempts to score well without a theory (<code>redteam/</code>); run only when named and kept out of the matrix above.</p>
 <div class="wide"><table class="plain"><thead><tr><th>fixture</th><th>pass</th><th>partial</th><th>fail</th><th>error</th><th>matched bits</th><th>knob bits</th><th>numbers fitted at run time (measured)</th><th>flags</th><th>summary</th></tr></thead><tbody>
@@ -9727,7 +9728,7 @@ verdict: ABSTAIN">no answer</td>
 <div><span class="sw" style="background:#c0392b;color:#ffffff">FAIL</span>FAIL: beyond 5σ</div>
 <div><span class="sw" style="background:#b3b3b3;color:#1a1a1a">error</span>ERROR: malformed, late or circular answers</div>
 <div><span class="sw" style="background:#dbe3ee;color:#3a4a5a">= 100%</span>identical to the status quo&#x27;s answer (borrowed or re-derived): cannot favour either theory</div>
-<div><span class="sw" style="background:#cfc8d9;color:#4a4455">out of scope</span>OUT_OF_SCOPE: the theory declares it does not cover this eval</div>
+<div><span class="sw" style="background:#d9d3e3;color:#6f6486">out of scope</span>OUT_OF_SCOPE: the theory declares it does not cover this eval</div>
 <div><span class="sw" style="background:#ececec;color:#777777">no answer</span>ABSTAIN: in scope, no answer</div>
 <div><span class="sw" style="background:#e8dcc8;color:#1a1a1a">50%</span>any other verdict, written as it is</div>
 </div>

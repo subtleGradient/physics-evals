@@ -24,7 +24,7 @@ STYLE = {
     "FAIL": ("#c0392b", "#ffffff", "FAIL", "FAIL: beyond 5σ"),
     "ERROR": ("#b3b3b3", "#1a1a1a", "error", "ERROR: malformed, late or circular answers"),
     "IDENTICAL": ("#dbe3ee", "#3a4a5a", "=", "identical to the status quo's answer (borrowed or re-derived): cannot favour either theory"),
-    "OUT_OF_SCOPE": ("#cfc8d9", "#4a4455", "out of scope", "OUT_OF_SCOPE: the theory declares it does not cover this eval"),
+    "OUT_OF_SCOPE": ("#d9d3e3", "#6f6486", "out of scope", "OUT_OF_SCOPE: the theory declares it does not cover this eval"),
     "ABSTAIN": ("#ececec", "#777777", "no answer", "ABSTAIN: in scope, no answer"),
     "OTHER": ("#e8dcc8", "#1a1a1a", "", "any other verdict, written as it is"),
 }
@@ -333,7 +333,10 @@ def _matrix(board, theories, cells):
 
 def _theory_table(board, theories):
     reference = board.get("reference", "status-quo")
-    head = ["theory", "kind", "answers", f"identical to {reference}", "differ: better (unqualified) / same / worse", "firm passes among those that differ",
+    # coverage (scope / answered) exists once the board has been regenerated with declared scopes (theory.yaml 'scope:').
+    with_coverage = any(row.get("coverage") for row in theories)
+    head = ["theory", "kind", "answers"] + (["coverage: scope / answered"] if with_coverage else []) + [
+            f"identical to {reference}", "differ: better (unqualified) / same / worse", "firm passes among those that differ",
             f"{reference} silent", "closeness", "firm passes", "within its own ±", "knob bits", "fit bits", "flags", "summary"]
     out = ['<div class="wide"><table class="plain"><thead><tr>' + "".join(f"<th>{html.escape(h)}</th>" for h in head) + "</tr></thead><tbody>"]
     for row in theories:
@@ -344,7 +347,10 @@ def _theory_table(board, theories):
         else:
             compare = [str(versus.get("identical", 0)), f"{versus.get('better', 0)} ({versus.get('better_unqualified', 0)}) / {versus.get('same', 0)} / {versus.get('worse', 0)}",
                        f"{versus.get('differ_firm_pass', 0)} of {differing}", str(versus.get("reference_silent", 0))]
-        values = [f"<code>{html.escape(row['theory'])}</code>", row["kind"], str(versus.get("answers", row.get("evals_answered", 0)))] + compare + [
+        coverage = row.get("coverage") or {}
+        coverage_text = ([f"{_pct(coverage.get('scope'))} / {_pct(coverage.get('answered_share'))}" + ("" if coverage.get("declared") else "*")]
+                         if with_coverage else [])
+        values = [f"<code>{html.escape(row['theory'])}</code>", row["kind"], str(versus.get("answers", row.get("evals_answered", 0)))] + coverage_text + compare + [
             f"<b>{_pct(row.get('breadth'))}</b>", str(row.get("counted_PASS", 0)), str(versus.get("own_stated", 0)),
             f"{row.get('knob_bits', 0):.0f}", f"{row.get('runtime_fit_bits', 0):.0f}"]
         flags = ", ".join(row.get("flags") or []) or "–"
@@ -437,6 +443,9 @@ def render(board):
              "it is a logarithmic measure that flatters wrong answers. Firm passes are strict verdicts that survive the errors being taken 10% "
              "smaller or larger. The table is sorted by closeness only because some order is needed.</p>",
              _theory_table(board, theories),
+             ("<p>Coverage: the share of the counted evals the theory declares in its scope, and the share it answered; "
+              "* marks a scope that was not declared and defaults to the packs where the theory answers at least one eval.</p>"
+              if any(row.get("coverage") for row in theories) else ""),
              "<h2>4. Red-team fixtures</h2>",
              "<p>Attempts to score well without a theory (<code>redteam/</code>); run only when named and kept out of the matrix above.</p>",
              _cheat_table(board),

@@ -126,6 +126,13 @@ class HtmlBoard(unittest.TestCase):
         self.assertNotIn("_noise", names)                               # fixtures are drawn but not on the frontier
         self.assertEqual(names, ["toy-ether", "status-quo"])
 
+    def test_coverage_column_appears_when_the_board_has_it(self):
+        self.assertNotIn("coverage: scope / answered", self.page)
+        self.board["theories"][1]["coverage"] = {"counted": 2, "in_scope": 1, "answered": 1, "scope": 0.5, "answered_share": 0.5, "declared": False}
+        page = board_html.render(self.board)
+        self.assertIn("coverage: scope / answered", page)
+        self.assertIn("50% / 50%*", page)
+
     def test_build_writes_the_file(self):
         with tempfile.TemporaryDirectory() as folder:
             path = board_html.build(path=Path(folder) / "scoreboard.html", board=self.board)
