@@ -84,7 +84,7 @@ class Page(unittest.TestCase):
     def test_out_of_scope_is_never_blank(self):
         # An abstention and a missing cell are both drawn as out of scope, and say so.
         hydrogen, again = self.row("hydrogen"), self.row("mercury-again<small>not counted</small>")
-        self.assertIn('<td class="o nh"', hydrogen.replace('<td class="nh o"', '<td class="o nh"'))
+        self.assertIn('<td class="o" title="lean-rival · atomic/hydrogen', hydrogen)
         self.assertIn("OUT OF SCOPE: the theory declines to answer", hydrogen)
         self.assertIn("OUT OF SCOPE: no answer on record", again)
         self.assertNotIn("<td></td>", self.page)
@@ -100,12 +100,19 @@ class Page(unittest.TestCase):
         self.assertEqual(html.classify({"verdict": "ABSTAIN"}), "o")
         self.assertEqual(html.classify({"verdict": "PASS", "marginal": True}), "m")
         self.assertIn('<td class="p"', mercury)                  # the status quo passes firmly
-        self.assertIn('<td class="nh p s"', mercury)             # the rival's identical answer carries the '=' badge
+        self.assertIn('<td class="p s" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
         self.assertIn("<small><i>=</i>0.7σ</small>", mercury)
         self.assertIn('<td class="nh f"', mercury)
         self.assertIn('<td class="r"', mercury)                  # _noise, partial
         self.assertIn("20.0σ", self.row("hydrogen"))             # few numbers: the sigma is written in the cell
         self.assertIn("class=unc", self.row("mercury-again<small>not counted</small>"))
+
+    def test_headline_switch(self):
+        # The rival is on the frontier and so stays under 'headline theories only'; the also-ran is hidden by the checkbox, without script.
+        self.assertIn('<td class="nh f" title="told-more-knows-less', self.row("mercury"))
+        self.assertNotIn('class="nh', self.row("mercury").split('<td class="nh f" title="told-more-knows-less')[0])
+        self.assertIn("#headline-only:checked ~ table .nh{display:none}", self.page)
+        self.assertLess(self.page.index('id="headline-only"'), self.page.index('<table class="board"'))
 
     def test_columns(self):
         head = self.board.split("</thead>", 1)[0]
