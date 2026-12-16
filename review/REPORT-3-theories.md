@@ -106,8 +106,8 @@ by hand (the 4/3, the boost of 1.3, the e-fold bracket, the two-thirds for Omega
 re-derive the rest. I read every manifest of the new rows and the READMEs of about a dozen. I saw the page
 in screenshots five times during the night, not in a browser; of the last rebuild (22:24) I saw the first
 two screens. I read
-FINDINGS as drafted and as shipped (67a2c42) and journal/0008 once, at 22:27, and sent seven corrections to
-the journal whose outcome I have not seen.
+FINDINGS as drafted and as shipped (67a2c42) and journal/0008 once, at 22:27; seven corrections to the
+journal were applied, which I checked by searching for the changed sentences, not by a second reading.
 
 ## 0. A ruling the lead asked for (conflict of interest): the fork's T(z)
 
@@ -715,7 +715,7 @@ per area of physics; tags "mostly imported" and "all answers = status quo").
   loop-quantum-gravity and asymptotic-safety, which have the same 30, are not in it. The bar under each
   number says "not its own" in pale green; the number is what is read. Fix: the bold number is the green
   part; or the three repository rows leave the matrix.
-- PG11 (fixed, 4903aae: the share treats an answer identical to the status quo's as retyped for every row; asymmetric-tensor 50 %, newton 72 %, milne 67 %; the cards say "of the code that ran". Left: the fork's trace is void, so its card prints 61 % "of the description length", another basis than the two cards beside it). The cards print "112 kbit, 100 % imported" (fluid4d), "117 kbit, 61 % imported"
+- PG11 (fixed, 4903aae: the share treats an answer identical to the status quo's as retyped for every row; asymmetric-tensor 50 %, newton 72 %, milne 67 %; the cards say "of the code that ran". Left: the fork's trace is void, so its card prints 61 % "of the description length", another basis than the two cards beside it. The trace is void by an artefact: on gravity/gyroscope-precession the one traced question is the geodetic case, which the fork computes itself, while the borrowed frame-dragging lines run for the other case; the rule "a cell declared borrowed whose trace shows no borrowed line voids the row" then fires on an honest row. Trace one question per case, or apply the rule per case). The cards print "112 kbit, 100 % imported" (fluid4d), "117 kbit, 61 % imported"
   (fork), "79.3 kbit, 0 % imported" (asymmetric-tensor). The percentage is of the lines that ran, not of
   the kilobits beside it; and the collaborator's row reads 0 % while 13 of its 15 firm passes are identical
   to the status quo's, because for a row not built here an identical answer is own code in
@@ -816,7 +816,7 @@ read, and two further touches made, "about thirty" rewrites and the wording on f
 ### journal/0008 (read once, 22:27)
 
 It states the findings of this review and their outcomes correctly, with these exceptions, sent to the lead
-at 22:27 (outcome not seen): the fork's imported share did not fall "from about 0.9 to 0.28" (the 0.9 was
+at 22:27 and corrected by him within minutes (checked by grep at 22:27, not re-read in full): the fork's imported share did not fall "from about 0.9 to 0.28" (the 0.9 was
 my estimate; measured were 0.28 by the first definition and 0.61 on the final board); the collaborator's
 Omega_Lambda is again called "about 1 sigma" without the caveats; Damour, Deser and McCarthy's no-go does
 not make the antisymmetric part "Maxwell's field" (that is the author's statement and the fork's postulate);
