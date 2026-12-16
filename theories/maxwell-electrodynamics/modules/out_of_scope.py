@@ -48,6 +48,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'collider.z_asymmetry_parameter':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
+    'constants.alpha':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'constants.proton_electron_mass_ratio':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'contact.charge_density':

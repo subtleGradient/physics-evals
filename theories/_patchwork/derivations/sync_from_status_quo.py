@@ -208,7 +208,7 @@ CUT = {
             sq("lorentz", only=SR, constants=["c"]),
             # where classical electrodynamics has an answer of its own and it is not the status quo's: the
             # historical row that holds it (these two cells fail, which is what they are for)
-            {"lender": "classical-wave-light", "module": "modules/light.py", "fragments": ["theory"]},
+            {"lender": "classical-wave-light", "module": "modules/light.py", "fragments": ["theory"], "constants": []},   # it uses none
         ],
         "reasons": dict(
             {pack: MAXWELL_NO_GRAVITY for pack in GRAVITY_PACKS},

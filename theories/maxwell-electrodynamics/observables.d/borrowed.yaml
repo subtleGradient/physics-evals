@@ -3,8 +3,6 @@ constants:
 - c
 - e
 - m_e
-- alpha
-- hbar
 borrows:
   status-quo:
   - modules/history_em.py

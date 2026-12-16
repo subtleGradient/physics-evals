@@ -59,7 +59,10 @@ to the ones stored for `status-quo`; the other two are the declared classical an
    Doubt: the photoelectric answer (no change of stopping potential with frequency) is that row's reading of the
    classical expectation, not a printed prediction (`stated: false`, drawn as implied). On the Bell tests the
    row declines instead of borrowing the local-realist bound, because that needs a model of the detector that
-   Maxwell's equations do not contain. harness/html.py treats a part as saying "nothing the status quo does
+   Maxwell's equations do not contain. On Barnett's rotation and on Stern and Gerlach's beams it also declines:
+   the answer of circulating classical charges (a gyromagnetic factor of one, a continuous band) needs a model
+   of the atom that the field equations do not supply, and the historical row `classical-orbital-magnetism`
+   holds it. Someone could argue that all three should be borrowed and fail like the first two. harness/html.py treats a part as saying "nothing the status quo does
    not"; for these two failing cells that is no longer literally true. No score depends on it.
 4. **general-relativity and lambda-cdm take four answers of the historical packs**: the Moon test and the third
    law (the Newtonian limit; the status quo's module says so in its own `from`), aberration and Fizeau's drag

@@ -145,7 +145,7 @@ Answers that are **not** the status quo's (the part's own, held by a historical 
 
 | declines | reason |
 |---|---|
-| atomic: all 14 but fine-structure-constant; nuclear: all 9; particle: all 24; radiation: all 5 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology |
+| atomic: all 14; nuclear: all 9; particle: all 24; radiation: all 5 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology |
 | cosmology: all 18; cross: white-dwarf-mass-radius; dynamics: all 8; galaxies: all 9; gravity: all 6; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity |
 | electromagnetism: triboelectric-series-polymers, triboelectric-sign-inorganic; matter: all 5; mechanics: sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given |
 | quantum: all 5 but delayed-choice-single-photon-2006 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; as a local field theory it is bound by Bell's inequalities, and the answers of that class are the rows semiclassical-radiation and local-hidden-variables (both fail) |
