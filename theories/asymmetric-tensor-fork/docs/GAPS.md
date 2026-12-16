@@ -325,24 +325,32 @@ chromodynamics and the electroweak theory, each of which replaces a statement of
 1. **Does the symmetric part have ten independent components, obeying the field equation for moving sources?**
    (questions 1 and 2.) Six cells: the binary pulsar, the periastron advance of the double pulsar, the
    polarization of gravitational waves, the preferred-frame coefficients, the Nordtvedt effect, the delay of
-   gravitational waves in a potential (five counted). If yes, every one of them becomes general relativity's
-   answer, and the longitudinal wave of the manuscripts is withdrawn. If no, the two counted FAILs stand.
+   gravitational waves in a potential, and since 15 December the orbital decay of the pulsars with white-dwarf
+   companions (six counted of seven). If yes, every one of them becomes general relativity's
+   answer, and the longitudinal wave of the manuscripts is withdrawn. If no, the three counted FAILs stand, and
+   by Result 8 the field equation then has no solution near two bodies at order 1/c⁴.
 2. **By what rule is the geometry of a nucleus chosen?** (question 13.) Nine cells, five counted, and the only
    ones in this list that would be the model's own and not another theory's. The audit in the author's
    repository suggests they would not pass out of sample; only a frozen rule and a run can say.
-3. **Is light taken up and scattered in indivisible portions ħω with momentum ħk?** (question 10.) Five cells:
-   the photoelectric law, the Compton shift, edge and cross section, delayed choice (three counted). If yes,
+3. **Is light taken up and scattered in indivisible portions ħω with momentum ħk?** (question 10.) Seven cells:
+   the photoelectric law, the Compton shift, edge and cross section, delayed choice, and since 15 December the
+   two photon-coincidence evals (three counted). If yes,
    they become quantum theory's answers by Einstein's postulate, and the same postulate asks how a portion that
    cannot be divided is also a wave of the medium, which is where the Bell tests already fail.
 
-Next in size: which a0(z) (question 6: three lensing cells and the Tully–Fisher evolution), and the source and
-horizon of the expansion (questions 5, 7 and 8: the background temperature, the vacuum term, BAO).
+Next in size, and new on 15 December: **what law holds for a small system inside a galaxy's field** (question
+16). Three cells, one counted: Cassini's bound on the quadrupole in the Sun's field, which the author's printed
+zones pass and the fork's smooth law fails at 8.4σ, and the two disputed analyses of wide binaries. This question
+and question 15 (abrupt or smooth, global or point by point) are one question seen from two sides: on the board
+as it stands no galaxy law, printed or imported, passes both the binned SPARC relation and Cassini (table above).
+Then: which a0(z) (question 6: three lensing cells, the KMOS3D speeds and the Tully–Fisher evolution), and the
+source and horizon of the expansion (questions 5, 7 and 8: the background temperature, the vacuum term, BAO).
 
 ## Three numbers, and a fourth
 
 Filled in after each run, in the changelog of [README.md](../README.md): firm passes that are the fork's own
 derivations where the status quo has none (the only ones that would be progress); firm passes that are imported
-(none since 0.2); evals where the model's own answer fails; and, as a bucket of its own, passes that are identical
+(none counted since 0.2); evals where the model's own answer fails; and, as a bucket of its own, passes that are identical
 to Newton's, Maxwell's, Bohr's, Einstein's or MOND's answer by a kept or asserted statement, which show
 consistency and add nothing.
 
