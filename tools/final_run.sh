@@ -3,10 +3,10 @@
 # pictures and the HTML board with its screenshot, the prose check, and the commit.  Run from the
 # repository root.  Takes about half an hour on four cores.
 #
-#     tools/final_run.sh [-j N]
+#     tools/final_run.sh [JOBS]      (default 4)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-jobs=${2:-4}
+jobs=${1:-4}
 ./pe run -j "$jobs" -q --record
 ./pe run -t '_cheat_*' -j "$jobs" -q
 ./pe report --screenshot
