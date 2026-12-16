@@ -10,7 +10,7 @@ Yukawa term to Newton's law,
     V(r) = -(G m1 m2 / r) [1 + (1/3) exp(-r M c / hbar)],
 
 whose range is fixed by the same length that fixes the primordial fluctuations (modules/inflation.py): about
-1e-29 m.  The strength 1/3 is the known result for an R^2 term (Stelle 1978; from memory, not checked against a
+6e-30 m, some 4e5 Planck lengths.  The strength 1/3 is the known result for an R^2 term (Stelle 1978; from memory, not checked against a
 file on this machine).  So the model has no departure of strength above 1/3 at any range, and none of any
 strength at a range a laboratory can reach.
 """

@@ -196,7 +196,9 @@ calculations, borrowed. Nothing on this page is a pass that only this model has.
 | PASS, identical | `dynamics/gw170817-shapiro-delay` (gravitational waves against light) | PASS, identical |
 | declined | photoelectric, Compton, Kaufmann, cathode rays, units, charge neutrality, Faraday, Franck–Hertz, quantum Hall, molecule diffraction, photon attenuation, the G evals, the radiation constants, devices | declined |
 | PASS if the borrowed module has the observable | Fizeau, Sagnac, Kepler, the Moon test | declined: the borrowed modules do not have them |
-| not yet on the board | graviton mass, short-range inverse-square law | no eval to answer |
+| PASS on every bound, identical | `dynamics/graviton-mass-bound` (added to the board later the same evening) | PASS, identical to the status quo (zero) |
+| PASS on every bound | `gravity/inverse-square-short-range` (added later the same evening) | PASS. The model's own number is used: the scalar of P7 has strength 1/3, below the strengths the eval asks about, and a range of 6 × 10⁻³⁰ m (4 × 10⁵ Planck lengths, computed from the primordial amplitude; the ledger said "of the order of 10⁵") |
+| Newtonian, if P6 is dropped | `galaxies/wide-binaries` (added later; two analyses of the same catalogue that disagree) | answered 1: agrees with Banik et al. (0.992 ± 0.021), 7σ from Chae (1.43 ± 0.06); FAIL on the eval as a whole, as for the status quo |
 
-Two of fifteen expectations were wrong in the verdict (Leggett and Munich were TENSION, not FAIL; the
+Three of eighteen expectations were wrong in the verdict (Leggett and Munich were TENSION, not FAIL; the
 double slit was TENSION, not PASS), none in the direction.
