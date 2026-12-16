@@ -32,8 +32,11 @@ range of imposed perihelion rotation over which the ephemeris fit is not degrade
 
 **Counted?** As written, yes: measured values with published intervals. It must not be counted together
 with `dynamics/solar-system-extra-acceleration` (same numbers); that one is shown and not counted.
-Whether an interval defined by a 5% criterion deserves to be counted is for the reviewers; if not, set
-`counts: false` here with that note.
+Reviewer's ruling (third session): counted, with the verdict as a band in chi2 per degree of freedom (PASS up to 2),
+because the intervals are the source's own but are not standard errors. Zero is at 0.27 per degree of freedom and
+stays a PASS unless the intervals are 2.7 times narrower than a standard deviation; `mond-simple-mu` fails by seven
+orders of magnitude under either reading. The zero-centred twin, `dynamics/solar-system-extra-acceleration`, is shown
+and not counted, so the six numbers are counted once.
 
 **Who is favoured by this eval existing.** Every row that adds nothing at the planets: zero is inside all
 six intervals (χ² = 1.6 for six values). The rows it fails are the ones the older eval fails, by the same

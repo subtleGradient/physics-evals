@@ -17,11 +17,15 @@ outputs:
     prior: {kind: uniform, lo: -1.0e-9, hi: 1.0e-9}
 scoring:
   kind: gaussian
-  pass: {p_min: 0.0027}
+  pass: {chi2_per_dof_max: 2.0}
   note: >
-    Published central values with their published intervals, read as one standard deviation (the reading
-    of dynamics/solar-system-extra-acceleration, whose bounds are the same numbers centred on zero).
-    The prior is the one of that eval.
+    Published central values with their published intervals.  The intervals are the range over which the
+    ephemeris residuals are degraded by less than 5 %, not standard errors; reading them as one standard
+    deviation is an error model of ours, so the verdict is a band in chi2 per degree of freedom (PASS up to
+    2, TENSION up to 4, FAIL beyond), not a p-value.  Zero is at 0.27 per degree of freedom and stays a PASS
+    unless the intervals are 2.7 times narrower than a standard deviation.  The prior is the one of
+    dynamics/solar-system-extra-acceleration, whose bounds are the same numbers centred on zero and which is
+    shown, not counted.
 probes:
   jitter: {inputs: [orbit_radius_m, gm_m3_s2], rel: 0.001, cases: 3}
 selected_for: [status-quo, general-relativity, lambda-cdm, newton, mond, mond-simple-mu, teves, verlinde-emergent, superfluid-dark-matter, conformal-gravity, brans-dicke, einstein-aether, einstein-aether-2008, asymmetric-tensor-fork, fluid4d]
