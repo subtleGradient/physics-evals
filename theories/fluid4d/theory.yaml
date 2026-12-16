@@ -1,20 +1,43 @@
 name: fluid4d
-version: "0.4"
+version: "0.5"
 kind: continuum
 built_here: true
 lineage: [fluid3d-sink, fluid3d-river]
 summary: >
-  The vacuum as one four-dimensional second-gradient fluid: a medium with no
-  reference configuration whose state is its internal metric.  Lovelock's theorem
-  then gives Einstein's equations as its equations of motion; its conserved
-  excitations give a cosmological constant plus pressureless matter; its critical
-  response at low stress gives galactic dynamics with no number per galaxy.
-  Atoms and nuclei are not derived from the medium: they are answered by postulating
-  textbook quantum mechanics at low order (Dirac, Bethe-Welton, Hylleraas) and by
-  borrowing the liquid-drop model; particle physics is out of scope.
-  Built here by invalidation; see README.md.
+  The vacuum as one four-dimensional second-gradient fluid: a classical medium with no reference
+  configuration whose state is its internal metric.  Lovelock's theorem gives Einstein's equations as
+  its equations of motion; its conserved excitation near equilibrium is a cosmological constant plus a
+  cold gravitating dark component (flat Lambda-CDM, with its two fitted numbers); its next gradient
+  order is Starobinsky's inflation.  Version 0.5 removed what the medium does not give: nuclei, atoms
+  beyond the one-body Schroedinger flow, and the galaxy law of version 0.4, which contradicted the
+  model's own dark component.  Read as written the model is a local classical field theory, and it
+  answers the Bell tests with the local bound and fails them.  Built here by invalidation; see README.md.
 command: [python3, main.py]
+invokes:
+  - what: "the medium's equilibrium tension, which acts as a cosmological constant (dark energy)"
+    share_of_cosmic_energy: 0.705
+    note: "1 - Omega_m with the fitted Omega_m = 0.295; postulate P5"
+  - what: "the medium's conserved excitation, a cold dark component that gravitates and has never been seen except through gravity (dark matter)"
+    share_of_cosmic_energy: 0.248
+    note: "Omega_m - Omega_b with the baryon density the cosmology evals supply; postulate P5"
+  - what: "the medium's breathing mode at the next gradient order, which makes the early universe inflate (an inflaton in all but name)"
+    share_of_cosmic_energy: null
+    note: "postulate P7; Starobinsky's scalar"
+  - what: "the medium itself: a continuous fluid in four dimensions whose state is the metric"
+    share_of_cosmic_energy: null
+    note: "its unobserved content is the first two entries together: 0.95 of the cosmic energy, the same share as Lambda-CDM's dark sector"
+stances:
+  faster_than_light_signals: {value: forbidden, because: "P2 and P4: the ground state has no rest frame and every excitation travels on the same cone (README, What follows)"}
+  spacetime_dimensions: {value: 4, because: "P1: the state of the medium is the spacing of its elements in four independent directions"}
+  entanglement: {value: local-hidden-variables, because: "P1 with P4: matter and radiation are excitations of one classical continuous medium, so what happens at a point depends on its past cone (LEDGER.md); this is expected to be, and is, killed by the Bell tests"}
+  determinism: {value: deterministic, because: "P1-P3: second-order field equations of a classical medium"}
+  dark_matter: {value: medium, because: "P5: the dark component is the medium's own conserved excitation (Scherrer's kinetic fluid)"}
+  singularities: {value: present, because: "P1-P3 give Einstein's equations and P7 does not change their collapse solutions; the model has no statement of its own"}
+  quantum_gravity: {value: addressed, because: "gravity is classical: the medium of P1 is not quantized, so two masses that interact only through gravity do not become entangled and the Bose-Marletto-Vedral witness stays separable (LEDGER.md, prediction 2)"}
 constants: []
 parameters: []
 references:
   - README.md
+  - LEDGER.md
+  - docs/KNOBS.md
+  - docs/REMOVALS.md
