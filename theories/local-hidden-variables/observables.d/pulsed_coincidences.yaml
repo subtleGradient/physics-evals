@@ -1,0 +1,7 @@
+# Coincidences of pulsed light (evals/quantum: photon-antibunching-quantum-dot, hong-ou-mandel-quantum-dot).
+# Added by pk-hom; additive to the row.
+observables:
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/pulsed_coincidences_declined.py
+    note: "out of scope: local realism bounds correlations between distant settings; a local particle model gives antibunching, and the CHSH inequalities do not constrain this ratio"
