@@ -1,7 +1,7 @@
 # The three gauge couplings at the Z mass in the MS-bar scheme, typed from PDG review articles that are on
 # the owner's machine as PDF.  Each entry gives the file, the PDF page (equal to the printed page number), the
 # sentence, table or equation, and what the number rests on.  Typed 2026-12-15 by popular-alts from
-# pdftotext output; NOT yet checked by a second reader (docs/PROCESS.md asks for one).
+# pdftotext output; re-read against the PDFs by a second reader (audit-2, 2026-12-15 16:39 PST): all three match.
 # Used by evals/particle/gauge-coupling-unification.
 sources:
   rpp2024:

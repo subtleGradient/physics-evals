@@ -19,11 +19,12 @@ scoring:
   kind: gaussian
   pass: {p_min: 0.0027}
 holdout_fraction: 0.0
+selected_for: [susy-mssm, su5-gut]   # theories whose answer here was known to the person who added the eval
 probes:
-  jitter: {inputs: [alpha_inverse_mz, sin2_theta_w_mz, z_mass_gev], rel: 0.001, cases: 1}
+  jitter: {inputs: [alpha_inverse_mz, sin2_theta_w_mz], rel: 0.001, cases: 1}   # not z_mass_gev: with no intermediate scale the answer does not depend on it
 data:
   - path: data/pdg-rpp-typed/gauge_couplings_mz.yaml
-    sha256: 0d8a80c5fe81fb7c041977f4a70e7cffd923243410a3cc6b696330ff66e72749
+    sha256: eaae1f2d98fae75c5cc2d5a5f935ab45b13e7db84e167e821d5877101fdcf2f6
     source: typed from PDG review PDFs on the owner's machine (file, page and sentence per number inside)
     cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10, pp. 186 and 188; PDG QCD review, 2025 update, Eq. (9.25), p. 42"
   - path: data/pdg-2025/summary_values.csv

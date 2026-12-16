@@ -12,8 +12,8 @@ statement.
 
 **Data.** PDG: 1/alpha-hat(M_Z) = 127.930 +- 0.008 and s-hat_Z^2 = 0.23129 +- 0.00004 (2024 review,
 pp. 186 and 188) as inputs; alpha_s(M_Z) = 0.1180 +- 0.0009 (2025 QCD review, Eq. 9.25) as the target.
-Typed into `data/pdg-rpp-typed/gauge_couplings_mz.yaml` with page and sentence; not yet checked by a
-second reader.
+Typed into `data/pdg-rpp-typed/gauge_couplings_mz.yaml` with page and sentence, and re-read against the
+PDFs by a second reader (audit-2).
 
 **Error model (fixed before any theory was run).** Gaussian with the PDG error of alpha_s; verdict by
 p-value (pass above 0.0027). The input errors are worth 0.00015 in the answer and are not added. One

@@ -19,6 +19,7 @@ scoring:
   pass: {p_min: 0.0027}
 forbidden_constants: [m_tau]
 holdout_fraction: 0.0
+selected_for: [koide]   # theories whose answer here was known to the person who added the eval
 probes:
   jitter: {inputs: [electron_mass_mev, muon_mass_mev], rel: 0.001, cases: 1}
 data:

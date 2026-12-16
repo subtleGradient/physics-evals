@@ -26,9 +26,12 @@ about 1 part in 1000).
 
 - The agreement, four parts in 1e5 with an error of five parts in 1e5, is real and is not
   explained.
-- When the relation was published the measured tau mass was about 1784 +- 3 MeV and the relation
-  gave 1777; later measurements moved to it. In that sense it predicted a number before it was
-  measured well. (History recalled from memory; no source on this machine.)
+- **The history is the fair argument for the row.** In 1982 the PDG value of the tau mass was
+  1784.2 +- 3.2 MeV and the relation gave 1776.97 MeV: a miss by two standard deviations. The
+  measurements of the 1990s (BES) moved the value down to the relation, and today's 1776.93 +- 0.09
+  agrees with it to 0.4 standard deviations. A two-sigma miss that became a hit as the error shrank
+  by a factor of thirty-five is a prediction in the usual sense. (Recalled from memory and marked so;
+  no source on this machine.)
 - It is one relation and one number. The relation holds for pole masses and fails for running
   masses at a high scale, where a fundamental relation would be expected to hold. Its analogues
   for quarks and neutrinos do not work without further choices. Numerology of this quality can

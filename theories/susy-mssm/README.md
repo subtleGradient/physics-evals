@@ -41,6 +41,9 @@ superpartner scale and the MSSM's above it, all superpartners at the same declar
     M_S =   1000 GeV:  alpha_s(M_Z) = 0.1209 at two loops, 0.1100 at one loop;  couplings meet at 1.5e16 GeV
     M_S =  10000 GeV:  alpha_s(M_Z) = 0.1135 at two loops, 0.1042 at one loop
 
+**The verdict depends on the undetermined superpartner scale: alpha_s = 0.1252 / 0.1209 / 0.1173 /
+0.1135 for M_S = 0.3 / 1 / 3 / 10 TeV; the benchmark 1 TeV was fixed before the eval existed.**
+
 The answer is 0.1209 +- 0.0055 (half the difference between the two orders) against a measured
 0.1180 +- 0.0009. The strict verdict on `particle/gauge-coupling-unification` is TENSION (3.2 standard
 deviations of the measurement's error); within the stated uncertainty it passes. The same
