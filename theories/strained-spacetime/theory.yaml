@@ -89,6 +89,15 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: abstains
+  cosmo.relativistic_species:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["the elastic energy scales as (1+z)^4 before 1 + z = a0 (p.15)", "a0, Omega_m, H0 as fitted to the other cosmology evals (not to this one)"]
+    note: >
+      N_eff plus the early elastic energy in units of one neutrino species.  Out of sample: the eval was
+      written after the fit and is not among the evals fitted on.  The elastic energy is smooth, not
+      free-streaming; the eval's number assumes neutrino-like radiation, so the comparison is of the effect
+      on the early expansion rate (see the eval's theory_laden list).
 claims:
   ftl: unspecified
   dimensions: {space: 3, time: 1}      # the paper embeds space-time in a flat manifold of higher dimension as a device to define strain (Sec. 2); it does not claim the embedding is physical

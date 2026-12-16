@@ -12,6 +12,8 @@ REASONS = {
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atom.rydberg_frequency':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'atom.valence_term_value':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atomic_beam.magnetic_splitting':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'bell.ch_ratio':
@@ -62,6 +64,8 @@ REASONS = {
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'cosmo.primordial_spectrum':
         'out of scope: Poplawski (arXiv:1007.0587) argues that the torsion bounce removes the flatness and horizon problems without inflation, but computes no spectrum of perturbations; the theory has no stated tilt',
+    'cosmo.relativistic_species':
+        "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'decay.lepton_flavour_ratio':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'decay.leptonic_rate':

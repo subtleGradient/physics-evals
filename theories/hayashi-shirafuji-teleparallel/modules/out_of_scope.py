@@ -12,6 +12,8 @@ REASONS = {
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.rydberg_frequency':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'atom.valence_term_value':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'atomic_beam.magnetic_splitting':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'bell.ch_ratio':
@@ -67,6 +69,8 @@ REASONS = {
     'cosmo.hubble_rate':
         'out of scope: the paper treats the field of one body; no cosmology is stated',
     'cosmo.primordial_spectrum':
+        'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'cosmo.relativistic_species':
         'out of scope: the paper treats the field of one body; no cosmology is stated',
     'decay.lepton_flavour_ratio':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',

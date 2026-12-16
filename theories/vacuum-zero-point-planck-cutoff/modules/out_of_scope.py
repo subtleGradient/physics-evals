@@ -72,6 +72,8 @@ REASONS = {
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'cosmo.primordial_spectrum':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'cosmo.relativistic_species':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'decay.lepton_flavour_ratio':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'decay.leptonic_rate':

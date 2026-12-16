@@ -85,3 +85,21 @@ def cmb_temperature(inputs, ctx):
 @observable("cosmo.primordial_spectrum")
 def primordial_spectrum(inputs, ctx):
     raise Abstain("out of scope: the paper says the defect gives an initial rapid expansion (p.21) but computes no perturbations")
+
+
+@observable("cosmo.relativistic_species")
+def relativistic_species(inputs, ctx):
+    """Everything that dilutes like radiation at z_star, other than photons, in standard neutrino species.
+
+    The neutrinos (N_eff of them) and the elastic energy, which at 1 + z >> a0 scales as (1+z)^4:
+    Omega_elastic [(x^2 (1+z)^2 - 1)/(x^2 - 1)]^2, against one species' (7/8)(4/11)^(4/3) Omega_gamma (1+z)^4.
+    The elastic energy is smooth (the paper has no perturbation theory), not free-streaming particles;
+    the eval's number assumes neutrino-like radiation (its theory_laden list), so this comparison tests
+    the effect on the early expansion rate.
+    """
+    h0, a0, omega_m = (ctx.parameters[name] for name in ("H0_km_s_mpc", "a0_scale_factor_today", "Omega_m"))
+    omega_gamma = photon_density(ctx) / (h0 / 100) ** 2
+    omega_elastic = 1 - omega_m - omega_gamma * (1 + neutrino_to_photon_density(ctx.parameters["N_eff"]))
+    z = inputs["z_star"]
+    one_species = neutrino_to_photon_density(1) * omega_gamma * (1 + z) ** 4
+    return {"n_eff": ctx.parameters["N_eff"] + omega_elastic * elastic_density(z, a0) / one_species}

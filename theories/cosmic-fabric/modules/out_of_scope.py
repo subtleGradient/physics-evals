@@ -72,6 +72,8 @@ REASONS = {
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'cosmo.primordial_spectrum':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'cosmo.relativistic_species':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'decay.lepton_flavour_ratio':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'decay.leptonic_rate':

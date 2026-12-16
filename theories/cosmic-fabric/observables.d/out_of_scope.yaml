@@ -144,6 +144,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py

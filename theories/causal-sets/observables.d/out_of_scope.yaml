@@ -156,6 +156,12 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has no stated mechanism for the primordial perturbations'
+  cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists
+      only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al.
+      2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py

@@ -62,6 +62,8 @@ REASONS = {
         'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.primordial_spectrum':
         'out of scope: causal set theory has no stated mechanism for the primordial perturbations',
+    'cosmo.relativistic_species':
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'decay.lepton_flavour_ratio':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'decay.leptonic_rate':

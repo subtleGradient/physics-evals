@@ -68,6 +68,8 @@ REASONS = {
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'cosmo.primordial_spectrum':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'cosmo.relativistic_species':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'decay.lepton_flavour_ratio':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'decay.leptonic_rate':

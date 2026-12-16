@@ -66,6 +66,8 @@ REASONS = {
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'cosmo.primordial_spectrum':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'cosmo.relativistic_species':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'decay.lepton_flavour_ratio':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'decay.leptonic_rate':
