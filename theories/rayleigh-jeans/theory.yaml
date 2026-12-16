@@ -1,0 +1,27 @@
+name: rayleigh-jeans
+version: "0.1"
+kind: historical
+summary: >
+  Classical statistical mechanics applied to radiation: every mode of the electromagnetic field in a cavity
+  has the mean energy kT.  Correct for long waves and high temperatures; as a complete law it predicts an
+  infinite energy density (the ultraviolet catastrophe).  A row because it is what classical physics says
+  about radiation when taken at its word.  On the one radiation eval of this board it is out of scope for a
+  stated reason: the two measured constants the eval supplies do not exist in it.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "Maxwell's equations and Hamiltonian mechanics; the statistics are of ignorance (Einstein 1905, sec. 1, 'Maxwell theory and electron theory')"}
+  faster_than_light_signals: {value: forbidden, because: "the radiation obeys Maxwell's equations"}
+  singularities: {value: present, because: "the energy density of equilibrium radiation diverges at high frequency (Einstein 1905, sec. 1)"}
+observables:
+  radiation.elementary_charge_from_constants:
+    status: derived
+    module: modules/radiation.py
+    from: ["8 pi nu^2 / c^3 modes per unit volume and frequency", "equipartition: mean energy kT per mode"]
+    note: abstains with the reason; total radiation infinite, no maximum
+references:
+  - "A. Einstein, On a Heuristic Point of View about the Creation and Conversion of Light (1905), sec. 1 (Wikisource translation, Uploads/20_wikisource-original-papers)"
+  - "M. Planck, The Theory of Heat Radiation (1913), sec. 159 ('Rayleigh's law of radiation') and sec. 169 (Jeans's derivation; 'the law of the equipartition of energy ... does not possess the general importance attributed to it') (Project Gutenberg ebook 40030)"
+  - "Lord Rayleigh, Phil. Mag. 49, 539 (1900); J. H. Jeans, Phil. Mag. 10, 91 (1905) (not on this machine)"

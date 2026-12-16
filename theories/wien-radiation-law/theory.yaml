@@ -1,0 +1,30 @@
+name: wien-radiation-law
+version: "0.1"
+kind: historical
+summary: >
+  Wien's law of 1896 taken as the complete law of black-body radiation, as Planck held it in 1899 and as
+  Einstein read it in 1905: radiation is a gas of independent quanta of energy proportional to the
+  frequency, counted with Boltzmann's statistics.  Right at short wavelengths and low temperatures, wrong
+  where there is more than one quantum per mode (Rubens and Kurlbaum, 1900).  Kept as the radiation law
+  that the measured constants of 1900 to 1913 decide against, through the elementary charge they imply.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: stochastic, because: "the law is the most probable distribution of independent quanta (Einstein 1905, sec. 5: Boltzmann's principle S - S0 = (R/N) lg W)"}
+  faster_than_light_signals: {value: not-addressed, because: "a law of equilibrium radiation"}
+  entanglement: {value: not-addressed, because: "the quanta are independent by assumption; that independence is what Bose's counting later removed"}
+observables:
+  radiation.elementary_charge_from_constants:
+    status: derived
+    module: modules/radiation.py
+    from: ["Wien's distribution rho = alpha nu^3 exp(-beta nu / T) at all frequencies", "independent quanta of energy (R/N) beta nu in the modes of the cavity (Einstein 1905, sec. 6)", "R = N k and F = N e"]
+    note: >
+      k = a (5 b)^3 / (48 pi) with a = 4 sigma / c; 10.5 per cent above Planck's value for the same measurements
+      (ratio (5/4.9651)^3 x (pi^4/15)/6).  Wien and Planck (1899) did not draw this consequence; the
+      identification of the constants with R/N is Einstein's.
+references:
+  - "W. Wien, Ann. Phys. 58, 662 (1896) (not on this machine)"
+  - "M. Planck, The Theory of Heat Radiation (1913), sec. 158 (Wien's law as the limit of small lambda T) (Project Gutenberg ebook 40030)"
+  - "A. Einstein, On a Heuristic Point of View about the Creation and Conversion of Light, Ann. Phys. 17, 132 (1905), secs. 4-6 (Wikisource translation, Uploads/20_wikisource-original-papers)"

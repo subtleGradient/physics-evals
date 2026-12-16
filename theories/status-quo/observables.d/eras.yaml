@@ -11,6 +11,13 @@ observables:
     module: modules/eras_mechanics.py
     from: ["the inverse-square attraction of a sphere, acting as from its centre", "Newton's second law"]
     note: fall in the first second = pi n^3 C / T^2; no rotation of the sphere, satellite a test body
+  radiation.elementary_charge_from_constants:
+    status: derived
+    module: modules/eras_thermal.py
+    from: ["Planck's law: Bose-Einstein occupation of the modes of the cavity", "R = N k and F = N e (kinetic theory of gases, Faraday's laws of electrolysis)"]
+    note: >
+      k = 15 a (beta b)^3 / (8 pi^5) from the measured Stefan-Boltzmann and displacement constants, then
+      e = F k / R; beta = 4.9651 and the integral pi^4/15 are computed, nothing is taken in
   light.speed_from_unit_ratio:
     status: derived
     module: modules/eras_electromagnetism.py
