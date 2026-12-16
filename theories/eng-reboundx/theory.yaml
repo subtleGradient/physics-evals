@@ -1,0 +1,38 @@
+name: eng-reboundx
+version: "0.1"
+kind: engineering
+summary: >
+  REBOUND 5.2.2 with its add-on REBOUNDx 5.1.0 (both GPL-3; Tamayo, Rein, Shi and Hernandez 2020), which
+  adds forces beyond point-mass Newtonian gravity to N-body simulations: here the post-Newtonian force 'gr'.
+  Not a theory: installed libraries behind an adapter.  This is the code a planetary dynamicist reaches for
+  when relativity matters over millions of orbits.  It answers one question on the board, Mercury's
+  perihelion, by integrating the orbit; compare eng-rebound, the same integrator without the add-on, which
+  gives zero.  REBOUNDx has no binary wheel and was built from its source distribution by pip.
+library:
+  name: reboundx
+  version: "5.1.0 (with rebound 5.2.2)"
+  licence: GPL-3.0
+  url: https://reboundx.readthedocs.io
+  installed_with: "uv pip install rebound reboundx into .venv-eng (rebound from a wheel; reboundx compiled from the PyPI source distribution, 2026-12-16 UTC)"
+  knowledge: "opaque to the harness (compiled C: the post-Newtonian force law); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of general relativity at first post-Newtonian order, which is what the force implements (our reading); the library itself claims nothing."
+  ftl: unspecified
+  ftl_note: "the force is an instantaneous velocity-dependent correction; the theory it approximates forbids faster-than-light signals"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  orbit.perihelion_advance:
+    status: postulated
+    module: modules/relativity.py
+    from: ["REBOUNDx force 'gr' (first post-Newtonian correction for one dominant mass), integrated with REBOUND's IAS15 for 415 revolutions; the speed of light is the SI definition"]
+    same_physics_as: general-relativity
+references:
+  - "D. Tamayo, H. Rein, P. Shi, D. M. Hernandez, Mon. Not. R. Astron. Soc. 491 (2020) 2885 (REBOUNDx)"
+  - "H. Rein, S.-F. Liu, Astron. Astrophys. 537 (2012) A128 (REBOUND)"

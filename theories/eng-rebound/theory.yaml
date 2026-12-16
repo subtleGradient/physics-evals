@@ -1,0 +1,58 @@
+name: eng-rebound
+version: "0.1"
+kind: engineering
+summary: >
+  REBOUND 5.2.2 (GPL-3; Rein and Liu 2012, Rein and Spiegel 2015), the N-body integrator used in planetary
+  dynamics research (stability of planetary systems, rings, planet formation), answering through an
+  adapter.  Not a theory: an installed library.  Point masses, Newton's inverse-square attraction summed
+  directly, the IAS15 integrator.  Every answer is read off a simulated orbit.  It reproduces Kepler's third
+  law and Newton's Moon test, finds no extra acceleration, and gives Mercury no perihelion advance at all:
+  the library has no relativity unless the add-on REBOUNDx is loaded (it has no binary wheel and is not
+  used here).
+library:
+  name: rebound
+  version: "5.2.2"
+  licence: GPL-3.0
+  url: https://rebound.readthedocs.io
+  installed_with: "uv pip install --only-binary :all: rebound (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (compiled C); the physics is Newtonian point-mass gravity, and the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "The claims of Newtonian gravity as the library implements it (our reading); the library itself claims nothing."
+  ftl: allowed
+  ftl_note: "the attraction is instantaneous at any distance"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  orbit.perihelion_advance:
+    status: postulated
+    module: modules/orbits.py
+    from: ["Newton's inverse-square law as implemented by REBOUND; two bodies integrated for 415 revolutions with IAS15, line of apsides read from the final state"]
+    same_physics_as: newton
+  orbit.distance_from_period:
+    status: postulated
+    module: modules/orbits.py
+    from: ["REBOUND: a massless body added with the given period on a circle, integrated through one period, checked to return to its start"]
+    same_physics_as: newton
+  gravity.surface_fall_from_orbit:
+    status: postulated
+    module: modules/orbits.py
+    from: ["REBOUND: central mass set so that the circular orbit at 60 radii has the given period; a stone released at one radius and integrated for one second"]
+    same_physics_as: newton
+  orbit.anomalous_acceleration:
+    status: postulated
+    module: modules/orbits.py
+    from: ["REBOUND's acceleration on a body at rest minus the inverse-square value: zero to rounding"]
+    same_physics_as: newton
+  gravity.body_mean_density:
+    status: postulated
+    module: modules/orbits.py
+    note: "declined: the library takes the constant of gravitation as an input, which the question forbids"
+references:
+  - "H. Rein, S.-F. Liu, Astron. Astrophys. 537 (2012) A128 (REBOUND)"
+  - "H. Rein, D. S. Spiegel, Mon. Not. R. Astron. Soc. 446 (2015) 1424 (IAS15)"
