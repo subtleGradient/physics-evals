@@ -9,6 +9,7 @@ eval's year. Each eval was committed with its error model before any theory was 
 | [photoelectric-millikan-1916](photoelectric-millikan-1916/README.md) | 1916 | `photoelectric.stopping_potential_difference` | Millikan, Phys. Rev. 7, 355: slopes of stopping potential against frequency, sodium and lithium | 6 | yes |
 | [fizeau-drag-1886](fizeau-drag-1886/README.md) | 1886 | `light.moving_medium_fringe_shift` | Michelson and Morley, Am. J. Sci. 31, 377: fringe shift in moving water, three series | 3 numbers, one case | yes |
 | [compton-shift-1923](compton-shift-1923/README.md) | 1923 | `scattering.scattered_wavelength` | Compton, Phys. Rev. 21, 483: Mo K-alpha at 90°, gamma rays at three angles | 4 numbers, two cases | yes |
+| [cathode-rays-thomson-1897](cathode-rays-thomson-1897/README.md) | 1897 | `cathode_rays.mass_to_charge` | J. J. Thomson, Phil. Mag. 44, 293: m/e of cathode rays by two methods in three gases | 11 numbers, four cases | yes |
 | [triboelectric-series-polymers](triboelectric-series-polymers/README.md) | 2019 | `contact.charge_density` | Zou et al., Nat. Commun. 10, 1427: charge density of 49 insulators against mercury | 49 (15 held out) | yes |
 | [triboelectric-sign-inorganic](triboelectric-sign-inorganic/README.md) | 2020 | `contact.charge_sign` | Zou et al., Nat. Commun. 11, 2093: sign of the charge of 16 inorganic solids, given work functions | 16 | no (a sign with a scoring convention; same campaign as the polymers) |
 
@@ -17,25 +18,26 @@ triboelectric data. The observables and their fields are in [OBSERVABLES.md](OBS
 
 ## What the pack is for
 
-Four of these experiments were decisive because a well-developed classical theory gave a definite, different
-answer: orbiting electrons give twice Barnett's field; a wave without quanta gives no linear law of stopping
+Five of these experiments were decisive because a well-developed classical theory gave a definite, different
+answer: charged molecules have a thousand times the mass-to-charge ratio Thomson found for cathode rays;
+orbiting electrons give twice Barnett's field; a wave without quanta gives no linear law of stopping
 potential against frequency and no change of wavelength on scattering; an ether fully carried by water gives
 more than twice the observed fringe shift, an ether not carried at all gives none. The rows
-`classical-orbital-magnetism`, `classical-wave-light`, `hertz-electrodynamics` and `fresnel-ether-drag` put
+`crookes-radiant-matter`, `classical-orbital-magnetism`, `classical-wave-light`, `hertz-electrodynamics` and `fresnel-ether-drag` put
 those answers on the board so that the evals can be seen to rank something.
 
-The fifth, rubbing two things together, is the oldest experiment in electricity and the one nobody can
+The last, rubbing two things together, is the oldest experiment in electricity and the one nobody can
 compute. The triboelectric series is measured to a few percent and no theory on the board turns the name of a
 material into its place in the series. The polymer eval is counted, and every row is expected to be out of
 scope on it; that dark column is the result.
 
 ## Honest limits
 
-- **Every classic here was chosen knowing who wins.** The four historical evals were added knowing the textbook
+- **Every classic here was chosen knowing who wins.** The five historical evals were added knowing the textbook
   answer and knowing that the classical rival fails; the status quo's passes here show that its calculation is
   on the board and agrees, not that a prediction could have failed. By the board's rule `selected_for` names
   only rows other than the reference row whose pass was known: `fresnel-ether-drag` on the Fizeau eval.
-- **Old papers print few errors.** Barnett and Compton print none for the numbers scored; the error models are
+- **Old papers print few errors.** Thomson, Barnett and Compton print none for the numbers scored; the error models are
   ours, stated in each `eval.yaml` under `theory_laden` before any theory was run, and those evals use a
   chi-squared band as verdict. Millikan and Michelson and Morley state uncertainties, which are used.
 - **One or a few numbers each.** None of the historical evals can be probed seriously; they are guarded by the
@@ -55,15 +57,14 @@ scope on it; that dark column is the result.
 |---|---|---|---|---|---|
 | [hertz-wave-speed-air](hertz-wave-speed-air/README.md) | 1888 | `em.propagation_delay` | Hertz, *Electric Waves*, paper VII: the delay of electromagnetic action through 7.5 m of air, with his own bounds | 1 number | no (an exhibit: the printed speed rests on a period and a ratio that Hertz later disowned; it tests "not instantaneous" and nothing finer) |
 | [blackbody-radiation-constants](blackbody-radiation-constants/README.md) | 1912 | `blackbody.radiation` | Planck, *The Theory of Heat Radiation*: total emission (Kurlbaum 1898, 1912; Westphal 1912) and spectral peak (Lummer and Pringsheim; Paschen) | 2 numbers | no (the error model of the peak was widened once after a first run, on review; both verdicts are in its README) |
+| [inverse-square-cavendish-1773](inverse-square-cavendish-1773/README.md) | 1773 | `em.force_law_exponent` | Cavendish's globe and hemispheres: the exponent of the law of electric force differs from 2 by less than 1/50 | 1 number (null test) | no (superseded by the repetition of 1879; shown for its era) |
+| [inverse-square-maxwell-1879](inverse-square-maxwell-1879/README.md) | 1879 | `em.force_law_exponent` | Maxwell's repetition with a quadrant electrometer: less than 1/21600 | 1 number (null test) | yes |
 
 The first ranks Maxwell's field against the action-at-a-distance electrodynamics of Weber and Neumann (row
 `weber-action-at-a-distance`). The second needs heat, light and the quantum in one calculation
 (`sectors: [thermal, quantum, electromagnetism]`) and ranks Planck's law above Wien's law of 1896 (row
 `wien-1896`) and classical equipartition (row `rayleigh-jeans`). Neither moves a total; what each would need to be
 counted is in its README.
-| [inverse-square-cavendish-1773](inverse-square-cavendish-1773/README.md) | 1773 | `em.force_law_exponent` | Cavendish's globe and hemispheres: the exponent of the law of electric force differs from 2 by less than 1/50 | 1 number (null test) | no (superseded by the repetition of 1879; shown for its era) |
-| [inverse-square-maxwell-1879](inverse-square-maxwell-1879/README.md) | 1879 | `em.force_law_exponent` | Maxwell's repetition with a quadrant electrometer: less than 1/21600 | 1 number (null test) | yes |
 
-(The four rows above continue the table of this section. The two inverse-square evals take the number of dimensions of
-space as their input: the status quo's zero is Gauss's law in three dimensions, and a theory of space with another
-number has to answer for it.)
+The two inverse-square evals take the number of dimensions of space as their input: the status quo's zero is
+Gauss's law in three dimensions, and a theory of space with another number has to answer for it.

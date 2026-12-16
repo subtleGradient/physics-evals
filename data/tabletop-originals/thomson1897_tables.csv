@@ -1,0 +1,34 @@
+method,apparatus,gas,w_over_q_erg_per_emu,h_rho_gauss_cm,m_over_e_g_per_emu,v_cm_s,theta,h_gauss,f_emu,l_cm
+heat-and-magnetic-deflection,tube-1,air,460000000000.0,230.0,5.7e-08,4000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,1800000000000.0,350.0,3.4e-08,10000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,610000000000.0,230.0,4.3e-08,5400000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,2500000000000.0,400.0,3.2e-08,12000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,550000000000.0,230.0,4.8e-08,4800000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,1000000000000.0,285.0,4e-08,7000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,air,1000000000000.0,285.0,4e-08,7000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,hydrogen,6000000000000.0,205.0,3.5e-08,6000000000.0,,,,
+heat-and-magnetic-deflection,tube-1,hydrogen,2100000000000.0,460.0,5e-08,9200000000.0,,,,
+heat-and-magnetic-deflection,tube-1,carbonic acid,840000000000.0,260.0,4e-08,7500000000.0,,,,
+heat-and-magnetic-deflection,tube-1,carbonic acid,1470000000000.0,340.0,4e-08,8500000000.0,,,,
+heat-and-magnetic-deflection,tube-1,carbonic acid,3000000000000.0,480.0,3.9e-08,13000000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,280000000000.0,175.0,5.3e-08,3300000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,440000000000.0,195.0,4.7e-08,4100000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,350000000000.0,181.0,4.7e-08,3800000000.0,,,,
+heat-and-magnetic-deflection,tube-2,hydrogen,280000000000.0,175.0,5.3e-08,3300000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,250000000000.0,160.0,5.1e-08,3100000000.0,,,,
+heat-and-magnetic-deflection,tube-2,carbonic acid,200000000000.0,148.0,5.4e-08,2500000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,180000000000.0,151.0,6.3e-08,2300000000.0,,,,
+heat-and-magnetic-deflection,tube-2,hydrogen,280000000000.0,175.0,5.3e-08,3300000000.0,,,,
+heat-and-magnetic-deflection,tube-2,hydrogen,440000000000.0,201.0,4.6e-08,4400000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,250000000000.0,176.0,6.1e-08,2800000000.0,,,,
+heat-and-magnetic-deflection,tube-2,air,420000000000.0,200.0,4.8e-08,4100000000.0,,,,
+heat-and-magnetic-deflection,tube-3,air,250000000000.0,220.0,9e-08,2400000000.0,,,,
+heat-and-magnetic-deflection,tube-3,air,350000000000.0,225.0,7e-08,3200000000.0,,,,
+heat-and-magnetic-deflection,tube-3,hydrogen,300000000000.0,250.0,1e-07,2500000000.0,,,,
+electric-and-magnetic-deflection,deflection-tube,air,,,1.3e-07,2800000000.0,0.072727,5.5,15000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,air,,,1.1e-07,2800000000.0,0.086364,5.4,15000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,air,,,1.2e-07,2300000000.0,0.118182,6.6,15000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,hydrogen,,,1.5e-07,2500000000.0,0.081818,6.3,15000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,carbonic acid,,,1.5e-07,2200000000.0,0.1,6.9,15000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,air,,,1.3e-07,3600000000.0,0.054545,5.0,18000000000.0,5.0
+electric-and-magnetic-deflection,deflection-tube,air,,,1.1e-07,2800000000.0,0.063636,3.6,10000000000.0,5.0
