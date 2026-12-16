@@ -143,12 +143,13 @@ class Page(unittest.TestCase):
         self.assertIn("&lt;with&gt; markup", self.page)          # text from manifests is escaped
 
     def test_an_old_board_is_still_drawn(self):
-        # No description length: the charts fall back on the bits told.  No 'own_code': a borrowed answer is read from its flag.
+        # No description length: the chart falls back on the bits told.  No 'counts_as' and no 'own_code': what a pass counts as
+        # is read from the flags (a borrowed answer from its 'borrows:' flag).
         board = tiny_board()
         tally = html.tallies(board)
-        self.assertEqual((tally["status-quo"]["own_firm"], tally["lean-rival"]["own_firm"], tally["lean-rival"]["firm"]), (1, 0, 1))
+        self.assertEqual((tally["status-quo"]["N"], tally["lean-rival"]["N"], tally["lean-rival"]["borrowed"], tally["lean-rival"]["any"]), (1, 0, 1, 1))
         rows = html.ordered_theories(board, tally)
-        own = lambda row: float(tally[row["theory"]]["own_firm"])       # noqa: E731
+        own = lambda row: float(tally[row["theory"]]["N"])       # noqa: E731
         self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["status-quo"])
         self.assertIn("<svg", self.page)
         self.assertIn("Frontier (no theory is both shorter and passes more): status-quo.", self.page)
@@ -288,7 +289,7 @@ class PageWithDistinct(unittest.TestCase):
         for name in ("summary", "packs"):
             body = table(page, name)
             self.assertIn(f'<label for="open-{name}-3">6 theories with no pass of their own <span class="shut">(open)</span>', body)
-            self.assertIn("1 of them shows firm passes that are borrowed from another row (the most: lean-rival 1).", body)
+            self.assertIn("1 of them shows firm passes that are not its own: known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: lean-rival 1).", body)
             self.assertEqual(body.count(f'z z-{name}-3">'), 6)
             self.assertIn(f'<tr class="k-historical z z-{name}-3"><th class="name"', line_of(body, "quiet-2"))
             self.assertNotIn(" z ", line_of(body, "status-quo"))
@@ -315,36 +316,47 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("small.imp{background:#d9661f", self.page)
         self.assertIn(".two u{background:#d9661f}", self.page)
 
-    def test_selected_passes_are_printed_apart(self):
-        # The status quo has two firm passes, one on an eval whose author knew the answer: '1 (+1 selected)', never '2'.
-        self.assertEqual((self.tally["status-quo"]["firm"], self.tally["status-quo"]["selected"]), (1, 1))
-        self.assertEqual((self.tally["status-quo"]["own_firm"], self.tally["status-quo"]["own_selected"]), (1, 1))
+    def test_passes_known_beforehand_are_printed_apart(self):
+        # The status quo has two firm passes of its own, one on an eval whose author knew the answer: 'N + S' = '1 + 1', in two
+        # colours, never '2'.
+        self.assertEqual((self.tally["status-quo"]["N"], self.tally["status-quo"]["S"], self.tally["status-quo"]["any"]), (1, 1, 2))
         quo = line_of(self.summary, "status-quo")
-        self.assertIn('<b>1</b><span class="of">/2</span><small class="also">+1 known beforehand</small></td>', quo)
-        self.assertIn("The status quo has 1 (+1 known beforehand).", self.page)
+        self.assertIn('<b class="n">1</b><span class="pl"> + </span><b class="s">1</b></td>', quo)
+        self.assertIn("The status quo has 1 + 1.", self.page)
         self.assertIn("+1 known beforehand</text>", self.page)     # the whisker on the chart says what it is
-        # atomic: no counted pass, one known beforehand
-        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span><small>closeness 80%</small>', line_of(self.packs, "status-quo"))
-        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span></td>', quo)    # and the era cell of that eval
+        # atomic: one firm pass, known beforehand: the cell prints the firm passes of any kind (1 of 1), and the bar is blue-grey
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span><small>closeness 80%</small>', line_of(self.packs, "status-quo"))
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span></td>', quo)    # and the era cell of that eval
         self.assertNotIn("selected)", self.page.replace("own_selected)", ""))     # the old word is printed nowhere
         hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)
         self.assertIn('<td class="p k" title="status-quo', hydrogen)           # the cell carries the mark
         self.assertIn("KNOWN BEFOREHAND: the author of this eval knew this answer", hydrogen)
+        # The board's own numbers are the authority: row['N'], row['S'] and cell['counts_as'] (a table that passes is a lookup).
+        board = board_with_distinct()
+        rows = {row["theory"]: row for row in board["theories"]}
+        rows["_oracle"].update(N=0, S=0)
+        for key in ("_oracle::atomic/hydrogen", "_oracle::gravity/mercury"):
+            board["cells"][key]["counts_as"] = "lookup"
+        tally = html.tallies(board)
+        self.assertEqual((tally["_oracle"]["N"], tally["_oracle"]["lookup"], tally["_oracle"]["any"]), (0, 2, 2))
+        oracle = line_of(table(html.render(board), "summary"), "_oracle")
+        self.assertIn('<b class="n">0</b><span class="pl"> + </span><b class="s">0</b><small class="also">+2 looked up</small></td>', oracle)
 
     def test_a_row_that_imports_is_charged_and_not_credited(self):
         # lean-rival: 30 kbit of which 27 borrowed; its one firm pass is the status quo's answer run from borrowed code.
-        self.assertEqual((self.tally["lean-rival"]["own_firm"], self.tally["lean-rival"]["firm"]), (0, 1))
+        self.assertEqual((self.tally["lean-rival"]["N"], self.tally["lean-rival"]["borrowed"]), (0, 1))
         rows = html.ordered_theories(self.data, self.tally)
-        own = lambda row: float(self.tally[row["theory"]]["own_firm"])      # noqa: E731
+        own = lambda row: float(self.tally[row["theory"]]["N"])      # noqa: E731
         # The parts of the status quo are candidates for the frontier like any row: general relativity passes as much with a tenth of the length.
         self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["general-relativity"])
         self.assertEqual([row["theory"] for row in html.frontier(rows, lambda row: html.adds(row, "status-quo"), "status-quo", with_reference=False)], [])
         self.assertIn("◆ frontier", line_of(self.summary, "general-relativity"))
         self.assertNotIn("◆ frontier", line_of(self.summary, "lean-rival"))
         rival = line_of(self.summary, "lean-rival")
-        # One pass number: N = 0; its one firm pass is borrowed and is named in the small grey line.
+        # N = 0 and S = 0; its one firm pass is borrowed and is named in the small grey line.
         self.assertIn('class="ps own"', rival)
-        self.assertIn('<b>0</b><span class="of">/2</span><small class="also">+1 borrowed</small></td>', rival)
+        self.assertIn('<b class="n">0</b><span class="pl"> + </span><b class="s">0</b><small class="also">+1 borrowed</small></td>', rival)
+        self.assertIn("not its own: 1 firm pass borrowed from another row", rival)
         self.assertIn('<td class="dl" data-v="30000.0" title="own code 2.0 kbit + borrowed code 27.0 kbit (charged in full)', rival)
         self.assertIn("<b>30.0</b></td>", rival)
         # One 'imported' number: from the trace, 90%; the borrowed share of the description length is in the tooltip.
@@ -357,9 +369,36 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("not a measure of the idea", quo)
         self.assertNotIn("unification", self.summary.lower())
         self.assertIn("Elegance", self.page)
-        self.assertLess(self.page.index("<h3>Elegance</h3>"), self.page.index("<h3>Beyond the status quo</h3>"))
+        self.assertLess(self.page.index("<h3>Elegance</h3>"), self.page.index("<h3>Beyond the status quo"))
         self.assertEqual(self.page.count("<svg"), 1)                 # one chart; what the status quo lacks is said in words
         self.assertIn("<p>No theory passes something the status quo does not.</p>", self.page)
+        # Every one of its counted answers is the status quo's: the tag says so where the name is.  Not said of a part.
+        self.assertIn('all answers = status quo</small>', rival)
+        self.assertNotIn("all answers = status quo", line_of(self.summary, "general-relativity"))
+        self.assertNotIn("all answers = status quo", line_of(self.summary, "told-more-knows-less"))
+
+    def test_areas_of_physics(self):
+        # One small square per area of physics, in a fixed order: green where the row has a pass of its own, blue-grey where it
+        # has only passes known beforehand, pale where its passes are not its own, red where it answers and passes nothing, dark
+        # where it is out of scope.  A unified theory would be green in every square; a stapled one is pale in every square.
+        self.assertEqual(html.page_sectors(self.data), ["gravitation", "quantum"])
+        quo = line_of(self.summary, "status-quo")
+        self.assertIn('<td class="sq" data-v="1.01" title="gravitation: passes of its own; quantum: passes only on answers known beforehand">'
+                      '<span class="strip"><i class="sg"></i><i class="sk"></i></span></td>', quo)
+        self.assertIn('<span class="strip"><i class="ss"></i><i class="so"></i></span>', line_of(self.summary, "lean-rival"))
+        self.assertIn('<span class="strip"><i class="sr"></i><i class="sr"></i></span>', line_of(self.summary, "told-more-knows-less"))
+        self.assertIn("A unified theory would be green in every square; a stapled one is pale in every square.", self.page)
+        self.assertLess(self.summary.index("N + S<br>"), self.summary.index("areas<br>of physics"))
+        # The board's own strip is the authority where it has one.
+        board = board_with_distinct()
+        next(row for row in board["theories"] if row["theory"] == "lean-rival").update(sector_strip={"gravitation": "own", "quantum": "own"}, areas_with_own_pass=2)
+        page = html.render(board)
+        self.assertIn('<td class="sq" data-v="2.00"', line_of(table(page, "summary"), "lean-rival"))
+        # The caption under the table is computed: who is green in two areas, and whether any theory shares lines between them.
+        self.assertIn("1 theory other than the status quo and its parts is green in two or more areas: lean-rival.</p>", page)
+        self.assertIn("No theory other than the status quo and its parts is green in two areas.</p>", self.page)
+        next(row for row in board["theories"] if row["theory"] == "status-quo")["sharing"]["shared_core"] = 0.0
+        self.assertIn("lean-rival; and no theory at all has passes of its own in two areas that run through the same lines of its code.</p>", html.render(board))
 
     def test_beyond_the_status_quo_in_words(self):
         # The second chart is three lines of text: who passes something the status quo does not, and on which question.
@@ -376,25 +415,24 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("<b>told-more-knows-less</b> 1. Nobody else.", html.render(board))
 
     def test_retyping_the_status_quo_is_not_height_on_the_chart(self):
-        # A row whose own code gives the status quo's answer again: the pass is its own code (the column says so, with '=')
-        # and is left out of the height on the Elegance chart, of the order of the rows and of the frontier (reviewer PG1).
+        # A row whose own code gives the status quo's answer again: the pass is named in the small line ('+1 = status quo')
+        # and is left out of N, of the height on the Elegance chart, of the order of the rows and of the frontier (reviewer PG1).
         board = board_with_distinct()
         rows = {row["theory"]: row for row in board["theories"]}
-        rows["told-more-knows-less"]["versus_reference"].update(own_code_firm_pass=1, own_code_firm_identical=1)
         rows["told-more-knows-less"]["packs"]["gravity"].update(PASS=1)
         rows["told-more-knows-less"]["counted_PASS"] = 1
         board["cells"]["told-more-knows-less::gravity/mercury"] = cell("PASS", 1.0, versus_reference="identical", own_code=True)
         tally = html.tallies(board)
         mine = tally["told-more-knows-less"]
-        self.assertEqual((mine["own_firm"], mine["own_new"], mine["own_twin"]), (1, 0, 1))
+        self.assertEqual((mine["N"], mine["identical"], mine["any"]), (0, 1, 1))
         ordered = html.ordered_theories(board, tally)
         by_name = {row["theory"]: row for row in ordered}
         self.assertEqual(html.elegance(by_name["told-more-knows-less"], tally, "status-quo"), 0.0)
         self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 1.0)       # a part is counted in full
         page = html.render(board)
         line = line_of(table(page, "summary"), "told-more-knows-less")
-        self.assertIn('<b>0</b><span class="of">/2</span><small class="also">+1 = status quo</small></td>', line)
-        self.assertIn("left out: 1 further firm pass by its own code on answers identical to the status quo&#x27;s", line)
+        self.assertIn('<b class="n">0</b><span class="pl"> + </span><b class="s">0</b><small class="also">+1 = status quo</small></td>', line)
+        self.assertIn("not its own: 1 firm pass by its own code on answers identical to the status quo&#x27;s", line)
         self.assertIn("No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.", page)
         # A leader whose passes are refits of data the status quo already fits is named as that in the caption (reviewer PG1).
         rows["told-more-knows-less"]["metadata"] = {"parameters": {"fitted": 3}}
@@ -423,24 +461,25 @@ class PageWithDistinct(unittest.TestCase):
             for other_x, other_y, other_length in boxes[index + 1:]:
                 self.assertFalse(abs(y - other_y) < 12 and x < other_x + 6.3 * other_length and other_x < x + 6.3 * length, (x, y, other_x, other_y))
 
-    def test_one_pass_number_per_row(self):
-        # N is the same in every table and on the chart: firm passes that were not known beforehand; for every row other than the
-        # status quo and its parts only own-code passes that differ from the status quo's answer.  A constant that nothing
-        # probes stays in N (how many of them there are is in the tooltip); what N leaves out is one small grey line.
+    def test_two_quantities_never_mixed(self):
+        # N, the passes of its own (the chart, the first table, the cards, the headline), and the firm passes of any kind (the
+        # cells by age and by pack, with a bar that says what kind).  A constant that nothing probes stays in N; how many of the
+        # N are such constants is in the tooltip.
         board = board_with_distinct()
         board["cells"]["status-quo::gravity/mercury"]["flags"] = ["insensitive"]
         tally = html.tallies(board)
-        self.assertEqual([(tally[name]["own_firm"], tally[name]["own_new"], tally[name]["own_unprobed"], tally[name]["own_twin"])
-                          for name in ("status-quo", "general-relativity", "lean-rival")], [(1, 1, 1, 0), (1, 1, 0, 0), (0, 0, 0, 0)])
+        self.assertEqual([(tally[name]["N"], tally[name]["S"], tally[name]["same"], tally[name]["unprobed"]) for name in ("status-quo", "general-relativity", "lean-rival")],
+                         [(1, 1, 0, 1), (1, 0, 0, 0), (0, 0, 1, 0)])
         by_name = {row["theory"]: row for row in board["theories"]}
         self.assertEqual(html.elegance(by_name["status-quo"], tally, "status-quo"), 1.0)
         self.assertEqual(html.elegance(by_name["general-relativity"], tally, "status-quo"), 1.0)     # a part: its answers are counted in full
         page = html.render(board)
         quo = line_of(table(page, "summary"), "status-quo")
-        self.assertIn('<b>1</b><span class="of">/2</span><small class="also">+1 known beforehand</small></td>', quo)
-        self.assertIn("1 of them on answers that are constants nothing probes", quo)
+        self.assertIn('<b class="n">1</b><span class="pl"> + </span><b class="s">1</b></td>', quo)
+        self.assertIn("1 of the N on answers that are constants nothing probes", quo)
         self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b>", page)      # the headline prints the same N
-        self.assertIn("N, its passes of its own: 1 (1 of them on constants that nothing probes)", page)   # and so does the chart
+        self.assertIn("N, its passes of its own: 1 of 2 counted evals (1 of them on constants that nothing probes)", page)   # and so does the chart
+        self.assertIn("Two quantities are printed, and never mixed.", page)     # both are defined once, in the one-minute box
         mercury = next(line for line in table(page, "board").splitlines() if ">mercury</th>" in line)
         self.assertIn("a constant that nothing probes: the answer does not respond to any change of the question", mercury)
 
@@ -456,19 +495,22 @@ class PageWithDistinct(unittest.TestCase):
         hydrogen = next(line for line in body.splitlines() if ">hydrogen</th>" in line)
         self.assertIn("in its own words: atoms are not gravity&#10;this row reads the measured alpha in another module", hydrogen)   # an abstention keeps its reason
 
-    def test_headline_closeness_is_the_mean_over_sectors(self):
-        self.assertIn("<b>90.0%</b>", line_of(self.packs, "status-quo"))
-        self.assertIn('title="gravitation 100%; quantum 80%"', line_of(self.packs, "status-quo"))
+    def test_the_table_by_sector_and_pack(self):
+        # The packs stand under their sectors, in the order of the page; the rows are those of the first table in the same order.
         head = self.packs.split("</thead>", 1)[0]
         self.assertLess(head.index('class="sec">gravitation<'), head.index('class="sec">quantum<'))
-        self.assertLess(head.index(">gravity "), head.index(">atomic "))          # the packs stand under their sectors, in that order
-        # The sector mean is never shown without the part of it that is the row's own (reviewer P1).
-        rival = line_of(self.packs, "lean-rival")
-        self.assertIn('<span class="bar" style="width:50.0%"></span><span class="bar own" style="width:0.0%"></span><b>50.0%</b>', rival)
-        self.assertIn('class="dif"><b>0.0%</b>', rival)
+        self.assertLess(head.index(">gravity "), head.index(">atomic "))
+        order = lambda body: [line.split("</span>", 1)[1].split("<", 1)[0] for line in body.splitlines() if line.startswith('<tr class="k-')]     # noqa: E731
+        self.assertEqual(order(self.packs), order(self.summary))
+        # No mean over the sectors is printed in this table (it ranked a patchwork above a theory and contradicted N); the
+        # closeness is the small line of a pack cell, and the mean stays in the tooltip of a column head of the board, never
+        # without the part of it that is the row's own (reviewer P1).
+        self.assertNotIn("mean", head)
+        self.assertNotIn('class="uni"', self.packs)
         self.assertIn("closeness, mean over sectors, 50.0%, of which its own 0.0%", self.board)
-        self.assertIn('<span class="bar own" style="width:90.0%">', line_of(self.packs, "status-quo"))      # the reference: all its own
-        self.assertIn("does not say which part", line_of(self.packs, "general-relativity"))
+        # The whole table can be closed; it is open by default.
+        self.assertLess(self.page.index('<details class="sect" open>'), self.page.index('id="packs"'))
+        self.assertLess(self.page.index('id="packs"'), self.page.index('id="h-stances"'))
 
     def test_preview_pack_is_shown_and_not_counted(self):
         self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
@@ -500,26 +542,26 @@ class PageWithDistinct(unittest.TestCase):
         heading = next(line for line in self.board.splitlines() if 'id="era-newton"' in line)
         self.assertLess(order(heading), order(mercury))
         self.assertIn("table.board tr.erah,table.board .pn{display:none}", self.page)
-        # The era cells of the first table: firm passes out of the counted evals of that age.
+        # The age cells of the first table: firm passes of any kind out of the counted evals of that age, and a bar of their kinds.
         quo = line_of(self.summary, "status-quo")
-        # newton: mercury, a firm pass of its own: N/total and a bar that is all green
+        # newton: mercury, a pass of its own: the bar is all green
+        self.assertIn('<td class="er" data-v="1.00000"', quo)
         self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sg" style="width:100.0%"></i></span></td>', quo)
-        # einstein: hydrogen, passed, known beforehand: not in N, and the bar is blue-grey: neither green nor red
-        self.assertIn('<td class="er" data-v="0.00000"', quo)
-        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span></td>', quo)
+        # einstein: hydrogen, passed, known beforehand: a firm pass (1 of 1), and the bar is blue-grey: neither green nor red
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span></td>', quo)
         rival = line_of(self.summary, "lean-rival")
-        # its newton cell holds only the status quo's answer (pale); it does not answer the einstein eval (dark, not red)
-        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="ss" style="width:100.0%"></i></span></td>', rival)
+        # its newton cell holds only the status quo's answer: a firm pass, pale; it does not answer the einstein eval: dark, not red
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="ss" style="width:100.0%"></i></span></td>', rival)
         self.assertIn('<td class="er none" data-v="-1"', rival)
         self.assertIn('–<span class="of">/1</span><span class="stk"><i class="so" style="width:100.0%"></i></span></td>', rival)
-        failing = line_of(self.summary, "told-more-knows-less")    # a tension and a fail: answered, not a firm pass: red
-        self.assertEqual(failing.count('<i class="sr" style="width:100.0%"></i>'), 2)
+        failing = line_of(self.summary, "told-more-knows-less")    # a tension and a fail: answered, no pass: red
+        self.assertEqual(failing.count('<b>0</b><span class="of">/1</span><span class="stk"><i class="sr" style="width:100.0%"></i></span>'), 2)
         self.assertIn(".stk i.sr{background:#d9412f}", self.page)
-        self.assertIn("answered, not a firm pass</span>", self.page)       # the legend of the bar
+        self.assertIn("answered, no pass</span>", self.page)       # the legend of the bar
 
     def test_ages_of_discovery(self):
-        # A small matrix above the first table: one row per age, one column per theory of a short list; the cell is the era
-        # cell of the first table (the large number is the one the colour follows).
+        # A small matrix above the first table: one row per age, one column per theory of a short list; the cell is the age
+        # cell of the first table (firm passes of any kind, and the bar of their kinds).
         ages = table(self.page, "ages")
         self.assertLess(self.page.index('id="h-ages"'), self.page.index('id="h-economy"'))
         self.assertIn("An <b>age</b> is the period of physics in which a kind of measurement was first decided", self.page)
@@ -530,31 +572,32 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("mechanics and gravitation · 1 counted eval<", newton)
         self.assertEqual(newton.count('<td class="er'), 2)
         einstein = next(line for line in ages.splitlines() if "Einstein, 1895–1930" in line)
-        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span>', einstein)      # the status quo: passed, known beforehand
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span>', einstein)      # the status quo: passed, known beforehand
         self.assertIn('<td class="er none" data-v="-1"', einstein)   # general relativity answers nothing of that age: dark, not red
         total = next(line for line in ages.splitlines() if "all ages" in line)
-        self.assertIn('<b>1</b><span class="of">/2</span><span class="stk"><i class="sg" style="width:50.0%"></i><i class="sk" style="width:50.0%"></i></span>', total)
-        # The two added columns are named with their passes as 'N (M = status quo)'.
+        self.assertIn('<b>2</b><span class="of">/2</span><span class="stk"><i class="sg" style="width:50.0%"></i><i class="sk" style="width:50.0%"></i></span>', total)
+        # The two added columns are the other theories with the most passes of their own, named with their N.
         board = board_with_distinct()
-        rows = {row["theory"]: row for row in board["theories"]}
-        rows["told-more-knows-less"]["versus_reference"].update(own_code_firm_pass=1)
         board["cells"]["told-more-knows-less::gravity/mercury"] = cell("PASS", 1.0, versus_reference="same", own_code=True)
         page = html.render(board)
         self.assertIn("told-more-knows-less<span>historical</span>", table(page, "ages"))
-        self.assertIn("The last column is the other theory with the most passes of its own: <i>told-more-knows-less</i> (1).", page)
+        self.assertIn("The last column is the other theory with the most passes of its own: <i>told-more-knows-less</i> (N = 1).", page)
         self.assertNotIn('id="ages"', html.render(tiny_board()))    # a board without ages: no empty section
 
     def test_one_question_worked(self):
-        # Near the top: the question of one eval, the measurement with its error and three answers with their verdicts.
+        # Near the top: the question of one eval, the measurement with its error and four answers with their verdicts, the
+        # status quo's first.  The error is printed to three figures, so that the printed numbers give the printed distance.
         board = board_with_distinct()
         board["evals"].append({"id": "gravity/mercury-perihelion", "title": "Perihelion", "counts": True, "era": "einstein"})
         board["theories"].append(theory("newton", "historical", 0.1, 0.0, {"atomic": pack(0.0, 0, 0, 1), "gravity": pack(0.0, 0, 1, 2)}, answers=1, worse=1))
         board["cells"]["newton::gravity/mercury-perihelion"] = cell("FAIL", 0.0, sigma=12576.98, versus_reference="worse")
         board["cells"]["general-relativity::gravity/mercury-perihelion"] = cell("PASS", 1.0, sigma=0.1475, versus_reference="identical")
         board["cells"]["told-more-knows-less::gravity/mercury-perihelion"] = cell("TENSION", 0.9, sigma=4.2)
+        board["cells"]["status-quo::gravity/mercury-perihelion"] = cell("PASS", 1.0, sigma=0.1475, own_code=True)
         board["worked_example"] = {"eval": "gravity/mercury-perihelion", "question": "By how much does the perihelion turn <per century>?",
                                    "unit": "arcsec per Julian century", "measured": 42.9812, "error": 0.00341745,
                                    "answers": {"newton": {"value": 0.0, "verdict": "FAIL", "sigma": 12576.98},
+                                               "status-quo": {"value": 42.98068502, "verdict": "PASS", "sigma": 0.1475},
                                                "general-relativity": {"value": 42.98068502, "verdict": "PASS", "sigma": 0.1475},
                                                "lean-rival": {"value": 42.98068502, "verdict": "PASS", "sigma": 0.1475},
                                                "told-more-knows-less": {"value": 42.9955, "verdict": "TENSION", "sigma": 4.2},
@@ -565,14 +608,18 @@ class PageWithDistinct(unittest.TestCase):
         self.assertLess(page.index('<div class="example">'), page.index('id="h-charts"'))
         self.assertLess(page.index('id="h-findings"'), page.index('<div class="example">'))
         self.assertIn("<b>The question.</b> By how much does the perihelion turn &lt;per century&gt;?", box)
-        self.assertIn("<b>The measurement.</b> 42.9812 ± 0.0034 arcsec per Julian century.", box)
-        self.assertIn('<tr><th>newton</th><td>0</td><td>12,577 σ</td><td class="f">✗ FAIL</td></tr>', box)
-        self.assertIn('<tr><th>general-relativity</th><td>42.9807</td><td>0.1 σ</td><td class="p">✓ PASS <b class="eq"', box)
-        # the third: the last in alphabetical order of the other theories that answer it (not a fixture, and on the board)
-        self.assertIn('<tr><th>told-more-knows-less</th><td>42.9955</td><td>4.2 σ</td><td class="t">~ TENSION</td></tr>', box)
-        self.assertEqual(box.count("<tr><th>"), 4)
+        self.assertIn("<b>The measurement.</b> 42.98120 ± 0.00342 arcsec per Julian century.", box)
+        rows = box.split("<tr><th>")[2:]
+        self.assertEqual([row.split("</th>")[0] for row in rows], ["status-quo", "newton", "general-relativity", "told-more-knows-less"])
+        self.assertIn('<tr><th>status-quo</th><td>42.98069</td><td>0.15 σ</td><td class="p">✓ PASS</td></tr>', box)
+        self.assertIn('<tr><th>newton</th><td>0</td><td>12,600 σ</td><td class="f">✗ FAIL</td></tr>', box)      # 42.9812 / 0.00342, to three figures
+        self.assertIn('<tr><th>general-relativity</th><td>42.98069</td><td>0.15 σ</td><td class="p">✓ PASS</td></tr>', box)
+        # the last: the last in alphabetical order of the other theories that answer it (not a fixture, and on the board)
+        self.assertIn('<tr><th>told-more-knows-less</th><td>42.99550</td><td>4.20 σ</td><td class="t">~ TENSION</td></tr>', box)
+        self.assertNotIn('class="eq"', box)                          # no '=' marks inside this box
         self.assertEqual(html.worked_example(tiny_board(), []), "")  # a board without that eval: no box
-        self.assertEqual(html._figure(42.98068502, 0.00341745), "42.9807")
+        self.assertEqual(html._figure(42.98068502, 0.00341745), "42.98069")
+        self.assertEqual(html._away(12576.98), "12,600 σ")
         self.assertEqual(html._figure(1234.5), "1,234.5")
 
     def test_add_your_own_theory(self):
@@ -633,9 +680,10 @@ class PageWithDistinct(unittest.TestCase):
         cards = box.split('<div class="card"')[1:]
         self.assertEqual([card.split("<h3>")[1].split("</h3>")[0] for card in cards], ["fluid4d", "asymmetric-tensor-fork", "asymmetric-tensor", "_patchwork"])
         fluid = cards[0]
-        self.assertIn("<tr><th>firm passes in all</th><td>1 of 3</td></tr>", fluid)
-        self.assertIn("<tr><th>of which its own</th><td><b>0</b></td></tr>", fluid)
-        self.assertIn("<tr><th>borrowed, or identical to the status quo&#39;s</th><td>1</td></tr>", fluid)
+        self.assertIn("<tr><th>firm passes of any kind</th><td>1 of 3</td></tr>", fluid)
+        self.assertIn("<tr><th>of which its own (N)</th><td><b>0</b></td></tr>", fluid)
+        self.assertIn("<tr><th>its own, known beforehand (S)</th><td>0</td></tr>", fluid)
+        self.assertIn("<tr><th>identical to the status quo&#39;s, borrowed or looked up</th><td>1</td></tr>", fluid)
         self.assertIn("<td>52.4 kbit, 57% imported</td>", fluid)
         self.assertIn("<td>95%</td>", fluid)
         # hydrogen: the status quo passes it (known beforehand); bell-chsh: the status quo does not answer it
@@ -647,7 +695,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn('<p class="verdict">Both rows built here treat matter as a local medium and fail the Bell tests (bell-chsh: fluid4d 29.8σ, asymmetric-tensor-fork 29.8σ).</p>', box)
         # No row shares lines between two areas of physics: the sentence says that too.
         next(row for row in board["theories"] if row["theory"] == "status-quo")["sharing"]["shared_core"] = 0.0
-        self.assertIn("asymmetric-tensor-fork 29.8σ); no row on the board passes in two areas of physics through the same lines of code.</p>", html.render(board))
+        self.assertEqual(html.render(board).count("in two areas that run through the same lines of its code"), 1)     # said once, under the first table
         self.assertNotIn('id="h-featured"', self.page)              # a board without these rows: no box
         # These rows are never folded, in either table; on the full board their columns stand right after the parts, marked.
         for index in range(4):
@@ -666,7 +714,8 @@ class PageWithDistinct(unittest.TestCase):
         # The chart names them wherever they fall, and the stance table lists the row that states nothing.
         self.assertRegex(page, r'<text x="[\d.]+" y="[\d.]+" font-size="11.5" fill="[^"]+"[^>]*>fluid4d<title>')
         stances = table(page, "stances")
-        self.assertIn("not stated (the collaborator&#39;s row is kept untouched)</td>", line_of(stances, "asymmetric-tensor"))
+        self.assertEqual(line_of(stances, "asymmetric-tensor").count('<td class="ns"'), 7)      # one sign for 'says nothing' in every cell
+        self.assertIn('<p class="meta cut">asymmetric-tensor states nothing here: the collaborator&#39;s row is kept untouched.</p>', page)     # and the sentence once, under the table
 
     def test_a_pack_can_be_shown_alone(self):
         # Nothing is dropped from the board by default; one radio button per pack (no script) shows that pack alone, without the
@@ -679,7 +728,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn('<label class="fo" for="focus-atomic">show only this pack, and hide the theories that answer nothing in it</label>', self.board)
         self.assertIn('<label class="fa" for="focus-all">show all packs and all theories again</label>', self.board)
         tools = next(line for line in self.board.splitlines() if line.startswith('<tr class="pack tools pk-atomic">'))
-        self.assertIn("no theory passes here, apart from answers known beforehand: the measurements are far more precise than any calculation in this repository", tools)
+        self.assertIn("no theory passes here, apart from answers known beforehand: where a theory answers, the measurement is far more precise than any calculation in this repository", tools)
         self.assertNotIn("far more precise", next(line for line in self.board.splitlines() if line.startswith('<tr class="pack tools pk-gravity">')))
         self.assertIn("group by age instead of by pack", self.page)
 
@@ -790,7 +839,7 @@ class PageWithDistinct(unittest.TestCase):
             self.assertIn("<b>The status quo passes 1 of the 2 counted questions firmly.</b> It passes 1 more that was known beforehand", box)
             self.assertIn("No other theory has a firm pass of its own that differs from the status quo&#39;s answer.", box)
             self.assertIn("No theory passes something the status quo does not.", box)
-            self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are borrowed or identical to the status quo&#39;s (the most: <code>lean-rival</code> 1).", box)
+            self.assertIn("<b>2 of the 2 other theories have no firm pass of their own.</b> 1 of them shows firm passes that are not its own: known beforehand, identical to the status quo&#39;s, borrowed or looked up (the most: <code>lean-rival</code> 1).", box)
             self.assertIn("those cells measure this repository&#39;s implementation", box)
             self.assertNotIn("Since the", box)
             # With notes of this run on file the box shows them and not the computed sentences.
@@ -813,18 +862,14 @@ class PageWithDistinct(unittest.TestCase):
                                '{"time": "2026-01-01T00:00:00+0000", "commit": "abc1234", "evals": 4, "theories": {}}\n', encoding="utf-8")
             new = html.since_previous(self.data, history)           # the last line is this run's own record: not the previous run
             self.assertEqual("Since the previous recorded run (2025-12-31 10:00 UTC (2025-12-31 02:00 PST)): +2 evals, +1 counted evals, +3 theories, +2 packs.", new)
-            # The history holds the run recorded at the end of the second session: what is new is counted against that record.
-            with history.open("a", encoding="utf-8") as handle:
-                handle.write('{"time": "2025-12-29T10:00:00+0000", "commit": "87cb657", "evals": 3, "theories": {"status-quo": {}}}\n')
-            self.assertEqual("Since the run recorded at the end of the second session (2025-12-29 10:00 UTC (2025-12-29 02:00 PST)): +1 evals, +3 theories.",
-                             html.since_previous(self.data, history))
+
             history.write_text('{"time": "2025-12-30T10:00:00+0000", "commit": "0000000", "evals": 9, "theories": ["a", "b", "c", "d", "e"]}\n', encoding="utf-8")
             self.assertIn("−5 evals, −1 theories.", html.since_previous(self.data, history))     # what the record does not hold is left out
             self.assertEqual(html.since_previous(self.data, Path(folder) / "nothing.jsonl"), "")
 
     def test_words_are_defined_where_first_used(self):
         gloss = self.page.split('<ul class="gloss cols">', 1)[1].split("</ul>", 1)[0]
-        for word in ("Eval", "sectors", "Firm pass", "N (+S known beforehand)", "Known beforehand", "Passes of its own", "part", "Description length",
+        for word in ("Eval", "sectors", "Firm pass", "N + S", "Known beforehand", "Passes of its own", "part", "Firm passes of any kind", "Description length",
                      "Imported", "Closeness", "Out of scope", "Age", "Unseen share", "Stance", "Manifest", "Fixture", "Kinds"):
             self.assertIn(f"<b>{word}</b>", gloss)
         self.assertLess(self.page.index('<ul class="gloss cols">'), self.page.index("<svg"))

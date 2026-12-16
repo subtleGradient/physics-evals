@@ -49,11 +49,12 @@ nothing and stays readable with scripts off). `./pe run` and `./pe report` rewri
 `tools/screenshot.sh`) redraws the pictures. The second picture shows only the top of each table; the whole page in one picture is
 [scoreboard/index_full.png](scoreboard/index_full.png).
 
-**Each row has one pass number, N**, the same in the headline, on the chart and in every table: its firm passes that
-were not known beforehand; for every row other than the status quo and its parts, only those by its own code on answers
-that differ from the status quo's. *Known beforehand*: a pass on a question that was added by someone who already knew
-this theory's answer to it; shown, never counted. What N leaves out (passes identical to the status quo's, borrowed
-passes, passes known beforehand) is one small grey line under it. From top to bottom:
+**Two quantities are printed, and never mixed.** *N*, the passes of its own of a row (the headline, the chart, the
+first table, the cards): its firm passes by its own code that were not known beforehand; for every row other than the
+status quo and its parts, only on answers that differ from the status quo's. *Firm passes of any kind* (the cells by
+age and by pack): every firm pass, with a bar that says what kind each is: its own, its own and known beforehand, or
+not its own (identical to the status quo's, borrowed, looked up). *Known beforehand*: a pass on a question that was
+added by someone who already knew this theory's answer to it; shown, never counted in N. From top to bottom:
 
 - **In one minute**: what is asked, what a firm pass is, what the status quo is, what N is, and the three marks that
   are easy to miss; then links to every section. The words the page uses are one click below (closed by default).
@@ -84,22 +85,27 @@ passes, passes known beforehand) is one small grey line under it. From top to bo
   have stated them, and says how many have not.
 - **By age of discovery**: one row per age (Newton to 1800, electricity 1800–1895, Einstein 1895–1930, nuclear
   1930–1975, modern 1975 on); one column for the status quo, for each of its main parts, for the continuum rows, and for
-  the two other theories with the most passes of their own. Each cell: N out of the counted evals of that age, and a
-  stacked bar of what became of all of them: passes of its own, passes identical to the status quo's or borrowed,
-  passes known beforehand, answered and not a pass, out of scope. A row that does not answer is dark, not red.
-- **One row per theory**, twice. First: N; the description length; *imported*, the share of the row that is someone
-  else's (from the trace of the lines that ran for its passing answers, else from the description length), with the
-  tag *mostly imported* after the name of a row above one half; the unseen share of the cosmic energy budget that the
-  theory's manifest invokes; N by age of discovery with the same stacked bars; and how many of its answers are
-  identical to the status quo's or get a better or a worse verdict. Second: by sector and pack: in each pack cell N, the
-  same stacked bar, the closeness of the pack, and the tally of the evals that are shown but not counted; the headline
-  closeness is the mean over sectors, so that each area of physics has one vote. Order: the status quo, its parts, the theories with a firm pass of their own
-  that the status quo lacks, the other theories from the literature by N (ties by name), then the rows built in this
-  repository next to the fixtures they are to be read against. In each block the rows with N = 0 are folded behind one
-  line that counts them; a click on it opens them (no script needed), and nothing is left out. No theory on the board
-  has passing answers of its own in two areas of physics that run through the same lines of its code; the page says so
-  in a sentence under the first table, and draws the column for it only when there is something to put in it. The
-  closeness over sectors is never printed without the part of it that is the row's own.
+  the two other theories with the most passes of their own. Each cell: the firm passes of any kind out of the counted
+  evals of that age, and a stacked bar that says what kind they are and what became of the rest: passes of its own,
+  its own and known beforehand, identical to the status quo's or borrowed or looked up, answered and no pass, out of
+  scope. A row that does not answer is dark, not red.
+- **One row per theory**, twice. First: *N + S* in two colours (its own, and its own known beforehand) with one small
+  grey line for the firm passes that are not its own; *areas of physics*, a strip of small squares, one per area (green:
+  a pass of its own there; blue-grey: only known beforehand; pale: passes, none its own; red: answers and passes
+  nothing; dark: out of scope): a unified theory would be green in every square, a stapled one pale in every square;
+  the description length; *imported*, the share of the row that is someone else's (from the trace of the lines that ran
+  for its passing answers, else from the description length), with the tag *mostly imported* after the name of a row
+  above one half, and the tag *all answers = status quo* after the name of a row whose every counted answer is the
+  status quo's; the unseen share of the cosmic energy budget that the theory's manifest invokes; the firm passes by age
+  of discovery with the same stacked bars; and how many of its answers are identical to the status quo's or get a
+  better or a worse verdict. Under the table one computed sentence says whether any theory other than the status quo
+  and its parts is green in two areas, and whether any theory has passes of its own in two areas that run through the
+  same lines of its code. Second, in a block that can be closed: by sector and pack, in the same order of rows: in each
+  pack cell the firm passes of any kind, the same stacked bar, the closeness of the pack, and the tally of the evals
+  that are shown but not counted. Order: the status quo, its parts, the theories with a firm pass of their own that the
+  status quo lacks, the other theories from the literature by N (ties by name), then the rows built in this repository
+  next to the fixtures they are to be read against. In each block the rows with N = 0 are folded behind one line that
+  counts them; a click on it opens them (no script needed), and nothing is left out.
 - **What each theory says where nothing here decides**: the unseen share of the cosmic energy, faster-than-light
   signals, the number of dimensions, entanglement, determinism, dark matter, singularities, quantum gravity, in the
   words of each row's manifest. Not scored. A long answer is cut in its cell and printed in full under the table.
