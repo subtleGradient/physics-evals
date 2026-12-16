@@ -1,0 +1,49 @@
+name: quantized-inertia
+version: "0.1"
+kind: alternative
+summary: >
+  McCulloch's quantised inertia (MiHsC): inertia is the pressure of Unruh radiation, and because waves
+  longer than the cosmic diameter Theta cannot exist, inertial mass falls at low acceleration,
+  m_i = m (1 - 2 c^2 / (|a| Theta)).  Gravity is Newton's.  With Theta the co-moving diameter of the
+  observable universe the theory has no adjustable parameter and a minimum acceleration 2 c^2 / Theta of
+  2e-10 m/s^2.  For galaxies the author derives a_pred = a_bar sqrt(1 + 2 c^2 / (a_bar Theta)) and compares
+  it with the SPARC acceleration relation (arXiv:1709.04918, Eq. 8); that formula is scored on the
+  galaxy acceleration evals.  The same modified inertia, applied as printed to a body orbiting the Sun,
+  adds a constant 2 c^2 / Theta to its acceleration (the author's account of the Pioneer anomaly); that
+  is scored on the planetary ephemerides.  Everything else is out of scope.
+command: [python3, main.py]
+constants: [c]
+parameters:
+  - name: Theta_m
+    value: 8.8e+26
+    status: measured
+    source: "arXiv:1709.04918 p.4: 'the co-moving cosmic diameter (Theta), which is assumed to be 93 billion light years or Theta = 8.8 x 10^26 m'; the same value in arXiv:1908.01434 p.5, with 'an uncertainty in Theta of 9%'"
+    note: "co-moving diameter of the observable universe, m.  Taken by the author from a textbook, computed there within standard cosmology; his earlier papers used 2.6e26 m (same page).  Not adjusted to galaxy data."
+invokes:
+  - {what: "Unruh radiation as the origin of inertia, with a Casimir-like cut-off at the cosmic horizon", share_of_cosmic_energy: null, note: "arXiv:1709.04918 p.2; Unruh radiation 'is still not experimentally measured in nature' (Renda, arXiv:1908.01589 p.1)"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:1709.04918 abstract: galaxy rotation 'from just their visible baryonic matter ... No dark matter is needed'; the change is to inertia, not to gravity"}
+  spacetime_dimensions: {value: 4, because: "Newtonian gravity and special-relativistic horizons in ordinary space-time (arXiv:1709.04918 Sec. 1-2)"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in the three papers"}
+  quantum_gravity: {value: not-addressed, because: "not discussed in the three papers"}
+  determinism: {value: not-addressed, because: "not discussed in the three papers"}
+observables:
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/inertia.py
+    from: ["m_i = m (1 - 2 c^2 / (|a| Theta)) (arXiv:1709.04918 Eq. 1)", "Newton's law of gravity and second law, with a residual acceleration 2 c^2 / Theta at a galaxy's edge (Eqs. 3-7)", "a_pred = a_bar sqrt(1 + 2 c^2 / (a_bar Theta)) (Eq. 8)"]
+    note: no adjustable parameter; the author's own comparison is with the binned SPARC relation (his Fig. 1)
+  orbit.anomalous_acceleration:
+    status: derived
+    stated: false
+    module: modules/inertia.py
+    from: ["the same m_i in Newton's second law for one body orbiting a mass (arXiv:1709.04918 Eq. 4): (1 - 2 c^2 / (|a| Theta)) a = G M / r^2, hence a = G M / r^2 + 2 c^2 / Theta"]
+    note: >
+      a constant extra pull of 2.0e-10 m/s^2 at any distance.  The 2017 paper applies Eq. (4) to stars in
+      galaxies; the programme applies the same inertia to the Pioneer spacecraft (McCulloch 2007, as cited
+      by Renda, arXiv:1908.01589 p.1), so the planets are a consequence drawn here and the cell is marked implied
+references:
+  - "M. E. McCulloch, Galaxy rotations from quantised inertia and visible matter only, arXiv:1709.04918 (~/Uploads/01b_arxiv-outsider-toes/quantized-inertia/src__1709.04918.pdf): Eqs. (1)-(8) pp.2-4, Theta p.4"
+  - "M. E. McCulloch, Minimum accelerations from quantised inertia, arXiv:1004.3303 (same folder, src__1004.3303.pdf)"
+  - "M. E. McCulloch and J. H. Lucio, Testing Newton/GR, MoND and quantised inertia on wide binaries, arXiv:1908.01434 (same folder, test__1908.01434.pdf): Eq. (13), Theta and its 9% p.5"
+  - "M. Renda, A sceptical analysis of Quantized Inertia, arXiv:1908.01589 (same folder, crit__1908.01589.pdf)"
