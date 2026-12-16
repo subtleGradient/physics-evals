@@ -214,7 +214,7 @@ signal, because the simulation is incomplete and carries no error, and that is w
 not a measurement. The failure of the parameter-free Diosi-Penrose model (140,000 counts against a limit of
 109) does not need the eval to be counted.
 
-### 17. The rule applied tonight to five new evals is not applied to two old ones of the same construction. OPEN
+### 17. The rule applied tonight to five new evals was not applied to two old ones of the same construction. FIXED (4c8c6f9: both dynamics evals shown, not counted; the rule is in docs/PROCESS.md, 263dc2e)
 
 "A one-sided limit turned into a Gaussian centred on zero by us; zero is the status quo's answer by
 construction": on that ground electromagnetism/michelson-morley, quantum/collapse-spontaneous-radiation,
@@ -266,3 +266,31 @@ published table, so this is not a change of an error model.
 particle/proton-lifetime, dynamics/graviton-mass-bound, gravity/inverse-square-short-range (limits; the
 builders applied the rule themselves), galaxies/wide-binaries (two analyses that contradict each other, one
 case each), particle/four-jet-angles (values read off plots, no errors), quantum/bell-nist-published.
+
+## Batch 5 (20:04 to 20:20 PST)
+
+### 20. dynamics/solar-system-quadrupole is sound, and the fork has not answered it or the wide binaries. OPEN (theory side; sent to the lead and audit-4 at 20:15)
+
+The eval (th-gravity, counted) is how a null should be built: the target is the measured value with its
+published error, Q2 = (3 +- 3)e-27 s^-2 (arXiv:1510.01369, Eq. 13 on p.7; the caption of Table 2 cross-checks
+it; both read by me). Zero is one standard deviation away. It is one number, quoted second-hand and fitted
+inside a general-relativistic ephemeris, and the eval says all three.
+
+asymmetric-tensor-fork has no result on it and abstains on galaxies/wide-binaries. The fork's own contribution
+is the law those two evals test: theories/asymmetric-tensor-fork/modules/medium.py line 17,
+g = g_N / (1 - exp(-sqrt(g_N/a0))), "the local law". The row mond uses the same function and answers both:
+Q2 = 2.8e-26 (8.4 sigma, FAIL) and a boost of 1.31 to 1.33 for wide binaries (FAIL against 0.992 +- 0.021).
+Read as a field law of the total Newtonian field, the fork gets those numbers. Read as a law of each body's
+own field, it has no quadrupole and a boost of 1.8 at g_N = 10^-10.15 m/s^2, which fails both analyses of the
+wide binaries. Under neither reading does it pass the binaries. The fork is not out of scope on these evals.
+
+### Read in this batch, not counted, fine
+
+cosmology/cosmological-constant-magnitude (written for the causal-set estimate, and says so),
+cosmology/tolman-surface-brightness (a record of a dispute; one paper from each camp, neither corrected for
+evolution).
+
+### A small overlap
+
+nuclear/gamma-lines, case Na-24 line 1 (1368.625 keV), is the first 2+ level of 24Mg, which is a case of
+nuclear/excitation-energies. One of 59 cases; nobody answers gamma-lines.
