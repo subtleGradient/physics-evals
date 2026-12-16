@@ -1,0 +1,31 @@
+# dynamics/graviton-mass-bound, galaxies/slacs-light-vs-matter.  Added by pk-even (session 3) at the lead's request,
+# after the row's builder had finished, under one rule for every row built on borrowed general relativity: the same
+# added gravity tests, through one fragment, unless the row has an answer of its own or its own physics would change
+# the answer.
+# This row answers what gr-qc/9411006 states: the symmetric linear equations are Einstein's (Sec. 3) and the static
+# field far from one body has the Schwarzschild form (Eq. 5.10).  So these cells are the status quo's lines,
+# borrowed.  Nothing of this row's own enters, and no cell here can tell it from general relativity.
+# NOT borrowed: gravity.inverse_square_deviation_range (gravity/inverse-square-short-range), binary.gravity_boost
+# (galaxies/wide-binaries) and orbit.external_field_quadrupole (dynamics/solar-system-quadrupole).  The theory has a
+# massive antisymmetric field of range 1/mu, and a force of that range between bodies is what the README names as a
+# test of the theory that the paper does not let one compute ('needs mu and the coupling; the paper gives neither').
+# A torsion balance, two stars a few thousand astronomical units apart and the Galaxy's field across the solar
+# system are the places where such a force would show, and the paper has the field of one body only (no Birkhoff
+# theorem, Clayton 1995).  The row answers what the paper states and nothing else.
+borrows:
+  status-quo: [modules/modified_gravity_tests.py, modules/galaxies.py]
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["gr-qc/9411006 Sec. 3: 'the symmetric equations are the usual Einstein field equations in the linear approximation' (the ground of this row's gw.speed); the massive antisymmetric field is a separate spin-1+ excitation, not the tensor wave the eval asks about"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  lensing.mass_ratio:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["static solution in the short-range approximation takes the Schwarzschild form for 2m/r < 1, s m^2/r^2 < 1 (gr-qc/9411006 Eq. 5.10); stars and light follow the symmetric part (assumed here, as for this row's light.deflection)", "one metric whose two potentials are equal for slowly moving matter (gamma = 1): the mass that bends light is the mass that binds the stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/galaxies.py): one, no parameter; drawn as the status quo's answer, not this row's"

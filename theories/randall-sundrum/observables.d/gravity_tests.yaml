@@ -1,0 +1,36 @@
+# dynamics/graviton-mass-bound, dynamics/solar-system-quadrupole, galaxies/wide-binaries,
+# galaxies/slacs-light-vs-matter.  Added by pk-even (session 3) at the lead's request, after the row's builder had
+# finished, under one rule for every row built on borrowed general relativity: the same added gravity tests, through
+# one fragment, unless the row has an answer of its own or its own physics would change the answer.
+# In this row gravity on our wall below the TeV scale is four-dimensional general relativity: the massless mode of
+# the five-dimensional metric with the effective Einstein action (arXiv:hep-ph/9905221 PDF p.5;
+# modules/general_relativity.py).  So these cells are the status quo's lines, borrowed.  Nothing of this row's own
+# enters, and no cell here can tell it from general relativity.
+# gravity.inverse_square_deviation_range is the row's own answer (modules/short_range.py): it stands.
+borrows:
+  status-quo: [modules/modified_gravity_tests.py, modules/galaxies.py]
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9905221 PDF p.5: on our wall and below the TeV scale, the massless mode of the five-dimensional metric with the effective Einstein action: four-dimensional general relativity", "the observed waves are the massless mode; 'There are no light Kaluza-Klein modes' (README): the massive gravitons sit at the TeV scale and are this row's short-range answer (modules/short_range.py)", "linearized Einstein equations in vacuum: a massless wave equation for the metric perturbation, no mass term"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9905221 PDF p.5: on our wall and below the TeV scale, the massless mode of the five-dimensional metric with the effective Einstein action: four-dimensional general relativity", "linear weak field and the equivalence principle: a uniform external acceleration leaves no distortion of the Sun's field"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  binary.gravity_boost:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9905221 PDF p.5: on our wall and below the TeV scale, the massless mode of the five-dimensional metric with the effective Einstein action: four-dimensional general relativity", "Newtonian limit of general relativity, linear in its sources: the Galaxy's field does not change the attraction of two stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): one, no parameter; drawn as the status quo's answer, not this row's"
+  lensing.mass_ratio:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:hep-ph/9905221 PDF p.5: on our wall and below the TeV scale, the massless mode of the five-dimensional metric with the effective Einstein action: four-dimensional general relativity", "one metric whose two potentials are equal for slowly moving matter (gamma = 1): the mass that bends light is the mass that binds the stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/galaxies.py): one, no parameter; drawn as the status quo's answer, not this row's"

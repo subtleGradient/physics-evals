@@ -1,0 +1,41 @@
+# dynamics/graviton-mass-bound, gravity/inverse-square-short-range, dynamics/solar-system-quadrupole,
+# galaxies/wide-binaries, galaxies/slacs-light-vs-matter.  Added by pk-even (session 3) at the lead's request, after
+# the row's builder had finished, under one rule for every row built on borrowed general relativity: the same added
+# gravity tests, through one fragment, unless the row has an answer of its own or its own physics would change the
+# answer.
+# This row takes general relativity as its assumed classical limit, with no new fields and no new dimensions
+# (modules/classical_limit.py; README: arXiv:1012.4707 p.2 and p.18, a conjecture).  So these cells are the status
+# quo's lines, borrowed.  Nothing of this row's own enters, and no cell here can tell it from general relativity.
+borrows:
+  status-quo: [modules/modified_gravity_tests.py, modules/galaxies.py]
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["the classical limit is assumed (not shown) to be general relativity; quantum-geometry corrections of order (Planck length / curvature radius)^2", "linearized Einstein equations in vacuum: a massless wave equation for the metric perturbation, no mass term"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["the classical limit is assumed (not shown) to be general relativity; quantum-geometry corrections of order (Planck length / curvature radius)^2", "static weak-field limit of Einstein's equations: Poisson's equation in three space dimensions, 1/r at every laboratory separation"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["the classical limit is assumed (not shown) to be general relativity; quantum-geometry corrections of order (Planck length / curvature radius)^2", "linear weak field and the equivalence principle: a uniform external acceleration leaves no distortion of the Sun's field"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  binary.gravity_boost:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["the classical limit is assumed (not shown) to be general relativity; quantum-geometry corrections of order (Planck length / curvature radius)^2", "Newtonian limit of general relativity, linear in its sources: the Galaxy's field does not change the attraction of two stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): one, no parameter; drawn as the status quo's answer, not this row's"
+  lensing.mass_ratio:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["the classical limit is assumed (not shown) to be general relativity; quantum-geometry corrections of order (Planck length / curvature radius)^2", "one metric whose two potentials are equal for slowly moving matter (gamma = 1): the mass that bends light is the mass that binds the stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/galaxies.py): one, no parameter; drawn as the status quo's answer, not this row's"

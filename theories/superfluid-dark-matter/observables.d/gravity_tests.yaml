@@ -1,0 +1,24 @@
+# dynamics/graviton-mass-bound, gravity/inverse-square-short-range.  Added by pk-even (session 3) at the lead's
+# request, after the row's builder had finished, under one rule for every row built on borrowed general relativity:
+# the same added gravity tests, through one fragment, unless the row has an answer of its own or its own physics
+# would change the answer.
+# In this model gravity itself is general relativity and the dark matter is one more matter field
+# (modules/relativity.py).  So these cells are the status quo's lines, borrowed.  Nothing of this row's own enters,
+# and no cell here can tell it from general relativity.
+# orbit.external_field_quadrupole and binary.gravity_boost are the row's own answers
+# (observables.d/local_tests.yaml), and lensing.mass_ratio is its own abstention (theory.yaml): they stand.
+# (No 'borrows:' list here: theory.yaml declares 'borrows: [status-quo]' for the whole row, and naming one file in a
+# fragment would narrow the sandbox to that file.)
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["gravity itself is general relativity in this model (summary: 'gravity is general relativity throughout')", "linearized Einstein equations in vacuum: a massless wave equation for the metric perturbation, no mass term"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["gravity itself is general relativity in this model (summary: 'gravity is general relativity throughout')", "no condensate, hence no phonon force, within 725 AU of the Sun (arXiv:1507.01019v2, Eq. 86, PDF p.23; as observables.d/local_tests.yaml): between laboratory bodies on the Earth only gravity acts", "static weak-field limit of Einstein's equations: Poisson's equation in three space dimensions, 1/r at every laboratory separation"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"

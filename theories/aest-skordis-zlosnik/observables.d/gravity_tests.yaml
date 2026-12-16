@@ -1,0 +1,25 @@
+# dynamics/graviton-mass-bound, gravity/inverse-square-short-range.  Added by pk-even (session 3) at the lead's
+# request, after the row's builder had finished, under one rule for every row built on borrowed general relativity:
+# the same added gravity tests, through one fragment, unless the row has an answer of its own or its own physics
+# would change the answer.
+# This row's source requires general relativity where the gradient of the potential is far above a0 and tensor waves
+# on the light cone everywhere (arXiv:2007.00082 PDF p.1-2, requirements (i) and (v);
+# modules/general_relativity.py).  So these cells are the status quo's lines, borrowed.  Nothing of this row's own
+# enters, and no cell here can tell it from general relativity.
+# orbit.external_field_quadrupole, binary.gravity_boost and lensing.mass_ratio are the row's own answers
+# (theory.yaml): they stand.
+borrows:
+  status-quo: [modules/modified_gravity_tests.py]
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:2007.00082 PDF p.2, requirement (v): the action is taken from the theories 'where the tensor mode speed equals the speed of light in all situations': no dispersion of the tensor wave, hence no mass term (the ground of this row's gw.speed)"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["arXiv:2007.00082 PDF p.1, requirement (i): the theory must 'return to GR (hence, Newtonian gravity) when the gradient of Phi >> a0 in quasistatic situations'; in the laboratory the Earth's field alone is 8e10 a0.  As for this row's perihelion cell, the residual is a constraint on the free function, not a prediction"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"

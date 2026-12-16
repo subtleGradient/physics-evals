@@ -1,0 +1,40 @@
+# dynamics/graviton-mass-bound, dynamics/solar-system-quadrupole, galaxies/wide-binaries,
+# galaxies/slacs-light-vs-matter.  Added by pk-even (session 3) at the lead's request, after the row's builder had
+# finished, under one rule for every row built on borrowed general relativity: the same added gravity tests, through
+# one fragment, unless the row has an answer of its own or its own physics would change the answer.
+# This row takes general relativity as its low-energy limit in a vacuum with massive moduli (modules/low_energy.py;
+# README, claims 1 and 2).  So these cells are the status quo's lines, borrowed.  Nothing of this row's own enters,
+# and no cell here can tell it from general relativity.
+# gravity.inverse_square_deviation_range (gravity/inverse-square-short-range) is NOT borrowed: the sizes of the
+# compact dimensions and the masses of the moduli are exactly what a torsion balance below a millimetre looks for,
+# they depend on the vacuum, and the row does not choose one (README: 'Extra dimensions. Short-range tests of the
+# inverse-square law ... Again a test of a family of vacua', listed under what is not tested).  The row's one
+# declared assumption, moduli heavy enough to mediate no long-range force, does not say heavier than hbar/(c x 52
+# micrometres) = 4 meV.
+borrows:
+  status-quo: [modules/modified_gravity_tests.py, modules/galaxies.py]
+observables:
+  gravity.graviton_mass:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["README claim 1: gravity at low energy is general relativity, corrections suppressed by (curvature x string length^2)", "README claim 2: 'the graviton is massless' (the closed string's massless spin-2 state)", "linearized Einstein equations in vacuum: a massless wave equation for the metric perturbation, no mass term"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["README claim 1: gravity at low energy is general relativity, corrections suppressed by (curvature x string length^2)", "linear weak field and the equivalence principle: a uniform external acceleration leaves no distortion of the Sun's field"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): zero, no parameter; drawn as the status quo's answer, not this row's"
+  binary.gravity_boost:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["README claim 1: gravity at low energy is general relativity, corrections suppressed by (curvature x string length^2)", "Newtonian limit of general relativity, linear in its sources: the Galaxy's field does not change the attraction of two stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/modified_gravity_tests.py): one, no parameter; drawn as the status quo's answer, not this row's"
+  lensing.mass_ratio:
+    status: derived
+    module: modules/gravity_tests.py
+    borrows: status-quo
+    from: ["README claim 1: gravity at low energy is general relativity, corrections suppressed by (curvature x string length^2)", "one metric whose two potentials are equal for slowly moving matter (gamma = 1): the mass that bends light is the mass that binds the stars"]
+    note: "borrowed unchanged from theories/status-quo (modules/galaxies.py): one, no parameter; drawn as the status quo's answer, not this row's"
