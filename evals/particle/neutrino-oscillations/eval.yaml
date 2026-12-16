@@ -1,0 +1,89 @@
+id: particle/neutrino-oscillations
+title: Mass-squared splittings and mixing angles of the three neutrinos (NuFIT 6.0, normal ordering)
+question: >
+  There are three neutrinos.  Given nothing else: what are the two differences of their squared masses,
+  and the three angles by which the states of definite mass are rotated against the states produced in
+  weak decays?  Each case asks for one of the five numbers; a theory answers those it has.
+observable: neutrino.oscillation_parameters
+inputs:
+  flavours: number of neutrino species (3)
+  ordering: '"normal" (the two close states are the lighter pair) or "inverted"; the scored cases are "normal"'
+outputs:
+  dm2_21_ev2:
+    unit: eV^2
+    meaning: m2^2 - m1^2, the smaller splitting (the one that governs solar and long-baseline reactor oscillations)
+    prior: {kind: loguniform, lo: 1.0e-12, hi: 100.0}
+  abs_dm2_3l_ev2:
+    unit: eV^2
+    meaning: the larger splitting in absolute value; m3^2 - m1^2 for normal ordering, |m3^2 - m2^2| for inverted
+    prior: {kind: loguniform, lo: 1.0e-12, hi: 100.0}
+  sin2_theta12:
+    unit: "1"
+    meaning: sin^2 of the mixing angle theta12 in the standard parametrization of the 3x3 unitary mixing matrix
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta23:
+    unit: "1"
+    meaning: sin^2 theta23, same parametrization
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta13:
+    unit: "1"
+    meaning: sin^2 theta13, same parametrization
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Target = best-fit point; sigma = (3 sigma range)/6 for every parameter, from the same table.  For the
+    splittings the prior is logarithmic from 1e-12 to 100 eV^2 (from below the "just-so" vacuum solution
+    of the solar problem to above the LSND scale); an answer of zero is placed at the bottom of the scale.
+holdout_fraction: 0.0
+split_note: five numbers, one table; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: there is no continuous input.  One off-grid question (the same five numbers for
+  inverted ordering) is asked and not scored.  An eval of five numbers cannot be probed in any serious
+  way; it is guarded by the answer scan (./pe scan) and by reading the theory's source.
+data:
+  - path: data/nufit-6.0/table1.yaml
+    sha256: 2e719a5dffacb51448ba669755d71f3cb5cbcdd567328943d791b7adb900b185
+    source: typed from arXiv:2410.05380v2, Table 1, printed p.6 (PDF p.8); see data/nufit-6.0/PROVENANCE.md
+    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, JHEP 12 (2024) 216, arXiv:2410.05380"
+theory_laden:
+  - "These are not five measurements.  They are the parameters of one model - three neutrinos with masses,
+    mixing by a unitary 3x3 matrix, standard weak interactions, standard matter effect in the Sun and the
+    Earth - fitted by the NuFIT group to the event counts and spectra of some twenty experiments (solar,
+    atmospheric, reactor, accelerator).  A theory in which flavour change has another cause (decay,
+    decoherence, non-standard interactions, a fourth state) is not tested cleanly: the data reduction
+    assumes it away."
+  - "The fit needs solar-model fluxes, reactor antineutrino fluxes, atmospheric flux models and
+    neutrino-nucleus cross-section models as inputs; their uncertainties are inside the quoted errors as
+    the NuFIT authors chose to treat them."
+  - "Two variants are published; one is used.  Table 1 gives 'IC19 without SK atmospheric data' and 'IC24
+    with SK atmospheric data'.  The eval takes the second, chosen before any theory was run because it
+    uses more data and because normal ordering is its best fit.  The variants agree within errors on four
+    parameters and disagree on the octant of theta23: the best fit is sin^2 theta23 = 0.470 in the variant
+    used and 0.561 in the other."
+  - "Error model, invented here: sigma = (upper end - lower end of the printed 3 sigma range)/6, for all
+    five parameters.  For four of them this is within 8 percent of the mean of the printed +-1 sigma.  For
+    sin^2 theta23 it is 0.025 against a printed +0.017 -0.013, because the likelihood has a second minimum
+    in the other octant and the printed 1 sigma interval describes only the first.  With this sigma the
+    other variant's best fit (0.561) lies 3.6 sigma from the target, although the source puts it inside
+    the 3 sigma range: the Gaussian is a poor description of a two-humped curve, and the eval is more
+    severe on the upper octant than the source is.  The five parameters are treated as uncorrelated; the
+    source gives no covariance in print."
+  - "Normal ordering is assumed in the scored cases.  It is preferred by the variant used at Delta chi^2 =
+    6.1 (Table 1 header), which is not a discovery.  The CP phase is not asked for: it is not determined."
+  - "sin^2 theta in the standard (PDG) parametrization is a convention; a theory that gives a mixing
+    matrix has to convert (sin^2 theta13 = |U_e3|^2, sin^2 theta12 = |U_e2|^2/(1 - |U_e3|^2), sin^2
+    theta23 = |U_mu3|^2/(1 - |U_e3|^2))."
+  - "A theory with massless neutrinos has no mixing angles: with degenerate masses any rotation of the
+    mass states is unobservable.  Decided before any theory was run: such a theory answers the two
+    splittings (zero) and leaves the three angle cases unanswered with that reason; it is scored on the
+    splittings alone and its coverage shows 2 of 5."
+  - "Who is favoured by this eval existing: nobody on the board predicts these numbers.  It was added on
+    2026-12-15 to record that the Standard Model as first written fails here, that the status quo takes
+    the five numbers as inputs, and that tri-bimaximal mixing, a once-popular pattern, is excluded by
+    theta13.  The builder knew all three outcomes in outline before writing the eval."
+status_quo_note: >
+  The three-neutrino extension of the Standard Model has these five numbers (plus a phase and an overall
+  mass scale) as free inputs.  It predicts the oscillation probabilities given them, not them.  The
+  status-quo theory therefore leaves every case unanswered: out of scope.
