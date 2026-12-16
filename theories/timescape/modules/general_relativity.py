@@ -4,3 +4,4 @@ from pe_theory import borrow
 borrow("status-quo", "modules/dynamics.py", only=['gw.speed', 'gw.potential_delay', 'binary.orbital_decay', 'binary.post_keplerian', 'freefall.self_gravity', 'gravity.constant_drift', 'gravity.preferred_frame'])
 borrow("status-quo", "modules/gravity.py", only=['orbit.perihelion_advance', 'light.deflection', 'light.shapiro_delay', 'clock.gravitational_redshift', 'gyro.precession', 'bh.shadow_diameter'])
 borrow("status-quo", "modules/lorentz.py", only=['lorentz.light_speed_anisotropy', 'lorentz.electron_kinetic_anisotropy', 'lorentz.doppler_two_laser_resonance', 'lorentz.photon_time_of_flight', 'freefall.eotvos_parameter', 'gw.polarization_content'])
+borrow("general-relativity", "modules/metric_only.py", only=["lensing.mass_ratio"])

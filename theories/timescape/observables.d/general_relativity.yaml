@@ -12,6 +12,8 @@ borrows:
   - modules/dynamics.py
   - modules/gravity.py
   - modules/lorentz.py
+  general-relativity:
+  - modules/metric_only.py
 observables:
   orbit.perihelion_advance:
     status: derived
@@ -211,3 +213,12 @@ observables:
       the theory changes how the universe is averaged, not the field equations, so for an isolated system it is general relativity'
     - linearized Einstein equations in transverse-traceless gauge
     note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Tensor modes only.'
+  lensing.mass_ratio:
+    status: derived
+    module: modules/general_relativity.py
+    from:
+    - 'Wiltshire 2007 (arXiv:gr-qc/0702082), abstract, p.1: cosmic acceleration is explained ''purely in general relativity'';
+      the theory changes how the universe is averaged, not the field equations, so for an isolated system it is general relativity'
+    - the two metric potentials of slowly moving matter are equal (post-Newtonian gamma = 1)
+    note: one, whatever the lens is made of; the same argument and the same answer as theories/status-quo
+    borrows: general-relativity
