@@ -1150,7 +1150,7 @@ def board_table(board, rows, tally=None):
     for key, tag, years, what in ERAS + [("untagged", "?", "", "no age given")]:
         if key not in present:
             continue
-        line = [f'<th title="{_esc(what)}: firm passes (selected ones left out) of the counted evals of this age">{_esc(key)}<small>{years + " · " if years else ""}firm passes, counted evals</small></th>']
+        line = [f'<th title="{_esc(what)}: firm passes (selected ones left out) of the counted evals of this age">{_esc(key)}<small>{years + " · " if years else ""}firm passes</small></th>']
         for row in rows:
             mine = (tally.get(row["theory"], {}).get("eras") or {}).get(key)
             if not mine or not mine.get("evals"):
