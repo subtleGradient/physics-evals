@@ -11,7 +11,7 @@ of the wave; the radiation of an accelerated charge. The derivation is four line
 0.665 barn. The scattered radiation has the wave-length of the incident radiation.
 
 **Where it fails.** Above about 20 keV the measured scattering falls below this value, to a third of
-it at 1 MeV and a fortieth at 100 MeV (`quantum/photon-attenuation`, a preview against the NIST
+it at 1 MeV and an eightieth at 100 MeV (`quantum/photon-attenuation`, a preview against the NIST
 table). The shift of wave-length is the subject of `quantum/compton-shift`, which the row
 `classical-wave-light` answers with zero; this row does not repeat it.
 

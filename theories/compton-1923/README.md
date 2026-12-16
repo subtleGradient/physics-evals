@@ -22,7 +22,7 @@ value and Klein-Nishina 0.431.
   from his Eq. (3) (`stated: false`); the paper gives the largest recoil velocity, not a pulse-height
   spectrum.
 - `quantum/photon-attenuation` (a preview against the NIST table, which is itself built on
-  Klein-Nishina): low by 5 % at 100 keV and by 23 % at 511 keV.
+  Klein-Nishina): low by 3 % at 100 keV, by 23 % at 511 keV and by a factor 3 at 10 MeV.
 
 Formulas were read in the OCR text and checked on the page images (Eq. 28 is garbled in the OCR).
 No fitted number. The constants consumed are h, c, the electron's charge and mass and the electric

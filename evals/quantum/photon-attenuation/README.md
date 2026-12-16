@@ -62,8 +62,8 @@ scatters less than its electrons would if free. Above 5 MeV the table is higher 
 | row | verdict | closeness | what happens |
 |---|---|---|---|
 | status-quo | FAIL, χ²/dof 455 | 84 % | Klein-Nishina for free electrons, and the exact binding factor for hydrogen only. Within 1 % of the table above 1 MeV for every element and for hydrogen everywhere; the binding of the other atoms is not computed, and below 100 keV that is 1 % in carbon and 16 % in lead. The failure is the module's, declared as an approximation. |
-| compton-1923 | FAIL, χ²/dof 7400 | 29 % | right at low energy, 23 % low at 511 keV, a factor 2.6 low at 10 MeV |
-| thomson-scattering | FAIL, χ²/dof 45000 | 8 % | constant; a factor 3 high at 1 MeV and 40 at 100 MeV. Flagged insensitive: it does not respond to the energy, which is its content. |
+| compton-1923 | FAIL, χ²/dof 7400 | 29 % | right at low energy, 3 % low at 100 keV, 23 % low at 511 keV, a factor 3 low at 10 MeV |
+| thomson-scattering | FAIL, χ²/dof 45000 | 8 % | constant; a factor 3 high at 1 MeV and 80 at 100 MeV. Flagged insensitive: it does not respond to the energy, which is its content. |
 
 The hydrogen case is a small check of the table itself: the status quo's calculation from the 1s wave
 function reproduces the tabulated suppression (0.938 of the free value at 10.2 keV, against 0.936 at
