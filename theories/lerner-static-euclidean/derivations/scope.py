@@ -35,7 +35,8 @@ PACK_REASONS = {
     "gravity": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     "dynamics": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     "lorentz": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
-    "galaxies": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory"
+    "galaxies": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
+    "cosmology": "{who} is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it has no early universe"
 }
 OBSERVABLE_REASONS = {
     "cosmo.dark_energy_density": "the hypothesis has no dynamics and no energy budget (arXiv:1405.0275, p.3: 'we are not here proposing any physical model')"

@@ -14,6 +14,8 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.rydberg_frequency':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'atom.valence_term_value':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atomic_beam.magnetic_splitting':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'bell.ch_ratio':

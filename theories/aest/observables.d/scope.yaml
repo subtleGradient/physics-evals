@@ -49,6 +49,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  atom.valence_term_value:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   atomic_beam.magnetic_splitting:
     status: derived
     module: modules/scope.py

@@ -32,7 +32,8 @@ PACK_REASONS = {
     "cross": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
     "electromagnetism": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
     "galaxies": "{who} keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no law for how it is distributed",
-    "mechanics": "{who} has nothing of its own to say here"
+    "mechanics": "{who} has nothing of its own to say here",
+    "cosmology": "the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine"
 }
 OBSERVABLE_REASONS = {
     "cosmo.dark_energy_density": "the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",

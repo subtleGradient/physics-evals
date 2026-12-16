@@ -14,6 +14,8 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.rydberg_frequency':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'atom.valence_term_value':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atomic_beam.magnetic_splitting':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'bell.ch_ratio':
@@ -48,6 +50,8 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.dark_energy_density':
         "out of scope: the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",
+    'cosmo.relativistic_species':
+        'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
     'decay.lepton_flavour_ratio':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.leptonic_rate':

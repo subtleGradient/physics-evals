@@ -29,6 +29,9 @@ FLRW = ("p.3: 'The theory just presented was constructed to lead to a FLRW unive
 MOND = ("p.3, Eq. (6) and the text after it: in the quasistatic weak field the action reduces to the MOND template (2) for "
         "r < r_C ~ (r_M mu^-2)^(1/3), with mu^-1 > ~1 Mpc; the function J (the interpolating function) is left free, and the "
         "one used is that of theories/mond.  Beyond r_C the solution is 'oscillatory'; taken here in the limit mu -> 0")
+RADIATION = ("p.3: 'the usual perturbed Boltzmann equations for baryon, photons and neutrinos' are kept, 'since they couple only to "
+             "g_mu_nu'; the scalar field is built to behave as dust, not as radiation (its pressure is 'w < ~0.02 at a ~ 1e-4').  So the "
+             "radiation besides light is the Standard Model's three neutrino species, as in Lambda-CDM")
 LENS = "p.3: 'Since Psi = Phi, (6) leads to the right lensing whenever the solution for Phi mimics DM'"
 
 STATUS_QUO = {
@@ -37,6 +40,7 @@ STATUS_QUO = {
                            "lorentz.doppler_two_laser_resonance": MATTER, "lorentz.photon_time_of_flight": MATTER},
     "modules/cosmology.py": {"cosmo.distance_modulus": FLRW, "cosmo.distance_modulus_absolute": FLRW, "cosmo.bao": FLRW, "cosmo.bao_absolute": FLRW,
                              "cosmo.hubble_rate": FLRW, "cosmo.cmb_temperature": FLRW, "cosmo.cmb_acoustic_scale": FLRW},
+    "modules/relativistic_species.py": {"cosmo.relativistic_species": RADIATION},
 }
 POSTULATED = {"orbit.perihelion_advance", "light.deflection", "light.shapiro_delay", "clock.gravitational_redshift"}
 MOND_OBSERVABLES = {"galaxy.rotation_curve": MOND, "galaxy.radial_acceleration": MOND, "galaxy.tully_fisher": MOND,
@@ -49,7 +53,8 @@ def main():
     observables = {}
     for names in STATUS_QUO.values():
         for name, why in names.items():
-            entry = dict(lcdm["observables"][name])
+            entry = dict(lcdm["observables"].get(name) or {"status": "postulated", "borrows": "status-quo",
+                                                           "note": "borrowed unchanged from theories/status-quo (modules/relativistic_species.py): the declared N_eff"})
             entry["module"] = "modules/borrowed.py"
             if name in POSTULATED:
                 entry["status"] = "postulated"

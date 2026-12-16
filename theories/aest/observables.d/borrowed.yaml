@@ -18,6 +18,7 @@ borrows:
   - modules/cosmology.py
   - modules/gravity.py
   - modules/lorentz.py
+  - modules/relativistic_species.py
   mond:
   - modules/galaxies.py
 parameters:
@@ -259,6 +260,19 @@ observables:
       energy density scales as 1/a^3 with a pressure that must stay small (''w < ~0.02 at a ~ 1e-4'', p.3), and ''the usual
       FLRW equations are satisfied''; the cosmological constant ''remains a freely specifiable parameter, just as in Lambda-CDM''
       (p.2).  The dust-like density ''is not (classically) predicted'' (p.3): Omega_m is fitted, as in Lambda-CDM'
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'p.3: ''the usual perturbed Boltzmann equations for baryon, photons and neutrinos'' are kept, ''since they couple only
+      to g_mu_nu''; the scalar field is built to behave as dust, not as radiation (its pressure is ''w < ~0.02 at a ~ 1e-4'').  So
+      the radiation besides light is the Standard Model''s three neutrino species, as in Lambda-CDM'
+    - three neutrino families of the Standard Model; neutrino decoupling before electron-positron annihilation (the calculation
+      is Mangano et al.'s, from memory; not done here)
+    note: 'borrowed unchanged from theories/status-quo (modules/relativistic_species.py): returns the parameter N_eff = 3.046
+      declared in observables.d/cosmology.yaml, the value the Planck 2018 analysis assumes. A consistency check of an input,
+      not a computed prediction.'
   galaxy.rotation_curve:
     status: postulated
     module: modules/borrowed.py
