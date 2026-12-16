@@ -100,8 +100,8 @@ to everything, passes them too. From top to bottom:
   nothing; dark: out of scope): a unified theory would be green in every square, a stapled one pale in every square;
   the description length; *imported*, the share of the row that is someone else's (from the trace of the lines that ran
   for its passing answers, else from the description length), with the tag *mostly imported* after the name of a row
-  above one half, and the tag *all answers = status quo* after the name of a row whose every counted answer is the
-  status quo's; the unseen share of the cosmic energy budget that the theory's manifest invokes; the firm passes by age
+  more than half of whose code is borrowed from another row, and the tag *all answers = status quo* after the name of
+  a row whose every counted answer is the status quo's; the unseen share of the cosmic energy budget that the theory's manifest invokes; the firm passes by age
   of discovery with the same stacked bars; and how many of its answers are identical to the status quo's or get a
   better or a worse verdict. Under the table one computed sentence says whether any theory other than the status quo
   and its parts is green in two areas, and whether any theory has passes of its own in two areas that run through the

@@ -300,7 +300,8 @@ class PageWithDistinct(unittest.TestCase):
         self.assertNotIn('class="blk fold"', self.page)             # two such rows are not worth a fold
 
     def test_a_row_that_mostly_imports_is_marked(self):
-        # lean-rival: 90% of what it ran is imported.  The mark stands after its name, in the colour of the borrowed part of the bar.
+        # lean-rival: 90% of its description is borrowed code.  The mark stands after its name, in the colour of the borrowed part
+        # of the bar.  Borrowed code alone sets the mark: code of its own that ran only for the status quo's answers does not.
         rows = {row["theory"]: row for row in self.data["theories"]}
         self.assertTrue(html.mostly_imported(rows["lean-rival"], "status-quo"))
         self.assertFalse(html.mostly_imported(rows["told-more-knows-less"], "status-quo"))
@@ -308,12 +309,20 @@ class PageWithDistinct(unittest.TestCase):
         self.assertTrue(html.mostly_imported({"theory": "x", "description_bits": 100.0, "metadata": {"borrowed_code_bits": 60.0}}))   # no trace: by description length
         # A trace that saw only imported lines, of a row that has passes of its own which differ from the status quo's, missed the
         # row's own lines: the description length decides.
-        traced = {"theory": "x", "description_bits": 100.0, "metadata": {"borrowed_code_bits": 26.0}, "sharing": {"imported_share": 1.0}}
+        traced = {"theory": "x", "description_bits": 100.0, "metadata": {"borrowed_code_bits": 26.0}, "sharing": {"imported_share": 1.0, "borrowed_share": 1.0, "retyped_share": 0.0}}
         self.assertTrue(html.mostly_imported(traced))
         self.assertFalse(html.mostly_imported(traced, own_new=4))
-        # The tag follows the percentage as it is printed: a row that prints '50%' is not 'above one half'.
-        self.assertFalse(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.504}}))
-        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.506}}))
+        self.assertEqual(html.imported_share(traced), (1.0, "trace"))
+        self.assertEqual(html.imported_share(traced, own_new=4), (0.26, "length"))
+        # Nothing borrowed, two thirds of its own code ran only for answers identical to the status quo's: the column prints
+        # 67%, and there is no tag.
+        retyped = {"theory": "x", "sharing": {"imported_share": 0.666, "borrowed_share": 0.0, "retyped_share": 0.666}}
+        self.assertFalse(html.mostly_imported(retyped))
+        self.assertEqual(html.imported_share(retyped), (0.666, "trace"))
+        # By the percentage: 50% is not more than half.
+        self.assertFalse(html.mostly_imported({"theory": "x", "sharing": {"borrowed_share": 0.504}}))
+        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"borrowed_share": 0.506}}))
+        self.assertIn("more than half of the code it runs is borrowed from another row", self.page)      # the legend line of the tag
         self.assertIn('mostly imported</small>', line_of(self.summary, "lean-rival"))
         self.assertNotIn("mostly imported", line_of(self.summary, "told-more-knows-less"))
         self.assertIn('<span class="two"><i style="width:10.0%"></i><u style="width:90.0%"></u></span>', line_of(self.summary, "lean-rival"))

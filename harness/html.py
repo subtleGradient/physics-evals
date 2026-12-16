@@ -395,12 +395,21 @@ def _fold_boxes(table, plan):
 
 
 def mostly_imported(row, reference=None, own_new=0):
-    """Is more than half of the row someone else's (imported_share)?  Not asked of the status quo or of its parts, whose code is
-    the status quo's by construction."""
+    """Is more than half of the code the row runs borrowed from another row?  Borrowed code alone sets the tag: from the trace of
+    executed lines (the share that sits in borrowed files) where the board has one, from the description length (the borrowed
+    share of it) otherwise.  Code of its own that ran only for answers identical to another row's ('retyped') is in the
+    imported share of the column and does not set the tag: nothing of such a row is borrowed.  Not asked of the status quo or
+    of its parts, whose code is the status quo's by construction.
+
+    A trace that saw only borrowed lines although the row has passes of its own (own_new) has missed the row's own lines: the
+    description length is read instead."""
     if row["theory"] == reference or _kind(row) == "status-quo-part":
         return False
-    share, _ = imported_share(row, own_new)
-    return share is not None and round(100 * share) > 50            # by the percentage as it is printed: '50%' is not above one half
+    share = _num(row["sharing"].get("borrowed_share")) if isinstance(row.get("sharing"), dict) else None
+    if share is None or (share > 0.999 and own_new > 0):
+        lent, length = _num((row.get("metadata") or {}).get("borrowed_code_bits")), _length(row)
+        share = lent / length if lent is not None and length > 0 else None
+    return share is not None and round(100 * share) > 50            # by the percentage: '50%' is not more than half
 
 
 def classify(cell):
@@ -808,7 +817,7 @@ def _name_cell(row, on_frontier=False, imported=False, same=False):
         marks += ('<small class="same" title="every counted answer of this row is identical to the status quo&#39;s or borrowed from it: '
                   'nothing on this board tells the row apart from the status quo">all answers = status quo</small>')
     if imported:
-        marks += ('<small class="imp" title="more than half of what this row runs is imported from other rows or typed again from them '
+        marks += ('<small class="imp" title="more than half of the code this row runs is borrowed from another row '
                   '(where the board has no trace of the executed lines: more than half of its description length is borrowed code)">mostly imported</small>')
     if on_frontier:
         marks += ('<small class="fr" title="on the frontier of the Elegance chart: no real theory has both a description no longer and '
@@ -2541,7 +2550,7 @@ Rows with no pass of their own (N = 0) are folded behind a line that counts them
 <li><b>N + S</b>: the passes of its own, <b style="color:#1b7837">N</b>, plus those of its own that were known beforehand, <b style="color:#4a6aa5">S</b> ({KNOWN_WORDS[len("known beforehand: "):]}). The small grey line under the sum names the firm passes that are not in it: <b>+8 constant</b>, one constant answer that no change of the question moved, on a question where a constant passes (the fixture <i>_nothing_happens</i> gets these too); <b>+12 = status quo</b>, by its own code on answers identical to the status quo's; <b>+9 borrowed</b>, another row's answers; <b>+3 looked up</b>, from a table or from a number in its files. “1 the status quo lacks”: one of the N is on a question the status quo does not pass.</li>
 <li><b>Areas of physics</b>: one small square per area, in this order: {_esc(", ".join(page_sectors(board)))}. <span class="strip"><i class="sg"></i></span> a pass of its own there; <span class="strip"><i class="sk"></i></span> only passes known beforehand; <span class="strip"><i class="ss"></i></span> passes, none of them its own; <span class="strip"><i class="sr"></i></span> answers, and passes nothing; <span class="strip"><i class="so"></i></span> out of scope. <b>A unified theory would be green in every square; a stapled one is pale in every square.</b></li>
 <li><small class="same">all answers = status quo</small> after a name: the row answers something, and every one of its counted answers is identical to the status quo's or borrowed from it. Nothing on this board tells such a row apart from the status quo.</li>
-<li><b>Imported</b>: the share of the row that is someone else's, with a bar <span class="two" style="display:inline-flex;width:54px;vertical-align:middle"><i style="width:40%"></i><u style="width:60%"></u></span> (grey its own, orange imported). Hover for how it was measured. A row above one half carries the tag <small class="imp">mostly imported</small> after its name. The parts of the status quo are not tagged: their code is the status quo's by construction.</li>
+<li><b>Imported</b>: the share of the row that is someone else's, with a bar <span class="two" style="display:inline-flex;width:54px;vertical-align:middle"><i style="width:40%"></i><u style="width:60%"></u></span> (grey its own, orange imported): code borrowed from another row, and code of its own that ran only for answers identical to another row's. Hover for the two parts and for how they were measured. The tag <small class="imp">mostly imported</small> after a name: more than half of the code it runs is borrowed from another row. The parts of the status quo are not tagged: their code is the status quo's by construction.</li>
 <li><b style="color:#2b6a3a">◆ frontier</b>: the row is on the dashed line of the chart. No theory has both a shorter description and more passes of its own. A short theory with two passes can be on it; the mark is a position on the chart and says nothing else.</li>
 <li><b style="color:#a3216b;font-weight:400">reads own text</b>: shown only when a check found it. The row was asked again with its comments removed, and answers changed: its prose is part of its calculation, and it is charged for its files whole.</li>
 <li><b>Unseen share</b>: the part of the cosmic energy the theory needs and nobody has observed directly. Hover for what it consists of. <b>(through X)</b>: the share is inherited, because the row shows X's cosmology or galaxy answers.</li>
