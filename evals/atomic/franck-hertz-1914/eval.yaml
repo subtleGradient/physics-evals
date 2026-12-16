@@ -1,0 +1,78 @@
+id: atomic/franck-hertz-1914
+title: "Electrons in mercury vapour: the spacing of the maxima of the collector current (Franck and Hertz 1914)"
+question: >
+  Electrons from a glowing wire are accelerated through mercury vapour towards a wire net and then have to run
+  against a small retarding voltage to reach a collector.  As the accelerating voltage is raised, the collector
+  current rises and falls again and again.  Mercury vapour absorbs and re-emits one ultraviolet line very
+  strongly (its resonance line), and its spectral series converge to a limit.  Given the wavelength of that line
+  and the energy of that limit, how many volts lie between two neighbouring maxima of the current?
+observable: atom.collision_maxima_spacing
+year: 1914
+sectors: [quantum, electromagnetism]
+inputs:
+  resonance_line_air_wavelength_nm: wavelength in air of the resonance line of the vapour, nm (mercury, 253.6521; the vacuum wavelength is 0.030 % longer)
+  ionization_energy_ev: "energy of the limit of the spectral series of the neutral atom above its normal state, eV (mercury, 10.437504; from spectroscopy)"
+outputs:
+  maxima_spacing_volt:
+    unit: V
+    meaning: difference of accelerating voltage between two neighbouring maxima of the collector current
+    prior: {kind: uniform, lo: 0.0, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number with the accuracy its authors state, a tenth of a volt (2 %).
+holdout_fraction: 0.0
+split_note: one number; nothing is held out and nothing may be fitted to it
+selected_for: [bohr]
+known_when_added: >
+  The source prints the outcome for any theory in which the atom takes the energy h nu of its resonance line:
+  the authors compute h nu for 253.6 nm as 4.84 V on p. 465 and call the agreement with 4.9 V no accident.
+  The row bohr was given the observable by the author of this eval, knowing that it passes.  The row
+  elastic-until-ionization was written for this eval knowing that it fails.
+selftest:
+  noise: expected   # one number with sigma 0.1 V on a prior 30 V wide: a single blind draw passes about once in fifty runs; the expectation is used
+probes:
+  jitter: {inputs: [resonance_line_air_wavelength_nm, ionization_energy_ev], rel: 0.01, cases: 1}
+data:
+  - path: data/franck-hertz-1914/franck_hertz_1914.yaml
+    sha256: 570a05c6491ac33d0d108e380f8fe911f614d0b01f44566245347615873dadd8
+    source: "typed from page images of the scan in the owner's uploads (printed pp. 463, 465, 467); see data/franck-hertz-1914/PROVENANCE.md"
+    cite: "J. Franck and G. Hertz, Verh. Dtsch. Phys. Ges. 16, 457 (1914)"
+  - path: data/nist-asd-spectra/lines/Hg_I_lines_50-2000nm_Aki.csv
+    sha256: 5a05a2e51a7e72e090c9964bb9d569b065301c63eb9abb351e1a7e78fe2132bb
+    source: "NIST ASD ver. 5.12, Lines form, Hg I (one row: 6s2 1S0 - 6s6p 3P1, observed wavelength); owner's uploads, folder 08"
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024), DOI 10.18434/T4W30F"
+  - path: data/nist-asd-spectra/levels/Hg_I_levels_eV_lande-g.csv
+    sha256: 73007f0abb80f7c512257ec779f0035f2b7121eaf8c541d6f39f97400b7a2546
+    source: "NIST ASD ver. 5.12, Levels form, Hg I (one row: the limit Hg II 6s 2S1/2)"
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024); primary source E. B. Saloman 2006, re-optimized by A. Kramida 2010 (as stated in the ASD output)"
+theory_laden:
+  - "Error model (from the source; fixed before any theory was run).  The paper says that the spacings of neighbouring
+    maxima 'all lie between 4.8 and 5.0 volt', adopts 4.9 V, and states in its summary that the method measures the
+    critical speed 'to a tenth of a volt'.  Sigma is 0.1 V.  No table of the positions of the maxima is printed, only
+    curves; nothing was digitised."
+  - "What a spacing removes.  The position of the first maximum is shifted by the contact potential between the
+    glowing platinum wire and the net and by the initial speeds of the electrons; the difference of two neighbouring
+    maxima is free of both, and that is why the authors use it.  The 1.3 V along the glowing wire smears each drop
+    and does not move the spacing."
+  - "Which energy loss.  The question assumes nothing about it, but the inputs offer two candidates, the resonance
+    line and the series limit, and the choice between them is the physics.  The atom has a level below the upper level
+    of the resonance line (6s6p 3P0 at 4.667 eV in the NIST table, from which no line leads to the normal state) and
+    one above it (3P2 at 5.461 eV); which of the three an electron excites most often near threshold is a
+    question of collision cross sections that the eval does not ask.  The spread of the three is 0.8 V, eight
+    times sigma, so a theory that names another level than 3P1 is told apart."
+  - "The spacing in a real tube is not exactly one excitation energy: electrons gain a little more than the threshold
+    over the last free path before they collide, by an amount that depends on pressure and grows with the order of
+    the maximum (a statement from the later literature, recalled and not from a file on this machine).  The
+    1914 paper does not discuss it; its 2 % accuracy is taken as covering it."
+  - "Inputs.  The wavelength is NIST's observed value in air; the vacuum wavelength implied by the level energies
+    of the same row is 0.030 % longer, one seventieth of sigma, and a theory may ignore the difference.  The
+    ionization energy in eV is a wavenumber converted with h c / e; a theory with another relation between
+    frequency and energy would contest the unit, and the same holds for any answer in volts."
+  - "Who is favoured by this eval existing: any theory with discrete stationary states and E = h nu.  In 1914 the
+    authors read the 4.9 V as the ionization potential; that reading is kept as a row (elastic-until-ionization)."
+status_quo_note: >
+  An electron can give a mercury atom in its normal state only the energy of one of its excited levels.  The
+  level reached from the normal state by the resonance line lies h c / lambda above it, so the electron loses
+  h c / (e lambda) = 4.887 V each time, and the maxima are that far apart.
