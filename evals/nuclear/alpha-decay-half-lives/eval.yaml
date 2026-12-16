@@ -1,0 +1,98 @@
+id: nuclear/alpha-decay-half-lives
+title: Alpha-decay half-lives of even-even nuclei against the decay energy (ENSDF and AME2020 through IAEA LiveChart)
+question: >
+  A nucleus with Z protons and N neutrons emits an alpha particle and releases the energy Q.  How long is
+  its half-life for that decay?  (The Geiger-Nuttall regularity: thirty-two orders of magnitude of
+  half-life for a factor of six in energy.)
+observable: nucleus.alpha_half_life
+inputs:
+  Z: number of protons of the decaying (parent) nucleus
+  N: number of neutrons of the parent nucleus
+  Q_alpha_MeV: >
+    decay energy in MeV, the difference of the atomic masses M(parent) - M(daughter) - M(4He) times c^2
+    (AME2020), ground state to ground state
+outputs:
+  log10_alpha_half_life_s:
+    unit: dex
+    meaning: >
+      log10 of the partial half-life for alpha decay in seconds: the measured half-life of the ground
+      state divided by the fraction of decays that are alpha decays (all alpha groups together)
+    prior: {kind: uniform, lo: -10.0, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Scored on the logarithm, with the published errors of the half-life and of the branching ratio and the
+    propagated error of Q (median 0.024 dex, that is 6 percent of the half-life).  No formula for a
+    tunnelling rate reaches that: barrier-penetration estimates are right to a factor of a few (0.3 to
+    0.6 dex) over thirty-two orders of magnitude.  The strict verdict of every theory is therefore expected to be
+    FAIL, and that is the honest statement of a theory that leaves nuclear structure (the formation of
+    the alpha particle at the surface, deformation, shell closures) uncomputed.  Closeness says how near:
+    on the 40-dex prior a constant miss of 0.5 dex is close, a miss of 10 dex (no barrier, or no decay)
+    is not.  A theory that states its own error in dex is judged with it ("stated" verdict).
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per parent nuclide (evals/nuclear/_shared.py), the same draw as for
+  every eval of the pack.
+probes:
+  jitter: {inputs: [Q_alpha_MeV], rel: 0.01, cases: 6}
+probes_note: >
+  The decay energy is an input that any theory of the rate must respond to (one percent of Q moves the
+  half-life by a quarter to a half of a decade); a table of half-lives keyed on Z and N does not.
+  Off-grid questions: 40 even-even nuclides with Z >= 52 and a positive measured Q that are not in the
+  sample (no measured alpha branch, a limit only, or an error too large), spread over the chart.
+selected_for: [status-quo, gamow-1928]
+data:
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides data API (ground_states, all nuclides), extracted 2023-10-18
+    cite: "half-lives and decay modes: ENSDF (Evaluated Nuclear Structure Data File) adopted values; decay energies: AME2020 (M. Wang et al., Chin. Phys. C 45, 030003 (2021)); both as served by IAEA LiveChart"
+  - path: data/iaea-ground-states-2026/226ra_ground_state.csv
+    sha256: 703df8ecbae3357d73c9b11866810f49454ea1faad34c19c41c006d1a5c4c206
+    source: IAEA LiveChart of Nuclides data API (fields=ground_states, one nuclide), extracted 2026-12-16; copied unmodified from Uploads/06_iaea-gamma-decay-data/ground_states/
+    cite: ENSDF adopted half-life and decay modes, AME2020 decay energy, as served by IAEA LiveChart
+  - path: data/iaea-ground-states-2026/232th_ground_state.csv
+    sha256: 209a5c259d3546cdb72411430f9e53fa0f61c910f23a122ded43db6698b91bc6
+    source: IAEA LiveChart of Nuclides data API (fields=ground_states, one nuclide), extracted 2026-12-16; copied unmodified from Uploads/06_iaea-gamma-decay-data/ground_states/
+    cite: ENSDF adopted half-life and decay modes, AME2020 decay energy, as served by IAEA LiveChart
+  - path: data/iaea-ground-states-2026/238u_ground_state.csv
+    sha256: bbc6d3e211a1aadf5aa931b4a91dd28fb84498b3a53fa539ff43c1330c7835c9
+    source: IAEA LiveChart of Nuclides data API (fields=ground_states, one nuclide), extracted 2026-12-16; copied unmodified from Uploads/06_iaea-gamma-decay-data/ground_states/
+    cite: ENSDF adopted half-life and decay modes, AME2020 decay energy, as served by IAEA LiveChart
+  - path: data/iaea-ground-states-2026/252cf_ground_state.csv
+    sha256: 618db28b423627b52b43ce526ed97c85fe54ad265a1da6238f36defc1bb41c95
+    source: IAEA LiveChart of Nuclides data API (fields=ground_states, one nuclide), extracted 2026-12-16; copied unmodified from Uploads/06_iaea-gamma-decay-data/ground_states/
+    cite: ENSDF adopted half-life and decay modes, AME2020 decay energy, as served by IAEA LiveChart
+theory_laden:
+  - "The half-life of the alpha branch is not measured directly when other modes compete: it is the total
+    half-life divided by the alpha branching fraction, and both are evaluated (ENSDF) averages of several
+    experiments, not single measurements.  The evaluators' choices and their rounding are in the numbers."
+  - "The target is the total alpha half-life.  In an even-even nucleus most decays go to the 0+ ground state
+    of the daughter, but a part (a few percent to about 30 percent in deformed actinides) goes to the 2+
+    and higher states with less energy.  A theory of the ground-state transition alone overestimates the
+    half-life by that part (at most 0.15 dex).  The fine structure is not an input."
+  - "Q is the difference of atomic masses (AME2020).  The energy available to bare nuclei differs from it by
+    the difference of the total electron binding energies (some tens of keV in heavy atoms), and the
+    electron cloud screens the barrier.  A theory has to decide what to do with that; the eval does not
+    correct for it."
+  - "Q is measured in most of these nuclides from the energy of the alpha particles themselves, so the input
+    and the existence of the decay are not independent observations; the half-life is an independent one."
+  - "Only even-even parents are kept, because their ground states are 0+ and the favoured transition carries
+    no angular momentum.  Odd nuclei are hindered by factors of up to thousands that depend on the orbits of
+    the odd nucleon; they would ask a different question (nuclear structure) and are left out.  This
+    selection favours simple barrier formulae."
+  - "The error of Q is carried into the error of the target with the slope of an empirical straight line
+    fitted in build.py to the sample itself (log10 T against Z_daughter/sqrt(Q), the Geiger-Nuttall form).
+    That regression is used for nothing else.  It is a property of the data, but the form was suggested by
+    the tunnelling formula."
+  - "Nuclides whose half-life or branching ratio has a relative error above 30 percent, or is given as a limit
+    or as approximate, and nuclides whose mass is estimated from systematics, are left out (rules in
+    README.md).  The errors are treated as independent between nuclides; AME masses along a decay chain
+    are correlated."
+status_quo_note: >
+  Standard practice: Gamow's tunnelling through the Coulomb barrier (1928), evaluated as a WKB integral
+  with a radius rule, reproduces the trend to a factor of a few; modern semi-empirical formulae with four
+  to six fitted coefficients (Viola-Seaborg, Royer, the universal decay law) reach 0.2 to 0.4 dex;
+  microscopic calculations of the preformation of the alpha particle exist for a few nuclei near 212Po.
+era: nuclear
+era_note: "Geiger and Nuttall 1911 found the regularity; Gamow, and Gurney and Condon, explained it in 1928 as tunnelling: the first application of quantum mechanics to the nucleus.  Placed in the nuclear era because the question is about nuclei; the physics that decided it is of 1928."
