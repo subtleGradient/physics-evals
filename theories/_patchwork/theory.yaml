@@ -6,7 +6,11 @@ summary: >
   to show where a union of sectors lands on the Pareto chart.  General relativity, the Lambda-CDM
   background and equilibrium thermodynamics from status-quo, galaxies from mond, one-electron atoms from
   dirac and two-electron atoms from quantum-mechanics, nuclei from liquid-drop, the primordial tilt from
-  starobinsky-inflation.  Nothing ties the sectors to one another.
+  starobinsky-inflation.  Since the third session also what the parts of the status quo gained: the
+  particle, lepton, QCD, radiation and X-ray cells as standard-model cuts them, electromagnetism as
+  classical-electrodynamics cuts it, the foundations of quantum theory as quantum-theory cuts them,
+  Newtonian mechanics and the tests of modified gravity as general-relativity cuts them, and the heat and
+  pipe-flow cells of thermodynamics.  Nothing ties the sectors to one another.
 command: [python3, main.py]
 constants: [alpha, m_e, m_u, c, h, e]
 parameters: []
@@ -31,3 +35,4 @@ observables:
       only code of this fixture is the switch between the two.
 references:
   - "theories/status-quo, theories/mond, theories/dirac, theories/quantum-mechanics, theories/liquid-drop, theories/starobinsky-inflation"
+  - "the cuts of theories/standard-model, theories/classical-electrodynamics, theories/quantum-theory, theories/general-relativity and theories/thermodynamics (derivations/sync_from_status_quo.py, one CUT table for all)"
