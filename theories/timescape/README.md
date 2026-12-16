@@ -56,9 +56,10 @@ desi-dr1-bao (3.6 sigma).  FAIL: desi-dr2-bao (6.5 sigma).
   supernova nodes pass.
 - **No sound horizon.**  The CMB acoustic angle, which the author claims "at the level of a few percent"
   (p.51), needs the radiation-era solution of Duley, Nazer and Wiltshire 2013, which is not on this machine.
-- **Outside cosmology** the theory is general relativity by its author's statement.  The row does not borrow
-  general relativity's modules: they would add cells that say nothing about timescape.  A reader may take every
-  gravity, dynamics and lorentz cell of `general-relativity` as timescape's as well.
+- **Outside cosmology** the theory is general relativity by its author's statement (abstract, p.1).  The gravity,
+  dynamics and lorentz cells are general relativity's answers, borrowed from `status-quo` through
+  `derivations/borrow_general_relativity.py` and drawn as borrowed: they show consistency and say nothing about
+  timescape.
 - The theory's most distinctive claims (clock-rate variance between walls and voids, a Hubble constant that
   varies with direction and depth below z = 0.033, CMB ellipticity) have no eval here.
 

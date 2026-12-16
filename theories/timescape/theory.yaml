@@ -10,7 +10,8 @@ summary: >
   Heinesen and Wiltshire 2017, Appendix A), with one shape number, the void fraction today, and the Hubble
   constant.  It answers the supernova, chronometer, distance-ladder and BAO-shape questions, and declines the
   two that need a sound horizon, which the printed solution (no radiation) does not give.  Outside cosmology
-  the theory is general relativity by its author's statement; those answers are not borrowed here (see README).
+  the theory is general relativity by its author's statement; the gravity, dynamics and lorentz answers are
+  general relativity's, borrowed from status-quo and drawn as borrowed.
 command: [python3, main.py]
 constants: [c, T_cmb]
 parameters:
