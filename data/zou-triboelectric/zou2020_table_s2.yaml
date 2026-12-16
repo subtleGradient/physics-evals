@@ -1,0 +1,102 @@
+# Work functions and dielectric constants of the inorganic materials of Zou et al. 2020, typed from
+# Supplementary Table 2 of the paper (file 41467_2020_15926_MOESM1_ESM.pdf, pages 8 and 9), which the authors
+# compiled from the literature (the superscripts are their references 1 to 20).
+#
+# Why typed: the source-data spreadsheet of the paper holds the same table (sheet 'Figure 4'), but its
+# numeric cells have the superscript reference marks fused onto the numbers (4.7 with reference 1 is the
+# number 4.71; 2300 with reference 1 is 23001; 5.35 with reference 11 is 5.3511).  pdftotext fuses them in
+# the same way.  The values below were read from the rendered page images, where the marks are superscripts.
+#
+#   printed   the cell as pdftotext gives it (value and reference marks run together)
+#   lo, hi    the range as printed, kept as text; a single value has lo = hi
+#   notes     the reference marks, in order (one after the whole cell, or one after each end)
+#
+# check_typed_numbers.py rebuilds 'printed' from lo, hi and notes, finds it in the text of the PDF on the
+# line of the material, and compares with the spreadsheet cell.  Mica and the glass ceramic have no entry
+# in the table.  The last row of the printed table ("CaTiO3 | 0.24 | 5.30-5.35") repeats CaTiO3 with its
+# charge density and work function in the wrong columns and is not used.
+source: 41467_2020_15926_MOESM1_ESM.pdf
+table: "Supplementary Table 2. The work functions and dielectric constants of tested materials"
+pages: [8, 9]
+reference_metal:
+  material: Hg
+  work_function_ev: {printed: "4.475", where: "main text (PMC7190865_fulltext.xml), section 'Mechanism of CE for inorganic non-metallic materials': 'The work function of mercury is ... = 4.475 eV' (their reference 11)"}
+conditions:
+  temperature_c: {printed: "20", where: "Methods: 'The environmental condition was fixed at 20 ± 1 °C, 1 atm with an additional pressure of 1–1.5 in. height of H2O and 0.43% relative humidity'"}
+  relative_humidity_percent: {printed: "0.43% relative humidity", value: "0.43"}
+materials:
+  - material: "Float glass"
+    work_function_ev: null
+    dielectric_constant: {printed: "4.71", lo: "4.7", hi: "4.7", notes: ["1"]}
+  - material: "Borosilicate glass"
+    work_function_ev: null
+    dielectric_constant: {printed: "4.5 - 6.21", lo: "4.5", hi: "6.2", notes: ["1"]}
+  - material: "BeO"
+    work_function_ev: {printed: "3.95-4.72", lo: "3.95", hi: "4.7", notes: ["2"]}
+    dielectric_constant: {printed: "7.15-7.551", lo: "7.15", hi: "7.55", notes: ["1"]}
+  - material: "PZT-5"
+    work_function_ev: {printed: "4.53", lo: "4.5", hi: "4.5", notes: ["3"]}
+    dielectric_constant: {printed: "1600-34001", lo: "1600", hi: "3400", notes: ["1"]}
+  - material: "MgSiO3"
+    work_function_ev: null
+    dielectric_constant: {printed: "6.51", lo: "6.5", hi: "6.5", notes: ["1"]}
+  - material: "CaSiO3"
+    work_function_ev: {printed: "4.35-4.484", lo: "4.35", hi: "4.48", notes: ["4"]}
+    dielectric_constant: {printed: "5-5.651", lo: "5", hi: "5.65", notes: ["1"]}
+  - material: "Bi4Ti3O12"
+    work_function_ev: null
+    dielectric_constant: {printed: "1121", lo: "112", hi: "112", notes: ["1"]}
+  - material: "Bi0.5Na0.5TiO3"
+    work_function_ev: null
+    dielectric_constant: {printed: "4001", lo: "400", hi: "400", notes: ["1"]}
+  - material: "NiFe2O4"
+    work_function_ev: null
+    dielectric_constant: {printed: "175", lo: "17", hi: "17", notes: ["5"]}
+  - material: "Ba0.65Sr0.35TiO3"
+    work_function_ev: {printed: "4.53", lo: "4.5", hi: "4.5", notes: ["3"]}
+    dielectric_constant: {printed: "36881", lo: "3688", hi: "3688", notes: ["1"]}
+  - material: "BaTiO3"
+    work_function_ev: {printed: "4.0-4.86", lo: "4.0", hi: "4.8", notes: ["6"]}
+    dielectric_constant: {printed: "23001", lo: "2300", hi: "2300", notes: ["1"]}
+  - material: "PZT-4"
+    work_function_ev: {printed: "3.9-4.67", lo: "3.9", hi: "4.6", notes: ["7"]}
+    dielectric_constant: {printed: "15501", lo: "1550", hi: "1550", notes: ["1"]}
+  - material: "ZnO"
+    work_function_ev: {printed: "4.1-5.38", lo: "4.1", hi: "5.3", notes: ["8"]}
+    dielectric_constant: {printed: "8.2-111", lo: "8.2", hi: "11", notes: ["1"]}
+  - material: "NiO"
+    work_function_ev: {printed: "4.4- 5.29", lo: "4.4", hi: "5.2", notes: ["9"]}
+    dielectric_constant: {printed: "11.91", lo: "11.9", hi: "11.9", notes: ["1"]}
+  - material: "SnO2"
+    work_function_ev: {printed: "4.710", lo: "4.7", hi: "4.7", notes: ["10"]}
+    dielectric_constant: {printed: "8.5-161", lo: "8.5", hi: "16", notes: ["1"]}
+  - material: "SiC"
+    work_function_ev: {printed: "4.41-4.8511", lo: "4.41", hi: "4.85", notes: ["11"]}
+    dielectric_constant: {printed: "9.7-10.031", lo: "9.7", hi: "10.03", notes: ["1"]}
+  - material: "CaTiO3"
+    work_function_ev: {printed: "5.30-5.3512", lo: "5.30", hi: "5.35", notes: ["12"]}
+    dielectric_constant: {printed: "1651", lo: "165", hi: "165", notes: ["1"]}
+  - material: "ZrO2"
+    work_function_ev: {printed: "5.1413-5.5514", lo: "5.14", hi: "5.55", notes: ["13","14"]}
+    dielectric_constant: {printed: "12.51", lo: "12.5", hi: "12.5", notes: ["1"]}
+  - material: "Cr2O3"
+    work_function_ev: {printed: "4.015-4.816", lo: "4.0", hi: "4.8", notes: ["15","16"]}
+    dielectric_constant: {printed: "11.9-13.31", lo: "11.9", hi: "13.3", notes: ["1"]}
+  - material: "Fe2O3"
+    work_function_ev: {printed: "4.5-5.617", lo: "4.5", hi: "5.6", notes: ["17"]}
+    dielectric_constant: {printed: "121", lo: "12", hi: "12", notes: ["1"]}
+  - material: "Al2O3"
+    work_function_ev: {printed: "4.7-618", lo: "4.7", hi: "6", notes: ["18"]}
+    dielectric_constant: {printed: "91", lo: "9", hi: "9", notes: ["1"]}
+  - material: "TiO2"
+    work_function_ev: {printed: "4.9-5.419", lo: "4.9", hi: "5.4", notes: ["19"]}
+    dielectric_constant: {printed: "86–1701", lo: "86", hi: "170", notes: ["1"]}
+  - material: "AlN"
+    work_function_ev: {printed: "5.3511", lo: "5.35", hi: "5.35", notes: ["11"]}
+    dielectric_constant: {printed: "8.7-91", lo: "8.7", hi: "9", notes: ["1"]}
+  - material: "BN"
+    work_function_ev: {printed: "B tip 5.843,N tip 7.20320", lo: "5.843", hi: "7.203", notes: ["20"]}
+    dielectric_constant: {printed: "7.11", lo: "7.1", hi: "7.1", notes: ["1"]}
+  - material: "Ultra-High-Temperature Quartz Glass"
+    work_function_ev: {printed: "5.476-5.5084", lo: "5.476", hi: "5.508", notes: ["4"]}
+    dielectric_constant: {printed: "4.41-4.61,4", lo: "4.41", hi: "4.6", notes: ["1,4"]}

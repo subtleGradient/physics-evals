@@ -1,0 +1,92 @@
+id: matter/triboelectric-series
+title: Charge left on 27 inorganic solids after contact with liquid mercury (Zou et al. 2020, measured, standard deviations published)
+question: >
+  A flat plate of an insulating or semiconducting inorganic solid is pressed onto the surface of liquid
+  mercury and lifted off again, in dry nitrogen at 20 degrees Celsius and one atmosphere.  How much charge
+  per unit area does the plate carry afterwards, and of which sign?  The theory is told the material, the
+  work function of mercury, and, where the literature has them, the range of work functions and of static
+  dielectric constants reported for the material.
+observable: triboelectric.charge_density
+era: electric
+era_note: >
+  Rubbing amber is the oldest electrical experiment there is, and the first triboelectric series is Wilcke's
+  of 1757; the quantitative study of contact charge against metals, and the idea that it follows the work
+  function, belong to the nineteenth and twentieth centuries.  The data are of 2020.
+selected_for: [work-function-rule]
+holdout_fraction: 0.3
+inputs:
+  material: name of the solid as the paper gives it (a formula, or a trade description for the glasses)
+  counter_material: the metal it touches, liquid mercury in every case
+  counter_work_function_ev: work function of mercury used by the authors, eV
+  temperature_k: temperature of the glove box, K
+  relative_humidity_percent: relative humidity of the nitrogen atmosphere, per cent
+  work_function_lo_ev: "lower end of the range of work functions of the material found in the literature by the authors, eV (absent for 8 materials)"
+  work_function_hi_ev: "upper end of that range, eV (equal to the lower end where one value is given)"
+  relative_permittivity_lo: "lower end of the range of static dielectric constants from the literature (absent for 2 materials)"
+  relative_permittivity_hi: upper end of that range
+outputs:
+  charge_density_uc_m2:
+    unit: uC/m^2
+    meaning: "charge per unit area on the solid after separation from mercury, microcoulombs per square metre; positive if the solid has lost electrons"
+    prior: {kind: uniform, lo: -200.0, hi: 200.0}
+scoring:
+  kind: gaussian
+  note: >
+    The errors are the published standard deviations over the samples of each material (at least three).  The
+    prior spans what the same method has measured on any solid, from -148 (a fluoroelastomer, Zou et al. 2019)
+    to +62 (mica, here), with room.  The default rule applies: PASS above p = 0.0027.
+probes:
+  jitter: {inputs: [work_function_lo_ev, work_function_hi_ev, counter_work_function_ev, relative_permittivity_hi], rel: 0.01, cases: 4}
+probes_note: >
+  A rule built on the work function must respond to it and to the work function of the metal; one built on the
+  dielectric constant must respond to that.  Two solids that were not measured are asked and not scored.
+data:
+  - path: data/zou-triboelectric/zou2020_inorganic.csv
+    sha256: c710d420f4f877eb4e180096d60026dc6ce86b397e1eaab8e9eb8b41fe60ad05
+    source: "sheet 'Figure 3' of the source-data spreadsheet of the paper, written out cell by cell by data/zou-triboelectric/extract.py"
+    cite: "Zou, Guo, Xue, Zhang, Shen, Liu, Wang, He, Dai, Jiang, Zheng, Zhang, Xu and Wang, Quantifying and understanding the triboelectric series of inorganic non-metallic materials, Nat. Commun. 11, 2093 (2020), doi:10.1038/s41467-020-15926-1 (CC BY 4.0)"
+  - path: data/zou-triboelectric/zou2020_table_s2.yaml
+    sha256: 81a72fa4efd3e4936f609c3a5c54b71e22fc48ef2adeee05bd7bbee1a14bb6e9
+    source: "Supplementary Table 2 of the same paper (pages 8 and 9 of the supplementary PDF), typed from the page images; checked by data/zou-triboelectric/check_typed_numbers.py"
+    cite: "the same"
+  - path: "14_europepmc-triboelectric-series-data/2020_Zou_triboelectric-series-inorganic/PMC7190865_supplementary/41467_2020_15926_MOESM3_ESM/Source data/data of Figure 2-4.xlsx"
+    root: uploads
+    sha256: 65202ae17bf5417dce41118bec2f57401ddfadc2d80fdb2251da269f43e0d9c3
+    source: Europe PMC, PMC7190865, supplementary file MOESM3 (the spreadsheet the CSV was written from)
+    cite: "the same"
+  - path: "14_europepmc-triboelectric-series-data/2020_Zou_triboelectric-series-inorganic/PMC7190865_supplementary/41467_2020_15926_MOESM1_ESM.pdf"
+    root: uploads
+    sha256: fb497f59f1fedf1b9792543fbd4adc9d13d6dadcffeeb0fd02d281c92fae2e70
+    source: Europe PMC, PMC7190865, supplementary file MOESM1 (the PDF the typed table was read from)
+    cite: "the same"
+theory_laden:
+  - "The charge is not measured on the plate.  The plate has a copper electrode on its back, wired through an
+    electrometer to the mercury; the charge that flows between the two when the plate is lifted about ten times
+    its thickness is taken to equal the charge on the contact surface (electrostatic induction in a parallel-plate
+    geometry, edge effects neglected), and is divided by the contact area."
+  - "The published error is the standard deviation over at least three samples of one batch, measured in one
+    laboratory with one apparatus.  It says how well the authors reproduce their own number.  It does not
+    contain the differences between batches, suppliers, surface preparations or laboratories, which in this
+    subject are large (the same group's paper notes that samples start with charge of either sign, and a 2025
+    study in the uploads finds that identical samples order themselves by how often they have been touched).
+    Any rule that is right to ten per cent fails this eval's chi-squared by a wide margin; the closeness and
+    the count of correct signs (README) are the numbers to read."
+  - "The work functions and dielectric constants are not properties of the measured plates.  They are ranges
+    the authors collected from handbooks and from calculations for crystals, some of them for a surface or a
+    termination the plate does not have (for BN, the two ends of the range are computed values for a boron
+    tip and a nitrogen tip of a nanotube).  Mercury's 4.475 eV is the authors' choice of a literature value."
+  - "Selection.  The authors collected the work functions in order to argue that they govern the charge.
+    The rule is therefore tested on the data that suggested it, with inputs chosen by its proponents: the
+    cell of the work-function rule is flagged selected."
+  - "Steady state.  The value is the one reached after repeated contacts, once the charge the sample arrived
+    with has gone; the first contacts are not reported.  Whether electrons or ions carry the charge is not
+    measured; the sign convention here is only the sign of the charge."
+status_quo_note: >
+  The status quo has no calculation of this number.  Electrostatics describes the charge once it is there;
+  nothing in the Standard Model plus classical electrodynamics, as implemented anywhere, predicts how much
+  charge two real surfaces exchange on contact, and the mechanism (electrons, ions, or transferred material)
+  is still argued over.  The status quo is out of scope and says so.
+favours: >
+  Nobody on the board.  Every fundamental row is out of scope; the only rows that answer are empirical rules,
+  and the one rule the data's authors propose is tested on inputs they selected.  The eval exists to put on
+  the board a household phenomenon, measured to a few per cent, that no theory here predicts.

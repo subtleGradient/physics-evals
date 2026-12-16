@@ -1,0 +1,28 @@
+material,work_function_cell,dielectric_constant_cell
+Float glass,,4.71
+Borosilicate glass,,4.5 - 6.2
+BeO,3.95-4.7,7.15-7.55
+PZT-5,4.53,1600-3400
+MgSiO3,,6.51
+CaSiO3,4.35-4.48,5-5.65
+Bi4Ti3O12,,1121
+Bi0.5Na0.5TiO3,,4001
+NiFe2O4,,175
+Ba0.65Sr0.35TiO3,4.53,36881
+BaTiO3,4.0-4.8,23001
+PZT-4,3.9-4.6,15501
+ZnO,4.1-5.3,8.2-11
+NiO,4.4- 5.2,11.91
+SnO2,4.71,8.5-16
+SiC,4.41-4.85,9.7-10.03
+CaTiO3,5.30-5.35,1651
+ZrO2,5.14-5.55,12.51
+Cr2O3,4.0-4.8,11.9-13.3
+Fe2O3,4.5-5.6,121
+Al2O3,4.7-6,91
+TiO2,4.9-5.4,86–170
+AlN,5.3511,8.7-9
+BN,"B tip 5.843,N tip 7.203",7.11
+Clear Very High-Temperature Glass Ceramic,—,—
+Ultra-High-Temperature Quartz Glass,5.476-5.508,4.41-4.6
+CaTiO3,0.24,5.30-5.35
