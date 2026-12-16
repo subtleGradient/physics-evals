@@ -54,3 +54,6 @@ status_quo_note: >
   Conservation of energy and momentum in the collision of one quantum with one free electron at rest:
   lambda' = lambda + (h / m c)(1 - cos theta), h/mc = 0.02426 A.  For molybdenum K-alpha at 90 degrees this is
   0.7323 A against the measured 0.730.
+# Added by the lead at integration: the row relativistic-light-quanta (a part of the status quo, written the same
+# evening for the radiation pack) answers this eval with the status quo's numbers, which were known to pass.
+selected_for: [relativistic-light-quanta]
