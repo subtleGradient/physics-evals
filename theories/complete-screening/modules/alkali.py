@@ -27,3 +27,8 @@ def series_member(inputs, ctx):
 @observable("atom.valence_level_binding_energy")
 def valence_level(inputs, ctx):
     return hydrogen_level(inputs, ctx)
+
+
+@observable("atom.valence_doublet_splitting")
+def doublet(inputs, ctx):
+    return {"splitting_ev": 0.0}          # one level per n: nothing in the model distinguishes the two J

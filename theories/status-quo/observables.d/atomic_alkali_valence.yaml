@@ -20,3 +20,14 @@ observables:
       for the same question and gave 10.0 eV for 3s, 5.9 for 3p and 2.05 for 3d against the measured 5.14, 3.04
       and 1.52; it was replaced by the self-consistent field after those three numbers were seen, and that
       replacement is a choice made with the data in view.  Nothing was changed after the first run of this module.
+  atom.valence_doublet_splitting:
+    status: derived
+    module: modules/atomic_alkali_valence.py
+    from: ["electron spin with g = 2 and Thomas's factor 1/2: spin-orbit energy (alpha^2 / 2)(1/r)(dV/dr) l.s", "first order in the central field of the frozen ion (the same field as for the levels)"]
+    approximation: >
+      one electron in a central field: no exchange polarization of the core by the valence spin, which is what
+      inverts the d doublets of sodium; the answer is positive for every level.  Local exchange in the field.
+    note: >
+      (l + 1/2)(alpha^2 / 2) <(1/r) dV/dr>; returns alpha^2 / 32 Hartree for hydrogen 2p when the electron terms
+      are switched off.  Sigma by the same rule as for the levels (coefficient 1 in place of 2/3), written
+      before the first run.

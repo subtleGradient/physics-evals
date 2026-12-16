@@ -27,5 +27,10 @@ observables:
     module: modules/alkali.py
     from: ["Bohr's levels of one electron around a charge", "Gauss's law outside a spherical closed core: net charge Z - N", "the valence electron stays outside the core"]
     note: the same formula, Ry_M (Z - N)^2 / n^2; this is the 30 per cent baseline of atomic/sodium-valence-levels.
+  atom.valence_doublet_splitting:
+    status: derived
+    module: modules/alkali.py
+    from: ["one level per n: the model has no spin and no dependence on l or j"]
+    note: zero for every doublet; the no-spin baseline of atomic/sodium-fine-structure.
 references:
   - "N. Bohr, On the Constitution of Atoms and Molecules, Part II, Philosophical Magazine 26, 476 (1913): the outer electron far from the core is attracted as by one unit of charge (from memory, unchecked: the paper is cited by theories/bohr; the page was not reopened)"

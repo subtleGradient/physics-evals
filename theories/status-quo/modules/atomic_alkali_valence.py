@@ -15,6 +15,10 @@ V   The valence electron moves in the field of the nucleus and of that frozen io
     potential of the ion's density.  Far out the field is that of charge +1.  The level (n, l) is the
     solution with n - l - 1 radial nodes (the filled shells of the same l are the solutions with fewer).
 M   The reduced mass of the electron and the ion.
+D   Doublets (atomic/sodium-fine-structure): the spin-orbit energy of the valence electron in the same field, to
+    first order, E(l + 1/2) - E(l - 1/2) = (l + 1/2) (alpha^2 / 2) <(1/r) dV/dr>.  Always positive.  The same
+    rule for the uncertainty.  With the electron terms switched off it returns alpha^2 / 32 Hartree for the 2p
+    level of hydrogen (checked when the function was written).
 
 The answer is for a = 2/3.  The stated uncertainty is the change of the answer when a = 1 is used for the ion
 and for the valence electron: the one ambiguity of the local-exchange field that can be computed inside it.
@@ -146,15 +150,50 @@ def valence_binding_hartree(nuclear_charge, core_electrons, n, l, exchange):
     return _LEVEL[key]
 
 
-@observable("atom.valence_level_binding_energy")
-def valence_level(inputs, ctx):
-    c = ctx.constants
+def spin_orbit_splitting_hartree(nuclear_charge, core_electrons, n, l, exchange, alpha):
+    """E(J = l + 1/2) - E(J = l - 1/2) of the valence electron in the frozen field of the ion, to first order:
+    (l + 1/2) (alpha^2 / 2) <(1/r) dV/dr>  (Hartree atomic units; Thomas's factor 1/2 included)."""
+    key = (nuclear_charge, core_electrons, n, l, exchange, "spin-orbit")
+    if key not in _LEVEL:
+        core_radius, core_potential = ion(nuclear_charge, core_electrons, exchange)
+        net = nuclear_charge - core_electrons
+        radius = grid(nuclear_charge, 4.0 * n * n / net + 40.0)
+        potential_r2 = [core_potential[i] if i < len(core_potential) else -net * r for i, r in enumerate(radius)]
+        _, density = solve(radius, potential_r2, l, n - l - 1, -0.5 * nuclear_charge ** 2 - 1.0, want_function=True)
+        potential = [v / (r * r) for v, r in zip(potential_r2, radius)]
+        mean = 0.0                                      # <(1/r) dV/dr> = integral of (u^2 r) (1/r^2) dV/dx dx
+        for i in range(1, len(radius) - 1):
+            mean += density[i] * (potential[i + 1] - potential[i - 1]) / (2.0 * radius[i] ** 2)
+        _LEVEL[key] = (l + 0.5) * 0.5 * alpha * alpha * mean
+    return _LEVEL[key]
+
+
+def _checked(inputs):
     z, core = int(round(inputs["nuclear_charge"])), int(round(inputs["core_electrons"]))
     n, l = int(round(inputs["n"])), int(round(inputs["l"]))
     if core not in SHELLS or core != z - 1:
         raise Abstain("set up for a neutral atom with one electron outside the closed shells of helium, neon or argon")
     if any(shell_n == n and shell_l == l for shell_n, shell_l, _ in SHELLS[core]) or n <= l:
         raise Abstain("that shell is filled in the core, or does not exist")
+    return z, core, n, l
+
+
+@observable("atom.valence_doublet_splitting")
+def valence_doublet(inputs, ctx):
+    c = ctx.constants
+    z, core, n, l = _checked(inputs)
+    if l == 0:
+        raise Abstain("an s level is not a doublet")
+    hartree_ev = c["m_e"] * (c["c"] * c["alpha"]) ** 2 / c["e"]
+    answer = spin_orbit_splitting_hartree(z, core, n, l, 2.0 / 3.0, c["alpha"]) * hartree_ev
+    slater = spin_orbit_splitting_hartree(z, core, n, l, 1.0, c["alpha"]) * hartree_ev
+    return {"splitting_ev": answer}, {"sigma": {"splitting_ev": abs(answer - slater)}}
+
+
+@observable("atom.valence_level_binding_energy")
+def valence_level(inputs, ctx):
+    c = ctx.constants
+    z, core, n, l = _checked(inputs)
     hartree_ev = c["m_e"] * (c["c"] * c["alpha"]) ** 2 / c["e"]
     ion_mass = inputs["atomic_mass_u"] * c["m_u"] - c["m_e"]
     scale = hartree_ev * ion_mass / (ion_mass + c["m_e"])

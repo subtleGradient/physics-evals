@@ -1,7 +1,7 @@
 # NIST Atomic Spectra Database: levels of neutral sodium (upload folder 08)
 
 Nothing is vendored here and nothing is typed. The evals atomic/sodium-valence-levels (counted: 46 levels asked from the
-atom alone) and atomic/sodium-series-terms (shown: 33 of the same levels asked with two neighbours given) read
+atom alone) and atomic/sodium-series-terms (shown: 33 of the same levels asked with two neighbours given) and atomic/sodium-fine-structure (shown: 13 doublet splittings, differences of the same levels) read
 
     ~/Uploads/08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv
     sha256 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
@@ -34,7 +34,13 @@ levels 2p5 3s nl, which the eval does not use). Neither paper is on this machine
 - Rows with J printed as "5/2,7/2" are unresolved doublets (one value for both levels); so are pairs of rows with
   one J each and identical printed values (7d, 8d, 9d, 4f to 9f).
 
-## Not used yet from this folder
+## Not used yet from this folder, and why
 
-The line lists (`lines/*_lines_50-2000nm_Aki.csv`), and the level lists of H I, He I, Ne I, Cd I, Hg II. Hg I is used by
+- The level lists of H I, He I, Ne I, Cd I and Hg II. Their file names end in "lande-g", but only the Hg I file has a
+  column of Landé factors; in the other six (Na I included) the column "g" is the statistical weight 2J + 1. A Zeeman
+  eval for "the other spectra" cannot be built from this folder.
+- He I: the page says its levels were "determined here by subtracting the theoretical ionization energy listed by
+  Drake 2023 from the experimental ionization energy of the ground level"; they are calculations, not measurements of
+  singlet-triplet splittings.
+- The line lists (`lines/*_lines_50-2000nm_Aki.csv`), and the level lists of H I, He I, Ne I, Cd I, Hg II. Hg I is used by
 quantum/zeeman-lande-g.
