@@ -1,0 +1,70 @@
+id: matter/triboelectric-polymers
+title: Charge left on 50 polymers, rubbers and other everyday sheets after contact with liquid mercury (Zou et al. 2019, measured, standard deviations published)
+question: >
+  A sheet of an everyday insulator (PTFE, nylon, polyethylene, rubber, leather, paper, plywood, fifty in
+  all) is pressed onto the surface of liquid mercury and lifted off again, in dry nitrogen at 20 degrees
+  Celsius and one atmosphere.  How much charge per unit area does the sheet carry afterwards, and of which
+  sign?  The theory is told what the sheet is and nothing else.
+observable: triboelectric.charge_density
+era: electric
+era_note: >
+  The triboelectric series of everyday materials is the oldest table in electricity (Wilcke 1757) and was
+  extended to synthetic polymers in the twentieth century; it has never been derived.  The data are of 2019.
+inputs:
+  material: name of the material as the paper gives it (a chemical name, or the catalogue description of a commercial sheet)
+  abbreviation: "the usual abbreviation where the paper gives one (PTFE, PVC, ...); absent otherwise"
+  counter_material: the metal it touches, liquid mercury in every case
+  temperature_k: temperature of the glove box, K
+  relative_humidity_percent: relative humidity of the nitrogen atmosphere, per cent
+outputs:
+  charge_density_uc_m2:
+    unit: uC/m^2
+    meaning: "charge per unit area on the sheet after separation from mercury, microcoulombs per square metre; positive if the sheet has lost electrons"
+    prior: {kind: uniform, lo: -200.0, hi: 200.0}
+scoring:
+  kind: gaussian
+  note: >
+    The errors are the standard deviations over the three samples of each material, as in the paper's
+    source data.  The prior is the one of matter/triboelectric-series.  The default rule applies.
+probes_note: >
+  There is no numerical input that a theory must respond to: the material is a name.  Three materials that
+  were not measured are asked and not scored; a table of the fifty results cannot answer them.
+data:
+  - path: data/zou-triboelectric/zou2019_polymers.csv
+    sha256: 53c8c6d2b9ce45d9c68a96db9e9627dac983fcd27cc2b6a9f32fd59d2b7fc0ad
+    source: "sheet 'Figure 4 & Table 1' of the source-data spreadsheet of the paper, written out cell by cell by data/zou-triboelectric/extract.py"
+    cite: "Zou, Zhang, Guo, Wang, He, Dai, Zheng, Chen, Wang, Xu and Wang, Quantifying the triboelectric series, Nat. Commun. 10, 1427 (2019), doi:10.1038/s41467-019-09461-x (CC BY 4.0)"
+  - path: data/zou-triboelectric/zou2019_conditions.yaml
+    sha256: 4c117c5f823c117f8a87cb0c763124bc50383c6001eb597161e20c59ce03ff5a
+    source: "temperature and humidity typed from the full text; checked by data/zou-triboelectric/check_typed_numbers.py"
+    cite: "the same"
+  - path: "14_europepmc-triboelectric-series-data/2019_Zou_quantifying-triboelectric-series/PMC6441076_supplementary/41467_2019_9461_MOESM3_ESM.xlsx"
+    root: uploads
+    sha256: f7cc49278486fb249f6006884b6201441108b27b89df6fcfac78f2e528e8a3d3
+    source: Europe PMC, PMC6441076, supplementary file MOESM3 (the spreadsheet the CSV was written from)
+    cite: "the same"
+  - path: "14_europepmc-triboelectric-series-data/2019_Zou_quantifying-triboelectric-series/PMC6441076_fulltext.xml"
+    root: uploads
+    sha256: a84d08b611228447084560dc6139ea4afa14cbb0d3263ed4bb0e7185e00e420f
+    source: Europe PMC, PMC6441076, full text
+    cite: "the same"
+theory_laden:
+  - "The charge is not measured on the sheet.  A copper electrode on its back is wired through an electrometer
+    to the mercury, and the charge that flows when the sheet is lifted is taken to equal the charge on the
+    contact surface (parallel-plate induction, edges neglected), divided by the contact area.  The charge
+    of each sample is recorded to the nanocoulomb, which is up to a few per cent of the smaller values."
+  - "The published error is the standard deviation over three samples from one purchase, in one laboratory.
+    It is a repeatability.  It does not contain the difference between two suppliers' PTFE, between a fresh
+    and an aged surface, or between laboratories.  The paper itself reports that copy paper and one nylon
+    arrived charged positive and ended negative after many contacts."
+  - "A name is not a material.  'Abrasion-Resistant Polyurethane Rubber' and 'Garolite G-10' are catalogue
+    items with fillers, plasticizers and surface finishes that the name does not fix.  A theory that could
+    compute the charge of pure PTFE would still not know what is in the sheet."
+  - "Steady state after repeated contacts; whether electrons, ions or bits of material carry the charge is
+    not measured."
+status_quo_note: >
+  The status quo has no calculation of this number and abstains; see matter/triboelectric-series.
+favours: >
+  Nobody.  No row on the board can answer, and none is expected to from a name.  The eval is the record that
+  the everyday triboelectric series, measured to about two per cent, is predicted by no theory here.  It
+  would favour a table, which the probes catch.

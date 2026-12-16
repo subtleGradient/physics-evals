@@ -1,0 +1,7 @@
+# Conditions of the measurements of Zou et al. 2019, typed from the full text (PMC6441076_fulltext.xml),
+# section "Experimental setup and the measurement technique".  check_typed_numbers.py finds each 'printed'.
+source: PMC6441076_fulltext.xml
+counter_material: Hg
+temperature_c: {printed: "20 ± 1 °C", value: "20"}
+relative_humidity_percent: {printed: "0.43% in relative humidity", value: "0.43"}
+samples_per_material: {printed: "at least three samples were prepared for each type of materials", value: "3"}

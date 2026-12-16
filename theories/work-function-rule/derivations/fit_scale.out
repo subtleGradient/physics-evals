@@ -1,0 +1,19 @@
+dev-split materials with a work function: 15
+scale_uc_m2_per_ev = 13.53
+scatter_uc_m2      = 14.43
+signs right on the dev split: 7 of 14 (materials with a measured charge of exactly zero left out)
+  casio3                                   phi_Hg - phi = +0.060 eV   measured    +2.38   rule    +0.81
+  ba0.65sr0.35tio3                         phi_Hg - phi = -0.025 eV   measured    +1.28   rule    -0.34
+  batio3                                   phi_Hg - phi = +0.075 eV   measured    +1.27   rule    +1.01
+  pzt-4                                    phi_Hg - phi = +0.225 eV   measured    +1.24   rule    +3.04
+  zno                                      phi_Hg - phi = -0.225 eV   measured    +0.86   rule    -3.04
+  nio                                      phi_Hg - phi = -0.325 eV   measured    +0.53   rule    -4.40
+  sno2                                     phi_Hg - phi = -0.225 eV   measured    +0.46   rule    -3.04
+  sic                                      phi_Hg - phi = -0.155 eV   measured    +0.31   rule    -2.10
+  catio3                                   phi_Hg - phi = -0.850 eV   measured    +0.24   rule   -11.50
+  zro2                                     phi_Hg - phi = -0.870 eV   measured    +0.09   rule   -11.77
+  cr2o3                                    phi_Hg - phi = +0.075 eV   measured    +0.02   rule    +1.01
+  fe2o3                                    phi_Hg - phi = -0.575 eV   measured    +0.00   rule    -7.78
+  aln                                      phi_Hg - phi = -0.875 eV   measured   -13.24   rule   -11.84
+  bn                                       phi_Hg - phi = -2.048 eV   measured   -16.90   rule   -27.71
+  ultra-high-temperature-quartz-glass      phi_Hg - phi = -1.017 eV   measured   -62.66   rule   -13.76

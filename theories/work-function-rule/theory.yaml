@@ -1,0 +1,46 @@
+name: work-function-rule
+version: "0.1"
+kind: engineering
+summary: >
+  The rule of thumb for contact charging against a metal that the triboelectric-nanogenerator literature
+  uses (stated by Zou et al., Nat. Commun. 11, 2093 (2020), for inorganic solids against mercury): electrons
+  flow to the side with the larger work function, so a solid whose work function is below the metal's comes
+  away positive, one above it negative, one close to it nearly uncharged, and a larger difference moves more
+  charge.  Read here as the simplest law with those properties: the charge per area is proportional to the
+  difference of the work functions, with one scale that is fitted to measured charges (dev split).  No mechanism is
+  computed.  It answers one observable.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: scale_uc_m2_per_ev
+    value: 13.53
+    status: fitted
+    fitted_on: ["matter/triboelectric-series (dev split, the 15 materials with a tabulated work function)"]
+    note: >
+      Charge per area per electronvolt of work-function difference, uC/m^2/eV.  Least squares through the
+      origin with equal weights, derivations/fit_scale.py; output in derivations/fit_scale.out.
+  - name: scatter_uc_m2
+    value: 14.43
+    status: fitted
+    fitted_on: ["matter/triboelectric-series (dev split, the same 15 materials)"]
+    note: >
+      Root-mean-square distance of those materials from the fitted line, uC/m^2: the rule's own uncertainty.
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "a rule of thumb for the sign and rough size of a contact charge"}
+observables:
+  triboelectric.charge_density:
+    status: fitted
+    stated: false
+    module: modules/contact.py
+    from: ["electrons move to the material with the larger work function until the Fermi levels meet (Zou et al. 2020, section 'Mechanism of CE for inorganic non-metallic materials')",
+           "charge per area proportional to the difference of the work functions (our reading of 'strongly dependent on the work function difference'; the paper prints no formula)"]
+    approximation: >
+      the work function of the actual surface is not known; the midpoint of the literature range is used and
+      half the range, times the fitted scale, is carried as the rule's own uncertainty together with the
+      scatter of the dev-split materials about the fitted line
+    note: >
+      sigma = K (phi_metal - phi_solid) with the declared K.  The sign is the authors' printed statement; the
+      proportionality is ours, hence stated: false.  Abstains when no work function is given.
+references:
+  - "Zou et al., Quantifying and understanding the triboelectric series of inorganic non-metallic materials, Nat. Commun. 11, 2093 (2020), doi:10.1038/s41467-020-15926-1 (owner's Uploads/14_europepmc-triboelectric-series-data)"

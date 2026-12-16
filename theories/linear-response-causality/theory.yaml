@@ -1,0 +1,19 @@
+name: linear-response-causality
+version: "0.1"
+kind: status-quo-part
+summary: >
+  Linear response and causality alone: a medium's polarization is a linear functional of the field at earlier
+  times.  From that, and nothing about what the medium is made of, the real and the absorptive parts of its
+  optical response are tied to each other at all frequencies (Kramers and Kronig, 1926-27).  One part of the
+  patchwork that theories/status-quo is, with its one answer borrowed from it unchanged.  It has no
+  constants, no parameters and no model of any material, and it says nothing else.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the relation is the statement that a medium does not respond before the field arrives (Kronig 1926; Kramers 1927)"}
+  determinism: {value: not-addressed, because: "a statement about linear response functions, not about dynamics"}
+references:
+  - "R. de L. Kronig, On the theory of dispersion of X-rays, J. Opt. Soc. Am. 12, 547 (1926); H. A. Kramers, La diffusion de la lumiere par les atomes, Atti Cong. Intern. Fisici, Como 2, 545 (1927) (citations from memory, unchecked; neither paper is on this machine)"
+  - "theories/status-quo (module borrowed: materials)"

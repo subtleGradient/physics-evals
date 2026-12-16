@@ -1,0 +1,24 @@
+# Optics and electricity of ordinary materials (evals/matter, the optical and triboelectric evals).
+# Owner: pk-materials.  No constants and no parameters.
+observables:
+  optics.index_from_absorption:
+    status: derived
+    module: modules/materials.py
+    from: ["linear response: the polarization of a medium is a linear functional of the field",
+           "causality: it depends on the field at earlier times only",
+           "the refractive index tends to 1 at infinite frequency (matter cannot follow an arbitrarily fast field)"]
+    approximation: >
+      the absorption outside the measured band is unknown to the relation; its contribution inside the band is
+      a three- or four-term series in the squared frequency and its inverse passed through the anchors the
+      question supplies, and the answer carries the spread over nine such treatments as its own uncertainty
+    note: >
+      Kramers-Kronig in subtractive form, n(w) - 1 = (2/pi) P int w' k(w')/(w'^2 - w^2) dw'.  No model of the
+      material and no number from outside the question.
+  triboelectric.charge_density:
+    status: postulated
+    module: modules/materials.py
+    from: ["nothing: the status quo has no calculation of contact charging"]
+    note: >
+      Always abstains, with the reason.  Electrostatics describes the charge once it has been transferred; how
+      much is transferred between two real surfaces is not computed by anyone from the Standard Model, and the
+      carrier is undecided.

@@ -1,0 +1,20 @@
+# Written by hand in the form derivations/sync_from_status_quo.py gives the other parts of the status quo.
+constants: []
+borrows:
+  status-quo:
+  - modules/materials.py
+parameters: []
+observables:
+  optics.index_from_absorption:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - "linear response: the polarization of a medium is a linear functional of the field"
+    - "causality: it depends on the field at earlier times only"
+    - the refractive index tends to 1 at infinite frequency
+    approximation: >
+      the absorption outside the measured band is unknown to the relation; its contribution inside the band is
+      a short series passed through the anchors the question supplies, and the answer carries the spread over
+      nine such treatments as its own uncertainty
+    note: 'borrowed unchanged from theories/status-quo (modules/materials.py): Kramers-Kronig in subtractive form'

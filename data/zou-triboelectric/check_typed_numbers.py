@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check zou2020_table_s2.yaml against the paper's supplementary PDF, its full text and its spreadsheet.
+"""Check zou2020_table_s2.yaml against the paper's supplementary PDF, its full text and its spreadsheet,
+and zou2019_conditions.yaml against the full text of the 2019 paper.
 
     python3 data/zou-triboelectric/check_typed_numbers.py
 
@@ -22,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 UPLOADS = Path(os.environ.get("PE_UPLOADS", str(Path.home() / "Uploads"))) / "14_europepmc-triboelectric-series-data" / "2020_Zou_triboelectric-series-inorganic"
 PDF = UPLOADS / "PMC7190865_supplementary" / "41467_2020_15926_MOESM1_ESM.pdf"
 XML = UPLOADS / "PMC7190865_fulltext.xml"
+XML_2019 = UPLOADS.parent / "2019_Zou_quantifying-triboelectric-series" / "PMC6441076_fulltext.xml"
 
 
 def squeeze(text):
@@ -82,6 +84,14 @@ def main():
             problems.append(f"{label}: {item['printed']!r} not in the full text")
     if not re.search(r"fixed at 20\s", re.sub(r"<[^>]+>", " ", xml)):
         problems.append("temperature: 'fixed at 20' not in the full text")
+    text_2019 = " ".join(re.sub(r"<[^>]+>", "", XML_2019.read_text(encoding="utf-8")).replace("\xa0", " ").split())
+    for label, item in yaml.safe_load((HERE / "zou2019_conditions.yaml").read_text(encoding="utf-8")).items():
+        if isinstance(item, dict):
+            checked += 1
+            if item["printed"] not in text_2019:
+                problems.append(f"2019 {label}: {item['printed']!r} not in the full text")
+            if item["value"] not in item["printed"] and not (label == "samples_per_material" and "three" in item["printed"]):
+                problems.append(f"2019 {label}: value {item['value']!r} is not part of {item['printed']!r}")
     print(f"{checked} typed cells checked against {PDF.name}, {XML.name} and the spreadsheet")
     for problem in problems:
         print("MISSING:", problem)

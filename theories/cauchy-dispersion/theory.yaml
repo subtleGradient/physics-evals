@@ -1,0 +1,27 @@
+name: cauchy-dispersion
+version: "0.1"
+kind: historical
+summary: >
+  Cauchy's theory of dispersion (1836): the refractive index of a medium is a series in the inverse square of
+  the wavelength, n = A + B/lambda^2 + C/lambda^4 + ..., with constants that belong to the medium and are
+  found by measuring n at as many wavelengths as there are constants.  Absorption does not enter.  It
+  describes transparent glasses well and stood until anomalous dispersion was found in absorbing media
+  (Le Roux 1862, Christiansen 1870, Kundt 1871).  Kept as the rule that ignores absorption, which the
+  Kramers-Kronig eval must rank below causality.  It says nothing else.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "an elastic ether made of point molecules", share_of_cosmic_energy: null, note: "Cauchy derived the series from the granularity of an elastic medium carrying light; only the series is used here"}
+stances:
+  faster_than_light_signals: {value: not-addressed, because: "a formula for the refractive index of transparent media"}
+observables:
+  optics.index_from_absorption:
+    status: fitted
+    module: modules/dispersion.py
+    from: ["Cauchy's series n = A + B/lambda^2 + C/lambda^4 + D/lambda^6, one constant per measured anchor"]
+    note: >
+      The series is passed exactly through the anchors given in the question; the extinction coefficient is
+      not used.  The constants are adjusted to inputs of each question and to nothing else.
+references:
+  - "A. L. Cauchy, Memoire sur la dispersion de la lumiere (Prague, 1836) (citation from memory, unchecked; not on this machine)"
