@@ -1,0 +1,56 @@
+# strong-phenomenology
+
+The fitted models that [status-quo](../status-quo/) uses where the strong interaction cannot be
+computed from QCD in practice, taken out as a row of their own.
+
+## What it is
+
+Not one theory and not the Standard Model. Four recipes, each with its coefficients fitted on dev
+splits by the status quo's scripts (theories/status-quo/derivations/nuclear_fit.py, nuclear_nn_fit.py,
+fit_total_cross_section.py) and declared here as copied:
+
+- a macroscopic-microscopic nuclear mass formula (liquid drop plus shell corrections, with the magic
+  numbers put in by hand), which also gives separation energies, shell gaps and mirror differences;
+- a charge-radius formula;
+- the effective-range expansion of the two S waves of neutron-proton scattering, up to 20 MeV;
+- the PDG/COMPETE form of the total proton-proton cross section (log squared plus Regge powers).
+
+The row exists so that the standard-model row does not take credit for fits, and so that the board
+shows how much of the nuclear pack the consensus covers by fitting.
+
+## What is borrowed
+
+Everything: `nuclear.py`, `nuclear_nn.py` and, for the total cross section only, `particle.py` of
+theories/status-quo. Borrowing `particle.py` for one observable charges this row for every literal in
+that file; the knob count is an overestimate by that amount.
+
+## Out of scope, by pack
+
+| pack | | reason |
+|---|---|---|
+| nuclear | answered | fits; `np-total-cross-section` is answered below 20 MeV only |
+| particle | `total-cross-section-pp` only | the other cells are Standard-Model calculations and belong to [standard-model](../standard-model/) |
+| gravity, dynamics, lorentz, cosmology, galaxies, atomic | out of scope | fitted models of nuclei and hadron scattering say nothing else |
+
+## What fails
+
+Most of the nuclear pack fails strictly: the mass formula is good to about 1 MeV and the masses are
+measured to a few keV. The closeness is what a fit with about twenty coefficients buys.
+
+## Last run
+
+Run with probes, all evals, in the sandbox (`./pe run -t strong-phenomenology -q`). Closeness is over the counted evals of a pack, an
+unanswered eval counting as zero; a firm pass is a strict PASS that is not flagged as marginal.
+
+| pack | closeness | firm passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness |
+|---|---|---|---|---|
+| atomic | 0.0% | 0 / 5 | 9 unanswered | 76.3% |
+| cosmology | 0.0% | 0 / 8 | 16 unanswered | 96.4% |
+| dynamics | 0.0% | 0 / 7 | 8 unanswered | 99.9% |
+| galaxies | 0.0% | 0 / 3 | 6 unanswered | 86.8% |
+| gravity | 0.0% | 0 / 6 | 6 unanswered | 99.9% |
+| lorentz | 0.0% | 0 / 6 | 6 unanswered | 99.8% |
+| nuclear | 61.1% | 0 / 5 | 1 PARTIAL, 5 FAIL, 2 unanswered | 61.1% |
+| particle | 49.3% | 1 / 8 | 1 PASS, 7 unanswered | 96.5% |
+
+Mean closeness over the 8 packs: **13.8%** (status quo: 89.6%). Firm passes on counted evals: 1, of which 0 are not borrowed. Numbers carried: 827 knob bits, 39 declared parameters.
