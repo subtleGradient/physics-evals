@@ -2,8 +2,9 @@
 
 **What this row is (version 0.5).** General relativity, flat ΛCDM with its two fitted numbers, and
 Starobinsky's inflation, read as the mechanics of one classical continuous medium, with the one-body
-Schrödinger equation set next to it. Of its 35 answers on counted evals, 28 are identical to the status
-quo's, and most of those are the status quo's own modules, borrowed. It has **no firm pass of its own**
+Schrödinger equation set next to it. Of its 33 answers on counted evals, 26 are identical to the status
+quo's, and most of those are the status quo's own modules, borrowed; every line of code that ran is
+either in a borrowed file or is declared to be another row's physics. It has **no firm pass of its own**
 where the status quo is silent or worse. What the postulates add to the status quo is (a) a reading:
 Einstein's equations as the equations of motion of a fluid that has no reference configuration;
 (b) one number the status quo fits and this model computes, the primordial tilt, which is
@@ -15,26 +16,29 @@ Stern–Gerlach, the anomalous Zeeman effect and the gyromagnetic factor. Versio
 the liquid drop, the atoms beyond one body, and the galaxy law of version 0.4, which contradicted the
 model's own dark component, are gone. The row covers less than 0.4 did and no longer contradicts itself.
 
-**The numbers, before and after** (the harness's, all packs, with probes; the steps are in
-[docs/REMOVALS.md](docs/REMOVALS.md)):
+**The numbers, before and after** (the harness's, all packs, with probes; 0.4 from the run at 19:38 PST
+on 2026-12-15, 0.5 from the run at 20:08 PST, scoreboard of commit 9c0569c, 145 evals of which 75 are
+counted; the steps are in [docs/REMOVALS.md](docs/REMOVALS.md)):
 
 | | 0.4 | 0.5 |
 |---|---|---|
-| description length, bits (own code + borrowed code + parameters + charges) | 74,756 | 47,171 |
-| of which borrowed code | 35,312 | 28,872 |
+| description length, bits (own code + borrowed code + parameters + charges) | 74,756 | 49,043 |
+| of which own code / borrowed code | 39,248 / 35,312 | 20,176 / 28,824 |
 | knob bits | 220 | 57 |
 | declared parameters | 18 | 4 |
 | charged choices | 4 (19 bits) | 0 |
-| firm passes on counted evals | 27 | 27 |
+| firm passes on counted evals | 27 as the board counted then; 24 on the final counted set | 25 |
 | of those, from its own code where the status quo is silent or worse | 0 | 0 |
-| answers on counted evals (identical to the status quo's) | 38 (28) | 35 (28) |
-| breadth (mean closeness over counted packs, out of scope = 0) | 58.9% | 41.0% |
+| answers on counted evals (identical to the status quo's) | 38 (28) | 33 (26) |
+| breadth (mean closeness over counted packs, out of scope = 0) | 58.9% | 40.9% |
+| all evals: PASS / TENSION / FAIL / declined | 44 / 2 / 15 / 61 | 41 / 4 / 13 / 87 |
 | shared core (executed code that serves two packs) | 0.03 | 0.00 |
-| imported share of the executed code | 0.51 | 0.91 |
+| imported share of the executed code | 0.51 (lines in borrowed files) | 1.00 (0.69 in borrowed files, 0.31 own lines declared as another row's physics; the harness began to count the latter during the evening) |
 
-The two 27s are not the same 27: between the runs a reviewer uncounted one passed eval
-(`electromagnetism/michelson-morley`) and a new counted eval was added and passed
-(`cosmology/supernova-time-dilation`). No removal cost a firm pass.
+The board moved under the comparison: reviewers uncounted three evals this model passed with borrowed
+code (`electromagnetism/michelson-morley` and two of the dynamics pack) and a new counted eval was
+added and passed (`cosmology/supernova-time-dilation`). On the final counted set version 0.4 would have
+24 firm passes and version 0.5 has 25. No removal cost a firm pass.
 
 Read next: [LEDGER.md](LEDGER.md) (what the postulates predict, written before the new evals were read,
 with kill conditions, and five predictions for measurements not yet made);
@@ -108,6 +112,7 @@ shift; the two-electron Schrödinger equation; the liquid drop.)
 | P4 | One cone for all species; universal free fall; the mass that bends light is the mass that holds the stars. | postulated | free fall; `galaxies/slacs-light-vs-matter` |
 | P1, P4, P5 | Every interval at a source at redshift z is seen 1 + z longer. | derived; the status quo's statement | `cosmology/supernova-time-dilation` |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium: one fluid gives a cosmological constant and a cold component. The expansion history is flat ΛCDM's. | derived, with the same two fitted numbers as ΛCDM; borrowed calculation | `cosmology/*` |
+| P3, P7 | The scalar mode of P7 adds a Yukawa term to Newton's law, of strength 1/3 (the known result for an R² term; from memory, unchecked) and range ħ/Mc = 6 × 10⁻³⁰ m, fixed by the same length that fixes the primordial amplitude (`modules/inflation.py` serves both). No departure from the inverse square at any distance a laboratory can reach. | derived | `gravity/inverse-square-short-range` |
 | P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions). N is computed from the measured amplitude of the fluctuations and today's black body, between two bounds on when the breathing mode's energy became heat: instantly (N = 55.8 at 0.05/Mpc) or as late as nucleosynthesis allows (41.6). The answer is the middle, n_s = 0.9606 ± 0.0057 and r = 0.0039 at 0.002/Mpc. Starobinsky's result. | derived in slow roll; the amplitude is consumed | `cosmology/planck2018-primordial` |
 | P1, P4 | **The model is a local classical field theory.** For two systems measured far apart Bell's bounds hold: CHSH at most 2, the Clauser–Horne ratio at most 1, the local limits for four photons. Light is a wave with a definite polarization passed by Malus's law, which is inside Leggett's class too. | derived; the explicit local models are Bell's, borrowed from `local-hidden-variables` | `quantum/bell-*`, `ghz-mermin`, `leggett-inequality`: **fail** |
 | P4 | A wave takes both arms of an interferometer; the visibility depends on the final configuration only. | derived; the same answer as the status quo's | `quantum/delayed-choice` |
@@ -129,6 +134,8 @@ about version 0.4 and about nothing this row answers.
 | observables | evals | status | whose calculation |
 |---|---|---|---|
 | `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | the status quo's (general relativity), borrowed |
+| `gravity.graviton_mass`, `binary.gravity_boost` | `dynamics/graviton-mass-bound`, `galaxies/wide-binaries` | derived | the status quo's, borrowed: zero, and Newton's attraction |
+| `gravity.inverse_square_deviation_range` | `gravity/inverse-square-short-range` | derived from P7 | own: the scalar mode's Yukawa term, strength 1/3, range 6 × 10⁻³⁰ m computed from the primordial amplitude; for the strengths the eval asks about the answer is zero, as the status quo's |
 | `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame`, `orbit.anomalous_acceleration` | `dynamics/*` | derived | the status quo's, borrowed (the last one had a term of its own in 0.4; it went with P6) |
 | `lorentz.*`, `gw.polarization_content`, `freefall.eotvos_parameter` | `lorentz/*`, `electromagnetism/michelson-morley` | derived (free fall: postulated) | the status quo's, borrowed |
 | `cosmo.distance_modulus*`, `cosmo.bao*`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | the status quo's (flat ΛCDM), borrowed |
@@ -141,6 +148,9 @@ about version 0.4 and about nothing this row answers.
 | `interference.delayed_choice`, `matterwave.two_slit_fringes` | `quantum/delayed-choice`, `double-slit-electrons` | derived; postulated (P8) | own lines; the status quo's physics |
 | `atom.beam_magnetic_deflection`, `atom.lande_g_factor`, `magnet.gyromagnetic_g_factor` | `quantum/stern-gerlach`, `zeeman-lande-g`, `electromagnetism/barnett` | derived from P8 | own; the answers of a flow without spin |
 | `atom.level_energy`, `atom.ionization_energy` (one electron) | `atomic/hydrogen-*`, `hydrogenlike-ionization` | postulated | own lines; Bohr's and Schrödinger's formula, the same cells as `bohr` and `quantum-mechanics` |
+
+Also declined: `cosmology/cosmological-constant-magnitude` (the equilibrium tension is one of the two fitted
+numbers, not derived from the expansion rate).
 
 Everything else is out of scope and scores zero: all of `nuclear`, `particle`, `matter`, `thermal`,
 `devices` and `mechanics`; atoms with two or more electrons, x-ray lines and muonic atoms; the
@@ -236,14 +246,19 @@ from `results/fluid4d/`.
 3. **Every atomic cell fails strictly.** `atomic/hydrogen-levels` (counted): closeness 46.6%, Bohr's.
    The fine-structure and Lamb-shift intervals are answered as zero and score below the floor
    (−17.5%, −16.6%). Two-electron atoms are declined.
-4. **Most of what the model says is another row's answer**: 28 of its 35 answers on counted evals are
-   identical to the status quo's; 91% of the code that ran is in borrowed files; no line of its own
-   code ran for two packs (shared core 0). Of the remaining seven answers, six are failures (five where the
+4. **Most of what the model says is another row's answer**: 26 of its 33 answers on counted evals are
+   identical to the status quo's; 69% of the code that ran is in borrowed files and the other 31% is
+   own lines declared as another row's physics; no line of its own code ran for two packs (shared core
+   0; `modules/inflation.py` is imported by the cosmology and the gravity modules, but the one gravity
+   eval that reaches it asks about strengths above the scalar's 1/3, for which its lines do not run). Of
+   the remaining seven answers, six are failures (five where the
    status quo passes: two Bell evals, the four-photon eval, Stern–Gerlach and the gyromagnetic factor;
    and the hydrogen levels, where both fail) and one is Starobinsky's tilt.
 5. **Galaxies are unexplained.** The model declines rotation curves, the acceleration relation,
    Tully–Fisher and galaxy–galaxy lensing. It asserts a dark component 5.25 times the visible matter
-   and cannot compute where it sits.
+   and cannot compute where it sits. On `galaxies/wide-binaries` (not counted; two analyses of one
+   catalogue that disagree by 7σ) it answers Newton's attraction, which agrees with Banik et al. and
+   not with Chae; the response law of version 0.4 would have answered above 1.
 6. **It inherits the Hubble tension** with the ΛCDM background (`cosmology/shoes-distance-ladder`:
    TENSION).
 7. **The primordial tilt passes, more weakly than before, and the change was made with the data in
@@ -320,6 +335,7 @@ committed before the new evals were read. The table at the top of this file has 
 | the quantum pack answered by the ledger (borrows Bell's local models) | 43,471 | 53 | 26 | 0 | 34 |
 | supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53 | 27 | 0 | 35 |
 | the typed N = 55 ± 5 replaced by a computed bracket (3,300 bits of own code, one measured input) | 47,171 | 57 | 27 | 0 | 35 |
+| graviton mass, wide binaries (borrowed) and the short-range law (own) answered; final run, on a board whose counted set had changed | 49,043 | 57 | 25 | 0 | 33 |
 
 Cells lost, all told: four counted nuclear cells and two counted two-electron cells (strict FAILs), two
 counted galaxy cells (marginal passes, one of them in-sample), and twelve uncounted cells. Cells

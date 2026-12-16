@@ -14,7 +14,8 @@ scored zero.
 | 2. P9, P10 and the Dirac form of P8 removed; P8 cut back to the one-body Madelung case | 40,370 | 80.5 | 0.03 | 0.65 | 26 (see note) | 0 | 31 | 49.8% |
 | 3. P6 (the galaxy law) removed after the one-medium attempt failed | 33,663 | 53.2 | 0.00 | 0.87 | 26 | 0 | 29 | 40.5% |
 | (not a removal) the quantum pack answered by the ledger; supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53.2 | 0.00 | 0.91 | 27 | 0 | 35 | 41.0% |
-| 4. the typed N = 55 ± 5 replaced by a computed bracket | 47,171 | 56.5 | 0.00 | see README | 27 | 0 | 35 | see README |
+| 4. the typed N = 55 ± 5 replaced by a computed bracket | 47,171 | 56.5 | 0.00 | 0.73 | 27 | 0 | 35 | 40.1% |
+| (not a removal) graviton mass, wide binaries and the short-range law answered; final run at 20:08 PST on a board whose counted set had changed (75 counted evals; two dynamics evals uncounted by reviewers) | 49,043 | 56.5 | 0.00 | 1.00 by the harness's later definition (0.69 in borrowed files) | 25 | 0 | 33 | 40.9% |
 
 Note on the count of firm passes: between steps 1 and 2 a reviewer's commit (8de0ae3) made
 `electromagnetism/michelson-morley` shown, not counted. That eval was one of the 27; the model still
