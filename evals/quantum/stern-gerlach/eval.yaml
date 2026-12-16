@@ -12,7 +12,6 @@ inputs:
   orbital_l: orbital angular-momentum quantum number L of the atom's ground level
   spin_s: spin quantum number S of the ground level
   total_j: total angular-momentum quantum number J of the ground level
-  photograph: which photograph is being asked about (a label; it carries no physics and only tells the measurements apart)
 outputs:
   repelled_beam_moment_bohr_magnetons:
     unit: Bohr magneton
@@ -49,6 +48,13 @@ theory_laden:
     (a factor 7 where the two give 6 and 8, their words), fixed with an earlier measurement of their own."
   - "Error: 'we estimate the limit of error at about 10 per cent', taken as one standard deviation on each
     photograph and as independent between the two; both use the same magnet calibration, so it is not."
+  - "One case for the moment.  The two photographs measure one quantity, so they are one case: the weighted
+    mean of the two ratios, 0.975 Bohr magnetons, with the error of the mean under the model above, 7.1 per
+    cent (0.069); it would be multiplied by sqrt(chi2/dof) if the two disagreed by more than their errors, and
+    they do not (chi2 0.59 for 1).  The mean is ours.  If the 10 per cent is wholly common to the two
+    photographs, the honest error of the mean is 10 per cent (0.098) and not 7.1; the verdicts of the rows
+    that answer are the same under either.  Until the review of session 3 the photographs were two cases told
+    apart by a label input."
   - "The number of beams is an integer read from the plate ('into two discrete beams; no undeflected atoms
     are detectable').  Its error, 0.25, is ours: it says only that 1 or 3 would be wrong."
   - "Only the repelled beam was measured; the attracted one runs into the pole edge."
