@@ -13,7 +13,8 @@ give three different answers from the same inputs:
 | Gladstone–Dale | n − 1 | an empirical rule (1863) |
 | Lorentz–Lorenz (Clausius–Mossotti) | (n² − 1)/(n² + 2) | the local field of the electron theory (1869–1880) |
 
-At the density of liquid argon they differ by about 0.009 and 0.02 in n, against a printed precision of 0.0001.
+At the density of liquid argon the second gives an index about 0.011 below the third and the first about 0.032
+below it (run of 2026-12-16), against a printed precision of 0.0001.
 
 ## Data
 
