@@ -353,6 +353,18 @@ fixture `_patchwork`, which stitches published rows together with no postulates,
 
 ## References
 
+For P8–P11 (version 0.4), all textbook results adopted as postulates:
+
+- E. Madelung, Z. Phys. 40, 322 (1927) (Schrödinger's equation as a fluid); T. Takabayasi, Prog. Theor. Phys. Suppl. 4, 1 (1957) (hydrodynamic variables for Dirac's equation).
+- P. A. M. Dirac, Proc. R. Soc. A 117, 610 (1928); W. Gordon, Z. Phys. 48, 11 (1928); C. G. Darwin, Proc. R. Soc. A 118, 654 (1928).
+- E. Brezin, C. Itzykson and J. Zinn-Justin, Phys. Rev. D 1, 2349 (1970); I. T. Todorov, Phys. Rev. D 3, 2351 (1971) (the invariant-mass recoil rule).
+- H. A. Bethe, Phys. Rev. 72, 339 (1947); T. A. Welton, Phys. Rev. 74, 1157 (1948) (the shift of s levels from field fluctuations).
+- E. A. Hylleraas, Z. Phys. 54, 347 (1929); E. A. Hylleraas and B. Undheim, Z. Phys. 65, 759 (1930); W. Heisenberg, Z. Phys. 39, 499 (1926) (two electrons).
+- C. F. von Weizsäcker, Z. Phys. 96, 431 (1935); H. A. Bethe and R. F. Bacher, Rev. Mod. Phys. 8, 82 (1936) (the liquid drop; see [`liquid-drop`](../liquid-drop/)).
+
+For P1–P7:
+
+
 - D. Lovelock, J. Math. Phys. 12, 498 (1971); 13, 874 (1972).
 - W. Noll, Arch. Rational Mech. Anal. 2, 197 (1958) (material symmetry; fluids).
 - M. O. Katanaev and I. V. Volovich, Ann. Phys. 216, 1 (1992) (defects in solids as geometry).
