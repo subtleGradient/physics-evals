@@ -253,3 +253,20 @@ the experiment a wave can do; the other half is failed here.
 
 Nothing else about the row's answers is changed by this entry. The refusals of the row get their reasons on the
 board in a later commit (`modules/out_of_scope.py`), copied from the tables above, with no new physics.
+
+### How the late entries fared (added after the two evals were run at 20:55 PST; nothing above was changed)
+
+The late entry above was committed at 20:55 PST (commit 76a713a; its heading says 20:56), the cells after it
+(commit 75468da).
+
+| expected | eval | what happened |
+|---|---|---|
+| FAIL, thousands of the errors | `quantum/photon-antibunching` | FAIL, 9340σ, closeness 0.8%. Answered 1.021 and 1.008 (the entry said "about 1.02 and 1.00": with the laser the fraction two periods away is 1.008 and the bound follows it) against 0.0214 ± 0.0001 and 0.0233 ± 0.0007 |
+| FAIL, the 389 errors of `classical-wave-light` | `quantum/hom-quantum-dot` | FAIL, 388.7σ, closeness 2.2%. Answered 0.504 and 1.004 against 0.0364 ± 0.0012 and 0.767 ± 0.006 |
+| FAIL (the 19:44 entry for the Bell evals) | `quantum/bell-innsbruck-raw` (on the board after the builder finished; the row's `bell.chsh` cell answers it without any change) | FAIL, 32.4σ |
+
+The refusals: `modules/out_of_scope.py` now gives the board the reasons of the tables above, word for word where
+the ledger has them. Ten observables are on the board that no line of this ledger or of the README covers
+(spontaneous radiation of matter, Jupiter's flattening, the pendulum collisions, pipe friction, four of the
+thermal pack, Tolman's surface-brightness test, the white-dwarf radius); for those the text is "not covered by
+the ledger: the model has no statement", and no reason was written after the fact.

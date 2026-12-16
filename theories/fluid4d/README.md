@@ -48,7 +48,8 @@ shown and not counted, both answered with one borrowed file
 (`classical-wave-light/modules/coincidences.py`). The counted numbers in the table do not move. The
 description length grows by the borrowed file and the two manifest lines, the "all evals" line gains two
 FAILs and loses two declines, and the imported share stays 1.00; the row was not re-run as a whole after the
-change, so the new totals are not printed here.
+change, so the new totals are not printed here. The refusals of the row now carry their reasons on the board
+(`modules/out_of_scope.py`, which the harness does not charge as calculation).
 
 Read next: [LEDGER.md](LEDGER.md) (what the postulates predict, written before the new evals were read,
 with kill conditions, and predictions for measurements not yet made: the primordial tensor ratio, no
@@ -176,6 +177,18 @@ third law and the Moon test follow from P1–P3 in the Newtonian limit and would
 calculation; they are not answered because the borrowed modules do not contain them and the ledger said
 they would be answered only in that case.
 
+Since 2026-12-15, 20:58 PST, every such refusal shows the row's own reason on the board instead of "observable
+not implemented by this theory": `modules/out_of_scope.py` registers the 77 observables (86 evals) the row does
+not answer and declines each with a text copied from [LEDGER.md](LEDGER.md) or, where the ledger names none,
+from this file. For 19 observables (20 evals) it is the ledger's specific reason (the charge coupling that went
+with P9; a many-electron state; no account of charge; G is consumed; a classical medium has no finite radiation
+constants; the borrowed module does not have the observable). For 2 it is this file's (the cosmological
+constant's magnitude; Millikan's drops). For 41 (49 evals: the atomic, nuclear, particle and matter packs) it is
+the one line the ledger or this file has for the whole pack. For 5 (photon attenuation and the devices pack)
+the ledger says "No statement." without a reason, and the text says that. For 10 (10 evals) neither file says
+anything and the text is "not covered by the ledger: the model has no statement"; no reason was made up for
+them. No physics and no answer is in that file.
+
 ## The one-medium attempt (what became of P6)
 
 Version 0.4 used the dark component twice in opposite ways: in cosmology it was five sixths of the
@@ -250,7 +263,8 @@ from `results/fluid4d/`.
    bound each with that eval's errors). `quantum/bell-human-choices`: FAIL, 65σ.
    `quantum/bell-nist-published` and `bell-nist-raw`: FAIL, 5.4σ each. `quantum/bell-munich-raw`:
    TENSION, 4.1σ. `quantum/ghz-mermin`: FAIL, 101σ. `quantum/leggett-inequality`: TENSION, 3.2σ
-   (the ledger expected FAIL). These cells are the row `local-hidden-variables`' cells; the failure is
+   (the ledger expected FAIL). `quantum/bell-innsbruck-raw` (added to the board after the row's builder finished; answered by the
+   same cell, run at 20:58 PST): FAIL, 32.4σ. These cells are the row `local-hidden-variables`' cells; the failure is
    this model's because its first postulate is a classical medium. The known repair is to presuppose
    quantum mechanics (the medium as a quantum liquid, Volovik). It was not made: it would turn every
    quantum cell into the status quo's by assumption and add nothing that is this model's.
@@ -395,7 +409,8 @@ new firm pass; the fixture `_patchwork` landed at 76% with 252. All of it was re
 F5: the ledger's delayed-choice entry predicts a failure on anticorrelation, and two evals that test it had
 no cell. LEDGER.md gained a late entry first (commit 76a713a); then `photon.zero_delay_coincidences` and
 `photon.pulse_train_interference` were borrowed from `classical-wave-light`: FAIL at 9340σ and FAIL at
-389σ, as expected.
+389σ, as expected. The refusals that read "observable not implemented by this theory" on the board got the
+ledger's reasons (`modules/out_of_scope.py`, `observables.d/out_of_scope.yaml`); no answer changed.
 
 ## References
 
