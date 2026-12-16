@@ -7,7 +7,10 @@ passes or is in tension (code that ran for a failing answer is not evidence of a
 lines shared between sectors   the share of its executed code (by size of the stripped source lines) that ran for
                                two or more SECTORS.  Packs of one sector (gravity and dynamics, say) running the
                                same lines is not unification; atoms and cosmology running the same lines would be.
-imported share                 the share of its executed code that sits in files borrowed from other theories.
+imported share                 the share of its executed code that sits in files borrowed from other theories
+                               (borrowed_share), plus the share that sits in its own files but ran for no answer of
+                               its own: only for answers declared to be another row's physics or law, or identical to
+                               another row's (retyped_share).  Typing a published result again does not lower it.
 
 Read these as what they are: a description of the implementation, reported by the SDK running inside the theory's
 own process.  They are not a measure of the idea.  A helper function that every module calls raises the shared
@@ -95,17 +98,23 @@ def measure(manifest, results, counted, own_cells=None):
     for lines in own_sector.values():
         for line in lines:
             own_served[line] = own_served.get(line, 0) + 1
-    total = shared = imported = 0
+    total = shared = borrowed = retyped = 0
     for (label, number), sectors_served in served.items():
         weight = _weight(cache, manifest["directory"], label, number)
         total += weight
-        shared += weight if own_served.get((label, number), 0) >= 2 and not label.startswith("borrowed:") else 0
-        imported += weight if label.startswith("borrowed:") else 0
+        lent = label.startswith("borrowed:")
+        shared += weight if own_served.get((label, number), 0) >= 2 and not lent else 0
+        borrowed += weight if lent else 0
+        # A line in the row's own files that ran for no answer of the row's own: it ran only for answers the manifest
+        # declares to be another row's physics or law, or that are identical to another row's.  Typing a published
+        # calculation again moves it from a borrowed file to an own file and imports exactly as much.
+        retyped += weight if not lent and own_cells is not None and own_served.get((label, number), 0) == 0 else 0
     if total == 0:
         return None
     return {"sectors": sorted(by_sector), "executed_bytes": total, "shared_bytes": shared,
             "shared_core": (shared / total) if len(by_sector) >= 2 else None,
-            "imported_share": imported / total}
+            "borrowed_share": borrowed / total, "retyped_share": retyped / total,
+            "imported_share": (borrowed + retyped) / total}
 
 
 def cell_imported_share(manifest, cell, cache=None):

@@ -1,6 +1,6 @@
 name: sm-muon-hvp-dispersive
 version: "0.1"
-kind: alternative
+kind: status-quo-part
 built_here: false
 summary: >
   The Standard Model with the hadronic vacuum polarization of the muon anomaly taken from measured

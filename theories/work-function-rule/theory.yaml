@@ -1,6 +1,6 @@
 name: work-function-rule
 version: "0.1"
-kind: engineering
+kind: alternative
 summary: >
   The rule of thumb for contact charging against a metal that the triboelectric-nanogenerator literature
   uses (stated by Zou et al., Nat. Commun. 11, 2093 (2020), for inorganic solids against mercury): electrons

@@ -302,8 +302,10 @@ def build(record=False):
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
                   "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0,
-                  "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0, "own_code_firm_identical": 0}
+                  "own_code_answers": 0, "own_code_firm_pass": 0, "own_code_firm_unqualified": 0, "own_code_firm_identical": 0,
+                  "own_code_firm_selected": 0, "own_code_firm_not_identical": 0}
         distinct = {}
+        own_part = {}           # by pack: closeness earned by answers that are the row's own, not a twin, and not failing
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
             if cell is None:
@@ -358,6 +360,12 @@ def build(record=False):
                 versus["own_code_firm_identical"] += firm and relation == "identical"
                 versus["own_code_firm_pass"] += firm
                 versus["own_code_firm_unqualified"] += firm and not qualified(cell)
+                versus["own_code_firm_selected"] += firm and "selected" in cell.get("flags", [])
+                not_a_twin = relation != "identical" or row["kind"] in ("status-quo", "status-quo-part")
+                versus["own_code_firm_not_identical"] += firm and not_a_twin
+                if not_a_twin and score["verdict"] in ("PASS", "TENSION"):
+                    pack_here = eval_id.split("/")[0]
+                    own_part[pack_here] = own_part.get(pack_here, 0.0) + score["matched_bits"]
             is_reference = row["theory"] == reference
             if in_count and not reasons:
                 # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
@@ -374,6 +382,7 @@ def build(record=False):
         row["versus_reference"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
+            entry["own_part_matched"] = own_part.get(pack, 0.0)
 
     for row in summaries:
         row["sharing"] = sharing.measure(manifests[row["theory"]], results, counted, own_cells) if row["theory"] in manifests else None
@@ -396,17 +405,31 @@ def build(record=False):
             pack = row["packs"].get(pack_name)
             if not pack:
                 continue
-            entry = sectors.setdefault(sharing.SECTORS.get(pack_name, pack_name), {"matched": 0.0, "available": 0.0, "PASS": 0, "evals": 0, "answered": 0})
+            entry = sectors.setdefault(sharing.SECTORS.get(pack_name, pack_name), {"matched": 0.0, "own_part_matched": 0.0, "available": 0.0, "PASS": 0, "evals": 0, "answered": 0})
             entry["matched"] += max(0.0, pack["matched"])
+            entry["own_part_matched"] += max(0.0, pack.get("own_part_matched", 0.0))
+            entry.setdefault("pack_closeness", []).append(max(0.0, pack["matched"]) / pack["available"] if pack["available"] > 0 else 0.0)
+            entry.setdefault("pack_own_part", []).append(max(0.0, pack.get("own_part_matched", 0.0)) / pack["available"] if pack["available"] > 0 else 0.0)
             entry["available"] += pack["available"]
             entry["PASS"] += pack["PASS"]
             entry["evals"] += pack["evals"]
             entry["answered"] += pack["answered"]
         for entry in sectors.values():
-            entry["closeness"] = entry["matched"] / entry["available"] if entry["available"] > 0 else 0.0
+            # A sector's closeness is the mean of its packs' closenesses, not a ratio of pooled bits: pooled, one pack
+            # is the whole sector (the nuclear mass table has 17 times the bits of the particle pack, the rotation
+            # curves 12 times those of cosmology, the atomic levels 40 times those of the Bell tests).
+            entry["closeness"] = sum(entry["pack_closeness"]) / len(entry["pack_closeness"])
+            entry["own_part"] = sum(entry["pack_own_part"]) / len(entry["pack_own_part"])
+            entry["packs"] = len(entry.pop("pack_closeness"))
+            entry.pop("pack_own_part")
         row["sectors"] = sectors
         all_sectors = sorted({sharing.SECTORS.get(pack_name, pack_name) for pack_name in pack_names})
         row["sector_breadth"] = sum(sectors.get(sector, {}).get("closeness", 0.0) for sector in all_sectors) / len(all_sectors) if all_sectors else 0.0
+        # The mean over sectors and the part of it that is the row's own: answers by its own code, not identical to the
+        # status quo's (for the status quo and its parts: by its own code), not declared another row's physics or law,
+        # and passing or in tension.  The page never shows the first without the second.
+        row["sector_mean"] = row["sector_breadth"]
+        row["sector_mean_own"] = sum(sectors.get(sector, {}).get("own_part", 0.0) for sector in all_sectors) / len(all_sectors) if all_sectors else 0.0
         # The same by age of discovery: which theory passes the measurements of which age.
         eras = {}
         for eval_id in sorted(counted):
