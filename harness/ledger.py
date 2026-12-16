@@ -146,7 +146,9 @@ def badges(rows, reference):
     award("best value", [row for row in eligible if bits(row) and own(row) > 0], lambda row: own(row) / (bits(row) / 1000.0),
           lambda row: f"{own(row)} firm pass(es) of its own that could have failed, for {bits(row) / 1000:.0f} kbit of description{mark(row)}")
     iou = [row for row in eligible if (row.get("claims") or {}).get("unseen_share") is not None]
-    award("biggest IOU", iou, lambda row: row["claims"]["unseen_share"],
+    # Shares are compared in whole per cent (a third digit is a fitted H0, not a different claim); ties go to the
+    # reference row, then to the row with more firm passes.
+    award("biggest IOU", iou, lambda row: (round(100 * row["claims"]["unseen_share"]), row["theory"] == reference, row["counted_PASS"]),
           lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
     award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), row["counted_PASS"]),
           lambda row: f"posits nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
