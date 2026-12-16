@@ -24,6 +24,7 @@ the extraction turns the image into "{...}" and "\\tfrac{2}{3}" into "+2/3", so 
 (parse: fraction) and "{+7/10}" is 7/10.  parse: ints reads a list of integers ("1d. 18h. 27'. 34''.");
 parse: sci reads "7.24 · 10−15", a power of ten whose exponent the text extraction has flattened;
 parse: tex-sci and tex-pm read the value and the error of a TeX string "(4.774 ± 0.005) \\times 10^{-10}";
+parse: cells reads a table row written "label | cell | cell" ("4.60×1011" is 4.60e11, "8/110" a fraction);
 parse: list reads a printed row, one number per token that holds a digit (decimal commas, fractions as above).
 """
 import html
@@ -75,7 +76,23 @@ def _token(token):
     return float(re.search(r"-?\d+(\.\d+)?", token.replace(",", ".")).group(0))
 
 
+def _cell(cell):
+    """One cell of a printed table: "4.60×1011" (4.60e11, exponent flattened), ".57 ×10-7", "8/110", "230"."""
+    cell = squeeze(cell)
+    if "×" in cell:
+        mantissa, power = cell.split("×")
+        if not power.startswith("10"):
+            raise ValueError(f"not a power of ten: {cell!r}")
+        return float(mantissa) * 10.0 ** int(power[2:])
+    if "/" in cell:
+        numerator, denominator = cell.split("/")
+        return float(numerator) / float(denominator)
+    return float(cell)
+
+
 def parse(printed, rule):
+    if rule == "cells":                     # "label | cell | cell ...": the cells after the label
+        return [_cell(cell) for cell in str(printed).split("|")[1:]]
     if rule == "list":                      # a printed row: every token that holds a digit, decimal commas, "{5+2/3}" fractions
         return [_token(token) for token in str(printed).split() if re.search(r"\d", token)]
     text = squeeze(printed)
@@ -109,7 +126,7 @@ def check_file(path):
         text = extract(source["file"], source.get("extract", "text"), source.get("pages"))
         for entry in source["numbers"]:
             checked += 1
-            printed = squeeze(str(entry["printed"]))
+            printed = squeeze(str(entry["printed"]).replace("|", "") if entry.get("parse") == "cells" or entry.get("row") else str(entry["printed"]))
             rule = entry.get("parse", "plain")
             positions = [match.start() for match in re.finditer(re.escape(printed), text)]
             if not positions:
@@ -120,7 +137,7 @@ def check_file(path):
                 if not any(anchor in text[max(0, position - window):position] for position in positions):
                     failures.append(f"{path.name}:{entry['id']}: {entry['printed']!r} found, but not within {window} characters after {entry['near']!r}")
                     continue
-            if rule in ("ints", "list"):
+            if rule in ("ints", "list", "cells"):
                 read = parse(str(entry["printed"]), rule)
                 if len(read) != len(entry["value"]) or any(abs(a - float(b)) > 1e-9 * max(1.0, abs(a)) for a, b in zip(read, entry["value"])):
                     failures.append(f"{path.name}:{entry['id']}: {entry['value']} is not what {entry['printed']!r} reads as")

@@ -15,6 +15,8 @@ has one row in the table below; add rows at the end.
 | [hist-light-speed-from-units](hist-light-speed-from-units/README.md) | `light.speed_from_unit_ratio` | the table of Maxwell's *Treatise*, art. 787: three electrical determinations of the ratio of the units against three optical determinations of the velocity of light | 1 (3 values, full covariance) | yes; errors from the printed replicates (5 %); the answer was known (cells `selected`) |
 | [barnett](barnett/README.md) | `magnet.gyromagnetic_g_factor` | Barnett 1915 (steel); Gd, Tb, Dy and FeCo granules from arXiv:2211.02241 | 5 (+5 unscored materials) | yes |
 | [kaufmann-1906](kaufmann-1906/README.md) | `electron.speed_from_magnetic_rigidity` | Kaufmann's nine points for radium β rays as re-reduced by Planck (1906) | 1 (9 values) | no: a historical record; no published errors, and the data put the fastest rays above c |
+| [hist-cathode-ray-rigidity](hist-cathode-ray-rigidity/README.md) | `cathode_rays.magnetic_rigidity` | J. J. Thomson 1897, first method: W/Q and Hρ of 26 runs in three tubes and three gases | 3 tubes, 26 values (in log10, common error per tube) | yes; errors from the scatter of the paper's four apparatus (a factor 1.7 in m/e); the answer was known (cells `selected`) |
+| [hist-cathode-ray-crossed-fields](hist-cathode-ray-crossed-fields/README.md) | `cathode_rays.equal_deflexion_angle` | J. J. Thomson 1897, second method: F, H, l and the deflexion of 7 runs | 1 (7 values, in log10) | no (same paper as the row above; one apparatus with an uncorrected error of a factor two) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
@@ -31,3 +33,4 @@ favoured the theory now held to be wrong, the eval says so and is shown without 
 
 - See each eval's README. Entries below are added by the eval's author.
 - `hist-light-speed-from-units` has three numbers with errors of five per cent, and nobody fails it: it separates the theories that connect electricity to light from those that do not.
+- The two `hist-cathode-ray-*` evals are tests to a factor of two, because Thomson's four apparatus of 1897 agree to a factor of two; their targets and errors are in decimal logarithms. They separate the electron from the ion by three orders of magnitude and nothing finer.

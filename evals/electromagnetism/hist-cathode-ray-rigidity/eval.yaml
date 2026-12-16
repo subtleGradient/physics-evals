@@ -1,0 +1,56 @@
+id: electromagnetism/hist-cathode-ray-rigidity
+title: "Magnetic rigidity of cathode rays from the energy they carry per unit charge (J. J. Thomson 1897, first method, three tubes)"
+question: >
+  The rays from the cathode of a discharge tube are caught in a cup.  The heat they deliver and the negative
+  charge they deliver are both measured; their ratio W/Q is given for each run, with the gas in the tube.
+  A uniform magnetic field bends the same rays into a circle.  What is the product of the field and the
+  radius of the circle?
+observable: cathode_rays.magnetic_rigidity
+era: einstein
+era_note: "the discovery of the electron (1897): the carriers of electricity in cathode rays are a thousand times lighter for their charge than the lightest ion"
+selected_for: [status-quo, indivisible-atom]
+inputs:
+  energy_per_charge_erg_per_emu: "kinetic energy delivered over charge delivered, W/Q, erg per electromagnetic unit of charge (array, one per run; 1e8 of these is one volt)"
+  gas: "the gas in the tube for each run, labels separated by '; ' (air, hydrogen, carbonic acid)"
+outputs:
+  log10_magnetic_rigidity_gauss_cm:
+    unit: decimal logarithm of gauss cm
+    meaning: "log10 of the magnetic field times the radius of curvature of the path, H rho, for each run (array); a logarithm because the data fix the answer to a factor"
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [energy_per_charge_erg_per_emu], rel: 0.01, cases: 3}
+data:
+  - path: data/hist-thomson-cathode-rays/tables.yaml
+    sha256: 4b02a964284d72e4ef4d16337a3f71ee921cec9e85f78b72ebbeffdb04f29d12
+    source: generated from the table cells of the Wikisource transcription, pp. 306-307 and 309; every row is checked against the HTML by data/hist-thomson-cathode-rays/check_typed_numbers.py
+    cite: J. J. Thomson, Cathode Rays, Phil. Mag. 44, 293 (1897)
+theory_laden:
+  - "W/Q is the kinetic energy per unit charge only if all the energy of the rays becomes heat in the
+    thermo-junction and all their charge reaches the electrometer, and if every carrier has the same speed.
+    I = H rho is the momentum per unit charge if the carriers are particles obeying the Lorentz force."
+  - "Error model, fixed before any theory was run (README).  Thomson prints no errors.  For every run of the
+    paper (26 by the first method in three tubes, 7 by the second in a fourth) m/e is formed by his own
+    formula from the raw cells.  Within: the scatter of log10(m/e) about the mean of its apparatus, pooled
+    over the four apparatus.  Between: the sample standard deviation of the four apparatus means.  A measured
+    quantity that goes as (m/e)^p gets |p| times the first on each run and |p| times the second in common to
+    the runs of one apparatus (a full covariance is given)."
+  - "That error model assumes what Thomson concluded: that m/e is one number for all runs, whatever the gas
+    and the cathode.  A theory in which the carriers differ from gas to gas is judged with errors that take
+    its gas-to-gas differences for scatter.  It does not rescue such a theory: the hydrogen ion is three
+    orders of magnitude away."
+  - "Thomson names his systematic errors.  First method: the radius of the path is uncertain, 'sometimes to
+    about 20 per cent' between the ends of the phosphorescent patch; some charge leaks from the collector
+    through the gas the rays make conducting (Q too small, m/e too small); heat is lost along the wires
+    (W too small, m/e too large).  Second method: 'no allowance has been made for the magnetic force due to
+    the coil in the region outside the plates ... the values of m/e are larger ... than would be if this
+    correction were applied.'  None of these is corrected here; the between-apparatus scatter stands for them."
+  - "Two values of W/Q in the first table are off by a slip in the power of ten and are taken as the m/e and
+    v printed in the same rows require (data/hist-thomson-cathode-rays/tables.yaml says which)."
+status_quo_note: >
+  The carriers are electrons whatever the gas: momentum from kinetic energy, p^2 = 2 m T (1 + T / 2 m c^2),
+  and H rho = p / e, with the measured mass and charge of the electron (the relativistic term is 1 to 2 per
+  cent at the highest energies of the table).  If the carriers were hydrogen ions, the lightest carriers of
+  electricity known before 1897, the rigidity would be 43 times larger.
