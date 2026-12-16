@@ -7,13 +7,40 @@ theory can only answer by being unified. Machine-readable tables (csv, tsv, FITS
 covariance matrices where they exist are worth ten PDFs; the paper as a PDF is still wanted, for page
 references and for the error model. Identifiers below are from memory and need checking.
 
+## 0. Promised by the owner, not yet arrived
+
+- **White dwarfs with dynamical masses and measured radii** (Sirius B, 40 Eri B, Procyon B: Bond 2015, 2017; eclipsing
+  binaries: Parsons 2017). The eval it becomes: `cross/white-dwarf-mass-radius`. The slot exists and is skipped on
+  every run until `data/white-dwarfs/measured.yaml` is filled from `TEMPLATE.yaml`; the status quo's calculation is
+  written and checked without data, and no mass or radius was typed from memory. Who is exposed: every row but
+  the status quo, which alone has a calculation for it. Chandrasekhar's relation needs the Pauli principle, special
+  relativity and gravity in one formula; the Gaia catalogue on this machine has model-dependent masses only. It would
+  be the first counted eval that needs two sectors of physics in one calculation.
+
+### What has arrived since this list was first written
+
+Wishes of sections 1 to 3 that the uploads of the third session met, with the evals built from them (counted or shown
+as of the board of 2026-12-15 20:30 PST). The rows stay in the tables below for the record.
+
+- Bell tests: `quantum/bell-chsh`, `quantum/bell-human-choices`, `quantum/ghz-mermin` (counted);
+  `quantum/bell-nist-raw`, `quantum/bell-nist-published`, `quantum/bell-munich-raw`, `quantum/leggett-inequality`
+  (shown). Giustina 2015 was read and not typed.
+- Short-range tests of the inverse-square law: `gravity/inverse-square-short-range` (shown). The Casimir force is
+  still wanted.
+- Muon g-2 with the theory white paper: `particle/muon-anomaly` (counted).
+- Muonic hydrogen and the proton radius: `atomic/muonic-lamb-shift`, `atomic/proton-radius`,
+  `atomic/deuteron-radius` (shown).
+- Wide binaries: `galaxies/wide-binaries` (shown), from the two published analyses of Gaia DR3 that disagree
+  (arXiv:2305.04613 and arXiv:2311.03436), not from the catalogue; the velocity tables are still wanted.
+- Proton-decay limits: `particle/proton-lifetime` (shown), two modes. The other limits of that row (superpartners,
+  the electron EDM, direct dark-matter searches, axions) are still wanted.
+
 ## 1. Measurements that need two sectors at once (where unification is tested, not asserted)
 
 | data | the eval it becomes | who is exposed |
 |---|---|---|
 | Bell tests: the CHSH values of the loophole-free experiments (Hensen 2015, Giustina 2015, Shalm 2015, Rosenfeld 2017) | `quantum/bell-chsh`: given the settings, the correlation S | every local classical medium fails at S > 2; this is the sharpest invalidation of a continuum reading of the quantum sector and it is missing |
 | Neutron and atom interferometry in gravity: Colella-Overhauser-Werner 1975, qBounce energy levels, Kasevich-Chu g, the 2022 atom-interferometer Aharonov-Bohm phase | `quantum/gravity-phase`: the phase shift from m, g, area, wavelength | needs quantum mechanics and gravity in one formula; general relativity alone and the Standard Model alone are both out of scope |
-| White dwarfs with dynamical masses and measured radii (Sirius B, 40 Eri B, Procyon B: Bond 2015, 2017; eclipsing binaries: Parsons 2017) | `cross/white-dwarf-mass-radius` (the slot exists: the status quo's calculation is written and checked without data; fill `data/white-dwarfs/measured.yaml` from `TEMPLATE.yaml`) | Chandrasekhar's relation needs the Pauli principle, special relativity and gravity; the Gaia catalogue here has model-dependent masses only |
 | Neutron-star masses and radii (NICER J0030+0451, J0740+6620; the 2 solar-mass pulsars) | `stars/neutron-star-mass-radius`, maximum mass | general relativity plus nuclear matter; liquid-drop-like models get a second life or die |
 | Primordial abundances: D/H (Cooke 2018), helium (Aver 2015, 2021), lithium | `cosmology/bbn-abundances` | nuclear rates, particle content and expansion in one number; the lithium problem is an honest failure of the status quo |
 | COBE FIRAS monopole spectrum (the public table of residuals) and T(z) from SZ clusters and molecular lines | `cosmology/cmb-blackbody`, `cosmology/cmb-temperature-redshift` | quantum statistics in an expanding universe; tired light and some continuum cosmologies fail here directly |
@@ -62,7 +89,145 @@ Each was asked what data would let its own row shine or fail. Only what is not a
 - **For lensing beyond 0.3 Mpc.** The machine-readable Table 1 of Mistele et al. (2024) (circular velocity in 15 radial bins to 3 Mpc, by type and mass bin) with its covariance and the mean redshift and stellar mass of each bin: a flatness test point by point in place of two averaged numbers per bin. A ΛCDM mock of the same stacked signal around isolated lenses (MICE, as used by Brouwer et al. 2021), so that the status quo can answer instead of an extrapolated one-halo recipe. For redshift 4 to 5: rotation-curve tables with masses that do not come from the same dynamics (Rizzo 2021, Roman-Oliveira 2023, Lelli 2021 Data S8).
 - **For neutrinos and neutron skins.** The NuFIT χ² tables (the two-humped θ23 likelihood and correlations); single-experiment results (Daya Bay, KamLAND, T2K, NOvA) as independent cases and a holdout; KATRIN and neutrinoless double-beta limits. The antiprotonic-atom skins (Trzcinska et al. 2001, 26 nuclei), dipole-polarizability skins, and the PREX and CREX weak form factors with charge densities, so that the eval can ask for the measured form factor and not the model-dependent radius.
 
-## 5. For the harness
+## 5. Asked for by the builders of the third session, pack by pack
+
+One line per item: what is wanted, named as the passage that asks for it names it; the eval it would make possible;
+whom on the board it would separate. The file in brackets is where the wish is written. What is already in the
+sections above is not repeated. Where a passage cites from memory, the line says so.
+
+### quantum
+
+- **The NIST 2015 Bell test, run by run**: "the heralding efficiencies and the settings actually realised in each run,
+  or the raw time tags with the calibration runs (the NIST repository has them; the upload does not)". It would make
+  `quantum/bell-nist-raw` a counted eval. It separates the status quo's nominal prediction from what each run
+  measured; `local-hidden-variables` fails either way. [evals/quantum/bell-nist-raw/README.md]
+- **The delayed-choice experiment's background as a number with an error, and the fringe data of its Fig. 3** (the
+  paper gives "a signal over background ratio of about 10" only). It would allow an eval on the anticorrelation
+  parameter, one click at a time, which is the one thing `classical-wave-light` cannot give; on the two visibilities
+  it answers as quantum mechanics does. [evals/quantum/delayed-choice/README.md]
+- **The later tests of Leggett's inequality that removed the rotational-averaging assumption** ("not in the
+  uploads"). A counted `quantum/leggett-inequality`; `leggett-nonlocal-realism` against `quantum-theory`.
+  [evals/quantum/leggett-inequality/README.md]
+- **Compton's later spectrometer measurements at several angles on one line.** They "would make this a counted eval":
+  `quantum/compton-shift` now has four numbers from one paper and no error bars from the source.
+  `classical-wave-light` and `thomson-scattering` against `compton-1923`. [evals/quantum/compton-shift/README.md]
+- **A table of fringe positions in angle for the electron double slit, from the authors.** A counted
+  `quantum/double-slit-electrons` in place of one number read off a figure; `classical-particle` against the wave
+  answer. [evals/quantum/double-slit-electrons/README.md]
+- **A Franck-Hertz measurement that prints the spacing with an error, order by order.** The two modern papers in the
+  upload print none. More cases for `quantum/franck-hertz`. [evals/quantum/franck-hertz/README.md,
+  data/quantum-lab/PROVENANCE.md]
+- **Cosmic Bell tests** (settings taken from distant sources; "not in the uploads"). A further case for
+  `quantum/bell-chsh` that pushes the common past of source and settings back; it bears on `superdeterminism`,
+  which no experiment can exclude by its own premise. [theories/superdeterminism/README.md]
+
+### electromagnetism
+
+- **A table of measured Hall coefficients of metals**, zinc and beryllium among them. The eval Hall's own paper could
+  not give: sign and size from the density of carriers. `drude-free-electron` fails on the positive sign.
+  [evals/electromagnetism/README.md]
+- **Bucherer's and later measurements of e/m against speed**, "which reversed Kaufmann: not in the files". A second
+  dataset beside `electromagnetism/kaufmann-1906`; `abraham-rigid-electron` against the Lorentz-Einstein electron.
+  [evals/electromagnetism/README.md]
+- **Einstein and de Haas's own paper, Barnett's later precise values, and a precise gyromagnetic measurement of iron
+  (about 1.9).** A counted eval of the gyromagnetic ratio of the iron group. `classical-orbital-magnetism` answers 1;
+  the status quo's answer is a rule of thumb declared as postulated, and its README says it "would fail a precise
+  measurement of iron". [evals/electromagnetism/barnett/README.md]
+- **Page images of Am. J. Sci. 31, 377 (1886) and of the Philosophical Magazine of 1897** (Michelson and Morley's
+  repetition of Fizeau; J. J. Thomson's cathode rays). The evals are typed from transcriptions; the scans would let
+  the numbers be checked against the print. [data/classic-experiments/PROVENANCE.md,
+  evals/electromagnetism/hist-cathode-ray-rigidity/README.md]
+
+### thermal
+
+- **The black-body curve as numbers**: Lummer and Pringsheim, Rubens and Kurlbaum, or the COBE spectrum. "With a
+  measured spectrum, the Rayleigh-Jeans row and the Wien row would each fail on their own side of the peak"; today
+  `rayleigh-jeans` is out of scope and `wien-radiation-law` is scored on a consequence. [evals/thermal/README.md,
+  theories/wien-radiation-law/README.md]
+- **Joule's mechanical equivalent of heat, Boyle's table, Regnault's gases, as the memoirs print them.** "None of the
+  uploaded books prints the tables." They would give the three `thermal/hist-*` evals built from Planck's Treatise
+  measured inputs with errors; those evals now rest on rounded inputs and are shown, not counted.
+  [evals/thermal/README.md, evals/thermal/hist-latent-heat-steam/README.md]
+
+### devices
+
+- **Van der Bijl, The Thermionic Vacuum Tube (1920), with page images**, or any source that prints measured triode
+  characteristics. The three-halves power law and thermionic emission; the book is here as OCR text only, which is not
+  trusted for numbers. [evals/devices/README.md]
+- **Measured characteristics of a diode and of a transistor, and Johnson's noise measurements, as numbers.** "No
+  source here prints measured characteristics as numbers; the patents describe." The diode law and the noise formula.
+  [evals/devices/README.md]
+
+### particle and atomic
+
+- From the builder of the strong-interaction evals, as sent: "the LEP papers (L3 PLB263, OPAL ZPC52, OPAL EPJC20) for
+  cuts and errors; HEPData four-jet angles with errors; HERA F2; lattice results for T_cc; TASSO's orientation table
+  (empty in the record)." The papers would let `particle/three-jet-angular` be counted (its record does not carry the
+  selection); the four-jet angles with errors would replace fitted colour factors by measured distributions in
+  `particle/colour-factors`; HERA F2 is what an eval of scaling violations needs. `abelian-qcd` and `scalar-gluon`
+  against the status quo. [data/hepdata-qcd-jets/PROVENANCE.md, evals/particle/colour-factors/README.md]
+- **The Super-Kamiokande search for the proton decaying into a kaon and an antineutrino.** A second mode for
+  `particle/proton-lifetime`; it is the dominant mode of supersymmetric unification and the existing two modes barely
+  touch `susy-gut`. [evals/particle/proton-lifetime/README.md, theories/susy-gut/README.md]
+- **The PRad paper itself, and Sick's analyses of electron scattering on the deuteron and the helion.** The radii are
+  typed as quoted by other papers. [data/muonic-atoms/PROVENANCE.md]
+- **Moseley's papers of 1913 and 1914.** The row `moseley` cites them from memory; they "are not in the uploads".
+  [theories/moseley/README.md]
+
+### cosmology, galaxies and gravity
+
+- **Goldhaber et al. 2001 and Lewis and Brewer 2023** (supernova light curves; quasar variability to z about 4). Two
+  further independent cases for `cosmology/supernova-time-dilation`, typed from the DES paper's introduction and not
+  scored because "the originals are not on this machine". `tired-light` and `static-plasma-cosmology` against
+  expansion. [evals/cosmology/supernova-time-dilation/README.md]
+- **Hees et al. 2014, the Cassini measurement of the solar-system quadrupole.** `dynamics/solar-system-quadrupole`
+  uses it as quoted by a later paper. [data/modified-gravity-tests/PROVENANCE.md]
+- **The wide-binary velocities of Hernandez et al. (Gaia DR2), in bins with errors.** The paper that compares them
+  with quantized inertia shows them in a figure and does not print them. `quantized-inertia`, `mond` and Newton.
+  [theories/quantized-inertia/README.md]
+- **The lensing maps of the Bullet Cluster.** Brownstein and Moffat fit them with the position of the centre free; "no
+  eval here holds the maps". `mog-stvg` and the MOND-like rows. [theories/mog-stvg/README.md]
+- **Sky maps and simulated skies for the rings of conformal cyclic cosmology.** The papers print significances, not a
+  quantity with a value and an error; the README notes that such an eval would yield a p-value for the status quo's
+  null hypothesis. [theories/conformal-cyclic-cosmology/README.md]
+
+### matter
+
+- **Resistivities and electron densities of the metals of `matter/drude-metals` from a handbook; one laboratory's
+  infrared ellipsometry with stated errors** (the database has Olmon et al. 2012 for gold and Yang et al. 2015 for
+  silver, without the errors). The free-electron model would then predict instead of being calibrated;
+  `drude-free-electron`. [evals/matter/drude-metals/README.md]
+- **Johnson and Christy, Phys. Rev. B 6, 4370 (1972) and 9, 5056 (1974), and Aspnes and Studna, Phys. Rev. B 27, 985
+  (1983): the tables with their stated errors.** Also any measurement of n by refraction with k from transmission on
+  the same sample. They would make `matter/kramers-kronig` count; `linear-response-causality`.
+  [evals/matter/kramers-kronig/README.md]
+- **For the triboelectric series**: the same plates measured in a second laboratory, or the authors' batch-to-batch
+  spread; work functions (Kelvin probe) of the measured surfaces; the numbers behind the pairwise cross-checks of the
+  2019 paper; the charge-exchange matrices of the 2025 study of identical samples as numbers. `work-function-rule`.
+  The 2025 paper's full text and supplementary files are in the uploads
+  (`14_europepmc-triboelectric-series-data/2025_identical-materials-triboelectric-series`) and were not opened
+  ([UPLOADS_COVERAGE.md](UPLOADS_COVERAGE.md)). [evals/matter/triboelectric-series/README.md]
+
+### for the rows from outside the mainstream
+
+From their builder, as sent: "antihydrogen free-fall (ALPHA-g) for dirac-milne; the DES time-dilation width table
+(github.com/ryanwhite1/DES-Time-Dilation); Hernandez et al. wide-binary bins; Weinstein's own GU paper, Mills's book or
+a hydrino spectroscopy dataset, Heim/Dröscher–Häuser mass formula; a Pantheon+ light-curve-level table to reproduce the
+timescape Bayes factor; Steinhauer/de Nova 2019 Hawking-temperature data with errors; Cornish–Moffat for the NGT
+compact object (shadow)." What each would do: ALPHA-g decides `dirac-milne`, whose antimatter falls upward; the
+width table is a machine-readable source for `cosmology/supernova-time-dilation`; a written account by the author
+would replace the critics' reading in `geometric-unity`; a spectroscopy dataset or the mass formula would give
+`hydrino-gutcp` and `heim-theory` a cell (they are out of scope everywhere); the light-curve table would let
+`timescape` be scored against ΛCDM on its own ground; the Hawking-temperature data are the analogue-gravity eval of
+section 4; Cornish and Moffat would give `moffat-nonsymmetric-gravity` a strong-field statement.
+
+### what is in the uploads and unused
+
+[UPLOADS_COVERAGE.md](UPLOADS_COVERAGE.md) lists the measured data that arrived and that no eval reads: Hong-Ou-Mandel
+and quantum-eraser data, the jet cross sections at hadron colliders, the optical constants of about four thousand
+materials, X-ray attenuation tables, Lande g factors and transition probabilities. Those need work, not new data.
+
+## 6. For the harness
 
 - A second, independent source for every typed number that now has one (the reviewer checked 270 against PDFs; about 20 came from memory).
 - Any held-back data the owner can keep off this machine until a prediction is registered: the only complete protection against memorised answers.
