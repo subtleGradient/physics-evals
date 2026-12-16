@@ -29,8 +29,8 @@ sectors. It has nothing on the board that is its own and passes firmly:
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
   matter are **out of scope**: 51 of the 90 counted evals of this session's board.
 
-**The three numbers a reader needs** (last run of this row alone, with probes, 2026-12-16 UTC,
-`./pe run -t fluid4d --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
+**The three numbers a reader needs** (last run of this row alone, 2026-12-16 UTC,
+`./pe run -t fluid4d --no-probes --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
 `results/fluid4d/`; 90 counted evals on the board at the last run, 39 answered):
 
 | | |
@@ -229,8 +229,8 @@ model has no answer because it has no charge.
 
 ## Known failures and gaps
 
-Numbers are from the run of 2026-12-16 (UTC) at version 0.5, this row alone, with probes, read
-from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
+Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone, without probes
+(a run with probes an hour earlier gave the same verdicts), read from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
 
 1. **The model fails every Bell test on the board** (section above). Four counted FAILs.
 2. **One dark component; what holds it where P6 puts it is not derived, and the first wording
