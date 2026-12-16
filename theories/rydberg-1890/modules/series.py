@@ -11,10 +11,13 @@ fitted on the dev split (derivations/fit_defects.py).  The two levels of a doubl
 from pe_theory import Abstain, observable
 
 DEFECTS = ("defect_s", "defect_p", "defect_d", "defect_f")
+SODIUM = (11, 10)             # nuclear charge, core electrons
 
 
 @observable("atom.valence_term_value")
 def valence_term_value(inputs, ctx):
+    if round(inputs["nuclear_charge"]) != SODIUM[0] or round(inputs["core_electrons"]) != SODIUM[1]:
+        raise Abstain("out of scope: the constants of the series were fitted for sodium; the formula has none for another atom")
     l = round(inputs["l"])
     if l >= len(DEFECTS):
         raise Abstain("out of scope: no constant was fitted for this series (one measured level; a constant fitted to it would restate it)")
