@@ -70,10 +70,14 @@ The input of each Munich case is the S of the run before it, so the target of on
 next, each run's error enters two cases, and the status quo's answer there is "the same as last time". No
 verdict flips (local realism fails on Innsbruck alone; quantum mechanics 1.7 per degree of freedom).
 
-### 8. thermal/radiation-constants-to-electron-charge: Wien's failure rests on an error the README calls understated. OPEN
+### 8. thermal/radiation-constants-to-electron-charge: Wien's failure rests on an error the README calls understated. FIXED by pk-fix; and a correction to this reviewer
 
-1 % for the Stefan constant gives 7.5 sigma; the README's own 5 % gives a tension. The status quo's pass
-(0.5 sigma) does not move, and the cell is "selected".
+1 % for the Stefan constant gives 7.5 sigma. I wrote that the README's own 5 % "gives a tension", repeating
+the README's word without computing it. That was wrong: pk-fix computed it with harness.scoring, and at 5 % Wien's
+law is 2.1 sigma off, which is a PASS under the eval's rule. The row FAILs only while the Stefan error is below
+1.9 %, is in TENSION from 1.9 % to 3.4 %, and passes above. So the finding is stronger than I stated it: the
+verdict on Wien's law goes all the way to PASS inside the range the README itself considers. The status quo's
+pass (0.5 sigma) does not move, and the cell is "selected".
 
 ### 9. One-number evals: the selftest's single noise draw can pass by luck. OPEN
 
@@ -117,7 +121,7 @@ new eval that fluid4d (flag borrows:status-quo) or asymmetric-tensor-fork (flag 
 selected_for names three rows; the builder knew the answer of all twenty.
 Correction: counts: false (history; dominated by the modern eval for every row). Reported to the lead 19:38.
 
-### 11. One number asked N times under a label and counted as N cases. OPEN
+### 11. One number asked N times under a label and counted as N cases. BEING FIXED (pk-fix: quantum-hall one case, photoelectric-h six, stern-gerlach two; to be re-read when committed)
 
 quantum/quantum-hall, build.py line 14: every case has inputs {plateau_index: 1.0, laboratory: name}. The nine
 cases are one question told apart by the name of the laboratory. The status quo's result file shows
@@ -146,7 +150,7 @@ README: chi-squared 27.4 for 15 numbers (2.2 sigma, PASS), of which the nine coa
 three precise experiments 21.4 for 6, which alone is p = 0.0016, below the line of 0.0027. The README prints
 21.4 for 6 and does not say what it means. The cell is "selected", so no total moves.
 
-### 14. devices/hist-condenser-discharge-wavelength: the error is the scatter about the law under test. OPEN (minor)
+### 14. devices/hist-condenser-discharge-wavelength: the error is the scatter about the law under test. FIXED (not counted; the devices pack has no counted eval)
 
 Declared in eval.yaml; the README adds that the 3 % trend is inside the error "only because that error is
 generous". Same kind as finding 3. The pack has one counted eval and is a preview either way.
@@ -170,7 +174,7 @@ generous". Same kind as finding 3. The pack has one counted eval and is a previe
 
 ## Batch 3 (19:43 to 19:50 PST)
 
-### 15. The column "firm passes" counts cells flagged "selected": all 19 of the status quo's new firm passes are such cells. OPEN (scoring; sent to the lead and to audit-4)
+### 15. The column "firm passes" counts cells flagged "selected": all 19 of the status quo's new firm passes are such cells. ACCEPTED by the lead 19:44 (N (+S selected), headline with N, flag inherited by identical answers); to be re-read on the page
 
 harness/scoreboard.py lines 104 and 365: counted_PASS is "verdict PASS and not marginal". scoreboard.json of
 03:44 UTC: the status quo has 19 PASS cells on new counted evals in counted packs, and all 19 carry the flag
@@ -180,3 +184,20 @@ gained tonight could have come out otherwise on the day the eval was added.
 The flag is also not inherited: selected_for names the rows known when the eval was written, and a row that
 later borrows the same module gets the same answer without the flag.
 Correction: print "N (+S selected)"; headline with N; inherit the flag through borrows and identical answers.
+
+Counted and shown, new evals only, status quo, at 19:44 (review/new_evals_by_pack.py):
+
+| pack | counted: PASS of answered | shown, not counted: PASS of answered | non-passes among the shown |
+|---|---|---|---|
+| quantum | 8 of 8 | 6 of 10 | bell-nist-raw, double-slit-electrons, photon-attenuation, zeeman-lande-g |
+| electromagnetism | 6 of 6 | 2 of 3 | kaufmann-1906 |
+| mechanics (preview) | 2 of 2 | 1 of 3 | boys-1895, newtonian-constant |
+| particle | 4 of 5 (three-jet-rate-running in tension) | 3 of 3 | |
+| atomic | 0 of 1 (xray-k-lines fails) | 1 of 3 | muonic-lamb-shift, proton-radius |
+| devices (preview) | 1 of 1 | 2 of 3 | hist-coupled-circuit-wavelengths |
+
+### More typed numbers re-read on the page images (19:44)
+
+Boys 1895, p.69 (5.5270, 6.6576e-8, "at the outside 2"): fine. Pierce 1910, Table XIII, p.237: 22 of 22 as
+printed, including the 465 at 40 turns, which is a misprint of the book and which the builder dropped and
+declared. BIG Bell Test, Table I p.4 and pp.21, 25: 4 of 4 values with errors.
