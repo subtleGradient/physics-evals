@@ -1,0 +1,205 @@
+id: nuclear/gamma-lines
+title: The two strongest gamma rays of 32 radioactive nuclides (ENSDF, served by the IAEA)
+question: >
+  A radioactive nucleus decays and the daughter is left excited; it sheds the
+  excitation as gamma rays of sharp energies, the fingerprint by which every
+  nuclide is recognised in a spectrum.  Given the parent (its numbers of protons
+  and neutrons), at what energy is its most intense gamma ray?  Its second most
+  intense?  Thirty-two nuclides from sodium-22 to californium-252.
+observable: nucleus.gamma_line
+inputs:
+  Z: number of protons of the decaying (parent) nucleus
+  N: number of neutrons of the parent
+  rank: 1 for the gamma ray with the most photons per decay of the parent's ground state, 2 for the next
+outputs:
+  gamma_energy_kev:
+    unit: keV
+    meaning: energy of that gamma ray, keV
+    prior: {kind: loguniform, lo: 10.0, hi: 5000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Published uncertainties (0.1 eV to 0.5 keV).  No model of nuclear structure reaches them; the strict
+    verdict of any model is expected to be FAIL and closeness in log energy would carry the ranking.
+holdout_fraction: 0.0
+split_note: Nothing is offered for fitting.
+probes_note: >
+  Integer inputs, no jitter probe.  Off-grid questions: the strongest line of eight parents that have no file here.
+data:
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/109cd_gamma.csv
+    root: uploads
+    sha256: 70a2731d4ce0f0529a227a7a33923df9e746298c3bde8f58652394c24af57248
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/113sn_gamma.csv
+    root: uploads
+    sha256: 189cd897c44dd0ea2e0d74f466b7c451391396ec8135d4b3b16dc5320fef78b2
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/133ba_gamma.csv
+    root: uploads
+    sha256: 70ee730306def17e3a9dad2699e326aeae0367bcf898662c6ace813392b4d243
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/134cs_gamma.csv
+    root: uploads
+    sha256: 8ac274cbcd206959a57fab0c48015081359f6b0d421a3a1151109be78d6b650a
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/137cs_gamma.csv
+    root: uploads
+    sha256: 62408ed0b42f122364febaa0f976c060c7f461476dc3485e513518b4bbeaeb72
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/139ce_gamma.csv
+    root: uploads
+    sha256: a44a489a81abe88ed0ac85ce254f8890592b735b00e934521da8c08f051cadc3
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/152eu_gamma.csv
+    root: uploads
+    sha256: e9fd1c40108fd933e308ebe83a2269ea2fc460203bd8394ad0833e4eeac2a5a9
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/154eu_gamma.csv
+    root: uploads
+    sha256: c2ce88ad175b01d8ff1c7aefd73ef58342ccc15eb775cf844d75ce9851d846de
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/155eu_gamma.csv
+    root: uploads
+    sha256: 71a3169ab0d9d5fe593d0c74981ba00531e9cccf590f1f1a258da1e710bf090b
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/166ho_gamma.csv
+    root: uploads
+    sha256: 10ce542f1a15c1287e8ab34ae73a02f2ff42f76992fd10b8c6e6f97d9617ebe7
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/192ir_gamma.csv
+    root: uploads
+    sha256: f5f95019e391e520e04aecc579bfa87d50095ffc780e7637bdbd67021315f42f
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/207bi_gamma.csv
+    root: uploads
+    sha256: db33b8438051e4fe6e87a8b2de2fe8737b33dcf4000e9e611530693d214885c4
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/208tl_gamma.csv
+    root: uploads
+    sha256: 984eba17ca527d152cef77203afaabff2d6fb583a9b3fac19b0f917eabc1e6a7
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/212pb_gamma.csv
+    root: uploads
+    sha256: a0eb343fb928623dd2f729623c83dbaebc358ae1b3ace58a8b26c5465617f179
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/214bi_gamma.csv
+    root: uploads
+    sha256: 03d73b3c92a28a7ce7cb770dbd72e97fbbe77e2d2c19a235effa36bc2e115568
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/214pb_gamma.csv
+    root: uploads
+    sha256: c5357dbb02a55cb07d32dd4aa42789cd2db1be694740b1ba39990eb85623b340
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/226ra_gamma.csv
+    root: uploads
+    sha256: bbacd9b37366bf535da5038a68714a0e810d1b2560088a27dd04d9a917fa7ac4
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/228ac_gamma.csv
+    root: uploads
+    sha256: c831ac0a20265216f2800977de0e675432c69b2eb1bf37f4bbeaa3490e7f0d9e
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/22na_gamma.csv
+    root: uploads
+    sha256: cf6aa19137bb54b636d29d5170732326002f3d47c8c0323a7d3f98cdc0983899
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/232th_gamma.csv
+    root: uploads
+    sha256: e95d7dd727ae24a7b994a4bdfd21e2d5bc095efcac404c76f78e3c667a00236d
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/235u_gamma.csv
+    root: uploads
+    sha256: 043339fa28a0badcf94c76da74c2aa788bf7081ef676693ec542cfb0bc668c9e
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/238u_gamma.csv
+    root: uploads
+    sha256: 0537c56f3ee92e9ef298fcf63887ac12a599c526f130bd6cc73c18d6b8aacb57
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/241am_gamma.csv
+    root: uploads
+    sha256: 0685f5bba2e7a5c2e8ea081b09f6f4ecc2b3d6de1cd0fa4e52fa8c0bd4777a28
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/243am_gamma.csv
+    root: uploads
+    sha256: 2421c4f7d8654ccd02431b0aa5804dee1f0f302d436ed0c4b1eb5177b6077714
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/24na_gamma.csv
+    root: uploads
+    sha256: d53c75fa6fdb87215021f643062f5bdd6b018163dea2e8254a24048c6514aa5f
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/252cf_gamma.csv
+    root: uploads
+    sha256: bdfddde5f35162c4950a5d8b26f1467b3c265d0c2a6d0b77723c6927ff4f3c3d
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/40k_gamma.csv
+    root: uploads
+    sha256: d3f11895936c24503cdfb81d2f893a0b86e7a26d19efeb1df12663092ecdc2bb
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/54mn_gamma.csv
+    root: uploads
+    sha256: ad2d6669f9c161cee211a9c9d3c8299b11b73bbff91a59498afe0636d9450879
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/57co_gamma.csv
+    root: uploads
+    sha256: 2a65d7b064790a848e5e66e02c1c36c276242e898d420b7092e1d29ede7ab31d
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/60co_gamma.csv
+    root: uploads
+    sha256: 0cd79d8c4fed07f0ac30383eede2fb09902ed93830abf95d5b2b13bf744dd725
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/65zn_gamma.csv
+    root: uploads
+    sha256: 2cdf8a576f77779fd488a517d38ac5dc24e35e42608c93be1c2b4a055fe80d17
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/88y_gamma.csv
+    root: uploads
+    sha256: addd69cf00edc1275e32a23a94c53aad555683649922fd94bbef2ba5004e1089
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+theory_laden:
+  - "Evaluated data: each energy is the ENSDF evaluators' adopted value from one or several measurements, on the
+    energy scale of gamma-ray standards (crystal diffraction and germanium detectors)."
+  - "'Most intense' follows the listed photons per 100 decays with all decay branches of the ground state
+    pooled; where a file normalises branches separately the ranking could differ from that per decay of the
+    parent.  Isomers of the parent are left out.  Gamma rays of daughters further down a chain are not counted
+    as the parent's (the 2614 keV line belongs to 208Tl, not to 232Th)."
+  - "The answer depends on which levels the decay feeds and how they de-excite: level energies, spins, decay
+    selection rules and transition rates of two nuclei at once.  A theory that gives level energies only would
+    still have to say which transition is the strongest."
+status_quo_note: >
+  Not computed from first principles by anyone for these nuclei.  Practice is the reverse: the lines are
+  measured, evaluated and tabulated, and the tables are used to identify nuclides.  Shell-model calculations
+  with fitted effective interactions reach 100 to 200 keV for levels of nuclei near closed shells.
+era: nuclear
+era_note: "gamma-ray spectroscopy of radioactive decay (crystal spectrometers and scintillators from the 1930s to 1950s, germanium detectors from the 1960s)"
