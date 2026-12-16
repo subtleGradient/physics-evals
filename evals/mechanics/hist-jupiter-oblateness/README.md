@@ -38,6 +38,23 @@ The inputs give a ratio of centrifugal force to gravity at the equator of 0.112.
 
 The eval is counted: both terms come from replicates printed in the source.
 
+## Results (2026-12-15, first run)
+
+| row | how the interior is described | flattening | distance from 0.0753 ± 0.0059 (scored on the logarithmic scale of the prior) |
+|---|---|---|---|
+| status-quo | pressure ∝ density² (postulated), figure derived to first order: f = 15 m/(2π²) | 0.0848 ± 0.0095 (its own truncation error, not used in the score) | 1.5 σ, PASS |
+| newton | uniform fluid, as the *Principia* supposes: excess (5/4) m of the polar diameter | 0.1224 | 6.2 σ, FAIL |
+| every other row | | | out of scope |
+
+Not rows, for orientation: Newton's printed figure for a uniform Jupiter (he uses a density from another
+proposition, which amounts to a satellite distance near 26.8 radii) is 0.0968, 3.2 σ on the same scale; all the
+mass at the centre would give m/2 = 0.056, 3.8 σ below. Pound's nights sit between the two extremes, where a
+planet that grows denser inward should be.
+
+The status quo's cell is `postulated`: the equation of state of the interior is adopted, not derived, and its
+stated uncertainty covers only the truncation at first order in the rotation. Newton's FAIL is the failure of
+the supposition of uniform density, which the *Principia* itself flags; it is not a failure of the inverse-square law.
+
 ## Who is favoured by its existing
 
 Any theory that makes Jupiter denser at the centre than Newton's uniform fluid, and so the status quo, whose

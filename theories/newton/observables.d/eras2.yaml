@@ -1,0 +1,8 @@
+# The second pass over the Principia's tables (evals/mechanics/hist-jupiter-oblateness).  Owner: pk-eras2.  Additive.
+observables:
+  planet.flattening_from_rotation:
+    status: derived
+    module: modules/eras2_mechanics.py
+    from: ["inverse-square attraction", "a fluid planet of uniform density in equilibrium under gravity and centrifugal force (Principia, Book III, Prop. XIX)"]
+    approximation: first order in the ratio of centrifugal force to gravity
+    note: excess of the equatorial diameter (5/4) m of the polar one; uniform density is the Principia's stated supposition

@@ -12,3 +12,9 @@ observables:
     from: ["first law of thermodynamics", "perfect gas whose energy depends on temperature only", "adiabatic sound"]
     approximation: the gas is taken as perfect; air departs from it at the level of a few parts in a thousand
     note: J = R / (m cp (1 - 1/gamma)) with gamma = m c^2 / (R T) from the sound (Mayer's method)
+  planet.flattening_from_rotation:
+    status: postulated
+    module: modules/eras2_mechanics.py
+    from: ["Newtonian gravity and hydrostatic equilibrium in the rotating frame", "POSTULATED: pressure proportional to density squared inside a cold hydrogen planet (polytrope of index 1)"]
+    approximation: first order in the ratio of centrifugal force to gravity; the neglected terms (relative order m, a tenth for Jupiter) are the stated uncertainty
+    note: f = 15 m / (2 pi^2), m = (T_sat / T_rot)^2 / n^3; the figure is derived in the module, the equation of state is adopted, so the whole is postulated
