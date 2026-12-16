@@ -24,8 +24,8 @@ the printed angle is rounded to a second: 1.4 arcsec in quadrature.
 20, a PASS. No aberration: 14 sigma, FAIL.
 
 **Who is favoured.** Any theory in which the observer moves through whatever carries light, or in which nothing
-carries it. That such theories give about 20 seconds was known; the row `fresnel-ether-drag` (an ether at rest) passes with the same
-answer as the status quo and is named under `selected_for`. The rows that fail: `hertz-electrodynamics` (an ether carried
+carries it. That such theories give about 20 seconds was known; the row `fresnel-ether-drag` (an ether at rest) and the row `newton` (light as corpuscles, which is how
+Bradley himself explained it) pass with the same answer as the status quo and are named under `selected_for`. The rows that fail: `hertz-electrodynamics` (an ether carried
 along by matter: no aberration) and `descartes-vortex` (instantaneous light).
 
 **Weaknesses.** One number; both figures second-hand (Newton's *Opticks* for the light-time, a popular lecture of

@@ -1,0 +1,10 @@
+# Aberration of starlight (evals/electromagnetism/stellar-aberration-1729).  Owner: pk-history.  Additive; no parameters, no constants.
+observables:
+  light.annual_aberration:
+    status: postulated
+    module: modules/history_light.py
+    from: ["light as corpuscles that move at a finite speed (the hypothesis of the Opticks; also used in modules/gravity.py)", "Galilean addition of the velocity of the corpuscle and the velocity of the observer", "circular orbit: observer's speed over the speed of light = 2 pi tau / T"]
+    note: >
+      arctan(2 pi tau / T): Bradley's own explanation of 1729.  'Postulated' because Newton's mechanics does not say what
+      light is; the corpuscular hypothesis is an added assumption, as in the gravity module.  The status quo's answer
+      (arcsin of the same ratio) differs from it by a part in a hundred million.
