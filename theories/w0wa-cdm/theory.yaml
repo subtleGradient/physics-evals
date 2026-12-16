@@ -1,0 +1,88 @@
+name: w0wa-cdm
+version: "0.1"
+kind: alternative
+summary: >
+  Dynamical dark energy in the Chevallier-Polarski-Linder parametrization: flat Lambda-CDM with the
+  cosmological constant replaced by a dark energy of equation of state w(a) = w0 + wa (1 - a).  General
+  relativity on a flat homogeneous background; background only.  Two numbers more than Lambda-CDM
+  (w0, wa), fitted with Omega_m and H0 to the same counted cosmology evals by the same rule; w0 = -1,
+  wa = 0 is exactly the background of status-quo.  It is a parametrization, not a theory of what the dark
+  energy is.  Its counted cosmology cells are in sample.
+command: [python3, main.py]
+constants: [c, G, k_B, hbar, pc, T_cmb]
+parameters:
+  - name: Omega_m
+    value: 0.297
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      matter density parameter today.  Joint fit (derivations/fit_cosmology.py, output in fit_cosmology.out)
+      0.2972 +- 0.0086; with w0 = -1, wa = 0 held the same data give 0.2950, the value of theories/status-quo.
+  - name: w0
+    value: -0.88
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      equation of state of the dark energy today.  Joint fit -0.880 +- 0.041, correlated -0.71 with wa.
+      Lambda-CDM is w0 = -1.
+  - name: wa
+    value: -0.4
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      change of the equation of state with the scale factor, w(a) = w0 + wa (1 - a).  Joint fit -0.41 +- 0.22.
+      Lambda-CDM is wa = 0.  Freeing w0 and wa lowers the chi2 of the six counted evals by 8.0 for the two
+      extra numbers (117.97 to 109.95); the gain is in the supernova evals, not in DESI BAO.
+  - name: H0_km_s_mpc
+    value: 68.55
+    status: fitted
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      Hubble constant, km/s/Mpc; joint fit 68.58 +- 0.44.  As in Lambda-CDM the CMB acoustic angle ties it
+      to the shape parameters, and the Cepheid distance ladder (which alone wants about 73) is misfitted.
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: >
+      effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes
+      (arXiv:1807.06209, abstract); the same number as in theories/status-quo.
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["w(a) = w0 + wa (1 - a)", energy conservation, Friedmann equation, flatness]
+    note: shape fixed by Omega_m, w0 and wa (fitted); the absolute magnitude of a supernova is profiled by the eval
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same distances in megaparsecs, with H0 (fitted)
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["w(a) = w0 + wa (1 - a)", energy conservation, Friedmann equation, flatness]
+    note: shape fixed by Omega_m, w0 and wa (fitted); the eval profiles the scale
+  cosmo.bao_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    from: [sound horizon of the photon-baryon plasma at the drag epoch]
+    note: the ruler is computed from T_cmb, N_eff, Omega_m, H0 and the baryon density and drag redshift given by the eval; not fitted on (the eval is uncounted)
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: all four numbers fitted
+  cosmo.cmb_acoustic_scale:
+    status: fitted
+    module: modules/cosmology.py
+    note: one of the numbers the four parameters are fitted to
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from: [Robertson-Walker metric, "photon number conserved (the dark energy does not couple to light)"]
+    note: T(z) = T_cmb (1 + z), no parameter
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains
+references:
+  - "M. Chevallier and D. Polarski, Int. J. Mod. Phys. D 10, 213 (2001); E. V. Linder, Phys. Rev. Lett. 90, 091301 (2003): the parametrization (cited from memory, not on this machine)"
+  - "DESI Collaboration, DR2 results II (arXiv:2503.14738): the BAO measurements of cosmology/desi-dr2-bao and the reported preference for w0 > -1, wa < 0 (cited from memory for the claim; the data are the eval's)"
