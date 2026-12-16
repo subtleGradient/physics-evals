@@ -204,6 +204,31 @@ tabulated speed is a modelled maximum with a pressure-support correction. So thi
 tie to H(z) is in difficulty at z > 1.9 and the tie to Λ is not contradicted. A bound that is met
 confirms little. It does not remove the bit.
 
+With sizes the bound becomes a prediction
+([derivations/11_kmos3d_speeds_from_sizes.py](../derivations/11_kmos3d_speeds_from_sizes.py)). The
+survey's catalogue (Wisnioski et al. 2019, VizieR, in ~/Uploads) has effective radii; 114 of the 135
+discs match it one to one by redshift and stellar mass. Each disc is a thin exponential disc of its
+baryonic mass; the predicted number is the maximum of Freeman's curve times √ν. The matching rule and
+the decision rule (contradicted if the mean of log₁₀(v_obs/v_pred) exceeds 0.075 dex in either
+redshift bin; 0.075 dex is the paper's 0.15 dex on baryonic mass, in speed) were committed before the
+script was first run (commit c88a79d).
+
+| law | z < 1.2 (56 discs) | z > 1.9 (40 discs) | by the rule |
+|---|---|---|---|
+| visible matter only, Newton | +0.164 ± 0.018 | +0.001 ± 0.019 | contradicted |
+| this model: ν with a₀ from Λ, constant | +0.070 ± 0.012 | −0.037 ± 0.017 | not contradicted |
+| ν with a₀ = cH(z)/2π | +0.027 ± 0.012 | −0.108 ± 0.015 | contradicted |
+
+What is honest to say: of the three, the model's tie is the one the rule does not contradict, and it
+clears the rule by 0.005 dex in the first bin. Its residual changes by 0.107 ± 0.021 dex between the
+bins; the rule did not ask about a trend, and a constant a₀ does not produce one (gas masses from
+scaling relations and sizes measured at different rest wavelengths could). A thick disc lowers the
+peak speed by a few per cent and would take the first bin across the allowance; a bulge does the
+opposite. The table has no errors on the speeds. It is one check, not blind (the table was known
+here), not scored, and it does not remove the bit. As an eval, with its error model argued by someone
+else, it would be the first place where this row's answer could differ from `mond`'s by more than a
+zero point and from a halo model's in kind.
+
 ### Can P6 give one function with no choice?
 
 No. P1 to P5 and the statement above constrain ν at its two ends and not in between. At high
@@ -274,3 +299,4 @@ the status quo's or a published row's answer**). The last number is the one to w
 | (no knob) a check of the Λ tie on a table the script that made the choice did not read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
 | the condensate form P(X) of P5: removed (the reviewer's objection: a pressureless fluid has no static equilibrium, so P5 contradicted P6) | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | no cell changes: no cell used P(X). derivations/09: the condensate's halos end inside 82 kpc and fail `galaxies/kids-lensing-rar` (χ²/dof 5.67 against 1.54); random motions of σ = v_f/√2 can hold P6's profile (w ≈ 10⁻⁷) and are not derived. P5 is now cold dark matter by another name. Wording of the KMOS3D check corrected: the table was known here since the first session. |
 | (no knob) run with probes; reasons for three more evals; a form without a choice looked at and rejected | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | probes flag the NIST cell `insensitive` (the bound does not depend on the inputs) and the GHZ cell `lookup-like`; both are FAILs. `./pe scan` finds no scored number in the row's files. derivations/10: the thermal form g(1 − e^(−g/a₀)) = g_N fits worse (5.15 against 4.74) and is not a derivation. |
+| (no knob) the Λ tie as a prediction with sizes, rule committed before the run | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/11, 114 KMOS3D discs: mean log₁₀(v_obs/v_pred) +0.070 ± 0.012 (z < 1.2) and −0.037 ± 0.017 (z > 1.9) against an allowance of 0.075: not contradicted, by 0.005 dex. Visible matter alone (+0.164) and a₀ = cH(z)/2π (−0.108) are contradicted. A redshift trend of 0.107 ± 0.021 dex in the residual is unexplained. Not scored. |

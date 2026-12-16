@@ -43,13 +43,15 @@ claims:
       speed of galaxies (derivations/07).  MOND has no such budget and a halo model has its own profile.
       Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
     - >
-      a0 is made of Lambda and does not change with redshift: far outside a galaxy of any redshift the
-      circular speed tends to (G M_bar a0)^(1/4) with today's a0, and no disc rotates more slowly at its
-      fastest.  Checked as a bound on the 135 KMOS3D discs at redshift 0.6 to 2.5 that are on this machine
-      (derivations/08): not violated (5 below, none by more than twice the mass error), where
-      a0 = c H(z)/2 pi is (11 of 46 at z > 1.9).  A bound that is met confirms little.  Decided by rotation
-      curves or lensing of distant galaxies that reach the flat part, or by the sizes of the KMOS3D discs
-      (then each speed is a prediction).
+      a0 is made of Lambda and does not change with redshift: a distant disc's speed follows from its
+      visible mass and size with today's a0.  Checked twice on the KMOS3D discs (z = 0.6 to 2.5) that are
+      on this machine, neither check blind or scored.  As a bound without sizes (derivations/08): met.
+      As a prediction with sizes, by a rule committed before the run (derivations/11; 114 discs): mean
+      log10(v_obs/v_pred) = +0.070 +- 0.012 at z < 1.2 and -0.037 +- 0.017 at z > 1.9 against an
+      allowance of 0.075: not contradicted, by 0.005 dex in one bin, where visible matter alone (+0.164)
+      and a0 = c H(z)/2 pi (-0.108 at z > 1.9) are.  The residual changes with redshift by 0.107 +- 0.021
+      dex, which a constant a0 does not explain.  Decided by rotation curves that reach the flat part at
+      z > 1, with measured gas masses, scored as an eval.
     - >
       In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1
       to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07).  Decided by mass
