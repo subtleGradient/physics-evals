@@ -48,10 +48,13 @@ class ThirdRound(second.Staged):
             letters += "abcdefghijklmnopqrstuvwxyz"[digit]
         names = [letters[i:i + 24] for i in range(0, len(letters), 24)]
         by_name = self.make("bynames", {"main.py": STUB}, parameters=[{"name": name, "value": 1, "status": "postulated"} for name in names])
-        by_value = self.make("byvalues", {"main.py": STUB}, parameters=[{"name": "t%d" % k, "value": value, "status": "postulated"} for k, value in enumerate(TABLE)])
-        a, b = complexity.description(by_name), complexity.description(by_value)
-        self.assertGreaterEqual(a["description_bits"], 0.8 * b["description_bits"],
-                                f"the same 240 digits: description {a['description_bits']:.0f} bits with the table in {len(names)} names, {b['description_bits']:.0f} with it in values")
+        bare = self.make("bare", {"main.py": STUB})
+        told = 40 * 5 * 3.3219                                              # forty numbers of five significant digits
+        extra = complexity.description(by_name)["description_bits"] - complexity.description(bare)["description_bits"]
+        # (First written as a comparison with the same table in forty parameter values; after the repair of 21:27 PST
+        # the names t0 ... t39 of that row are charged too, so the fair yardstick is what the table carries.)
+        self.assertGreaterEqual(extra, 0.8 * told,
+                                f"the table in {len(names)} names adds {extra:.0f} bits to the description; it carries {told:.0f}")
 
 
 if __name__ == "__main__":

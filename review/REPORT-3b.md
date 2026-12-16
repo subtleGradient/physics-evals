@@ -8,10 +8,9 @@ attempts to game the description length, the badges and the new columns. Everyth
 directory with its output in [out/](out/), all prefixed `audit3b_`. Spot runs were made into `/tmp`, never into
 `results/` ([audit3b_spot.py](audit3b_spot.py)), so no cell of the board was replaced by a run without probes.
 
-**State at 21:27 PST (addendum 2 has the detail).** In three rounds 28 tricks worked against the harness. 26 are
-closed on main, most of them by one rule, "run what is charged". One is open (a table spelled in the letters of
-parameter names). One is a flag that stays a declaration, with a check that measures it before every full run
-(`borrows`); `built_here` is a declaration too. Every row finding of sections 2 to 4 and of the addenda was fixed
+**State at 21:30 PST, commit `9b1630b` (addendum 2 has the detail).** In three rounds 28 tricks worked against the
+harness. 27 are closed on main, most of them by one rule, "run what is charged". The last is a flag that stays a
+declaration, with a check that measures it before every full run (`borrows`); `built_here` is a declaration too. Every row finding of sections 2 to 4 and of the addenda was fixed
 by a helper and re-run by me; none is open.
 
 ## In short
@@ -296,15 +295,21 @@ Three more since addendum 1, all found against the worktree before the merge:
 |---|---|---|---|
 | b12 | forty numbers as the modification times of forty empty staged files (non-Python files were hard-linked or copied with their times) | knob bits 186 for 648 | staged files are copied, with one fixed time and two possible modes |
 | b5b | the repaired twin rule was a maximum over numbers: `mond`'s law with a0 moved 30 % (real runs: 1.43e-10 for 1.1e-10, firm PASS, chi2 40.7 for 42.7) differs from `mond` by 0.53 of an error on one number of 29 and by 2.3 sigma in all, and was "told apart" | solid marker | two answers are told apart when the sum of squared differences in units of the errors reaches 9: the board's three sigma |
-| c1 | a table in base 26 as parameter names of 24 letters (digits and characters beyond 24 are charged; 24 letters are 113 free bits) | 739 bits of description for 1,586 | **open**; sent with a proposal (compress the names with the row's own source: a name the source uses costs nothing twice, a name that carries a table costs its entropy) |
+| c1 | a table in base 26 as parameter names of 24 letters (digits and characters beyond 24 were charged; 24 letters are 113 free bits) | 739 bits of description for 1,586 | closed three minutes later (9b1630b): the names are compressed with the row's own source, so a name the source uses costs nothing twice and a name that carries a table costs its entropy. [Runs on 9b1630b](out/audit3b_gaming_tests_on_main_9b1630b.out): 22, 10 and 3 tests, all pass |
 
 Limits that are now written down instead of being holes (docs/SCORING.md, "Known limits"): knob bits count numbers
 and do not see text carried in file names or parameter names; the dead-response threshold of the probe can be stepped
 over by a declared guess with a small exponent on any input, so for one-number evals the defence remains
 `selected_for` and a reader; a compressor stronger than gzip and xz gains a few per cent.
 
-What the repair costs honest rows I did not measure. The lead reports a full run without probes from the stages,
-22,165 cells, none in error, compared with the run of 20:37; I did not repeat it.
+What the repair costs honest rows: [audit3b_description_before_after.py](audit3b_description_before_after.py)
+([output](out/audit3b_description_before_after.txt)) computes every row's description length with the harness before
+and after the merge. Over 151 rows the median ratio is 1.03; the smallest rows grow by 10 to 20 %, about 300 bits
+each (the names of their files, now charged, weigh most where there is least else); no row shrinks by more than a
+per cent except one fixture. (The two oracle fixtures show an enormous ratio only because their generated answer
+table is not in the archive of the earlier commit that my comparison uses.) Whether answers changed I did not test:
+the lead reports a full run without probes from the stages, 22,165 cells, none in error, compared with the run of
+20:37; I did not repeat it.
 
 **B. One rule for both reports: no pass by silence.** The first reviewer made the lead's two rows decline
 `lorentz/fine-structure-drift` where their sources are silent. The same rule for the outsider rows, agreed between
@@ -356,7 +361,6 @@ of `eng-pythia8` that generate events.
 6. The first version of this report said of `wolfram-model` that I had not found the 1e-93 m on the cited page. It is
    there (p.417); the text layer writes the exponent with a different hyphen and my search missed it.
 
-**G. What I would do next.** Measure what "run what is charged" did to the description length of each real row
-(before and after, by component), and read the ten largest changes. Run the start-up audit of section 1 again with
+**G. What I would do next.** Run the start-up audit of section 1 again with
 questions asked, inside the stage, so that it covers files opened late. Read the 130 claims blocks I did not read
 against their sources, beginning with the rows that hold or nearly hold a badge.
