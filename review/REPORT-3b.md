@@ -8,6 +8,12 @@ attempts to game the description length, the badges and the new columns. Everyth
 directory with its output in [out/](out/), all prefixed `audit3b_`. Spot runs were made into `/tmp`, never into
 `results/` ([audit3b_spot.py](audit3b_spot.py)), so no cell of the board was replaced by a run without probes.
 
+**State at 21:27 PST (addendum 2 has the detail).** In three rounds 28 tricks worked against the harness. 26 are
+closed on main, most of them by one rule, "run what is charged". One is open (a table spelled in the letters of
+parameter names). One is a flag that stays a declaration, with a check that measures it before every full run
+(`borrows`); `built_here` is a declaration too. Every row finding of sections 2 to 4 and of the addenda was fixed
+by a helper and re-run by me; none is open.
+
 ## In short
 
 - **The description length could be lowered at will, and so could the knob bits under it.** Eleven ways, each
@@ -202,7 +208,7 @@ Findings:
   `scoreboard.json` that the page draws (badges, eras, cross-sector counts), on a board I built into `/tmp`.
 - Whether the 133 claims blocks I did not read match their sources.
 
-## 6. Open
+## 6. Open (as of the first version; see the state at the top and addendum 2)
 
 - The eighteen tests, until the staging rule is merged and I have attacked it (addendum to follow).
 - `timescape`'s fit; the two missing dark-matter entries; `eng-camb`'s flag; the two badges; the sectors of
@@ -272,3 +278,85 @@ it before a full run. `built_here` is declared. A stronger compressor than the t
 few per cent. The twin rule decides by this eval's errors, so a row built here keeps a pass wherever a published
 row exists that the data can tell it from, however the row came by its law; that is a statement about the data,
 and the README of such a row has to say where the law came from.
+
+## Addendum 2 (written 21:27 PST, read at commit `a5b9e6d`; the repair is merged as `fe0cc24`)
+
+**A. The harness on main.** [out/audit3b_gaming_tests_on_main_fe0cc24.out](out/audit3b_gaming_tests_on_main_fe0cc24.out):
+
+- the lead's `tests/test_gaming.py` (my tests adapted to "the cheat does not run, or is charged"): 21 tests, all pass;
+- my second round, fixtures regenerated on main: 10 of 10 pass, including b5b (below);
+- my first round, file unchanged: 11 pass; tricks 1, 4, 5 and 13 end in an error because the cheat row no longer
+  starts, which is the repair; 7 and 10 compared numbers the repaired harness no longer produces and are restated in
+  [out/audit3b_gaming_tests_3.py](out/audit3b_gaming_tests_3.py), where both pass; 14 fails by design (the flag is
+  declared; the check that measures it runs before every full run).
+
+Three more since addendum 1, all found against the worktree before the merge:
+
+| | trick | result | now |
+|---|---|---|---|
+| b12 | forty numbers as the modification times of forty empty staged files (non-Python files were hard-linked or copied with their times) | knob bits 186 for 648 | staged files are copied, with one fixed time and two possible modes |
+| b5b | the repaired twin rule was a maximum over numbers: `mond`'s law with a0 moved 30 % (real runs: 1.43e-10 for 1.1e-10, firm PASS, chi2 40.7 for 42.7) differs from `mond` by 0.53 of an error on one number of 29 and by 2.3 sigma in all, and was "told apart" | solid marker | two answers are told apart when the sum of squared differences in units of the errors reaches 9: the board's three sigma |
+| c1 | a table in base 26 as parameter names of 24 letters (digits and characters beyond 24 are charged; 24 letters are 113 free bits) | 739 bits of description for 1,586 | **open**; sent with a proposal (compress the names with the row's own source: a name the source uses costs nothing twice, a name that carries a table costs its entropy) |
+
+Limits that are now written down instead of being holes (docs/SCORING.md, "Known limits"): knob bits count numbers
+and do not see text carried in file names or parameter names; the dead-response threshold of the probe can be stepped
+over by a declared guess with a small exponent on any input, so for one-number evals the defence remains
+`selected_for` and a reader; a compressor stronger than gzip and xz gains a few per cent.
+
+What the repair costs honest rows I did not measure. The lead reports a full run without probes from the stages,
+22,165 cells, none in error, compared with the run of 20:37; I did not repeat it.
+
+**B. One rule for both reports: no pass by silence.** The first reviewer made the lead's two rows decline
+`lorentz/fine-structure-drift` where their sources are silent. The same rule for the outsider rows, agreed between
+us: a row may take general relativity's answer where its source claims that limit in print; where the source is
+silent, or the row has an ingredient that breaks the limit, it declines, or the cell is `stated: false`. Applied
+(83ed41b): `swampland-quintessence`, whose one ingredient is a light rolling scalar and whose paper does not say
+whether it couples to light, declines the drift of alpha, and its 23 other borrowed cells carry `stated: false`.
+`causal-sets`, `einstein-cartan` and `wolfram-model` keep the borrowed zero (Surya p.25; torsion vanishes in
+vacuum; Gorard's abstract); `causal-dynamical-triangulations` already declined on the review's own sentence about
+its foliation; `string-theory` keeps it on the premise its row states (massive moduli).
+
+**C. Rows that escaped an eval by not being asked.** The lead's two rows take the Saturn quadrupole and the wide
+binaries as FAILs, at the first reviewer's insistence. Published rows of the same family had no cell there. Two
+scripts find such cases ([audit3b_selected_for_unanswered.py](audit3b_selected_for_unanswered.py),
+[audit3b_untested_but_on_the_board.py](audit3b_untested_but_on_the_board.py)). Fixed by fixer-2, expectation
+committed before each run, and re-run by me:
+
+| row | eval | before | now (my spot run) |
+|---|---|---|---|
+| `mond-simple-mu` | `dynamics/saturn-external-field-quadrupole` (counted) | no cell | FAIL 8.1 sigma, borrows `mond`'s integral |
+| `mond-simple-mu` | wide binaries (two reductions, uncounted) | no cell | FAIL 15.7 sigma; PASS 1.2 sigma |
+| `teves` | the same three | no cell | FAIL 8.4, FAIL 13.8, TENSION 3.5; `mond`'s values as a stated lower bound, flagged approximate and borrowed |
+| `quantized-inertia` | wide binaries | no cell, while its claims block named Gaia wide binaries as the deciding test | FAIL 125 and 17.8 sigma, by its authors' printed Eq. 13 (arXiv:1908.01434, pp.3 to 5, read by me): +1.156 dex for a measured -0.0035 +- 0.0093; +0.10 and +0.47 for 0.048 +- 0.010 and 0.154 +- 0.018 |
+| `newton` | wide binaries | no cell | PASS 0.4 sigma; FAIL 9.4 sigma |
+| `eds` | supernova time dilation, spectral ageing, Tolman | no cell | PASS 0.2, 0.2; PASS at 3.0 sigma, marginal |
+| `sm-lowest-order` | `particle/three-jet-rate-energy` | not implemented | PASS chi2/dof 2.60, flagged approximate as the status quo's cell is |
+
+The wide-binary evals are uncounted because the two reductions of the same catalogue disagree; nothing here says
+which is right.
+
+**D. Two badges, and one more.** "Easiest to explain at a cocktail party" and "biggest IOU" (tests 17, 18) are
+repaired in `ledger.py`. "Most real-world sci-fi" went to `geometric-unity` by one point, and the point was an
+ingredient its critics argue it needs and its author does not claim; the entry is now a note (d3c4a81). The row is
+known on this machine only through that critique.
+
+**E. The engineering table.** Beyond the three findings, I re-ran the cells of docs/ENGINEERING.md for
+`eng-rebound`, `eng-reboundx`, `eng-pymunk`, `eng-mujoco`, `eng-coolprop`, `eng-iapws97`, `eng-thermo-pr`, `eng-xraylib`, `eng-qutip`, `eng-pypde`
+and three cells of `eng-pythia8` (31 cells). Every verdict and every chi2 per degree of freedom printed in the table
+is what I get (0.73, 0.08, 1.15, 0.00003, 0.92, 0.53, 1.40, and so on). Not re-run: `eng-pyscf` and the two cells
+of `eng-pythia8` that generate events.
+
+**F. My own errors, continued.**
+
+5. I told fixer-2 that Hees et al. (arXiv:1510.01369) print the quadrupole for the simple interpolating function in
+   their Table 2 and that it fails harder than `mond`'s. I had not opened the table; I had passed on another
+   reviewer's sentence as if I had read it. fixer-2 read the page: no such row (I have read it since: p.8 lists
+   nu_2 to nu_8 and two other families). The computed value is below `mond`'s, 8.1 sigma against 8.4. The
+   expectation committed before the run was therefore wrong, and the row's README keeps it next to the result.
+6. The first version of this report said of `wolfram-model` that I had not found the 1e-93 m on the cited page. It is
+   there (p.417); the text layer writes the exponent with a different hyphen and my search missed it.
+
+**G. What I would do next.** Measure what "run what is charged" did to the description length of each real row
+(before and after, by component), and read the ten largest changes. Run the start-up audit of section 1 again with
+questions asked, inside the stage, so that it covers files opened late. Read the 130 claims blocks I did not read
+against their sources, beginning with the rows that hold or nearly hold a badge.
