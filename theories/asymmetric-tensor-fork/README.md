@@ -683,7 +683,7 @@ From the last run with probes **of version 0.1** (the original's numbers are fro
 | of which: the author's K = 4200.4 Mpc | 16.6 | 16.6 |
 | of which: literals in the code | 23.3 | 13.3 (the 5/16 and 3/16 of the helium closure) |
 | of which: the label of the fitted form of F1 | 0 | 6 |
-| of which: declared charges (form of F1 10, the 1/(2π) 3, choice of F6 2) | 0 | 15 |
+| of which: declared charges (form of F1 10, the 1/(2π) 3, choice of F6 2; since then 1 for the choice between the two printed dynamics and 1 for the field equation that completes F1, 17 in all) | 0 | 15 |
 | of which: literals in borrowed modules | 0 | 0 |
 | numbers fitted at run time (fit-rank probe) | 0 | 0 |
 | bits of the measurements reproduced | 9065 | 10400 |
@@ -732,6 +732,24 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | The printed fourth-order equation near a collapsed body has no horizon and no light ring (Result 6); recorded next to the shadow cell, which carries the other printed statement | none | |
 | What source the printed cosmological metric needs under the author's eq. 32 (Result 5); the vacuum term Λ = 2/R_h² declared under `unseen` with share 0.67 | none | |
 
+Changes of the evening of 15 December (after 20:00 PST), while new evals were landing. "Before" is the board of
+20:00 for cells that existed then.
+
+| change | cells | before → after |
+|---|---|---|
+| `galaxy.tully_fisher` answers at a named radius by the galaxy law (reviewer's ruling: one observable, one rule); written before the KMOS3D eval was in the tree, its number seen by accident before the commit | galaxies/kmos3d-peak-speed (counted, selected) | (new eval) → TENSION, χ²/dof 2.38 |
+| | galaxies/sparc-btfr, lensing-btfr, lensing-circular-velocity (not counted) | PASS marginal → PASS in-sample (F1's, not the model's); FAIL 4.41 → TENSION 3.34; FAIL 4.97 → FAIL 4.31. A change after the data for these three |
+| **Import, declared and charged 1 bit**: for a system inside a galaxy's field F1 is completed to the field equation of quasi-linear MOND (reviewer's ruling, after I reported that the literal reading gives the planets a uniform acceleration relative to the Sun) | dynamics/saturn-external-field-quadrupole (counted) | (new eval) → **FAIL** 8.4σ; the author's printed zones would pass |
+| | galaxies/wide-binaries-chae2023, -banik2024 (not counted) | (new evals) → TENSION 3.4σ, FAIL 13.8σ |
+| The scalar wave again | dynamics/pulsar-white-dwarf-orbital-decay (counted) | (new eval) → **FAIL** 7.5σ |
+| The consequence of F6 for surface brightness, (1+z)⁴ (r_opt/r_true)² | cosmology/tolman-surface-brightness (not counted) | (new eval) → PASS 2.5σ, not distinguished from (1+z)⁴ |
+| The printed fourth-order equation at laboratory ranges | gravity/short-range-inverse-square (counted) | (new eval) → PASS (Newton's answer in the tested window) |
+| Twins by kept or printed statements | cosmology/supernova-time-dilation, supernova-spectral-aging, lorentz/vacuum-dispersion-lhaaso, dynamics/gw-graviton-mass, electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 | (new evals) → PASS |
+| Implied twins, inferences from silence | lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | (new evals) → PASS |
+| Declined with the reason | the atom gravimeter, the FIRAS spectrum, primordial helium, proton decay, the ultraviolet surface brightness, the refractivity of gases and noble liquids (4), two atomic evals of sodium and the lithium-like ions, the muonic Lamb shift (2), photon antibunching and two-photon interference | (new evals) → out of scope |
+| 29 observables of older evals that the row had never declared are declined in words ([modules/scope.py](modules/scope.py)) | particle, matter, early universe, two nuclear, α, the mass ratio | empty cells → out of scope; no verdict changes |
+| Tables and a negative derivation, no cell: the printed plateau law in place of F1 ([yield_law_readings](derivations/yield_law_readings.out)); Result 8 ([two bodies](derivations/two_bodies_post_newtonian.out)) | none | |
+
 What was found while doing it (details above): the author's field equation contains no electromagnetism; his
 printed symmetric part cannot radiate under it; his scalar wave radiates a sixth of Einstein's power; the
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
@@ -742,8 +760,10 @@ probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
   the distance ladder; K was fitted by the author to those data, so it is in-sample and could not have failed.)
-- **Firm passes that are imported: 0** in this row (in 0.1: six borrowed counted cells, the polarization
-  answer and the frame-dragging rate; they are in the plus-gr row).
+- **Firm passes that are imported: 0 counted** in this row (in 0.1: six borrowed counted cells, the polarization
+  answer and the frame-dragging rate; they are in the plus-gr row). The two imports from the MOND literature fill
+  two marginal counted passes (rotation curves, the lensing relation), one counted FAIL (Saturn) and one uncounted
+  firm pass (sparc-btfr, which is McGaugh's function on the galaxies it was fitted to).
 - **Evals where the model's own answer fails: 13**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
   ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
   tests and the GHZ test (the last six are new in 0.2), Cassini's bound on the quadrupole that the Galaxy's
