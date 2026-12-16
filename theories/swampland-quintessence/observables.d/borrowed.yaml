@@ -20,9 +20,10 @@ observables:
     from:
     - 'Einstein''s vacuum field equations: Schwarzschild metric'
     - test bodies on timelike geodesics
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      apsidal angle of the bound geodesic, exact; 6 pi GM / (c^2 a (1 - e^2)) per orbit at first order'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): apsidal angle of the bound geodesic, exact; 6 pi GM / (c^2 a (1 - e^2))
+      per orbit at first order'
   light.deflection:
     status: postulated
     module: modules/borrowed.py
@@ -30,9 +31,10 @@ observables:
     from:
     - Schwarzschild metric
     - light on null geodesics
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      (1 + cos psi)/sin psi times 2GM/(c^2 R) at first order; 1.75 arcsec at the solar limb'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): (1 + cos psi)/sin psi times 2GM/(c^2 R) at first order; 1.75 arcsec
+      at the solar limb'
   light.shapiro_delay:
     status: postulated
     module: modules/borrowed.py
@@ -40,9 +42,10 @@ observables:
     from:
     - Schwarzschild metric
     - light on null geodesics
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      8 GM/c^3 ln(b_far/b_near) for the round trip at first order; second-order terms included'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): 8 GM/c^3 ln(b_far/b_near) for the round trip at first order; second-order
+      terms included'
   clock.gravitational_redshift:
     status: postulated
     module: modules/borrowed.py
@@ -50,9 +53,9 @@ observables:
     from:
     - Schwarzschild metric
     - ideal clocks read proper time
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      sqrt(g_tt(upper)/g_tt(lower)) - 1'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): sqrt(g_tt(upper)/g_tt(lower)) - 1'
   gyro.precession:
     status: postulated
     module: modules/borrowed.py
@@ -60,11 +63,11 @@ observables:
     from:
     - Schwarzschild metric, parallel transport of the spin (geodetic case)
     - linearized field of a rotating body, Lense-Thirring (frame-dragging case)
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      Geodetic: 2 pi [1 - sqrt(1 - 3GM/(r c^2))] per orbit. Frame dragging: GM j cos(delta) / (2 c^2 r^3) for a polar orbit,
-      first order in the angular momentum. The body is treated as a sphere; the oblateness of the Earth changes the geodetic
-      rate at the 1e-3 level (see the eval).'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): Geodetic: 2 pi [1 - sqrt(1 - 3GM/(r c^2))] per orbit. Frame dragging:
+      GM j cos(delta) / (2 c^2 r^3) for a polar orbit, first order in the angular momentum. The body is treated as a sphere;
+      the oblateness of the Earth changes the geodetic rate at the 1e-3 level (see the eval).'
   bh.shadow_diameter:
     status: postulated
     module: modules/borrowed.py
@@ -72,28 +75,29 @@ observables:
     from:
     - Schwarzschild metric
     - light on null geodesics
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general relativity''s;
-      the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/gravity.py):
-      2 sqrt(27) GM/(c^2 D) for a hole that does not rotate. Rotation (the Kerr metric) makes the shadow smaller by up to
-      7.5% depending on spin and viewing angle; it is not computed here, and the eval carries that spread in its error.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      outside a body is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged
+      from theories/status-quo (modules/gravity.py): 2 sqrt(27) GM/(c^2 D) for a hole that does not rotate. Rotation (the
+      Kerr metric) makes the shadow smaller by up to 7.5% depending on spin and viewing angle; it is not computed here,
+      and the eval carries that spread in its error.'
   gw.speed:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows'
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): zero,
-      at every frequency'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): zero, at every frequency'
   gw.potential_delay:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - 'geometric optics of gravitational waves: null geodesics of the background metric'
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): zero;
-      both signals suffer the same Shapiro delay'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): zero; both signals suffer the same Shapiro delay'
   binary.orbital_decay:
     status: postulated
     module: modules/borrowed.py
@@ -101,10 +105,10 @@ observables:
     from:
     - 'first post-Newtonian two-body problem: masses from the periastron advance and the Einstein delay or the Shapiro shape'
     - Einstein's quadrupole formula, averaged over the Kepler orbit by Fourier series
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): Leading
-      order on both counts. The second post-Newtonian and spin-orbit parts of the advance and the next order of the radiation
-      reaction, each about 2k = 2e-5 of the answer, are returned as sigma.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): Leading order on both counts. The second post-Newtonian and spin-orbit parts of the advance
+      and the next order of the radiation reaction, each about 2k = 2e-5 of the answer, are returned as sigma.'
   binary.post_keplerian:
     status: postulated
     module: modules/borrowed.py
@@ -112,9 +116,9 @@ observables:
     from:
     - Kepler's third law for the masses
     - first post-Newtonian timing formula (Damour & Deruelle)
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): periastron
-      advance, Einstein delay and Shapiro range of a binary; truncation stated as sigma'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): periastron advance, Einstein delay and Shapiro range of a binary; truncation stated as sigma'
   freefall.self_gravity:
     status: postulated
     module: modules/borrowed.py
@@ -122,17 +126,19 @@ observables:
     from:
     - 'post-Newtonian N-body equations of general relativity: bodies enter through their total masses only (eta = 4 beta
       - gamma - 3 = 0)'
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): zero;
-      the response to the handle is the standard parametrization (weight of gravitational self-energy), not a prediction'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): zero; the response to the handle is the standard parametrization (weight of gravitational self-energy),
+      not a prediction'
   gravity.constant_drift:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - G is a constant of Einstein's field equations
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): zero'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): zero'
   gravity.preferred_frame:
     status: postulated
     module: modules/borrowed.py
@@ -140,9 +146,10 @@ observables:
     from:
     - no prior geometry and no field besides the metric
     - the field of a moving body is the Lorentz transform of the static field
-    note: 'Postulated - the field is assumed not to couple to matter, so that gravity is general relativity''s; the paper
-      (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo (modules/dynamics.py): alpha_1
-      = alpha_2 = xi = 0; alpha_2 = 1/r^2 - 1 if the gravitational field had its own limiting speed r c'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter, so that gravity
+      is general relativity''s; the paper (1806.08362) does not discuss the coupling.  borrowed unchanged from theories/status-quo
+      (modules/dynamics.py): alpha_1 = alpha_2 = xi = 0; alpha_2 = 1/r^2 - 1 if the gravitational field had its own limiting
+      speed r c'
   lorentz.light_speed_anisotropy:
     status: postulated
     module: modules/borrowed.py
@@ -150,55 +157,59 @@ observables:
     from:
     - Lorentz invariance of matter and of light with one invariant speed
     - round-trip times in the rest frame (docstring)
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): Zero. Computed for a general ratio r of the limiting speed of matter
-      to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); relativity is r = 1.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. Computed for a general ratio
+      r of the limiting speed of matter to the speed of light: q - q^2 with q^2 = (1 - b^2)/(1 - b^2/r^2); relativity is
+      r = 1.'
   lorentz.electron_kinetic_anisotropy:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of the electron and of Maxwell's equations with one invariant speed
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): Zero. For general r, 1/q^2 - 1 (anisotropic Coulomb field in the electron''s
-      coordinates).'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero. For general r, 1/q^2 - 1
+      (anisotropic Coulomb field in the electron''s coordinates).'
   lorentz.doppler_two_laser_resonance:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - relativistic Doppler shift
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p, independent of the speed.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p, independent
+      of the speed.'
   lorentz.photon_time_of_flight:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - Lorentz invariance of the vacuum; massless photon
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): Zero lag at every energy. The plasma of the intergalactic medium delays
-      low energies by an amount some thirty orders of magnitude below the data; it is not computed.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero lag at every energy. The plasma
+      of the intergalactic medium delays low energies by an amount some thirty orders of magnitude below the data; it is
+      not computed.'
   freefall.eotvos_parameter:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - 'Einstein equivalence principle: all matter couples to one metric'
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): Zero by the founding assumption of general relativity, not by calculation.
-      The response to the handle is the standard parametrization (weight of binding energy), not a prediction.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero by the founding assumption
+      of general relativity, not by calculation. The response to the handle is the standard parametrization (weight of binding
+      energy), not a prediction.'
   gw.polarization_content:
     status: postulated
     module: modules/borrowed.py
     borrows: status-quo
     from:
     - linearized Einstein equations in transverse-traceless gauge
-    note: 'Postulated - the field is assumed not to couple to matter. A field this light that did couple with gravitational
-      strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.  borrowed unchanged
-      from theories/status-quo (modules/lorentz.py): Tensor modes only.'
+    note: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter. A field this light
+      that did couple with gravitational strength would violate the universality of free fall; the paper (1806.08362) does
+      not discuss it.  borrowed unchanged from theories/status-quo (modules/lorentz.py): Tensor modes only.'

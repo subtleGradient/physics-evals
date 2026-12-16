@@ -6,6 +6,11 @@ about dark energy.  The row `string-theory` (not touched) answers the board with
 and a fitted cosmological constant.  This paper, from inside the same programme, says a positive
 cosmological constant cannot exist.  That is a prediction that differs, so it is a row of its own.
 
+**The numbers first.**  With the slope of the potential left free, the board's counted cosmology
+evals prefer 0.77 (chi2 110.70, against 117.97 for a cosmological constant: Delta chi2 = -7.3 for one
+extra number).  Out of sample, the row **fails** `cosmology/desi-dr2-bao-absolute` at 6.1 sigma
+(chi2 69 on 13).  The row itself is scored at slope 1, postulated, where its in-sample chi2 is 115.29.
+
 ## What is claimed, with pages
 
 - `|grad V| >= c V`, "a swampland criterion in any low energy theory of a consistent quantum theory

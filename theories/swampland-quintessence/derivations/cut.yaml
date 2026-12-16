@@ -4,7 +4,7 @@ take:
   module: modules/gravity.py
   fragments: [gravity]
   status: postulated
-  basis: Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter, so that gravity outside a body is general
     relativity's; the paper (1806.08362) does not discuss the coupling.
 - lender: status-quo
   module: modules/dynamics.py
@@ -12,13 +12,13 @@ take:
   exclude: [orbit.anomalous_acceleration]
   constants: [c, day, julian_year]
   status: postulated
-  basis: Postulated - the field is assumed not to couple to matter, so that gravity is general relativity's; the paper
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter, so that gravity is general relativity's; the paper
     (1806.08362) does not discuss the coupling.
 - lender: status-quo
   module: modules/lorentz.py
   fragments: [lorentz]
   status: postulated
-  basis: Postulated - the field is assumed not to couple to matter.  A field this light that did couple with
+  basis: Postulated - our assumption, not the paper's - the field is assumed not to couple to matter.  A field this light that did couple with
     gravitational strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.
 observable_reasons:
   cosmo.dark_energy_density: >
