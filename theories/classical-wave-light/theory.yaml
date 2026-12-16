@@ -34,6 +34,11 @@ observables:
       photoelectric energy (resonant atoms that store energy were also proposed); this is the simplest
       consequence of W1 and W2 and was worked out here, hence stated: false.  What every classical version
       shares, and what fails, is that the energy follows the irradiance and has no term linear in frequency.
+  photon.pulse_train_interference:
+    status: derived
+    module: modules/coincidences.py
+    from: ["W1 light is a continuous wave; detectors respond to intensity, coincidences to the product of two intensities"]
+    note: at least one half of the far coincidences remain at zero delay (a wave divides at every beam splitter) and the peaks at one period are not lowered; answered at the bound, which does not use the reference
 references:
   - "A. H. Compton, Phys. Rev. 21, 483 (1923), pp. 483-485: the classical (Thomson) theory of scattering and where it fails (owner's Uploads/13_archive-org-original-classic-papers)"
   - "R. A. Millikan, Phys. Rev. 7, 355 (1916): the test of Einstein's equation against the classical expectation (same folder)"

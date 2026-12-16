@@ -1,0 +1,14 @@
+# Quantum pack, evals built on upload folder 17 (Zenodo records): evals/quantum/hom-quantum-dot.  Owner: pk-zenodo.
+# No constants and no parameters: the light and the apparatus are inputs of each question.
+observables:
+  photon.pulse_train_interference:
+    status: derived
+    module: modules/zenodo_quantum.py
+    from: ["quantised electromagnetic field", "coincidence rate = normally ordered average of a product of intensities (Glauber)",
+           "a beam splitter mixes its two input modes unitarily"]
+    note: >
+      Zero-delay fraction (1 - 2u) G(0) + 2u G(1) (1 - M) and one-period fraction (1 - 2u) G(1) + u [G(0) + G(2)]
+      for an interferometer with a one-period delay; G(m) are the coincidence fractions of the light behind a
+      single beam splitter (inputs), the arms' balance u and the overlap M of successive photons are taken from
+      the reference measurement of the same apparatus (inputs).  Nothing is fitted to the target.  The quantum
+      content is that G(0) may be below 1; the formula is otherwise the classical one.

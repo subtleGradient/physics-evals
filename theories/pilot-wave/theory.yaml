@@ -20,7 +20,7 @@ stances:
   entanglement: {value: real-nonlocal-correlations, because: "the guidance equation makes one particle's velocity depend on the configuration of the others through the entangled wave function (Bohm 1952, part II)"}
   determinism: {value: deterministic, because: "positions and wave function evolve by deterministic equations; probability is ignorance of the initial positions"}
 borrows:
-  status-quo: [modules/quantum_foundations.py]
+  status-quo: [modules/quantum_foundations.py, modules/zenodo_quantum.py]
 observables:
   bell.chsh:
     status: postulated
@@ -57,6 +57,13 @@ observables:
     same_physics_as: status-quo
     from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  photon.pulse_train_interference:
+    status: postulated
+    module: modules/borrowed_zenodo.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/zenodo_quantum.py); the row adds no number
 references:
   - "D. Bohm, Phys. Rev. 85, 166 and 180 (1952); L. de Broglie, Solvay Congress 1927 (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

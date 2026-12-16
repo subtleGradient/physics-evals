@@ -17,7 +17,7 @@ stances:
   entanglement: {value: real-nonlocal-correlations, because: "the state of two systems need not be a product, and the correlations of such states violate Bell's inequality (Bell 1964; Clauser, Horne, Shimony & Holt 1969)"}
   determinism: {value: stochastic, because: "the Born rule gives probabilities of outcomes and nothing more; what lies behind them is left to interpretations, which no eval here separates"}
 borrows:
-  status-quo: [modules/quantum_foundations.py]
+  status-quo: [modules/quantum_foundations.py, modules/zenodo_quantum.py]
 observables:
   bell.chsh:
     status: derived
@@ -49,6 +49,12 @@ observables:
     borrows: status-quo
     from: ["superposition of the two paths after a beam splitter", "Born rule at the output ports"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  photon.pulse_train_interference:
+    status: derived
+    module: modules/borrowed_zenodo.py
+    borrows: status-quo
+    from: ["quantised electromagnetic field", "coincidence rate = normally ordered average of a product of intensities", "a beam splitter mixes its two input modes unitarily"]
+    note: borrowed unchanged from theories/status-quo (modules/zenodo_quantum.py)
 references:
   - "J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

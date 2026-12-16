@@ -18,7 +18,7 @@ stances:
   entanglement: {value: superdeterministic, because: "Bell correlations arise because settings and hidden variables are not statistically independent (Bell 1985 BBC interview as quoted by Davies & Brown; Brans 1988)"}
   determinism: {value: deterministic, because: "the premise: everything, including the experimenters' choices and their random number generators, is fixed by the initial state"}
 borrows:
-  status-quo: [modules/quantum_foundations.py]
+  status-quo: [modules/quantum_foundations.py, modules/zenodo_quantum.py]
 observables:
   bell.chsh:
     status: postulated
@@ -55,6 +55,13 @@ observables:
     same_physics_as: status-quo
     from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  photon.pulse_train_interference:
+    status: postulated
+    module: modules/borrowed_zenodo.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/zenodo_quantum.py); the row adds no number
 references:
   - "C. H. Brans, Int. J. Theor. Phys. 27, 219 (1988); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010); G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (Springer, 2016) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"
