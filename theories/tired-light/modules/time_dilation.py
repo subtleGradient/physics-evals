@@ -11,4 +11,5 @@ from pe_theory import observable
 
 @observable("cosmo.time_dilation")
 def time_dilation(inputs, ctx):
-    return {"duration_ratio": np.ones_like(np.asarray(inputs["z"], dtype=float))}
+    one = np.ones_like(np.asarray(inputs["z"], dtype=float))
+    return {name: one for name in ctx.outputs}          # duration_ratio and its reciprocal aging_rate alike

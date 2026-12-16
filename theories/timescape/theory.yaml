@@ -1,0 +1,58 @@
+name: timescape
+version: "0.1"
+kind: alternative
+summary: >
+  Wiltshire's timescape cosmology: general relativity with ordinary and dark matter and no dark energy,
+  averaged over a universe of walls and voids with Buchert's equations.  Clocks in bound systems and
+  volume-average clocks run at different rates, and the apparent acceleration is an effect of comparing
+  the two.  The luminosity distance has a closed form with one parameter, today's void volume fraction
+  f_v0 (Dam, Heinesen and Wiltshire, arXiv:1706.07236, Appendix A), which the authors fit to supernovae.
+  The row scores that distance law on the supernova evals of this repository and answers the
+  time-dilation eval; it declines the BAO evals on the authors' own statement that the standard BAO
+  reductions do not apply to the model, and the absolute evals for want of a printed Hubble constant.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: f_v0
+    value: 0.778
+    status: fitted
+    fitted_on: ["the JLA supernova compilation (740 supernovae, 2014), by the authors; most of those supernovae are also in Pantheon+, so the Pantheon+ cells are close to in-sample"]
+    note: "present void volume fraction: 'f_v0 = 0.778 for timescape', arXiv:1706.07236 p.3 (caption of Fig. 1, the best fit of its Table 2).  Wiltshire's worked example of 2007 has 0.759 (gr-qc/0702082 p.37); the Pantheon+ analysis of 2024 shows 0.737 +- 0.029 in its Fig. 2 (arXiv:2412.15143 p.4).  The 2017 value is used because it was printed before the supernova data scored here."
+invokes:
+  - {what: "non-baryonic dark matter", share_of_cosmic_energy: null, note: "kept: 'the ratio of baryonic matter to nonbaryonic dark matter is different from LCDM' (arXiv:2412.15143 p.2); the 2007 example has a conventional Omega_M0 = 0.33 (gr-qc/0702082 p.37)"}
+  - {what: "a difference in clock rates between bound systems and the volume average, of 38% today", share_of_cosmic_energy: null, note: "gr-qc/0702082 p.37: 'gamma-bar_0 = 1.38'; not measured directly by anything"}
+  - {what: "primordial inflation, as the origin of the initial conditions", share_of_cosmic_energy: null, note: "gr-qc/0702082 abstract: 'boundary conditions at the time of last scattering consistent with primordial inflation'"}
+stances:
+  spacetime_dimensions: {value: 4, because: "general relativity, unmodified (gr-qc/0702082 abstract: 'purely in general relativity with matter obeying the strong energy condition')"}
+  dark_matter: {value: particles, because: "arXiv:2412.15143 p.2: nonbaryonic dark matter is kept, in a different ratio to baryons"}
+  determinism: {value: deterministic, because: "classical general relativity"}
+  quantum_gravity: {value: not-addressed, because: "not discussed in the three papers"}
+  singularities: {value: not-addressed, because: "not discussed in the three papers"}
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    from: ["Buchert average of walls and voids, tracker solution (arXiv:1706.07236 Eqs. A3-A7)", "dressed luminosity distance d_L = (1 + z)^2 d_A", "f_v0 as fitted by the authors to JLA"]
+    note: one shape parameter; the eval profiles the additive constant.  derivations/check_printed.py reproduces the paper's '0.031 mag at z = 0.372' and the crossing at z = 0.927
+  cosmo.time_dilation:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["the redshift is the ratio of periods measured on clocks of bound systems at emission and reception"]
+    note: 1 + z; the papers do not discuss supernova time dilation
+  cosmo.bao:
+    status: postulated
+    module: modules/cosmology.py
+    note: "abstains: the authors state that the standard BAO reductions assume a Friedmann model and do not apply (arXiv:2412.15143 p.2)"
+  cosmo.hubble_rate:
+    status: postulated
+    module: modules/cosmology.py
+    note: "abstains: no Hubble constant is printed except for one worked example (62.0 km/s/Mpc, gr-qc/0702082 p.37)"
+  cosmo.distance_modulus_absolute:
+    status: postulated
+    module: modules/cosmology.py
+    note: "abstains: same reason"
+references:
+  - "D. L. Wiltshire, Cosmic clocks, cosmic variance and cosmic averages, New J. Phys. 9, 377 (2007), arXiv:gr-qc/0702082v4 (~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf)"
+  - "L. H. Dam, A. Heinesen and D. L. Wiltshire, Apparent cosmic acceleration from type Ia supernovae, MNRAS (2017), arXiv:1706.07236v2 (same folder, test__1706.07236.pdf): Appendix A p.13, best fit p.3"
+  - "A. Seifert, Z. G. Lane, M. Galoppo, R. Ridden-Harper and D. L. Wiltshire, Supernovae evidence for foundational change to cosmological models, arXiv:2412.15143v1 (same folder, test__2412.15143.pdf)"

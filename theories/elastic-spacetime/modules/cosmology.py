@@ -47,4 +47,6 @@ def distance_modulus_absolute(inputs, ctx):
 def time_dilation(inputs, ctx):
     """The model is a Robertson-Walker metric with z = a0/a - 1 (arXiv:0903.4096 p.14): intervals between
     signals are stretched by the same ratio of scale factors as wavelengths."""
-    return {"duration_ratio": 1.0 + np.asarray(inputs["z"], dtype=float)}
+    ratio = 1.0 + np.asarray(inputs["z"], dtype=float)
+    answer = {"duration_ratio": ratio, "aging_rate": 1.0 / ratio}
+    return {name: answer[name] for name in ctx.outputs}

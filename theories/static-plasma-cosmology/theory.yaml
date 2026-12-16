@@ -1,0 +1,47 @@
+name: static-plasma-cosmology
+version: "0.1"
+kind: alternative
+summary: >
+  The static Euclidean universe with a linear Hubble relation at all redshifts, as adopted by Lerner,
+  Falomo and Scarpa (arXiv:1405.0275) for their surface-brightness test: space does not expand, distance
+  is d = c z / H0 exactly, and a source of luminosity L gives the flux L / (4 pi d^2 (1 + z)), one factor
+  of (1 + z) for the energy lost by each photon and none for anything else.  The authors "are not here
+  proposing any physical model that would produce such a relation".  It is the working cosmology of the
+  plasma-cosmology literature in the upload folder.  The row computes what that flux law and that
+  geometry imply (supernova distances, BAO distance ratios, no time dilation) and declines the rest.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a mechanism that reddens light in proportion to distance without scattering it or stretching time intervals", share_of_cosmic_energy: null, note: "arXiv:1405.0275 p.3: 'we are not here proposing any physical model that would produce such a relation'"}
+  - {what: "a local origin of the microwave background (not in this paper)", share_of_cosmic_energy: null, note: "needed by any static cosmology; arXiv:1405.0275 does not discuss it.  The COBE FIRAS spectrum (astro-ph/9605054, in the same upload folder) is the measurement such an origin must meet."}
+stances:
+  spacetime_dimensions: {value: "3 + 1, flat and static", because: "arXiv:1405.0275 abstract: 'a static Euclidean Universe with a linear Hubble relation at all z'"}
+  singularities: {value: not-addressed, because: "the paper adopts a static universe and does not discuss an origin"}
+  dark_matter: {value: not-addressed, because: "not discussed in arXiv:1405.0275"}
+  quantum_gravity: {value: not-addressed, because: "not discussed in arXiv:1405.0275"}
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    from: ["d = c z / H0 at all z (arXiv:1405.0275 Sec. 2)", "F = L / (4 pi d^2 (1 + z)) (p.3)"]
+    note: "d_L = (c z / H0) sqrt(1 + z); no shape parameter.  The paper says this is 'within 0.3 magnitude of the concordance cosmology' up to z = 7 and that the fit to supernovae is 'statistically indistinguishable'"
+  cosmo.distance_modulus_absolute:
+    status: postulated
+    module: modules/cosmology.py
+    note: "abstains: the paper writes d = c z / H0 and prints no value of H0"
+  cosmo.bao:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["Euclidean space: the transverse distance is d = c z / H0, and the radial distance per unit redshift is c / H0"]
+    note: the paper does not discuss baryon acoustic oscillations, and a static universe has no sound horizon; these are the distance ratios its geometry implies for a ruler of fixed length
+  cosmo.time_dilation:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["the flux law has one factor of (1 + z), 'energy losses due to the redshift' (p.3); the paper's own account of the expanding case assigns a second factor to 'time-dilation (decrease in photons per unit time)' (p.2) and the static law has no such factor"]
+    note: one at every redshift; the paper does not discuss supernova light curves
+references:
+  - "E. J. Lerner, R. Falomo and R. Scarpa, UV surface brightness of galaxies from the local Universe to z ~ 5, arXiv:1405.0275 (~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf): the adopted cosmology Sec. 2 pp.2-3, the Tolman test Sec. 5 p.5"
+  - "critiques in the same folder: White et al. (DES), arXiv:2406.05050 (time dilation of supernova light curves); Blondin et al., arXiv:0804.3595 (time dilation in supernova spectra); Lubin and Sandage, arXiv:astro-ph/0106566 (Tolman test with early-type galaxies); Fixsen et al., arXiv:astro-ph/9605054 (COBE FIRAS spectrum)"
