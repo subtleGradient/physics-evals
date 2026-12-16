@@ -29,6 +29,18 @@ observables:
       degrees).  The derivation is the paper's Appendix II and is not repeated here: the bound is adopted,
       and the row is the bound, not a model.
     status_note: the formula is the published result of the class's own postulates; it was not re-derived in this repository
+  bell.chsh:
+    status: derived
+    module: modules/leggett.py
+    note: 'out of scope: the class does not fix the CHSH combination (it can exceed 2 in one plane)'
+  bell.ch_ratio:
+    status: derived
+    module: modules/leggett.py
+    note: 'out of scope: the class is defined for outcomes +-1 with perfect detection'
+  ghz.four_photon:
+    status: derived
+    module: modules/leggett.py
+    note: 'out of scope: the class is defined for pairs'
 references:
   - "A. J. Leggett, Found. Phys. 33, 1469 (2003) (reference from memory, unchecked)"
   - "S. Groeblacher et al., arXiv:0704.2529v2, inequality (9) on p.3 and Appendix II"
