@@ -1,0 +1,19 @@
+# Read by derivations/sync.py.
+take:
+  - {lender: status-quo, module: modules/gravity.py, fragments: [gravity]}
+  - {lender: status-quo, module: modules/dynamics.py, fragments: [dynamics], exclude: [orbit.anomalous_acceleration], constants: [c, day, julian_year]}
+  - {lender: status-quo, module: modules/lorentz.py, fragments: [lorentz]}
+observable_reasons:
+  orbit.anomalous_acceleration: >
+    out of scope: the push on the planets is Lambda c^2 r / 3; Lambda here is a fluctuating quantity of order H^2 whose
+    value in a given realization is not predicted (nine orders of magnitude below the planetary bounds either way)
+  cosmo.primordial_spectrum: "out of scope: causal set theory has no stated mechanism for the primordial perturbations"
+reasons:
+  cosmology: >
+    out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only
+    for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018,
+    Sec. 3).  Only the size of Lambda today is answered (cosmology/dark-energy-density)
+  galaxies: "out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies"
+default_reason: >
+  out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of
+  the matter content or couplings of the Standard Model
