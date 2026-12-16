@@ -1,9 +1,0 @@
-# The particle pack is OUT OF SCOPE: nothing in P1-P11 contains the weak interaction, colour or the
-# particle spectrum, and nothing is borrowed for it.  One observable is listed, and declined, because a
-# postulate (P9) touches it and the reason it still cannot be answered is worth printing on the board.
-observables:
-  lepton.anomalous_magnetic_moment:
-    status: postulated
-    module: modules/particle.py
-    from: [P9]
-    note: "DECLINED, not answered: the module raises Abstain with the reason"
