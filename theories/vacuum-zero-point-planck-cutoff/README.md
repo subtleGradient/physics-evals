@@ -16,5 +16,12 @@ this row under `selected_for`: the failure was known when the eval was written.
 
 **What it is not.**  Not a prediction of the Standard Model or of the status quo, which decline the
 eval (Lambda is an input).  Not a row for any other eval.  A version with a supersymmetric or
-electroweak cutoff was asked for and not built: no paper in the three folders read for this job
-states one with a number.
+electroweak cutoff was asked for and not built: no paper in the three folders states one with a
+formula.  The nearest is a sentence in Woit's critique (arXiv:physics/0102051, p.2): string theory
+implies a cosmological constant "at least 55 orders of magnitude larger than experimental bounds".
+A row built on that sentence would have to restate the measured bound, which the rules forbid.
+
+The mode sum itself is printed on this machine: Volovik, arXiv:gr-qc/0005091v3, Eq. 24, p.10,
+Theta^4/(16 pi^2 hbar^3 c^3) for a cutoff Theta, "120 orders of magnitude higher" than the limit when
+Theta is the Planck energy.  That is 1/(16 pi^2) of the Planck density, four times the value this row
+uses; the verdict is the same.

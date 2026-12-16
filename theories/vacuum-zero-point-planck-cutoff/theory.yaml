@@ -21,8 +21,10 @@ observables:
     from: ["dimensional estimate rho_Lambda of order m_p^4 = (8 pi G)^-2, m_p the reduced Planck mass (as printed in Ahmed et al. 2002, p.1; the argument is Zel'dovich's and Weinberg's, cited from memory)"]
     note: >
       1/(8 pi)^2 of the Planck density.  The coefficient is whatever the printed formula gives; a sum over
-      modes of one field up to the Planck wavenumber gives 1/(16 pi^2) instead (from memory), and the
-      difference, a factor 4, is invisible on this eval's scale.  No uncertainty is stated: the estimate
+      the zero-point energies of one phonon-like field up to a cutoff Theta gives Theta^4 / (16 pi^2 hbar^3 c^3)
+      (Volovik, arXiv:gr-qc/0005091v3, Eq. 24, p.10, who notes that with the Planck energy for Theta it is
+      "120 orders of magnitude higher" than the limit), that is 1/(16 pi^2) of the Planck density; the
+      difference from the value used, a factor 4, is invisible on this eval's scale.  No uncertainty is stated: the estimate
       does not come with one.
 claims:
   source: "an estimate, not a theory: Ahmed et al., arXiv:astro-ph/0209274v1, p.1"
@@ -36,4 +38,5 @@ claims:
   untested_predictions: []
 references:
   - "M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, Everpresent Lambda, Phys. Rev. D 69, 103523 (2004), arXiv:astro-ph/0209274v1, p.1 (~/Uploads/04a_arxiv-quantum-gravity-programs/causal-sets/src__astro-ph_0209274.pdf)"
+  - "G. E. Volovik, Superfluid analogies of cosmological phenomena, arXiv:gr-qc/0005091v3, Eq. (24), p.10 (~/Uploads/05_arxiv-continuum-analogue-torsion/superfluid-vacuum/src__gr-qc_0005091.pdf): the mode sum with a cutoff"
   - "S. Weinberg, The cosmological constant problem, Rev. Mod. Phys. 61, 1 (1989) (from memory; not on this machine)"
