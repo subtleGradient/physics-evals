@@ -14,14 +14,20 @@ The recipe, fixed in eval.yaml before any theory was run:
 The printed limits are not used.  meta.limit_check_years is exposure / s90, to be compared with them.
 """
 import re
+import sys
+from pathlib import Path
 
 import yaml
 from scipy.optimize import brentq
 from scipy.special import gammaincc
 
 Z_ONE_SIDED_90 = 1.2815515655446004      # standard normal quantile of 0.90
-AVOGADRO = 6.02214076e23                 # SI definition
 GRAMS_PER_KILOTON = 1.0e9
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from harness.constants import CONSTANTS  # noqa: E402
+
+AVOGADRO = CONSTANTS["N_A"][0]
 
 
 def atomic_mass_u(ctx, mass_number, symbol):

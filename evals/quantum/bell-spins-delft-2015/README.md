@@ -31,6 +31,17 @@ that first left no loophole, and because a pack that kept only the experiments t
 biased. The loophole-free experiments with enough trials to decide are `bell-photons-nist-2015` and
 `bell-atoms-munich-2016`.
 
+## Results (run of 2026-12-16, no probes)
+
+| row | answer | χ²/dof | verdict |
+|---|---|---|---|
+| `status-quo`, `quantum-theory`, `pilot-wave` (one calculation; the last two borrow it) | ideal singlet: +0.762, +0.762, +0.647, −0.647 | 1.45 | PASS |
+| `local-hidden-variables` | the nearest point to the quantum answer that satisfies the CHSH inequalities | 1.58 | PASS |
+| `superdeterminism` | none: contests the premise | | out of scope |
+
+Both answers pass, as said in `eval.yaml` before they were run. The difference in χ² between them, 0.5 for four
+numbers, is the whole of what this experiment says on this board.
+
 ## What is theory-laden
 
 Listed in `eval.yaml`. The main one: the state handed over is the ideal singlet and no calibration sample is
