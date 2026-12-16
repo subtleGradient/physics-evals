@@ -1,0 +1,30 @@
+# Numbers typed from the delayed-choice and quantum-eraser papers in the owner's uploads
+# (18_arxiv-quantum-foundations-papers/quantum-eraser-delayed-choice).  Same conventions as bell_tests.yaml.
+root: 18_arxiv-quantum-foundations-papers/quantum-eraser-delayed-choice
+
+jacques2007:
+  pdf: Jacques-2007_Wheeler-delayed-choice_quant-ph-0610241.pdf
+  cite: "V. Jacques, E Wu, F. Grosshans, F. Treussart, P. Grangier, A. Aspect, J.-F. Roch, arXiv:quant-ph/0610241 (Science 315, 966 (2007): journal reference from memory, unchecked)"
+  what: single photons from one N-V colour centre in a 48 m polarization interferometer; the output beam splitter is switched in or out by a quantum random number generator after the photon has entered
+  numbers:
+    visibility_closed: {value: 0.94, digits: "94", printed: "interference with 94% visibility is obtained", page: 5, note: "Fig. 3 caption; the text (p.2) says '0.94 visibility. The departure from unity is attributed to an imperfect overlap of the two interfering beams'; no error is printed"}
+    visibility_closed_text: {value: 0.94, digits: "0.94", printed: "0.94 visibility. The departure from unity", page: 2}
+    open_port_probability: {value: 0.50, digits: "0.50", printed: "equal detection probabilities (0.50 ± 0.01) on the two output", page: 5}
+    open_port_probability_sigma: {value: 0.01, digits: "0.01", printed: "equal detection probabilities (0.50 ± 0.01) on the two output", page: 5}
+    alpha: {value: 0.12, digits: "0.12", printed: "0.12 ± 0.01 showing that we are indeed", page: 2, note: "anticorrelation parameter N_C N_T / (N_1 N_2) between the two paths; at least 1 for any classical wave"}
+    alpha_sigma: {value: 0.01, digits: "0.01", printed: "0.12 ± 0.01 showing that we are indeed", page: 2}
+    g2_zero: {value: 0.12, digits: "0.12", printed: "(0) = 0.12 is due to background emission from the substrate and from the diamond", page: 6, note: "second-order correlation of the source at zero delay, from a separate Hanbury Brown and Twiss measurement"}
+    which_way_parameter_min: {value: 0.99, digits: "0.99", printed: "A value of parameter I higher than 0.99", page: 2}
+    interferometer_length_m: {value: 48, digits: "48", printed: "interferometer, at 48 meters from BSinput", page: 2}
+    photons_per_point: {value: 2600, digits: "2600", printed: "corresponds to the detection of approximately 2600 photons", page: 5}
+
+kim2000:
+  pdf: Kim-2000_delayed-choice-eraser_quant-ph-9903047.pdf
+  cite: "Y.-H. Kim, R. Yu, S. P. Kulik, Y. H. Shih, M. O. Scully, arXiv:quant-ph/9903047 (Phys. Rev. Lett. 84, 1 (2000): journal reference from memory, unchecked)"
+  what: delayed-choice quantum eraser with photon pairs; the paper prints no visibility and no fringe position, only figures and the sentences below
+  numbers:
+    wavelength_nm: {value: 702.2, digits: "702.2", printed: "A pair of 702.2nm", page: 2}
+    region_width_mm: {value: 0.3, digits: "0.3", printed: "is about 0.3mm and the distance between the center of", page: 2}
+    region_separation_mm: {value: 0.7, digits: "0.7", printed: "A and B is about 0.7mm", page: 2}
+    pi_shift: {value: "pi", digits: "", printed: "ever, there is a π phase shift between the two interference", page: 2}
+    no_interference: {value: 0, digits: "", printed: "An absence of interference is clearly demonstrated", page: 4}

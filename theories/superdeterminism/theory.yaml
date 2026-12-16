@@ -48,6 +48,13 @@ observables:
     same_physics_as: status-quo
     from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
+  interference.delayed_choice:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py); the row adds no number
 references:
   - "C. H. Brans, Int. J. Theor. Phys. 27, 219 (1988); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010); G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (Springer, 2016) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

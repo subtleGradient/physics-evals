@@ -43,6 +43,12 @@ observables:
     borrows: status-quo
     from: ["tensor-product state space of a composite system", "Born rule"]
     note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
+  interference.delayed_choice:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["superposition of the two paths after a beam splitter", "Born rule at the output ports"]
+    note: borrowed unchanged from theories/status-quo (modules/quantum_foundations.py)
 references:
   - "J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Phys. Rev. Lett. 23, 880 (1969) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

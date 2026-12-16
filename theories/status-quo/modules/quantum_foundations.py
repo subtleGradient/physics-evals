@@ -111,3 +111,13 @@ def leggett(inputs, ctx):
     visibility = inputs["visibility"]
     mean = sum(visibility) / len(visibility)
     return {"leggett_s": 2.0 * abs(mean * math.cos(phi) + mean)}
+
+
+@observable("interference.delayed_choice")
+def delayed_choice(inputs, ctx):
+    """One photon in a two-path interferometer.  After the input beam splitter its state is a superposition of
+    the two paths.  If they are recombined, the amplitudes add at each output with the relative phase and the
+    count rate goes as (1 +- cos phi)/2: visibility 1.  If not, each detector sees one path: no dependence on
+    the phase.  The state in the interferometer does not depend on what will be done at the output, so it makes
+    no difference when the choice is made.  Background light adds to both ports alike and is not modelled."""
+    return {"fringe_visibility": 1.0 if inputs["paths_recombined"] else 0.0}

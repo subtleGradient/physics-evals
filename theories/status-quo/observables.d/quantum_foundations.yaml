@@ -37,3 +37,9 @@ observables:
     note: >
       2 V (1 + cos phi) with V the mean of the three visibilities given; 3.893 for
       V = 1 at 18.8 degrees, as the paper prints
+  interference.delayed_choice:
+    status: derived
+    module: modules/quantum_foundations.py
+    from: ["superposition of the two paths after a beam splitter", "Born rule at the output ports"]
+    approximation: ideal interferometer (perfect overlap of the beams, no background); the measured 0.94 is not modelled
+    note: visibility 1 with the paths recombined and 0 without, whenever the choice is made

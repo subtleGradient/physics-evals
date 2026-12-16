@@ -69,3 +69,9 @@ def leggett(inputs, ctx):
     raise Abstain("locality alone does not bound this combination: its three correlations (a1,b1), (a2,b2), (a2,b3) share "
                   "no closed loop of settings, and a local model can make all three -1 (value 4).  Local realism is tested "
                   "by the CHSH combination of the same data, not by Leggett's")
+
+
+@observable("interference.delayed_choice")
+def delayed_choice(inputs, ctx):
+    raise Abstain("one photon in one interferometer does not test locality: a local model with a wave on both paths and a "
+                  "particle on one reproduces the fringes whenever the choice is made.  Bell's theorem needs two systems")

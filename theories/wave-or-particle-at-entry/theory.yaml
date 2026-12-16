@@ -1,0 +1,28 @@
+name: wave-or-particle-at-entry
+version: "0.1"
+kind: historical
+summary: >
+  The naive reading of complementarity that Wheeler's delayed-choice thought experiment (1978) was designed to
+  exclude: a photon behaves either as a wave on both paths or as a particle on one, and settles which when it
+  enters the interferometer, from the apparatus as it then stands.  With the configuration chosen after the
+  entry it predicts fringes of half the full visibility.  One observable, no constants, no parameters; kept
+  as the wrong answer that the delayed-choice eval must fail.  It is not anybody's published theory: it is
+  the strawman of Wheeler's argument, written down so that it can be scored.
+command: [python3, main.py]
+constants: []
+parameters: []
+built_here: true
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the photon's behaviour is fixed locally at the entrance and nothing later reaches back (the premise of Wheeler's argument, in Quantum Theory and Measurement, 1984, p.182-213: reference from memory, unchecked)"}
+  determinism: {value: not-addressed, because: "the picture says which behaviour is chosen, not which path or detector"}
+  entanglement: {value: not-addressed, because: "a picture of one photon in one interferometer"}
+observables:
+  interference.delayed_choice:
+    status: derived
+    module: modules/entry.py
+    from: ["a photon is a wave or a particle, never both", "which one is settled at the input beam splitter from the configuration then in place"]
+    note: visibility 1/2 with the paths recombined when the choice is made after entry, 1 when it is made before, 0 with the paths separate
+references:
+  - "J. A. Wheeler, in Mathematical Foundations of Quantum Theory (1978) and in Quantum Theory and Measurement (Princeton, 1984) (references from memory, unchecked)"
+  - "V. Jacques et al., arXiv:quant-ph/0610241 (the experiment)"

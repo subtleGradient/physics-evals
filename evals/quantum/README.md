@@ -16,8 +16,12 @@ combination of correlations or the ratio of counts that the experiment reports.
 |---|---|---|---|---|
 | [bell-chsh](bell-chsh/README.md) | `bell.chsh` | printed S of Innsbruck 1998, Delft 2015-2016 (both runs combined), Munich 2016 (three runs) | 5 (+8 off-grid) | yes |
 | [bell-nist-raw](bell-nist-raw/README.md) | `bell.ch_ratio` | NIST 2015: the experiment's own count tables for six runs, read directly | 6 (+4) | no (the published inputs are those of another dataset) |
+| [bell-munich-raw](bell-munich-raw/README.md) | `bell.chsh` | Munich 2016: the event files of two runs, read directly, by heralded state | 4 | no (the events behind two cases of bell-chsh) |
 | [ghz-mermin](ghz-mermin/README.md) | `ghz.four_photon` | four-photon GHZ test, Zhao et al. 2003: the fourth correlation and the MABK value | 1, two numbers (+5) | yes |
 | [leggett-inequality](leggett-inequality/README.md) | `bell.leggett` | Gröblacher et al. 2007: Leggett's combination at 20° | 1 (+8) | yes |
+| [delayed-choice](delayed-choice/README.md) | `interference.delayed_choice` | Jacques et al. 2007: fringe visibility with the paths recombined, and not, chosen after the photon entered | 2 (+6) | no (the source prints no errors) |
+
+No quantum-eraser eval: Kim et al. (2000) print no numbers (see the delayed-choice README).
 
 **What the evals can and cannot show.** They rank a theory that predicts the measured correlations above one
 that is bound by Bell's inequality; `local-hidden-variables` is in the repository to fail them. They do not
@@ -32,9 +36,18 @@ its answers (they are named under `selected_for`). The evals therefore count as 
 checked, not as passes that could have failed. What could have failed, and did not, is the experiments
 themselves.
 
+**Error model, one rule.** Where a source's characterisation is handed to the theory as an input and has an
+uncertainty, the target's error is its printed error in quadrature with that uncertainty carried to the target
+(bell-chsh, bell-munich-raw, ghz-mermin). The harness has no way to let each theory propagate an input's
+uncertainty through its own formula without calling the result the theory's own ±. The price: a theory that
+does not use the characterisation (a bound) is compared with a slightly inflated error, in its favour. The
+Leggett eval is the exception and says why.
+
 **Known weaknesses.** Five to ten numbers per eval; one "typical" run from Innsbruck; for Munich the source is
 characterised only by its own preceding run. The CHSH eval states each source by two correlations, which is
-already most of a quantum description.
+already most of a quantum description. The raw NIST counts are not described by the published nominal
+parameters at their counting precision (bell-nist-raw), so on those six runs both the status quo and the local
+bound fail, on opposite sides.
 
 ## The quantum-era laboratory (owner: pk-interference)
 

@@ -45,5 +45,9 @@ observables:
     status: derived
     module: modules/local_models.py
     note: 'out of scope: locality alone does not bound the Leggett combination (its three correlations share no loop of settings)'
+  interference.delayed_choice:
+    status: derived
+    module: modules/local_models.py
+    note: 'out of scope: single-particle interference does not test locality'
 references:
   - "A. Einstein, B. Podolsky, N. Rosen, Phys. Rev. 47, 777 (1935); J. S. Bell, Physics 1, 195 (1964); J. F. Clauser, M. A. Horne, Phys. Rev. D 10, 526 (1974) (references from memory, unchecked)"

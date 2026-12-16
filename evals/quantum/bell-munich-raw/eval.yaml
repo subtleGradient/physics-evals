@@ -1,0 +1,68 @@
+id: quantum/bell-munich-raw
+title: "Munich 2016 Bell test from its event files: the CHSH value of two runs, by heralded state"
+question: >
+  The question of quantum/bell-chsh, put to the events of one run heralded as one Bell state: two atoms 398 m
+  apart, each measured along one of two spin directions chosen at random, an outcome recorded for every
+  heralded event.  The source is characterised by the contrast it showed in the preceding run.  What is
+  |E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|?
+observable: bell.chsh
+era: modern
+era_note: loophole-free Bell tests are of 2015 and after
+counts: false
+counts_note: >
+  Shown, not summed: these are the events behind two cases of quantum/bell-chsh (the Munich runs of 15 April
+  and 14 June 2016), split by heralded state.  One experiment is counted once.  The eval is here to show that
+  the printed values can be recomputed from the event files, and what they are per state.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  setting_a_deg: "the two directions [a0, a1] at the first laboratory, degrees in spin space (0 and 90)"
+  setting_b_deg: "the two directions [b0, b1] at the second laboratory (-45 and 45), ordered so that the minus sign of the combination falls on the pair (a1, b1)"
+  correlation_zz: "correlation of the two outcomes with both laboratories along the direction 0: minus the contrast of the preceding run, for both heralded states"
+  correlation_xx: "the same along the direction 90: minus the contrast for events heralded as Psi-, plus the contrast for Psi+"
+  readout_fidelity_a: 1 (the contrast given already includes the readout)
+  readout_fidelity_b: 1
+outputs:
+  chsh_s:
+    unit: dimensionless
+    meaning: "|E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Binomial errors of the four correlations, in quadrature with the error of the preceding run's S from
+    which the contrast is taken (the rule of quantum/bell-chsh).
+probes:
+  jitter: {inputs: [setting_a_deg, setting_b_deg, correlation_zz, correlation_xx], rel: 0.01, cases: 4}
+data:
+  - path: 17_zenodo-quantum-foundations-data/Munich_atoms_Bell-test_Rosenfeld-2017_22936124/Bell_2016-04-15/Bell_2016-04-15_9_pairs.csv
+    root: uploads
+    sha256: 1351c0a73ee84dccbb74f2a7086d72350d4e4690fcb3c32adc04ee547603845f
+    source: "Zenodo record 22936124 (the archived public data of the Munich Bell experiment), as uploaded by the owner; read directly"
+    cite: "W. Rosenfeld et al., Phys. Rev. Lett. 119, 010402 (2017), arXiv:1611.04604 (DOI as given in the record's README)"
+  - path: 17_zenodo-quantum-foundations-data/Munich_atoms_Bell-test_Rosenfeld-2017_22936124/Bell_2016-06-14/Bell_2016-06-14_16_pairs.csv
+    root: uploads
+    sha256: be7b68b47444b1488a1aa2efe61769a3b2c0effd72709ed776741d4e56894b71
+    source: "Zenodo record 22936124 (the archived public data of the Munich Bell experiment), as uploaded by the owner; read directly"
+    cite: "W. Rosenfeld et al., Phys. Rev. Lett. 119, 010402 (2017), arXiv:1611.04604 (DOI as given in the record's README)"
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    source: the printed S of the run of 7 April 2016 (the contrast given for the April run), typed from arXiv:1611.04604 p.25
+    cite: "W. Rosenfeld et al., arXiv:1611.04604"
+theory_laden:
+  - "Which events.  The files list 'valid atom-atom events'; attempts excluded by the experimenters (maintenance,
+    detector or laser malfunction) are in the per-laboratory files with the reason and are not used.  The paper
+    fixed 5000 events per heralded state per run in advance; the pair files hold 5054 to 5147, and the first
+    5000 of each state in file order are used.  With them the totals per setting pair and the S of each state
+    agree with the paper's Tables S8 and S10 to the digits printed."
+  - "Which bit is which direction.  The files give setting bits 0 and 1.  Bit 0 is taken as 0 degrees at laboratory
+    1 and -45 degrees at laboratory 2, the assignment under which the sign pattern of the correlations is the
+    one in the paper's tables.  The CHSH value does not depend on this labelling."
+  - "The contrast given as input is that of the preceding run (the printed 2.256 +- 0.0537 of 7 April for the
+    April run; the recomputed 2.222 +- 0.033 of the April run for the June run), divided by 2 sqrt 2.  As in
+    quantum/bell-chsh, the quantum prediction is then that the apparatus repeats itself, for both states alike."
+  - "The four cases share inputs pairwise and the June cases take their contrast from the April ones: they are
+    not independent."
+status_quo_note: >
+  Quantum mechanics gives 2 sqrt 2 times the contrast for both heralded states: 2.256 for April (2.240 +- 0.047
+  and 2.204 +- 0.047 measured) and 2.222 for June (2.134 +- 0.048 and 2.057 +- 0.048 measured).

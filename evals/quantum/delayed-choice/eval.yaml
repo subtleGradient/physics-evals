@@ -1,0 +1,59 @@
+id: quantum/delayed-choice
+title: "Wheeler's delayed choice with single photons (Jacques et al. 2007): fringe visibility with the paths recombined, and not"
+question: >
+  Single photons enter a 48 m interferometer through a beam splitter.  At the far end the two paths are either
+  recombined on a second beam splitter or left separate, each going to its own detector; which of the two is
+  decided at random after the photon has passed the first beam splitter.  The phase between the paths is
+  scanned.  What is the visibility of the modulation of the counts at one detector, in each configuration?
+observable: interference.delayed_choice
+era: einstein
+era_note: the wave-particle question of the 1920s (Bohr and Einstein); Wheeler's version is of 1978 and this realisation of 2007
+counts: false
+counts_note: >
+  Shown, not summed: the source prints no error for the visibility, and the errors here are ours.  For the
+  closed configuration the error is set to the whole departure of the printed 0.94 from 1, which the authors
+  attribute to beam overlap without a number; the status quo's ideal answer therefore passes by construction.
+  The eval can fail an answer near 0 or near one half; it cannot grade an answer near 1.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, wave-or-particle-at-entry]
+inputs:
+  paths_recombined: "1 if the two paths are recombined on the output beam splitter when the photon arrives (closed interferometer), 0 if not (open)"
+  choice_after_entry: "1 if that configuration was chosen at random after the photon passed the input beam splitter, at a space-like separation from its entry (so the configuration at entry says nothing about it); 0 if the configuration was fixed beforehand"
+  source_g2_zero: "second-order correlation of the source at zero delay, measured separately (0 for ideal single photons, 1 for laser light)"
+outputs:
+  fringe_visibility:
+    unit: dimensionless
+    meaning: "(max - min)/(max + min) of the count rate at one output detector as the phase between the paths is scanned; 0 if there is no modulation"
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: the errors are ours, see counts_note and the README; the prior is the range of a visibility
+probes:
+  jitter: {inputs: [source_g2_zero], rel: 0.05, cases: 2}
+probes_note: >
+  The two switches are 0 or 1 and cannot be scaled; six made-up arrangements are asked instead (the choice
+  made before entry, ideal single photons, laser light).  An answer need not depend on g2(0); it is given
+  because a theory of light as a classical wave must explain why it is below 1.
+data:
+  - path: data/quantum-foundations/delayed_choice.yaml
+    sha256: 07af7c3049f547f7153b8bc91f4ac9e71b086a347f69d16b04d184768eaf0936
+    source: typed from arXiv:quant-ph/0610241 (block jacques2007), each number with its page and printed string
+    cite: "V. Jacques et al., arXiv:quant-ph/0610241"
+theory_laden:
+  - "The visibility 0.94 is the authors' fit to counts from which detector dark counts were subtracted (Fig. 3);
+    no error is given.  The paper attributes the departure from 1 to imperfect overlap of the beams."
+  - "The open configuration's target is 0 with an error of 0.02, from the printed 'equal detection probabilities
+    (0.50 +- 0.01)' and 'no interference is observed'; the paper prints no fitted modulation."
+  - "Space-like separation of the choice from the photon's entry is the authors' analysis of their timing (a
+    quantum random number generator 48 m from the input, switching within 40 ns).  A theory in which the
+    random number generator and the source share a cause is not addressed."
+  - "Single photons: the source has g2(0) = 0.12 and the anticorrelation parameter between the two paths is
+    alpha = 0.12 +- 0.01, where any classical wave gives at least 1.  That number is the experiment's evidence
+    that one photon at a time is in the interferometer; it is in the case's meta and not scored here."
+  - "Single-particle interference does not test locality: a local model with a wave on both paths and a particle
+    on one reproduces both cases.  What the experiment excludes is that the photon settles at the entrance,
+    from the configuration then in place, whether to travel as a wave or as a particle."
+status_quo_note: >
+  Quantum mechanics: visibility 1 with the paths recombined (0.94 measured, the gap attributed to beam overlap)
+  and 0 without, whenever the choice is made.  A photon that chose one path at the entrance gives 0 in both;
+  one that decides at the entrance from the configuration it finds there gives one half of the full visibility in both.
