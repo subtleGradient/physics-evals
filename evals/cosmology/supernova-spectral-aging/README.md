@@ -39,4 +39,15 @@ verdict is dominated by how well the nearby scatter matches its errors. A theory
 between 1/(1 + z) and 1 by a few per cent is not separated from expansion by these data;
 [supernova-time-dilation](../supernova-time-dilation/README.md) does that with one number.
 
-RESULTS_PLACEHOLDER
+## First run (2026-12-16 UTC, no probes)
+
+| theory | verdict | closeness | χ² / dof | σ | whose answer |
+|---|---|---|---|---|---|
+| status-quo | PASS | 93.9% | 0.77 | 0.2 | derived: null geodesics of a Robertson–Walker metric |
+| milne | PASS | 93.9% | 0.77 | 0.2 | the same number (relativistic Doppler factor) |
+| rh-ct | PASS | 93.9% | 0.77 | 0.2 | the same number |
+| tired-light | FAIL | 68.3% | 4.30 | 8.2 | aging rate 1 |
+| lerner-static-euclidean | FAIL | 68.3% | 4.30 | 8.2 | aging rate 1 (our inference from its flux law; flagged implied) |
+
+The three passes are one answer, 1/(1 + z); they are not three results. The paper's own figure for the static
+hypothesis is Δχ² ≈ 123 for 35 points; the harness's 8.2σ is the p-value of χ² = 150.6 on 35 degrees of freedom.

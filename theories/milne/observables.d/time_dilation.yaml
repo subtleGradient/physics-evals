@@ -1,0 +1,7 @@
+# Additive fragment, helper pk-decisive, session 3.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["relativistic Doppler effect for a receding source in flat spacetime: periods and wavelengths are stretched by the same factor 1 + z"]
+    note: aging rate 1/(1 + z), exponent 1; identical to the answer of every expanding metric

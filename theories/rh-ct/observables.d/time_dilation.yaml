@@ -1,0 +1,7 @@
+# Additive fragment, helper pk-decisive, session 3.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["light on null geodesics of a Robertson-Walker metric with a(t) proportional to t"]
+    note: aging rate 1/(1 + z), exponent 1; identical to the answer of every expanding metric

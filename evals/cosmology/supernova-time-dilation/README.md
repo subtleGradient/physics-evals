@@ -36,4 +36,10 @@ The eval separates expansion from no expansion and nothing else; every expanding
 **Who is favoured.** As for the spectral eval: all expanding models equally; `selected_for` names the rows
 whose answers were known when the eval was added.
 
-RESULTS_PLACEHOLDER
+## First run (2026-12-16 UTC, no probes)
+
+| theory | verdict | closeness | answer | σ |
+|---|---|---|---|---|
+| status-quo, milne, rh-ct | PASS | 100.0% | 1 (one answer, not three results) | 0.2 |
+| tired-light | FAIL | −14.4% | 0 | 66.9 |
+| lerner-static-euclidean | FAIL | −14.4% | 0 (our inference from its flux law; flagged implied) | 66.9 |

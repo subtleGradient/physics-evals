@@ -1,0 +1,7 @@
+# Additive fragment, helper pk-decisive, session 3.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["P1 (static Euclidean space: the travel time d/c is the same for every signal)", "P2 (a photon loses energy and nothing else happens to it)"]
+    note: no time dilation at any redshift (aging rate 1, exponent 0); stated as the hypothesis's consequence by Blondin et al. 2008, arXiv:0804.3595, p.7-8
