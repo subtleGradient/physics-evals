@@ -5,7 +5,11 @@ import math
 from . import paths
 
 KIND_ORDER = ["status-quo", "continuum", "alternative", "historical", "fixture"]
-VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
+VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?", "OUT_OF_SCOPE": "out of scope"}
+# Cells without an answer: an abstention inside the theory's scope is light grey, an eval the theory does not
+# claim (OUT_OF_SCOPE, see docs/SCORING.md) is a muted purple-grey, so that a narrow theory is not read as a silent one.
+NO_ANSWER_COLOUR, NO_ANSWER_TEXT = "#eeeeee", "no answer"
+OUT_OF_SCOPE_COLOUR, OUT_OF_SCOPE_TEXT = "#d9d3e3", "out of scope"
 
 
 def _load():
@@ -35,8 +39,13 @@ def matrix(board, path, only=None, counted_only=False):
         for column, name in enumerate(names):
             cell = board["cells"].get(f"{name}::{eval_id}")
             identical = False
-            if cell is None or cell["verdict"] in ("ABSTAIN",):
-                colour, text = "#eeeeee", ""
+            muted = None
+            if cell is None:
+                colour, text = NO_ANSWER_COLOUR, ""
+            elif cell["verdict"] == "ABSTAIN":
+                colour, text, muted = NO_ANSWER_COLOUR, NO_ANSWER_TEXT, "#9a9a9a"
+            elif cell["verdict"] == "OUT_OF_SCOPE":
+                colour, text, muted = OUT_OF_SCOPE_COLOUR, OUT_OF_SCOPE_TEXT, "#6f6486"
             elif cell["verdict"] == "ERROR":
                 colour, text = "#cccccc", "error"
             else:
@@ -56,7 +65,8 @@ def matrix(board, path, only=None, counted_only=False):
                 axis.add_patch(plt.Rectangle((column + 0.06, row + 0.09), 0.88, 0.82, fill=False, edgecolor=frame, linewidth=1.6))
             if text:
                 weight = "bold" if cell["verdict"] == "PASS" and not cell.get("marginal") and not identical else "normal"
-                axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5, fontweight=weight, color="#111111")
+                axis.text(column + 0.5, row + 0.5, text, ha="center", va="center", fontsize=6.5 if muted is None else 5.5,
+                          fontweight=weight, color=muted or "#111111")
     axis.set_xlim(0, len(names))
     axis.set_ylim(len(evals), 0)
     axis.set_xticks([index + 0.5 for index in range(len(names))])
@@ -73,7 +83,7 @@ def matrix(board, path, only=None, counted_only=False):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains; dark-red frame = FAIL, orange frame = tension\n"
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey 'no answer' = abstains, purple-grey = outside the theory's declared scope; dark-red frame = FAIL, orange frame = tension\n"
                    "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
@@ -166,4 +176,6 @@ def build():
     net_bits(board, paths.SCOREBOARD / "net_bits.png")
     economy(board, paths.SCOREBOARD / "economy.png")
     progress(paths.SCOREBOARD / "progress.png")
-    return ["matrix.png", "matrix_headline.png", "economy.png", "net_bits.png", "progress.png"]
+    from . import html                      # the double-clickable board at the repository root, from the same scoreboard.json
+    html.build(board=board)
+    return ["matrix.png", "matrix_headline.png", "economy.png", "net_bits.png", "progress.png", "../scoreboard.html"]

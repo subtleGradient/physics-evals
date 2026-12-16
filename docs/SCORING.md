@@ -39,6 +39,7 @@ smooth model of any kind reaches a pooled χ²/dof of 2 there). The pooled χ² 
 still reported and still ranks theories.
 
 ABSTAIN: the theory declined. ERROR: malformed, late or circular answers.
+OUT_OF_SCOPE: the theory declined an eval it does not claim to cover (see *Scope* below).
 
 **Within its own ±.** A theory may return its own 1σ uncertainty. The verdict is
 then computed a second time with that uncertainty added, and reported together
@@ -65,6 +66,23 @@ three contenders at TENSION on the holdout.)
 
 **Counted and uncounted evals.** An eval marked `counts: false` is shown but not
 summed into a theory's totals, because another eval already counts its data.
+
+**Scope.** A theory of gravity alone says nothing about nuclei, and that is not
+the same silence as a theory of everything that cannot compute a nucleus. The
+manifest may therefore declare what the theory claims to cover
+(`scope: all`, or a list of packs, eval ids with wildcards and observables; see
+[WRITING_A_THEORY.md](WRITING_A_THEORY.md)). When it does not, the scope is the set
+of packs in which the theory answers at least one eval. An abstention on an eval
+outside the scope is recorded as **OUT_OF_SCOPE**; an abstention inside it stays
+ABSTAIN; an answer outside the scope is scored like any answer. Both OUT_OF_SCOPE
+and ABSTAIN count as zero in closeness (the denominator is every counted eval),
+so the grade does not change; what changes is the reading of the board. Each
+theory's **coverage** is the share of the counted evals inside its scope and the
+share it answered. Pictures draw an out-of-scope cell purple-grey and an
+abstention light grey ("no answer"); the tables list both counts. The split of
+the status quo into `general-relativity` and `standard-model` shows what the
+cells mean: each is identical to the status quo inside its scope and out of scope
+elsewhere, and neither covers the whole board.
 
 ## 3. How was the answer produced? — metadata and probes
 

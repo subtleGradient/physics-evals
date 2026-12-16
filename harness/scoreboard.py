@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import evalspec, metadata, paths, theory as theory_module
+from . import evalspec, metadata, paths, scoring, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -35,6 +35,8 @@ def _fmt(value, digits=2):
 def cell_text(result):
     score = result["score"]["all"]
     verdict = score["verdict"]
+    if verdict == scoring.OUT_OF_SCOPE:
+        return "out of scope"
     if verdict in ("ABSTAIN", "ERROR", "UNSCORED"):
         return verdict.lower()
     text = f"**{verdict}**{' (marginal: ' + '; '.join(score['marginal']) + ')' if score.get('marginal') else ''} {100 * score['closeness']:.0f}% · χ²/dof {_fmt(score['chi2_per_dof'])}"
@@ -48,10 +50,27 @@ def cell_text(result):
     return text
 
 
-def theory_summary(name, manifest, results, eval_ids, counted=None, available_bits=None):
+def apply_scope(name, manifest, results, eval_ids, observables=None):
+    """Settle the theory's scope and rewrite its abstentions outside it as OUT_OF_SCOPE (in memory; the
+    result files keep the abstention).  Returns the effective scope, with the evals it covers."""
+    cells = {eval_id: results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results}
+    answered = [eval_id for eval_id, cell in cells.items() if cell["score"]["all"]["verdict"] in scoring.SCORED]
+    scope = scoring.effective_scope(manifest, answered)
+    scope["evals"] = sorted(eval_id for eval_id in eval_ids if scoring.in_scope(scope, eval_id, (observables or {}).get(eval_id)))
+    for eval_id, cell in cells.items():
+        for split in ("all", "dev", "holdout"):
+            summary = cell["score"].get(split)
+            if summary:
+                summary["verdict"] = scoring.scope_verdict(summary["verdict"], scope, eval_id, (observables or {}).get(eval_id))
+    return scope
+
+
+def theory_summary(name, manifest, results, eval_ids, counted=None, available_bits=None, scope=None):
     meta = metadata.analyse(manifest)
     cells = [results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results]
     all_cells = cells
+    if scope is None:
+        scope = apply_scope(name, manifest, results, eval_ids)
     if counted is not None:
         # Evals marked "counts: false" are shown but not summed: they re-use data another eval already counts.
         cells = [cell for cell in cells if cell["eval"] in counted]
@@ -102,7 +121,8 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
-        "ABSTAIN": verdicts.count("ABSTAIN"), "ERROR": verdicts.count("ERROR"),
+        "ABSTAIN": verdicts.count("ABSTAIN"), "ERROR": verdicts.count("ERROR"), "OUT_OF_SCOPE": verdicts.count(scoring.OUT_OF_SCOPE),
+        "scope": scope, "coverage": coverage_of(scope, counted if counted is not None else set(eval_ids), scored),
         "closeness_answered": (sum(cell["score"]["all"]["closeness"] for cell in scored) / len(scored)) if scored else float("nan"),
         "coverage_closeness": matched / available_all if available_all else float("nan"),
         "matched_bits": matched, "knob_bits": meta["knob_bits"], "runtime_fit_bits": fitted_bits_runtime,
@@ -110,6 +130,17 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
         "gdf_total": gdf, "flags": flags, "flags_all": flags_all, "gdf_all": gdf_all, "metadata": meta, "packs": packs,
         "theory_seconds": sum(cell.get("theory_seconds", 0.0) for cell in cells),
     }
+
+
+def coverage_of(scope, counted, scored):
+    """Share of the counted evals inside the theory's scope, and share it answered."""
+    in_scope = [eval_id for eval_id in counted if eval_id in set(scope.get("evals", []))]
+    answered = [cell["eval"] for cell in scored if cell["eval"] in counted]
+    total = len(counted)
+    return {"counted": total, "in_scope": len(in_scope), "answered": len(answered),
+            "scope": len(in_scope) / total if total else float("nan"),
+            "answered_share": len(answered) / total if total else float("nan"),
+            "declared": bool(scope.get("declared"))}
 
 
 def build(record=False):
@@ -129,12 +160,15 @@ def build(record=False):
         score = cell["score"]["all"]
         if score["cases"] and score["available_bits"] > 0:
             available_bits[eval_id] = max(available_bits.get(eval_id, 0.0), score["available_bits"])
+    observables = {eval_id: specs[eval_id].get("observable") for eval_id in eval_ids}
     for name in names:
         try:
             manifest = theory_module.load_manifest(name)
         except Exception:
             continue
-        summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
+        # Scope first: abstentions outside a theory's scope become OUT_OF_SCOPE before anything is counted.
+        scope = apply_scope(name, manifest, results, eval_ids, observables)
+        summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits, scope))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
@@ -218,7 +252,7 @@ def build(record=False):
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
-                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
+                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "OUT_OF_SCOPE", "coverage", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
                 "evals": len(eval_ids)}
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
@@ -256,14 +290,17 @@ def render(board, results, specs):
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
              "lookup-like or fits-many-numbers; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
-             "(an abstention counts as zero; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
+             "(an abstention or an out-of-scope cell counts as zero; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed.", "",
+             "**Coverage** is the share of the counted evals that the theory claims (its declared `scope`, or, marked *, the packs in which it answers at least one eval), "
+             "and the share it actually answers. A theory of gravity alone covers the gravity packs and is *out of scope* elsewhere; a theory of everything that abstains has *no answer*. "
+             "The two are kept apart so that a narrow theory is not read as a silent one, and a broad claim is not read as an answer.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
              "**Within its own ±** counts further evals where a theory fails strictly but is consistent within the uncertainty it states for its own truncated calculation.", "",
-             "| theory | kind | answers | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | "
+             "| theory | kind | answers | coverage (scope / answered) | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | "
              "closeness | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
-             "|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
+             "|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in shown:
         cells = []
         for pack in board["packs"]:
@@ -279,17 +316,18 @@ def render(board, results, specs):
         compare = ["–", "–", "–", "–"] if is_reference else [
             str(versus["identical"]), f"{versus['better']} ({versus['better_unqualified']}) / {versus['same']} / {versus['worse']}",
             f"{versus['differ_firm_pass']} of {differing}", str(versus["reference_silent"])]
-        lines.append(f"| `{row['theory']}` | {row['kind']} | {versus['answers']} | " + " | ".join(compare)
+        coverage = row.get("coverage") or {}
+        lines.append(f"| `{row['theory']}` | {row['kind']} | {versus['answers']} | {_pct(coverage.get('scope'))} / {_pct(coverage.get('answered_share'))}{'' if coverage.get('declared') else ' *'} | " + " | ".join(compare)
                      + f" | **{_pct(row['breadth'])}** | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
     lines += ["",
              "## Theories", "",
-             "| theory | kind | pass | partial | tension | fail | abstain | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| theory | kind | pass | partial | tension | fail | abstain | out of scope | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in shown:
         meta = row["metadata"]
         parameters = ", ".join(f"{count} {status}" for status, count in sorted(meta["parameters"].items())) or "0"
         lines.append(
-            f"| `{row['theory']}` {row['version']} | {row['kind']} | {row['PASS']} | {row['PARTIAL']} | {row['TENSION']} | {row['FAIL']} | {row['ABSTAIN']} | {row['ERROR']} "
+            f"| `{row['theory']}` {row['version']} | {row['kind']} | {row['PASS']} | {row['PARTIAL']} | {row['TENSION']} | {row['FAIL']} | {row['ABSTAIN']} | {row.get('OUT_OF_SCOPE', 0)} | {row['ERROR']} "
             f"| {_pct(row['closeness_answered'])} | {_pct(row['coverage_closeness'])} | {row['matched_bits']:.0f} | {row['knob_bits']:.0f} | {row['runtime_fit_bits']:.0f} "
             f"| **{row['net_bits']:.0f}** | {parameters} | {len(meta['constants_consumed'])} | {meta['gzip_bytes'] / 1000:.1f} kB | {', '.join(row['flags']) or '–'} |")
     lines += ["", "*net bits* = bits of the measurements reproduced − bits of numbers the theory carries (literals and declared parameters) − 10 bits per number fitted at run time. "
@@ -307,7 +345,7 @@ def render(board, results, specs):
             result = results.get((name, entry["id"]))
             cells.append(cell_text(result) if result else "not run")
         lines.append(f"| [{entry['id']}](../evals/{entry['id']}/) | " + " | ".join(cells) + " |")
-    lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags. Verdict rules are per eval (see its `eval.yaml`). "
+    lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags; *abstain* is an eval inside the theory's scope that it does not answer, *out of scope* one it does not claim. Verdict rules are per eval (see its `eval.yaml`). "
               "A verdict is absolute goodness of fit; where two theories both pass, the per-eval tables give Δχ² against the best.", "",
               "## Per eval", ""]
     for entry in board["evals"]:
@@ -327,7 +365,7 @@ def render(board, results, specs):
             if not result:
                 continue
             score = result["score"]["all"]
-            if score["verdict"] in ("ABSTAIN",):
+            if score["verdict"] in ("ABSTAIN", scoring.OUT_OF_SCOPE):
                 continue
             probes = result.get("probes") or {}
             jitter = probes.get("jitter") or {}

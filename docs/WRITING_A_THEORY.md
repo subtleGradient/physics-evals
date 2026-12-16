@@ -30,9 +30,21 @@ observables:
     status: derived        # derived | postulated | fitted | lookup
     module: modules/galaxies.py
     from: [postulate P3]
+scope: [gravity, dynamics, lorentz/gw-polarization, galaxy.rotation_curve]   # or: all
 references:
   - https://github.com/owner/repo/blob/<commit>/path#L10-L40
 ```
+
+`scope` says what the theory claims to cover: `all`, or a list of pack names,
+eval ids (shell wildcards allowed, `lorentz/gw-*`) and observable names. An
+abstention outside the scope is recorded as OUT_OF_SCOPE rather than ABSTAIN, and
+the board shows a coverage (share of the counted evals claimed, share answered).
+Without a declaration the scope is the set of packs in which the theory answers
+at least one eval. Declare it when the theory is narrower than the packs it
+touches (a theory of gravity answering the gravitational-wave eval of the Lorentz
+pack does not thereby claim the light-speed evals next to it), or broader than
+what it can compute (a theory of everything that abstains on nuclei has a gap,
+not a boundary). See [SCORING.md](SCORING.md).
 
 A compiled theory adds a build step, which the harness runs outside the sandbox
 when the product is missing or older than the sources

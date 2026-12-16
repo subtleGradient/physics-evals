@@ -338,3 +338,60 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
         if reasons:
             overall["marginal"] = reasons
     return result
+
+
+# ---------------------------------------------------------------------------------------------
+# Scope: what a theory claims to cover.
+#
+# A manifest may declare  scope: all  or  scope: [gravity, lorentz/gw-polarization, galaxy.rotation_curve]
+# (pack names, eval ids with shell wildcards, observable names).  Without a declaration the scope is
+# the set of packs in which the theory answers at least one eval.  An abstention on an eval outside
+# the scope is recorded as OUT_OF_SCOPE: not an answer, zero in closeness like an abstention, but a
+# different statement ("I do not claim this" rather than "I cannot say").  An abstention inside the
+# scope stays ABSTAIN.  An answer outside the scope is scored as any answer.
+
+OUT_OF_SCOPE = "OUT_OF_SCOPE"
+
+
+def pack_of(eval_id):
+    return eval_id.split("/")[0]
+
+
+def declared_scope(manifest):
+    """The manifest's scope as a list of strings, "all", or None when not declared."""
+    scope = manifest.get("scope")
+    if scope is None:
+        return None
+    if isinstance(scope, str):
+        return "all" if scope.strip().lower() == "all" else [scope.strip()]
+    return [str(item).strip() for item in scope]
+
+
+def effective_scope(manifest, answered_eval_ids):
+    """The scope used for the board: the declared one, or the packs of the evals the theory answered."""
+    declared = declared_scope(manifest)
+    if declared is not None:
+        return {"declared": True, "items": declared}
+    return {"declared": False, "items": sorted({pack_of(eval_id) for eval_id in answered_eval_ids})}
+
+
+def in_scope(scope, eval_id, observable=None):
+    """Is an eval inside a scope?  scope is the dict of effective_scope or a bare list / "all"."""
+    import fnmatch
+    items = scope["items"] if isinstance(scope, dict) else scope
+    if items == "all":
+        return True
+    pack = pack_of(eval_id)
+    for item in items:
+        if item == "all" or item == pack or item == eval_id or (observable is not None and item == observable):
+            return True
+        if "/" in item and fnmatch.fnmatchcase(eval_id, item):
+            return True
+    return False
+
+
+def scope_verdict(verdict, scope, eval_id, observable=None):
+    """The verdict to record once the scope is known: OUT_OF_SCOPE replaces an abstention outside the scope."""
+    if verdict == ABSTAIN and not in_scope(scope, eval_id, observable):
+        return OUT_OF_SCOPE
+    return verdict
