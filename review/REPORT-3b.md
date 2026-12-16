@@ -346,13 +346,30 @@ which is right.
 **D. Two badges, and one more.** "Easiest to explain at a cocktail party" and "biggest IOU" (tests 17, 18) are
 repaired in `ledger.py`. "Most real-world sci-fi" went to `geometric-unity` by one point, and the point was an
 ingredient its critics argue it needs and its author does not claim; the entry is now a note (d3c4a81). The row is
-known on this machine only through that critique.
+known on this machine only through that critique. That made a tie, which table order gave to `string-theory`
+with "5 unseen ingredients", two of which are the dark-sector shares it borrows with the status quo's background
+and marks "not a claim of the theory's authors". Counting for both rows only what the source claims, it is
+`geometric-unity` again, 11 to 9, for the fourteen dimensions its author did present. Sent to the lead at 21:32 with
+a proposal (a key on each unseen entry saying whose claim it is); open when this was written. "Pays cash" and "least
+sci-fi" are `mond`'s for positing nothing unseen, which is true of the law; its own review (Famaey and McGaugh,
+arXiv:1112.3960, pp.82 to 83, read by me) says "roughly a factor of two of residual missing mass" remains in
+clusters and lists five ways to take it. The row has this under "unexplained"; whether the badge should say so is
+the owner's call, and I sent it as that.
 
 **E. The engineering table.** Beyond the three findings, I re-ran the cells of docs/ENGINEERING.md for
 `eng-rebound`, `eng-reboundx`, `eng-pymunk`, `eng-mujoco`, `eng-coolprop`, `eng-iapws97`, `eng-thermo-pr`, `eng-xraylib`, `eng-qutip`, `eng-pypde`
 and three cells of `eng-pythia8` (31 cells). Every verdict and every chi2 per degree of freedom printed in the table
 is what I get (0.73, 0.08, 1.15, 0.00003, 0.92, 0.53, 1.40, and so on). Not re-run: `eng-pyscf` and the two cells
 of `eng-pythia8` that generate events.
+
+**E2. Rows read against their sources since the first version.** `aest` (arXiv:2007.00082 pp.1 to 5: the quoted
+phrases), `swampland-quintessence` (arXiv:1806.08362 pp.2 to 4, 9: Eq. 1.1, "of order 1", "lends support to
+quintessence", the table), `large-extra-dimensions-add-1998` (hep-ph/9803315 pp.3, 5, 7, 8; Kapner et al. p.4: "alpha =
+8/3", 44 and 56 micrometres), `geometric-unity` (the critique, pp.1, 2, 7), `causal-sets` (Surya p.67, Ahmed et al.
+p.3, Zwane et al. Eq. 2.4), `einstein-cartan` (Poplawski's abstract), `quantized-inertia` (the wide-binary paper). All
+as cited. With the first list that is every row of my brief except `hydrino-gutcp` and `hayashi-shirafuji-teleparallel`
+(read by the first reviewer) and the three rows whose sources are textbooks cited from memory (`pilot-wave`,
+`superdeterminism`, `local-hidden-variables`).
 
 **F. My own errors, continued.**
 
