@@ -1,5 +1,5 @@
 name: fluid4d
-version: "0.3"
+version: "0.4"
 kind: continuum
 lineage: [fluid3d-sink, fluid3d-river]
 summary: >

@@ -1,8 +1,25 @@
-# P8: a bound matter excitation is an irrotational flow of a second-gradient (Korteweg) fluid with
-# capillarity hbar^2/(4 m^2 rho) and circulation quantized in units of h/m (Madelung 1927).  This is
-# Schroedinger's equation in hydrodynamic variables: hbar and alpha are consumed, not derived, and the
-# flow is non-relativistic and spinless, so fine structure and the Lamb shift are absent.
+# P8: a bound matter excitation is a stationary flow of a second-gradient (Korteweg) fluid with
+# capillarity hbar^2/(4 m^2 rho) and circulation quantized in units of h/m (Madelung 1927); its
+# covariant form with intrinsic rotation is Dirac's equation in hydrodynamic variables (Takabayasi 1957).
+# P9 (NEW in 0.4): the zero-point motion of the medium's transverse modes shakes the flow (Welton 1948).
+# P10 (NEW in 0.4): two electrons are one flow in the six-dimensional space of their positions.
+# hbar, alpha and the masses are consumed, not derived.  All code is this theory's own: nothing is borrowed.
 constants: [c, h, alpha, m_e, m_u, eV]
 observables:
-  atom.level_energy: {status: postulated, module: modules/atomic.py, from: [P8]}
-  atom.ionization_energy: {status: postulated, module: modules/atomic.py, from: [P8]}
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    from: [P8, P9]
+    note: >
+      Dirac levels times the reduced mass, plus the fluctuation shift of s levels with its lower cutoff
+      computed (modules/fluctuations.py).  Left out and stated as the uncertainty: polarization of the
+      medium, the shaking of the intrinsic rotation (both need the quantized field), two-body recoil beyond
+      the reduced mass, nuclear size.
+  atom.ionization_energy:
+    status: derived
+    module: modules/atomic.py
+    from: [P8, P9, P10]
+    note: >
+      one electron as above; two electrons by a variational calculation in Hylleraas coordinates for 1s^2
+      and 1s2s, by first-order penetration and exchange (plus core polarization for l >= 2) for 1s.nl,
+      non-relativistic (modules/twoelectron.py); each with its own stated error
