@@ -264,7 +264,7 @@ one.
 **G. My error, corrected to the lead in digest 6:** the row counts in digests 4 and 5 (58, 72) were wrong
 (49, 53).
 
-## Addendum 2 (written 20:33 PST, read at commit `d292440`)
+## Addendum 2 (written 20:32 PST, read at commit `d292440`)
 
 **A. The most serious finding since the first version: a counted eval that the lead's own row must fail.**
 `dynamics/saturn-external-field-quadrupole` (helper pk-decisive, 434cf2e; Cassini's bound Q2 = (3 ± 3)e-27 s⁻²,
