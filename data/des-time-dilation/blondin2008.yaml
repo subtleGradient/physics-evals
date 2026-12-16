@@ -1,0 +1,130 @@
+# Table 3 of Blondin et al. 2008, "Time dilation in type Ia supernova spectra at high redshift", arXiv:0804.3595, p.8:
+# the rate at which the spectrum of each supernova is seen to age (rest-frame days of spectral age per observed day),
+# with its 1-sigma error.  Written by extract_blondin_table3.py from the text layer of the PDF; not typed.
+# 'printed' is the row as pdftotext -layout gives it, whitespace collapsed; check_typed_numbers.py finds it on the page.
+root: 06_arxiv-alt-cosmologies/static-plasma-cosmologies
+
+low_redshift:
+  pdf: crit__0804.3595.pdf
+  cite: "S. Blondin et al., arXiv:0804.3595, Table 3"
+  what: 22 supernovae at z < 0.04
+  numbers:
+    sn1981B_z: {value: 0.006, digits: "0.006", printed: "1981B 0.006 0.994 1.099 (0.071)", page: 8}
+    sn1981B_rate: {value: 1.099, digits: "1.099", printed: "1981B 0.006 0.994 1.099 (0.071)", page: 8}
+    sn1981B_sigma: {value: 0.071, digits: "0.071", printed: "1981B 0.006 0.994 1.099 (0.071)", page: 8}
+    sn1989B_z: {value: 0.002, digits: "0.002", printed: "1989B 0.002 0.998 1.036 (0.079)", page: 8}
+    sn1989B_rate: {value: 1.036, digits: "1.036", printed: "1989B 0.002 0.998 1.036 (0.079)", page: 8}
+    sn1989B_sigma: {value: 0.079, digits: "0.079", printed: "1989B 0.002 0.998 1.036 (0.079)", page: 8}
+    sn1992A_z: {value: 0.006, digits: "0.006", printed: "1992A 0.006 0.994 1.040 (0.077)", page: 8}
+    sn1992A_rate: {value: 1.040, digits: "1.040", printed: "1992A 0.006 0.994 1.040 (0.077)", page: 8}
+    sn1992A_sigma: {value: 0.077, digits: "0.077", printed: "1992A 0.006 0.994 1.040 (0.077)", page: 8}
+    sn1994D_z: {value: 0.002, digits: "0.002", printed: "1994D 0.002 0.998 1.011 (0.152)", page: 8}
+    sn1994D_rate: {value: 1.011, digits: "1.011", printed: "1994D 0.002 0.998 1.011 (0.152)", page: 8}
+    sn1994D_sigma: {value: 0.152, digits: "0.152", printed: "1994D 0.002 0.998 1.011 (0.152)", page: 8}
+    sn1996X_z: {value: 0.007, digits: "0.007", printed: "1996X 0.007 0.993 0.886 (0.116)", page: 8}
+    sn1996X_rate: {value: 0.886, digits: "0.886", printed: "1996X 0.007 0.993 0.886 (0.116)", page: 8}
+    sn1996X_sigma: {value: 0.116, digits: "0.116", printed: "1996X 0.007 0.993 0.886 (0.116)", page: 8}
+    sn1997br_z: {value: 0.007, digits: "0.007", printed: "1997br 0.007 0.993 1.120 (0.149)", page: 8}
+    sn1997br_rate: {value: 1.120, digits: "1.120", printed: "1997br 0.007 0.993 1.120 (0.149)", page: 8}
+    sn1997br_sigma: {value: 0.149, digits: "0.149", printed: "1997br 0.007 0.993 1.120 (0.149)", page: 8}
+    sn1998V_z: {value: 0.018, digits: "0.018", printed: "1998V 0.018 0.983 1.047 (0.166)", page: 8}
+    sn1998V_rate: {value: 1.047, digits: "1.047", printed: "1998V 0.018 0.983 1.047 (0.166)", page: 8}
+    sn1998V_sigma: {value: 0.166, digits: "0.166", printed: "1998V 0.018 0.983 1.047 (0.166)", page: 8}
+    sn1998ab_z: {value: 0.027, digits: "0.027", printed: "1998ab 0.027 0.974 0.987 (0.151)", page: 8}
+    sn1998ab_rate: {value: 0.987, digits: "0.987", printed: "1998ab 0.027 0.974 0.987 (0.151)", page: 8}
+    sn1998ab_sigma: {value: 0.151, digits: "0.151", printed: "1998ab 0.027 0.974 0.987 (0.151)", page: 8}
+    sn1998dm_z: {value: 0.007, digits: "0.007", printed: "1998dm 0.007 0.993 0.778 (0.119)", page: 8}
+    sn1998dm_rate: {value: 0.778, digits: "0.778", printed: "1998dm 0.007 0.993 0.778 (0.119)", page: 8}
+    sn1998dm_sigma: {value: 0.119, digits: "0.119", printed: "1998dm 0.007 0.993 0.778 (0.119)", page: 8}
+    sn1998eg_z: {value: 0.025, digits: "0.025", printed: "1998eg 0.025 0.976 0.883 (0.085)", page: 8}
+    sn1998eg_rate: {value: 0.883, digits: "0.883", printed: "1998eg 0.025 0.976 0.883 (0.085)", page: 8}
+    sn1998eg_sigma: {value: 0.085, digits: "0.085", printed: "1998eg 0.025 0.976 0.883 (0.085)", page: 8}
+    sn1999cl_z: {value: 0.008, digits: "0.008", printed: "1999cl 0.008 0.992 0.870 (0.122)", page: 8}
+    sn1999cl_rate: {value: 0.870, digits: "0.870", printed: "1999cl 0.008 0.992 0.870 (0.122)", page: 8}
+    sn1999cl_sigma: {value: 0.122, digits: "0.122", printed: "1999cl 0.008 0.992 0.870 (0.122)", page: 8}
+    sn1999dq_z: {value: 0.014, digits: "0.014", printed: "1999dq 0.014 0.986 0.928 (0.055)", page: 8}
+    sn1999dq_rate: {value: 0.928, digits: "0.928", printed: "1999dq 0.014 0.986 0.928 (0.055)", page: 8}
+    sn1999dq_sigma: {value: 0.055, digits: "0.055", printed: "1999dq 0.014 0.986 0.928 (0.055)", page: 8}
+    sn1999ej_z: {value: 0.014, digits: "0.014", printed: "1999ej 0.014 0.986 1.147 (0.159)", page: 8}
+    sn1999ej_rate: {value: 1.147, digits: "1.147", printed: "1999ej 0.014 0.986 1.147 (0.159)", page: 8}
+    sn1999ej_sigma: {value: 0.159, digits: "0.159", printed: "1999ej 0.014 0.986 1.147 (0.159)", page: 8}
+    sn1999gp_z: {value: 0.027, digits: "0.027", printed: "1999gp 0.027 0.974 0.839 (0.060)", page: 8}
+    sn1999gp_rate: {value: 0.839, digits: "0.839", printed: "1999gp 0.027 0.974 0.839 (0.060)", page: 8}
+    sn1999gp_sigma: {value: 0.060, digits: "0.060", printed: "1999gp 0.027 0.974 0.839 (0.060)", page: 8}
+    sn2000fa_z: {value: 0.021, digits: "0.021", printed: "2000fa 0.021 0.979 0.884 (0.076)", page: 8}
+    sn2000fa_rate: {value: 0.884, digits: "0.884", printed: "2000fa 0.021 0.979 0.884 (0.076)", page: 8}
+    sn2000fa_sigma: {value: 0.076, digits: "0.076", printed: "2000fa 0.021 0.979 0.884 (0.076)", page: 8}
+    sn2001V_z: {value: 0.015, digits: "0.015", printed: "2001V 0.015 0.985 0.973 (0.072)", page: 8}
+    sn2001V_rate: {value: 0.973, digits: "0.973", printed: "2001V 0.015 0.985 0.973 (0.072)", page: 8}
+    sn2001V_sigma: {value: 0.072, digits: "0.072", printed: "2001V 0.015 0.985 0.973 (0.072)", page: 8}
+    sn2001eh_z: {value: 0.037, digits: "0.037", printed: "2001eh 0.037 0.964 1.148 (0.107)", page: 8}
+    sn2001eh_rate: {value: 1.148, digits: "1.148", printed: "2001eh 0.037 0.964 1.148 (0.107)", page: 8}
+    sn2001eh_sigma: {value: 0.107, digits: "0.107", printed: "2001eh 0.037 0.964 1.148 (0.107)", page: 8}
+    sn2001ep_z: {value: 0.013, digits: "0.013", printed: "2001ep 0.013 0.987 0.925 (0.086)", page: 8}
+    sn2001ep_rate: {value: 0.925, digits: "0.925", printed: "2001ep 0.013 0.987 0.925 (0.086)", page: 8}
+    sn2001ep_sigma: {value: 0.086, digits: "0.086", printed: "2001ep 0.013 0.987 0.925 (0.086)", page: 8}
+    sn2002ha_z: {value: 0.014, digits: "0.014", printed: "2002ha 0.014 0.986 0.973 (0.134)", page: 8}
+    sn2002ha_rate: {value: 0.973, digits: "0.973", printed: "2002ha 0.014 0.986 0.973 (0.134)", page: 8}
+    sn2002ha_sigma: {value: 0.134, digits: "0.134", printed: "2002ha 0.014 0.986 0.973 (0.134)", page: 8}
+    sn2003cg_z: {value: 0.004, digits: "0.004", printed: "2003cg 0.004 0.996 1.006 (0.131)", page: 8}
+    sn2003cg_rate: {value: 1.006, digits: "1.006", printed: "2003cg 0.004 0.996 1.006 (0.131)", page: 8}
+    sn2003cg_sigma: {value: 0.131, digits: "0.131", printed: "2003cg 0.004 0.996 1.006 (0.131)", page: 8}
+    sn2003du_z: {value: 0.006, digits: "0.006", printed: "2003du 0.006 0.994 0.909 (0.091)", page: 8}
+    sn2003du_rate: {value: 0.909, digits: "0.909", printed: "2003du 0.006 0.994 0.909 (0.091)", page: 8}
+    sn2003du_sigma: {value: 0.091, digits: "0.091", printed: "2003du 0.006 0.994 0.909 (0.091)", page: 8}
+    sn2006lf_z: {value: 0.013, digits: "0.013", printed: "2006lf 0.013 0.987 0.941 (0.110)", page: 8}
+    sn2006lf_rate: {value: 0.941, digits: "0.941", printed: "2006lf 0.013 0.987 0.941 (0.110)", page: 8}
+    sn2006lf_sigma: {value: 0.110, digits: "0.110", printed: "2006lf 0.013 0.987 0.941 (0.110)", page: 8}
+high_redshift:
+  pdf: crit__0804.3595.pdf
+  cite: "S. Blondin et al., arXiv:0804.3595, Table 3"
+  what: 13 supernovae at z > 0.2
+  numbers:
+    sn1996bj_z: {value: 0.574, digits: "0.574", printed: "1996bj 0.574 0.635 0.527 (0.369)", page: 8}
+    sn1996bj_rate: {value: 0.527, digits: "0.527", printed: "1996bj 0.574 0.635 0.527 (0.369)", page: 8}
+    sn1996bj_sigma: {value: 0.369, digits: "0.369", printed: "1996bj 0.574 0.635 0.527 (0.369)", page: 8}
+    sn1997ex_z: {value: 0.361, digits: "0.361", printed: "1997ex 0.361 0.735 0.745 (0.076)", page: 8}
+    sn1997ex_rate: {value: 0.745, digits: "0.745", printed: "1997ex 0.361 0.735 0.745 (0.076)", page: 8}
+    sn1997ex_sigma: {value: 0.076, digits: "0.076", printed: "1997ex 0.361 0.735 0.745 (0.076)", page: 8}
+    sn2001go_z: {value: 0.552, digits: "0.552", printed: "2001go 0.552 0.644 0.652 (0.062)", page: 8}
+    sn2001go_rate: {value: 0.652, digits: "0.652", printed: "2001go 0.552 0.644 0.652 (0.062)", page: 8}
+    sn2001go_sigma: {value: 0.062, digits: "0.062", printed: "2001go 0.552 0.644 0.652 (0.062)", page: 8}
+    sn2002iz_z: {value: 0.427, digits: "0.427", printed: "2002iz 0.427 0.701 0.655 (0.089)", page: 8}
+    sn2002iz_rate: {value: 0.655, digits: "0.655", printed: "2002iz 0.427 0.701 0.655 (0.089)", page: 8}
+    sn2002iz_sigma: {value: 0.089, digits: "0.089", printed: "2002iz 0.427 0.701 0.655 (0.089)", page: 8}
+    snb027_z: {value: 0.315, digits: "0.315", printed: "b027 0.315 0.760 0.823 (0.092)", page: 8}
+    snb027_rate: {value: 0.823, digits: "0.823", printed: "b027 0.315 0.760 0.823 (0.092)", page: 8}
+    snb027_sigma: {value: 0.092, digits: "0.092", printed: "b027 0.315 0.760 0.823 (0.092)", page: 8}
+    sn2003js_z: {value: 0.363, digits: "0.363", printed: "2003js 0.363 0.734 0.718 (0.082)", page: 8}
+    sn2003js_rate: {value: 0.718, digits: "0.718", printed: "2003js 0.363 0.734 0.718 (0.082)", page: 8}
+    sn2003js_sigma: {value: 0.082, digits: "0.082", printed: "2003js 0.363 0.734 0.718 (0.082)", page: 8}
+    sn04D2an_z: {value: 0.621, digits: "0.621", printed: "04D2an 0.621 0.617 0.567 (0.341)", page: 8}
+    sn04D2an_rate: {value: 0.567, digits: "0.567", printed: "04D2an 0.621 0.617 0.567 (0.341)", page: 8}
+    sn04D2an_sigma: {value: 0.341, digits: "0.341", printed: "04D2an 0.621 0.617 0.567 (0.341)", page: 8}
+    sn2006mk_z: {value: 0.475, digits: "0.475", printed: "2006mk 0.475 0.678 0.753 (0.060)", page: 8}
+    sn2006mk_rate: {value: 0.753, digits: "0.753", printed: "2006mk 0.475 0.678 0.753 (0.060)", page: 8}
+    sn2006mk_sigma: {value: 0.060, digits: "0.060", printed: "2006mk 0.475 0.678 0.753 (0.060)", page: 8}
+    sn2006sc_z: {value: 0.357, digits: "0.357", printed: "2006sc 0.357 0.737 0.619 (0.121)", page: 8}
+    sn2006sc_rate: {value: 0.619, digits: "0.619", printed: "2006sc 0.357 0.737 0.619 (0.121)", page: 8}
+    sn2006sc_sigma: {value: 0.121, digits: "0.121", printed: "2006sc 0.357 0.737 0.619 (0.121)", page: 8}
+    sn2006tk_z: {value: 0.312, digits: "0.312", printed: "2006tk 0.312 0.762 0.835 (0.181)", page: 8}
+    sn2006tk_rate: {value: 0.835, digits: "0.835", printed: "2006tk 0.312 0.762 0.835 (0.181)", page: 8}
+    sn2006tk_sigma: {value: 0.181, digits: "0.181", printed: "2006tk 0.312 0.762 0.835 (0.181)", page: 8}
+    sn2007tg_z: {value: 0.502, digits: "0.502", printed: "2007tg 0.502 0.666 0.687 (0.102)", page: 8}
+    sn2007tg_rate: {value: 0.687, digits: "0.687", printed: "2007tg 0.502 0.666 0.687 (0.102)", page: 8}
+    sn2007tg_sigma: {value: 0.102, digits: "0.102", printed: "2007tg 0.502 0.666 0.687 (0.102)", page: 8}
+    sn2007tt_z: {value: 0.374, digits: "0.374", printed: "2007tt 0.374 0.728 0.718 (0.108)", page: 8}
+    sn2007tt_rate: {value: 0.718, digits: "0.718", printed: "2007tt 0.374 0.728 0.718 (0.108)", page: 8}
+    sn2007tt_sigma: {value: 0.108, digits: "0.108", printed: "2007tt 0.374 0.728 0.718 (0.108)", page: 8}
+    sn2007un_z: {value: 0.283, digits: "0.283", printed: "2007un 0.283 0.779 0.759 (0.135)", page: 8}
+    sn2007un_rate: {value: 0.759, digits: "0.759", printed: "2007un 0.283 0.779 0.759 (0.135)", page: 8}
+    sn2007un_sigma: {value: 0.135, digits: "0.135", printed: "2007un 0.283 0.779 0.759 (0.135)", page: 8}
+
+printed_checks:
+  pdf: crit__0804.3595.pdf
+  cite: "S. Blondin et al., arXiv:0804.3595, Sec. 5 and Table 4"
+  what: the paper's own chi-squared of the 35 rates against 1/(1 + z) and against no time dilation, and its fitted exponent; used by the build as a check
+  numbers:
+    chi2_time_dilation: {value: 27.0, digits: "27.0", printed: "= 27.0 for 35 degrees of freedom", page: 8}
+    chi2_no_time_dilation: {value: 150.3, digits: "150.3", printed: "= 150.3 for 35 degrees of freedom", page: 8}
+    b_all: {value: 0.97, digits: "0.97", printed: "b = 0.97 ± 0.10 for the en-", page: 8}

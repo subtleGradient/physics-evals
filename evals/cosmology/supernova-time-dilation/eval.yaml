@@ -1,8 +1,9 @@
 id: cosmology/supernova-time-dilation
-title: Stretching of supernova light curves with redshift (the published fit of one exponent to 1504 type Ia supernovae of the DES 5-year sample)
+title: Time dilation of distant supernovae (the published fit of one exponent to the light-curve widths of 1504 DES supernovae; the spectral ageing rates of 35 supernovae)
 question: >
-  A type Ia supernova brightens and fades in about seventy days as measured where it explodes.  Seen at
-  redshift z, by what factor is that duration longer in the observer's clock?
+  A type Ia supernova brightens and fades in about seventy days as measured where it explodes, and its
+  spectrum changes from day to day in a known sequence.  Seen at redshift z, by what factor is a duration
+  at the source longer on the observer's clock; equivalently, at what rate is the source's clock seen to run?
 observable: cosmo.time_dilation
 inputs:
   z: redshift of the source (array)
@@ -11,12 +12,18 @@ outputs:
     unit: "1"
     meaning: observed duration of an event at redshift z divided by its duration in the rest frame of the source
     prior: {kind: uniform, lo: 0.0, hi: 4.0}
+  aging_rate:
+    unit: "1"
+    meaning: time elapsed at the source per unit time of the observer, for a source at redshift z (the reciprocal of duration_ratio); asked in the case of the spectral ages
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
 scoring:
   kind: gaussian
   pass: {p_min: 0.0027}
   note: >
-    One case, one number: the published fit (1 + z)^b evaluated at z = 0.5, with the statistical and systematic
-    errors of b added in quadrature (0.0112) and propagated.  Published errors, so the verdict is by p-value.
+    Two cases.  (1) One number: the published fit (1 + z)^b of the DES light-curve widths evaluated at z = 0.5,
+    with the statistical and systematic errors of b added in quadrature (0.0112) and propagated.  (2) Thirty-five
+    numbers: the spectral ageing rate of each supernova of Blondin et al. 2008 with its published error, taken as
+    independent.  Published errors, so the verdict is by p-value.  Each case asks for one of the two outputs.
 probes:
   jitter: {inputs: [z], rel: 0.001, cases: 1}
 selected_for: [tired-light, status-quo, general-relativity, lambda-cdm, w0wa-cdm, milne, eds, rh-ct, chaplygin-gas, fluid4d, asymmetric-tensor-fork, elastic-spacetime, dirac-milne, timescape, static-plasma-cosmology]
@@ -26,7 +33,19 @@ data:
     sha256: 3c4139c6332ad079dad5026b47ab95c91a1efabe87caab4bd32d2f147e0b69d4
     source: "typed from arXiv:2406.05050 (pages in the file); the PDF is ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__2406.05050.pdf"
     cite: "R. M. T. White et al. (DES Collaboration), The Dark Energy Survey Supernova Program: slow supernovae show cosmological time dilation out to z ~ 1, arXiv:2406.05050"
+  - path: data/des-time-dilation/blondin2008.yaml
+    sha256: e1515c15a8e851e8b30ab2fb2f8e1a9b963163425bca9acbeb73c3d05e39e2b2
+    source: "Table 3 of arXiv:0804.3595, read from the text layer of ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__0804.3595.pdf by data/des-time-dilation/extract_blondin_table3.py"
+    cite: "S. Blondin et al., Time dilation in type Ia supernova spectra at high redshift, arXiv:0804.3595 (ApJ 682, 724 (2008) as cited by White et al. 2024)"
 theory_laden:
+  - "Spectral ages (case 2).  The age of a spectrum is found by matching it to a library of spectra of nearby
+    supernovae of known age (the SNID code), after shifting it to the rest frame by 1/(1 + z).  The ageing rate is
+    the slope of spectral age against observed time for the two to fifteen spectra of one supernova.  The method
+    assumes that distant supernovae age through the same sequence of spectra as nearby ones; the errors are the
+    authors' and they state them to be Gaussian (Sec. 3.3).  The 22 nearby supernovae (z < 0.04) carry almost
+    no information on time dilation and are scored all the same: they calibrate the scatter of the method.
+    Our recomputation of the paper's two chi-squared values from its table gives 26.95 and 150.6; it prints
+    27.0 and 150.3 (the redshifts in the table are rounded to three decimals)."
   - "What is published is one number, the exponent b of a power law (1 + z)^b fitted to 1504 light-curve widths
     between z = 0.1 and 1.2.  The widths themselves are not tabulated in the paper.  The eval asks for the
     stretch at z = 0.5, above which 'over half' of the sample lies (p.2), and scores it against 1.5^b.  For an

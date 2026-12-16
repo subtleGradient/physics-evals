@@ -1,6 +1,7 @@
 # cosmology/supernova-time-dilation
 
-One number: the published fit of an exponent, b in (1 + z)^b, to the light-curve widths of 1504 supernovae.
+Two cases: one number, the published fit of an exponent b in (1 + z)^b to the light-curve widths of 1504
+supernovae; and 35 numbers, the rate at which the spectrum of each of 35 supernovae is seen to age.
 
 **Question.** A type Ia supernova takes about seventy days to brighten and fade, measured where it is. Seen at
 redshift z, by what factor is that longer on our clocks?
@@ -21,13 +22,24 @@ supernovae at the same rest-frame wavelength, fitted as w = (1 + z)^b:
 The numbers are typed in `data/des-time-dilation/white2024.yaml` with pages and checked by
 `data/des-time-dilation/check_typed_numbers.py`. The individual widths are not tabulated in the paper.
 
+A second, independent measurement was added on 2026-12-15, after the first case had been run (the answers of
+the theories to the first case did not change, and the second case's targets and errors are the published
+table): Blondin et al. 2008 (arXiv:0804.3595, in the same upload folder), Table 3. For 22 nearby supernovae
+(z < 0.04) and 13 distant ones (0.28 < z < 0.62), observed by other surveys than DES, the spectra of each
+were dated against a library of nearby supernovae, and the slope of spectral age against observed time is
+the ageing rate: 1/(1 + z) if clocks at the source are seen dilated, 1 if not. The table is read from the
+PDF's text by `data/des-time-dilation/extract_blondin_table3.py` into `blondin2008.yaml`; the build
+reproduces the paper's own χ² (27.0 for 1/(1 + z), 150.3 for no dilation, 35 numbers; ours 26.95 and 150.6).
+
 **What the theory sees.** One redshift, z = 0.5 (over half of the sample lies above it). It returns the ratio
-of observed to emitted duration. Three more redshifts (0.1, 1.2, 3) are asked and not scored.
+of observed to emitted duration. Three more redshifts (0.1, 1.2, 3) are asked and not scored. In the second
+case it sees the 35 redshifts and returns the ageing rate (the reciprocal of that ratio) at each.
 
 **Error model (fixed before any theory was run).** Target 1.5^1.003 = 1.5018. The statistical and the
 systematic error of b are added in quadrature, σ_b = 0.0112, and propagated: σ = 1.5018 × ln 1.5 × 0.0112 =
 0.0068. The authors give the systematic error as a likely upper bound and quote 0.015 for the linear sum.
-One case and one number; PASS if the two-sided p-value exceeds 0.0027.
+The second case uses the 35 published rates and errors as they are, independent. PASS if the two-sided
+p-value of the total χ² (36 numbers) exceeds 0.0027.
 
 What the numbers mean: an answer (1 + z)^b′ with b′ near 1 is |b′ − 1.003|/0.0112 standard deviations away,
 whatever redshift is asked. Expansion (b′ = 1) is 0.3σ away. No time dilation (a ratio of 1) is
@@ -43,7 +55,8 @@ would pass; a static space with an energy-loss redshift does not.
 
 **Known weaknesses.**
 
-- One published number. A theory with a stretch that is not a power law is tested at one redshift.
+- The DES case is one published number: a theory with a stretch that is not a power law is tested there at
+  one redshift. The spectral case tests it object by object, but only to z = 0.62 and with errors of 10–50%.
 - The reference light curves are built after dividing by (1 + z); the authors test this circularity and we
   rely on their test.
 - The same supernovae (DES-SN5YR) are counted once already, as distances, in `cosmology/des-dovekie-nodes`
@@ -52,7 +65,6 @@ would pass; a static space with an energy-loss redshift does not.
   with different systematics (cadence and rest-frame wavelength matching, not photometric calibration and
   dust), and no theory's answer to one follows from its answer to the other. A reader who holds that one
   survey is one vote should discount it.
-- Earlier, independent measurements quoted in the paper's introduction (Goldhaber et al. 2001,
-  b ∼ 1.07 ± 0.06 from 35 light curves; Blondin et al. 2008, b = 0.97 ± 0.10 from spectral ageing; Lewis and
-  Brewer 2023, b = 1.28 +0.28/−0.29 from quasar variability to z ∼ 4) are typed in the data file and not
-  scored: the originals are not on this machine.
+- Two further measurements quoted in the DES paper's introduction (Goldhaber et al. 2001, b ∼ 1.07 ± 0.06
+  from 35 light curves; Lewis and Brewer 2023, b = 1.28 +0.28/−0.29 from quasar variability to z ∼ 4) are
+  typed in the data file and not scored: the originals are not on this machine.
