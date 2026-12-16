@@ -136,3 +136,7 @@ observables:
   atom.valence_term_value: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
   atom.fine_structure_interval: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons and no spin-orbit coupling (the Dirac equation is a roadmap entry, P#L2263)"}
   atom.lande_g: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta of an atom's electrons"}
+  gas.refractivity: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing printed gives the response of atoms to light (no polarizability, no index of matter)"}
+  gas.refractivity_extrapolation: {status: postulated, module: modules/tabletop.py, note: "abstains: the same"}
+  dielectric.liquid_index_from_gas: {status: postulated, module: modules/tabletop.py, note: "abstains: the same; the sourced Maxwell equations, from which the local-field argument starts, are not printed"}
+  dielectric.condensed_dispersion_from_gas: {status: postulated, module: modules/tabletop.py, note: "abstains: the same"}

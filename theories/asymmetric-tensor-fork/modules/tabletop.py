@@ -306,3 +306,26 @@ def fine_structure_interval(inputs, ctx):
 def lande_g(inputs, ctx):
     raise Abstain("out of scope: the manuscripts assert the electron's moment and give no rule for adding the moments and angular momenta of an atom's electrons")
 
+
+MATTER_AND_LIGHT = ("out of scope: nothing printed gives the response of atoms or of condensed matter to light (no polarizability, no index "
+                    "of refraction of matter; the sourced Maxwell equations are not printed either)")
+
+
+@observable("gas.refractivity")
+def gas_refractivity(inputs, ctx):
+    raise Abstain(MATTER_AND_LIGHT)
+
+
+@observable("gas.refractivity_extrapolation")
+def gas_refractivity_extrapolation(inputs, ctx):
+    raise Abstain(MATTER_AND_LIGHT)
+
+
+@observable("dielectric.liquid_index_from_gas")
+def liquid_index_from_gas(inputs, ctx):
+    raise Abstain(MATTER_AND_LIGHT)
+
+
+@observable("dielectric.condensed_dispersion_from_gas")
+def condensed_dispersion_from_gas(inputs, ctx):
+    raise Abstain(MATTER_AND_LIGHT)

@@ -830,6 +830,26 @@ observables:
     note: 'abstains: the electron''s moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta
       of an atom''s electrons'
     borrows: asymmetric-tensor-fork
+  gas.refractivity:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: nothing printed gives the response of atoms to light (no polarizability, no index of matter)'
+    borrows: asymmetric-tensor-fork
+  gas.refractivity_extrapolation:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the same'
+    borrows: asymmetric-tensor-fork
+  dielectric.liquid_index_from_gas:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the same; the sourced Maxwell equations, from which the local-field argument starts, are not printed'
+    borrows: asymmetric-tensor-fork
+  dielectric.condensed_dispersion_from_gas:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the same'
+    borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated
     module: modules/stapled.py

@@ -11,10 +11,10 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 104 counted evals on the board at 20:45 PST on
+It cannot get near 100% on the core concepts alone. Of the 107 counted evals on the board at 20:47 PST on
 2026-12-15 it has 35 firm passes, none of which the status quo lacks; 2 more could come from derivations
 inside the core, 6 from new postulates, 8 depend on answers only the author can give, 5 on a port of his nuclear
-scripts, and 48 cannot be had without importing another theory whole. The closing section,
+scripts, and 51 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
 
@@ -191,6 +191,7 @@ cell is declared `same_physics_as` and adds nothing.
 | lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso (new on 15 December) | PASS, implied twins: no drift of α (a ratio of two capacities of the medium, with no printed dependence on epoch); no spontaneous radiation of matter at rest | A as an inference from silence | Nothing. Neither is stated by the manuscripts; a statement by the author that the capacities of the medium change with the horizon would turn the first into a prediction. |
 | electromagnetism/stellar-aberration-1729 | PASS, twin (inference: the medium is not carried along) | A | Nothing more; the manuscripts' account of the Michelson–Morley result (contraction, P L2240) implies a medium at rest. |
 | electromagnetism/fizeau-drag-1886 | PASS, twin (inference from the asserted Lorentz transformation of matter) | A as inference; **B** attempted, not reached | Target: the phase speed of the transverse wave in a medium loaded with moving defects, from the medium's own equations: c/n + w(1 − 1/n² − (λ/n)dn/dλ). Attempt: the printed tensor, η/α_s² + (1/α_s² − α_s²)u u, is a conformal factor times Gordon's optical metric of a medium with index 1/α_s² moving with u, so it does contain Fresnel's coefficient, 1 − α_s⁴, for light in a flow of the medium itself. It does not apply to water: water's index is not the medium's admittance (clocks in water do not run 13% slow), and nothing printed gives the index of matter. |
+| matter/helium-refractivity-1976, gas-dispersion-vacuum-uv-1976, noble-liquids-clausius-mossotti-1969, noble-condensed-dispersion-1969 (new on 15 December; the last not counted) | out of scope | **D** | The response of atoms and of condensed matter to light: a polarizability needs the quantum mechanics of the atom, and the step from a gas to a liquid needs Maxwell's equations with sources, which the manuscripts do not print. |
 | electromagnetism/photoelectric-millikan-1916 | out of scope | **needs the author**, then **C → D** | The manuscripts describe light as a transverse wave (C L3505) and print the energy of the wave an atom takes up in a transition (C L4036-4039). Nothing is printed about photoemission from a metal. If any electron takes up light in indivisible portions ħω (Einstein's postulate, NEW to the model and an import of the quantum) the answer is the status quo's; if not, the classical-wave answer (no linear law), which fails. |
 | electromagnetism/compton-shift-1923 | out of scope | **needs the author**, then **C → D** | Nothing is printed about the scattering of a wave by a free electron. With indivisible portions of momentum ħk and a relativistic recoil: the status quo's answer. A continuous wave gives no shift and fails. |
 | electromagnetism/gyromagnetic-barnett-1915 | out of scope | **C** | The manuscripts assert the moment μ_B(1 + α/2π) (C L725-727). Missing: the angular momentum of the electron defect (ħ/2 is not derived; the Dirac entry is in the roadmap section, P L2263) and what carries the magnetism of iron. A circulating charged fluid whose charge and mass are distributed alike gives e/2m and fails by a factor two. |
@@ -235,8 +236,8 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:45 PST on
-2026-12-15: 150 evals, 104 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:47 PST on
+2026-12-15: 154 evals, 107 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
@@ -246,11 +247,10 @@ redone after the lead's full run.
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
 | **needs the author**: the manuscripts contradict themselves or are silent | 8 | 7 | 15 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 48 | 25 | 73 |
-| | 104 | 45 | 149 |
+| **D**: importing another theory whole | 51 | 26 | 77 |
+| | 107 | 46 | 153 |
 
-(The 150th eval is the white-dwarf slot, which has no data yet; it is class C. Four evals of the matter pack
-that landed after 20:45 are not in the table; the pack is class D.
+(The 154th eval is the white-dwarf slot, which has no data yet; it is class C.
 Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
 author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
@@ -283,7 +283,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 56 of 104 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 56 of 107 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 
