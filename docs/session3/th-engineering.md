@@ -80,6 +80,11 @@ machine; the library versions and licences are those in the installed packages' 
 - **Lookup rows from PDG masses and NIST ionization energies** (`particle`, `mendeleev`): each would carry
   the scored numbers of an eval; `eng-xraylib` and `eng-radioactivedecay` stand for the type.
 - **eng-pythia8 on the three-jet energy sharing, the parton sums, and the R ratio below 10 GeV**: see its README.
+  For the parton sums a trial (not committed as a cell) with Pythia's built-in parton distributions
+  (NNPDF2.3 LO, its default set 13) gave a quark momentum fraction of 0.544 at 2 GeV against the eval's
+  0.593 +- 0.010, and 0.0857 for the anti-down excess against 0.0869 +- 0.0225: a leading-order set of 2013
+  held against next-to-next-to-leading-order fits, which is a difference of scheme and order as much as of
+  data. It was stopped there when the lead asked for the summary.
 - **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels of two-electron ions and on sodium above n = 6.**
 - **Probes.** One run with probes was made (2026-12-16 UTC, before the last three rows existed). Flags it
   raised, all expected: `lookup-like` on the four water cells of `eng-coolprop` and `eng-iapws97` (they
