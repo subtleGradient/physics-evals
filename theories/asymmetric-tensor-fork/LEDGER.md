@@ -309,6 +309,47 @@ after seeing data (it can only make the cell worse).
 **Kill conditions**: a measured solar-system quadrupole below the predicted one (the reviewer says: met); wide
 binaries with no boost at accelerations below a0 (one analysis says: met; the other disagrees).
 
+## Addendum 3: surface brightness, and the evals that appeared after 20:00 (written 20:32 PST, before opening them)
+
+New observables on the board that the fork did not declare; I have read the question and the inputs of each and
+nothing else (no README, no data, no target).
+
+**Tolman's surface-brightness test** (`cosmology/tolman-surface-brightness`, not counted): the exponent n in
+SB(z_high)/SB(z_low) = [(1+z_high)/(1+z_low)]^(−n) for identical galaxies.
+
+- Bolometric surface brightness is flux over solid angle: SB ∝ d_A²/d_L². The fork keeps the author's luminosity
+  distance, d_L = (1+z) r_opt. For transverse sizes it uses r_true (departure F6, the fork's own, made for BAO); in
+  the reading the reviewer fixed tonight (a coasting expansion) a galaxy of fixed physical size at comoving
+  distance r_true has d_A = r_true/(1+z). One row, one reading: the same transverse distance serves BAO and
+  galaxies.
+- So SB ∝ (1+z)⁻⁴ (r_true/r_opt)², and the effective exponent between two redshifts is
+  **n = 4 + 2 ln[(r_opt/r_true)_high / (r_opt/r_true)_low] / ln[(1+z_high)/(1+z_low)]**, with r_true = K ln(1+z) and
+  r_opt = K[z/2 + ln(1+2z)/4]. It is **above 4**: 4.23 between z = 0.03 and 0.5, 4.33 between 0.03 and 1, 4.58
+  between 0.5 and 2. No parameter; K cancels.
+- This is a prediction that differs from the status quo (n = 4 exactly, for any metric theory: Etherington's
+  reciprocity) and it is the fork's, not the author's: with his printed D_M = r_opt the exponent is exactly 4.
+  It comes from the inconsistency the README has carried since session 2 ("BAO and supernovae use different
+  distances") and that the roadmap calls structural (step C1). A failure here is charged to F6.
+- What I know of the outcome: from memory, the classical measurements gave exponents between about 2.6 and 3.4
+  before correcting for the evolution of galaxies, which is large and model-dependent; I do not know what this
+  eval takes as target or error. I expect TENSION or FAIL if the target is 4 with an error below about 0.2.
+- Kill condition: a measured exponent of 4.0 with an error small against 0.2 to 0.6 (the excess grows with z).
+
+**Declined, with the reason** (nothing of the model is tested, or nothing in the model applies):
+the flattening of a rotating planet (Newton's and Clairaut's); the mechanical equivalent of heat from gases, the
+specific heat of steam and the charge per mol from Brownian motion (no statistical mechanics in K1–K7); the
+proton's lifetime (no statement: a defect's stability is asserted, no decay channel is named); spontaneous
+radiation from matter (collapse models' signature; the fork has no noise term that shakes charges, but it has not
+shown that its viscous medium of P Sec. 9.9 has none either: no statement).
+
+**Cells that answered themselves** through observables the fork already had: `lorentz/vacuum-dispersion-lhaaso`
+(no dispersion, K1) and `dynamics/solar-system-perihelion-residuals` (the same observable as the older
+solar-system eval). On the second: the fork returns the part of F1's excess that is the same in every direction,
+which is zero to 300 digits. Under addendum 2 the Galaxy also induces a quadrupole; its radial pull averaged
+over all directions is zero, and for an orbit whose plane contains the Galactic direction it would be Q2 r/6,
+about 7 × 10⁻¹⁵ m/s² at Saturn, inside that eval's interval. The eval does not give the orientation, so the
+answer stays the direction-averaged one; the quadrupole is tested, and fails, in its own eval.
+
 ## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
 
 | | finding | what was done |
