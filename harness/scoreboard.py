@@ -273,7 +273,7 @@ def build(record=False):
             declared_copy = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
             if in_count and firm and not declared_copy and not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
                 versus["unimported_firm_pass"] += 1
-            if in_count and firm and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
+            if in_count and firm and not qualified(cell) and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
                 crossing = row["eras"]["cross-sector"]
                 crossing["own_PASS"] = crossing.get("own_PASS", 0) + 1
             is_reference = row["theory"] == reference

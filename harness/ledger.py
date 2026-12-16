@@ -83,7 +83,7 @@ def normal_claims(manifest):
         "space": dimensions.get("space"), "time": dimensions.get("time"),
         "unseen": unseen, "unseen_share": float(sum(shares)) if shares else (0.0 if claims and not unseen else None),
         "untested_predictions": [str(item) for item in (claims.get("untested_predictions") or [])],
-        "source": claims.get("source"),
+        "source": claims.get("source") or claims.get("note"),
     }
 
 
