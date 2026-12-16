@@ -24,6 +24,9 @@ light-cone, Newtonian-limit, Bell and delayed-choice cells that fluid4d now answ
 | electromagnetism: light in moving water | [fresnel-ether-drag](../fresnel-ether-drag/) | one observable of `modules/moving_media.py` (Fresnel's partial drag) |
 | quantum: Bell and GHZ tests | [local-hidden-variables](../local-hidden-variables/) | `modules/local_realism.py`: the most generous local answers, which fail, as fluid4d's do |
 | quantum: delayed choice (not counted) | [semiclassical-radiation](../semiclassical-radiation/) | one observable of `modules/classical_wave.py`: a classical wave at a beam splitter, the three numbers fluid4d writes itself |
+| gravity and cosmology, added 21:05 PST on fluid4d's list: the graviton mass, the pulsar-white-dwarf decay, time dilation, Tolman's dimming (not counted) | status-quo | `modules/gw_dispersion.py`, `modules/white_dwarf_binaries.py`, `modules/time_dilation.py`, `modules/surface_brightness.py`: the four modules fluid4d itself borrows for these cells |
+| gravity: the inverse-square law at short range | status-quo | `modules/short_range_gravity.py` (zero at both ranges): fluid4d answers this one with its own module, also zero; the published row that holds the answer is the status quo's |
+| quantum: coincidences of pulses at a beam splitter (two evals, not counted) | semiclassical-radiation | `modules/pulsed_coincidences.py`: fluid4d takes the same module, answers the antibunching question with it and declines the two-photon interference inside a wrapper; the staple cannot wrap and answers both as the lender does (both fail) |
 
 Everything else (atoms, nuclei, particles, radiation, bulk matter, the rest of electromagnetism, and the
 cosmology questions fluid4d declines) is declined with one reason: no lender is stapled in.

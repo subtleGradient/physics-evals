@@ -131,6 +131,7 @@ lorentz.photon_time_of_flight
 magnetism.rotation_field
 matter.net_charge
 matterwave.newton_constant
+muonic_atom.lamb_shift
 neutrino.oscillation_parameters
 nn.np_total_cross_section
 nucleus.alpha_half_life
@@ -152,6 +153,7 @@ photon.compton_edge
 photon.delayed_choice_interferometer
 photon.incoherent_cross_section
 photon.pair_peaks
+photon.pulsed_coincidence_ratio
 proton.decay_signal_events
 proton.parton_sums
 qcd.alpha_s_running

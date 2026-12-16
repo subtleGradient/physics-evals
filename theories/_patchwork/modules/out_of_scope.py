@@ -18,8 +18,6 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'atomic_beam.magnetic_splitting':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'binary.orbital_decay_from_masses':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'blackbody.radiation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'brownian.avogadro_times_charge':
@@ -56,11 +54,7 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.relativistic_species':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'cosmo.surface_brightness_dimming':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'cosmo.surface_brightness_matched_pairs':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'cosmo.time_dilation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'decay.lepton_flavour_ratio':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -83,10 +77,6 @@ REASONS = {
     'gas.refractivity_extrapolation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'gas.sound_speed':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'gravity.yukawa_strength':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'gw.dispersion_amplitude':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'hadron.glueball_mass':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -137,8 +127,6 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'photon.pair_peaks':
-        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
-    'photon.pulsed_coincidence_ratio':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'proton.decay_signal_events':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',

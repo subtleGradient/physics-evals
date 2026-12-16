@@ -131,7 +131,7 @@ observable), for the 25 evals added after 20:11 PST; no run of the board was mad
   - **mog-stvg**: the wide binaries are declined in words (the law is Newton's below 100 AU; beyond that it needs M0
     and r0, printed for galaxies and clusters only and not universal by the authors' own statement).
   - **fluid4d** has a maintainer again (fluid-4); its cells and the mirror in `_patchwork` are agreed with it (I edit
-    the generator of `_patchwork` on its list; see below when done).
+    the generator of `_patchwork` on its list; see the next section).
   - `tools/pre_run_sync.sh` now also runs `theories/timescape/derivations/borrow_general_relativity.py` and
     `theories/aest/derivations/borrow.py` (before the scope scripts). mog-stvg's copy of the first is not run: its list
     of four answers is kept by hand and the script copies general-relativity's whole list of constants, so a rerun
@@ -141,6 +141,26 @@ observable), for the 25 evals added after 20:11 PST; no run of the board was mad
   radiation, the optical evals, the Delft Bell test, the muonic Lamb shift, the photon coincidences) or
   galaxies/kmos3d-peak-speed: whether the Standard Model is their stated limit is their authors' statement to make,
   not a mechanical rule.
+
+## 3b. `_patchwork` re-cut on fluid4d's list (21:05 PST)
+
+fluid4d's maintainer (fluid-4, commits effc633 and 6ebcb5c) sent the list of what that row newly answers and declines;
+the fixture must staple exactly the observables fluid4d answers. Added to the key `_patchwork` of `CUT`: the status
+quo's `gw_dispersion`, `white_dwarf_binaries`, `time_dilation`, `surface_brightness` (the four modules fluid4d itself
+borrows; the Tolman module reads the background of the cosmology take, which now also carries the name
+`theory_module_cosmology`), the status quo's `short_range_gravity` (fluid4d answers that one with its own module,
+zero at both ranges; the published row with the same answer is the status quo's), and semiclassical-radiation's
+`pulsed_coincidences` (pk-hom gave fluid4d that module). The 14 observables fluid4d newly declines need no edit: the
+fixture declines whatever it has no lender for.
+
+Check (`/tmp` script, manifests only): fluid4d and `_patchwork` now answer the same 51 observables. Two observables
+fluid4d declines are neither answered nor declined by the fixture (`constants.proton_electron_mass_ratio`,
+`gravity.body_mean_density`: their evals forbid a constant the fixture consumes, so the generator leaves them
+undeclared); both score zero either way. One difference remains below the level of observables: fluid4d declines
+the two-photon interference case inside its wrapper and the fixture answers it with the lender's failing number;
+both evals are shown, not counted. Spot runs without probes at 21:06 PST gave the same verdict and chi2 for both rows
+on the short-range law, the graviton mass, the pulsar-white-dwarf decay, supernova time dilation, Tolman's dimming,
+the delayed choice and the antibunching eval.
 
 ## Small items from the lead and the reviewers
 

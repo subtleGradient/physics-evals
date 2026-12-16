@@ -384,7 +384,15 @@ CUT = {
         "is": "a fixture, not a part: other rows' answers stapled together with no idea behind them",
         "take": [
             sq("gravity"), sq("dynamics"), sq("lorentz"),
-            sq("cosmology", "_shared", "cosmology", exclude=["cosmo.primordial_spectrum"], parameters=lambda name: name != "n_s"),
+            sq("cosmology", "_shared", "cosmology", exclude=["cosmo.primordial_spectrum"], parameters=lambda name: name != "n_s",
+               also_as="theory_module_cosmology"),
+            # added 21:05 PST on fluid4d's list (its maintainer fluid-4, commits effc633 and 6ebcb5c): four cells fluid4d
+            # borrows from the status quo, stapled from the same modules (the Tolman answer reads the background of the
+            # cosmology take above under the name the status quo gives it) ...
+            sq("gw_dispersion"), sq("white_dwarf_binaries"), sq("time_dilation"), sq("surface_brightness"),
+            # ... and the short-range law, which fluid4d answers with its own module (zero at both ranges, from its P7):
+            # the published row that holds the same answer is the status quo's
+            sq("short_range_gravity"),
             sq("history_mechanics", only=NEWTONIAN_LIMIT),
             sq("history_em", only=ABERRATION + ["em.propagation_delay"], constants=["c"]),
             # Light in moving water from Fresnel's partial drag, not from the status quo's tabletop.py: that file carries
@@ -404,6 +412,10 @@ CUT = {
              "only": ["photon.delayed_choice_interferometer"]},
             {"lender": "local-hidden-variables", "module": "modules/local_realism.py", "fragments": ["theory"],
              "exclude": ["photon.delayed_choice_interferometer"], "call": False},
+            # coincidences of pulses at a beam splitter, from the same classical wave (fluid4d takes this module, answers
+            # the antibunching question with it and declines the two-photon interference inside its wrapper; the staple
+            # cannot wrap, so it answers both as the lender does: both evals are shown, not counted, and both answers fail)
+            {"lender": "semiclassical-radiation", "module": "modules/pulsed_coincidences.py", "fragments": ["theory"]},
         ],
         "reasons": {},
         "default": "out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one",

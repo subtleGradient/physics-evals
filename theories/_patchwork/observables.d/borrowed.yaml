@@ -18,9 +18,14 @@ borrows:
   - modules/cosmology.py
   - modules/dynamics.py
   - modules/gravity.py
+  - modules/gw_dispersion.py
   - modules/history_em.py
   - modules/history_mechanics.py
   - modules/lorentz.py
+  - modules/short_range_gravity.py
+  - modules/surface_brightness.py
+  - modules/time_dilation.py
+  - modules/white_dwarf_binaries.py
   fresnel-ether-drag:
   - modules/moving_media.py
   mond:
@@ -31,6 +36,7 @@ borrows:
   - modules/inflation.py
   semiclassical-radiation:
   - modules/classical_wave.py
+  - modules/pulsed_coincidences.py
   local-hidden-variables:
   - modules/local_realism.py
 parameters:
@@ -322,6 +328,59 @@ observables:
     borrows: status-quo
     note: 'borrowed unchanged from theories/status-quo (modules/cosmology.py): H0 is fitted to this number (given Omega_m):
       the standard model does not predict theta_*, it uses it'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows, with no mass term and
+      no length'
+    note: 'borrowed unchanged from theories/status-quo (modules/gw_dispersion.py): zero for every power of the momentum;
+      the graviton is massless'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - Kepler's third law for the two-body problem
+    - Einstein's quadrupole formula for a circular orbit
+    - energy balance between the orbit and the radiated power (four steps in the module)
+    note: 'borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py): Leading order. No dipole radiation
+      whatever the two bodies are (strong equivalence principle). The next post-Newtonian order, about 1e-5 of the answer,
+      is returned as sigma.'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - light on null geodesics of a Robertson-Walker metric (general relativity with a homogeneous, isotropic universe)
+    note: 'borrowed unchanged from theories/status-quo (modules/time_dilation.py): two signals emitted dt apart from a comoving
+      source arrive (1 + z) dt apart, by the same integral that defines the redshift; independent of the expansion history,
+      of curvature and of every fitted number. The chain is written out in the module.'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'Robertson-Walker metric: flux falls by (1 + z)^2 beyond the inverse square of D_M, angles are larger by (1 + z):
+      surface brightness falls as (1 + z)^4'
+    - angular-size distance of the flat Lambda-CDM background (Omega_m fitted to the cosmology pack)
+    - 'luminosity evolution of the stars: NOT computed; the midpoint offered by the eval (the paper''s population-synthesis
+      band) is taken unchanged'
+    note: 'borrowed unchanged from theories/status-quo (modules/surface_brightness.py): 4 - p + 3.1 log10(D_A / D_A(q0 =
+      1/2)). The law is derived; the evolution term is an input of the eval and dominates the uncertainty; the cell says
+      nothing about stellar evolution.'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - linearized Einstein equations for a static source in three space dimensions (Poisson's equation, massless graviton)
+    - 'Standard Model field content: no boson lighter than the pion couples to neutral bulk matter with a range above 2e-15
+      m'
+    note: 'borrowed unchanged from theories/status-quo (modules/short_range_gravity.py): Zero. The chain is two lines and
+      is written in the module. What carries the answer is three postulates of the status quo (three space dimensions, one
+      massless graviton, no light scalar or vector coupled to mass); the eval is a test of those, not of a calculation.'
   orbit.distance_from_period:
     status: derived
     module: modules/borrowed.py
@@ -494,3 +553,20 @@ observables:
     note: 'borrowed unchanged from theories/local-hidden-variables (modules/local_realism.py): the asked product is the
       product of the three given ones, so its average is at least their sum minus 2; the row answers that lower end (the
       end nearest to the measurement: the most generous local answer)'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: semiclassical-radiation
+    approximation: 'equal pulses, the case most favourable to the row: any fluctuation of the pulse energy raises both answers
+
+      '
+    from:
+    - 'S1: light is a classical wave whose amplitude divides at a beam splitter'
+    - 'S2: a detector fires with probability proportional to the local intensity, independently of other detectors'
+    - 'S3 (our reading, needed only for the interferometer): each excitation of the emitter radiates one classical pulse
+      of the same energy, its phase unrelated to that of the pulse before'
+    note: 'borrowed unchanged from theories/semiclassical-radiation (modules/pulsed_coincidences.py): behind one beam splitter
+      the ratio is <I^2>/<I I''> >= 1 for every classical wave (Cauchy-Schwarz, from S1 and S2 alone); answered at its minimum,
+      1. In the interferometer with one period of delay, 1/2 at zero delay and 1 at one period, by averaging over the phases
+      of S3. The 1/2 is not a bound without S3: a train whose successive phases differ by 0 or pi at random would give 0
+      there (and still 1 at one period, and 1 behind one beam splitter).'
