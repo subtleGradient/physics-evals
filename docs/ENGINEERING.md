@@ -1,0 +1,168 @@
+# Engineering libraries on the board
+
+The board was built for theories. This page is about the other half of "implementation-agnostic": the
+same evals answered by **off-the-shelf software that professionals use**, through the same JSON
+interface. Each such row is a directory `theories/eng-<name>/` of kind `engineering`:
+
+- it is **not a theory**: an installed library behind an adapter of 30 to 200 lines;
+- it runs **outside the sandbox** (it has to load the library), and every cell carries the flag `library`;
+- what the library knows (fitted equations of state, tuned generators, tables of constants) is **opaque to
+  the harness and not charged**; the description length on the board is the adapter's only;
+- it **cannot win a badge** and is drawn after the parts of the status quo;
+- its manifest names the library, version and licence, and says for each observable whether the answer
+  is computed from a model the library implements (`postulated`, with whose model), rests on numbers the
+  library's authors fitted (`fitted`, with what they fitted to), or is read from a table (`lookup`).
+
+What the rows are for:
+
+1. **Checking the status quo's implementation.** A cosmology code or a quantum-optics toolbox given the
+   same model must give the same numbers. Where it does not, that is a finding about
+   `theories/status-quo`, not about nature.
+2. **Calibrating the evals from the other side.** A Newtonian N-body code and two game engines fail
+   Mercury exactly as the historical row `newton` does; a table that is not the eval's own table fails a
+   metrology eval; a tuned generator carries a "wrong" coupling constant. The board ranks them correctly.
+3. **Showing what a professional tool is and is not.** Most of these libraries are fits and tables with
+   excellent interpolation. They answer "what is measured?" for the substances and ranges they were
+   fitted to and nothing else. A theory on this board is asked to do the opposite.
+
+## How the libraries were installed
+
+    uv venv .venv-eng --python 3.12            # at the root of the repository; git-ignored (3.7 GB)
+    uv pip install --python .venv-eng/bin/python --only-binary :all: <package>
+    uv pip install --python .venv-eng/bin/python reboundx     # the one source build (C, about a minute)
+
+The machine reaches PyPI, npm and crates.io and nothing else, so only what ships as a wheel (or builds
+from a source distribution with gcc; there is no Fortran compiler) could be tried. Installed on
+2026-12-16 UTC. Each row's `main.py` is started by the harness with the system Python and restarts itself
+under `.venv-eng/bin/python`; without the virtualenv every question is declined with the reason
+"library not installed". Develop with `./pe run -t eng-<name> -e '<pack>/*' --no-probes --no-board`.
+
+## Rows on the board
+
+Verdicts from runs of 2026-12-16 UTC without probes; chi2 per degree of freedom in brackets. "=" means
+the answers equal the status quo's (or the named row's) to the figures printed.
+
+| row | library (version, licence) | who uses it | what it answers here |
+|---|---|---|---|
+| `eng-coolprop` | CoolProp 8.1.0, MIT | refrigeration, power-cycle and process engineers (the free counterpart of NIST REFPROP) | water sound speed PASS (0.00003: the eval's table is the same IAPWS-95 formulation), Clausius-Clapeyron slope PASS (0.92), sound in air PASS (0.53) |
+| `eng-astropy` | astropy 8.0.3, BSD | observational astronomy | the library's `Planck18` cosmology: supernovae, BAO shape, chronometers, T(z) PASS; distance ladder **FAIL 5.1 sigma** (status quo: 3.9); black body PASS (lookup of constants) |
+| `eng-camb` | CAMB 2.0.5, LGPL-3 + citation clause | CMB and large-scale-structure analyses (Planck) | the status quo's two fitted numbers through the field's Boltzmann code: late-time cells = status quo (5e-5); BAO absolute PASS (0.82); acoustic angle **TENSION 3.8 sigma** where the status quo restates |
+| `eng-rebound` | REBOUND 5.2.2, GPL-3 | planetary dynamics research | Kepler's third law PASS (0.73), Moon test PASS, no extra acceleration PASS, Mercury **FAIL** (0.0 arcsec); all = `newton` |
+| `eng-reboundx` | REBOUNDx 5.1.0, GPL-3 (built from source) | the same, when relativity or tides matter | Mercury PASS, 42.9808 arcsec per century by integration (general relativity's formula: 42.9807) |
+| `eng-pymunk` | Pymunk 7.4.0 (Chipmunk2D), MIT | 2D games, teaching | third law PASS, Moon test PASS (1.7 % low at 60 frames per second), Mercury **FAIL**; the integrator's own artefact is -24 arcsec per century at 16 000 steps per orbit |
+| `eng-mujoco` | MuJoCo 4.1.0, Apache-2.0 | robotics, reinforcement learning | third law PASS, Moon test PASS, Mercury **FAIL** (+0.0003 arcsec) |
+| `eng-qutip` | QuTiP 5.3.1, BSD | quantum optics, superconducting-qubit and ion-trap laboratories | four of the five quantum evals, = status quo; the Innsbruck scan declined |
+| `eng-pyscf` | PySCF 2.15.1, Apache-2.0 | quantum chemistry, materials | ionization energies of H to C5+, He, Li+ to C4+: within 0.001 to 0.05 eV, **FAIL** on all three evals (clamped nucleus, finite basis, no QED) |
+| `eng-pythia8` | Pythia 8.317, GPL-2+ | every collider experiment | three-jet fraction by event generation PASS marginal (2.24), muon-pair asymmetry PASS (1.69), total cross section PASS (1.40, low at the LHC), Z-pole asymmetry PASS (a setting), strong coupling **FAIL** (its tuned 0.130) |
+| `eng-pypde` | py-pde 0.60.0, MIT | soft-matter and pattern-formation research, teaching | sound speed of water and of air by integrating the fluid equations: PASS, = status quo |
+| `eng-xraylib` | xraylib 4.3.0, BSD | synchrotron beamlines, X-ray fluorescence analysis | K-alpha lines **FAIL** at closeness 94 % (a table good to about 1 eV against metrology); Compton declined (table ends below 1 MeV) |
+
+Each row's README has the numbers, what the library got right and wrong, and why.
+
+## Findings
+
+- **The status quo's acoustic angle is 0.11 % off the field's own code.** With the status quo's
+  Omega_m = 0.295 and H0 = 68.85, CAMB gives 100 theta* = 1.04227 (1.04139 with massless neutrinos);
+  Planck measured 1.04110 +- 0.00031. The status quo's H0 was fitted to this angle through its own
+  approximate early-universe calculation, so its cell passes by construction (flag `restated`) and it
+  states a 0.1 % uncertainty; the size of that approximation is now measured: 3.8 of Planck's sigma, or a
+  shift of H0 from 68.85 to 68.69 at fixed Omega_m. Late-time distances agree to 5 parts in 100 000.
+- **The Hubble tension is larger than the status quo's cell shows.** With Planck's own parameters
+  (`eng-astropy`) the distance ladder is off by 5.1 sigma; the status quo reads 3.9 because its H0 is a
+  compromise fitted with the ladder among the data.
+- **The status quo's formulas for orbits, Bell correlations and sound are confirmed by codes that do not
+  contain them**: an N-body integrator, a quantum-optics toolbox, a PDE stepper.
+- **Game and robotics engines contain no gravitation.** With an inverse-square force added by the user,
+  their integrators give Kepler's third law and the Moon test, and for Mercury either nothing (in the
+  limit of small steps) or a large artefact: nearly three turns per century backwards at 60 Euler steps
+  per orbit in a 2D game engine; a quarter turn per century forwards in MuJoCo when a user force is
+  held fixed across a Runge-Kutta step.
+- **A tuned code's internal constants are not measurements.** Pythia's strong coupling is 0.130 at the Z
+  mass (the evals' cases at the Z have 0.116 to 0.122) because a leading-order shower absorbs missing
+  orders into it. It fails the running-coupling eval and describes jets well.
+- **A table passes a metrology eval only if it is the same table.** xraylib's K-alpha energies differ
+  from the NIST values of the eval by a median 0.36 eV; phosphorus by 3.5 eV.
+- **Precision atomic evals are beyond a quantum-chemistry code** for reasons that are all known
+  (nuclear motion, basis, QED); the same is true of the status quo's own atomic rows at a smaller size.
+
+## What was tried
+
+| package | result | note |
+|---|---|---|
+| CoolProp, iapws, astropy, camb, rebound, pymunk, mujoco, qutip, pyscf, pythia8mc, py-pde, xraylib | installed, **row built** | iapws (a second IAPWS-95 implementation) is installed and not used |
+| reboundx | built from source, **row built** | needs REBOUND's shared object on the loader path (set in its `main.py`) |
+| galpy, pynbody | installed, no row | galactic dynamics; the galaxy evals give the baryonic rotation curve as an input, so the library would add nothing to Newton's quadrature sum |
+| cantera, thermo, chemicals, fluids | installed, no row | chemical engineering: cubic equations of state, combustion thermochemistry; would give a second, independent water and air (Cantera's water is not IAPWS-95): next candidate |
+| xraydb, periodictable, mendeleev, particle, radioactivedecay | installed, no row | tables (Elam X-ray data, NIST ionization energies, PDG masses, ICRP half-lives); each would be a `lookup` row that carries the eval's own numbers |
+| fastjet, vector, uproot, pylhe, pyhepmc, hepunits | installed, no row | collider analysis tools; Pythia's own clustering was enough for the one jet eval |
+| skyfield, jplephem | installed, unusable | need ephemeris files from JPL, which this machine cannot reach |
+| ase, openmm, MDAnalysis, lammps | installed, no row | molecular dynamics; no eval on the board asks for a property of a simulated liquid or solid |
+| lbmpy, pystencils, pylbm, XLB, fipy, scikit-fem, fluidsim, pyfr, taichi, warp-lang, jax, brax, dm_control, pychrono, pyccl | installed, no row | see the next section for the fluid codes; pyccl (cosmology, LSST) would duplicate eng-camb |
+| pyclaw | wrong package | the PyPI name `pyclaw` is an unrelated program; the real PyClaw is part of `clawpack` |
+| pybullet, box2d-py | no wheel for Python 3.12 | the two best-known game engines with Python bindings; Pymunk and MuJoCo stand in |
+| lhapdf | no wheel | parton distributions; the grids are in ~/Uploads/09 but the library must be built with its C++ toolchain |
+| classy (CLASS), clawpack, dedalus, shenfun, phiflow, rapier, meep, nbodykit, pyne | no usable wheel | CLASS is the second Boltzmann code and would be the independent check of CAMB |
+| hoomd, openmc, fenics-dolfinx | not on PyPI | conda or system packages only |
+| OpenFOAM | not installable | the PyPI name `openfoam` is a placeholder; the real code is a system package |
+| Pythia 8.318 and Rivet 4.1.5 from ~/Uploads/13 | not built | the wheel of 8.317 was enough; Rivet would give the experiments' own analysis routines for the jet evals and needs a long C++ build with HepMC, YODA and FastJet |
+
+## Fluid dynamics: what is installable and what it could do
+
+The owner wants to build fluid models of physics. The questions such a model raises are of three kinds,
+and they need different codes.
+
+| task | what it needs | installed code that can do it | state |
+|---|---|---|---|
+| small disturbances of a fluid at rest or in a given steady flow (sound speed, dispersion, rays bent or dragged by a flow) | linear hyperbolic system, smooth fields | **py-pde** (finite differences, any equations written as text) | done for sound: `eng-pypde` |
+| a superfluid with quantized vortices (Gross-Pitaevskii equation) | complex field, 2D or 3D, long integration, ideally split-step spectral | **py-pde** (explicit Runge-Kutta; slow but correct), **taichi** or **warp** or **jax** (write a split-step solver in about 40 lines, compiled), **fluidsim** (pseudo-spectral, other equations built in) | one stationary vortex done (below); the vortex-dipole eval not attempted |
+| weakly compressible viscous flow at low Mach number (a vortex, a slow sink, flow past a body) | lattice Boltzmann | **lbmpy** + **pystencils** (Erlangen; generates C kernels, needs gcc: present), **pylbm**, **XLB** (JAX) | installed, not run |
+| compressible flow with a sonic surface or shocks (a sink with a horizon, a transonic vortex) | shock-capturing finite volume or high-order flux reconstruction | **PyFR** (Imperial College; Euler and Navier-Stokes on unstructured meshes, used in aerospace research); needs a mesh (gmsh has a wheel) and an MPI library (the `mpi4py` wheel is present, `libmpi` is not; PyPI has `mpich` wheels) | installed, not run |
+| steady potential or diffusion problems | finite volume or finite elements, implicit | **FiPy** (NIST), **scikit-fem** | installed, not run |
+| the standard tools: OpenFOAM, Clawpack, Dedalus, FEniCS, SU2, Athena++ | | none: no wheel, or not on PyPI | would need the owner to install system packages or a Fortran compiler |
+
+**What a classical continuum model has to get from such a code.** Sound rays in a steady flow follow the
+geodesics of an "acoustic metric", so a sink or a vortex deflects and delays sound as a mass deflects and
+delays light; that is the idea behind the rows `fluid3d-sink` and `fluid3d-river`. For stationary flows
+this is ordinary differential equations and needs no CFD. A fluid code is needed where the model must
+*produce* its flow rather than assume it: (1) is the assumed steady flow a solution of the fluid
+equations with a stated equation of state, and is it stable; (2) what does a finite-wavelength wave do
+where rays fail (scattering by a vortex core, a horizon); (3) how do two defects (vortices, sinks) move
+under each other's flow, which is the model's "force law"; (4) what does the medium radiate when they
+accelerate. Only (3) has an eval on the board today: matter/bec-vortex-dipole.
+
+### Worked example: the flow round a quantized vortex
+
+`theories/eng-pypde/derivations/vortex_gpe.py` relaxes the two-dimensional Gross-Pitaevskii equation in
+imaginary time with py-pde, from a condensate with the phase of one vortex imprinted, on a 96 x 96 grid of
+24 healing lengths with reflecting walls (20 s on one core). What comes out, in units of the healing
+length xi = hbar / sqrt(m g n0) and the bulk density n0:
+
+| quantity | simulated | expected |
+|---|---|---|
+| circulation round circles of radius 2, 4, 6, 8 xi, in units of 2 pi hbar/m | 0.9974, 0.9995, 0.9998, 0.9998 | 1 exactly (quantization) |
+| density at r = 4 and 8 xi | 0.965, 0.992 | 1 - xi^2 / (2 r^2) = 0.969, 0.992 (the far field of the equation) |
+| density at r = 1 and 2 xi | 0.449, 0.819 | 0.450 at r = 1 from the Pade approximant of the vortex profile (recalled from memory, not checked against a source on this machine) |
+| radius where the density is half the bulk value | 1.09 xi | |
+
+So an installed code holds an irrotational flow with speed hbar / (m r) round a core one healing length
+wide, with the circulation quantized to a quarter of a per cent on a coarse grid. This is the object a
+superfluid model of anything is built from. It is a stationary state; nothing here tests dynamics.
+
+**What the vortex-dipole eval would take.** The experiment's condensate has a Thomas-Fermi radius of
+9.4 oscillator lengths (from the eval's inputs: 17 micrometres, 35.8 Hz, rubidium-87) and a healing length
+of 0.11, so the grid needs about 440 x 440 points, and the pair has to be followed for about two of its
+oscillation periods, some 150 trap time units. With py-pde's explicit Runge-Kutta that is about 90 000
+steps, of the order of an hour on one core. A split-step Fourier solver in taichi, warp or jax would take
+minutes. Neither was done. The reduction of the three-dimensional condensate to two dimensions would have
+to be stated and its error estimated before the answer could be scored.
+
+## Adding a row
+
+1. `uv pip install --python .venv-eng/bin/python --only-binary :all: <package>`; record the version.
+2. Copy a small row (`theories/eng-coolprop`): `main.py` unchanged, one module, `theory.yaml` with
+   `kind: engineering`, a `library:` block and one entry per observable.
+3. Decline (`raise Abstain("out of scope: ...")`) whatever the library cannot compute; do not fill gaps
+   with formulas of your own, or say so where the adapter supplies physics the library lacks (the
+   inverse-square force of the game engines, the equation of state of `eng-pypde`).
+4. State in the README what is the library's model, what is its fit, what is a table, and compare with
+   the status quo's cell: `python3 theories/eng-camb/derivations/compare.py eng-<name> status-quo '<pack>/*'`.

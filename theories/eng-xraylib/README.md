@@ -18,8 +18,8 @@ table is worth against a precise measurement when it is not *the same* table.
 | radiation/k-alpha-x-ray-lines (89 elements, Mg to Fm) | **FAIL**, closeness 94 %, chi2/dof 6447 | out of scope |
 | radiation/compton-cross-section-xcom | out of scope: the library's Compton table ends below 1 MeV, the question runs to 100 MeV | FAIL (shown, not counted) |
 
-**How to read the K-alpha result.** The library's line energies are given to 0.1 eV and come from an
-older compilation than the one the eval uses (NIST, Deslattes and others 2003). Against the eval's 89
+**How to read the K-alpha result.** The library's line energies are given to 0.1 eV and are not the
+compilation the eval uses (NIST, Deslattes and others 2003); which one they are was not traced here. Against the eval's 89
 K-alpha-1 energies: the median difference is 0.36 eV (0.09 eV for Z <= 30, 2.7 eV above Z = 80), 64 of 89
 agree within 1 eV, and 27 differ by more than three of NIST's standard errors. The largest are fermium
 (37 eV, where NIST's own error is 15 eV) and phosphorus, 2010.2 eV in the library against
