@@ -1,0 +1,32 @@
+name: lande-1923
+version: "0.1"
+kind: historical
+summary: >
+  Lande's g-formula for the anomalous Zeeman effect (1921-1923), found empirically from the measured patterns
+  before the electron's spin was known: g = 1 + [J(J+1) + S(S+1) - L(L+1)] / 2J(J+1) in today's notation, the
+  second angular momentum counting double.  It is exact Russell-Saunders coupling with a spin g of exactly 2.
+  It is not a wrong theory so much as the first two rungs of the right one: it has no radiative correction to
+  the spin g (one part in a thousand) and no mixing of singlet with triplet, which in mercury changes g by up
+  to a tenth.  Kept as the calibration rung of atomic/mercury-lande-g between the spinless answer and the
+  status quo's.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  atom.lande_g:
+    status: postulated
+    module: modules/zeeman.py
+    from: ["Lande's empirical g-formula (A. Lande, Z. Phys. 5, 231 (1921); 15, 189 (1923); from memory)", "levels named by L, S and J (Russell-Saunders coupling)"]
+    note: >
+      Declines levels that the database names in J1K coupling.  The anomalous factor two was an empirical rule in 1923;
+      it became the spin's g with Uhlenbeck and Goudsmit (1925) and a consequence of Dirac's equation in 1928.
+claims:
+  source: our reading; the formula predates these questions
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+  note: nothing is left untested; departures from the formula (intermediate coupling, the anomalous moment) were measured long ago
+references:
+  - "A. Lande, Ueber den anomalen Zeemaneffekt, Z. Phys. 5, 231 (1921); Termstruktur und Zeemaneffekt der Multipletts, Z. Phys. 15, 189 (1923) (from memory; not in the uploads)"

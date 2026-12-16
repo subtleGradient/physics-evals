@@ -1,0 +1,34 @@
+name: lorentz-normal-zeeman
+version: "0.1"
+kind: historical
+summary: >
+  Lorentz's electron theory of the Zeeman effect (1897): a spectral line is emitted by an elastically bound
+  electron, and a magnetic field splits it into a triplet with the shift e B / 4 pi m, the same for every line
+  of every atom.  It explained Zeeman's first observations and gave the charge-to-mass ratio of the electron
+  and its sign.  It has no spin.  Most lines do not show the triplet (the anomalous Zeeman effect); in the
+  language of levels the theory says g = 1 everywhere.  Kept as the spinless calibration failure of
+  atomic/mercury-lande-g.  The orbital picture of the old quantum theory (Debye and Sommerfeld 1916) gives the
+  same number.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  atom.lande_g:
+    status: derived
+    module: modules/zeeman.py
+    from: ["an elastically bound electron of charge e and mass m emits the line", "Lorentz force in the field B; Larmor precession at e B / 2m"]
+    note: >
+      g = 1 for every level.  Lorentz predicted the pattern of a line, not a number per level; the translation (a normal
+      triplet for every line is what g = 1 for every level gives) is ours.
+    stated: false
+claims:
+  source: our reading; Lorentz's theory predates these questions (H. A. Lorentz 1897 and P. Zeeman 1897, both from memory, neither on this machine)
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "the stationary ether in which the electron's field lives (Lorentz's electron theory)", share_of_energy_budget: null}
+  untested_predictions: []
+  note: nothing is left untested; the anomalous patterns were seen by Preston in 1897-98 (from memory)
+references:
+  - "P. Zeeman, Phil. Mag. 43, 226 (1897); H. A. Lorentz, Ann. Phys. 63, 278 (1897) (from memory; not in the uploads)"

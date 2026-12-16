@@ -38,4 +38,56 @@ values were worked out by hand for a few levels while the eval was designed, so 
 
 ## Results
 
-RESULTS_TABLE
+First run, 2026-12-16 UTC, with probes. Every row fails the strict test, as the error model said it would.
+
+| row | closeness | chi2/dof | answered | what it is |
+|---|---|---|---|---|
+| status-quo | 48.6 % | 1.8e6 | 20 of 20 | Lande's formula with g_s = 2 (1 + alpha/2 pi), singlet-triplet mixing from the level energies, pure J1K coupling for the three core-excited levels |
+| lande-1923 | 39.1 % | 1.5e7 | 17 of 20 | pure LS coupling, spin g exactly 2; declines the J1K levels (which score zero) |
+| lorentz-normal-zeeman | 10.5 % | 1.3e10 | 20 of 20 | g = 1 everywhere; flagged `insensitive` (an honest constant) and `implied` |
+
+Level by level (the status quo's own uncertainty is returned only for levels it treats as mixed):
+
+| level | measured | lande-1923 | status-quo | status-quo minus measured | status-quo's own +- | split |
+|---|---|---|---|---|---|---|
+| 6s 6p 3P J=1 | 1.486094 | 1.5000 | 1.48052 | -0.00558 | 0.0016 | holdout |
+| 6s 6p 3P J=2 | 1.50100 | 1.5000 | 1.50116 | +0.00016 |  | holdout |
+| 6s 6p 1P J=1 | 1.01453 | 1.0000 | 1.02064 | +0.00611 | 0.0016 | dev |
+| 6s 7s 3S J=1 | 2.00285 | 2.0000 | 2.00232 | -0.00053 |  | dev |
+| 5d9 6s2 (2D5/2) 6p 2[3/2] J=1 | 1.2103 | declined | 1.10023 | -0.11007 |  | dev |
+| 5d9 6s2 (2D5/2) 6p 2[7/2] J=3 | 1.0867 | declined | 1.03580 | -0.05090 |  | dev |
+| 6s 6d 1D J=2 | 1.05803 | 1.0000 | 1.06683 | +0.00880 | 0.0167 | holdout |
+| 6s 6d 3D J=1 | 0.49864 | 0.5000 | 0.49884 | +0.00020 |  | dev |
+| 6s 6d 3D J=2 | 1.10908 | 1.1667 | 1.10022 | -0.00886 | 0.0167 | dev |
+| 6s 6d 3D J=3 | 1.33430 | 1.3333 | 1.33411 | -0.00019 |  | dev |
+| 6s 8s 3S J=1 | 2.00375 | 2.0000 | 2.00232 | -0.00143 |  | dev |
+| 6s 8p 3P J=1 | 1.4946 | 1.5000 | 1.36642 | -0.12818 | 0.0043 | holdout |
+| 6s 8p 3P J=2 | 1.4825 | 1.5000 | 1.50116 | +0.01866 |  | dev |
+| 6s 7d 1D J=2 | 1.0219 | 1.0000 | 1.03342 | +0.01152 | 0.0501 | dev |
+| 6s 7d 3D J=1 | 0.4996 | 0.5000 | 0.49884 | -0.00076 |  | dev |
+| 6s 7d 3D J=2 | 1.1465 | 1.1667 | 1.13364 | -0.01286 | 0.0501 | dev |
+| 6s 7d 3D J=3 | 1.3306 | 1.3333 | 1.33411 | +0.00351 |  | dev |
+| 6s 9s 3S J=1 | 2.0088 | 2.0000 | 2.00232 | -0.00648 |  | dev |
+| 5d9 6s2 (2D5/2) 6p 2[5/2] J=2 | 1.1170 | declined | 1.04009 | -0.07691 |  | holdout |
+| 6s 8d 1D J=2 | 1.028 | 1.0000 | 1.02198 | -0.00602 | 0.0107 | dev |
+
+What the table shows.
+
+- **The spinless answer** is wrong by up to 1.0.
+- **Lande's formula** is right to 0.001 to 0.003 on unmixed levels of the lower configurations and wrong by 0.015 to
+  0.06 where singlet and triplet mix.
+- **The radiative correction** to the spin's g is visible: on 6s7s 3S1 the measured 2.00285 is reached to 0.0005
+  with it and to 0.003 without.
+- **The mixing computed from the energies** takes two thirds of the error away in 6s6p (1.4805 against 1.4861
+  measured and 1.5 pure) and most of it in 6s6d and 6s7d. The uncertainty the status quo states for 6s6p, 0.0016,
+  is a quarter of its actual error there: the one-configuration model is more consistent with its input energies
+  than it is right.
+- **Where the status quo does worse than the pure formula: 6s8p 3P1** (1.366 against 1.4946 measured; pure 1.5).
+  The four energies of 6s8p, read as one configuration, imply a 27 % admixture of the singlet; the measured g says
+  about 1 %. The configuration is perturbed from outside (its 3P2 level has g = 1.4825, which no mixing within
+  the configuration can produce), the model has no way to know, and its stated uncertainty (0.004) does not cover
+  the miss. This is a failure of the calculation as implemented here, left as it is.
+- **The three 5d9 6s2 6p levels** are off by 0.05 to 0.11 in pure J1K coupling, with no uncertainty stated.
+- 6s9s 3S1 is measured at 2.0088 where any single-configuration answer is 2.0023; the table gives it to four
+  decimals, and the difference is either mixing with another J = 1 level or an error larger than the last digit.
+
