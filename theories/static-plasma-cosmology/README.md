@@ -25,7 +25,7 @@ expects.
 | supernova distance moduli (shape) | d_L = (cz/H0)√(1+z) | derived from the two printed relations; no shape parameter |
 | BAO distance ratios (shape) | D_M = cz/H0, D_H = c/H0 | implied: Euclidean geometry; the paper does not discuss BAO |
 | time dilation of supernova light curves | 1 (none) | implied: the flux law has one factor of (1+z), for photon energy, and none for arrival rate |
-| absolute distances | with H0 = 70 km/s/Mpc | the value used in the paper's Fig. 1 (PDF p.12); not fitted |
+| absolute distances | not answered | the paper states no H0 as a result; the 70 km/s/Mpc of its Fig. 1 caption is a round number for drawing (an answer with it was withdrawn on review the night it was added: it passed the local distance ladder, an eval that tests nothing but H0) |
 | surface brightness of identical galaxies | falls as (1 + z)⁻¹ (constant in AB magnitudes) | the paper's own statement and its own test |
 | temperature of the microwave background at redshift z, acoustic scale, H(z) | out of scope | the paper has no account of the microwave background and no expansion rate |
 

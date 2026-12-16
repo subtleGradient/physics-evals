@@ -15,7 +15,7 @@ parameters:
   - name: H0_km_s_mpc
     value: 70
     status: postulated
-    note: "Hubble constant of d = c z / H0, km/s/Mpc: 'where H0 = 70 in km s-1 Mpc-1', arXiv:1405.0275 caption of Fig. 1 (PDF p.12).  The value the authors used for their figures; not fitted by them or here."
+    note: "Hubble constant of d = c z / H0, km/s/Mpc: 'where H0 = 70 in km s-1 Mpc-1', arXiv:1405.0275 caption of Fig. 1 (PDF p.12).  The value the authors used for their figures; not fitted by them or here.  It sets the unit of the distances, cancels in every answer the row gives, and is not used to answer an eval on absolute distances."
 invokes:
   - {what: "a mechanism that reddens light in proportion to distance without scattering it or stretching time intervals", share_of_cosmic_energy: null, note: "arXiv:1405.0275 p.3: 'we are not here proposing any physical model that would produce such a relation'"}
   - {what: "a local origin of the microwave background (not in this paper)", share_of_cosmic_energy: null, note: "needed by any static cosmology; arXiv:1405.0275 does not discuss it.  The COBE FIRAS spectrum (astro-ph/9605054, in the same upload folder) is the measurement such an origin must meet."}
@@ -33,8 +33,7 @@ observables:
   cosmo.distance_modulus_absolute:
     status: postulated
     module: modules/cosmology.py
-    from: ["the same law", "H0 = 70 km/s/Mpc as used in the paper's Fig. 1 (PDF p.12)"]
-    note: the paper uses this H0 for its figures and does not fit it
+    note: "abstains: the paper states no value of H0 as a result.  (For forty minutes on the night of session 3 this row answered with the 70 km/s/Mpc of the paper's Fig. 1 caption and passed cosmology/shoes-distance-ladder, where the status quo is in tension: a round number on an eval that tests nothing but that number.  Withdrawn on review; the row abstains as first built, like timescape and elastic-spacetime.)"
   cosmo.bao:
     status: derived
     stated: false

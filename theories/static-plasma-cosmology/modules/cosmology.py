@@ -13,7 +13,7 @@ sqrt(1 + z) belongs to the light as received and takes the heliocentric redshift
 """
 import numpy as np
 from pe_cosmology import Distances, register
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 def laws(ctx):
@@ -22,7 +22,15 @@ def laws(ctx):
                      unit_mpc=ctx.constants["c"] / 1000 / ctx.parameters["H0_km_s_mpc"])
 
 
-register(laws, observables=("cosmo.distance_modulus", "cosmo.bao", "cosmo.distance_modulus_absolute"))
+register(laws, observables=("cosmo.distance_modulus", "cosmo.bao"))
+
+NO_H0 = ("the paper writes d = c z / H0 and states no value of H0 as a result; the 70 km/s/Mpc in the caption of its "
+         "Fig. 1 is the round number its figures were drawn with")
+
+
+@observable("cosmo.distance_modulus_absolute")
+def distance_modulus_absolute(inputs, ctx):
+    raise Abstain(NO_H0)
 
 
 @observable("cosmo.time_dilation")
