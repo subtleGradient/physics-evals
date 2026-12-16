@@ -1,7 +1,7 @@
 # Third review, part 1: the new evals and their typed numbers
 
 Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). 2026-12-15, from 19:30 PST, while the
-evals were being written. State described: commit 953f4bb (22:07 PST, the final board); status-quo verdicts are those of
+evals were being written. State described: commit b2b3133 (22:07 PST, the final board); status-quo verdicts are those of
 results/status-quo as the full run had left them at that time. A second reviewer (audit-4,
 review/REPORT-3-theories.md) has the theories, the scoring and the page. Typed numbers:
 review/typed_numbers_checked.md, section "Session 3".
@@ -36,19 +36,21 @@ joints:
 Each was reported while the work was in flight and was corrected or ruled on the same night (section 4).
 
 **What the board may say after the corrections.** All 29 of the status quo's PASS cells on the new counted
-evals are on evals whose author knew its answer ("selected"). Nothing the status quo gained tonight could have
+evals (27 in counted packs, 2 in the thermal preview) are on evals whose author knew its answer ("selected",
+printed on the final board as "known beforehand"). Nothing the status quo gained tonight could have
 come out otherwise on the day the eval was added. What did come out otherwise is in the evals it fails or is
-in tension with: atomic/xray-k-lines, nuclear/alpha-decay-half-lives and particle/three-jet-rate-running
-(counted), and, shown and not counted, the muonic Lamb shift, the proton radius, Kaufmann, the laboratory
+in tension with: atomic/xray-k-lines, atomic/sodium-valence-levels, nuclear/alpha-decay-half-lives and
+particle/three-jet-rate-running (counted), and, shown and not counted, the muonic Lamb shift, the proton radius, Kaufmann, the laboratory
 values of G, the NIST Bell runs, the Zeeman levels, photon attenuation, the wide binaries, the nuclear
-magnetic moments. At 20:50 fluid4d had 3 new counted passes and asymmetric-tensor-fork 6; all are "selected"
-and all are another row's physics. The fork answered the two evals that test its own galactic law near the Sun
+magnetic moments. On the final board fluid4d and asymmetric-tensor-fork each have six new counted
+passes; all twelve are "selected" and counted as borrowed. The fork answered the two evals that test its own galactic law near the Sun
 and fails both (finding 20).
 
 **Where I was wrong.** Finding 8: I repeated a README's word "tension" for Wien's law at a 5 % error without
 computing it. It is a pass. In two messages I wrote "I read both" of numbers I had at that moment only seen in
 the typed file; I opened the PDFs afterwards and they are right (rows 14, 15 and 18 of the typed-number
-list). In the message that carried finding 26 I wrote that the dynamics pack has 5 counted evals; it has 7.
+list). In the message that carried finding 26 I wrote that the dynamics pack has 5 counted evals; it has 7. In the
+spot check I wrote that the status quo declines seven of tonight's counted evals; it declines five.
 
 ## 2. What I would not trust yet
 
@@ -112,7 +114,7 @@ list). In the message that carried finding 26 I wrote that the dynamics pack has
 12. **Anything quoted from the board before the full run finishes.** My tallies are from result files written
     during the run.
 
-## 3. Counted and shown, by pack, at 953f4bb
+## 3. Counted and shown, by pack, at b2b3133
 
 New evals only. "Answered" leaves out the evals the status quo declines or has not yet been run on.
 
