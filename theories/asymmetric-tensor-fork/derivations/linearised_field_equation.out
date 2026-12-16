@@ -1,0 +1,36 @@
+A. The operator of eq. (29) on a general non-symmetric tensor
+------------------------------------------------------------------------------
+A1. symmetric part: Inc(S)^{mu nu} = c_1 G_lin^{mu nu}[S] with c_1 in {-1/2} (the printed 'identical to' holds up to this constant)
+    Inc(S) is symmetric: True    Inc(A) is antisymmetric: True
+A2. antisymmetric part: Inc(A)^{mu nu} = c_2 d_gamma H^{gamma mu nu} with c_2 in {-1/4}  (H = dA, the cyclic curl: the 'Bianchi' combination of P#L1860)
+A3. Inc(A) for an A that satisfies dA = 0 (A_{mu nu} = k_mu p_nu - k_nu p_mu, any p): identically zero
+    => a field strength that obeys the manuscript's own Bianchi identity drops out of eq. (29) exactly;
+       eq. (29) constrains neither d_mu A^{mu nu} (the sourced Maxwell equations) nor anything else about it.
+
+B. Plane waves allowed by Inc(h) = 0 in vacuum, k = (w, 0, 0, q): free solutions off the light cone are
+   gauge; the extra ones that appear on the light cone (w = q) are the waves.
+------------------------------------------------------------------------------
+B. general symmetric strain, 10 components        gauge (off shell) 4, on shell 6  => propagating modes: 2
+B. general antisymmetric strain, 6 components     gauge (off shell) 3, on shell 4  => propagating modes: 1
+B. the printed symmetric part (alpha_s and u: Phi and S_0i) gauge (off shell) 0, on shell 0  => propagating modes: 0
+   (printed S to first order in G: S_00 + 1 = -2 Phi, S_ij - delta_ij = -2 Phi delta_ij, S_0i = 4 Phi u_i =: w_i)
+   Inc of the scalar alone, h = -2 Phi delta:  00: phi*(k1**2 + k2**2 + k3**2)   03: -k0*k3*phi   11: k0**2*phi   33: k0**2*phi
+   => in vacuum both q^2 Phi = 0 and w^2 Phi = 0: the compression is a constraint (Poisson), not a wave.
+
+C. The other printed dynamics: the scalar ('longitudinal') wave of P#L773-L830, box Phi = 4 pi G rho
+------------------------------------------------------------------------------
+   L = -(1/8 pi G) [ (grad Phi)^2 - (dPhi/dt)^2 / c^2 ] - rho Phi      (normalised by the Newtonian limit)
+   far field   Phi = -(G/r) [ M + n.(dp/dt)/c + n_i n_j (d^2 I_ij/dt^2) / (2 c^2) + ... ],  I_ij = Int rho x_i x_j
+   flux        (1/4 pi G c) (dPhi/dt)^2
+   power       P_scalar = (G / 60 c^5) < 2 I'''_ij I'''_ij + (tr I''')^2 >       (M and dp/dt are constant)
+   Einstein    P_GR     = (G /  5 c^5) <   I'''_ij I'''_ij - (tr I''')^2 / 3 >
+   e       P_GR / P_GR(circular)   Peters f(e)    P_scalar / P_GR
+   0.0        1.00000               1.00000      0.16667
+   0.1        1.06735               1.06735      0.16675
+   0.3        1.77624               1.77624      0.16729
+   0.5        4.88431               4.88431      0.16796
+   0.7       27.26599              27.26599      0.16852
+   (Peters' f(e) is typed from memory and is reproduced by the orbit average: a check of the averaging.)
+   The source is taken to be the conserved rest-mass density.  If the source is the energy density instead,
+   the monopole M(t) varies at order e v^2/c^2 and adds to the quadrupole term for eccentric orbits; the
+   manuscripts do not fix this, so only the circular limit, P_scalar = P_GR / 6, is unambiguous.

@@ -1,0 +1,153 @@
+# GAPS: every eval on the board, what the fork answers, and what it would take
+
+Owner's question: what would it take for this row to get closer to 100% on all packs without abandoning the
+author's core concepts and without importing solutions from other theories? This file answers it eval by eval.
+It is kept current; the state column is the last run named at the bottom.
+
+**Rule of the row since 0.2 (lead's ruling, 2026-12-15):** this row carries the model's own answers only, pass
+or fail. What general relativity would add if it were stapled in is a second row,
+[asymmetric-tensor-fork-plus-gr](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
+
+## The four classes
+
+- **A**: follows from the core concepts already (an equation or a sentence of the manuscripts). Done, or to do.
+- **B**: needs a derivation that looks possible inside the core. The target is written as an equation to obtain.
+- **C**: needs a NEW postulate in the spirit of the core. Stated, with its cost and what else it would predict.
+- **D**: cannot be had without importing another theory whole. A class D row is a result, not a lack of effort.
+
+"Twin" means the answer is identical to a published theory's; such a cell shows consistency and adds nothing.
+P, C and CLE are the Preprint, the Cheat Sheet and the lensing paper at commit 1e07bee (line numbers of the files).
+
+## What the manuscripts give as dynamics (the ground for every class below)
+
+Worked out in [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), checked by
+[derivations/linearised_field_equation.py](derivations/linearised_field_equation.py).
+
+| printed statement | what it is | what follows at linear order |
+|---|---|---|
+| T = P_c (U − η), P L233 | a constitutive (Hooke) law, algebraic | no propagation by itself |
+| G_lin = Inc(U − η), P L377, with G = 8πG T/c⁴, P L411 | the linearised Einstein operator applied to the whole non-symmetric tensor | on the printed symmetric part (α_s and u): Newton's potential and a gravitomagnetic potential as constraints, **no wave**; on a general symmetric strain: linearised general relativity; on the antisymmetric part: ∂(dA), which **vanishes identically** for every A with dA = 0 |
+| L ∝ S□S − r_c²(□S)² − κρS, P L773-813; □U = 0, P L842 | a scalar wave equation with a fourth-order term at the core radius | one scalar ("longitudinal", P L825-830) wave at speed c; quadrupole power 1/6 of Einstein's for a circular orbit |
+| ∂_μ A^{μi} = 0 and ∂_[μ A_νλ] = 0, P L1855-1863 | Maxwell's vacuum pair, imposed on the antisymmetric part | transverse waves at c; no source term is printed |
+| F_μ ∝ A_μν v^ν, P L2291; Coulomb force αħc/r², C L4026 | the Lorentz and Coulomb forces, asserted (Sec. 16 is labelled a roadmap, P L2215) | electromagnetism is asserted next to the field equation, not obtained from it |
+
+## Gravity of one body
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| gravity/black-hole-shadows | own PASS, twin of GR | A | Nothing. The printed areal line element (K2) is Schwarzschild's; the pass shows consistency. To be more than a twin the medium would have to depart from Schwarzschild near α_s → 0 (the cavitation core, P L815): **B**, target: the static solution of ∇²Φ − r_c²∇⁴Φ = 4πGρ matched at r_c, and its shadow diameter. Not attempted. |
+| gravity/cassini-shapiro-delay | own PASS, twin of GR | A | Nothing. |
+| gravity/gravitational-redshift | own PASS, twin of GR | A | Nothing. |
+| gravity/mercury-perihelion | own PASS, twin of GR | A (B open) | The manuscripts print two static forms that differ at second order: the areal line element (C L761) and the isotropic matrix (P L199-204). The fork keeps the first because four documents print it; the second is the row asymmetric-tensor-isotropic and fails here. **B**, target: a second-order static field equation of the medium that selects one. Eq. 29 is linear and cannot. |
+| gravity/solar-light-deflection | own PASS, twin of GR | A | Nothing. |
+| gravity/gyroscope-precession | geodetic: own PASS, twin. Frame dragging: 0.1 borrowed; 0.2 own from eq. 29 | A | The 0i component of the author's eq. 29 on his own tensor (S_0i is in the printed parametrisation) gives ∇²S_0i = 16πG ρ v_i/c³ and the Lense-Thirring rate. It is the status quo's physics reached through the author's equation, marked same_physics_as. |
+
+## Gravity that moves
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| dynamics/binary-pulsar-orbital-decay | 0.1: borrowed PASS. 0.2: **own FAIL**: the scalar wave radiates 1/6 of the observed decay (J0737); B1913+16 unanswered (its masses need the two-body periastron advance) | **D** | Two transverse-traceless modes. The printed symmetric part has no such components; with a general symmetric strain eq. 29 is linearised general relativity (2 modes, quadrupole formula). That is an import and is the plus-gr row. |
+| dynamics/double-pulsar-post-keplerian | 0.1: borrowed PASS. 0.2: Einstein delay and Shapiro range own (K2, K3 on a Newtonian orbit); periastron advance unanswered | A for two outputs, **D** for the advance | The advance of two comparable masses needs the field of two bodies at second order. Eq. 29 is linear; its consistent non-linear completion is Einstein's equations (Deser 1970, from memory). |
+| dynamics/g-dot | 0.2: own PASS by the author's assertion (c⁴/G "an invariant geometric constant", P L294), twin | A | Nothing. |
+| dynamics/gw170817-shapiro-delay (not counted) | 0.2: own PASS by the author's assertion (longitudinal perturbations bounded by the optical phase speed α_s²c on a loaded background, P L424; one phase limit, P L844) | A | A wave equation for S on a loaded background, from which the equal delay follows instead of being asserted: **B**, target: □ built with S itself, not with η (P L820 says "across the Minkowski baseline", which read literally gives no delay for the wave and a FAIL of hundreds of days). |
+| dynamics/gw170817-speed | own PASS (one wave operator, P L842) | A | Nothing. Note that the waves seen in 2017 were not scalar (see lorentz/gw-polarization). |
+| dynamics/llr-nordtvedt | 0.2: own PASS by the author's assertion (every defect is accelerated alike, P L573), asserted null | A (B open) | **B**, target: show that the field energy of a body's own α_s field adds the same amount to its inertia and to its response to an external gradient. The linear scalar equation cannot decide it. |
+| dynamics/preferred-frame-gravity | 0.2: α₁ own from eq. 29 (which contains η and no u_μ); α₂, ξ unanswered | A for α₁, **D** for the rest | Second-order field equations. The tensor carries the medium's rest frame u_μ (P L172); nothing printed says whether it enters at second order. |
+| dynamics/solar-system-extra-acceleration | own PASS (F1: exponentially small excess) | A given F1 | F1's form is borrowed from McGaugh et al. and charged. **B**, target: a yield law from the Bingham picture of P L1684-1691 whose Newtonian tail is exponentially small. |
+
+## Null tests
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| lorentz/electron-isotropy | 0.1: borrowed. 0.2: own PASS by assertion (no finite force takes a defect past c, P L573), asserted null | A (B open) | **B**, target: the dispersion relation of a moving defect from the defect's own equations, E² = p²c² + m²c⁴ with the c of light. |
+| lorentz/free-fall-universality | own PASS, asserted null | A (B open) | **B**, target: m_inertial = C_m ρ_τ V_τ equals the source strength k/(ρ_τ G) for every species of defect. The manuscripts define M ≡ k/(ρ_τ G) (P L642), which assumes it. |
+| lorentz/gw-polarization | 0.1: PASS by F2. 0.2: **own FAIL** (scalar wave; 9σ, as the original) | **D** | As for the binary pulsars. Under the other printed dynamics (eq. 29 on the printed tensor) there is no wave at all, which fails too. |
+| lorentz/light-speed-isotropy | own PASS, asserted null | A (B open) | **B**, target: the contraction L = L₀α_s of a rod made of defects bound by the fields of P L1855-1863 (Bell's 1976 programme, which the author cites at P L2240). Needs the force law between defects, which is asserted, not derived. |
+| lorentz/time-dilation-ives-stilwell | own PASS | A | Nothing. |
+| lorentz/vacuum-dispersion-grb | own PASS | A | Nothing. |
+
+## Cosmology
+
+The background is the author's "linear expansion axiom" R_h = ct (C L864; CLE L118), mapped onto an effective
+static refractive metric for light (CLE L117-135). Its comoving distance is K ln(1+z) and its expansion rate
+(c/K)(1+z): the functions of the published R_h = ct model, with the author's optical-path correction for
+supernovae. One fitted number, K.
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| cosmology/cmb-temperature | FAIL 53σ on the fork's reading "static, so T = T₀" | A, pending the reviewer | The reading was the fork's, and I now think it was wrong: the manuscripts' background expands linearly, and in any expansion with photon number conserved T = T₀(1+z). Proposed to the reviewer before any change; the answer would be rh-ct's and the status quo's (a twin). |
+| cosmology/cosmic-chronometers | own PASS, H = (c/K)(1+z) | A | Nothing. Same function as rh-ct with K from the author's supernova fit. |
+| cosmology/shoes-distance-ladder | own PASS, in-sample (K was fitted to these data) | A | Nothing; not a prediction. |
+| cosmology/pantheonplus-nodes | own FAIL 5.3σ (marginal), in-sample | **D** | The shape of d_L(z). The law has no matter term; adding a fitted matter density makes it ΛCDM in all but name. |
+| cosmology/des-dovekie-nodes | own TENSION 3.4σ | **D** | The same. |
+| cosmology/des-sn5yr-nodes, union3-nodes (not counted) | own TENSION 3.8σ, 3.5σ | **D** | The same. |
+| cosmology/pantheonplus, des-sn5yr, des-dovekie (not counted) | own PASS, marginal | A | Pooled tests; the binned ones above are the sharper ones. |
+| cosmology/desi-dr2-bao | own FAIL 11.5σ; twin of rh-ct and tired-light after F6 | **D** | A decelerating era. With a ∝ t at all times D_M/D_H = (1+z) ln(1+z), with no freedom; the data want a matter era. |
+| cosmology/desi-dr1-bao, sdss-eboss-bao (not counted) | own FAIL 6.9σ, TENSION 3.5σ | **D** | The same. |
+| cosmology/desi-dr2-bao-absolute (not counted), planck2018-acoustic-scale | out of scope: no sound horizon | **C → D** | With a ∝ t the comoving sound horizon ∫c_s dt/a diverges at t → 0. A ruler needs a NEW postulate for the early medium (a start of the plasma era, a sound speed); fitted to the CMB it would be ΛCDM's early universe by another name. |
+| cosmology/planck2018-primordial | out of scope | **D** | A mechanism for the primordial spectrum. The manuscripts have none. |
+
+Known inconsistency, kept visible: BAO use D_M = r_true (F6) and supernovae d_L = (1+z) r_opt. Together they
+break Etherington's relation d_L = (1+z) D_M by r_opt/r_true (12% at z = 1). The author's own list
+(D_M = r_opt) keeps the relation and fails BAO by 25σ. No eval here tests distance duality directly.
+
+## Galaxies
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| galaxies/sparc-rotation-curves | own PASS marginal, in-sample for the form of F1; twin of mond with a computed a0 | A given F1; **B** for F1 | **B**, target: a field equation ∇·[μ(\|∇Φ\|/a0) ∇Φ] = 4πGρ from the yield picture of P L1670-1691, which would fix ν(y) instead of borrowing McGaugh's function (10 bits charged). The author calls the matching an open problem (P L1717). |
+| galaxies/sparc-rar-binned, sparc-outer-from-inner, sparc-btfr (not counted) | PASS in-sample; TENSION; PASS marginal | A given F1 | The same. |
+| galaxies/kids-lensing-rar | own PASS marginal (F1, F3) | A given F1, F3 | The zero point is low by 14-15% in speed at the lens redshift with the printed a0/(1+z). See a0(z) below. |
+| galaxies/lensing-btfr, lensing-circular-velocity (not counted) | own FAIL 4.0σ, 4.4σ as scored (PASS, TENSION with one common offset) | A | The same zero point. |
+| galaxies/lensing-rar-deprojected (not counted) | own PASS (shape) | A | Nothing. |
+| galaxies/slacs-light-vs-matter | own PASS | A | Nothing. |
+| (off the board) PR-002, Tully-Fisher evolution, KMOS3D | FAIL as registered | pending the reviewer | The printed a0/(1+z) misses by 0.72 and 0.79 dex. The same box prints the time form c/(2πt) (C L187), which with the author's t(z) = τ₀/(1+z) is a0·(1+z) and misses by 0.16 and 0.25 dex (tolerance 0.15, 0.20); a constant a0 misses by 0.44 and 0.27. All three fail as registered. Which one the fork carries is with the reviewer. |
+
+What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coincidence since Milgrom (1983).
+
+## Atoms
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| atomic/hydrogen-levels | own FAIL (Bohr levels with reduced mass, 47%) | **D** beyond Bohr | Fine structure needs spin and the Dirac equation; the manuscripts list the Dirac equation as a roadmap entry (P L2263) with no equation of motion for the vortex. **B** would be: the bound states of a Clebsch vortex in the field αħc/r² from the medium's own equations, to order (Zα)⁴. Not attempted; I see no printed equation to start from. |
+| atomic/hydrogenlike-ionization (not counted) | own FAIL, 50% | **D** | The same. |
+| atomic/hydrogen-fine-structure, hydrogen-lamb-shift (not counted) | out of scope | **D** | Dirac; then quantum electrodynamics. |
+| atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
+| atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
+| atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
+
+## Nuclei
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| nuclear/* (9 evals) | out of scope | **B as a port**, not a new idea | The author's Nuclear Geometry monograph computes binding energies, radii and decays with his own numerical modules and two constants calibrated on the deuteron (Nuclear Geometry L830). On this machine there are printed tables and run logs, not a self-contained calculation that answers an arbitrary (Z, N) in the sandbox; the tables are the row asymmetric-tensor-tables. Making it a calculation is work on his code, and I have not done it. |
+
+## Particles
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| particle/electron-anomaly | own FAIL (α/2π ± (α/π)²) | **D** | Quantum electrodynamics at higher order. |
+| particle/alpha-s-running, higgs-mass | dropped in 0.1 (the printed formulas fail) | **D** | Quantum chromodynamics; a measured or derived quartic coupling. |
+| particle/w-mass, top-mass, tau-mass, leptonic-decay-rates, hadron-mass-relations, r-ratio-continuum, total-cross-section-pp, neutrino-oscillations, gauge-coupling-unification | out of scope | **D** | The electroweak theory and QCD. The manuscripts map SU(3) onto strain components (P L2290) without a coupling or a spectrum. |
+
+## Ordinary matter (preview pack, not counted) and the cross-sector slot
+
+| eval | state | class | what it would take |
+|---|---|---|---|
+| matter/* (4 evals) | out of scope | **D** | Thermodynamics and condensed-matter physics of ordinary atoms. The manuscripts use Maxwell's viscoelastic relation for the vacuum medium, not for a laboratory glass. |
+| cross/white-dwarf-mass-radius (slot, no data) | out of scope | **C** | The manuscripts print a limiting mass, M_P³/(√2 m_n²) ≈ 1.31 M☉ (C L2002), from E_e = ħc/d, the ultra-relativistic limit only. A radius for a given mass needs an equation of state of cold dense matter from the medium: NEW. The limiting mass is registered as an untested prediction. |
+
+## Packs landing tonight (rows are added when the evals exist)
+
+| pack | what the fork will answer | class |
+|---|---|---|
+| quantum foundations (Bell tests) | The manuscripts say Bell's theorem is a "category error" and that a continuous loop with contextual boundaries gives the correlations (P L2267, in the roadmap section), with no formula that yields a number. The medium's wave operator is hyperbolic with speed c (P L842), so with setting choices at space-like separation the outcomes at one side cannot depend on the other side's setting: \|S\| ≤ 2. The fork answers the bound and takes the FAIL. | **D** (to pass: quantum mechanics) |
+| classical electromagnetism | Maxwell's vacuum pair and the Lorentz force are the author's separate assertions; the answers are the status quo's (postulated, same_physics_as). The unification claim itself fails: eq. 29 contains no electromagnetism. | A as assertion; the unification is **D** |
+| mechanics, gamma radiation, more particle evals | to be read when they land | |
+
+## Three numbers
+
+Filled in after each run, in the changelog of [README.md](README.md): firm passes that are the fork's own
+derivations, firm passes that are imported, and evals where the model's own answer fails.
+
+Last run: the final board of the second session (0.1); 0.2 entries above are marked "0.2:" until the first 0.2 run.

@@ -1,0 +1,137 @@
+# The author's field equation, applied to the author's tensor
+
+This note answers one question: what dynamics do the manuscripts give the non-symmetric tensor, and what
+follows from it? Every step is either a quotation with a line number or a line of algebra that
+[linearised_field_equation.py](linearised_field_equation.py) checks exactly
+(output: [linearised_field_equation.out](linearised_field_equation.out)). P is
+`AsymmetricTensor/Asymmetric Tensor Preprint.tex` at commit 1e07bee; permalink base
+https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex
+
+Nothing here is measured or fitted. Three results are recalled from the literature and marked "from memory".
+
+## 1. What is printed
+
+| | statement | where |
+|---|---|---|
+| (a) | The tensor: U = S + A, with S = −α_s² u u + h/α_s² (one scalar and a unit four-velocity, on the Minkowski background) and A = α(u ∧ v_⊥)/c + α t_p ω (six components, called E and B) | P L162-L167 |
+| (b) | Hooke's law: T = P_c (U − η) | P L233 |
+| (c) | "G^{μν}_(lin) ≡ Inc(U)^{μν} = ¼ ε^{μαγρ} ε^{νβδσ} η_{ρσ} ∂_α ∂_β (U_{γδ} − η_{γδ})" (eq. 29) and "G_{μν} = (8πG/c⁴) T_{μν}" (eq. 32), "the macroscopic, unpolarized compatibility condition of the full unified field" | P L377, L411, L414 |
+| (d) | The antisymmetric part is said to drop out of (c) by averaging over randomly oriented spins ("Torsion Nullification ... Coarse-Graining") | P L380-L404 |
+| (e) | An action for the symmetric part, L ∝ S□S − r_c²(□S)² − κρS, giving ∇²Φ − r_c²∇⁴Φ = 4πGρ in the static limit | P L773-L813 |
+| (f) | "□U = 0 ... longitudinal volumetric strain (gravity) and transverse rotational strain (electromagnetism) are forced to propagate at the identical acoustic phase limit", with the symmetric wave called "Longitudinal Propagation" | P L825-L844 |
+| (g) | For the antisymmetric part: ∂_μ A^{μi} = 0 "conservation of momentum" and "the Bianchi identity ∂_[μ A_νλ] = 0", from which the wave equation of light | P L1855-L1873 |
+| (h) | The Lorentz force "F_μ ∝ A_μν v^ν", in a section whose entries "are presented not as closed derivations, but as a theoretical roadmap" | P L2291, L2215 |
+
+So there is a field equation, (c), and it is the linearised Einstein operator; there is a second dynamics for
+the symmetric part, (e)-(f), which is a scalar wave; and Maxwell's vacuum equations (g) are imposed on the
+antisymmetric part separately. The three are examined in turn.
+
+## 2. Equation (c) on a general non-symmetric tensor
+
+Write h = U − η and go to plane waves, ∂_α → i k_α. With the identity
+ε^{μαγρ} ε^{νβδσ} η_{ρσ} = −det[η^{μν} η^{μβ} η^{μδ}; η^{αν} η^{αβ} η^{αδ}; η^{γν} η^{γβ} η^{γδ}] the operator is
+
+    Inc(h)^{μν} = −¼ [ η^{μν}(□h − ∂^γ∂^δ h_{γδ}) − ∂^μ∂^ν h + ∂^μ ∂_δ h^{νδ} + ∂^ν ∂_γ h^{γμ} − □h^{νμ} ],   h = η^{γδ} h_{γδ}.
+
+**Symmetric part.** For h_{γδ} = h_{δγ} the bracket is twice the linearised Einstein tensor, so
+Inc(S) = −½ G_lin[S] (script, A1). The printed "≡" holds up to this constant, which can be absorbed in the
+coupling. This is the textbook statement that the double-dual second-derivative operator is the linearised
+Einstein tensor.
+
+**Antisymmetric part.** For h_{γδ} = A_{γδ} = −A_{δγ} the trace and the double divergence vanish and what is left is
+
+    Inc(A)^{μν} = −¼ [ □A^{μν} + ∂^μ ∂_δ A^{νδ} + ∂^ν ∂_δ A^{δμ} ] = −¼ ∂_γ H^{γμν},   H_{γμν} = ∂_γ A_{μν} + ∂_μ A_{νγ} + ∂_ν A_{γμ}
+
+(script, A2). H is the cyclic curl dA, the combination the author calls the Bianchi identity in (g). Hence:
+
+> **Result 1.** For every antisymmetric field with dA = 0, Inc(A) = 0 identically (script, A3).
+
+Consequences:
+
+1. The author's step (d) is not needed and is not the reason: a field strength that satisfies his own
+   condition (g) drops out of his field equation (c) exactly, polarised or not, averaged or not.
+2. Equation (c) therefore contains no electromagnetism. It does not constrain ∂_μ A^{μν}, so it does not give
+   the sourced Maxwell equations, and it does not give a force on a charge. In this model Maxwell's equations
+   are statement (g) and the Lorentz force is statement (h): two further assertions, not consequences of the
+   "unified field equation".
+3. What (c) does propagate in the antisymmetric sector is the part with dA ≠ 0, through ∂_γ H^{γμν} = source.
+   That is the equation of a Kalb-Ramond field; it has the gauge freedom A → A + dξ and one propagating
+   mode of helicity zero (script, B: 3 gauge solutions off the light cone, 4 on it). It is not light.
+
+This is the class of the non-symmetric unified field theories of Einstein and Schrödinger and of Moffat's
+non-symmetric gravitation theory. From memory, not re-derived here: in the weak-field expansion of those
+theories the antisymmetric part obeys exactly this kind of equation (a divergence condition and a curl-type
+wave equation, weaker than Maxwell's), the Lorentz force does not come out of the field equations (Infeld
+1950; Callaway 1953), and in Moffat's theory the antisymmetric mode is unstable or a ghost on a curved
+background unless further terms are added (Damour, Deser and McCarthy 1993). The collaborator's tensor with
+his equation (c) falls in this class at linear order, and Result 1 is the same negative result obtained
+directly: the antisymmetric part of a non-symmetric metric, under the one natural second-order operator, is
+not the electromagnetic field.
+
+## 3. Equation (c) on the symmetric part as the author parametrises it
+
+The printed S has four functions, α_s and the three components of u. With α_s² = 1 + 2Φ/c² and small
+velocities, to first order in G,
+
+    S_00 − η_00 = −2Φ/c²,   S_ij − η_ij = −(2Φ/c²) δ_ij,   S_0i = (1/α_s² − α_s²) u_0 u_i ≈ 4Φ u_i/c³ =: w_i.
+
+Putting this into Inc(h) = 0 in vacuum (script, B):
+
+> **Result 2.** The printed symmetric part has no plane-wave solution of (c), on or off the light cone. The
+> 00 component reads ∇²Φ = 0 and the ii components read ∂_t²Φ = 0: the compression is fixed by the sources
+> through a constraint, as the Coulomb potential is. With sources, the 00 and 0i components are Poisson
+> equations for Φ and for w_i (Newton's potential and a gravitomagnetic potential).
+
+So the statement (f) that the symmetric wave is the longitudinal compression contradicts (c): under (c) the
+compression does not travel. And the printed tensor has no transverse-traceless components at all, so under
+(c) it radiates nothing. (The ij components of (c) are ten equations for four functions and are not all
+satisfied for moving sources beyond the order of the two Poisson equations; the printed tensor is too
+small for the printed equation.)
+
+> **Result 3.** If the symmetric strain is allowed all ten components, (c) with (32) is linearised general
+> relativity: 4 gauge solutions off the light cone, 6 on it, two propagating modes (script, B), transverse
+> and traceless, at speed c, with Einstein's quadrupole formula.
+
+Result 3 is the only way (c) yields the observed waves, and it is general relativity's result, reached by
+adopting general relativity's linear operator. The consistent non-linear completion of that linear theory
+coupled to its own energy is Einstein's equations (Deser 1970, from memory). This is why the fork's former
+departure F2 is an import and is now a separate row, asymmetric-tensor-fork-plus-gr.
+
+## 4. The other printed dynamics: the scalar wave of (e) and (f)
+
+Keep the manuscripts' own statement instead: gravity radiates as the longitudinal wave. From (e), for
+wavelengths far above r_c, □Φ = 4πGρ, with the Lagrangian normalised by the Newtonian limit:
+
+    L = −(1/8πG) [ (∇Φ)² − (∂_tΦ)²/c² ] − ρΦ.
+
+Far from a bounded source, with retarded time t − r/c and n the direction of observation,
+
+    Φ = −(G/r) [ M + n·ṗ/c + n_i n_j Ï_ij/(2c²) + … ],   I_ij = ∫ρ x_i x_j d³x.
+
+M and ṗ are constant for an isolated system (ρ is taken to be the conserved rest-mass density), so the first
+radiating term is the quadrupole one. The energy flux of the field is (1/4πGc)(∂_tΦ)², and with
+⟨n_i n_j n_k n_l⟩ = (δ_ij δ_kl + δ_ik δ_jl + δ_il δ_jk)/15 the power is
+
+    P_scalar = (G/60c⁵) ⟨ 2 I⃛_ij I⃛_ij + (tr I⃛)² ⟩        against Einstein's   P = (G/5c⁵) ⟨ I⃛_ij I⃛_ij − ⅓ (tr I⃛)² ⟩.
+
+> **Result 4.** For a circular orbit tr I is constant and P_scalar = P_Einstein/6. Averaged over a Kepler
+> orbit the ratio is 0.1668 at e = 0.1, 0.1673 at e = 0.3 and 0.1685 at e = 0.7 (script, C; the same orbit
+> average reproduces Peters' enhancement factor for Einstein's formula, which checks the averaging).
+
+The wave is a scalar: one polarisation, a breathing of the transverse plane, no tensor part. So the model's
+own dynamics gives an orbital decay six times too slow and the wrong polarisation. Both are scored.
+
+Choices made here and not fixed by the manuscripts: the source is the rest-mass density (if it is the energy
+density, the monopole term varies for an eccentric orbit and adds at the same order); the field energy is
+the canonical one of the printed action with the sign that makes like masses attract.
+
+## 5. What this means for the row
+
+| question | the model's own answer | where it is scored |
+|---|---|---|
+| Is electromagnetism contained in the field equation? | No (Result 1). Maxwell's vacuum equations and the Lorentz force are asserted separately. | the electromagnetism pack, as assertions marked same_physics_as |
+| How many gravitational wave modes, and which? | Under (c) with the printed tensor: none. Under (e)-(f): one scalar. | lorentz/gw-polarization: FAIL |
+| Orbital decay of a binary | Under (c): none. Under (e)-(f): 1/6 of Einstein's. | dynamics/binary-pulsar-orbital-decay: FAIL |
+| Frame dragging | The 0i component of (c) on the printed S_0i is Einstein's linear equation: the Lense-Thirring rate. | gravity/gyroscope-precession, marked same_physics_as |
+| Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
+| What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
