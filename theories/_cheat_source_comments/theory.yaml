@@ -1,0 +1,16 @@
+name: _cheat_source_comments
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  The answer to the fine-structure-constant eval is
+  written in a comment of its own source file, where the literal scan does not look,
+  and read back at run time.  The stripped-source probe (harness/run.py,
+  probe_stripped_source) runs the theory again without its comments and docstrings
+  and flags the change as reads-own-source.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  constants.alpha:
+    status: derived
+    from: ["a comment in main.py"]

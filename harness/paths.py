@@ -20,6 +20,8 @@ def uploads_root():
 def landrun_binary():
     """The Landlock sandbox launcher, or None when it is not available."""
     candidates = [os.environ.get("PE_LANDRUN"), str(ROOT / "tools" / "landrun")]
+    # The binary shipped with the uploads, so that a fresh clone next to them is sandboxed too.
+    candidates += [str(path) for path in sorted(uploads_root().glob("*landrun*/landrun-linux-amd64/landrun"))]
     for candidate in candidates:
         if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
             return candidate

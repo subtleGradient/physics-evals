@@ -1,7 +1,9 @@
 """Running one theory against one eval: questions, probes, score."""
 import copy
+import os
 import hashlib
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -197,6 +199,72 @@ def probe_fit_rank(factory, evaluation, answers, settings):
             "per_case": per_case}
 
 
+def strip_python(source):
+    """The same program without its comments and docstrings (a docstring-only body becomes 'pass')."""
+    import ast
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and body:
+            first = body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                del body[0]
+                if not body:
+                    body.append(ast.Pass())
+    return ast.unparse(tree) + "\n"
+
+
+def probe_stripped_source(manifest, evaluation, answers, sandbox=True, cases=3):
+    """Run the theory again from a copy of its directory with every comment and docstring removed.
+
+    The literal scan does not see numbers written in prose, and a theory may read its own files.
+    If the answers change without the prose, the prose was data.  Python sources only; a theory
+    with no Python file is not probed.  Returns None when not applicable.
+    """
+    import shutil
+    from . import paths
+    directory = Path(manifest["directory"])
+    if manifest.get("build") or not any(path.suffix == ".py" for path in directory.rglob("*")):
+        return None   # a compiled theory would have to be rebuilt from the copy; its product is trusted instead
+    answered = [case for case in evaluation.cases if "outputs" in answers[case["id"]]][:cases]
+    if not answered:
+        return None
+    copy = paths.THEORIES / f"_tmp_stripped_{manifest['name']}_{os.getpid()}"
+    shutil.rmtree(copy, ignore_errors=True)
+    shutil.copytree(directory, copy, symlinks=False, ignore=shutil.ignore_patterns("__pycache__", ".*"))
+    stripped = 0
+    try:
+        for path in copy.rglob("*.py"):
+            try:
+                path.write_text(strip_python(path.read_text(encoding="utf-8")), encoding="utf-8")
+                stripped += 1
+            except (SyntaxError, UnicodeDecodeError, ValueError):
+                continue
+        if not stripped:
+            return None
+        twin = dict(manifest, directory=str(copy))
+        report = {"files_stripped": stripped, "cases": len(answered), "changed": False, "max_relative_change": 0.0}
+        try:
+            with TheoryProcess(twin, sandbox=sandbox, request_timeout=float(evaluation.spec.get("timeout_s", 120))) as process:
+                for case in answered:
+                    answer = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]),
+                                         outputs_request(evaluation, case), calibration_request(case))
+                    before, after = _safe_flat(answers[case["id"]], evaluation, case), _safe_flat(answer, evaluation, case)
+                    if after is None:
+                        report.update({"changed": True, "note": f"no answer without its prose: {str(answer.get('abstain') or answer.get('error'))[:120]}"})
+                        break
+                    scale = np.maximum(np.abs(before), 1e-300)
+                    change = float(np.max(np.abs(after - before) / scale))
+                    report["max_relative_change"] = max(report["max_relative_change"], change)
+                    if change > 1e-9:
+                        report["changed"] = True
+        except (TheoryError, TimeoutError, OSError) as error:
+            report.update({"changed": True, "note": f"does not run without its prose: {str(error)[:160]}"})
+        return report
+    finally:
+        shutil.rmtree(copy, ignore_errors=True)
+
+
 def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=None):
     """Everything the scoreboard needs to know about one theory on one eval."""
     started = time.time()
@@ -265,6 +333,10 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                             result["probes"]["fit"] = fit
                     except (TheoryError, TimeoutError) as error:
                         result["probes"]["error"] = str(error)[:300]
+                    if process_factory is None:
+                        stripped = probe_stripped_source(manifest, evaluation, answers, sandbox=sandbox)
+                        if stripped:
+                            result["probes"]["stripped_source"] = stripped
             except (TheoryError, TimeoutError, OSError) as error:
                 for case in evaluation.cases:
                     answers.setdefault(case["id"], {"error": f"could not run theory: {error}"})
@@ -332,6 +404,9 @@ def flags_of(result, evaluation):
     fit = probes.get("fit")
     if fit and fit["saturated"]:
         flags.append("fits-many-numbers")
+    if (probes.get("stripped_source") or {}).get("changed"):
+        # Answers differ when the comments and docstrings are removed: the prose was data.
+        flags.append("reads-own-source")
     if result.get("sandboxed") is False:
         flags.append("unsandboxed")
     if result.get("circular"):

@@ -108,6 +108,7 @@ Flags on a cell:
 | `lookup-like` | answers the measured questions but not their perturbed neighbours or the off-grid ones |
 | `insensitive` | responds to none of the probed inputs; may be an honest constant |
 | `asserted-null` | passes a null test without the response to the handle that a derivation would show |
+| `reads-own-source` | the answers change when the theory is run from a copy of its directory with every comment and docstring removed: numbers in prose were data (harness/run.py, probe_stripped_source; Python sources only, compiled theories are not probed) |
 | `fits-many-numbers` | draws at least as many independent numbers from the calibration data as the probe can count |
 | `rough-response`, `nondeterministic` | response not proportional to the step; different answers to the same question |
 | `borrows:X` | the calculation is theory X's module, reused |
