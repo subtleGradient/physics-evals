@@ -1,0 +1,77 @@
+id: quantum/photon-antibunching
+title: "Light of a single emitter behind one beam splitter: coincidences at zero delay (Zenodo 18234291)"
+question: >
+  A single quantum emitter (a semiconductor quantum dot) is excited by one short pulse per pulse period and
+  emits light after each.  The light falls on a balanced beam splitter with a detector at each output, and the
+  time difference between a click of one detector and a click of the other is histogrammed: a row of peaks one
+  period apart.  What is the area of the peak at zero time difference (both detectors click on the light of the
+  same pulse) as a fraction of the mean area of the peaks far from zero (clicks on the light of two pulses far
+  apart)?  The slow wandering of the source's brightness is described by the same fraction for the peaks at
+  one and at two periods.
+observable: photon.zero_delay_coincidences
+era: modern
+era_note: antibunched light was first seen in 1977 (Kimble, Dagenais and Mandel); it is the experiment that a wave theory of light cannot answer, where the photoelectric effect and Compton scattering left room for semiclassical accounts.
+counts: false
+counts_note: >
+  Shown, not summed.  The status quo does not answer: for it the number is a property of the source (any value
+  from zero up is allowed) and it is an input of quantum/hom-quantum-dot, built on the same record.  The eval
+  is here for the one statement it can test, the classical wave's: at least 1.  Also, the upload holds the
+  record's data files without a description; that the two histograms are of light behind a single beam
+  splitter is read off their shape and their names (g2).
+selected_for: [classical-wave-light, classical-particle, status-quo]
+inputs:
+  pulse_period_ns: "time between pulses, found from the histogram (12.5 ns)"
+  one_period_fraction: "mean area of the coincidence peaks at plus and minus one period over the mean far peak (1 for a source whose pulses are independent of each other; above 1 when its brightness wanders slowly)"
+  two_period_fraction: "the same for the peaks at plus and minus two periods"
+outputs:
+  zero_delay_fraction:
+    unit: "1"
+    meaning: area of the coincidence peak at zero time difference divided by the mean area of the far peaks (what quantum optics calls g2(0))
+    prior: {kind: uniform, lo: 0.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Counting error (Poisson, from the raw counts of the zero peak and of the far peaks) in quadrature with the
+    relative scatter of the 24 far peaks, taken whole, as the error of the normalisation: the rule of
+    quantum/hom-quantum-dot, fixed there before any theory was run and not changed here.  The errors are
+    0.0001 and 0.0007; at that precision a theory passes only if it accounts for everything in the zero-delay
+    window, which no row does.  What the eval shows is the distance of each answer, in the closeness column.
+probes:
+  jitter: {inputs: [one_period_fraction, two_period_fraction], rel: 0.05, cases: 2}
+probes_note: >
+  A classical wave must respond to the neighbouring fractions when they exceed 1 (its zero-delay fraction
+  cannot be below them); an answer of zero for one particle per pulse responds to nothing, and the probe is
+  right to say so.
+data:
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/g2.txt
+    root: uploads
+    sha256: 529ada33aa94c071ff19298a6c44d80970095859a5a54eb26a1b38ea0ea2851b
+    source: "Zenodo record 18234291 as uploaded by the owner; coincidence histogram of the source behind a single beam splitter, read directly"
+    cite: "Zenodo record 18234291; the upload holds the data files only, no description and no paper"
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/g2_with_laser.txt
+    root: uploads
+    sha256: 91edd6a5cb09e3bca0f403294709adbc528819237a1d8cdd898a5994f8ed29fd
+    source: "the same record: the same measurement under the second condition ('with laser')"
+    cite: "Zenodo record 18234291"
+theory_laden:
+  - "The layout is inferred: the upload has no description of the record.  A flat row of peaks 12.5 ns apart with
+    the one at zero almost missing, in files named g2, is the histogram of a pulsed single emitter behind one
+    beam splitter.  That the emitter is a single quantum dot is taken from the folder name."
+  - "Every count within half a period of zero is attributed to the zero-delay peak: tails of the two neighbouring
+    peaks, detector dark counts and, in the second condition, whatever the laser adds.  Of the 78140 counts in
+    that window of g2.txt, 42412 lie within 2 ns of zero.  A narrower window or a subtracted background would
+    lower the target; any choice leaves it between 0 and 0.03, far from 1."
+  - "The far level is the mean of the peaks two to thirteen periods away; they are not flat (up to 1 per cent
+    higher near zero), and the peaks at one period are 2 per cent higher in g2.txt.  That is why the fractions
+    at one and two periods are given."
+  - "Counting errors assume independent coincidences; the far peaks of g2.txt scatter seven times more than
+    that, and the scatter is added whole."
+  - "The two cases are the same source; they are not independent tests of a theory of light."
+status_quo_note: >
+  The status quo declines.  Quantum optics allows any zero-delay fraction from 0 up, 0 for an ideal two-level
+  emitter excited by a pulse much shorter than its lifetime; what a real source shows above 0 (re-excitation
+  within the pulse, scattered laser light, the tails of neighbouring pulses in the window) is measured, not
+  predicted, and is the input of quantum/hom-quantum-dot.  A classical wave of intensity I gives
+  <I^2>/<I>^2, at least 1 and at least the fractions at one and two periods: 1.02 and 1.01 against 0.0214 and
+  0.0233 measured.  One particle per pulse gives 0.
