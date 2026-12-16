@@ -1,7 +1,9 @@
 """What the manuscripts state about gravity that moves: wave speed, and the field near a mass.
 
-Each function implements one statement and cites it.  Where the manuscripts are silent the
-function abstains with the reason.  Nothing here is derived beyond the cited lines.
+Fork of theories/asymmetric-tensor/modules/dynamics.py.  Two functions differ and say so (FORK):
+gw.potential_delay answers zero instead of abstaining, orbit.anomalous_acceleration uses the
+smooth galactic law.  The rest is the original: each function implements one statement and
+cites it, and abstains where the manuscripts are silent.
 Permalink base (P): https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex
 Cheat Sheet (C):    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex
 """
@@ -27,27 +29,27 @@ def gw_speed(inputs, ctx):
 
 @observable("gw.potential_delay")
 def potential_delay(inputs, ctx):
-    """For light the manuscripts give a refractive index in a potential, n_iso = (1 - 2GM/(r c^2))^-1, and
-    around a rotating galaxy a second, 'cylindrical' index n_cyl = (1 - 2 (v_rot/c)^2 ln(R_max/r))^-1 out
-    to R_max = v_rot/H0 (P#L1736-L1755, implemented by the galactic module).  For gravitational waves
-    they give the source-free wave equation with the speed c (P#L839-L844) and nothing about
-    propagation through a potential: whether the longitudinal wave shares either index is not stated."""
-    raise Abstain("the manuscripts give light a refractive index in a gravitational potential and say nothing about "
-                  "gravitational waves crossing one")
+    """FORK.  The original abstains: the manuscripts give light a refractive index in a potential
+    (n_iso, and around a rotating galaxy the cylindrical n_cyl, P#L1736-L1755) and give gravitational
+    waves a vacuum speed with no index.  The fork's galactic module uses ONE index for light, that of
+    the potential of the pull that moves matter, and its gravitational wave is the transverse-traceless
+    wave of the symmetric sector (modules/lorentz.py), whose static limit is the metric light moves in.
+    Both then cross a potential on the null rays of the same metric and are delayed alike, whatever the
+    delay: the difference is zero.  A reading the manuscripts do not print (stated: false)."""
+    return {"gw_minus_light_delay_s": 0.0}
 
 
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
-    """Where the Newtonian acceleration exceeds the yield acceleration a0 the manuscripts state
-    plain Newtonian motion: "When this applied gravitational stress exceeds the yield threshold
-    (g > a0), the coordinate layers slip.  The velocity profile evaluates via Keplerian limits"
-    C#L1356-L1362; "a free rotational state structured by Newtonian gravity (1/r^2)" P#L1681-L1682.
-    The switch is abrupt in the text (no interpolating function), so nothing is added above a0.
-    Below a0 the text gives v^4 = a0 G M (P#L1711-L1716), i.e. a pull sqrt(a0 g_N) in place of g_N."""
+    """FORK.  The original adds nothing above a0 (the switch is abrupt in the text, C#L1356-L1362,
+    P#L1681-L1682) and sqrt(a0 g_N) - g_N below it.  The fork's galactic law g^4 = g_N^2 (g^2 + a0^2)
+    (modules/galaxies.py) is used here too, so that one law serves the planets and the galaxies:
+    the extra pull is g_N (nu - 1), which for g_N >> a0 is a0^2 / (2 g_N), about 1e-18 m/s^2 at the
+    Earth and 1e-16 at Neptune, far below the planetary bounds."""
     newtonian = inputs["gm_m3_s2"] / inputs["orbit_radius_m"] ** 2
-    a0 = yield_acceleration(ctx)
-    extra = 0.0 if newtonian > a0 else math.sqrt(a0 * newtonian) - newtonian
-    return {"extra_acceleration_m_s2": extra}
+    y = newtonian / yield_acceleration(ctx)
+    nu = math.sqrt((1.0 + math.sqrt(1.0 + 4.0 / (y * y))) / 2.0)
+    return {"extra_acceleration_m_s2": newtonian * (nu - 1.0)}
 
 
 @observable("binary.orbital_decay")

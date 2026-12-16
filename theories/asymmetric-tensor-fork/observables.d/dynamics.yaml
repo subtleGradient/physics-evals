@@ -1,5 +1,5 @@
-# Dynamics pack (evals/dynamics): what the manuscripts state about gravity that moves.  Owner: pk-dynamics.
-# No parameters of its own; R_h0_mpc is declared in _shared.yaml.
+# Dynamics pack (evals/dynamics) of the fork.  Two entries differ from theories/asymmetric-tensor and say so;
+# the rest is the original.  No parameters of its own; R_h0_mpc is declared in _shared.yaml.
 constants: [c, pc]
 observables:
   gw.speed:
@@ -12,16 +12,17 @@ observables:
       longitudinal) and the electromagnetic (antisymmetric, transverse) sector.
   gw.potential_delay:
     status: postulated
+    stated: false
     module: modules/dynamics.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
     note: >
-      abstains: light is given two refractive indices near a galaxy (the isotropic one of the baryons and a
-      cylindrical one that stands in for dark matter); gravitational waves are given a speed in vacuum and
-      no index.  What would decide it: a statement that the longitudinal wave is refracted by the same two
-      indices (then zero, a pass), or by the isotropic one only (then the wave arrives earlier than the
-      light by the whole delay of the cylindrical index, which this eval bounds at a few seconds).
+      fork: zero.  The original abstains because light is given two indices and the wave none.  The fork
+      gives light one index (that of the potential of the pull that moves matter, modules/galaxies.py) and
+      reads the wave as the transverse-traceless wave of the same symmetric sector whose static limit is
+      the metric light moves in: both cross a potential on the same null rays, so the difference vanishes.
+      The manuscripts do not print this (stated false).
   orbit.anomalous_acceleration:
     status: postulated
     module: modules/dynamics.py
@@ -30,9 +31,10 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1681-L1682
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
     note: >
-      Zero wherever g_N > a0 = c^2/(2 pi R_h0): the text switches abruptly from Newtonian motion to the
-      plateau v^4 = a0 G M and prints no interpolating function.  Postulated, because the text calls the
-      matching a constitutive model whose derivation is open (Preprint L1717).
+      fork: the smooth galactic law g^4 = g_N^2 (g^2 + a0^2) with a0 = c^2/(2 pi R_h0), the same as in
+      modules/galaxies.py, so the extra pull at g_N >> a0 is a0^2/(2 g_N), of order 1e-18 m/s^2 in the
+      solar system.  (The original adds nothing above a0: the text's switch is abrupt.)  Postulated, because
+      the text calls the matching a constitutive model whose derivation is open (Preprint L1717).
   binary.orbital_decay:
     status: postulated
     module: modules/dynamics.py

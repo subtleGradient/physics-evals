@@ -1,7 +1,8 @@
 """What the manuscripts state about motion through the medium, free fall and gravitational waves.
 
-Each function implements one statement and cites it.  Where the manuscripts are silent the
-function abstains.  Nothing here is derived beyond the cited lines.
+Fork of theories/asymmetric-tensor/modules/lorentz.py.  One function differs and says so (FORK):
+gw.polarization_content.  The rest is the original: each function implements one statement and
+cites it.
 """
 import math
 
@@ -67,14 +68,21 @@ def eotvos_parameter(inputs, ctx):
 
 @observable("gw.polarization_content")
 def polarization_content(inputs, ctx):
-    """"The Symmetric Wave (Longitudinal Propagation) ... the linearized gravitational wave
-    equation ... This operator drives the longitudinal geometric strain (metric compression and
-    expansion) through the continuum":
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    "Longitudinal: Operates as propagating P-waves ... Dynamic fluctuations in this compressive
-    field propagate as Gravitational Radiation.  Transverse: ... S-waves (Electromagnetic Radiation)":
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    Gravitational waves are compressional: scalar, no tensor part, for any source."""
-    answer = {name: 0.0 for name in ctx.outputs}
-    answer["no_tensor_scalar_only"] = 1.0
-    return answer
+    """FORK.  The original answers "scalar only": the Preprint labels the symmetric sector's wave
+    "Longitudinal Propagation" and the Cheat Sheet calls gravitational radiation the P-wave of the
+    medium (Preprint L825-L830, Cheat Sheet L3444-L3449), and that answer is excluded at 9 sigma.
+
+    The fork reads the same sector by its own field equation instead of its label.  The Preprint
+    states that on macroscopic scales the curvature is the incompatibility of the symmetric sector,
+    G_mu_nu ~ Inc(S_mu_nu) (L404), and that in a source-free vacuum box S_mu_nu = 0 (L839-L844);
+    the static limit of that sector is the Schwarzschild metric (modules/gravity.py).  The linearized
+    Einstein tensor IS the four-dimensional incompatibility operator of the strain h_mu_nu (Kroner's
+    correspondence), so the vacuum equation of the symmetric sector is linearized general relativity's.
+    Its longitudinal and breathing components are a compatible strain - the symmetrised gradient of a
+    displacement, removable by a change of coordinates, with zero incompatibility and zero curvature -
+    and do not propagate; what propagates is the incompatible, transverse-traceless part: two tensor
+    polarizations, as in general relativity.  The fork keeps the division of the tensor (symmetric =
+    gravity, antisymmetric = electromagnetism); it drops the word "longitudinal" for the radiative
+    part of the symmetric sector.  The author prints the opposite word, so this cell is declared
+    stated: false and shows as implied.  The manuscripts do not print this consequence."""
+    return {name: 0.0 for name in ctx.outputs}

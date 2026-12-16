@@ -41,8 +41,14 @@ observables:
       derives a_grav = -a_kin from three assumed equalities.  Composition does not enter.
   gw.polarization_content:
     status: postulated
+    stated: false
     module: modules/lorentz.py
     from:
+      - "fork: the symmetric sector read by its field equation - G ~ Inc(S) (Preprint L404) and box S = 0 in vacuum (L839-L844) - is linearized general relativity, whose vacuum radiation is transverse-traceless; the longitudinal and breathing parts are compatible strain (pure coordinates)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L404
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    note: Scalar only - gravitational radiation is the longitudinal (compressional) wave of the medium.
+    note: >
+      Tensor modes present (all three outputs zero).  The original answers scalar only, following the word
+      "longitudinal" the author attaches to the symmetric wave; the fork follows the sector's own equation
+      and the author's identification G ~ Inc(S).  The author prints the opposite, hence stated false.
