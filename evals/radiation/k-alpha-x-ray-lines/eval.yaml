@@ -27,6 +27,8 @@ probes:
   jitter: {inputs: [atomic_number], rel: 0.02, cases: 6}
 holdout_fraction: 0.3
 year: 2003
+discovered: 1913
+discovered_note: "Moseley, K-alpha frequency against atomic number (from memory)"
 sectors: [quantum, electromagnetism]
 data:
   - path: data/nist-xray-transitions/transitions.csv

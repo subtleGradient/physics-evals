@@ -24,6 +24,8 @@ probes:
   jitter: {inputs: [q_alpha_kev, atomic_number], rel: 0.002, cases: 6}
 holdout_fraction: 0.3
 year: 2020
+discovered: 1911
+discovered_note: "Geiger and Nuttall, half-life against the range of the alpha particle (from memory)"
 sectors: [nuclear, quantum, electromagnetism]
 data:
   - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv

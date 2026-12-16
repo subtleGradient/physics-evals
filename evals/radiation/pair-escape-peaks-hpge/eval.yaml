@@ -32,6 +32,8 @@ probes:
   jitter: {inputs: [gamma_energy_kev], rel: 0.001, cases: 4}
 holdout_fraction: 0.0
 year: 2013
+discovered: 1933
+discovered_note: "pair creation by gamma rays (Blackett and Occhialini; Anderson) and the half-MeV annihilation radiation (Thibaud; Joliot) (from memory)"
 selected_for: [relativistic-light-quanta]   # a row other than the status quo, written knowing it passes here
 sectors: [quantum, electromagnetism, particle]
 data:
