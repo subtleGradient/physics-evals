@@ -32,7 +32,7 @@ data:
     sha256: 4dd8f4e8686e421eb431afbbf6c0f8afaf9b408c4f768e40b91cbaa3eb84ca69
     source: "typed from arXiv:hep-ph/0611184v1 (pp. 1, 4) and arXiv:2002.11761v1 (pp. 1, 4, 5); pages and sentences in the file; checked by evals/gravity/short-range-inverse-square/check_typed_numbers.py"
     cite: "Kapner, Cook, Adelberger, Gundlach, Heckel, Hoyle & Swanson, Phys. Rev. Lett. 98, 021101 (2007); Lee, Adelberger, Cook, Fleischer & Heckel, arXiv:2002.11761 (2020)"
-selected_for: [large-extra-dimensions-add-1998, dilaton-gravitational-strength]
+selected_for: [large-extra-dimensions-add-1998, fat-graviton-dark-energy-scale]
 favoured: >
   The inverse-square law: both experiments report null results, so the eval exists because nothing was
   found.  The two rival rows named under selected_for were written with the eval, their answers known.
@@ -58,9 +58,12 @@ theory_laden:
     the torque data, which are not published in numbers.  Terms with range beyond the largest separation
     (3 mm to 1 cm) are constrained by other experiments that are not in this eval."
   - "Form of the deviation.  A single exponential is exact for the exchange of one massive boson and is
-    the far-field form for compact extra dimensions (valid for separations larger than the dimension,
-    Lee et al. p.1).  A theory whose deviation is a power law, or whose extra dimension is larger than the
-    smallest separation, is not tested by these two numbers; it should say so and abstain."
+    the far-field form for compact extra dimensions ('a reasonable approximation ... as long as the minimum
+    separation attained in the experiment is greater than the size of the largest extra dimension', Lee et
+    al. p.1).  For a tower of terms of ONE sign (compact dimensions of any size) the sum over the terms of at
+    least the stated range understates the deviation, so the reduction stays conservative.  For terms of
+    mixed sign that could cancel, or for a deviation that is a power law, these two numbers are not a test;
+    such a theory should say so and abstain."
   - "The torques are gravitational only after subtractions and shielding that assume standard
     electromagnetism: a stretched conducting foil between attractor and detector (electrostatic and Casimir
     forces), magnetic shields, and in 2020 a subtraction of a measured magnetic torque of about 1% in the

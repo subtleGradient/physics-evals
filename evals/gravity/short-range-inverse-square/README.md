@@ -67,13 +67,17 @@ answers zero everywhere is flagged `insensitive`, which is neutral.
 ## Who is favoured
 
 The inverse-square law: both papers are null results. The rows
-`large-extra-dimensions-add-1998` and `dilaton-gravitational-strength` were written with the eval,
+`large-extra-dimensions-add-1998` and `fat-graviton-dark-energy-scale` were written with the eval,
 their answers known; they are named under `selected_for`.
 
 ## Known weaknesses
 
 - Two scored numbers from one group and one technique.
 - The σ is ours, and the centre is assumed to be zero.
-- A theory whose deviation is not a sum of exponentials in this window (a power law; a dimension
-  larger than the smallest separation, where the force goes over to another power) is not tested
-  here and should abstain.
+- A theory whose deviation is a power law, or a sum of exponentials of mixed sign that could cancel,
+  is not tested here and should abstain. A tower of terms of one sign (compact dimensions of any
+  size) is tested conservatively: the sum over terms of at least the stated range understates it.
+- A theory sitting exactly on a published 95% limit scores 1.96σ in that case by construction, so a
+  gravitational-strength term of range above 56 µm lands at χ²/dof = 3.84, which is TENSION and not
+  FAIL. The figures of the papers exclude such a term more strongly at longer range; those numbers
+  are not on this machine.
