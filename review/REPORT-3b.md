@@ -304,10 +304,13 @@ over by a declared guess with a small exponent on any input, so for one-number e
 
 What the repair costs honest rows: [audit3b_description_before_after.py](audit3b_description_before_after.py)
 ([output](out/audit3b_description_before_after.txt)) computes every row's description length with the harness before
-and after the merge. Over 151 rows the median ratio is 1.03; the smallest rows grow by 10 to 20 %, about 300 bits
-each (the names of their files, now charged, weigh most where there is least else); no row shrinks by more than a
-per cent except one fixture. (The two oracle fixtures show an enormous ratio only because their generated answer
-table is not in the archive of the earlier commit that my comparison uses.) Whether answers changed I did not test:
+and after the merge. Over 151 rows the median ratio is 1.03. The smallest rows grow by 10 to 20 %, about 300 bits
+each (the names of their files, now charged, weigh most where there is least else). The largest rows shrink, because
+the charge is now the shorter of two compressors and xz gains most on long text: `status-quo` by 8 % (389 to 358
+kbit), `standard-model` by 7 %, `asymmetric-tensor-fork-plus-gr` by 5 %, `asymmetric-tensor-fork` by 3 %; six rows in
+all by more than 1 %. So the change moved the horizontal axis of the chart a little in favour of long rows against
+short ones; no order between two rows of similar size changes by it. (The two oracle fixtures show an enormous ratio
+only because their generated answer table is not in the archive of the earlier commit that my comparison uses.) Whether answers changed I did not test:
 the lead reports a full run without probes from the stages, 22,165 cells, none in error, compared with the run of
 20:37; I did not repeat it.
 
@@ -358,6 +361,8 @@ of `eng-pythia8` that generate events.
    reviewer's sentence as if I had read it. fixer-2 read the page: no such row (I have read it since: p.8 lists
    nu_2 to nu_8 and two other families). The computed value is below `mond`'s, 8.1 sigma against 8.4. The
    expectation committed before the run was therefore wrong, and the row's README keeps it next to the result.
+7. For three minutes this addendum said that no row's description length shrank by more than a per cent. I had
+   read the first forty lines of a table sorted by size of change; the status quo shrank by 8 %. Corrected above.
 6. The first version of this report said of `wolfram-model` that I had not found the 1e-93 m on the cited page. It is
    there (p.417); the text layer writes the exponent with a different hyphen and my search missed it.
 

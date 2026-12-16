@@ -44,7 +44,7 @@ for name in sorted(set(before) & set(after)):
     rows.append((b["description_bits"] / a["description_bits"] if a["description_bits"] else float("inf"), name, a, b))
 print(f"{len(rows)} rows in both trees; description length after / before: median {sorted(r[0] for r in rows)[len(rows) // 2]:.3f}")
 print(f"{'row':36s} {'before':>9s} {'after':>9s} {'ratio':>6s}   own before -> after | borrowed | sdk | opaque | parameters")
-for ratio, name, a, b in sorted(rows, key=lambda r: -abs(r[0] - 1))[:40]:
+for ratio, name, a, b in sorted(rows, key=lambda r: -abs(r[0] - 1)):
     print(f"{name:36s} {a['description_bits']:9.0f} {b['description_bits']:9.0f} {ratio:6.2f}   "
           f"{a['own_bits']:.0f} -> {b['own_bits']:.0f} | {a['borrowed_bits']:.0f} -> {b['borrowed_bits']:.0f} | {a['sdk_bits']:.0f} -> {b['sdk_bits']:.0f} | "
           f"{a['opaque_bits']:.0f} -> {b['opaque_bits']:.0f} | {a['parameter_bits']:.0f} -> {b['parameter_bits']:.0f}")
