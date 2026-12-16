@@ -120,6 +120,11 @@ laws = {
     "this model: nu with a0 from Lambda, constant": lambda redshift: a0,
     "nu with a0 = c H(z) / 2 pi": lambda redshift: C * hubble * expansion(redshift) / (2 * math.pi),
 }
+# Added AFTER the first run, for comparison only (not one of the three laws of the rule above): the row mond,
+# the same function with its a0 fitted to the SPARC dev split, read from its manifest.
+mond_a0 = next(p["value"] for p in yaml.safe_load((ROOT / "theories" / "mond" / "theory.yaml").read_text())["parameters"]
+               if p["name"] == "a0_m_s2")
+laws[f"added after the first run: the row mond, a0 = {mond_a0:.2e} fitted to SPARC"] = lambda redshift: mond_a0
 print(f"effective radii: median {np.median(scale_length * 1.678) / KPC:.1f} kpc;  a0 = {a0:.3e} m/s^2;  allowance 0.075 dex")
 bins = {"z < 1.2": z < 1.2, "z > 1.9": z > 1.9}
 for label, scale in laws.items():

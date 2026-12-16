@@ -218,9 +218,12 @@ script was first run (commit c88a79d).
 | visible matter only, Newton | +0.164 ± 0.018 | +0.001 ± 0.019 | contradicted |
 | this model: ν with a₀ from Λ, constant | +0.070 ± 0.012 | −0.037 ± 0.017 | not contradicted |
 | ν with a₀ = cH(z)/2π | +0.027 ± 0.012 | −0.108 ± 0.015 | contradicted |
+| added after the first run, for comparison: the row `mond`, a₀ = 1.1 × 10⁻¹⁰ fitted to SPARC | +0.058 ± 0.012 | −0.045 ± 0.016 | not contradicted |
 
-What is honest to say: of the three, the model's tie is the one the rule does not contradict, and it
-clears the rule by 0.005 dex in the first bin. Its residual changes by 0.107 ± 0.021 dex between the
+What is honest to say: of the three laws of the rule, the model's tie is the one the rule does not
+contradict, and it clears the rule by 0.005 dex in the first bin. The check separates a constant a₀
+from one that follows H(z); it does not separate this model from `mond`, whose fitted a₀ does
+slightly better in the first bin and slightly worse in the second. Its residual changes by 0.107 ± 0.021 dex between the
 bins; the rule did not ask about a trend, and a constant a₀ does not produce one (gas masses from
 scaling relations and sizes measured at different rest wavelengths could). A thick disc lowers the
 peak speed by a few per cent and would take the first bin across the allowance; a bulge does the
