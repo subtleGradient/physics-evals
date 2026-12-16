@@ -50,6 +50,20 @@ values of the mixing angle for each mode) instead. A theory that answers zero ev
 first. It was added by someone who knew that minimal SU(5) fails it and that supersymmetric unification's
 gauge-boson-mediated decay does not (`selected_for`).
 
+**Scores (2026-12-15, after the answers were committed).**
+
+| theory | rate, e⁺π⁰ (per 10³⁴ yr) | rate, μ⁺π⁰ | verdict |
+|---|---|---|---|
+| status-quo | 0 | 0 | PASS (flag: insensitive) |
+| noncommutative-geometry-sm | 0 | 0 | PASS, the status quo's answer for the status quo's reason |
+| su5-gut | 2.8 × 10¹⁰ (lifetime 3.6 × 10²³ yr) | not answered | FAIL |
+| susy-gut | 0.022 (lifetime 4.5 × 10³⁵ yr) | not answered | PARTIAL: 0.06 sigma on the mode it answers; gauge-boson exchange only |
+| string-theory, e8-lisi | decline: vacuum-dependent; decay predicted without a rate | | out of scope, with the reason |
+
+The minimal SU(5) number is this board's row, whose unification scale (1.1 × 10¹³ GeV) comes from the two couplings
+the eval hands over. The value usually quoted for minimal SU(5), 10³¹±¹ years (the Super-Kamiokande paper, p.2 of
+the PDF), is excluded as well: a rate of 10² to 10⁴ in these units against a limit of 0.6.
+
 **Known weaknesses.**
 
 - Two numbers, both limits. The eval cannot reward a theory for predicting a rate just below the limit over one

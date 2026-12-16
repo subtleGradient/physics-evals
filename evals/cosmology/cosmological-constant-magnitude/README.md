@@ -44,6 +44,14 @@ counted and is not a pass of any row.
 **Who is favoured by this eval existing.** The causal-set programme. Nobody else on the board answers, unless a
 row derives the density from the expansion rate.
 
+**Scores (2026-12-15, after the answers were committed).**
+
+| theory | answer | verdict |
+|---|---|---|
+| causal-sets | 3.1 × 10⁻²⁵ kg/m³, 53 times the target (mean magnitude of a distribution whose spread is 27 critical densities) | FAIL on the measurement's error; 1.3 sigma inside its own stated spread; closeness 38% |
+| status-quo | declines: a fitted parameter | out of scope |
+| string-theory, loop-quantum-gravity, asymptotic-safety, string-swampland, causal-dynamical-triangulations, conformal-cyclic-cosmology, e8-lisi | decline, each with its reason (an input, vacuum-dependent, or a printed relation its author does not evaluate) | out of scope |
+
 **Known weaknesses.**
 
 - One number, known to the eval's author and to everyone else since 1998.
