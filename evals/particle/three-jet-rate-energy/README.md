@@ -37,7 +37,7 @@ The choice of y_cut = 0.08 among the eight published values is ours and was made
 **Who answers.** The status quo, to lowest order: reference × α_s(E)/α_s(34.6 GeV). The historical
 row `fixed-coupling-gluons`: a constant. The historical row `abelian-gluon-model`: a coupling that
 grows with energy. All three answers were known in kind to the author (the abstracts state the
-outcome), so all three are `selected_for`.
+outcome); `selected_for` names the rows other than the status quo whose pass was foreseeable.
 
 **Known weaknesses.** Six numbers from three detectors. One value of y_cut. The nature of the JADE
 errors is not stated in the record. The test is of the change with energy only; the size of the

@@ -103,8 +103,9 @@ theory_laden:
     left out: one sample is counted once."
   - "Who is favoured by this eval existing: quantum chromodynamics, in whose vocabulary the question is
     asked, and whose answer (SU(3): 9/4 and 3/8) was known to the author, as was the answer of the abelian
-    model it was built to exclude (0 and 3).  Both are named under selected_for."
-selected_for: [status-quo, standard-model, abelian-gluon-model]
+    model it was built to exclude (0 and 3).  Rows other than the status quo whose pass was foreseeable are
+    named under selected_for."
+selected_for: [standard-model]
 status_quo_note: >
   Pure group theory: for SU(3) with quarks in the fundamental representation C_A = 3, C_F = 4/3,
   T_F = 1/2, so C_A/C_F = 9/4 and T_F/C_F = 3/8, with no uncertainty.  The abelian model with three

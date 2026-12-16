@@ -79,8 +79,9 @@ theory_laden:
   - "Who is favoured by this eval existing: quantum chromodynamics.  The measurements were made to show that
     the coupling falls with energy, the abstracts say they succeeded, and the author had read them: the
     status quo, the energy-independent coupling (excluded at 5.7 standard deviations according to the OPAL
-    1990 abstract) and the abelian model are named under selected_for."
-selected_for: [status-quo, standard-model, sm-lowest-order, fixed-coupling-gluons, abelian-gluon-model]
+    1990 abstract) and the abelian model had foreseeable outcomes.  Rows other than the status quo whose
+    pass was foreseeable are named under selected_for."
+selected_for: [standard-model, sm-lowest-order]
 status_quo_note: >
   To lowest order the three-jet fraction at fixed y_cut is proportional to the coupling at the collision
   energy, so the answer is the reference times alpha_s(E)/alpha_s(34.6 GeV), with the status quo's own

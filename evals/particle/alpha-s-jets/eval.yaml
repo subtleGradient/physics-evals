@@ -89,9 +89,9 @@ theory_laden:
   - "Who is favoured by this eval existing: quantum chromodynamics with a running coupling.  The author had
     seen the numbers and knew roughly how the two-loop running fitted at the Z compares: it is close at the
     jet scales and well above the Crystal Ball value at 1.5 GeV.  Leaving the Upsilon decays out would have
-    favoured the status quo; the selection rule keeps them.  The rows whose answers were foreseeable are
-    named under selected_for."
-selected_for: [status-quo, standard-model, sm-lowest-order, fixed-coupling-gluons]
+    favoured the status quo; the selection rule keeps them.  Rows other than the status quo whose pass was
+    foreseeable are named under selected_for."
+selected_for: [standard-model, sm-lowest-order]
 status_quo_note: >
   QCD predicts the dependence on Q (two-loop running with flavour thresholds) but not the value; the one
   number, alpha_s(M_Z), was fitted on the dev split of particle/alpha-s-running, not here.  Every case of

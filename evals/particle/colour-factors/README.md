@@ -39,7 +39,8 @@ headed T_F/C_F and does not use the other two.
 
 **Who answers.** The status quo (SU(3): 9/4, 3/8, 3, 4/3; exact). The historical row
 `abelian-gluon-model` (three quark charges, a neutral vector quantum: C_A = 0, T_F/C_F = 3), which the
-experiments were designed to exclude. Both answers were known to the author: both are `selected_for`.
+experiments were designed to exclude. Both answers were known to the author; `selected_for` names the
+rows other than the status quo whose pass was foreseeable (`standard-model`, which borrows the status quo).
 
 **Known weaknesses.** Eight numbers. Unknown correlations inside each fit. The ALEPH samples may overlap.
 The number C_A/C_F = 2.246 ± 0.062 ± 0.080 ± 0.095 that DELPHI obtained from the multiplicity of
