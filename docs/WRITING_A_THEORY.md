@@ -115,3 +115,29 @@ Status words, used consistently:
 
 Commit a failing state first (`red:`), then the change that improves it
 (`green:`), then the clean-up (`refactor:`). See [PROCESS.md](PROCESS.md).
+
+## Manifest keys added in the third session
+
+All optional. The page prints what they say; none changes a verdict.
+
+| key | where | what it says |
+|---|---|---|
+| `invokes` | theory.yaml | a list of the things the theory needs that nobody has observed directly: `{what, share_of_cosmic_energy (a number or null), note}`. An empty list is a claim too. A row that shows a lender's cosmology or galaxy cells inherits the lender's share |
+| `stances` | theory.yaml | what the theory says where no eval here decides, with fixed keys (`faster_than_light_signals`, `spacetime_dimensions`, `entanglement`, `determinism`, `dark_matter`, `singularities`, `quantum_gravity`), each `{value, because}` with the source's page. Not scored ([SESSION3_CONVENTIONS.md](SESSION3_CONVENTIONS.md) has the allowed values) |
+| `same_law_as: [row]` | an observable | the answer is another row's law under this theory's constants (a fork's galaxy law that is MOND's function). Like `same_physics_as`, it means the cell is not the row's own |
+| `status_by_eval: {eval id: status}` | an observable | the status of the answer to one eval where it differs from the observable's (computed for the electron, carried from the literature for the muon) |
+| `changed_after_data: [eval ids]` | theory.yaml | answers that were changed after their score had been seen; the cells are flagged and are never passes that could have failed |
+| `libraries: [names]` | theory.yaml, `kind: engineering` only | off-the-shelf codes the row runs as they ship; installed apart, granted to this row alone, charged whole ([ENGINEERING_CODES.md](ENGINEERING_CODES.md)) |
+| `lookup: true` | theory.yaml | the row is a table of measured values; every cell is flagged `lookup-like` |
+
+Constants declared in a fragment (`observables.d/*.yaml`) belong to the observables of that fragment; those of
+`theory.yaml` belong to all. An eval that forbids a constant rules a row out only if the fragment that answers it
+declares the constant; a constant declared by another fragment is withheld from the process for that eval.
+
+Before a board is built, `./pe skeleton` asks every Python theory again from its code without comments and
+docstrings. Keep the calculation in code: a row whose answers change is flagged and charged for its files whole,
+and until the check has passed on the files as they stand the row is charged whole anyway.
+
+A row built in this repository (`built_here: true`) also keeps a `LEDGER.md`: what its postulates imply for each
+eval, written and committed before the eval is run ([PROCESS.md](PROCESS.md), "Added in the third session").
+

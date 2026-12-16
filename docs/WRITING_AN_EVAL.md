@@ -84,3 +84,24 @@ guess. What it does well is kill the theories that predict an effect.
   is not measuring much.
 - It discriminates between live rivals, or it is cheap.
 - Its data were not used to build the theories it tests; or it has a holdout.
+
+## Keys and rules added in the third session
+
+- `era: newton | electric | einstein | nuclear | modern` with a one-line `era_note`: the age of the physics the
+  measurement first decided, not the year of the best data.
+- `selected_for: [rows]`: every row whose answer you knew when you added the eval. On the page such a pass is "known
+  beforehand": shown, not counted in a row's number.
+- `counts: false` with `counts_note`: shown, not counted. Use it when every target is a limit that you centred on a
+  value of your choosing, when published measurements disagree among themselves, when the verdict of the status quo
+  turns on a choice your error model does not contain, or when a trivial answer does as well as the intended one.
+- `scores_constant: [names]`: the scored quantity is this constant in other units (the muon lifetime is the Fermi
+  constant); `forbidden_constants` as before.
+- **Red first**: commit the eval and its data, with the error model in the README, before any theory answers
+  (`red:` in the commit subject; `evals/` and `data/` only).
+- **Score the trivial answers first**: zero, the centre of the prior, the input handed back, the oldest recipe that
+  extrapolates from the inputs. Put their closeness in the README beside the intended answer's. If one of them comes
+  near it, the eval does not separate what it says it separates.
+- **One case per distinct question**; a label is not an input.
+- Numbers typed from a paper go in `data/<source>/` with the string as printed and the page, and a
+  `check_typed_numbers.py` that finds each string in the source's text.
+
