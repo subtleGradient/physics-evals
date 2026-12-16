@@ -96,6 +96,8 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'matterwave.newton_constant':
         "out of scope: Lambda-CDM is a classical theory of gravity and spacetime; it has no matter waves, and the phase of an atom in the source's potential is quantum mechanics. The status quo answers with both",
+    'muonic_atom.lamb_shift':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'neutrino.oscillation_parameters':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':
@@ -129,6 +131,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'photon.pair_peaks':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'proton.decay_signal_events':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',

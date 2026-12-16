@@ -186,6 +186,8 @@ REASONS = {
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'matterwave.newton_constant':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'muonic_atom.lamb_shift':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'neutrino.oscillation_parameters':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'nn.np_total_cross_section':
@@ -227,6 +229,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'photon.pair_peaks':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'proton.decay_signal_events':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',

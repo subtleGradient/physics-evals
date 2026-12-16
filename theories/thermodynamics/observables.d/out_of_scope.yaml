@@ -457,6 +457,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
+  muonic_atom.lamb_shift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/out_of_scope.py
@@ -554,6 +559,11 @@ observables:
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies

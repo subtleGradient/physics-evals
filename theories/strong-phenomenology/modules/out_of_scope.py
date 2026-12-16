@@ -180,6 +180,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'matterwave.newton_constant':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'muonic_atom.lamb_shift':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'neutrino.oscillation_parameters':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.anomalous_acceleration':
@@ -203,6 +205,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'photon.pair_peaks':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'proton.decay_signal_events':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

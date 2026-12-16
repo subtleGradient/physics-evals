@@ -104,6 +104,8 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'matterwave.newton_constant':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'muonic_atom.lamb_shift':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'neutrino.oscillation_parameters':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'nn.np_total_cross_section':
@@ -135,6 +137,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'photon.pair_peaks':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'proton.decay_signal_events':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
