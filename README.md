@@ -45,8 +45,10 @@ The pictures are screenshots of [index.html](index.html), a single self-containe
 `./pe report --screenshot` (or `tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
 [scoreboard/index_full.png](scoreboard/index_full.png). From top to bottom:
 
-- **The words the page uses**, each defined before it is used, and **what this run shows**: a few sentences written by
-  hand after the run ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)).
+- **In one minute**: what is asked, what a firm pass is, what the status quo is, and the three marks that are easy to
+  miss. The words the page uses are one click below it (closed by default). Then **what this run shows**: a few sentences
+  written by hand after the run ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)); the box stays empty rather than show
+  the notes of an earlier run.
 - **Two charts.** Across, in both: the *description length* of a theory, the compressed size of the code that runs, its own
   plus every file it borrows from another theory in full, plus its parameters. Up, on the left (*Elegance*): the firm
   passes by the theory's own code on answers that are not identical to the status quo's (typing the status quo's formula
