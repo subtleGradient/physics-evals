@@ -38,7 +38,7 @@ probes:
 probes_note: Eight made-up arrangements (other angles, a poorer source) are asked and not scored.
 data:
   - path: data/quantum-foundations/bell_tests.yaml
-    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
     source: typed from arXiv:0704.2529v2 (block groeblacher2007), each number with its page and printed string
     cite: "S. Groeblacher et al., arXiv:0704.2529v2"
 theory_laden:

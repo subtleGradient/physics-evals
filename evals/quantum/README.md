@@ -15,6 +15,8 @@ combination of correlations or the ratio of counts that the experiment reports.
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [bell-chsh](bell-chsh/README.md) | `bell.chsh` | printed S of Innsbruck 1998, Delft 2015-2016 (both runs combined), Munich 2016 (three runs) | 5 (+8 off-grid) | yes |
+| [bell-human-choices](bell-human-choices/README.md) | `bell.chsh` | BIG Bell Test 2018: S with settings typed by people, given S with a quantum random number generator, Vienna and Munich | 2 | yes |
+| [bell-nist-published](bell-nist-published/README.md) | `bell.ch_ratio` | NIST 2015, the dataset of the paper: the two counts printed in its Table I | 1 | no (one number) |
 | [bell-nist-raw](bell-nist-raw/README.md) | `bell.ch_ratio` | NIST 2015: the experiment's own count tables for six runs, read directly | 6 (+4) | no (the published inputs are those of another dataset) |
 | [bell-munich-raw](bell-munich-raw/README.md) | `bell.chsh` | Munich 2016: the event files of two runs, read directly, by heralded state | 4 | no (the events behind two cases of bell-chsh) |
 | [ghz-mermin](ghz-mermin/README.md) | `ghz.four_photon` | four-photon GHZ test, Zhao et al. 2003: the fourth correlation and the MABK value | 1, two numbers (+5) | yes |

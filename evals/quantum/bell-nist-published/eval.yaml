@@ -1,0 +1,60 @@
+id: quantum/bell-nist-published
+title: "NIST 2015 Bell test, the published dataset: the Clauser-Horne ratio from the counts of the paper's Table I"
+question: >
+  The question of quantum/bell-nist-raw, for the dataset the paper analyses: one detector per side, click or
+  no click, no post-selection; the source, the angles, the efficiencies and the background as published.
+  What is P(++|ab) divided by [P(+0|ab') + P(0+|a'b) + P(++|a'b')]?
+observable: bell.ch_ratio
+era: modern
+era_note: the detection loophole and the locality loophole were closed together for photons only in 2015
+counts: false
+counts_note: >
+  Shown, not summed: it is one number (a guess drawn from the prior escapes a FAIL a few per cent of the time
+  on one number), and the author had formed the measured ratio from Table I before computing the status
+  quo's answer.  It is here because it is the experiment's published result, and because the published
+  inputs belong to this dataset and not to the six runs of quantum/bell-nist-raw.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  source_weight_hh: "fraction of the pairs produced with both photons horizontally polarized (the squared amplitude of the published state, normalised)"
+  source_weight_vv: fraction produced with both photons vertically polarized
+  source_coherence: "contrast of the interference between the two ways of producing a pair (the published visibility in the diagonal basis)"
+  alice_angle_deg: "[a, a']: Alice's two polarizer angles, degrees from vertical"
+  bob_angle_deg: "[b, b']: Bob's two polarizer angles, degrees from vertical"
+  efficiency_alice: "probability that a photon that would pass Alice's polarizer is detected (published system efficiency)"
+  efficiency_bob: the same for Bob
+  pair_probability_per_trial: "probability that a trial contains a pair (published 'about 5e-4' per pump pulse, times five)"
+  background_alice_per_trial: "probability of a background click at Alice in a trial (published per window, times five)"
+  background_bob_per_trial: the same for Bob
+  measurement: a label; it carries no physics
+outputs:
+  ch_ratio:
+    unit: dimensionless
+    meaning: "P(++|ab) / [P(+0|ab') + P(0+|a'b) + P(++|a'b')]; at most 1 in any local realistic theory"
+    prior: {kind: uniform, lo: 0.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: counting errors of the two printed counts (Poisson), nothing else
+probes:
+  jitter: {inputs: [source_weight_vv, source_coherence, efficiency_alice, efficiency_bob], rel: 0.01, cases: 1}
+probes_note: the angles are at the optimum chosen by the experimenters and are not jittered; quantum/bell-nist-raw asks four made-up arrangements of the same observable
+data:
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
+    source: typed from arXiv:1511.03189 (block shalm2015), Table I on p.8 and the apparatus on p.4, each number with its printed string
+    cite: "L. K. Shalm et al., arXiv:1511.03189"
+theory_laden:
+  - "The ratio is formed from two printed counts: N(++|ab) = 6378 and N_stop - N(++|ab) = 5749, where the caption
+    of Table I defines N_stop = N(++|ab) + N(+0|ab') + N(0+|a'b) + N(++|a'b').  The trials per setting pair are
+    not printed; they are taken as equal (in the six runs whose tables are public they differ by parts in ten
+    thousand)."
+  - "The data stop at a pre-set N_stop (a stopping rule of the experimenters' hypothesis test), and bad trials
+    were removed by them beforehand."
+  - "The paper's own statement of the result is a p-value for local realism, 5.9e-9 for five pulses (2.3e-7
+    after allowing for predictable settings), from a binomial test that assumes nothing about memory between
+    trials.  A Gaussian distance from 1 understates and simplifies it."
+  - "Five pulses per trial is the paper's headline aggregation; one, three and seven pulses give 1.123, 1.114
+    and 1.081 from nested subsets of the same trials (meta)."
+status_quo_note: >
+  Quantum mechanics with the published source and apparatus: 1.096.  Measured: 6378 / 5749 = 1.109 +- 0.020.
+  A local realistic theory: at most 1.

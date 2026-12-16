@@ -1,0 +1,55 @@
+id: quantum/bell-human-choices
+title: "The BIG Bell Test: the CHSH value when people choose the settings, given its value when a quantum random number generator does"
+question: >
+  The question of quantum/bell-chsh for two experiments of 30 November 2016 in which the settings of some
+  trials were typed by volunteers over the internet and those of the other trials, on the same apparatus
+  in the same run, came from a quantum random number generator.  The source is characterised by the contrast
+  of the generator's trials.  What is the CHSH combination of the trials whose settings people chose?
+observable: bell.chsh
+era: modern
+era_note: the freedom-of-choice assumption was put to this kind of test in 2016-2018
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  setting_a_deg: "the two directions [a0, a1] at the first station, degrees on the Bloch or Poincare sphere (twice the polarizer angle)"
+  setting_b_deg: "the two directions [b0, b1] at the second station, ordered so that the minus sign falls on (a1, b1)"
+  correlation_zz: "minus the contrast of the trials whose settings came from the quantum random number generator: S of those trials over 2 sqrt 2"
+  correlation_xx: the same
+  readout_fidelity_a: 1 (the contrast given includes the analysers)
+  readout_fidelity_b: 1
+  measurement: a label; it carries no physics and says whose choices set the analysers
+outputs:
+  chsh_s:
+    unit: dimensionless
+    meaning: "|E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)| for the trials whose settings people chose"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The printed error of the human-settings S in quadrature with the printed error of the generator-settings S
+    that supplies the contrast (the pack's rule, fixed in quantum/bell-chsh).  For a bound that uses no
+    contrast the printed errors alone apply: 81 and 19 standard deviations above 2, as the paper says.
+probes:
+  jitter: {inputs: [correlation_zz, correlation_xx], rel: 0.01, cases: 2}
+probes_note: the directions sit at the optimum and are not jittered (see quantum/bell-chsh, whose off-grid questions cover them)
+data:
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
+    source: typed from arXiv:1805.04431 (block bigbelltest2018), Table I on p.4 and the supplementary sections on pp.21 and 25, each number with its printed string
+    cite: "The BIG Bell Test Collaboration, arXiv:1805.04431"
+theory_laden:
+  - "What is compared.  In both experiments the two kinds of trials were interleaved in one run, so the
+    generator's trials are a characterisation of the same apparatus at the same time.  The quantum prediction
+    is then that it makes no difference who chooses: the same S.  A theory in which the correlations come from
+    a dependence between the source and whatever sets the analysers (superdeterminism) is free to say
+    otherwise and, so far, does not."
+  - "Vienna: coincidences post-selected in a 1.25 ns window, detection loophole open, stations not space-like
+    separated from the choice.  Munich: an atom and a photon 400 m apart; the photon's basis is chosen
+    passively by a beam splitter and only the atom's direction by a person or the generator."
+  - "Munich's directions are not printed as angles.  The inputs assume the arrangement that is optimal for the
+    state, as in the group's two-atom experiment (0 and 90 degrees against -45 and 45 degrees in spin space)."
+  - "'Chosen by people' means bits typed by volunteers in a browser game and relayed by a server; for Vienna
+    1.61 kbit/s of them, for Munich 1.7 bit/s.  Whether such bits are free is the question, not a premise."
+status_quo_note: >
+  Quantum mechanics: the same value as with the generator, 2.643 for Vienna (2.639 +- 0.008 measured with
+  human settings) and 2.413 for Munich (2.427 +- 0.0223).  Any local model with free settings: at most 2.

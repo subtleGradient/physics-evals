@@ -51,7 +51,7 @@ data:
     source: "Zenodo record 22936124 (the archived public data of the Munich Bell experiment), as uploaded by the owner; read directly"
     cite: "W. Rosenfeld et al., Phys. Rev. Lett. 119, 010402 (2017), arXiv:1611.04604 (DOI as given in the record's README)"
   - path: data/quantum-foundations/bell_tests.yaml
-    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
     source: the printed S of the run of 7 April 2016 (the contrast given for the April run), typed from arXiv:1611.04604 p.25
     cite: "W. Rosenfeld et al., arXiv:1611.04604"
 theory_laden:

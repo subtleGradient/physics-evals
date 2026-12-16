@@ -81,7 +81,7 @@ data:
     source: "NIST 'belltestdata' repository (Bell test of September 2015), Peters_Data_Calculations/Diagnostic_Statistics, as uploaded by the owner; read directly"
     cite: "L. K. Shalm et al., arXiv:1511.03189; count tables by P. Bierhorst (NIST)"
   - path: data/quantum-foundations/bell_tests.yaml
-    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
     source: the published state, angles, efficiencies, backgrounds and pair probability, typed from arXiv:1511.03189 p.4 with the strings as printed (block shalm2015)
     cite: "L. K. Shalm et al., arXiv:1511.03189"
 theory_laden:
@@ -108,6 +108,6 @@ theory_laden:
   - "The HDF5 file in the upload (03_31 ..._training) has the settings of 28.5 million trials but an empty
     click table, and the experimenters' own rate file marks it 'BAD SET, DO NOT ANALYZE'.  It is not used."
 status_quo_note: >
-  Quantum mechanics with the nominal inputs gives 1.10 for every run.  The runs give 1.02 to 1.12 with
+  Quantum mechanics with the nominal inputs gives 1.10 for every run.  The runs give 1.02 to 1.11 with
   counting errors of 0.02: above 1 in all six, below the nominal prediction in five.  For the paper's own
   dataset, Table I gives 6378 / (12127 - 6378) = 1.109 +- 0.020 at five pulses.

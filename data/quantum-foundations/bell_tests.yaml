@@ -140,3 +140,22 @@ groeblacher2007:
     inequality_9: {value: "S = |E11(phi) + E23(0)| + |E22(phi) + E23(0)| <= 4 - (4/pi)|sin(phi/2)|", digits: "", printed: "SN LHV = |E11 (ϕ) + E23 (0)| + |E22 (ϕ) + E23 (0)| ≤ 4 −", page: 3}
     quantum_form: {value: "|2(cos phi + 1)|", digits: "", printed: "side of inequality (9), for quantum predictions, reads |2(cos ϕ + 1)|", page: 4}
     corrigendum: {value: 18.8, digits: "18.8", printed: "sphere) rather than 18.8◦ as stated in the previous version", page: 13, note: "the data were taken at 20 degrees"}
+
+bigbelltest2018:
+  pdf: BIG-Bell-Test-2018_1805.04431.pdf
+  cite: "The BIG Bell Test Collaboration, arXiv:1805.04431 (Nature 557, 212 (2018): journal reference from memory, unchecked)"
+  what: thirteen experiments on 30 November 2016 whose settings were chosen by about 100 000 people; two of them interleaved human-chosen settings with settings from a quantum random number generator under otherwise identical conditions
+  numbers:
+    vienna_s_human: {value: 2.639, digits: "2.639", printed: "SHRN = 2.639 ± 0.008 81 σ", page: 4, note: "Table I, experiment 4 (IQOQI Vienna, photon polarisation)"}
+    vienna_s_human_sigma: {value: 0.008, digits: "0.008", printed: "SHRN = 2.639 ± 0.008 81 σ", page: 4}
+    vienna_s_qrng: {value: 2.643, digits: "2.643", printed: "SQRN = 2.643 ± 0.006 116 σ", page: 4}
+    vienna_s_qrng_sigma: {value: 0.006, digits: "0.006", printed: "SQRN = 2.643 ± 0.006 116 σ", page: 4}
+    vienna_s_text: {value: [2.6387, 2.6434], digits: "2.6387 (2.6434)", printed: "data we obtained a Bell value of 2.6387 (2.6434) with a 81 (115) sigma violation", page: 21, note: "the same two values with more digits; human (quantum) random numbers, one 200 s measurement"}
+    vienna_alice_bases_deg: {value: [0.0, 45.0], digits: "45", printed: "and 45◦ /135◦ (67.5◦ /157.5◦ ) if the random number was", page: 21, note: "Alice 0/90 degrees for bit 0 and 45/135 for bit 1; Bob 22.5/112.5 and 67.5/157.5 (the preceding line of the paper gives the bit-0 bases)"}
+    vienna_bob_bases_deg: {value: [22.5, 67.5], digits: "22.5", printed: "0◦ /90◦ (22.5◦ /112.5◦ ) if the random number was", page: 21}
+    munich_s_human: {value: 2.427, digits: "2.427", printed: "are S = 2.427 ± 0.0223 for the first set and S = 2.413 ± 0.0223 for the second", page: 25, note: "experiment 6 (LMU Munich, one atom and one photon 400 m apart); first set: direction chosen by a human random number"}
+    munich_s_human_sigma: {value: 0.0223, digits: "0.0223", printed: "are S = 2.427 ± 0.0223 for the first set and S = 2.413 ± 0.0223 for the second", page: 25}
+    munich_s_qrng: {value: 2.413, digits: "2.413", printed: "are S = 2.427 ± 0.0223 for the first set and S = 2.413 ± 0.0223 for the second", page: 25}
+    munich_s_qrng_sigma: {value: 0.0223, digits: "0.0223", printed: "S = 2.413 ± 0.0223 for the second", page: 25}
+    munich_events: {value: [19716, 19898], digits: "19716", printed: "19716 where atomic measurement direction was", page: 25}
+    munich_photon_bases: {value: "H/V and +-45 degrees", digits: "", printed: "the measurement is performed in the ±45◦ basis with the help of an additional half-wave", page: 25, note: "the photon's basis is chosen passively by a beam splitter; only the atom's direction is chosen by a person or by the generator"}

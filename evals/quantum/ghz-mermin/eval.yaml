@@ -39,7 +39,7 @@ probes:
 probes_note: Five made-up sources are asked and not scored (one case is too few to probe otherwise).
 data:
   - path: data/quantum-foundations/bell_tests.yaml
-    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
     source: typed from arXiv:quant-ph/0302137 (block zhao2003), each number with its page and printed string
     cite: "Z. Zhao et al., arXiv:quant-ph/0302137"
 theory_laden:

@@ -57,7 +57,7 @@ errors only, and marked `counts: false`. Nothing was adjusted to make any theory
 
 | theory | answer | verdict on counting errors |
 |---|---|---|
-| status-quo, quantum-theory (and pilot-wave, superdeterminism, which borrow it) | 1.103 for every run | FAIL, χ²/dof 10.9: right side of 1, too large in five runs |
+| status-quo, quantum-theory (and pilot-wave, superdeterminism, which borrow it) | 1.096 for every run | FAIL, χ²/dof 10.9: right side of 1, too large in five runs |
 | local-hidden-variables | 1 (the bound) | FAIL, χ²/dof 7.3: wrong side of 1 in all six |
 
 On closeness the local bound is nearer to these six numbers than the nominal quantum prediction is (81 % against

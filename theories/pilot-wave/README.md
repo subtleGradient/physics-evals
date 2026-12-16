@@ -17,3 +17,8 @@ but are not unique.
 **What would separate it from quantum mechanics.** Nothing in this repository. Matter out of quantum equilibrium
 would; none has been seen. The weak-measurement experiments in the uploads (e.g. Xiao et al. 2017) reconstruct
 average velocity fields that both theories predict alike.
+
+**Where it stands (2026-12-15).** The same cells as `quantum-theory`, every one borrowed from the status quo:
+PASS on bell-chsh, bell-human-choices, ghz-mermin, leggett-inequality, bell-nist-published, bell-munich-raw and
+delayed-choice; FAIL on bell-nist-raw, where the published nominal parameters over-predict five runs of six.
+None of it counts as the row's own.

@@ -22,3 +22,8 @@ loophole is hard to close and easy to invoke.
 **What would test it.** An experiment in which the settings are demonstrably independent of the source cannot
 exist by the theory's own premise. Cosmic Bell tests push the common past back by billions of years; they are
 not in the uploads.
+
+**Where it stands (2026-12-15).** The same cells as `quantum-theory`, every one borrowed from the status quo:
+PASS on bell-chsh, bell-human-choices, ghz-mermin, leggett-inequality, bell-nist-published, bell-munich-raw and
+delayed-choice; FAIL on bell-nist-raw, where the published nominal parameters over-predict five runs of six.
+None of it counts as the row's own.

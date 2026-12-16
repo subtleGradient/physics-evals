@@ -22,3 +22,13 @@ below quantum mechanics would not be measuring entanglement.
 (`leggett-nonlocal-realism`); dropping (3) gives `superdeterminism`. In experiments that count coincidences
 only (Innsbruck 1998, with 5 % of the pairs detected) a local model may also exploit the unseen pairs; the
 Delft, Munich, NIST and Vienna experiments were built to close that door.
+
+## Where it stands (2026-12-15, first run)
+
+FAIL on quantum/bell-chsh (30σ, almost all of it from Innsbruck, where the detection loophole is open; the
+loophole-free cases stand 2.8σ (Delft) and 4.8σ, 6.7σ, 2.8σ (Munich) above 2 on their printed errors), on
+quantum/bell-human-choices (65σ), on quantum/ghz-mermin (101σ) and on the two NIST evals (5.4σ each on a Gaussian
+scale that understates the experimenters' own p-values). TENSION on quantum/bell-munich-raw (4.1σ). Out of scope,
+with the reason, on quantum/leggett-inequality and quantum/delayed-choice: neither tests locality.
+On the six raw NIST runs its distance from the data is smaller than quantum mechanics' with the published
+nominal parameters (closeness 81 % against 70 %); it is on the wrong side of 1 in all six.

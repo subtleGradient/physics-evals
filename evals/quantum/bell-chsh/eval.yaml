@@ -45,7 +45,7 @@ probes_note: >
   every question (the bound, or a remembered S) shows there.
 data:
   - path: data/quantum-foundations/bell_tests.yaml
-    sha256: 73801938fc0a47106ee912214de0efabaf9f57d607c93021b8d518b0b06bc030
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
     source: typed from the arXiv PDFs in the owner's uploads (18_arxiv-quantum-foundations-papers/bell-tests); each number with its page and printed string, machine-checked by data/quantum-foundations/check_typed_numbers.py
     cite: "Weihs et al., arXiv:quant-ph/9810080; Hensen et al., arXiv:1508.05949 and arXiv:1603.05705; Rosenfeld et al., arXiv:1611.04604"
 theory_laden:
