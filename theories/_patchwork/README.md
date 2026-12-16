@@ -58,6 +58,37 @@ to a relation between sectors that the staple does not have.
 
 ## Last run, next to fluid4d
 
+**Spot run of 21:06 to 21:10 PST** (`./pe run -t fluid4d -t _patchwork --no-probes --no-board -q -j 2`, made by
+fluid4d's maintainer fluid-4 after the fixture was re-cut on its list and reported by message; not repeated by the
+author of this file). 159 evals on disk, 105 counted; each row has 158 results.
+
+| | _patchwork (re-cut 21:05 PST) | fluid4d (commit 6ebcb5c) |
+|---|---|---|
+| counted evals answered | 46 | 46 |
+| firm passes on counted evals | 37 | 36 |
+| marginal passes | 3 (planck2018-acoustic-scale, kmos3d-peak-speed, sparc-rotation-curves) | 4 (the same three and kids-lensing-rar) |
+| strict FAIL, TENSION on counted evals | 5, 1 | 5, 1 (the same cells) |
+| description length | 133,232 bits | 146,039 bits |
+| of which its own source / borrowed / SDK helpers | 13,240 / 68,448 / 51,488 | 40,128 / 52,552 / 53,288 |
+| parameters and declared charges | 56 bits | 55 + 16 bits |
+
+Firm passes by pack, equal but for galaxies: cosmology 8 of 11 counted, dynamics 9 of 10, electromagnetism 2 of 11,
+gravity 7 of 7, lorentz 7 of 8, mechanics 2 of 4, galaxies 2 of 4 for the fixture and 1 of 4 for fluid4d. Cells that
+differ and are shown only: lensing-btfr (marginal PASS for the fixture, TENSION for fluid4d), lensing-circular-velocity
+(TENSION, FAIL), hong-ou-mandel-quantum-dot (FAIL, declined). Two cells of the fixture read "not implemented" where
+fluid4d declines with a reason (mechanics/cavendish-earth-density-1798, atomic/proton-electron-mass-ratio): those
+evals forbid a constant the stapled modules consume, and the generator leaves such an observable undeclared; both
+rows score zero there.
+
+The same reading as below holds, with a larger margin in length: the two rows answer the same 46 counted evals and
+pass the same number firmly to within one (the weak-lensing cell again); the fixture is now 12.8 kbit shorter in 146
+(it was 3.3 in 125 at 20:32 PST). Most of that growth is on fluid4d's side of the ledger (its own source went from
+29.6 to 40.1 kbit: it answers the short-range law and declines fourteen observables in its own files, where the
+fixture borrows one module and declines by one default sentence), so it is again a difference in how cells are
+carried in this repository, not evidence for or against the model.
+
+**The run before that** (kept for the record):
+
 `./pe run -t _patchwork --no-probes --no-board -q -j 1` and the same for fluid4d, 2026-12-15 between 20:24
 and 20:30 PST, with the evals and the two external-field answers that landed up to 20:32 PST run afterwards
 for both rows. 145 evals were on disk at the end, 100 of them counted; each row has a result for 143 (one of
