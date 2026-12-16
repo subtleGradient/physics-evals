@@ -48,6 +48,19 @@ which the answer could have been steered is the choice of N, discussed below.
   CMB polarization experiments are designed to reach it; that is the test that matters.
 - Many other plateau models (Higgs inflation, alpha-attractors) give the same numbers.
 
+## The same calculation with N computed (third session)
+
+`fluid4d` contains this model as one of its postulates and, in the third session, stopped typing N: its module
+(`theories/fluid4d/modules`, declared `same_physics_as: starobinsky-inflation`) computes the number of e-folds
+from the measured amplitude of the fluctuations, between instantaneous reheating and a reheating as late as
+the freeze-out of the neutron-to-proton ratio: N = 48.9 +- 7.1, n_s = 0.9595 +- 0.0060, r = 0.0041. That is
+0.8 sigma from the measurement, also a pass. This row keeps the literature's statement, N between 50 and 60
+("the conventional range", from memory, unchecked: no paper on this machine prints it), for two reasons the
+reviewer gave: the wide bracket belongs to a theory that names no matter fields, and with ordinary matter the
+scalaron's decay is calculable and the published number is near the middle of the range (again from memory).
+The centre N = 55 was typed here by someone who knew the measurement. The verdict does not hang on it: over
+the whole stated range the tilt runs from 0.960 to 0.967, within 1.2 sigma of 0.9649 +- 0.0042 at both ends.
+
 ## Out of scope
 
 Everything else. At the curvatures of the solar system, of binary pulsars and of the late universe
