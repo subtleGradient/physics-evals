@@ -227,7 +227,7 @@ def build(record=False):
     relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -267,6 +267,12 @@ def build(record=False):
             taken = bool(reasons) or any(flag.startswith("borrows:") for flag in cell.get("flags", []))
             if in_count and taken:
                 versus["imported_answers"] += 1
+            # Firm passes the row computes itself: not run from another row's code and not declared a lower-order copy of
+            # the status quo's calculation.  (By declaration and code, so a theory that derives the status quo's answer
+            # from its own postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
+            declared_copy = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
+            if in_count and firm and not declared_copy and not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
+                versus["unimported_firm_pass"] += 1
             if in_count and firm and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
                 crossing = row["eras"]["cross-sector"]
                 crossing["own_PASS"] = crossing.get("own_PASS", 0) + 1

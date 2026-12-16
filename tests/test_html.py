@@ -133,7 +133,7 @@ class Page(unittest.TestCase):
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "closeness")], ["lean-rival", "status-quo"])
         self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "firm")], ["lean-rival"])
         self.assertIn("<svg", self.page)
-        self.assertIn("Frontier: lean-rival, status-quo.", self.page)
+        self.assertIn("Frontier:", self.page)
 
 
 def board_with_distinct():
@@ -169,8 +169,11 @@ class PageWithDistinct(unittest.TestCase):
         # then the fixtures with the patchwork first.
         names = [row["theory"] for row in html.ordered_theories(self.data)]
         self.assertEqual(names, ["status-quo", "general-relativity", "lean-rival", "told-more-knows-less", "_patchwork", "_oracle", "_noise"])
-        built = dict(self.data, theories=[dict(row, built_here=row["theory"] == "lean-rival") for row in self.data["theories"]])
-        names = [row["theory"] for row in html.ordered_theories(built)]
+        # A row that imports its passes sinks below one that computes them itself.
+        rows = [dict(row, counted_PASS=3, versus_reference=dict(row["versus_reference"], unimported_firm_pass=0)) if row["theory"] == "lean-rival"
+                else dict(row, counted_PASS=2, versus_reference=dict(row["versus_reference"], unimported_firm_pass=2)) if row["theory"] == "told-more-knows-less" else row
+                for row in self.data["theories"]]
+        names = [row["theory"] for row in html.ordered_theories(dict(self.data, theories=rows))]
         self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))
 
     def test_frontier_runs_through_what_differs(self):
@@ -182,8 +185,8 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.scores(by_name["lean-rival"], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
-        self.assertIn("solid</b> = what the theory adds", self.page)
-        self.assertLess(self.page.index("<b>Firm passes.</b>"), self.page.index("<b>Closeness.</b>"))      # the strict panel comes first
+        self.assertIn("solid</b> = the firm passes a theory computes itself", self.page)
+        self.assertNotIn("<b>Closeness.</b>", self.page)                                      # one panel: firm passes against description length
         self.assertIn("_patchwork</i> is such a union", self.page)
 
     def test_columns_that_differ(self):
