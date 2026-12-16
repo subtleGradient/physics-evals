@@ -17,8 +17,11 @@ deviation of log₁₀ of the four apparatus means, 0.22 (a factor 1.7), common 
 Within: the pooled scatter of single rows over the square root of their number. Verdict by chi-squared band, on
 a logarithmic scale.
 
-**Who answers.** `status-quo` (the electron: 5.69 × 10⁻⁸ g/emu in every gas); `crookes-radiant-matter`
-(charged molecules of the gas: 10⁻⁴ g/emu and more, different for each gas).
+**Who answers (run of 2026-12-16, no probes).** `status-quo` (the electron: 5.69 × 10⁻⁸ g/emu in every gas):
+PASS, χ²/dof 1.78, close to the limit of 2: the apparatus means straddle the electron's value as the error model
+expects, but within the deflection tube the single hydrogen and carbonic-acid rows are 25 % above the air rows,
+which a gas-independent answer cannot follow. `crookes-radiant-matter` (charged molecules of the gas: 10⁻⁴ g/emu
+and more, different for each gas; our reading of that theory, flagged `implied`): FAIL, χ²/dof 442.
 
 **Weaknesses.** The measurement is good to a factor of two, and the error model says so; the eval separates
 "electron" from "molecule" by three orders of magnitude and nothing finer. The apparatus means are not really

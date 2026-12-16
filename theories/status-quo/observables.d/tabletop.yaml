@@ -27,6 +27,11 @@ observables:
     module: modules/tabletop.py
     from: ["a light quantum has energy hc/lambda and momentum h/lambda", "relativistic energy and momentum of the electron", "conservation of both in a two-body collision"]
     note: lambda + (h/mc)(1 - cos theta), for a free electron at rest; chain in the module
+  cathode_rays.mass_to_charge:
+    status: postulated
+    module: modules/tabletop.py
+    from: ["cathode rays are electrons (J. J. Thomson 1897; the identification is adopted, the mass and the charge are measured constants)"]
+    note: m_e/e, the same in every gas; the relativistic mass increase at these speeds (under one percent) is neglected
   contact.charge_density:
     status: derived
     module: modules/tabletop.py

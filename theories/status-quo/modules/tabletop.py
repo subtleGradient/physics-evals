@@ -119,6 +119,21 @@ def scattered_wavelength(inputs, ctx):
 
 
 # ---------------------------------------------------------------------------------------------
+# Cathode rays
+# ---------------------------------------------------------------------------------------------
+G_PER_EMU_PER_KG_PER_C = 1.0e4       # 1 kg/C = 1000 g per 0.1 emu
+
+
+@observable("cathode_rays.mass_to_charge")
+def cathode_ray_mass_to_charge(inputs, ctx):
+    """Cathode rays are electrons pulled out of the cathode and the gas: one kind of particle, whatever
+    the gas and whatever the cathode.  At Thomson's speeds (a tenth of the speed of light at most)
+    the relativistic increase of the mass is under one percent and is neglected."""
+    ratio = ctx.constants["m_e"] / ctx.constants["e"] * G_PER_EMU_PER_KG_PER_C
+    return {"mass_to_charge_g_per_emu": [ratio for _ in inputs["gas"]]}
+
+
+# ---------------------------------------------------------------------------------------------
 # Contact electrification
 # ---------------------------------------------------------------------------------------------
 @observable("contact.charge_density")
