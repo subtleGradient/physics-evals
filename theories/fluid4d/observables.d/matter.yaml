@@ -1,8 +1,0 @@
-# Ordinary matter in bulk.  The two answers are identities of equilibrium thermodynamics between measured
-# response functions (Clausius-Clapeyron; Laplace's adiabatic sound).  Energy conservation follows from P2;
-# the second law is assumed, as in the status quo.  Nothing here is specific to this model: the module is
-# status-quo's, borrowed, and the cells are identical to its cells.
-borrows: {status-quo: [modules/matter.py]}
-observables:
-  phase.coexistence_slope: {status: postulated, module: modules/matter.py, from: [P2, first and second laws of thermodynamics], borrows: status-quo}
-  fluid.sound_speed: {status: postulated, module: modules/matter.py, from: [P2, first and second laws of thermodynamics], borrows: status-quo}
