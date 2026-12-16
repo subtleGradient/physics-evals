@@ -15,6 +15,7 @@ has one row in the table below; add rows at the end.
 | [hist-kepler-third-law](hist-kepler-third-law/README.md) | `orbit.distances_from_periods` | the tables of Newton's *Principia*, Book III: planets (Kepler, Boulliau), satellites of Jupiter (four observers) and of Saturn (Cassini) | 3 systems, 15 distances, one free scale each | yes; errors from the printed replicates; the answer was known (cells `selected`) |
 | [hist-moon-test](hist-moon-test/README.md) | `gravity.surface_fall_from_orbit` | Newton's Moon test, *Principia* Book III, Prop. IV: five astronomers' lunar distances, the month, the French degree, Huygens's seconds pendulum | 1 | yes; good to 3 % only; the answer was known (cells `selected`) |
 | [cavendish-1798](cavendish-1798/README.md) | `gravity.earth_mean_density` | Cavendish 1798, table of results p.520 (29 determinations, two wires) | 2 | no: the error is ours and the status quo's verdict flips when it is halved |
+| [boys-1895](boys-1895/README.md) | `gravity.earth_mean_density` | Boys 1895: adopted density 5.5270 with his own statement of error | 1 | no: his G is 0.25 % below today's, seven of his outside errors; a record of an experiment's error budget |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the

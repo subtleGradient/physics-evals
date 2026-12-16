@@ -27,7 +27,12 @@ def earth_mean_density(inputs, ctx):
     """A seconds pendulum of length L (half-period one second) gives the surface gravity
     g = pi^2 L / (1 s)^2.  A sphere of radius R and mean density rho attracts at its surface with
     g = (4/3) pi G rho R.  Hence rho = 3 g / (4 pi G R) = 3 pi L / (2 G d) with d the diameter.
-    A torsion balance that compares a lead sphere's pull with the Earth's measures this ratio."""
+    A torsion balance that compares a lead sphere's pull with the Earth's measures this ratio.
+    Where the question supplies G rho directly (from the gravity of an ellipsoidal, rotating
+    Earth), the density is that product over G."""
+    if "newton_constant_times_earth_density_per_s2" in inputs:
+        density = inputs["newton_constant_times_earth_density_per_s2"] / ctx.constants["G"]
+        return {"earth_density_over_water": density / inputs["water_density_kg_m3"]}
     half_period_s = 1.0
     g = math.pi ** 2 * inputs["seconds_pendulum_length_m"] / half_period_s ** 2
     radius = inputs["earth_diameter_m"] / 2.0

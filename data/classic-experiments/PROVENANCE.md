@@ -21,6 +21,7 @@ docs/PROCESS.md requires.
 | `kaufmann_planck_1906.yaml` | Planck, Phys. Z. 7, 753 (1906), Wikisource translation (HTML), sections 1, 2, 6 | apparatus constants; the table of nine observed deflections with two theory columns; the remark β = 1,034 | typed; cells of a column run together in the HTML and are split into nine rows |
 | `gingerino_2020.yaml` | arXiv:2003.11819v2, pp.2-3 and Fig. 2 (p.4) | scale factor, latitude, the fitted latitude, the 1 mrad statement; four mean frequencies | text typed from `pdftotext -layout`; **the mean frequencies read on the page image of Fig. 2** (they are in the figure legends only) and not machine-checked |
 | `neutrality_2011.yaml` | arXiv:1102.2766, p.2 (definitions, Table I) and p.13 (result) | q = (−0.1 ± 1.1)e-21; the SF₆ row of Table I; four other limits (not scored) | typed from `pdftotext -layout` |
+| `boys_1895.yaml` | Boys, Phil. Trans. A 186, 1 (1895), pp.62 and 69 | G·Δ = 36.7970e-8, the adopted Δ = 5.5270 and G = 6.6576e-8, his statement of error | typed from the OCR text; **each entry read on the page image** (PDF pages 62, 69), because the OCR garbles Δ, decimal points and exponents |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 

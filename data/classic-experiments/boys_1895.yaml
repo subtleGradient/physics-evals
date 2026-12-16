@@ -1,0 +1,23 @@
+# C. V. Boys, "On the Newtonian Constant of Gravitation", Phil. Trans. R. Soc. A 186, 1-72 (1895), from the OCR
+# text supplied by the owner with the scan.  The OCR prints the Greek Delta as A, decimal points as * or ' or -,
+# and loses exponents; each entry was read on the page image as well (PDF pages 62 and 69, 100 dpi).
+source_file: 13_archive-org-original-classic-papers/1895_Boys_newtonian-constant_PhilTrans_ocr.txt
+text: ocr
+g_times_density_cgs:
+  value: 36.7970
+  exponent: -8
+  printed: "G A is a constant, and is, taking PoYNTiNa's figures, equal to S6'7970 X 10"
+  ocr_misread: "S6'7970 for 36.7970; the exponent is lost"
+  where: "p.62 (PDF page 62)"
+  page_reads: "since it is obvious that G Delta is a constant, and is, taking Poynting's figures, equal to 36.7970 x 10^-8, it is merely necessary to divide this figure by G to find Delta"
+  what: "G times the mean density of the Earth, for the Earth as a rotating ellipsoid of similar shells (Poynting's figures); cm3 g-1 s-2 times g cm-3 = s-2"
+result:
+  density: {value: 5.5270, printed: "conclude that A = 5*5270 and G = 6*6576 X 10", ocr_misread: "A for Delta, * for the decimal point", where: "p.69 (PDF page 69)", page_reads: "I therefore conclude that Delta = 5.5270 and G = 6.6576 x 10^-8"}
+  g_cgs: {value: 6.6576, exponent: -8, printed: "conclude that A = 5*5270 and G = 6*6576 X 10", ocr_misread: "* for the decimal point; the exponent is lost", where: "p.69"}
+  error_statement:
+    printed: "figure can be more than 1, or at the outside 2 in error."
+    where: "p.69"
+    page_reads: "The fifth figure in such case is, of course, a purely arithmetical phenomenon, but I do not think that the fourth figure can be more than 1, or at the outside 2 in error."
+    fourth_figure_likely: 1
+    fourth_figure_outside: 2
+example_experiment_8: {printed: "Multiply by 16-3861, then G = 6*6579 X 10", where: "p.62", page_reads: "G = 6.6579 x 10^-8 in C.G.S. units, and Delta = 5.5268", g_cgs: 6.6579, density: 5.5268}

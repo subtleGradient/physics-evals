@@ -1,0 +1,47 @@
+id: mechanics/boys-1895
+title: The mean density of the Earth from Boys's quartz-fibre torsion balance (1895) - shown, not counted
+question: >
+  A torsion balance with a quartz fibre measures the attraction between lead and gold balls a few inches
+  apart, and from it the constant of gravitation.  The surface gravity of the Earth, treated as a rotating
+  ellipsoid, fixes the product of that constant and the Earth's mean density.  Given the product, what mean
+  density of the Earth, in grams per cubic centimetre, does the experiment find?
+observable: gravity.earth_mean_density
+era: newton
+era_note: The same test as Cavendish's of the universality of Newton's law, with the quartz fibre that made small apparatus possible; 1895.
+counts: false
+counts_note: >
+  Shown, not counted.  Boys's value of G is 0.25 % below today's, seven times the largest error he thought
+  possible, so every theory that uses today's G fails here; like mechanics/newtonian-constant this is a
+  statement about an experiment's error budget, not about a theory.  It is kept as part of the record of
+  how measurements of G have disagreed.
+inputs:
+  newton_constant_times_earth_density_per_s2: "G times the mean density of the Earth, s^-2, from the Earth's surface gravity and figure (36.7970e-8 in C.G.S. units, which Boys takes from Poynting)"
+  water_density_kg_m3: the unit in which the density is to be given, kg/m3 (one gram per cubic centimetre)
+outputs:
+  earth_density_over_water:
+    unit: "1"
+    meaning: mean density of the Earth in grams per cubic centimetre
+    prior: {kind: uniform, lo: 1.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [newton_constant_times_earth_density_per_s2, water_density_kg_m3], rel: 0.01, cases: 1}
+data:
+  - path: data/classic-experiments/boys_1895.yaml
+    sha256: fc0ded0d50f0c36860582ac93998f7eefad4c97bf120064e8c56dcb4cda26b6f
+    source: "typed from the OCR text and read on the page images of the owner's scan (Uploads/13_archive-org-original-classic-papers/1895_Boys_newtonian-constant_PhilTrans.pdf, PDF pages 62 and 69); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "C. V. Boys, On the Newtonian Constant of Gravitation, Phil. Trans. R. Soc. Lond. A 186, 1-72 (1895)"
+theory_laden:
+  - "The density is G-times-density divided by the measured G; the eval is a comparison of Boys's G with the G
+    a theory uses, dressed as the quantity he reported.  The product is his (from Poynting's treatment of the
+    Earth as a rotating ellipsoid of similar shells); it is an input and carries no error."
+  - "Error: Boys's own words, 'I do not think that the fourth figure can be more than 1, or at the outside 2 in
+    error'.  The outside figure, 0.002, is taken as one standard deviation.  He adopted the value from four of
+    nine experiments (7 to 10), judging the others disturbed; the spread of all nine is larger."
+  - "G was computed by Boys from the geometry of his balls and the period of the fibre with Newton's law
+    for spheres."
+status_quo_note: >
+  With today's G the density is 5.513; Boys found 5.5270 and allowed 0.002 at the outside.  The status quo
+  fails by 6.9 of his standard errors.  His G, 6.6576e-11, lies 0.25 % below the modern value: the fibre and
+  the geometry were better than anything before, and the error estimate was too small.
