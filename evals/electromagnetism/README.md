@@ -31,9 +31,10 @@ scope on it; that dark column is the result.
 
 ## Honest limits
 
-- **Every classic here was chosen knowing who wins.** The status quo and the rival rows are named under
-  `selected_for` in the four historical evals; their cells show that the calculation is on the board and agrees
-  or disagrees, not that a prediction could have failed.
+- **Every classic here was chosen knowing who wins.** The four historical evals were added knowing the textbook
+  answer and knowing that the classical rival fails; the status quo's passes here show that its calculation is
+  on the board and agrees, not that a prediction could have failed. By the board's rule `selected_for` names
+  only rows other than the reference row whose pass was known: `fresnel-ether-drag` on the Fizeau eval.
 - **Old papers print few errors.** Barnett and Compton print none for the numbers scored; the error models are
   ours, stated in each `eval.yaml` under `theory_laden` before any theory was run, and those evals use a
   chi-squared band as verdict. Millikan and Michelson and Morley state uncertainties, which are used.

@@ -26,7 +26,6 @@ probes:
 probes_note: two made-up questions (other angles, a shorter X-ray wavelength) are asked and not scored
 holdout_fraction: 0.0
 split_note: four numbers; nothing is held out and nothing may be fitted to them
-selected_for: [status-quo, classical-wave-light]   # their answers here were known to the person who added the eval
 data:
   - path: data/tabletop-originals/compton1923.yaml
     sha256: 3a8d1752395998135e4c242cbc0aca61acafd064678bcf0fc65cc98ec0a893db
@@ -50,7 +49,7 @@ theory_laden:
   - "The X-ray wavelengths rest on the calcite lattice spacing of the time."
   - "Who is favoured by this eval existing: a theory in which radiation carries momentum h/lambda in quanta that
     collide with single electrons.  It was added knowing that classical scattering without change of wavelength
-    fails it; both rows are named under selected_for."
+    fails it.  No row other than the reference row was known to pass, so selected_for is empty."
 status_quo_note: >
   Conservation of energy and momentum in the collision of one quantum with one free electron at rest:
   lambda' = lambda + (h / m c)(1 - cos theta), h/mc = 0.02426 A.  For molybdenum K-alpha at 90 degrees this is

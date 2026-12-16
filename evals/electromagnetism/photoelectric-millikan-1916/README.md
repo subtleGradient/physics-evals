@@ -17,8 +17,9 @@ printed slope times the frequency difference.
 **Error model (stated before any theory was run).** Fig. 5: his "maximum uncertainty" of 0.5 %. Table II: he
 gives "1 per cent. to 4 per cent." without assigning rows; 2.5 % per row. Lithium: 1 %, as printed.
 
-**Who answers.** `status-quo` (h/e from the defined constants, 4.1357 × 10⁻¹⁵ V/Hz), `classical-wave-light`
-(no dependence on frequency). Both answers were known when the eval was added.
+**Who answers (run of 2026-12-16, no probes).** `status-quo` (h/e from the defined constants,
+4.1357 × 10⁻¹⁵ V/Hz): PASS, χ²/dof 0.34. `classical-wave-light` (no dependence on frequency; our reading of that
+theory, flagged `implied`): FAIL. Both outcomes were known when the eval was added.
 
 **Weaknesses.** Millikan's h was 0.9 % below today's because his electron charge was low; the slope in volts per
 hertz does not contain his charge, and that is what is scored. Locating the potential where the current vanishes

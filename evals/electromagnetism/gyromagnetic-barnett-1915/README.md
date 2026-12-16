@@ -17,8 +17,9 @@ electron spin.
 average departure of a single set from his fitted line; 12 % of the result is used as one standard deviation.
 Verdict by chi-squared band.
 
-**Who answers.** `status-quo` (spin, g = 2: −3.57 × 10⁻⁷), `classical-orbital-magnetism` (g = 1:
-−7.14 × 10⁻⁷). Both answers were known when the eval was added (`selected_for`).
+**Who answers (run of 2026-12-16, no probes).** `status-quo` (spin, g = 2: −3.57 × 10⁻⁷): PASS, 1.1 σ.
+`classical-orbital-magnetism` (g = 1: −7.14 × 10⁻⁷): FAIL, 10.6 σ. Both outcomes were known when the eval was
+added.
 
 **Weaknesses.** One number from one early apparatus. Barnett's own later work and others' moved the value
 closer to the spin-only figure; those numbers are not on this machine. The calibration assumes that rotation

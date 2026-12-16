@@ -1,0 +1,42 @@
+name: classical-wave-light
+version: "0.1"
+kind: historical
+summary: >
+  Light as a continuous electromagnetic wave acting on classical point electrons (Maxwell; Lorentz's
+  electron theory; J. J. Thomson's theory of scattering), with no quanta.  An electron in the wave is
+  driven at the wave's frequency: it re-radiates at that frequency in every direction, and the energy
+  it takes up depends on the amplitude of the wave, not on a quantum h nu.  Kept as the calibration
+  failure of the photoelectric and Compton evals.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  scattering.scattered_wavelength:
+    status: derived
+    module: modules/light.py
+    from: ["Maxwell's equations", "a free classical electron at rest, driven by the wave (J. J. Thomson's scattering)"]
+    note: the scattered wave has the wavelength of the primary at every angle; this is the statement Compton's 1923 paper sets out to refute
+  photoelectric.stopping_potential_difference:
+    status: derived
+    module: modules/light.py
+    from: ["Maxwell's equations", "a classical electron takes energy from the wave continuously, in proportion to the intensity"]
+    note: >
+      zero.  Our reading of the classical expectation, not a printed prediction: the energy of the ejected
+      electron is set by the amplitude of the wave and by how the electron is bound, and has no term that
+      rises by volts with the frequency at fixed intensity.  (A free electron's quiver energy in a wave of
+      laboratory intensity is immeasurably small and falls with frequency.)
+    stated: false
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "a luminiferous ether that carries the waves", share_of_energy_budget: null}
+  untested_predictions: []
+  note: >
+    our reading throughout.  Electromagnetic disturbances travel at c in the ether; the theory sets no limit
+    to the speed of matter, so nothing is declared about signals faster than light.
+references:
+  - "A. H. Compton, Phys. Rev. 21, 483 (1923), printed pp. 483-485: Thomson's theory requires the scattered ray to have the wavelength of the primary (scan in the owner's uploads)"
+  - "R. A. Millikan, Phys. Rev. 7, 355 (1916): the test of Einstein's equation against the alternatives of the time (scan in the owner's uploads)"
+  - "J. J. Thomson, Conduction of Electricity through Gases (from memory; not in the uploads)"

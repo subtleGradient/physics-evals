@@ -33,7 +33,7 @@ probes:
 probes_note: one made-up pair of tubes is asked and not scored
 holdout_fraction: 0.0
 split_note: three numbers that measure one coefficient; nothing is held out
-selected_for: [status-quo, fresnel-ether-drag, hertz-electrodynamics]   # their answers here were known to the person who added the eval
+selected_for: [fresnel-ether-drag]   # a row other than the reference row whose pass here was known to the person who added the eval
 data:
   - path: data/tabletop-originals/michelson_morley1886.yaml
     sha256: fffdbccfa9a99e676e44f817317b31aaeaef5cdabbffcd4b040441a5e9f8f22c
@@ -71,9 +71,9 @@ theory_laden:
   - "Who is favoured by this eval existing: Fresnel's partial dragging of the ether (1818) and special
     relativity, which give nearly the same number; the eval cannot tell them apart (they differ by 3 percent
     through the dispersion term, and the error is 4.6 percent).  It was added because full dragging and no
-    dragging are known to fail it.  All three rows named under selected_for had known answers."
+    dragging are known to fail it.  The pass of fresnel-ether-drag was known, so it is named under selected_for."
 status_quo_note: >
   Relativistic addition of the water's velocity to the phase velocity c/n, to first order in the water's
   speed, with the Doppler shift of the light in the water's frame: the light is carried along with the
-  fraction 1 - 1/n^2 - (lambda/n) dn/dlambda of the water's speed (Lorentz 1895, Laue 1907), 0.451 for these
+  fraction 1 - 1/n^2 - (lambda/n) dn/dlambda of the water's speed (Lorentz 1895, Laue 1907), 0.453 for these
   inputs against Fresnel's 0.438.  The shift on reversal is 4 l w n^2 k / (lambda c).

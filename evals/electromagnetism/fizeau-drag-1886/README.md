@@ -18,8 +18,10 @@ displacement of each series. The dispersion of water is from a modern formula (D
 standard deviation common to the three series (4.6 %), plus the 1.6 % scatter of the three reduced values as
 the independent part.
 
-**Who answers.** `status-quo` (velocity addition with the dispersion term, coefficient 0.453),
-`fresnel-ether-drag` (0.438), `hertz-electrodynamics` (1). All three answers were known when the eval was added.
+**Who answers (run of 2026-12-16, no probes).** `status-quo` (velocity addition with the dispersion term,
+coefficient 0.453): PASS, χ²/dof 0.85. `fresnel-ether-drag` (0.438): PASS, 0.67, named under `selected_for`
+because its pass was known. `hertz-electrodynamics` (1): FAIL, 27 σ. The measured displacements correspond to
+0.442 with the constants as we read them.
 
 **Weaknesses.** It cannot separate Fresnel from relativity: they differ by 3 % and the error is 4.6 %; Zeeman's
 later measurements did, and are not on this machine. The transcribed wavelength is wrong by a factor of ten and

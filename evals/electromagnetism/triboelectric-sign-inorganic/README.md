@@ -18,9 +18,12 @@ TENSION, three or more a FAIL; always answering zero is a FAIL.
 **Why not counted.** A sign scored with an invented convention; work functions that were not measured on the
 samples; and the same laboratory and method as the polymer eval, which is the counted one.
 
-**Who answers.** `status-quo`, with the equilibrium rule (midpoint of the range against mercury's 4.475 eV).
-Its score was not known when the eval was written.
+**Who answers (run of 2026-12-16, no probes).** `status-quo`, with the equilibrium rule (the mean sign over the
+listed range against mercury's 4.475 eV): **FAIL**, χ²/dof 9.9. It has the five negative solids right (their
+work functions are well above mercury's) and gets most of the eleven weakly positive ones wrong or undecided:
+their listed work functions are at or above mercury's, yet they charge positive. The score was not known when
+the eval was written.
 
 **Weaknesses.** The ranges are wide (up to 1.3 eV) and several straddle the mercury value, so the rule's
-answer for those depends on taking the midpoint. A failure here says at least as much about literature work
+answer for those depends on how a range is read (here: the true value equally likely anywhere in it). A failure here says at least as much about literature work
 functions of insulators as about the rule.

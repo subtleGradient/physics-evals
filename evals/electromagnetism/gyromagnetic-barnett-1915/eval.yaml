@@ -33,7 +33,6 @@ probes_note: >
   probed seriously: it is guarded by the answer scan (./pe scan) and by reading the theory's source.
 holdout_fraction: 0.0
 split_note: one number; nothing is held out and nothing may be fitted to it
-selected_for: [status-quo, classical-orbital-magnetism]   # their answers here were known to the person who added the eval
 data:
   - path: data/tabletop-originals/barnett1915.yaml
     sha256: a53046615235f6d06b6919685a69de2ab188eb896f3eb20062c0800111b49574
@@ -54,7 +53,8 @@ theory_laden:
     value for iron; those numbers are not in any file on this machine and are not used."
   - "Who is favoured by this eval existing: a theory in which the magnetism of iron is carried by electron spin
     with twice the classical ratio of magnetic moment to angular momentum.  The eval was added because the
-    classical answer is known to fail here by a factor of two; both are named under selected_for."
+    classical answer is known to fail here by a factor of two.  No row other than the reference row was known
+    to pass, so selected_for is empty."
 status_quo_note: >
   A body rotating at angular velocity W is, for each carrier of angular momentum, equivalent to a body at rest
   in a field W/gamma (Larmor's theorem).  If the magnetism of iron is carried by electron spin, gamma = g e/2m

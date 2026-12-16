@@ -31,7 +31,6 @@ probes_note: >
   Two other wavelengths on sodium and one other metal are asked and not scored.
 holdout_fraction: 0.0
 split_note: six numbers that all measure one slope; nothing is held out and nothing may be fitted to them
-selected_for: [status-quo, classical-wave-light]   # their answers here were known to the person who added the eval
 data:
   - path: data/tabletop-originals/millikan1916.yaml
     sha256: 015c8970441e00114b9e4ec32808de43ed1bf39a13ce4d5c1ce01a92b8d29025
@@ -59,7 +58,8 @@ theory_laden:
     prints for sodium on the same page, so his charge cancels."
   - "Frequencies are c over the printed air wavelengths, with today's c."
   - "Who is favoured by this eval existing: any theory with light quanta of energy h times frequency (Einstein
-    1905), and no theory without them.  The eval was added knowing that; both rows are named under selected_for."
+    1905), and no theory without them.  The eval was added knowing that the wave theory fails it.  No row other than
+    the reference row was known to pass, so selected_for is empty."
 status_quo_note: >
   Energy conservation for one quantum: the fastest electron leaves with h nu minus the work of escape, so the
   stopping potential changes by (h/e) times the change of frequency, 4.1357e-15 V/Hz, whatever the metal.
