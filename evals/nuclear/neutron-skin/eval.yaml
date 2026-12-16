@@ -24,9 +24,9 @@ probes_note: >
   reading the theory's source.
 data:
   - path: data/neutron-skins/prex_crex.yaml
-    sha256: 983a46e333272531abf14e4ac3f6f0109e9d5e951dfdf26209ad760ea4a3942e
+    sha256: 4eb197e86847423c2c32ae12ef7f7beafd6024128d27463af7d0c847050c4fc2
     source: typed from arXiv:2102.10767v2 (abstract p.1, Table III p.5) and arXiv:2205.11593v2 (abstract p.1, Table III p.5); see data/neutron-skins/PROVENANCE.md
-    cite: "D. Adhikari et al. (PREX), Phys. Rev. Lett. 126, 172502 (2021); D. Adhikari et al. (CREX), Phys. Rev. Lett. 129, 042501 (2022)"
+    cite: "D. Adhikari et al. (PREX), Phys. Rev. Lett. 126, 172502 (2021); D. Adhikari et al. (CREX), Phys. Rev. Lett. 129, 042501 (2022) (journal reference from memory; the PDF is the arXiv version)"
 theory_laden:
   - "Neither experiment measures a radius.  Each measures one number: the parity-violating asymmetry of
     elastic electron scattering at one momentum transfer (0.3977 fm^-1 for 208Pb, 0.8733 fm^-1 for 48Ca).

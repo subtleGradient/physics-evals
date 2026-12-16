@@ -46,7 +46,7 @@ data:
   - path: data/nufit-6.0/table1.yaml
     sha256: 2e719a5dffacb51448ba669755d71f3cb5cbcdd567328943d791b7adb900b185
     source: typed from arXiv:2410.05380v2, Table 1, printed p.6 (PDF p.8); see data/nufit-6.0/PROVENANCE.md
-    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, JHEP 12 (2024) 216, arXiv:2410.05380"
+    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, arXiv:2410.05380v2 (journal reference JHEP 12 (2024) 216 from memory)"
 theory_laden:
   - "These are not five measurements.  They are the parameters of one model - three neutrinos with masses,
     mixing by a unitary 3x3 matrix, standard weak interactions, standard matter effect in the Sun and the

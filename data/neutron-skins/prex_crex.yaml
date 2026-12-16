@@ -2,20 +2,21 @@
 # Page numbers are pages of the PDF files.  Nothing here was typed from memory.
 pb208:
   source: arXiv:2102.10767v2
-  cite: "D. Adhikari et al. (PREX Collaboration), Phys. Rev. Lett. 126, 172502 (2021)"
+  cite: "D. Adhikari et al. (PREX Collaboration), Phys. Rev. Lett. 126, 172502 (2021) (journal reference from memory; the PDF is the arXiv version)"
   pdf: Uploads/35_reference-pdfs-3/2102.10767_PREX-II-Pb208-neutron-skin.pdf
   Z: 82
   N: 126
   # Abstract, p.1: "Rn - Rp = 0.283 +- 0.071 fm"; Table III, p.5: "Neutron skin (Rn - Rp)  0.283 +- 0.071 fm".
-  # This is the combination of PREX-1 and PREX-2 (Table III caption / p.5 text); used by the eval.
+  # This is the combination of PREX-1 and PREX-2 (caption of Table III: "PREX-1 and -2 combined experimental results
+  # for 208Pb. Uncertainties include both experimental and theoretical contributions."); used by the eval.
   neutron_skin_fm: 0.283
   sigma_fm: 0.071
   where: "abstract p.1; Table III p.5 (PREX-1 and PREX-2 combined)"
-  # p.4, right column: "the PREX-2 results are ... Rn - Rp = 0.278 +- 0.078 (exp.) +- 0.012 (theo.) fm".  Not used by the eval; typed for the record.
-  prex2_alone: {neutron_skin_fm: 0.278, sigma_exp_fm: 0.078, sigma_theo_fm: 0.012, where: "p.4, right column"}
+  # p.5: "the PREX-2 results are ... Rn - Rp = 0.278 +- 0.078 (exp.) +- 0.012 (theo.) fm".  Not used by the eval; typed for the record.
+  prex2_alone: {neutron_skin_fm: 0.278, sigma_exp_fm: 0.078, sigma_theo_fm: 0.012, where: "p.5"}
 ca48:
   source: arXiv:2205.11593v2
-  cite: "D. Adhikari et al. (CREX Collaboration), Phys. Rev. Lett. 129, 042501 (2022)"
+  cite: "D. Adhikari et al. (CREX Collaboration), Phys. Rev. Lett. 129, 042501 (2022) (journal reference from memory; the PDF is the arXiv version)"
   pdf: Uploads/35_reference-pdfs-3/2205.11593_CREX-Ca48-weak-form-factor.pdf
   Z: 20
   N: 28

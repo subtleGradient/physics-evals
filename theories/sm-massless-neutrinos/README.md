@@ -22,8 +22,8 @@ linear terms zero is 40 and 119 standard deviations away. The harness scores an 
 prior on the logarithmic scale, where zero lies off the bottom: it reports chi2/dof 6.4e7 and a closeness of
 −14 percent (worse than a blind draw from the prior) on the two answered cases, verdict FAIL. The size of
 that chi2 is a convention for "zero on a log scale"; the verdict does not depend on it. This failure is the
-reason the theory is on the board: it is the one place where the Standard Model as first written was shown
-wrong by experiment.
+reason the theory is on the board: neutrino oscillation is the established laboratory result that the
+Standard Model as first written cannot accommodate without adding fields or operators.
 
 It answers nothing else. The rest of the 1967 theory (the W and Z, the weak mixing angle) is what the
 `standard-model` and `status-quo` theories on the board implement.
