@@ -219,7 +219,12 @@ defence stays `selected_for` and a reader; the measure is of this implementation
 and not of the theory in the abstract (a terse programmer looks more elegant than a verbose
 one; canonical form and compression remove most of that, and what is left is the same for
 every row written here); a compressor stronger than gzip and xz could still save a row a few
-per cent on a blob it unpacks itself; the system's programs and libraries are readable and
+per cent on a blob it unpacks itself; taking the shorter of gzip and xz, which closed the
+pre-compressed blob, also shortened the longest rows, because xz gains most on long text (the
+status quo by 8%, the Standard Model part by 7%, the fork by 3%, `fluid4d` by 1%, against a
+median change of +3% and +10 to 20% for the smallest rows, whose file names are now charged:
+`review/out/audit3b_description_before_after.txt`), a change of the measure made on the same
+night as the board and in favour of long rows, two of them built here; the system's programs and libraries are readable and
 not charged, so the numerical libraries are free to every row (the libraries that carry
 measured constants are hidden behind stubs); rows of kind `engineering` are not staged
 or charged at all, and for that reason are never compared on this axis.
