@@ -1,0 +1,107 @@
+name: dirac-milne
+version: "0.1"
+kind: alternative
+summary: >
+  The Dirac-Milne universe of Benoit-Levy and Chardin (2012): equal amounts of matter and antimatter in
+  separate domains, with antimatter given a negative active gravitational mass, so that gravity cancels
+  on large scales and the universe coasts, a(t) proportional to t with open space.  No dark matter, no
+  dark energy, no inflation.  Its expansion history is exactly Milne's, so the distance questions are
+  answered by theories/milne's module (borrowed, drawn as borrowed, with the H0 fitted there).  What the
+  row adds is the paper's own calculation of the sound horizon, 42 Gpc, from sound that starts at the
+  quark-gluon transition: the acoustic scale of the CMB comes out at l ~ 160 against the measured ~ 300
+  (the paper calls this a remarkable coincidence, given a naive factor of 169), and the baryon acoustic
+  ruler comes out some 280 times the measured one (the paper names the BAO detection as a strong
+  constraint).  Nucleosynthesis, which the paper computes, has no eval on this board.
+command: [python3, main.py]
+constants: [c, T_cmb, k_B, eV]
+borrows:
+  milne: [modules/cosmology.py]
+parameters:
+  - name: H0_km_s_mpc
+    value: 71.7
+    status: fitted
+    fitted_on: [cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
+    note: >
+      copied from theories/milne/theory.yaml (fitted there by derivations/fit_h0.py); an input of the borrowed
+      expansion history.  The paper does not state a value.  The two observables computed here do not depend on it.
+  - name: sound_start_temperature_mev
+    value: 170.0
+    status: postulated
+    source: "arXiv:1110.3054 p. 11: 'It is therefore natural to consider for this value the epoch of QGP transition around T ~ 170 MeV'"
+    note: temperature at which sound waves are taken to start, MeV
+  - name: z_end
+    value: 3.0e+4
+    status: fitted
+    fitted_on: ["the primordial deuterium abundance, by the authors (arXiv:1110.3054 Sect. 4; p. 7: 'we assume here that it is a free parameter that will be later constrained by observations'; p. 11: 'estimated in the previous section at z_end ~ 3 x 10^4'); not an eval of this board"]
+    note: redshift at which matter and antimatter separate and sound stops
+  - name: baryon_to_photon
+    value: 8.8e-9
+    status: fitted
+    fitted_on: ["the primordial helium-4 abundance, by the authors (arXiv:1110.3054 Eq. 11, p. 5: 8.8e-9 <= eta <= 9.6e-9; the lower end is the one used in their Fig. 5); not an eval of this board"]
+    note: baryon-to-photon ratio; enters the sound speed only, and weakly
+  - name: z_last_scattering
+    value: 1040.0
+    status: derived
+    source: "arXiv:1110.3054 p. 11: 'We found that z* ~ 1040'"
+    note: redshift of last scattering in this universe, as computed by the authors; not recomputed here
+claims:
+  source: "A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, arXiv:1110.3054 (~/Uploads/01a_arxiv-outsider-toes/dirac-milne/src__1110.3054.pdf); page numbers are of that PDF"
+  ftl: forbidden
+  ftl_note: "our reading: the model is general relativity with a stress-energy tensor that averages to zero (Eq. 3, p. 2)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "domains of antimatter with negative active gravitational mass, equal in amount to the matter (pp. 1-2).  Their gravity cancels that of matter, so the net energy budget is zero and a share is not defined", share_of_energy_budget: null}
+    - {name: "baryons: about 15 times the density of standard nucleosynthesis, most of them unseen (p. 5: 'suppresses the need for non-baryonic dark matter')", share_of_energy_budget: null}
+  untested_predictions:
+    - "Antimatter responds to gravity with the opposite sign ('antigravitate', p. 1): decided by the free fall of antihydrogen, which the paper names (p. 1: 'Gravity experiments on antihydrogen are under way'); no such measurement is on this machine"
+    - "If baryon acoustic oscillations exist they lie at the sound horizon of about 42 Gpc, not 150 Mpc (p. 11): decided by the BAO surveys, which are on this board (cosmology/desi-dr2-bao-absolute)"
+    - "Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances, for which this board has no eval"
+    - "The age of the universe is exactly 1/H0 (Eq. 6, p. 2): decided by the ages of the oldest stars against an independent H0"
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    borrows: milne
+    module: modules/cosmology.py
+    from: ["T_mu_nu = 0 on large scales (D1, D2) => a(t) proportional to t, k = -1 (Eq. 3)", "d_L = (c/H0)(1 + z) sinh[ln(1 + z)] (Eq. 23)"]
+    note: Milne's answer; the supernova absolute magnitude is profiled by the eval
+  cosmo.bao:
+    status: derived
+    borrows: milne
+    module: modules/cosmology.py
+    note: >
+      Milne's answer for the shape, the ruler profiled by the eval.  The paper expects no acoustic feature at
+      the scale where the surveys find one (see cosmo.bao_absolute), so a pass here would be a statement about
+      the geometry only
+  cosmo.hubble_rate:
+    status: fitted
+    borrows: milne
+    module: modules/cosmology.py
+    note: H(z) = H0 (1 + z) with Milne's fitted H0
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    borrows: milne
+    module: modules/cosmology.py
+  cosmo.cmb_temperature:
+    status: derived
+    borrows: milne
+    module: modules/cosmology.py
+    note: T(z) = T_cmb (1 + z)
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    from: ["sound from the quark-gluon transition to z_end at c / sqrt(3 (1 + R)) (Eq. 28, p. 11)", "a(t) proportional to t: chi_s = (c/H0) Int d ln(1 + z) c_s / c", "theta = chi_s / D_M(z*) (Eqs. 27, 30)"]
+    note: >
+      reproduces the paper's 42 Gpc and gives l_a = 167 (paper: '~ 160').  Stated uncertainty: both limits of
+      the sound integral moved by a factor of two (the implementer's estimate of what 'T ~' and 'z_end ~' leave open)
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    from: ["the same sound horizon as the ruler (p. 11: oscillations 'expected, at least in a first approximation, on the same scale as the sound horizon')"]
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: "abstains: out of scope, no inflation and no computed spectrum of perturbations"
+references:
+  - "A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, Astron. Astrophys. 537, A78 (2012), arXiv:1110.3054 (on this machine)"
+  - "E. A. Milne, Relativity, Gravitation and World-Structure (Oxford, 1935): the empty coasting universe (theories/milne)"
