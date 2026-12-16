@@ -177,6 +177,16 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   em.force_law_exponent:
     status: derived
     module: modules/scope.py
@@ -193,6 +203,16 @@ observables:
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   fluid.sound_speed:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  gas.refractivity:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  gas.refractivity_extrapolation:
     status: derived
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
@@ -250,6 +270,11 @@ observables:
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   magnetism.rotation_field:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  matter.net_charge:
     status: derived
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

@@ -88,6 +88,8 @@ cosmo.time_dilation
 decay.lepton_flavour_ratio
 decay.leptonic_rate
 decay.michel_parameters
+dielectric.condensed_dispersion_from_gas
+dielectric.liquid_index_from_gas
 em.force_law_exponent
 em.light_speed_from_units_ratio
 em.propagation_delay
@@ -97,6 +99,8 @@ freefall.self_gravity
 galaxy.radial_acceleration
 galaxy.rotation_curve
 galaxy.tully_fisher
+gas.refractivity
+gas.refractivity_extrapolation
 gas.sound_speed
 ghz.fourth_correlation
 gravity.body_mean_density
@@ -125,6 +129,7 @@ lorentz.electron_kinetic_anisotropy
 lorentz.light_speed_anisotropy
 lorentz.photon_time_of_flight
 magnetism.rotation_field
+matter.net_charge
 matterwave.newton_constant
 neutrino.oscillation_parameters
 nn.np_total_cross_section

@@ -66,6 +66,10 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.michel_parameters':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'em.force_law_exponent':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'em.light_speed_from_units_ratio':
@@ -73,6 +77,10 @@ REASONS = {
     'em.propagation_delay':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'fluid.sound_speed':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'gas.refractivity':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'gas.refractivity_extrapolation':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'gas.sound_speed':
         'out of scope: no theory of gases',
@@ -97,6 +105,8 @@ REASONS = {
     'light.moving_medium_fringe_shift':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'magnetism.rotation_field':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'matter.net_charge':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'matterwave.newton_constant':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

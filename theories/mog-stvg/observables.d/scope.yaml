@@ -255,6 +255,16 @@ observables:
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   em.force_law_exponent:
     status: derived
     module: modules/scope.py
@@ -279,6 +289,16 @@ observables:
     status: derived
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)'
+  gas.refractivity:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   gas.sound_speed:
     status: derived
     module: modules/scope.py
@@ -376,6 +396,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)'
   magnetism.rotation_field:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  matter.net_charge:
     status: derived
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

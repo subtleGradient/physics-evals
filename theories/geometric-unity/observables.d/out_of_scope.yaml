@@ -282,6 +282,16 @@ observables:
       the observed forces, coupling or mass is derived; its own gauge group U(128) is anomalous (pp. 6-8) (Nguyen and Polya
       2021, the only source on this machine)'
     status: derived
+  dielectric.condensed_dispersion_from_gas:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  dielectric.liquid_index_from_gas:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
   em.force_law_exponent:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
@@ -334,6 +344,16 @@ observables:
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
+    status: derived
+  gas.refractivity:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  gas.refractivity_extrapolation:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
     status: derived
   gas.sound_speed:
     module: modules/out_of_scope.py
@@ -495,6 +515,11 @@ observables:
       source on this machine)'
     status: derived
   magnetism.rotation_field:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  matter.net_charge:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'

@@ -98,6 +98,10 @@ REASONS = {
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.michel_parameters':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'em.force_law_exponent':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'em.light_speed_from_units_ratio':
@@ -108,6 +112,10 @@ REASONS = {
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'freefall.self_gravity':
         'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
+    'gas.refractivity':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'gas.refractivity_extrapolation':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'gas.sound_speed':
         'out of scope: no theory of gases',
     'ghz.fourth_correlation':
@@ -151,6 +159,8 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
     'magnetism.rotation_field':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'matter.net_charge':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'matterwave.newton_constant':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
