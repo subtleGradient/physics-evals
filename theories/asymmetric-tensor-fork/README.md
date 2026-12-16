@@ -371,6 +371,14 @@ The status quo: rotation curves TENSION marginal (median 2.11), KiDS FAIL (χ² 
 marginal (1.93). With a constant a0 in place of a0/(1+z) the plateau column changes on the lensing evals only:
 KiDS 36.64 on 29, lensing-btfr TENSION marginal (16.79 on 7), lensing-circular-velocity TENSION (19.53 on 7).
 
+One more printed form, in the same script. At step 5 of the same section (P L1658-L1661) the acceleration in the
+annulus is printed as a **sum**, a = G M_bar/r² + c²k/(2αP_c r), and the matching at r_t makes the second term
+√(a0 G M_bar)/r; step 6 then equates the second term alone to v²/r, which is the plateau. Read as the sum, the
+acceleration jumps from a0 to 2a0 at r_t and ν(y) = 1 + 1/√y below a0. Point by point, with F3, that gives:
+rotation curves TENSION (median 2.52, χ² 68561 on 2700), binned relation FAIL (150.3 on 14), outer-from-inner FAIL
+marginal (4.43), KiDS PASS marginal (51.72 on 29), lensing-rar-deprojected PASS (9.73 on 15). It is worse than the
+plateau alone on every galaxy eval that distinguishes them.
+
 What the table says, and what it does not:
 
 1. **The author's plateau fits the stacked weak lensing better than McGaugh's function does with the same a0,

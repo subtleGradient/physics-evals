@@ -22,6 +22,14 @@ What the swapped law is, eval by eval:
     mass.  That is not printed anywhere; it is a reading made on 15 December
     2026 after the data were seen.
 
+A further column takes the acceleration as it is printed at step 5 of the
+same section (preprint L1658-L1661): in the annulus the gradients of the
+Newtonian well and of the logarithmic shear well ADD, a = G M/r^2 +
+c^2 k/(2 alpha P_c r), and the matching at r_t sets the second term to
+sqrt(a0 G M)/r.  Step 6 then equates the second term alone to v^2/r.  Read
+as the sum, nu(y) = 1 + 1/sqrt(y) below a0 and 1 above it, with a jump from
+a0 to 2 a0 at the transition.
+
 Nothing here is scored on the board.  The reviewer ruled on 15 December (and
 the lead agreed) that the scored row keeps F1: the row was defined before this
 table existed, and a change of the galaxy law made now would be made knowing
@@ -57,6 +65,22 @@ def apparent_mass_slope(x):
 
 
 '''
+
+
+SUM = POINTWISE.replace(
+    "return np.maximum(1.0, 1.0 / np.sqrt(np.asarray(y, dtype=float)))",
+    "y = np.asarray(y, dtype=float)\n    return np.where(y < 1.0, 1.0 + 1.0 / np.sqrt(y), 1.0)")
+assert SUM != POINTWISE
+# With the sum the apparent mass of a point mass M is M for r < r_t and M (1 + r/r_t) beyond: its slope is the
+# plateau's, plus a shell of mass M at r_t.  For a line of sight outside r_t the shell is already in m(R); inside
+# r_t it adds 1 - sqrt(1 - x^2) to the mass in the cylinder and x^2 / (2 sqrt(1 - x^2)) to pi R^2 Sigma.
+RETURN = "    return (4.0 / math.pi) * (inside - column)"
+SHELL = '''    xs = x[:, 0]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        root = np.sqrt(np.where(xs < 1.0, 1.0 - xs ** 2, 1.0))
+        inside = inside + np.where(xs < 1.0, 1.0 - root, 0.0)
+        column = column + np.where(xs < 1.0, xs ** 2 / (2.0 * root), 0.0)
+''' + RETURN
 
 
 def cell(scratch, theory, name):
@@ -114,6 +138,9 @@ def main():
         columns.append(("fork with the printed plateau law (with F3), a0/(1+z)", run(scratch, "asymmetric-tensor-fork")))
         medium.write_text(constant)
         columns.append(("the same, a0 constant", run(scratch, "asymmetric-tensor-fork")))
+        assert RETURN in original[b:], "medium.py changed: update this script"
+        medium.write_text(original[:a] + SUM + original[b:].replace(RETURN, SHELL))
+        columns.append(("fork with the printed sum of step 5 (with F3), a0/(1+z)", run(scratch, "asymmetric-tensor-fork")))
         medium.write_text(original)
         columns.append(("frozen original (three zones as printed, two indices)", run(scratch, "asymmetric-tensor")))
         columns.append(("mond (the same smooth function, a0 fitted)", run(scratch, "mond")))
