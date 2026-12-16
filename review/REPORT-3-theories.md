@@ -380,6 +380,46 @@ are the first in which it lists results for new evals.
   0.953 declared (the same as Lambda-CDM's dark sector); description 43,871 bits of which 28,872 borrowed.
   The row now says what it is.
 
+### Final word on the two rows, 20:55 (fork at 57381cc, fluid4d at 9f568d0)
+
+Every commit under both directories since 19:38 was read with its diff; the cells are those of the 20:49
+run in results/.
+
+**asymmetric-tensor-fork 0.2.** No open finding that changes a cell. 43 counted answers. 29 pass: 6 are
+general relativity borrowed from status-quo; 22 are another row's physics or law by the manifest's own word
+(status quo, mond, rh-ct, local-hidden-variables); 1 is its own and in-sample (the distance ladder with the
+author's fitted K). 13 fail, and among them is every test of what is distinctive in the model: a local
+deterministic medium (Bell 29.8 and 65 sigma, GHZ 101), an atom with no s-state (Stern-Gerlach, Lande,
+g' = 4/3), the yield law near home (solar-system quadrupole 8.4 sigma, wide binaries), the expansion law
+(BAO 11.5 sigma, Pantheon+ nodes). The one pass that moved after data (T(z)) is flagged and is a twin. L9
+and L10 are met (f0a4a8f, 32829f0: ledger addendum first, then mond's library borrowed with the fork's a0;
+the dark-energy cell abstains). After L10 fork2 added a step to its own protocol (an addendum before each
+new eval; no silence on a test of a law the row uses) and answered two more late evals that way, both
+failures (Tolman exponent above 4 from its own two distances; a Hong-Ou-Mandel dip of one half, 173 sigma).
+The compression check (review/r3_retyped.py) finds no own module that is another row's module typed again.
+STRESS_TEST.md records the reviewer's findings, the withdrawals and "what this test does not show"; it says
+itself that twice it moved a cell toward the known answer and once away from what the author prints.
+Small: the a0 link is still called "the model's strongest card" one paragraph before the one that says the
+same law fails near home; the Tolman failure comes from the fork's own change F6, not from the author's
+printed distance, and a tooltip should say so.
+
+**fluid4d 0.5.** One open finding.
+- F5 (open, 20:55). The row's ledger says a classical wave "gives coincidences between the two outputs where
+  single photons give none ... an anticorrelation parameter below 1 for single photons kills P4 as written".
+  quantum/photon-antibunching and quantum/hom-quantum-dot, added after fluid5 had finished, test exactly
+  that; fluid4d has no cell on either and keeps its PASS on delayed-choice from the same wave picture. By
+  its ledger it answers the classical bound on both and fails both. Also, 34 of its refusals read
+  "observable not implemented by this theory" where the ledger has a reason for each.
+- Otherwise the row is what its README says: general relativity and flat Lambda-CDM borrowed,
+  Starobinsky's tilt with an honest e-fold bracket, Bohr's levels, and the failures of a local classical
+  medium. 28 counted passes, none its own; unseen share 0.953; description 52 kbit of which 29 borrowed.
+  It no longer contradicts itself (the galaxy law went, by a rule written before the grid was read) and
+  no longer claims what it does not have. "Eliminate knobs" ended at the status quo read as a fluid, plus
+  failures, and the owner should be told so in those words.
+
+**theories/asymmetric-tensor** (the collaborator's row): untouched all evening (last commit c4584e9,
+first session); it has no stances or invokes and the page shows that as not filled in.
+
 ## 3. New theory rows
 
 Read: every theory.yaml added since 19:00 PST (forty-odd rows), the READMEs of the rows nobody likes, and
