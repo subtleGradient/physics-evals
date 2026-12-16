@@ -69,4 +69,6 @@ status_quo_note: >
   In the Standard Model and general relativity the coupling constants are numbers in the Lagrangian: zero
   drift, by postulate (local position invariance).  Nothing in the status quo computes this zero.
 year: 2013
+discovered: 1956
+discovered_note: "Savedoff, fine-structure splitting in the radio galaxy Cygnus A; quasar doublets 1967 (Bahcall, Sargent and Schmidt); Oklo 1976 (from memory)"
 sectors: [electromagnetism, cosmology]

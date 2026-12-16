@@ -72,4 +72,6 @@ status_quo_note: >
   lorentz/vacuum-dispersion-grb there is no symmetry-breaking handle for this null; the eval asks off-grid
   questions at other redshifts instead.
 year: 2022
+discovered: 1999
+discovered_note: "Biller et al., a TeV flare of Markarian 421, the first bound near the Planck scale; at optical wavelengths the Crab pulsar gave a null in 1969 (Warner and Nather), an earlier era but not at a level that bears on the energies asked (from memory)"
 sectors: [electromagnetism]

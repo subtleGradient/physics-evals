@@ -61,4 +61,6 @@ status_quo_note: >
   metric), so the status-quo answer is zero and its status is 'postulated'.  With the handle r the standard
   parametrization gives (r - 1) times the difference of the bodies' binding-energy fractions.
 year: 2022
+discovered: 1687
+discovered_note: "Newton's pendulums of gold, silver, lead, glass, sand, salt, wood, water and wheat, equal to 1 in 1000 (Principia, Book III, Prop. 6); Bessel 1832 to 2e-5; Eotvos 1889 to 5e-8, which is a later era (from memory)"
 sectors: [gravity]
