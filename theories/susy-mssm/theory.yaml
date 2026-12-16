@@ -1,0 +1,48 @@
+name: susy-mssm
+version: "0.1"
+kind: alternative
+summary: >
+  The minimal supersymmetric standard model, scored on the one number of this board that supersymmetry
+  constrains: the mass of the light Higgs boson.  Supersymmetry ties the Higgs quartic coupling to the
+  gauge couplings, which bounds the mass by m_Z at tree level; the top and stop loop raises the bound to
+  about 115 to 140 GeV for stops near 1 TeV.  The model predicts a range, not a value: the answer is the
+  midpoint of the range at a declared benchmark (tan beta = 10, stops at 1 TeV), with the half-range and
+  the truncation as its own uncertainty.  Everything else on the board is out of scope; the searches for
+  superpartners, where the model is in trouble, have no eval here.
+command: [python3, main.py]
+constants: [G_F, m_Z, m_t]
+parameters:
+  - name: tan_beta
+    value: 10
+    status: postulated
+    note: >
+      ratio of the two Higgs vacuum expectation values; a free parameter of the model.  10 is a common
+      benchmark; the tree-level term m_Z^2 cos^2(2 beta) is within 4% of its maximum there.  Smaller values
+      lower the mass (by up to 25 GeV at tan beta = 2).
+  - name: stop_mass_scale_gev
+    value: 1000
+    status: postulated
+    note: >
+      mass scale of the top squarks, GeV; a free parameter of the model.  1 TeV is the benchmark of the
+      pre-LHC literature (the scale up to which the model was called natural).  In this leading-order formula the mass
+      grows by about 10 GeV per doubling (about 3 GeV in the published higher-order calculations, from memory).  The LHC has since excluded stops below roughly 1.2 TeV in simplified models
+      (from memory); the benchmark is kept at the value used when the prediction was made.
+  - name: alpha_s_mz
+    value: 0.1180
+    status: measured
+    source: "Particle Data Group world average, alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024, QCD review); FROM MEMORY, to be checked against the review"
+    note: strong coupling at the Z mass; enters only the conversion of the top pole mass to the running mass (one loop)
+observables:
+  particle.mass:
+    status: derived
+    module: modules/higgs.py
+    from: ["supersymmetry: the Higgs quartic coupling is (g^2 + g'^2)/8", "decoupling limit (heavy second doublet)",
+           "leading one-loop top and stop correction", "benchmark tan beta and stop mass (postulated); stop mixing between none and maximal"]
+    approximation: >
+      leading one-loop formula with the running top mass; the published calculations include two and three
+      loops and lower the result by several GeV.  A range is answered by its midpoint, with the half-range
+      as the theory's own sigma (about 12 GeV).
+    note: light Higgs only; abstains for the W
+references:
+  - "Y. Okada, M. Yamaguchi and T. Yanagida, Prog. Theor. Phys. 85, 1 (1991); J. Ellis, G. Ridolfi and F. Zwirner, Phys. Lett. B 257, 83 (1991); H. E. Haber and R. Hempfling, Phys. Rev. Lett. 66, 1815 (1991) (cited from memory, not on this machine)"
+  - "M. Carena, S. Heinemeyer, C. E. M. Wagner and G. Weiglein, Eur. Phys. J. C 26, 601 (2003): the no-mixing and m_h-max benchmark scenarios (from memory)"
