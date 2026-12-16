@@ -1,0 +1,118 @@
+id: quantum/hom-quantum-dot
+title: "Two photons at one beam splitter: a pulsed quantum-dot source, from its coincidence histograms (Zenodo 18234291)"
+question: >
+  A source emits one short pulse of light every pulse period.  The stream is sent through an interferometer
+  whose two arms differ in length by one pulse period and whose second beam splitter is balanced, so that
+  every pulse meets its predecessor there; a detector stands at each output, and the time difference between
+  a click of one detector and a click of the other is histogrammed.  The histogram is a row of peaks one
+  period apart.  What is the area of the peak at zero time difference, and what is the mean area of the two
+  peaks at plus and minus one period, each as a fraction of the mean area of the peaks far from zero?
+  The light is described by what was counted on it beforehand: the same three fractions (zero, one and two
+  periods) with the interferometer replaced by a single balanced beam splitter, and the same source measured
+  earlier in the same interferometer under another condition (the reference: its two fractions, and its own
+  three fractions behind the single beam splitter).
+observable: photon.pulse_train_interference
+era: modern
+era_note: two-photon interference at a beam splitter is of 1987 (Hong, Ou and Mandel), antibunched light of 1977; the data are of a quantum-dot source of the 2020s.
+counts: false
+counts_note: >
+  Shown, not summed.  One case (two numbers), and the upload holds the record's data files without a
+  description: that the interferometer's arms differ by one period, and that the "with laser" histograms are
+  the same source under a second condition, are read off the histograms themselves (the peaks at one period
+  are three quarters of the far ones) and the file names.  The error rule is ours (counting errors of raw
+  counts) and was fixed before any theory was run, but the person who fixed it had the status quo's answer
+  worked out by hand.
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, classical-wave-light, classical-particle, wave-or-particle-at-entry]
+inputs:
+  pulse_period_ns: "time between pulses, found from the histogram (12.5 ns)"
+  hbt_zero_delay_fraction: "the light behind a single balanced beam splitter, one detector at each output: area of the coincidence peak at zero time difference over the mean far peak (what quantum optics calls g2(0); 1 for a steady classical wave, 0 for one particle per pulse)"
+  hbt_one_period_fraction: "the same for the mean of the peaks at plus and minus one period (it differs from 1 when the brightness of the source wanders from pulse to pulse)"
+  hbt_two_period_fraction: "the same for the peaks at plus and minus two periods"
+  reference_hbt_zero_delay_fraction: "the three fractions behind a single beam splitter for the reference condition"
+  reference_hbt_one_period_fraction: "see above"
+  reference_hbt_two_period_fraction: "see above"
+  reference_zero_delay_fraction: "the answer to this question as measured under the reference condition: zero-delay peak over far peak, in the interferometer"
+  reference_one_period_fraction: "the same for the peaks at plus and minus one period"
+outputs:
+  zero_delay_fraction:
+    unit: "1"
+    meaning: area of the coincidence peak at zero time difference divided by the mean area of the far peaks, in the interferometer
+    prior: {kind: uniform, lo: 0.0, hi: 1.5}
+  one_period_fraction:
+    unit: "1"
+    meaning: mean area of the two coincidence peaks at plus and minus one pulse period divided by the mean area of the far peaks
+    prior: {kind: uniform, lo: 0.0, hi: 1.5}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Error of each target: its counting error (Poisson, from the raw counts of the peak and of the far peaks),
+    the relative scatter of the 24 far peaks as the error of the normalisation (taken whole), and, in
+    quadrature and one to one, the counting errors of the measured inputs that stand in the same place in the
+    question (the same peak in the other three histograms).  The last term is the pack's rule for a source
+    characterised by a measurement; it inflates the error by about a quarter for the zero-delay fraction and
+    doubles it for the one-period fraction, for every theory alike.  Fixed in this file before any theory
+    was run.
+probes:
+  jitter: {inputs: [hbt_zero_delay_fraction, hbt_one_period_fraction, reference_zero_delay_fraction, reference_one_period_fraction], rel: 0.01, cases: 1}
+probes_note: >
+  A theory that answers from a bound (a classical wave: at least one half, at least one) does not respond to
+  the reference and may not respond to the zero-delay input; that is its statement and the probe is right to
+  say so.  The pulse period is not jittered: no answer should depend on it, only on the arms differing by
+  exactly one period.
+data:
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/hom_with_laser.txt
+    root: uploads
+    sha256: 0d87a06b7b87164e7eb1758c5f2a2c6f5a5964c7151016f53b7b8ee698846ce4
+    source: "Zenodo record 18234291 as uploaded by the owner (folder name: HOM quantum-dot hollow-core fibre); the coincidence histogram behind the targets, read directly"
+    cite: "Zenodo record 18234291; the upload holds the data files only, no description and no paper"
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/g2_with_laser.txt
+    root: uploads
+    sha256: 91edd6a5cb09e3bca0f403294709adbc528819237a1d8cdd898a5994f8ed29fd
+    source: "the same record: coincidences behind a single beam splitter under the same condition (inputs)"
+    cite: "Zenodo record 18234291"
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/hom.txt
+    root: uploads
+    sha256: 3f273c660e507aa70d90a9af72a75c257b8c45c4f2b32f9912b34522a928998c
+    source: "the same record: the interferometer histogram under the reference condition (inputs)"
+    cite: "Zenodo record 18234291"
+  - path: 17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/g2.txt
+    root: uploads
+    sha256: 529ada33aa94c071ff19298a6c44d80970095859a5a54eb26a1b38ea0ea2851b
+    source: "the same record: coincidences behind a single beam splitter under the reference condition (inputs)"
+    cite: "Zenodo record 18234291"
+theory_laden:
+  - "The layout is inferred.  The upload has no description of the record.  That hom.txt and hom_with_laser.txt
+    come from an interferometer whose arms differ by one pulse period is read off the histograms: the peaks at
+    plus and minus one period are 0.78 and 0.77 of the far peaks, the mark of that layout (three of the four
+    ways two neighbouring pulses can reach the two detectors at that delay involve two different pulses), and
+    the two are equal within counting error (1995498 and 1997699 counts; 31707 and 31750), as a balanced second
+    beam splitter requires.  That g2.txt and g2_with_laser.txt are the light behind a single beam splitter is
+    read off their flat rows of peaks with the one at zero missing.  What 'with laser' means (the folder name
+    suggests single photons sent through a hollow-core fibre together with laser light) is not known to us; the
+    question does not use it, only that it is the same source in the same interferometer."
+  - "The reference stands for the apparatus.  A theory is told what the same source gave in the same
+    interferometer without the laser, and is asked what it gives with it.  Quantum mechanics then predicts
+    that the overlap of successive photons and the balance of the two arms repeat themselves; nothing in the
+    record says the interferometer was untouched between the two measurements."
+  - "Peak areas.  Every count within half a period of a peak is attributed to it: no background is subtracted
+    and no coincidence window is chosen.  The floor between the peaks (267 counts per bin in g2.txt, 3.4 in
+    g2_with_laser.txt) is therefore inside every fraction, inputs and targets alike; about four fifths of the
+    zero-delay counts behind the single beam splitter are this floor."
+  - "The far level.  The mean of the peaks two to thirteen periods from zero.  They are not flat: near zero
+    they are up to 1 per cent higher (the source's brightness wanders over tens of nanoseconds), which is why
+    the fractions at one and two periods behind the single beam splitter are inputs."
+  - "Counting errors assume independent coincidences (Poisson).  The far peaks of the two bright histograms
+    scatter by 0.3 per cent, seven times their counting error, because of the slow structure just named; the
+    scatter is added to the error whole."
+  - "Describing the light by coincidence fractions behind a beam splitter is the language of quantum optics,
+    and a classical wave theory cannot accept the input at all: for a wave whose intensity is I, the zero-delay
+    fraction is the mean of I squared over the square of the mean, never below 1, and 0.023 was counted."
+status_quo_note: >
+  For a field, quantum or classical, the coincidence rates behind a beam splitter are averages of products of
+  intensities (normally ordered for the quantum field).  With G(k) the intensity correlation of pulses k
+  periods apart (the three fractions given), arm transmissions in the ratio x, u = x/(1+x)^2 and M the overlap
+  of successive pulses: zero-delay fraction (1-2u) G(0) + 2u G(1) (1 - M); one-period fraction
+  (1-2u) G(1) + u [G(0) + G(2)].  The reference gives u = 0.234 and M = 0.950; with them the prediction for
+  the second condition is 0.0357 and 0.773 against 0.0364 +- 0.0012 and 0.767 +- 0.006.  A classical wave obeys the
+  same formulas with G(0) >= 1: at least one half and at least one.  Independent particles have M = 0: 0.48.
