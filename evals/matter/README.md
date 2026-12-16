@@ -8,7 +8,7 @@ one more eval on measured data whose error model was not set by someone who had 
 section says which data that takes. (`bec-vortex-dipole` has two measured numbers with published errors
 and is held back by its own note only because the pack was a preview when it was written; whether it now
 counts, which would bring the pack into the means, is a decision for the integration and was not taken
-here.) The standings table below covers the first three evals; the others' results are in their READMEs.
+here.) The standings table below covers all eight evals.
 
 Every other pack asks about fundamental physics. This one asks about a kettle and a jar of oil: matter
 in bulk, where the working theory is classical thermodynamics and the mechanics of continua, and where
@@ -52,14 +52,31 @@ is ours, it was fixed after the measured ratios had been seen, and the verdict d
 README gives the sensitivity). One such eval of 42 numbers would also be the whole pack, and a pack
 weighs as much as any other in a theory's average. So it is shown and not summed for this round.
 
-## Standings (2026-12-15)
+## Standings (run of 2026-12-15, session 3)
 
-| | glass loss peak | Clausius-Clapeyron | sound speed |
-|---|---|---|---|
-| status-quo | TENSION, χ²/dof 3.2, closeness 82 % (Maxwell's model, flagged approximate) | PASS, 0.94 | PASS, 0.82 |
-| thermodynamics (borrows the status quo's module) | the same | the same | the same |
-| newton-sound (historical) | out of scope | out of scope | FAIL, closeness 20 % |
-| every other theory in the repository | out of scope | out of scope | out of scope |
+Every eval of the pack, from the cells of the last run (`results/`; the board has the same numbers). Rows
+that give the same answer share a line; a part of the status quo that borrows its module is named next to it.
+Words in brackets are the flags the harness attaches. Every theory not named on a line is out of scope there
+or declines. The status quo declines both triboelectric evals and `drude-metals` (it has no calculation of
+contact charge and no model of a metal's interband absorption), so on the two counted evals of the pack the
+only scored row is a rule of thumb, and it fails.
+
+| eval | rows that answer | verdict, chi2/dof, closeness |
+|---|---|---|
+| glass-maxwell-loss-peak | `status-quo`, `thermodynamics` | TENSION, 3.16, 82 % (approximate) |
+| water-clausius-clapeyron | `status-quo`, `thermodynamics` | PASS, 0.941, 99 % |
+| water-sound-speed | `newton-sound` | FAIL, 7.2e+05, 20 % |
+| water-sound-speed | `status-quo`, `thermodynamics` | PASS, 0.817, 99 % |
+| kramers-kronig | `cauchy-dispersion` | FAIL, 73.4, 71 % |
+| kramers-kronig | `linear-response-causality`, `status-quo` | PASS, 0.795, 98 % (approximate) |
+| drude-metals | `drude-free-electron` | FAIL, 338, 60 % (approximate) |
+| triboelectric-series | `work-function-rule` | FAIL, 3.2e+04, 33 % (in-sample, approximate, implied) |
+| triboelectric-polymers | none (every row declines or is out of scope) | |
+| bec-vortex-dipole | `quantum-hydrodynamics` | PASS, 4.23, 84 % |
+| bec-vortex-dipole | `status-quo` | PASS, 4.23, 84 % (approximate) |
+
+`bec-vortex-dipole` reads PASS at a χ²/dof of 4.2 because it has two numbers and its pass criterion is a
+p-value above 0.0027 (here p = 0.014); its README calls the pass marginal.
 
 ## Known weaknesses of the pack
 

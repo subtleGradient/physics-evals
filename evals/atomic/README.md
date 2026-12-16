@@ -1,8 +1,10 @@
 # evals/atomic — the simplest bound systems
 
-Nine evals on one-electron atoms, two-electron atoms and the dimensionless constants that set
-their scale. Observables and input names: [OBSERVABLES.md](OBSERVABLES.md). Data:
-[data/nist-asd](../../data/nist-asd/PROVENANCE.md), [data/codata-2022](../../data/codata-2022/PROVENANCE.md).
+Thirteen evals: nine on one-electron atoms, two-electron atoms and the dimensionless constants that set
+their scale, and four added in the third session on inner-shell X-rays, muonic atoms and nuclear charge radii. Observables and input names: [OBSERVABLES.md](OBSERVABLES.md). Data:
+[data/nist-asd](../../data/nist-asd/PROVENANCE.md), [data/codata-2022](../../data/codata-2022/PROVENANCE.md),
+[data/muonic-atoms](../../data/muonic-atoms/PROVENANCE.md) (typed from the papers, with a checker); the X-ray lines are read by
+`xray-k-lines/build.py` from the NIST pages in the upload folder (sha256 of each in its eval.yaml).
 
 | eval | observable | cases | targets are | counted |
 |---|---|---|---|---|
@@ -15,6 +17,10 @@ their scale. Observables and input names: [OBSERVABLES.md](OBSERVABLES.md). Data
 | [heliumlike-ionization](heliumlike-ionization/README.md) | `atom.ionization_energy` | 4 | **calculations** | no |
 | [fine-structure-constant](fine-structure-constant/README.md) | `constants.alpha` | 1 | CODATA adjustment | yes |
 | [proton-electron-mass-ratio](proton-electron-mass-ratio/README.md) | `constants.proton_electron_mass_ratio` | 1 | CODATA adjustment | yes |
+| [xray-k-lines](xray-k-lines/README.md) | `atom.k_alpha_xray` | 146 numbers (72 elements, line energy and doublet splitting) | measured (NIST X-ray transition energies, direct measurements) | yes |
+| [muonic-lamb-shift](muonic-lamb-shift/README.md) | `atom.muonic_lamb_shift` | 6 | measured (laser spectroscopy of muonic hydrogen, deuterium and helium-3; the radii given as inputs are measured with electrons) | no (the electron-based proton radii given as inputs disagree among themselves; shown as the record of the proton-radius puzzle) |
+| [proton-radius](proton-radius/README.md) | `nucleus.charge_radius_electron_probe` | 3 | measured (electron scattering and hydrogen spectroscopy, asked from the muonic-hydrogen radius) | no (the electron-based measurements disagree beyond their errors, so no theory with one proton radius can pass) |
+| [deuteron-radius](deuteron-radius/README.md) | `nucleus.charge_radius_electron_probe` | 3 | measured (electron scattering, deuterium spectroscopy, isotope shift, asked from the muonic-deuterium radius) | no (every theory with one radius gives the same answer; and it is the half of the puzzle record that happens to agree) |
 
 The ladder these evals are built to show, on hydrogen-levels: asymmetric-tensor 31% (Bohr formula
 without reduced mass), bohr 47%, dirac 52%, status-quo 87% (leading bound-state QED as computed
