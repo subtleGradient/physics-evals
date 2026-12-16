@@ -1,5 +1,7 @@
 # cosmology/supernova-time-dilation
 
+One number: the published fit of an exponent, b in (1 + z)^b, to the light-curve widths of 1504 supernovae.
+
 **Question.** A type Ia supernova takes about seventy days to brighten and fade, measured where it is. Seen at
 redshift z, by what factor is that longer on our clocks?
 
@@ -44,9 +46,12 @@ would pass; a static space with an energy-loss redshift does not.
 - One published number. A theory with a stretch that is not a power law is tested at one redshift.
 - The reference light curves are built after dividing by (1 + z); the authors test this circularity and we
   rely on their test.
-- The same supernovae (DES-SN5YR) are in `cosmology/des-sn5yr-nodes` as distances. Their light-curve widths
-  are a different measurement from their peak brightnesses, so the eval is counted; a reader who holds that
-  one survey is one vote may discount it.
+- The same supernovae (DES-SN5YR) are counted once already, as distances, in `cosmology/des-dovekie-nodes`
+  (and shown uncounted in `des-sn5yr`, `des-sn5yr-nodes` and `des-dovekie`). This eval is counted as well,
+  for this reason: the width of a light curve in time is a different observable from its peak brightness,
+  with different systematics (cadence and rest-frame wavelength matching, not photometric calibration and
+  dust), and no theory's answer to one follows from its answer to the other. A reader who holds that one
+  survey is one vote should discount it.
 - Earlier, independent measurements quoted in the paper's introduction (Goldhaber et al. 2001,
   b ∼ 1.07 ± 0.06 from 35 light curves; Blondin et al. 2008, b = 0.97 ± 0.10 from spectral ageing; Lewis and
   Brewer 2023, b = 1.28 +0.28/−0.29 from quasar variability to z ∼ 4) are typed in the data file and not

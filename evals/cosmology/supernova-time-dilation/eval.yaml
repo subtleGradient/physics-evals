@@ -1,5 +1,5 @@
 id: cosmology/supernova-time-dilation
-title: Stretching of supernova light curves with redshift (DES 5-year sample, 1504 type Ia supernovae)
+title: Stretching of supernova light curves with redshift (the published fit of one exponent to 1504 type Ia supernovae of the DES 5-year sample)
 question: >
   A type Ia supernova brightens and fades in about seventy days as measured where it explodes.  Seen at
   redshift z, by what factor is that duration longer in the observer's clock?
@@ -19,7 +19,8 @@ scoring:
     errors of b added in quadrature (0.0112) and propagated.  Published errors, so the verdict is by p-value.
 probes:
   jitter: {inputs: [z], rel: 0.001, cases: 1}
-selected_for: [tired-light, status-quo, lambda-cdm, milne, eds, rh-ct, w0wa-cdm]
+selected_for: [tired-light, status-quo, general-relativity, lambda-cdm, w0wa-cdm, milne, eds, rh-ct, chaplygin-gas, fluid4d, asymmetric-tensor-fork, elastic-spacetime, dirac-milne, timescape, static-plasma-cosmology]
+selected_note: "every row known, when the eval was written, to answer 1 + z (any Robertson-Walker expansion) or 1 (an energy-loss redshift in static space); the list may be incomplete, and the harness passes the flag on to identical answers"
 data:
   - path: data/des-time-dilation/white2024.yaml
     sha256: 3c4139c6332ad079dad5026b47ab95c91a1efabe87caab4bd32d2f147e0b69d4
