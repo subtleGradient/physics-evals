@@ -1,0 +1,53 @@
+name: hayashi-shirafuji-teleparallel
+version: "0.1"
+kind: historical
+summary: >
+  The all-torsion, no-curvature extreme of gravity: the Hayashi-Shirafuji Lagrangian in Weitzenbock
+  spacetime ("new general relativity", 1979), as worked out for Gravity Probe B by Mao, Tegmark, Guth and
+  Cabi (arXiv:gr-qc/0608121v4).  It is the sigma = 1 end of their Einstein-Hayashi-Shirafuji family, with
+  tau = 0 so that the metric of a body is Schwarzschild's and, for a rotating body, Kerr's to first order.
+  Test bodies and light follow the extremals of that metric, so the static tests are general relativity's
+  (borrowed).  A gyroscope is different: the torsion cancels the precession, and the paper's Table VI gives
+  Omega_G = (1 - sigma - 4 tau/3) Omega_G(GR) and Omega_F = (1 - sigma) Omega_F(GR), both zero here.  The
+  paper said in 2007 that Gravity Probe B would decide this; the eval's numbers are the 2011 result.  A
+  calibration row: the authors themselves call the family "a pedagogical toy model" after Flanagan and
+  Rosenthal found defects in the Lagrangian (p.19).
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: sigma_torsion
+    value: 1
+    status: postulated
+    note: >
+      interpolation parameter of Mao et al. (Eq. 115): 0 is general relativity, 1 the Hayashi-Shirafuji
+      theory in Weitzenbock spacetime.  One by the definition of this row.
+  - name: tau_metric
+    value: 0
+    status: postulated
+    note: >
+      Mao et al. Eq. (113): how far the static metric is from Schwarzschild's.  Set to zero, the case the
+      paper plots in Fig. 6 ("taking tau = 0 and Kerr solution G = -2", p.22); the Shapiro delay bounds it
+      to 1e-5 (their Table VII), far below anything the gyroscope eval resolves.
+observables:
+  gyro.precession:
+    status: derived
+    module: modules/gyroscope.py
+    from: ["Hayashi-Shirafuji Lagrangian, Kerr-like solution with torsion (Mao et al. Sec. VIII, Eqs. 106, 110)",
+           "test bodies on extremals; spin transported with the full connection (their 'extremal scheme')",
+           "bias factors of Table VI (p.21) and Eqs. (120)-(121) (p.22): b_t = 1 - sigma - 4 tau/3, b_mu = (-G/2)(1 - sigma), G = -2"]
+    note: >
+      general relativity's rates (status-quo's gravity module, borrowed and wrapped) times the two bias
+      factors of the paper.  With sigma = 1, tau = 0 both are zero.  The chain from the Lagrangian to the
+      bias factors is the paper's and is not re-derived here: the factors are adopted from it.
+claims:
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - name: torsion of spacetime around every mass, carrying all of gravity (curvature is zero)
+      share_of_energy_budget: null
+  untested_predictions:
+    - "None left: the paper named the decisive measurement (gyroscope precession in Earth orbit, p.22 and Fig. 6) and Gravity Probe B made it."
+references:
+  - "Y. Mao, M. Tegmark, A. H. Guth and S. Cabi, Constraining torsion with Gravity Probe B, Phys. Rev. D 76, 104029 (2007), arXiv:gr-qc/0608121v4 (~/Uploads/05_arxiv-continuum-analogue-torsion/einstein-cartan-torsion/test__gr-qc_0608121.pdf): Tables III-VI pp.20-21, Eqs. (115), (120), (121), Fig. 6"
+  - "K. Hayashi and T. Shirafuji, New general relativity, Phys. Rev. D 19, 3524 (1979) (cited by the paper as [75]; not on this machine)"
