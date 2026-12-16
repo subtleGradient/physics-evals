@@ -67,7 +67,7 @@ answers zero everywhere is flagged `insensitive`, which is neutral.
 ## Who is favoured
 
 The inverse-square law: both papers are null results. The rows
-`large-extra-dimensions-add-1998` and `fat-graviton-dark-energy-scale` were written with the eval,
+`large-extra-dimensions-add-1998` and `gravity-cutoff-dark-energy-length` were written with the eval,
 their answers known; they are named under `selected_for`.
 
 ## Known weaknesses

@@ -10,6 +10,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `clock.gravitational_redshift` | `gm_m3_s2`, `lower_radius_m`, `upper_radius_m` (static clocks) | `fractional_frequency_shift` = ν_upper/ν_lower − 1 | gravity/gravitational-redshift |
 | `gyro.precession` | geodetic case: `gm_m3_s2`, `orbit_radius_m` (circular orbit); frame-dragging case: also `gyro_declination_deg`, `spin_angular_momentum_per_mass_m2_s` (polar orbit, axis in the orbital plane) | one per case: `geodetic_mas_per_yr` or `frame_dragging_mas_per_yr` | gravity/gyroscope-precession |
 | `bh.shadow_diameter` | `theta_g_uas` = GM/(c²D) from stellar or gas dynamics far from the hole | `shadow_diameter_uas` | gravity/black-hole-shadows |
+| `gravity.yukawa_strength` | `range_m` (the range λ asked about), `min_separation_m`, `max_separation_m` (the window of the experiment) | `yukawa_strength` = summed strength α of every correction exp(−r/λᵢ) to the Newtonian potential with λᵢ ≥ `range_m`, in units of the Newtonian potential (0: exact inverse-square law) | gravity/short-range-inverse-square |
 
 Conventions shared by the pack, chosen so that every input is a coordinate-free statement:
 
