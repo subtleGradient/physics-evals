@@ -1,0 +1,9 @@
+# Numbers typed from the paper of the Innsbruck experiment that fix how its time tags are analysed in
+# evals/quantum/bell-innsbruck-raw.  Checked by check_typed_numbers.py (each printed string is found in the
+# pdftotext of the PDF).  The polarizer angles and the visibility are in data/quantum-foundations/bell_tests.yaml.
+weihs1998:
+  pdf: 18_arxiv-quantum-foundations-papers/bell-tests/Weihs-1998_Einstein-locality_quant-ph-9810080.pdf
+  cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, arXiv:quant-ph/9810080"
+  numbers:
+    coincidence_window_ns: {value: 6.0, digits: "6", printed: "were calculated with a window of 6 ns", page: 3, note: "read as the full width: a coincidence is a pair whose time difference is within 3 ns of the centre of the coincidence peak; the experimenters' own evaluation files in the record give 'Window [ns]: 3.000' for most runs"}
+    peak_fwhm_ns: {value: 2.0, digits: "2", printed: "width (FWHM) of about 2 ns", page: 3, note: "not used in the analysis; quoted in the README"}

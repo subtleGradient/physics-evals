@@ -1,0 +1,324 @@
+id: quantum/bell-innsbruck-raw
+title: "Innsbruck 1998 Bell test from its time tags: the CHSH value of four runs, the source described by four others"
+question: >
+  The question of quantum/bell-chsh, put to the time tags of the first Bell test with the analysers switched
+  while the photons were in flight: two photons 400 m apart, each analysed along one of two polarization
+  directions chosen at random, coincidences found afterwards by comparing the two stations' lists of detection
+  times.  The source is described by the contrast it showed in the same session when both stations measured
+  along the same direction.  What is |E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|?
+observable: bell.chsh
+era: modern
+era_note: Bell tests with fast random switching are of 1982 (Aspect) and 1998 (this experiment); the inequality is of 1964-1969.
+counts: false
+counts_note: >
+  Shown, not summed.  This is the experiment behind the case weihs-1998-innsbruck of quantum/bell-chsh, which
+  is counted with the printed S of the paper; longdist35 is, by its coincidence count and S, the run the paper
+  prints.  One experiment is counted once.  In addition, which run has which setting is read from headers
+  that are wrong for one run, and the rule was rewritten after a first look at the correlations (README).
+selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, local-hidden-variables]
+inputs:
+  setting_a_deg: "the two directions [a0, a1] at the first station, degrees on the Bloch sphere (twice the polarizer angle)"
+  setting_b_deg: "the two directions [b0, b1] at the second station, ordered so that the minus sign of the combination falls on the pair (a1, b1)"
+  correlation_zz: "correlation of the two outcomes with both stations along the direction 0: minus the mean contrast of the four runs of the same session in which the stations measured along the same directions"
+  correlation_xx: "the same along the direction 90 (the same number: the eight contrasts do not separate the two directions)"
+  readout_fidelity_a: 1 (the contrast given already includes the analysers)
+  readout_fidelity_b: 1
+  measurement: "a label (which station had the offset, and the runs).  It carries no physics"
+outputs:
+  chsh_s:
+    unit: dimensionless
+    meaning: "|E(a0,b0) + E(a0,b1) + E(a1,b0) - E(a1,b1)|"
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Each case is the weighted mean of two runs of 10 s in one configuration; binomial errors of the four
+    correlations of each run; the error of the mean is scaled by sqrt(chi2/dof) when the two runs disagree by
+    more than their errors (they do for the offset at Alice: factor 2.2); in quadrature with the error of the
+    contrast given as input (the scatter of its eight values), carried to S by the factor 2 sqrt 2 (the rule of
+    quantum/bell-chsh).  Fixed before any theory was run.
+probes:
+  jitter: {inputs: [correlation_zz, correlation_xx], rel: 0.01, cases: 2}
+probes_note: >
+  The directions are not jittered: the experiment sits at the optimum of its settings, where the first-order
+  response of any smooth rule vanishes (quantum/bell-chsh asks off-grid questions for the same observable).
+data:
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist30_V.dat
+    root: uploads
+    sha256: f799055ae82df1cb5b7fe0800d52cbfca168c903b54d3d26eedc84d9a033d949
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist30_C.dat
+    root: uploads
+    sha256: 6f669a20f4f1d289bf25145663f81117643fd0425e0bf9b76c43be1bfd75117e
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist30_H.txt
+    root: uploads
+    sha256: 17455ffde19d6110ea8bc60229ff5f09889df6f020d778e0bed02099fabd70c5
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist30_V.dat
+    root: uploads
+    sha256: c18c2dd855b2ae8a51632fb33161d0f12055465377bd27d1c27f4ee43599380d
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist30_C.dat
+    root: uploads
+    sha256: 0916e6f59e50f81796a4981f6a659af66e418bed39fe8db464271a706a1ebcd2
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist30_H.txt
+    root: uploads
+    sha256: 7a2668818aad9e437f2e80af13fcf8b72f5cc2ca00542b41060bdafd8f5196c8
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist30"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist31_V.dat
+    root: uploads
+    sha256: f28a91077a16dc4b29d33f016bbc58b0bef12e9c8b3189f17691a695a1a626a7
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist31_C.dat
+    root: uploads
+    sha256: 3db8f66258e8a38b500cea040a4e9f4989cf6ca99ae8079b33684d33d0d0e408
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist31_H.txt
+    root: uploads
+    sha256: 086c589e24de34dee508f58e3fa65189ff7cfe27208715ba79c3750a4536b36b
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist31_V.dat
+    root: uploads
+    sha256: 43af6e7f026048d8e9d1f33869e33a7b60cd74d69107c905222d6ccf40095353
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist31_C.dat
+    root: uploads
+    sha256: 36a8ab5efcd7782fd259f602d5320c74679c24b1d8294d7d5568ac67f1374ce2
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist31_H.txt
+    root: uploads
+    sha256: 5f59409e41794a364d21df042abcd35db6ce73d9f1e482c79f085b901ddcd358
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist31"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist32_V.dat
+    root: uploads
+    sha256: 40a25259e9aa2539f24c824b08c10b457a2597f632e554a0de76c634e37360a8
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist32_C.dat
+    root: uploads
+    sha256: 05265d060628f4851d024170993a9d0a23e0b275fbd51c5b95a783e0cd8deb3d
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist32_H.txt
+    root: uploads
+    sha256: e8e4349132754e837c0dd273ab45ba16e9bf9c7f880300fa1d400a5a3c34c3a9
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist32_V.dat
+    root: uploads
+    sha256: ad0a4b73f4c2a509f232c4b5d059e07f732728840ce40e2122e17f39b58adf45
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist32_C.dat
+    root: uploads
+    sha256: 86b07e345fc48e1fd2607aa0318bf1ef1b05c39ad9883cc1cdb075361feb00b2
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist32_H.txt
+    root: uploads
+    sha256: 00dd51771d74ce1cdd6207e98ca889811b56eb6ea91114217f21817c0a6bf444
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist32"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist33_V.dat
+    root: uploads
+    sha256: 181cc40a4020b94d5c523a1c7cfb91978fff5104050658f2bd32a06e5cafb0f7
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist33_C.dat
+    root: uploads
+    sha256: f9d9c0047c5076f393e4153eecff23e590d341ad7cd64d22581a2ac723ea030f
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist33_H.txt
+    root: uploads
+    sha256: 5ae70687ed2f06f0979a0b96e4f5cde1856d34ded126bc0959b0406f4cc567d5
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist33_V.dat
+    root: uploads
+    sha256: 92c61eb1bdf3487debaabbf77f5957627c88d9034c84bd495c05241f41514bc1
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist33_C.dat
+    root: uploads
+    sha256: 72e5105671fd54ab4b4cbfbab20b2be83fe8f5d92b68bd0d093c059a04d30b73
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist33_H.txt
+    root: uploads
+    sha256: dc3acb52136ae6d713ab7d8dce70104149bda6d245fb41edd8bd76442ed1150c
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist33"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist34_V.dat
+    root: uploads
+    sha256: 121e42952d92ccd39c339d2035bb750a01c7fa2cf79f4f1f8e75865109987b8e
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist34_C.dat
+    root: uploads
+    sha256: 586fdf2c75b4891515437a52b929ccaa1a7b59d35951be31429886700cada034
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist34_H.txt
+    root: uploads
+    sha256: e44275332ac2975074240960f8dd15021b9219fdc9a8e4ac3fb94e2c618891fe
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist34_V.dat
+    root: uploads
+    sha256: 3b478f102976b2f1a1cdb73a8f70fb5260ce30fa455fe5c4611439cbb032b5c9
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist34_C.dat
+    root: uploads
+    sha256: c6052f85ea5a8b27fe151a0ead2fb13fb4384a62a1e29f3be0e041af2ddacf00
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist34_H.txt
+    root: uploads
+    sha256: 1460c70549c26893ad031569b337fcdefeda0589e76bf108f514f1885391d847
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist34"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist35_V.dat
+    root: uploads
+    sha256: 76ad1d8d707d1d207f5ef4625f9a3f5b54898b177ce2eb36ae3a9e6c0b9ef23d
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist35_C.dat
+    root: uploads
+    sha256: 98646d26edea4c9f6562a0f0d0ec2c33a3682dc2229a1d14e63afce296cfe1e6
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist35_H.txt
+    root: uploads
+    sha256: 45bfc4a1cc2e81235dfb77951891cc4fccbedc217d65fe6ed7eb0e737cedc5f1
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist35_V.dat
+    root: uploads
+    sha256: 1299236496d84e54b263ba7c1122984dbdc9d721ee817e4a02520d9514574bc9
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist35_C.dat
+    root: uploads
+    sha256: e0e05ccc00b6eee07caaaba6e3311d93ab9c298176ca7f61932a61497e32510f
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist35_H.txt
+    root: uploads
+    sha256: 42f52e82c007febcb6181d77882b5a6c8d78728229f997c3b47929b12e81e947
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist35"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist36_V.dat
+    root: uploads
+    sha256: bd606b0c91502740db3d34c939edcd47704f9e4750913bf79a39356c2aef6c03
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist36_C.dat
+    root: uploads
+    sha256: f6a17467c830d31539dc2279f7b1bff384e164ae27853e366cd47a64ebb735e8
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist36_H.txt
+    root: uploads
+    sha256: 295ab64c4130537483ae16f32b44d260eda6e7b1f4b61289c22e441785f7ed5a
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist36_V.dat
+    root: uploads
+    sha256: b1cccbd655b5830575803f7d14d4f16df54de1b7fa626094ad487bf2e7d04889
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist36_C.dat
+    root: uploads
+    sha256: cbb239f207dc278c38e335dfeab7242032dc9e3c05f9cd5138704f41f76bfcb4
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist36_H.txt
+    root: uploads
+    sha256: 6f6a931dd7963120f8a927e703a149dac148c9beab3405dcfffdf5619446ce6a
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist36"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist37_V.dat
+    root: uploads
+    sha256: 31ae9b04ebe24249a2df60295d6528c288c6db1b64f448c353b17de8e83036a4
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Alice, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist37_C.dat
+    root: uploads
+    sha256: 3622dca47e30b3f444826707386255bd05a5100a295729a112aea8e4f10ad52b
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Alice, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Alice/Timetags/longdist/longdist37_H.txt
+    root: uploads
+    sha256: c2300a3bb5b79e2acd7e7e0c1296707acbd67b73535fb0bd57b55fec284042b7
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Alice, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist37_V.dat
+    root: uploads
+    sha256: 2f90b6de5be2ed086f36ca04cb5a69a1e36a21dfaec092aec5d1a4f866965d10
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: detection times, Bob, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist37_C.dat
+    root: uploads
+    sha256: 4c17c3992ed86078b4786e69ee2c927db4a80a01b85f7245326e1a32ce7f89df
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: setting and detector of each detection, Bob, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: 17_zenodo-quantum-foundations-data/Innsbruck_Bell-test_Weihs-1998_7185335/Bob/Timetags/longdist/longdist37_H.txt
+    root: uploads
+    sha256: 65065129ba9f4eb4d76259ab3f6c98ed32d386cf778e30d5b732fd7ecfbf803b
+    source: "Zenodo record 7185335 (time tags of the Innsbruck experiment), as uploaded by the owner; read directly: header of the run, Bob, run longdist37"
+    cite: "G. Weihs, T. Jennewein, C. Simon, H. Weinfurter, A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998), arXiv:quant-ph/9810080 (journal reference from memory, unchecked)"
+  - path: data/zenodo-quantum/weihs1998_analysis.yaml
+    sha256: d9c159d6a544555d0fe7b24bb08d28b39d4b3f3cdc47f46f2af684aa1965cc3c
+    source: "the coincidence window, typed from arXiv:quant-ph/9810080 p.3; checked by data/zenodo-quantum/check_typed_numbers.py"
+    cite: "Weihs et al., arXiv:quant-ph/9810080"
+  - path: data/quantum-foundations/bell_tests.yaml
+    sha256: 125196a81a8c9e7eff141b5d888d228de43244f0cc1fadf944e95d5a22d216ee
+    source: "the polarizer angles of the paper, typed from arXiv:quant-ph/9810080 p.4 (second session)"
+    cite: "Weihs et al., arXiv:quant-ph/9810080"
+theory_laden:
+  - "Fair sampling.  Five per cent of the photons are detected, and a pair is counted only when both stations have
+    a detection within 3 ns of each other.  The question, as the paper, takes the counted pairs to stand for all
+    pairs.  A local theory that rejects this (outcomes and detection both depending on the hidden variable and
+    the local setting; or the detection time depending on them, so that the window selects pairs) can exceed 2 on
+    the counted pairs and is not excluded by these data.  local-hidden-variables here answers for all pairs, 2,
+    and its failure is a failure of local realism with fair sampling."
+  - "The coincidence window.  The paper's 6 ns, read as 3 ns either side of the coincidence peak, whose position
+    is found for each run from the data (the two stations' clocks have an unknown offset of up to 17 ns).  S of
+    the four target runs falls by 0.05 to 0.07 as the half width goes from 2 ns to 20 ns (table in the README):
+    accidental pairs dilute the correlations.  Accidentals are not subtracted, as in the paper."
+  - "Which run is which configuration.  The headers of the runs say 'offset: off off', 'on off', 'off on', 'on on'
+    for longdist30 to 33 and again for 34 to 37, except that the header of longdist35 repeats 'off off' while its
+    correlations are those of 'on off'; it is taken as 'on off', the order of the first pass.  What an offset is
+    (both settings of that station turned by 22.5 degrees) is inferred from the paper's angles and the pattern
+    of the correlations, not documented in the record: with none or both, two of the four correlations are
+    near -0.95 and two near 0; with one, all four are near 0.7 in size and one has the opposite sign."
+  - "Which correlation carries the minus sign is fixed by the configuration (bit 0 at the station
+    without the offset paired with bit 1 at the station with it, as the angles require), not chosen from the data.
+    It is also the largest of the four possible placements in each run.  Which bit is which angle is inferred;
+    S does not depend on that labelling."
+  - "The source.  A theory is told one number about the source: the mean of the eight contrasts measured with
+    both stations along the same direction in the runs longdist30, 33, 34, 37 (0.946 +- 0.006), for both
+    directions alike.  In those runs the correlations that should vanish are up to 0.16: the settings are off
+    by a few degrees, which lowers the contrasts slightly and, at the optimum of S, the target hardly at all.
+    The paper says 'about 97 %'."
+  - "The two cases share the contrast given as input and are not independent."
+status_quo_note: >
+  Quantum mechanics gives 2 sqrt 2 times the contrast, 2.676, for both configurations; measured 2.706 +- 0.025
+  (offset at Bob, the paper's angles) and 2.674 +- 0.041 (offset at Alice).  A local theory gives at most 2.
