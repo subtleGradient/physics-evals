@@ -26,10 +26,22 @@ simple barrier models.
   (classical mechanics) has no alpha decay at these energies: it is out of scope, or it answers
   "never".
 - Gamow's tunnelling formula gets the 32 decades from the constants of nature and one nuclear radius.
-- An empirical straight line in Z/√Q (the Geiger–Nuttall law in its modern form) does about as well
-  with two fitted numbers. The eval shows what the derivation saves: one number, and the slope.
+- An empirical straight line in Z/√Q for all elements at once (a crude form of the Geiger–Nuttall
+  law) needs two fitted numbers and is a calibration row here.
 - Nothing here is good to the 4 % of the data. A pass would need the formation of the alpha particle
   inside the nucleus, which no row computes.
+
+**Who answers (first run, 2026-12-16, with probes; the builder expected both strict failures).**
+
+| row | what it is | fitted numbers | rms misfit on the dev split, log₁₀ | closeness, all / holdout | verdict |
+|---|---|---|---|---|---|
+| `status-quo` | Gamow's WKB tunnelling through the Coulomb barrier | 1 radius (and the scatter it leaves, stated as its ±) | 0.36 (a factor 2.3) | 54 % / 46 % | FAIL |
+| `geiger-nuttall-law` | one straight line in Z/√Q, built here | 2 | 2.5 (a factor 300) | 26 % / 25 % | FAIL |
+
+Both are flagged in-sample: their numbers were fitted on the dev split of this eval. The strict χ² of
+both is about 3 × 10⁸ per degree of freedom and is set by the few half-lives known to parts in 10⁴;
+it does not rank the two rows. The median χ² per nuclide does (250 against 20 000), and so does
+closeness. The status quo is worse on the holdout (46 %) than on the dev split (58 %).
 
 **Weaknesses.** Every row fails the strict test, so the eval ranks by closeness only. Q is an input
 measured to a precision that matters. The year is nominal.
