@@ -1,0 +1,188 @@
+# Ledger of predictions: asymmetric-tensor-fork, third session
+
+Written by Claude (context fork2) on 2026-12-15, 19:40–20:05 PST, **before** opening the README, the data or
+the targets of any eval added in this session. What I had seen when I wrote it: the names of the new eval
+directories (a listing of `evals/*/`), the lead's list of subjects, the fork's own files, and the
+collaborator's manuscripts. What I could not un-know: the textbook outcome of every famous experiment below.
+So "prediction" here means: *what the kept postulates imply, worked out and written down before the fork is
+run on the eval and before I know how the eval scores it.* Where I knew the historical outcome, the entry says
+so. An entry that I expect to fail says so.
+
+The reviewer reads this file before the fork is run. Any later change to a formula, to a0, to the 1/(1+z),
+or to an answer below is recorded at the end under "Changes made after seeing data", with the time and the
+reason. The out-of-sample lensing result of the last session stands as recorded in the README.
+
+Permalink bases as in the README: P = Preprint, C = Cheat Sheet, CLE = CLE Preprint (commit 1e07bee).
+
+## What the fork keeps (K1–K6), and three statements it was already using without naming them
+
+K1–K6 are in the README. Three more statements of the author are already in use, or are needed to say
+anything about the new packs. I name them now so that they cannot be slipped in later as "derived":
+
+| | statement | the author's words | status in the fork |
+|---|---|---|---|
+| K7 | The electron is a defect whose core circulates at c on the radius r_c = ħ/(m c): core frequency Ω = m c²/ħ, canonical action J = ħ, of which half is the core's own spin, S = ħ/2; its magnetic moment is μ_B = eħ/2m, times (1 + α/2π). | P#L1122; C#L3013–L3048; C#L3953–L3957 | **kept, stated by the author, asserted** (the factor ½ is the author's "Cauchy–Stokes split", an argument, not a calculation I can check; the α/2π is Schwinger's number). Already used by F5. |
+| Q0 | A wave train emitted or absorbed in one transition of a defect carries the energy ħω (the Planck–Einstein relation; Bohr's frequency condition). | C#L3349 ("By the Planck–Einstein relation…"); implicit wherever K6's levels are compared with spectral lines | **postulated; it is Planck's, Einstein's and Bohr's, not the fork's.** K1 alone (a continuous wave) does not give it. Every cell that passes through Q0 plus conservation laws is the old quantum theory's cell and is marked so. |
+| R | The null result of K3 (motion through the medium is undetectable) holds for every law of the medium, not only for rods, clocks and light: the laws keep their form under the Lorentz transformation built from the author's two factors (L = L0 α_s, dτ = α_s dt) and the isotropy of c. | P#L2240 states the null for interferometry; P#L1429–L1438 the two factors; the extension to all laws is **mine** | **postulated; it is the relativity principle of Lorentz, Poincaré and Einstein.** Everything that follows from R is special relativity's, and the cells equal the status quo's. |
+
+With these, one chain gives electrodynamics, and I write it once:
+
+**The electromagnetic chain (E).** (i) K6: two unit defects at rest attract or repel with F = αħc/r²
+(C#L4459). (ii) K1: the antisymmetric part obeys ∂_μA^{μi} = 0 and ∂_[μ A_νλ] = 0 in vacuum (P#L1849–L1876),
+which are the source-free Maxwell equations, linear in weak fields, with wave speed c. (iii) R. Then the field
+of a moving defect is the Lorentz-transformed Coulomb field, and the force on a second moving defect is
+e(E + v × B): the Maxwell–Lorentz theory with e²/4πε0 = αħc. This is the textbook argument that magnetism is
+the relativistic correction to Coulomb's law. **It is not the fork's discovery and the result is
+Maxwell's and Lorentz's**; every cell it fills is identical to `classical-electrodynamics` or the status
+quo and does not count as what the fork adds. The fork's own code computes it (from its own admittance
+function and its own force law), so the cells are "own code, identical to another row's".
+What the manuscripts add beyond Maxwell (a non-linearity at the Schwinger limit, P#9.5) is not tested by any
+eval I know of.
+
+## The uncomfortable four, first
+
+### 1. Bell tests, GHZ, Leggett
+
+What the author says (P#L2267): Bell's inequality assumes one joint probability space for runs with
+different settings; in the medium the polarizers are boundary conditions of one continuous loop, the
+probability space depends on both settings (Λ_ab ≠ Λ_ab'), statistical independence fails, and the
+correlation is a sesquilinear product E(a,b) ∝ v_A† Û v_B. He prints no number for S.
+
+What K1 implies, and it is not what he says. K1 gives one hyperbolic wave operator with one speed c: a change
+of a boundary at B cannot alter anything at A, or at the source, sooner than the distance divided by c.
+P#13.3 makes the outcome at a polarizer deterministic (θ → 0 or π). The author's argument therefore works
+only when both settings have been in place for longer than the light travel time (static polarizers: the
+locality loophole is open and the medium may "know" both settings). When the settings are chosen at
+space-like separation by sources independent of the pair, the medium is a local deterministic model with
+free settings, and Bell's theorem applies to it as to any other: **|S| ≤ 2 (CHSH), Clauser–Horne/Eberhard
+J ≤ 0, Mermin's three-particle M ≤ 2, and, because the medium's photons obey Malus's law at each polarizer
+(P#13.3), Leggett's inequality as well.** The only ways out are signals faster than c (K1 forbids them) or
+settings that are not free (superdeterminism); the fork takes neither, because neither yields a number.
+
+- Answer the fork gives: the bound. Where an eval wants a curve, the most favourable local model that P#13.3
+  suggests (a shared polarization direction λ, each side transmits when λ is within 45° of its axis) gives
+  the sawtooth E(Δ) = 1 − 4Δ/π for 0 ≤ Δ ≤ π/2, which reaches S = 2 exactly at the CHSH angles.
+- Same as: `local hidden variables` (any row of that name). Own code, identical to that row's.
+- Outcome known to me: the experiments since 1982 violate the bound; the loophole-free ones of 2015 violate it
+  with space-like separated random settings. **I expect the fork to FAIL every Bell, GHZ and Leggett eval that
+  uses switched settings, and I count that as a refutation of the fork's local medium as it stands**, not as a
+  gap to be papered over.
+- Kill condition: already met if the evals reproduce S > 2 with space-like separated settings. What would
+  rescue the author's argument instead: S falling to ≤ 2 when, and only when, the settings are switched
+  faster than L/c. Aspect (1982), Weihs (1998) and the 2015 experiments say it does not.
+- Stance recorded in theory.yaml: entanglement = local-hidden-variables, determinism = deterministic.
+
+### 2. The gyromagnetic factor (Einstein–de Haas, Barnett)
+
+K6 alone: a charge e of mass m circulating with angular momentum L has moment (e/2m)L, so magnetism carried
+by K6's orbits has **g′ = 1**. K7 (the author's electron): moment μ_B on a spin ħ/2, so magnetism carried by
+the cores has **g′ = 2(1 + α/2π) = 2.0023**. The fork has no theory of a ferromagnet and cannot say which
+carries the magnetization of iron; K6 even insists that every bound electron has orbital angular momentum
+(its ground level has L = ħ, not 0).
+
+- Answer the fork gives: g′ = 2 for a ferromagnet, on the **borrowed** assumption (solid-state physics, not
+  K1–K7) that the orbital circulation does not follow the field in a solid. With the assumption named, this is
+  the status quo's answer at lowest order. Without it the fork's range is 1 ≤ g′ ≤ 2.
+- Outcome known to me: measured g′ of iron and nickel is a little below 2 (about 1.9). If the eval's errors
+  are smaller than that gap the fork fails, because it has no calculation of the orbital admixture.
+- Kill condition: g′ outside [1, 2.003] for any material.
+
+### 3. Supernova light curves (time dilation in a static law)
+
+Is the redshift of K5 a clock-rate effect or an energy loss? The author answers it himself: the redshift is
+the product of a gravitational clock factor and a kinematic Doppler factor, and "the compound relativistic
+time-dilation factor" between source and observer is dτ/dt0 = 1/(1 + z) = 1 − v0/c (CLE#L169–L190,
+CLE#L525–L527). Every duration at the source is therefore seen stretched by exactly (1 + z): a light curve,
+a spectral ageing rate, a quasar's variability. **The fork predicts the stretch exponent b = 1 in
+w = (1 + z)^b**, the same as an expanding universe and unlike an energy-loss ("tired light") law, which
+gives b = 0. Stated by the author; own two lines of code; identical to the status quo's answer.
+
+- Outcome known to me: measured b is consistent with 1.
+- Kill condition: b different from 1 beyond the errors.
+- Note: the fork's row was described last session as "the same kind of universe as tired-light". On this
+  observable it is not: its redshift is a clock rate.
+
+### 4. The temperature of the background at redshift z
+
+Recorded last session: T(z) = T0 (a static homogeneous medium), FAIL at 53σ. I re-derived it under the other
+reading of CLE (a potential centred on the observer, sources in free fall at v0): Tolman's law gives the
+radiation a local temperature T0 γ at depth r, and an absorber moving at β = v0/c = z/(1+z) through it sees
+T0/(1 − β cos θ), whose mean over directions is T0 (1+z) ln(1+2z) / (2z) = T0 (1 + z²/3 − …): 1.10 T0 at
+z = 1, 1.21 T0 at z = 2, 1.30 T0 at z = 3. Under either reading the model is far from T0 (1 + z).
+**The answer stays T(z) = T0; nothing is changed.** Kill condition: met (the measured T(z) follows T0(1+z)).
+
+## The rest, subject by subject
+
+"Own" = computed by the fork's own code from K1–K7, Q0, R. "= X" = the number is identical to row X's and
+does not count as the fork's. "Known" = I knew the historical outcome when writing.
+
+### Electromagnetism
+
+| subject | what the postulates imply | status | kill condition |
+|---|---|---|---|
+| Speed of light from electrical units | The ratio of the electrostatic to the electromagnetic unit of charge is the c of R, which is the wave speed of K1: the ratio equals the speed of light. | chain E; own, = Maxwell. Known. | a ratio different from the measured speed of light beyond errors |
+| Michelson–Morley | null at every speed and orientation (already answered: K3) | asserted null by the author; = special relativity | a fringe shift |
+| Fizeau drag | speed of light in water moving at v: (c/n + v)/(1 + v/(n c)); drag coefficient 1 − 1/n² − (λ/n) dn/dλ. The index n is an input: the fork does not compute the refraction of water. | R (velocity addition); own, = special relativity. Known. | full drag (1) or none (0) |
+| Sagnac, Earth rotation | Δt = 4 A·Ω / c² for a loop of area A; light travels at c in the medium, which does not turn with the Earth (the frame dragging of F2 is 10⁻⁹ of the effect). | K1; own, = special relativity and = a stationary ether | a null (a medium that rotates with the laboratory) |
+| Kaufmann; cathode rays in crossed fields; magnetic rigidity | momentum m v/α_s(v) with the clock factor of K3, force e(E + v × B): the Lorentz–Einstein deflection curve, not Abraham's rigid electron and not Bucherer's. v = E/B in crossed fields; Bρ = p/e. e/m is an input. | chain E and R; own, = special relativity. Known: Kaufmann read his 1906 plates as favouring Abraham; the fork inherits whatever tension special relativity has there. | a deflection curve that follows Abraham's formula at the precision of Bucherer (1908) or Neumann (1914) |
+| Cyclotron resonance (devices) | f = e B α_s / (2π m): the same function as the line above | chain E and R; own, = classical electrodynamics | a resonance that does not scale as B/m |
+| Faraday rotation | Larmor's theorem for K6's circulating electrons: in a field B every orbit precesses at eB/2m, so the Verdet constant is V = (e / 2 m c) λ dn/dλ (H. Becquerel's formula), with the measured dispersion as input. It is the orbital (g′ = 1) value. | chain E with K6; own, = classical electron theory. Known: many substances need an empirical factor below 1 here. | V off Becquerel's formula by more than the errors: I expect that for some substances, and then the fork FAILS there |
+| Barnett, Einstein–de Haas | see (2) above | | |
+| Charge neutrality of matter | exactly zero: one α serves the electron–nucleus force of K6 with integer Z. An input of the model, not a result. | asserted null | a non-zero atomic charge |
+| Condenser discharge, coupled circuits, Tesla's oscillator (devices) | Quasi-static limit of chain E: ω² = 1/LC; the radiated wavelength is 2π c √(LC) with the c of K1; two coupled circuits have the two normal modes of the textbook. | chain E; = classical electrodynamics. If answered, marked same_physics_as status-quo. | — |
+| Hall effect in a metal, Drude metals, optical constants, triboelectricity (matter) | nothing: no theory of a solid | out of scope | |
+
+### Quantum
+
+| subject | what the postulates imply | status | kill condition |
+|---|---|---|---|
+| Photoelectric effect | K1 alone, a continuous wave: the stopping voltage would grow with intensity and there would be no threshold. **That fails.** With Q0: e V_stop = hν − W; slope h/e; W is an input. | Q0: postulated, Einstein's (1905). = status quo. Known. | a slope different from h/e |
+| Compton shift | K1 alone: Thomson scattering without a fixed shift; fails. With Q0, wave momentum ħω/c (K1) and R: Δλ = (h/m c)(1 − cos θ) = 2π r_c (1 − cos θ), where r_c is the core radius of K7. | Q0 and R: postulated; Compton's and Debye's (1923). Own code, = status quo. Known. | a shift that depends on the scatterer's material or on the primary wavelength |
+| Franck–Hertz | With Q0: the excitation potential is hν/e of the resonance line, if the line is given. The levels of mercury are outside K6 (one and two electrons only). | Q0; = Bohr. Out of scope if the eval asks for the level itself. | |
+| Matter waves: double slit with electrons, diffraction of molecules | K7 gives every defect an internal clock m c²/ħ. By R (de Broglie's 1924 argument) a clock moving at v is accompanied by a phase wave of wavelength h/(m v) α_s(v); co-moving cores add their phases, so a molecule of total mass M has h/(M v). K6's rule m v r = nħ is this wave closing on itself. Fringe period: λ L / d. The visibility, and why a single defect lands where the wave is strong (Born's rule), are **not** derived. | K7 and R: derived by de Broglie's argument (his, named); own code, = quantum mechanics. Known. | a fringe period that is not h/(M v) |
+| Delayed choice | The wave takes both paths in every run; what the last beam splitter does is decided when the wave arrives. Visibility as in wave optics; nothing retroactive. Anticorrelation of single quanta needs Q0. | = quantum mechanics for the visibilities | a dependence on when the choice is made |
+| Bell, GHZ, Leggett | see (1) | | |
+| Stern–Gerlach | P#13.3: a moment in a field gradient ends aligned or anti-aligned. K6: the ground level has orbital circulation ħ, moment μ_B. K7: the core has μ_B(1 + α/2π). A one-electron atom therefore has components at 0 (twice) and ±(2 + α/2π) μ_B: **three beams, the outer ones at twice the Bohr magneton.** For silver the fork has no levels; the same counting applies to its outer electron if K6's n = 1-like circulation is assumed. | own, and I expect it to **FAIL**: the measured pattern is two beams at ±1 μ_B with nothing in the middle. K6 has no state without orbital angular momentum; that is the gap. (With K6 alone and no core, the answer would be two beams at ±μ_B, the old quantum theory's accidental agreement; the fork cannot take that, because F5 already uses the core's moment.) | two beams at ±μ_B: already observed |
+| Zeeman effect, Landé g | Orbital circulation has g = 1 (Larmor), the core g = 2(1 + α/2π). With the align/anti-align rule the fork's g for a level is (L ± 2S(1+a)) / (L ± S). For J = L + S this equals Landé's value; for J < L + S it does not (²P½: 0 instead of 2/3), and for L = 0 K6 has no such state. | own; expected PASS on stretched levels only, **FAIL** overall | measured g of any level with J < L + S equal to Landé's: already observed |
+| Quantum Hall | The author's gauge statement (P, "U(1) Gauge Invariance": the phase h and the transverse slip shift together) makes the closure rule of K6 one on the canonical circulation: ∮(m v + e A)·dl = n h. A cyclotron orbit then encloses n flux quanta h/e, each state takes the area h/(eB), and ν filled levels give R_H = h/(ν e²) = μ0 c/(2 α ν): no dependence on the material. Why there are plateaus (localization), and fractional ν, are not derived. | semi-classical (Onsager's rule); own, = status quo for integer ν. Fractions: out of scope. Known. | a material-dependent plateau value; the fork says nothing about 1/3 |
+| Photon attenuation in matter | Low energy: Thomson's cross section (8π/3)(αħ/m c)² per electron from chain E. At energies near m c² the angular law needs Dirac's electron, which the fork lacks; photoabsorption edges need many-electron atoms. | out of scope unless the eval is the Thomson limit | |
+| Blackbody radiation, Stefan, Wien, radiation constants (thermal) | nothing: Q0 gives quanta but K1–K7 contain no statistical mechanics. With Boltzmann's statistics borrowed it would be Planck's 1900 derivation, whole. | out of scope | |
+
+### Mechanics and gravity
+
+| subject | what the postulates imply | status | kill condition |
+|---|---|---|---|
+| Kepler's third law | circular geodesics of K2's line element: Ω² = G M / r³ exactly in its coordinates; T² = 4π² a³/(G M) for the planets to 1 part in 10⁸; the excess of F1 is below 10⁻³⁰⁰ | own (geodesics of K2), = Newton and = general relativity | a³/T² not constant |
+| The Moon test | g at the Moon is g at the surface times (R/r)²: the weak field of K2 | own, = Newton | |
+| Cavendish, Boys | Newton's law between laboratory masses (K2, weak field; F1's excess is zero in the Earth's field). The balance gives G; the fork computes the Earth's density from the balance data as Newton does. | own, = Newton | a departure from the inverse square in the laboratory |
+| The value of G | an input of the fork | out of scope | |
+| White-dwarf mass–radius (cross) | needs the pressure of a degenerate electron gas: no statistics in K1–K7 | out of scope | |
+
+### Atoms, nuclei, particles, cosmology (new evals in old packs)
+
+| subject | what the postulates imply | status | kill condition |
+|---|---|---|---|
+| Muon anomaly | the same α/2π as for the electron (C calls it the lepton anomaly; it has no mass in it): a_μ = 0.0011614 ± (α/π)² | F5: Schwinger's term, asserted. Known: the measured a_μ is larger by about 4 parts in 10³ of a; **expected FAIL**. | a_μ − a_e ≠ 0 beyond (α/π)²: the measured difference is about 6 × 10⁻⁶, of the order of the stated uncertainty; the strict verdict fails |
+| X-ray K lines (Moseley) | K6 has one- and two-electron closures only. The K-α energy needs a rule for how the inner electrons screen the L shell, which K6 does not give. With Moseley's screening of one unit it would be (3/4) Ry (Z − 1)², which is Bohr's, not the fork's. The doublet splitting needs an interval within a shell. | out of scope (I will not add a screening rule tonight to pass it) | |
+| Proton and deuteron radius, muonic Lamb shift | nothing: no statement on nuclear size or on intervals within a shell. (The muonic gross levels would follow from K6 with F4.) | out of scope | |
+| Gamma lines, gamma spectra | nothing (no nuclear sector in the fork) | out of scope | |
+| Colour factors, glueballs, jets | nothing (no colour charge) | out of scope | |
+| Muon lifetime | nothing (no weak interaction; the author's use of G_F as an area is not a rate) | out of scope | |
+| Supernova time dilation | see (3): b = 1 | stated by the author | b ≠ 1 |
+| Graviton mass, inverse-square law at short range | K1: one massless wave operator; F1's excess vanishes faster than any power above a0. No Yukawa term at any range. | own, = general relativity | a Yukawa deviation |
+
+## What I expect the table to look like, before the run
+
+- Expected to pass with the fork's own code, identical to another row: light speed from units, Fizeau, Sagnac,
+  Michelson–Morley, the cathode-ray evals, cyclotron resonance, Kepler, the Moon test, Cavendish, supernova
+  time dilation, matter-wave fringe periods, Compton and the photoelectric slope (through Q0), the integer
+  quantum Hall value.
+- Expected to fail: every Bell-type eval; Stern–Gerlach; the Landé g-factors; the muon anomaly; possibly
+  Barnett and Faraday rotation, depending on the eval's errors; the background temperature (as before).
+- Nothing in this ledger is a prediction that differs from the status quo **and** that I expect to pass.
+  The fork's distinctive statements in the new packs (a local medium, orbits without an s-state) are the
+  ones that fail.
+
+## Changes made after seeing data
+
+(none yet)
