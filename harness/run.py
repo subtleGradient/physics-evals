@@ -212,6 +212,9 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
         result.update({"implemented": False, "sandboxed": None, "probes": {}, "requests": 0, "theory_seconds": 0.0})
     else:
         result["implemented"] = True
+        if manifest.get("libraries"):
+            # An off-the-shelf code the row runs as it ships (manifest key 'libraries'): named on every cell it answers.
+            result["libraries"] = [str(item.get("name")) if isinstance(item, dict) else str(item) for item in manifest["libraries"]]
         result["status_declared"] = declared["status"]
         if declared.get("approximation"):
             # The theory's implementer says this answer is a stand-in for the real calculation.
@@ -374,4 +377,4 @@ def flags_of(result, evaluation):
         flags.append("circular")
     if result.get("in_sample"):
         flags.append("restated" if result["in_sample"]["restated"] else "in-sample")
-    return flags + (["approximate"] if result.get("approximation") else []) + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])]
+    return flags + (["approximate"] if result.get("approximation") else []) + (["implied"] if result.get("implied") else []) + [f"borrows:{other}" for other in result.get("borrows", [])] + [f"library:{name}" for name in result.get("libraries", [])]
