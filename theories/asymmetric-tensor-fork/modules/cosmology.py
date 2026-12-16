@@ -148,3 +148,20 @@ def dark_energy_density(inputs, ctx):
     what he prints either.  A first version answered zero and took a FAIL; withdrawn on review (LEDGER.md, L9).
     His number is reported in the README, as his."""
     raise Abstain("the fork's expansion law does not accelerate: the dimming of supernovae is its optical path, so it has no density of empty space to report; the author's manuscripts print Lambda = 2/R_h0^2 (Omega_Lambda = 2/3), which the fork does not use")
+
+
+@observable("galaxy.surface_brightness_dimming")
+def surface_brightness_dimming(inputs, ctx):
+    """Bolometric surface brightness is flux over solid angle, SB ~ d_A^2 / d_L^2.  The fork has d_L = (1 + z) r_opt (the
+    author's, kept) and, for transverse sizes, the comoving distance r_true (departure F6), so d_A = r_true / (1 + z) in
+    the coasting expansion: SB ~ (1 + z)^-4 (r_true / r_opt)^2.  The effective exponent between two redshifts is
+    therefore above Tolman's 4.  This is the fork's own departure from Etherington's reciprocity, the price of using
+    two distances (README, "What fails"); with the author's printed D_M = r_opt the exponent would be exactly 4.
+    Predicted in LEDGER.md (addendum 3) before the eval was opened."""
+    def optical_over_true(z):
+        z = np.maximum(np.asarray(z, dtype=float), 1e-9)          # the ratio tends to one at z = 0
+        return r_opt(z) / r_true(z)
+
+    low, high = (np.asarray(inputs[key], dtype=float) for key in ("z_low", "z_high"))
+    excess = np.log(optical_over_true(high) / optical_over_true(low))
+    return {"sb_dimming_exponent": 4 + 2 * excess / np.log((1 + high) / (1 + low))}

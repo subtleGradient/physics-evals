@@ -68,3 +68,14 @@ observables:
       abstains: the fork's law does not accelerate and has no density of empty space to report.  The author prints
       Lambda = 2/R_h0^2 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4515-L4530), two thirds of the critical density; reported in the README as his, not
       used and not scored.  A first answer of zero was withdrawn on review (LEDGER.md, L9).
+  galaxy.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from:
+      - "d_L = (1 + z) r_opt (the author's, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474)"
+      - "departure F6: transverse sizes at the comoving distance r_true; d_A = r_true/(1 + z) in the coasting expansion"
+    note: >
+      n = 4 + 2 ln[(r_opt/r_true)_high/(r_opt/r_true)_low]/ln[(1+z_high)/(1+z_low)], above 4.  The fork's own
+      departure from Etherington's reciprocity; the author's printed D_M = r_opt would give exactly 4.  LEDGER.md,
+      addendum 3.

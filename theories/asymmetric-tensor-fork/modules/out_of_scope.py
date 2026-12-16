@@ -58,6 +58,12 @@ REASONS = {
     **{name: NO_MATTER for name in (
         "fluid.sound_speed", "optics.index_from_absorption", "optics.metal_index_extrapolation", "phase.coexistence_slope",
         "superfluid.vortex_dipole", "triboelectric.charge_density", "viscoelastic.shear_loss_peak")},
+    "planet.flattening_from_rotation": NEWTON,
+    "brownian.charge_per_mol": NO_MATTER,
+    "heat.mechanical_equivalent_from_gas": NO_MATTER,
+    "phase.vapour_specific_heat": NO_MATTER,
+    "decay.proton_partial_rate": "no statement: the stability of a defect is asserted in the manuscripts and no decay channel is named",
+    "matter.spontaneous_radiation": "no statement: the fork has no noise term that shakes charges, and has not shown that the viscous medium of the Preprint's Sec. 9.9 has none",
     "atom.k_alpha_xray": "K6 has one- and two-electron closures only; a K line needs a rule for how inner electrons screen the L shell (with Moseley's screening it would be Bohr's formula, not the fork's), and the doublet needs an interval within a shell",
 }
 

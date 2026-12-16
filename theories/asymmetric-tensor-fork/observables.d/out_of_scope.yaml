@@ -55,3 +55,9 @@ observables:
   superfluid.vortex_dipole: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   triboelectric.charge_density: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   viscoelastic.shear_loss_peak: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  planet.flattening_from_rotation: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  brownian.charge_per_mol: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  heat.mechanical_equivalent_from_gas: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  phase.vapour_specific_heat: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  decay.proton_partial_rate: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  matter.spontaneous_radiation: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
