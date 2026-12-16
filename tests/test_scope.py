@@ -83,8 +83,7 @@ class ScopeOnTheBoard(unittest.TestCase):
         self.assertEqual(scoreboard.cell_text(results[("newton", "gravity/solar-light-deflection")]), "abstain")
 
     def test_without_a_declaration_the_packs_answered_are_the_scope(self):
-        manifest = theory_module.load_manifest("newton")
-        self.assertNotIn("scope", manifest)
+        manifest = {key: value for key, value in theory_module.load_manifest("newton").items() if key != "scope"}
         results = self.results_for("newton")
         scope = scoreboard.apply_scope("newton", manifest, results, EVALS, OBSERVABLES)
         self.assertFalse(scope["declared"])
