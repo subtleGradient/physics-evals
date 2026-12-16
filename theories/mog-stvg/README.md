@@ -63,7 +63,11 @@ galaxies with SPARC; the SPARC cells are therefore not clean out-of-sample tests
   eval offers calibration data (sparc-outer-from-inner) one scale per galaxy is fitted here too, and the row
   still fails.  Refitting M0 and r0 on the dev split (derivations/fit_m0_r0.py) gives 8.14e11 Msun and 17.6 kpc
   and chi2/n 8.9; the dwarf values of Eq. (60) used for every galaxy give 11.7.  The source does not say which
-  galaxies count as dwarfs, so Eq. (59) is used for all.
+  galaxies count as dwarfs, so Eq. (59) is used for all.  The reviewer (audit-rows-b, digest of 2026-12-15;
+  his numbers, not re-run by us) took for each galaxy whichever printed pair, Eq. (59) or Eq. (60), fits it
+  better, which is an upper bound on what any rule for choosing dwarfs could gain: the median chi2/n is then
+  4.13 on galaxies/sparc-rotation-curves against the board's 4.81, and 3.20 on galaxies/sparc-outer-from-inner
+  against 4.26.  No cell was changed: the verdicts do not hinge on the missing dwarf rule.
 - **GW170817.**  The source does not mention the speed of gravitational waves.  Boran et al. 2017 (on this
   machine) list STVG among the "dark matter emulators" that the event falsifies.  That argument needs
   gravitational waves to follow a different metric from light; the 2005 action has a single metric, photons do
