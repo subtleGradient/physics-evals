@@ -11,6 +11,9 @@ A pack enters the means only when it has at least three counted evals; until the
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [radiation-constants-to-electron-charge](radiation-constants-to-electron-charge/README.md) | `radiation.elementary_charge_from_constants` | the Stefan-Boltzmann and displacement constants as printed by Planck (1913), against Millikan's oil-drop charge (1924) | 1 | yes; errors from the printed replicates (1.4 %); the answer was known (cells `selected`) |
+| [hist-latent-heat-steam](hist-latent-heat-steam/README.md) | `phase.coexistence_slope` (shared with `matter/water-clausius-clapeyron`) | steam at 100 °C: Regnault's slope of the vapour pressure against his heat of vaporization, Joule's equivalent and the steam volumes of Wüllner and Hirn, as printed in Planck's *Treatise on Thermodynamics* §§ 175, 181 | 1 | no: the verdict turns on which calorie Regnault's heat is in, which the book does not say (1.4 σ with Planck's choice, 4.0 σ with the other printed equivalent) |
+| [hist-steam-specific-heat](hist-steam-specific-heat/README.md) | `phase.vapour_specific_heat` | the specific heat of steam from the second law and measurements on the boiling curve against Regnault's direct value, § 181 | 1 | no: the error (10 %) is our reading of the significant digits of one printed number |
+| [hist-mechanical-equivalent](hist-mechanical-equivalent/README.md) | `heat.mechanical_equivalent_from_gas` | Mayer's method on air (specific heat, velocity of sound) against Joule's friction experiments, §§ 61, 84-89 | 1 | no: no printed error or replicate; the error is the rounding of the printed digits only, a floor |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed from books are in
 `data/hist-*/`, each with the string as printed, and each directory has a `check_typed_numbers.py`.
@@ -40,8 +43,8 @@ they give another number, not because they are weak.
 - **Joule's mechanical equivalent of heat, Boyle's table, Regnault's gases.** None of the uploaded books
   prints the tables.
 - **Three worked comparisons in Planck's *Treatise on Thermodynamics*** (on this machine, typeset) were
-  found and not built for lack of time; each is one case with rounded inputs and no printed error, so each
-  would be shown and not counted: Mayer's mechanical equivalent of heat from the specific heat of air and
+  found in the first pass and built in the second (the three `hist-*` evals above, none of them counted);
+  the first pass described them so: Mayer's mechanical equivalent of heat from the specific heat of air and
   the velocity of sound (§§ 87-89) against Joule's (§ 61); the latent heat of steam at 100 °C from
   Regnault's vapour-pressure slope and Wüllner's volume (§ 175: 535 against 536 cal, which the existing
   observable `phase.coexistence_slope` could take as it stands); the specific heat of steam from the

@@ -8,6 +8,14 @@ observable: phase.coexistence_slope
 era: electric
 era_note: "Clapeyron 1834 and Clausius 1850 on Regnault's steam measurements of the 1840s; the heat is measured in calories and enters through Joule's equivalent (1843-50)"
 selected_for: [status-quo]
+counts: false
+counts_note: >
+  Shown, not counted (reviewer audit-3, 20:23 PST, before any README carried a result).  The verdict turns on a
+  choice that the error model does not contain: the book prints Joule's equivalent for two calories (419e5 and
+  422e5 erg) and does not say in which Regnault's 536 is given.  With 419e5, Planck's choice and the one scored,
+  the status quo is 1.4 standard deviations from the target; with 422e5 it would be 4.0.  Taking the mean of the
+  two with half their difference as a systematic (the eval's own rule for a quantity printed twice) would give
+  1.7, but that rule was proposed after the status quo had been run once, so it is reported and not adopted.
 inputs:
   temperature_k: thermodynamic temperature of the coexisting phases, K
   latent_heat_j_kg: "heat absorbed per kilogram going from liquid to vapour at that temperature and its saturation pressure, J/kg (here measured with a calorimeter in calories and converted with Joule's mechanical equivalent)"

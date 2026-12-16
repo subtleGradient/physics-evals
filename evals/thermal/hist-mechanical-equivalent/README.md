@@ -39,6 +39,16 @@ the velocity of sound, which the book does not give. A verdict under it says whe
 consistent to their last digit, not whether thermodynamics is right. The rule was not loosened to make the
 status quo pass; see the results below when they are added.
 
+## Results (2026-12-15)
+
+The status quo (perfect gas, adiabatic sound, first law) gives a ratio of specific heats of 1.4145 from the
+sound and 412.1 × 10⁵ erg per calorie, against Joule's 419 × 10⁵ ± 1.9 × 10⁵: 1.7 % low, 3.6 standard
+deviations of the rounding-only error, TENSION. The ratio that Joule's equivalent and the calorimetry give
+is 1.4045; the two agree to the two decimals Planck prints and differ by 0.7 % beyond them, and the lever
+arm of 2.4 turns that into 1.7 %. An error of half a per cent in the velocity of sound, or of one per cent in
+the specific heat of air, would account for it; the book gives neither. The verdict is left as it fell and
+the eval is not counted.
+
 ## Who is favoured by its existing
 
 Nobody clearly. It is the historical argument for the first law, added by someone who knew that Planck calls

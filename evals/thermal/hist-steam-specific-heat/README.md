@@ -38,6 +38,13 @@ Regnault and Hirn.
 **Shown, not counted.** The error is not from replicates or a stated error: it is our reading of how many
 digits of one number are significant. Read to the unit it would be 0.008.
 
+## Results (2026-12-15)
+
+The status quo computes Planck's equation (115) from the inputs: 0.455 cal/g per degree against 0.48 ± 0.051,
+0.5 standard deviations, PASS. With Hirn's steam volume alone (Planck's choice) it is 0.459. Had "1740" been
+read to the unit, the error would be 0.008 and the distance 3 standard deviations: the verdict would hang on
+that reading, which is why the eval is not counted.
+
 ## Who is favoured by its existing
 
 Thermodynamics and the status quo. The author knew the outcome (0.47 against 0.48 is printed in the book).
@@ -45,6 +52,10 @@ The book also prints what the perfect-gas shortcut gives, 0.32, "a value conside
 that is an approximation inside the same theory, not a rival, and it is not a row.
 
 ## Known weaknesses
+
+- With one number known to 10 % and a prior of four decades, a blind draw from the prior is within three
+  standard deviations about 7 % of the time (ln(0.633/0.327)/ln 10⁴); in the first run of all rows the noise
+  row drew such a number (2.3 σ). Another reason the eval is not counted.
 
 - One case. With an error of 10 % it excludes little: the perfect-gas shortcut (0.32) is 3.1 standard
   deviations away.

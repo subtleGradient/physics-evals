@@ -36,8 +36,30 @@ Planck computes the other way round: the heat from the slope, 535 against Regnau
   (step/√12): the slope 0.11 %, the heat 0.05 %, Joule's equivalent 0.07 %, the temperature 0.08 %.
 - In quadrature on the slope, each with the first power: 0.28 %, 10 Pa/K.
 
-The eval is counted: the largest term comes from two determinations printed in the source, the rest from the
-printed digits, by a rule fixed beforehand.
+**Shown, not counted** (changed at 20:23 PST on the night it was built, on the independent reviewer's finding,
+before any result was written here; the first commit called it counted). The verdict turns on a choice that
+the error model does not contain, the calorie (next section and Known weaknesses).
+
+## Results (2026-12-15), and how they hang on the calorie
+
+The status quo predicts L/(T Δv). The first line is the scored one; the other two are not scored.
+
+| Joule's equivalent taken for Regnault's calorie | predicted slope, Pa/K | target | distance |
+|---|---|---|---|
+| 419 × 10⁵ erg (laboratory calorie; Planck's choice in § 175; **scored**) | 3642.0 | 3627.8 ± 10.1 | 1.4 σ, PASS |
+| 422 × 10⁵ erg (zero calorie; the other value the book prints) | 3668.1 | 3627.8 ± 10.1 | 4.0 σ, TENSION |
+| mean of the two, half their difference (0.36 %) added as a systematic | 3655.1 | 3627.8 ± 16.4 | 1.7 σ, PASS |
+
+The third line applies the eval's own rule for a quantity printed twice to the equivalent. It was proposed by
+the reviewer after the status quo had been run once under the first line, so it is shown and not adopted: an
+error model is not changed after a theory has been run.
+
+First run of all rows (20:24 PST): status-quo 1.4 σ; `thermodynamics` and `_patchwork` the same number
+(borrowed from the status quo); `lib-coolprop` and `lib-iapws` 2.4 σ, PASS (they answer from their own
+modern equation of state of water, not from Regnault's heat); every other row out of scope.
+
+Every row that answers `phase.coexistence_slope` for `matter/water-clausius-clapeyron` (other data: a
+modern table) answers this eval with the same code, and rows that borrow that observable borrow it here too.
 
 ## Who is favoured by its existing
 
