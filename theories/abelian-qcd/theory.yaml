@@ -33,5 +33,14 @@ observables:
     note: >
       identical to the status quo's answer: with one radiated gluon the colour factor is an overall constant and
       the matrix element is the same.  Three-jet events cannot tell this theory from QCD.
+  qcd.colour_factors:
+    status: derived
+    module: modules/jets.py
+    borrows: status-quo
+    from: ["one generator, the unit matrix on the quark colours"]
+    note: >
+      C_F = 1, C_A = 0 (nothing to commute with), T_F = number of colours; computed by the status quo's routine
+      for Casimirs (borrowed) from this theory's generator.  In the normalization T_F = 1/2 that OPAL's fit
+      uses, C_F = 1/6.
 references:
   - "ALEPH Collaboration, Phys. Lett. B 284 (1992) 151 (HEPData ins333127); DELPHI Collaboration, Phys. Lett. B 255 (1991) 466 (HEPData ins301659): four-jet events against the abelian model"

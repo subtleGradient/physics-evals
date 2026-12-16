@@ -42,3 +42,15 @@ def three_jet_energy_sharing(inputs, ctx):
     # centre-of-mass energy does not enter.
     values = np.array([mean_cos_ek(float(x1), GLUON_SPIN) for x1 in np.atleast_1d(inputs["x1_mean"])])
     return {"mean_cos_ek": values}, {"sigma": {"mean_cos_ek": truncation(ctx) * values}}
+
+
+def colour_factor_answers(c_f, c_a, t_f, wanted):
+    every = {"ca_over_cf": c_a / c_f, "tf_over_cf": t_f / c_f, "ca_over_2tf": c_a / (2 * t_f), "cf_over_2tf": c_f / (2 * t_f)}
+    return {name: every[name] for name in wanted}
+
+
+@observable("qcd.colour_factors")
+def colour_factor_ratios(inputs, ctx):
+    """SU(n) with the quarks in the fundamental representation, n the number of quark colours."""
+    c_f, c_a, t_f = qcd_tree.casimirs(qcd_tree.su_n_generators(int(inputs["quark_colours"])))
+    return colour_factor_answers(c_f, c_a, t_f, ctx.outputs)

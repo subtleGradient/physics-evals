@@ -9,6 +9,13 @@ that reads it and is verified by `./pe selftest`.
 | file here | copied from | used by |
 |---|---|---|
 | ins315954_L3_1991_Table-1.json | 03_.../ins315954_L3_1991_A-Test-of-QCD-based-on-three-jet-events-from/001_Table-1.json | particle/three-jet-angular |
+| ins301659_DELPHI_1991_Table-1.json | 03_.../ins301659_DELPHI_1991_Experimental-study-of-the-triple-gluon-vertex/001_Table-1.json | particle/colour-factors |
+| ins333127_ALEPH_1992_Table-1.json | 03_.../ins333127_ALEPH_1992_Evidence-for-the-triple-gluon-vertex-from-mea/001_Table-1.json | particle/colour-factors |
+| ins440051_ALEPH_1997_Table-1.json | 03_.../ins440051_ALEPH_1997_A-measurement-of-the-QCD-colour-factors-and-a/001_Table-1.json | particle/colour-factors |
+| ins552446_OPAL_2001_Table-1.json | 03_.../ins552446_OPAL_2001_A-simultaneous-measurement-of-the-QCD-colour/001_Table-1.json | particle/colour-factors |
+| ins552446_OPAL_2001_record.json | same directory, record.json (its abstract gives +-0.13 where the table gives +-0.25 for the statistical error of C_F) | documentation only |
+| ins263579_JADE_1988_Table-2.json | 03_.../ins263579_JADE_1988_Experimental-Investigation-of-the-Energy-Depe/002_Table-2.json | particle/three-jet-rate-running |
+| ins283783_OPAL_1990_Table-1.json | 03_.../ins283783_OPAL_1990_A-Study-of-Jet-Production-Rates-and-a-Test-of/001_Table-1.json | particle/three-jet-rate-running |
 | ins315954_L3_1991_record.json | same directory, record.json (abstract, journal reference, table captions) | documentation only |
 
 Not used, and why:

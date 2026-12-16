@@ -1,0 +1,83 @@
+id: particle/colour-factors
+title: "Do gluons carry colour?  The colour factors from four-jet events at the Z (DELPHI, ALEPH, OPAL)"
+question: >
+  Quarks come in three colours.  When a Z decays into four jets, three kinds of process contribute: a quark
+  radiates two quanta; a radiated quantum splits into two quanta; a radiated quantum splits into a quark
+  pair.  Their weights are three constants of the group that acts on colour (C_F, C_A, T_F).  What are the
+  ratios of those constants?
+observable: qcd.colour_factors
+inputs:
+  quark_colours: number of colours of a quark (3, from the rate of e+ e- annihilation into hadrons)
+  analysis: 'a label, the publication whose fit is asked for ("delphi-1991", "aleph-1992", "aleph-1997", "opal-2001"); the group constants do not depend on it'
+outputs:
+  ca_over_cf:
+    unit: "1"
+    meaning: C_A / C_F, the strength of gluon radiation off a gluon relative to gluon radiation off a quark
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+  tf_over_cf:
+    unit: "1"
+    meaning: T_F / C_F, the strength of the splitting of a gluon into one flavour of quark pair relative to gluon radiation off a quark
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+  ca_over_2tf:
+    unit: "1"
+    meaning: "C_A / (2 T_F): what OPAL quote as C_A, in the normalization T_F = 1/2 of their fit"
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+  cf_over_2tf:
+    unit: "1"
+    meaning: "C_F / (2 T_F): what OPAL quote as C_F, same normalization"
+    prior: {kind: uniform, lo: 0.0, hi: 6.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published statistical and systematic errors in quadrature.  The two numbers of one publication are taken
+    as uncorrelated: the records give no correlation (the fits have one, see theory_laden).  Fixed before any
+    theory was run.
+holdout_fraction: 0.0
+split_note: eight numbers from four publications; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe: the one input is an integer.  Three off-grid questions (2, 4 and 5 colours) are asked and
+  not scored.  Guarded by the answer scan (./pe scan) and by reading the theory's source: the status quo
+  computes its answer from generators it constructs.
+data:
+  - path: data/hepdata-qcd-jets/ins301659_DELPHI_1991_Table-1.json
+    sha256: de623d99835d8e977bcde50b95ca953b6333d7ebc42c4e1b058e6f5755689b10
+    source: "HEPData record ins301659, Table 1; byte-identical to the file under ~/Uploads/03_hepdata-gluons-jets-alphas"
+    cite: "DELPHI Collaboration (P. Abreu et al.), Experimental study of the triple-gluon vertex, Phys. Lett. B 255 (1991) 466, p. 474"
+  - path: data/hepdata-qcd-jets/ins333127_ALEPH_1992_Table-1.json
+    sha256: 1194ce23a800b3b79d6b61cfeba83e48a1da32ba6635e0c39c0cdfa2be280531
+    source: "HEPData record ins333127, Table 1; same"
+    cite: "ALEPH Collaboration, Evidence for the triple-gluon vertex from measurements of the QCD colour factors in Z decay into four jets, Phys. Lett. B 284 (1992) 151, p. 161"
+  - path: data/hepdata-qcd-jets/ins440051_ALEPH_1997_Table-1.json
+    sha256: cda38e61e98f34b2f0181b563f7957ac06ba895fbb16e9f8117e467ce28ef089
+    source: "HEPData record ins440051, Table 1 (fit A); same"
+    cite: "ALEPH Collaboration, A measurement of the QCD colour factors and a limit on the light gluino, Z. Phys. C 76 (1997) 1, p. 11"
+  - path: data/hepdata-qcd-jets/ins552446_OPAL_2001_Table-1.json
+    sha256: 6dce58fb20cd7b225be7b754c465e8cca52998eaa475fa00c31f32de73dd452d
+    source: "HEPData record ins552446, Table 1; same"
+    cite: "OPAL Collaboration (G. Abbiendi et al.), A simultaneous measurement of the QCD colour factors and the strong coupling, Eur. Phys. J. C 20 (2001) 601, arXiv:hep-ex/0101044"
+theory_laden:
+  - "Nobody measures a colour factor.  Each number is a parameter of a gauge theory's four-parton matrix elements
+    (lowest order for DELPHI and ALEPH 1992, with the two-jet rate for ALEPH 1997, next-to-leading order for OPAL)
+    fitted to measured angular distributions of four-jet events.  The eval asks: does your theory supply the
+    parameters that a gauge theory with spin-1 gluons needs?  A theory that is not a gauge theory of quarks and
+    vector gluons can only be tested on the distributions themselves (particle/four-jet-angles)."
+  - "The decomposition into three classes assumes spin-1/2 quarks, spin-1 gluons and a gauge-invariant coupling;
+    the angular shape of each class is computed with QCD's Feynman rules and only the weights are left free."
+  - "Jets are corrected to partons with hadronization models tuned to QCD; the quoted systematic errors include
+    the spread between models."
+  - "C_A and C_F alone depend on how the generators are normalized.  OPAL fix T_F = 1/2 and five flavours; the
+    eval therefore asks for C_A/(2 T_F) and C_F/(2 T_F) in that case, which any normalization gives alike."
+  - "ALEPH 1997 fit the product n_f T_F / C_F and quote T_F / C_F for the flavour number of the record (5.67,
+    an effective number that the record does not explain); the eval takes T_F / C_F as printed."
+  - "The record of OPAL 2001 gives +-0.25 for the statistical error of C_F; the abstract in the same record gives
+    +-0.13.  The table is used as it stands (the larger error)."
+  - "The two numbers of one fit are correlated (in ALEPH 1992 strongly); the records do not give the
+    correlation and the eval treats them as independent."
+status_quo_note: >
+  QCD is the gauge theory of SU(3) with quarks in the fundamental representation: C_F = 4/3, C_A = 3,
+  T_F = 1/2, so C_A/C_F = 9/4 and T_F/C_F = 3/8.  These are pure group theory once the group is postulated;
+  the status quo computes them from the Gell-Mann matrices it constructs.
+selected_for: [status-quo, abelian-qcd]
+era: modern
+era_note: "the three-gluon vertex was established with four-jet events at LEP in 1990-92"

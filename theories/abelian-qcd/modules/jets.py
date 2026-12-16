@@ -18,12 +18,18 @@ COLOURS = 3
 GLUON_SPIN = 1
 
 
-def generators():
-    return np.array([np.eye(COLOURS, dtype=complex)])
+def generators(colours=COLOURS):
+    return np.array([np.eye(colours, dtype=complex)])
 
 
-def colour_factors():
-    return tree.casimirs(generators())
+def colour_factors(colours=COLOURS):
+    return tree.casimirs(generators(colours))
+
+
+@observable("qcd.colour_factors")
+def colour_factor_ratios(inputs, ctx):
+    c_f, c_a, t_f = colour_factors(int(inputs["quark_colours"]))
+    return machinery.colour_factor_answers(c_f, c_a, t_f, ctx.outputs)
 
 
 @observable("jets.three_jet_energy_sharing")
