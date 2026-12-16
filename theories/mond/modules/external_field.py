@@ -21,10 +21,9 @@ flux, so the inward radial gravity averaged over the sphere is, exactly,
 with xi the cosine of the angle between the separation and the external field.  The ratio eta = <g_r> / g_Ni
 is what the wide-binary evals ask (Banik et al. Eq. 15).  Limits: g_Ni >> g_Ne, a0 gives eta -> nu(g_Ni/a0),
 the isolated law; g_Ni << g_Ne gives eta -> nu_e (1 + K_e / 3) with K_e = d ln nu / d ln g_N at g_Ne, which
-is Banik et al. Eq. 37 (Milgrom 2010, Eq. 57).  Check against the paper's Table 4 (p.35): for the simple
-function nu = 1/2 + sqrt(1/4 + 1/y) at g_e = 1.785 a0 the integral gives eta = 1.4228 in the limit (printed:
-1.4228); for this row's function, 1.369 at the paper's a0 = 1.2e-10 (printed: 1.3692).  See
-derivations/check_external_field.py.
+is Banik et al. Eq. 37 (Milgrom 2010, Eq. 57).  derivations/check_external_field.py checks the integral
+against the two QUMOND entries of the paper's Table 4 (p.35) that can be recomputed here, the simple
+interpolating function and this row's; both are reproduced to the four digits printed.
 
 Not covered: the orbit-averaged kinematics of eccentric binaries (the evals compare accelerations), and the
 difference between QUMOND and Bekenstein-Milgrom MOND, which the paper finds to be about 1% in eta.
