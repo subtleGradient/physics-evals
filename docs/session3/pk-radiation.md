@@ -70,7 +70,7 @@ In order of what each would change.
   lines at CsI resolution; the list-mode file has 7272 events.
 - **Photoelectric Z and E scaling, pair threshold from XCOM.** Calculated columns; the threshold is
   an input of the table. The measured version of the pair question is the escape-peak eval.
-- **Odd-mass alpha emitters, beta decay half-lives.** Hindrance factors of 10 to 1000 from nuclear
+- **Odd-mass alpha emitters, beta decay half-lives.** Large, irregular hindrance factors from nuclear
   structure that no row computes; for beta decay, matrix elements.
 
 ## What a classical continuum model of space would have to say

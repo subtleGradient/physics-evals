@@ -37,14 +37,14 @@ theory_laden:
   - "The input Q is itself measured (to 5 keV or better, by selection) and the half-life depends on it
     steeply: 5 keV moves a barrier-penetration estimate by a few percent, which is the size of the
     half-life errors and is not added to them.  Q is the difference of atomic masses; the energy
-    available to the bare nuclei differs by the change in electron binding (tens of keV in heavy atoms),
-    and a theory has to say which it uses."
+    available to the bare nuclei differs by the change in electron binding (tens of keV in heavy atoms; size
+    recalled from memory), and a theory has to say which it uses."
   - "The target is the total alpha half-life.  Part of the decays (up to about 30 percent in deformed
-    heavy nuclei) go to excited states of the daughter, with less energy and some angular momentum; the
+    heavy nuclei; recalled from memory, not taken from a file here) go to excited states of the daughter, with less energy and some angular momentum; the
     question ignores this, as the one input Q is that of the ground-state transition."
   - "Selection.  Even Z of 50 or more and even N, so that parent and daughter ground states are 0+ and
-    the alpha particle carries no angular momentum; odd nuclei, whose decays are hindered by factors of
-    10 to 1000 for reasons of nuclear structure, are left out, and so is beryllium-8 (two alpha
+    the alpha particle carries no angular momentum; odd nuclei, whose decays are hindered by large and irregular
+    factors for reasons of nuclear structure, are left out, and so is beryllium-8 (two alpha
     particles, not a daughter and an alpha).  This favours any simple barrier model."
   - "Who is favoured by this eval existing: quantum mechanics (tunnelling through the Coulomb barrier,
     Gamow 1928; Gurney and Condon 1928).  In classical mechanics the alpha particle cannot leave at these

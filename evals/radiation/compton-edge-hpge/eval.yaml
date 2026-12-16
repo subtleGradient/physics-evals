@@ -120,8 +120,8 @@ theory_laden:
     Compton electron as for the photoelectron of a full-energy event.  An escaping bremsstrahlung photon or
     a partly collected event moves counts downward, not the step."
   - "A binding-energy correction is not applied: the question is put for a free electron at rest.  In
-    germanium the K-shell binding is 11 keV and most electrons are bound by much less; the effect is inside
-    the stated width."
+    germanium the K-shell binding is 11.1 keV (K edge in data/nist-xray-transitions/transitions.csv) and
+    30 of the 32 electrons are bound by much less; the effect is inside the stated width."
   - "Who is favoured by this eval existing: any theory with light quanta that carry momentum E/c and an
     electron that obeys relativistic mechanics; both were textbook physics before the builder wrote the
     eval, and he expected the status quo to pass.  It was added to rank two wrong calculations (no recoil;
