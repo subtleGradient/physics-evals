@@ -343,8 +343,78 @@ are the first in which it lists results for new evals.
 
 ## 3. New theory rows
 
-(to come)
+Read: every theory.yaml added since 19:00 PST (forty-odd rows), the READMEs of the rows nobody likes, and
+their cells on the board of 03:55Z.
+
+Rows from the quantum-foundations, classic-experiment and continuum folders (pk-bell, pk-interference,
+pk-eras, th-outsider): **fine, and more careful than the rows of session 2.** Each states what its source
+prints, with the page; answers that; declines the rest with a reason; marks its own inferences
+stated: false (the board flags them "implied"); and says "from memory, unchecked" where a reference is
+not on the machine (pilot-wave, superdeterminism, vortex-descartes). static-plasma-cosmology is the
+model for a row nobody likes: its README quotes the authors' disclaimer, says which cells test what they
+printed and which test a consequence they did not draw, names the eval its authors would want (the Tolman
+surface-brightness test) and why it could not be posed without a model of galaxy evolution, and has a
+section "Who is favoured by this row existing".
+
+- N1 (open). Two treatments of a fitted number stand side by side. Lambda-CDM's two numbers, and every row
+  that borrows them (fluid4d, string-theory, loop-quantum-gravity, asymptotic-safety,
+  superfluid-dark-matter), are refitted here on the scored data and flagged in-sample; rh-ct's H0 was
+  fitted here; the collaborator's K was fitted by its author to Pantheon+, which is scored. The new rows
+  keep their authors' old fits: elastic-spacetime a0 and psi from 307 supernovae of 2008; timescape
+  f_v0 = 0.778 of 2017 "because it was printed before the supernova data scored here". That is the
+  stricter test and it is applied only to the outsiders. Either print both for them (as published; refitted
+  here, flagged in-sample), or say on the page which rows were refitted. It cuts both ways: timescape,
+  with a number fixed in 2017, passes des-dovekie-nodes (1.2 sigma) and every other supernova eval; that
+  is an out-of-sample pass, which no Lambda-CDM cell on this board is, and FINDINGS should say so.
+- N2 (open). Rows that contain general relativity are treated three ways: string-theory,
+  loop-quantum-gravity, asymptotic-safety, superfluid-dark-matter and the lead's two rows borrow its
+  modules and stand at 24 to 27 firm passes; einstein-cartan and moffat-nonsymmetric-gravity retype the
+  vacuum tests and stand at 4 to 6; timescape ("purely general relativity"), elastic-spacetime and
+  dirac-milne answer their cosmology only. On any column that counts twins the order of these rows is the
+  order of how much was borrowed for them. This is P1 again and has the same remedy: no order by a column
+  that counts twins.
+- N3 (small). Kinds: sm-muon-hvp-dispersive is "alternative" while its own summary says "this is not a
+  different theory of nature"; work-function-rule is "engineering", which SESSION3_CONVENTIONS defines
+  as an off-the-shelf code run as it ships, and it is a one-parameter rule fitted here. einstein-cartan
+  declares an unseen share of -8.6e-70 (negative; harmless in the sum, odd in a table).
+- N4 (open, for the rows still to come from th-gravity and th-qg). On the new packs string-theory,
+  loop-quantum-gravity, asymptotic-safety and the Standard-Model rows are out of scope on the Bell tests,
+  while each of them is a quantum theory. By the rule that gave them Lambda-CDM's cosmology in session 2
+  they would borrow quantum-theory's module; if they do not, the page must say that "out of scope" on the
+  quantum pack means "nobody attached it", or a reader sees fluid4d answer Bell (and fail) where string
+  theory is silent.
 
 ## 4. The page
 
-(to come, from 23:30)
+### Early look, 19:58 (index.html of 8a6c300; screenshots at twice the size)
+
+- PG1 (open). First chart, "Elegance": firm passes by the row's own code against description length. The
+  frontier names asymmetric-tensor, the collaborator's row, as the last theory before the status quo
+  (14 at 28 kbit). It is on the frontier because the parts of the status quo are drawn off it:
+  general-relativity (22.8 kbit, 20) and lambda-cdm (39.7 kbit, 25) dominate it. Twelve of its 14 are
+  identical to the status quo's answers. The rest of that frontier (ether-lorentz, nordstrom,
+  polarizable-vacuum, milne, einstein-cartan) ranks who typed the null tests of relativity in the fewest
+  bytes. Fix: parts on the frontier; or the axis counts own-code firm passes not identical to the status
+  quo's, and then no alternative is above 2.
+- PG5 (open). The table "One row per theory" orders "the other published theories by the firm passes of
+  their own code": the first alternative after mond and starobinsky-inflation is the collaborator's row.
+- PG6 (open). The sector mean merges packs by bits, and each merged sector is its larger pack: nuclear
+  51,303 bits against particle 2,996; galaxies 9,136 against cosmology 760; atomic 5,357 against quantum
+  129 (review/r3_sector_aggregation.py). timescape, 45 % on cosmology, has a headline of 0.7 %; the whole
+  new quantum pack, where the lead's two rows take their failures, is 2 % of its sector. This was my
+  proposal S6 implemented with one wrong choice. Fix: the mean of the pack closenesses inside a sector.
+- PG7 (open). Badges: "Most honest about its limits", runner-up the fork, for 69 refusal sentences typed
+  tonight; "Least science fiction", runner-up fluid4d with 95 % unseen, because 62 rows have no stances;
+  "Hardest to explain", einstein-aether-2008, by the charging artefact P6. Rule proposed: a row built here
+  cannot win or place in a badge that reads as praise; no badge on stances until every row has them; no
+  badge on a number with a known artefact.
+- PG8 (open). "What this run shows" is still the text of session 2 under a header with tonight's counts.
+- PG2 (open). fluid4d's primordial-tilt cell (5c693b3: e-folds computed from a reheating bracket, 48.7
+  +- 7.1, n_s = 0.9606, PASS at 0.6 sigma, was 0.0) is no longer starobinsky-inflation's twin and counts as
+  fluid4d's own code. The calculation is Starobinsky's model done with more care. same_physics_as, or
+  move the bracket into starobinsky-inflation and borrow it.
+- PG3. audit-3's finding on the two dynamics evals whose targets are zeros set here
+  (preferred-frame-gravity, solar-system-extra-acceleration): I agree with "shown, not counted".
+- Fine: the second chart shows one pass each for starobinsky-inflation and mond and zero for every other
+  row, the three continuum rows included; rows built here are at the bottom beside the fixtures; firm
+  passes are printed with the selected part; "closeness the row adds" stands beside the sector mean.
