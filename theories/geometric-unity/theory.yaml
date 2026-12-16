@@ -1,0 +1,38 @@
+name: geometric-unity
+version: "0.1"
+kind: alternative
+summary: >
+  Eric Weinstein's Geometric Unity, as reconstructed from his 2020 video presentation by Nguyen and Polya
+  (2021), the only material on this machine.  The fields live on the 14-dimensional space of all metrics
+  at all points of a four-manifold; a U(128) gauge theory on the spinors of that space, with one equation
+  of motion built from the curvature, an "augmented torsion" and a "shiab" operator, is said to contain
+  Einstein's, the Yang-Mills and the Dirac equations.  The critique finds that the operator is not defined
+  without a complexification that spoils the quantum theory, that the gauge group is anomalous, that the
+  claimed supersymmetry is incompatible with the stated gauge group, and that the derivations of the
+  central claims are not given.  No formula in the source yields a number, so the row is out of scope on
+  every eval, with the reason and the page.  It is on the board so that this is drawn and not left unsaid.
+  It is a statement about what has been published, not a verdict on an idea: the critique itself asks for
+  a technical paper.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "T. Nguyen and T. Polya, A Response to Geometric Unity (23 February 2021), ~/Uploads/08_timothynguyen-org/geometric-unity/crit__geometric_unity.pdf, reporting E. Weinstein's video presentation; page numbers are of that PDF.  No text by Weinstein is on this machine"
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  dimensions_note: >
+    space-time is a four-manifold X; the fields live on U = Met(X), the 14-dimensional bundle of metrics over X
+    (4 + 10; p. 2).  The critique works in Euclidean signature, and reports as an open issue of the author's own
+    that it is unclear how to recover a theory applicable to four dimensions (p. 8)
+  entanglement: unspecified
+  entanglement_note: "'The theory is not quantum' (p. 1)"
+  unseen:
+    - {name: "Rarita-Schwinger spin-3/2 fields, claimed in the presentation (p. 7)", share_of_energy_budget: null}
+    - {name: "by the critique's argument, not the author's claim: an infinite tower of higher-spin fields, forced by supersymmetry in 14 dimensions (p. 7)", share_of_energy_budget: null}
+  untested_predictions: []
+  untested_note: >
+    the source identifies no quantitative prediction.  What would make the row answerable is a written
+    derivation of the four-dimensional field content and couplings (the critique's closing request, p. 8).
+references:
+  - "T. Nguyen and T. Polya, A Response to Geometric Unity (2021) (on this machine)"
+  - "E. Weinstein, A Portal Special Presentation - Geometric Unity: A First Look, video, 2 April 2020 (ref. [14] of the critique; not on this machine)"
