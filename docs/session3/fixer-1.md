@@ -58,6 +58,20 @@ asymptotic-safety and superfluid-dark-matter. What changed:
   it still does not answer the three new cosmology questions) and wolfram-model (it borrows no cosmology and declines
   dark energy itself).
 
+## 4. Pack READMEs and evals/ERAS.md
+
+- `evals/electromagnetism/README.md` had two tables written by two helpers. It is now one pack README with one table
+  of the 14 evals in order of year: scored data, numbers, whether counted, who answered (read from `results/` at
+  20:23 PST, runs without probes; the time is stated in the file), and the wrong theory each eval calibrates. The
+  prose of both helpers is kept. Two statements were out of date and are corrected: Franck and Hertz is no longer
+  "left for a later round" (it is `atomic/franck-hertz-1914`), and the bullet that said quantum theory with
+  electromagnetism "is not a crossing of sectors" now says what the new `sectors` keys say (six evals declare both) and
+  why that still does not separate a unified theory from a stapled one (both are one theory in the status quo).
+- `evals/mechanics/README.md` already had one table; it gains the year, who answered and the wrong theory per eval.
+- `evals/ERAS.md`: the hand-written tables are untouched. `docs/session3/eras_rows.py` appends a generated section
+  with one row for every eval that has none above it (51 when first run), reading year, sectors, counted and the
+  first citation from each `eval.yaml`; `--check` fails when it is stale. It must be rerun when evals are added.
+
 ## 7. 'energy_budget: not addressed' for strong-phenomenology and thermodynamics
 
 The claims block of a part is hand-written in its `theory.yaml`; the generator does not write it. I added the key to
