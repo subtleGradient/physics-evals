@@ -47,3 +47,26 @@ def mechanical_equivalent_from_gas(inputs, ctx):
     if ratio <= 1.0:
         raise Abstain("the sound is not faster than isothermal sound: no positive difference of specific heats")
     return {"erg_per_calorie": gas_constant / (weight * heat * (1.0 - 1.0 / ratio))}
+
+
+@observable("brownian.charge_per_mol")
+def brownian_charge_per_mol(inputs, ctx):
+    """The Einstein relation on a charged drop, with the drop's size and the gas's viscosity eliminated.
+
+    A particle in a fluid at temperature T, on which a steady force f produces the steady speed f / K, diffuses
+    with D = k T / K (the osmotic pressure of a suspension balances the drift: Einstein 1905), whatever the
+    particle and whatever K; in one dimension the mean square displacement in the time tau is 2 D tau.  An
+    elementary charge e in the field F changes the speed by (v1 + v2)_0 = e F / K.  Eliminating K:
+
+        mean dx^2 = 2 k T (v1 + v2)_0 tau / (e F),    so    R T (v1 + v2)_0 tau * 2 / (F mean dx^2) = R e / k = N e,
+
+    and with (mean |dx|)^2 = (2 / pi) mean dx^2 for a Gaussian displacement the combination asked for,
+    (4 / pi) R T (v1 + v2)_0 tau / (F (mean |dx|)^2), is N e: the number of molecules in a mol times the
+    elementary charge.  Ions in solution carry whole multiples of the same e, and a gram-equivalent is N
+    elementary charges (Faraday's laws), so N e is the electrolytic charge per mol that the question supplies.
+    Nothing else enters: the answer is the input.
+    """
+    charge = inputs["electrolysis_charge_per_mol_esu"]
+    if charge <= 0:
+        raise Abstain("the electrolytic charge per mol is positive")
+    return {"brownian_charge_per_mol_esu": charge}

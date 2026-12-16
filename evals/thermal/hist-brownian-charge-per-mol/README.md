@@ -34,6 +34,13 @@ standard deviation of that mean, from the scatter of the nine: 2.3 %. The electr
 
 The eval is counted: the error comes from the replicates printed in the source.
 
+## Results (2026-12-15, first run)
+
+The status quo answers with the input, 2.8896 × 10¹⁴, against 2.8875 × 10¹⁴ ± 0.066 × 10¹⁴: 0.03 standard
+deviations, PASS (0.02 with the counting error of 3.6 %; with the first edition's electrolytic value,
+2.896 × 10¹⁴, 0.13). Every other row is out of scope. An agreement this close with an error of 2.3 % is
+partly luck: a second set of nine drops would be expected to land one standard deviation away.
+
 ## Who is favoured by its existing
 
 The kinetic theory of heat with atoms of electricity, and so the status quo. The author knew the outcome
