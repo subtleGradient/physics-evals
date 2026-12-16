@@ -83,7 +83,7 @@ What is on it:
 | [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |
 | [evals/OBSERVABLES.md](evals/OBSERVABLES.md) | the vocabulary shared by evals and theories |
 | [scoreboard.html](scoreboard.html) | the same board, double-click to open, sticky headers, the frontier |
-| [docs/DATA_WANTED.md](docs/DATA_WANTED.md) | the data the suite needs next, and the eval each would unlock |
+| [docs/DATA_WANTED.md](docs/DATA_WANTED.md), [docs/DATA_INTAKE.md](docs/DATA_INTAKE.md) | the data the suite needs next, and how a file becomes an eval |
 | [journal/](journal/) | what was tried, in order |
 | [redteam/](redteam/), [review/](review/) | attempts to game the harness; an independent review of fairness and of every typed number |
 
