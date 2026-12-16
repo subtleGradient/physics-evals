@@ -3,7 +3,7 @@
 constants: [c, pc, GM_sun]
 parameters:
   - name: yield_law
-    value: exponential
+    value: exp
     status: fitted
     fitted_on: [galaxies/sparc-rar-binned, galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner]
     note: >

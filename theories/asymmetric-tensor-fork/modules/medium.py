@@ -37,7 +37,7 @@ def yield_acceleration(ctx, redshift=0.0):
 
 
 def nu(y):
-    """g / g_N as a function of y = g_N / a0 (departure F1; the form is the declared parameter yield_law = exponential)."""
+    """g / g_N as a function of y = g_N / a0 (departure F1; the form is the declared parameter yield_law = exp)."""
     return 1.0 / (-np.expm1(-np.sqrt(y)))
 
 
@@ -57,7 +57,7 @@ def apparent_mass_slope(x):
     return np.where(np.isfinite(value), value, 1.0)
 
 
-U = np.linspace(0.0, 40.0, 4001)          # r = R cosh(u) along the line of sight; both integrands fall as exp(-u)
+U = np.arange(0.0, 40.0, 0.01)            # r = R cosh(u) along the line of sight; both integrands fall as exp(-u)
 
 
 def lensing_ratio(x):
