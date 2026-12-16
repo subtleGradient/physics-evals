@@ -31,15 +31,26 @@ which is not tracked (about 100 MB for a full run); `./pe run` regenerates it.
 
 ## The board
 
-![closeness and verdict of the status quo, the continuum models and the references on every counted eval](scoreboard/matrix_headline.png)
+![the board: the Pareto frontier of closeness against bits told, one row per theory with every pack, and every eval against every theory coloured by strict verdict](scoreboard/index_full.png)
 
-Colour is closeness (how much of each measurement a theory reproduces, 0 to 100%); the word is the
-strict verdict, framed in dark red for FAIL and orange for tension because a close miss is still green;
-grey is an abstention. A blue-grey cell marked "=" is an answer identical to the
-status quo's (borrowed or re-derived): it shows consistency with the status quo and cannot favour
-either theory. What an alternative adds, or loses, is in its coloured cells. The full board, every theory and every eval, with how each
-answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) and
-[scoreboard/matrix.png](scoreboard/matrix.png).
+This picture is a screenshot of [index.html](index.html), a single self-contained file in the root of the repository:
+**open index.html for the live page** (double-click it; it fetches nothing). `./pe run` and `./pe report` rewrite it, and
+`tools/screenshot.sh` redraws the picture. From top to bottom:
+
+- **The Pareto frontier.** Unified closeness (the mean over the eight packs of how much of each measurement a theory
+  reproduces, an unanswered question counting as zero) against the bits the theory had to be told (numbers in its source,
+  declared parameters, numbers fitted at run time). Up and to the left is better; the dashed line joins the theories that no
+  other theory beats on both axes. `_noise` and `_oracle` are drawn for reference and are not on the line.
+- **One row per theory**, one heat-coloured cell per pack, with the firm passes out of the evals of the pack.
+- **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, pale green with
+  "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in percent. A paler cell marked "=" is an
+  answer identical to the status quo's (borrowed or re-derived): it shows consistency and cannot favour either theory.
+
+A dark hatched cell is **out of scope**: the theory gives no answer there, and the cell scores zero. A theory that covers one
+corner of physics is shown as covering one corner. On the live page the header row and the eval names stay in place while
+scrolling, each cell has a tooltip with χ²/dof, σ and the flags on how the answer was produced, and a switch reduces the
+columns to the headline theories. [scoreboard/index.png](scoreboard/index.png) is the top of the page alone;
+[scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text, with how each answer was produced.
 
 What is on it:
 
