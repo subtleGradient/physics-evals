@@ -6,8 +6,9 @@ Schrödinger equation set next to it. Of its 35 answers on counted evals, 28 are
 quo's, and most of those are the status quo's own modules, borrowed. It has **no firm pass of its own**
 where the status quo is silent or worse. What the postulates add to the status quo is (a) a reading:
 Einstein's equations as the equations of motion of a fluid that has no reference configuration;
-(b) one number the status quo fits and this model computes from a postulated range, the primordial tilt,
-which is Starobinsky's result; and (c), new in this version, the failures that follow from taking the
+(b) one number the status quo fits and this model computes, the primordial tilt, which is
+Starobinsky's result (since this version with the number of e-folds computed from a bracket of reheating
+histories instead of typed); and (c), new in this version, the failures that follow from taking the
 reading at its word. A classical medium is local, so the row answers the Bell tests with Bell's bound and
 fails them (29.8σ on `quantum/bell-chsh`, 101σ on `quantum/ghz-mermin`); a flow has no spin, so it fails
 Stern–Gerlach, the anomalous Zeeman effect and the gyromagnetic factor. Version 0.5 was made by removal:
@@ -19,10 +20,10 @@ model's own dark component, are gone. The row covers less than 0.4 did and no lo
 
 | | 0.4 | 0.5 |
 |---|---|---|
-| description length, bits (own code + borrowed code + parameters + charges) | 74,756 | 43,871 |
+| description length, bits (own code + borrowed code + parameters + charges) | 74,756 | 47,171 |
 | of which borrowed code | 35,312 | 28,872 |
-| knob bits | 220 | 53 |
-| declared parameters | 18 | 5 |
+| knob bits | 220 | 57 |
+| declared parameters | 18 | 4 |
 | charged choices | 4 (19 bits) | 0 |
 | firm passes on counted evals | 27 | 27 |
 | of those, from its own code where the status quo is silent or worse | 0 | 0 |
@@ -107,7 +108,7 @@ shift; the two-electron Schrödinger equation; the liquid drop.)
 | P4 | One cone for all species; universal free fall; the mass that bends light is the mass that holds the stars. | postulated | free fall; `galaxies/slacs-light-vs-matter` |
 | P1, P4, P5 | Every interval at a source at redshift z is seen 1 + z longer. | derived; the status quo's statement | `cosmology/supernova-time-dilation` |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium: one fluid gives a cosmological constant and a cold component. The expansion history is flat ΛCDM's. | derived, with the same two fitted numbers as ΛCDM; borrowed calculation | `cosmology/*` |
-| P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions: 0.9650 and 0.0035 at N = 55). N is not computed: it is postulated at 55 ± 5. Starobinsky's result. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
+| P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions). N is computed from the measured amplitude of the fluctuations and today's black body, between two bounds on when the breathing mode's energy became heat: instantly (N = 55.8 at 0.05/Mpc) or as late as nucleosynthesis allows (41.6). The answer is the middle, n_s = 0.9606 ± 0.0057 and r = 0.0039 at 0.002/Mpc. Starobinsky's result. | derived in slow roll; the amplitude is consumed | `cosmology/planck2018-primordial` |
 | P1, P4 | **The model is a local classical field theory.** For two systems measured far apart Bell's bounds hold: CHSH at most 2, the Clauser–Horne ratio at most 1, the local limits for four photons. Light is a wave with a definite polarization passed by Malus's law, which is inside Leggett's class too. | derived; the explicit local models are Bell's, borrowed from `local-hidden-variables` | `quantum/bell-*`, `ghz-mermin`, `leggett-inequality`: **fail** |
 | P4 | A wave takes both arms of an interferometer; the visibility depends on the final configuration only. | derived; the same answer as the status quo's | `quantum/delayed-choice` |
 | P8 | One-electron levels E_n = −μc²(Zα)²/2n², the same for every l and j. Fringes behind two slits. | postulated; Bohr's and Schrödinger's formula | `atomic/hydrogen-*` (strict FAIL: no fine structure, no Lamb shift), `quantum/double-slit-electrons` |
@@ -205,8 +206,8 @@ held to 1 Mpc and its zero point was low by 14–15% in speed (`mond`: 9–10%);
 - **P8 is quantum mechanics for one body, postulated**, not derived from the medium, and it is all the
   quantum mechanics the row has. Its cells are `same_physics_as: status-quo` and cannot favour this
   model.
-- **No stated uncertainty anywhere except the tilt**, where it is the postulated range of N and nothing
-  else.
+- **No stated uncertainty anywhere except the tilt**, where it is the half-width of the computed bracket of
+  reheating histories and nothing else.
 - **The row says nothing of its own about galaxies, nuclei, particles or matter in bulk.**
 
 ## Known failures and gaps
@@ -241,12 +242,14 @@ from `results/fluid4d/`.
    and cannot compute where it sits.
 6. **It inherits the Hubble tension** with the ΛCDM background (`cosmology/shoes-distance-ladder`:
    TENSION).
-7. **N is a typed number.** The tilt passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042) for any N between
-   50 and 60; 55 was typed by someone who knew the measured tilt. It can be replaced by a bracket
-   computed from the amplitude of the fluctuations and the reheating history (between instant reheating
-   and the latest that nucleosynthesis allows); that gives roughly N between 42 and 56 and a tilt
-   between 0.955 and 0.966 (from the module's expressions), a weaker pass. This was not done in this
-   version: it needs the measured amplitude, which the eval does not supply.
+7. **The primordial tilt passes, more weakly than before, and the change was made with the data in
+   view.** Versions 0.3 and 0.4 typed N = 55 ± 5 and scored 0.9650 ± 0.0031 against the measured
+   0.9649 ± 0.0042. Version 0.5 computes N from the measured amplitude between two bounds on reheating
+   and answers 0.9606 ± 0.0057 (PASS, 0.6σ over the two cases; the tilt alone is 1.0σ low). The low end
+   of the bracket (0.9540) would be 2.6σ low. The eval is listed as `changed_after_data`: the answer
+   moved away from the measurement, but the person who changed it knew the measurement. The model
+   cannot narrow the bracket because the decay of the breathing mode depends on which matter fields
+   exist, and it has no particle content.
 8. **`quantum/double-slit-electrons`** (not counted): TENSION, the same answer as the status quo's
    (0.886 d/a = 4.96 against a figure reading of 3.97 ± 0.5). The ledger expected PASS.
 9. **Two ledger entries were wrong before any eval was opened and were corrected after review**: the
@@ -255,9 +258,11 @@ from `results/fluid4d/`.
 
 ## What remains to be tuned, and what is invoked
 
-Five declared parameters, 53 knob bits: Ω_m and H₀ (fitted, ΛCDM's, 23 bits), N_eff (a Standard-Model
-number the borrowed cosmology module needs, 13 bits), the e-folds and their range (10 bits), and the
-coefficient 16 of slow roll (7 bits). No charged choice is left. The manifest's `invokes` lists what
+Four declared parameters, 57 knob bits: Ω_m and H₀ (fitted, ΛCDM's, 23 bits), N_eff (a Standard-Model
+number the borrowed cosmology module needs, 13 bits), the measured amplitude of the primordial
+fluctuations (7 bits), and two coefficients of the calculation (the 16 of slow roll and the 11 of the
+neutrino temperature, 13 bits). No charged choice and no typed choice is left; the two fitted numbers
+are the only ones an eval on this board informed. The manifest's `invokes` lists what
 the model needs that has not been observed directly: the equilibrium tension (dark energy, 0.705 of the
 cosmic energy), the cold excitation (dark matter, 0.248), the breathing mode (an inflaton), and the
 medium itself; together the dark sector is 0.95, the same share as ΛCDM's. Its `stances`: signals
@@ -281,6 +286,7 @@ committed before the new evals were read. The table at the top of this file has 
 | P6 (the galaxy law) removed after the one-medium attempt | 33,663 | 53 | 26 | 0 | 29 |
 | the quantum pack answered by the ledger (borrows Bell's local models) | 43,471 | 53 | 26 | 0 | 34 |
 | supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53 | 27 | 0 | 35 |
+| the typed N = 55 ± 5 replaced by a computed bracket (3,300 bits of own code, one measured input) | 47,171 | 57 | 27 | 0 | 35 |
 
 Cells lost, all told: four counted nuclear cells and two counted two-electron cells (strict FAILs), two
 counted galaxy cells (marginal passes, one of them in-sample), and twelve uncounted cells. Cells

@@ -34,6 +34,7 @@ stances:
   dark_matter: {value: medium, because: "P5: the dark component is the medium's own conserved excitation (Scherrer's kinetic fluid)"}
   singularities: {value: present, because: "P1-P3 give Einstein's equations and P7 does not change their collapse solutions; the model has no statement of its own"}
   quantum_gravity: {value: addressed, because: "gravity is classical: the medium of P1 is not quantized, so two masses that interact only through gravity do not become entangled and the Bose-Marletto-Vedral witness stays separable (LEDGER.md, prediction 2)"}
+changed_after_data: [cosmology/planck2018-primordial]
 constants: []
 parameters: []
 references:

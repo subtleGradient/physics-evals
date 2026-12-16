@@ -1,8 +1,10 @@
 # P5: the conserved excitations of the medium near equilibrium are Lambda plus pressureless matter
 # (derivations/02_one_fluid_lambda_plus_matter.py), so the expansion history is that of flat Lambda-CDM
 # and carries the same two fitted numbers; the calculations are borrowed from status-quo's module.
-# P7 (the next gradient order) replaces Lambda-CDM's fitted tilt by a derived one.
-constants: [c, G, k_B, hbar, pc, T_cmb]
+# P7 (the next gradient order) replaces Lambda-CDM's fitted tilt by a derived one.  Since 0.5 the number of
+# e-folds is computed from the measured amplitude and a bracket of reheating histories; the typed N = 55 +- 5 of
+# versions 0.3 and 0.4 is gone.
+constants: [c, G, k_B, hbar, pc, T_cmb, m_p, m_n]
 parameters:
   - name: Omega_m
     value: 0.295
@@ -19,16 +21,14 @@ parameters:
     value: 3.046
     status: postulated
     note: effective number of neutrino species, as in status-quo (a Standard-Model number; this model says nothing about neutrinos)
-  - name: efolds
-    value: 55
-    status: postulated
+  - name: scalar_amplitude_1e9
+    value: 2.1
+    status: measured
+    source: "Planck 2018 results VI (arXiv:1807.06209), Table 2, column TT,TE,EE+lowE+lensing (page 16 of the PDF in the upload folder): '10^9 A_s ... 2.100 +- 0.030'"
     note: >
-      e-folds of inflation between the exit of the scale 0.05/Mpc and the end of inflation.  Fixed by the
-      reheating history, which the model does not compute; 50 to 60 is the range any such history allows.
-  - name: efolds_spread
-    value: 5
-    status: postulated
-    note: half-width of that range, returned as the theory's own uncertainty
+      amplitude of the primordial scalar fluctuations at 0.05/Mpc, times 1e9.  Consumed, not predicted: it fixes the
+      energy scale of inflation (the length l of P7), from which the number of e-folds is computed.  N moves by
+      0.003 for the printed error.
 borrows: {status-quo: [modules/cosmology.py]}
 observables:
   cosmo.distance_modulus: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
@@ -39,4 +39,4 @@ observables:
   cosmo.cmb_temperature: {status: derived, module: modules/cosmology.py, from: [P1, P2, P3, P4], borrows: status-quo}
   cosmo.cmb_acoustic_scale: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo, note: H0 is fitted to this number, as in Lambda-CDM}
   cosmo.time_dilation: {status: derived, same_physics_as: status-quo, module: modules/cosmology.py, from: [P1, P4, P5], note: "1 + z for any expansion history; the status quo's statement, written in one line here"}
-  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, from: [P7], note: "slow roll on the R^2 potential with N e-folds, N postulated in 50..60 (to leading order n_s = 1 - 2/N, r = 12/N^2)"}
+  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, from: [P7, "Starobinsky 1980"], note: "slow roll on the R^2 potential; N computed from the measured amplitude, between instantaneous reheating and the latest that nucleosynthesis allows; the answer is the middle of that bracket and the stated uncertainty its half-width"}

@@ -162,9 +162,38 @@ Each has a number, what the status quo says, and the experiment that decides.
 | 4 | **Dark energy does not evolve.** P5: the equilibrium tension is a constant of the medium; w = −1 up to the departure from equilibrium ε, which the matter era bounds far below 10⁻⁶. The w₀–w_a preference reported from BAO with supernovae must fade. | the same for ΛCDM; the row `w0wa-cdm` says otherwise | DESI's final data, Euclid, Rubin | w₀ ≠ −1 or w_a ≠ 0 at 5σ with the supernova calibrations reconciled kills P5 |
 | 5 | **Only if P6 survives step 3:** a₀ is tied to Λ and does not change with redshift. The zero point of the baryonic Tully–Fisher relation at z = 1 is the same as today. A tie to the Hubble rate (Milgrom's cH/2π, Verlinde's cH/6) would raise speeds at fixed visible mass by H(z)/H₀ to the power ¼: 7% at z = 0.5, 15% at z = 1, 31% at z = 2 (from Ω_m = 0.295). | ΛCDM: mild evolution set by halo growth, not a sharp number | resolved rotation curves with gas masses at z = 1 to 2 (KROSS-like samples with ALMA or JWST gas masses); KROSS kinematics are in the upload folder but no eval has been built | A shift of 15% in speed at z = 1 at fixed visible mass kills the tie to Λ |
 
+**Note added after prediction 1 was written (same evening).** The number of e-folds is now computed
+instead of typed (docs/REMOVALS.md, step 4). The prediction for the tensor ratio at 0.002/Mpc becomes
+r = 0.0039, between 0.0031 (instantaneous reheating) and 0.0052 (the latest reheating nucleosynthesis
+allows); the kill condition (above 0.007 or below 0.002) is unchanged.
+
 ## What the author expects of this ledger
 
 The quantum pack will kill the model's account of matter, and should: Bell tests, Stern–Gerlach,
 the anomalous Zeeman effect and the gyromagnetic factor are four independent failures of "matter is
 a flow of a classical medium". Gravity, the null tests and cosmology will pass as the status quo's
 calculations, borrowed. Nothing on this page is a pass that only this model has.
+
+## How the ledger fared (added after the evals were run; nothing above was changed except where marked)
+
+| expected | eval | what happened |
+|---|---|---|
+| FAIL | `quantum/bell-chsh` | FAIL, 29.8σ |
+| FAIL | `quantum/bell-human-choices` (not known by name when the ledger was written) | FAIL, 65σ |
+| FAIL | `quantum/bell-nist-raw`, `bell-nist-published` | FAIL, 5.4σ each |
+| FAIL | `quantum/bell-munich-raw` | TENSION, 4.1σ |
+| FAIL | `quantum/ghz-mermin` | FAIL, 101σ |
+| FAIL | `quantum/leggett-inequality` | TENSION, 3.2σ: the bound is missed by less than expected |
+| PASS | `quantum/double-slit-electrons` | TENSION, 1.8σ; the status quo gives the same number (4.96 against a figure reading of 3.97 ± 0.5) |
+| PASS on visibility | `quantum/delayed-choice` | PASS; the eval asks for visibility only, and gives the anticorrelation as an input |
+| FAIL | `quantum/stern-gerlach` | FAIL |
+| FAIL on levels with spin | `quantum/zeeman-lande-g` | FAIL |
+| FAIL | `electromagnetism/barnett` | FAIL, 14.7σ |
+| PASS, identical | `cosmology/supernova-time-dilation` | PASS, identical to the status quo |
+| PASS, identical | `dynamics/gw170817-shapiro-delay` (gravitational waves against light) | PASS, identical |
+| declined | photoelectric, Compton, Kaufmann, cathode rays, units, charge neutrality, Faraday, Franck–Hertz, quantum Hall, molecule diffraction, photon attenuation, the G evals, the radiation constants, devices | declined |
+| PASS if the borrowed module has the observable | Fizeau, Sagnac, Kepler, the Moon test | declined: the borrowed modules do not have them |
+| not yet on the board | graviton mass, short-range inverse-square law | no eval to answer |
+
+Two of fifteen expectations were wrong in the verdict (Leggett and Munich were TENSION, not FAIL; the
+double slit was TENSION, not PASS), none in the direction.

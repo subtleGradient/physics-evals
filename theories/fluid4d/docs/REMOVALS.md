@@ -13,6 +13,8 @@ scored zero.
 | 1. P11 (liquid drop) and the `matter` borrow removed | 62,485 | 100.1 | 0.06 | 0.52 | 27 | 0 | 34 | 53.9% |
 | 2. P9, P10 and the Dirac form of P8 removed; P8 cut back to the one-body Madelung case | 40,370 | 80.5 | 0.03 | 0.65 | 26 (see note) | 0 | 31 | 49.8% |
 | 3. P6 (the galaxy law) removed after the one-medium attempt failed | 33,663 | 53.2 | 0.00 | 0.87 | 26 | 0 | 29 | 40.5% |
+| (not a removal) the quantum pack answered by the ledger; supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53.2 | 0.00 | 0.91 | 27 | 0 | 35 | 41.0% |
+| 4. the typed N = 55 ± 5 replaced by a computed bracket | 47,171 | 56.5 | 0.00 | see README | 27 | 0 | 35 | see README |
 
 Note on the count of firm passes: between steps 1 and 2 a reviewer's commit (8de0ae3) made
 `electromagnetism/michelson-morley` shown, not counted. That eval was one of the 27; the model still
@@ -146,3 +148,36 @@ dark component, 5.25 times the visible matter on average, whose distribution it 
 binary stars are Newtonian; clusters hold dark mass. It does not explain why rotation curves follow
 the visible matter as tightly as they do. That regularity, which version 0.4 took as a postulate, is
 now an unexplained fact for this model, as it is for the status quo.
+
+## 4. The typed number of e-folds
+
+Removed: the parameters `efolds: 55` and `efolds_spread: 5` (10 bits). Added: one measured input, the
+amplitude of the primordial scalar fluctuations, 10⁹A_s = 2.1 (Planck 2018 VI, Table 2, page 16, printed
+"2.100 ± 0.030"; 7 bits), one two-digit coefficient of the calculation (the 11 of the neutrino
+temperature, 7 bits), and 3,300 bits of own code that compute N. By the harness's count the knob bits go
+*up* by 3 (53.2 to 56.5) and the description by 3,300 bits. What went down is not counted by it: the 55
+was typed by someone who knew that the measured tilt needs N near 57, and the ±5 was the textbook
+range. The eval is listed under `changed_after_data` in the manifest, because this change was made with
+the measured tilt in view, although it moves the answer away from it.
+
+The computation (module docstring of `modules/cosmology.py`): a scale leaves the horizon when k = aH;
+the amplitude fixes H at that moment; after inflation the breathing mode oscillates until its energy is
+heat, and from then on entropy is conserved down to today's black body. The one quantity the model
+cannot compute is the density at which the energy became heat, because the decay of the breathing mode
+depends on which matter fields exist. Two bounds are certain: not faster than instantly, and not later
+than the freezing of the neutron-to-proton ratio (a temperature of the order of their mass difference,
+1.3 MeV, from the constants). The answer is the middle of the bracket and the stated uncertainty is its
+half-width.
+
+| | 0.4 (typed) | 0.5 (computed) | measured |
+|---|---|---|---|
+| N at k = 0.05/Mpc | 55 ± 5 | 48.7 ± 7.1 (41.6 to 55.8) | – |
+| n_s | 0.9650 ± 0.0031 | 0.9606 ± 0.0057 (0.9540 to 0.9654) | 0.9649 ± 0.0042 |
+| r at k = 0.002/Mpc | 0.0035 | 0.0039 (0.0031 to 0.0052) | < 0.058 |
+| verdict on `cosmology/planck2018-primordial` | PASS, 0.0σ, closeness 100.0% | PASS, 0.6σ, closeness 99.5% | |
+
+The pass is weaker and the prediction is wider, which is what the postulates support. Instantaneous
+reheating gives 0.9654, almost exactly the measured tilt; the latest reheating gives 0.9540, which is
+2.6 of the measurement's standard deviations low. So the measured tilt says, within this model, that
+the medium reheated early. With the Standard Model's fields the breathing mode would reheat late enough
+to cost a few e-folds; the model cannot use that, because it has no particle content.
