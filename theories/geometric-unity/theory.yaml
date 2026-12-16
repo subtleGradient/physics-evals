@@ -19,11 +19,12 @@ parameters: []
 claims:
   source: "T. Nguyen and T. Polya, A Response to Geometric Unity (23 February 2021), ~/Uploads/08_timothynguyen-org/geometric-unity/crit__geometric_unity.pdf, reporting E. Weinstein's video presentation; page numbers are of that PDF.  No text by Weinstein is on this machine"
   ftl: unspecified
-  dimensions: {space: 3, time: 1}
+  dimensions: {space: 13, time: 1}
   dimensions_note: >
-    space-time is a four-manifold X; the fields live on U = Met(X), the 14-dimensional bundle of metrics over X
-    (4 + 10; p. 2).  The critique works in Euclidean signature, and reports as an open issue of the author's own
-    that it is unclear how to recover a theory applicable to four dimensions (p. 8)
+    14 in all: space-time is a four-manifold X, and the fields live on U = Met(X), the 14-dimensional bundle of
+    metrics over X (4 + 10; p. 2).  The split 13 + 1 is ours, so that the board shows 14: the critique works in
+    Euclidean signature and gives none for the ten extra directions.  It reports as an open issue of the author's
+    own that it is unclear how to recover a theory applicable to four dimensions (p. 8)
   entanglement: unspecified
   entanglement_note: "'The theory is not quantum' (p. 1)"
   unseen:
