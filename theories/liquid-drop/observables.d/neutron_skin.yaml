@@ -1,0 +1,10 @@
+# Additive fragment (2026-12-15): the neutron skin of a one-fluid drop.  No new parameter.
+observables:
+  nucleus.neutron_skin:
+    status: derived
+    module: modules/neutron_skin.py
+    from: ["the drop is one uniform mixture of protons and neutrons with one radius R = r0 A^(1/3)"]
+    note: >
+      zero for every nucleus: protons and neutrons fill the same sphere.  The droplet model of Myers and
+      Swiatecki, which gives a skin, needs a symmetry-energy and a surface-stiffness coefficient that this
+      theory does not have, and is not implemented.
