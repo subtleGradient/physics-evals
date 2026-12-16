@@ -1,0 +1,63 @@
+id: electromagnetism/gyromagnetic-barnett-1915
+title: Magnetization of a steel rod by rotation alone (Barnett 1915), the inverse of the Einstein-de Haas effect
+question: >
+  An unmagnetized rod of steel, shielded from the Earth's field, is spun about its axis at a given number of
+  revolutions per second.  It becomes magnetized along the axis exactly as if a uniform magnetic field had
+  been applied to it at rest.  How strong is that equivalent field, and which way does it point?
+observable: magnetism.rotation_field
+year: 1915
+sectors: [electromagnetism, quantum]
+inputs:
+  material: what the rod is made of (a label; "steel").  The theory has to know what carries the magnetism of iron.
+  rotation_rate_rps: revolutions per second about the rod's axis
+outputs:
+  intrinsic_field_gauss:
+    unit: gauss (1e-4 T)
+    meaning: >
+      magnetic field that, applied along the axis of the rod at rest, would magnetize it as the rotation does.
+      Positive if it points the way the field of a current of positive charge circulating in the sense of the
+      rotation would point; Barnett's result is negative.
+    prior: {kind: uniform, lo: -2.0e-6, hi: 2.0e-6}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    One number.  The error is ours (Barnett prints none for his result, see theory_laden), so the verdict is a
+    band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  The prior runs to
+    about three times the classical expectation on either side of zero.
+probes:
+  jitter: {inputs: [rotation_rate_rps], rel: 0.01, cases: 1}
+probes_note: >
+  The scored question is at one revolution per second because the paper prints the field per unit speed;
+  three other speeds in the range of the experiment are asked and not scored.  An eval of one number cannot be
+  probed seriously: it is guarded by the answer scan (./pe scan) and by reading the theory's source.
+holdout_fraction: 0.0
+split_note: one number; nothing is held out and nothing may be fitted to it
+selected_for: [status-quo, classical-orbital-magnetism]   # their answers here were known to the person who added the eval
+data:
+  - path: data/tabletop-originals/barnett1915.yaml
+    sha256: a53046615235f6d06b6919685a69de2ab188eb896f3eb20062c0800111b49574
+    source: typed from the page images of the scan in the owner's uploads (printed pp. 243, 261, 268); see data/tabletop-originals/PROVENANCE.md
+    cite: S. J. Barnett, Phys. Rev. 6, 239 (1915)
+theory_laden:
+  - "Calibration.  The result is half the fluxmeter deflection per unit speed times the field per unit deflection,
+    which Barnett measured by applying a known field with a solenoid to the same rod at rest.  The question
+    therefore already assumes what it asks: that rotation acts on the rod as an applied field does.  A theory in
+    which rotation magnetizes iron by another route would contest the unit, not only the number."
+  - "Error model, invented here before any theory was run.  Barnett prints no uncertainty for eq. (13).  He prints
+    that a single set departs from the fitted line by 12 percent on average, and that the result equals one half of
+    the classical value 'within the experimental error' (it is 11 percent below one half).  We take 12 percent of
+    the result as one standard deviation.  This is a guess at his systematic error, not the statistical error of
+    the mean, which would be smaller.  His line through the observations that needed no reduction has a slope
+    8 percent lower (0.046 against 0.050 mm per r.p.s.)."
+  - "One early result.  Later measurements by Barnett and by others gave a ratio slightly below the spin-only
+    value for iron; those numbers are not in any file on this machine and are not used."
+  - "Who is favoured by this eval existing: a theory in which the magnetism of iron is carried by electron spin
+    with twice the classical ratio of magnetic moment to angular momentum.  The eval was added because the
+    classical answer is known to fail here by a factor of two; both are named under selected_for."
+status_quo_note: >
+  A body rotating at angular velocity W is, for each carrier of angular momentum, equivalent to a body at rest
+  in a field W/gamma (Larmor's theorem).  If the magnetism of iron is carried by electron spin, gamma = g e/2m
+  with g = 2 (Dirac), so the field is 2 pi n m/e = 3.57e-7 gauss per revolution per second, pointing against
+  the convention's positive sense because the electron is negative.  Orbiting electrons (g = 1) give twice that,
+  which is what Barnett expected and printed as his eq. (9).

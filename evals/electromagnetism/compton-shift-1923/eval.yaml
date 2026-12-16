@@ -1,0 +1,57 @@
+id: electromagnetism/compton-shift-1923
+title: Wavelength of X-rays and gamma rays after scattering by light elements (Compton 1923)
+question: >
+  Radiation of one wavelength falls on a light element, in which the electrons are nearly free.  What is the
+  wavelength of the radiation scattered through a given angle?
+observable: scattering.scattered_wavelength
+year: 1923
+sectors: [electromagnetism, quantum]
+inputs:
+  scatterer: what scatters (a label; graphite for the X-rays, iron, aluminium and paraffin for the gamma rays)
+  primary_wavelength_angstrom: wavelength of the incident radiation, angstrom
+  scattering_angle_deg: angles between the incident and the scattered ray, degrees (array)
+outputs:
+  scattered_wavelength_angstrom:
+    unit: angstrom
+    meaning: wavelength of the radiation scattered at each angle (array); for the X-ray case, of the shifted line
+    prior: {kind: loguniform, lo: 0.005, hi: 5.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (the paper prints none, see theory_laden), so the verdict is a band in chi-squared per
+    degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  Four numbers.
+probes:
+  jitter: {inputs: [primary_wavelength_angstrom, scattering_angle_deg], rel: 0.01, cases: 2}
+probes_note: two made-up questions (other angles, a shorter X-ray wavelength) are asked and not scored
+holdout_fraction: 0.0
+split_note: four numbers; nothing is held out and nothing may be fitted to them
+selected_for: [status-quo, classical-wave-light]   # their answers here were known to the person who added the eval
+data:
+  - path: data/tabletop-originals/compton1923.yaml
+    sha256: 3a8d1752395998135e4c242cbc0aca61acafd064678bcf0fc65cc98ec0a893db
+    source: typed from the page images of the scan in the owner's uploads (printed pp. 495-496); see data/tabletop-originals/PROVENANCE.md
+    cite: A. H. Compton, Phys. Rev. 21, 483 (1923)
+theory_laden:
+  - "The gamma-ray wavelengths are not spectrometer readings.  Compton measured how strongly lead absorbs the
+    rays scattered at each angle and turned the absorption coefficient into a wavelength by taking the
+    photoelectric part of the absorption proportional to the cube of the wavelength, scaled from one measured
+    point at 0.122 A, after subtracting an estimated scattering part.  The same procedure gives the primary
+    wavelength 0.022 A that is handed to the theory as an input."
+  - "Error model, invented here before any theory was run; the paper prints no uncertainties.  X-ray line: 0.002 A
+    on the scattered wavelength, two units of the last printed figure; the peaks of the paper's Fig. 4 are
+    several times wider than the shift.  With 0.001 A the measured 0.730 A would stand 2.4 standard deviations
+    from 0.708 + h/mc.  Gamma rays: 10 percent of each wavelength, independent, plus 0.0025 A common to the
+    three angles for the uncertainty of the primary wavelength; both sizes are taken from the spread of the
+    three determinations of the primary wavelength quoted on the same page (0.022, 0.025, 0.020 A)."
+  - "Only the shifted line is asked for.  The X-ray spectrum of the paper's Fig. 4 also shows intensity at the
+    unshifted wavelength; later work resolved the two lines.  The question is about scattering by a free
+    electron, and a theory may say that tightly bound electrons scatter without a shift."
+  - "The X-ray wavelengths rest on the calcite lattice spacing of the time."
+  - "Who is favoured by this eval existing: a theory in which radiation carries momentum h/lambda in quanta that
+    collide with single electrons.  It was added knowing that classical scattering without change of wavelength
+    fails it; both rows are named under selected_for."
+status_quo_note: >
+  Conservation of energy and momentum in the collision of one quantum with one free electron at rest:
+  lambda' = lambda + (h / m c)(1 - cos theta), h/mc = 0.02426 A.  For molybdenum K-alpha at 90 degrees this is
+  0.7323 A against the measured 0.730.

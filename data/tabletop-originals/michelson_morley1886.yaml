@@ -1,0 +1,29 @@
+# A. A. Michelson and E. W. Morley, "Influence of motion of the medium on the velocity of light",
+# American Journal of Science (3rd series) 31, 377-386 (1886).
+# File: ~/Uploads/20_wikisource-original-papers/Influence_of_Motion_of_the_Medium_on_the_Velocity_of_Light.html
+# (Wikisource transcription of the djvu scan; the transcription carries the printed page numbers 377-386).
+# Copied from the HTML text by script and checked by eye against it.
+formula: "Delta = 4 l theta n^2 x / (lambda v);  Delta = double displacement of the fringes, in fringes, when the flow is reversed"
+adopted:               # section "Formula", printed p.384
+  wavelength_cm_as_transcribed: 0.00057   # "lambda was taken as .00057 cm."  (white light from an electric lamp)
+  wavelength_cm: 0.000057         # OUR CORRECTION of an evident slip of one decimal place (in the paper or in the transcription; only the
+                                  # transcription is on this machine).  0.00057 cm is 5.7 micrometres, in the infrared; with it the printed
+                                  # displacement 0.1840 would give x = 4.4.  With 0.000057 cm (570 nm, yellow-green) it gives x = 0.442.
+  light_speed_cm_s: 3.0e+10       # "v = 30000000000 cm"
+  index_squared: 1.78             # "n^2 = 1.78"
+  axis_over_mean_velocity: 1.165  # theta is the velocity on the axis of the tube: 1.165 times the mean velocity from the timed flow (printed p.383)
+series:                # "Observations of the double displacement Delta", printed p.385
+  - {name: series-1, length_m: 3.022, axis_speed_m_s: 8.72, reduced_displacement: 0.1858}
+  - {name: series-2, length_m: 6.151, axis_speed_m_s: 7.65, reduced_displacement: 0.1838}
+  - {name: series-3, length_m: 6.151, axis_speed_m_s: 5.67, reduced_displacement: 0.1800}
+# reduced_displacement: "If these results be reduced to what they would be if the tube were 10 m long and the velocity
+# 1 m per second, they would be as follows" (one number per series).  The individual readings and weights are
+# printed too, but the transcription runs them together and has at least two doubtful entries, so they are not used.
+final:
+  reduced_displacement: 0.1840    # "The final weighted value of Delta for all observations is Delta = .1840."
+  drag_coefficient: 0.434         # "x = .434 with a possible error of +-.02"
+  possible_error: 0.02
+  fresnel_value_printed: 0.437    # "(n^2 - 1)/n^2 = .437"
+air:   # not scored: "The experiment was also tried with air moving with a velocity of 25 meters per second. The displacement was about 1/100 of a fringe; a quantity smaller than the probable error of observation."
+  speed_m_s: 25
+  displacement_fringes_about: 0.01

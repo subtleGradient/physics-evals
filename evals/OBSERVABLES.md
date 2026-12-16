@@ -20,5 +20,6 @@ eval that uses a new observable.
 | matter | [matter/OBSERVABLES.md](matter/OBSERVABLES.md) | ordinary matter in bulk: phase coexistence and sound in a fluid from its measured thermodynamic response; the shear relaxation of viscous liquids; a vortex pair in a trapped superfluid |
 | cross | [cross/OBSERVABLES.md](cross/OBSERVABLES.md) | questions that need two sectors in one calculation: the radius of a white dwarf from its mass (a slot; no data yet) |
 | mechanics | [mechanics/OBSERVABLES.md](mechanics/OBSERVABLES.md) | the tables of Newton's Principia: distances from periods, the Moon test, the speed of sound in air |
+| electromagnetism | [electromagnetism/OBSERVABLES.md](electromagnetism/OBSERVABLES.md) | table-top electricity, magnetism and light from the original papers: magnetization by rotation, the photoelectric slope, light in moving water, the Compton shift, the triboelectric series |
 
 `./pe list` prints every eval with its observable.

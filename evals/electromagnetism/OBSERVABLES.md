@@ -1,0 +1,18 @@
+# Observables of the electromagnetism pack
+
+Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their units.
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `magnetism.rotation_field` | `material` (label), `rotation_rate_rps` (revolutions per second about the axis of the rod) | `intrinsic_field_gauss`: the field that would magnetize the body at rest as the rotation does; positive along the field of a positive current circulating in the sense of rotation | electromagnetism/gyromagnetic-barnett-1915 |
+| `photoelectric.stopping_potential_difference` | `metal` (label), `reference_wavelength_angstrom`, `wavelength_angstrom` (air wavelengths of two spectral lines) | `stopping_potential_difference_v`: stopping potential with the second line minus that with the first | electromagnetism/photoelectric-millikan-1916 |
+| `light.moving_medium_fringe_shift` | `medium` (label), `column_length_m` (array: moving medium traversed by each beam), `medium_speed_m_s` (array), `refractive_index`, `dispersion_dn_dlambda_per_um`, `wavelength_m` | `fringe_displacement_on_reversal` (array): shift of the fringes, in fringe widths, between flow one way and flow the other, one beam travelling with the medium and one against | electromagnetism/fizeau-drag-1886 |
+| `scattering.scattered_wavelength` | `scatterer` (label), `primary_wavelength_angstrom`, `scattering_angle_deg` (array) | `scattered_wavelength_angstrom` (array): wavelength of the radiation scattered by nearly free electrons at each angle | electromagnetism/compton-shift-1923 |
+| `contact.charge_density` | `material` (label), `counter_material` (label), `temperature_c` | `charge_density_uc_m2`: saturated charge per area left on the material after contact and separation; negative if it gained electrons | electromagnetism/triboelectric-series-polymers |
+| `contact.charge_sign` | `material`, `counter_material` (labels), `work_function_low_ev`, `work_function_high_ev` (literature range for the material), `counter_work_function_ev` | `charge_sign`: +1 if the material is left positive, −1 if negative; any number between is a statement of doubt | electromagnetism/triboelectric-sign-inorganic |
+
+Conventions:
+
+- Wavelengths are as the source prints them (ångström in air for the spectral lines of 1916 and 1923; metres for 1886).
+- A label names a substance and carries no number. Where the physics needs a property of the substance (a refractive
+  index, a work function) it is an input of its own; where it is not supplied, a theory has to know the substance.

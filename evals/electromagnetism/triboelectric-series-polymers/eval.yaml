@@ -1,0 +1,62 @@
+id: electromagnetism/triboelectric-series-polymers
+title: Charge left on fifty everyday insulators after contact with liquid mercury (the triboelectric series, Zou et al. 2019)
+question: >
+  A clean flat piece of a named insulating material is pressed onto liquid mercury and lifted off, in dry
+  nitrogen at room temperature, again and again until the charge no longer changes.  How much charge per unit
+  area is left on the material, and of which sign?
+observable: contact.charge_density
+year: 2019
+sectors: [electromagnetism, quantum]
+inputs:
+  material: trade or chemical name of the material, as the supplier and the authors give it (a label; nothing else about the substance is supplied)
+  counter_material: what it touches (a label; "mercury")
+  temperature_c: temperature of the glove box, degrees Celsius
+outputs:
+  charge_density_uc_m2:
+    unit: microcoulomb per square metre
+    meaning: saturated charge per area on the material after separation; negative if the material has gained electrons
+    prior: {kind: uniform, lo: -300.0, hi: 300.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The printed standard deviations are the repeatability of three samples in one laboratory; a 10 percent
+    floor of ours is added (see theory_laden), so the verdict is a band in chi-squared per degree of freedom:
+    PASS up to 2, TENSION up to 4, FAIL beyond.  The prior is twice the largest charge density in the table,
+    on both sides of zero.
+holdout_fraction: 0.3
+split_note: >
+  Three materials in ten are held out by hash.  A model with numbers adjusted per chemical group may fit them
+  on the dev split (./pe dev-data) and must declare them as fitted.
+probes_note: >
+  No jitter probe: the only inputs are labels.  Three materials that are not in the table are asked and not
+  scored.  A table of the fifty answers would be a lookup and is caught as one by the scan.
+data:
+  - path: data/triboelectric-zou/zou2019_series.csv
+    sha256: b6ecb0d0efd41b704daa305db71fe27c36004f350610bf4d4c13c7d48697ca4c
+    source: extracted by data/triboelectric-zou/extract.py from the publisher's source-data spreadsheet in the owner's uploads (sheet "Figure 4 & Table 1"); see data/triboelectric-zou/PROVENANCE.md
+    cite: H. Zou et al., "Quantifying the triboelectric series", Nature Communications 10, 1427 (2019), PMC6441076
+theory_laden:
+  - "The answer belongs to a surface, not to a substance.  The samples are commercial sheets named by trade name
+    (a 'garolite', a 'food-grade silicone rubber'); fillers, plasticisers, surface finish and adsorbed water are
+    not specified and are known to change contact charge.  A theory is handed a label and nothing else, so only
+    a theory with a model of the material behind the label can answer.  That is the point of asking: no row on
+    the board is expected to."
+  - "What is measured is the charge that flows between the mercury and a copper electrode behind the sample as
+    they are separated, divided by the contact area; it is read as the saturated surface charge of the sample.
+    Charge lost by discharge through the gas during separation would be missed."
+  - "Error model.  The printed standard deviation is that of at least three samples in one laboratory, one to
+    three percent of the value.  Agreement between laboratories and suppliers is not measured in the paper and
+    is certainly worse.  We add 10 percent of the value in quadrature, chosen before any theory was run and
+    without a measurement behind it."
+  - "Mercury as the counter-body is a choice that makes contact intimate and repeatable.  The order of materials
+    against another counter-body need not be the same; the authors argue it is, and the eval does not test that."
+  - "PDMS is left out: the authors mark it as adhering to the mercury, with a value that 'may be a bit lower than
+    its real value'."
+  - "Who is favoured by this eval existing: nobody on the board.  The authors relate the order to the
+    electron-withdrawing or electron-donating character of the chemical groups; that is a correlation, not a
+    calculation.  No theory's answer was known when the eval was added."
+status_quo_note: >
+  Out of scope.  The status quo holds that contact charging is a transfer of electrons (or ions, or material)
+  between surface states, governed in principle by quantum mechanics and electrostatics, and it has no
+  calculation that turns the name of a commercial polymer into a charge density.  The honest cell is dark.

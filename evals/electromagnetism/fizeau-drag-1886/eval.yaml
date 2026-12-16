@@ -1,0 +1,79 @@
+id: electromagnetism/fizeau-drag-1886
+title: Light in moving water (Michelson and Morley 1886, after Fizeau), displacement of the fringes when the flow is reversed
+question: >
+  A beam of light is split in two.  Both halves travel once through the same column of water of a given
+  length, one with the flow and one against it, and are brought together to interfere.  Then the flow is
+  reversed.  By how many fringes does the pattern shift?
+observable: light.moving_medium_fringe_shift
+year: 1886
+sectors: [electromagnetism]
+inputs:
+  medium: the flowing medium (a label; "water")
+  column_length_m: "total length of moving water that each beam passes through, m (array, one entry per series; the l of the paper's formula)"
+  medium_speed_m_s: speed of the water on the axis of the tube, where the light travels, m/s (array)
+  refractive_index: refractive index of the water at rest for the light used (square root of the paper's n^2 = 1.78)
+  dispersion_dn_dlambda_per_um: "dn/d(lambda) of water at that wavelength, per micrometre of vacuum wavelength (negative; from a modern dispersion formula, not from the 1886 paper)"
+  wavelength_m: wavelength of the light, m (the paper's effective wavelength for white light)
+outputs:
+  fringe_displacement_on_reversal:
+    unit: fringes
+    meaning: >
+      shift of the interference pattern, in fringe widths, between flow one way and flow the other way (the
+      paper's "double displacement"), for each series (array).  Positive if the beam travelling with the water
+      gains on the other.
+    prior: {kind: uniform, lo: -3.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Three numbers with a common fractional error of 4.6 percent (the paper's possible error) and an independent
+    1.6 percent each.  The prior covers somewhat more than full dragging of the light by the water, in either direction.
+probes:
+  jitter: {inputs: [column_length_m, medium_speed_m_s, refractive_index, wavelength_m], rel: 0.01, cases: 1}
+probes_note: one made-up pair of tubes is asked and not scored
+holdout_fraction: 0.0
+split_note: three numbers that measure one coefficient; nothing is held out
+selected_for: [status-quo, fresnel-ether-drag, hertz-electrodynamics]   # their answers here were known to the person who added the eval
+data:
+  - path: data/tabletop-originals/michelson_morley1886.yaml
+    sha256: fffdbccfa9a99e676e44f817317b31aaeaef5cdabbffcd4b040441a5e9f8f22c
+    source: copied from the Wikisource transcription in the owner's uploads (printed pp. 383-385); see data/tabletop-originals/PROVENANCE.md
+    cite: A. A. Michelson and E. W. Morley, Am. J. Sci. (3) 31, 377 (1886)
+  - path: data/tabletop-originals/water_daimon2007_20C.yml
+    sha256: 5c7ecfd88a13939f7801e3d4f2f8dc33c400f87952681ce59cd02b279ce82cb5
+    source: refractiveindex.info database (CC0), copied unchanged from the owner's uploads, 02_refractiveindex-info-optical-constants/.../main/H2O/nk/Daimon-20.0C.yml
+    cite: M. Daimon and A. Masumura, Appl. Opt. 46, 3811 (2007)
+theory_laden:
+  - "Length.  The paper's formula takes l as the whole length of moving water traversed by each beam (time
+    difference l/(u - kw) - l/(u + kw) for one direction of flow), and the eval follows the formula.  The paper
+    also describes two tubes and defines l on one of them; if l were the length of one of two tubes passed in
+    succession every prediction would double.  The printed displacements, the printed formula and the printed
+    coefficient agree with one another only on the first reading."
+  - "Speed on the axis.  The water speed is the mean speed from the timed flow multiplied by 1.165, from the
+    authors' own measurement of the velocity profile with a Pitot gauge.  The light is assumed to travel where the
+    water moves at that speed."
+  - "White light.  The source was an electric lamp; the wavelength is the authors' effective value for the
+    centre of the fringes.  With white light the dispersion term of the relativistic answer is not sharply
+    defined either."
+  - "A correction of ours to the source.  The transcription reads 'lambda was taken as .00057 cm', which is
+    5.7 micrometres and cannot be meant; we use 0.000057 cm (570 nm).  Only the transcription is on this
+    machine, so we cannot tell whether the slip is in the paper or in the transcription."
+  - "An inconsistency in the source, left as it is.  With the constants so read (0.000057 cm, v = 3e10 cm/s,
+    n^2 = 1.78) the printed mean displacement 0.1840 gives a drag coefficient of 0.442, not the printed 0.434;
+    a wavelength of 0.000056 cm would give 0.434.  The eval scores the displacements and hands over 570 nm;
+    the 1.8 percent in question is inside the common error."
+  - "Error model, fixed before any theory was run.  The paper gives the drag coefficient as 0.434 'with a
+    possible error of +-.02'.  We read that as one standard deviation, common to the three series (same tubes,
+    same velocity calibration, same wavelength): 4.6 percent.  The independent error of each series is taken
+    as the scatter of the three reduced displacements about their mean, 1.6 percent.  The individual readings
+    are printed but the transcription runs them together, so they are not used."
+  - "Temperature.  The paper does not give the water temperature; the dispersion handed to theories is for 20.0 C."
+  - "Who is favoured by this eval existing: Fresnel's partial dragging of the ether (1818) and special
+    relativity, which give nearly the same number; the eval cannot tell them apart (they differ by 3 percent
+    through the dispersion term, and the error is 4.6 percent).  It was added because full dragging and no
+    dragging are known to fail it.  All three rows named under selected_for had known answers."
+status_quo_note: >
+  Relativistic addition of the water's velocity to the phase velocity c/n, to first order in the water's
+  speed, with the Doppler shift of the light in the water's frame: the light is carried along with the
+  fraction 1 - 1/n^2 - (lambda/n) dn/dlambda of the water's speed (Lorentz 1895, Laue 1907), 0.451 for these
+  inputs against Fresnel's 0.438.  The shift on reversal is 4 l w n^2 k / (lambda c).

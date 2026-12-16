@@ -1,0 +1,17 @@
+# S. J. Barnett, "Magnetization by rotation", Physical Review (2nd series) 6, 239-270 (October 1915).
+# File on this machine: ~/Uploads/13_archive-org-original-classic-papers/1915_Barnett_magnetization-by-rotation_PhysRev-6-239_full-issue.pdf
+# Every number was typed from the page images (not from the OCR text, which loses the exponents).
+material: steel rod (the rotor), rotated about its axis
+classical_expectation:
+  e_over_m_emu_per_g: -1.77e+7           # printed p.243 (PDF p.5): "the value ordinarily accepted for the negative electron in slow motion"
+  field_per_speed_gauss_per_rps: -7.1e-7 # printed p.243 (PDF p.5), eq. (9): H/n on the assumption that orbiting negative electrons alone are effective
+final_series:
+  deflection_per_speed_mm_per_rps: 0.050       # printed p.261 (PDF p.23), par. 29: broken line, earth's field compensated
+  deflection_per_speed_uncompensated_mm_per_rps: 0.046   # same page: continuous line, observations needing no reduction
+  single_set_scatter_fraction: 0.12            # same page: "The average departure of the differential deflection for a single set from the ordinate of the (broken) straight line ... is 12 per cent."
+  intensity_per_deflection_gauss_per_mm: 1.26e-5   # printed p.268 (PDF p.30), eq. (13), H0 of par. 12
+  field_per_speed_gauss_per_rps: -3.15e-7      # printed p.268 (PDF p.30), eq. (13): H/n = -(1/2) x 0.050 x 1.26e-5, printed "3.1_5 x 10^-7" with the 5 as a subscript figure
+  statement: >
+    printed p.268: "The magnitude of H/n given in equation (13) as a result of the last series of experiments is,
+    within the experimental error, equal to one half the maximum value computed in equation (9) on the assumption
+    that negative electrons alone are effective."

@@ -1,0 +1,26 @@
+# A. H. Compton, "A quantum theory of the scattering of X-rays by light elements", Physical Review (2nd series) 21, 483-502 (May 1923).
+# File: ~/Uploads/13_archive-org-original-classic-papers/1923_Compton_x-ray-scattering_PhysRev-21-483_full-issue.pdf
+# Typed from the page images.  The paper prints no uncertainties.
+xray:
+  # printed p.495 (PDF p.15), text under Fig. 4: "the K-alpha line from molybdenum has a wave-length 0.708 A.  The wave-length
+  # of this line in the scattered beam is found in these experiments, however, to be 0.730 A."
+  scatterer: graphite
+  angle_deg: 90
+  primary_wavelength_angstrom: 0.708
+  scattered_wavelength_angstrom: 0.730
+  printed_shift_angstrom: 0.022        # "lambda_theta - lambda_0 = 0.022 A (experiment)"
+  printed_theory_angstrom: 0.024       # "= 0.0484 sin^2 45 deg = 0.024 A (theory)"
+gamma:
+  # printed p.496 (PDF p.16), Table I, "Wave-length of Primary and Scattered gamma-rays" (hard gamma rays of RaC; scatterers iron,
+  # aluminium and paraffin, mean results).  Columns: angle, mu/rho, tau/rho, lambda obs., lambda calc.
+  # "lambda obs." is not a spectrometer reading: it is inferred from the absorption coefficient in lead, taking the
+  # fluorescent absorption tau/rho proportional to lambda^3 and scaling from Hull and Rice's value at 0.122 A.
+  rows:      # [angle_deg, mu_over_rho, tau_over_rho, lambda_obs_angstrom, lambda_calc_angstrom]
+    - [0, 0.076, 0.017, 0.022, 0.022]     # the primary beam; "calc" is this value put in by hand
+    - [45, 0.10, 0.042, 0.030, 0.029]
+    - [90, 0.21, 0.123, 0.043, 0.047]
+    - [135, 0.59, 0.502, 0.068, 0.063]
+  other_primary_wavelengths_angstrom: [0.025, 0.020]
+  # printed p.496: the extrapolation "gives for the primary beam a wave-length 0.022 A.  This is in good accord with the writer's
+  # value 0.025 A, calculated from the scattering of gamma-rays by lead at small angles, and with Ellis' measurements from his
+  # beta-ray spectra, showing lines of wave-length .045, .025, .021 and .020 A, with line .020 the strongest."
