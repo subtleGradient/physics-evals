@@ -1,0 +1,45 @@
+name: causal-dynamical-triangulations
+version: "0.1"
+kind: alternative
+summary: >
+  Causal dynamical triangulations (Ambjorn, Jurkiewicz and Loll): the gravitational path integral defined as a
+  sum over triangulated space-times that all carry a global proper-time foliation, evaluated by Monte Carlo
+  simulation.  Its published results are properties of the simulated quantum geometry: a universe that is
+  four-dimensional at large scales and whose spectral dimension falls to about two at short distances.  Nothing
+  in this repository measures either.  The row is out of scope on every eval and is here for its stances.
+  Nothing is borrowed: the simulations contain no matter, and the sources claim the emergence of a
+  four-dimensional geometry, not the recovery of general relativity's tests.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a global proper-time foliation of every space-time in the sum over histories", share_of_cosmic_energy: null, note: "hep-th/0404156 p.3: 'All causal simplicial spacetimes contributing to the path integral are foliated by an integer-valued proper time t'"}
+  - {what: "a positive cosmological constant, put in by hand", share_of_cosmic_energy: null, note: "hep-th/0404156 p.1 (abstract): 'nonperturbative quantum gravity, with a positive cosmological constant'; its value is an input"}
+stances:
+  quantum_gravity: {value: addressed, because: "hep-th/0404156 p.1 (abstract): 'a background-independent definition of the sum over geometries in nonperturbative quantum gravity'"}
+  spacetime_dimensions: {value: "4 at large scales, about 2 at short distances (spectral dimension 4.02 +- 0.1 falling to 1.80 +- 0.25 in the simulations)", because: "hep-th/0505113 Eqs. (14) and (15), p.8; abstract: 'While four-dimensional on large scales, the quantum universe appears two-dimensional at short distances'"}
+  singularities: {value: not-addressed, because: "not discussed in the two source papers of the folder"}
+  dark_matter: {value: not-addressed, because: "the simulations of the two source papers are of pure gravity"}
+  entanglement: {value: not-addressed, because: "the simulations of the two source papers contain no matter"}
+  faster_than_light_signals: {value: not-addressed, because: "each triangulation has a causal structure by construction (hep-th/0404156 p.3); signalling is not discussed"}
+observables:
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the cosmological constant is an input of the simulations (hep-th/0404156, abstract), not a result'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the sources show a four-dimensional geometry emerging at large scales (hep-th/0404156), not the recovery of general relativity''s solar-system tests'
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the simulations of the source papers contain no matter and no light, so nothing propagates whose arrival time could be computed'
+  bell.chsh:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the simulations of the source papers are of pure gravity, without matter'
+references:
+  - "J. Ambjorn, J. Jurkiewicz and R. Loll, Emergence of a 4D world from causal quantum gravity, hep-th/0404156 (~/Uploads/04b_arxiv-quantum-gravity-programs/cdt/src__hep-th_0404156.pdf)"
+  - "J. Ambjorn, J. Jurkiewicz and R. Loll, Spectral dimension of the universe, hep-th/0505113 (same folder): Eqs. (11), (14), (15), p.7-8"
+  - "J. Ambjorn, A. Goerlich, J. Jurkiewicz and R. Loll, Nonperturbative quantum gravity, arXiv:1203.3591 (same folder): the review; not used for any number"

@@ -1,0 +1,208 @@
+# Statements and numbers quoted from the papers of the quantum-gravity programmes and unification schemes, in theory
+# manifests and READMEs (not targets of any eval, except where a file above says so).  Each entry: value (a number, or
+# the word 'quote'), digits (as printed, for numbers), printed (the string as pdftotext -layout gives it, whitespace
+# collapsed; for two-column pages a fragment that lies within one column), page (of the PDF file).
+# check_typed_numbers.py looks for each printed string on its page.  Nothing here was typed from memory.
+root: "."
+
+src__0711_0770:
+  pdf: 01c_arxiv-outsider-toes/e8-lisi/src__0711.0770.pdf
+  numbers:
+    new_particles: {value: quote, printed: "a handful of new particles suggested by the structure of E8", page: 22}
+    proton_decay: {value: quote, printed: "the existence of this field predicts proton decay", page: 23}
+    base_manifold: {value: quote, printed: "over a four dimensional base manifold", page: 26}
+    lambda_relation: {value: quote, printed: "with a cosmological constant related to the Higgs vacuum expectation value", page: 26}
+    no_free_parameters: {value: quote, printed: "The theory has no free param", page: 29}
+    triality_open: {value: quote, printed: "in a way that is not presently understood well enough to write down", page: 29}
+    by_hand: {value: quote, printed: "chosen by hand to be in agreement with the standard model", page: 29}
+    quantum_open: {value: quote, printed: "Quantum E8 theory follows the methods of quantum field theory and loop quantum", page: 30}
+    running_hope: {value: quote, printed: "run from large values at an ultraviolet fixed point to", page: 30}
+    fail_spectacularly: {value: quote, printed: "so it will either succeed or fail spectacularly", page: 30}
+
+crit__0905_2658:
+  pdf: 01c_arxiv-outsider-toes/e8-lisi/crit__0905.2658.pdf
+  numbers:
+    theorem: {value: quote, printed: "There are no ToE subgroups in", page: 2}
+    chiral: {value: quote, printed: "is chiral, as required", page: 2}
+
+src__1006_4908:
+  pdf: 01c_arxiv-outsider-toes/e8-lisi/src__1006.4908.pdf
+  numbers:
+    spin_11_3: {value: quote, printed: "spin(11,3)", page: 1}
+
+src__hep_th_0505113:
+  pdf: 04b_arxiv-quantum-gravity-programs/cdt/src__hep-th_0505113.pdf
+  numbers:
+    spectral_dimension_large: {value: 4.02, digits: "4.02", printed: "= 4.02 ± 0.1", page: 8}
+    spectral_dimension_large_error: {value: 0.1, digits: "0.1", printed: "= 4.02 ± 0.1", page: 8}
+    spectral_dimension_short: {value: 1.8, digits: "1.80", printed: "= 1.80 ± 0.25", page: 8}
+    spectral_dimension_short_error: {value: 0.25, digits: "0.25", printed: "= 1.80 ± 0.25", page: 8}
+    simplices: {value: quote, printed: "181.000 four-simplices", page: 7}
+    two_dimensional: {value: quote, printed: "the quantum universe appears two-di", page: 1}
+
+src__hep_th_0404156:
+  pdf: 04b_arxiv-quantum-gravity-programs/cdt/src__hep-th_0404156.pdf
+  numbers:
+    foliation: {value: quote, printed: "foliated by an integer-valued", page: 3}
+    lambda_input: {value: quote, printed: "with a positive cosmological constant", page: 1}
+
+src__hep_th_0312171:
+  pdf: 04a_arxiv-quantum-gravity-programs/twistor/src__hep-th_0312171.pdf
+  numbers:
+    n4: {value: quote, printed: "N = 4 super Yang-Mills theory", page: 1}
+    ghosts: {value: quote, printed: "generally assumed to have negative energies and ghosts", page: 3}
+
+crit__hep_th_0406051:
+  pdf: 04a_arxiv-quantum-gravity-programs/twistor/crit__hep-th_0406051.pdf
+  numbers:
+    same_coupling: {value: quote, printed: "interact with the same coupling", page: 1}
+    loops_differ: {value: quote, printed: "not coincide with the loop amplitudes of pure super Yang-Mills theory", page: 1}
+    four_dimensions: {value: quote, printed: "Such theories are special to four dimensions", page: 2}
+
+rev__1704_07464:
+  pdf: 04a_arxiv-quantum-gravity-programs/twistor/rev__1704.07464.pdf
+  numbers:
+    problematic: {value: quote, printed: "is widely regarded as a problematic theory", page: 27}
+
+src__1011_3706:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/src__1011.3706.pdf
+  numbers:
+    six_sigma: {value: 6, digits: "6", printed: "of up to 6σ significance", page: 1}
+    no_inflation: {value: quote, printed: "CCC takes there to be no inflationary phase in any aeon", page: 1}
+    positive_lambda: {value: quote, printed: "assuming a positive cosmological constant", page: 1}
+
+src__1808_01740:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/src__1808.01740.pdf
+  numbers:
+    hawking_points_confidence: {value: 99.98, digits: "99.98", printed: "at a 99.98% confidence level", page: 4}
+    erebons: {value: quote, printed: "erebons being the particles", page: 2}
+    dark_matter: {value: quote, printed: "constitute dark matter in CCC", page: 2}
+    mass_fade_out: {value: quote, printed: "ultimate mass fade-out", page: 2}
+
+crit__1012_1268:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/crit__1012.1268.pdf
+  numbers:
+    consistent: {value: quote, printed: "model as measured by these statistics", page: 1}
+
+crit__1012_1305:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/crit__1012.1305.pdf
+  numbers:
+    gaussian: {value: quote, printed: "simulated Gaussian CMB data contain just the sorts of variations claimed", page: 1}
+
+crit__1012_1656:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/crit__1012.1656.pdf
+  numbers:
+    three_sigma: {value: quote, printed: "consistent at 3σ with a Gaussian CMB sky", page: 1}
+
+crit__1909_09672:
+  pdf: 01c_arxiv-outsider-toes/penrose-ccc/crit__1909.09672.pdf
+  numbers:
+    reanalysis_confidence: {value: 87, digits: "87", printed: "only an 87 % confidence level", page: 1}
+    claimed: {value: 99.98, digits: "99.98", printed: "99.98 %", page: 1}
+    mechanism: {value: quote, printed: "The physical mechanism", page: 2}
+
+rev__1108_0893:
+  pdf: 04a_arxiv-quantum-gravity-programs/lqg-lqc/rev__1108.0893.pdf
+  numbers:
+    bounce_density_planck: {value: 0.41, digits: "0.41", printed: "≈ 0.41ρPl", page: 32}
+    bounce: {value: quote, printed: "the big-bang singularity is replaced by a quantum bounce", page: 32}
+
+rev__1012_4707:
+  pdf: 04a_arxiv-quantum-gravity-programs/lqg-lqc/rev__1012.4707.pdf
+  numbers:
+    lorentz: {value: quote, printed: "It is Lorentz invariant", page: 2}
+    conjecture: {value: quote, printed: "The conjecture is that this mathematics", page: 2}
+    singularity: {value: quote, printed: "quantum effects resolve the initial singularity", page: 15}
+    area_gap: {value: quote, printed: "the area eigenvalues present", page: 4}
+
+crit__hep_th_0501114:
+  pdf: 04a_arxiv-quantum-gravity-programs/lqg-lqc/crit__hep-th_0501114.pdf
+  numbers:
+    ambiguities: {value: quote, printed: "large number of ambiguities", page: 1}
+    classical_limit: {value: quote, printed: "how to properly derive the classical Einstein equations and their quantum corrections", page: 4}
+
+src__hep_th_0610241:
+  pdf: 01c_arxiv-outsider-toes/noncommutative-geometry-sm/src__hep-th_0610241.pdf
+  numbers:
+    higgs_mass_gev: {value: 170, digits: "170", printed: "a Higgs mass of the order of 170 GeV", page: 55}
+    higgs_mass_corrected_gev: {value: 168, digits: "168", printed: "around 168 GeV", page: 56}
+    quartic_at_unification: {value: 0.356, digits: "0.356", printed: "λ0 = 0.356", page: 55}
+    quartic_at_mz: {value: 0.241, digits: "0.241", printed: "∼ 0.241", page: 55}
+    gauge_couplings_mz: {value: quote, printed: "g1 (MZ ) = 0.3575, g2 (MZ ) = 0.6514, g3 (MZ ) = 1.221", page: 53}
+    g_at_unification: {value: 0.517, digits: "0.517", printed: "∼ 0.517", page: 58}
+    top_mass_per_yukawa_gev: {value: 173.683, digits: "173.683", printed: "173.683", page: 58}
+    top_yukawa_first: {value: 1.102, digits: "1.102", printed: "1.102", page: 58}
+    top_yukawa_corrected: {value: 1.04, digits: "1.04", printed: "∼ 1.04", page: 59}
+    unification_fails: {value: quote, printed: "does not hold exactly", page: 53}
+    einstein_gravity: {value: quote, printed: "delivers the standard model minimally coupled with", page: 52}
+
+src__1208_1030:
+  pdf: 01c_arxiv-outsider-toes/noncommutative-geometry-sm/src__1208.1030.pdf
+  numbers:
+    range: {value: quote, printed: "mass in the range 160–180 Gev", page: 1}
+    neglected: {value: quote, printed: "wrongly neglected", page: 1}
+
+test__0808_0534:
+  pdf: 01c_arxiv-outsider-toes/noncommutative-geometry-sm/test__0808.0534.pdf
+  numbers:
+    excluded_mass_gev: {value: 170, digits: "170", printed: "We exclude at 95% C.L. a standard model Higgs boson of mH = 170 GeV/c2", page: 1}
+    limit_over_sm: {value: quote, printed: "1.2, 1.0 and 1.3", page: 1}
+
+src__0912_0208:
+  pdf: 04a_arxiv-quantum-gravity-programs/asymptotic-safety/src__0912.0208.pdf
+  numbers:
+    higgs_mass_gev: {value: 126, digits: "126", printed: "mH = mmin = 126 GeV, with only a few GeV uncertainty", page: 1}
+    theory_error_gev: {value: 2.2, digits: "2.2", printed: "equal to ±2.2 GeV", page: 4}
+    formula_constant_gev: {value: 126.3, digits: "126.3", printed: "mmin = [126.3 +", page: 4}
+    desert: {value: quote, printed: "no intermediate energy scales between the", page: 1}
+
+rev__1810_07615:
+  pdf: 04a_arxiv-quantum-gravity-programs/asymptotic-safety/rev__1810.07615.pdf
+  numbers:
+    lorentzian: {value: quote, printed: "do not directly imply Lorentzian asymptotic safety", page: 20}
+
+crit__1911_02967:
+  pdf: 04a_arxiv-quantum-gravity-programs/asymptotic-safety/crit__1911.02967.pdf
+  numbers:
+    conflict: {value: quote, printed: "is in conflict with explicit calculations in", page: 1}
+    not_realized: {value: quote, printed: "are not realized in the real world", page: 1}
+
+src__hep_th_9605030:
+  pdf: 04a_arxiv-quantum-gravity-programs/asymptotic-safety/src__hep-th_9605030.pdf
+  numbers:
+    antiscreening: {value: quote, printed: "dimensions, Einstein gravity is found to be", page: 1}
+
+rev__hep_ph_0601023:
+  pdf: 01c_arxiv-outsider-toes/gut-proton-decay/rev__hep-ph_0601023.pdf
+  numbers:
+    benchmark_lifetime_years: {value: 1.6e+36, digits: "1.6", printed: "= 1.6 × 1036 yr", page: 117}
+    benchmark: {value: quote, printed: "for values of αG = 0.04 and MX = 2 × 1016 GeV", page: 117}
+    naive_bound: {value: quote, printed: "(2.57 − 3.23) × 1015 GeV", page: 22}
+
+rev__1903_11544:
+  pdf: 04a_arxiv-quantum-gravity-programs/causal-sets/rev__1903.11544.pdf
+  numbers:
+    observed_lambda_planck_units: {value: 2.888e-122, digits: "2.888", printed: "∼ 2.888 × 10−122 in Planck units", page: 68}
+    alpha_range: {value: quote, printed: "0.01 < α < 0.02", page: 70}
+    action_per_element: {value: quote, printed: "assuming that every element contributes", page: 69}
+    lorentz: {value: quote, printed: "an important prediction of CST is local Lorentz invariance", page: 23}
+    quantum_dynamics: {value: quote, printed: "a quantum version of microscopic causality is still missing", page: 5}
+    extra_dimensions: {value: quote, printed: "gives the wrong answer for", page: 69}
+
+src__hep_th_9503124:
+  pdf: 04b_arxiv-quantum-gravity-programs/string-m-theory/src__hep-th_9503124.pdf
+  numbers:
+    eleven: {value: quote, printed: "eleven-dimensional supergravity arises as a low", page: 1}
+
+src__1806_08362:
+  pdf: 04b_arxiv-quantum-gravity-programs/string-m-theory/src__1806.08362.pdf
+  numbers:
+    conjecture: {value: quote, printed: "(1.1)", page: 2}
+    data_bound: {value: 0.6, digits: "0.6", printed: "c . 0.6", page: 3}
+    not_accelerating: {value: quote, printed: "are greater than", page: 9}
+
+crit__physics_0102051:
+  pdf: 04b_arxiv-quantum-gravity-programs/string-m-theory/crit__physics_0102051.pdf
+  numbers:
+    no_predictions: {value: quote, printed: "it makes no predictions whatsoever", page: 2}
+    divergent: {value: quote, printed: "divergent series", page: 1}

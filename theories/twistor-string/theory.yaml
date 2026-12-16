@@ -1,0 +1,40 @@
+name: twistor-string
+version: "0.1"
+kind: alternative
+summary: >
+  Twistor-string theory (Witten 2003): the perturbative scattering amplitudes of maximally supersymmetric
+  Yang-Mills theory in four dimensions are equivalent to a string theory whose target is supertwistor space.  It
+  is a reformulation of a known quantum field theory, with lasting consequences for how amplitudes are computed,
+  and not a theory of nature's particle content; its gravitational sector is conformal supergravity, not
+  Einstein's gravity.  It makes no statement that an eval of this repository can score.  The row is out of scope
+  on every eval and is here for its stances; nothing is borrowed.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "maximal (N = 4) supersymmetry of the gauge theory being described", share_of_cosmic_energy: null, note: "hep-th/0312171 p.1 (abstract): 'the perturbative expansion of N = 4 super Yang-Mills theory'; not a property of the observed particles"}
+  - {what: "supertwistor space CP^(3|4) as the arena, in place of space-time", share_of_cosmic_energy: null, note: "hep-th/0312171 p.1 (abstract)"}
+stances:
+  spacetime_dimensions: {value: "4 (twistor space is a reformulation of four-dimensional space-time)", because: "hep-th/0312171 p.1 (abstract); hep-th/0406051 p.2: the conformal supergravity that appears is 'special to four dimensions'"}
+  quantum_gravity: {value: not-addressed, because: "the gravity it contains is conformal supergravity (hep-th/0406051, abstract), which 'is generally assumed to have negative energies and ghosts' (hep-th/0312171 p.3) and is 'widely regarded as a problematic theory' (arXiv:1704.07464 p.27); Einstein gravity is not obtained"}
+  entanglement: {value: not-addressed, because: "a reformulation of perturbative quantum field theory; Bell tests are not discussed"}
+  singularities: {value: not-addressed, because: "not discussed in the folder's papers"}
+  dark_matter: {value: not-addressed, because: "not discussed in the folder's papers"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in the folder's papers"}
+observables:
+  qcd.alpha_s_running:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the gauge theory described has four supersymmetries (hep-th/0312171, abstract) and a coupling that does not run; it is not the theory of the strong interaction'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the gravity the model contains is conformal supergravity (hep-th/0406051, abstract), not Einstein''s'
+  particle.mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a reformulation of the scattering amplitudes of a massless supersymmetric gauge theory; no particle masses'
+references:
+  - "E. Witten, Perturbative gauge theory as a string theory in twistor space, hep-th/0312171 (~/Uploads/04a_arxiv-quantum-gravity-programs/twistor/src__hep-th_0312171.pdf): abstract p.1; the closed-string sector p.3"
+  - "N. Berkovits and E. Witten, Conformal supergravity in twistor-string theory, hep-th/0406051 (same folder): abstract and p.2"
+  - "M. Atiyah, M. Dunajski and L. J. Mason, Twistor theory at fifty: from contour integrals to twistor strings, arXiv:1704.07464 (same folder): Sec. 7.2, p.26-27"

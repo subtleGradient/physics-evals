@@ -1,0 +1,49 @@
+name: conformal-cyclic-cosmology
+version: "0.1"
+kind: alternative
+summary: >
+  Penrose's conformal cyclic cosmology: the history of the universe from its Big Bang to its exponentially
+  expanding remote future is one 'aeon' in a succession, the conformal infinity of each being identified with
+  the Big Bang of the next; there is no inflation.  Its claimed observational signatures are statistical
+  anomalies in the microwave sky: concentric circles of low variance (Gurzadyan and Penrose 2010, 'up to 6
+  sigma') and 'Hawking points' (An, Meissner, Nurowski and Penrose 2018, '99.98% confidence').  Three
+  independent re-analyses found the circles fully consistent with simulated Gaussian skies, and a fourth puts
+  the Hawking-point excess at 87% confidence.  No number a theory could output is printed on either side, so
+  there is no eval; the row is out of scope everywhere and is here for its stances.  Nothing is borrowed.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "an unending succession of earlier aeons, each joined to the next by a conformal rescaling", share_of_cosmic_energy: null, note: "arXiv:1011.3706 p.1; not observed directly (the claimed circles and Hawking points are the proposed evidence)"}
+  - {what: "the fading-out of all rest mass in the remote future of each aeon", share_of_cosmic_energy: null, note: "arXiv:1808.01740 p.2: 'CCC's ultimate mass fade-out'"}
+  - {what: "dark matter made of 'erebons', particles of about a Planck mass that decay into gravitational waves", share_of_cosmic_energy: null, note: "arXiv:1808.01740 p.2: 'erebons being the particles that constitute dark matter in CCC'; the share is not derived"}
+  - {what: "a positive cosmological constant", share_of_cosmic_energy: 0.68, note: "arXiv:1011.3706 p.1: 'assuming a positive cosmological constant'; an input, as in the standard model (share: Planck 2018, data/qg-programmes/dark_energy_density.yaml)"}
+stances:
+  singularities: {value: resolved, because: "for the Big Bang only, and only conformally: 'the conformal 3-surface B representing the big bang of each aeon is regarded as the conformal continuation of the remote future ... of the previous one' (arXiv:1011.3706 p.1); the physical metric is still singular there"}
+  dark_matter: {value: particles, because: "arXiv:1808.01740 p.2: 'erebons being the particles that constitute dark matter in CCC'"}
+  spacetime_dimensions: {value: 4, because: "classical general relativity with a cosmological constant within each aeon (arXiv:1011.3706 p.1)"}
+  quantum_gravity: {value: not-addressed, because: "the scheme is classical; black holes are taken to evaporate by Hawking radiation (arXiv:1808.01740 p.2)"}
+  entanglement: {value: not-addressed, because: "not discussed in the folder's papers"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in the folder's papers"}
+observables:
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: there is no inflation (arXiv:1011.3706 p.1); the primordial fluctuations are attributed to the previous aeon and no spectrum is derived in the sources'
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a positive cosmological constant is assumed (arXiv:1011.3706 p.1), not predicted'
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: within an aeon the expansion is general relativity''s with a cosmological constant and the same fitted inputs as Lambda-CDM; not attached, see README'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: within an aeon gravity is general relativity; not attached, see README'
+references:
+  - "V. G. Gurzadyan and R. Penrose, Concentric circles in WMAP data may provide evidence of violent pre-Big-Bang activity, arXiv:1011.3706 (~/Uploads/01c_arxiv-outsider-toes/penrose-ccc/src__1011.3706.pdf): abstract p.1"
+  - "D. An, K. A. Meissner, P. Nurowski and R. Penrose, Apparent evidence for Hawking points in the CMB sky, arXiv:1808.01740 (same folder): p.2 (erebons, mass fade-out), p.4 (99.98%)"
+  - "I. K. Wehus and H. K. Eriksen, arXiv:1012.1268; A. Moss, D. Scott and J. P. Zibin, arXiv:1012.1305; A. Hajian, arXiv:1012.1656 (same folder): the circles are consistent with simulated Gaussian skies"
+  - "D. L. Jow and D. Scott, Re-evaluating evidence for Hawking points in the CMB, arXiv:1909.09672 (same folder): 87% after marginalizing over ring size, p.1"
