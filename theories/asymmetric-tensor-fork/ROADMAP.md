@@ -53,7 +53,7 @@ medium's description of a pair is not a local field in three dimensions (a wave 
 of the two particles, which is quantum mechanics itself). **I know of no fourth exit, and this is the step
 on which a continuum model of this kind is most likely to end.** See "quantum" below.
 
-**A correction to the fork's own reading of K5 (proposed, not yet applied).** The README calls K5 a "static
+**A correction to the fork's own reading of K5 (found while writing this page; applied the same evening on the reviewer's ruling).** The README calls K5 a "static
 expansion law" and last session I inferred from it that the background temperature is the same at every
 redshift, T(z) = T0, which fails at 53σ. Reading the CLE Preprint again for this roadmap I found that the
 author says otherwise: "The universe has been consistently evolving from a denser past… we adopt the
@@ -64,9 +64,9 @@ background", with 1 + z = a(t0)/a(te) ≡ √(g00(r0)/g00(re)) (CLE#L113–L133;
 coordinates, not a static medium. In a coasting expansion free radiation cools as T0(1 + z). My inference was
 a misreading of the source, and `tired-light` is the wrong twin for the fork: the right one is
 `rh-ct` (the README already says the BAO cells equal its cells). Because I knew the measured T(z) when I
-found this, changing the answer tonight is a change made after seeing data. It is recorded as such in the
-ledger and waits for the reviewer. If it is applied, the cell becomes T0(1 + z), identical to `rh-ct`'s
-and the status quo's, and is not counted as what the fork adds. It also settles the README's open item "K5
+found this, changing the answer was a change made after seeing data. I reported it instead of applying it; the
+reviewer read the passages himself and ruled that it be applied and flagged. The cell is now T0(1 + z), identical
+to `rh-ct`'s and the status quo's, listed under `changed_after_data`, and not counted as what the fork adds. It also settles the README's open item "K5
 against F2": a scale factor a ∝ t is a solution of Einstein's equations for a total equation of state
 w = −1/3 (Melia's R_h = ct universe), so K5 sits inside F2 at the price of one postulated equation of state.
 What does not sit inside it is the second distance, r_opt (the refractive correction to the supernova

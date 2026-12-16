@@ -98,20 +98,20 @@ surface-brightness exponent above 4) does worse than the status quo on both publ
 
 ### The count, split by whose physics
 
-Last run with probes (2026-12-15, 20:02 PST), counted evals only; the set of counted evals was still being
+Last run with probes (2026-12-15, 20:38 PST), counted evals only; the set of counted evals was still being
 changed by other contributors during the session, so the totals are those of that minute.
 
 | | count |
 |---|---|
-| counted evals on the board | 80 |
-| answered by the fork | 39 |
-| PASS | 26 |
+| counted evals on the board | 86 |
+| answered by the fork | 43 |
+| PASS | 29 |
 | … of which borrowed code (from `status-quo`: the binary pulsars, the Nordtvedt null, the constancy of G, frame dragging, the trapped-ion response) | 6 |
-| … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 19 |
+| … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 22 |
 | … of which own code and not another row's | 1: the distance ladder, and K was fitted by the author to those supernovae (in-sample) |
 | TENSION | 1 |
-| FAIL | 12 |
-| out of scope | 41 |
+| FAIL | 13 |
+| out of scope | 43 |
 
 Counted cells that are new in session 3, by whose physics:
 
@@ -121,13 +121,17 @@ Counted cells that are new in session 3, by whose physics:
 | electromagnetism/sagnac-earth-rotation | PASS | special relativity's and a stationary ether's |
 | electromagnetism/hist-light-speed-from-units | PASS | Maxwell's, through chain E |
 | cosmology/cmb-temperature | PASS, changed after seeing data (was FAIL 53σ) | Tolman's; not counted as a pass that could have failed |
+| cosmology/supernova-time-dilation | PASS | the author's printed clock-rate statement; identical to the status quo's cell |
+| lorentz/vacuum-dispersion-lhaaso, dynamics/solar-system-perihelion-residuals | PASS, PASS | answered by observables the fork already had (no dispersion, K1; the direction-averaged excess of F1); identical to the status quo's cells |
+| dynamics/solar-system-quadrupole | FAIL, 8.4σ | MOND's law with the fork's a0 (borrowed library) |
 | quantum/bell-chsh, quantum/bell-human-choices, quantum/ghz-mermin | FAIL | the fork's inference from K1 (a local medium) |
 | quantum/stern-gerlach, electromagnetism/barnett | FAIL | the fork's own counting (K6 with K7) |
 | electromagnetism/faraday-rotation | FAIL | classical electron theory's, through K6's orbits |
 | particle/muon-anomaly | FAIL | the author's asserted α/2π |
 
-So the session added three passes that are other theories' physics, one pass that was moved after the data were
-known, and seven failures. None of the four is the fork's own.
+So the session added six passes that are other theories' physics (one of them the author's own printed
+statement, which equals the expanding universe's), one pass that was moved after the data were known, and eight
+failures. None of the passes is the fork's own.
 
 **Galaxies, and the same law near home.** The three counted galaxy passes are MOND's law (`same_law_as: [mond]`
 since this session). What they test of the author's model is one thing, the tie a0 = c²/(2π R_h0) with its
@@ -142,7 +146,9 @@ note; F1's function was chosen in session 2 for the galaxies, and I have not cha
 results. The board's column "closeness the row adds" reads
 0% for the fork, as it did before.
 
-Code, from the same run: knob bits 51 (unchanged from session 2: no new number was added). What was borrowed from
+Code, from the same run: knob bits 95, of which 51 are the fork's (unchanged from session 2: no new number was
+added) and 44 are the literals of the library borrowed from `mond` for the two nearby tests of the yield law,
+which the harness charges to the borrower. What was borrowed from
 `status-quo` in session 2 is still borrowed (the binary pulsars, frame dragging, the gravitational nulls, the
 trapped-ion response), except the equal delay of gravitational waves and light, which is now a two-line reading
 of the author's K1.
@@ -177,20 +183,25 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | cosmology/pantheonplus (not counted) | PASS m 97% (0.0σ) | own code | in-sample |
 | cosmology/sdss-eboss-bao (not counted) | TENSION m 91% (3.5σ) | own code, identical to rh-ct, tired-light |  |
 | cosmology/shoes-distance-ladder | PASS 96% (1.2σ) | own code | in-sample |
+| cosmology/supernova-time-dilation | PASS 94% (0.2σ) | own code, identical to status-quo |  |
+| cosmology/tolman-surface-brightness (not counted) | FAIL -13% (83.8σ) | own code | implied |
 | cosmology/union3-nodes (not counted) | TENSION m 97% (3.5σ) | own code |  |
 | dynamics/binary-pulsar-orbital-decay | PASS 99% (0.7σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/double-pulsar-post-keplerian | PASS 100% (0.1σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/g-dot | PASS 100% (0.2σ) | borrowed from status-quo | insensitive, borrows:status-quo |
+| dynamics/graviton-mass-bound (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive, implied |
 | dynamics/gw170817-shapiro-delay (not counted) | PASS 99% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
 | dynamics/gw170817-speed | PASS 100% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive |
 | dynamics/llr-nordtvedt | PASS 100% (1.0σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/preferred-frame-gravity (not counted) | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/solar-system-extra-acceleration (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive |
+| dynamics/solar-system-perihelion-residuals | PASS 100% (0.1σ) | own code, identical to status-quo | insensitive |
+| dynamics/solar-system-quadrupole | FAIL 56% (8.4σ) | borrowed from mond | implied, borrows:mond |
 | electromagnetism/barnett | FAIL 40% (9.0σ) | own code | implied |
-| electromagnetism/faraday-rotation | FAIL 34% (334.9σ) | own code, same physics as lorentz-electron-theory (declared) |  |
-| electromagnetism/fizeau-drag | PASS 100% (0.6σ) | own code, identical to status-quo |  |
-| electromagnetism/hist-light-speed-from-units | PASS 95% (1.1σ) | own code, identical to status-quo |  |
-| electromagnetism/kaufmann-1906 (not counted) | FAIL 64% (7.9σ) | own code, identical to status-quo |  |
+| electromagnetism/faraday-rotation | FAIL 34% (334.9σ) | own code, same physics as lorentz-electron-theory (declared) | implied |
+| electromagnetism/fizeau-drag | PASS 100% (0.6σ) | own code, identical to status-quo | implied |
+| electromagnetism/hist-light-speed-from-units | PASS 95% (1.1σ) | own code, identical to status-quo | implied |
+| electromagnetism/kaufmann-1906 (not counted) | FAIL 64% (7.9σ) | own code, identical to status-quo | implied |
 | electromagnetism/michelson-morley (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | asserted-null |
 | electromagnetism/sagnac-earth-rotation | PASS 96% (1.3σ) | own code, identical to status-quo | implied |
 | galaxies/kids-lensing-rar | PASS m 90% (2.2σ) | own code, the law of mond |  |
@@ -202,10 +213,12 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | galaxies/sparc-outer-from-inner (not counted) | TENSION 75% (97.4σ) | own code, the law of mond | in-sample |
 | galaxies/sparc-rar-binned (not counted) | PASS 100% (0.3σ) | own code, the law of mond | in-sample |
 | galaxies/sparc-rotation-curves | PASS m 94% (72.5σ) | own code, identical to mond | in-sample |
+| galaxies/wide-binaries (not counted) | FAIL 36% (16.0σ) | borrowed from mond | implied, borrows:mond |
 | gravity/black-hole-shadows | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/cassini-shapiro-delay | PASS 100% (0.7σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/gravitational-redshift | PASS 100% (0.3σ) | own code, identical to status-quo, general-relativity |  |
 | gravity/gyroscope-precession | PASS 100% (0.0σ) | borrowed from status-quo | implied, borrows:status-quo |
+| gravity/inverse-square-short-range (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive, implied |
 | gravity/mercury-perihelion | PASS 100% (0.1σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/solar-light-deflection | PASS 100% (0.8σ) | own code, identical to status-quo, general-relativity |  |
 | lorentz/electron-isotropy | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
@@ -214,6 +227,7 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | lorentz/light-speed-isotropy | PASS 100% (0.5σ) | own code, identical to status-quo, general-relativity | asserted-null |
 | lorentz/time-dilation-ives-stilwell | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity |  |
 | lorentz/vacuum-dispersion-grb | PASS 100% (0.4σ) | own code, identical to status-quo, general-relativity | insensitive |
+| lorentz/vacuum-dispersion-lhaaso | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive |
 | particle/electron-anomaly | FAIL 33% (3e+06σ) | own code |  |
 | particle/muon-anomaly | FAIL 39% (3e+04σ) | own code | insensitive |
 | quantum/bell-chsh | FAIL 45% (29.8σ) | own code, identical to local-hidden-variables | insensitive, implied |
@@ -221,13 +235,13 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | quantum/bell-munich-raw (not counted) | TENSION 69% (4.1σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-nist-published (not counted) | FAIL m 50% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-nist-raw (not counted) | FAIL m 81% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
-| quantum/compton-shift (not counted) | PASS 100% (0.1σ) | own code, identical to status-quo |  |
+| quantum/compton-shift (not counted) | PASS 100% (0.1σ) | own code, identical to status-quo | implied |
 | quantum/delayed-choice (not counted) | PASS 100% (0.5σ) | own code, identical to status-quo, quantum-theory | insensitive, implied |
-| quantum/double-slit-electrons (not counted) | TENSION 76% (1.8σ) | own code, identical to status-quo |  |
+| quantum/double-slit-electrons (not counted) | TENSION 76% (1.8σ) | own code, identical to status-quo | implied |
 | quantum/ghz-mermin | FAIL -18% (101.3σ) | own code, identical to local-hidden-variables | implied |
 | quantum/leggett-inequality (not counted) | TENSION m 71% (3.2σ) | own code, identical to leggett-nonlocal-realism | implied |
-| quantum/molecule-diffraction (not counted) | PASS 96% (0.8σ) | own code, identical to status-quo |  |
-| quantum/stern-gerlach | FAIL 32% (10.7σ) | own code | insensitive, implied |
+| quantum/molecule-diffraction (not counted) | PASS 96% (0.8σ) | own code, identical to status-quo | implied |
+| quantum/stern-gerlach | FAIL 34% (7.9σ) | own code | implied |
 | quantum/zeeman-lande-g (not counted) | FAIL 34% (5e+04σ) | own code | implied |
 
 ### What is honest to claim after session 3, and what is not
@@ -503,7 +517,7 @@ with redshift, fails (PR-002, below).
 
 ## Cost
 
-(Session 2. In session 3 the knob bits are unchanged at 51 and no number was added; the counts of passes are in "Session 3" above.)
+(Session 2. In session 3 no number was added to the fork; the knob bits rose from 51 to 95 by the literals of a library borrowed from `mond`. The counts of passes are in "Session 3" above.)
 
 From the last run with probes (the original's numbers are from the final run of the board):
 

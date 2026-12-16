@@ -112,8 +112,8 @@ do well), under a reviewer who had none.
 | (addendum 3) surface-brightness exponent 4.2 to 4.7, from the fork's two distances; "I expect TENSION or FAIL" | FAIL, and worse than the status quo's 4 on both analyses (not counted) |
 
 The count of the last run and the table of every answered cell are in the README ("Session 3"). In one sentence:
-the session added three counted passes that are other theories' physics, one pass that was moved after the data
-were known and does not count, and seven counted failures; the fork's own contribution on the board is what it was
+the session added six counted passes that are other theories' physics, one pass that was moved after the data
+were known and does not count, and eight counted failures; the fork's own contribution on the board is what it was
 (a0 computed from the Hubble radius), and two of the model's core concepts (a local deterministic medium; an atom
 without an s-state) are contradicted by experiment as they stand.
 
