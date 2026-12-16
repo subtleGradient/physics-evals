@@ -215,6 +215,21 @@ declines, and that of cosmology/dark-energy-density says the frozen row asymmetr
 - Not generated and not checked by the sync: `theories/mog-stvg/derivations/borrow_general_relativity.py` (hand-kept
   list, see section 3); the standings tables typed in pack READMEs.
 
+## After the final run: one flag and one claims line (22:11 PST, at the lead's word)
+
+- "The same act gets the same flag": the acceleration scale a0 of mond was fitted to the SPARC rotation curves, and
+  galaxies/sparc-btfr (not counted) scores the flat speeds of the same curves; asymmetric-tensor-fork and fluid4d
+  already declare that eval in sample. mond's parameter now lists it under `fitted_on` ("not used in the fit, but in
+  sample"), and so do the rows that carry mond's a0: teves (typed), aest and `_patchwork` (regenerated). The four
+  cells were re-run with probes: PASS, chi2/dof 1.13, now flagged in-sample; no verdict and no count moves.
+- Not changed, for the lead to decide: mog-stvg's M0 and r0 were fitted by its authors on a sample that shares
+  galaxies with SPARC; its manifest says so in words ("galaxies/sparc-* are not out of sample") but names no eval
+  id, so the harness puts no in-sample flag on its four SPARC cells (two FAIL, one TENSION, one abstention: no pass
+  is involved). The status quo's two halo priors were selected on the dev split of galaxies/sparc-outer-from-inner
+  and its sparc-btfr cell (FAIL) has no flag either; that manifest is not mine to edit.
+- mond's claims block: the first `unexplained` entry now cites the programme's own review for the factor of two of
+  mass missing in clusters (Famaey and McGaugh 2012, pp. 82-83, read by audit-rows-b), in place of "from memory".
+
 ## What I would do next
 
 - Give the quantum-gravity rows that borrow the status quo wholesale a stated position on the standard-model part's

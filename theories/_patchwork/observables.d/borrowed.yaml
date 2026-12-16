@@ -81,6 +81,7 @@ parameters:
   - galaxies/sparc-rotation-curves (dev split, 104 galaxies)
   - galaxies/sparc-rar-binned (the function nu was fitted to this relation by McGaugh, Lelli and Schombert 2016)
   - galaxies/sparc-outer-from-inner (same galaxies, same function)
+  - 'galaxies/sparc-btfr (not used in the fit, but in sample: the flat speeds are a compression of the same rotation curves)'
   note: copied from theories/mond (its manifest). Milgrom's acceleration scale, m/s^2. Fitted by derivations/fit_a0.py (chi-squared
     of the eval, dev split only); the fit and its uncertainty are recorded in derivations/fit_a0.out.
 - name: upsilon_scatter_dex

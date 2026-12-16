@@ -780,7 +780,7 @@ Kind: alternative. Block written by claims-existing (session 3).
 - Entanglement: **unspecified**. A classical theory; it makes no statement.
 - Unseen: nothing (0.0%).
   - Note: No dark matter in galaxies; the row has no cosmology, so the zero is what it invokes, not what it explains.
-- Unexplained: The mass missing in clusters of galaxies, which the law reduces and does not remove (from memory); the expansion history and the acoustic peaks of the microwave background: the row has no cosmology.
+- Unexplained: A factor of two of mass still missing in clusters of galaxies, by the programme's own review (Famaey and McGaugh 2012, arXiv:1112.3960, pp. 82-83); the expansion history and the acoustic peaks of the microwave background: the row has no cosmology.
 - Untested predictions:
   - The internal motions of a system depend on the gravitational field of its surroundings even when that field is uniform (the external field effect; from memory; the algebraic law of this row leaves it out): decided by the outer rotation curves of galaxies in dense and in empty surroundings.
   - Pairs of stars separated by more than several thousand astronomical units orbit faster than Newton allows: decided by the Gaia wide binaries (no eval here; the published analyses disagree, from memory).
