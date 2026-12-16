@@ -1,0 +1,91 @@
+id: quantum/photon-antibunching-quantum-dot
+title: Can one pulse of light from a single emitter fire two detectors?  Coincidences behind a beam splitter (quantum dot, Zenodo record 18234291)
+question: >
+  A single emitter is excited once per pulse, every 12.5 ns.  Its light is divided by a 50:50 beam splitter
+  onto two detectors, and the delays between a detection in one and a detection in the other are
+  histogrammed.  The histogram has one peak per repetition period.  What is the number of coincidences in
+  the peak at zero delay (both detectors firing on the same pulse), divided by the mean number in the peaks
+  at other delays (the two detectors firing on different pulses)?
+observable: photon.pulsed_coincidence_ratio
+inputs:
+  source: '"single-emitter-pulsed": one two-level emitter, excited once per pulse (off-grid, not scored: "coherent-pulsed", laser pulses of equal energy)'
+  arrangement: '"beam-splitter": the light is divided by one 50:50 beam splitter onto two detectors.  "delay-interferometer": the pulse train passes a two-path interferometer whose paths differ by exactly one repetition period, both beam splitters 50:50, one detector on each output, so that light of one pulse meets light of the next at the second beam splitter'
+  overlap: '"identical": successive pulses are identical in polarisation, colour, shape and arrival time.  "orthogonal": the two paths are given orthogonal polarisations (off-grid, not scored).  Without meaning for the arrangement "beam-splitter"'
+  peak: which coincidence peak is asked for, in repetition periods of delay between the two detectors (0 is scored; 1 is asked off-grid)
+  first_reference_peak: the ratio is taken to the mean of the coincidence peaks at delays of this many periods or more, where detections are independent
+  repetition_period_ps: time between pulses in picoseconds (12500); no answer should depend on it
+outputs:
+  ratio:
+    unit: "1"
+    meaning: coincidences in the asked peak divided by the mean of the reference peaks; 1 if the detections of the two detectors are independent
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    sigma^2 = Poisson^2 (from the raw counts) + (ratio x rms spread of the reference peak areas / their
+    mean)^2 + allowance^2, with allowance = 0.1: one tenth of the gap between the answer for an ideal
+    single emitter (0) and the least a classical wave can give (1).  The allowance is ours.  It stands for
+    what no file here characterises: a second excitation within one pulse, background light, dark counts.
+    The rule and the allowance were fixed and sent to the independent reviewer before any window of the
+    file was summed; the builder did know from a peak finder that the zero-delay peak is under 2 per cent of
+    the side peaks in height, so the rule is early and not blind.  The eval tells 0 from the classical
+    bound (ten allowances) and resolves nothing finer; hence the verdict band in chi-squared per degree of
+    freedom (PASS up to 2, TENSION up to 4, FAIL beyond).
+holdout_fraction: 0.0
+split_note: one histogram, one number
+counts: false
+counts_note: >
+  Shown, not counted (the reviewer's ruling, made before the target was computed).  The record (Zenodo
+  18234291) is on this machine as four histograms without description; the reduction, the layout and the
+  allowance are ours.  To be counted when the record's description or paper is here.
+probes_note: >
+  No jitter probe: the only numerical input is the repetition period, on which no answer should depend.
+  Off-grid questions are asked and not scored (laser pulses in place of the emitter; the neighbouring
+  peak); a table of results cannot answer them.  One number cannot be probed further; the eval is
+  guarded by the answer scan and by reading the theory's source.
+data:
+  - path: data/quantum-dot-hollow-core-fibre/g2.txt
+    sha256: 529ada33aa94c071ff19298a6c44d80970095859a5a54eb26a1b38ea0ea2851b
+    source: copied unchanged from ~/Uploads/17_zenodo-quantum-foundations-data/HOM_quantum-dot_hollow-core-fibre_18234291/g2.txt; see data/quantum-dot-hollow-core-fibre/PROVENANCE.md
+    cite: "Zenodo record 18234291 (the number is in the folder name; authors, title and paper are not on this machine)"
+  - path: data/quantum-dot-hollow-core-fibre/g2_with_laser.txt
+    sha256: 91edd6a5cb09e3bca0f403294709adbc528819237a1d8cdd898a5994f8ed29fd
+    source: the same folder; not scored, reduced by the same rule and reported in meta only (what 'with laser' means is not stated in any file here)
+    cite: "Zenodo record 18234291"
+theory_laden:
+  - "Nothing on this machine says what was measured.  The folder holds g2.txt and three sister files and no
+    description; its name says 'quantum-dot' and 'hollow-core-fibre'.  That the file is the intensity
+    correlation of a pulsed single emitter behind a beam splitter is read from the file name and from the
+    histogram (a peak every 12.5 ns, none at zero).  The repetition period, the zero of delay and the
+    arrangement are therefore our reading, not the experimenters' statement."
+  - "Reduction (evals/quantum/_photon_peaks.py), fixed before any window was summed: the window of a peak is
+    the whole period of 250 bins centred on it; raw counts, no background subtracted; the reference is the
+    mean of the 26 peaks at 1 to 13 periods on either side.  Tails of the neighbouring peaks and accidental
+    coincidences stay in the zero-delay window and can only raise the ratio."
+  - "The side peaks are not equal: those nearest to zero delay are some 5 per cent higher than those far away
+    (seen in the peak finder before the rule was fixed).  An emitter that switches on and off does that.
+    The choice of reference peaks is therefore a choice; the rms spread of the 26 areas is carried in the
+    error as a fraction of the ratio."
+  - "Error model: the allowance of 0.1 is ours (scoring.note).  It is what lets the answer 0 of an ideal
+    single emitter pass against a real source.  The failure of a classical wave does not need it: with
+    the Poisson error alone the classical bound 1 is further away still."
+  - "The classical bound.  For any classical wave, whatever its intensity fluctuations, a detector firing
+    with probability proportional to the intensity gives ratio = <I^2>/<I>^2 >= 1 when pulses are
+    statistically alike (Cauchy-Schwarz).  A theory may contest the detector model (S2 of the row
+    semiclassical-radiation); it may not contest the inequality."
+  - "Who is favoured by this eval existing: the quantum theory of light, and every row that answers for an
+    ideal single emitter (0): those pass only with the allowance.  Every classical-wave row fails
+    whatever the allowance, because ratio >= 1 is a theorem for it.  Added at the owner's request for evals
+    on quantum interference; the builder knew both outcomes, so the rows expected on either side are named
+    under selected_for."
+selected_for: [quantum-theory, pilot-wave, quantum-mechanics, semiclassical-radiation, classical-wave-light, maxwell-electrodynamics, fluid4d, asymmetric-tensor-fork, local-hidden-variables]
+status_quo_note: >
+  Quantum theory of the field: the emitter holds one excitation per pulse, the field state is one photon,
+  and the probability that two detectors both absorb from it is <1| a+ a+ a a |1> = 0.  Ratio 0 for the
+  ideal source; 1 for laser pulses (coherent state).
+year: 2026
+year_note: "date of measurement unknown: no file of the record carries a date.  2026 is the year the files were uploaded to this machine."
+discovered: 1977
+discovered_note: "Kimble, Dagenais and Mandel, photon antibunching in resonance fluorescence (from memory)"
+sectors: [quantum, electromagnetism]
