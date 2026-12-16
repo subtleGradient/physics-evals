@@ -112,12 +112,20 @@ from the targets.
   is between figures; there is no table of a fringe contrast with an error, and the answer a theory would
   have to give needs a dynamical-diffraction simulation with a phonon model, which no row has. Reducing the
   images to a contrast would be our image analysis, not the experiment's number.
-- **The hyperentangled-photon scans** (`HOM_hyperentangled-photons_18833943`): coincidences against delay
-  for photons of one pair and of independent pairs, polarisation-resolved, with settings files. This is the
-  best next eval: a Hong–Ou–Mandel dip whose baseline is in the data, so the visibility needs no allowance
-  for a reference, and the antisymmetric polarisation state should turn the dip into a peak. Not built for
-  want of time and because the state (frequency-bin structure) has to come from its paper, which was not
-  looked for.
+- **The hyperentangled-photon scans** (`HOM_hyperentangled-photons_18833943`): coincidences against the
+  position of a delay stage for photons of one pair and of independent pairs, and polarisation-resolved
+  scans with settings files (two analyser stages, all two-fold coincidences recorded, 99 positions, six
+  bases, two prepared states labelled `HV_VH_minus` and `HV_VH_plus`). Looked at for a quarter of an hour
+  and **not built**. What the counts show (computed here from the files, H/V basis): the fraction of pairs
+  whose photons are found at different analyser stages is 0.505 far from the centre of the scan and 0.067
+  at the centre for the state labelled minus, and 0.528 and 0.946 for the state labelled plus. That is
+  two-photon interference that turns from bunching to antibunching with the prepared state, with the
+  baseline in the same scan (no allowance for a reference is needed), and it would be a better eval than
+  the two built here. Why it is not built: which of the two should bunch depends on the symmetry of the
+  whole two-photon state, polarisation times frequency (an antisymmetric polarisation state bunches only if
+  the frequency part is antisymmetric too), and the frequency state is described in the deposit's paper,
+  which is not on this machine; the files do not say what "T" and "R" of a stage are, which is our
+  reading again. A theory cannot be given the state as an input without guessing it from the answer.
 - The BB84 count rates and the fibre attenuation table of the quantum-dot folder: a key-distribution
   demonstration and a property of a fibre; no theory on the board is divided by them.
 
@@ -134,5 +142,7 @@ README and WHAT_IT_WOULD_TAKE carry one line each; its counted tallies do not ch
 2. From the same experiment, if it exists: a Hong–Ou–Mandel run with crossed polarisations (the
    distinguishable reference), and the source's independently measured re-excitation probability, so that
    the allowance can be replaced by an input.
-3. The paper of the hyperentangled-photon deposit (Zenodo 18833943).
+3. The paper of the hyperentangled-photon deposit (Zenodo 18833943): with the two-photon state stated, the
+   polarisation-resolved scans become an eval in which entanglement decides between bunching and
+   antibunching, from counts, with the baseline in the data.
 4. A double-slit fringe as a table with errors (already item 9 of docs/DATA_WISHLIST.md).
