@@ -86,3 +86,7 @@ status_quo_note: >
   falls below the data at large radii, where neighbouring structure (the two-halo term) contributes.
 year: 2021
 sectors: [gravity]
+# Added by the lead in the third session: asymmetric-tensor-fork 0.2 changed its galaxy law to the author's two
+# regimes read point by point AFTER that reading's answer to this eval had been seen (it passes firmly). The cell is
+# shown; it is not counted among passes that could have failed.
+selected_for: [asymmetric-tensor-fork]
