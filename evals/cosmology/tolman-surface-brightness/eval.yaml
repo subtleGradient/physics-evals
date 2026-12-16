@@ -1,0 +1,76 @@
+id: cosmology/tolman-surface-brightness
+title: Dimming of the surface brightness of galaxies with redshift (Tolman's test; two published analyses that read it in opposite ways)
+question: >
+  Take two galaxies that are the same object in every intrinsic respect, one at redshift z_low and one at
+  z_high.  The bolometric surface brightness of the distant one is lower by the factor
+  [(1 + z_high)/(1 + z_low)]^n.  What is n?
+observable: galaxy.surface_brightness_dimming
+inputs:
+  z_low: redshift of the nearer sample (array)
+  z_high: redshift of the farther sample (array)
+outputs:
+  sb_dimming_exponent:
+    unit: "1"
+    meaning: n in SB_bol(z_high) / SB_bol(z_low) = [(1 + z_high)/(1 + z_low)]^-n for identical objects (energy per unit time, area of detector and solid angle, all wavelengths); a theory whose law is not a power of (1 + z) returns the effective exponent between the two redshifts
+    prior: {kind: uniform, lo: -2.0, hi: 8.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Two cases.  (1) Eight pairs of ultraviolet-selected disk galaxies (Lerner et al. 2014): the printed
+    difference of mean surface brightness of each pair, with an error recovered from its printed chi-squared.
+    (2) Early-type galaxies of three clusters (Lubin and Sandage 2001): the printed exponent in two bands with
+    its printed error.  NEITHER is corrected for any evolution of the galaxies, and the question assumes there
+    is none; part of the error model is ours, so the verdict is a band.  Not counted.
+probes:
+  jitter: {inputs: [z_high], rel: 0.001, cases: 2}
+selected_for: [status-quo, general-relativity, lambda-cdm, w0wa-cdm, milne, eds, rh-ct, tired-light, static-plasma-cosmology, elastic-spacetime, timescape, dirac-milne]
+counts: false
+counts_note: >
+  the two published analyses disagree (an exponent near 1 for ultraviolet disks against 2.6 to 3.4 for cluster
+  ellipticals), each selected its galaxies with its own cosmology, and the comparison of either with a theory
+  needs an account of how galaxies change with time that no cosmology row contains.  Every row fails at least
+  one of the two cases.  A record of a dispute, not a test.
+data:
+  - path: data/tolman-surface-brightness/lerner2014.yaml
+    sha256: 45a79fc8b8116b7f80fe22c1276029c9502663e543c461e2da4b8928bdc00b71
+    source: "Tables 1 and 5 of arXiv:1405.0275, read from the text layer of ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf by data/tolman-surface-brightness/extract_lerner_tables.py"
+    cite: "E. J. Lerner, R. Falomo and R. Scarpa, UV surface brightness of galaxies from the local Universe to z ~ 5, arXiv:1405.0275"
+  - path: data/tolman-surface-brightness/lubin_sandage2001.yaml
+    sha256: 372182f7530fb6b410a3b34a85f35d6dbbc263ce179bc192d6c13c6900e13402
+    source: "typed from arXiv:astro-ph/0106566 (pages in the file); the PDF is ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__astro-ph_0106566.pdf"
+    cite: "L. M. Lubin and A. Sandage, The Tolman Surface Brightness Test for the Reality of the Expansion. IV, arXiv:astro-ph/0106566"
+theory_laden:
+  - "No evolution.  The question is about identical objects.  Real galaxies at z = 1 to 5 are seen when the
+    universe (in an expanding model) was a fraction of its age; their stars were younger and brighter and, in
+    the standard account, the galaxies were smaller.  An expanding model read against case 1 needs disks of a
+    given ultraviolet luminosity to have had a surface brightness higher by about (1 + z)^3 in the past; read
+    against case 2 it needs ellipticals to have been brighter by (1 + z)^0.6 to (1 + z)^1.4, which Lubin and
+    Sandage show to be what passively ageing stars give.  A static model read against case 1 needs no
+    evolution; read against case 2 it needs ellipticals to have been fainter in the past by (1 + z)^1.6 to
+    (1 + z)^2.4.  The eval scores none of these: it scores the bare geometry of each theory."
+  - "Selection with the analysts' own cosmology.  Lerner et al. match each pair in absolute magnitude computed
+    with d = c z / H0 and F = L / (4 pi d^2) in AB units (they note that the concordance distance modulus
+    differs by less than 0.3 mag); sizes do not enter their surface brightness, which is flux within the
+    measured angular radius.  Lubin and Sandage compare at fixed linear (Petrosian) radius, with radii computed
+    for q0 = 1/2; the exponent changes by up to 23% for q0 between 0 and 1 (2.28 to 2.81 in R, 3.06 to 3.55
+    in I), which is more than its quoted error.  A theory with another angular-size distance would re-select
+    the comparison galaxies."
+  - "Bands.  Case 1 compares the same rest-frame ultraviolet band at both redshifts, in AB magnitudes, where a
+    bolometric law (1 + z)^-n appears as (1 + z)^-(n - 1); the exponent is converted on that basis.  Case 2
+    uses K-corrected R and I magnitudes on the scale where the expanding-universe signal is n = 4."
+  - "Errors of case 1 (ours).  The paper prints each difference to 0.01 mag and its chi-squared to 0.01; the
+    error is recovered as |difference| / sqrt(chi-squared), which is coarse when both are small (for the pair
+    NUVi, 0.02 and 0.01 give 0.2 mag, uncertain by half).  The eight chi-squared values sum to 9.04 as printed.
+    The verdicts do not depend on this: the two families of theories differ by 3 in the exponent, several
+    magnitudes at z = 3."
+  - "Resolution.  The distant sample is observed with the Hubble telescope and the near one with GALEX, with
+    different point-spread functions; Lerner et al. model the effect and restrict to resolved galaxies.  Their
+    critics' objections on this point are not in the upload folder."
+status_quo_note: >
+  In any metric theory with conserved photons the bolometric surface brightness of a given object falls as
+  (1 + z)^-4 (Tolman 1930): n = 4, whatever the expansion history.  Energy loss in a static Euclidean space
+  gives n = 1.  Each passes the case built by its proponents only after the evolution described above, and the
+  eval does not grant it.
+era: modern
+era_note: "Tolman proposed the test in 1930; it became a measurement with the Hubble Space Telescope"

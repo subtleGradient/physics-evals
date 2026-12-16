@@ -1,0 +1,24 @@
+# Numbers typed from Lubin and Sandage 2001, "The Tolman Surface Brightness Test for the Reality of the Expansion. IV",
+# arXiv:astro-ph/0106566.  Each entry: value, digits (as printed), printed (the string as pdftotext -layout gives it,
+# whitespace collapsed), page (of the PDF file).  check_typed_numbers.py looks for each printed string on its page.
+# Nothing here was typed from memory.
+root: 06_arxiv-alt-cosmologies/static-plasma-cosmologies
+
+lubin_sandage2001:
+  pdf: crit__astro-ph_0106566.pdf
+  cite: "L. M. Lubin and A. Sandage, arXiv:astro-ph/0106566 (AJ 122, 1084 (2001) as cited by Lerner et al. 2014, their ref. 4)"
+  what: mean surface brightness of 34 early-type galaxies in three clusters, at fixed Petrosian radius, against zero-redshift fiducial lines; the depression expressed as 2.5 log (1 + z)^n mag
+  numbers:
+    n_r_band: {value: 2.59, digits: "2.59", printed: "n = 2.59 ± 0.17 in the R band and 3.37 ± 0.13 in the I band", page: 1, note: "scored; for q0 = 1/2, not corrected for luminosity evolution"}
+    n_r_band_sigma: {value: 0.17, digits: "0.17", printed: "n = 2.59 ± 0.17 in the R band and 3.37 ± 0.13 in the I band", page: 1}
+    n_i_band: {value: 3.37, digits: "3.37", printed: "n = 2.59 ± 0.17 in the R band and 3.37 ± 0.13 in the I band", page: 1, note: "scored"}
+    n_i_band_sigma: {value: 0.13, digits: "0.13", printed: "n = 2.59 ± 0.17 in the R band and 3.37 ± 0.13 in the I band", page: 1}
+    z_cl1324: {value: 0.76, digits: "0.76", printed: "Cl 1324+3011 (z = 0.76)", page: 1}
+    z_cl1604_4304: {value: 0.90, digits: "0.90", printed: "Cl 1604+4304 (z = 0.90)", page: 1}
+    z_cl1604_4321: {value: 0.92, digits: "0.92", printed: "Cl 1604+4321 (z = 0.92)", page: 1}
+    n_galaxies: {value: 34, digits: "34", printed: "for 34 early-type galaxies from the three clusters", page: 1}
+    n_r_low_q0: {value: 2.28, digits: "2.28", printed: "varies from 2.28 to 2.81 (±0.17) in the R band", page: 1, note: "range of n over q0 = 0 to 1; not scored"}
+    n_r_high_q0: {value: 2.81, digits: "2.81", printed: "varies from 2.28 to 2.81 (±0.17) in the R band", page: 1, note: "not scored"}
+    n_i_low_q0: {value: 3.06, digits: "3.06", printed: "3.06 to 3.55 (±0.13) in the I band", page: 1, note: "not scored"}
+    n_i_high_q0: {value: 3.55, digits: "3.55", printed: "3.06 to 3.55 (±0.13) in the I band", page: 1, note: "not scored"}
+    tired_light_sigma: {value: 10, digits: "10", printed: "at a significance level of better than 10 σ", page: 2, note: "the authors' statement about tired light; quoted in the README"}

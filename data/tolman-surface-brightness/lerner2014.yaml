@@ -1,0 +1,68 @@
+# Tables 1 and 5 of Lerner, Falomo and Scarpa, "UV surface brightness of galaxies from the local Universe to z ~ 5",
+# arXiv:1405.0275 (PDF pp.21 and 26).  Written by extract_lerner_tables.py from the text layer of the PDF; not typed.
+# 'printed' is the row as pdftotext -layout gives it, whitespace collapsed; check_typed_numbers.py finds it on the page.
+# Surface brightnesses are in AB magnitudes per square arcsecond; the difference is HUDF (high z) minus GALEX (low z).
+root: 06_arxiv-alt-cosmologies/static-plasma-cosmologies
+
+pairs:
+  pdf: src__1405.0275.pdf
+  cite: "E. J. Lerner, R. Falomo and R. Scarpa, arXiv:1405.0275, Tables 1 and 5"
+  what: eight pairs of samples of disk galaxies matched in ultraviolet absolute magnitude (computed with d = c z / H0), one from the Hubble Ultra Deep Field and one from GALEX
+  numbers:
+    NUVB_z_high: {value: 0.99, digits: "0.99", printed: "NUVB 0.99 0.88 1.13 217 -18.08 17", page: 21}
+    NUVB_z_low: {value: 0.027, digits: "0.027", printed: "NUVB 0.027 0.025 0.030 224 -18.06 13", page: 21}
+    NUVB_n_high: {value: 17, digits: "17", printed: "NUVB 0.99 0.88 1.13 217 -18.08 17", page: 21}
+    NUVB_n_low: {value: 13, digits: "13", printed: "NUVB 0.027 0.025 0.030 224 -18.06 13", page: 21}
+    NUVB_delta_mean_sb: {value: -0.06, digits: "0.06", printed: "NUVB 24.41 24.47 -0.06 0.06 24.43 24.46 -0.03 0.02", page: 26}
+    NUVB_chi2_mean: {value: 0.06, digits: "0.06", printed: "NUVB 24.41 24.47 -0.06 0.06 24.43 24.46 -0.03 0.02", page: 26}
+    NUVV_z_high: {value: 1.70, digits: "1.70", printed: "NUVV 1.70 1.48 1.96 219 -18.12 23", page: 21}
+    NUVV_z_low: {value: 0.045, digits: "0.045", printed: "NUVV 0.045 0.040 0.048 220 -18.12 43", page: 21}
+    NUVV_n_high: {value: 23, digits: "23", printed: "NUVV 1.70 1.48 1.96 219 -18.12 23", page: 21}
+    NUVV_n_low: {value: 43, digits: "43", printed: "NUVV 0.045 0.040 0.048 220 -18.12 43", page: 21}
+    NUVV_delta_mean_sb: {value: -0.08, digits: "0.08", printed: "NUVV 24.45 24.53 -0.08 0.16 24.58 24.43 0.15 0.57", page: 26}
+    NUVV_chi2_mean: {value: 0.16, digits: "0.16", printed: "NUVV 24.45 24.53 -0.08 0.16 24.58 24.43 0.15 0.57", page: 26}
+    NUVi_z_high: {value: 2.61, digits: "2.61", printed: "NUVi 2.61 2.36 2.81 213 -18.25 53", page: 21}
+    NUVi_z_low: {value: 0.070, digits: "0.070", printed: "NUVi 0.070 0.068 0.073 215 -18.27 64", page: 21}
+    NUVi_n_high: {value: 53, digits: "53", printed: "NUVi 2.61 2.36 2.81 213 -18.25 53", page: 21}
+    NUVi_n_low: {value: 64, digits: "64", printed: "NUVi 0.070 0.068 0.073 215 -18.27 64", page: 21}
+    NUVi_delta_mean_sb: {value: 0.02, digits: "0.02", printed: "NUVi 24.56 24.54 0.02 0.01 24.30 24.32 -0.02 0.01", page: 26}
+    NUVi_chi2_mean: {value: 0.01, digits: "0.01", printed: "NUVi 24.56 24.54 0.02 0.01 24.30 24.32 -0.02 0.01", page: 26}
+    NUVz_z_high: {value: 3.31, digits: "3.31", printed: "NUVz 3.31 3.08 3.54 210 -18.23 73", page: 21}
+    NUVz_z_low: {value: 0.089, digits: "0.089", printed: "NUVz 0.089 0.086 0.092 211 -18.23 80", page: 21}
+    NUVz_n_high: {value: 73, digits: "73", printed: "NUVz 3.31 3.08 3.54 210 -18.23 73", page: 21}
+    NUVz_n_low: {value: 80, digits: "80", printed: "NUVz 0.089 0.086 0.092 211 -18.23 80", page: 21}
+    NUVz_delta_mean_sb: {value: 0.31, digits: "0.31", printed: "NUVz 25.19 24.88 0.31 3.73 24.85 24.58 0.27 2.83", page: 26}
+    NUVz_chi2_mean: {value: 3.73, digits: "3.73", printed: "NUVz 25.19 24.88 0.31 3.73 24.85 24.58 0.27 2.83", page: 26}
+    FUVB_z_high: {value: 2.00, digits: "2.00", printed: "FUVB 2.00 1.73 2.36 144 -18.10 28", page: 21}
+    FUVB_z_low: {value: 0.053, digits: "0.053", printed: "FUVB 0.053 0.046 0.060 147 -18.11 87", page: 21}
+    FUVB_n_high: {value: 28, digits: "28", printed: "FUVB 2.00 1.73 2.36 144 -18.10 28", page: 21}
+    FUVB_n_low: {value: 87, digits: "87", printed: "FUVB 0.053 0.046 0.060 147 -18.11 87", page: 21}
+    FUVB_delta_mean_sb: {value: 0.10, digits: "0.10", printed: "FUVB 24.70 24.60 0.10 0.27 24.85 24.50 0.35 3.35", page: 26}
+    FUVB_chi2_mean: {value: 0.27, digits: "0.27", printed: "FUVB 24.70 24.60 0.10 0.27 24.85 24.50 0.35 3.35", page: 26}
+    FUVV_z_high: {value: 3.14, digits: "3.14", printed: "FUVV 3.14 2.87 3.38 143 -18.27 86", page: 21}
+    FUVV_z_low: {value: 0.083, digits: "0.083", printed: "FUVV 0.083 0.079 0.086 143 -18.27 73", page: 21}
+    FUVV_n_high: {value: 86, digits: "86", printed: "FUVV 3.14 2.87 3.38 143 -18.27 86", page: 21}
+    FUVV_n_low: {value: 73, digits: "73", printed: "FUVV 0.083 0.079 0.086 143 -18.27 73", page: 21}
+    FUVV_delta_mean_sb: {value: -0.18, digits: "0.18", printed: "FUVV 24.75 24.93 -0.18 1.62 24.61 24.77 -0.16 1.28", page: 26}
+    FUVV_chi2_mean: {value: 1.62, digits: "1.62", printed: "FUVV 24.75 24.93 -0.18 1.62 24.61 24.77 -0.16 1.28", page: 26}
+    FUVi_z_high: {value: 4.45, digits: "4.45", printed: "FUVi 4.45 4.09 4.75 141 -18.29 52", page: 21}
+    FUVi_z_low: {value: 0.114, digits: "0.114", printed: "FUVi 0.114 0.108 0.121 139 -18.28 148", page: 21}
+    FUVi_n_high: {value: 52, digits: "52", printed: "FUVi 4.45 4.09 4.75 141 -18.29 52", page: 21}
+    FUVi_n_low: {value: 148, digits: "148", printed: "FUVi 0.114 0.108 0.121 139 -18.28 148", page: 21}
+    FUVi_delta_mean_sb: {value: -0.18, digits: "0.18", printed: "FUVi 25.34 25.52 -0.18 1.81 25.06 25.32 -0.26 3.77", page: 26}
+    FUVi_chi2_mean: {value: 1.81, digits: "1.81", printed: "FUVi 25.34 25.52 -0.18 1.81 25.06 25.32 -0.26 3.77", page: 26}
+    FUVz_z_high: {value: 5.18, digits: "5.18", printed: "FUVz 5.18 4.94 5.72 146 -18.22 12", page: 21}
+    FUVz_z_low: {value: 0.137, digits: "0.137", printed: "FUVz 0.137 0.134 0.141 136 -18.21 115", page: 21}
+    FUVz_n_high: {value: 12, digits: "12", printed: "FUVz 5.18 4.94 5.72 146 -18.22 12", page: 21}
+    FUVz_n_low: {value: 115, digits: "115", printed: "FUVz 0.137 0.134 0.141 136 -18.21 115", page: 21}
+    FUVz_delta_mean_sb: {value: 0.26, digits: "0.26", printed: "FUVz 25.98 25.72 0.26 1.38 25.38 25.55 -0.17 0.59", page: 26}
+    FUVz_chi2_mean: {value: 1.38, digits: "1.38", printed: "FUVz 25.98 25.72 0.26 1.38 25.38 25.55 -0.17 0.59", page: 26}
+
+summary:
+  pdf: src__1405.0275.pdf
+  cite: "E. J. Lerner, R. Falomo and R. Scarpa, arXiv:1405.0275, Sec. 5.1 and Table 5"
+  what: the authors' own summary numbers; not scored, used as checks and quoted in the README
+  numbers:
+    chi2_total_mean: {value: 9.04, digits: "9.04", printed: "Total 9.04 12.42", page: 26}
+    mean_difference: {value: 0.027, digits: "0.027", printed: "is 0.027", page: 5, note: "mag/arcsec^2, weighted by the number of galaxies in each pair; the error printed next to it is 0.033 (the plus-minus sign is lost in the text layer)"}
+    mean_difference_sigma: {value: 0.033, digits: "0.033", printed: "0.033 mag/arcsec2", page: 5}
