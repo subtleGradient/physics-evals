@@ -1,0 +1,39 @@
+name: superfluid-vacuum-logarithmic
+version: "0.1"
+kind: alternative
+summary: >
+  Zloshchastiev's proposal (arXiv:0906.4282): the quantum wave equation of a generally covariant theory
+  has a logarithmic nonlinearity, the vacuum behaves as a nontrivial medium, and Lorentz invariance holds
+  only at energies far below an effective quantum-gravity scale E_QG of at most 1e19 GeV.  In the linear
+  regime the paper prints v/c = 1 - xi E/E_QG (Eq. 19) and says that "the particle with lower energy
+  travels faster", that is xi = +1: a delay of high-energy photons linear in their energy.  That is the
+  one number an eval here can score, and the row is out of scope everywhere else.  The same formula is
+  scored on theories/lqg-linear-dispersion with the Planck energy as scale; this row uses the paper's own
+  upper bound for the scale, which makes the predicted delay a lower bound.
+command: [python3, main.py]
+constants: [pc]
+parameters:
+  - name: E_QG_GeV
+    value: 1.0e+19
+    status: postulated
+    note: >
+      effective quantum-gravity energy scale, GeV: '|E0| = E_QG where E_QG <~ 1e19 GeV', arXiv:0906.4282 p.4.
+      The paper gives an upper bound, not a value; the bound is used, so the predicted lag is the smallest the
+      paper allows.
+invokes:
+  - {what: "a logarithmic nonlinear term in the quantum wave equation, with a vacuum energy E0 of the order of the Planck energy", share_of_cosmic_energy: null, note: "arXiv:0906.4282 Eq. (6) and p.4; not observed"}
+  - {what: "a preferred frame: 'the nontrivial vacuum creates a preferred frame of reference'", share_of_cosmic_energy: null, note: "arXiv:0906.4282 p.4"}
+stances:
+  faster_than_light_signals: {value: not-addressed, because: "arXiv:0906.4282 Sec. IV B discusses 'transluminal phenomena' (Cherenkov-type shock waves in vacuum) without stating whether signals outrun light"}
+  quantum_gravity: {value: addressed, because: "arXiv:0906.4282 abstract: a 'logarithmic correction to the quantum wave equation' of a generally covariant theory, with time emerging from it"}
+  determinism: {value: not-addressed, because: "not discussed in arXiv:0906.4282"}
+observables:
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/dispersion.py
+    from: ["v/c = 1 - xi E/E_QG + O(E^2/E_QG^2), arXiv:0906.4282 Eq. (19), p.5", "xi = +1: 'under equal conditions the particle with lower energy travels faster' (p.5, after Eq. 16)", "E_QG at the paper's upper bound", "time of flight in an expanding universe (the eval's Eq. 3, n = 1); the paper works in flat space and leaves 'the cosmological corrections' aside (p.5)"]
+    note: >
+      linear coefficient xi kappa_1 / (H0 E_QG); the paper's non-perturbative regime (Eq. 21) has a second free
+      parameter chi and is not scored
+references:
+  - "K. G. Zloshchastiev, Logarithmic nonlinearity in theories of quantum gravity: Origin of time and observational consequences, Grav. Cosmol. 16, 288 (2010), arXiv:0906.4282v5 (~/Uploads/05_arxiv-continuum-analogue-torsion/superfluid-vacuum/src__0906.4282.pdf): scale p.4, linear regime Eqs. (16)-(20) p.5, non-perturbative regime Eqs. (21)-(25) pp.5-6"

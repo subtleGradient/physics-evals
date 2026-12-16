@@ -1,0 +1,71 @@
+name: moffat-nonsymmetric-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Moffat's nonsymmetric gravitational theory in its massive version of 1994 (arXiv:gr-qc/9411006): the
+  metric g_mu_nu has an antisymmetric part, which in the linear approximation is a massive Proca-type
+  field of range 1/mu, and the symmetric part obeys Einstein's linearized equations.  Far from a body
+  (2m/r < 1, s m^2/r^2 < 1) the static solution takes the Schwarzschild form, so the classical tests
+  are those of general relativity; close to it the solution has no horizon and no singularity, and
+  depends on a free dimensionless constant s.  The row answers what the paper states (the weak-field
+  tests, the speed and polarization of the waves) and nothing else.  The published critiques are in
+  the README: the massless versions have ghosts (Damour, Deser and McCarthy 1992), and the massive
+  one has no Birkhoff theorem (Clayton 1995).
+command: [python3, main.py]
+constants: [c]
+parameters: []
+invokes:
+  - {what: "an antisymmetric part g_[mu nu] of the metric, a massive spin-1+ field of range 1/mu", share_of_cosmic_energy: null, note: "never observed; the paper requires 1/mu much larger than 2m for its static solution (Sec. 5) and gives no value"}
+  - {what: "a dimensionless constant of integration s in the static solution of every body", share_of_cosmic_energy: null, note: "gr-qc/9411006 Eq. (5.9); not fixed by the theory"}
+stances:
+  spacetime_dimensions: {value: 4, because: "gr-qc/9411006 Sec. 2: a four-dimensional non-Riemannian geometry with nonsymmetric g and Gamma"}
+  singularities: {value: resolved, because: "gr-qc/9411006 Sec. 5 and 6: 'The solution is everywhere non-singular and there is no event horizon at r = 2m'"}
+  determinism: {value: deterministic, because: "a classical field theory; Sec. 6 calls it 'a classical theory of gravity'"}
+  quantum_gravity: {value: not-addressed, because: "gr-qc/9411006 Sec. 6 resolves information loss 'at a classical level' and does not quantize"}
+  dark_matter: {value: not-addressed, because: "the 1994 paper does not discuss galaxies (Moffat's later modified-gravity papers are not on this machine)"}
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from: ["static solution in the short-range approximation takes the Schwarzschild form for 2m/r < 1, s m^2/r^2 < 1 (gr-qc/9411006 Eq. 5.10)", "test bodies on geodesics of the symmetric part (assumed here: the paper says only that the theory 'satisfies the standard gravitational experimental tests', Sec. 6)"]
+    note: identical to general relativity's by the paper's own statement; this cell is not a test of what is new in the theory
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric (Eq. 5.10)", "light on null geodesics of the symmetric part (assumed here)"]
+    note: identical to general relativity's
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric (Eq. 5.10)", "light on null geodesics of the symmetric part (assumed here)"]
+    note: identical to general relativity's
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric (Eq. 5.10)", "ideal clocks read the proper time of the symmetric part (assumed here)"]
+    note: identical to general relativity's
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from: ["the same metric (Eq. 5.10), parallel transport"]
+    note: the geodetic case; abstains on frame dragging (the paper gives the static field only)
+  bh.shadow_diameter:
+    status: postulated
+    module: modules/gravity.py
+    note: >
+      abstains: the paper's compact object has no horizon and its field near r = 2m depends on the free
+      constant s (Eqs. 5.6-5.9); the paper gives neither s nor the propagation of light there
+  gw.speed:
+    status: derived
+    module: modules/waves.py
+    from: ["'the symmetric equations are the usual Einstein field equations in the linear approximation' (gr-qc/9411006 Sec. 3)"]
+    note: zero difference from light; the antisymmetric field is massive and does not reach the wave zone at long range
+  gw.polarization_content:
+    status: derived
+    module: modules/waves.py
+    from: ["the same statement: the long-range waves are those of linearized general relativity (tensor)"]
+    note: tensor modes present
+references:
+  - "J. W. Moffat, Nonsymmetric Gravitational Theory, arXiv:gr-qc/9411006v3 (~/Uploads/05_arxiv-continuum-analogue-torsion/nonsymmetric-gravity/src__gr-qc_9411006.pdf): Lagrangian Eq. (2.3) p.2, linear approximation Sec. 3 pp.4-6, static solution Sec. 5 pp.7-9"
+  - "T. Damour, S. Deser and J. McCarthy, Nonsymmetric Gravity Theories: Inconsistencies and a Cure, arXiv:gr-qc/9207003 (same folder, crit__gr-qc_9207003.pdf)"
+  - "M. A. Clayton, Massive NGT and Spherically Symmetric Systems, arXiv:gr-qc/9505005 (same folder, crit__gr-qc_9505005.pdf)"

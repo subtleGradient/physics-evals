@@ -1,0 +1,48 @@
+name: superfluid-vacuum-volovik
+version: "0.1"
+kind: continuum
+summary: >
+  Volovik's programme (arXiv:gr-qc/0005091): the physical vacuum is a quantum liquid of the
+  universality class of superfluid helium-3 A, with Fermi points; chiral fermions, gauge fields and
+  the metric are its collective modes, and Lorentz invariance, gauge invariance and general
+  covariance emerge in the low-energy corner and fail near a "Planck" cut-off.  The review works by
+  analogy and prints no number for a measurement of the real vacuum.  Its sharpest statements are
+  qualitative: the equilibrium vacuum does not gravitate (the cosmological constant is zero at zero
+  temperature and of the order of the matter density otherwise), gravity should not be quantized
+  again, and the quasiparticle spectrum is E^2 = c^2 p^2 + gamma p^4, with no term linear in energy.
+  The row scores the last one on the one eval that can see it and is out of scope everywhere else;
+  it is on the board for its stances.
+command: [python3, main.py]
+constants: [c, pc, hbar, G, eV]
+parameters:
+  - name: quartic_coefficient
+    value: 1
+    status: postulated
+    note: >
+      gamma of E^2 = c^2 p^2 + gamma p^4 (gr-qc/0005091 p.79, the correction to Eq. 260) in units of
+      c^2 / p_Planck^2, with p_Planck = E_Planck / c.  The review says that the cut-off "does play the part of
+      the Planck energy scale" (p.51) and gives no coefficient for the real vacuum; one is a benchmark chosen
+      here.  Positive sign (superluminal at high momentum) as in the review's own example (p.76-79).
+invokes:
+  - {what: "a fermionic quantum liquid ('Planck condensed matter') whose ground state is the vacuum", share_of_cosmic_energy: null, note: "gr-qc/0005091 Sec. I, p.4-5: 'the medium, whose nature remains unknown'"}
+  - {what: "a preferred frame, the rest frame of the liquid, hidden from low-energy observers", share_of_cosmic_energy: null, note: "gr-qc/0005091 Sec. II: the superfluid velocity enters the effective metric; Lorentz invariance is a low-energy symmetry"}
+stances:
+  faster_than_light_signals: {value: allowed, because: "gr-qc/0005091 p.76: 'quasiparticles with high enough energy are superluminal and thus can cross the wall'; the light cone is a low-energy property"}
+  spacetime_dimensions: {value: "3 + 1, emergent from a liquid in three-dimensional space and absolute time", because: "gr-qc/0005091 Sec. II: Galilean liquid, effective Lorentzian metric for quasiparticles"}
+  determinism: {value: not-addressed, because: "the liquid is a quantum many-body system; the review does not discuss the interpretation of its quantum mechanics"}
+  dark_matter: {value: not-addressed, because: "not discussed in gr-qc/0005091"}
+  quantum_gravity: {value: addressed, because: "gr-qc/0005091 p.11: gravity is the classical output of the quantum liquid, 'so one should not quantize the gravity again'; only low-energy gravitons make sense (p.5)"}
+observables:
+  lorentz.photon_time_of_flight:
+    status: postulated
+    stated: false
+    module: modules/dispersion.py
+    from: ["spectrum E^2 = c^2 p^2 + gamma p^4 (gr-qc/0005091 p.79): no term linear in energy", "cut-off at the Planck energy (p.51)", "coefficient one (postulated here)", "time of flight in an expanding universe (the eval's Eq. 3, n = 2)"]
+    note: >
+      linear coefficient exactly zero; quadratic coefficient about -1e-20 s/GeV^2 (high energies early), eighteen
+      orders below the data.  The review states the spectrum for quasiparticles of helium-3 A and carries it
+      to the real vacuum by analogy; the application to photons from a burst is made here, so the cell is
+      marked implied
+references:
+  - "G. E. Volovik, Superfluid analogies of cosmological phenomena, arXiv:gr-qc/0005091v3 (~/Uploads/05_arxiv-continuum-analogue-torsion/superfluid-vacuum/src__gr-qc_0005091.pdf): Sec. I pp.4-5, vacuum energy Sec. II G pp.10-11, Einstein action Sec. II H p.12, nonlinear spectrum pp.76-79"
+  - "K. G. Zloshchastiev, Logarithmic nonlinearity in theories of quantum gravity, arXiv:0906.4282v5 (same folder, src__0906.4282.pdf): a different superfluid-vacuum proposal, scored as theories/superfluid-vacuum-logarithmic"
