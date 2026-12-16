@@ -1,0 +1,61 @@
+id: cosmology/supernova-time-dilation
+title: Stretch of supernova light curves with redshift, the exponent b of (1 + z)^b (1504 DES supernovae, 2024)
+question: >
+  The light curve of a Type Ia supernova rises and falls over some weeks.  Seen at redshift z it lasts
+  (1 + z)^b times as long as nearby.  What is b, between redshift 0.1 and 1.2?
+observable: cosmo.time_dilation
+inputs:
+  z_min: lowest redshift of the sample (0.1)
+  z_max: highest redshift of the sample (1.2)
+outputs:
+  stretch_exponent:
+    unit: dimensionless
+    meaning: >
+      b in (observed duration) = (emitted duration) (1 + z)^b.  For a theory whose law is not a power of
+      (1 + z): the mean logarithmic slope over the range, ln[D(z_max)/D(z_min)] / ln[(1 + z_max)/(1 + z_min)],
+      with D(z) the observed duration of a process of fixed emitted duration.  0: no time dilation.
+    prior: {kind: uniform, lo: -1.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number.  The error scored is 0.015, the linear sum of the statistical error (0.005) and of the upper
+    bound on the systematic error (0.010) that the paper itself gives as 'an upper limit to the uncertainty'
+    (p.9); the quadrature sum would be 0.011.  Chosen before any theory was run.
+probes:
+  jitter: {inputs: [z_min, z_max], rel: 0.01, cases: 1}
+data:
+  - path: data/supernova-time-dilation/white2024.yaml
+    sha256: 071417f3d2bc1efbae7fa8e62674a665f3b4f8e15e33ec97188a0fd74d91d84c
+    source: typed from arXiv:2406.05050v2, abstract (p.1) and Sec. 5 with Fig. 8 (p.9)
+    cite: "White, Davis, Lewis, Brout, Galbany, Glazebrook et al. (DES Collaboration), arXiv:2406.05050 (2024)"
+selected_for: [tired-light, lerner-static-euclidean, milne, rh-ct, eds]
+favoured: >
+  As for cosmology/supernova-spectral-aging: every expanding metric gives b = 1 exactly and is favoured; the
+  eval separates expansion from a static universe and nothing else.  The two evals are independent (other
+  supernovae, other telescopes, light-curve widths here and spectral features there), so both are counted.
+theory_laden:
+  - "The clock.  The method assumes that Type Ia supernovae at all redshifts have, on average, the same
+    intrinsic light-curve duration at a given rest wavelength.  The intrinsic widths vary by tens of per
+    cent from one supernova to the next ('stretch'); that is treated as noise.  A drift of the mean stretch
+    with redshift (younger hosts at high z have slower supernovae) is the paper's systematic error: 'a likely
+    upper bound' of 0.01 on b (p.9, Appendix A).  A theory without time dilation would need the mean
+    intrinsic duration to grow as (1 + z), a factor of 2 between the ends of the sample."
+  - "Band matching.  A supernova at redshift z observed in one filter is compared with a reference curve built
+    from other supernovae whose observed filter samples the same rest-frame wavelengths; the redshift is used
+    for that matching.  The paper presents the method as free of a light-curve template built with an
+    assumed (1 + z)."
+  - "Selection.  The survey is flux limited, so at high redshift it keeps the brighter and therefore slower
+    supernovae (Malmquist bias).  The paper argues that the effect on b is small (p.2, p.6, p.9) and gives no
+    number for it; it is not part of the error scored."
+  - "b is the parameter of a one-parameter fit to 1504 widths whose reduced chi-squared is 1.44 (Fig. 8); the
+    paper does not rescale its statistical error for that.  Rescaled, it would be 0.006."
+  - "The per-supernova widths are shown in a figure only (Fig. 8) and are not on this machine as numbers, so
+    the eval scores the one fitted exponent; its inputs do not vary, and the jitter probe cannot tell a
+    derived constant from a remembered one here (flag 'insensitive' is expected for honest rows).  The
+    per-supernova test with a holdout is cosmology/supernova-spectral-aging."
+status_quo_note: >
+  b = 1 exactly in any expanding Robertson-Walker metric (the same factor that stretches wavelengths), with
+  no dependence on the expansion history.  A static universe with tired light: b = 0, 67 standard errors away.
+year: 2024
+sectors: [cosmology]
