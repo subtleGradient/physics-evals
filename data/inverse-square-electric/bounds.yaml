@@ -1,0 +1,19 @@
+# Typed from two books edited or written by J. C. Maxwell.  See PROVENANCE.md for files, hashes and pages.
+# Convention of the sources: the repulsion of two charges varies inversely as the (2 + q)th power of the distance
+# (Cavendish), or as r^(q-2) (Maxwell, whose q has the opposite sign).  Only the size of q is bounded, so the sign is immaterial.
+cavendish_1773:
+  bound_on_q: [1, 50]
+  printed: "We may therefore conclude that the electric attraction and repulsion must be inversely as some power of the distance between that of the 2 + 1/50 th and that of the 2 - 1/50 th, and there is no reason to think that it differs at all from the inverse duplicate ratio."
+  source: cavendish_electrical_researches_1879
+  where: "Art. 234, printed pages 111-112 (PDF pages 181-182); OCR text lines 9146-9160, where the fractions are garbled ('2 -f ^ th') and were read on the page image"
+  year_of_experiment: 1773       # "the pith ball electrometer, which at that time (1773) was considered the most delicate electroscope" (Treatise, Art. 74 a, OCR line 5692)
+  apparatus: "a globe 12.1 inches in diameter inside two hollow hemispheres; 'Ae in this experiment was about .35 of an inch and Te 13.1 inches'"
+  also_printed: "cannot differ from that ratio by more than a fiftieth part (Maxwell's Introduction, OCR line 2964, PDF page 55)"
+maxwell_1879:
+  bound_on_q: [1, 21600]
+  printed: "Now even in a rough experiment D was more than 300 d, so that q cannot exceed +- 1/21600."
+  source: maxwell_treatise_vol1_1881
+  where: "Art. 74 c, printed page 79 (PDF page 115); OCR text lines 5790-5798; the same experiment is described in Note 19 of the Cavendish volume (printed pages 417-419), where the OCR has lost the final fraction"
+  year_of_report: 1879           # the Cavendish volume (1879) calls it 'recently repeated at the Cavendish Laboratory'; the year of the experiment itself is not printed
+  intermediate_printed: "q cannot exceed +- (1/72)(d/D)"
+  discrepancy: "Maxwell's Introduction to the Cavendish volume (OCR line 2970, PDF page 55) says 'a deviation from the law of the inverse square not exceeding one in 72000' for the same repetition.  The two statements are not reconciled in either book; the eval uses 1/21600, for which the derivation is printed, and it is the weaker claim."

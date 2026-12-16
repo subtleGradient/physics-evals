@@ -61,3 +61,9 @@ The first ranks Maxwell's field against the action-at-a-distance electrodynamics
 (`sectors: [thermal, quantum, electromagnetism]`) and ranks Planck's law above Wien's law of 1896 (row
 `wien-1896`) and classical equipartition (row `rayleigh-jeans`). Neither moves a total; what each would need to be
 counted is in its README.
+| [inverse-square-cavendish-1773](inverse-square-cavendish-1773/README.md) | 1773 | `em.force_law_exponent` | Cavendish's globe and hemispheres: the exponent of the law of electric force differs from 2 by less than 1/50 | 1 number (null test) | no (superseded by the repetition of 1879; shown for its era) |
+| [inverse-square-maxwell-1879](inverse-square-maxwell-1879/README.md) | 1879 | `em.force_law_exponent` | Maxwell's repetition with a quadrant electrometer: less than 1/21600 | 1 number (null test) | yes |
+
+(The four rows above continue the table of this section. The two inverse-square evals take the number of dimensions of
+space as their input: the status quo's zero is Gauss's law in three dimensions, and a theory of space with another
+number has to answer for it.)
