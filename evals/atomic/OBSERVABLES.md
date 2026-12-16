@@ -8,6 +8,8 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `atom.ionization_energy` | `nuclear_charge`, `nuclear_mass_u`, `nuclear_charge_radius_fm`, `electrons` (number bound before ionization: 1 or 2), labels of the level ionized: `n`, `l` (of the outer electron; for two electrons the other one is in 1s), `multiplicity` (2S+1), `j` (total J) | `ionization_energy_ev`: energy to remove one electron, leaving the ion in its ground level, eV | atomic/helium-ionization, atomic/heliumlike-term-values, atomic/hydrogenlike-ionization, atomic/heliumlike-ionization |
 | `constants.alpha` | none | `alpha`, the fine-structure constant | atomic/fine-structure-constant |
 | `constants.proton_electron_mass_ratio` | none | `ratio` = m_p/m_e | atomic/proton-electron-mass-ratio |
+| `atom.muonic_lamb_shift` | `nuclear_charge`, `nuclear_mass_mev`, `lepton_mass_mev` (the bound lepton: a muon), `nuclear_charge_radius_fm` (as measured with electrons) | `lamb_shift_mev` = E(2P₁/₂) − E(2S₁/₂), hyperfine centroids, meV | atomic/muonic-lamb-shift |
+| `nucleus.charge_radius_electron_probe` | `nuclear_charge`, `mass_number`, `radius_from_muonic_atom_fm`, `method` ("electron-scattering", "hydrogen-spectroscopy", "deuterium-spectroscopy", "isotope-shift-with-muonic-proton"); for scattering also `q2_min_gev2`, `q2_max_gev2` | `charge_radius_fm`: the rms charge radius that the electron-based method measures | atomic/proton-radius, atomic/deuteron-radius (views, not counted) |
 
 Conventions:
 

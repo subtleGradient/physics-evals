@@ -1,0 +1,50 @@
+id: atomic/proton-radius
+title: "The proton's charge radius by method, electron scattering and hydrogen spectroscopy against muonic hydrogen"
+question: >
+  The rms charge radius of the proton deduced from the Lamb shift of muonic hydrogen is given.  What radius
+  does electron-proton scattering measure, and what radius does the spectroscopy of ordinary hydrogen give?
+observable: nucleus.charge_radius_electron_probe
+era: modern
+era_note: >
+  the 'proton radius puzzle' of 2010: is the proton the same size for a muon as for an electron
+counts: false
+counts_note: >
+  Not summed into totals: the same muonic measurement and the same three electron-based radii are the
+  cases of atomic/muonic-lamb-shift, which asks the question forwards (radius in, splitting out) and is counted.
+  This eval shows the comparison in the language of radii.
+inputs:
+  nuclear_charge: charge number Z of the nucleus
+  mass_number: mass number A of the nucleus
+  radius_from_muonic_atom_fm: rms charge radius of the same nucleus deduced from the Lamb shift of its muonic atom, fm
+  method: '"electron-scattering" or "hydrogen-spectroscopy"'
+  q2_min_gev2: (scattering only) smallest momentum transfer squared of the measured cross sections, GeV^2
+  q2_max_gev2: (scattering only) largest momentum transfer squared, GeV^2
+outputs:
+  charge_radius_fm:
+    unit: fm
+    meaning: rms charge radius of the nucleus as that electron-based method measures it, fm
+    prior: {kind: loguniform, lo: 0.1, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma^2 = (published error of the electron-based radius)^2 + (error of the muonic radius in the question)^2:
+    the second is carried with slope one, which is exact for any theory in which the nucleus has one radius.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [radius_from_muonic_atom_fm], rel: 0.01, cases: 3}
+selected_for: [status-quo, standard-model]
+data:
+  - path: data/muonic-atoms/typed.yaml
+    sha256: 2284f22557acb49ca6cb53fa45c5c098aab20cd85dd7263e8f959f90b643d3af
+    source: typed from seven arXiv PDFs (file, page and string as printed per number inside); checked by data/muonic-atoms/check_typed_numbers.py
+    cite: "CODATA 2022 (arXiv:2409.03787); Antognini, Hagelstein, Pascalutsa (arXiv:2205.10076); Krauth et al. (arXiv:1506.01298); CREMA (arXiv:2305.11679); Pohl et al. (arXiv:1607.03165); Bernauer et al. (arXiv:1007.5076); PRad (arXiv:2009.10510)"
+theory_laden:
+  - "The radius in the question comes from the muonic Lamb shift through bound-state QED and a calculated two-photon-exchange term (CODATA 2022 adjustment of the muonic data alone, 0.84060(66) fm); a theory that computes the muonic Lamb shift differently would deduce a different radius from the same measurement."
+  - "A scattering radius is the slope of the electric form factor at zero momentum transfer, obtained by fitting a function to cross sections measured at nonzero momentum transfer and extrapolating; the choice of function moves the answer (the Mainz letter averages two families of fits that differ by 0.008 fm and adds half of that as an error)."
+  - "The spectroscopic radius is the CODATA 2022 adjustment of hydrogen and deuterium transition frequencies without muonic data, interpreted with bound-state QED; CODATA expanded the input uncertainties by 1.7 because the lines disagree among themselves."
+  - "Radiative corrections to electron scattering (including two-photon exchange) are applied with the standard theory before the form factor is fitted."
+status_quo_note: >
+  One nucleus has one charge distribution, and the electron and the muon couple to it alike: the answer is the
+  radius in the question.  Any theory with that property gives the same answer, so this eval cannot rank such
+  theories; it shows how well the electron-based measurements agree with the muonic one, method by method.

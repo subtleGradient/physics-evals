@@ -1,0 +1,69 @@
+id: atomic/muonic-lamb-shift
+title: The 2S-2P Lamb shift of muonic hydrogen, deuterium and helium-3, from nuclear radii measured with electrons
+question: >
+  A negative muon is bound to a nucleus of given charge, mass and rms charge radius; the radius was measured
+  with electrons (scattering, or spectroscopy of the ordinary atom).  How far does the 2P1/2 level lie above
+  the 2S1/2 level?
+observable: atom.muonic_lamb_shift
+era: modern
+era_note: >
+  laser spectroscopy of muonic atoms (2010 on) and the 'proton radius puzzle' it opened; the physics decided is
+  whether the electron and the muon see the same nucleus, a precision test of the modern era
+inputs:
+  nuclear_charge: charge number Z of the nucleus
+  nuclear_mass_mev: mass of the bare nucleus, MeV
+  lepton_mass_mev: mass of the bound lepton, MeV (the muon's)
+  nuclear_charge_radius_fm: rms charge radius of the nucleus as measured with electrons, fm
+outputs:
+  lamb_shift_mev:
+    unit: meV
+    meaning: E(2P1/2) - E(2S1/2), hyperfine structure removed (centroids), in meV; positive when 2S lies lower
+    prior: {kind: uniform, lo: -3000.0, hi: 3000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma^2 = (experimental error of the muonic measurement)^2 + (2 C0 r sigma_r)^2, where r and sigma_r are the
+    electron-based radius in the question and its published error and C0 = -(Z alpha)^4 m_r^3/12 is the leading
+    finite-size coefficient.  The second term dominates in every case, by a factor of 15 to 120.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [lepton_mass_mev, nuclear_charge_radius_fm], rel: 0.01, cases: 3}
+probes_note: >
+  Off-grid questions: the muonic helium-4 ion with a round radius, and hydrogen with a lepton of half the muon's mass.
+selected_for: [status-quo, standard-model]
+data:
+  - path: data/muonic-atoms/typed.yaml
+    sha256: 2284f22557acb49ca6cb53fa45c5c098aab20cd85dd7263e8f959f90b643d3af
+    source: typed from seven arXiv PDFs (file, page and string as printed per number inside); checked by data/muonic-atoms/check_typed_numbers.py
+    cite: "CODATA 2022 (arXiv:2409.03787); Antognini, Hagelstein, Pascalutsa (arXiv:2205.10076); Krauth et al. (arXiv:1506.01298); CREMA (arXiv:2305.11679); Pohl et al. (arXiv:1607.03165); Bernauer et al. (arXiv:1007.5076); PRad (arXiv:2009.10510)"
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (masses of the muon and of the nuclei; alpha and hbar c for the error propagation)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+theory_laden:
+  - "The quantity called 'the Lamb shift' is not one measured line.  Each experiment measured two or three
+    2S-2P transitions between hyperfine sublevels and removed the 2S hyperfine splitting and the 2P fine and
+    hyperfine structure using bound-state QED, to quote the difference of the centroids.  For helium-3 the
+    theory of the 2P fine structure enters with its own 0.003 meV, included in the error."
+  - "The radius in the question is an rms charge radius extracted from electron data with the standard theory:
+    from scattering through a fit of the form factor's slope at zero momentum transfer (the extrapolation and
+    the fit function are contested: the two proton scattering cases differ by 3 of their standard deviations);
+    from spectroscopy through the QED of hydrogen and deuterium levels and the Rydberg constant.  The
+    spectroscopic proton radius is the CODATA 2022 adjustment without muonic data, whose input uncertainties
+    CODATA expanded by 1.7 to make the data consistent."
+  - "The uncertainty of that radius is carried into the target with the leading finite-size coefficient,
+    dE/dr = 2 C0 r, which is first-order perturbation theory for a point lepton in the field of an extended
+    charge.  A theory in which the splitting depends on the radius differently is scored with an error that is
+    wrong by the ratio of the slopes."
+  - "The three proton cases share one muonic measurement, and the two deuteron cases another; their errors are
+    20 to 50 times smaller than the radius terms and are treated as independent."
+  - "The eval was added knowing that the standard theory with these radii gives a 4.7-sigma misfit for the
+    Mainz scattering radius and agreement for the others; see selected_for."
+counts_note: >
+  Counted.  atomic/proton-radius and atomic/deuteron-radius show the same comparison in the other direction
+  (radii by method) with more history and are not counted.
+status_quo_note: >
+  E = E_QED + C r^2 + E_NS: vacuum polarization by electron pairs (205 meV in hydrogen) less the finite-size
+  shift (3.7 meV) plus the nucleus's polarizability.  status-quo types the three numbers per nucleus from
+  CODATA 2022 and CREMA 2023 and the cell carries them; it computes the two leading terms itself.

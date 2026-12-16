@@ -1,0 +1,49 @@
+id: atomic/deuteron-radius
+title: "The deuteron's charge radius by method, electron scattering, deuterium spectroscopy and the isotope shift against muonic deuterium"
+question: >
+  The rms charge radius of the deuteron deduced from the Lamb shift of muonic deuterium is given.  What
+  radius does electron-deuteron scattering measure, what radius does the spectroscopy of ordinary deuterium
+  give, and what radius follows from the hydrogen-deuterium isotope shift?
+observable: nucleus.charge_radius_electron_probe
+era: modern
+era_note: >
+  the deuteron's side of the proton radius puzzle (muonic deuterium, 2016)
+counts: false
+counts_note: >
+  Not summed into totals: the muonic deuterium measurement and the scattering and spectroscopy radii are
+  cases of atomic/muonic-lamb-shift, which is counted.  The isotope-shift case appears only here; it combines
+  the electronic isotope shift with the muonic proton radius, which atomic/muonic-lamb-shift also uses.
+inputs:
+  nuclear_charge: charge number Z of the nucleus
+  mass_number: mass number A of the nucleus
+  radius_from_muonic_atom_fm: rms charge radius of the same nucleus deduced from the Lamb shift of its muonic atom, fm
+  method: '"electron-scattering", "deuterium-spectroscopy" or "isotope-shift-with-muonic-proton"'
+outputs:
+  charge_radius_fm:
+    unit: fm
+    meaning: rms charge radius of the nucleus as that electron-based method measures it, fm
+    prior: {kind: loguniform, lo: 0.1, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma^2 = (published error of the electron-based radius)^2 + (error of the muonic radius in the question)^2:
+    the second is carried with slope one, which is exact for any theory in which the nucleus has one radius.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [radius_from_muonic_atom_fm], rel: 0.01, cases: 3}
+selected_for: [status-quo, standard-model]
+data:
+  - path: data/muonic-atoms/typed.yaml
+    sha256: 2284f22557acb49ca6cb53fa45c5c098aab20cd85dd7263e8f959f90b643d3af
+    source: typed from seven arXiv PDFs (file, page and string as printed per number inside); checked by data/muonic-atoms/check_typed_numbers.py
+    cite: "CODATA 2022 (arXiv:2409.03787); Antognini, Hagelstein, Pascalutsa (arXiv:2205.10076); Krauth et al. (arXiv:1506.01298); CREMA (arXiv:2305.11679); Pohl et al. (arXiv:1607.03165); Bernauer et al. (arXiv:1007.5076); PRad (arXiv:2009.10510)"
+theory_laden:
+  - "The radius in the question comes from the muonic deuterium Lamb shift through bound-state QED and a calculated nuclear two-photon-exchange term of 1.75(2) meV, which dominates its error (CODATA 2022 adjustment of the muonic data alone, 2.12643(133) fm)."
+  - "The spectroscopic radius is the CODATA 2022 value from deuterium transition frequencies without muonic data and without the isotope shift, 2.1362(63) fm (text under Table XVI); it is independent of hydrogen."
+  - "The isotope-shift case is built here from two published numbers: the muonic proton radius 0.84060(66) fm and r_d^2 - r_p^2 = 3.82007(65) fm^2 from the 1S-2S isotope shift of electronic H and D (a number that already contains the standard theory of the isotope shift, including the deuteron's polarizability).  The muonic proton and deuteron radii share part of their theory; that correlation is ignored."
+  - "A scattering radius is an extrapolation of a fitted form factor to zero momentum transfer."
+status_quo_note: >
+  One nucleus has one charge distribution, and the electron and the muon couple to it alike: the answer is the
+  radius in the question.  Any theory with that property gives the same answer, so this eval cannot rank such
+  theories; it shows how well the electron-based measurements agree with the muonic one, method by method.

@@ -1,0 +1,265 @@
+# Numbers typed from seven papers on muonic atoms and on the charge radii of the proton, the deuteron and
+# the helion, read with pdftotext -layout.  Page numbers are pages of the PDF files.  'printed' is the exact
+# string on that page (whitespace collapsed); check_typed_numbers.py looks for each.  Nothing from memory.
+sources:
+  codata2022:
+    file: 11_arxiv-subatomic-data-papers/CODATA-2022_2409.03787.pdf
+    cite: "P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, 'CODATA recommended values of the fundamental physical constants: 2022', arXiv:2409.03787"
+  antognini2022:
+    file: 11_arxiv-subatomic-data-papers/muonic-hydrogen_proton-structure_review_Antognini_2205.10076.pdf
+    cite: "A. Antognini, F. Hagelstein and V. Pascalutsa, 'The proton structure in and out of muonic hydrogen', arXiv:2205.10076"
+  krauth2015:
+    file: 11_arxiv-subatomic-data-papers/muonic-deuterium_n2-levels_theory_Krauth_1506.01298.pdf
+    cite: "J. J. Krauth et al., 'Theory of the n=2 levels in muonic deuterium', arXiv:1506.01298"
+  crema2023:
+    file: 11_arxiv-subatomic-data-papers/muonic-helium3_CREMA_2305.11679.pdf
+    cite: "K. Schuhmann et al. (CREMA Collaboration), 'The helion charge radius from laser spectroscopy of muonic helium-3 ions', arXiv:2305.11679"
+  pohl2016:
+    file: 11_arxiv-subatomic-data-papers/deuteron-radius_atomic-D-spectroscopy_Pohl_1607.03165.pdf
+    cite: "R. Pohl et al., 'Deuteron charge radius and Rydberg constant from spectroscopy data in atomic deuterium', arXiv:1607.03165"
+  mainz2010:
+    file: 11_arxiv-subatomic-data-papers/proton-radius_Mainz-A1_PRL2010_1007.5076.pdf
+    cite: "J. C. Bernauer et al. (A1 Collaboration), 'High-precision determination of the electric and magnetic form factors of the proton', arXiv:1007.5076"
+  prad2020:
+    file: 11_arxiv-subatomic-data-papers/proton-radius_PRad-II-proposal_with-PRad-results_2009.10510.pdf
+    cite: "A. Gasparian et al. (PRad Collaboration), 'PRad-II: a new upgraded high precision measurement of the proton charge radius', arXiv:2009.10510 (quotes the PRad result, W. Xiong et al. 2019)"
+values:
+  # ------------------------------------------------------------ measured 2S-2P Lamb shifts of muonic atoms
+  lamb_shift_muH:
+    value: 202.3706
+    sigma: 0.0023
+    unit: meV
+    source: codata2022
+    page: 21
+    where: "Table XIV, item C1, E_L(exp)(muH), CREMA-13, Antognini et al. (2013)"
+    printed: ["202.3706(23) meV"]
+  lamb_shift_muH_review:
+    value: 202.3706
+    sigma: 0.0023
+    unit: meV
+    source: antognini2022
+    page: 17
+    where: "Sec. 4.1: the same number with its statistical (19) and systematic (12) parts.  Second reading of the same datum."
+    printed: ["202.3706 (19) stat (12) syst meV = 202.3706 (23) total meV"]
+  lamb_shift_muD:
+    value: 202.8785
+    sigma: 0.0034
+    unit: meV
+    source: codata2022
+    page: 21
+    where: "Table XIV, item C3, E_L(exp)(muD), CREMA-16, Pohl et al. (2016)"
+    printed: ["202.8785(34) meV"]
+  lamb_shift_muHe4:
+    value: 1378.521
+    sigma: 0.048
+    unit: meV
+    source: codata2022
+    page: 21
+    where: "Table XIV, item C5, E_L(exp)(mu 4He+), CREMA-21, Krauth et al. (2021).  Typed for the record: no electron-based alpha radius is in the sources at hand, so no case uses it."
+    printed: ["1378.521(48) meV"]
+  lamb_shift_muHe3:
+    value: 1258.598
+    sigma: 0.048
+    sigma_theo: 0.003
+    unit: meV
+    source: crema2023
+    page: 5
+    where: "Eq. (14): E_LS(exp) = 1258.598(48)exp(3)theo meV; the (3)theo is the theory of the 2P fine structure used to combine the three measured lines"
+    printed: ["1258.598( 48)exp (3)theo meV"]
+  # ------------------------------------------------------------ the status quo's theory of those Lamb shifts: E = E_QED + C r^2 + E_NS
+  theory_muH:
+    e_qed_mev: 206.0344
+    e_qed_sigma: 0.0003
+    c_mev_fm2: -5.2259
+    e_ns_mev: 0.0289
+    e_ns_sigma: 0.0025
+    source: codata2022
+    page: 21
+    where: "Table XV, row p: E_QED, C_X, E_NS (nuclear structure: two-photon exchange)"
+    printed: ["206.034 4(3) −5.2259 0.0289(25)"]
+  theory_muD:
+    e_qed_mev: 228.7440
+    e_qed_sigma: 0.0003
+    c_mev_fm2: -6.1074
+    e_ns_mev: 1.7503
+    e_ns_sigma: 0.0200
+    source: codata2022
+    page: 21
+    where: "Table XV, row d"
+    printed: ["228.744 0(3) −6.1074 1.7503(200)"]
+  theory_muHe4:
+    e_qed_mev: 1668.491
+    e_qed_sigma: 0.007
+    c_mev_fm2: -106.209
+    e_ns_mev: 9.276
+    e_ns_sigma: 0.433
+    source: codata2022
+    page: 21
+    where: "Table XV, row alpha.  For the record; not used."
+    printed: ["1 668.491(7) −106.209 9.276(433)"]
+  theory_muHe3:
+    e_qed_mev: 1644.348
+    e_qed_sigma: 0.008
+    c_mev_fm2: -103.383
+    e_ns_mev: 15.499
+    e_ns_sigma: 0.378
+    source: crema2023
+    page: 5
+    where: "Eq. (16): E_LS(th)(r_h^2) = 1644.348(8) meV - 103.383 r_h^2 meV/fm^2 + 15.499(378) meV (from the paper's Ref. [28], Pachucki et al.)"
+    printed: ["1644.348(8) meV − 103.383", "+15.499(378) meV"]
+  # ------------------------------------------------------------ radii from electron data (no muons)
+  rp_mainz_2010:
+    value: 0.879
+    sigma_stat: 0.005
+    sigma_syst: 0.004
+    sigma_model: 0.002
+    sigma_group: 0.004
+    unit: fm
+    source: mainz2010
+    page: 4
+    where: "final result of the letter, p.4 (also in the abstract, p.1): electric rms radius from elastic electron-proton scattering, spline and polynomial fits averaged"
+    printed: ["0.879(5)stat.(4)syst. (2)model(4)group fm"]
+  rp_prad_2019:
+    value: 0.831
+    sigma_stat: 0.007
+    sigma_syst: 0.012
+    unit: fm
+    source: prad2020
+    page: 5
+    where: "Sec. 2 of the PRad-II proposal, quoting the PRad result (also in the abstract, p.2): electron-proton scattering at very small angles, normalised to Moller scattering"
+    printed: ["0.831 ± 0.007stat. ± 0.012syst."]
+  q2_range_mainz_2010:
+    q2_min_gev2: 0.004
+    q2_max_gev2: 1.0
+    source: mainz2010
+    page: 1
+    where: "p.1: 'Q2 from 0.004 to 1 (GeV/c)2', the range of momentum transfer squared of the measured cross sections"
+    printed: ["Q2 from 0.004 to 1 (GeV/c)2"]
+  q2_range_prad_2019:
+    q2_min_gev2: 2.1e-4
+    q2_max_gev2: 6.0e-2
+    source: prad2020
+    page: 3
+    where: "p.3: the range covered by PRad, '(2.1 x 10^-4 - 6 x 10^-2) (GeV/c)2'"
+    printed: ["(2.1 × 10−4 −6 × 10−2 ) (GeV/c)2"]
+  rp_h_spectroscopy_2016:
+    value: 0.8764
+    sigma: 0.0089
+    unit: fm
+    source: pohl2016
+    page: 5
+    where: "Eq. (19): r_p(H spectroscopy) = 0.8764(89) fm, hydrogen transition frequencies alone as in CODATA-2010 adjustment 8 (data up to 2011)"
+    printed: ["0.8764(89) fm"]
+  rp_codata2010:
+    value: 0.8775
+    sigma: 0.0051
+    unit: fm
+    source: pohl2016
+    page: 1
+    where: "Eq. (2): r_p(CODATA-2010) = 0.8775(51) fm, hydrogen and deuterium spectroscopy with electron scattering.  The 'puzzle' value; overlaps with the Mainz and H-spectroscopy entries, so it is shown, not used as a case."
+    printed: ["0.8775 (51) fm"]
+  rp_electronic_2022:
+    value: 0.8529
+    sigma: 0.0043
+    unit: fm
+    source: codata2022
+    page: 22
+    where: "Table XVI, column 'No muonic atom data': r_p from H and D transition frequencies as of 2022 (no scattering data; uncertainties of the inputs expanded by 1.7, p.21)"
+    printed: ["0.8529(43)"]
+  rd_electronic_2022:
+    value: 2.1326
+    sigma: 0.0017
+    unit: fm
+    source: codata2022
+    page: 22
+    where: "Table XVI, column 'No muonic atom data': r_d from H and D transition frequencies with the H-D isotope shift.  Most of its information comes from hydrogen through the isotope shift (p.22), so it is not independent of rp_electronic_2022; shown, not used as a case."
+    printed: ["2.1326(17)"]
+  rd_electronic_2022_no_isotope_shift:
+    value: 2.1362
+    sigma: 0.0063
+    unit: fm
+    source: codata2022
+    page: 22
+    where: "text under Table XVI: 'without the isotope shift data, the electronic-only value for the deuteron radius is rd = 2.1362(63)': deuterium transition frequencies alone, independent of hydrogen"
+    printed: ["is rd = 2.1362(63)"]
+  rd_d_spectroscopy_2016:
+    value: 2.1415
+    sigma: 0.0045
+    unit: fm
+    source: pohl2016
+    page: 6
+    where: "Eq. (20): r_d(D spectroscopy) = 2.1415(45) fm, deuterium alone with data up to 2016.  Superseded by the 2022 value above, which contains the same lines; shown, not used as a case."
+    printed: ["2.1415(45) fm"]
+  rd_ed_scattering:
+    value: 2.130
+    sigma: 0.010
+    unit: fm
+    source: krauth2015
+    page: 1
+    where: "Eq. (3): r_d(e-d scatt.) = 2.130(10) fm, elastic electron-deuteron scattering (the paper cites Sick and Trautmann)"
+    printed: ["2.130(10) fm"]
+  rh_e_scattering_sick:
+    value: 1.973
+    sigma: 0.014
+    unit: fm
+    source: crema2023
+    page: 5
+    where: "p.5: 'the previous best value from elastic electron-3He scattering of 1.973(14) fm [8]' (Sick 2014, world data)"
+    printed: ["1.973(14) fm"]
+  isotope_shift_rd2_minus_rp2:
+    value: 3.82007
+    sigma: 0.00065
+    unit: fm^2
+    source: pohl2016
+    page: 1
+    where: "Eq. (5): r_d^2 - r_p^2 = 3.82007(65) fm^2 from the 1S-2S isotope shift of electronic H and D"
+    printed: ["3.82007(65) fm2"]
+  # ------------------------------------------------------------ radii from muonic atoms
+  rp_muonic_2022:
+    value: 0.84060
+    sigma: 0.00066
+    unit: fm
+    source: codata2022
+    page: 22
+    where: "Table XVI, column 'No electronic atom data': r_p from the muonic Lamb shifts alone"
+    printed: ["0.840 60(66)"]
+  rd_muonic_2022:
+    value: 2.12643
+    sigma: 0.00133
+    unit: fm
+    source: codata2022
+    page: 22
+    where: "Table XVI, column 'No electronic atom data': r_d from the muonic Lamb shifts alone"
+    printed: ["2.12643(133)"]
+  rp_muonic_review:
+    value: 0.84099
+    sigma: 0.00036
+    unit: fm
+    source: antognini2022
+    page: 17
+    where: "Sec. 4.1: r_p(muH) = 0.84099(36) fm with the review's theory update.  For the record; the evals use the CODATA value."
+    printed: ["0.84099(36) fm"]
+  rd_muonic_2016:
+    value: 2.1256
+    sigma: 0.0008
+    unit: fm
+    source: pohl2016
+    page: 1
+    where: "Eq. (3): r_d(mu d) = 2.1256(8) fm.  For the record."
+    printed: ["2.1256 (8) fm"]
+  rh_muonic:
+    value: 1.97007
+    sigma: 0.00094
+    unit: fm
+    source: crema2023
+    page: 5
+    where: "Eq. (17): r_h = 1.97007(12)exp(93)theo fm = 1.97007(94) fm"
+    printed: ["1.97007(94) fm"]
+  rd2_minus_rp2_codata2022:
+    value: 3.82036
+    sigma: 0.00041
+    unit: fm^2
+    source: codata2022
+    page: 22
+    where: "Eq. (69): the 2022 recommended r_d^2 - r_p^2 (all data).  For the record."
+    printed: ["3.820 36(41) fm2"]

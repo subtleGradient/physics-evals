@@ -1,0 +1,31 @@
+name: qed-muonic-leading-order
+version: "0.1"
+kind: historical
+built_here: true
+lineage: [status-quo]
+summary: >
+  Bound-state QED of a muonic atom with only the two leading terms of the 2S-2P Lamb shift, both computed
+  in this repository: the vacuum polarization by electron-positron pairs at one loop (the Uehling potential,
+  Uehling 1935) in first-order perturbation theory with Schroedinger wave functions, and the leading
+  finite-size shift -(Z alpha)^4 m_r^3 r^2/12.  No typed coefficient.  It is the status quo's calculation
+  stopped where this repository can follow it, with one more power of alpha as its stated uncertainty
+  (0.7%; the two-loop vacuum polarization left out is 0.74% of the result in muonic hydrogen).  The row
+  shows how much of the muonic Lamb shift is a short calculation (99.5%) and that the 'proton radius puzzle'
+  (0.17%) lies below what that calculation can see.
+command: [python3, main.py]
+borrows: [status-quo]
+invokes: []
+constants: [alpha, m_e, m_mu, c, eV, hbar]
+parameters: []
+observables:
+  atom.muonic_lamb_shift:
+    status: derived
+    module: modules/muonic.py
+    same_physics_as: status-quo
+    from: ["QED vacuum polarization at one loop (Uehling potential)", "Schroedinger states of a point lepton and a nucleus of finite mass", "first-order perturbation theory for the nuclear size"]
+    note: >
+      the code is status-quo's modules/leptons.py (functions uehling_2p_minus_2s_mev and
+      finite_size_coefficient_mev_fm2), called without the typed coefficients
+references:
+  - "E. A. Uehling, Phys. Rev. 48, 55 (1935) (cited from memory, not on this machine)"
+  - "CODATA 2022, arXiv:2409.03787, Sec. IV.A (the terms left out); Antognini, Hagelstein, Pascalutsa, arXiv:2205.10076, p.35 (the Uehling term in muonic hydrogen, 205.0074 meV)"
