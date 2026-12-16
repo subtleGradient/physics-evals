@@ -1,5 +1,10 @@
 # particle/three-jet-energy-sharing
 
+**Status: shown, not counted** (`counts: false`). The record does not say to what level the data are
+corrected, so the eval does not know exactly what it is asking. This was decided by the lead after the
+first run, in which no row passed; both failures are recorded below and stay on the board. The L3
+paper is on the data wish list.
+
 **What is asked.** In three-jet decays of the Z, with the jets ordered by energy (x1 > x2 > x3 in
 units of half the collision energy): the mean of |x2 − x3|/x1 in six ranges of y23 = M23²/s, the
 scaled invariant mass squared of the two less energetic jets. |x2 − x3|/x1 is the cosine of the

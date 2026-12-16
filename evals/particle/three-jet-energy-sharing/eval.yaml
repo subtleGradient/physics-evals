@@ -62,5 +62,12 @@ status_quo_note: >
   (x_q^2 + x_qbar^2) / ((1 - x_q)(1 - x_qbar)), summed over which jet is the gluon.  The coupling and the
   colour factor cancel in a mean, so the answer has no free number.  The next order and hadronisation
   are not computed.
+counts: false
+counts_note: >
+  Shown, not counted.  The record does not say to what level the data are corrected (detector, hadrons or
+  partons) nor how the jets and M23 are defined, so the eval does not know exactly what it is asking; the
+  L3 paper (Phys. Lett. B 263 (1991) 551) is not on this machine and is on the data wish list.  Decided by
+  the lead after the first run, in which no row passed (status quo FAIL, scalar gluon FAIL five times
+  worse); both failures stay on the board.
 year: 1991
 sectors: [particle]
