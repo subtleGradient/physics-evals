@@ -1,0 +1,12 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/tolman-surface-brightness, not counted).
+observables:
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/surface_brightness.py
+    from: ["[H1], [H3]: surface brightness falls as (1 + z)^1, as the source states (arXiv:1405.0275, p.2)",
+           "no evolution in size or luminosity, as the source states (p.8)",
+           "[H2]: d = c z / H0, the row's own geometry, restated in the frame of the published reduction"]
+    note: >
+      1 - 0 + 3.1 log10(z / D_A(q0 = 1/2)).  Answered in the row's geometry with no evolution.  The galaxies
+      scored are Lubin & Sandage's, whose local comparison sample the source disputes; the source's own
+      data set (its Table 5) is not scored on this board.

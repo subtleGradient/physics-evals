@@ -1,0 +1,8 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/tolman-surface-brightness, not counted).
+observables:
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/surface_brightness.py
+    from: ["an expanding Robertson-Walker metric: surface brightness falls as (1 + z)^4", "the row's own angular-size distance ln(1 + z)/(1 + z)",
+           "luminosity evolution NOT computed: the midpoint offered by the eval is taken unchanged"]
+    note: 4 - p + 3.1 log10(D_A / D_A(q0 = 1/2)); the evolution term is the eval's input

@@ -51,4 +51,32 @@ Written down before any theory was run against this eval.
   of the band-to-band correlation moves the static rows between "tension" and "fail", which is one more reason
   the eval is not counted.
 
-RESULTS_PLACEHOLDER
+## The run (2026-12-16 UTC, with probes), beside the expectations
+
+Measured: 2.59 ± 0.17 (R), 3.37 ± 0.13 (I). χ² for two numbers; σ is the two-sided equivalent.
+
+| row | answer (R, I) | its geometry | its evolution | χ², σ as scored (systematic common to both bands) | same answers, systematic uncorrelated | statistical errors only |
+|---|---|---|---|---|---|---|
+| status-quo | 2.76, 2.92 | flat ΛCDM | the eval's midpoint, not computed | 9.2, 2.6σ: PASS | 1.4, 0.7σ | 12.7, 3.1σ |
+| milne | 2.70, 2.86 | sinh(ln(1+z))/(1+z) | the eval's midpoint | 9.9, 2.7σ: PASS (marginal) | 1.7, 0.8σ | 15.7, 3.5σ |
+| rh-ct | 2.61, 2.78 | ln(1+z)/(1+z) | the eval's midpoint | 10.1, 2.7σ: PASS (marginal) | 2.2, 1.0σ | 20.4, 4.1σ |
+| tired-light | 2.10, 2.01 | ln(1+z), static | none (its postulate: the same at all times) | 28.5, 5.0σ: TENSION (FAIL with errors 10% smaller) | 12.7, 3.1σ | 118, 10.6σ |
+| lerner-static-euclidean | 2.56, 2.43 | z, static (its source's law) | none (its source, p.8) | 23.4, 4.5σ: TENSION | 5.5, 1.9σ | 52, 6.9σ |
+
+The run agrees with the arithmetic done by hand before it (2.7σ and 5σ), and with the first expectation given
+to the reviewer only under the uncorrelated treatment (3σ for a static universe that denies evolution).
+
+What this says, and no more:
+
+- With the paper's statistical errors alone, every row is at 3σ or worse, the expanding ones included: the
+  two bands disagree about how much evolution expansion needs (1.41 in R, 0.63 in I) by more than the models'
+  band-to-band difference. The paper's "10σ" against tired light is the last column.
+- Whether a static row is at 2σ or at 5σ depends on whether the evolution uncertainty is shared by the two
+  bands, a choice the paper gives no basis for. The row that uses its own source's distance law,
+  `lerner-static-euclidean`, is within 2σ under one treatment.
+- The expanding rows pass because they are handed an evolution correction of 1.4 to 1.6 in the exponent,
+  with an error of 0.4, from outside; none of them computes it. Their three answers differ by geometry only.
+
+The eval ranks the rows in the order expected and separates none of them firmly. It is kept as a record of
+what the classic test needs before it can decide anything: a measured, not modelled, evolution of the
+comparison galaxies; their size evolution; and the same reduction applied to the static side's own sample.
