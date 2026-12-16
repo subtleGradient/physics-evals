@@ -57,6 +57,7 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 | `eng-pyscf` | PySCF 2.15.1, Apache-2.0 | quantum chemistry, materials | ionization energies of H to C5+, He, Li+ to C4+: within 0.001 to 0.05 eV, **FAIL** on all three evals (clamped nucleus, finite basis, no QED) |
 | `eng-pythia8` | Pythia 8.317, GPL-2+ | every collider experiment | three-jet fraction by event generation PASS marginal (2.24), muon-pair asymmetry PASS (1.69), total cross section PASS (1.40, low at the LHC), Z-pole asymmetry PASS (a setting), strong coupling **FAIL** (its tuned 0.130) |
 | `eng-pypde` | py-pde 0.60.0, MIT | soft-matter and pattern-formation research, teaching | sound speed of water and of air by integrating the fluid equations: PASS, = status quo |
+| `eng-radioactivedecay` | radioactivedecay 0.6.1 (ICRP-107 decay data), MIT | radiation protection, nuclear engineering | alpha half-lives **FAIL** (a table: 55 of 100 nuclides, 46 of them within 1 % of the eval's ENSDF values; samarium-146 differs by 52 %, platinum-190 by 31 %) |
 | `eng-xraylib` | xraylib 4.3.0, BSD | synchrotron beamlines, X-ray fluorescence analysis | K-alpha lines **FAIL** at closeness 94 % (a table good to about 1 eV against metrology); Compton declined (table ends below 1 MeV) |
 
 Each row's README has the numbers, what the library got right and wrong, and why.
@@ -99,7 +100,8 @@ Each row's README has the numbers, what the library got right and wrong, and why
 | galpy, pynbody | installed, no row | galactic dynamics; the galaxy evals give the baryonic rotation curve as an input, so the library would add nothing to Newton's quadrature sum |
 | thermo | installed, **row built** | its Peng-Robinson equation of state, asked about water |
 | cantera, chemicals, fluids | installed, no row | combustion thermochemistry and chemical-engineering correlations; Cantera's water (not IAPWS-95) has no speed-of-sound method for a pure fluid in this version; its air would be a second, independent answer to the sound-in-air eval |
-| xraydb, periodictable, mendeleev, particle, radioactivedecay | installed, no row | tables (Elam X-ray data, NIST ionization energies, PDG masses, ICRP half-lives); each would be a `lookup` row that carries the eval's own numbers |
+| radioactivedecay | installed, **row built** | a table (ICRP-107), declared lookup |
+| xraydb, periodictable, mendeleev, particle | installed, no row | tables (Elam X-ray data, NIST ionization energies, PDG masses); each would be a `lookup` row that carries the eval's own numbers |
 | fastjet, vector, uproot, pylhe, pyhepmc, hepunits | installed, no row | collider analysis tools; Pythia's own clustering was enough for the one jet eval |
 | skyfield, jplephem | installed, unusable | need ephemeris files from JPL, which this machine cannot reach |
 | ase, openmm, MDAnalysis, lammps | installed, no row | molecular dynamics; no eval on the board asks for a property of a simulated liquid or solid |

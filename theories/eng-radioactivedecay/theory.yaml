@@ -1,0 +1,37 @@
+name: eng-radioactivedecay
+version: "0.1"
+kind: engineering
+summary: >
+  radioactivedecay 0.6.1 (MIT; Malins and Lemoine 2022), a library for radioactive decay chains used in
+  radiation protection and nuclear engineering, answering through an adapter.  Not a theory: a table.  It
+  ships the decay data of ICRP Publication 107 (half-lives and branching fractions of 1252 radionuclides,
+  the data set of dose calculations), and the row reads alpha half-lives from it, declared 'lookup'.  It is
+  here as an independent compilation to hold against the eval's ENSDF values, and it is out of scope for the
+  nuclides the table does not list.
+library:
+  name: radioactivedecay
+  version: "0.6.1"
+  licence: MIT
+  url: https://radioactivedecay.github.io
+  installed_with: "uv pip install --only-binary :all: radioactivedecay (PyPI wheel, 2026-12-16 UTC) into .venv-eng"
+  knowledge: "opaque to the harness (the ICRP-107 decay data shipped with the library; its default dataset is named icrp107_ame2020_nubase2020); the description length shown is the adapter's only"
+built_here: true
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  note: "A table of evaluated measurements claims nothing about space, time or quantum mechanics; these are declarations of absence (our reading)."
+  ftl: unspecified
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen: []
+  untested_predictions: []
+observables:
+  nucleus.alpha_half_life:
+    status: lookup
+    module: modules/decay.py
+    from: ["radioactivedecay.Nuclide(Z, A).half_life('s') divided by the sum of its alpha branching fractions: the ICRP-107 table"]
+    note: "The decay energy in the request is ignored.  Out of scope for nuclides absent from the table."
+references:
+  - "A. Malins, T. Lemoine, radioactivedecay: A Python package for radioactive decay calculations, J. Open Source Softw. 7 (2022) 3318"
+  - "ICRP Publication 107, Nuclear Decay Data for Dosimetric Calculations, Ann. ICRP 38 (3) (2008)"

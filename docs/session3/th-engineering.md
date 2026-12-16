@@ -7,11 +7,11 @@ code, the data wished for, and notes for whoever integrates the rows.
 
 ## What is committed
 
-Fourteen rows of kind `engineering`, each with `main.py` (restarts under `.venv-eng`), one module,
+Fifteen rows of kind `engineering`, each with `main.py` (restarts under `.venv-eng`), one module,
 `theory.yaml` (library, version, licence, `claims`), and a README with its numbers:
 
 `eng-coolprop`, `eng-iapws97`, `eng-thermo-pr`, `eng-astropy`, `eng-camb`, `eng-rebound`, `eng-reboundx`, `eng-pymunk`,
-`eng-mujoco`, `eng-qutip`, `eng-pyscf`, `eng-pythia8`, `eng-pypde`, `eng-xraylib`.
+`eng-mujoco`, `eng-qutip`, `eng-pyscf`, `eng-pythia8`, `eng-pypde`, `eng-xraylib`, `eng-radioactivedecay`.
 
 Also `theories/eng-camb/derivations/compare.py` (answer-by-answer comparison of any two rows) and three
 scripts under `theories/eng-pypde/derivations/`: `vortex_gpe.py` (a quantized vortex), `sink_sound.py`
@@ -75,8 +75,8 @@ machine; the library versions and licences are those in the installed packages' 
 - **CLASS** as the independent check of CAMB, **LHAPDF**, **Rivet**: no wheels; source builds not attempted.
 - **A second, independent reference water**: Cantera's water (not IAPWS-95) has no speed-of-sound method
   for pure fluids in the installed version. (`eng-thermo-pr` is a cubic equation, not a reference.)
-- **Lookup rows from PDG masses, NIST ionization energies, ICRP half-lives** (`particle`, `mendeleev`,
-  `radioactivedecay`): each would carry the scored numbers of an eval; `eng-xraylib` stands for the type.
+- **Lookup rows from PDG masses and NIST ionization energies** (`particle`, `mendeleev`): each would carry
+  the scored numbers of an eval; `eng-xraylib` and `eng-radioactivedecay` stand for the type.
 - **eng-pythia8 on the R ratio, the three-jet energy sharing and the parton sums**: see its README.
 - **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels and on sodium's term values.**
 - **Probes.** The rows were developed and run without probes. The counting rows (Pythia) fix their seed

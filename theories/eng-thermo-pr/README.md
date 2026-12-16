@@ -29,7 +29,7 @@ curve is a central difference of the library's bubble-point pressure.
 | the same, 328 K | 700.4 Pa/K | 755.9 |
 
 **How to read them.** In steam the cubic equation is within half a per cent. In the liquid its speed of
-sound is two to two and a half times too large and falls with temperature where water's rises: a
+sound is 2.0 to 2.6 times too large and falls with temperature where water's rises: a
 two-parameter attraction-repulsion model has no hydrogen bonds and no density maximum. Its vapour
 pressure curve is 16 % too flat near the triple point and converges to the right one towards the
 critical point, which is where its parameters were tied down. Every process engineer knows not to use
