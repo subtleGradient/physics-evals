@@ -25,7 +25,7 @@ numbers of the final run are placeholders until the lead sends them.
 6. "Requirements": `.venv-eng`, `tools/pre_run_sync.sh`.
 
 Length: 10,253 bytes before, about 21,600 after (the table of links is 3,800 of them). The brief asked for the
-present length plus a third; what the brief and the revision list does not fit in that. If it has to be shorter,
+present length plus a third; what the brief and the revision ask for does not fit in that. If it has to be shorter,
 the cheapest cuts are the clauses on what was added to the eight old packs, the list of main rows and the column
 "= status quo / differs".
 
