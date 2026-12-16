@@ -50,6 +50,8 @@ def targets():
     if not directory.is_dir():
         return found
     for path in sorted(directory.glob("*.json")):
+        if path.name.startswith("_"):
+            continue                # a note about the theory (_skeleton.json), not a cell
         try:
             result = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
