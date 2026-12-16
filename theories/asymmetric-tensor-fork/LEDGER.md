@@ -253,6 +253,62 @@ of supernovae that others read as Λ is, in the fork, the optical path r_opt.
 Supernova time dilation: the entry above stands (b = 1); the eval was on the board since 19:30 and I had not seen
 it when I wrote "no eval on the board" in the README at 19:58.
 
+**Withdrawn on review (reviewer's finding L9, 20:08 PST; the code had answered zero for four minutes, commit pending).**
+The addendum above made the fork answer zero and take a FAIL. The reviewer: (1) the eval's own text says that a
+theory in which the acceleration is an effect of something other than an energy density of empty space "has no
+such density to report and should abstain", and zero cannot be placed on a logarithmic scale; (2) it is the
+T(z) = T0 pattern again, a FAIL charged to the row by an inference of mine where the author's text says something
+else: "one row, one reading" forbids using his Λ in the distances; it does not license answering the opposite of
+what he prints; (3) the author's number belongs where a reader can find it without its being the fork's or a
+pass. Accepted: **the fork abstains**, with the reason; the README carries one line with the author's number
+(Ω_Λ = 2/3, which on the eval's target 0.6847 with its 2.7% error is about 1σ). I note the pattern for myself: on
+the first try I moved a cell toward the known answer (g′ = 2), and here I moved one away from the author's
+statement to a failure of my own making. Both are the writer's thumb on the scale; the reviewer removed both.
+
+## Addendum 2: the yield law near home (written 20:17 PST, before opening or running either eval)
+
+Two evals appeared after the ledger: `dynamics/solar-system-quadrupole` and `galaxies/wide-binaries`. The fork's
+refusals were written before they existed, so it was silent on both. The reviewer (audit-3) pointed out that the
+fork's one contribution of its own is exactly the law these two evals test, F1 with a0 = c²/(2π R_h0), and that
+silence there would be keeping the galaxy passes while declining the two measurements that test the same function
+nearby. Accepted. **What I know before writing this**: the reviewer's message gave me the row `mond`'s outcomes
+(it fails the quadrupole at 8.4σ; its wide-binary boost 1.31 to 1.33 fails one analysis and is 2σ from the other),
+and his estimate of the other reading. I have not opened either eval. So this entry fixes the reading, not a
+blind prediction.
+
+**The reading of F1.** The fork's own text calls F1 "a local, smooth constitutive law" of the medium, applied "at
+every point" (modules/medium.py; README, F1). A law of a medium at a point can depend only on the field at that
+point, whoever its sources are. Therefore:
+
+1. The field that enters F1 is the **total** Newtonian field, the Galaxy's included. The Galaxy's field at the Sun
+   is of the order of a0, inside the transition of F1.
+2. For the law to conserve momentum it must hold in divergence form, ∇·g = ∇·[ν(|g_N|/a0) g_N]. That is Milgrom's
+   quasi-linear formulation (2010). The pointwise form that session 2 coded, g = ν g_N for one body alone, is its
+   special case for an isolated spherical system and nothing else.
+3. So the fork answers both evals with `mond`'s calculation (borrowed from that row and flagged, not typed
+   again) and its own a0 = c²/(2π K) = 1.1036 × 10⁻¹⁰ m/s² in place of mond's fitted 1.1 × 10⁻¹⁰. The cells are
+   `same_law_as: [mond]`; the fork's content in them is the tie of a0 to the Hubble radius, which changes the
+   numbers by 0.3%.
+
+**What I expect**: the quadrupole of the Sun's field induced by the Galaxy's, about 3 × 10⁻²⁶ s⁻², FAIL against the
+ephemeris; a wide-binary boost near 1.3, FAIL against one published analysis and in tension with the other.
+
+**What the other reading would give, and why the fork does not take it.** Session 2 answered the eval
+`dynamics/solar-system-extra-acceleration` by applying F1 to the Sun's own field alone (excess below 10⁻³⁰⁰ m/s²).
+That treats F1 as a law of each body's own field. It gives no quadrupole, but it is not a local law of a medium,
+it gives a wide binary at its internal acceleration the full boost of F1 (about 1.8 in acceleration at
+10⁻¹⁰·¹⁵ m/s²), which by the reviewer's figures fails both wide-binary analyses by more, and it is not what the
+galaxy pack does (there the law is applied to the smooth field of the whole galaxy, not star by star). There is
+no reading of F1 under which the wide binaries pass.
+
+**Consequence for a session-2 cell.** With reading 1 the session-2 answer to solar-system-extra-acceleration
+(zero to 300 digits) is wrong: the Galaxy's field induces an anomalous quadrupolar field in the solar system. If
+`mond`'s row answers that eval from the same quadrupole I will borrow that too and record the change here as made
+after seeing data (it can only make the cell worse).
+
+**Kill conditions**: a measured solar-system quadrupole below the predicted one (the reviewer says: met); wide
+binaries with no boost at accelerations below a0 (one analysis says: met; the other disagrees).
+
 ## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
 
 | | finding | what was done |
