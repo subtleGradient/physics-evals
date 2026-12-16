@@ -38,8 +38,12 @@ because there the field equations outside matter are Einstein's.
 
 ## What is honest to claim
 
-- No row built here from these folders passes anything that general relativity or quantum theory
-  does not also pass.  Every pass of einstein-cartan, causal-sets and cosmic-fabric is borrowed code.
+- With one exception, no row from these folders passes anything that general relativity with a
+  cosmological constant, or quantum theory, does not also pass.  Every pass of einstein-cartan,
+  causal-sets, cosmic-fabric and causal-dynamical-triangulations is borrowed code.  The exception
+  is strained-spacetime on `cosmology/shoes-distance-ladder`: an in-sample PASS where the status quo
+  is in tension, bought with the early radiation-like energy that then fails
+  `cosmology/planck2018-radiation-density`.  It must not be quoted without that second cell.
 - Two historical rows fail where their authors said the measurement would decide
   (Hayashi-Shirafuji on Gravity Probe B) or where the estimate is famous for failing (zero-point).
 - Causal set theory's argument lands within half a decade of the vacuum energy density with no
