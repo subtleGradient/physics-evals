@@ -272,8 +272,9 @@ with redshift, fails (PR-002, below).
   fourth-order equation, applied by the author at r → r_c with r_c = 2GM/c², has the point solution
   Φ = −(GM/r)(1 − e^(−r/r_c)): no horizon at r_c, no circular light orbit, no shadow edge
   ([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), Result 6). The cell carries the first, which
-  is printed in four documents; on the second it would fail. The pass there is a pass of one of two printed
-  statements.
+  is printed in four documents and is what the author's own row answers with; on the second, which carries a
+  weak-field equation into the strong field, there would be no shadow at all and the cell would fail. The two
+  printed statements cannot both hold near r_c (reviewer's ruling: the cell stays, with this note).
 - **The printed tensor is too small for the printed equation.** Eq. 29 is ten equations; the symmetric part has
   four functions. The 00 and 0i components can be satisfied; the rest cannot for moving sources.
 - **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
@@ -305,7 +306,7 @@ with redshift, fails (PR-002, below).
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
   now also α_s and the Higgs mass.
 
-## The vacuum term (cosmology/dark-energy-density)
+## The vacuum term (cosmology/dark-energy-density, not counted)
 
 This cell is a place to check a printed claim. It is **not** a cross-sector success of the model, and the eval
 names the row under `selected_for`, because the author prints both the formula and its comparison with Planck,

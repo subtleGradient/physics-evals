@@ -186,9 +186,11 @@ regular potential (script, E):
 > "down to α_s = 0" at r_c (P L750-L754) and call the event horizon (P L1318), has them at 1.5 r_c and
 > (√27/2) r_c. At 1.5 r_c the two printed statements differ by 0.15 in α_s² (0.48 against 0.33).
 
-The fourth-order equation is derived in the weak-field limit (P L800-L803), so its use at r ≈ r_c goes beyond
-its stated domain; but the manuscript itself applies it there. So the manuscripts print two descriptions of the
-space around a collapsed body, and they disagree where the Event Horizon Telescope measures. The row's cell on
+Result 6 carries a linear weak-field equation (P L800-L812, derived from S_ii to first order in Φ/c²) to
+Φ/c² of order one half, where its derivation does not hold; the manuscript itself applies it there (P L815).
+So what Result 6 shows is that the two printed statements cannot both hold near r_c, not which one the author
+would keep. The shadow diameter under the fourth-order reading is "none": there is no critical impact
+parameter, and the ring the Event Horizon Telescope measures would be a FAIL for that reading. The row's cell on
 `gravity/black-hole-shadows` carries the first (the areal line element with a horizon, printed in four
 documents and asserted repeatedly); under the second the model would have no shadow of that size and would
 fail that eval. Far from the body (r ≫ r_c) the two agree to e^(−r/r_c), which is why the solar-system tests
