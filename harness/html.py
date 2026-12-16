@@ -6,6 +6,7 @@ are static, the 'headline theories only' switch is a CSS checkbox, and script on
 highlight.  A cell a theory does not answer is drawn dark and hatched and says OUT OF SCOPE, so that a blank
 can never be read as 'nothing wrong here'.
 """
+from pathlib import Path
 import glob
 import html as html_module
 import math
@@ -19,8 +20,23 @@ INDEX = paths.ROOT / "index.html"
 KIND_ORDER = ["status-quo", "status-quo-part", "engineering", "continuum", "alternative", "historical", "fixture"]
 KIND_COLOUR = {"status-quo": "#111111", "status-quo-part": "#5d6f94", "engineering": "#2a9d8f", "continuum": "#d9661f", "alternative": "#1f77b4", "historical": "#8a5fb5", "fixture": "#8c8c8c"}
 # The short list behind the 'headline theories only' switch (names that do not exist are skipped).
-HEADLINE = ["status-quo", "general-relativity", "lambda-cdm", "standard-model", "string-theory", "loop-quantum-gravity", "asymptotic-safety",
-            "w0wa-cdm", "mond", "fluid4d", "asymmetric-tensor", "asymmetric-tensor-fork", "newton", "_patchwork", "_noise", "_oracle"]
+HEADLINE = ["status-quo", "general-relativity", "lambda-cdm", "standard-model", "quantum-theory", "maxwell-electrodynamics",
+            "string-theory", "loop-quantum-gravity", "asymptotic-safety", "mond", "newton", "local-hidden-variables", "pilot-wave",
+            "geometric-unity", "wolfram-model", "hydrino-gutcp", "quantized-inertia", "eng-camb", "eng-rebound", "eng-mujoco", "eng-pypde",
+            "fluid4d", "asymmetric-tensor", "asymmetric-tensor-fork", "asymmetric-tensor-fork-plus-gr", "_patchwork", "_noise", "_oracle"]
+
+
+def headline_rows(board, rows):
+    """The main rows, shown when 'all theories' is not ticked: the short list above, the reference, every row with a firm
+    pass of its own that the status quo lacks, and every badge holder."""
+    names = set(HEADLINE) | {board.get("reference")}
+    names |= {badge.get("theory") for badge in (board.get("badges") or [])}
+    for row in rows:
+        if _kind(row) not in ("fixture", "status-quo-part", "engineering") and (_num((row.get("versus_reference") or {}).get("distinct_firm_pass")) or 0) > 0:
+            names.add(row["theory"])
+    return names
+
+
 HEAT = ["#b2182b", "#f4a582", "#fddbc7", "#d9f0d3", "#5aae61", "#1b7837"]
 # class, word on the legend, explanation
 VERDICTS = [("p", "PASS", "firm pass of the strict test"),
@@ -260,6 +276,8 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         return item[1], (item[2] if item[2] is not None else item[3])
 
     def anchors(item):                                              # the name may hang on either marker of a pair
+        if item[0]["theory"] in ghosts and item[2] is not None:     # ... but a row built here is named where its solid marker is
+            return [(item[1], item[2])]
         return [(item[1], y) for y in (item[2], item[3]) if y is not None]
 
     order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] not in (reference, "_patchwork"), _kind(item[0]) != "status-quo-part",
@@ -407,6 +425,7 @@ def counted_packs(board):
 
 def summary_table(board, rows):
     packs = counted_packs(board)
+    main = headline_rows(board, rows)
     board_cells = board.get("cells") or {}
     reference = board.get("reference")
     differ = "only the row&#39;s own counted answers on evals where the status quo is silent or gets a worse verdict (not identical, not borrowed, not flagged)"
@@ -418,7 +437,7 @@ def summary_table(board, rows):
     era_names = [era["name"] for era in board.get("eras", [])] + (["cross-sector"] if board.get("eras") else [])
     era_what = {era["name"]: era.get("what", "") for era in board.get("eras", [])}
     era_what["cross-sector"] = "evals that need two or more sectors of physics in one calculation: the only kind that can tell a unified theory from a union of sector theories"
-    head += [f'<th data-sort="num" class="erah" title="counted evals whose measurement dates from {_esc(era)}: {_esc(era_what.get(era, ""))}. Firm passes out of the evals of the era; out of scope counts against.">{_esc(era).replace("-", "–")}</th>'
+    head += [f'<th data-sort="num" class="erah" title="counted evals about an effect first established by measurement in {_esc(era)} (the measurement scored may be recent): {_esc(era_what.get(era, ""))}. Firm passes out of the evals of the era; out of scope counts against.">{_esc(era).replace("-", "–")}</th>'
              for era in era_names]
     head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
              f'<th data-sort="num" class="dif" title="firm passes among {differ}, on evals the status quo does not also pass firmly, not counting a pass that is borrowed, in-sample, restated, implied, approximate, selected (the eval was added knowing this theory&#39;s answer) or on a cell that carries the answer">own firm passes<br>the status quo lacks</th>',
@@ -501,7 +520,7 @@ def summary_table(board, rows):
             cells.append(f'<td data-v="{by_answers:.3f}" class="{"imp" if by_answers >= 0.5 else ""}" title="by answers: {taken} of its {of} counted answers are someone else&#39;s '
                          f'(identical to the status quo&#39;s, a twin of a published row, the status quo&#39;s calculation at lower order, or run from borrowed code); by code: {100 * share:.0f}% of what it runs is borrowed">'
                          f'{taken}/{of}<span class="of"> · {100 * share:.0f}%</span></td>')
-        body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
+        body.append(f'<tr class="k-{kind}{"" if name in main else " nh"}">' + "".join(cells) + "</tr>")
     return ('<table class="summary" id="summary"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>")
 
 
@@ -518,7 +537,8 @@ def badges_list(board):
 
 def claims_table(board, rows):
     """What each theory says about things no eval here tests: declarations from its manifest, not scores."""
-    declared = [row for row in rows if (row.get("claims") or {}).get("declared")]
+    declared = [row for row in rows if (row.get("claims") or {}).get("declared") and _kind(row) != "engineering"]
+    main = headline_rows(board, rows)
     if not declared:
         return ""
 
@@ -535,7 +555,7 @@ def claims_table(board, rows):
         predictions = claims.get("untested_predictions") or []
         more = f' <span class="of">(+{len(predictions) - 2} more in its manifest)</span>' if len(predictions) > 2 else ""
         dims = "–" if claims.get("space") is None else f"{claims.get('space')}+{claims.get('time') if claims.get('time') is not None else 1}"
-        body.append(f'<tr><th><span class="dot" style="background:{KIND_COLOUR[_kind(row)]}"></span>{_esc(row["theory"])}</th>'
+        body.append(f'<tr class="{"" if row["theory"] in main else "nh"}"><th><span class="dot" style="background:{KIND_COLOUR[_kind(row)]}"></span>{_esc(row["theory"])}</th>'
                     f'<td>{word(claims.get("ftl"))}</td><td>{dims}</td><td>{word(claims.get("entanglement"))}</td>'
                     f'<td>{total}{listed}</td><td>{"<br>".join(_esc(text) for text in predictions[:2]) or "–"}{more}</td></tr>')
     return ('<h2>What each theory says about what has not been tested</h2>'
@@ -587,7 +607,7 @@ def _cell(name, eval_id, cell):
 
 def board_table(board, rows):
     cells = board.get("cells", {})
-    headline = set(HEADLINE) | {board.get("reference")}           # what stays under the 'headline theories only' switch
+    headline = headline_rows(board, rows)                         # what stays under the 'main theories only' switch
     hidden = {row["theory"]: ("" if row["theory"] in headline else " nh") for row in rows}
     head = ['<th class="corner">eval <span>↓</span> &nbsp; theory <span>→</span><small>cell: closeness in %, and σ when the eval has 3 numbers or fewer</small></th>']
     for row in rows:
@@ -720,6 +740,8 @@ table.board td.s.f{color:#5c0d05}
 table.board td.hi,table.board th.hi div{outline:2px solid #111;outline-offset:-2px}
 .switch{margin:6px 0}
 #headline-only:checked ~ table .nh{display:none}
+#all-rows:not(:checked) ~ table.summary tr.nh,#all-rows:not(:checked) ~ table.claims tr.nh{display:none}
+#all-rows:checked ~ p .when-main,#all-rows:not(:checked) ~ p .when-all{display:none}
 #counted-only:checked ~ table tr.unc{display:none}
 label{font-size:13px;margin-right:18px;cursor:pointer}
 .controls{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
@@ -836,7 +858,7 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
 <div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
-<b>solid</b> = what the theory adds: firm passes of its own that could have failed and that the status quo lacks (not borrowed, not retyped from a published theory, not fitted to the same data, not on an eval added because the answer was known). <b>Grey circles</b> = its firm passes with every answer, including those borrowed from or identical to another theory's (hover for the name). The horizontal axis charges a row for everything it runs, borrowed code included: a row that incorporates other theories, by borrowing or by retyping, moves right and its solid marker does not move up. Only the status quo, its parts, the fixtures and the rows that add something are named in colour; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey on their grey circles. The status quo is the reference and is drawn at its total.
+<b>solid</b> = what the theory adds: firm passes of its own that could have failed and that the status quo lacks (not borrowed, not retyped from a published theory, not fitted to the same data, not on an eval added because the answer was known). <b>Grey circles</b> = its firm passes with every answer, including those borrowed from or identical to another theory's (hover for the name). The horizontal axis charges a row for everything it runs, borrowed code included: a row that incorporates other theories, by borrowing or by retyping, moves right and its solid marker does not move up. Only the status quo, its parts, the fixtures and the rows that add something are named in colour; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey at their solid markers, which is what each adds; the grey circle above each is what it reproduces with borrowed and identical answers. The status quo is the reference and is drawn at its total.
 The parts of the status quo are hollow only.</span></div>
 <div class="panels">
 <figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.
@@ -847,7 +869,9 @@ Frontier: {_esc(", ".join(edge_firm)) or "nobody"}.{key_firm}</figcaption></figu
 <p class="meta">Up and to the left is better. A theory is on a frontier when no other real theory is both told less (or the same) and scores more with its own answers.
 Hover over a point for its numbers.{patchwork}</p>
 
+{badges_list(board)}
 <h2>One row per theory</h2>
+<input type="checkbox" id="all-rows" class="ctl" style="margin-left:0"><label for="all-rows"> show all {len(rows)} rows <span class="of">(unticked: the {len(headline_rows(board, rows) & {row["theory"] for row in rows})} main rows: the status quo and its parts, the best-known programmes, rows with a firm pass of their own, badge holders, a few engineering libraries, the rows built here and the fixtures)</span></label>
 <p>Each pack cell gives the closeness over the whole pack, an unanswered eval counting as zero, and under it the firm passes out of the
 counted evals of the pack (<i>n oos</i>: n of them out of scope). Colour runs from red (0%) to green (100%).
 The two blue-grey columns count only the answers that <b>differ</b> from the status quo's: an identical answer, borrowed or re-derived, shows consistency and cannot favour the theory.
@@ -857,7 +881,6 @@ The two blue-grey columns count only the answers that <b>differ</b> from the sta
 {summary_table(board, rows)}
 
 {claims_table(board, rows)}
-{badges_list(board)}
 
 <h2>The full board: every eval against every theory</h2>
 <p>Colour is the <b>strict verdict</b>; the number is the closeness in percent. The header row and the eval names stay in place while you scroll.
@@ -866,7 +889,7 @@ Hover over a cell for χ²/dof, σ and the flags on how the answer was produced.
 <span><span class="sw p c">97</span>magenta corner: a measured value of the eval is written in the theory's files</span>
 <span style="color:#777;font-style:italic">dimmed row: shown but not counted (its data are counted by another eval)</span></div>
 </div>
-<input type="checkbox" id="headline-only" class="ctl"><label for="headline-only"> headline theories only</label>
+<input type="checkbox" id="headline-only" class="ctl" checked><label for="headline-only"> main theories only (untick for all {len(rows)})</label>
 <input type="checkbox" id="counted-only" class="ctl"><label for="counted-only"> counted evals only</label>
 {board_table(board, rows)}
 <div class="pin"><p class="meta" style="margin-top:18px">The same numbers as text, with how each answer was produced (numbers carried, numbers fitted, probes):
@@ -940,9 +963,11 @@ def _rules(image):
 def screenshot(index=None, folder=None, narrow=1600):
     """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
 
-    index.png        the top of the page at a window narrow enough to stay legible in a README: the frontiers and one row per theory
-    index_board.png  the full board, every eval against every theory, at the width it needs
-    index_full.png   the whole page in one picture"""
+    index.png        the top of the page as it opens, at a window narrow enough to stay legible in a README: the glossary,
+                     the findings, the chart and the badges
+    index_board.png  the rest of the page as it opens: one row per main theory, what each says about the untested, and the
+                     board of every eval against the main theories
+    index_full.png   the whole page with both switches turned to 'everything': every row, every column"""
     from PIL import Image
 
     index = INDEX if index is None else index
@@ -951,18 +976,27 @@ def screenshot(index=None, folder=None, narrow=1600):
     if chrome is None:
         raise RuntimeError("no Chrome found (set PE_CHROME to a Chrome or Chromium binary)")
     text = open(index, encoding="utf-8").read()
-    columns = text.split("</thead>", 2)[1].count('<th class="th') if text.count("</thead>") >= 2 else 40
+    head = text.split("</thead>", 3)[2] if text.count("</thead>") >= 3 else text
+    columns, main = head.count('<th class="th'), head.count('<th class="th"')
     rows = text.count("<tr")
-    width = max(narrow, 262 + 26 * columns + 40)
     height = 2400 + 36 * rows                                         # generous: the blank tail is trimmed
-    full = _shoot(chrome, index, width, height, folder / "index_full.png")
+    everything = text.replace('id="all-rows" class="ctl" style="margin-left:0"', 'id="all-rows" class="ctl" style="margin-left:0" checked') \
+                     .replace('id="headline-only" class="ctl" checked', 'id="headline-only" class="ctl"')
+    expanded = Path(folder) / "_index_everything.html"
+    expanded.write_text(everything, encoding="utf-8")
+    try:
+        full = _shoot(chrome, expanded, max(narrow, 262 + 26 * columns + 40), height, folder / "index_full.png")
+    finally:
+        expanded.unlink()
     pictures = {"index_full.png": full}
-    rules = _rules(full)
-    if len(rules) >= 3:
-        pictures["index_board.png"] = full.crop((0, rules[2] - 8, full.width, full.height))
-    top = _shoot(chrome, index, narrow, height, folder / "index.png") if width > narrow else full
+    wide = 430 + 64 * (text.count('class="pkh"') + text.count('class="erah"')) + 680      # the width of the one-row-per-theory table
+    page = _shoot(chrome, index, max(narrow, wide, 262 + 26 * main + 40), height, folder / "index_board.png")
+    rules = _rules(page)
+    if len(rules) >= 4:                                               # rules: findings, chart, badges, one row per theory, ...
+        pictures["index_board.png"] = page.crop((0, rules[3] - 8, page.width, page.height))
+    top = _shoot(chrome, index, narrow, height, folder / "index.png") if page.width > narrow else page
     rules = _rules(top)
-    pictures["index.png"] = top.crop((0, 0, top.width, rules[2] - 12 if len(rules) >= 3 else min(top.height, 1900)))
+    pictures["index.png"] = top.crop((0, 0, top.width, rules[3] - 12 if len(rules) >= 4 else min(top.height, 1900)))
     for name, picture in pictures.items():
         # A 256-colour palette (octree, no dithering) keeps the flat colours of the page and is a third of the true-colour file.
         picture.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(folder / name, optimize=True)

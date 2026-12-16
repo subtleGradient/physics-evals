@@ -1,6 +1,7 @@
 """Eras, sectors, claims and badges: what the board says beyond pass and fail.
 
-eras       every eval carries the year of the measurement it scores; the board shows, for each row, how
+eras       every eval carries the year its effect was first established by measurement ('discovered') and the year of
+           the measurement it scores ('year'); the board files it under the first and shows, for each row, how
            much of each age of physics it answers and passes.
 sectors    every eval names the sectors of physics a calculation of its answer needs; an eval that needs two
            or more in one calculation is 'cross-sector': the only kind that can tell a unified theory from a
@@ -30,6 +31,13 @@ def crosses(sectors):
     return len({DOMAIN.get(sector, sector) for sector in (sectors or [])}) >= 2
 
 
+def dated(spec):
+    """The year an eval is filed under: when the effect it asks about was first established by measurement ('discovered'),
+    or, for an eval that does not say, the year of the measurement it scores ('year')."""
+    found = spec.get("discovered")
+    return found if isinstance(found, (int, float)) else spec.get("year")
+
+
 def era_of(year):
     if not isinstance(year, (int, float)):
         return None
@@ -47,7 +55,7 @@ def eras_of_row(name, results, eval_ids, counted, specs):
         if eval_id not in counted:
             continue
         spec = specs[eval_id]
-        groups = [era_of(spec.get("year"))]
+        groups = [era_of(dated(spec))]
         if crosses(spec.get("sectors")):
             groups.append("cross-sector")
         cell = results.get((name, eval_id))

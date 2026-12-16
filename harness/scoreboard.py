@@ -309,8 +309,8 @@ def build(record=False):
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
-                        "counts": bool(specs[eval_id].get("counts", True)), "year": specs[eval_id].get("year"),
-                        "era": ledger.era_of(specs[eval_id].get("year")), "sectors": list(specs[eval_id].get("sectors") or [])}
+                        "counts": bool(specs[eval_id].get("counts", True)), "year": specs[eval_id].get("year"), "discovered": specs[eval_id].get("discovered"),
+                        "era": ledger.era_of(ledger.dated(specs[eval_id])), "sectors": list(specs[eval_id].get("sectors") or [])}
                        for eval_id in eval_ids],
              "eras": [{"name": era[0], "what": era[3]} for era in ledger.ERAS],
              "badges": ledger.badges(summaries, reference),
