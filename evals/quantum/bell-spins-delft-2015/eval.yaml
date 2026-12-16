@@ -81,4 +81,6 @@ status_quo_note: >
   Quantum theory gives E = -cos(alpha - beta) for psi_minus: +0.762, +0.762, +0.647, -0.647 at these
   angles (S = 2.82) for the ideal state.  Any local model obeys E1 + E2 + E3 - E4 <= 2.
 year: 2015
+discovered: 2015
+discovered_note: "the question is the test with every loophole closed: Hensen et al., Shalm et al., Giustina et al.; the violation itself is Freedman and Clauser 1972, an earlier era (from memory)"
 sectors: [quantum]

@@ -77,4 +77,6 @@ status_quo_note: >
   interference when the paths are recombined (visibility 1) and none when they are not (0), whenever the
   choice is made.
 year: 2006
+discovered: 1987
+discovered_note: "Hellmuth, Walther, Zajonc and Schleich, and Alley et al., the first delayed-choice interferometers; with single photons and space-like choice 2007 (the scored experiment) (from memory)"
 sectors: [quantum, electromagnetism]

@@ -64,4 +64,6 @@ status_quo_note: >
   the answer is minus their mean.  Local realism: each photon carries values X and Y; the asked product is
   the product of the three given ones, so the answer is at least (sum of the three) - 2 = +0.41.
 year: 2003
+discovered: 2000
+discovered_note: "Pan et al., the first test with three-photon GHZ states (the state itself was observed in 1999) (from memory)"
 sectors: [quantum, electromagnetism]

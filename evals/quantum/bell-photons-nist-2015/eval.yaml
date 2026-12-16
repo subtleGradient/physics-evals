@@ -86,4 +86,6 @@ status_quo_note: >
   efficiencies and the backgrounds, and gives R of about 1.10 for these inputs.  The state is deliberately
   far from maximally entangled: with efficiencies near 75 % that is what makes R exceed 1.
 year: 2015
+discovered: 2015
+discovered_note: "the question is the test with every loophole closed: Hensen et al., Shalm et al., Giustina et al.; the violation itself is Freedman and Clauser 1972, an earlier era (from memory)"
 sectors: [quantum, electromagnetism]

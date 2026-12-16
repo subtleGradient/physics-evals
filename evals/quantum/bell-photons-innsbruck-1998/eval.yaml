@@ -79,4 +79,6 @@ status_quo_note: >
   same period whose phases are sums of one phase per station and switch position.  The contrast V_ij, the
   rotation per volt k and the orientations are properties of the apparatus, fitted to the calibration rows.
 year: 1998
+discovered: 1972
+discovered_note: "Freedman and Clauser, the first violation in polarization correlations; Aspect's switched analysers 1982 and random switching 1998 are the next era (from memory)"
 sectors: [quantum, electromagnetism]

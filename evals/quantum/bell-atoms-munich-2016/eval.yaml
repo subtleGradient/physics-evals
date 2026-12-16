@@ -88,4 +88,6 @@ status_quo_note: >
   the apparatus that it does not predict; it fits both to the calibration sample.  Any local model obeys
   |E(a,b) + E(a,b')| + |E(a',b) - E(a',b')| <= 2.
 year: 2016
+discovered: 2015
+discovered_note: "the question is the heralded, space-like separated test: first done in 2015 (Delft; NIST; Vienna); the violation itself is Freedman and Clauser 1972, an earlier era (from memory)"
 sectors: [quantum]

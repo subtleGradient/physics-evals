@@ -81,6 +81,8 @@ status_quo_note: >
   states and emit nothing; all counts are radioactivity and cosmic rays.  The answer is zero, which sits
   2.1 sigma below the target because the simulated background is incomplete (see theory_laden).
 year: 2015
+discovered: 1995
+discovered_note: "Collett, Pearle, Avignone and Nussinov, the first limit on spontaneous radiation from a germanium detector's background; Fu 1997 (from memory)"
 sectors: [quantum]
 sectors_note: >
   Filed under the sectors of the calculation of the answer, not of the rival under test (lead's ruling):
