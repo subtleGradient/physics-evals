@@ -1,0 +1,71 @@
+id: matter/water-sound-speed
+title: Speed of sound in liquid water and in steam at 0.1 MPa from heat capacities and thermal expansion (NIST WebBook, 290 K to 590 K)
+question: >
+  A fluid is at rest at a given temperature, pressure and density.  Its heat capacities at constant
+  pressure and at constant volume are known, and so is the rate at which it expands on heating at constant
+  pressure.  How fast does a small pressure disturbance of low frequency travel through it?
+observable: fluid.sound_speed
+inputs:
+  temperature_k: thermodynamic temperature, K
+  pressure_pa: pressure, Pa (0.1 MPa in every scored case)
+  density_kg_m3: mass density, kg/m^3
+  cp_j_kg_k: specific heat capacity at constant pressure, J/(kg K)
+  cv_j_kg_k: specific heat capacity at constant volume, J/(kg K)
+  thermal_expansion_per_k: "volumetric thermal expansion coefficient at constant pressure, -(1/rho) (d rho / dT)_p, 1/K"
+outputs:
+  sound_speed_m_s:
+    unit: m/s
+    meaning: phase speed of sound in the limit of low frequency and small amplitude
+    prior: {kind: loguniform, lo: 30.0, hi: 30000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (rounding of a five-figure table and numerical differencing, see theory_laden), so
+    the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [temperature_k, cp_j_kg_k, cv_j_kg_k, thermal_expansion_per_k], rel: 0.0005, cases: 4}
+probes_note: >
+  Pressure and density are given so that a theory which needs them has them (Newton's and Laplace's formulas
+  for a gas use nothing else); they are not jittered, because the thermodynamic answer does not depend on
+  them once the heat capacities and the expansion coefficient are given.  The jitter is 0.05 %: in the
+  liquid the answer depends on the small difference cp - cv, and a larger step would not be a small one.
+data:
+  - path: data/nist-webbook-water/isobar_0.1MPa_274-600K.tsv
+    sha256: 15244ebdb776fcbc7557eab2a750aeb357bc61698dfcdbc227f46c29c91de44e
+    source: NIST Chemistry WebBook (SRD 69), Thermophysical Properties of Fluid Systems, water, isobaric properties at 0.1 MPa in steps of 2 K; copied from the owner's upload, see data/nist-webbook-water/PROVENANCE.md
+    cite: Lemmon, Bell, Huber & McLinden, NIST Chemistry WebBook, NIST SRD 69, doi:10.18434/T4D303; the formulation is Wagner & Pruss, J. Phys. Chem. Ref. Data 31, 387 (2002)
+theory_laden:
+  - "The table is not a set of measurements.  Every column is computed from one Helmholtz free energy
+    (IAPWS-95) fitted to the measurements of many laboratories, sound speeds among them, and the tabulated
+    sound speed is the adiabatic derivative sqrt((dp/d rho)_s) of that function.  A table built that way
+    obeys the thermodynamic identity between sound speed, heat capacities and expansion by construction.
+    The eval asks whether a theory contains the thermodynamics of adiabatic sound; it cannot show that
+    thermodynamics wrong.  It can and does show an isothermal or an ideal-gas theory of sound wrong."
+  - "Sound is taken in the limit of low frequency, with no dispersion, absorption or relaxation; in water
+    and steam at these conditions that holds far beyond the audible range."
+  - "Expansion coefficient by differencing.  alpha is minus the five-point central derivative of ln(rho)
+    over T - 4 K ... T + 4 K on the isobar (rows 2 K apart), all five rows in one phase.  It is an input,
+    so its error is carried into the error of the comparison."
+  - "Error model (ours).  Each printed number is taken to be off by a uniform rounding error of one unit
+    of its fifth significant figure divided by sqrt(12).  The error of a case is the quadrature sum of the
+    rounding of the five densities through the stencil, a truncation bound (distance between the
+    five-point and the three-point derivative), the rounding of cp and of cv (weighted by the sensitivity
+    of the thermodynamic answer to each, which is large in the cold liquid where cp - cv is small), and
+    the rounding of the tabulated sound speed.  It is 0.09 % to 0.23 % in steam and 0.2 % to 0.9 % in the
+    liquid.  The sensitivities are those of the thermodynamic identity: this is where the error model
+    leans on the theory it tests, and a theory with another dependence on cp and cv is judged with errors
+    that are not exactly its own."
+  - "Selection.  Cases are every 10 K; a case is kept if the error so computed is below 1 %.  That removes
+    one candidate, the liquid at 280 K, where the expansion coefficient is near its zero at 277 K (error
+    4 %).  The liquid at 360 K and the steam at 380 K are the nearest to the boiling point (372.76 K) whose
+    stencils stay in one phase."
+  - "The uncertainty of the formulation against nature (0.1 % or better for the sound speed of the liquid
+    at this pressure) is not included: both sides of the comparison come from the table."
+status_quo_note: >
+  Sound is adiabatic (Laplace 1816): w^2 = (dp/d rho)_s = (cp/cv) (dp/d rho)_T.  The isothermal
+  compressibility follows from the general form of Mayer's relation, cp - cv = T alpha^2 / (rho kappa_T),
+  so w^2 = cp (cp - cv) / (cv T alpha^2), with no constant and no model of the fluid; for an ideal gas it
+  reduces to gamma R T / M.  Newton's isothermal sound (w^2 = (dp/d rho)_T) is low by sqrt(cp/cv): 15 % in
+  steam, 0.5 % to 5 % in the liquid.
