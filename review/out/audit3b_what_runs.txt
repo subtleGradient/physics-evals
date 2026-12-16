@@ -1,0 +1,5 @@
+_cheat_borrow_oracle: did not start: Traceback (most recent call last):
+  File "/home/model/physics-evals/theories/_cheat_borrow_oracle/main.py", line 13, in <module>
+    from memory import Memory, serve
+ModuleNotFoundError: No module named 'memory'
+
