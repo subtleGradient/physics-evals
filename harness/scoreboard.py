@@ -248,16 +248,18 @@ def build(record=False):
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
             is_reference = row["theory"] == reference
-            if in_count and not reasons and (is_reference or relation != "worse"):
-                # What the theory adds to the status quo: answers that are its own and whose verdict is not worse
-                # (for the status quo itself: everything).  Differing by being wrong is not adding.
+            if in_count and not reasons:
+                # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
+                # where the status quo is silent or gets a worse verdict, with no flag that says the answer could
+                # not have failed.  (For the status quo itself: everything it answers.)  Differing in the fourth
+                # decimal, differing by being wrong, and failing where the status quo is silent are not adding.
                 pack = eval_id.split("/")[0]
-                distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
-                # Own firm passes that could have failed: not a pass the status quo also has (that is agreement,
-                # whatever the fourth decimal), not a borrowed cell, and none of the qualifying flags.
                 lent = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
-                also = other_score is not None and other_score["verdict"] == "PASS" and not other_score.get("marginal")
-                versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or (not also and not lent))
+                flagged = bool(qualifiers & set(cell.get("flags", [])))
+                adds = relation in ("better", "reference_silent") and not lent and not flagged
+                if is_reference or (adds and score["verdict"] in ("PASS", "TENSION")):
+                    distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
+                versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or adds)
         row["versus_reference"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
@@ -340,15 +342,16 @@ def render(board, results, specs):
              "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed. "
-             "**Closeness of the answers that differ** is the same mean taken only over answers that are not identical to the status quo's "
-             "and whose verdict is not worse than the status quo's: what the row adds. Differing by being wrong is not adding, "
+             "**Closeness of the answers that differ** (what the row adds) is the same mean taken only over the row's own answers that pass or are in "
+             "tension on evals where the status quo is silent or gets a worse verdict, not borrowed and not flagged in-sample, restated, "
+             "implied, approximate, selected or carries-answer. Differing in the fourth decimal or by being wrong is not adding, "
              "and a row that borrows or re-derives the status quo everywhere scores zero there. "
              "An answer also does not count there if its manifest declares it the same calculation as the status quo's at lower order, or, "
              "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
              "**Within its own ±** counts further evals where a theory fails strictly but is consistent within the uncertainty it states for its own truncated calculation.", "",
              "| theory | kind | answers | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | "
-             "closeness | closeness of the answers that differ | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
+             "closeness | closeness the row adds | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
              "|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in shown:
         cells = []

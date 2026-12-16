@@ -369,10 +369,10 @@ def counted_packs(board):
 def summary_table(board, rows):
     packs = counted_packs(board)
     reference = board.get("reference")
-    differ = "only the counted answers that are not identical to the status quo&#39;s (borrowed or re-derived)"
+    differ = "only the row&#39;s own counted answers on evals where the status quo is silent or gets a worse verdict (not identical, not borrowed, not flagged)"
     head = ['<th class="name" data-sort="text">theory</th>',
             '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>',
-            f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness of answers<br>that differ</th>',
+            f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness<br>the row adds</th>',
             '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
     head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
@@ -696,7 +696,7 @@ A theory is also charged for what it had to be told: the numbers in its source, 
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
 <div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
-<b>solid</b> = what the theory adds: its own answers where the status quo says something else or nothing, and the verdict is not worse; <b>hollow</b> = every answer, including those identical to the status quo's (borrowed or re-derived).
+<b>solid</b> = what the theory adds: its own answers that pass (or, for closeness, are at least in tension) where the status quo is silent or does worse, not borrowed, not fitted to the same data, not on an eval added because the answer was known; <b>hollow</b> = every answer, including those identical to the status quo's (borrowed or re-derived).
 The parts of the status quo are hollow only.</span></div>
 <div class="panels">
 <figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.

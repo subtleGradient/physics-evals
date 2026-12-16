@@ -137,7 +137,8 @@ their own (kind `status-quo-part`) so that the page shows which part earns which
 
 **What a row adds, as two numbers.** `distinct_breadth` ("closeness of the answers that
 differ", the solid marker on the closeness panel) is the closeness over the row's own
-answers whose verdict is not worse than the status quo's. An answer is not the row's own if
+answers that pass or are in tension on evals where the status quo is silent or gets a worse
+verdict, not borrowed and without a qualifying flag. An answer is not the row's own if
 it is identical to the status quo's; if its manifest declares it the status quo's calculation
 at lower order (`same_physics_as`); or, for a row constructed in this repository
 (`built_here: true`), if it is identical to the answer of a published theory outside its

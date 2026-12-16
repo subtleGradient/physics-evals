@@ -37,12 +37,12 @@ Three things had gone wrong in the first session's process, and each got a chang
 The owner's request contained a pressure ("really demonstrate the power of a unified theory"), and the
 first commits showed what that pressure does. Within ten minutes the helper extending `fluid4d` had
 committed "atoms from the medium's own second-gradient law ... nothing borrowed". The reviewer's first
-batch arrived three minutes later. All of it was accepted; every item was fixed within minutes.
+batch arrived four minutes later. All of it was accepted; every item was fixed within minutes.
 
 | | finding | change |
 |---|---|---|
 | A1 | "derived" was a relabel: the three new postulates of `fluid4d` were Dirac's equation, Welton's estimate and the two-electron Schrödinger equation themselves | status `postulated`, the manifest names whose results they are; rule added to PROCESS.md |
-| A2 | the zero-point field that shakes the electron was called a mode of the medium; the medium's modes are gravitational and couple 10⁴⁵ times too weakly | the electromagnetic field is stated as an additional postulated field |
+| A2 | the zero-point field that shakes the electron was called a mode of the medium; the medium's modes are gravitational and would couple with Gm²/ħc, about 2 × 10⁻⁴⁵, where the electromagnetic coupling is α, about 7 × 10⁻³ | the electromagnetic field is stated as an additional postulated field |
 | A3 | "computed cutoff": the lower cutoff is computed, the upper one is Bethe's choice, and a factor of two in it moves the Lamb shift by 8 to 10% | declared as a choice, charged, and the stated uncertainty widened to cover it |
 | A4, C1 | the atomic modules are the status quo's algorithms retyped at lower order; because the numbers differ they were not marked as the status quo's | `same_physics_as: status-quo` on those observables; such cells do not count as what the row adds |
 | A5, E1 | stated uncertainties covered effects the postulates do not contain, so "within its own ±" read PASS where the same calculation in another row read FAIL | one rule for every row (PROCESS.md); the cells now read FAIL |
@@ -50,6 +50,7 @@ batch arrived three minutes later. All of it was accepted; every item was fixed 
 | A9 | the fork's hydrogen levels were Dirac's by assigning k = j + ½ to a model with no spin | withdrawn |
 | B1 | the fork passed the CMB temperature by a postulate the lead added, on which `tired-light`, the same kind of universe, is charged a FAIL | withdrawn; the fork answers T₀ and fails at 53σ |
 | B2, C2 | the Pareto chart's height counted borrowed and re-derived answers; the fork's "own" cells were `mond`'s, `dirac`'s and `tired-light`'s to the digit | solid marker = answers that differ from the status quo's; a row built here (`built_here`) is also denied any answer identical to a published theory's; each cell lists its twins |
+| M11 | after those changes the closeness panel still named Bohr's model and TeVeS on a frontier, for failing or passing exactly as the status quo does | both panels now use one rule: a cell adds only if it is the row's own, passes (or is at least in tension), and the status quo is silent or does worse there |
 | B4, B5 | uneven scope: general relativity was made to fail cosmology and galaxies with visible matter while string theory, whose classical limit it is, was out of scope there; string theory, loop quantum gravity and asymptotic safety lost the cosmology pack for declining to fit two numbers that the status quo and `fluid4d` fit | general relativity declines both; the three borrow ΛCDM's cosmology with its fitted inputs, drawn as the status quo's |
 | B7 | the water evals test identities that hold in the fitted tables by construction; the glass eval's error model was set after seeing the data | the whole `matter` pack is a preview and moves no total, until measured evals with error models stated in advance exist |
 | D1 | **`fluid4d`'s dot is a union of other rows' answers, and a union is cheap to describe** | the fixture `_patchwork`: no postulates, the same sectors stapled together. It lands on `fluid4d`'s dot |
@@ -65,7 +66,7 @@ batch arrived three minutes later. All of it was accepted; every item was fixed 
 ## Evals from papers that were on the machine and unused
 
 Twenty-two PDFs among the uploads had no eval. A third wave of helpers read them; the reviewer re-read
-every typed number against the PDFs (no mismatch).
+every number typed from those PDFs (six data files; no mismatch in a value; one page reference was corrected by its builder). The tau and top masses come from the PDG extract and were not re-read in a PDF.
 
 | eval | source | counted | what it shows |
 |---|---|---|---|
@@ -93,7 +94,7 @@ bits because each piece is cheap, and no eval on the board asks for two sectors 
 What the postulates of `fluid4d` add to the union is one tie, a₀ from Λ, which saves one number at
 the price of a worse fit than MOND's fitted a₀, and a reading of general relativity as a fluid, which
 predicts nothing new. The fork is in the same position: what survives of the collaborator's model as
-its own is the static one-body sector, which is Schwarzschild's, and the relation a₀ = cH₀/2π.
+its own is the static one-body sector, which is Schwarzschild's; the supernova distance law, which passes the pooled tests and is in tension or fails on the binned ones; and the relation a₀ = cH₀/2π.
 
 The board cannot show unification until it has evals that need it: a white dwarf's radius (Pauli,
 special relativity and gravity in one formula), primordial abundances, a neutron interferometer in
@@ -116,8 +117,8 @@ temperature and show the measured one only in a figure.
 ## The numbers of the final run
 
 52 counted evals in 8 packs, 79 evals in all; 63 theories and 5 fixtures. "Adds" is the closeness over
-answers that are the row's own and not worse than the status quo's; "own firm passes" are those the
-status quo does not also have, unqualified.
+answers that are the row's own, pass or are in tension, and stand where the status quo is silent or does
+worse; "own firm passes" are firm passes among those, unqualified. All 79 evals pass `./pe selftest`.
 
 | row | closeness | adds | firm passes | own firm passes | answers | identical to status quo | bits told |
 |---|---|---|---|---|---|---|---|
@@ -125,12 +126,12 @@ status quo does not also have, unqualified.
 | `lambda-cdm` | 60% | 0 | 25 | 0 | 30 | 30 | 206 |
 | `general-relativity` | 39% | 0 | 20 | 0 | 20 | 20 | 0 |
 | `standard-model` | 25% | 0 | 8 | 0 | 13 | 13 | 718 |
-| `fluid4d` | 77% | 12% | 26 | 0 | 37 | 27 | 220 |
-| `_patchwork` (fixture) | 76% | – | 27 | 0 | 37 | 27 | 252 |
-| `asymmetric-tensor-fork` | 60% | 1% | 22 | 0 | 31 | 20 | 51 |
-| `asymmetric-tensor` (untouched) | 45% | 3% | 14 | 0 | 26 | 12 | 40 |
+| `fluid4d` | 77% | 0.1% | 26 | 0 | 37 | 27 | 220 |
+| `_patchwork` (fixture) | 76% | 0 | 27 | 0 | 37 | 27 | 252 |
+| `asymmetric-tensor-fork` | 60% | 0.1% | 22 | 0 | 31 | 20 | 51 |
+| `asymmetric-tensor` (untouched) | 45% | 0.1% | 14 | 0 | 26 | 12 | 40 |
 | `string-theory`, `loop-quantum-gravity` | 50% | 0 | 24 | 0 | 27 | 27 | 47 |
-| `mond` | 12% | 12% | 2 | 1 | 3 | 1 | 27 |
+| `mond` | 12% | 0.1% | 2 | 1 | 3 | 1 | 27 |
 | `starobinsky-inflation` | 0.2% | 0.2% | 1 | 1 | 1 | 0 | 23 |
 
 On the whole board two cells are a theory's own firm pass where the status quo has no firm pass: `mond`
@@ -152,3 +153,7 @@ its borrowers restate (already flagged), and one coincidence across a unit prefi
 - Benchmarks of the new alternative rows (the supersymmetry scale, the number of e-folds, the
   linear-dispersion coefficient) were fixed by someone who knew the measured answers, and their
   literature coefficients are typed from memory; each README says so.
+- The fixes of this session were made within minutes of each finding and were not themselves reviewed
+  line by line; the reviewer re-read the ones listed in section 7 of `review/REPORT-2.md`.
+- The collaborator has not been asked whether T(z) = T₀ is what his static cosmology implies. The fork's
+  FAIL on `cosmology/cmb-temperature` is the lead's reading; his own row abstains.
