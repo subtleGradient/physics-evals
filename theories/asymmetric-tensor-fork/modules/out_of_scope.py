@@ -37,6 +37,7 @@ REASONS = {
     "gravity.constant_measured": "the value of G is an input of the model; that it does not drift is answered in dynamics/g-dot",
     "photoelectric.stopping_potential_difference": QUANTA,
     "electron.inelastic_collision_spacing": QUANTA,
+    "photon.zero_delay_coincidences": QUANTA,
     "photon.incoherent_cross_section": "chain E gives Thomson's cross-section, the limit of low energy; the angular law at energies near m c^2 needs Dirac's electron, which the fork does not have",
     "hall.quantized_resistance": "the closure rule of K6 gives one flux quantum h/e per orbital state; 'i filled levels' needs one electron per state, the exclusion principle, which K1-K7 do not contain",
     "hall.plateau_resistance_difference": "as hall.quantized_resistance: no exclusion principle",

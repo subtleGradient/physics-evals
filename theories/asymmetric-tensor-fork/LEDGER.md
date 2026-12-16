@@ -381,6 +381,19 @@ unit defects; that charge comes in whole units is asserted, not derived, ROADMAP
 (Newton's laws, typed in); friction in pipes and the ratio of ion drift to diffusion (no theory of fluids or of
 statistical mechanics of matter in K1–K7).
 
+## Addendum 5: antibunching (written 20:51 PST, before opening `quantum/photon-antibunching`)
+
+Seen: the id and the observable name (photon.zero_delay_coincidences). What the fork says about coincidences
+behind one beam splitter at zero delay, for light from a single emitter: by Q0 a quantum is taken whole at one
+place, and an emitter that has given up its quantum has none to give until it is excited again, so the two
+detectors do not click together: zero, up to what the source and the detectors add. That is Einstein's light
+quantum and nothing else: K1 alone, a wave, splits at the beam splitter and gives coincidences at least as often
+as chance (a ratio of 1 or more), and would fail. By the rule the lead set tonight (answer only where a statement
+of the model is tested; the photoelectric slope and Franck–Hertz were declined on it) **the fork declines**: the
+cell would be Q0 typed in. I note that this refusal is of a test the fork would pass, not of one it would fail,
+and that the two-photon eval, where the same postulates make a prediction of their own (a dip of one half), was
+answered and failed.
+
 ## Findings of the reviewer on the code (batch 3, 19:57 PST), and what was reverted
 
 | | finding | what was done |
