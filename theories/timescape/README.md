@@ -31,29 +31,64 @@ z = 0 against the printed series (A13); the dressed H(z) against -(1+z)^-1 dz/dt
 | cosmo.cmb_temperature | derived, **our inference** (`stated: false`) | three lines: T(z) = T0 (1 + z) for absorbers in walls |
 | cosmo.cmb_acoustic_scale, cosmo.bao_absolute, cosmo.primordial_spectrum | out of scope | the printed solution has no radiation |
 
-Two numbers are fitted under the pack's common rule (`derivations/fit_cosmology.py`, output next to it):
-f_v0 = 0.71, H0 = 72.0 km/s/Mpc.  The counted cosmology cells are therefore in sample.
+Two numbers are fitted by `derivations/fit_cosmology.py` (output next to it): f_v0 = 0.85, H0 = 72.0 km/s/Mpc.
+They are fitted jointly on pantheonplus-nodes, des-dovekie-nodes, cosmic-chronometers and shoes-distance-ladder:
+every counted cosmology eval the theory answers, except the two it answers with `stated: false`.  Those four
+cells are therefore in sample.
 
-## Results of the last run (cosmology pack, no probes)
+### 2026-12-15: the fit no longer uses the BAO cell
 
-PASS: cmb-temperature, cosmic-chronometers, shoes-distance-ladder, des-dovekie-nodes (2.9 sigma, marginal),
-union3-nodes, sdss-eboss-bao, and the three unreduced supernova evals.  TENSION: pantheonplus-nodes (3.7 sigma),
-desi-dr1-bao (3.6 sigma).  FAIL: desi-dr2-bao (6.5 sigma).
+Until this date f_v0 was fitted jointly on the four evals above AND on cosmology/desi-dr2-bao, and the result
+was f_v0 = 0.71 (H0 = 72.0).  That was unfair to the theory.  The BAO cell is marked `stated: false` by this
+row itself: comparing published BAO distances with the dressed geometry is our inference, and the authors say
+in print that it is not their prediction (Seifert et al. 2024, p.2).  Fitting on it let our inference pull the
+one shape number away from what the supernovae prefer (0.85), and so made the theory's own stated answers, the
+supernova cells, look worse than they are.  The reviewer (audit-rows-b, review/audit3b_fit_on_implied.py) found
+it; the board rule adopted the same evening is that no parameter is fitted on a cell the row answers with
+`stated: false`.  The fit script now reads those cells from the manifest and leaves them out.  The BAO cells
+are still answered and still flagged; their failure is now larger and is shown.
+
+Verdicts of the cosmology pack before and after (our spot runs of that evening, no probes; sigma in brackets):
+
+| eval | f_v0 = 0.71 (fit with BAO, before) | f_v0 = 0.85 (fit without, now) |
+|---|---|---|
+| pantheonplus-nodes (in sample) | TENSION (3.7) | PASS (2.1) |
+| des-dovekie-nodes (in sample) | PASS, marginal (2.9) | PASS (0.6) |
+| des-sn5yr-nodes (not fitted on) | PASS (2.3) | PASS (1.3) |
+| union3-nodes (not fitted on) | PASS (1.1) | PASS (1.2) |
+| cosmic-chronometers (in sample) | PASS (0.8) | PASS (0.7) |
+| shoes-distance-ladder (in sample) | PASS (0.8) | PASS (0.7) |
+| cmb-temperature (our inference; no fitted number enters) | PASS (0.0) | PASS (0.0) |
+| desi-dr2-bao (our inference) | FAIL (6.5), was in sample | FAIL (15.3), not fitted on |
+| desi-dr1-bao (our inference) | TENSION (3.6) | FAIL (8.6) |
+| sdss-eboss-bao (our inference) | PASS (1.2) | FAIL (5.7) |
+
+The three unreduced supernova evals pass in both states.  Neither column is a clean prediction: in both, H0 is
+fitted to the ladder (see below), and in the second the supernova cells are in sample.
+
+## Results of the last run (cosmology pack, no probes; 2026-12-15, after the refit)
+
+PASS: cmb-temperature, cosmic-chronometers, shoes-distance-ladder, pantheonplus-nodes (2.1 sigma),
+des-dovekie-nodes, des-sn5yr-nodes, union3-nodes, and the three unreduced supernova evals.
+FAIL: desi-dr2-bao (15.3 sigma), desi-dr1-bao (8.6 sigma), sdss-eboss-bao (5.7 sigma); all three are the
+geometric comparison that is our inference.
 
 ## What fails, and what is honest to say
 
 - **The Hubble constant.**  The author's printed all-sky value is 62.0 km/s/Mpc; the fit here without the
-  Cepheid ladder gives 61.8.  With the ladder in the fit (the pack's rule) H0 becomes 72.0 and the ladder cell
+  Cepheid ladder gives 62.5.  With the ladder in the fit (the pack's rule) H0 becomes 72.0 and the ladder cell
   passes, in sample.  Read the ladder cell as "the shape is compatible with a Hubble constant of 72", not as a
   prediction: at the author's numbers the ladder fails at 11 sigma (the `red:` commit of this row).  The theory
   expects a higher Hubble constant measured locally, within the inhomogeneity scale (Sect. 7.5, 8.1 of the 2007
   paper), but gives no formula for the ladder's sample that we could implement.
-- **BAO shape.**  With the dressed geometry the DESI DR2 shape fails at 6.5 sigma whatever f_v0 is, and it
-  pulls f_v0 from the 0.85 the supernovae prefer to 0.71, which in turn puts the Pantheon+ nodes in tension.
+- **BAO shape.**  With the dressed geometry the DESI DR2 shape fails: at 15.3 sigma with the f_v0 = 0.85 that
+  the supernovae, chronometers and ladder choose, and still at 6.5 sigma when f_v0 is fitted jointly to it
+  (0.71, the state before 2026-12-15, which put the Pantheon+ nodes in tension).
   The authors say that this comparison is not the theory's prediction (Seifert et al. 2024, p.2): the BAO scale
   has to be re-extracted from galaxy clustering in the timescape geometry.  In 2007 the author made the
-  geometric comparison himself (p.50).  The cell is flagged `implied`.  Without the BAO evals in the fit, the
-  supernova nodes pass.
+  geometric comparison himself (p.50).  The cells are flagged `implied` and are not fitted on.  If the
+  comparison is valid after all, this is a decisive failure of the tracker solution; if the authors are right
+  that it is not, the cells say nothing, and no eval here can tell the two apart.
 - **No sound horizon.**  The CMB acoustic angle, which the author claims "at the level of a few percent"
   (p.51), needs the radiation-era solution of Duley, Nazer and Wiltshire 2013, which is not on this machine.
 - **Outside cosmology** the theory is general relativity by its author's statement (abstract, p.1).  The gravity,

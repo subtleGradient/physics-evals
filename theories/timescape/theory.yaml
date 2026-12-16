@@ -16,26 +16,32 @@ command: [python3, main.py]
 constants: [c, T_cmb]
 parameters:
   - name: f_v0
-    value: 0.71
+    value: 0.85
     status: fitted
-    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
     note: >
       fraction of the present volume in voids; the theory's one shape number.  Joint fit of
-      derivations/fit_cosmology.py under the pack's common rule (every counted cosmology eval the theory
-      answers): 0.710 +- 0.009.  The supernova shape evals alone give 0.856, the fit without the BAO shape 0.854;
-      it is the BAO shape (our geometric inference, see cosmo.bao) that pulls the joint value down.  The
-      authors' own values: 0.759 (Wiltshire 2007, p.37), 0.778 +0.063 -0.056 (Dam et al. 2017, Table 2 caption),
-      0.737 +- 0.029 (Seifert et al. 2024, p.4).  Output in derivations/fit_cosmology.out.
+      derivations/fit_cosmology.py on the four evals listed: 0.854 +- 0.029, written 0.85 by the pack's rounding
+      rule.  They are every counted cosmology eval the theory answers EXCEPT those it answers with
+      'stated: false' (board rule of 2026-12-15: no parameter is fitted on a cell that is our inference and not
+      the authors' claim).  That leaves out cosmology/desi-dr2-bao, whose comparison the authors disclaim
+      (Seifert et al. 2024, p.2), and cosmology/cmb-temperature, which no fitted number enters.  Until
+      2026-12-15 the BAO eval was in the fit and the value was 0.71 (0.710 +- 0.009): our inference then moved
+      the theory's own supernova answers.  The supernova shape evals alone give 0.856.  The authors' own values:
+      0.759 (Wiltshire 2007, p.37), 0.778 +0.063 -0.056 (Dam et al. 2017, Table 2 caption), 0.737 +- 0.029
+      (Seifert et al. 2024, p.4).  Output in derivations/fit_cosmology.out.
   - name: H0_km_s_mpc
     value: 72.0
     status: fitted
-    fitted_on: [cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers]
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
     note: >
-      dressed Hubble constant, km/s/Mpc; the same joint fit: 72.1 +- 1.0, set almost entirely by the Cepheid
-      distance ladder.  Without the ladder the fit gives 61.8, which is the author's own printed value (62.0,
-      Wiltshire 2007, p.37): the theory as its author states it predicts an all-sky Hubble constant near 62
-      and fails the ladder at 11 sigma (the RED commit of this row shows that state).  The fitted value here
-      follows the pack's rule, as for every other row, and is kinder to the theory than its author.
+      dressed Hubble constant, km/s/Mpc; the same joint fit on the same four evals: 72.3 +- 1.0, written 72.0 by
+      the rounding rule; set almost entirely by the Cepheid distance ladder (the supernova shape evals profile
+      the absolute magnitude, so H0 does not enter them directly).  Without the ladder the fit gives 62.5, close
+      to the author's own printed value (62.0, Wiltshire 2007, p.37): the theory as its author states it predicts
+      an all-sky Hubble constant near 62 and fails the ladder at 11 sigma (the RED commit of this row shows that
+      state).  The fitted value here follows the pack's rule, as for every other row, and is kinder to the theory
+      than its author.
 observables:
   cosmo.distance_modulus:
     status: derived
