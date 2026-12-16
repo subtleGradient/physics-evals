@@ -63,4 +63,6 @@ status_quo_note: >
   the Brownian measurement gives RT-based N e = N_A e, which is the charge per gram-equivalent of electrolysis if the
   drop's unit of charge is the ion's.  The prediction is the input.
 year: 1911
+discovered: 1908
+discovered_note: "Perrin, Avogadro's number from the Brownian movement; with the charge on the same particle de Broglie 1909 and Fletcher 1911 (from memory)"
 sectors: [thermal, electromagnetism]
