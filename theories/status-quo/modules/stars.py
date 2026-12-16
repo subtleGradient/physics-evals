@@ -38,9 +38,14 @@ SURFACE = 10.0 ** -9                          # stop where w has fallen to this 
 BISECTIONS = 60
 
 
+def electron_density(w):
+    """x^3 = (w (w + 2))^(3/2): the electron density in units of (m_e c / hbar)^3 / (3 pi^2)."""
+    x_squared = w * (w + 2.0)
+    return x_squared * math.sqrt(x_squared)
+
+
 def derivatives(s, w, q):
-    w = max(w, 0.0)
-    return -q / (s * s), s * s * (w * (w + 2.0)) ** 1.5
+    return -q / (s * s), s * s * electron_density(max(w, 0.0))
 
 
 def structure(central_w):
@@ -49,7 +54,7 @@ def structure(central_w):
     Fourth-order Runge-Kutta from a series start at the centre.  Near the surface the step is
     kept below half the distance at which w would reach zero at its present slope, and the last
     sliver (w below SURFACE of its central value) is crossed with that slope."""
-    source = (central_w * (central_w + 2.0)) ** 1.5
+    source = electron_density(central_w)
     scale = math.sqrt(6.0 * central_w / source)          # radius if the density stayed at its central value
     step = scale / STEPS
     s = step / 8.0

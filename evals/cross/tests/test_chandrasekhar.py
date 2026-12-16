@@ -93,11 +93,23 @@ class Build(unittest.TestCase):
         with self.assertRaises(evalspec.DataMissing):
             self.build.build(FakeContext(None))
 
-    def test_no_measured_file_is_committed_without_a_second_reader(self):
+    def test_not_counted_before_a_second_reader(self):
+        """Today: no file, and the eval is not counted.  Later: it may be counted only if every star was re-read."""
+        spec = yaml.safe_load((ROOT / "evals" / "cross" / "white-dwarf-mass-radius" / "eval.yaml").read_text(encoding="utf-8"))
         path = ROOT / "data" / "white-dwarfs" / "measured.yaml"
-        if path.exists():
-            for star in yaml.safe_load(path.read_text(encoding="utf-8"))["stars"]:
-                self.assertTrue(star.get("typed_by"), star["name"])
+        if not path.exists():
+            self.assertIs(spec.get("counts"), False)
+            return
+        for star in yaml.safe_load(path.read_text(encoding="utf-8"))["stars"]:
+            self.assertTrue(star.get("typed_by"), star["name"])
+            if spec.get("counts", True):
+                self.assertTrue(star.get("reread_by"), f"{star['name']}: counted without a second reader")
+
+    def test_template_holds_no_value(self):
+        template = yaml.safe_load((ROOT / "data" / "white-dwarfs" / "TEMPLATE.yaml").read_text(encoding="utf-8"))
+        for star in template["stars"]:
+            filled = {key: value for key, value in star.items() if value is not None and key not in ("name", "nucleons_per_electron")}
+            self.assertEqual(filled, {}, star["name"])
 
     def test_error_model_on_synthetic_stars(self):
         # Synthetic: three made-up stars ON the zero-temperature curve.  Not data; never written under data/.
