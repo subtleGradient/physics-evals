@@ -32,8 +32,8 @@ Nuclei are the liquid-drop formula, borrowed with its fitted coefficients. Two o
 contradict each other ([Known failures](#known-failures-and-gaps), item 1). What the
 postulates add to the union is (a) the tie a₀(Λ), which saves one number at the price of a
 worse fit than `mond`'s fitted a₀ (binned acceleration relation: χ²/dof 1.85 here against
-0.694 for `mond`, last run; and on the one out-of-sample test, Mistele et al.'s lensing
-reduction, TENSION and FAIL where `mond` reads PASS and TENSION: Known failures, item 2),
+0.694 for `mond`, last run; out of sample, on Mistele et al.'s lensing reductions, the
+zero point is low by 14–15% in speed where `mond`'s is low by 9–10%: Known failures, item 2),
 and (b) the reading of general relativity as the mechanics of a
 fluid with no reference configuration. A fixture with no postulates at all,
 [`_patchwork`](../_patchwork/), is on the board to show where such a union lands: in the
@@ -260,16 +260,26 @@ probes), read from `results/fluid4d/`.
      freely forms halos, and a halo added to the P6 response would spoil the
      rotation-curve and lensing fits; superfluid dark matter, which keeps the halo's
      gravity, fails the lensing eval for it.
-2. **The only out-of-sample test the galaxy law has had, it did not pass; the tie a₀(Λ) is
-   what fails.** Weak lensing, the same KiDS-1000 lenses in two reductions: PASS (marginal,
-   χ²/dof 1.54) on Brouwer et al.'s (`galaxies/kids-lensing-rar`, counted), TENSION
-   (χ²/dof 3.64) and FAIL (4.68) on Mistele et al.'s (`galaxies/lensing-btfr` and
-   `galaxies/lensing-circular-velocity`; not counted: one survey, one count). `mond` with
-   its fitted a₀ reads PASS (1.75) and TENSION (2.40) on the same two. The difference
-   between the two rows is the zero point, that is a₀: the function is the same, and a₀
-   computed from Λ (8.9 × 10⁻¹¹ m/s²) is lower than `mond`'s fitted 1.1 × 10⁻¹⁰. The SPARC cells cannot
-   show this because the response law was fitted to SPARC. Nothing was retuned after
-   seeing these numbers.
+2. **Out of sample, the shape of the galaxy law holds and its zero point is low; the tie
+   a₀(Λ) makes the zero point worse than `mond`'s fitted a₀ in every reduction.** Three
+   reductions of the KiDS-1000 lenses by Mistele et al., none counted (the counted
+   `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same survey, where this
+   model reads a marginal PASS at χ²/dof 1.54). The shape of the law holds to 1 Mpc. The
+   zero point is low by 14–15% in speed (`mond`: 9–10%), which is 2.6 to 2.9 times the
+   stellar-mass systematic the authors quote. The verdicts, from the last run here unless
+   stated:
+   - `galaxies/lensing-rar-deprojected`, which profiles a common mode: PASS, χ²/dof 0.62
+     (`mond` 0.57).
+   - `galaxies/lensing-btfr`, systematic per stack as scored: TENSION, 3.64 (`mond` PASS,
+     1.75).
+   - `galaxies/lensing-circular-velocity`, as scored: FAIL, 4.68 (`mond` TENSION, 2.40).
+   - If the systematic is treated as one common offset instead (the reviewer's script
+     [review/lensing_btfr_common_mode.py](../../review/lensing_btfr_common_mode.py), not
+     rerun here): PASS and TENSION, 1.64 and 2.13 (`mond` 1.06 and 1.60).
+
+   a₀ computed from Λ is 8.9 × 10⁻¹¹ m/s²; `mond`'s fitted value is 1.1 × 10⁻¹⁰. The SPARC
+   cells cannot show the difference cleanly because the response law was fitted to SPARC.
+   Nothing was retuned after seeing these numbers.
 3. **Most of what the model says is another row's answer.** Of its 37 answers on
    counted evals, 27 are identical to the status quo's to one part in 10⁴ of χ²
    and cannot favour either (0.3: 31 answers, 27 identical). The
