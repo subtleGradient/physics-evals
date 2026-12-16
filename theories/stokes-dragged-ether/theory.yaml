@@ -1,0 +1,26 @@
+name: stokes-dragged-ether
+version: "0.1"
+kind: historical
+summary: >
+  An ether that moving matter carries along completely (Stokes 1845; the first of the three hypotheses
+  Fizeau set out to test in 1851): inside a body, and near the surface of the Earth, the ether is at rest
+  with respect to the matter, so light in a moving medium has the speed c/n relative to the medium.  It
+  explains the null result of Michelson and Morley without any change to rods or clocks and is refuted by
+  Fizeau's experiment with flowing water.  Kept as the known-wrong answer of electromagnetism/fizeau-drag.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a luminiferous ether carried along by matter", share_of_cosmic_energy: null, note: "a medium for light whose state of motion follows nearby matter; never observed"}
+stances:
+  faster_than_light_signals: {value: not-addressed, because: "Stokes's papers concern aberration and the motion of the ether near the Earth"}
+  spacetime_dimensions: {value: 3 space + absolute time, because: "Galilean kinematics is assumed throughout"}
+  determinism: {value: deterministic, because: "a mechanical medium obeying the equations of a continuous body"}
+observables:
+  light.drag_coefficient:
+    status: derived
+    module: modules/drag.py
+    from: ["the ether inside a moving body moves with the body", "light has speed c/n relative to the ether in the body", "Galilean addition of velocities"]
+    note: x = 1, whatever the refractive index.
+references:
+  - "G. G. Stokes, On the aberration of light, Phil. Mag. 27, 9 (1845), as described in the introduction of Michelson and Morley, Am. J. Sci. 31, 377 (1886) and of their 1887 paper (owner's Uploads/20_wikisource-original-papers)"

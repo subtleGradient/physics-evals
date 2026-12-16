@@ -1,0 +1,8 @@
+# Added for evals/electromagnetism by pk-classic-em; theory.yaml is untouched.
+observables:
+  light.drag_coefficient:
+    status: derived
+    module: modules/drag.py
+    from: ["Lorentz transformation between the ether frame and the frame of the moving medium", "light at c/n in the rest frame of the medium"]
+    approximation: Lorentz's dispersion term is left out (the eval gives no dispersion)
+    note: x = (1 - 1/n^2)/(1 + w/(n c)); the same calculation as special relativity's.

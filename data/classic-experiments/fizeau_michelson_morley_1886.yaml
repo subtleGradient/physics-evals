@@ -1,0 +1,47 @@
+# A. A. Michelson and E. W. Morley, "Influence of Motion of the Medium on the Velocity of Light",
+# Am. J. Sci. (3) 31, 377-386 (1886), in the Wikisource transcription supplied by the owner (HTML).
+# Page numbers are those of the journal as the transcription marks them.  Strings are as the HTML prints
+# them once the tags are removed (formulas lose their fraction bars: "x=λv4ln2θΔ" is x = λv/(4 l n² θ) Δ).
+source_file: 20_wikisource-original-papers/Influence_of_Motion_of_the_Medium_on_the_Velocity_of_Light.html
+text: html
+formula:
+  printed: "Δ=4lθn2xλv whence x=λv4ln2θΔ."
+  where: p.385, "Formula"
+  meaning: "Delta = 4 l theta n^2 x / (lambda v); x = lambda v Delta / (4 l n^2 theta).  l length of the moving column, theta speed of the water on the axis, v speed of light in vacuo, Delta the double displacement in fringe widths, theta x the 'acceleration of the light'."
+# The wavelength is printed ".00057 cm".  With that unit the formula above gives x = 4.4 from the paper's own
+# displacement; with millimetres (570 nm, yellow-green light) it gives 0.442 against the paper's 0.434.  The
+# number is kept as printed and read as millimetres; this is our reading of a slip in the source or in the
+# transcription, made for consistency with the paper's own result and not from any other source.
+wavelength: {value: 0.00057, printed: "λ was taken as .00057 cm.", where: p.385, unit_as_printed: cm, unit_used: mm}
+light_speed_cm_s: {value: 30000000000, printed: "v = 30000000000 cm", where: p.385}
+index_squared: {value: 1.78, printed: "n2 = 1.78.", where: p.385}
+series:
+  - id: series-1
+    tube_length_m: {value: 3.022, printed: "1st Series. l=3.022 metersθ=8.72 meters per second", where: p.386}
+    water_speed_m_s: {value: 8.72, printed: "1st Series. l=3.022 metersθ=8.72 meters per second", where: p.386}
+    observations: 39
+  - id: series-2
+    tube_length_m: {value: 6.151, printed: "2d Series. l=6.151, θ=7.65.", where: p.386}
+    water_speed_m_s: {value: 7.65, printed: "2d Series. l=6.151, θ=7.65.", where: p.386}
+    observations: 22
+  - id: series-3
+    tube_length_m: {value: 6.151, printed: "3d Series. l=6.151, θ=5.67.", where: p.386}
+    water_speed_m_s: {value: 5.67, printed: "3d Series. l=6.151, θ=5.67.", where: p.386}
+    observations: 4
+# "If these results be reduced to what they would be if the tube were 10m long and the velocity 1m per second":
+# the three numbers run together in the transcription's table cell; read as .1858, .1838, .1800.
+reduced_double_displacement:
+  printed: "123 | .1858.1838.1800 |"
+  where: p.386
+  values: [0.1858, 0.1838, 0.1800]
+  reduced_to: {tube_length_m: 10.0, water_speed_m_s: 1.0}
+final_double_displacement: {value: 0.1840, printed: "The final weighted value of Δ for all observations is Δ=.1840.", where: p.386}
+published_result:
+  x: {value: 0.434, printed: "x=.434 with a possible error of ±.02.", where: p.386}
+  possible_error: {value: 0.02, printed: "x=.434 with a possible error of ±.02.", where: p.386}
+  fresnel: {value: 0.437, printed: "n2−1n2=.437", where: p.386}
+# Kept for the record, not used: the individual double displacements of the third series with their weights.
+# The second value is printed .026; the series mean .1800 x 0.6151 x 5.67 = .628 is reproduced by the four
+# values and weights only if it is read .626.
+third_series_as_printed: {printed: ".640 | 4.4 | .026 | 11.9 | .636 | 3.1 | .619 | 6.5 |", where: p.386}
+specimen: {printed: "(Long tube, vertical fringes, full current.)", where: "p.384, observation No. 63: displacement 51.8 divisions for a fringe width of 57.6, on reversing the current"}

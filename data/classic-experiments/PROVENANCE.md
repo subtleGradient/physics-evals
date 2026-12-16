@@ -14,3 +14,8 @@ docs/PROCESS.md requires.
 | file | source | what is taken | how |
 |---|---|---|---|
 | `g_measurements_2015.yaml` | arXiv:1505.01774v2, Table II and Table III (p.5) | 21 rows of measurements of G with dates and methods; three lines of the paper's fits | copied by script from `pdftotext -layout` |
+| `fizeau_michelson_morley_1886.yaml` | Michelson and Morley, Am. J. Sci. 31, 377 (1886), Wikisource HTML, pp. 385-386 | constants of the formula, three series (length, speed, mean displacement), final displacement, published x and its possible error | typed; the page images of the journal are not on this machine, only the transcription |
+
+Known oddities in the sources, kept as printed and flagged in the files:
+
+- Michelson and Morley 1886: the wavelength is printed ".00057 cm"; the paper's own result requires millimetres. One observation of the third series is printed ".026" where the printed series mean requires ".626".

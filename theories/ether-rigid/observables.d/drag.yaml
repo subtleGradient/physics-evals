@@ -1,0 +1,8 @@
+# Added for evals/electromagnetism by pk-classic-em; theory.yaml is untouched.
+observables:
+  light.drag_coefficient:
+    status: postulated
+    module: modules/drag.py
+    from: ["Fresnel's partial-drag coefficient (1818)", "Lorentz's derivation from Maxwell's equations in the ether frame with the charges of the matter moving through it (1895), not reproduced here"]
+    approximation: first order in the speed of the medium; Lorentz's dispersion term is left out (the eval gives no dispersion)
+    note: x = 1 - 1/n^2.  The same number as special relativity to first order, so this eval cannot separate the two.

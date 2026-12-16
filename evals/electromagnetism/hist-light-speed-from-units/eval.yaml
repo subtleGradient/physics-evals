@@ -1,0 +1,57 @@
+id: electromagnetism/hist-light-speed-from-units
+title: The velocity of light from the ratio of the electrostatic and electromagnetic units of charge (the table of Maxwell's Treatise, art. 787)
+question: >
+  The same quantity of electricity is measured twice: by the force between charges at rest, and by the
+  force between currents.  The ratio of the two units is a velocity, found on a bench with condensers,
+  electrometers, galvanometers and resistance coils; no light is involved except to read the scales.
+  Given that ratio, what is the speed of light in air?
+observable: light.speed_from_unit_ratio
+era: electric
+era_note: "Maxwell's identification of light with electromagnetic waves (1862 to 1873), tested on the bench before Hertz"
+selected_for: [status-quo, classical-electrodynamics, maxwell-electromagnetic-light]
+inputs:
+  units_ratio_m_s: "number of electrostatic units of charge in one electromagnetic unit, metres per second (array, one entry per electrical determination)"
+outputs:
+  light_speed_m_s:
+    unit: m/s
+    meaning: speed of light in air, one value for each electrical determination given (array)
+    prior: {kind: loguniform, lo: 1.0e+3, hi: 1.0e+12}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [units_ratio_m_s], rel: 0.01, cases: 1}
+probes_note: >
+  The answer must move with the electrical ratio: a theory that returns its own value of the speed of light
+  whatever the bench says has not related the two, and is flagged dead.  Three invented ratios are asked too.
+data:
+  - path: data/hist-maxwell/units_and_light.yaml
+    sha256: f33394a3470f3a8469e02274b9f4f6f84491a81ebf0057f9c7f87f3cec170d27
+    source: typed from the PDF of the second edition (1881), vol. II, art. 787, p. 397 (the page image was read, the OCR text agrees); the 1865 numbers from the Wikisource transcription; checked by data/hist-maxwell/check_typed_numbers.py
+    cite: J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (Oxford, 1881), vol. II, art. 787; A Dynamical Theory of the Electromagnetic Field, Phil. Trans. 155, 459 (1865), arts. 96-97
+theory_laden:
+  - "The three electrical numbers are Weber and Kohlrausch (1856: a Leyden jar measured electrostatically,
+    then discharged through a galvanometer), Maxwell (1868: an attraction between disks balanced against
+    a repulsion between coils) and W. Thomson (1869: an electromotive force measured by an absolute
+    electrometer and by current times resistance).  The last two lean on the British Association unit of
+    resistance; an editor's note to the table says that unit was later found about one per cent small,
+    which would lower both by one per cent.  The numbers are used as printed."
+  - "The three optical numbers are Fizeau's toothed wheel, Foucault's revolving mirror, and the constant
+    of aberration with the solar parallax then received.  The third depends on the size of the Earth's
+    orbit and on the wave or emission picture of aberration only through v/c."
+  - "Error model, fixed before any theory was run.  No errors are printed; Maxwell says that neither
+    quantity is 'determined as yet with such a degree of accuracy as to enable us to assert that the one
+    is greater or less than the other'.  The error of one electrical determination is the sample standard
+    deviation of the three printed ratios; the error of the optical mean is the sample standard deviation
+    of the three printed speeds over the square root of three, common to the three comparisons."
+  - "Air is taken as vacuum (the difference, three parts in 10000, is a hundredth of the errors)."
+  - "Since 1983 the metre is defined through the speed of light and since 2019 the ampere through the
+    elementary charge, so in today's units the relation cannot be tested in this form; the eval uses the
+    measurements of a time when both sides were open."
+status_quo_note: >
+  Maxwell's equations give transverse waves in a dielectric with speed 1/sqrt(K mu); in air this is the
+  ratio of the units.  The status quo contains Maxwell's equations as the classical limit of quantum
+  electrodynamics.  The answer was known to whoever added the eval (it is the point of the table).  An
+  emission or elastic-solid theory of light has a speed of light and no electricity in it: out of scope.
+  Weber's action at a distance contains the same velocity (times the square root of two) and, in
+  Kirchhoff's hands, waves along a wire at the ratio of the units, but no theory of light.

@@ -1,0 +1,12 @@
+# Electromagnetism pack (evals/electromagnetism): Maxwell-Lorentz electrodynamics with special relativity,
+# and the electron's spin where magnetism needs it.  Owner: pk-classic-em.  No parameters.
+constants: [c]
+observables:
+  light.drag_coefficient:
+    status: derived
+    module: modules/classic_em.py
+    from: ["relativistic addition of velocities", "light has speed c/n in the rest frame of a transparent medium"]
+    approximation: >
+      the dispersion term -(lambda/n) dn/dlambda (Lorentz 1895) is left out: the eval gives one refractive
+      index and no dispersion
+    note: x = (1 - 1/n^2)/(1 + w/(n c)).

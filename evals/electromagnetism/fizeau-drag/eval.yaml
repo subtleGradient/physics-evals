@@ -1,0 +1,60 @@
+id: electromagnetism/fizeau-drag
+title: How much of the speed of flowing water is added to the speed of light in it (Fizeau's experiment as repeated by Michelson and Morley, 1886)
+question: >
+  Light travels through water that flows along the light's path.  In still water the light has the speed
+  c/n.  In the flowing water its speed, measured in the laboratory, is c/n plus a fraction x of the speed
+  of the water.  What is x, for each of three runs with water of the given refractive index flowing at the
+  given speeds?
+observable: light.drag_coefficient
+era: electric
+era_note: Fresnel's coefficient (1818) and Fizeau's experiment (1851) decided between a carried, a fixed and a partly carried ether; the data are the repetition of 1886.
+inputs:
+  refractive_index_squared: square of the refractive index of the water for the light used (1.78 as the paper prints it)
+  medium_speed_m_s: speed of the water on the axis of the tube in each run, m/s (array of 3)
+  wavelength_m: wavelength of the light in vacuum, m (the paper's single value for its white-light fringes)
+outputs:
+  drag_coefficient:
+    unit: "1"
+    meaning: "x in u = c/n + x w, the fraction of the water speed w added to the speed of light along the flow, for each run (array of 3)"
+    prior: {kind: uniform, lo: -0.5, hi: 1.5}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The prior runs from half a unit below "no drag" (0) to half a unit above "full drag" (1), the two
+    answers the experiment was built to tell from Fresnel's.
+probes:
+  jitter: {inputs: [refractive_index_squared], rel: 0.01, cases: 1}
+probes_note: >
+  The answer must respond to the refractive index.  It responds to the water speed only at the level of
+  w/c (1e-8) in any theory on the board, and to the wavelength only through dispersion, so those are not jittered.
+data:
+  - path: data/classic-experiments/fizeau_michelson_morley_1886.yaml
+    sha256: 6c0d980ba0f616db1f8d317c6adeed7d59b4236c6ff938793059e5d68b8d3419
+    source: "typed from the Wikisource transcription of Am. J. Sci. 31, 377 (1886), pp. 385-386 (owner's file Uploads/20_wikisource-original-papers/Influence_of_Motion_of_the_Medium_on_the_Velocity_of_Light.html); checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "A. A. Michelson and E. W. Morley, Influence of Motion of the Medium on the Velocity of Light, Am. J. Sci. (3) 31, 377-386 (1886)"
+theory_laden:
+  - "The reduction from a displacement of fringes to x is the authors': Delta = 4 l theta n^2 x / (lambda v),
+    first order in the water speed, with light of one wavelength and one index.  The targets use it only through
+    the authors' published result: each series' x is 0.434 times the ratio of its mean displacement to the final
+    weighted displacement (both as printed, reduced to a 10 m tube and 1 m/s).  The count of optical paths in
+    their interferometer was not re-derived here."
+  - "Recomputing x from the printed constants gives 0.442, not the printed 0.434 (1.8 % apart, inside the stated
+    error), and only if the wavelength, printed '.00057 cm', is read as millimetres; as printed it would give
+    x = 4.4.  Both facts are recorded in the data file and the case meta."
+  - "Error model, fixed before any theory was run: the paper's 'possible error' of +-0.02 on its final x is taken
+    as one error common to the three series (the speed of the water on the axis, 1.165 times the mean speed from
+    a measured velocity profile, and the length of the moving column are common to all), and the standard
+    deviation of the three series values about their mean (0.007) is added as the independent error of each
+    series.  The paper gives no other error.  'Possible error' is taken as one standard deviation."
+  - "The water speed is the speed on the axis of the tube; light samples the whole bore of 28 mm, where the
+    water is slower.  The authors use the axial value."
+  - "The refractive index is one number for white light; the dispersion of water is not given.  A theory in
+    which the coefficient depends on the wavelength of the light in the moving water (Lorentz's term
+    -(lambda/n) dn/dlambda) has no input here to compute it from."
+  - "The laboratory's own motion through any medium is ignored."
+status_quo_note: >
+  Special relativity: the speeds add as (c/n + w)/(1 + w/(n c)), so x = 1 - 1/n^2 = 0.438 to eight digits at
+  these speeds; the three series give 0.438, 0.434, 0.425 with a common error of 0.02.  Fresnel's partly
+  dragged ether gives the same number by construction.  A fully carried ether (x = 1) fails by 28 standard
+  errors and an unaffected one (x = 0) by 22.
