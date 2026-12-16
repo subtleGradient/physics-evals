@@ -30,8 +30,8 @@ Things to know when reading the files:
   `[ ]` = interpolated or from a series formula, `( )` = theoretical.
 - The header of the Hg I line table calls its wavelength column `obs_wl_vac(nm)`. For the line used here the value
   is the wavelength in standard air: the same row gives the level energies 0 and 4.8864946 eV, and h c over that
-  difference is 253.7283 nm, 0.030 % longer than the tabulated 253.6521 nm. (Our reading: the table starts at 50 nm, where wavelengths are given in vacuum, and the header is labelled for its
-  first rows. The eval that uses the line states the wavelength as an air wavelength and says what the difference costs.)
+  difference is 253.7283 nm, 0.030 % longer than the tabulated 253.6521 nm. The HTML output beside the CSV says so above the table: "λ in: vacuum below 200 nm, air between 200 and 2000 nm,
+  vacuum above 2000 nm"; the CSV header is labelled for its first rows.
 
 The other tables of the folder (H I, He I, Ne I, Cd I, Hg II; levels and lines) are not vendored: no eval uses them
 (see `docs/session3/pk-atomic2b.md` for why).
