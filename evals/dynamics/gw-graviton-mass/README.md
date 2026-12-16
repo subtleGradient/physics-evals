@@ -80,3 +80,11 @@ a dispersive medium, not a calibrated ranking today.
 - Generation of the waves is assumed to be general-relativistic; only propagation is tested.
 - No handle for the null; seven off-grid powers are asked instead.
 - Shares its catalogue with lorentz/gw-polarization (different information in the same signals).
+
+## Order of events
+
+eval.yaml, build.py and the data file were written first. The status quo's answer (zero) was then run
+once against them (PASS, χ² = 1.06) before the eval was committed; this README was written after that
+run, and nothing in eval.yaml, build.py or the data file was changed after it. The commit message of
+the red commit (fb93036) says "no file of the eval was changed after that run"; that is true of those
+three files and not of this README.
