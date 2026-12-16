@@ -1,6 +1,6 @@
 # HEPData tables on jets and gluons (colour factors, jet rates, the coupling from jets)
 
-Sixteen files copied byte for byte from the owner's upload `~/Uploads/03_hepdata-gluons-jets-alphas/`
+Eighteen files copied byte for byte from the owner's upload `~/Uploads/03_hepdata-gluons-jets-alphas/`
 (one folder per INSPIRE record, tables in HEPData's JSON layout, plus `record.json` with the abstract).
 Nothing was typed by hand and nothing is from memory; journal references are the ones printed in each
 `record.json`. The sha256 of every file is in the eval.yaml that uses it.
@@ -23,6 +23,8 @@ Nothing was typed by hand and nothing is from memory; journal references are the
 | `ins736199_zeus_2007_Table-9.json` | `ins736199_ZEUS_2007_…/009_Table-9.json` | α_s against jet E_T, six points 8.9 to 41.2 GeV ("Data from T 4,F 4") | particle/alpha-s-jets |
 | `ins403254_delphi_1996_Table-1.json` | `ins403254_DELPHI_1996_…/001_Table-1.json` | α_s at 91.2 GeV ("Data from P 29 (C=PREPRINT)") | particle/alpha-s-jets |
 | `ins1332746_cms_2015_Table-5.json` | `ins1332746_CMS_2015_…/005_Table-5.json` | α_s(Q) in seven ranges of the three-jet mass, Q from 361.6 to 1402.7 GeV ("Data from Table 4") | particle/alpha-s-jets |
+| `ins315954_l3_1991_Table-1.json` | `ins315954_L3_1991_…/001_Table-1.json` | means of x2, x3 and |x2 − x3|/x1 of three-jet events in six ranges of M23²/s ("Data from T 3") | particle/three-jet-energy-sharing |
+| `ins315954_l3_1991_record.json` | `ins315954_L3_1991_…/record.json` | the record, with the abstract ("An alternative model with scalar gluons fails to describe the data") | particle/three-jet-energy-sharing (not for numbers) |
 
 Notes for whoever re-reads these.
 
@@ -42,6 +44,10 @@ Notes for whoever re-reads these.
 - **ARGUS 1987 (ins248655), not vendored.** α_s = 0.225 with "SQRT(S) = 5.0 GeV" and Λ = 0.115 GeV in
   the same row. A two-loop coupling with that Λ is 0.225 near 1.5 GeV, not at 5 GeV, so the energy field
   is not the scale of the coupling, and the record states no other.
+- **L3 1991.** The column headers name the jets P=3, 4, 5; the table comment says "Jets are ordered
+  according their energy: E1 > E2 > E3". The eval reads P=4 and P=5 as jets 2 and 3 (the printed means
+  of x2 and x3 add up to 2 − x1 for x1 = 1 − M23²/s, which confirms it). The last range is printed
+  "> 0.25". The record does not say at what level (detector, hadron, parton) the numbers are.
 - **Units.** JADE, OPAL 1991 and L3 print percent; OPAL 1990 prints fractions.
 - **Not vendored, and why.** The OPAL 1991 record ins317142 (three-jet energy fractions and the
   Ellis-Karliner angle, the gluon-spin measurement) has the points but not the event selection; three of

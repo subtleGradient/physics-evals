@@ -1,0 +1,66 @@
+id: particle/three-jet-energy-sharing
+title: How three jets share the energy in Z decays, the measurement of the gluon's spin (L3 1991)
+question: >
+  A Z boson decays into three jets.  Order them by energy and call their energies, in units of half the
+  Z mass, x1 > x2 > x3.  For events in which the two less energetic jets have a given invariant mass,
+  how unequally do those two share their energy: what is the mean of |x2 - x3| / x1 in each of six
+  ranges of that mass?
+observable: collider.three_jet_energy_sharing
+inputs:
+  sqrt_s_gev: centre-of-mass energy, GeV (the Z resonance)
+  y23_lo: lower edges of the ranges of y23 = M23^2 / s, the invariant mass squared of jets 2 and 3 over the squared collision energy (array)
+  y23_hi: upper edges (array); the last range is open in the table and is closed here at 1/3, the kinematic limit for three massless jets
+outputs:
+  mean_abs_cos_ek:
+    unit: "1"
+    meaning: mean of |x2 - x3| / x1 over the three-jet events of each range (the cosine of the Ellis-Karliner angle), jets ordered by energy
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published errors ("statistical and systematic uncertainties"), uncorrelated between the six ranges.
+    The record gives no correlation; a systematic error common to the ranges would make this too strict
+    for a theory that is off by a common shift (see theory_laden).
+holdout_fraction: 0.0
+split_note: six numbers from one table; nothing is held out and nothing may be fitted to them
+probes:
+  jitter: {inputs: [y23_lo, y23_hi], rel: 0.001, cases: 1}
+data:
+  - path: data/hepdata-qcd-jets/ins315954_l3_1991_Table-1.json
+    sha256: b896c21306abf2dc3d1c00c2eee6533f4a9b1a4c90e08a2f25531ac2d467835f
+    source: HEPData record ins315954, Table 1 (doi:10.17182/hepdata.38291.v1/t1), "Data from T 3"
+    cite: "L3 Collaboration, A test of QCD based on 3-jet events from Z0 decays, Phys. Lett. B 263 (1991) 551 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins315954_l3_1991_record.json
+    sha256: 5b5f948c8c41afe2945dc1c3383db46ddec78c6e47089aff6c48e8fc764b6618
+    source: HEPData record ins315954, record.json (the abstract; not used for numbers)
+    cite: same publication
+theory_laden:
+  - "Level of correction unknown.  The record says only that jets are ordered by energy and that the errors
+    include statistical and systematic uncertainties.  It does not say whether the means are corrected for
+    detector resolution, for initial-state radiation or for the turning of partons into hadrons, nor which
+    jet algorithm and resolution define a three-jet event (the lowest range starts at y23 = 0.02, which
+    suggests a resolution cut there).  The paper is not on this machine.  A parton-level calculation is
+    compared with these numbers at its own risk; this is the main weakness of the eval."
+  - "Why the unknown jet resolution matters less here than elsewhere: for three massless partons the pair of
+    jets 2 and 3 has the smallest invariant mass of the three pairs, so a range of y23 above the resolution
+    cut contains every three-parton configuration with that y23, whatever the cut was."
+  - "Jet energies.  Experiments of that period computed x1, x2, x3 from the angles between the jets,
+    assuming massless jets (from memory; the record does not say).  The inputs are stated in that language."
+  - "Redundant columns.  The table also gives the mean of x2 and of x3 in each range.  For massless jets
+    x2 + x3 = 2 - x1 with x1 = 1 - y23, so they carry the same information as the scored column; they are
+    in the case's meta and are not scored, because they come from the same events."
+  - "Error model.  Published errors, uncorrelated between ranges.  A common systematic error, if there is
+    one, is not known and is not modelled; the alternative treatment cannot be offered without the paper."
+  - "Who is favoured by this eval existing: quantum chromodynamics and every theory with a spin-1 gluon.
+    The abstract in the record says that second-order QCD reproduces the data and that a model with scalar
+    gluons fails, and the author had read it.  Rows other than the status quo whose pass was foreseeable
+    are named under selected_for."
+selected_for: [standard-model, abelian-gluon-model]
+status_quo_note: >
+  Lowest order: the distribution of a quark, an antiquark and a vector gluon in x1, x2 is
+  (x_q^2 + x_qbar^2) / ((1 - x_q)(1 - x_qbar)), summed over which jet is the gluon.  The coupling and the
+  colour factor cancel in a mean, so the answer has no free number.  The next order and hadronisation
+  are not computed.
+year: 1991
+sectors: [particle]
