@@ -333,7 +333,8 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                             result["probes"]["fit"] = fit
                     except (TheoryError, TimeoutError) as error:
                         result["probes"]["error"] = str(error)[:300]
-                    if process_factory is None:
+                    if process_factory is None and result["probes"].get("deterministic") is not False:
+                        # (a nondeterministic theory changes its answers with or without its prose)
                         stripped = probe_stripped_source(manifest, evaluation, answers, sandbox=sandbox)
                         if stripped:
                             result["probes"]["stripped_source"] = stripped
