@@ -22,6 +22,8 @@ scoring:
     One number.  The error scored is 0.015, the linear sum of the statistical error (0.005) and of the upper
     bound on the systematic error (0.010) that the paper itself gives as 'an upper limit to the uncertainty'
     (p.9); the quadrature sum would be 0.011.  Chosen before any theory was run.
+selftest:
+  noise: expected   # one number with sigma 0.015 on a prior 3 wide: a single blind draw passes about once in thirty runs; the expectation is used
 probes:
   jitter: {inputs: [z_min, z_max], rel: 0.01, cases: 1}
 data:

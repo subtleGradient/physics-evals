@@ -1,0 +1,33 @@
+# Numbers typed from K.-H. Chae, "Breakdown of the Newton-Einstein standard gravity at low acceleration in internal
+# dynamics of wide binary stars", arXiv:2305.04613 (ApJ 952, 128 according to the reference list of arXiv:2311.03436).
+# PDF: Uploads/02b_arxiv-modified-gravity-dark-sector/mond-aqual/test__2305.04613.pdf   (page = page of the PDF)
+source: arXiv:2305.04613
+catalogue: "El-Badry, Rix & Heintz 2021 wide binaries from Gaia EDR3/DR3; main sample 26,615 binaries within 200 pc (abstract, p.1)"
+main_sample: "< 200 pc, clean, PM rel error < 0.01"          # Table 2, p.22; the sample of the abstract
+# delta = delta_obs-newt: median orthogonal offset, in the plane (log10 g_N, log10 g), of the deprojected data from
+# the same binaries with Newtonian mock velocities.  g_N = G M_tot / r^2, g = v^2 / r (caption of Fig. 12, p.14).
+# Ratio of accelerations g_obs / g_pred = 10^(sqrt(2) delta)   (Eq. 22, p.20; caption of Table 2, p.22).
+bins:
+  - x0: -9.0                    # Table 2 header, p.22
+    log10_g_newton_m_s2: -8.91  # abstract, p.1: "at g_N ~ 10^-8.91 and 10^-10.15 m s^-2"
+    delta: 0.034                # Table 2, p.22, main sample; abstract p.1; p.19
+    delta_sigma: 0.007
+    ratio_printed: [1.12, 0.03, 0.03]   # g_obs/g_pred with +, - errors; Table 2, p.22 (not scored; check of Eq. 22)
+  - x0: -10.3
+    log10_g_newton_m_s2: -10.15
+    delta: 0.109
+    delta_sigma: 0.013
+    ratio_printed: [1.43, 0.06, 0.06]
+calibration_bin_x0: -8.0        # p.20 and caption of Fig. 19: f_multi is iterated until the median delta is zero in this bin
+external_field_m_s2: 2.26e-10   # p.17: "g_ext ~ 2.26e-10 m s^-2 or g_ext ~ 1.9 a0" (V = 232.8 km/s, R0 = 8.20 kpc, plus a vertical part g0/3)
+a0_m_s2_of_the_paper: 1.2e-10   # p.17 (not an input of the eval)
+aqual_boost_printed: 1.37       # p.17: "G' ~ 1.37 G" from the AQUAL solutions of Chae & Milgrom 2022, for separations >= 5 kau (not scored)
+# Table 2, p.22, all six rows: sample, f_multi, delta(x0=-9.0) +- , delta(x0=-10.3) +- .  Only the main sample is scored;
+# the others are subsets or stricter cuts of it and show how far the result moves with the selection.
+table2:
+  - ["< 80 pc, clean, PM rel error < 0.01",   0.43, 0.030, 0.019, 0.088, 0.034]
+  - ["< 80 pc, strict, PM rel error < 0.01",  0.41, 0.028, 0.023, 0.092, 0.036]
+  - ["< 80 pc, clean, PM rel error < 0.005",  0.39, 0.028, 0.021, 0.099, 0.034]
+  - ["< 200 pc, clean, PM rel error < 0.01",  0.65, 0.034, 0.007, 0.109, 0.013]
+  - ["< 200 pc, strict, PM rel error < 0.01", 0.61, 0.028, 0.008, 0.096, 0.014]
+  - ["< 200 pc, clean, PM rel error < 0.005", 0.55, 0.029, 0.010, 0.095, 0.018]

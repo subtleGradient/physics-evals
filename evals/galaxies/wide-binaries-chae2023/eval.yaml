@@ -1,0 +1,82 @@
+id: galaxies/wide-binaries-chae2023
+title: Orbital acceleration of wide binary stars against Newton's, in two bins of acceleration (Gaia DR3; analysis of Chae 2023) - DISPUTED, not counted
+question: >
+  Two stars orbit each other thousands of astronomical units apart, in the solar neighbourhood, where the
+  whole pair falls toward the centre of the Galaxy with a known acceleration.  Given the Newtonian
+  acceleration G M / r^2 between the stars, by what factor does the acceleration that holds the orbit
+  together exceed it?
+observable: binary.internal_acceleration_ratio
+counts: false
+counts_note: >
+  The measurement is disputed.  This analysis and galaxies/wide-binaries-banik2024 use wide binaries of the
+  same Gaia DR3 catalogue and disagree by more than ten standard errors; one survey is counted once, and here
+  neither reduction is, because choosing one would choose the verdict.
+inputs:
+  internal_newtonian_acceleration_m_s2: Newtonian acceleration G M_total / r^2 between the two stars, m/s^2 (array; the centres of the two bins)
+  external_field_m_s2: acceleration of the pair as a whole toward the Galaxy, m/s^2 (the Galactic field at the Sun as estimated by the paper, 2.26e-10)
+outputs:
+  log10_acceleration_ratio:
+    unit: dex
+    meaning: >
+      log10 of (radial acceleration binding the pair, averaged over the orientation of the pair relative to
+      the external field) / (G M_total / r^2).  0 if the internal dynamics of a small system does not depend
+      on the field it falls in.
+    prior: {kind: uniform, lo: -0.3, hi: 0.7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Two numbers with the published errors of the main sample, scored as independent (they share the
+    calibration of the multiplicity fraction; the paper gives no covariance).  The target is sqrt(2) times
+    the printed offset delta (the paper's Eq. 22 for the ratio of accelerations).
+probes:
+  jitter: {inputs: [internal_newtonian_acceleration_m_s2, external_field_m_s2], rel: 0.01, cases: 1}
+data:
+  - path: data/wide-binaries/chae2023.yaml
+    sha256: 1f72938ff14de27ebb473f9abcc0f40637b1bcbe5d8c6e1d5a00dc0ab639d50f
+    source: typed from arXiv:2305.04613, abstract (p.1), p.17, Table 2 (p.22); pages in the file
+    cite: "K.-H. Chae, arXiv:2305.04613 (2023)"
+selected_for: [mond, mond-simple-mu, newton]
+favoured: >
+  MOND and every theory with a MOND-like external-field effect: the paper was written to show the boost and
+  reports agreement with AQUAL.  Newtonian gravity and general relativity fail here by the paper's own 10
+  sigma.  The other analysis of the same stars reverses both verdicts.
+theory_laden:
+  - "DISPUTED MEASUREMENT.  Two analyses of wide binaries in the same Gaia DR3 catalogue reach opposite
+    conclusions: Chae 2023 (arXiv:2305.04613) finds the MOND-like boost and rejects Newtonian gravity at about
+    10 sigma; Banik et al. 2024 (arXiv:2311.03436) find no boost and reject MOND at 16 sigma.  Choosing one to
+    count would be choosing the verdict, so neither eval is counted (decision of the lead, before any theory
+    was run).  They are galaxies/wide-binaries-chae2023 and galaxies/wide-binaries-banik2024, side by side."
+  - "Hidden companions.  A close, unresolved third star adds mass and orbital motion.  Both analyses model a
+    population of such companions with free parameters fitted to the same velocities that test gravity, and
+    the inferred boost depends on it: Chae calibrates the fraction of multiples (0.65 for the main sample) by
+    requiring Newtonian behaviour at g_N ~ 1e-8 m/s^2; Banik et al. fit a close-binary fraction (63%) and an
+    orbit-size parameter jointly with the gravity parameter."
+  - "Velocity errors.  Banik et al. (Sec. 5.2, p.32-34) attribute Chae's signal to binaries whose scaled
+    relative velocity is poorly known: Chae cuts on the error of each star's proper motion, they cut on the
+    error of the relative velocity, which grows with separation; with that cut applied to Chae's sample the
+    median velocity 'is now almost completely flat'.  Chae's paper on this machine predates that criticism and
+    contains no reply."
+  - "Stellar masses come from a magnitude-mass relation in both analyses (different relations); the Newtonian
+    prediction scales with the mass."
+  - "Eccentricities and projection.  Only the sky-projected separation and relative velocity are measured.
+    Chae deprojects statistically with an eccentricity distribution taken from the angle between them;
+    Banik et al. forward-model the projected quantities with a free eccentricity-distribution slope."
+  - "Calibration to Newton.  The offset is zero by construction in the bin at g_N ~ 1e-8 m/s^2 (p.20), so what
+    is measured is the change of the ratio between 1e-8 and the two lower bins, not the ratio itself."
+  - "What the ratio is.  The paper compares the deprojected kinematic acceleration v^2/r of the data with that
+    of Newtonian mock data for the same binaries and reads the offset as a ratio of accelerations (Eq. 22).  A
+    theory answers with the ratio of its angle-averaged radial gravity to Newton's; for an orbit-averaged
+    kinematic quantity that identification is the paper's, and it compares with AQUAL 'for circular orbits' only."
+  - "Bin centres.  The eval passes the two accelerations of the abstract (1e-8.91 and 1e-10.15 m/s^2); the
+    bins are about 1.3 and 1.7 dex wide (p.13-14), and a theory whose boost varies across a bin is asked at
+    one point of it."
+  - "The external field is the paper's estimate (rotation speed 232.8 km/s at 8.20 kpc, plus a third of that
+    for the vertical part); the direct Gaia measurement quoted by Banik et al. (p.12) is 1.94 +- 0.13 in units
+    of 1.2e-10 m/s^2, which is consistent."
+status_quo_note: >
+  Newtonian gravity, and general relativity through the strong equivalence principle: a uniform external
+  field cancels from the relative motion, so the ratio is 1 (log10 = 0) at every acceleration; the Galactic
+  tide across a binary is of relative order 1e-5.  Against this eval that answer fails at the paper's 10 sigma.
+year: 2023
+sectors: [gravity]

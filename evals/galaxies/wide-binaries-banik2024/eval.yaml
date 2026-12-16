@@ -1,0 +1,84 @@
+id: galaxies/wide-binaries-banik2024
+title: Orbital acceleration of wide binary stars against Newton's, far inside the Galactic field (Gaia DR3; analysis of Banik et al. 2024) - DISPUTED, not counted
+question: >
+  Two stars orbit each other so far apart that their mutual Newtonian acceleration is far below the
+  acceleration with which the pair falls toward the centre of the Galaxy.  By what factor does the
+  acceleration that holds the orbit together exceed G M / r^2?
+observable: binary.internal_acceleration_ratio
+counts: false
+counts_note: >
+  The measurement is disputed.  This analysis and galaxies/wide-binaries-chae2023 use wide binaries of the
+  same Gaia DR3 catalogue and disagree by more than ten standard errors; one survey is counted once, and here
+  neither reduction is, because choosing one would choose the verdict.
+inputs:
+  internal_newtonian_acceleration_m_s2: Newtonian acceleration G M_total / r^2 between the two stars, m/s^2 (array; one value, a hundredth of the external field - see theory_laden)
+  external_field_m_s2: acceleration of the pair as a whole toward the Galaxy, m/s^2 (the paper's 1.785 x 1.2e-10)
+outputs:
+  log10_acceleration_ratio:
+    unit: dex
+    meaning: >
+      log10 of (radial acceleration binding the pair, averaged over the orientation of the pair relative to
+      the external field) / (G M_total / r^2).  0 if the internal dynamics of a small system does not depend
+      on the field it falls in.
+    prior: {kind: uniform, lo: -0.3, hi: 0.7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number.  The paper's fitted parameter alpha_grav = -0.021 +0.065 -0.045 is turned into the ratio eta
+    of accelerations with the paper's own Eq. 39, eta = (1 + 0.193 alpha_grav)^2; the error is the mean of
+    the two sides, propagated linearly.  In dex: -0.0035 +- 0.0092.
+selftest:
+  noise: expected   # one number with sigma 0.009 dex on a prior 1 dex wide: a single blind draw passes about once in twenty runs; the expectation is used
+probes:
+  jitter: {inputs: [internal_newtonian_acceleration_m_s2, external_field_m_s2], rel: 0.01, cases: 1}
+data:
+  - path: data/wide-binaries/banik2024.yaml
+    sha256: 3d5d394a2acb0627253cdd9faf63953371b5af6585efc047489bb3eda632ab5a
+    source: typed from arXiv:2311.03436v4, abstract (p.1), p.2, p.12, Table 3 (p.26), Eq. 39 and Table 4 (p.35); pages in the file
+    cite: "Banik, Pittordis, Sutherland, Famaey, Ibata, Mieske & Zhao, arXiv:2311.03436 (2024)"
+selected_for: [mond, mond-simple-mu, newton]
+favoured: >
+  Newtonian gravity and general relativity: the paper's conclusion is that they are preferred and MOND is
+  excluded at 16 sigma.  The other analysis of the same stars reverses both verdicts.
+theory_laden:
+  - "DISPUTED MEASUREMENT.  Two analyses of wide binaries in the same Gaia DR3 catalogue reach opposite
+    conclusions: Chae 2023 (arXiv:2305.04613) finds the MOND-like boost and rejects Newtonian gravity at about
+    10 sigma; Banik et al. 2024 (arXiv:2311.03436) find no boost and reject MOND at 16 sigma.  Choosing one to
+    count would be choosing the verdict, so neither eval is counted (decision of the lead, before any theory
+    was run).  They are galaxies/wide-binaries-chae2023 and galaxies/wide-binaries-banik2024, side by side."
+  - "Hidden companions.  A close, unresolved third star adds mass and orbital motion.  Both analyses model a
+    population of such companions with free parameters fitted to the same velocities that test gravity, and
+    the inferred boost depends on it: Chae calibrates the fraction of multiples (0.65 for the main sample) by
+    requiring Newtonian behaviour at g_N ~ 1e-8 m/s^2; Banik et al. fit a close-binary fraction (63%) and an
+    orbit-size parameter jointly with the gravity parameter."
+  - "Velocity errors.  Banik et al. (Sec. 5.2, p.32-34) attribute Chae's signal to binaries whose scaled
+    relative velocity is poorly known: Chae cuts on the error of each star's proper motion, they cut on the
+    error of the relative velocity, which grows with separation; with that cut applied to Chae's sample the
+    median velocity 'is now almost completely flat'.  Chae's paper on this machine predates that criticism and
+    contains no reply."
+  - "Stellar masses come from a magnitude-mass relation in both analyses (different relations); the Newtonian
+    prediction scales with the mass."
+  - "Eccentricities and projection.  Only the sky-projected separation and relative velocity are measured.
+    Chae deprojects statistically with an eccentricity distribution taken from the angle between them;
+    Banik et al. forward-model the projected quantities with a free eccentricity-distribution slope."
+  - "The scored number is a model parameter, not a binned measurement.  alpha_grav mixes the predicted
+    distributions of Newtonian gravity (0) and of one MOND model (QUMOND, simple interpolating function: 1) in a
+    forward model with six other free parameters (Table 3).  The paper's Eq. 39 relates it to the ratio eta of
+    the angle-averaged radial gravity to Newton's 'in the asymptotic regime'; the eval uses that relation,
+    with its printed normalisation 0.193, to ask every theory the same question."
+  - "The asymptotic regime is an idealisation.  The binaries have projected separations of 2 to 30 kAU, from
+    well inside to a few times the radius where the internal acceleration equals 1.2e-10 m/s^2; the paper's
+    Fig. 7 shows its MOND model saturating beyond that radius.  The eval asks at an internal acceleration of
+    one hundredth of the external field, where any theory with an external-field effect has saturated.  A
+    theory whose boost keeps growing as the internal acceleration falls (no external-field effect) is asked
+    beyond the data and its answer here overstates its failure."
+  - "Robustness as printed.  Under nine altered assumptions (Table 3) alpha_grav ranges from -0.27 to +0.15;
+    the largest, +0.149 +0.035 -0.048 with the close-binary fraction fixed at 0.3, is three standard errors above zero."
+  - "The paper says its best model 'does not fully reproduce the observations' (abstract)."
+status_quo_note: >
+  Newtonian gravity, and general relativity through the strong equivalence principle: a uniform external
+  field cancels from the relative motion, so the ratio is 1 (log10 = 0).  QUMOND with the simple
+  interpolating function: eta = 1.42 (the paper's Table 4), log10 = 0.153.
+year: 2024
+sectors: [gravity]
