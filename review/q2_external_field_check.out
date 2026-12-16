@@ -1,0 +1,8 @@
+paper nu-hat_1                                a0=1.480e-10 g_e=1.9e-10 eta=1.28 -q=0.1316 Q2=3.086e-26  sigma from (3+-3)e-27: 9.3
+paper nu-hat_1                                a0=1.480e-10 g_e=2.4e-10 eta=1.62 -q=0.1749 Q2=4.100e-26  sigma from (3+-3)e-27: 12.7
+mond row                                      a0=1.100e-10 g_e=1.9e-10 eta=1.73 -q=0.1880 Q2=2.825e-26  sigma from (3+-3)e-27: 8.4
+mond row                                      a0=1.100e-10 g_e=2.4e-10 eta=2.18 -q=0.2421 Q2=3.636e-26  sigma from (3+-3)e-27: 11.1
+fluid4d                                       a0=8.940e-11 g_e=1.9e-10 eta=2.13 -q=0.2356 Q2=2.593e-26  sigma from (3+-3)e-27: 7.6
+fluid4d                                       a0=8.940e-11 g_e=2.4e-10 eta=2.68 -q=0.2964 Q2=3.262e-26  sigma from (3+-3)e-27: 9.9
+fork a0=c^2/(2 pi R_h0), R_h0 4200 Mpc?       a0=1.104e-10 g_e=1.9e-10 eta=1.72 -q=0.1873 Q2=2.828e-26  sigma from (3+-3)e-27: 8.4
+fork a0=c^2/(2 pi R_h0), R_h0 4200 Mpc?       a0=1.104e-10 g_e=2.4e-10 eta=2.17 -q=0.2412 Q2=3.642e-26  sigma from (3+-3)e-27: 11.1
