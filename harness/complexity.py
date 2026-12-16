@@ -79,23 +79,45 @@ def description(manifest):
     # What is borrowed: the files the manifest lists; failing that, the files the row's own source names in its
     # borrow("lender", "modules/x.py") calls; failing that, everything the lender runs.  (A row that declares a lender
     # by bare name and calls two of its modules is charged for the two, as a row that lists the two is.)
-    called = {}
     pattern = r"""borrow\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]"""
-    for lender, relative in re.findall(pattern, "\n".join(own)):
-        called.setdefault(lender, set()).add(relative)
-    for other in manifest.get("borrows", []):
-        try:
-            entries = borrowed_files(manifest, other)
-            if not (manifest.get("_borrowed_files") or {}).get(other) and called.get(other):
-                lender_directory = paths.THEORIES / other
-                narrowed = [lender_directory / relative for relative in sorted(called[other]) if (lender_directory / relative).is_file()]
-                entries = narrowed or entries
-        except Exception:
-            continue
-        for entry in entries:
-            for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-                if path.is_file() and "__pycache__" not in path.parts:
-                    take(path, borrowed)
+
+    def gather(called):
+        texts, heavy = [], 0.0
+        for other in manifest.get("borrows", []):
+            try:
+                entries = borrowed_files(manifest, other)
+                if not (manifest.get("_borrowed_files") or {}).get(other) and called.get(other):
+                    lender_directory = paths.THEORIES / other
+                    narrowed = [lender_directory / relative for relative in sorted(called[other]) if (lender_directory / relative).is_file()]
+                    entries = narrowed or entries
+            except Exception:
+                continue
+            for entry in entries:
+                for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
+                    if path.is_file() and "__pycache__" not in path.parts:
+                        data = path.read_bytes()
+                        if metadata.SOURCE_EXTENSIONS.get(path.suffix) is None:
+                            heavy += 8.0 * len(gzip.compress(data, 9))
+                        else:
+                            texts.append(canonical_source(path, data))
+        return texts, heavy
+
+    def calls(texts):
+        found = {}
+        for lender, relative in re.findall(pattern, "\n".join(texts)):
+            found.setdefault(lender, set()).add(relative)
+        return found
+
+    # A borrowed module may itself call borrow() on a third row (a variant of a variant): follow the calls to a fixed
+    # point, so that the chain is charged for the files it runs and not for everything its lenders could run.
+    called = calls(own)
+    for _ in range(4):
+        borrowed, heavy = gather(called)
+        wider = calls(own + borrowed)
+        if wider == called:
+            break
+        called = wider
+    opaque += heavy
     used = set()
     for text in own + borrowed:
         for name, files in SDK_PHYSICS.items():
