@@ -30,4 +30,18 @@ moves the field of one device, to which a plateau does not respond and a classic
 
 **Theory-laden.** See `theory_laden` in [eval.yaml](eval.yaml).
 
-**Scores.** None yet: this is the red commit. No theory answers `hall.plateau_resistance_difference`.
+**Scores (2026-12-15, own run without the board).**
+
+| theory | answer | verdict | why |
+|---|---|---|---|
+| status-quo | 0 | PASS, 0.5 σ | the Hall conductance of filled bands is their Chern number times e²/h (Thouless et al., adopted as a postulate and named); the [module](../../../theories/status-quo/modules/quantum_hall.py) computes that integer for a square lattice (a parabolic band) and for a honeycomb lattice (graphene) and finds 2 on the first step of both. Responds to the handle with 0.999 per unit logarithm; does not respond to the field |
+| classical-carrier-hall (historical) | −0.32 | FAIL | the field over the carrier density, as for classical carriers (J. J. Thomson 1906, Art. 127): 9.5 T against 14 T at equal density. Flagged implied: the application to an electron sheet is ours |
+| every other row | not answered | | |
+
+The status quo's cell is a postulate evaluated, not a derivation of the plateau: that the integer survives disorder and
+interactions is Laughlin's and Thouless's argument, which the module does not reproduce. What is computed is that two
+different wave equations give the same integer.
+
+Re-read: the typed numbers were checked against the PDF by the reviewer (audit-evals-a), who also accepted the year
+(2011, from the paper's reference list), the handle, and the normalisation to the second device's resistance in place of
+R_K/2 (the two differ by 10⁻¹⁰ of 10⁻¹⁰).
