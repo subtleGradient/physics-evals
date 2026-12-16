@@ -224,4 +224,6 @@ status_quo_note: >
   full answer is a calculation of the electronic structure of the liquid or crystal, which this repository
   does not have.  The status quo answers with the unchanged-atom approximation and says so.
 year: 1969
+discovered: 1880
+discovered_note: "L. Lorenz compared the refraction of liquids with that of their vapours; liquefied gases by Liveing and Dewar 1892; for condensed argon, krypton and xenon I know no measurement before the 1960s, which would be the era 1930-1974 (from memory)"
 sectors: [electromagnetism]

@@ -77,4 +77,6 @@ status_quo_note: >
   the line it rises faster than any short series.  The status quo here fits resonance terms to the known table
   and continues them; it does not compute the oscillator strengths of krypton or hydrogen from first principles.
 year: 1976
+discovered: 1865
+discovered_note: "Ketteler, the dispersion of gases (hydrogen among them) with an interference refractometer; Mascart 1877; krypton by C. and M. Cuthbertson 1910, the next era (from memory)"
 sectors: [electromagnetism]

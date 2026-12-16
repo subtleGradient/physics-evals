@@ -82,4 +82,6 @@ status_quo_note: >
   Lorentz-Lorenz relation, at this density n - 1 = N alpha / (2 epsilon_0) to a part in 10^5) turns it into an
   index.  Two sectors in one calculation, with no measured input but the constants and the number density.
 year: 1976
+discovered: 1896
+discovered_note: "Rayleigh, the refractivity of helium in visible light, a year after Ramsay isolated the gas; its dispersion by C. and M. Cuthbertson 1910, the next era (from memory)"
 sectors: [quantum, electromagnetism]

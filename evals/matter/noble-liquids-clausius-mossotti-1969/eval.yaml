@@ -143,4 +143,6 @@ status_quo_note: >
   fields).  With the polarizability of the atom unchanged by condensation, (n^2 - 1) / (n^2 + 2) is proportional
   to the number density.  That the polarizability is unchanged is an approximation, and the measurement tests it.
 year: 1969
+discovered: 1880
+discovered_note: "L. Lorenz compared the refraction of liquids with that of their vapours through the density; liquefied gases by Liveing and Dewar 1892; for liquid argon, krypton and xenon I know no measurement before the 1960s, which would be the era 1930-1974 (from memory)"
 sectors: [electromagnetism]
