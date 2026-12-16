@@ -1,0 +1,17 @@
+name: asymmetric-tensor-fork
+version: "0.1"
+kind: continuum
+summary: >
+  Claude's fork of Binyamin's Asymmetric Metric-Tensor model (theories/asymmetric-tensor, the
+  frozen extraction pinned to commit 1e07bee).  Keeps the asymmetric tensor with its two readings
+  of the static metric, the yield acceleration a0 = c^2 / (2 pi R_h0) tied to the Hubble radius
+  and the refractive-index picture of lensing; changes the smallest thing that repairs each
+  failing cell.  Every change is a row of README.md (what was changed, why it keeps the core,
+  what it cost).  Where no honest reading repairs a cell the fork abstains instead of answering
+  wrongly.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
+  - theories/asymmetric-tensor (the frozen extraction this fork starts from)

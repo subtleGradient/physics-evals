@@ -1,0 +1,6 @@
+a0 = 1.1036e-10 m/s^2 (c^2 / 2 pi R_h0, R_h0 = 4200.4 Mpc); 104 dev galaxies
+abrupt, pointwise (original, local reading)                            median chi2/n =  1.878   pooled chi2/dof =   6.823
+quadrature, nu = sqrt(1 + 1/y)                                         median chi2/n =  1.718   pooled chi2/dof =   4.714
+simple, nu = 1/2 + sqrt(1/4 + 1/y)                                     median chi2/n =  1.987   pooled chi2/dof =   4.849
+standard, nu = sqrt((1 + sqrt(1 + 4/y^2)) / 2)                         median chi2/n =  1.734   pooled chi2/dof =   4.684
+exponential, nu = 1/(1 - exp(-sqrt(y)))  (McGaugh et al. 2016)         median chi2/n =  1.913   pooled chi2/dof =   4.699

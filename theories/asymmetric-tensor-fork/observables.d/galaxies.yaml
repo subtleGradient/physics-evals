@@ -1,0 +1,52 @@
+# Galactic sector of the fork.  What changed against theories/asymmetric-tensor: one smooth law
+# g = nu(g_N / a0) g_N joins the text's two zones (Newtonian, plug flow v^4 = a0 G M); it is applied
+# point by point; lensing uses the refractive index of the potential of that same pull.  a0 is the
+# model's own c^2 / (2 pi R_h0 (1 + z)) (R_h0_mpc in _shared.yaml); nothing is fitted per galaxy.
+constants: [c, pc, GM_sun]
+charges:
+  - bits: 2
+    reason: >
+      the parameter-free interpolation nu(y) = sqrt((1 + sqrt(1 + 4/y^2))/2) was selected among four
+      candidate forms on the dev split of galaxies/sparc-rotation-curves (derivations/choose_interpolation.out)
+observables:
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "fork: g^4 = g_N^2 (g^2 + a0^2) at each radius, whose limits are the text's two zones"
+      - "original statement: Preprint Sect. 11.6 step 7, a0 = c^2/(2 pi R_h0), Newtonian inside r_t = sqrt(G M_bar/a0), plug flow v^4 = a0 G M_bar outside"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
+    note: >
+      The text calls the matching of the two zones a constitutive model whose derivation is open (Preprint
+      L1717) and prints no interpolating function; the fork supplies one with no new number.  Calibration data
+      are ignored (fitted 0), as in the original.
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "fork: g = nu(g_bar / a0) g_bar, the same law"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1355-L1394
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "fork: the same law at the outermost measured radius; far outside an isolated mass it tends to the text's v^4 = a0(z) G M_bar"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "fork: the refractive index n = 1 + 2|Phi|/c^2 of the potential of the same pull g, thin-lens projection of a spherical lens (sdk/python/pe_lensing.py)"
+      - "original: Preprint Sect. 11.6 step 9, a second cylindrical index n_cyl with a shear ring at R_max = v/H0"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
+    note: >
+      Keeps the text's picture that light is bent by the gradient of a refractive index, and the text's own
+      isotropic index n_iso = 1 + 2 G M/(r c^2) for the Newtonian zone; drops the second, cylindrical index
+      whose divergent ring at R_max the original needed, in favour of the one index of the potential that
+      moves matter.
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    from:
+      - "unchanged: n_iso = (1 - 2 G M_bar/(r c^2))^-1 gives the deflection 4 G M/(b c^2); no anomalous term for dispersion-supported systems"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1760
