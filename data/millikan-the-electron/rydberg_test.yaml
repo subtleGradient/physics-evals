@@ -1,0 +1,26 @@
+# Typed from R. A. Millikan, The Electron (University of Chicago Press; first published August 1917, second edition),
+# chapter IX, printed p. 214.  File: Uploads/19_gutenberg-history-of-physics-books/Millikan_The-electron-its-isolation-and-measurement-an_pg73297.htm
+# (see PROVENANCE.md).  The numbers are in the data-tex attributes of the formula images, lines 9730-9750 of the .htm file.
+rydberg_frequency_hydrogen_hz:
+  value: 3.2888e+15
+  printed: "3.2888 \\times 10^{15}"
+  said_of_it: "The constant of the Balmer series in hydrogen, that is, the value of N in equation (34), is known with the great precision attained in all wave-length determinations"
+electron_charge_esu:
+  value: 4.774e-10
+  printed: "4,774 \\times 10^{-10}"        # a comma for the decimal point in the transcription; 4.774 is the value given throughout the book
+  relative_error: [1, 1000]                 # "in 1917 I redetermined e with an estimated accuracy of one part in 1,000"
+planck_constant_erg_s:
+  duane_x_ray:
+    value: 6.555e-27
+    relative_error: [1, 700]                # "The value found by Duane's X-ray method, which is thought to yield a result correct to one part in 700"
+  millikan_photoelectric_sodium:
+    value: 6.56e-27
+    relative_error: [1, 200]                # "with an error, in the case of sodium, of no more than one-half of 1 per cent"
+    note: not used as the input (the less precise of the two); recorded
+charge_to_mass_emu_per_g:
+  value: 1.767e+7
+  relative_error: [1, 1000]                 # "Bucherer's value of e/m (1.767 x 10^7), which is probably correct to 0.1 per cent"
+millikan_computed:
+  printed: "N = 3.280 \\times 10^{7}"      # the exponent is a misprint for 15 in the transcription; "which agrees within a fourth of 1 per cent with the observed value"
+  value_hz: 3.280e+15
+  note: not scored; Millikan's own evaluation of equation (38), N = 2 pi^2 e^5 / (h^3 (e/m))

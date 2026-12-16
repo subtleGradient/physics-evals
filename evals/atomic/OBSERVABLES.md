@@ -18,3 +18,9 @@ Conventions:
 - The `constants.*` observables ask for a number that the harness also hands out as a measured constant. Their evals
   list `forbidden_constants`: a theory that implements the observable and consumes any of them is refused as
   circular (harness/run.py); a theory that takes the constant as an input does not implement the observable.
+
+Added with the history-of-physics evals:
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `atom.rydberg_frequency` | `electron_charge_esu`, `charge_to_mass_emu_per_g`, `planck_constant_erg_s` (as measured without spectroscopy; Gaussian and electromagnetic units as printed in 1917) | `rydberg_frequency_hz`: N, where the lines of atomic hydrogen have frequency N (1/n1² − 1/n2²) | atomic/rydberg-from-e-m-h-1917 |
