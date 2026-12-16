@@ -1,0 +1,45 @@
+# Written by data/lhapdf-moments/reduce.py; do not edit.  Method and definitions in that file.
+q_momentum_gev: 2.0
+q_sea_gev: 7.348469
+x_range_sea: [0.015, 0.35]
+sets:
+  CT18NNLO:
+    reference: "arXiv:1908.11394 (temporary)"
+    members: 59
+    error_type: hessian
+    confidence_level_percent: 90
+    sha256_member_0000: ed6801f28d2fa7b66ca29364df8125e57b473bebdc9b3f557c0c4cb886cc1501
+    quark_momentum: {central: 0.586689, sigma: 0.008184}
+    gluon_momentum: {central: 0.413412, sigma: 0.008184}
+    sea_asymmetry: {central: 0.069880, sigma: 0.017908}
+    momentum_sum_quarks_plus_gluon: 1.000101
+  MSHT20nnlo_as118:
+    reference: "arXiv:2012.04684"
+    members: 65
+    error_type: hessian
+    confidence_level_percent: 68
+    sha256_member_0000: a88afae138b2ff94392383fecf5e6b5067d44ce6c00acda276a8cee292e047d6
+    quark_momentum: {central: 0.592203, sigma: 0.007473}
+    gluon_momentum: {central: 0.408009, sigma: 0.007502}
+    sea_asymmetry: {central: 0.087621, sigma: 0.012314}
+    momentum_sum_quarks_plus_gluon: 1.000212
+  NNPDF40_nnlo_as_01180:
+    reference: "arXiv:2109.02653"
+    members: 101
+    error_type: replicas
+    confidence_level_percent: 68
+    sha256_member_0000: a9b9ba0eae0e9fd279ca7609b2c17f1750005b4801c2f076bd250da623092023
+    quark_momentum: {central: 0.600540, sigma: 0.002614}
+    gluon_momentum: {central: 0.399464, sigma: 0.002614}
+    sea_asymmetry: {central: 0.103210, sigma: 0.014603}
+    momentum_sum_quarks_plus_gluon: 1.000004
+  PDF4LHC21_40:
+    reference: "arXiv:2203.xxxxxx"
+    members: 41
+    error_type: symmhessian
+    confidence_level_percent: 68
+    sha256_member_0000: 045fef13376a6fa147c0a8c3a785f3e7418e9e6fa15957cf7008799b2a375e55
+    quark_momentum: {central: 0.592349, sigma: 0.009129}
+    gluon_momentum: {central: 0.409922, sigma: 0.007047}
+    sea_asymmetry: {central: 0.082048, sigma: 0.015731}
+    momentum_sum_quarks_plus_gluon: 1.002271
