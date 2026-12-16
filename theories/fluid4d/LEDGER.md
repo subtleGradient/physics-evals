@@ -206,3 +206,11 @@ prediction is withdrawn: the model now says nothing about the Tully–Fisher zer
 
 Three of eighteen expectations were wrong in the verdict (Leggett and Munich were TENSION, not FAIL; the
 double slit was TENSION, not PASS), none in the direction.
+
+## Late entry (20:40 PST, by the lead; the row's builder had finished)
+
+dynamics/solar-system-quadrupole arrived at 20:14 PST. Expected before running, by the ledger's own reasoning for
+wide binaries (gravity alone after P6 was removed; a uniform external field does nothing to internal dynamics):
+zero, the status quo's answer, borrowed; PASS at the 1 sigma of the published value (3 +- 3)e-27 s^-2. With P6,
+version 0.4 would have answered as `mond` does and failed by 8 sigma. Nothing else about the row was changed.
+

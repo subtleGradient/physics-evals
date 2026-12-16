@@ -19,7 +19,7 @@ from pe_theory import borrow, observable
 import inflation
 
 borrow("status-quo", "modules/gravity.py")
-borrow("status-quo", "modules/modified_gravity_tests.py", only=["gravity.graviton_mass", "binary.gravity_boost"])
+borrow("status-quo", "modules/modified_gravity_tests.py", only=["gravity.graviton_mass", "binary.gravity_boost", "orbit.external_field_quadrupole"])
 
 PLANCK_PIVOT_PER_MPC = 0.05       # the scale at which the amplitude in the manifest is quoted (Planck's pivot)
 
