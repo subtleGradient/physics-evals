@@ -21,6 +21,8 @@ Departures from the manuscripts, in one list (details and costs in the table bel
   fork's BAO cells equal theirs.
 - **An inference that fails**: the static law implies a background temperature T(z) = T0. The manuscripts do not
   say so; the fork does, and takes the failure (53σ), as `tired-light` does.
+- **Kept, and failing off the board**: a0(z) = a0/(1+z). The registered test PR-002 (KMOS3D Tully–Fisher evolution,
+  registered by the lead, not by the author) fails for the original and the fork inherits it.
 - **Dropped**: α_s = m_e c²/E as the strong coupling; the scalar mass v/2 drawn from λ_EW = 1/8.
 - **Withdrawn after the independent review** (in the history, not in the code): a level formula with Dirac's
   assignment k = j + ½ (those answers were `dirac`'s, not the fork's); a postulate that gave T(z) = T0(1 + z) from
@@ -68,6 +70,7 @@ a pass.
 | F4 | atom | **changed**: the author's reduced-mass factor (printed for helium) multiplies every binding energy. Both printed one-electron formulas are **kept**; the helium closure is **kept** and also evaluated at other Z. | The printed one-electron numbers are infinite-nuclear-mass values. | Nothing. Every atomic cell still FAILS the strict verdict: these are Bohr's levels. | hydrogen levels FAIL 31% → FAIL 47%; one-electron ions FAIL 41% → FAIL 50%; two-electron ions no answer → FAIL 48% |
 | F5 | electron anomaly | **kept**, α/2π (Schwinger's first-order term, asserted in the manuscripts), now with a stated uncertainty (α/π)². | It is a first-order statement; saying so is more honest than silence about the other digits. | None. It is **not a pass**: the strict verdict is FAIL at 2.6 × 10⁶ σ, and the stated uncertainty covers the miss only by declining to predict 72% of the measured bits. | FAIL 33% → FAIL 33% |
 | F6 | BAO distances | **changed**: D_M = r_true, the transverse distance that the manuscript's own D_V implies, in place of the listed D_M = r_opt. d_L = (1+z) r_opt, D_H = K/(1+z), H = (c/K)(1+z) and the fitted K are **kept**. | The listed D_M, D_H and D_V are not mutually consistent; rays are radial and straight in an index centred on the observer. | 2 bits charged: the BAO distances are now the same functions as `rh-ct`'s and `tired-light`'s, the cells equal theirs, and I knew their score. The same argument applied to supernovae would give d_L = (1+z) K ln(1+z), which fits worse; I did not apply it, so BAO and supernovae are still not one geometry. | DESI DR2 FAIL 65% (25σ) → FAIL 91% (11.5σ); SDSS FAIL 79% → TENSION 91% |
+| — | epoch dependence of a0 | **kept**: a0(z) = a0/(1+z) ([P#L1670-L1677](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677)), used for the Tully–Fisher relation and for lensing at the lens redshift. | It is the author's printed formula (three places in Sec. 11.6) and it is the fork's only distinctive prediction: with a constant a0 the galaxy sector is MOND's with a computed a0 and nothing else. I did not know of the record in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md) when I made the fork, and the final run was committed with the factor in. | **The fork inherits a decisive failure.** PR-002 in that record: the Tully–Fisher zero point at fixed speed should rise by +0.28 dex at z = 0.9 and +0.52 dex at z = 2.3; KMOS3D (Übler et al. 2017) measures −0.44 and −0.27, the opposite sign, 0.6 to 0.8 dex away, four times the registered tolerance. The prediction was extracted and registered by the lead (Claude, auditing for the repository owner), not by the model's author, who has not confirmed it. The same factor costs 4.5% in speed at the lenses' redshift of 0.2. By the fork's own rule (repair or drop what fails by many σ) the factor belongs with the dropped claims; a next version should drop it and say that the choice was made after seeing these data. | not an eval on the board; FAIL as registered, for the original and for the fork alike |
 | — | background temperature | **inference, stated as one**: a static homogeneous medium has T(z) = T0. | The manuscripts are silent. A static law that is kept should own its best-known consequence. | A failure. | no answer → FAIL 46% (53σ), the same as `tired-light` |
 | — | strong coupling | **dropped**: α_s = m_e c²/E ([C#L1863-L1867](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)). | Falls as 1/E where the data fall as 1/ln E; closeness −21%. The model has no colour charge and no scale near 0.2 GeV to repair it with. | The cell goes out of scope. | FAIL −21% → no answer |
 | — | Higgs mass | **dropped**: v/2 from the asserted λ_EW = 1/8 ([C#L3817-L3821](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)). | 1.7% low, 18σ; the value 1/8 is asserted and nothing in the fork would correct it. | The cell goes out of scope (the original had 61% closeness there; the fork gives that up). | FAIL 61% → no answer |
@@ -183,7 +186,8 @@ the model's strongest card and the fork keeps it whole. Two caveats, both declar
 asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed
 by data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10
 bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so. What the fork adds over
-`mond` on the board is therefore one thing: a0 is not a free number.
+`mond` on the board is therefore one thing: a0 is not a free number. What it adds off the board, the fall of a0
+with redshift, fails (PR-002, below).
 
 ## What fails, and what is not resolved
 
@@ -195,9 +199,14 @@ bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are dra
 - **K5 against F2.** The fork postulates Einstein's equations for the symmetric part and keeps a static
   exponential potential for cosmology. I have not shown that the second is a solution of the first with any
   source, and I do not believe it is. The two are held side by side, not unified.
+- **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
+  inherits the outcome of PR-002 in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md): against the published KMOS3D
+  Tully–Fisher evolution the predicted shift has the wrong sign and is off by 0.6 to 0.8 dex (FAIL as
+  registered; registered by the lead, not by the model's author). It is not an eval on the board, so no cell
+  shows it. I kept the factor because it is the author's printed formula and the fork's only distinctive
+  prediction against `mond`, and because I had not read that record; it should be dropped in a next version.
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
-  it follows and no account of how it sits inside F2. The epoch dependence a0(z) = a0/(1+z) is kept and is not
-  tested by any eval here.
+  it follows and no account of how it sits inside F2.
 - **Weak lensing out of sample** (three reductions of the KiDS-1000 lenses by Mistele et al., none counted: the
   counted `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same lenses, a marginal PASS). The
   shape of the law holds to 1 Mpc; the zero point is low by 15% in speed (`mond`: 9–10%), which is 2.8 to 2.9
