@@ -1,0 +1,44 @@
+name: lib-rebound
+version: "0.1"
+kind: engineering
+libraries: [rebound]
+summary: >
+  REBOUND 5.2.2 (the N-body integrator of Rein and Liu, IAS15 integrator) with REBOUNDx 5.1.0 (Tamayo et al.,
+  its library of additional forces, here the first post-Newtonian corrections 'gr' and 'gr_full'), as they
+  install from PyPI.  Used by planetary dynamicists for the stability of the solar system and of exoplanet
+  systems.  Asked the orbit questions of the mechanics, gravity and dynamics packs by setting up the system
+  and integrating it: Kepler's third law, Newton's Moon test, the perihelion of Mercury, the periastron of the
+  double pulsar.  An adapter without laws of motion of its own.  Not a theory: general relativity to first
+  post-Newtonian order as shipped to the people who integrate orbits.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+invokes: []
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/orbits.py
+    from: ["REBOUNDx force 'gr' (first post-Newtonian correction for one dominant mass)", "REBOUND IAS15 integration over 2000 orbits", "slope of the osculating longitude of pericentre"]
+    note: the central mass is never computed; units are chosen so that the code's own period equals the given one
+  binary.post_keplerian:
+    status: derived
+    module: modules/orbits.py
+    from: ["REBOUNDx force 'gr_full' (first post-Newtonian equations of motion for all bodies)", "REBOUND IAS15 integration over 2000 orbits"]
+    note: the periastron advance only, with the two masses in the ratio given; abstains on the Einstein delay and the Shapiro range (an N-body code has no clock and no signal)
+  binary.orbital_decay:
+    status: derived
+    module: modules/orbits.py
+    note: abstains (no radiation reaction in the code)
+  orbit.distances_from_periods:
+    status: derived
+    module: modules/orbits.py
+    from: ["REBOUND's initial conditions from a period (Kepler's third law as the code holds it)", "integration of the test bodies for one turn of the slowest"]
+    note: mean distance along the integrated orbit
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/orbits.py
+    from: ["REBOUND IAS15: a test body released from rest at the surface, followed for one second, in units fixed by the satellite's orbit"]
+references:
+  - "H. Rein and S.-F. Liu, REBOUND: an open-source multi-purpose N-body code for collisional dynamics, Astron. Astrophys. 537, A128 (2012) (cited from the package's documentation)"
+  - "H. Rein and D. S. Spiegel, IAS15, Mon. Not. R. Astron. Soc. 446, 1424 (2015) (cited from the package's documentation)"
+  - "D. Tamayo, H. Rein, P. Shi and D. M. Hernandez, REBOUNDx, Mon. Not. R. Astron. Soc. 491, 2885 (2020) (cited from the package's documentation)"
