@@ -58,6 +58,7 @@ scope on it; that dark column is the result.
 
 | eval | year | observable | data | cases | counted |
 |---|---|---|---|---|---|
+| [stellar-aberration-1729](stellar-aberration-1729/README.md) | 1729 | `light.annual_aberration` | Bradley's aberration (as in Lodge 1893) from Roemer's light-time (as in Newton's *Opticks*) | 1 number | yes |
 | [hertz-wave-speed-air](hertz-wave-speed-air/README.md) | 1888 | `em.propagation_delay` | Hertz, *Electric Waves*, paper VII: the delay of electromagnetic action through 7.5 m of air, with his own bounds | 1 number | no (an exhibit: the printed speed rests on a period and a ratio that Hertz later disowned; it tests "not instantaneous" and nothing finer) |
 | [blackbody-radiation-constants](blackbody-radiation-constants/README.md) | 1912 | `blackbody.radiation` | Planck, *The Theory of Heat Radiation*: total emission (Kurlbaum 1898, 1912; Westphal 1912) and spectral peak (Lummer and Pringsheim; Paschen) | 2 numbers | no (the error model of the peak was widened once after a first run, on review; both verdicts are in its README) |
 | [inverse-square-cavendish-1773](inverse-square-cavendish-1773/README.md) | 1773 | `em.force_law_exponent` | Cavendish's globe and hemispheres: the exponent of the law of electric force differs from 2 by less than 1/50 | 1 number (null test) | no (superseded by the repetition of 1879; shown for its era) |
@@ -73,3 +74,6 @@ on the board gives a different number there, only no number.
 
 The two inverse-square evals take the number of dimensions of space as their input: the status quo's zero is
 Gauss's law in three dimensions, and a theory of space with another number has to answer for it.
+
+`stellar-aberration-1729` is the oldest test of a light-carrying medium: an ether at rest passes it, an ether carried
+along by the Earth fails it, and the Fizeau and Michelson-Morley experiments press from the other side.

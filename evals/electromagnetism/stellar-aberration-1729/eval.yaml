@@ -1,0 +1,59 @@
+id: electromagnetism/stellar-aberration-1729
+title: "Bradley's aberration of starlight from Roemer's light-time (1729)"
+question: >
+  Light from the Sun reaches the Earth after a given time, known from the eclipses of Jupiter's moons.  The
+  Earth goes round the Sun once in a given period, on an orbit taken as a circle.  By what angle is a star that
+  lies at right angles to the Earth's motion seen away from its mean place?
+observable: light.annual_aberration
+inputs:
+  light_time_sun_to_earth_s: time light takes from the Sun to the Earth, s (7.5 minutes, the middle of Newton's 'seven or eight')
+  orbital_period_s: periodic time of the Earth about the Sun with respect to the fixed stars, s (365.2565 days)
+outputs:
+  aberration_arcsec:
+    unit: arcsec
+    meaning: greatest displacement of a star from its mean place in the course of the year; zero if the theory has none
+    prior: {kind: uniform, lo: 0.0, hi: 3600.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    One number.  The error is ours (the range of the light-time carried to the answer, and the rounding of the
+    printed angle; see theory_laden), so the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: []
+known_when_added: >
+  That the ratio of the Earth's speed to the speed of light gives 20 seconds of arc was known, as for every classic
+  measurement, and so was the failure of an ether carried along by the Earth.  No row other than the status quo was
+  known to pass; rows of other helpers that contain an ether at rest (ether-rigid, fresnel-ether-drag) are expected to
+  give the same answer as the status quo if their owners add it.
+probes:
+  jitter: {inputs: [light_time_sun_to_earth_s, orbital_period_s], rel: 0.01, cases: 1}
+data:
+  - path: data/roemer-bradley/light_time_and_aberration.yaml
+    sha256: e6af663d73fa72c3453b2f752445efb2775b57dcfbf2716d6948eaf95d04c6a9
+    source: "typed from Project Gutenberg ebooks 33504 (Newton, Opticks, 4th ed., Book II, Part III, Prop. XI) and 28613 (Lodge, Pioneers of Science, Lecture X); lines in data/roemer-bradley/PROVENANCE.md"
+    cite: "I. Newton, Opticks, 4th ed. (1730); O. Lodge, Pioneers of Science (Macmillan, 1893); the measurements are O. Roemer's (1676) and J. Bradley's (1729), whose papers are not on this machine"
+  - path: data/principia/phenomena.yaml
+    sha256: 905a2d1dfe63d791424d49fb060cb4adb1ad67ffd069e6d7afb8736bbe611436
+    source: "the Earth's periodic time, 365.2565 days (Principia, Book III, Phenomenon IV); see data/principia/PROVENANCE.md"
+    cite: "I. Newton, Principia, 3rd ed. (1726), tr. A. Motte"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  Newton gives the light-time as 'seven or eight minutes': the input
+    is their mean and its error half their difference (6.7 %), which any theory with a finite speed of light carries into
+    its answer in proportion.  Lodge gives the angle as 20 seconds, to the nearest second (0.5 arcsec).  Sigma is the two in
+    quadrature, 1.4 arcsec, the same for every theory."
+  - "Both numbers are second-hand.  Newton reports Roemer's result as revised by others; Lodge's lecture is a popular account
+    written in 1893 and is inconsistent in one place about whether 20 seconds is the displacement or the whole swing (see
+    the data file).  The originals are not on this machine."
+  - "The light-time is itself an inference: it is half the yearly variation in the times of the eclipses of Jupiter's
+    moons, on the assumption that light crosses the Earth's orbit at one speed and that the eclipse tables are right.  A
+    theory in which light is instantaneous denies the input."
+  - "The Earth's orbit is taken as a circle and its speed as constant (the eccentricity changes the speed by 1.7 %);
+    the star is at the pole of the ecliptic, where the displacement is the same all year."
+  - "The question needs no size of the orbit: with a circular orbit the Earth's speed over the speed of light is
+    two pi times the light-time over the period."
+status_quo_note: >
+  Composition of the velocity of light with the velocity of the observer: the tangent of the angle is v/c to first
+  order, and v/c = 2 pi tau / T.  For the inputs as given, 18.5 arcsec.  An ether at rest gives the same to first
+  order; an ether carried along with the Earth gives none.
+year: 1729
+sectors: [electromagnetism]

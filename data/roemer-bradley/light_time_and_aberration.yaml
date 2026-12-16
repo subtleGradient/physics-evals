@@ -1,0 +1,11 @@
+# Typed from two Project Gutenberg texts in Uploads/19_gutenberg-history-of-physics-books/ (see PROVENANCE.md).
+light_time_sun_to_earth_minutes:     # Newton, Opticks, 4th ed. (1730), Book II, Part III, Prop. XI (lines 6268-6276 of the text file)
+  low: 7
+  high: 8
+  printed: "Light is propagated from luminous Bodies in time, and spends about seven or eight Minutes of an Hour in passing from the Sun to the Earth.  This was observed first by Roemer, and then by others, by means of the Eclipses of the Satellites of Jupiter."
+aberration_arcsec:                   # O. Lodge, Pioneers of Science (1893), Lecture X (lines 7551-7554 and 7574-7575 of the text file)
+  value: 20
+  printed: "even then it is only 20\", or 1/180th part of a degree ... Stars at right angles to the earth's line of motion would be most affected, and these would be all displaced by the full amount of 20 seconds of arc."
+  year_of_discovery: 1729            # "discovered the aberration of light in 1729" (line 7072-7073)
+  caution: "A popular lecture, sixty years after the fact, giving the displacement to the nearest second.  The same passage later calls 20\" the 'major axis' of the yearly ellipse (line 7593), which would make the displacement 10\"; the two earlier statements and the arithmetic that follows them in the lecture (1/(180 x 57 1/3) = 1/10,000) fix the meaning as the greatest displacement from the mean place."
+earth_period_days: "taken from data/principia/phenomena.yaml (365.2565, Principia, Book III, Phenomenon IV)"

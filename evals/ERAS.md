@@ -126,3 +126,5 @@ The first evals on the board from before 1975. Years are those printed in the so
 | electromagnetism/blackbody-radiation-constants | 1912 | 1900-1929 | thermal, quantum, electromagnetism | the latest determination scored (Westphal, November 1912); heat, light and the quantum in one formula |
 
 Evals added by other helpers in the same session carry their own keys and are not listed here.
+
+Added later the same day: `electromagnetism/stellar-aberration-1729` (year 1729, before 1800, sectors: electromagnetism; Bradley's discovery as dated in Lodge's lecture).
