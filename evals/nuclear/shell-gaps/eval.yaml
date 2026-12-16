@@ -54,3 +54,5 @@ status_quo_note: >
   A smooth mass formula predicts a slowly varying value (several MeV in light nuclei, about 0.6 MeV near
   lead) with no peaks.  Reproducing the peaks requires shell structure: single-particle levels in a mean field with a strong spin-orbit term, or a
   mass formula with magic numbers put in by hand.
+era: nuclear
+era_note: "nuclear masses, radii and spectra"

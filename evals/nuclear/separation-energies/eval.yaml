@@ -56,3 +56,5 @@ theory_laden:
 status_quo_note: >
   The liquid drop reproduces the smooth trend and the odd-even staggering and misses the jumps at closed
   shells; mass models with shell corrections reach 0.3 to 0.5 MeV.
+era: nuclear
+era_note: "nuclear masses, radii and spectra"

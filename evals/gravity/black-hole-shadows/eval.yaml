@@ -58,3 +58,5 @@ theory_laden:
 status_quo_note: >
   For the Schwarzschild metric the critical impact parameter is 3 sqrt(3) GM/c^2 and the shadow diameter
   6 sqrt(3) theta_g = 10.39 theta_g: 53.3 uas for Sgr A* and 29.5 uas for the M87* input used here.
+era: modern
+era_note: "the Event Horizon Telescope"

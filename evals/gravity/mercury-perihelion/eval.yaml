@@ -66,3 +66,5 @@ status_quo_note: >
   General relativity gives 42.98 arcsec per century from the geodesics of the Schwarzschild metric, with no
   adjustable number.  Newtonian gravity gives zero; Nordstrom's scalar theory gives minus one sixth of the
   Einstein value.
+era: einstein
+era_note: "the anomaly of 1859 that general relativity explained in 1915"

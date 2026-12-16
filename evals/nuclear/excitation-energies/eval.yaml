@@ -116,3 +116,5 @@ status_quo_note: >
   Standard practice is large-scale shell-model diagonalisation in the p, sd and pf shells with effective
   interactions of 15 to 200 fitted matrix elements (typical accuracy 150 to 300 keV), or ab initio methods
   for A up to about 16; cluster models for 8Be, 12C, 16O and 20Ne.  None of these is implemented here.
+era: nuclear
+era_note: "nuclear masses, radii and spectra"

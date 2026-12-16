@@ -49,3 +49,5 @@ status_quo_note: >
   In the standard model this number is an input, not a prediction: theta_* is one of the six fitted
   parameters, and the Hubble constant quoted 'from the CMB' is what comes out when it is imposed.  The
   status-quo theory accordingly fits H0 to this eval and declares it.
+era: modern
+era_note: "observational cosmology"

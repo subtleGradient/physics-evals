@@ -47,3 +47,5 @@ theory_laden:
     systematic terms were estimated from simulated galaxy spectra built around a fiducial Lambda-CDM H(z)."
   - "Only Moresco's 15 measurements are used, because only they come with a published systematic covariance.
     The wider 32-point compilation in the literature mixes methods and has no common covariance."
+era: modern
+era_note: "observational cosmology"

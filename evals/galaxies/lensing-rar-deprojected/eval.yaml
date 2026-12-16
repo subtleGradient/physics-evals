@@ -80,3 +80,5 @@ status_quo_note: >
   Lambda-CDM predicts this relation only as an average over a galaxy population (halo masses, concentrations,
   neighbours) that the question does not specify; the status-quo theory abstains.  An isolated NFW halo has
   g falling as ln(r)/r^2 at large radius, i.e. g_obs roughly proportional to g_bar there, steeper than the data.
+era: modern
+era_note: "rotation curves and lensing of galaxies"

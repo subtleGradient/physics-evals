@@ -53,3 +53,5 @@ theory_laden:
     cosmology/pantheonplus)."
   - "The three lower nodes overlap in redshift with cosmology/pantheonplus-nodes and use the same light
     curves; what this eval adds is the absolute scale."
+era: modern
+era_note: "observational cosmology"

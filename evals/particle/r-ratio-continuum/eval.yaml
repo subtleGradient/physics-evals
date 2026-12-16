@@ -55,3 +55,5 @@ status_quo_note: >
   Quarks with three colours and fractional charges give a step function, 3 x (sum of squared charges), which
   perturbative QCD raises by about alpha_s/pi and Z exchange raises further above 40 GeV.  One number, alpha_s(M_Z),
   is adjusted, and not on these data.  The same quark model with one colour is low by a factor of three.
+era: nuclear
+era_note: "colour counted in electron-positron annihilation"

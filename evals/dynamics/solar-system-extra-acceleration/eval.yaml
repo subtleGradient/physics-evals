@@ -76,3 +76,5 @@ status_quo_note: >
   5e-24 m/s^2 at Saturn, nine orders below the bound.  Newton: zero.  A modified-gravity law whose
   interpolating function approaches the Newtonian regime as a0/g (the 'simple' function) adds a0 = 1e-10
   m/s^2 at every planet and fails by four orders of magnitude.
+era: modern
+era_note: "pulsars, lunar ranging and gravitational waves"

@@ -60,6 +60,10 @@ def cell_text(result):
     return text
 
 
+MIN_COUNTED_PER_PACK = 3
+ERAS = ["newton", "electric", "einstein", "nuclear", "modern", "untagged"]
+
+
 def theory_summary(name, manifest, results, eval_ids, counted=None, available_bits=None):
     meta = metadata.analyse(manifest)
     cells = [results[(name, eval_id)] for eval_id in eval_ids if (name, eval_id) in results]
@@ -112,6 +116,11 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
         "built_here": bool(manifest.get("built_here")),
+        # What the theory needs that has not been observed directly, and what it says where no eval decides (not scored).
+        "invokes": [dict(item) for item in (manifest.get("invokes") or []) if isinstance(item, dict)],
+        "unseen_share": sum(float(item.get("share_of_cosmic_energy") or 0.0) for item in (manifest.get("invokes") or []) if isinstance(item, dict)),
+        "stances": {str(key): value for key, value in (manifest.get("stances") or {}).items()} if isinstance(manifest.get("stances"), dict) else {},
+        "description_bits": meta.get("description_bits", 0.0) + fitted_bits_runtime,
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
@@ -142,6 +151,14 @@ def build(record=False):
     slots = [eval_id for eval_id in eval_ids if eval_id not in answered_evals]
     eval_ids = [eval_id for eval_id in eval_ids if eval_id in answered_evals]
     counted = {eval_id for eval_id in eval_ids if specs[eval_id].get("counts", True)}
+    # A pack enters the means only when it has at least MIN_COUNTED_PER_PACK counted evals; until then all of it is a
+    # preview (shown, moving no total): a few numbers must not carry a whole pack's share of every theory's mean.
+    members = {}
+    for eval_id in counted:
+        members.setdefault(eval_id.split("/")[0], []).append(eval_id)
+    preview_packs = sorted(pack for pack, ids in members.items() if len(ids) < MIN_COUNTED_PER_PACK)
+    counted = {eval_id for eval_id in counted if eval_id.split("/")[0] not in preview_packs}
+    era_of = {eval_id: str(specs[eval_id].get("era") or "untagged") for eval_id in eval_ids}
     available_bits = {}
     for (_, eval_id), cell in results.items():
         score = cell["score"]["all"]
@@ -281,12 +298,27 @@ def build(record=False):
         # Closeness over the answers that are not identical to the status quo's: what the row adds to, or changes in, the status quo.
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
+        # The same by age of discovery: which theory passes the measurements of which age.
+        eras = {}
+        for eval_id in sorted(counted):
+            entry = eras.setdefault(era_of[eval_id], {"evals": 0, "answered": 0, "PASS": 0, "matched": 0.0, "available": 0.0})
+            entry["evals"] += 1
+            cell = results.get((row["theory"], eval_id))
+            entry["available"] += available_bits.get(eval_id) or (cell["score"]["all"]["available_bits"] if cell else 0.0)
+            if cell and cell["score"]["all"]["verdict"] in ("PASS", "PARTIAL", "TENSION", "FAIL"):
+                entry["answered"] += 1
+                entry["matched"] += cell["score"]["all"]["matched_bits"]
+                entry["PASS"] += cell["score"]["all"]["verdict"] == "PASS" and not cell["score"]["all"].get("marginal")
+        for entry in eras.values():
+            entry["closeness"] = entry["matched"] / entry["available"] if entry["available"] > 0 else 0.0
+        row["eras"] = eras
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
     order = {"status-quo": -2, "status-quo-part": -1, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
-                        "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
+                        "counts": eval_id in counted, "era": era_of[eval_id]} for eval_id in eval_ids],
+             "preview_packs": preview_packs, "eras": [era for era in ERAS if era in set(era_of.values())],
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],

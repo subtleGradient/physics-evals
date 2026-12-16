@@ -72,3 +72,5 @@ status_quo_note: >
   Standard practice is a nucleon-nucleon potential with about 40 fitted numbers (Nijmegen, AV18, CD-Bonn)
   or chiral effective field theory with 20 to 30, solved partial wave by partial wave; below about
   10 MeV the two S-wave scattering lengths and effective ranges suffice (4 numbers).
+era: nuclear
+era_note: "nuclear masses, radii and spectra"

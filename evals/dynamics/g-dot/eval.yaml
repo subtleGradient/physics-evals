@@ -51,3 +51,5 @@ status_quo_note: >
   General relativity: zero, G is a constant of the field equations.  A theory in which G follows the
   expansion, G-dot/G of order H0 = 7e-11 per year (Dirac's large numbers; Brans-Dicke with omega of order one,
   -H0/(1 + omega) in a matter-dominated universe), fails by three to four orders of magnitude.
+era: modern
+era_note: "pulsars, lunar ranging and gravitational waves"

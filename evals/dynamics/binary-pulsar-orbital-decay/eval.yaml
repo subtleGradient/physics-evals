@@ -70,3 +70,5 @@ status_quo_note: >
   General relativity: masses from the periastron advance and one more parameter, then the quadrupole
   formula averaged over the orbit.  The papers find observed/predicted = 0.9983(16) and 0.999963(63).
   Newtonian gravity does not radiate: zero, and fails by 600 and 16,000 sigma.
+era: modern
+era_note: "pulsars, lunar ranging and gravitational waves"

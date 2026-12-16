@@ -57,3 +57,5 @@ status_quo_note: >
   There is no calculation of this quantity from QCD.  The consensus is a parametrization: a squared logarithm
   (the fastest growth unitarity allows) plus a constant plus two falling Regge powers, six fitted numbers for
   this pair of reactions.  It is implemented as a fit, on the dev split, and judged on the holdout.
+era: modern
+era_note: "colliders and precision electroweak physics"

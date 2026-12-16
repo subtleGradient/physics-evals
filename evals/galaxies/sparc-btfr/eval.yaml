@@ -69,3 +69,5 @@ status_quo_note: >
   In Lambda-CDM the relation is not a law but the outcome of galaxy formation: halo mass from abundance
   matching, halo speed from the virial relation, and a baryonic contribution.  The status-quo theory computes
   the circular speed of its predicted halo plus the baryons at the outermost measured radius.
+era: modern
+era_note: "rotation curves and lensing of galaxies"

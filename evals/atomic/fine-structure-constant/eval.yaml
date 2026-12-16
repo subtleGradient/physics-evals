@@ -49,3 +49,5 @@ status_quo_note: >
   equivalent constant, among the constants it consumes is refused as circular.  No accepted theory passes; the eval exists so
   that a claimed derivation of alpha has a place where it is checked structurally (is it circular?) and
   numerically (to 1.6e-10).
+era: modern
+era_note: "a precision determination; no theory of its value"

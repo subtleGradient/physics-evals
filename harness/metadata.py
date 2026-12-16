@@ -122,6 +122,33 @@ def python_strings(source):
 QUOTED = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
 
 
+def skeleton(path, data):
+    """The executable content of a source file: comments and docstrings removed, blank lines dropped.
+
+    Used for the description length, so that prose about a calculation is not charged as the calculation."""
+    text = data.decode("utf-8", "replace")
+    if path.suffix == ".py":
+        try:
+            kept, previous = [], tokenize.INDENT
+            for token in tokenize.generate_tokens(io.StringIO(text).readline):
+                if token.type == tokenize.COMMENT:
+                    continue
+                if token.type == tokenize.STRING and previous in (tokenize.INDENT, tokenize.NEWLINE, tokenize.NL, tokenize.DEDENT):
+                    previous = token.type                       # a string that is a statement of its own: a docstring
+                    continue
+                if token.type not in (tokenize.NL, tokenize.ENCODING):
+                    kept.append(token.string)
+                if token.type not in (tokenize.NL, tokenize.COMMENT):
+                    previous = token.type
+            return " ".join(kept).encode("utf-8")
+        except (tokenize.TokenError, IndentationError, SyntaxError):
+            pass
+    if SOURCE_EXTENSIONS.get(path.suffix) in (None, "data"):
+        return data
+    lines = [line.strip() for line in LINE_COMMENT.sub("", text).splitlines()]
+    return chr(10).join(line for line in lines if line).encode("utf-8")
+
+
 def runtime_files(manifest):
     """Every file the running theory can read in its own directory (see harness.theory.runtime_entries)."""
     from .theory import runtime_entries
@@ -160,6 +187,7 @@ def analyse(manifest):
     """
     from .theory import load_manifest
     total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
+    skeletons, lent_skeletons = [], []
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
         language, found, dense_bits = file_literals(path, data)
@@ -173,6 +201,8 @@ def analyse(manifest):
             continue
         languages[language] = languages.get(language, 0) + len(data)
         blob.append(data)
+        if path.stem != "out_of_scope":                          # generated refusals are not part of the calculation
+            skeletons.append(skeleton(path, data))
         literals += found
     borrowed_bits = 0.0
     from .theory import borrowed_files
@@ -187,6 +217,7 @@ def analyse(manifest):
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
+            lent_skeletons.append(skeleton(path, data))
     code_bits = sum(literal_bits(text) for text in literals)
     # Choices made with data that no literal records (a functional form selected among candidates):
     # the manifest states them as 'charges: [{bits, reason}]'.
@@ -201,7 +232,14 @@ def analyse(manifest):
             numbers = NUMBER.findall(text) if not isinstance(value, (int, float)) else [text]
             # A number costs its digits (at least one digit's worth); a word costs what it would take to spell it.
             parameter_bits += sum(max(literal_bits(number), math.log2(10.0)) for number in numbers) if numbers else 8.0 * len(text) / 4.0
+    # Description length: what it takes to write the theory down so that it computes its answers.  The executable
+    # content of its own files and, in full, of every file it borrows (a theory that incorporates another as it stands
+    # is charged for the other's whole calculation), compressed, plus its parameters, declared choices and opaque files.
+    own_code = 8.0 * len(gzip.compress(bytes([10]).join(skeletons), 9)) if skeletons else 0.0
+    lent_code = 8.0 * len(gzip.compress(bytes([10]).join(lent_skeletons), 9)) if lent_skeletons else 0.0
+    description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge
     return {
+        "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
         "files": files, "source_bytes": total_bytes,
         "gzip_bytes": len(gzip.compress(b"".join(blob), 9)) if blob else 0,
         "languages": languages,

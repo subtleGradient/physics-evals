@@ -63,3 +63,5 @@ theory_laden:
 status_quo_note: >
   Special relativity and quantum electrodynamics: zero, because the electron's dispersion relation and the
   Coulomb law are invariant under the same transformations.  With the handle r: (v/c)^2 (1 - 1/r^2).
+era: modern
+era_note: "modern tests of Lorentz symmetry in matter"

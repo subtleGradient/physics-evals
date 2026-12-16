@@ -81,3 +81,5 @@ status_quo_note: >
   cosmological model answers by adding a dark halo; without data to fit, it has to predict the halo from the
   stellar mass (abundance matching plus a concentration-mass relation), which is what theories/status-quo does
   here.  galaxies/sparc-outer-from-inner is the version that lets a theory fit each galaxy.
+era: modern
+era_note: "rotation curves and lensing of galaxies"

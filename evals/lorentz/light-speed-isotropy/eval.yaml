@@ -73,3 +73,5 @@ theory_laden:
 status_quo_note: >
   Special relativity: zero, exactly, in every frame, because rods and light obey one symmetry.  With the
   handle r the round-trip times give (v/c)^2 (1 - 1/r^2)/2 to leading order.
+era: einstein
+era_note: "Michelson and Morley and their successors"

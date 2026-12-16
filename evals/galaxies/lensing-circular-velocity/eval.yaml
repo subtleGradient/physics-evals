@@ -96,3 +96,5 @@ status_quo_note: >
   a concentration relation) plus the baryons; an NFW halo's circular speed peaks at about twice its scale radius and
   falls beyond.  The status-quo theory answers with the speed of one such halo at radius_outer_kpc.  It does not add
   the two-halo term, and it does not average over the scatter of halo mass at fixed stellar mass within a stack.
+era: modern
+era_note: "rotation curves and lensing of galaxies"

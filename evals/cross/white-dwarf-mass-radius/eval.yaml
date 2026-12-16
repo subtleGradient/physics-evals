@@ -59,3 +59,5 @@ theory_laden:
   - "Selection.  Only stars whose mass does not come from a mass-radius relation or from spectroscopic surface
     gravity with evolutionary models are admissible; the Gaia catalogue masses on this machine are of that
     model-dependent kind and are not used."
+era: nuclear
+era_note: "Chandrasekhar 1931"

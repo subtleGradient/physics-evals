@@ -63,3 +63,5 @@ theory_laden:
     linear-space profile; DR1: 12.79 against 13.21) and that of a badly failing fit by up to a third."
   - "The highest-redshift point is from the Lyman-alpha forest (z = 2.33), a different technique: absorption in
     quasar spectra with fitted continua, modelled metal lines and damped systems, and no reconstruction."
+era: modern
+era_note: "observational cosmology"
