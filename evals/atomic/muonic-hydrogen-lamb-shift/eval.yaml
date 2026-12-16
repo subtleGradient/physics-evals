@@ -44,7 +44,7 @@ counts_note: >
   2022 no longer exclude the muonic value at three sigma.
 data:
   - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
-    sha256: 87fbc14a123112122b293ecb940f17e9519fc2632488d5796d6cad9a72a86ca9
+    sha256: 1cc65b2d7455269727acec6fa48b161db18ac218c660b3172f450540ab96abde
     source: typed from CODATA 2022 (arXiv:2409.03787), Tables XIV, XV (PDF p. 21) and XVI (p. 22); file, page and printed text per number inside; see data/muonic-atoms-typed/PROVENANCE.md
     cite: "P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, arXiv:2409.03787; the measurement is A. Antognini et al. (CREMA), 2013"
   - path: data/codata-2022/codata_allascii.txt

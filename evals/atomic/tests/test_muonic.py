@@ -62,7 +62,7 @@ class Counted(unittest.TestCase):
 class View(unittest.TestCase):
     def test_seven_cases_one_per_printed_radius(self):
         cases = built("muonic-lamb-shift-by-radius-source")["cases"]
-        self.assertEqual(len(cases), len(TYPED["electron_side_radii"]))
+        self.assertEqual(len(cases), len(TYPED["electron_side_radii"]) - 1)   # every radius but the helion's
         self.assertEqual(len({case["id"] for case in cases}), 7)
         self.assertEqual(sum(case["targets"]["lamb_shift_milli_ev"] == 202.3706 for case in cases), 6)
         deuterium = next(case for case in cases if case["id"].startswith("muD"))
@@ -78,6 +78,8 @@ class View(unittest.TestCase):
         view = yaml.safe_load((ROOT / "evals/atomic/muonic-lamb-shift-by-radius-source/eval.yaml").read_text(encoding="utf-8"))
         counted = yaml.safe_load((ROOT / "evals/atomic/muonic-hydrogen-lamb-shift/eval.yaml").read_text(encoding="utf-8"))
         self.assertIs(view["counts"], False)
+        helium = yaml.safe_load((ROOT / "evals/atomic/muonic-helium3-lamb-shift/eval.yaml").read_text(encoding="utf-8"))
+        self.assertIs(helium["counts"], False)   # ruling of the reviewer: a weak test whose three ingredients come from one paper
         self.assertTrue(counted.get("counts", True))
         for spec in (view, counted):
             self.assertEqual(spec["sectors"], ["quantum", "nuclear"])
@@ -90,6 +92,26 @@ class View(unittest.TestCase):
                 self.assertIsInstance(entry["page"], int, name)
                 self.assertTrue(entry["where"], name)
 
+
+
+class Helium3(unittest.TestCase):
+    def test_one_case_target_is_the_value_from_measured_transitions_alone(self):
+        (case,) = built("muonic-helium3-lamb-shift")["cases"]
+        self.assertEqual(case["targets"]["lamb_shift_milli_ev"], 1258.612)   # Eq. 11, not the 1258.598 of Eq. 14
+        self.assertEqual(case["inputs"]["nuclear_charge"], 2)
+        self.assertEqual(case["inputs"]["nuclear_charge_radius_fm"], 1.973)
+        self.assertAlmostEqual(case["inputs"]["nuclear_mass_u"], 3.014932246932, places=12)
+
+    def test_sigma_is_set_by_the_input_radius(self):
+        (case,) = built("muonic-helium3-lamb-shift")["cases"]
+        from_radius = 2 * 103.383 * 1.973 * 0.014
+        self.assertAlmostEqual(case["sigma"]["lamb_shift_milli_ev"], math.hypot(0.086, from_radius), places=12)
+        self.assertGreater(from_radius, 50 * 0.086)
+
+    def test_the_hydrogen_cases_did_not_move_when_the_builder_was_shared(self):
+        (case,) = built("muonic-hydrogen-lamb-shift")["cases"]
+        self.assertEqual(case["inputs"], {"nuclear_charge": 1, "nuclear_mass_u": 1.0072764665789,
+                                          "nuclear_charge_radius_fm": 0.8529, "lepton_mass_u": 0.1134289257})
 
 
 class StatusQuoModule(unittest.TestCase):

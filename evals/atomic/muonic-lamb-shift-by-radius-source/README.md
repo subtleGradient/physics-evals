@@ -32,6 +32,13 @@ formula. The papers themselves print the expected outcome: 4.0 σ for hydrogen s
 about 7 σ for CODATA 2010 (Pohl et al. 2016, pp. 1 and 5), 2.8 σ for both 2022 cases (CODATA 2022,
 p. 22). The eval makes those statements reproducible from the typed numbers; it discovers nothing.
 
+**First run (2026-12-15, status quo, after the eval and the module were committed).** Distance from the
+measurement in the eval's sigma, per case: CODATA 2006 5.1, Mainz 2010 4.8, CODATA 2010 7.1, hydrogen
+spectroscopy 2010 3.9, PRad 2019 0.7, electronic spectroscopy 2022 2.8, muonic deuterium 3.6. The
+deuterium case reads 3.6 (3.3 with the formula's own stated 0.020 meV) and not the 2.8 that CODATA
+prints for r_d, because CODATA's figure carries its expansion factor of 1.7 on the muonic measurement
+and theory as well; the eval's error model was fixed beforehand and is left as it is.
+
 **Known weaknesses.** Three radii are secondary printings. The three hydrogen measurements made
 after 2016 are not printed with numbers in any paper on this machine, so they appear only inside the
 2022 adjustment. The Mainz and PRad radii contradict each other by three of their own sigma, and the

@@ -39,7 +39,7 @@ probes:
 probes_note: the radius and the lepton mass are jittered by one per cent
 data:
   - path: data/muonic-atoms-typed/lamb_shifts_and_radii.yaml
-    sha256: 87fbc14a123112122b293ecb940f17e9519fc2632488d5796d6cad9a72a86ca9
+    sha256: 1cc65b2d7455269727acec6fa48b161db18ac218c660b3172f450540ab96abde
     source: typed from five PDFs in ~/Uploads/11_arxiv-subatomic-data-papers; file, page and printed text per number inside; see data/muonic-atoms-typed/PROVENANCE.md
     cite: "CODATA 2022 (arXiv:2409.03787); Bernauer et al. (A1), arXiv:1007.5076; Pohl et al., arXiv:1607.03165; PRad-II proposal, arXiv:2009.10510"
   - path: data/codata-2022/codata_allascii.txt

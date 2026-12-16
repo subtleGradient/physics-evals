@@ -69,13 +69,14 @@ None of these FAILs says anything against quantum mechanics; each measures how f
 
 ## Muonic atoms (added in the third session by `pk-proton`)
 
-Two evals from the owner's folder 11 (CODATA 2022, the Mainz and PRad proton radii, Pohl et al. 2016, the review of
-Antognini, Hagelstein and Pascalutsa). Observable: `muonic_atom.lamb_shift`. Data:
+Three evals from the owner's folder 11 (CODATA 2022, the Mainz and PRad proton radii, Pohl et al. 2016, the review of
+Antognini, Hagelstein and Pascalutsa, the CREMA paper on muonic helium-3). Observable: `muonic_atom.lamb_shift`. Data:
 [data/muonic-atoms-typed](../../data/muonic-atoms-typed/PROVENANCE.md). Tests: `tests/test_muonic.py`.
 
 | eval | observable | cases | targets are | sectors | counted |
 |---|---|---|---|---|---|
 | [muonic-hydrogen-lamb-shift](muonic-hydrogen-lamb-shift/README.md) | `muonic_atom.lamb_shift` | 1 | measured (CREMA 2013); the input is the proton radius from electronic spectroscopy alone (CODATA 2022) and its uncertainty dominates the error | quantum, nuclear | yes |
+| [muonic-helium3-lamb-shift](muonic-helium3-lamb-shift/README.md) | `muonic_atom.lamb_shift` | 1 | measured (CREMA 2023); the input is the helion radius from elastic electron scattering (Sick 2014) and its uncertainty sets the error | quantum, nuclear | no (weak test, one paper) |
 | [muonic-lamb-shift-by-radius-source](muonic-lamb-shift-by-radius-source/README.md) | `muonic_atom.lamb_shift` | 7 | the same measurement asked from six electron-side radii of 2006 to 2022, and muonic deuterium | quantum, nuclear | no (view) |
 
 The proton radius puzzle is the second eval: the question fails with the radii of 2006 to 2010 and does not fail with

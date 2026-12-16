@@ -11,6 +11,13 @@ import yaml
 DATA = "muonic-atoms-typed/lamb_shifts_and_radii.yaml"
 
 
+NUCLEI = {   # name -> (charge number, name of the mass in the CODATA table, key of the measured Lamb shift)
+    "proton": (1, "proton mass in u", "muonic_hydrogen"),
+    "deuteron": (1, "deuteron mass in u", "muonic_deuterium"),
+    "helion": (2, "helion mass in u", "muonic_helium3"),
+}
+
+
 def radius_error(entry):
     """Printed total error, or the quadrature sum of the printed components."""
     if "error_fm" in entry:
@@ -19,7 +26,8 @@ def radius_error(entry):
 
 
 def case(case_id, typed, shared_constants, nucleus, radius_key):
-    shift = typed["lamb_shifts"]["muonic_hydrogen" if nucleus == "proton" else "muonic_deuterium"]
+    charge, mass_name, shift_key = NUCLEI[nucleus]
+    shift = typed["lamb_shifts"][shift_key]
     radius = typed["electron_side_radii"][radius_key]
     slope = 2.0 * typed["theory_coefficients"][nucleus]["c_milli_ev_per_fm2"] * radius["value_fm"]   # meV per fm
     sigma_r = radius_error(radius)
@@ -27,8 +35,8 @@ def case(case_id, typed, shared_constants, nucleus, radius_key):
     return {
         "id": case_id,
         "inputs": {
-            "nuclear_charge": 1,
-            "nuclear_mass_u": shared_constants[f"{nucleus} mass in u"][0],
+            "nuclear_charge": charge,
+            "nuclear_mass_u": shared_constants[mass_name][0],
             "nuclear_charge_radius_fm": radius["value_fm"],
             "lepton_mass_u": shared_constants["muon mass in u"][0],
         },
