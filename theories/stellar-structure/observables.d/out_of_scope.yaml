@@ -116,6 +116,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -285,6 +289,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'

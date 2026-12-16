@@ -266,6 +266,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/scope.py

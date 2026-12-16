@@ -200,6 +200,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical
       theory of gravity and spacetime; it has no quantum theory of matter'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical
+      theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics,
+      standard-model)'
   lepton.anomalous_magnetic_moment:
     status: derived
     module: modules/out_of_scope.py

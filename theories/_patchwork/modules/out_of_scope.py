@@ -44,6 +44,8 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'constants.alpha':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'constants.alpha_drift':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'contact.charge_density':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'contact.charge_sign':
@@ -83,6 +85,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'hadron.trajectory_mass':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'hall.plateau_resistance_difference':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'lepton.anomalous_magnetic_moment':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',

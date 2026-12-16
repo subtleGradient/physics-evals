@@ -67,6 +67,7 @@ collider.three_jet_fraction
 collider.total_cross_section
 collider.z_asymmetry_parameter
 constants.alpha
+constants.alpha_drift
 constants.proton_electron_mass_ratio
 contact.charge_density
 contact.charge_sign
@@ -103,6 +104,7 @@ gravity.constant_drift
 gravity.preferred_frame
 gravity.surface_fall_from_orbit
 gravity.yukawa_strength
+gw.dispersion_amplitude
 gw.polarization_content
 gw.potential_delay
 gw.speed
@@ -110,6 +112,7 @@ gyro.precession
 hadron.glueball_mass
 hadron.multiplet_mass
 hadron.trajectory_mass
+hall.plateau_resistance_difference
 lensing.galaxy_acceleration
 lensing.mass_ratio
 lepton.anomalous_magnetic_moment

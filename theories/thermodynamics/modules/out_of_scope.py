@@ -56,6 +56,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'constants.alpha':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
+    'constants.alpha_drift':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'constants.proton_electron_mass_ratio':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'contact.charge_density':
@@ -140,6 +142,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'hadron.trajectory_mass':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
+    'hall.plateau_resistance_difference':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics, standard-model)',
     'lensing.galaxy_acceleration':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'lensing.mass_ratio':

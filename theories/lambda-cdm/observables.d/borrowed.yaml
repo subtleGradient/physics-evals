@@ -21,6 +21,7 @@ borrows:
   - modules/external_field_quadrupole.py
   - modules/galaxies.py
   - modules/gravity.py
+  - modules/gw_dispersion.py
   - modules/history_em.py
   - modules/history_mechanics.py
   - modules/lorentz.py
@@ -433,6 +434,15 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py): Leading order. No dipole radiation
       whatever the two bodies are (strong equivalence principle). The next post-Newtonian order, about 1e-5 of the answer,
       is returned as sigma.'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows, with no mass term and
+      no length'
+    note: 'borrowed unchanged from theories/status-quo (modules/gw_dispersion.py): zero for every power of the momentum;
+      the graviton is massless'
   cosmo.distance_modulus:
     status: fitted
     module: modules/borrowed.py

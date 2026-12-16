@@ -22,6 +22,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'collider.total_cross_section':
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
+    'constants.alpha_drift':
+        'out of scope: the Standard Model contains no gravity',
     'cosmo.bao':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.bao_absolute':
@@ -86,6 +88,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'hadron.trajectory_mass':
         "out of scope: the spacing of hadron masses along a Regge trajectory is not computed from the Standard Model (QCD at long distance); the status quo's answer is a rule of thumb: row strong-phenomenology",
+    'hall.plateau_resistance_difference':
+        'out of scope: no calculation of this quantity from the Standard Model exists in this repository',
     'lensing.galaxy_acceleration':
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'lensing.mass_ratio':

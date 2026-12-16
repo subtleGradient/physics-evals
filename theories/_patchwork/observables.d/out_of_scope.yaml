@@ -105,6 +105,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
   contact.charge_density:
     status: derived
     module: modules/out_of_scope.py
@@ -201,6 +206,11 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this

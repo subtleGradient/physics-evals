@@ -9,11 +9,21 @@ constants:
 - pc
 - day
 - julian_year
+- GM_sun
 borrows:
   status-quo:
   - modules/lorentz.py
   - modules/gravity.py
   - modules/dynamics.py
+  - modules/external_field_quadrupole.py
+  - modules/gw_dispersion.py
+  - modules/history_em.py
+  - modules/history_mechanics.py
+  - modules/short_range_gravity.py
+  - modules/tabletop.py
+  - modules/time_dilation.py
+  - modules/white_dwarf_binaries.py
+  - modules/wide_binaries.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -110,6 +120,14 @@ observables:
     - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
       abstract and Sect. 3.3; taken as a postulate)
     note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/dynamics.py)
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/external_field_quadrupole.py)
   orbit.perihelion_advance:
     status: postulated
     module: modules/continuum_limit.py
@@ -158,6 +176,38 @@ observables:
     - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
       abstract and Sect. 3.3; taken as a postulate)
     note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/gravity.py)
+  gw.dispersion_amplitude:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/gw_dispersion.py)
+  light.annual_aberration:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/history_em.py)
+  orbit.distance_from_period:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/history_mechanics.py)
+  gravity.surface_fall_from_orbit:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/history_mechanics.py)
   lorentz.light_speed_anisotropy:
     status: postulated
     module: modules/continuum_limit.py
@@ -206,3 +256,43 @@ observables:
     - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
       abstract and Sect. 3.3; taken as a postulate)
     note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/lorentz.py)
+  gravity.yukawa_strength:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/short_range_gravity.py)
+  light.moving_medium_fringe_shift:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/tabletop.py)
+  cosmo.time_dilation:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/time_dilation.py)
+  binary.orbital_decay_from_masses:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py)
+  binary.internal_acceleration_ratio:
+    status: postulated
+    module: modules/general_relativity_cells.py
+    borrows: status-quo
+    from:
+    - the continuum limit of causal-invariant, dimension-preserving rules is general relativity (Gorard, arXiv:2004.14810,
+      abstract and Sect. 3.3; taken as a postulate)
+    note: general relativity's answer, borrowed unchanged from theories/status-quo (modules/wide_binaries.py)

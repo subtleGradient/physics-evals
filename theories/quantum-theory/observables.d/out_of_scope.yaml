@@ -142,6 +142,11 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -364,6 +369,12 @@ observables:
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
+      standard-model, strong-phenomenology'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)

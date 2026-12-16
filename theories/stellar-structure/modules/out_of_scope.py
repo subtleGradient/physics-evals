@@ -60,6 +60,8 @@ REASONS = {
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'constants.alpha':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'constants.alpha_drift':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'constants.proton_electron_mass_ratio':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'contact.charge_density':
@@ -145,6 +147,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'hadron.trajectory_mass':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'hall.plateau_resistance_difference':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'lensing.galaxy_acceleration':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',

@@ -108,6 +108,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'hadron.trajectory_mass':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'hall.plateau_resistance_difference':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'lensing.galaxy_acceleration':
         "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'lepton.anomalous_magnetic_moment':

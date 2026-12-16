@@ -58,6 +58,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'constants.alpha':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
+    'constants.alpha_drift':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'constants.proton_electron_mass_ratio':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'contact.charge_density':
@@ -140,6 +142,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'hadron.trajectory_mass':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
+    'hall.plateau_resistance_difference':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'lensing.galaxy_acceleration':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'lensing.mass_ratio':

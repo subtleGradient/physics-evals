@@ -56,6 +56,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'collider.z_asymmetry_parameter':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'constants.alpha_drift':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'contact.charge_density':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'contact.charge_sign':
@@ -139,6 +141,8 @@ REASONS = {
     'hadron.glueball_mass':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'hadron.multiplet_mass':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'hall.plateau_resistance_difference':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'lensing.galaxy_acceleration':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

@@ -138,6 +138,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -353,6 +358,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics,
+      standard-model)'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py

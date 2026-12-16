@@ -161,8 +161,8 @@ milne, newton, each of which answers questions about galaxies or the universe.
 
 ## Before the next full run: regenerate, in this order
 
-Evals landed every minute while this was written, and each one makes the generated refusals stale. All of these are
-idempotent and take under a minute together:
+Now one script: `tools/pre_run_sync.sh` (section 11). Evals landed every minute while this was written, and each one
+makes the generated refusals stale. What the script runs, all idempotent, under a minute together:
 
     python3 theories/general-relativity/derivations/sync_from_status_quo.py --all          # parts, _patchwork, docs/PARTS.md
     python3 theories/general-relativity/derivations/sync_from_status_quo.py --all --check  # must print nothing
@@ -189,16 +189,48 @@ abstention in the parts it could belong to; it is never given a false reason.
 - Not checked by anyone else: the year and sectors in the generated ERAS rows are the eval authors' keys, copied; the
   "answered by" columns of the two pack READMEs are a reading of results/ at one time.
 
+## 10. The rows whose limit is general relativity take every cell general-relativity has
+
+string-theory, loop-quantum-gravity, lqg-linear-dispersion, asymptotic-safety and wolfram-model state that their
+low-energy, classical or continuum limit is general relativity, and borrowed three or four whole modules of the status
+quo. The row general-relativity has since gained cells from other modules (the two Newtonian-limit cells of the
+mechanics pack, aberration, Fizeau, time dilation, the wide binaries, the Saturn quadrupole, the short-range law, the
+pulsar-white-dwarf decay, the dispersion of gravitational waves), and these five rows showed "not implemented" there.
+
+Mechanism, the same as before (borrowed and flagged, nothing retyped): each row's `derivations/sync_borrowed.py` now
+reads what general-relativity borrows (`theories/general-relativity/observables.d/borrowed.yaml`, itself generated) and
+takes every observable that is not already in its own list, not its own (`OWN`) and not declared in its `theory.yaml`.
+It writes the `borrow` calls to a generated `modules/general_relativity_cells.py` and the declarations to
+`observables.d/borrowed.yaml`. No list is kept by hand, so the next cell general-relativity gains arrives with
+`tools/pre_run_sync.sh`. The four rows that borrow the Lambda-CDM background also take its two Tolman modules (one
+answer, one refusal), as lambda-cdm does.
+
+Checked without probes at 20:36 PST: string-theory, lqg-linear-dispersion and wolfram-model give general-relativity's
+verdict on the moon test, Fizeau, supernova time dilation and the graviton-mass bound; lqg-linear-dispersion keeps its
+own TENSION on vacuum dispersion. Each of these rows gains about ten borrowed passes by this. They are nesting, not
+evidence: every one is the status quo's module run again, and nothing on the board tells these rows from general
+relativity, which FINDINGS.md already says.
+
+Two things the owner of a row may want to overrule: wolfram-model now answers supernova time dilation (the metric
+alone) while its own manifest declines cmb-temperature, which general-relativity answers by the same argument; and
+lqg-linear-dispersion takes general relativity's "no dispersion of gravitational waves" because its manifest says
+everything but the photon's dispersion is the classical limit, though a granular space with a rest frame might be
+expected to disperse gravitons too.
+
+## 11. tools/pre_run_sync.sh
+
+The regeneration commands above as one script, named in docs/PROCESS.md under "Before every full run". It runs the
+generators in order (the parts first, because the rows of item 10 read general-relativity's generated list), then the
+checks, and exits non-zero if a generator or check fails, if a module of the status quo is in no part, or if a
+generated file changed and is not committed. It found `gw_dispersion.py` unassigned on its first run (assigned to the
+relativity parts: the linearized field equations have no mass term).
+
 ## Left undone, and what I would do next
 
-- The rows that are "general relativity in the limit" (string-theory, loop-quantum-gravity, lqg-linear-dispersion,
-  asymptotic-safety, wolfram-model) borrow seven modules of the status quo; the row general-relativity now has cells
-  they lack (the Newtonian-limit cells of the mechanics pack, aberration and Fizeau, wide binaries, the Saturn
-  quadrupole, the short-range law, the pulsar-white-dwarf decay), which show there as "not implemented". Either they
-  take the same list as `relativity()` in the parts generator, or they decline with a reason. I did not do it: it
-  changes five rows of other owners by more than the brief asked, and every added cell would be one more borrowed pass.
 - `aest`, `mog-stvg` and `timescape` leave some new cosmology and gravity questions as plain abstentions, because their
-  scope scripts have no reason for that pack; two false reasons were replaced, none was invented.
-- `superfluid-dark-matter` does not answer the three new Lambda-CDM questions (its script lists four modules by hand).
+  scope scripts have no reason for that pack; false reasons were replaced, none was invented.
+- `superfluid-dark-matter` does not answer the new Lambda-CDM questions (its script lists four modules by hand).
+- The four quantum-gravity rows that borrow Lambda-CDM do not borrow the status quo's galaxies module (halo recipes with
+  ten fitted numbers); their galaxy cells stay unanswered.
 - `short_range_gravity` is in the relativity parts with a recorded doubt; `time_dilation` is in both relativity parts
   where the lead and its author suggested lambda-cdm only (reason in section 2).

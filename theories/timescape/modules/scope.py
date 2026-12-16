@@ -100,6 +100,8 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'hadron.trajectory_mass':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'hall.plateau_resistance_difference':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'lensing.galaxy_acceleration':
         'out of scope: timescape keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no law for how it is distributed',
     'lepton.anomalous_magnetic_moment':

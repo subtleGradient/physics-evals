@@ -30,6 +30,18 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
    worse than the text says they deserve, and which words had to be guessed. The reviewer of
    step 5 knows too much to do this.
 
+## Before every full run
+
+Run `tools/pre_run_sync.sh`. A new eval, or a new module of `theories/status-quo`, makes the generated files stale:
+the borrowed and out-of-scope lists of the parts of the status quo and of `_patchwork` with [PARTS.md](PARTS.md), the
+generated scope and borrowed lists of the rows that have a `derivations/scope.py`, `sync_out_of_scope.py` or
+`sync_borrowed.py`, the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script
+regenerates them in order and exits non-zero if a generator or its check fails, if a module of the status quo is in
+no part (assign it in the table `CUT` of `theories/general-relativity/derivations/sync_from_status_quo.py`, or list it
+there under `NO_SINGLE_PART` with what it needs), or if a generated file changed and is not committed. A full run
+made with stale lists shows "not implemented" where a row has an answer or a reason, and the board then misstates
+what the row says.
+
 ## What counts as progress
 
 Not "does it pass everything". For each theory, per commit:

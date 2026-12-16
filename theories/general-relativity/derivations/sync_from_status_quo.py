@@ -110,7 +110,9 @@ def relativity(who, whole_dynamics):
             # predicts the law of gravity is this one.  Doubt recorded in docs/session3/fixer-1.md.
             sq("short_range_gravity"),
             # the quadrupole formula for a pulsar with a white-dwarf companion, and no dipole radiation
-            sq("white_dwarf_binaries")]
+            sq("white_dwarf_binaries"),
+            # no dispersion of gravitational waves: the linearized field equations have no mass term and no length
+            sq("gw_dispersion")]
     reasons = {pack: NO_QUANTUM.format(who=who) for pack in QUANTUM_PACKS}
     # A question of one of its own packs that the status quo does not answer yet, or answers in a module not yet
     # taken above, gets no generated reason (it shows as a plain abstention until someone assigns it): the

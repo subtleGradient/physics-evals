@@ -158,6 +158,12 @@ observables:
       the observed forces, coupling or mass is derived; its own gauge group U(128) is anomalous (pp. 6-8) (Nguyen and Polya
       2021, the only source on this machine)'
     status: derived
+  constants.alpha_drift:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
+      the observed forces, coupling or mass is derived; its own gauge group U(128) is anomalous (pp. 6-8) (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
   constants.proton_electron_mass_ratio:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
@@ -369,6 +375,12 @@ observables:
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
     status: derived
+  gw.dispersion_amplitude:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
   gw.polarization_content:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
@@ -409,6 +421,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
       the observed forces, coupling or mass is derived; its own gauge group U(128) is anomalous (pp. 6-8) (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  hall.plateau_resistance_difference:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'
     status: derived
   lensing.galaxy_acceleration:

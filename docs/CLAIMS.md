@@ -61,12 +61,12 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 141 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- 144 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 18, forbidden 69, unspecified 54.
+- Faster than light: allowed 18, forbidden 69, unspecified 57.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
@@ -102,6 +102,8 @@ every other block is its row author's.
 | [causal-dynamical-triangulations](#causal-dynamical-triangulations) | alternative | unspecified | 3+1 | unspecified | no share stated | 2 | 2 |
 | [causal-sets](#causal-sets) | alternative | forbidden | 3+1 | real | 33.0% | 2 | 3 |
 | [conformal-gravity](#conformal-gravity) † | alternative | forbidden | 3+1 | unspecified | 0.0% | 0 | 2 |
+| [csl](#csl) | alternative | unspecified | 3+1 | real | no share stated | 1 | 2 |
+| [csl-adler](#csl-adler) | alternative | unspecified | 3+1 | real | no share stated | 1 | 2 |
 | [dark-matter-emulator](#dark-matter-emulator) † | alternative | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [defect-count-gravity](#defect-count-gravity) † | alternative | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [diosi-penrose](#diosi-penrose) | alternative | unspecified | 3+1 | real | no share stated | 1 | 3 |
@@ -166,6 +168,7 @@ every other block is its row author's.
 | [ether-rigid](#ether-rigid) † | historical | allowed | 3+1 | unspecified | no share stated | 1 | 0 |
 | [fixed-coupling-gluons](#fixed-coupling-gluons) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [fresnel-ether-drag](#fresnel-ether-drag) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
+| [gamow-1967-varying-charge](#gamow-1967-varying-charge) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 1 |
 | [geiger-nuttall-law](#geiger-nuttall-law) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [gravity-cutoff-dark-energy-length](#gravity-cutoff-dark-energy-length) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hayashi-shirafuji-teleparallel](#hayashi-shirafuji-teleparallel) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
@@ -508,6 +511,34 @@ Kind: alternative. Block written by claims-existing (session 3).
   - Every rotation curve falls beyond about 100 kpc, because of the universal quadratic potential (this manifest's parameter kappa): decided by the speeds of gas or satellites around isolated galaxies at such radii.
   - Light is deflected by the linear potential as well as the Newtonian one, so the lensing mass of a galaxy differs from that of a dark halo with the same rotation curve: decided by galaxy-galaxy weak lensing (the row does not compute it).
 - Source: Our reading of Mannheim and Kazanas (1989) and Mannheim (2006), the references of this manifest (cited there from memory).
+
+### csl
+
+Kind: alternative.
+
+- Faster than light: **unspecified**. Our reading: the model is non-relativistic; the collapse of an entangled state is non-local, as the projection postulate is, and cannot be used to signal.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **real**. Our reading: entangled states evolve as in quantum theory until the noise localizes one branch.
+- Unseen (no share stated):
+  - a classical noise field filling space, which localizes wave functions and shakes all matter (pp.46-48)
+- Untested predictions:
+  - Interference of molecules heavier than about 1e9 daltons is lost (Table I caption, p.131): decided by matter-wave interferometry at that mass; the heaviest molecules interfered so far are far lighter.
+  - Spontaneous radiation from matter: about 0.01 counts in the Gran Sasso germanium run (this row's cell on quantum/collapse-radiation-gran-sasso): a detector some ten thousand times more sensitive would decide it.
+- Source: A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf; pages of that PDF); 'ftl' and 'entanglement' are our reading.
+
+### csl-adler
+
+Kind: alternative.
+
+- Faster than light: **unspecified**. Our reading: the model is non-relativistic; the collapse of an entangled state is non-local, as the projection postulate is, and cannot be used to signal.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **real**. Our reading: entangled states evolve as in quantum theory until the noise localizes one branch.
+- Unseen (no share stated):
+  - a classical noise field filling space, which localizes wave functions and shakes all matter (pp.46-48)
+- Untested predictions:
+  - Interference of molecules heavier than about 1e5 daltons is lost (Table I caption, p.131): decided by matter-wave interferometry at that mass.
+  - Spontaneous radiation from matter at nine orders of magnitude above the standard model's rate: TESTED, quantum/collapse-radiation-gran-sasso (FAIL for white noise); with a noise cut off below about 1e18 per second the prediction disappears (p.112) and the test says nothing.
+- Source: A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf; pages of that PDF); 'ftl' and 'entanglement' are our reading.
 
 ### dark-matter-emulator
 
@@ -1443,6 +1474,18 @@ Kind: historical.
 - Untested predictions:
   - An ether wind of the Earth's orbital speed at second order in v/c: decided by the Michelson-Morley interferometer; on this board as lorentz/light-speed-isotropy, where theories/ether-rigid carries that prediction and fails.
 - Source: Our reading throughout.
+
+### gamow-1967-varying-charge
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen: nothing (not addressed).
+- Untested predictions:
+  - None that is untested: the growth of the elementary charge is what lorentz/fine-structure-drift measures, and it is excluded by a factor of about a million.
+- Source: Our reading, from memory of Gamow's 1967 letter; no file on this machine.
 
 ### geiger-nuttall-law
 
