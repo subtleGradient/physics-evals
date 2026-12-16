@@ -271,20 +271,19 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         done = False
         for radius, (x, y), angle in ((radius, place, angle) for radius in ((8, 14, 20, 28, 40, 56) if attempt else (10, 22, 36, 52, 70, 92))
                                       for place in anchors(item) for angle in angles):
-            if True:
-                cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-                ax, ay = x + radius * cosine, y - radius * sine
-                x0 = ax if cosine > 0.3 else ax - text_w if cosine < -0.3 else ax - text_w / 2
-                y0 = ay - text_h if sine > 0.5 else ay if sine < -0.5 else ay - text_h / 2
-                box = (x0, y0, x0 + text_w, y0 + text_h)
-                if box[0] < left + 2 or box[2] > left + plot_w - 2 or box[1] < top + 2 or box[3] > top + plot_h - 2:
-                    continue
-                if any(_overlap(box, other) for other in taken):
-                    continue
-                taken.append(box)
-                labels.append((row, x, y, box, radius, name))
-                done = True
-                break
+            cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+            ax, ay = x + radius * cosine, y - radius * sine
+            x0 = ax if cosine > 0.3 else ax - text_w if cosine < -0.3 else ax - text_w / 2
+            y0 = ay - text_h if sine > 0.5 else ay if sine < -0.5 else ay - text_h / 2
+            box = (x0, y0, x0 + text_w, y0 + text_h)
+            if box[0] < left + 2 or box[2] > left + plot_w - 2 or box[1] < top + 2 or box[3] > top + plot_h - 2:
+                continue
+            if any(_overlap(box, other) for other in taken):
+                continue
+            taken.append(box)
+            labels.append((row, x, y, box, radius, name))
+            done = True
+            break
         if attempt and not done:                                    # no room even for a number: write it over the point
             x, y = anchor(item)
             labels.append((row, x, y, (x + 5, y - 14, x + 5 + text_w, y - 1), 0, name))
@@ -765,12 +764,14 @@ def _rules(image):
     return found
 
 
-def screenshot(index=None, limit=1_900_000, folder=None, narrow=1560):
+def screenshot(index=None, folder=None, narrow=1560):
     """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
 
     index.png        the top of the page at a window narrow enough to stay legible in a README: the frontiers and one row per theory
     index_board.png  the full board, every eval against every theory, at the width it needs
     index_full.png   the whole page in one picture"""
+    from PIL import Image
+
     index = INDEX if index is None else index
     folder = paths.SCOREBOARD if folder is None else folder
     chrome = find_chrome()
@@ -790,9 +791,8 @@ def screenshot(index=None, limit=1_900_000, folder=None, narrow=1560):
     rules = _rules(top)
     pictures["index.png"] = top.crop((0, 0, top.width, rules[2] - 12 if len(rules) >= 3 else min(top.height, 1900)))
     for name, picture in pictures.items():
-        picture.save(folder / name, optimize=True)
-        if os.path.getsize(folder / name) > limit:                    # true colour is too heavy for a README: fall back on a palette
-            picture.quantize(colors=255, dither=0).save(folder / name, optimize=True)
+        # A 256-colour palette (octree, no dithering) keeps the flat colours of the page and is a third of the true-colour file.
+        picture.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(folder / name, optimize=True)
     return sorted(pictures)
 
 
