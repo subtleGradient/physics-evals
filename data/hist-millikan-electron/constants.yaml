@@ -1,0 +1,14 @@
+# Numbers typed from Millikan's The Electron (2nd edition, 1924).  Typed by pk-eras, 2026-12-15.
+# The Project Gutenberg HTML prints formulae as images with the TeX in a data-tex attribute; the checker
+# reads that attribute, so the printed strings below are TeX.
+source: >
+  R. A. Millikan, The Electron: its isolation and measurement and the determination of some of its
+  properties (University of Chicago Press, 2nd edition, 1924); Project Gutenberg ebook 73297.  Chapter V
+  (the exact evaluation of e) and the table of constants at the end of chapter X.
+file: 19_gutenberg-history-of-physics-books/Millikan_The-electron-its-isolation-and-measurement-an_pg73297.htm
+extract: html
+numbers:
+  - {id: e_oil_drop_esu, value: 4.774e-10, printed: "e = (4.774 ± 0.005) \\times 10^{-10}", parse: tex-sci, where: "table of constants after ch. X ('The electron'); also ch. V: 'e = 4.774 +- .005 x 10^-10'"}
+  - {id: e_oil_drop_sigma_esu, value: 0.005e-10, printed: "e = (4.774 ± 0.005) \\times 10^{-10}", parse: tex-pm, where: "the same line: Millikan's estimate, 'about one part in 1000' from the viscosity of air and the other factors"}
+  - {id: faraday_emu, value: 9649.4, printed: "9,649.4 absolute electromagnetic units", where: "ch. V: the Faraday constant 'fixed virtually by international agreement' (not used: Planck's 9654 is the input)"}
+  - {id: h_photoelectric_erg_s, value: 6.56e-27, printed: "h = 6.56\\, \\times\\, 10^{-27}", parse: tex-sci, where: "ch. X: 'the most reliable value of h obtained from a consideration of the whole of this work' (photoelectric effect, with e = 4.774e-10; not used as a target here)"}

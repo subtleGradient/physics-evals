@@ -1,0 +1,33 @@
+# Numbers typed from Planck's Theory of Heat Radiation (English translation of the 2nd German edition of 1913).
+# Typed by pk-eras, 2026-12-15.  The PDF is typeset text (Project Gutenberg, from LaTeX), not a scan;
+# pdftotext flattens superscripts, so "7.24 · 10−15" is 7.24e-15 (parse: sci).
+source: >
+  M. Planck, The Theory of Heat Radiation, translated by M. Masius (Philadelphia, 1914), from the second
+  German edition (1913); Project Gutenberg ebook 40030.  Sections 64 (Stefan-Boltzmann constant), 104
+  (displacement constant), 158 and 161-163 (c2, beta, h, k, the elementary charge), and the preface.
+file: 19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf
+extract: pdftotext
+numbers:
+  # ---- The total radiation: the density constant a in U = a T^4 V, erg cm^-3 K^-4; sigma = a c / 4.
+  - {id: kurlbaum_1898_s100_minus_s0_w_cm2, value: 0.0731, printed: "= 0.0731", near: "S100 − S0", window: 60, where: "sec. 64, eq. (79): Kurlbaum 1898, radiation of a black body at 100 C minus that at 0 C, watt per cm^2"}
+  - {id: a_kurlbaum_1898, value: 7.061e-15, printed: "7.061 × 10−15", parse: sci, where: "sec. 64: a from eq. (79), before Kurlbaum's correction (not used)"}
+  - {id: kurlbaum_correction_per_cent, value: 2.5, printed: "2.5 per cent.,", near: "Recently Kurlbaum has increased the value measured by him by", window: 100, where: "sec. 64: Kurlbaum's 1912 correction for the bolometer not being perfectly black"}
+  - {id: a_kurlbaum_corrected, value: 7.24e-15, printed: "a = 7.24 · 10−15", parse: sci, where: "sec. 64: 'whence it follows that a = 7.24 . 10^-15' (Kurlbaum as corrected in 1912)"}
+  - {id: sigma_westphal_preliminary_w_cm2_k4, value: 5.46e-12, printed: "σ = 5.46 · 10−12", parse: sci, where: "sec. 64: Berlin (Westphal), private information from Rubens, July 1912; watt cm^-2 K^-4 (superseded by the next entry; not used)"}
+  - {id: a_westphal_preliminary, value: 7.28e-15, printed: "7.28 · 10−15", parse: sci, where: "sec. 64: a from the preliminary Berlin value (not used)"}
+  - {id: a_westphal_final, value: 7.39e-15, printed: "7.39·10−15", parse: sci, near: "Here as well as later on the value given above (79) has been replaced by", window: 200, where: "sec. 162, footnote: 'the final result of the newest measurements made by W. Westphal' (Nov. 1912)"}
+  - {id: sigma_westphal_final_erg_cm2_s_k4, value: 5.54e-5, printed: "5.54·10−5", parse: sci, near: "Here as well as later on the value given above (79) has been replaced by", window: 300, where: "sec. 162, footnote: sigma = a c / 4, erg cm^-2 s^-1 K^-4"}
+  # ---- The position of the maximum: lambda_max T = b, cm K.
+  - {id: b_lummer_pringsheim_cm_k, value: 0.294, printed: "b = 0.294 cm degree.", near: "as determined by Lummer", window: 200, where: "sec. 104, eq. (110)"}
+  - {id: b_paschen_cm_k, value: 0.292, printed: "about 0.292.", near: "has found a slightly smaller value", window: 100, where: "sec. 104: 'Paschen has found a slightly smaller value, about 0.292'"}
+  # ---- The constants Planck uses with them.
+  - {id: c2_reichsanstalt_cm_k, value: 1.436, printed: "= 1.436 cm degree.", near: "the value of the second radiation constant c2", window: 300, where: "sec. 158, eq. (277): c2 = ch/k from fits of Planck's formula to isotherms (uses Planck's law; not an input here)"}
+  - {id: beta_planck, value: 4.9651, printed: "β = 4.9651,", where: "sec. 161, eq. (289): root of exp(-beta) + beta/5 - 1 = 0 (computed by the theories here, not read from this file)"}
+  - {id: gas_constant_erg_mol_k, value: 831.0e+5, printed: "831 × 105", parse: sci, near: "for the ratio of the mass of a molecule", window: 300, where: "sec. 163, eq. (295): R, erg per degree per mol"}
+  - {id: faraday_emu_per_mol, value: 9654, printed: "e = ω · 9654 · 3 · 1010", parse: none, where: "sec. 163, eq. (298): the charge of one gram-equivalent in electromagnetic units, times c"}
+  - {id: light_speed_cm_s, value: 3.0e+10, printed: "c = 3 · 1010", parse: sci, where: "sec. 164: the velocity of light used throughout"}
+  - {id: e_planck_1913_esu, value: 4.67e-10, printed: "= 4.67 · 10−10", parse: sci, near: "e = ω · 9654", window: 100, where: "sec. 163, eq. (298): Planck's own result with a = 7.39e-15 and c2 = 1.436 (not a target, not an input)"}
+  - {id: k_planck_1913, value: 1.34e-16, printed: "k = 1.34 · 10−16", parse: sci, where: "sec. 162, eq. (293) (not used)"}
+  - {id: h_planck_1913, value: 6.415e-27, printed: "h = 6.415 · 10−27", parse: sci, where: "sec. 162, eq. (293) (not used)"}
+  - {id: e_planck_1900_esu, value: 4.69e-10, printed: "4.69 · 10−10 electrostatic units", parse: sci, where: "preface to the second edition: Planck's first calculation, 'twelve years ago'"}
+  - {id: e_thomson_condensation_esu, value: 6.5e-10, printed: "6.5 · 10−10 was quite generally regarded as the most reliable value", parse: sci, where: "preface to the second edition: J. J. Thomson's value from condensation on ions, which Planck's prediction contradicted in 1900"}

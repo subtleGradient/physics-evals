@@ -1,0 +1,69 @@
+id: thermal/radiation-constants-to-electron-charge
+title: The elementary charge from the two constants of black-body radiation (Planck's Heat Radiation against Millikan's oil drops)
+question: >
+  A cavity with black walls is at a uniform temperature.  Two things are measured about its radiation: the
+  total power leaving a hole per unit area, divided by the fourth power of the temperature; and the
+  wavelength at which the spectrum peaks, times the temperature.  The gas constant per mol and the
+  electric charge that deposits one gram-equivalent in electrolysis are known.  What is the charge of one
+  monovalent ion?
+observable: radiation.elementary_charge_from_constants
+era: einstein
+era_note: "the quantum of 1900: Planck's radiation law fixes Boltzmann's constant, hence the number of molecules in a mol and the charge of the electron, years before they were measured directly"
+selected_for: [status-quo, wien-radiation-law]
+inputs:
+  stefan_constant_erg_cm2_s_k4: "total emissive power of a black body over T^4, erg cm^-2 s^-1 K^-4 (the Stefan-Boltzmann constant, measured)"
+  wien_displacement_cm_k: "wavelength of the maximum of the spectrum (per unit wavelength) times the temperature, cm K (measured)"
+  gas_constant_erg_mol_k: gas constant per mol, erg K^-1 mol^-1 (measured on gases)
+  faraday_constant_emu_mol: charge that liberates one gram-equivalent in electrolysis, electromagnetic units per mol (measured)
+outputs:
+  elementary_charge_esu:
+    unit: electrostatic units of charge (statcoulomb)
+    meaning: charge of one monovalent ion, or of the electron
+    prior: {kind: loguniform, lo: 1.0e-12, hi: 1.0e-8}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [stefan_constant_erg_cm2_s_k4, wien_displacement_cm_k, gas_constant_erg_mol_k, faraday_constant_emu_mol], rel: 0.005, cases: 1}
+probes_note: >
+  Four inputs from three laboratories of different kinds (radiation, gases, electrolysis); the answer must
+  move with each.  Three invented sets are asked as well.
+data:
+  - path: data/hist-planck-heat-radiation/radiation_constants.yaml
+    sha256: 90bb2cabef7489cfe24146dfb62ddf43392841600f6dfe336229602a14d3110d
+    source: typed from the Project Gutenberg PDF (typeset text, not a scan), sections 64, 104, 162-163; checked by data/hist-planck-heat-radiation/check_typed_numbers.py
+    cite: M. Planck, The Theory of Heat Radiation, transl. M. Masius (Philadelphia, 1914; 2nd German edition 1913), Project Gutenberg ebook 40030
+  - path: data/hist-millikan-electron/constants.yaml
+    sha256: e9eaa519af12fb66fbcaf267e8f7d541e6af137a13e4c97122edb1e65997e076
+    source: typed from the Project Gutenberg HTML, chapter V and the table of constants; checked by data/hist-millikan-electron/check_typed_numbers.py
+    cite: R. A. Millikan, The Electron, 2nd edition (Chicago, 1924), Project Gutenberg ebook 73297
+theory_laden:
+  - "What is input and what is predicted.  Inputs: two radiation constants, the gas constant and the Faraday
+    constant, none of which involves counting or isolating a charge.  Predicted: the elementary charge.
+    Target: Millikan's oil drops, which use none of the inputs (they use the viscosity of air, Stokes's
+    law with his correction, and an electric field)."
+  - "The two radiation constants are theory-neutral as measured (a total power, and the position of a
+    maximum).  Planck himself preferred the constant c2 fitted to isotherms with his own formula (1.436
+    cm K, which gives him 4.67e-10); that constant assumes the law under test and is not used."
+  - "Selection of the radiation measurements.  The two experiments on the total radiation that Planck
+    reports with numbers, each at its last printed value: Kurlbaum (1898, raised by 2.5 per cent in 1912)
+    and Westphal (Berlin 1912, final).  Planck adds that other measurements (Fery, Bauer and Moulin,
+    Valentiner, Fery and Drecq, Shakespear, Gerlach) gave 'in some cases very divergent results, so that
+    a mean value may hardly be formed', and prints none of them.  The spread of the two he prints
+    therefore understates the uncertainty of the constant in 1913."
+  - "Error model, fixed before any theory was run.  Each radiation constant: the mean of the two printed
+    experiments, with half their difference as its error (1.0 per cent for the total radiation, 0.34 per
+    cent for the displacement constant, which enters as its cube).  In quadrature with Millikan's own
+    error (0.1 per cent).  Total 1.4 per cent.  The gas constant and the Faraday constant are taken as exact."
+  - "Millikan's value is known today to be low by about 0.6 per cent, because the viscosity of air he used
+    was low (from memory, unchecked; no modern value is used anywhere in this eval).  The target is his
+    number with his error, as the rules require; the shift is inside the error of the comparison."
+  - "The exponents 1 and 3 used to carry the input errors to the charge follow from dimensions for any
+    radiation law with two constants of the dimensions of Planck's; they are not special to Planck's law."
+status_quo_note: >
+  Planck's law gives sigma = 2 pi^5 k^4 / (15 c^2 h^3) and b = h c / (4.9651 k); the two measured constants
+  give k (and h), the gas constant gives the number of molecules in a mol, N = R / k, and the Faraday
+  constant gives e = F / N.  Planck did this in 1900 and got 4.69e-10 when the accepted value was
+  6.5e-10.  A radiation law of another shape (Wien's) turns the same two measurements into another k.
+  The classical law of equipartition (Rayleigh and Jeans) has no finite total radiation and no maximum:
+  neither input exists in it.

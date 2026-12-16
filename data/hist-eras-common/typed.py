@@ -22,6 +22,8 @@ It cannot tell whether the right number was read for the right quantity; the rev
 HTML from Project Gutenberg prints small fractions as images with the TeX in a data-tex attribute;
 the extraction turns the image into "{...}" and "\\tfrac{2}{3}" into "+2/3", so "{5+2/3}" is Gutenberg's 5 2/3
 (parse: fraction) and "{+7/10}" is 7/10.  parse: ints reads a list of integers ("1d. 18h. 27'. 34''.");
+parse: sci reads "7.24 · 10−15", a power of ten whose exponent the text extraction has flattened;
+parse: tex-sci and tex-pm read the value and the error of a TeX string "(4.774 ± 0.005) \\times 10^{-10}";
 parse: list reads a printed row, one number per token that holds a digit (decimal commas, fractions as above).
 """
 import html
@@ -40,7 +42,8 @@ _CACHE = {}
 
 
 def squeeze(text):
-    return re.sub(r"\s+", "", text)
+    """White space removed, and the minus sign and no-break space written one way."""
+    return re.sub(r"\s+", "", text.replace("\u2212", "-").replace("\u00a0", " "))
 
 
 def extract(relative, how, pages=None):
@@ -60,7 +63,6 @@ def extract(relative, how, pages=None):
             text = re.sub(r'<img[^>]*data-tex="([^"]*)"[^>]*>', r"{\1}", text)
             text = re.sub(r"\\[td]?frac\{(\d+)\}\{(\d+)\}", r"+\1/\2", text)
             text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    text = text.replace("\u2212", "-").replace("\u00a0", " ")
     _CACHE[key] = squeeze(text)
     return _CACHE[key]
 
@@ -77,6 +79,13 @@ def parse(printed, rule):
     if rule == "list":                      # a printed row: every token that holds a digit, decimal commas, "{5+2/3}" fractions
         return [_token(token) for token in str(printed).split() if re.search(r"\d", token)]
     text = squeeze(printed)
+    if rule == "sci":                       # "7.24 · 10−15" (superscripts flattened by the extraction) -> 7.24e-15
+        mantissa, exponent = re.search(r"(-?\d+\.?\d*)[×x·]10(-?\d+)", text).groups()
+        return float(mantissa) * 10.0 ** int(exponent)
+    if rule in ("tex-sci", "tex-pm"):       # "e = (4.774 ± 0.005) \times 10^{-10}": the value, or the error after the ±
+        exponent = int(re.search(r"10\^\{(-?\d+)\}", text).group(1))
+        pattern = r"(?:±|\\pm)(\d*\.?\d+)" if rule == "tex-pm" else r"(-?\d*\.?\d+)"
+        return float(re.search(pattern, text.split("=")[-1]).group(1)) * 10.0 ** exponent
     if rule == "ints":                      # "1d. 18h. 27'. 34''." -> [1, 18, 27, 34]
         return [int(item) for item in re.findall(r"\d+", text)]
     if rule == "fraction":                  # "{5+2/3}" -> 5.6666..., "{+7/10}" -> 0.7
@@ -115,7 +124,7 @@ def check_file(path):
                 read = parse(str(entry["printed"]), rule)
                 if len(read) != len(entry["value"]) or any(abs(a - float(b)) > 1e-9 * max(1.0, abs(a)) for a, b in zip(read, entry["value"])):
                     failures.append(f"{path.name}:{entry['id']}: {entry['value']} is not what {entry['printed']!r} reads as")
-            elif rule != "none" and abs(parse(str(entry["printed"]), rule) - float(entry["value"])) > 1e-9 * max(1.0, abs(float(entry["value"]))):
+            elif rule != "none" and abs(parse(str(entry["printed"]), rule) - float(entry["value"])) > 1e-9 * (abs(float(entry["value"])) if rule in ("sci", "tex-sci", "tex-pm") else max(1.0, abs(float(entry["value"])))):
                 failures.append(f"{path.name}:{entry['id']}: value {entry['value']} is not what {entry['printed']!r} reads as")
     return checked, failures
 
