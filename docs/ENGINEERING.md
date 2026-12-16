@@ -48,7 +48,7 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 | `eng-coolprop` | CoolProp 8.1.0, MIT | refrigeration, power-cycle and process engineers (the free counterpart of NIST REFPROP) | water sound speed PASS (0.00003: the eval's table is the same IAPWS-95 formulation), Clausius-Clapeyron slope PASS (0.92), sound in air PASS (0.53) |
 | `eng-thermo-pr` | thermo 0.6.1 (Peng-Robinson equation of state), MIT | process simulation: refineries, gas plants | asked about water on purpose, outside its range: sound speed **FAIL** (3777 m/s in the liquid at 290 K against 1472), vapour-pressure slope **FAIL** (16 % low at 278 K); within 0.5 % in steam |
 | `eng-astropy` | astropy 8.0.3, BSD | observational astronomy | the library's `Planck18` cosmology: supernovae, BAO shape, chronometers, T(z) PASS; distance ladder **FAIL 5.1 sigma** (status quo: 3.9); black body PASS (lookup of constants); light deflection by the Sun PASS (0.79) and annual aberration PASS (1.14) from ERFA, the IAU SOFA routines under astropy |
-| `eng-camb` | CAMB 2.0.5, LGPL-3 + citation clause | CMB and large-scale-structure analyses (Planck) | the status quo's two fitted numbers through the field's Boltzmann code: late-time cells = status quo (5e-5); BAO absolute PASS (0.82); acoustic angle **TENSION 3.8 sigma** where the status quo restates |
+| `eng-camb` | CAMB 2.0.5, LGPL-3 + citation clause | CMB and large-scale-structure analyses (Planck) | the status quo's two fitted numbers through the field's Boltzmann code: late-time cells = status quo (5e-5); BAO absolute PASS (0.82); acoustic angle **TENSION 3.8 sigma** where the status quo restates (2.8 of it is the 0.06 eV neutrino CAMB adds by default; like for like the two codes differ by 0.7 sigma) |
 | `eng-rebound` | REBOUND 5.2.2, GPL-3 | planetary dynamics research | Kepler's third law PASS (0.73), Moon test PASS, no extra acceleration PASS, Mercury **FAIL** (0.0 arcsec); all = `newton` |
 | `eng-reboundx` | REBOUNDx 5.1.0, GPL-3 (built from source) | the same, when relativity or tides matter | Mercury PASS, 42.9808 arcsec per century by integration (general relativity's formula: 42.9807); the double pulsar's periastron advance by integrating two comparable masses at first post-Newtonian order, 16.8959 deg/yr (formula 16.8970, measured 16.8993 +- 0.018; the delay cases declined, so the cell is partial) |
 | `eng-pymunk` | Pymunk 7.4.0 (Chipmunk2D), MIT | 2D games, teaching | third law PASS, Moon test PASS (1.7 % low at 60 frames per second), Mercury **FAIL**; the integrator's own artefact is -24 arcsec per century at 16 000 steps per orbit |
@@ -68,8 +68,15 @@ Each row's README has the numbers, what the library got right and wrong, and why
   Omega_m = 0.295 and H0 = 68.85, CAMB gives 100 theta* = 1.04227 (1.04139 with massless neutrinos);
   Planck measured 1.04110 +- 0.00031. The status quo's H0 was fitted to this angle through its own
   approximate early-universe calculation, so its cell passes by construction (flag `restated`) and it
-  states a 0.1 % uncertainty; the size of that approximation is now measured: 3.8 of Planck's sigma, or a
-  shift of H0 from 68.85 to 68.69 at fixed Omega_m. Late-time distances agree to 5 parts in 100 000.
+  states a 0.1 % uncertainty. The 3.8 of Planck's sigma by which CAMB misses with the same two numbers are
+  not all the size of that approximation, and the split must be kept (reviewer audit-rows-b): 2.8 sigma is
+  the one neutrino of 0.06 eV that CAMB adds by default and the status quo's model does not have (1.04227
+  against 1.04139); like for like (massless neutrinos, the status quo's model) CAMB and the status quo
+  differ by 0.02 % = 0.7 sigma (1.04139 against 1.04117), inside the 0.1 % the status quo states; the
+  last 0.2 sigma is the status quo's own residual against Planck. In H0 at fixed Omega_m: 68.85 becomes
+  68.81 like for like and 68.69 with the neutrino. So eng-camb is the same model as the status quo
+  except for that neutrino, and on this cell the exception is most of the difference. Late-time
+  distances agree to 5 parts in 100 000.
 - **The Hubble tension is larger than the status quo's cell shows.** With Planck's own parameters
   (`eng-astropy`) the distance ladder is off by 5.1 sigma; the status quo reads 3.9 because its H0 is a
   compromise fitted with the ladder among the data.

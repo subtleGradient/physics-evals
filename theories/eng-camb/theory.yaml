@@ -8,8 +8,12 @@ summary: >
   own, so it is given the status quo's two fitted numbers (Omega_m and H0, copied, not refitted) and the
   baryon density the evals supply; the recombination history, the neutrinos (one of 0.06 eV by the library's
   default), the helium abundance and every integral are the library's.  Same model as the status quo, other
-  code: agreement checks theories/status-quo's implementation, and the size of any disagreement is a
-  finding.  Licence: LGPL-3 with an added clause asking that published results cite it.
+  code, with one exception that matters for one cell: the status quo's neutrinos are massless, CAMB's
+  default adds one of 0.06 eV.  On cosmology/planck2018-acoustic-scale that neutrino is 2.8 of the 3.8 sigma
+  by which this row misses; like for like (massless) the two codes differ by 0.02 % = 0.7 sigma, and the
+  last 0.2 sigma is the status quo's own residual.  So 'same_physics_as: status-quo' is not exact for that
+  cell.  Elsewhere agreement checks theories/status-quo's implementation, and the size of any disagreement
+  is a finding.  Licence: LGPL-3 with an added clause asking that published results cite it.
 library:
   name: camb
   version: "2.0.5"
@@ -24,13 +28,17 @@ parameters:
   - name: Omega_m
     value: 0.295
     status: fitted
-    fitted_on: ["copied from theories/status-quo/observables.d/_shared.yaml (its joint fit to supernovae, BAO, the CMB acoustic scale, chronometers and the distance ladder); not refitted with CAMB"]
-    note: matter density today, counted as baryons + cold dark matter + the massive neutrino
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: >
+      matter density today, counted as baryons + cold dark matter + the massive neutrino.  Copied from
+      theories/status-quo/observables.d/_shared.yaml, not refitted with CAMB; fitted_on lists the evals of the
+      status quo's joint fit (as lambda-cdm does for the same copied number), so this row's cells on those six
+      evals are in sample.
   - name: H0_km_s_mpc
     value: 68.85
     status: fitted
-    fitted_on: ["copied from theories/status-quo/observables.d/_shared.yaml; not refitted with CAMB"]
-    note: Hubble constant, km/s/Mpc
+    fitted_on: [cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/planck2018-acoustic-scale, cosmology/cosmic-chronometers, cosmology/shoes-distance-ladder]
+    note: Hubble constant, km/s/Mpc.  Copied from theories/status-quo/observables.d/_shared.yaml with the evals of its joint fit; not refitted with CAMB.
   - name: omega_b_h2_default
     value: 0.02237
     status: measured
@@ -65,9 +73,10 @@ observables:
     from: ["CAMBdata.hubble_parameter"]
     same_physics_as: status-quo
   cosmo.cmb_temperature:
-    status: fitted
+    status: lookup
     module: modules/cosmology.py
     from: ["CAMBparams.TCMB (the library's default, 2.7255 K) times (1 + z)"]
+    note: "'lookup', not 'fitted': the only number is the library's stored T0 = 2.7255 K, a lookup of the FIRAS temperature; neither fitted number enters"
     same_physics_as: status-quo
   cosmo.bao:
     status: fitted
@@ -84,6 +93,7 @@ observables:
     module: modules/cosmology.py
     from: ["CAMB derived parameter thetastar = r_s(z_star) / D_M(z_star) with z_star from CAMB's own recombination; the z_star in the request is ignored"]
     same_physics_as: status-quo
+    note: "not exactly the same physics on this cell: CAMB's default adds one neutrino of 0.06 eV, the status quo's are massless.  That neutrino is 2.8 of the 3.8 sigma; like for like the two codes differ by 0.02 % = 0.7 sigma (README, finding 2).  The harness flags the cell 'restated' by its counting rule (two fitted numbers named on an eval of one datum); the numbers were fitted to this angle through the status quo's calculation, not CAMB's, which is why the cell can miss and does"
   cosmo.primordial_spectrum:
     status: postulated
     module: modules/cosmology.py

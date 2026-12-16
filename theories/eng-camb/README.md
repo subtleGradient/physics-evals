@@ -11,7 +11,11 @@ numbers the status quo fitted (Omega_m = 0.295, H0 = 68.85 km/s/Mpc, copied into
 refitted) and the baryon density that the early-universe evals supply (0.02237). Everything else is the
 library's default: recombination, helium from nucleosynthesis, N_eff = 3.044 and one massive neutrino of
 0.06 eV. So this is **the status quo's model with the status quo's fitted numbers, computed by the field's
-own code**. A difference from the `status-quo` row is a statement about the status quo's implementation.
+own code**, with one exception: the status quo's neutrinos are massless, and CAMB's default neutrino of
+0.06 eV was left on. A difference from the `status-quo` row is a statement about the status quo's
+implementation only after that neutrino is taken out; for the acoustic angle it is most of the difference
+(finding 2). The two fitted numbers are copied, so the cells on the six evals they were fitted to are in
+sample and are flagged so (`fitted_on` in the manifest lists them, as for `lambda-cdm`).
 
 **Results** (run of 2026-12-16 UTC, no probes). `derivations/compare.py` prints the differences.
 
@@ -30,12 +34,18 @@ own code**. A difference from the `status-quo` row is a statement about the stat
 
 1. **Late-time integrals of the status quo are right.** Distances and expansion rates agree with CAMB to
    5 parts in 100 000 or better; what is left is the neutrino mass.
-2. **The acoustic angle of the status quo is 0.11 % below CAMB's at the same parameters.** CAMB gives
+2. **The acoustic angle of the status quo is 0.11 % below CAMB's at the same parameters; 0.02 % like for like, the rest is CAMB's default neutrino.** CAMB gives
    100 theta* = 1.04227 with its default neutrino (1.04139 with massless neutrinos); Planck measured
    1.04110 +- 0.00031 (the eval's target and error). The status quo's H0 was fitted to that angle *through its own approximate
    early-universe calculation* (massless neutrinos, the redshift of last scattering taken from the
    request), so its cell reads PASS by construction and is flagged `restated`; it also states a 0.1 %
-   uncertainty of its own. Put through CAMB, the same two numbers miss Planck's angle by 3.8 sigma. With
+   uncertainty of its own. Put through CAMB, the same two numbers miss Planck's angle by 3.8 sigma.
+   **The split of the 3.8 sigma** (pointed out by the reviewer audit-rows-b; it belongs in every one-line
+   version of this finding): 2.8 sigma is the 0.06 eV neutrino that CAMB adds by default and the status
+   quo's model lacks (1.04227 against 1.04139); like for like (massless neutrinos, the status quo's model)
+   CAMB and the status quo differ by 0.02 % = 0.7 sigma (1.04139 against the status quo's 1.04117), which
+   is inside the 0.1 % the status quo states; the last 0.2 sigma is the status quo's own residual against
+   Planck. The manifest's "same model as the status quo" is therefore not exact for this cell. With
    CAMB the H0 that reproduces the angle at Omega_m = 0.295 is 68.69 (neutrino of 0.06 eV) or 68.81
    (massless) instead of 68.85, a shift inside the +-0.44 of the status quo's fit. Nothing is wrong in
    the status quo's module that its own docstring does not already say; this row measures the size.

@@ -31,13 +31,17 @@ claims:
 observables:
   fluid.sound_speed:
     status: fitted
+    restates: [matter/water-sound-speed]
     module: modules/fluids.py
     fitted_on: ["the measurements selected by the authors of IAPWS-95 (sound speeds of water among them); fitted by them, not here, and not on this repository's dev split"]
     from: ["CoolProp PropsSI('A', T, p, 'Water'): the adiabatic derivative of the IAPWS-95 free energy"]
     note: >
       The adapter uses temperature and pressure only; the heat capacities and the expansion coefficient in the
       request are ignored, and the density is used to check that the fluid is water (within 1 %), since the
-      request does not name the fluid.  Out of scope for any other fluid.
+      request does not name the fluid.  Out of scope for any other fluid.  'restates' on
+      matter/water-sound-speed: that eval's table (NIST WebBook) is computed from the same IAPWS-95 free
+      energy, so this cell compares the formulation with itself (chi2 0.0008 on 30, measured by the reviewer
+      audit-rows-b) and cannot fail; the eval is uncounted and says so.
   phase.coexistence_slope:
     status: fitted
     module: modules/fluids.py

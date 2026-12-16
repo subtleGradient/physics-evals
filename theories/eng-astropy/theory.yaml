@@ -52,9 +52,9 @@ observables:
     from: ["astropy.cosmology.Planck18.H"]
     same_physics_as: status-quo
   cosmo.cmb_temperature:
-    status: fitted
+    status: lookup
     module: modules/cosmology.py
-    fitted_on: ["Tcmb0 = 2.7255 K is carried by Planck18 (the FIRAS temperature)"]
+    note: "'lookup', not 'fitted': the only number is Tcmb0 = 2.7255 K, carried by Planck18 (a lookup of the FIRAS temperature)"
     from: ["astropy.cosmology.Planck18.Tcmb: T0 (1 + z)"]
     same_physics_as: status-quo
   cosmo.bao:
