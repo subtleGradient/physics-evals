@@ -306,10 +306,9 @@ def library_charge(name):
             rest_bytes += len(rest.compress(data))
     code_bytes += len(code.flush())
     rest_bytes += len(rest.flush())
-    version = ""
-    for directory in directories:
-        for info in sorted(directory.glob("*.dist-info")):
-            version = version or info.name[:-len(".dist-info")]
+    distributions = sorted(info.name[:-len(".dist-info")] for directory in directories for info in directory.glob("*.dist-info"))
+    own = [item for item in distributions if item.lower().replace("_", "-").startswith(name.lower().replace("_", "-") + "-")]
+    version = (own or distributions or [""])[0]
     if kind == "runtime":
         import importlib.metadata
         try:
@@ -317,7 +316,7 @@ def library_charge(name):
             version = f"{top}-{importlib.metadata.version(top)}"
         except Exception:
             pass
-    charge = {"name": name, "kind": kind, "version": version, "stamp": stamp, "files": len(listing), "python_files": python_files,
+    charge = {"name": name, "kind": kind, "version": version, "distributions": distributions, "stamp": stamp, "files": len(listing), "python_files": python_files,
               "source_bytes": source_bytes, "code_bits": 8.0 * code_bytes, "other_bits": 8.0 * rest_bytes,
               "bits": 8.0 * (code_bytes + rest_bytes), "literal_bits": literal, "knob_bits": literal + 8.0 * rest_bytes}
     known[name] = charge
