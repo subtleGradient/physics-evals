@@ -159,7 +159,8 @@ def delayed_choice_interferometer(inputs, ctx):
 def pulsed_coincidence_ratio(inputs, ctx):
     """Coincidences of two detectors behind a beam splitter: the same open question as the delayed-choice eval.
     If a wave divides and each detector fires in proportion to the intensity it receives, the zero-delay peak is at
-    least as high as the far peaks (ratio >= 1; >= 1/2 in the delay interferometer), which fails; if light is taken
+    least as high as the far peaks behind one beam splitter (ratio >= 1, for any classical wave; in the delay interferometer
+    1/2 for pulses of unrelated phase), which fails; if light is taken
     up in indivisible portions the answer is quantum theory's.  The manuscripts print neither."""
     raise Abstain(LIGHT_QUANTA)
 

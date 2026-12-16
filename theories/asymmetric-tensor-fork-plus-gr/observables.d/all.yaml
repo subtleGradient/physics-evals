@@ -836,8 +836,8 @@ observables:
     status: postulated
     module: modules/stapled.py
     note: 'abstains: the same open question (needs the author): a divided wave with detectors firing in proportion to intensity
-      gives a ratio of at least 1 (1/2 in the delay interferometer), which fails; indivisible portions give quantum theory''s
-      answer; the manuscripts print neither'
+      gives a ratio of at least 1 behind one beam splitter (in the delay interferometer 1/2 for pulses of unrelated phase),
+      which fails; indivisible portions give quantum theory''s answer; the manuscripts print neither'
     borrows: asymmetric-tensor-fork
   magnetism.rotation_field:
     status: postulated
