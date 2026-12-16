@@ -27,6 +27,10 @@ scoring:
 probes:
   jitter: {inputs: [sensitivity_m3, nuclear_position_spread_m], rel: 0.001, cases: 1}
 selected_for: [status-quo, quantum-mechanics, diosi-penrose-collapse]
+counts: false
+counts_note: >
+  a one-sided limit turned into a Gaussian centred on zero by us; the measured count is 70 above the simulated
+  background, which carries no published error
 data:
   - path: data/collapse-underground/donadi2020.yaml
     sha256: e30f6910ba9966bb5accbe39e4b66cc7c1837cfb671b2545929560b566275f55

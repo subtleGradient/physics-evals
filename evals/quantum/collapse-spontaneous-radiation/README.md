@@ -45,6 +45,11 @@ What the numbers mean:
 - Diósi–Penrose with R0 left free: the eval turns into the paper's bound, R0 > 0.54 Å, and such a row would
   have to declare R0 as a number fitted to this eval.
 
+**Not counted.** Because the target is a limit turned into a Gaussian centred on the status quo's answer, and
+the background simulation has no published error, the eval is shown and not counted (`counts: false`,
+reviewer's ruling of 2026-12-15). It still shows what matters: the parameter-free model predicts about
+140,000 counts against a limit of 109.
+
 **Who is favoured by this eval existing.** Standard quantum mechanics: zero is the centre of the Gaussian by
 our construction, and the eval was added knowing that it passes and that the parameter-free collapse model
 fails (`selected_for`). The measured count is in fact 70 above the simulated background (2.8 Poisson σ if the
