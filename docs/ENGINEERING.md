@@ -58,7 +58,7 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 | `eng-pythia8` | Pythia 8.317, GPL-2+ | every collider experiment | three-jet fraction by event generation PASS marginal (2.24), muon-pair asymmetry PASS (1.69), total cross section PASS (1.40, low at the LHC), R ratio above 10 GeV (partial; 0.90 where answered), Z-pole asymmetry PASS (a setting), strong coupling **FAIL** (its tuned 0.130) |
 | `eng-pypde` | py-pde 0.60.0, MIT | soft-matter and pattern-formation research, teaching | sound speed of water and of air by integrating the fluid equations: PASS, = status quo |
 | `eng-radioactivedecay` | radioactivedecay 0.6.1 (ICRP-107 decay data), MIT | radiation protection, nuclear engineering | alpha half-lives **FAIL** (a table: 55 of 100 nuclides, 46 of them within 1 % of the eval's ENSDF values; samarium-146 differs by 52 %, platinum-190 by 31 %) |
-| `eng-xraylib` | xraylib 4.3.0, BSD | synchrotron beamlines, X-ray fluorescence analysis | K-alpha lines **FAIL** at closeness 94 % (a table good to about 1 eV against metrology); Compton declined (table ends below 1 MeV) |
+| `eng-xraylib` | xraylib 4.3.0, BSD | synchrotron beamlines, X-ray fluorescence analysis | K-alpha lines **FAIL** at closeness 94 % (a table good to about 1 eV against metrology); Compton edge PASS and Compton's 1923 wavelength shift PASS (the library's kinematics, = status quo); the Compton cross-section table declined (ends below 1 MeV) |
 
 Each row's README has the numbers, what the library got right and wrong, and why.
 
