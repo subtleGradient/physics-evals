@@ -44,10 +44,12 @@ a ratio of 1 against (1 + z)^(1.003 ± 0.011), 74σ.
   consistent with n = 4 after the luminosity evolution of passively ageing stars, and the authors "rule out
   the 'tired light' model at a significance level of better than 10σ". Lerner et al. answer that the
   comparison depends on the size–luminosity relation and on the cosmology used to select the samples, and
-  that treated in the SEU the same data show constant surface brightness. **Not scored here**: either way the
-  test needs a model of how galaxies evolve, which no cosmology row of this repository contains, and each
-  side's data reduction assumes its own distances. It is the eval we would most like to build and could not
-  pose theory-agnostically from the printed numbers.
+  that treated in the SEU the same data show constant surface brightness. **Shown, not counted**, as
+  `cosmology/tolman-surface-brightness`, with this paper's Table 5 as one case and Lubin and Sandage's
+  exponents as the other: either way the test needs a model of how galaxies evolve, which no cosmology row
+  of this repository contains, and each side selected its galaxies with its own distances. With no
+  evolution allowed, this row passes its own case (χ² 9.0 for 8 pairs) and fails the other (420 for 2
+  numbers); the expanding rows fail both (4,890 and 92).
 - **The spectrum of the microwave background** (Fixsen et al., arXiv:astro-ph/9605054): a black body to
   parts in 10⁵. A static cosmology must make that spectrum locally; this paper does not try.
 
