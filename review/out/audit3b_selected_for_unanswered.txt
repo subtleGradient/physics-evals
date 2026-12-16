@@ -1,0 +1,13 @@
+cosmology/dark-energy-density: asymmetric-tensor named under selected_for, ABSTAIN: observable not implemented by this theory
+cosmology/supernova-spectral-aging: eds named under selected_for, no result (observable not declared by the row)
+cosmology/supernova-time-dilation: eds named under selected_for, no result (observable not declared by the row)
+cosmology/tolman-surface-brightness: eds named under selected_for, no result (observable not declared by the row)
+cross/primordial-helium: dirac-milne named under selected_for, ABSTAIN: out of scope: the Dirac-Milne universe coasts, a(t) proportional to t; at a temperature of 1 MeV such a universe is abou
+dynamics/saturn-external-field-quadrupole: mond-simple-mu named under selected_for, no result (observable not declared by the row)
+dynamics/saturn-external-field-quadrupole: teves named under selected_for, no result (observable not declared by the row)
+dynamics/saturn-external-field-quadrupole: aest named under selected_for, no result (observable not declared by the row)
+galaxies/wide-binaries-banik2024: mond-simple-mu named under selected_for, no result (observable not declared by the row)
+galaxies/wide-binaries-banik2024: newton named under selected_for, no result (observable not declared by the row)
+galaxies/wide-binaries-chae2023: mond-simple-mu named under selected_for, no result (observable not declared by the row)
+galaxies/wide-binaries-chae2023: newton named under selected_for, no result (observable not declared by the row)
+particle/three-jet-rate-energy: sm-lowest-order named under selected_for, ABSTAIN: observable not implemented by this theory
