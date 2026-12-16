@@ -31,6 +31,7 @@ borrows:
   status-quo:
   - modules/dynamics.py
   - modules/lorentz.py
+  - modules/white_dwarf_binaries.py
 parameters:
 - name: R_h0_mpc
   value: 4200.4
@@ -215,18 +216,6 @@ observables:
     - 'F1: g - g_N = g_N/(exp(sqrt(g_N/a0)) - 1), with a0 = c^2/(2 pi R_h0)'
     - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677
     note: exponentially small for every planet; no cosmological-constant term
-    borrows: asymmetric-tensor-fork
-  binary.orbital_decay_from_masses:
-    status: derived
-    stated: false
-    module: modules/stapled.py
-    from:
-    - 'the same scalar wave as binary.orbital_decay, for a circular orbit of two given masses: one sixth of Einstein''s quadrupole
-      rate'
-    - equal source strength per unit mass for both bodies (M = k/(rho_tau G) for every body), hence no dipole radiation
-    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L642
-    note: The model's own radiation again; expected to fail as the double pulsar does.  The manuscripts say nothing about
-      the weight of gravitational binding energy, which is what a dipole would depend on.
     borrows: asymmetric-tensor-fork
   gw.dispersion_amplitude:
     status: derived
@@ -857,6 +846,13 @@ observables:
     from:
     - 'F2: Einstein''s equations postulated for a ten-component symmetric strain'
     note: quadrupole formula of Einstein's equations
+  binary.orbital_decay_from_masses:
+    status: postulated
+    module: modules/stapled.py
+    borrows: status-quo
+    from:
+    - 'F2: Einstein''s equations postulated for a ten-component symmetric strain'
+    note: the same formula for a circular orbit of given masses; no dipole radiation
   binary.post_keplerian:
     status: postulated
     module: modules/stapled.py

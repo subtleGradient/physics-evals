@@ -19,12 +19,13 @@ FORK = "asymmetric-tensor-fork"
 for module in ("atomic", "cosmology", "galaxies", "gravity", "nuclear", "particle", "quantum", "tabletop"):
     borrow(FORK, f"modules/{module}.py")
 borrow(FORK, "modules/lorentz.py", exclude=["gw.polarization_content", "lorentz.electron_kinetic_anisotropy"])
-borrow(FORK, "modules/dynamics.py", only=["gw.speed", "orbit.anomalous_acceleration"])
+borrow(FORK, "modules/dynamics.py", only=["gw.speed", "orbit.anomalous_acceleration", "gw.dispersion_amplitude"])
 
 # General relativity, borrowed: the quadrupole formula, the post-Keplerian relations, no Nordtvedt effect, a constant
 # G, no preferred frame, the equal delay of gravitational waves and light; and special relativity's calculation of what
 # a trapped ion would show if matter and light had different limiting speeds.
 borrow("status-quo", "modules/dynamics.py", exclude=["gw.speed", "orbit.anomalous_acceleration"])
+borrow("status-quo", "modules/white_dwarf_binaries.py")      # the quadrupole formula again, for a circular orbit of given masses
 borrow("status-quo", "modules/lorentz.py", only=["lorentz.electron_kinetic_anisotropy"])
 
 

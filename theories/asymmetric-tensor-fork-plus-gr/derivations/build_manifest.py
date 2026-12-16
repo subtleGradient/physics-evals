@@ -15,6 +15,7 @@ here = root / "theories/asymmetric-tensor-fork-plus-gr"
 
 F2 = {
     "binary.orbital_decay": "quadrupole formula of Einstein's equations",
+    "binary.orbital_decay_from_masses": "the same formula for a circular orbit of given masses; no dipole radiation",
     "binary.post_keplerian": "first post-Newtonian two-body relations",
     "freefall.self_gravity": "no Nordtvedt effect in general relativity",
     "gravity.constant_drift": "G is a constant of Einstein's equations",
@@ -47,7 +48,7 @@ observables["gw.polarization_content"] = {
 
 document = {
     "constants": sorted(constants | {"c", "pc", "day", "julian_year", "m_p", "m_n", "m_e", "m_u"}),
-    "borrows": {"asymmetric-tensor-fork": fork_files, "status-quo": ["modules/dynamics.py", "modules/lorentz.py"]},
+    "borrows": {"asymmetric-tensor-fork": fork_files, "status-quo": ["modules/dynamics.py", "modules/lorentz.py", "modules/white_dwarf_binaries.py"]},
     "parameters": parameters,
     "observables": observables,
 }
