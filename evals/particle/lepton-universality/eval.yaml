@@ -1,0 +1,66 @@
+id: particle/lepton-universality
+title: Ratios of decay rates that differ only in the flavour of the lepton (pion, kaon, Z, W)
+question: >
+  A particle of given mass decays to a charged lepton and a neutrino (pion, kaon, W) or to a pair of
+  charged leptons (Z).  What is the ratio of the rates for two lepton flavours, given the leptons' masses?
+  Asked for pi -> e nu / pi -> mu nu and K -> e nu / K -> mu nu (radiated photons included), for
+  Z -> mu mu / Z -> ee and Z -> tau tau / Z -> ee, and for W -> mu nu / W -> e nu and W -> tau nu / W -> mu nu.
+observable: decay.lepton_flavour_ratio
+inputs:
+  parent: '"pi+", "K+", "Z" or "W"'
+  parent_mass_mev: mass of the decaying particle, MeV
+  final_state: '"lepton neutrino" or "lepton antilepton"'
+  numerator_lepton_mass_mev: mass of the charged lepton in the numerator's final state, MeV (array, one entry per ratio)
+  denominator_lepton_mass_mev: the same for the denominator (array)
+outputs:
+  ratio:
+    unit: "1"
+    meaning: rate to the numerator's lepton divided by rate to the denominator's lepton, one per entry
+    prior: {kind: loguniform, lo: 1.0e-8, hi: 1.0e+3}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Targets and errors are the PDG 2025 averages.  The two Z ratios share the electron; their covariance is
+    built from the three published errors of the family.  The two W ratios are scored as independent (see theory_laden).
+holdout_fraction: 0.0
+split_note: six numbers in four cases; nothing is held out and nothing may be fitted to them
+probes:
+  jitter: {inputs: [numerator_lepton_mass_mev], rel: 0.001, cases: 2}
+data:
+  - path: data/pdg-2025-lepton-ratios/ratios.csv
+    sha256: 1ff7fd1010915f181411fdd5d18eb81c533b9c2092fb5241288e0f6e43050eda
+    source: extracted by data/pdg-2025-lepton-ratios/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+  - path: data/pdg-2025/mass_width_2025.txt
+    sha256: 24df41d7db48d8be875dbc8f69aab95fdf26a0512cd8c033cef2d73cc92c24ef
+    source: PDG 2025 mass and width table, copied unmodified (see data/pdg-2025/PROVENANCE.md); the masses handed to the theory
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "Covariance (ours).  The PDG prints three ratios per family (mu/e, tau/e, tau/mu) and no correlation.  The
+    eval scores two per family.  For the Z (mu/e and tau/e, which share the electron) the covariance is what
+    three independent per-flavour errors would give: the electron's variance, (v_mu/e + v_tau/e - v_tau/mu)/2,
+    a correlation of +0.60.  For the W the same construction gives the electron a negative variance (two of the
+    three errors carry PDG scale factors), so the two W ratios (mu/e and tau/mu, which come mostly from
+    different measurements) are scored as independent.  The true correlations are not in the database."
+  - "The pion ratio includes decays with a radiated photon, as measured (a calorimeter cannot separate them).
+    The kaon ratio includes inner-bremsstrahlung photons and excludes the structure-dependent radiative
+    decay, which the experiments subtract with a model of the kaon's form factors."
+  - "Z ratios are ratios of partial widths obtained from fits to the Z line shape with the Standard Model's
+    radiator functions for initial-state photons; the flavour-dependent part of that correction is small
+    except for t-channel exchange in e+e- -> e+e-, which is subtracted with the Standard Model."
+  - "W ratios combine LEP and hadron-collider measurements.  The PDG inflates the error of tau/mu by 2.0
+    because the LEP value (1.070 +- 0.026) and the ATLAS value (0.992 +- 0.013) disagree; the eval uses the
+    inflated error.  Identifying a tau needs a model of its decays."
+  - "Not included, to avoid counting twice: the ratio of tau -> mu nu nu to tau -> e nu nu, whose two branching
+    fractions are scored in particle/leptonic-decay-rates."
+  - "Who is favoured by this eval existing: the Standard Model (one gauge coupling for the three lepton
+    doublets; the ratios differ from one only through the masses).  It was added because the pion ratio is the
+    sharpest simple discriminator between a vector or axial-vector weak coupling (1.2e-4) and a scalar or
+    pseudoscalar one (about 5), four orders of magnitude apart."
+status_quo_note: >
+  Pion and kaon: helicity suppression, (m_e/m_mu)^2 times a phase-space factor, times a QED correction of
+  which the leading logarithm is computed (-3.7%) and the rest (0.2%) is left out and stated as the
+  uncertainty.  Z and W: one, corrected for the lepton masses at tree level.
+year: 2024
+sectors: [particle]
