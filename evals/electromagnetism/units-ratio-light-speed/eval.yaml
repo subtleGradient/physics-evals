@@ -1,0 +1,55 @@
+id: electromagnetism/units-ratio-light-speed
+title: "The speed of light from measurements made with condensers and galvanometers (Maxwell's table, Treatise Art. 787)"
+question: >
+  The same quantity of electricity is measured twice: by the force between charges at rest and by the force
+  between currents.  The ratio of the two measures is a velocity, found on the laboratory bench without any light.
+  Given that ratio as three experimenters measured it, what is the speed of light?
+observable: em.light_speed_from_units_ratio
+inputs:
+  units_ratio_m_s: "number of electrostatic units of electricity in one electromagnetic unit, m/s: three independent determinations (Weber and Kohlrausch 1856, Maxwell 1868, Thomson 1869), array"
+outputs:
+  light_speed_m_s:
+    unit: m/s
+    meaning: "speed of light in air or in the space between the planets, one value per determination of the ratio (a theory in which the two are unrelated has no answer)"
+    prior: {kind: loguniform, lo: 1.0e+6, hi: 1.0e+11}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Three predictions, one per electrical determination, against one optical value.  The errors are ours (the
+    scatter of the determinations, see theory_laden), so the verdict is a band in chi-squared per degree of freedom:
+    PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: []
+known_when_added: >
+  That the ratio of the units is the speed of light was known, as for every classic experiment.  No row other than
+  the status quo was known to pass.
+probes:
+  jitter: {inputs: [units_ratio_m_s], rel: 0.01, cases: 1}
+data:
+  - path: data/maxwell-treatise/units_ratio_and_light.yaml
+    sha256: 630b3e2cb066f42687a98ae8c3be2060fc78a7d45addac8eceab049b36a9fb1d
+    source: "typed from the page image of J. C. Maxwell, Treatise, 2nd ed. (1881), vol. 2, Art. 787, printed p. 397 (PDF p. 425); see data/maxwell-treatise/PROVENANCE.md"
+    cite: "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (Oxford, 1881), vol. 2, Arts. 786-787, quoting Weber and Kohlrausch (1856), Maxwell (1868), W. Thomson (1869), Fizeau, Foucault and the constant of aberration"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The book prints no errors; Maxwell says only that neither
+    quantity is determined well enough to say which is greater.  The target is the mean of the three optical values of
+    the table (Fizeau, aberration with the Sun's parallax, Foucault).  The error of one electrical determination is the
+    sample standard deviation of the three electrical values (5.2 %); it is independent from case to case.  The error
+    of the optical mean is the sample standard deviation of the three optical values over the square root of three
+    (1.5 %); it is common to the three predictions and is entered as a fully correlated fraction."
+  - "The editor's footnote says that the British Association unit of resistance was later found about one per cent
+    small, which would lower Maxwell's and Thomson's ratios by one per cent.  The table is scored as printed; the
+    correction is a fifth of the error."
+  - "'Aberration and Sun's parallax' is not a direct measurement: it is the speed that the constant of aberration
+    implies for a given size of the Earth's orbit.  'Velocity of light' is in air for Fizeau and Foucault; the
+    refractive index of air is far below the errors."
+  - "The electrical determinations assume the theory of the instruments (the capacity of a condenser from its
+    dimensions, the constant of a galvanometer, the absolute unit of resistance).  They assume no theory of light."
+  - "Which optical values and which electrical values count as 'principal' was Maxwell's choice, made by the author
+    of the theory under test."
+status_quo_note: >
+  In Maxwell's equations the ratio of the units is 1/sqrt(epsilon_0 mu_0), and that is the speed of the waves the
+  equations allow: the speed of light equals the ratio.  In the theories of action at a distance the ratio is a
+  constant of the force law and light is something else: no answer.
+year: 1869
+sectors: [electromagnetism]
