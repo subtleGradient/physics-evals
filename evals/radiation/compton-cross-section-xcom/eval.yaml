@@ -1,0 +1,66 @@
+id: radiation/compton-cross-section-xcom
+title: Compton scattering cross section per electron, 0.1 to 100 MeV, in 14 elements (NIST XCOM - evaluated, not measured)
+question: >
+  A photon of a given energy passes through an element of atomic number Z.  What is the cross section
+  for scattering off an electron with a change of energy (incoherent, or Compton, scattering), per
+  electron of the atom?
+observable: photon.incoherent_cross_section
+inputs:
+  atomic_number: Z of the element
+  photon_energy_mev: photon energies, MeV (array)
+outputs:
+  incoherent_barn_per_electron:
+    unit: barn (1e-24 cm^2) per electron
+    meaning: incoherent scattering cross section of the atom divided by Z, at each energy
+    prior: {kind: loguniform, lo: 0.0001, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The 1 percent error is ours (the saved pages state none), so the verdict is a band in chi-squared per
+    degree of freedom.  Logarithmic prior: residuals are taken in log10.
+probes:
+  jitter: {inputs: [photon_energy_mev, atomic_number], rel: 0.01, cases: 4}
+holdout_fraction: 0.0
+counts: false
+counts_note: >
+  The targets are not measurements.  XCOM is a calculation and a compilation: its incoherent cross
+  section is the Klein-Nishina formula times a computed incoherent scattering function, with radiative
+  corrections.  The eval shows whether a theory contains that physics and grades a rival against it; a
+  pass here is agreement between two calculations.
+year: 1987
+sectors: [quantum, electromagnetism]
+data:
+  - path: data/nist-xcom/xcom_elements.csv
+    sha256: 411b2fef0f0b9c4f9646b3b62707659fdac8b6379380443a138c07773bd9968c
+    source: >
+      parsed by data/nist-xcom/extract.py from the saved XCOM result pages (one per element: H, C, N, O, Al,
+      Si, Fe, Cu, Ge, I, Cs, W, Pb, U), supplied by the owner in Uploads/07_nist-photon-cross-sections-xcom/xcom
+    cite: "M. J. Berger, J. H. Hubbell et al., XCOM: Photon Cross Sections Database, NIST Standard Reference Database 8 (first issued 1987 as NBSIR 87-3597; citation from memory, the pages carry the title only)"
+  - path: data/nist-xcom/z_over_a.csv
+    sha256: c11bd9132425209c9facb0249b0ba5d1b8c33b666cb36cc51c4df371af9368a5
+    source: >
+      parsed by the same script from Table 1 of the NIST X-ray mass attenuation tables
+      (Uploads/07_nist-photon-cross-sections-xcom/xray-mass-attenuation/tab1.html): Z/A of each element
+    cite: "J. H. Hubbell and S. M. Seltzer, Tables of X-Ray Mass Attenuation Coefficients and Mass Energy-Absorption Coefficients, NISTIR 5632 (1995), Table 1"
+theory_laden:
+  - "The target is a calculation.  Free-electron Klein-Nishina cross sections, multiplied by an incoherent
+    scattering function from atomic wave functions (which lowers the cross section where the momentum
+    transfer is comparable to that of bound electrons: by 16 percent in lead at 0.1 MeV, by under 1
+    percent above 1 MeV), plus radiative and double-Compton corrections (0.3 percent at 10 MeV, 1 percent
+    at 100 MeV).  A theory is being compared with the status quo's own fuller calculation."
+  - "Error model (ours).  1 percent of each value, uncorrelated.  The table prints four digits and the
+    saved pages state no uncertainty.  1 percent is a round number of the size of what the free-electron
+    formula leaves out in light elements; it was fixed before any theory was run."
+  - "Per electron.  The table is in cm^2 per gram; it is divided by the Avogadro constant times Z/A, with
+    Z/A from Table 1 of the NIST attenuation tables (five digits)."
+  - "The energy range 0.1 to 100 MeV is a choice: below it binding dominates in every element, above it
+    the radiative corrections grow.  It was not adjusted after a run."
+  - "Who is favoured by this eval existing: quantum electrodynamics at lowest order (Klein and Nishina
+    1929).  It was added to show the failure of the classical (Thomson) cross section, which does not fall
+    with energy.  The builder knew both outcomes, and knew that the free-electron formula misses the table
+    in heavy elements below 1 MeV."
+status_quo_note: >
+  Lowest-order QED for a free electron at rest (Klein-Nishina), integrated over angle.  The status-quo row
+  computes that and no binding correction; it states an uncertainty for the radiative corrections it
+  leaves out, and none for binding.
