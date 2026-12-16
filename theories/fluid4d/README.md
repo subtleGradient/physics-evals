@@ -126,7 +126,9 @@ budget, kept as the record of how that law was chosen; 07: the one-medium attemp
 with pressure P(X) can and cannot do around a galaxy), and Lean theorems in
 [derivations/lean/](derivations/lean/). **The Lean files were not touched in this version.** What they
 cover of 0.5: the identities around P1–P5 (not Lovelock's theorem, which is cited), the slow-roll
-formulas of P7, the kinematics of the null tests, and the one-body levels of P8. `Galaxies.lean` still
+formulas of P7 for the tilt and the tensor ratio at a given field value (the slow-roll relation between
+N and the field, which `Inflation.lean` also proves, is no longer what the module uses: it integrates
+the exact solution), the kinematics of the null tests, and the one-body levels of P8. `Galaxies.lean` still
 proves the limits of the response function and the tie a₀(Λ) of the removed P6; those theorems are now
 about version 0.4 and about nothing this row answers.
 
