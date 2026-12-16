@@ -104,8 +104,9 @@ normalised by the Newtonian limit.
 
 ## The repairs, one by one
 
-Before is [`asymmetric-tensor`](../asymmetric-tensor/) on the final run of the board; after is this fork
-(last run with probes; the eval-by-eval table is below). Closeness is the share of the measured digits
+Before is [`asymmetric-tensor`](../asymmetric-tensor/) on the final board of the second session; after is this fork at
+version 0.1 on the same board, except where a row names 0.2 (runs of this row alone, without probes, 2026-12-15; the
+eval-by-eval table is below). Closeness is the share of the measured digits
 reproduced; the word is the strict verdict; "m" marks a marginal verdict, and a marginal PASS is not counted as
 a pass.
 
@@ -122,8 +123,8 @@ a pass.
 | — | strong coupling | **dropped**: α_s = m_e c²/E ([C#L1863-L1867](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)). | Falls as 1/E where the data fall as 1/ln E; closeness −21%. The model has no colour charge and no scale near 0.2 GeV to repair it with. | The cell goes out of scope. | FAIL −21% → no answer |
 | — | Higgs mass | **dropped**: v/2 from the asserted λ_EW = 1/8 ([C#L3817-L3821](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)). | 1.7% low, 18σ; the value 1/8 is asserted and nothing in the fork would correct it. | The cell goes out of scope (the original had 61% closeness there; the fork gives that up). | FAIL 61% → no answer |
 
-Every claim of the manuscripts that the fork drops: gravitational radiation as the longitudinal wave; the
-abrupt transition radius r_t; the cylindrical refractive index and the terminal shear ring at R_max; the
+Every claim of the manuscripts that the fork drops (gravitational radiation as the longitudinal wave was dropped in
+0.1 and is kept again since 0.2): the abrupt transition radius r_t; the cylindrical refractive index and the terminal shear ring at R_max; the
 one-electron energies without reduced mass; D_M = r_opt for BAO; α_s = m_e c²/E as the strong coupling;
 λ_EW = 1/8 and the scalar mass it implies. The nuclear tables of the author's numerical runs are not used, as
 in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-tables/)).
@@ -453,10 +454,11 @@ From the last run with probes **of version 0.1** (the original's numbers are fro
 | of those, with an answer of its own (not borrowed) | 14 | 15 |
 | closeness of the answers given | 79% | 91% |
 
-The fork moves up and to the right: more is reproduced, and more is carried. Most of the gain in passes is
-borrowed general relativity (F2) and is drawn as such; the gain that is the fork's own is the galaxies pack
-(which the board draws as "= mond", because with F1 it is MOND with a computed a0), the polarization answer
-(which equals the status quo's) and the higher closeness of the failing BAO, hydrogen and ion cells.
+In 0.1 the fork moved up and to the right of the original: more was reproduced and more was carried, and most of
+the gain in passes was borrowed general relativity (F2). In 0.2 that gain is gone from this row by design; what
+remains above the original is the galaxies pack (which the board draws as "= mond", because with F1 it is MOND
+with a computed a0), the higher closeness of the failing BAO, hydrogen and ion cells, and the cells listed in the
+changelog, none of which is a firm pass that the status quo lacks.
 
 No number in the fork was fitted by me. The one fitted number is the author's K (declared `fitted`, in
 [observables.d/_shared.yaml](observables.d/_shared.yaml)); the form of F1 is declared as a fitted choice
