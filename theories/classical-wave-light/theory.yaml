@@ -39,6 +39,11 @@ observables:
     module: modules/coincidences.py
     from: ["W1 light is a continuous wave; detectors respond to intensity, coincidences to the product of two intensities"]
     note: at least one half of the far coincidences remain at zero delay (a wave divides at every beam splitter) and the peaks at one period are not lowered; answered at the bound, which does not use the reference
+  photon.zero_delay_coincidences:
+    status: derived
+    module: modules/coincidences.py
+    from: ["W1 light is a continuous wave; detectors respond to intensity, coincidences to the product of two intensities"]
+    note: the mean of the square is at least the square of the mean; at least 1 and at least the fractions one and two periods away; answered at that bound
 references:
   - "A. H. Compton, Phys. Rev. 21, 483 (1923), pp. 483-485: the classical (Thomson) theory of scattering and where it fails (owner's Uploads/13_archive-org-original-classic-papers)"
   - "R. A. Millikan, Phys. Rev. 7, 355 (1916): the test of Einstein's equation against the classical expectation (same folder)"

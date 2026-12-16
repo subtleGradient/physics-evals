@@ -27,3 +27,13 @@ def pulse_train_interference(inputs, ctx):
     g1, g2 = inputs["hbt_one_period_fraction"], inputs["hbt_two_period_fraction"]
     g0 = max(1.0, inputs["hbt_zero_delay_fraction"], g1, g2)
     return {"zero_delay_fraction": 0.5 * g0, "one_period_fraction": 0.25 * (2.0 * g1 + g0 + g2)}
+
+
+@observable("photon.zero_delay_coincidences")
+def zero_delay_coincidences(inputs, ctx):
+    """W1.  Behind a balanced beam splitter each detector receives half the intensity I of a pulse, and the two
+    click together at a rate proportional to <I^2>; clicks on two different pulses j and j+m go as <I_j I_{j+m}>.
+    For any real numbers <I^2> >= <I>^2, and <I_j I_{j+m}> <= <I^2> (Cauchy-Schwarz, for a source that is the
+    same from pulse to pulse on average).  So the zero-delay fraction is at least 1 and at least the fractions
+    at one and two periods.  The row answers with that least value: pulses of steady intensity."""
+    return {"zero_delay_fraction": max(1.0, inputs["one_period_fraction"], inputs["two_period_fraction"])}

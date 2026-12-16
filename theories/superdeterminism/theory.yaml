@@ -62,6 +62,12 @@ observables:
     same_physics_as: status-quo
     from: ["the statistics of quantum mechanics, which the theory reproduces by construction"]
     note: borrowed unchanged from theories/status-quo (modules/zenodo_quantum.py); the row adds no number
+  photon.zero_delay_coincidences:
+    status: postulated
+    module: modules/borrowed_zenodo.py
+    borrows: status-quo
+    same_physics_as: status-quo
+    note: 'out of scope, as for theories/status-quo: any value from 0 up is allowed and the residual of a real source is an input'
 references:
   - "C. H. Brans, Int. J. Theor. Phys. 27, 219 (1988); M. J. W. Hall, Phys. Rev. Lett. 105, 250404 (2010); G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics (Springer, 2016) (references from memory, unchecked)"
   - "theories/status-quo (module borrowed: quantum_foundations)"

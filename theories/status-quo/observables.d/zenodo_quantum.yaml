@@ -12,3 +12,8 @@ observables:
       single beam splitter (inputs), the arms' balance u and the overlap M of successive photons are taken from
       the reference measurement of the same apparatus (inputs).  Nothing is fitted to the target.  The quantum
       content is that G(0) may be below 1; the formula is otherwise the classical one.
+  photon.zero_delay_coincidences:
+    status: derived
+    module: modules/zenodo_quantum.py
+    from: ["quantised electromagnetic field", "coincidence rate = normally ordered average of a product of intensities (Glauber)"]
+    note: 'out of scope: any value from 0 up is allowed (0 for an ideal single emitter); the residual of a real source is measured and is an input of photon.pulse_train_interference'

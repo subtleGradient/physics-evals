@@ -50,6 +50,11 @@ observables:
     module: modules/coincidences.py
     from: ["P1 a particle has a definite path; at a beam splitter it goes either way with probability one half, independently of the others"]
     note: counting only, no interference; the side peaks come out right (three quarters for equal arms) and the zero-delay peak is about one half of the far ones
+  photon.zero_delay_coincidences:
+    status: derived
+    module: modules/coincidences.py
+    from: ["P1 a particle goes one way at a beam splitter", "one particle per excitation of a single emitter"]
+    note: zero; the residual of a real source is not described
 references:
   - "W. Gerlach and O. Stern, Z. Phys. 9, 349 and 353 (1922) (owner's Uploads/13_archive-org-original-classic-papers)"
   - "R. Bach, D. Pope, S.-H. Liou and H. Batelaan, arXiv:1210.6243, Fig. 1 (P1, P2 and P12)"

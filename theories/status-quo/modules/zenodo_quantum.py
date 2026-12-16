@@ -52,3 +52,15 @@ def pulse_train_interference(inputs, ctx):
     distinguishable = min(1.0, max(0.0, distinguishable))
     return {"zero_delay_fraction": (1.0 - 2.0 * u) * g0 + 2.0 * u * g1 * distinguishable,
             "one_period_fraction": (1.0 - 2.0 * u) * g1 + u * (g0 + g2)}
+
+
+@observable("photon.zero_delay_coincidences")
+def zero_delay_coincidences(inputs, ctx):
+    """G(0) = <: I^2 :> / <I>^2 for the light of one pulse.  Normal ordering removes the term that forces a
+    classical intensity to have G(0) >= 1: for a field state with at most one photon per pulse G(0) = 0, and
+    any value from 0 up is possible.  An ideal two-level emitter excited by a pulse much shorter than its
+    lifetime gives 0.  What a real emitter shows above 0 depends on the pulse length, the lifetime, scattered
+    excitation light and the detectors, none of which the question gives: it is measured, and then it is an
+    input (photon.pulse_train_interference takes it as one).  The theory declines to name a number."""
+    raise Abstain("quantum optics allows any zero-delay fraction from 0 up (0 for an ideal emitter); the residual of a real "
+                  "source is a measured property of the source and an input of the other questions, not a prediction")

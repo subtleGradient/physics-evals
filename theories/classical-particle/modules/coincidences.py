@@ -30,3 +30,11 @@ def pulse_train_interference(inputs, ctx):
     u = min(0.25, max(0.0, (r1 - inputs["reference_one_period_fraction"]) / denominator))
     return {"zero_delay_fraction": (1.0 - 2.0 * u) * g0 + 2.0 * u * g1,
             "one_period_fraction": (1.0 - 2.0 * u) * g1 + u * (g0 + g2)}
+
+
+@observable("photon.zero_delay_coincidences")
+def zero_delay_coincidences(inputs, ctx):
+    """P1 applied to light, and one particle per excitation of a single emitter: a particle goes to one detector
+    or the other and cannot make both click.  Zero, whatever the neighbouring pulses do.  (Two particles from
+    one excitation, stray light and detector noise would raise it; the picture has no number for them.)"""
+    return {"zero_delay_fraction": 0.0}
