@@ -29,6 +29,11 @@ class AnswerScan(unittest.TestCase):
         manifest = self.manifest("x = 1\n", [{"name": "n_s", "value": 0.9649, "status": "fitted"}])
         self.assertEqual(len(answer_scan.matches(manifest, {"cosmology/planck2018-primordial": [0.9649]})), 1)
 
+    def test_parameter_with_a_trailing_zero_is_found(self):
+        manifest = self.manifest("x = 1" + chr(10), [{"name": "alpha_s", "value": 0.118, "status": "measured"}])
+        self.assertEqual(len(answer_scan.matches(manifest, {"particle/gauge-coupling-unification": [0.1180]})), 1)
+        self.assertEqual(answer_scan.matches(manifest, {"particle/gauge-coupling-unification": [0.1209]}), [])
+
     def test_a_derivation_is_not_a_match(self):
         source = "import math\nALPHA = 1 / 137.035999\nA_E = ALPHA / (2 * math.pi)\nSHORT = 80.4\n"
         self.assertEqual(answer_scan.matches(self.manifest(source), {"particle/electron-anomaly": [0.00115965218], "particle/w-mass": [80.3692]}), [])

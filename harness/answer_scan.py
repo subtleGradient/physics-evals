@@ -90,8 +90,11 @@ def carried(manifest):
                     scan(path, f"borrowed {path.parent.parent.name}/{path.name}" if path.parent.name == "modules" else f"borrowed {path.name}")
     for parameter in manifest.get("parameters", []):
         value = parameter.get("value")
-        if isinstance(value, (int, float)) and not isinstance(value, bool) and _digits_of(value) >= MIN_DIGITS:
-            numbers.append((float(value), repr(value), f"parameter {parameter['name']} ({parameter.get('status', '?')})"))
+        # A declared value loses its trailing zeros on the way through YAML (0.1180 arrives as 0.118), so parameters
+        # are compared from three digits on, and to within half a unit of the fourth.
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and _digits_of(value) >= MIN_DIGITS - 1:
+            text = repr(value) if _digits_of(value) >= MIN_DIGITS else f"{float(value):.{MIN_DIGITS - 1}e}"
+            numbers.append((float(value), text, f"parameter {parameter['name']} ({parameter.get('status', '?')})"))
     return numbers
 
 
