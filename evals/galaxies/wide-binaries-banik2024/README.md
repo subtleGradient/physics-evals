@@ -42,9 +42,10 @@ from binaries whose relative velocity is poorly measured; the error of the scale
 separation, so a cut on each star's proper motion lets noise inflate the velocities where the acceleration is
 lowest; with a cut on the relative-velocity error applied to Chae's own sample (which removes about a fifth of
 it) the median scaled velocity "is now almost completely flat". Chae's paper predates this and has no reply on
-this machine. What the first paper says that bears on the second: the result "remains unchanged" under its
-variations of the sample (Table 2: 0.088 to 0.109 for the low-acceleration offset), and the multiplicity
-fraction is calibrated on the data rather than fitted with gravity. Both analyses rest on a model of unseen
+this machine. What the first paper offers that bears on the second: its Table 2 gives 0.088 to 0.109 for the
+low-acceleration offset across six variants of the sample (two distance limits, two proper-motion cuts, a
+stricter selection), and its multiplicity fraction is fixed where gravity is taken to be Newtonian rather than
+fitted together with gravity. Both analyses rest on a model of unseen
 companions whose parameters are determined from the same velocities that test gravity.
 
 The two evals ask one observable, so each theory gives one function and is scored against both. Whatever a
@@ -54,10 +55,22 @@ Neither is counted (`counts: false`), by decision of the lead before any theory 
 **What would settle it** (for [docs/DATA_WISHLIST.md](../../../docs/DATA_WISHLIST.md)): the two catalogues
 themselves (per binary: masses, projected separation, relative proper motion with its covariance, and radial
 velocities where they exist), so that one selection and one error cut can be applied to both and the
-acceleration ratio recomputed here with a stated model of hidden companions; better, a sample with precise
-radial velocities for both stars and high-resolution imaging that removes the hidden companions instead of
-modelling them, which both papers name as the decisive improvement.
+acceleration ratio recomputed here with a stated model of hidden companions. Better still, observations that
+remove the modelling: Banik et al. (their section on future prospects, p.40) name direct, speckle or
+coronagraphic imaging to find the hidden companions, radial velocities for both stars, and the longer Gaia
+DR4 baseline.
 
 **Who is favoured by this eval.** Newton and general relativity. By the other one: MOND-like theories.
 
-RESULTS_PLACEHOLDER
+## First run (2026-12-16 UTC, no probes)
+
+| theory | wide-binaries-chae2023 | wide-binaries-banik2024 | answer |
+|---|---|---|---|
+| status-quo (Newtonian limit of general relativity) | FAIL, 9.4σ (χ² = 93.9 for 2) | PASS, 0.4σ | ratio 1: a uniform external field cancels from the relative motion |
+| mond (QUMOND adopted for the external field; a0 = 1.1 × 10⁻¹⁰ m/s² as fitted to rotation curves) | TENSION, 3.5σ (χ² = 15.1 for 2) | FAIL, 13.8σ | ratios 1.036 and 1.307 in Chae's two bins (measured 1.12 ± 0.03 and 1.43 ± 0.06); 1.331 in the external-field-dominated limit |
+
+Each row fails one analysis, as it must. One thing the table adds to the two papers: `mond` does not pass
+Chae's analysis either. Its boost at g_N ≈ 10⁻⁸·⁹ m/s², eleven times a0, is 3.6%, where Chae's main sample gives
+12 ± 3% (3.3σ), and at the lower bin it is 2.1σ below. The comparison in Chae's paper is with AQUAL curves for
+circular orbits in a figure; this row uses QUMOND's flux integral with the interpolating function of McGaugh,
+Lelli and Schombert and its own a0, nothing fitted to binaries.
