@@ -5,7 +5,7 @@ author's core concepts and without importing solutions from other theories? This
 It is kept current; the state column is the last run named at the bottom.
 
 **Rule of the row since 0.2 (lead's ruling, 2026-12-15):** this row carries the model's own answers only, pass
-or fail: what follows from the author's statements and from the fork's four declared repairs (F1, F3, F4, F6 of
+or fail: what follows from the author's statements and from the fork's declared departures (F1, F3, F4, F6 and F7 of
 the README). What general relativity would add if it were stapled in is a second row,
 [asymmetric-tensor-fork-plus-gr](../../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 

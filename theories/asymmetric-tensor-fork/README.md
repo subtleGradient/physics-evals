@@ -8,9 +8,9 @@ The fork asks one question: how far does the model get on this repository's eval
 formulas are repaired with the smallest changes that leave it recognisably the same theory?
 
 **Since version 0.2 this row carries the model's own answers only, pass or fail**: what follows from the author's
-statements and from the fork's four declared repairs (F1, F3, F4, F6 below). Nothing is borrowed from another
-theory's code, and Einstein's equations are not adopted. One repair, F1, is a function taken from the
-MOND literature, and since 15 December its completion for a system inside a galaxy's field is the field equation of
+statements and from the fork's declared departures (F1, F3, F4, F6 and, since 15 December, F7, below). Nothing is
+borrowed from another theory's code, and Einstein's equations are not adopted. F1 is a function taken from the
+MOND literature, and F7, its completion for a system inside a galaxy's field, is the field equation of
 quasi-linear MOND; both are imports, declared and charged, and the cells they fill are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
@@ -18,6 +18,22 @@ quasi-linear MOND; both are imports, declared and charged, and the cells they fi
 contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
+
+**Where the row stands** (board of 20:57 PST on 15 December, 105 counted evals; this row alone, without probes;
+the lead's full run is the reference):
+
+- 35 firm passes. None is a pass that the status quo lacks. Thirty-four give Newton's, Maxwell's, Lorentz's,
+  Bohr's or Einstein's answer (or every expanding model's) from a statement the manuscripts keep, assert or
+  imply; the thirty-fifth is the distance ladder the author fitted his one number to.
+- 13 FAILs where the model answers for itself: the expansion law (BAO, supernova nodes), the atom beyond Bohr
+  (hydrogen levels, helium, the electron anomaly), gravity that moves (two orbital-decay evals, the polarization
+  of gravitational waves), locality (three Bell tests, GHZ), and the solar system in the Galaxy's field (the
+  fork's own repair F1, where the author's printed law would pass).
+- 2 marginal passes that are MOND's function with an acceleration scale computed from the Hubble radius; 2 in
+  tension; 2 partial; 51 out of scope, each declined in words.
+- What it would take to do better, eval by eval: [docs/GAPS.md](docs/GAPS.md). In short, about half of the board
+  cannot be reached without importing another theory whole, and the questions whose answers would move the most
+  cells are the author's to answer ([docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md)).
 
 Departures from the manuscripts, in one list (details and costs in the table below):
 
@@ -38,6 +54,9 @@ Departures from the manuscripts, in one list (details and costs in the table bel
 - **F6** For BAO the transverse distance is r_true, the one the manuscript's own D_V implies, not the listed r_opt.
   After this change the three BAO distances are the same functions as those of `rh-ct` and `tired-light`, and the
   fork's BAO cells equal theirs.
+- **F7** (15 December) For a bound system inside a galaxy's field, F1 is completed to the field equation of
+  quasi-linear MOND. An import, made on the reviewer's ruling because F1 read body by body is not a law for such
+  a system. It fills one counted cell, which FAILS (Cassini), and two uncounted ones.
 - **An inference withdrawn in 0.2**: version 0.1 answered T(z) = T0 "because the medium is static" and failed at 53σ.
   The premise was the fork's and the manuscripts contradict it (their background expands linearly). The manuscripts
   do not state T(z); the cell is out of scope, which scores zero.
@@ -161,6 +180,7 @@ a pass.
 | F4 | atom | **changed**: the author's reduced-mass factor (printed for helium) multiplies every binding energy. Both printed one-electron formulas are **kept**; the helium closure is **kept** and also evaluated at other Z. | The printed one-electron numbers are infinite-nuclear-mass values. | Nothing. Every atomic cell still FAILS the strict verdict: these are Bohr's levels. | hydrogen levels FAIL 31% → FAIL 47%; one-electron ions FAIL 41% → FAIL 50%; two-electron ions no answer → FAIL 48% |
 | F5 | electron anomaly | **kept**, α/2π (Schwinger's first-order term, asserted in the manuscripts), now with a stated uncertainty (α/π)². | It is a first-order statement; saying so is more honest than silence about the other digits. | None. It is **not a pass**: the strict verdict is FAIL at 2.6 × 10⁶ σ, and the stated uncertainty covers the miss only by declining to predict 72% of the measured bits. | FAIL 33% → FAIL 33% |
 | F6 | BAO distances | **changed**: D_M = r_true, the transverse distance that the manuscript's own D_V implies, in place of the listed D_M = r_opt. d_L = (1+z) r_opt, D_H = K/(1+z), H = (c/K)(1+z) and the fitted K are **kept**. | The listed D_M, D_H and D_V are not mutually consistent; rays are radial and straight in an index centred on the observer. | 2 bits charged: the BAO distances are now the same functions as `rh-ct`'s and `tired-light`'s, the cells equal theirs, and I knew their score. The same argument applied to supernovae would give d_L = (1+z) K ln(1+z), which fits worse; I did not apply it, so BAO and supernovae are still not one geometry. | DESI DR2 FAIL 65% (25σ) → FAIL 91% (11.5σ); SDSS FAIL 79% → TENSION 91% |
+| F7 | a bound system inside a galaxy's field | **added** (15 December): ∇·g = ∇·[ν(\|g_N\|/a0) g_N], the field equation of quasi-linear MOND (Milgrom 2010), of which F1 is the spherical limit. The manuscripts print no law for this case and defer it ([P#L1759-L1762](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1759-L1762)); read as printed, the author's zones make the solar system Newtonian. | F1 read body by body gives the planets a uniform acceleration relative to the Sun of 6.8 × 10⁻¹¹ m/s², so it is not a law for a bound system; a row that answers rotation curves with ν cannot decline the Sun in the Galaxy's field (reviewer's ruling). | An import, not the author's and not derived. Charged 1 bit (the choice between the two known completions, made after the numbers). The cells are marked `same_physics_as: mond`. | saturn-external-field-quadrupole: **FAIL** 8.4σ (the printed zones would pass); wide binaries (not counted): TENSION 3.4σ, FAIL 13.8σ |
 | — | epoch dependence of a0 | **kept**: a0(z) = a0/(1+z) ([P#L1670-L1677](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677)), used for the Tully–Fisher relation and for lensing at the lens redshift. | It is the author's printed formula (three places in Sec. 11.6) and it is the fork's only distinctive prediction: with a constant a0 the galaxy sector is MOND's with a computed a0 and nothing else. I did not know of the record in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md) when I made the fork, and the final run was committed with the factor in. | **The fork inherits a decisive failure.** PR-002 in that record: the Tully–Fisher zero point at fixed speed should rise by +0.28 dex at z = 0.9 and +0.52 dex at z = 2.3; KMOS3D (Übler et al. 2017) measures −0.44 and −0.27, the opposite sign, 0.6 to 0.8 dex away, four times the registered tolerance. The prediction was extracted and registered by the lead (Claude, auditing for the repository owner), not by the model's author, who has not confirmed it. The same factor costs 4.5% in speed at the lenses' redshift of 0.2. 0.2 keeps it (reviewer's ruling: the printed form is derived by the author, any replacement would be chosen after seeing the data it is scored on, and none passes). See "a0(z): two printed forms" below. | not an eval on the board; FAIL as registered, for the original and for the fork alike |
 | — | background temperature | **0.1: an inference of the fork** (static homogeneous medium, T(z) = T0). **0.2: withdrawn**; out of scope. | The premise is contradicted by the manuscripts: the background is a linear expansion of which the static metric is an "effective static mapping" ([CLE#L117-L135](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L117-L135), [C#L864](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L864)). They use the microwave background as a backlight at z ≈ 1100 ([CLE#L277](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L277)) and do not state T(z); the author's repository lists it as under-specified (`empirical/cosmology/REPORT.md` L264). | T0(1+z) is **not** claimed: it follows from photons conserved along the null rays of one metric, and that premise also gives distance duality, which the fork's own F6 breaks (r_opt/r_true = 1.12 at z = 1). The reviewer ruled out of scope; it scores zero, below the failed answer's closeness. | FAIL 46% (53σ) → no answer |
 | — | strong coupling | **dropped**: α_s = m_e c²/E ([C#L1863-L1867](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)). | Falls as 1/E where the data fall as 1/ln E; closeness −21%. The model has no colour charge and no scale near 0.2 GeV to repair it with. | The cell goes out of scope. | FAIL −21% → no answer |
