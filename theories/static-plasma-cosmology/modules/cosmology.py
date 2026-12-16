@@ -7,28 +7,32 @@
     radial distance per unit z   c / H0
     time between two photons     unchanged: the flux law has no factor for a reduced arrival rate
 
-The paper proposes no mechanism for the redshift.  Distances below are in units of c/H0.  The factor
+The paper proposes no mechanism for the redshift.  Distances below are in units of c/H0; absolute distances
+use H0 = 70 km/s/Mpc, the value of the paper's Fig. 1 (PDF p.12), a declared parameter.  The factor
 sqrt(1 + z) belongs to the light as received and takes the heliocentric redshift.
 """
 import numpy as np
 from pe_cosmology import Distances, register
-from pe_theory import Abstain, observable
+from pe_theory import observable
 
 
 def laws(ctx):
     return Distances(dm=lambda z: np.asarray(z, dtype=float), dh=lambda z: np.ones_like(np.asarray(z, dtype=float)),
-                     dl=lambda z_cmb, z_hel: np.asarray(z_cmb, dtype=float) * np.sqrt(1 + np.asarray(z_hel, dtype=float)))
+                     dl=lambda z_cmb, z_hel: np.asarray(z_cmb, dtype=float) * np.sqrt(1 + np.asarray(z_hel, dtype=float)),
+                     unit_mpc=ctx.constants["c"] / 1000 / ctx.parameters["H0_km_s_mpc"])
 
 
-register(laws, observables=("cosmo.distance_modulus", "cosmo.bao"))
-
-
-@observable("cosmo.distance_modulus_absolute")
-def distance_modulus_absolute(inputs, ctx):
-    raise Abstain("arXiv:1405.0275 writes d = c z / H0 and prints no value of H0")
+register(laws, observables=("cosmo.distance_modulus", "cosmo.bao", "cosmo.distance_modulus_absolute"))
 
 
 @observable("cosmo.time_dilation")
 def time_dilation(inputs, ctx):
     one = np.ones_like(np.asarray(inputs["z"], dtype=float))
     return {name: one for name in ctx.outputs}          # duration_ratio and its reciprocal aging_rate alike
+
+
+@observable("galaxy.surface_brightness_dimming")
+def surface_brightness_dimming(inputs, ctx):
+    """arXiv:1405.0275 p.2-3: in the static universe bolometric surface brightness dims "only by a factor
+    (1 + z)", and is constant in AB magnitudes."""
+    return {"sb_dimming_exponent": np.full(len(np.atleast_1d(inputs["z_high"])), 1.0)}

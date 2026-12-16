@@ -63,6 +63,12 @@ observables:
     module: modules/cosmology.py
     from: ["a Robertson-Walker metric with 1 + z = a0/a (arXiv:0903.4096 p.14)", "light on null rays"]
     note: 1 + z, as in every expanding model; the paper does not discuss it
+  galaxy.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["a Robertson-Walker metric with conserved photons"]
+    note: "4; the paper does not discuss it"
 references:
   - "A. Tartaglia and N. Radicella, A tensor theory of space-time as a strained material continuum, arXiv:0903.4096v2 (~/Uploads/05_arxiv-continuum-analogue-torsion/elastic-spacetime/src__0903.4096.pdf): elastic Lagrangian Sec. 3 pp.8-9, expansion rate Eqs. (24)-(32) pp.13-15, fit Eqs. (33)-(39) pp.16-17"
   - "A. Tartaglia and N. Radicella, Vector field theories in cosmology, arXiv:0708.0675 (same folder)"

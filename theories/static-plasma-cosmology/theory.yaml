@@ -10,8 +10,12 @@ summary: >
   plasma-cosmology literature in the upload folder.  The row computes what that flux law and that
   geometry imply (supernova distances, BAO distance ratios, no time dilation) and declines the rest.
 command: [python3, main.py]
-constants: []
-parameters: []
+constants: [c]
+parameters:
+  - name: H0_km_s_mpc
+    value: 70
+    status: postulated
+    note: "Hubble constant of d = c z / H0, km/s/Mpc: 'where H0 = 70 in km s-1 Mpc-1', arXiv:1405.0275 caption of Fig. 1 (PDF p.12).  The value the authors used for their figures; not fitted by them or here."
 invokes:
   - {what: "a mechanism that reddens light in proportion to distance without scattering it or stretching time intervals", share_of_cosmic_energy: null, note: "arXiv:1405.0275 p.3: 'we are not here proposing any physical model that would produce such a relation'"}
   - {what: "a local origin of the microwave background (not in this paper)", share_of_cosmic_energy: null, note: "needed by any static cosmology; arXiv:1405.0275 does not discuss it.  The COBE FIRAS spectrum (astro-ph/9605054, in the same upload folder) is the measurement such an origin must meet."}
@@ -29,7 +33,8 @@ observables:
   cosmo.distance_modulus_absolute:
     status: postulated
     module: modules/cosmology.py
-    note: "abstains: the paper writes d = c z / H0 and prints no value of H0"
+    from: ["the same law", "H0 = 70 km/s/Mpc as used in the paper's Fig. 1 (PDF p.12)"]
+    note: the paper uses this H0 for its figures and does not fit it
   cosmo.bao:
     status: derived
     stated: false
@@ -42,6 +47,11 @@ observables:
     module: modules/cosmology.py
     from: ["the flux law has one factor of (1 + z), 'energy losses due to the redshift' (p.3); the paper's own account of the expanding case assigns a second factor to 'time-dilation (decrease in photons per unit time)' (p.2) and the static law has no such factor"]
     note: one at every redshift; the paper does not discuss supernova light curves
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/cosmology.py
+    from: ["arXiv:1405.0275 p.2: in a static universe 'the SB is expected to dim only by a factor (1 + z), or be strictly constant when AB magnitudes are used'"]
+    note: "1: the paper's own statement and its own test (its Table 5 is case 1 of cosmology/tolman-surface-brightness)"
 references:
   - "E. J. Lerner, R. Falomo and R. Scarpa, UV surface brightness of galaxies from the local Universe to z ~ 5, arXiv:1405.0275 (~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/src__1405.0275.pdf): the adopted cosmology Sec. 2 pp.2-3, the Tolman test Sec. 5 p.5"
   - "critiques in the same folder: White et al. (DES), arXiv:2406.05050 (time dilation of supernova light curves); Blondin et al., arXiv:0804.3595 (time dilation in supernova spectra); Lubin and Sandage, arXiv:astro-ph/0106566 (Tolman test with early-type galaxies); Fixsen et al., arXiv:astro-ph/9605054 (COBE FIRAS spectrum)"

@@ -5,3 +5,8 @@ observables:
     module: modules/time_dilation.py
     from: ["relativistic Doppler effect of a receding source: periods and wavelengths are stretched alike"]
     note: 1 + z, no parameter
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["a Robertson-Walker metric with conserved photons"]
+    note: "4"

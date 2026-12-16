@@ -5,3 +5,8 @@ observables:
     module: modules/time_dilation.py
     from: ["P1 static Euclidean space", "P2 energy loss in proportion to distance, and nothing else happens to the photon"]
     note: one at every redshift
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["P1 static Euclidean space", "P2 energy loss and nothing else"]
+    note: "1"

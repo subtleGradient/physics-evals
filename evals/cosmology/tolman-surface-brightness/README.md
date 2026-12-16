@@ -39,6 +39,15 @@ TENSION to 4, FAIL beyond, over the ten numbers together.
 | expanding, n = 4 | fails by about 3 in the exponent: needs disks of fixed UV luminosity to have been (1 + z)³ brighter per unit area | fails by 0.6–1.4: the amount passive stellar ageing gives, say Lubin and Sandage |
 | static with energy loss, n = 1 | passes with no evolution | fails by 1.6–2.4 the wrong way: ellipticals would have to have been *fainter* when their stars were younger; "ruled out at better than 10σ", say Lubin and Sandage |
 
+Last run (2026-12-15), χ² by case (8 and 2 numbers):
+
+| rows | case 1 | case 2 | verdict on the ten numbers |
+|---|---|---|---|
+| n = 4: status-quo, milne, dirac-milne, elastic-spacetime, timescape | 4,890 | 92.3 | FAIL, χ²/dof 498 |
+| n = 1: tired-light, static-plasma-cosmology | 9.0 (the paper's own total, 9.04) | 419.9 | FAIL, χ²/dof 42.9 |
+
+Every row fails, as the eval's note said it would.
+
 Neither failure is a refutation as the eval stands, because the eval leaves out the one thing both sides
 argue about: how galaxies change. What can be said is narrower. The static reading needs no evolution for
 ultraviolet disks over twelve billion light-years and an implausible one for ellipticals. The expanding

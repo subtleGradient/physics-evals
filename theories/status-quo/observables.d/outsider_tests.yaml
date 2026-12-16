@@ -11,3 +11,8 @@ observables:
     module: modules/outsider_tests.py
     from: ["unitary Schroedinger evolution of matter and radiation field, no collapse noise"]
     note: zero; a null that responds to no input of the eval (the eval has no symmetry-breaking handle)
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/outsider_tests.py
+    from: ["photons conserved on null rays of a metric (Etherington's reciprocity)", "hence d_L = (1 + z)^2 d_A and Tolman's (1 + z)^-4"]
+    note: "4, for any expansion history; how galaxies evolve is not part of the answer"

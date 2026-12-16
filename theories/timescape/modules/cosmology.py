@@ -91,3 +91,10 @@ def hubble_rate(inputs, ctx):
 @observable("cosmo.distance_modulus_absolute")
 def distance_modulus_absolute(inputs, ctx):
     raise Abstain(NO_H0)
+
+
+@observable("galaxy.surface_brightness_dimming")
+def surface_brightness_dimming(inputs, ctx):
+    """The dressed distances obey d_L = (1 + z)^2 d_A (arXiv:1706.07236 Eq. A3): the bolometric surface
+    brightness of a given object falls as (1 + z)^-4, as in a Friedmann model."""
+    return {"sb_dimming_exponent": np.full(len(np.atleast_1d(inputs["z_high"])), 4.0)}

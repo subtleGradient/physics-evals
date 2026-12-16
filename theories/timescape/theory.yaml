@@ -52,6 +52,12 @@ observables:
     status: postulated
     module: modules/cosmology.py
     note: "abstains: same reason"
+  galaxy.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["d_L = (1 + z)^2 d_A for the dressed distances (arXiv:1706.07236 Eq. A3)"]
+    note: "4; the papers do not discuss the Tolman test"
 references:
   - "D. L. Wiltshire, Cosmic clocks, cosmic variance and cosmic averages, New J. Phys. 9, 377 (2007), arXiv:gr-qc/0702082v4 (~/Uploads/06_arxiv-alt-cosmologies/timescape/src__gr-qc_0702082.pdf)"
   - "L. H. Dam, A. Heinesen and D. L. Wiltshire, Apparent cosmic acceleration from type Ia supernovae, MNRAS (2017), arXiv:1706.07236v2 (same folder, test__1706.07236.pdf): Appendix A p.13, best fit p.3"

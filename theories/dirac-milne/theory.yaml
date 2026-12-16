@@ -64,5 +64,11 @@ observables:
     module: modules/cosmology.py
     from: ["theta = chi_s(z*) / d_A(z*) (arXiv:1110.3054 Eq. 27)", "chi_s = integral of c_s dt / a with c_s = c / sqrt(3 (1 + R)), R = 1.1e12 eta / (1 + z) (Eq. 28 and p.11)", "lower limit of the integral at the quark-gluon-plasma transition, T ~ 170 MeV (p.11)", "d_A of the open empty geometry"]
     note: "about 2.1 in units of 0.01 rad, multipole about 150.  The paper's own evaluation is 'l_a ~ 160' with z* ~ 1040, against 'the standard value ... l_a ~ 300' (p.11), which it calls 'an almost exact compensation'"
+  galaxy.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from: ["a Robertson-Walker metric with conserved photons"]
+    note: "4; the paper does not discuss it"
 references:
   - "A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, A&A (2012), arXiv:1110.3054v2 (~/Uploads/01a_arxiv-outsider-toes/dirac-milne/src__1110.3054.pdf): nucleosynthesis Sec. 4 pp.4-8, supernovae Sec. 5 pp.8-10, acoustic scale Sec. 6 pp.10-11"
