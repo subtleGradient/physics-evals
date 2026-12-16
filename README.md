@@ -57,7 +57,8 @@ What is on it:
   number declared), and its two components on their own, `general-relativity` and `standard-model`,
   so that the board shows which half of physics each one covers and where each is out of scope;
   the famous failures that calibrate the suite (Newton, a rigid ether, Nordström's
-  scalar gravity, Einstein–de Sitter, tired light, Bohr, the quark model without colour); published
+  scalar gravity, Einstein–de Sitter, tired light, Bohr, the quark model without colour, the
+  Standard Model with massless neutrinos, tribimaximal mixing); published
   rivals (MOND, Moffat's MOG, Verlinde's emergent gravity, superfluid dark matter, Einstein-aether,
   Brans–Dicke, TeVeS, conformal gravity, a Chaplygin gas, R_h = ct, a polarizable vacuum); string
   theory and loop quantum gravity, which at these energies are the status quo with at most one cell
