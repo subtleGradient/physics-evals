@@ -760,3 +760,137 @@ handling itself is fine (read by script, firm spins only, published errors, eval
 signs declared). Proposed before any theory runs: the table in the README in place of the expected ranking;
 shown and not counted until a row exists that the eval can rank, or the zero-answer baseline printed beside
 every closeness on it.
+
+## Addendum 2 (21:26 PST): the trivial answers on every counted eval
+
+Asked for by the lead after finding 25. For each of the 88 counted evals that load at d606935: the verdict and
+closeness of answering zero, of answering the centre of the declared prior (the geometric mean for a
+logarithmic prior), and of handing back each numeric input whose shape fits the output (the best one is
+shown). The status quo's column is from results/status-quo as the full run had left it at 21:27. Script:
+review/r3e_trivial_answers.py.
+
+### 26. A trivial answer is a firm pass on 18 counted evals. OPEN (sent 21:27; a matter of display)
+
+- **A. Zero passes and the eval has a null handle** (6): dynamics/llr-nordtvedt,
+  electromagnetism/charge-neutrality, lorentz/electron-isotropy, lorentz/free-fall-universality,
+  lorentz/light-speed-isotropy, quantum/quantum-hall-universality. Fine as designed: a row that asserts the
+  zero without responding to the handle is flagged and set apart.
+- **B. A constant passes and there is no handle** (9): dynamics/g-dot, dynamics/gw170817-speed,
+  dynamics/solar-system-perihelion-residuals, dynamics/solar-system-quadrupole, lorentz/vacuum-dispersion-grb,
+  lorentz/vacuum-dispersion-lhaaso, lorentz/gw-polarization (categorical), quantum/millikan-charge-quantization,
+  galaxies/slacs-light-vs-matter (the constant 1, the centre of its prior). The only flag such a row gets is
+  "insensitive", which the harness treats as neutral. On the board of 21:18, rows that pass, and how many of
+  them are "insensitive": g-dot 17 and 14, gw170817-speed 22 and 16, vacuum-dispersion-grb 23 and 22,
+  vacuum-dispersion-lhaaso 23 and 22, perihelion-residuals 21 and 11, quadrupole 7 and 5, slacs 10 and 0.
+  These are 4 of the 7 counted dynamics evals and 3 of the 7 counted lorentz evals. A pass there says "this
+  row predicts no effect". The evals should stay counted, because a row that predicts an effect fails them;
+  but a pass by the constant answer should be printed apart from firm passes, as "selected" is.
+- **C. The centre of the prior passes for another reason** (1): electromagnetism/fizeau-drag. x = 0.5 passes,
+  because the three series share one common error and are scored as three degrees of freedom; answers from
+  about 0.37 to 0.50 pass.
+- **D. An input handed back passes** (2, both declared): electromagnetism/hist-light-speed-from-units,
+  thermal/hist-brownian-charge-per-mol.
+
+No pass, but more than half the status quo's closeness: cosmology/supernova-time-dilation (centre, 63 %
+against 94), electromagnetism/barnett (the centre of its prior is the spin value 2: TENSION, 65 % against 90),
+galaxies/sparc-rotation-curves (the disk's speed handed back, 56 % against 87), gravity/black-hole-shadows
+(zero 54 %, the gravitational radius handed back 57 %, against 100), particle/lepton-pairs-above-z (centre,
+52 % against 94), particle/r-ratio-continuum (centre, 57 % against 98), particle/three-jet-rate-running (the
+reference rate handed back, 74 % against 92), quantum/stern-gerlach (centre, 51 % against 100). Where the
+status quo declines: matter/triboelectric-series (zero, 56 %), electromagnetism/faraday-rotation (centre,
+39 %), particle/gauge-coupling-unification (centre, 35 %). Closeness is generous on these; the page should
+print the best trivial closeness beside a row's.
+
+### The table
+
+| counted eval | status quo | zero | centre of the prior | best input handed back |
+|---|---|---|---|---|
+| atomic/fine-structure-constant | – | FAIL -7 % | FAIL 7 % | – |
+| atomic/helium-ionization | FAIL 86 % | FAIL -8 % | FAIL 1 % | FAIL 0 % [nuclear_mass_u] |
+| atomic/heliumlike-term-values | FAIL 74 % | FAIL -13 % | FAIL -1 % | FAIL 12 % [nuclear_charge] |
+| atomic/hydrogen-levels | FAIL 87 % | FAIL -7 % | FAIL 1 % | FAIL -7 % [j] |
+| atomic/proton-electron-mass-ratio | – | FAIL -7 % | FAIL 6 % | – |
+| atomic/sodium-valence-levels | – | FAIL -12 % | FAIL 8 % | FAIL 7 % [j] |
+| atomic/xray-k-lines | FAIL 53 % | FAIL -16 % | FAIL 6 % | FAIL -1 % [nuclear_charge] |
+| cosmology/cmb-temperature | PASS 99 % | FAIL 18 % | FAIL -8 % | FAIL 23 % [z] |
+| cosmology/cosmic-chronometers | PASS 99 % | FAIL 8 % | FAIL -7 % | FAIL 8 % [z] |
+| cosmology/des-dovekie-nodes | PASS 98 % | FAIL 19 % | FAIL 19 % | FAIL 22 % [z_cmb] |
+| cosmology/desi-dr2-bao | PASS 97 % | FAIL 36 % | FAIL 36 % | FAIL 29 % [z_eff] |
+| cosmology/pantheonplus-nodes | PASS 95 % | FAIL 6 % | FAIL 6 % | FAIL 9 % [z_cmb] |
+| cosmology/planck2018-acoustic-scale | PASS 100 % | FAIL -21 % | FAIL 38 % | FAIL -19 % [omega_b_h2] |
+| cosmology/planck2018-primordial | PASS 100 % | FAIL 23 % | FAIL 30 % | FAIL 24 % [pivot_k_per_mpc] |
+| cosmology/shoes-distance-ladder | TENSION 72 % | FAIL -36 % | FAIL 24 % | FAIL -36 % [z_cmb] |
+| cosmology/supernova-time-dilation | PASS 94 % | FAIL -48 % | FAIL 63 % | FAIL -27 % [z] |
+| dynamics/binary-pulsar-orbital-decay | PASS 99 % | FAIL 9 % | FAIL 9 % | FAIL -19 % [eccentricity] |
+| dynamics/double-pulsar-post-keplerian | PASS 100 % | FAIL 19 % | FAIL 19 % | FAIL -10 % [projected_semi_major_axis_s, same unit] |
+| dynamics/g-dot | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -22 % [hubble_constant_km_s_mpc] |
+| dynamics/gw170817-speed | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -5 % [distance_mpc] |
+| dynamics/llr-nordtvedt | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -13 % [self_energy_fraction_difference, same unit] |
+| dynamics/solar-system-perihelion-residuals | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -19 % [gm_m3_s2, same unit] |
+| dynamics/solar-system-quadrupole | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -35 % [external_acceleration_m_s2, same unit] |
+| electromagnetism/barnett | PASS 90 % | FAIL -44 % | TENSION 65 % | FAIL -98 % [magnetic_element_atomic_number] |
+| electromagnetism/charge-neutrality | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -22 % [electrons] |
+| electromagnetism/faraday-rotation | – | FAIL -36 % | FAIL 39 % | FAIL -36 % [wavelength_m, same unit] |
+| electromagnetism/fizeau-drag | PASS 100 % | FAIL -5 % | PASS 60 % | FAIL -5 % [wavelength_m] |
+| electromagnetism/hist-cathode-ray-rigidity | PASS 100 % | FAIL -30 % | FAIL 28 % | FAIL -71 % [energy_per_charge_erg_per_emu] |
+| electromagnetism/hist-light-speed-from-units | PASS 95 % | FAIL -38 % | FAIL 13 % | PASS 95 % [units_ratio_m_s, same unit] |
+| electromagnetism/sagnac-earth-rotation | PASS 96 % | FAIL -4 % | FAIL -4 % | FAIL -4 % [latitude_rad] |
+| galaxies/kids-lensing-rar | FAIL 90 % | FAIL -71 % | FAIL 13 % | FAIL -1 % [g_bar_m_s2, same unit] |
+| galaxies/slacs-light-vs-matter | PASS 100 % | FAIL -80 % | PASS 100 % | FAIL -17 % [redshift_lens] |
+| galaxies/sparc-rotation-curves | TENSION 87 % | FAIL -66 % | FAIL 6 % | FAIL 56 % [v_disk_kms, same unit] |
+| gravity/black-hole-shadows | PASS 100 % | FAIL 54 % | FAIL -10 % | FAIL 57 % [theta_g_uas, same unit] |
+| gravity/cassini-shapiro-delay | PASS 100 % | FAIL 6 % | FAIL 6 % | FAIL -14 % [emitter_distance_m] |
+| gravity/gravitational-redshift | PASS 100 % | FAIL -16 % | FAIL 10 % | FAIL -16 % [gm_m3_s2] |
+| gravity/gyroscope-precession | PASS 100 % | FAIL -16 % | FAIL 6 % | FAIL -26 % [orbit_radius_m] |
+| gravity/mercury-perihelion | PASS 100 % | FAIL -1 % | FAIL -1 % | FAIL -1 % [eccentricity] |
+| gravity/solar-light-deflection | PASS 100 % | FAIL -16 % | FAIL 1 % | FAIL -3 % [elongation_deg] |
+| lorentz/electron-isotropy | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -6 % [lab_speed_kms] |
+| lorentz/free-fall-universality | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -9 % [binding_energy_weight_ratio] |
+| lorentz/gw-polarization | PASS 100 % | PASS 100 % | FAIL 1 % | – |
+| lorentz/light-speed-isotropy | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -8 % [lab_speed_kms] |
+| lorentz/time-dilation-ives-stilwell | PASS 100 % | FAIL -10 % | FAIL 5 % | FAIL -9 % [rest_frequency_parallel_mhz, same unit] |
+| lorentz/vacuum-dispersion-grb | PASS 100 % | PASS 100 % | PASS 100 % | FAIL 16 % [redshift] |
+| lorentz/vacuum-dispersion-lhaaso | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -30 % [redshift] |
+| matter/triboelectric-polymers (preview pack) | – | FAIL 12 % | FAIL 12 % | FAIL 12 % [relative_humidity_percent] |
+| matter/triboelectric-series (preview pack) | – | FAIL 56 % | FAIL 56 % | FAIL 57 % [relative_humidity_percent] |
+| mechanics/hist-jupiter-oblateness | PASS 85 % | FAIL -58 % | FAIL 15 % | FAIL -51 % [satellite_orbit_radius_in_planet_radii] |
+| mechanics/hist-kepler-third-law | PASS 100 % | FAIL 30 % | FAIL 30 % | FAIL 42 % [periods_days] |
+| mechanics/hist-moon-test | PASS 100 % | FAIL -38 % | FAIL 41 % | FAIL 14 % [orbit_radius_in_body_radii] |
+| nuclear/alpha-decay-half-lives | FAIL 34 % | FAIL 15 % | FAIL 4 % | FAIL 8 % [Q_alpha_MeV] |
+| nuclear/ame2020-binding-energies | FAIL 60 % | FAIL -6 % | FAIL 5 % | FAIL -5 % [N] |
+| nuclear/charge-radii | FAIL 82 % | FAIL -16 % | FAIL 27 % | FAIL -29 % [Z] |
+| nuclear/excitation-energies | – | FAIL -17 % | FAIL 10 % | FAIL 8 % [J] |
+| nuclear/gamma-lines | – | FAIL -14 % | FAIL 4 % | FAIL 2 % [N] |
+| nuclear/gamma-spectrum-features | PASS 100 % | FAIL -19 % | FAIL 5 % | FAIL -18 % [detector_Z] |
+| nuclear/light-nuclei-binding | – | FAIL -4 % | FAIL 4 % | FAIL -2 % [N] |
+| nuclear/np-total-cross-section | PARTIAL 47 % | FAIL -28 % | FAIL 13 % | FAIL -1 % [t_lab_mev] |
+| particle/alpha-s-running | PASS 99 % | FAIL -32 % | FAIL -4 % | FAIL -13 % [scale_gev] |
+| particle/colour-factors | PASS 100 % | FAIL 6 % | FAIL 10 % | FAIL 10 % [quark_colours] |
+| particle/electron-anomaly | PASS 96 % | FAIL -8 % | FAIL 13 % | – |
+| particle/exotic-hadrons | – | FAIL -21 % | FAIL 18 % | FAIL -21 % [charge] |
+| particle/gauge-coupling-unification | – | FAIL -36 % | FAIL 35 % | FAIL 5 % [sin2_theta_w_mz, same unit] |
+| particle/hadron-mass-relations | FAIL 52 % | FAIL -18 % | FAIL 17 % | FAIL -16 % [baryon_number] |
+| particle/higgs-mass | – | FAIL -22 % | FAIL 27 % | – |
+| particle/lepton-pairs-above-z | PASS 94 % | FAIL -39 % | FAIL 52 % | FAIL 32 % [min_sprime_over_s] |
+| particle/leptonic-decay-rates | PASS 98 % | FAIL -15 % | FAIL 0 % | FAIL -7 % [parent_mass_mev] |
+| particle/muon-anomaly | PASS 94 % | FAIL -10 % | FAIL 17 % | FAIL -9 % [lepton_mass_mev] |
+| particle/neutrino-oscillations | – | FAIL -8 % | FAIL 12 % | FAIL -22 % [flavours] |
+| particle/r-ratio-continuum | PASS 98 % | FAIL -56 % | FAIL 57 % | FAIL 5 % [sqrt_s_gev] |
+| particle/tau-mass | – | FAIL -16 % | FAIL 8 % | FAIL 0 % [electron_mass_mev] |
+| particle/tau-polarisation | PASS 92 % | FAIL 45 % | FAIL 45 % | FAIL 4 % [cos_theta_hi] |
+| particle/three-jet-rate-running | TENSION 92 % | FAIL -1 % | FAIL 7 % | FAIL 74 % [r3_ref] |
+| particle/top-mass | – | FAIL -25 % | FAIL 17 % | – |
+| particle/total-cross-section-pp | PASS 98 % | FAIL -37 % | FAIL 31 % | FAIL 4 % [sqrt_s_gev] |
+| particle/w-mass | PASS 89 % | FAIL -18 % | FAIL 22 % | – |
+| quantum/bell-chsh | PASS 92 % | FAIL -46 % | FAIL 45 % | FAIL -22 % [readout_fidelity_a] |
+| quantum/bell-human-choices | PASS 100 % | FAIL -31 % | FAIL 10 % | FAIL -18 % [readout_fidelity_a] |
+| quantum/franck-hertz | PASS 100 % | FAIL -41 % | FAIL 26 % | FAIL -41 % [resonance_wavelength_m] |
+| quantum/ghz-mermin | PASS 89 % | FAIL -21 % | FAIL 12 % | FAIL -28 % [correlation_xxyy] |
+| quantum/millikan-charge-quantization | PASS 100 % | PASS 100 % | FAIL -8 % | FAIL -26 % [largest_quotient] |
+| quantum/photoelectric-h | PASS 100 % | FAIL -37 % | FAIL 46 % | FAIL 46 % [irradiance_w_m2] |
+| quantum/quantum-hall-universality | PASS 100 % | PASS 100 % | PASS 100 % | FAIL -20 % [plateau_index_a] |
+| quantum/quantum-hall | PASS 100 % | FAIL -9 % | FAIL 2 % | FAIL -7 % [plateau_index] |
+| quantum/stern-gerlach | PASS 100 % | FAIL -30 % | FAIL 51 % | FAIL 27 % [spin_s] |
+| thermal/hist-brownian-charge-per-mol (preview pack) | PASS 100 % | FAIL -37 % | TENSION 70 % | PASS 100 % [electrolysis_charge_per_mol_esu, same unit] |
+| thermal/radiation-constants-to-electron-charge (preview pack) | PASS 100 % | FAIL -34 % | FAIL 3 % | FAIL -34 % [faraday_constant_emu_mol] |
+
