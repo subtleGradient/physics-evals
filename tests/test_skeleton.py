@@ -28,8 +28,18 @@ class Skeleton(unittest.TestCase):
             copy = skeleton_check.skeleton_copy(manifest, root)
             text = (Path(copy["directory"]) / "modules" / "hidden.py").read_text()
             self.assertNotIn("T0 * (1.0 + z)", text)
+            self.assertEqual(copy["_theories_root"], root)          # borrow() is pointed at stripped copies of the lenders
             exact = skeleton_check.skeleton_copy(manifest, Path(root) / "exact", strip=False)
             self.assertIn("T0 * (1.0 + z)", (Path(exact["directory"]) / "modules" / "hidden.py").read_text())
+
+
+class ChargedIsWhatRuns(unittest.TestCase):
+    def test_a_bare_string_in_the_middle_of_a_module_is_charged(self):
+        from harness import metadata
+        source = b'import math\n"not a docstring: a formula kept as a bare string, 2.7255 * (1 + z)"\nX = 1\n'
+        charged = metadata.skeleton(Path("m.py"), source).decode()
+        self.assertIn("2.7255", charged)                             # the third review's attack: it used to be free
+        self.assertEqual(charged, skeleton_check.skeleton_source(source.decode()))
 
 
 if __name__ == "__main__":

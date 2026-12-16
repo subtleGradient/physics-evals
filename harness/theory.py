@@ -78,7 +78,25 @@ def borrowed_files(manifest, other):
     try:
         own_texts = [path.read_text(encoding="utf-8", errors="replace") for entry in runtime_entries(manifest)
                      for path in ([entry] if entry.is_file() else sorted(entry.rglob("*.py"))) if path.is_file() and path.suffix == ".py"]
-        loaded = metadata.loaded_lender_files(lender["directory"], own_texts, other)
+        # A lender's file may itself borrow() from a second lender (einstein-aether-2008 loads einstein-aether's
+        # module, which loads three of the status quo's): those calls count as the theory's own, so that the second
+        # lender is narrowed to what is loaded instead of being granted, and charged, whole.
+        texts, seen = list(own_texts), set()
+        for _ in range(8):
+            grown = False
+            for name in manifest.get("borrows", []):
+                try:
+                    files = metadata.loaded_lender_files(load_manifest(name)["directory"], texts, name) or []
+                except (TheoryError, OSError):
+                    files = []
+                for path in files:
+                    if path not in seen and path.suffix == ".py":
+                        seen.add(path)
+                        texts.append(path.read_text(encoding="utf-8", errors="replace"))
+                        grown = True
+            if not grown:
+                break
+        loaded = metadata.loaded_lender_files(lender["directory"], texts, other)
     except OSError:
         loaded = None
     if loaded is not None:
@@ -249,6 +267,7 @@ def sandbox_command(manifest, scratch):
         read.append(product)
     for other in manifest.get("borrows", []):
         read += borrowed_files(manifest, other)
+    read += [Path(entry) for entry in manifest.get("_extra_read", [])]       # set by harness/skeleton_check.py only
     prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
     return None if prefix is None else mask_command() + prefix
 
@@ -319,7 +338,8 @@ class TheoryProcess:
         environment.update({
             "PE_SDK": str(paths.SDK), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONPATH": str(paths.SDK / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
-            "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(paths.THEORIES)})
+            "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name,
+            "PE_THEORIES": str(self.manifest.get("_theories_root") or paths.THEORIES)})
         prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
         self.process = subprocess.Popen(

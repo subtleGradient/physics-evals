@@ -5,7 +5,7 @@ calculation is not charged as the calculation.  That trusts the code not to read
 docstring and evaluated at run time would cost nothing.  A list of suspicious words cannot settle it (the second
 review evaded it in two lines).  This does: every Python file of the theory is replaced by its skeleton (parsed,
 docstrings dropped, unparsed: comments go with the parse), the copy is run in the same sandbox, and it is asked the
-first case of every eval the theory answered.  If any answer differs from the one on record, or the copy does not
+one case, drawn at random, of every eval the theory answered.  If any answer differs from the one on record, or the copy does not
 run, the theory is charged for its files whole and flagged 'reads-own-text'.
 
     ./pe skeleton            # every theory with results
@@ -16,6 +16,7 @@ already charged by a comment-stripping rule that cannot be executed here) and ar
 """
 import ast
 import json
+import random
 import shutil
 import tempfile
 from pathlib import Path
@@ -23,38 +24,54 @@ from pathlib import Path
 import numpy as np
 
 from . import evalspec, paths, run, scoreboard
-from .theory import TheoryError, TheoryProcess, runtime_entries
+from .metadata import skeleton_source
+from .theory import TheoryError, TheoryProcess, load_manifest, runtime_entries
 
 
-def skeleton_source(text):
-    """Valid Python with the same behaviour and no prose: docstrings removed; comments are lost in the parse."""
-    tree = ast.parse(text)
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            body = node.body
-            if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
-                    and isinstance(body[0].value.value, str):
-                node.body = body[1:] or [ast.Pass()]
-    return ast.unparse(tree) + "\n"
+def _lenders(manifest, found=None):
+    """Names of every theory this one borrows from, directly or through a lender."""
+    found = [] if found is None else found
+    for other in manifest.get("borrows", []):
+        if other not in found:
+            found.append(other)
+            try:
+                _lenders(load_manifest(other), found)
+            except TheoryError:
+                pass
+    return found
 
 
-def skeleton_copy(manifest, root, strip=True):
-    """A copy of the theory's run-time files under root with every .py replaced by its skeleton; the new manifest.
-    With strip=False the copy is exact: the control that tells prose-reading from answers that are not repeatable."""
+def _copy_one(manifest, root, strip):
     target = Path(root) / Path(manifest["directory"]).name
-    target.mkdir(parents=True)
+    target.mkdir(parents=True, exist_ok=True)
     for entry in runtime_entries(manifest):
         if entry.is_dir():
-            shutil.copytree(entry, target / entry.name, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(entry, target / entry.name, ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
         else:
             shutil.copy2(entry, target / entry.name)
     for path in (target.rglob("*.py") if strip else []):
         try:
             path.write_text(skeleton_source(path.read_text(encoding="utf-8")), encoding="utf-8")
-        except (SyntaxError, ValueError, UnicodeDecodeError):
-            pass                                                    # not parseable as Python: left as it is
+        except (SyntaxError, ValueError, UnicodeDecodeError, RecursionError):
+            pass                                                    # not parseable as Python: left as it is (and charged whole)
+    return target
+
+
+def skeleton_copy(manifest, root, strip=True):
+    """A copy of the theory's run-time files, and of its lenders', under root, every .py replaced by its skeleton;
+    the manifest to run the copy with.  With strip=False the copies are exact: the control that tells prose-reading
+    from answers that are not repeatable.  borrow() is pointed at the copies of the lenders, so a formula kept in a
+    lender's docstring is gone too."""
+    target = _copy_one(manifest, root, strip)
+    for other in _lenders(manifest):
+        try:
+            _copy_one(load_manifest(other), root, strip)
+        except (TheoryError, OSError):
+            pass
     copy = dict(manifest)
     copy["directory"] = str(target)
+    copy["_theories_root"] = str(root)
+    copy["_extra_read"] = [str(root)]
     return copy
 
 
@@ -64,14 +81,19 @@ def _ask(manifest, mine, sandbox, strip):
     with tempfile.TemporaryDirectory(prefix="pe-skeleton-") as root:
         copy = skeleton_copy(manifest, root, strip=strip)
         with TheoryProcess(copy, sandbox=sandbox, request_timeout=900.0) as process:
-            for eval_id, cell in sorted(mine.items()):
+            order = sorted(mine.items())
+            random.SystemRandom().shuffle(order)
+            for eval_id, cell in order:
                 try:
                     evaluation = evalspec.load(eval_id)
                 except Exception:
                     continue
-                case = next((case for case in evaluation.cases if case["id"] in cell["answers"]), None)
-                if case is None:
+                # A case drawn at random among those with a recorded answer, and the evals in a random order: a row
+                # cannot know which question, or the how-manieth, is the check.
+                candidates = [case for case in evaluation.cases if case["id"] in cell["answers"]]
+                if not candidates:
                     continue
+                case = random.SystemRandom().choice(candidates)
                 answer = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]),
                                      run.outputs_request(evaluation, case), run.calibration_request(case))
                 asked.append(eval_id)

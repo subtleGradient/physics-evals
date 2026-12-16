@@ -158,30 +158,37 @@ def loaded_lender_files(lender_directory, own_texts, other):
     return sorted(found)
 
 
+def skeleton_source(text):
+    """Valid Python with the same behaviour and no prose: docstrings removed; comments are lost in the parse.
+
+    This is both what the description length charges and what './pe skeleton' runs: one text, so that nothing
+    can be free in the one and alive in the other (a bare string in the middle of a module is not a docstring:
+    it stays, and is charged)."""
+    import ast
+    tree = ast.parse(text)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            body = node.body
+            if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
+                    and isinstance(body[0].value.value, str):
+                node.body = body[1:] or [ast.Pass()]
+    return ast.unparse(tree) + chr(10)
+
+
 def skeleton(path, data):
-    """The executable content of a source file: comments and docstrings removed, blank lines dropped.
+    """The executable content of a source file: comments and docstrings removed.
 
     Used for the description length, so that prose about a calculation is not charged as the calculation.
-    A file that can read its own text is returned whole."""
+    For Python it is exactly the text that './pe skeleton' runs in place of the file.  A file that can read its
+    own text by the word list, or that does not parse, is returned whole."""
     text = data.decode("utf-8", "replace")
     if reads_own_text(path, data):
         return data
     if path.suffix == ".py":
         try:
-            kept, previous = [], tokenize.INDENT
-            for token in tokenize.generate_tokens(io.StringIO(text).readline):
-                if token.type == tokenize.COMMENT:
-                    continue
-                if token.type == tokenize.STRING and previous in (tokenize.INDENT, tokenize.NEWLINE, tokenize.NL, tokenize.DEDENT):
-                    previous = token.type                       # a string that is a statement of its own: a docstring
-                    continue
-                if token.type not in (tokenize.NL, tokenize.ENCODING):
-                    kept.append(token.string)
-                if token.type not in (tokenize.NL, tokenize.COMMENT):
-                    previous = token.type
-            return " ".join(kept).encode("utf-8")
-        except (tokenize.TokenError, IndentationError, SyntaxError):
-            pass
+            return skeleton_source(text).encode("utf-8")
+        except (SyntaxError, ValueError, RecursionError):
+            return data
     if SOURCE_EXTENSIONS.get(path.suffix) in (None, "data"):
         return data
     lines = [line.strip() for line in LINE_COMMENT.sub("", text).splitlines()]
