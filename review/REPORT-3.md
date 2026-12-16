@@ -73,7 +73,7 @@ nucleosynthesis chain, which I read; the full board below the first thirty rows;
 rows of the lead and one stale line; `journal/0008`; the README after its placeholders are filled. I ran no
 full board at any time, by instruction.
 
-**My own errors** are in section 7 and in addenda 1 G and 3 H: seven in all, none of which changed a cell.
+**My own errors** are in section 7 (five), addendum 3 H and addendum 4 C: seven in all. One of them (finding 6) changed an error model after a run, and that eval is not counted for it; none of the others changed a cell.
 
 ## In short, as written at 20:09 PST (superseded in part by the final summary above and by the addenda)
 
@@ -503,7 +503,7 @@ SF6 neutrality eval, and the wording of the KMOS3D eval. The clock-redshift ques
 
 - The fork's two-body script (Result 8): my second run, with a longer limit, finished; its 57 lines of output
   are identical to the committed file.
-- `fluid4d` answers or declines every eval on the board in words (6ebcb5c): four cells borrowed from the status
+- `fluid4d` answers or declines every eval on the board in words (6ebcb5c): four observables borrowed from the status
   quo on the strength of P1–P3 and P5, one computed from P7 (a Yukawa term of range about 6e-29 m: "a pass by
   distance, not a test", flagged insensitive by the probes), fourteen declines, none answered as a twin of a
   null result. Statement first, then code, then run, each a separate commit.
