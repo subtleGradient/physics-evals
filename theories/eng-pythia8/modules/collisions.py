@@ -96,6 +96,36 @@ def muon_pair_asymmetry(inputs, ctx):
     return {"afb": answer}, {"sigma": {"afb": sigma}}
 
 
+_CROSS_SECTION = {}
+
+
+def _annihilation_cross_section(energy, final_state):
+    """Pythia's cross section (mb) for e+ e- -> gamma*/Z -> the given final state at a fixed energy, no radiation."""
+    key = (energy, final_state)
+    if key not in _CROSS_SECTION:
+        keep = {"quarks": ["23:onIfAny = 1 2 3 4 5"], "muons through the photon alone": ["23:onIfAny = 13", "WeakZ0:gmZmode = 1"]}[final_state]
+        generator = _generator(["Beams:idA = 11", "Beams:idB = -11", f"Beams:eCM = {energy!r}", "PDF:lepton = off",
+                                "WeakSingleBoson:ffbar2gmZ = on", "PhaseSpace:mHatMin = 0.5", "PartonLevel:all = off",
+                                "HadronLevel:all = off", "ProcessLevel:resonanceDecays = off", "23:onMode = off"] + keep, 1)
+        for _ in range(20):                       # the cross section of a 2 -> 1 process at fixed energy is one number; a few calls fix it
+            generator.next()
+        _CROSS_SECTION[key] = float(generator.infoPython().sigmaGen())
+    return _CROSS_SECTION[key]
+
+
+@observable("collider.r_ratio")
+def r_ratio(inputs, ctx):
+    """Pythia's lowest-order cross section for quark pairs (five flavours with its mass thresholds, its
+    first-order QCD factor, photon and Z exchange) over its cross section for muon pairs through the photon
+    alone (the point-like QED rate with the library's running alpha).  Pythia does not initialize below
+    10 GeV, so the two low-energy windows are declined."""
+    energies = [float(energy) for energy in inputs["sqrt_s_gev"]]
+    if min(energies) < 10.0:
+        raise Abstain("out of scope: Pythia does not run electron-positron collisions below 10 GeV")
+    return {"r_hadrons": [_annihilation_cross_section(energy, "quarks") / _annihilation_cross_section(energy, "muons through the photon alone")
+                          for energy in energies]}
+
+
 _SERVICE = {}
 
 

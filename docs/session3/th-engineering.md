@@ -77,7 +77,7 @@ machine; the library versions and licences are those in the installed packages' 
   for pure fluids in the installed version. (`eng-thermo-pr` is a cubic equation, not a reference.)
 - **Lookup rows from PDG masses and NIST ionization energies** (`particle`, `mendeleev`): each would carry
   the scored numbers of an eval; `eng-xraylib` and `eng-radioactivedecay` stand for the type.
-- **eng-pythia8 on the R ratio, the three-jet energy sharing and the parton sums**: see its README.
+- **eng-pythia8 on the three-jet energy sharing, the parton sums, and the R ratio below 10 GeV**: see its README.
 - **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels and on sodium's term values.**
 - **Probes.** The rows were developed and run without probes. The counting rows (Pythia) fix their seed
   from the energy, so a jittered energy gets a different random sample: the jitter response is real but
@@ -128,7 +128,7 @@ testable with formulas.
 - `.venv-eng/` is git-ignored and is 3.7 GB; it must exist for the rows to answer. Without it every cell
   of these rows is OUT OF SCOPE with the reason "library not installed".
 - Run time without probes: under a minute each, except `eng-pypde` (about 40 s) and `eng-pythia8`
-  (about 25 s); `eng-pyscf` about 20 s with one thread. With many threads PySCF is far slower on
+  (about 70 s); `eng-pyscf` about 20 s with one thread. With many threads PySCF is far slower on
   a loaded machine; the harness sets OMP_NUM_THREADS=1, keep it.
 - `eng-camb` carries copies of the status quo's Omega_m and H0. If the status quo is refitted, copy the
   new values or the comparison stops being like for like.

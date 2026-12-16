@@ -55,7 +55,7 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 | `eng-mujoco` | MuJoCo 4.1.0, Apache-2.0 | robotics, reinforcement learning | third law PASS, Moon test PASS, Mercury **FAIL** (+0.0003 arcsec) |
 | `eng-qutip` | QuTiP 5.3.1, BSD | quantum optics, superconducting-qubit and ion-trap laboratories | four of the five quantum evals, = status quo; the Innsbruck scan declined |
 | `eng-pyscf` | PySCF 2.15.1, Apache-2.0 | quantum chemistry, materials | ionization energies of H to C5+, He, Li+ to C4+: within 0.001 to 0.05 eV, **FAIL** on all three evals (clamped nucleus, finite basis, no QED) |
-| `eng-pythia8` | Pythia 8.317, GPL-2+ | every collider experiment | three-jet fraction by event generation PASS marginal (2.24), muon-pair asymmetry PASS (1.69), total cross section PASS (1.40, low at the LHC), Z-pole asymmetry PASS (a setting), strong coupling **FAIL** (its tuned 0.130) |
+| `eng-pythia8` | Pythia 8.317, GPL-2+ | every collider experiment | three-jet fraction by event generation PASS marginal (2.24), muon-pair asymmetry PASS (1.69), total cross section PASS (1.40, low at the LHC), R ratio above 10 GeV (partial; 0.90 where answered), Z-pole asymmetry PASS (a setting), strong coupling **FAIL** (its tuned 0.130) |
 | `eng-pypde` | py-pde 0.60.0, MIT | soft-matter and pattern-formation research, teaching | sound speed of water and of air by integrating the fluid equations: PASS, = status quo |
 | `eng-radioactivedecay` | radioactivedecay 0.6.1 (ICRP-107 decay data), MIT | radiation protection, nuclear engineering | alpha half-lives **FAIL** (a table: 55 of 100 nuclides, 46 of them within 1 % of the eval's ENSDF values; samarium-146 differs by 52 %, platinum-190 by 31 %) |
 | `eng-xraylib` | xraylib 4.3.0, BSD | synchrotron beamlines, X-ray fluorescence analysis | K-alpha lines **FAIL** at closeness 94 % (a table good to about 1 eV against metrology); Compton declined (table ends below 1 MeV) |
@@ -105,8 +105,8 @@ Each row's README has the numbers, what the library got right and wrong, and why
 | fastjet, vector, uproot, pylhe, pyhepmc, hepunits | installed, no row | collider analysis tools; Pythia's own clustering was enough for the one jet eval |
 | skyfield, jplephem | installed, unusable | need ephemeris files from JPL, which this machine cannot reach |
 | ase, openmm, MDAnalysis, lammps | installed, no row | molecular dynamics; no eval on the board asks for a property of a simulated liquid or solid |
-| lbmpy, pystencils, pylbm, XLB, fipy, scikit-fem, fluidsim, pyfr, taichi, warp-lang, jax, brax, dm_control, pychrono, pyccl | installed, no row | see the next section for the fluid codes; pyccl (cosmology, LSST) would duplicate eng-camb |
-| pyclaw, libxsmm | wrong packages, removed | the PyPI name `pyclaw` is an unrelated program (the real PyClaw is part of `clawpack`); `libxsmm` on PyPI is an empty placeholder |
+| lbmpy, pystencils, pylbm, XLB, fipy, scikit-fem, fluidsim, pyfr, taichi, warp-lang, jax, brax, dm_control, pyccl | installed, no row | see the next section for the fluid codes; pyccl (cosmology, LSST) would duplicate eng-camb |
+| pyclaw, libxsmm, pychrono | wrong packages | the PyPI name `pyclaw` is an unrelated program (the real PyClaw is part of `clawpack`); `libxsmm` on PyPI is an empty placeholder; `pychrono` on PyPI is a timing utility, not Project Chrono (the multibody engine, distributed through conda) |
 | mpich, gmsh | installed | for PyFR; mpich works, gmsh needs the system library libGLU |
 | pybullet, box2d-py | no wheel for Python 3.12 | the two best-known game engines with Python bindings; Pymunk and MuJoCo stand in |
 | lhapdf | no wheel | parton distributions; the grids are in ~/Uploads/09 but the library must be built with its C++ toolchain |

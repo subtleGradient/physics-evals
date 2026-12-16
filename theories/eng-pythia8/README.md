@@ -18,6 +18,7 @@ generated events or reads out a parametrization the library carries. The manifes
 |---|---|---|---|
 | particle/three-jet-rate-energy | PASS (marginal), chi2/dof 2.24: 25.0, 22.1, 21.2, 20.1, 19.1, 17.8 % (measured 27.1, 23.1, 22.7, 20.1, 18.3, 18.4) | 5000 events per energy, hadron level, Pythia's JADE clustering at y_cut 0.08 | PASS (marginal) 2.23, scaled from the reference point |
 | particle/muon-pair-asymmetry | PASS 1.69: 0.566 to 0.547 over 189 to 207 GeV | 40 000 events per energy with initial-state radiation and the s' cut | PASS 1.77: 0.565 to 0.546 at tree level |
+| particle/r-ratio-continuum | PARTIAL: the two windows above 10 GeV answered, chi2/dof 0.90 there; 3.81 to 3.84 at PETRA and PEP energies, 4.23 to 4.48 at TRISTAN | ratio of two of the generator's own cross sections (quarks; muons through the photon alone) | PASS 1.00 on all four windows: 3.88 and 4.24 to 4.49 |
 | particle/total-cross-section-pp | PASS 1.40 (3.5 sigma over the 11 blocks) | `getSigmaTotal`, the library's parametrization | PASS 0.93 (its own fit, in-sample) |
 | particle/z-pole-tau-polarization | PASS 0.40: 0.1472 for both leptons | couplings carried by the library (`lookup`) | PASS (marginal) 4.09 |
 | particle/alpha-s-running | **FAIL** 3.45 (5.2 sigma): 0.130 at the Z mass (measured 0.1221 +- 0.0027 in that case) | the coupling of Pythia's hard processes | PASS 0.46 (in-sample) |
@@ -32,6 +33,10 @@ generated events or reads out a parametrization the library carries. The manifes
   describes the E0 scheme. The stated error is the binomial error of 5000 events (0.6 points).
 - **Muon asymmetry.** Event generation with photon radiation reproduces the status quo's tree-level
   numbers to 0.01 or better (the Monte Carlo error is 0.004 per point). Two codes, one electroweak theory.
+- **R ratio.** Above the Z-photon interference sets in (TRISTAN, 50 to 64 GeV) Pythia's ratio and the status
+  quo's agree to 0.2 %. At 12 to 47 GeV Pythia is 1 to 2 % lower (its bottom-quark threshold and its
+  first-order QCD factor). Below 10 GeV the generator does not initialize for electron-positron beams, so
+  the two low windows are out of scope and the cell is partial.
 - **Total cross section.** The default parametrization (Donnachie-Landshoff form with Schuler and
   Sjostrand's parameters, from the early 1990s) passes overall and is low at the LHC: 90.8 mb at 7 TeV
   where the eval has 98.6 +- 2.3 and 95.4 +- 1.4, and 100.3 mb at 13 TeV against 110.6 +- 3.4. The
@@ -44,13 +49,13 @@ generated events or reads out a parametrization the library carries. The manifes
 - **Z-pole asymmetry.** The library's effective mixing angle (0.2315) put through the lowest-order
   formula; one value for every lepton. It is a setting, declared `lookup`.
 
-**What was not tried, and would be possible.** The R ratio (needs a generator instance per energy and
-Pythia below its comfortable range at 2 GeV), the three-jet energy sharing (the eval is not counted; its
+**What was not tried, and would be possible.** The three-jet energy sharing (the eval is not counted; its
 definition of the corrected level is unclear), the proton's parton momentum sums (Pythia ships one
 parton-distribution fit, NNPDF2.3 LO; LHAPDF itself has no wheel), lepton-universality ratios and hadron
 masses (the library would answer from its particle-data table: a lookup of the PDG).
 
-**Cost.** About 25 s for the two counting evals on one core.
+**Cost.** About 25 s for the two counting evals and 45 s for the R ratio (two generator instances per
+energy) on one core.
 
 **Reproduce.** `uv pip install --python .venv-eng/bin/python --only-binary :all: pythia8mc`, then
 `./pe run -t eng-pythia8 -e 'particle/*' --no-probes --no-board -q`.
