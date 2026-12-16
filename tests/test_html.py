@@ -151,6 +151,7 @@ class Page(unittest.TestCase):
         self.assertEqual([row["theory"] for row in html.frontier(rows, own, "status-quo")], ["status-quo"])
         self.assertIn("<svg", self.page)
         self.assertIn("Frontier (no real theory is both shorter and passes more): status-quo.", self.page)
+        self.assertIn("Own is not the same as new", self.page)
         self.assertNotIn('id="stances"', self.page)                # nobody states a stance: no empty table
 
     def test_shown_but_not_counted_is_tallied_apart(self):

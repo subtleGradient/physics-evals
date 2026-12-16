@@ -364,6 +364,9 @@ def _describe(row, tally, reference):
         text += f" (own code {_kbit(own_bits)}, borrowed code {_kbit(lent_bits)}, charged in full)"
     text += (f"; firm passes by its own code {_passes(mine.get('own_firm', 0), mine.get('own_selected', 0))} of {mine.get('counted', 0)} counted evals"
              f"; all firm passes, borrowed answers included, {_passes(mine.get('firm', 0), mine.get('selected', 0))}")
+    same = (row.get("versus_reference") or {}).get("own_code_firm_identical")
+    if name != reference and same is not None and _kind(row) != "fixture":
+        text += f"; of its own firm passes (selected included) {_int(same)} are on answers identical to the status quo's"
     added = adds(row, reference)
     if name != reference and _kind(row) not in ("fixture", "status-quo-part") and added is not None:
         text += f"; own firm passes the status quo lacks {added:.0f}"
@@ -1049,7 +1052,7 @@ def board_table(board, rows, tally=None):
     for key, tag, years, what in ERAS + [("untagged", "?", "", "no age given")]:
         if key not in present:
             continue
-        line = [f'<th>{_esc(key)}<small>{years + ": " if years else ""}{_esc(what)} · firm passes of the counted evals</small></th>']
+        line = [f'<th title="{_esc(what)}: firm passes (selected ones left out) of the counted evals of this age">{_esc(key)}<small>{years + " · " if years else ""}firm passes, counted evals</small></th>']
         for row in rows:
             mine = (tally.get(row["theory"], {}).get("eras") or {}).get(key)
             if not mine or not mine.get("evals"):
@@ -1337,6 +1340,7 @@ A hollow circle is a part of the status quo (a carve-out of its code). A thin do
 Only the status quo, its parts, the fixtures, the frontier and the rows above the floor are named; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey wherever they fall. Hover over any point for its name and numbers.</p>
 <div class="panels">
 <figure><h3>Elegance</h3>{svg_own}<figcaption>Firm passes by the row's own code against description length.
+Own is not the same as new: an answer computed by a theory's own code may still be identical to the status quo's; the chart on the right counts only what is not.
 Frontier (no real theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.</figcaption></figure>
 <figure><h3>Beyond the status quo</h3>{svg_adds}<figcaption>Own firm passes that the status quo lacks: on evals where the status quo is silent or gets a worse verdict,
 not borrowed, not fitted to the same data, not on an eval added because the answer was known. The status quo is the baseline, at zero.
