@@ -1,0 +1,61 @@
+id: mechanics/moon-test
+title: "Newton's Moon test: how far a stone falls in one second at Paris, from the Moon's orbit (Principia, Book III, Prop. IV)"
+question: >
+  A satellite circles a spherical body at a given number of the body's radii, in a given periodic time.  The
+  circumference of the body is given.  If the force that holds the satellite in its orbit is the weight of
+  bodies at the surface, how far does a body released at rest at the surface fall in the first second?
+observable: gravity.surface_fall_from_orbit
+inputs:
+  orbit_radius_in_body_radii: mean distance of the satellite from the centre of the body, in radii of the body (60, the value Newton assumes)
+  orbital_period_s: periodic time of the satellite with respect to the fixed stars, seconds (27 d 7 h 43 min)
+  body_circumference_paris_feet: circumference of the body, Paris feet (123249600)
+outputs:
+  fall_in_first_second_paris_feet:
+    unit: Paris feet
+    meaning: distance fallen from rest in the first second at the surface of the body
+    prior: {kind: loguniform, lo: 0.001, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    One number.  The error is ours (the spread of the lunar distances the book itself quotes, carried to the
+    answer; see theory_laden), so the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: [newton]
+selected_note: >
+  Newton chose this comparison and printed his answer beside the measured one; he also chose 60 among the
+  lunar distances he quotes.  His cell is a check that the row reproduces the book.
+selftest:
+  noise: expected   # one number: a single random draw from the prior passes about once in a hundred runs, so the selftest uses the expectation
+probes:
+  jitter: {inputs: [orbit_radius_in_body_radii, orbital_period_s, body_circumference_paris_feet], rel: 0.01, cases: 1}
+data:
+  - path: data/principia/moon_test.yaml
+    sha256: 59ff08f07b60b23827832fd1e7ccbb6c3c5f3849e900e0f1b6bdbd4874373333
+    source: "typed from Project Gutenberg ebook 76404, Book III, Proposition IV, printed pages 391-392; lines of the file per number in data/principia/PROVENANCE.md"
+    cite: "I. Newton, Principia, 3rd ed. (1726), tr. A. Motte; the fall in one second is Huygens' value from the seconds pendulum at Paris, as quoted there"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The target is the fall in one second that Huygens
+    obtained from the seconds pendulum at Paris, 15 Paris feet 1 inch 1 7/9 lines, which is good to a few parts in
+    ten thousand.  The comparison is limited by the input: the book quotes the Moon's mean distance as 59, 60,
+    60 1/3, 60 2/5 and (Tycho corrected) 60 1/2 Earth radii, and Newton assumes 60.  The sample standard deviation of
+    those five values is 1.0 % of the distance; any law of force turns it into an error of a few per cent in the
+    answer (3.1 % for the inverse square, where the answer goes as the cube of the distance).  Sigma is three
+    times the fractional scatter of the distance, for every theory alike.  Tycho's printed 56 1/2, which
+    the book rejects, is left out."
+  - "The agreement the book displays, 15 ft 1 in 1 4/9 lines computed against 1 7/9 lines measured (1 part in
+    4000), is not evidence at that precision: it depends on choosing 60 from a range of 59 to 60 1/2, and the
+    choice has been criticised as adjusted.  The eval scores at the 3 % the inputs support."
+  - "Left out of the question, as in the book's calculation ('the hypothesis of the earth's standing still'): the
+    Moon's own mass (the Earth and Moon circle their common centre), the Sun's mean disturbance of the lunar
+    orbit, and the Earth's rotation and figure at the latitude of Paris.  By our estimate each changes the answer
+    by about 1 % or less, within the error; a theory is free to include them."
+  - "The measured fall is not a timed fall.  It is pi squared times half the length of the seconds pendulum
+    (3 Paris feet 8 1/2 lines), which assumes Galileo's law of fall and Huygens' theory of the pendulum."
+  - "A spherical Earth is assumed to attract as if its matter were at its centre, and 'radius' to be the
+    circumference over two pi."
+status_quo_note: >
+  With the inverse-square law the fall at the surface is 60 x 60 times the Moon's fall in the same time;
+  the Moon's fall in a second follows from its distance and period.  The result for the inputs as given is
+  15.09 Paris feet.  General relativity changes it by parts in a thousand million.
+year: 1726
+sectors: [gravity]

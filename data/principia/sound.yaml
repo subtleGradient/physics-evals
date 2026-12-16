@@ -1,0 +1,11 @@
+# Typed from the Principia, Book II, Section VIII, Scholium after Proposition L (printed pages 368-369; .htm lines 19373-19429).
+# File: Uploads/19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm  (see PROVENANCE.md)
+quicksilver_to_rainwater: [13, 2, 3]     # "the specific gravities of rain-water and quicksilver are to one another as about 1 to 13 2/3" (line 19374)
+barometer_height_inches: 30              # "when the mercury in the barometer is at the height of 30 inches of our measure" (line 19375)
+rainwater_to_air: 870                    # "the specific gravities of the air and of rain-water are to one another as about 1 to 870" (line 19377)
+homogeneous_atmosphere_feet: 29725       # Newton's product, "356700 inches, or 29725 feet of our measure" (line 19381); used only as a check
+seconds_pendulum_inches: [39, 1, 5]      # "a pendulum 39 1/5 inches in length completes one oscillation, composed of its going and return, in two seconds" (line 19385)
+measured_sound_speed_english_feet_per_second: 1142   # "by experiments it actually appears that sounds do really advance in one second of time about 1142 feet of English measure, or 1070 feet of French measure" (lines 19427-19429)
+measured_sound_speed_french_feet_per_second: 1070
+newton_computed_feet_per_second: 979     # line 19390; Newton's own result, not a measurement, not scored
+newton_after_two_corrections_feet_per_second: 1142   # line 19417 ("crassitude of the particles" and vapours); not scored

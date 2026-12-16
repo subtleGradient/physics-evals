@@ -1,0 +1,56 @@
+id: mechanics/sound-speed-air
+title: Speed of sound in air from the height of the barometer and the density of air (Principia, Book II, Scholium to Prop. L)
+question: >
+  Atmospheric air has a given pressure and a given density.  How fast does sound travel in it?
+observable: gas.sound_speed
+inputs:
+  gas: "label of the gas: air (a label, not a number; what the theory knows about air is the theory's business)"
+  pressure_pa: pressure of the air, Pa (30 English inches of quicksilver, from the numbers in the book)
+  density_kg_m3: density of the air, kg/m^3 (rain-water over 870, from the numbers in the book)
+outputs:
+  sound_speed_m_s:
+    unit: m/s
+    meaning: speed at which a sound is observed to travel through the open air
+    prior: {kind: loguniform, lo: 30.0, hi: 30000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    One number.  The error is ours (2 %, see theory_laden), so the verdict is a band in chi-squared:
+    PASS up to 2, TENSION up to 4, FAIL beyond.
+selected_for: [newton-sound]
+selected_note: >
+  The book prints Newton's own calculated value (979 feet per second) beside the measured one; the failure of
+  the row newton-sound was known when the eval was added.  That the adiabatic calculation comes within a few
+  per cent was also known.
+selftest:
+  noise: expected   # one number: a single random draw from the prior passes about once in a hundred runs, so the selftest uses the expectation
+probes:
+  jitter: {inputs: [pressure_pa, density_kg_m3], rel: 0.01, cases: 1}
+data:
+  - path: data/principia/sound.yaml
+    sha256: 77401fd808e8dd893260dd95b8f8433c668e67ee1c08ea64118937ce18835dd1
+    source: "typed from Project Gutenberg ebook 76404, Book II, Section VIII, Scholium after Proposition L, printed pages 368-369; lines of the file per number in data/principia/PROVENANCE.md"
+    cite: "I. Newton, Principia, 3rd ed. (1726), tr. A. Motte; the measured speed is given there without a name ('by experiments it actually appears')"
+theory_laden:
+  - "Error model (ours; fixed before any theory was run).  The book gives the measured speed as 'about 1142 feet of
+    English measure' with no error, and the inputs as 'about' 1 to 13 2/3 and 'about' 1 to 870.  It also says that
+    sound is slower in winter and faster in summer; no temperature is given for either the speed or the density.
+    We take 2 % for the comparison: half a unit in the last printed figure of the two density ratios (0.6 % and
+    0.06 %, halved by the square root), and a difference of 10 kelvin between the air of the density measurement and the air of the
+    sound measurement (1.7 % in speed for a gas; this coefficient is the ideal-gas one and is theory, not data)."
+  - "Units.  Pressure and density are built from the book's ratios with rain-water taken as 1000 kg/m^3, which
+    cancels in pressure/density; the barometer height uses gravity from the book's own seconds pendulum (39 1/5
+    English inches, g = pi^2 L) and the modern inch of 0.0254 m; the target uses the modern foot of 0.3048 m.  The
+    English foot of 1726 differs from the modern one by far less than the error."
+  - "The air is taken as dry and at rest.  Wind along the path and moisture change the speed by a per cent or
+    so; the book's own second correction ('vapours') is an attempt at the latter."
+  - "The third edition's 1142 feet replaced earlier values; the number was revised between editions together
+    with Newton's two corrections, which bring his 979 to exactly 1142.  Those corrections are in the data file
+    and are not scored."
+status_quo_note: >
+  Sound is adiabatic: the speed is sqrt(gamma p / rho), with gamma = 7/5 for a gas of diatomic molecules whose
+  rotations are excited and whose vibrations are frozen at room temperature.  Newton's isothermal sqrt(p / rho)
+  gives 979 English feet per second for these inputs, 14 % below the measured 1142.
+year: 1726
+sectors: [thermal]
