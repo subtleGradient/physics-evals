@@ -30,9 +30,9 @@ The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the la
 5. Two axes, not one number: **how much a theory reproduces with its own answers**, and **how long
    its description is**. The description length is the compressed size, in bits, of everything a
    theory's entry on the board (its row) runs, borrowed code included. The row is run from a copy
-   that holds exactly the text it is charged for, so what is not charged is not there to be used. Noise is low on both axes; a lookup
-   table is high on both; the zone between memorizing and saying nothing is the upper left of the
-   chart at the top of [index.html](index.html).
+   that holds exactly the text it is charged for, so what is not charged is not there to be used.
+   Noise is low on both axes; a lookup table is high on both; the zone between memorizing and saying
+   nothing is the upper left of the chart at the top of [index.html](index.html).
 
 ## The board
 
@@ -49,10 +49,10 @@ everything, with both switches on. From top to bottom:
 - **The words the page uses**, then **what this run shows**: a few sentences written by hand after the run.
 - **One chart**: firm passes (answers that the strict test does not exclude) against description length in
   thousands of bits (kbit). Up and to the left is better. A solid marker is what a row adds: firm passes of its own
-  that could have failed and that the status quo (today's working theories, used together) lacks. The grey circle above it counts all its firm passes, including
-  answers borrowed from or identical to another theory's, which show consistency and are not a result of the row. A
-  row that incorporates another theory, by borrowing its code or by retyping it, pays what that theory costs: it
-  moves right, and its solid marker does not move up.
+  that could have failed and that the status quo (today's working theories, used together) lacks. The grey circle
+  above it counts all its firm passes, including answers borrowed from or identical to another theory's, which show
+  consistency and are not a result of the row. A row that incorporates another theory, by borrowing its code or by
+  retyping it, pays what that theory costs: it moves right, and its solid marker does not move up.
 - **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page. They
   rank on what a row adds.
 - **One row per main theory**: the status quo and its parts, the best-known programmes, every row with a firm pass
@@ -70,7 +70,8 @@ everything, with both switches on. From top to bottom:
   - **description kbit**: the horizontal axis of the chart.
 - **What each theory claims about the untested**: whether anything travels faster than light, how many dimensions
   there are, whether entanglement is real, and what the theory needs to exist that nobody has seen, with its share of
-  the energy budget of the universe. These are declarations from each theory's manifest (its `theory.yaml`). They are not scored.
+  the energy budget of the universe. These are declarations from each theory's manifest (its `theory.yaml`). They
+  are not scored.
 - **The board**, every eval against the main theories (a switch shows all), coloured by the strict verdict: green is
   a firm PASS, yellow-green with "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in
   percent. A paler cell marked "=" is not the theory's own answer (identical to the status quo's, or borrowed from
@@ -86,13 +87,13 @@ What is on it:
 
 - **Evals**: <<evals_total>>, of which <<evals_counted>> are counted; the others are shown dimmed, because another eval
   already counts their data or their errors are not yet to be trusted. They are in fourteen packs. Eight are from the
-  first two sessions, and the third added to most of them: the static gravity of one body (now also below a
-  millimetre); gravity that moves (pulsars with white-dwarf companions; the distortion of the Sun's field by the Galaxy's, its
-  quadrupole, which the Cassini probe bounds);
-  the null tests that kill medium theories (dispersion of light at TeV energies, drift of the fine-structure
-  constant); cosmology (the time dilation of supernovae, the spectrum of the cosmic background); galaxies (discs at
-  redshift 0.6 to 2.6); atoms (sodium, mercury, Franck and Hertz, muonic hydrogen); nuclei; particles (jets and
-  colour factors, muon decay, proton decay, the neutrality of matter). Five packs are new:
+  first two sessions, and the third added to most of them: the static gravity of one body (now also at short
+  range); gravity that moves (pulsars with white-dwarf companions; the distortion of the Sun's field by the
+  Galaxy's, its quadrupole, which the Cassini probe bounds); the null tests that kill medium theories (dispersion of
+  light at TeV energies, drift of the fine-structure constant); cosmology (the time dilation of supernovae, the
+  spectrum of the cosmic background); galaxies (discs at redshift 0.6 to 2.6); atoms (sodium, mercury, Franck and
+  Hertz, muonic hydrogen); nuclei; particles (jets and colour factors, muon decay, proton decay, the neutrality of
+  matter). Five packs are new:
   - **quantum**: Bell and GHZ tests (correlations between distant measurements, scored from the experiments'
     counts) and a search for the radiation that spontaneous-collapse models predict;
   - **electromagnetism**: classic experiments from 1729 to 1923, scored on the numbers their authors printed, typed
@@ -121,16 +122,15 @@ What is on it:
   Einstein-aether, Brans–Dicke, a Chaplygin gas, R_h = ct, a polarizable vacuum, conformal gravity,
   w0wa dark energy, Starobinsky inflation, string theory, loop quantum gravity, asymptotic safety,
   supersymmetry, the Koide relation, the multiple-point principle, tri-bimaximal mixing. The third session added
-  outsider theories and research programmes: quantized inertia, the spectral
-  standard model, the Dirac-Milne universe, the hydrino, E8, the collapse models of Diósi and Penrose and CSL, the
-  pilot wave, the Wolfram model, Geometric Unity, timescape, MOG, AeST, a static plasma universe, Einstein-Cartan
-  and teleparallel gravity, causal sets, causal dynamical triangulations, a superfluid vacuum. Each is scored on what
-  it predicts for these evals and is out of scope elsewhere. None of the added rows has a firm pass of its own that
-  the status quo lacks.
+  outsider theories and research programmes: quantized inertia, the spectral standard model, the Dirac-Milne
+  universe, the hydrino, E8, two collapse models (Diósi-Penrose and CSL), the pilot wave, the Wolfram model,
+  Geometric Unity, timescape, MOG, AeST, a static plasma universe, Einstein-Cartan and teleparallel gravity, causal
+  sets, causal dynamical triangulations, a superfluid vacuum. Each is scored on what it predicts for these evals and
+  is out of scope elsewhere. None of the added rows has a firm pass of its own that the status quo lacks.
 - **Engineering rows**: fifteen professional libraries as installed (among them CAMB, astropy, REBOUND, MuJoCo,
   QuTiP, PySCF, Pythia, CoolProp), each behind an adapter of 30 to 200 lines. They are implementations, not
-  theories. They check the status quo's code and calibrate the evals from the other side; they do not compete: they
-  run outside the sandbox, what they know is not charged, and they win nothing. Three findings
+  theories. They are here to check the status quo's code and to calibrate the evals from the other side, not to
+  compete: they run outside the sandbox, what they know is not charged, and they win nothing. Three findings
   ([docs/ENGINEERING.md](docs/ENGINEERING.md)). Given the status quo's two fitted numbers, CAMB, the field's own
   code for the early universe, puts the acoustic angle of the cosmic background 3.8σ from Planck's value, where the
   status quo's cell passes by construction; 2.8σ of that is the one neutrino of 0.06 eV that CAMB adds by default
@@ -158,16 +158,16 @@ Three counted evals now need two sectors in one calculation: the spectrum of the
 an expanding universe), the gravitational constant read by a matter-wave interferometer (the pull of a source inside
 the wave equation of one atom), and primordial helium (the expansion rate, the weak interaction and nuclear binding).
 The status quo passes all three, and each of its parts alone is out of scope on them. None of the three can tell a
-unified theory from the status quo. The interferometer and helium are single measurements that any theory passes in
-which gravity couples to everything alike and the early universe was hot; no published rival fails the first. The
-black-body answer is two textbook results used together. And a union of sector theories can borrow the finished
-calculation, in which case the board draws the cell as the status quo's. What the three add is a place where a row
-must connect its sectors before it may answer at all.
+unified theory from the status quo. The interferometer and helium are each one measurement, and any theory in which
+gravity couples to everything alike and the early universe was hot can pass them; no published rival fails the
+first. The black-body answer is two textbook results used together. And a union of sector theories can borrow the
+finished calculation, in which case the board draws the cell as the status quo's. What the three add is a place
+where a row must connect its sectors before it may answer at all.
 
 Three Bell tests and a GHZ test fail every local model that answers them (a model in which nothing acts on a distant
-measurement faster than light), the two rows built here included. For a fluid
-model of space this is a result and not a gap: a local field on spacetime cannot pass those cells. The continuum
-theory that does is the pilot wave of de Broglie and Bohm, which is non-local and lives in configuration space.
+measurement faster than light), the two rows built here included. For a fluid model of space this is a result and
+not a gap: a local field on spacetime cannot pass those cells. The continuum theory that does is the pilot wave of
+de Broglie and Bohm, which is non-local and lives in configuration space.
 
 `fluid4d` 0.5 is smaller than 0.4: seven postulates instead of eleven, six declared parameters instead of
 eighteen, nothing fitted at run time. It has no firm pass of its own. It has <<fluid4d_counted_fails>> counted

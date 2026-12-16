@@ -12,16 +12,16 @@ the committed board of 04:36 UTC (commit aae0b62), which is not the final run.
 2. "The board": the order of the page as `harness/html.py` of the worktree writes it (words, findings, one chart,
    badges, one row per main theory, claims, board); what each of the three pictures shows; one line each for the five
    eras, cross-sector, imported, description kbit. The two Pareto panels are gone.
-3. "What is on it": fourteen packs (from `ls evals` and the pack READMEs), historical rivals, outsider and programme
-   rows, the fifteen engineering rows with three findings, the parts with a link to docs/PARTS.md removed from the
-   bullet and kept in "Where to look", fixtures.
+3. "What is on it": fourteen packs (from `ls evals` and the pack READMEs), the parts of the status quo as they are
+   now, historical rivals, outsider and programme rows, the fifteen engineering rows with three findings, the
+   comparison row of the fork, fixtures.
 4. "What the board says about unification": rewritten from /home/model/session3_results.md (the block
    "FINALS RECEIVED 20:18-20:58 PST"), the fluid4d and fork READMEs and evals/cross/README.md.
 5. "Where to look": CLAIMS, ENGINEERING, PARTS, ERAS, REPORT-3, REPORT-3b, tests/test_gaming.py, journal/0008,
    WHAT_IT_WOULD_TAKE, GAPS, QUESTIONS_FOR_THE_AUTHOR.
 6. "Requirements": `.venv-eng`, `tools/pre_run_sync.sh`.
 
-Length: 10,253 bytes before, about 19,600 after. The brief asked for the present length plus a third; what the brief
+Length: 10,253 bytes before, about 19,600 after (the table of links is 3,700 of them). The brief asked for the present length plus a third; what the brief
 lists does not fit in that. If it has to be shorter, the cheapest cuts are the clauses on what was added to the eight
 old packs and the list of main rows.
 
