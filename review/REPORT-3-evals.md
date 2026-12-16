@@ -31,7 +31,7 @@ README, "Error model": "The error model was chosen after seeing those numbers"; 
 README's own table gives chi-squared 46 for 6 points for lowest-order QCD (a FAIL); with the builder's error,
 13.3 (PASS). By docs/SESSION3_CONVENTIONS.md it is counts: false. The scalar gluon's failure survives both.
 
-### 3. electromagnetism/sagnac-earth-rotation: the error is the residual. OPEN
+### 3. electromagnetism/sagnac-earth-rotation: the error is the residual. FIXED (8de0ae3: rows named in selected_for, README says the pass could not have failed)
 
 eval.yaml, theory_laden, second item: the 1 mrad (0.31 Hz) is "the authors' reading of the very difference
 between the expected and the measured mean". Measured minus predicted is 0.38 Hz, so every row that answers
@@ -40,7 +40,7 @@ that is ours? No" is wrong in the sense that matters: that pass could not have f
 failure (0 Hz against 280 Hz) is solid. Correction: name the passing rows in selected_for, one sentence in
 the README.
 
-### 4. selected_for is missing where the builder knew the answer. PARTLY FIXED (a54b1c7 for gamma-spectrum-features; the four electromagnetism evals open)
+### 4. selected_for was missing where the builder knew the answer. FIXED (a54b1c7, 8de0ae3)
 
 pk-interference and pk-eras flag every textbook cell; pk-classic-em and pk-gamma do not. At 19:37 the only
 new counted status-quo PASSes not marked "selected", and so the only ones the board shows as passes that
@@ -56,7 +56,7 @@ uncounted after a status-quo non-pass (mechanics/newtonian-constant, atomic/muon
 quantum/bell-nist-raw), one after a pass (mechanics/cavendish-1798). A pack percentage near 100 for the
 status quo on the new packs is partly this sorting. The page should print the second tally beside the first.
 
-### 6. quantum/ghz-mermin and quantum/leggett-inequality treat the same kind of error in opposite ways. PARTLY FIXED (leggett-inequality no longer counted)
+### 6. quantum/ghz-mermin and quantum/leggett-inequality treat the same kind of error in opposite ways. FIXED (1f13d8c: both treatments tabulated in both; leggett-inequality not counted)
 
 Both ways favour quantum mechanics; both are declared in the READMEs. ghz-mermin: with the printed errors
 only, the status quo has chi-squared 12.8 for 2 numbers (p = 0.0017, not a PASS); the added 0.8 % for the
@@ -64,7 +64,7 @@ source's contrast makes it 6.2 (PASS). leggett-inequality: the same kind of term
 Leggett row is at 1.8 sigma (PASS), without it at 3.2 (TENSION). Correction: both treatments in both score
 tables; leggett-inequality not counted (one number).
 
-### 7. quantum/bell-chsh: the three Munich cases are a chain. OPEN
+### 7. quantum/bell-chsh: the three Munich cases are a chain. ANSWERED (1f13d8c: stated in scoring.note, verdicts given with Munich as one block; the cases stay three)
 
 The input of each Munich case is the S of the run before it, so the target of one case is the input of the
 next, each run's error enters two cases, and the status quo's answer there is "the same as last time". No
@@ -105,7 +105,7 @@ electromagnetism/hist-cathode-ray-rigidity and -crossed-fields, hist-light-speed
 
 ## Batch 2 (19:38 to 19:45 PST)
 
-### 10. electromagnetism/michelson-morley gives 17 rows a counted pass at chi-squared zero, the two conflicted rows among them. OPEN
+### 10. electromagnetism/michelson-morley gave 17 rows a counted pass at chi-squared zero, the two conflicted rows among them. FIXED (8de0ae3: shown, not counted)
 
 Commit 74c38f1. eval.yaml, theory_laden, first item: "The targets are zero, the authors' conclusion ... not a
 fitted amplitude"; the errors are the words "probably less than the fortieth part" read as one standard
@@ -140,7 +140,7 @@ builder's statement; quantum/bell-chsh's README itself says the Delft answer was
 Correction: from now on a "red:" commit holds evals/ and data/ only; FINDINGS says which evals rest on the
 builder's word. Script: review/eval_history.py.
 
-### 13. particle/tau-polarisation: the pooled verdict hides the precise data. OPEN
+### 13. particle/tau-polarisation: the pooled verdict hides the precise data. FIXED (d1645b9: the README says so)
 
 README: chi-squared 27.4 for 15 numbers (2.2 sigma, PASS), of which the nine coarse bins of L3 give 6.0 and the
 three precise experiments 21.4 for 6, which alone is p = 0.0016, below the line of 0.0027. The README prints
@@ -167,3 +167,16 @@ generous". Same kind as finding 3. The pack has one counted eval and is a previe
   photon-attenuation, zeeman-lande-g, matter/kramers-kronig, drude-metals, devices/hist-coupled-circuit-wavelengths,
   hist-cyclotron-resonance, hist-tesla-oscillator-frequency, particle/glueball-spectrum, muon-lifetime,
   atomic/proton-radius, deuteron-radius.
+
+## Batch 3 (19:43 to 19:50 PST)
+
+### 15. The column "firm passes" counts cells flagged "selected": all 19 of the status quo's new firm passes are such cells. OPEN (scoring; sent to the lead and to audit-4)
+
+harness/scoreboard.py lines 104 and 365: counted_PASS is "verdict PASS and not marginal". scoreboard.json of
+03:44 UTC: the status quo has 19 PASS cells on new counted evals in counted packs, and all 19 carry the flag
+"selected" (script review/new_passes.py). docs/WRITING_AN_EVAL.md, step 6, says such a cell "is not counted
+among passes that could have failed". The column counts it: 30 before tonight, 49 now. Nothing the status quo
+gained tonight could have come out otherwise on the day the eval was added.
+The flag is also not inherited: selected_for names the rows known when the eval was written, and a row that
+later borrows the same module gets the same answer without the flag.
+Correction: print "N (+S selected)"; headline with N; inherit the flag through borrows and identical answers.
