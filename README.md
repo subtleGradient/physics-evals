@@ -31,26 +31,32 @@ which is not tracked (about 100 MB for a full run); `./pe run` regenerates it.
 
 ## The board
 
-![the board: the Pareto frontier of closeness against bits told, one row per theory with every pack, and every eval against every theory coloured by strict verdict](scoreboard/index_full.png)
+![the Pareto frontiers of firm passes and of closeness against bits told, and one row per theory with every pack](scoreboard/index.png)
 
-This picture is a screenshot of [index.html](index.html), a single self-contained file in the root of the repository:
+![the full board: every eval against every theory, coloured by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
+
+Both pictures are screenshots of [index.html](index.html), a single self-contained file in the root of the repository:
 **open index.html for the live page** (double-click it; it fetches nothing). `./pe run` and `./pe report` rewrite it, and
-`tools/screenshot.sh` redraws the picture. From top to bottom:
+`./pe report --screenshot` (or `tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
+[scoreboard/index_full.png](scoreboard/index_full.png). From top to bottom:
 
-- **The Pareto frontier.** Unified closeness (the mean over the eight packs of how much of each measurement a theory
-  reproduces, an unanswered question counting as zero) against the bits the theory had to be told (numbers in its source,
-  declared parameters, numbers fitted at run time). Up and to the left is better; the dashed line joins the theories that no
-  other theory beats on both axes. `_noise` and `_oracle` are drawn for reference and are not on the line.
-- **One row per theory**, one heat-coloured cell per pack, with the firm passes out of the evals of the pack.
-- **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, pale green with
-  "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in percent. A paler cell marked "=" is an
-  answer identical to the status quo's (borrowed or re-derived): it shows consistency and cannot favour either theory.
+- **The Pareto frontiers.** What a theory scores against the bits it had to be told (numbers in its source, declared
+  parameters, numbers fitted at run time). Up and to the left is better. The first panel counts firm passes of the strict
+  test; the second is closeness, the share of the measured digits reproduced, an unanswered question counting as zero.
+  A solid marker is what a theory says that the status quo does not; the hollow marker joined to it includes the answers
+  that are identical to the status quo's, borrowed or re-derived. The dashed line runs through the solid markers.
+- **One row per theory**, with one heat-coloured cell per pack and the firm passes out of the evals of the pack. The
+  blue-grey columns count only the answers that differ from the status quo's, and the rows are ordered by them.
+- **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, yellow-green with
+  "?" a marginal pass, amber a tension, red a FAIL. The number is the closeness in percent. A paler cell marked "=" is not the
+  theory's own answer (identical to the status quo's, or borrowed from another theory): it shows consistency and cannot
+  favour the theory. A magenta corner marks a cell where a measured value of the eval was found in the theory's files.
 
 A dark hatched cell is **out of scope**: the theory gives no answer there, and the cell scores zero. A theory that covers one
-corner of physics is shown as covering one corner. On the live page the header row and the eval names stay in place while
-scrolling, each cell has a tooltip with χ²/dof, σ and the flags on how the answer was produced, and a switch reduces the
-columns to the headline theories. [scoreboard/index.png](scoreboard/index.png) is the top of the page alone;
-[scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text, with how each answer was produced.
+corner of physics is shown as covering one corner. On the live page the header row, the eval names and the status quo's
+column stay in place while scrolling, each cell has a tooltip with χ²/dof, σ and the flags on how the answer was produced,
+and a switch reduces the columns to the headline theories.
+[scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text.
 
 What is on it:
 

@@ -519,20 +519,20 @@ figcaption{font-size:12.5px;color:#333;padding:0 8px 0 58px}
 table{border-collapse:separate;border-spacing:0}
 /* the compact table */
 table.summary{font-size:12.5px;margin-top:6px;width:100%;max-width:1700px}
-table.summary th,table.summary td{padding:2px 6px;border-bottom:1px solid #fff;border-right:1px solid #fff;text-align:center;white-space:nowrap}
+table.summary th,table.summary td{padding:2px 4px;border-bottom:1px solid #fff;border-right:1px solid #fff;text-align:center;white-space:nowrap}
 table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 6px;vertical-align:bottom;cursor:default}
 table.summary thead th[data-sort]{cursor:pointer}
 table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
 table.board tr.pack{scroll-margin-top:190px}
-table.summary th.name{text-align:left;background:#f4f4f1;font-weight:600;min-width:190px}
+table.summary th.name{text-align:left;background:#f4f4f1;font-weight:600;min-width:170px;padding-left:6px}
 table.summary thead th.name{background:#222}
 table.summary th.name small{color:#666;font-weight:400;margin-left:7px;font-size:10.5px}
 table.summary td{background:#f4f4f1}
-table.summary td.pk{min-width:70px;font-weight:700;font-size:13px}
+table.summary td.pk{min-width:62px;font-weight:700;font-size:13px}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px}
-table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
-table.summary td.uni{position:relative;min-width:96px;text-align:right;background:#e9e9e4}
+table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:0}
+table.summary td.uni{position:relative;min-width:84px;text-align:right;background:#e9e9e4}
 table.summary td.uni .bar{position:absolute;left:0;top:0;bottom:0;background:#9bd0a4}
 table.summary td.uni b{position:relative}
 table.summary .of{color:#777;font-size:10.5px}
@@ -722,6 +722,7 @@ def write_index(board, path=None):
 # the picture for the README
 
 def find_chrome():
+    """A Chrome or Chromium to draw the page with: PE_CHROME, the one puppeteer keeps in its cache, or one on the PATH."""
     candidates = [os.environ.get("PE_CHROME")] + sorted(glob.glob(os.path.expanduser("~/.cache/puppeteer/chrome/*/chrome-*/chrome")), reverse=True)
     candidates += sorted(glob.glob("/home/*/.cache/puppeteer/chrome/*/chrome-*/chrome"), reverse=True)
     for name in ("google-chrome", "chromium", "chromium-browser"):
@@ -733,10 +734,43 @@ def find_chrome():
     return None
 
 
-def screenshot(index=None, top_height=1900, limit=1_400_000, folder=None):
-    """scoreboard/index_full.png (the whole page) and scoreboard/index.png (its top), drawn by headless Chrome.  Returns the names written."""
+def _shoot(chrome, index, width, height, target):
+    """One headless-Chrome picture of the whole page at the given window width, the blank tail cut off."""
     from PIL import Image
 
+    for _ in range(3):
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        f"--screenshot={target}", f"--window-size={width},{height}", index.as_uri() if hasattr(index, "as_uri") else "file://" + str(index)],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        image = Image.open(target).convert("RGB")
+        pixels = image.load()
+        bottom = image.height - 1
+        while bottom > 0 and all(pixels[x, bottom] == (255, 255, 255) for x in range(0, image.width, 7)):
+            bottom -= 1
+        if bottom < image.height - 8:                                 # the page ends inside the window
+            break
+        height *= 2
+    return image.crop((0, 0, image.width, min(image.height, bottom + 24)))
+
+
+def _rules(image):
+    """The y of each section heading's rule (a thin dark line across the left of the page): the frontiers, the theories, the board."""
+    pixels = image.load()
+    found, run = [], 0
+    for y in range(image.height):
+        dark = all(max(pixels[x, y]) < 70 for x in range(40, min(640, image.width), 8))
+        if not dark and 1 <= run <= 3:
+            found.append(y - run)
+        run = run + 1 if dark else 0
+    return found
+
+
+def screenshot(index=None, limit=1_900_000, folder=None, narrow=1560):
+    """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
+
+    index.png        the top of the page at a window narrow enough to stay legible in a README: the frontiers and one row per theory
+    index_board.png  the full board, every eval against every theory, at the width it needs
+    index_full.png   the whole page in one picture"""
     index = INDEX if index is None else index
     folder = paths.SCOREBOARD if folder is None else folder
     chrome = find_chrome()
@@ -745,36 +779,21 @@ def screenshot(index=None, top_height=1900, limit=1_400_000, folder=None):
     text = open(index, encoding="utf-8").read()
     columns = text.split("</thead>", 2)[1].count('<th class="th') if text.count("</thead>") >= 2 else 40
     rows = text.count("<tr")
-    width = max(1640, 262 + 26 * columns + 40)
-    height = 2200 + 36 * rows                                         # generous: the blank tail is trimmed below
-    full = folder / "index_full.png"
-    for _ in range(3):
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
-                        f"--screenshot={full}", f"--window-size={width},{height}", index.as_uri() if hasattr(index, "as_uri") else "file://" + str(index)],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
-        image = Image.open(full).convert("RGB")
-        pixels = image.load()
-        bottom = image.height - 1
-        while bottom > 0 and all(pixels[x, bottom] == (255, 255, 255) for x in range(0, image.width, 7)):
-            bottom -= 1
-        if bottom < image.height - 8:                                 # the page ends inside the window
-            break
-        height *= 2
-    image = image.crop((0, 0, image.width, min(image.height, bottom + 24)))
-    # The top picture ends a dozen rows into the full board: the second black band at the left edge is the board's first pack row.
-    bands, run = [], 0
-    for y in range(image.height):
-        dark = sum(all(channel < 60 for channel in pixels[x, y]) for x in range(20, 200, 6)) >= 24
-        run = run + 1 if dark else 0
-        if run == 12:
-            bands.append(y)
-    if len(bands) >= 2:
-        top_height = bands[1] + 420
-    for picture, target in ((image.crop((0, 0, image.width, min(image.height, top_height))), folder / "index.png"), (image, full)):
-        picture.save(target, optimize=True)
-        if os.path.getsize(target) > limit:                      # true colour is too heavy for the README: fall back on a palette
-            picture.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(target, optimize=True)
-    return ["index.png", "index_full.png"]
+    width = max(narrow, 262 + 26 * columns + 40)
+    height = 2400 + 36 * rows                                         # generous: the blank tail is trimmed
+    full = _shoot(chrome, index, width, height, folder / "index_full.png")
+    pictures = {"index_full.png": full}
+    rules = _rules(full)
+    if len(rules) >= 3:
+        pictures["index_board.png"] = full.crop((0, rules[2] - 8, full.width, full.height))
+    top = _shoot(chrome, index, narrow, height, folder / "index.png") if width > narrow else full
+    rules = _rules(top)
+    pictures["index.png"] = top.crop((0, 0, top.width, rules[2] - 12 if len(rules) >= 3 else min(top.height, 1900)))
+    for name, picture in pictures.items():
+        picture.save(folder / name, optimize=True)
+        if os.path.getsize(folder / name) > limit:                    # true colour is too heavy for a README: fall back on a palette
+            picture.quantize(colors=255, dither=0).save(folder / name, optimize=True)
+    return sorted(pictures)
 
 
 if __name__ == "__main__":

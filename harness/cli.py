@@ -197,7 +197,7 @@ def main(argv=None):
     commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
     commands.add_parser("scan", help="list numbers a theory carries that equal a number it is scored on").set_defaults(function=command_scan)
     report = commands.add_parser("report", help="draw scoreboard/*.png and write index.html, the page to open in a browser")
-    report.add_argument("--screenshot", action="store_true", help="also draw scoreboard/index.png and index_full.png from index.html with headless Chrome")
+    report.add_argument("--screenshot", action="store_true", help="also draw scoreboard/index.png, index_board.png and index_full.png from index.html with headless Chrome")
     report.set_defaults(function=command_report)
     arguments = parser.parse_args(argv)
     return arguments.function(arguments)
