@@ -25,6 +25,8 @@ borrows:
   - modules/lorentz.py
   - modules/relativistic_species.py
   - modules/tabletop.py
+  - modules/time_dilation.py
+  - modules/wide_binaries.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -374,6 +376,25 @@ observables:
     - phase velocity c/n in the rest frame of the medium
     note: 'borrowed unchanged from theories/status-quo (modules/tabletop.py): drag coefficient 1 - 1/n^2 - (lambda/n) dn/dlambda
       at first order in the speed of the medium; chain in the module'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - light on null geodesics of a Robertson-Walker metric (general relativity with a homogeneous, isotropic universe)
+    note: 'borrowed unchanged from theories/status-quo (modules/time_dilation.py): two signals emitted dt apart from a comoving
+      source arrive (1 + z) dt apart, by the same integral that defines the redshift; independent of the expansion history,
+      of curvature and of every fitted number. The chain is written out in the module.'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'Newtonian two-body problem in an external potential (Newtonian limit of general relativity): the uniform part of
+      the external field cancels from the relative motion'
+    note: 'borrowed unchanged from theories/status-quo (modules/wide_binaries.py): ratio 1 at every internal acceleration;
+      the Galactic tide (of relative order 1e-5 for the widest binaries) is named in the module and not computed, because
+      the distance to the Galactic centre is not an input. The answer does not respond to either input, by derivation.'
   cosmo.distance_modulus:
     status: fitted
     module: modules/borrowed.py

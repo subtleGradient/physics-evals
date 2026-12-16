@@ -26,6 +26,8 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'bh.shadow_diameter':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'binary.internal_acceleration_ratio':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'binary.orbital_decay':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'binary.post_keplerian':
@@ -78,6 +80,8 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'cosmo.relativistic_species':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'cosmo.time_dilation':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'decay.lepton_flavour_ratio':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'decay.leptonic_rate':
@@ -113,6 +117,8 @@ REASONS = {
     'gravity.preferred_frame':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gravity.surface_fall_from_orbit':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'gravity.yukawa_strength':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gw.polarization_content':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
@@ -152,6 +158,8 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'magnetism.rotation_field':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'matterwave.newton_constant':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'neutrino.oscillation_parameters':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'nn.np_total_cross_section':
@@ -175,6 +183,8 @@ REASONS = {
     'orbit.anomalous_acceleration':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'orbit.distance_from_period':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'orbit.external_field_quadrupole':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'orbit.perihelion_advance':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',

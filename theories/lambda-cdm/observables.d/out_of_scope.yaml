@@ -194,6 +194,11 @@ observables:
     note: 'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical
       theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics,
       standard-model)'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) supplies the
+      gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/out_of_scope.py

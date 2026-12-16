@@ -18,6 +18,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions:
     - "Masses of neutron-rich nuclei not yet measured, by extrapolation of the mass formula: decided by new mass measurements at radioactive-beam facilities (a later atomic mass evaluation is a ready holdout)"
     - "The total proton-proton cross section keeps rising as the square of the logarithm of the energy: decided by a collider above the LHC or by cosmic-ray air showers"

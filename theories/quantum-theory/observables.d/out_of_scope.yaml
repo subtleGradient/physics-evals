@@ -53,6 +53,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   binary.orbital_decay:
     status: derived
     module: modules/out_of_scope.py
@@ -195,6 +200,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -282,6 +292,11 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  gravity.yukawa_strength:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
@@ -388,6 +403,11 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; this question needs a model of matter and gravity'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/out_of_scope.py
@@ -454,6 +474,11 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   orbit.distance_from_period:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  orbit.external_field_quadrupole:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)

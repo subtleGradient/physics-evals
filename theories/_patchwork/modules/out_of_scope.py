@@ -2,7 +2,134 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
-
+    'atom.collision_maxima_spacing':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.fine_structure_interval':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.ionization_energy':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.lande_g':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.level_energy':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.rydberg_frequency':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atom.valence_term_value':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'atomic_beam.magnetic_splitting':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'binary.internal_acceleration_ratio':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'blackbody.radiation':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'brownian.avogadro_times_charge':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cathode_rays.mass_to_charge':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.muon_pair_asymmetry':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.r_ratio':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.three_jet_energy_sharing':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.three_jet_fraction':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.total_cross_section':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'collider.z_asymmetry_parameter':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'constants.alpha':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'contact.charge_density':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'contact.charge_sign':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.dark_energy_density':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.relativistic_species':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'cosmo.time_dilation':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'decay.lepton_flavour_ratio':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'decay.leptonic_rate':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'decay.michel_parameters':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'em.force_law_exponent':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'em.light_speed_from_units_ratio':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'fluid.sound_speed':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'gas.sound_speed':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'gravity.yukawa_strength':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'hadron.glueball_mass':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'hadron.multiplet_mass':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'hadron.trajectory_mass':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'lepton.anomalous_magnetic_moment':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'magnetism.rotation_field':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'matterwave.newton_constant':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'neutrino.oscillation_parameters':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nn.np_total_cross_section':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.alpha_half_life':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.binding_energy':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.charge_radius':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.excitation_energy':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.mirror_binding_difference':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.neutron_skin':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.separation_energies':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'nucleus.shell_gaps':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'orbit.external_field_quadrupole':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'particle.mass':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'phase.coexistence_slope':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'photoelectric.stopping_potential_difference':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'photon.compton_edge':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'photon.incoherent_cross_section':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'photon.pair_peaks':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'proton.parton_sums':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'qcd.alpha_s_running':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'qcd.colour_factors':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'scattering.scattered_wavelength':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'star.white_dwarf_radius':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'superfluid.vortex_dipole':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'unification.alpha_s':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'viscoelastic.shear_loss_peak':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'xray.k_alpha':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
 }
 
 

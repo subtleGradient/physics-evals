@@ -26,6 +26,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'bh.shadow_diameter':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'binary.internal_acceleration_ratio':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'binary.orbital_decay':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'binary.post_keplerian':
@@ -74,6 +76,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'cosmo.relativistic_species':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'cosmo.time_dilation':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'decay.lepton_flavour_ratio':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'decay.leptonic_rate':
@@ -105,6 +109,8 @@ REASONS = {
     'gravity.preferred_frame':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'gravity.surface_fall_from_orbit':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'gravity.yukawa_strength':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'gw.polarization_content':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
@@ -144,6 +150,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'magnetism.rotation_field':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics, standard-model)',
+    'matterwave.newton_constant':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'neutrino.oscillation_parameters':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'nn.np_total_cross_section':
@@ -167,6 +175,8 @@ REASONS = {
     'orbit.anomalous_acceleration':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'orbit.distance_from_period':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'orbit.external_field_quadrupole':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'orbit.perihelion_advance':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',

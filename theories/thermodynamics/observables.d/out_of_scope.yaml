@@ -61,6 +61,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
   binary.orbital_decay:
     status: derived
     module: modules/out_of_scope.py
@@ -184,6 +189,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -263,6 +273,11 @@ observables:
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
   gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
+  gravity.yukawa_strength:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
@@ -365,6 +380,11 @@ observables:
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics,
       standard-model)'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/out_of_scope.py
@@ -421,6 +441,11 @@ observables:
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
   orbit.distance_from_period:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; they contain no theory of gravity or of spacetime'
+  orbit.external_field_quadrupole:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies

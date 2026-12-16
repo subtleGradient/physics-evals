@@ -104,6 +104,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'magnetism.rotation_field':
         'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
+    'matterwave.newton_constant':
+        'out of scope: general relativity supplies the gravity of the star but not the pressure of its degenerate electrons, which is quantum statistics (row stellar-structure)',
     'neutrino.oscillation_parameters':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':

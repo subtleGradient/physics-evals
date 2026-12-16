@@ -26,6 +26,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; as a local field theory it is bound by Bell's inequalities, and the answers of that class are the rows semiclassical-radiation and local-hidden-variables (both fail)",
     'bh.shadow_diameter':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'binary.internal_acceleration_ratio':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'binary.orbital_decay':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'binary.post_keplerian':
@@ -76,6 +78,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'cosmo.relativistic_species':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'cosmo.time_dilation':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'decay.lepton_flavour_ratio':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'decay.leptonic_rate':
@@ -106,6 +110,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gravity.surface_fall_from_orbit':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'gravity.yukawa_strength':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gw.polarization_content':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gw.potential_delay':
@@ -132,6 +138,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'magnetism.rotation_field':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no electron spin and no quantized orientation; the answer of circulating classical charges is the row classical-orbital-magnetism",
+    'matterwave.newton_constant':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'neutrino.oscillation_parameters':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'nn.np_total_cross_section':
@@ -155,6 +163,8 @@ REASONS = {
     'orbit.anomalous_acceleration':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'orbit.distance_from_period':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'orbit.external_field_quadrupole':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'orbit.perihelion_advance':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",

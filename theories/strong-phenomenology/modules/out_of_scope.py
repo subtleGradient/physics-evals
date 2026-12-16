@@ -26,6 +26,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'bh.shadow_diameter':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'binary.internal_acceleration_ratio':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.orbital_decay':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'binary.post_keplerian':
@@ -72,6 +74,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'cosmo.relativistic_species':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'cosmo.time_dilation':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'decay.lepton_flavour_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'decay.leptonic_rate':
@@ -107,6 +111,8 @@ REASONS = {
     'gravity.preferred_frame':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gravity.surface_fall_from_orbit':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gravity.yukawa_strength':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gw.polarization_content':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -144,11 +150,15 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'magnetism.rotation_field':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'matterwave.newton_constant':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'neutrino.oscillation_parameters':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.anomalous_acceleration':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.distance_from_period':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'orbit.external_field_quadrupole':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'orbit.perihelion_advance':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

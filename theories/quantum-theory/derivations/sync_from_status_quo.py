@@ -96,8 +96,18 @@ def relativity(who, whole_dynamics):
             sq("history_mechanics", only=NEWTONIAN_LIMIT),
             # special relativity is general relativity without curvature: aberration and the addition of velocities
             sq("history_em", only=ABERRATION, constants=["c"]),
-            sq("tabletop", only=FIZEAU, constants=["c"])]
+            sq("tabletop", only=FIZEAU, constants=["c"]),
+            # light on the null geodesics of an expanding homogeneous metric: intervals stretch with the wavelength,
+            # whatever the expansion history, so this needs none of the fitted cosmology
+            sq("time_dilation"),
+            # a pair of stars falling freely in the Galaxy: the uniform part of the external field cancels from the
+            # relative motion (the strong equivalence principle; Newton's two-body problem in the limit)
+            sq("wide_binaries")]
     reasons = {pack: NO_QUANTUM.format(who=who) for pack in QUANTUM_PACKS}
+    # A question of one of its own packs that the status quo does not answer yet, or answers in a module not yet
+    # taken above, gets no generated reason (it shows as a plain abstention until someone assigns it): the
+    # default reason, 'no quantum theory of matter', would be false there.
+    reasons.update({pack: "" for pack in ("gravity", "dynamics", "lorentz", "cosmology", "galaxies")})
     reasons.update(electromagnetism=GR_NO_CHARGES.format(who=who), matter=GR_NO_MATTER.format(who=who),
                    mechanics=GR_NO_MATTER.format(who=who), cross=GR_NO_DEGENERACY.format(who=who))
     return take, reasons
@@ -109,17 +119,20 @@ LCDM_TAKE, LCDM_REASONS = relativity(LCDM, whole_dynamics=True)
 
 # A take: lender, module, 'fragments' whose constants and parameters are copied, a filter on observables
 # ('only' or 'exclude'), 'files' (siblings the module imports, preloaded; 'preload_as' gives a sibling the module
-# name the borrowed code looks for).  'constants' and 'parameters' override the fragment's lists.
-# Reasons: 'reasons' by pack, 'observable_reasons' by observable (these win), 'default' for any other pack.
+# name the borrowed code looks for).  'constants' and 'parameters' override the fragment's lists.  'call': False
+# declares the observables and the file without a borrow() call, for a module reached through another take.
+# Reasons: 'reasons' by pack, 'observable_reasons' by observable (these win), 'default' for any other pack; a pack
+# whose reason is "" gets none.
 # 'is': one line for docs/PARTS.md.
 CUT = {
     "general-relativity": {
         "is": "Einstein's field equations with the visible matter, no cosmological constant fitted; contains special relativity and Newton's law as limits",
         "take": GR_TAKE,
-        "reasons": dict(GR_REASONS, cosmology=INPUTS, galaxies=INPUTS,
-                        dynamics="out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's "
-                                 "equations, not a prediction; see lambda-cdm"),
-        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="general relativity")},
+        "reasons": dict(GR_REASONS, cosmology=INPUTS, galaxies=INPUTS),
+        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="general relativity"),
+                               "orbit.anomalous_acceleration":
+                                   "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's "
+                                   "equations, not a prediction; see lambda-cdm"},
         "default": NO_QUANTUM.format(who="general relativity"),
     },
     "lambda-cdm": {
@@ -253,17 +266,28 @@ CUT = {
         "reasons": {},
         "default": "out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else",
     },
+    # The control for theories/fluid4d: exactly the sectors that row answers (version 0.5), each from the
+    # published row that holds the answer, and nothing else.  Re-cut when fluid4d gains or drops a sector.
     "_patchwork": {
         "is": "a fixture, not a part: other rows' answers stapled together with no idea behind them",
         "take": [
             sq("gravity"), sq("dynamics"), sq("lorentz"),
             sq("cosmology", "_shared", "cosmology", exclude=["cosmo.primordial_spectrum"], parameters=lambda name: name != "n_s"),
-            sq("matter"),
+            sq("history_mechanics", only=NEWTONIAN_LIMIT),
+            sq("history_em", only=ABERRATION + ["em.propagation_delay"], constants=["c"]),
+            sq("tabletop", only=FIZEAU, constants=["c"]),
             {"lender": "mond", "module": "modules/galaxies.py", "fragments": ["theory"]},
-            {"lender": "liquid-drop", "module": "modules/nuclear.py", "fragments": ["theory"]},
             {"lender": "starobinsky-inflation", "module": "modules/inflation.py", "fragments": ["theory"]},
+            # light as a classical wave at a beam splitter (fluid4d writes the same three numbers itself).  This module
+            # itself borrows the Bell and GHZ answers of local-hidden-variables, so the next take declares them and the
+            # file but makes no second call ('call': False): the sdk refuses to register an observable twice.
+            {"lender": "semiclassical-radiation", "module": "modules/classical_wave.py", "fragments": ["theory"],
+             "only": ["photon.delayed_choice_interferometer"]},
+            {"lender": "local-hidden-variables", "module": "modules/local_realism.py", "fragments": ["theory"],
+             "exclude": ["photon.delayed_choice_interferometer"], "call": False},
         ],
         "reasons": {},
+        "default": "out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one",
     },
 }
 PARTS = [name for name in CUT if not name.startswith("_")]
@@ -348,7 +372,9 @@ def build(name):
             copied["note"] = f"borrowed unchanged from theories/{lender} ({take['module']})" + (f": {note}" if note else "")
             observables[observable] = copied
         everything = set(manifest["observables"][o].get("module") == take["module"] and o for o in manifest["observables"]) - {False}
-        if set(names) == everything:
+        if not take.get("call", True):
+            pass            # reached through a module borrowed above, which makes the call itself
+        elif set(names) == everything:
             calls.append(f'borrow("{lender}", "{take["module"]}")')
         else:
             calls.append(f'borrow("{lender}", "{take["module"]}", only={sorted(names)!r})')
@@ -376,8 +402,10 @@ def build(name):
         observable = spec["observable"]
         if observable in observables or observable in own_observables:
             continue
-        reason = cut.get("observable_reasons", {}).get(observable) or cut["reasons"].get(pack) or cut.get("default")
+        reason = cut.get("observable_reasons", {}).get(observable)
         if reason is None:
+            reason = cut["reasons"].get(pack, cut.get("default"))
+        if not reason:          # no default, or a pack marked "" (the part's own ground: see relativity())
             continue
         if set(spec.get("forbidden_constants") or []) & set(constants):
             continue        # declaring it would read as circular; undeclared, it shows as a plain abstention
@@ -506,10 +534,29 @@ def parts_md():
     return "\n".join(lines)
 
 
+def budget_unsaid(names):
+    """Parts whose hand-written claims would be drawn as '0% unseen' by accident.  A part that takes neither gravity
+    nor cosmology and lists nothing unseen says nothing about the content of the universe; its claims block must
+    then carry 'energy_budget: not addressed' (harness/ledger.py reads the share as unknown, not as zero)."""
+    unsaid = []
+    for name in names:
+        claims = yaml.safe_load((ROOT / "theories" / name / "theory.yaml").read_text(encoding="utf-8")).get("claims")
+        about_the_universe = any(take["module"] in ("modules/gravity.py", "modules/cosmology.py") for take in CUT[name]["take"])
+        if claims and not about_the_universe and not claims.get("unseen") \
+                and str(claims.get("energy_budget", "")).strip().lower() != "not addressed":
+            unsaid.append(name)
+    return unsaid
+
+
 def main():
     everything = "--all" in sys.argv
     outputs = {}
-    for name in ([n for n in CUT if (ROOT / "theories" / n / "theory.yaml").exists()] if everything else [HERE.name]):
+    names = [n for n in CUT if (ROOT / "theories" / n / "theory.yaml").exists()] if everything else [HERE.name]
+    unsaid = budget_unsaid(names)
+    if unsaid:
+        sys.exit("claims: an empty 'unseen' list without 'energy_budget: not addressed' reads as 0% unseen; add the key to "
+                 "theory.yaml of: " + ", ".join(unsaid))
+    for name in names:
         outputs.update(build(name))
         if everything:
             outputs[ROOT / "theories" / name / "derivations" / "sync_from_status_quo.py"] = Path(__file__).read_text(encoding="utf-8")

@@ -4,6 +4,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity and no dark matter'
   binary.orbital_decay:
     status: derived
     module: modules/out_of_scope.py
@@ -81,6 +85,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
       energy'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
+      energy'
   fluid.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -127,6 +136,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
@@ -161,6 +174,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
   light.shapiro_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity'
+  matterwave.newton_constant:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
@@ -214,6 +231,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'
   orbit.distance_from_period:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Standard Model contains no gravity'
+  orbit.external_field_quadrupole:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity'

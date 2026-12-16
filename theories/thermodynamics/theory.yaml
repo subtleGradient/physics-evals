@@ -22,6 +22,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   unseen_note: molecules were its unseen ingredient until Brownian motion was measured (the eval matter/brownian-ne-fletcher-1911)
   untested_predictions: []
   untested_note: its statements are relations among measured properties and are tested wherever both sides have been measured
