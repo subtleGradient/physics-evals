@@ -59,6 +59,18 @@ J ≤ 0, Mermin's three-particle M ≤ 2, and, because the medium's photons obey
 (P#13.3), Leggett's inequality as well.** The only ways out are signals faster than c (K1 forbids them) or
 settings that are not free (superdeterminism); the fork takes neither, because neither yields a number.
 
+Does the author's expression give a number? (Asked by the lead at 19:38; answered before reading the eval's
+data.) I completed E(a,b) ∝ v_A† Û v_B with only what he prints. P#9.6 gives the transverse block
+Û⊥ = α_s⁻² I + α t_p Ω J and its eigenvectors v± = (1, ∓i)/√2. Then v+† Û⊥ v+ = α_s⁻² + i α t_p Ω (the
+eigenvalue) and v+† Û⊥ v− = 0: **neither contains the settings a and b, and there is no normalisation, so the
+expression as printed yields no CHSH value.** To make it depend on the settings one has to insert the
+polarizer axes, e.g. (n_a·v_A)* (n_b·v_B) = ½ e^{±i(a−b)}; its real part, ½ cos(a − b), is not a correlation of
+±1 outcomes, and squaring it into a joint transmission ∝ cos²(a − b) is the quantum rule for the pair put in by
+hand: the outcome at A then depends on the setting at B, which K1 forbids for switched settings. So the
+passage is either (i) no number, (ii) the quantum rule **asserted** (quantum mechanics' answer, postulated, and
+in conflict with K1), or (iii) a local model, bounded by 2. The fork takes (iii) because it is the only
+reading that follows from the kept postulates. The author's own row may reasonably be read as (i).
+
 - Answer the fork gives: the bound. Where an eval wants a curve, the most favourable local model that P#13.3
   suggests (a shared polarization direction λ, each side transmits when λ is within 45° of its axis) gives
   the sawtooth E(Δ) = 1 − 4Δ/π for 0 ≤ Δ ≤ π/2, which reaches S = 2 exactly at the CHSH angles.
