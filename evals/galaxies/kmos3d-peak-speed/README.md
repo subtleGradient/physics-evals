@@ -160,4 +160,61 @@ with a calculation.
 
 ## Scores
 
-See the end of this file once rows have been run; nothing above this line changes after the first run.
+Nothing above this line was changed after the first row answered. First run 2026-12-16 (probes off;
+`fluid4d` and the two fork rows were run by their owners, the rest by the author of the eval or the reviewer).
+Regenerate with `python3 evals/galaxies/kmos3d-peak-speed/diagnostics.py`; the full table is in
+[diagnostics.out](diagnostics.out).
+
+| row | what it does here | verdict | χ²/dof (holdout) | mean residual z<1.2, z>1.8 (dex) | common offset needed | χ²/dof, offset removed | band split |
+|---|---|---|---|---|---|---|---|
+| `quantized-inertia` | scale rising with the expansion rate | PASS | 1.33 (1.30) | +0.029, −0.095 | −0.015 | 1.32 | −0.123 ± 0.019 |
+| `superfluid-dark-matter` | borrows the halo recipe | PASS | 1.38 (1.33) | +0.032, −0.076 | −0.006 | 1.39 | −0.109 ± 0.020 |
+| `verlinde-emergent` | its point-mass response at that radius | PASS | 1.41 (1.39) | +0.037, −0.074 | −0.003 | 1.42 | −0.111 ± 0.021 |
+| `status-quo` (and `lambda-cdm`) | baryons + abundance-matched NFW halo | PASS | 1.43 (1.50) | +0.067, −0.047 | +0.025 | 1.37 | −0.113 ± 0.020 |
+| `mond` (and `teves`, `aest`) | constant scale fitted to local galaxies | PASS, TENSION if errors were 10% smaller | 1.69 (1.71) | +0.089, −0.019 | +0.051 | 1.38 | −0.108 ± 0.021 |
+| `fluid4d` | constant scale made of Λ | PASS, TENSION if errors were 10% smaller | 1.88 (1.91) | +0.100, −0.011 | +0.060 | 1.44 | −0.112 ± 0.021 |
+| `mog-stvg` | | TENSION | 2.25 (2.36) | +0.117, −0.010 | +0.069 | 1.68 | −0.127 ± 0.022 |
+| `asymmetric-tensor-fork` | scale falling as 1/(1+z), its galaxy law at that radius | TENSION, PASS if errors were 10% larger | 2.38 (2.45) | +0.121, +0.013 | +0.083 | 1.55 | −0.108 ± 0.022 |
+| `newton` | visible matter only | **FAIL** | 4.32 (4.53) | +0.186, +0.026 | +0.123 | 2.49 | −0.159 ± 0.026 |
+| `asymmetric-tensor` (frozen) | plateau (a0(z) G M)^¼, no use of the size | **FAIL** | 8.75 (9.15) | +0.239, +0.251 | +0.253 | 0.91 | +0.012 ± 0.019 |
+
+Positive residual: the row is too slow. `conformal-gravity`, `dark-matter-emulator` and `mond-simple-mu`
+do not answer this observable.
+
+**What the eval decides.**
+
+1. Visible matter alone fails: too slow by 0.19 dex (a factor 1.5) at z < 1.2, and still failing after one
+   free offset (2.49).
+2. The frozen collaborator's row fails on the level: its plateau speed is 0.25 dex (a factor 1.8) below the
+   measured peak at every redshift, 3.4 times the common-mode allowance. Its shape is the best of all rows once
+   one offset is removed (0.91, no band split): the measured peak speeds do follow (M/(1+z))^¼ closely. The
+   level it needs corresponds to an acceleration scale ten times larger than the one it states.
+3. Every row that uses the size lands within χ²/dof 1.3 to 2.4, and their mean levels differ by at most
+   0.09 dex at z < 1.2 and 0.11 dex at z > 1.8.
+
+**What it does not decide.** The question it was built for: a constant acceleration scale against one that
+follows H(z) against a halo recipe. Their common offsets (−0.015 to +0.060 dex) are all inside the 0.075 dex
+that the mass error allows if it were common, and the scored order (the H(z) row first, the halo recipe next,
+the constant scales last) rests on differences of 0.04 to 0.08 dex in the mean, which the stated common modes
+cover (the thickness assumption alone is 0.035 dex). The scored order must not be quoted as evidence for a
+scale that follows the expansion.
+
+**The thing every row gets wrong.** By the reading rule fixed above, a band split beyond three standard
+errors is not rescued by a common mode. Every row that uses the size has one, of the same size: the discs at
+z > 1.8 are 0.11 to 0.13 dex slower, relative to the prediction, than the discs at z < 1.2 (5 to 6 standard
+errors). The halo recipe has it (−0.113) exactly as the constant-scale laws do (−0.108, −0.112) and the H(z)
+law does (−0.123). It is therefore evidence against none of them in particular. [band_split.out](band_split.out)
+(written after the first run, uses no theory) shows that for visible matter alone the split is −0.159; that it
+is already in the medians of the paper's Table 1 with no matching (−0.138); that removing ALL gas leaves
+−0.076, so an overestimate of the gas masses at high redshift cannot be all of it; and that dropping the
+pressure-support correction makes it larger (−0.180), so that correction is not the cause. The paper's own
+reading is that the dark share inside the disc falls with redshift faster than the simple recipe says; a
+redshift-dependent error of the stellar masses or of the sizes would do the same. This eval cannot tell these
+apart, and no row on the board predicts the step.
+
+**The rule of `theories/fluid4d/derivations/11` on this eval's inputs** (his bins, his 0.075 dex; last column
+of diagnostics.out): `fluid4d` +0.100 at z < 1.2, contradicted by its own rule; `mond` +0.089, contradicted;
+`quantized-inertia` −0.095 at z > 1.9, contradicted; `status-quo` (+0.067, −0.047) and `verlinde-emergent`
+(+0.037, −0.074) not contradicted (the latter by 0.001 dex). The difference from his own run (+0.070) is the
+thick disc of the paper's template (about +0.03 dex after the law's own response) and the matching. His rule treats the whole allowance as a common mode and so reads
+the same numbers more severely than the scored band does; both are reported, neither is hidden.

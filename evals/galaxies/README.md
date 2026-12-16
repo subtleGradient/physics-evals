@@ -11,6 +11,7 @@ from 0.2 kpc to 300 kpc and from 10⁻⁸ to 10⁻¹⁴ m/s².
 | [sparc-rar-binned](sparc-rar-binned/) | `galaxy.radial_acceleration` | 1 · 14 | Lelli+ 2017, data behind Fig. 2 | no |
 | [kids-lensing-rar](kids-lensing-rar/) | `lensing.galaxy_acceleration` | 1 · 29 (full covariance) | KiDS-1000, Brouwer+ 2021 | yes |
 | [slacs-light-vs-matter](slacs-light-vs-matter/) | `lensing.mass_ratio` | 1 · 5 bins of 71 lenses | SLACS, Treu+ 2009 / Bolton+ 2008 | yes |
+| [kmos3d-peak-speed](kmos3d-peak-speed/) | `galaxy.tully_fisher` at 2.2 scale lengths | 116 galaxies · 116 | KMOS3D discs at z = 0.6–2.6, Übler+ 2017 with sizes from Wisnioski+ 2019 | yes |
 
 "counts: no" means the eval is shown but not summed into a theory's totals,
 because its numbers are a re-use of the rotation-curve points.

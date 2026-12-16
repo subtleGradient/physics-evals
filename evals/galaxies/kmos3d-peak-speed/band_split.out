@@ -1,0 +1,28 @@
+Mean of log10(v_measured / v_Newton of the visible matter) per redshift band, and high minus low:
+
+  visible matter, as given
+     z<1.2: +0.186 +- 0.018 (56)   1.2-1.8: +0.097 +- 0.025 (20)   z>1.8: +0.026 +- 0.018 (40)   split -0.159 +- 0.026
+  stars only (all gas removed)
+     z<1.2: +0.275 +- 0.018 (56)   1.2-1.8: +0.226 +- 0.029 (20)   z>1.8: +0.199 +- 0.020 (40)   split -0.076 +- 0.027
+  as given, without the pressure-support correction (v_rot instead of v_circ)
+     z<1.2: +0.149 +- 0.019 (56)   1.2-1.8: +0.053 +- 0.029 (20)   z>1.8: -0.031 +- 0.020 (40)   split -0.180 +- 0.028
+
+Medians per band (z<1.2, 1.2-1.8, z>1.8):
+  gas fraction: 0.32, 0.41, 0.54
+  log10 Newtonian acceleration at 2.2 R_d [m/s^2]: -9.87, -9.72, -9.46
+  pressure-support correction log10(v_circ / v_rot): 0.021, 0.031, 0.050
+
+Inside each band, the residual against the Newtonian acceleration (correlation, least-squares slope):
+  z<1.2: r = -0.74, slope -0.22
+  1.2-1.8: r = -0.71, slope -0.25
+  z>1.8: r = -0.60, slope -0.19
+  (An error of the mass alone produces a slope of -0.5 here and an error of the size alone -0.25, because both
+   enter the acceleration and the residual: this correlation is NOT by itself evidence of an acceleration law.)
+
+One slope in acceleration for all bands plus a step per band: slope -0.217, step of 1.2-1.8 -0.036, step of z>1.8 -0.063 dex
+  (so part of the visible-matter split goes with the higher accelerations of the distant discs, which any law whose
+   boost falls with acceleration follows.  This slope is the steepest the data allow and is steepened by the errors;
+   the rows' own laws are shallower here and keep a split of -0.11 to -0.13: see diagnostics.out.)
+
+Cross-check with no matching at all, from the medians printed in the paper's Table 1 (all 135 galaxies):
+  Newtonian scaling sqrt(M / R) of the medians from z ~ 0.9 to z ~ 2.3: +0.175 dex; medians of the measured peak speed: +0.037 dex; split -0.138 dex
