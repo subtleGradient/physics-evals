@@ -1,0 +1,66 @@
+id: nuclear/magnetic-moments-odd-a
+title: Magnetic dipole moments of odd-A nuclei in their ground states (evaluated moments through IAEA LiveChart)
+question: >
+  A nucleus with an odd number of nucleons, Z protons and N neutrons, has the ground-state spin J and
+  parity given.  What is its magnetic dipole moment, in nuclear magnetons?
+observable: nucleus.magnetic_moment
+inputs:
+  Z: number of protons
+  N: number of neutrons
+  J: spin of the ground state in units of hbar (a half-integer, for example 2.5)
+  parity: parity of the ground state, +1 or -1
+outputs:
+  magnetic_moment_nm:
+    unit: nuclear magneton
+    meaning: >
+      magnetic dipole moment of the ground state (the expectation value of mu_z in the state M = J),
+      with its sign, in units of the nuclear magneton e hbar / 2 m_p
+    prior: {kind: uniform, lo: -8.0, hi: 8.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Published errors (median 0.003 nuclear magnetons).  The one sharp prediction that needs nothing but the
+    inputs, the single-particle (Schmidt) value, is known since the 1930s to miss by up to one or two nuclear
+    magnetons, so the strict verdict of every row that answers is expected to be FAIL.  Closeness ranks:
+    on the 16-magneton prior a typical miss of 1 is near, a miss of 3 (a nucleon without an anomalous
+    moment, or no orbital part) is not.  A theory that states its own error is judged with it.
+holdout_fraction: 0.3
+split_note: >
+  The split is assigned by build.py per nuclide (evals/nuclear/_shared.py), the same draw as for every
+  eval of the pack.
+probes_note: >
+  The inputs are integers and half-integers, so there is no jitter probe.  Off-grid questions: 40 odd-A
+  nuclides with a firm spin and parity and no measured moment in the table.
+selected_for: [status-quo]
+data:
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides data API (ground_states, all nuclides), extracted 2023-10-18
+    cite: "columns jp (ENSDF adopted spin and parity), magnetic_dipole and unc_md (evaluated nuclear moments as served by IAEA LiveChart; the API documentation, as recalled and not on this machine, attributes them to N.J. Stone's tables of recommended moments, IAEA INDC(NDS)-0794 and -0816)"
+theory_laden:
+  - "A nuclear moment is not read off an instrument.  It comes from a resonance frequency or a hyperfine
+    splitting, through the field at the nucleus: an applied field corrected for the diamagnetic shielding of
+    the atom's electrons (calculated, up to two percent in heavy atoms), or the field of the atom's own
+    electrons (calculated atomic structure, or a ratio to an isotope whose moment is known, with a
+    hyperfine-anomaly correction that is often neglected)."
+  - "Moments along an isotopic chain measured by laser spectroscopy share the reference isotope and the
+    atomic factor, so their errors are correlated; the table gives one number per nuclide and the eval
+    treats them as independent."
+  - "Many experiments give the size of the moment and not its sign; the table prints a sign for every entry
+    and does not say which were measured and which were assigned from systematics or from a model."
+  - "Spin and parity are inputs.  They are ENSDF adopted assignments; only firm ones (printed without
+    brackets) are kept.  Some of those assignments used the measured moment as an argument, so the inputs
+    are not fully independent of the target."
+  - "The values are evaluations (recommended values from several experiments), not single measurements."
+  - "Giving J and parity as inputs is a choice that favours single-particle models: with them the orbital
+    angular momentum of an unpaired nucleon is fixed and a formula can answer with no knowledge of the
+    order of the shells.  A theory of nuclear structure would be asked to predict J as well; no eval here
+    asks that yet."
+status_quo_note: >
+  Standard practice: the single-particle (Schmidt 1937) values with the free-nucleon g-factors are the
+  textbook zeroth order and miss by up to two nuclear magnetons; shell-model calculations with effective
+  g-factors fitted per mass region reach 0.1 to 0.3; ab initio moments with two-body currents exist for
+  light nuclei and agree at the percent level up to about A = 10.
+era: nuclear
+era_note: "nuclear moments by atomic beams and hyperfine structure (Rabi and others, 1930s); the Schmidt lines are of 1937 and the shell model that explains why they work at all is of 1949"
