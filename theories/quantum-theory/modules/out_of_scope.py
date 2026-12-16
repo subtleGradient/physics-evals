@@ -110,6 +110,8 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'lepton.anomalous_magnetic_moment':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'light.annual_aberration':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'light.deflection':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'light.moving_medium_fringe_shift':
@@ -157,6 +159,8 @@ REASONS = {
     'photoelectric.stopping_potential_difference':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'photon.compton_edge':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'photon.incoherent_cross_section':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'photon.pair_peaks':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',

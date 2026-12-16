@@ -295,6 +295,12 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
+  light.annual_aberration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
+      standard-model, strong-phenomenology'
   light.deflection:
     status: derived
     module: modules/out_of_scope.py
@@ -424,6 +430,12 @@ observables:
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
   photon.compton_edge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
+      standard-model, strong-phenomenology'
+  photon.incoherent_cross_section:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
