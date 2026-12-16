@@ -17,6 +17,7 @@ charges:
 observables:
   atom.level_energy:
     status: postulated
+    same_physics_as: status-quo
     module: modules/atomic.py
     from: ["P8 (postulated): Dirac's equation", "P9 (postulated): the zero-point electromagnetic field on the electron (Bethe, Welton)"]
     note: >
@@ -26,6 +27,7 @@ observables:
       magnetic moment, retardation recoil.  Those are QED's; this is QED at lower order, reimplemented.
   atom.ionization_energy:
     status: postulated
+    same_physics_as: status-quo
     module: modules/atomic.py
     from: ["P8 (postulated): Dirac's equation", "P9 (postulated): Bethe-Welton", "P10 (postulated): two-electron Schroedinger equation with exchange (Hylleraas)"]
     note: >

@@ -1,6 +1,7 @@
 name: fluid4d
 version: "0.4"
 kind: continuum
+built_here: true
 lineage: [fluid3d-sink, fluid3d-river]
 summary: >
   The vacuum as one four-dimensional second-gradient fluid: a medium with no
@@ -8,6 +9,9 @@ summary: >
   then gives Einstein's equations as its equations of motion; its conserved
   excitations give a cosmological constant plus pressureless matter; its critical
   response at low stress gives galactic dynamics with no number per galaxy.
+  Atoms and nuclei are not derived from the medium: they are answered by postulating
+  textbook quantum mechanics at low order (Dirac, Bethe-Welton, Hylleraas) and by
+  borrowing the liquid-drop model; particle physics is out of scope.
   Built here by invalidation; see README.md.
 command: [python3, main.py]
 constants: []
