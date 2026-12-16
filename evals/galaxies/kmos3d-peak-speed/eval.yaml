@@ -1,0 +1,134 @@
+id: galaxies/kmos3d-peak-speed
+title: Largest circular speed of star-forming discs at redshift 0.6 to 2.6 (KMOS3D, Uebler et al. 2017; sizes Wisnioski et al. 2019)
+question: >
+  Given the redshift, the mass of stars and gas and the size of a rotating star-forming disc seen when the
+  universe was a quarter to a half of its present age, what is the largest circular speed of its rotation curve?
+observable: galaxy.tully_fisher
+year: 2017
+sectors: [gravity, cosmology]
+sectors_note: >
+  Gravity for the speed; cosmology because the answer of most rows depends on the epoch (a halo's density follows
+  the critical density at that redshift; an acceleration scale tied to the expansion rate changes with it; a
+  constant one does not), which is what the eval is for.
+counts: true
+counts_note: >
+  No other eval uses KMOS3D.  The same 135 galaxies decided the preregistered statement PR-002 of the
+  asymmetric-tensor model (evals/galaxies/prereg), through the paper's own fitted zero-points; that is a
+  registry entry, not a scored cell, so nothing is summed twice.  The rows it decided are named under selected_for.
+selected_for: [fluid4d, mond, teves, newton, asymmetric-tensor, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr]
+selected_for_note: >
+  The eval was asked for by the helper who owns theories/fluid4d after his own check of these galaxies
+  (theories/fluid4d/derivations/11_output.txt: mean residuals of a thin-disc calculation for Newton, for a constant
+  acceleration scale at two values (his and mond's), and for a scale following H(z)).  The author of this eval read
+  that file BEFORE writing the error model.  teves borrows mond's law.  The asymmetric-tensor rows predict a scale
+  falling as 1/(1+z), which PR-002 already confronted with the paper's zero-points.  The answers of status-quo,
+  quantized-inertia, verlinde-emergent, mog-stvg and superfluid-dark-matter were not known when this was committed.
+inputs:
+  stellar_mass_msun: stellar mass (spectral-energy-distribution fit, Chabrier initial mass function; table 3 of Uebler et al. 2017), Msun
+  gas_mass_msun: gas mass, baryonic minus stellar mass of the same table (molecular gas from a scaling relation, NOT measured per galaxy; atomic gas neglected), Msun
+  disk_scale_length_kpc: exponential scale length, H-band major-axis effective radius of the survey catalogue divided by 1.678, at the angular-diameter distance of the paper's cosmology, kpc
+  radius_outer_kpc: radius at which the speed is asked, 2.2 scale lengths, where the paper's model curve has its maximum, kpc
+  v_baryon_outer_kms: Newtonian circular speed at radius_outer_kpc of all the baryons arranged as the paper's mass model (a thick exponential disc, intrinsic axis ratio 0.25) with that scale length, km/s
+  redshift: redshift of the galaxy (H-alpha)
+outputs:
+  v_flat_kms:
+    unit: km/s
+    meaning: >
+      here NOT a flat speed: the maximum of the circular-speed curve of the disc model fitted to the H-alpha
+      velocity and dispersion profiles along the kinematic major axis (v_circ,max of the paper), i.e. rotation
+      corrected for inclination, beam smearing and pressure support
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The table has no error per galaxy.  The error model is ours, built from the numbers the paper prints;
+    it was fixed before any row answered this eval; AFTER theories/fluid4d/derivations/11 had been run on the same galaxies (thin disc) and read by the author of this eval: see selected_for (theory_laden, item 8).  So the verdict is a band: PASS up to chi2/dof 2,
+    TENSION up to 4, FAIL beyond.  Errors common to all galaxies cannot be a covariance between scalar cases;
+    diagnostics.py reports every row under both treatments (as scored, and with one common offset profiled).
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [stellar_mass_msun, gas_mass_msun, v_baryon_outer_kms], rel: 0.001, cases: 4}
+data:
+  - path: data/kmos3d-ubler2017/Ubler2017_KMOS3D_TFR.tsv
+    sha256: 8226e9c85de0fa7ce95603d9b1c6eebe97e03b7213ec617f064fa254d2b49485
+    source: VizieR J/ApJ/842/121 table 3 (downloaded by the repository owner, Uploads/31_vizier-catalogs-wd-kross-slacs)
+    cite: Uebler et al. 2017, ApJ 842, 121 (arXiv:1703.04321)
+  - path: data/kmos3d-wisnioski2019/Wisnioski2019_KMOS3D.tsv
+    sha256: 739dd04fc35e461c14047c79dfdcf941127209bdeb18854f9c30c9f3d2142121
+    source: VizieR J/ApJ/886/124 tables 5 and 6 (downloaded by the repository owner, same folder)
+    cite: Wisnioski et al. 2019, ApJ 886, 124 (arXiv:1909.11096)
+  - path: data/kmos3d-ubler2017/peak_speed_values.yaml
+    sha256: d829c85597c374ebc774b4cefcc590b398e8d1d57b4c12a9cc1fbf954d27c281
+    source: typed from arXiv:1703.04321v2 with page references
+    cite: Uebler et al. 2017
+theory_laden:
+  - "1. The target is the peak of a fitted model, not a speed read off a spectrum.  The authors fit the velocity and
+    dispersion profiles (apertures along the kinematic major axis, reaching 2.5 effective radii on average) with a
+    thick exponential disc convolved with the point-spread function; the free parameters are a dynamical mass and a
+    velocity dispersion, the effective radius and the inclination are fixed from the H-band image.  Newtonian gravity
+    enters only through the SHAPE of the template curve (its amplitude is free).  Only galaxies whose observed curve
+    flattens or turns over inside the field were kept (135 of 240 modelled): a disc whose curve was still rising is absent."
+  - "2. Pressure support.  The circular speed is v_circ^2 = v_rot^2 + 2 sigma0^2 r / R_d (their Eq. 1): hydrostatic
+    balance of a gas disc with constant dispersion and constant scale height.  It is a statement about gas under an
+    acceleration, not about which law gives the acceleration, but its coefficient rests on those two assumptions.  The
+    paper finds that dropping it moves the fitted zero-point by 0.11 dex (z ~ 0.9) and 0.18 dex (z ~ 2.3) in mass."
+  - "3. Inclination from the H-band axis ratio with an assumed intrinsic thickness of 0.25; beam smearing by forward
+    modelling with the mean point-spread function of each observation."
+  - "4. Masses.  Stellar masses from population synthesis (Bruzual & Charlot models, Chabrier initial mass function,
+    solar metallicity).  Gas masses are NOT measured: they come from a scaling relation for the depletion time as a
+    function of redshift, star-formation rate, stellar mass and size (Tacconi et al. 2017).  Atomic gas is neglected
+    (the authors call the gas masses lower limits).  Luminosities use the distances of a flat Lambda-CDM model with
+    H0 = 70 km/s/Mpc and Omega_m = 0.3; a theory with other distances would contest the masses (as D_L^2) and the sizes (as D_A)."
+  - "5. Sizes.  The effective radius is that of the H-band LIGHT in the 2019 catalogue (single-component fits; for 102
+    of the 116 galaxies from Lang et al. 2014, for 14 from van der Wel et al. 2012, the source the 2017 paper names), not of
+    the mass, and the gas is assumed to follow it.  The 2017 paper does not print the sizes it used.  No bulge is
+    given to the theory (the paper's Table 1: median bulge-to-total ratio 0.0 to 0.1)."
+  - "6. v_baryon_outer_kms is computed here: Newtonian speed at 2.2 scale lengths of an oblate spheroid of axis ratio
+    0.25 with an exponential face-on surface density (the paper's mass model), of mass M_bar.  Its peak is 7.8%
+    below that of an infinitely thin disc (the paper says 3 to 8%).  A thinner or thicker disc changes this input for
+    every galaxy in the same direction."
+  - "7. Matching.  The Tully-Fisher table has no identifiers.  A row is matched to the catalogue entry with the same
+    stellar mass at table precision and a redshift within 0.0015, and kept only if that entry is unique and claimed
+    by no other row: 116 of 135 (13 without, 6 with several).  Against a catalogue shifted in redshift the rule finds
+    a chance partner for about 1% of rows, so about 0.2 false matches are expected among the rows whose true
+    partner is missing.  Four matched galaxies have effective radii of 1.4 to 1.9 kpc, below the 2 kpc the parent
+    sample is said to start at; they are kept."
+  - "8. Error model (ours; fixed before any row answered this eval; AFTER theories/fluid4d/derivations/11 had been run on the same galaxies (thin disc) and read by the author of this eval: see selected_for).  Independent per galaxy, in log10 of the speed, in
+    quadrature: (a) 20 km/s on the speed, the paper's MEDIAN propagated error (observed velocity, dispersion, 20% on
+    the axis ratio), used for every galaxy because the individual errors are not published; (b) 0.15 dex on the
+    baryonic mass (the paper's average), an error on an INPUT, moved to the speed with the Newtonian response 1/2,
+    the largest response of any law in which the pull of a fixed distribution grows no faster than its mass
+    (a law near V^4 = a0 G M responds with 1/4 and is given more room than it needs); (c) the catalogue error of the
+    effective radius at the response -1/2; (d) half of the galaxy's own pressure-support correction
+    log10(v_circ / v_rot) from its tabulated dispersion, for the two assumptions of item 2: our choice, no paper on
+    this machine gives a number; (e) 5% for bulges, the paper's bound on the mean effect of adding one to the
+    model.  Median total 0.088 dex (range 0.080 to 0.122); the mass term is the largest.  No intrinsic scatter is added."
+  - "9. Common modes, NOT in the scored errors.  The thickness assumption (item 6, up to 8% in speed), the stellar
+    initial mass function and the gas calibration (no number printed; the paper says its mass errors 'likely
+    underestimate the systematic uncertainties'), the neglected atomic gas, light-weighted sizes and the
+    cosmology of item 4 move all galaxies together, and some of them differently at z ~ 0.9 and z ~ 2.3 (gas
+    fractions and the pressure correction grow with redshift).  The cases of this observable are scalars and the
+    harness has no covariance between cases.  So: the scored chi-squared treats every error as independent, which
+    makes a uniform offset look MORE significant than it is (116 galaxies each pay for it) while the inflated
+    per-galaxy error makes a wrong trend look less significant.  diagnostics.py prints, for each row, the mean
+    residual in the three redshift bands with its standard error and the chi-squared after profiling one common
+    offset in log speed.  Read both.  If the full 0.15 dex of mass error were common, the offset allowed at one
+    sigma would be 0.075 dex; a row that needs more than twice that, or offsets that differ between the bands by more
+    than the errors of their means, is not rescued by a common mode."
+  - "10. Who is favoured.  The reduction is the status quo's own: the template is a Newtonian disc, the authors read
+    the result as baryon-dominated discs in dark haloes, and the gas masses come from relations calibrated within
+    that picture.  The question in this form (speed from mass AND size at a stated radius) was asked for by the
+    owner of a row with a constant acceleration scale, after seeing that his row was not contradicted; see
+    selected_for.  The error model favours the same rows in one respect: its largest term (b) is sized for the
+    Newtonian response 1/2, which gives the constant-acceleration-scale rows (mond, teves, fluid4d, the row that
+    asked for the eval) more room than their own response needs.  The disc thickness cuts both ways for them: the
+    paper's template (axis ratio 0.25, the consistent choice) lowers v_baryon_outer_kms by 7.8% against the thin disc
+    of derivations/11, which moves every row's residual by about +0.035 dex: against fluid4d and mond at z < 1.2
+    (where derivations/11 found +0.070 and +0.058 against its own allowance of 0.075), for them at z > 1.9.
+    The status quo answers with a halo recipe (abundance matching, one concentration) that it did
+    not fit to these galaxies: its cell is a prediction of that recipe, and a failure there is a failure of the recipe."
+status_quo_note: >
+  In Lambda-CDM the speed at 2.2 scale lengths is that of the baryons plus the dark halo expected for the stellar
+  mass at that redshift (abundance matching, a concentration relation, no contraction of the halo by the baryons).
+  The status-quo theory computes exactly that through its existing galaxy.tully_fisher; nothing was added for this eval.
