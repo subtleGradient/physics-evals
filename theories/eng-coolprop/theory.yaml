@@ -26,6 +26,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 observables:
   fluid.sound_speed:

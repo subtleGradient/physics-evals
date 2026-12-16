@@ -27,6 +27,7 @@ claims:
   entanglement: unspecified
   entanglement_note: "the generator samples probabilities; spin correlations are kept only in some decays"
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 observables:
   collider.three_jet_fraction:

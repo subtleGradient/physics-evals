@@ -29,6 +29,7 @@ claims:
   dimensions_note: "the integration is done in one space dimension (a plane wave)"
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 observables:
   fluid.sound_speed:
