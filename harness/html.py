@@ -259,9 +259,13 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
     labels, numbered = [], []
     angles = [20, -20, 0, 50, -50, 160, -160, 180, 130, -130, 90, -90, 70, -70, 110, -110]
     # A point with no room for its name gets a number instead, and the caption spells the numbers out.
+    # On a crowded panel only the headline rows and the frontier are written out; the rest are numbered from the start.
+    named = None if len(points) <= 25 else set(HEADLINE) | on_edge | {reference}
     for attempt, item in [(0, item) for item in order] + [(1, item) for item in order]:
         row = item[0]
         name = row["theory"]
+        if not attempt and named is not None and name not in named:
+            continue
         if attempt and any(entry[0] is row for entry in labels):
             continue
         if attempt:
@@ -368,11 +372,11 @@ def summary_table(board, rows):
     differ = "only the counted answers that are not identical to the status quo&#39;s (borrowed or re-derived)"
     head = ['<th class="name" data-sort="text">theory</th>',
             '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>',
-            f'<th data-sort="num" class="dif" title="the same, taken over {differ}">… of answers<br>that differ</th>',
+            f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness of answers<br>that differ</th>',
             '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
     head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
-             f'<th data-sort="num" class="dif" title="firm passes among {differ}">… that<br>differ</th>',
+             f'<th data-sort="num" class="dif" title="firm passes among {differ}">firm passes<br>that differ</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs:<br>better·same·worse</th>',
@@ -519,7 +523,7 @@ table{border-collapse:separate;border-spacing:0}
 /* the compact table */
 table.summary{font-size:12.5px;margin-top:6px;width:100%;max-width:1700px}
 table.summary th,table.summary td{padding:2px 4px;border-bottom:1px solid #fff;border-right:1px solid #fff;text-align:center;white-space:nowrap}
-table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 6px;vertical-align:bottom;cursor:default}
+table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 4px;vertical-align:bottom;cursor:default}
 table.summary thead th[data-sort]{cursor:pointer}
 table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
 table.board tr.pack{scroll-margin-top:190px}
@@ -527,10 +531,10 @@ table.summary th.name{text-align:left;background:#f4f4f1;font-weight:600;min-wid
 table.summary thead th.name{background:#222}
 table.summary th.name small{color:#666;font-weight:400;margin-left:7px;font-size:10.5px}
 table.summary td{background:#f4f4f1}
-table.summary td.pk{min-width:62px;font-weight:700;font-size:13px}
+table.summary td.pk{min-width:60px;font-weight:700;font-size:13px}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px}
-table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:0}
+table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:11px}
 table.summary td.uni{position:relative;min-width:84px;text-align:right;background:#e9e9e4}
 table.summary td.uni .bar{position:absolute;left:0;top:0;bottom:0;background:#9bd0a4}
 table.summary td.uni b{position:relative}
@@ -633,7 +637,7 @@ def render(board):
     step = 5 if counted_evals <= 60 else 10 if counted_evals <= 120 else 20
     svg_firm, edge_firm, key_firm = pareto_svg(board, rows, metric="firm", top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
                                                axis=f"firm passes of the strict test, out of {counted_evals} counted evals")
-    key, key_firm = (f" Numbered points, where there is no room for the name: {_esc(text)}." if text else "" for text in (key, key_firm))
+    key, key_firm = (f" Numbered points: {_esc(text)}." if text else "" for text in (key, key_firm))
     packs = counted_packs(board)
     patchwork = ""
     if any(row["theory"] == "_patchwork" for row in rows):
@@ -764,7 +768,7 @@ def _rules(image):
     return found
 
 
-def screenshot(index=None, folder=None, narrow=1560):
+def screenshot(index=None, folder=None, narrow=1600):
     """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
 
     index.png        the top of the page at a window narrow enough to stay legible in a README: the frontiers and one row per theory
