@@ -5,8 +5,12 @@ the evals were read, with the corrections marked FL1, and the table "How the led
 names no reason, from README.md; the source is named in each.  Where neither gives a reason the text says so:
 "not covered by the ledger: the model has no statement".  Added by a second builder after review (the reviewer
 counted the refusals whose reason was in the ledger and not on the board).  Six observables that were refused here
-at first are answered since the ledger's second batch of late entries (Fizeau, Sagnac, Kepler's third law, the Moon
-test, Tolman's test, the muonic Lamb shift) and are no longer in this file.
+at first were answered at 21:07 PST after the ledger's second batch of late entries.  Four of them stay answered and are
+no longer in this file (Fizeau, Sagnac, Tolman's test, the muonic Lamb shift); Kepler's third law and the Moon test
+were declined again at 21:20 PST (LEDGER.md, "Withdrawn on review") and are here with that reason (NEWTON_LIMIT).
+Five observables of evals added to the board late the same evening (three of sodium, alpha-decay half-lives, nuclear
+magnetic moments) are declined with the line the ledger has for their pack (ATOMIC, NUCLEAR); the ledger was written
+before those evals existed and names none of them.
 
 The file has the name the harness gives to generated refusals (out_of_scope.py), as the same file of the row
 asymmetric-tensor-fork has, because that is what it is.
@@ -92,12 +96,13 @@ REASONS = {
     # atomic
     **{name: ATOMIC for name in (
         "nucleus.charge_radius_electron_probe", "constants.alpha",
-        "constants.proton_electron_mass_ratio", "atom.k_alpha_xray")},
+        "constants.proton_electron_mass_ratio", "atom.k_alpha_xray",
+        "atom.valence_level_binding_energy", "atom.series_member_binding_energy", "atom.valence_doublet_splitting")},
     # nuclear
     **{name: NUCLEAR for name in (
         "nucleus.binding_energy", "nucleus.charge_radius", "nucleus.excitation_energy", "nucleus.gamma_line",
         "photon.spectrum_feature", "nucleus.mirror_binding_difference", "nucleus.neutron_skin", "nn.np_total_cross_section",
-        "nucleus.separation_energies", "nucleus.shell_gaps")},
+        "nucleus.separation_energies", "nucleus.shell_gaps", "nucleus.alpha_half_life", "nucleus.magnetic_moment")},
     # particle
     **{name: PARTICLE for name in (
         "qcd.alpha_s_running", "qcd.colour_factors", "lepton.anomalous_magnetic_moment", "hadron.exotic_mass",

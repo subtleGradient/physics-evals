@@ -76,3 +76,8 @@ observables:
   star.white_dwarf_radius: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   orbit.distances_from_periods: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   gravity.surface_fall_from_orbit: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.valence_level_binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.series_member_binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.valence_doublet_splitting: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  nucleus.alpha_half_life: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  nucleus.magnetic_moment: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
