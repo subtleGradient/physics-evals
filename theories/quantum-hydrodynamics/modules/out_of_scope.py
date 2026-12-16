@@ -132,6 +132,8 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gravity.yukawa_strength':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'gw.dispersion_amplitude':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gw.polarization_content':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gw.potential_delay':

@@ -69,6 +69,9 @@ asymptotic-safety and superfluid-dark-matter. What changed:
   metric theories, the stretch of intervals with redshift is expected as in general relativity (our reading, the
   sources do not treat it), and the row has no module for it. They remain unanswered and score zero. Writing the
   answer is a job for the row's owner, not for a fixer.
+- Second pass at 20:33 PST, after more evals landed: the same scripts rerun. timescape's cosmology reason was again
+  false for two new questions (the Tolman tests need a distance law, which its printed solution has), and they got the
+  same kind of reason by observable. ERAS rows regenerated.
 - string-theory, loop-quantum-gravity, lqg-linear-dispersion and asymptotic-safety borrow the status quo's Lambda-CDM
   whole. The status quo gained three separate modules of that same cosmology (`dark_energy.py`, which declines;
   `relativistic_species.py`, which returns its postulated N_eff; `time_dilation.py`). The four rows now borrow these too

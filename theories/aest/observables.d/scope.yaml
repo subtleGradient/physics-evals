@@ -79,6 +79,10 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)'
   blackbody.radiation:
     status: derived
     module: modules/scope.py
@@ -90,6 +94,11 @@ observables:
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
@@ -144,6 +153,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: the cosmological constant ''remains a freely specifiable parameter, just as in the Lambda-CDM model''
       (Skordis & Zlosnik, p.2)'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/scope.py
@@ -317,6 +331,11 @@ observables:
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   photon.pair_peaks:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  proton.decay_signal_events:
     status: derived
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

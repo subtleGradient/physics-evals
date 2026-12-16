@@ -124,6 +124,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gravity.yukawa_strength':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'gw.dispersion_amplitude':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gw.polarization_content':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gw.potential_delay':

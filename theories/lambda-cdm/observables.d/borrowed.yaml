@@ -29,6 +29,7 @@ borrows:
   - modules/surface_brightness.py
   - modules/tabletop.py
   - modules/time_dilation.py
+  - modules/uv_surface_brightness.py
   - modules/white_dwarf_binaries.py
   - modules/wide_binaries.py
 parameters:
@@ -566,6 +567,14 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/surface_brightness.py): 4 - p + 3.1 log10(D_A / D_A(q0 =
       1/2)). The law is derived; the evolution term is an input of the eval and dominates the uncertainty; the cell says
       nothing about stellar evolution.'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    note: 'borrowed unchanged from theories/status-quo (modules/uv_surface_brightness.py): out of scope: needs the size
+      evolution of disc galaxies at fixed ultraviolet luminosity, which an expanding model implies through galaxy formation
+      and this row does not compute; and the pairs were matched with the distance c z / H0, so in this row''s geometry they
+      are not matched samples'
   cosmo.relativistic_species:
     status: postulated
     module: modules/borrowed.py

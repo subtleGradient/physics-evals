@@ -42,6 +42,8 @@ OBSERVABLE_REASONS = {
     "gas.sound_speed": "no theory of gases",
     # added by fixer-1 (session 3): the pack reasons above are false for these two questions
     "cosmo.time_dilation": "not answered in this row: {who} is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; the sources on this machine do not treat supernova light curves), and no module for it has been written",
+    "cosmo.surface_brightness_dimming": "not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the tracker solution gives the angular-size distance the question needs, so {who} has an answer (our reading; the sources on this machine do not treat the Tolman test); no module for it has been written",
+    "cosmo.surface_brightness_matched_pairs": "not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the tracker solution gives the angular-size distance the question needs, so {who} has an answer (our reading; the sources on this machine do not treat the Tolman test); no module for it has been written",
     "binary.internal_acceleration_ratio": "not answered in this row: for a bound pair of stars the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'), whose answer is the row general-relativity's; it is not borrowed here"
 }
 NEWTON = "Wiltshire 2007 (arXiv:gr-qc/0702082), abstract, p.1: 'purely in general relativity'; for a bound two-body system at low speed general relativity is Newton's inverse-square law (our reading; the source does not discuss the solar system)"

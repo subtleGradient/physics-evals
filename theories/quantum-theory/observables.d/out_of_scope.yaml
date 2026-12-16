@@ -326,6 +326,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py

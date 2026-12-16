@@ -26,11 +26,15 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'bell.correlations':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'binary.orbital_decay_from_masses':
+        'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)',
     'blackbody.radiation':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'brownian.avogadro_times_charge':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cathode_rays.mass_to_charge':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'collider.muon_pair_asymmetry':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
@@ -52,6 +56,8 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.dark_energy_density':
         "out of scope: the cosmological constant 'remains a freely specifiable parameter, just as in the Lambda-CDM model' (Skordis & Zlosnik, p.2)",
+    'cosmo.primordial_helium':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.lepton_flavour_ratio':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.leptonic_rate':
@@ -123,6 +129,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'photon.pair_peaks':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'proton.decay_signal_events':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'proton.parton_sums':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

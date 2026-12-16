@@ -135,7 +135,7 @@ Added later the same day: `electromagnetism/stellar-aberration-1729` (year 1729,
 
 ## Every eval not listed above
 
-Written by `docs/session3/eras_rows.py` from the `year` and `sectors` keys of each `eval.yaml`; 52 evals.
+Written by `docs/session3/eras_rows.py` from the `year` and `sectors` keys of each `eval.yaml`; 58 evals.
 The last column is the first citation in the eval's data list (or its title where it cites none), so that the
 year can be checked against it. The reasons for the year and the sectors are in each eval's own README.
 
@@ -152,7 +152,12 @@ year can be checked against it. The reasons for the year and the sectors are in 
 | cosmology/planck2018-radiation-density | 2018 | 1975 to today | cosmology, thermal | no | Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020) |
 | cosmology/supernova-spectral-aging | 2008 | 1975 to today | cosmology | yes | Blondin, Davis, Krisciunas, Schmidt, Sollerman, Wood-Vasey et al., ApJ 682, 724 (2008), arXiv:0804.3595 |
 | cosmology/supernova-time-dilation | 2024 | 1975 to today | cosmology | yes | White, Davis, Lewis, Brout, Galbany, Glazebrook et al. (DES Collaboration), arXiv:2406.05050 (2024) |
+| cosmology/tolman-surface-brightness | 2001 | 1975 to today | cosmology | no | L. M. Lubin & A. Sandage, arXiv:astro-ph/0106566 (2001) |
+| cosmology/tolman-uv-surface-brightness | 2014 | 1975 to today | cosmology | no | E. J. Lerner, R. Falomo & R. Scarpa, arXiv:1405.0275 (2014) |
 | cross/big-g-matter-wave | 2013 | 1975 to today | gravity, quantum | yes | Schlamminger, Gundlach and Newman, Phys. Rev. D 91, 121101 (2015); Rosi, Sorrentino, Cacciapuoti, Prevedelli and Tino, Nature 510, 518 (2014) |
+| cross/primordial-helium | 2015 | 1975 to today | cosmology, nuclear, particle | yes | Planck Collaboration, Astron. Astrophys. 641, A6 (2020), quoting Aver, Olive and Skillman (2015), Peimbert, Peimbert and Luridiana (2016), Izotov, Th… |
+| dynamics/gw-graviton-mass | 2021 | 1975 to today | gravity | yes | LIGO Scientific, Virgo and KAGRA Collaborations, Tests of General Relativity with GWTC-3, arXiv:2112.06861 |
+| dynamics/pulsar-white-dwarf-orbital-decay | 2013 | 1975 to today | gravity | yes | Gupta, Herrero-Valea, Blas, Barausse, Cornish, Yagi & Yunes, arXiv:2104.04596 (Table 1, compiled from Freire et al. 2012, Antoniadis et al. 2013, Laz… |
 | dynamics/saturn-external-field-quadrupole | 2014 | 1975 to today | gravity | yes | Hees, Folkner, Jacobson & Park, Phys. Rev. D 89, 102002 (2014), as quoted by Hees, Famaey, Angus & Gentile, arXiv:1510.01369 (2016), Eq. 13 |
 | electromagnetism/cathode-rays-thomson-1897 | 1897 | 1800-1899 | electromagnetism | yes | J. J. Thomson, "Cathode Rays", Phil. Mag. (5) 44, 293 (1897) |
 | electromagnetism/compton-shift-1923 | 1923 | 1900-1929 | electromagnetism, quantum | yes | A. H. Compton, Phys. Rev. 21, 483 (1923) |
@@ -164,7 +169,7 @@ year can be checked against it. The reasons for the year and the sectors are in 
 | electromagnetism/triboelectric-series-polymers | 2019 | 1975 to today | electromagnetism, quantum | yes | H. Zou et al., "Quantifying the triboelectric series", Nature Communications 10, 1427 (2019), PMC6441076 |
 | electromagnetism/triboelectric-sign-inorganic | 2020 | 1975 to today | electromagnetism, quantum | no | H. Zou et al., "Quantifying and understanding the triboelectric series of inorganic non-metallic materials", Nature Communications 11, 2093 (2020), P… |
 | galaxies/kmos3d-peak-speed | 2017 | 1975 to today | gravity, cosmology | yes | Uebler et al. 2017, ApJ 842, 121 (arXiv:1703.04321) |
-| galaxies/wide-binaries-banik2024 | 2024 | 1975 to today | gravity | no | Banik, Pittordis, Sutherland, Famaey, Ibata, Mieske & Zhao, arXiv:2311.03436 (2024) |
+| galaxies/wide-binaries-banik2024 | 2023 | 1975 to today | gravity | no | Banik, Pittordis, Sutherland, Famaey, Ibata, Mieske & Zhao, arXiv:2311.03436 (2024) |
 | galaxies/wide-binaries-chae2023 | 2023 | 1975 to today | gravity | no | K.-H. Chae, arXiv:2305.04613 (2023) |
 | gravity/short-range-inverse-square | 2020 | 1975 to today | gravity | yes | Kapner, Cook, Adelberger, Gundlach, Heckel, Hoyle & Swanson, Phys. Rev. Lett. 98, 021101 (2007); Lee, Adelberger, Cook, Fleischer & Heckel, arXiv:200… |
 | lorentz/vacuum-dispersion-lhaaso | 2022 | 1975 to today | electromagnetism | yes | Z. Cao et al. (LHAASO Collaboration), Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A, arXiv:2402.06009 |
@@ -186,6 +191,7 @@ year can be checked against it. The reasons for the year and the sectors are in 
 | quantum/bell-atoms-munich-2016 | 2016 | 1975 to today | quantum | yes | W. Rosenfeld, D. Burchardt, R. Garthoff, K. Redeker, N. Ortegel, M. Rau and H. Weinfurter, Phys. Rev. Lett. 119, 010402 (2017); arXiv:1611.04604 |
 | quantum/bell-photons-innsbruck-1998 | 1998 | 1975 to today | quantum, electromagnetism | yes | G. Weihs, T. Jennewein, C. Simon, H. Weinfurter and A. Zeilinger, Phys. Rev. Lett. 81, 5039 (1998); arXiv:quant-ph/9810080 |
 | quantum/bell-photons-nist-2015 | 2015 | 1975 to today | quantum, electromagnetism | yes | L. K. Shalm et al., Phys. Rev. Lett. 115, 250402 (2015); arXiv:1511.03189; data: NIST 'belltestdata' repository, folder Peters_Data_Calculations |
+| quantum/collapse-radiation-gran-sasso | 2015 | 1975 to today | quantum, gravity, electromagnetism | yes | S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, arXiv:2111.13490 (Nature Physics 17, 74 (2021), journal reference from… |
 | quantum/delayed-choice-single-photon-2006 | 2006 | 1975 to today | quantum, electromagnetism | no | V. Jacques, E Wu, F. Grosshans, F. Treussart, P. Grangier, A. Aspect and J.-F. Roch, arXiv:quant-ph/0610241 (Science 315, 966 (2007), from memory) |
 | quantum/ghz-four-photons-2003 | 2003 | 1975 to today | quantum, electromagnetism | yes | Z. Zhao, T. Yang, Y.-A. Chen, A.-N. Zhang, M. Zukowski and J.-W. Pan, arXiv:quant-ph/0302137 (Phys. Rev. Lett. 91, 180401 (2003), from memory) |
 | radiation/alpha-decay-half-lives | 2020 | 1975 to today | nuclear, quantum, electromagnetism | yes | ENSDF (half-lives and branching fractions; evaluators and cut-off dates per nuclide in the file) and M. Wang et al., The AME 2020 atomic mass evaluat… |
@@ -194,6 +200,6 @@ year can be checked against it. The reasons for the year and the sectors are in 
 | radiation/k-alpha-x-ray-lines | 2003 | 1975 to today | quantum, electromagnetism | yes | R. D. Deslattes, E. G. Kessler Jr., P. Indelicato, L. de Billy, E. Lindroth and J. Anton, X-ray transition energies: new approach to a comprehensive… |
 | radiation/pair-escape-peaks-hpge | 2013 | 1975 to today | quantum, electromagnetism, particle | yes | kelp sample in a Marinelli beaker, ORTEC PopTop HPGe in a lead cave, acquired 2013-10-11 (file header) |
 
-Of these, 24 declare more than one sector: atomic/franck-hertz-1914, atomic/mercury-lande-g, cosmology/cmb-spectrum-firas, cosmology/dark-energy-density, cosmology/planck2018-radiation-density, cross/big-g-matter-wave, electromagnetism/compton-shift-1923, electromagnetism/gyromagnetic-barnett-1915, electromagnetism/photoelectric-millikan-1916, electromagnetism/stern-gerlach-1922, electromagnetism/triboelectric-series-polymers, electromagnetism/triboelectric-sign-inorganic, galaxies/kmos3d-peak-speed, matter/brownian-ne-fletcher-1911, particle/muon-pair-asymmetry, quantum/bell-photons-innsbruck-1998, quantum/bell-photons-nist-2015, quantum/delayed-choice-single-photon-2006, quantum/ghz-four-photons-2003, radiation/alpha-decay-half-lives, radiation/compton-cross-section-xcom, radiation/compton-edge-hpge, radiation/k-alpha-x-ray-lines, radiation/pair-escape-peaks-hpge.
+Of these, 26 declare more than one sector: atomic/franck-hertz-1914, atomic/mercury-lande-g, cosmology/cmb-spectrum-firas, cosmology/dark-energy-density, cosmology/planck2018-radiation-density, cross/big-g-matter-wave, cross/primordial-helium, electromagnetism/compton-shift-1923, electromagnetism/gyromagnetic-barnett-1915, electromagnetism/photoelectric-millikan-1916, electromagnetism/stern-gerlach-1922, electromagnetism/triboelectric-series-polymers, electromagnetism/triboelectric-sign-inorganic, galaxies/kmos3d-peak-speed, matter/brownian-ne-fletcher-1911, particle/muon-pair-asymmetry, quantum/bell-photons-innsbruck-1998, quantum/bell-photons-nist-2015, quantum/collapse-radiation-gran-sasso, quantum/delayed-choice-single-photon-2006, quantum/ghz-four-photons-2003, radiation/alpha-decay-half-lives, radiation/compton-cross-section-xcom, radiation/compton-edge-hpge, radiation/k-alpha-x-ray-lines, radiation/pair-escape-peaks-hpge.
 A declared second sector is the eval author's reading under the conventions at the top of this file; whether the two
 sectors meet in one calculation, which is what the board lacks, is argued in each eval's README.

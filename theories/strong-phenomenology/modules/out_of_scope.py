@@ -126,6 +126,8 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gravity.yukawa_strength':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gw.dispersion_amplitude':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gw.polarization_content':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gw.potential_delay':

@@ -74,6 +74,8 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'gravity.yukawa_strength':
         'out of scope: the Standard Model contains no gravity',
+    'gw.dispersion_amplitude':
+        'out of scope: the Standard Model contains no gravity',
     'gw.polarization_content':
         'out of scope: the Standard Model contains no gravity',
     'gw.potential_delay':

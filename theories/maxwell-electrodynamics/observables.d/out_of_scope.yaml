@@ -279,6 +279,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py

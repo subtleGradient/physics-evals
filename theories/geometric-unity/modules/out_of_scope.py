@@ -52,11 +52,14 @@ bell.correlations
 bh.shadow_diameter
 binary.internal_acceleration_ratio
 binary.orbital_decay
+binary.orbital_decay_from_masses
 binary.post_keplerian
 blackbody.radiation
 brownian.avogadro_times_charge
 cathode_rays.mass_to_charge
 clock.gravitational_redshift
+cmb.monopole_spectrum
+collapse.spontaneous_radiation_counts
 collider.muon_pair_asymmetry
 collider.r_ratio
 collider.three_jet_energy_sharing
@@ -75,8 +78,11 @@ cosmo.dark_energy_density
 cosmo.distance_modulus
 cosmo.distance_modulus_absolute
 cosmo.hubble_rate
+cosmo.primordial_helium
 cosmo.primordial_spectrum
 cosmo.relativistic_species
+cosmo.surface_brightness_dimming
+cosmo.surface_brightness_matched_pairs
 cosmo.time_dilation
 decay.lepton_flavour_ratio
 decay.leptonic_rate
@@ -138,6 +144,7 @@ photon.compton_edge
 photon.delayed_choice_interferometer
 photon.incoherent_cross_section
 photon.pair_peaks
+proton.decay_signal_events
 proton.parton_sums
 qcd.alpha_s_running
 qcd.colour_factors

@@ -73,6 +73,12 @@ observables:
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
     status: derived
+  binary.orbital_decay_from_masses:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
   binary.post_keplerian:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
@@ -99,6 +105,16 @@ observables:
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
+    status: derived
+  cmb.monopole_spectrum:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  collapse.spontaneous_radiation_counts:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
     status: derived
   collider.muon_pair_asymmetry:
     module: modules/out_of_scope.py
@@ -206,6 +222,12 @@ observables:
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
     status: derived
+  cosmo.primordial_helium:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
   cosmo.primordial_spectrum:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
@@ -213,6 +235,18 @@ observables:
       source on this machine)'
     status: derived
   cosmo.relativistic_species:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
+  cosmo.surface_brightness_dimming:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
+  cosmo.surface_brightness_matched_pairs:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
@@ -572,6 +606,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory is not quantum (p. 1) and the critique finds no consistent quantization of it
       (pp. 5-7) (Nguyen and Polya 2021, the only source on this machine)'
+    status: derived
+  proton.decay_signal_events:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain the Yang-Mills and Dirac equations, but no gauge group of
+      the observed forces, coupling or mass is derived; its own gauge group U(128) is anomalous (pp. 6-8) (Nguyen and Polya
+      2021, the only source on this machine)'
     status: derived
   proton.parton_sums:
     module: modules/out_of_scope.py

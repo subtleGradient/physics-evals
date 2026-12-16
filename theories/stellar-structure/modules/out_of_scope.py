@@ -130,6 +130,8 @@ REASONS = {
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'gravity.yukawa_strength':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'gw.dispersion_amplitude':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'gw.polarization_content':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'gw.potential_delay':

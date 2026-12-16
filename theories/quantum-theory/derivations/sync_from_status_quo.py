@@ -182,6 +182,8 @@ CUT = {
                              # Tolman's test: (1 + z)^4 from the metric, with the angular-size distance of the fitted background,
                              # which the module reads from the cosmology module under the name the status quo gives it
                              sq("surface_brightness"),
+                             # the same test on matched pairs of galaxies: the status quo declines (no galaxy formation), and so does the part
+                             sq("uv_surface_brightness"),
                              # N_eff: a number of the Standard Model's neutrinos that the fitted cosmology carries as a parameter
                              sq("relativistic_species", constants=[])],
         "reasons": LCDM_REASONS,

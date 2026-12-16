@@ -34,6 +34,10 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cathode_rays.mass_to_charge':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'cmb.monopole_spectrum':
+        'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'collider.muon_pair_asymmetry':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'collider.r_ratio':
@@ -54,8 +58,14 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.dark_energy_density':
         "out of scope: the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",
+    'cosmo.primordial_helium':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.relativistic_species':
         'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the tracker solution gives the angular-size distance the question needs, so timescape has an answer (our reading; the sources on this machine do not treat the Tolman test); no module for it has been written',
+    'cosmo.surface_brightness_matched_pairs':
+        'out of scope: not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the tracker solution gives the angular-size distance the question needs, so timescape has an answer (our reading; the sources on this machine do not treat the Tolman test); no module for it has been written',
     'cosmo.time_dilation':
         'out of scope: not answered in this row: timescape is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; the sources on this machine do not treat supernova light curves), and no module for it has been written',
     'decay.lepton_flavour_ratio':
@@ -137,6 +147,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'photon.pair_peaks':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'proton.decay_signal_events':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'proton.parton_sums':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

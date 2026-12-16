@@ -30,6 +30,8 @@ REASONS = {
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'binary.orbital_decay':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
+    'binary.orbital_decay_from_masses':
+        "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'binary.post_keplerian':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'blackbody.radiation':
@@ -39,6 +41,10 @@ REASONS = {
     'cathode_rays.mass_to_charge':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'clock.gravitational_redshift':
+        "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
+    'cmb.monopole_spectrum':
+        "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it has no early universe",
+    'collapse.spontaneous_radiation_counts':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'collider.muon_pair_asymmetry':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
@@ -62,6 +68,8 @@ REASONS = {
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'cosmo.dark_energy_density':
         "out of scope: the hypothesis has no dynamics and no energy budget (arXiv:1405.0275, p.3: 'we are not here proposing any physical model')",
+    'cosmo.primordial_helium':
+        "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'cosmo.relativistic_species':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it has no early universe",
     'decay.lepton_flavour_ratio':
@@ -183,6 +191,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'photon.pair_peaks':
+        "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
+    'proton.decay_signal_events':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",
     'proton.parton_sums':
         "out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming law, 'not a physical model' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory or quantum theory",

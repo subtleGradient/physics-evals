@@ -260,6 +260,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py

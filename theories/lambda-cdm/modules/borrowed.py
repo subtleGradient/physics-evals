@@ -18,4 +18,5 @@ sys.modules["theory_module_cosmology"] = borrow("status-quo", "modules/cosmology
 borrow("status-quo", "modules/galaxies.py")
 borrow("status-quo", "modules/dark_energy.py")
 borrow("status-quo", "modules/surface_brightness.py")
+borrow("status-quo", "modules/uv_surface_brightness.py")
 borrow("status-quo", "modules/relativistic_species.py")

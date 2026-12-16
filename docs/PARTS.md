@@ -62,7 +62,7 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 | `surface_brightness.py` | 1 | cosmology: [tolman-surface-brightness] | lambda-cdm |
 | `tabletop.py` | 8 | electromagnetism: gyromagnetic-barnett-1915, photoelectric-millikan-1916, fizeau-drag-1886, compton-shift-1923, stern-gerlach-1922, cathode-rays-thomson-1897, triboelectric-series-polymers, [triboelectric-sign-inorganic] | general-relativity (`light.moving_medium_fringe_shift`); lambda-cdm (`light.moving_medium_fringe_shift`); standard-model; maxwell-electrodynamics (`light.moving_medium_fringe_shift`, `cathode_rays.mass_to_charge`) |
 | `time_dilation.py` | 1 | cosmology: supernova-spectral-aging, supernova-time-dilation | general-relativity; lambda-cdm |
-| `uv_surface_brightness.py` | 1 | cosmology: [tolman-uv-surface-brightness] | **not yet assigned** |
+| `uv_surface_brightness.py` | 1 | cosmology: [tolman-uv-surface-brightness] | lambda-cdm |
 | `weak_decays.py` | 2 | particle: muon-decay-parameters, lepton-universality | standard-model |
 | `white_dwarf_binaries.py` | 1 | dynamics: pulsar-white-dwarf-orbital-decay | general-relativity; lambda-cdm |
 | `wide_binaries.py` | 1 | galaxies: [wide-binaries-banik2024], [wide-binaries-chae2023] | general-relativity; lambda-cdm |
@@ -73,8 +73,6 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 Helper files that register no observable and travel with the module that imports them: `atomic_bethe.py`, `atomic_twoelectron.py`, `four_fermion.py`, `muon.py`.
 
 **No single part.** These modules of the status quo need two of its parts in one calculation, so no part answers their evals and only the patchwork as a whole does; each part declines with a reason that says which half it lacks: `cmb_spectrum.py` (Planck's distribution (thermodynamics) and free photons in an expanding metric (lambda-cdm) in one calculation); `matter_wave_gravity.py` (the phase of a matter wave (quantum theory) in the field of a source mass (general relativity) in one calculation); `nucleosynthesis.py` (the expansion rate of a universe filled with radiation (general relativity), the weak rates between neutrons and protons (standard-model) and the law of mass action (thermodynamics) in one calculation).
-
-**Not yet assigned** (added to the status quo after the last edit of `CUT`; no part answers these): `modules/uv_surface_brightness.py`.
 
 ## Each part: what it answers, what it declines and why
 
@@ -103,7 +101,7 @@ Written in the part itself, not borrowed: `lensing.mass_ratio` (galaxies/slacs-l
 
 General relativity with cold dark matter and a cosmological constant, six numbers fitted to the sky.
 
-Borrows 45 observables, asked for by 41 counted and 20 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 46 observables, asked for by 41 counted and 21 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 | declines | reason |
 |---|---|
@@ -123,7 +121,7 @@ Borrows 50 observables, asked for by 50 counted and 13 uncounted evals (a borrow
 
 | declines | reason |
 |---|---|
-| cross: white-dwarf-mass-radius; dynamics: all 10; gravity: all 7; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | the Standard Model contains no gravity |
+| cross: white-dwarf-mass-radius; dynamics: all 11; gravity: all 7; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | the Standard Model contains no gravity |
 | cosmology: all 23 | the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy |
 | galaxies: all 12 | the Standard Model contains no gravity and no dark matter |
 | nuclear: all 9; radiation: alpha-decay-half-lives | nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology) |
@@ -144,7 +142,7 @@ Borrows 11 observables, asked for by 8 counted and 4 uncounted evals (a borrowed
 
 | declines | reason |
 |---|---|
-| atomic: all 15 but fine-structure-constant, proton-electron-mass-ratio; cosmology: all 23; cross: all 3; dynamics: all 10; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5; mechanics: all 4; particle: all 25 but regge-trajectories, total-cross-section-pp; quantum: all 6; radiation: all 5 but alpha-decay-half-lives | these are fitted models of nuclei and of hadron scattering and say nothing else |
+| atomic: all 15 but fine-structure-constant, proton-electron-mass-ratio; cosmology: all 23; cross: all 3; dynamics: all 11; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5; mechanics: all 4; particle: all 25 but regge-trajectories, total-cross-section-pp; quantum: all 6; radiation: all 5 but alpha-decay-half-lives | these are fitted models of nuclei and of hadron scattering and say nothing else |
 
 ### `quantum-theory`
 
@@ -155,7 +153,7 @@ Borrows 6 observables, asked for by 5 counted and 1 uncounted evals (a borrowed 
 | declines | reason |
 |---|---|
 | atomic: all 15; electromagnetism: all 14; nuclear: all 9; particle: all 25; radiation: all 5 | this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology |
-| cosmology: all 23; dynamics: all 10; galaxies: all 12; gravity: all 7; lorentz: all 7; mechanics: all 4 | this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics |
+| cosmology: all 23; dynamics: all 11; galaxies: all 12; gravity: all 7; lorentz: all 7; mechanics: all 4 | this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics |
 | matter: all 5 | this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics |
 | cross: primordial-helium, white-dwarf-mass-radius | this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; this question needs a model of matter and gravity |
 | cross: big-g-matter-wave | the phase of a matter wave in a given potential is in scope, but the potential of a source mass is gravity, which this row does not contain. The status quo answers with both |
@@ -170,7 +168,7 @@ Answers that are **not** the status quo's (the part's own, held by a historical 
 
 | declines | reason |
 |---|---|
-| cosmology: all 23; cross: all 3; dynamics: all 10; galaxies: all 12; gravity: all 7; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity |
+| cosmology: all 23; cross: all 3; dynamics: all 11; galaxies: all 12; gravity: all 7; lorentz: free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity |
 | atomic: all 15; nuclear: all 9; particle: all 25; radiation: all 5 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology |
 | electromagnetism: triboelectric-series-polymers, triboelectric-sign-inorganic; matter: all 5; mechanics: sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given |
 | quantum: all 6 but delayed-choice-single-photon-2006 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; as a local field theory it is bound by Bell's inequalities, and the answers of that class are the rows semiclassical-radiation and local-hidden-variables (both fail) |
@@ -186,7 +184,7 @@ Borrows 6 observables, asked for by 1 counted and 5 uncounted evals (a borrowed 
 
 | declines | reason |
 |---|---|
-| cosmology: all 23 but cmb-spectrum-firas; cross: big-g-matter-wave, primordial-helium; dynamics: all 10; galaxies: all 12; gravity: all 7; lorentz: all 7; mechanics: all 4 but sound-speed-air | thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime |
+| cosmology: all 23 but cmb-spectrum-firas; cross: big-g-matter-wave, primordial-helium; dynamics: all 11; galaxies: all 12; gravity: all 7; lorentz: all 7; mechanics: all 4 but sound-speed-air | thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime |
 | atomic: all 15; nuclear: all 9; particle: all 25; quantum: all 6; radiation: all 5 | thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology) |
 | electromagnetism: all 14 but blackbody-radiation-constants | thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics, standard-model) |
 | cosmology: cmb-spectrum-firas | Planck's distribution at a given temperature is this row's (see blackbody.radiation); that radiation released in the early universe still has that form today needs free photons in an expanding metric, which is cosmology (row lambda-cdm). The status quo answers with both |
@@ -201,7 +199,7 @@ Borrows 1 observables, asked for by 0 counted and 1 uncounted evals (a borrowed 
 
 | declines | reason |
 |---|---|
-| atomic: all 15; cosmology: all 23; cross: all 3; dynamics: all 10; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5 but bec-vortex-dipole; mechanics: all 4; nuclear: all 9; particle: all 25; quantum: all 6; radiation: all 5 | this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else |
+| atomic: all 15; cosmology: all 23; cross: all 3; dynamics: all 11; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5 but bec-vortex-dipole; mechanics: all 4; nuclear: all 9; particle: all 25; quantum: all 6; radiation: all 5 | this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else |
 
 ### `stellar-structure`
 
@@ -211,4 +209,4 @@ Borrows 1 observables, asked for by 0 counted and 1 uncounted evals (a borrowed 
 
 | declines | reason |
 |---|---|
-| atomic: all 15; cosmology: all 23; cross: big-g-matter-wave, primordial-helium; dynamics: all 10; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5; mechanics: all 4 but cavendish-earth-density-1798; nuclear: all 9; particle: all 25; quantum: all 6; radiation: all 5 | this row is the structure of a cold star of degenerate electrons and says nothing else |
+| atomic: all 15; cosmology: all 23; cross: big-g-matter-wave, primordial-helium; dynamics: all 11; electromagnetism: all 14; galaxies: all 12; gravity: all 7; lorentz: all 7; matter: all 5; mechanics: all 4 but cavendish-earth-density-1798; nuclear: all 9; particle: all 25; quantum: all 6; radiation: all 5 | this row is the structure of a cold star of degenerate electrons and says nothing else |

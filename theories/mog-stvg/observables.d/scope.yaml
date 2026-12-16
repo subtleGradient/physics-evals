@@ -82,6 +82,10 @@ observables:
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds
       on a free coupling for Mercury and for light deflection only'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)'
   binary.post_keplerian:
     status: derived
     module: modules/scope.py
@@ -106,6 +110,16 @@ observables:
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds
       on a free coupling for Mercury and for light deflection only'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
+      mu(t) left to be determined; no distance law or expansion history is printed'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   collider.muon_pair_asymmetry:
     status: derived
     module: modules/scope.py
@@ -191,12 +205,27 @@ observables:
     module: modules/scope.py
     note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
       mu(t) left to be determined; no distance law or expansion history is printed'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/scope.py
     note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
       mu(t) left to be determined; no distance law or expansion history is printed'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
+      mu(t) left to be determined; no distance law or expansion history is printed'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
+      mu(t) left to be determined; no distance law or expansion history is printed'
+  cosmo.surface_brightness_matched_pairs:
     status: derived
     module: modules/scope.py
     note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
@@ -428,6 +457,11 @@ observables:
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   photon.pair_peaks:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  proton.decay_signal_events:
     status: derived
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

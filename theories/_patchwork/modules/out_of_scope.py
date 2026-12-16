@@ -76,6 +76,8 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'gravity.yukawa_strength':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'gw.dispersion_amplitude':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'hadron.glueball_mass':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'hadron.multiplet_mass':
