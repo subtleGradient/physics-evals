@@ -11,6 +11,7 @@ era: einstein
 era_note: de Broglie's matter wave (1924) and the superposition of amplitudes; the data are the first two-slit experiment with slits closed one at a time (2013).
 counts: false
 counts_note: >
+  Targets read from figures by script; not measurements with published errors.
   The paper prints no fringe spacing and no width.  The target was read off the bitmaps of its Fig. 2 by a
   script in data/quantum-lab/, and the error is the spread between reasonable ways of reading a saturated
   false-colour image.  A figure reading with our own error is shown and not summed.

@@ -10,6 +10,7 @@ era: einstein
 era_note: de Broglie's relation lambda = h/(m v), 1924; the data are its test on molecules of 58 and 114 atoms (2012).
 counts: false
 counts_note: >
+  Targets read from figures by script; not measurements with published errors.
   The paper prints no positions of the diffraction orders.  The targets were read off its Fig. 4c and 4d by a
   script in data/quantum-lab/, the speed off the axis of Fig. 4a/b, and the errors are ours.  A figure reading
   is shown and not summed.

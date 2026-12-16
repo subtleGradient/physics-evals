@@ -10,4 +10,6 @@
 
 **Who is favoured by its existing.** Quantised atomic levels with Bohr's frequency condition. A classical atom can take any energy and a heavy one takes almost none elastically, so there is no periodic structure to measure; the row `classical-particle` declines the question and says why, which is recorded as out of scope and not as a pass.
 
+**Probes.** With one case the eval cannot be probed properly: the jitter of the one input and four off-grid wave-lengths show only that a theory has a formula in the wave-length, not that the formula is right anywhere else. `./pe scan` looks for the scored number in a theory's files instead, and a match is read by a person.
+
 **Weaknesses.** One case, one vapour (the two modern papers in the upload, physics/0106029 and physics/0402012, discuss the tube and a low-energy resonance and print no spacing with an error). The resonance wave-length is an input, so the eval tests E = hc/λ and the existence of a threshold and not the level structure of mercury. A slow growth of the spacing with order in modern tubes (from memory, unchecked; not in the upload) would be inside the 1914 error.
