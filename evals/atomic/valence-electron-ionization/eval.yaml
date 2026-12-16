@@ -1,0 +1,81 @@
+id: atomic/valence-electron-ionization
+title: "Ionization energies of atoms and ions with one electron outside closed subshells: Li I, Be II, B III, C IV, B I, C II (NIST ASD, measured)"
+question: >
+  Lithium and the ions Be+, B2+, C3+ have two electrons close to the nucleus and a third in a 2s level; boron
+  and C+ have four inner electrons (1s2 2s2) and a fifth in a 2p level.  How much energy removes the outer
+  electron and leaves the closed subshells behind?  Complete screening by the inner electrons would give
+  hydrogen's 3.4 eV for lithium; the measured value is 5.39 eV.
+observable: atom.valence_term_value
+year: 2024
+sectors: [quantum]
+inputs:
+  nuclear_charge: charge of the nucleus in units of e (3 to 6)
+  nuclear_mass_u: mass of the bare nucleus, u (7Li, 9Be, 11B, 12C)
+  core_electrons: "number of electrons in closed subshells: 2 (1s2) or 4 (1s2 2s2)"
+  n: principal quantum number of the outer electron (2)
+  l: orbital angular momentum of the outer electron (0 for the 2s cases, 1 for the 2p cases)
+  j: total angular momentum of the level (1/2)
+outputs:
+  term_value_ev:
+    unit: eV
+    meaning: energy to remove the outer electron from the level, leaving the ion in its ground level
+    prior: {kind: loguniform, lo: 0.001, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Six numbers with the database's uncertainties (2e-8 eV for lithium to 2e-4 eV for C IV).  Same output and
+    prior as atomic/sodium-term-values.  No calculation on the board reaches these errors; closeness ranks.
+holdout_fraction: 0.0
+split_note: six numbers; nothing is held out and no row fits anything to them
+selected_for: [bohr]
+known_when_added: >
+  That complete screening fails for a 2s electron (3.4 against 5.39 eV in lithium) was known.  The status quo's
+  module was written for sodium before this eval existed and was not changed for it beyond allowing a core of
+  four electrons; its answers here were not known when the eval was written.
+probes:
+  jitter: {inputs: [nuclear_charge, nuclear_mass_u], rel: 0.001, cases: 4}
+probes_note: Three questions are asked and not scored (the 3s and 2p levels of lithium, and Z = 7 with three electrons).
+data:
+  - path: data/nist-asd/ionization/H-C_ionization_energies_eV.csv
+    sha256: f1a49308b9fd4f0d59e822041102930098f06fc04ca9ae1492d2a9e229c59983
+    source: NIST Atomic Spectra Database ver. 5.12, Ground States and Ionization Energies, H to C (retrieved 2026-12-15); see data/nist-asd/PROVENANCE.md
+    cite: "Kramida, Ralchenko, Reader and NIST ASD Team (2024), doi:10.18434/T4W30F"
+  - path: data/nist-asd/ionization/H-C_total_binding_energies_eV.csv
+    sha256: 4f4209a5f941cc971c17b4bb67e30700d1da19b15b1f106cedf61d95f9427d94
+    source: same query, total electronic binding energies (used only to turn atomic masses into nuclear masses)
+    cite: NIST ASD ver. 5.12
+  - path: data/codata-2022/codata_allascii.txt
+    sha256: 77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67
+    source: https://physics.nist.gov/cuu/Constants/Table/allascii.txt (electron mass in u, energy equivalent of u)
+    cite: "Mohr, Newell, Taylor and Tiesinga, Rev. Mod. Phys. 97, 025002 (2025)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic masses of 7Li, 9Be, 11B, 12C)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (read by the shared nucleus helper; the radii are not used here)
+    cite: "Angeli and Marinova, At. Data Nucl. Data Tables 99, 69 (2013)"
+theory_laden:
+  - "What counts as measured.  The six rows carry no bracket or parenthesis in the database (the reading of those
+    flags is in data/nist-asd/PROVENANCE.md).  An ionization energy is not observed directly: it is the limit of
+    a series of levels, found by fitting a quantum-defect formula to the series and extrapolating.  The references
+    behind the six values (codes L12261, L12158, L12547, L11667, L12312, L22145) are not resolved to papers in
+    any file on this machine."
+  - "Error model: the database's uncertainty of each value, taken as independent.  Fixed before any theory was run."
+  - "Isotopes.  The level tables of the same elements in the same database refer to 7Li, 9Be, 11B and 12C
+    (data/nist-asd/NOTES.md, which speaks of the helium-like ions); that the ionization energies of the neutral
+    atoms and of these ions refer to the same isotopes is assumed.  The difference between isotopes is a few
+    parts in 100,000 of m/M and far below any residual on the board."
+  - "Labels.  'One electron outside closed subshells' is the shell picture.  For the 2p cases the closed 2s2
+    subshell is a poor core: 2s and 2p lie close together, and the true ground state contains a good deal of
+    2p2 in place of 2s2.  A theory is asked for the energy, whatever it makes of the label."
+  - "The year is that of the database version (2024), as for atomic/helium-ionization; the underlying
+    measurements are older."
+  - "Who is favoured by this eval existing: theories with shells and incomplete screening.  It was added to see
+    whether the calculation written for sodium carries over to other atoms with nothing changed."
+status_quo_note: >
+  The same Hartree-Fock calculation as for sodium, with the core 1s2 or 1s2 2s2 solved for each nuclear charge and
+  the outer electron in its field.  What it leaves out is the correlation of the outer electron with the core;
+  for the 2p cases that includes the near-degeneracy of 2s and 2p, which a single determinant cannot describe.
