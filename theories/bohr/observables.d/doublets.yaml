@@ -1,0 +1,10 @@
+# The doublets of sodium (evals/atomic/sodium-doublets).  Owner: pk-atomic2b.  Additive; no parameters.
+observables:
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/doublets.py
+    from: [one energy per orbit, "no spin, no relativity"]
+    note: >
+      zero for every term, as for the fine structure of hydrogen on this row.  The doublets of the alkalis were known in
+      1913 and the theory did not address them; the zero is what its formula gives, not a statement Bohr printed.
+    stated: false

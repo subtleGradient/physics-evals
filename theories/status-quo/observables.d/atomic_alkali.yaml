@@ -19,3 +19,12 @@ observables:
       of the valence electron with the core (its polarization of the core), which is the whole of the 4 % missing at 3s;
       mass-velocity and Darwin shifts; the exchange and core-polarization parts of the spin-orbit interaction; the size of
       the nucleus.  No uncertainty is returned, because the approximation offers no estimate of what it leaves out.
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/atomic_alkali.py
+    from:
+      - "the same Hartree-Fock field as atom.valence_term_value"
+      - "spin-orbit interaction to first order: E(j = l + 1/2) - E(j = l - 1/2) = (l + 1/2) (alpha^2/2) <(Z - Q(r))/r^3>"
+    note: >
+      Always positive.  Known to be incomplete: the exchange part of the spin-orbit interaction and the polarization of
+      the core are left out, and with them the inverted order of the d doublets of sodium.  No uncertainty is returned.

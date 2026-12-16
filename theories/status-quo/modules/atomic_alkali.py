@@ -280,3 +280,13 @@ def hartree_ev(inputs, ctx):
 @observable("atom.valence_term_value")
 def valence_term_value(inputs, ctx):
     return {"term_value_ev": -level_energy_hartree(inputs, ctx) * hartree_ev(inputs, ctx)}
+
+
+@observable("atom.fine_structure_interval")
+def fine_structure_interval(inputs, ctx):
+    l = round(inputs["l"])
+    if l < 1:
+        raise Abstain("an s term has one level")
+    upper = level_energy_hartree({**inputs, "j": l + 0.5}, ctx)
+    lower = level_energy_hartree({**inputs, "j": l - 0.5}, ctx)
+    return {"interval_ev": (upper - lower) * hartree_ev(inputs, ctx)}
