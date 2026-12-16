@@ -21,27 +21,28 @@ sectors. It has nothing on the board that is its own and passes firmly:
 - Its primordial tilt is Starobinsky's.
 - Its galaxy law is MOND's interpolating function (the one McGaugh, Lelli and Schombert fitted to
   SPARC) with a₀ tied to Λ. These are the only cells that are nobody else's, and none of them is a
-  firm pass: the two counted ones are marginal (one of them in-sample), and on later lensing data the
-  zero point is 14 to 15% low.
+  firm pass: the three counted ones are marginal (one of them in-sample), on later lensing data the
+  zero point is 14 to 15% low, and on distant discs the row's own pre-stated rule contradicts it
+  (Known failures, item 3).
 - It is a **local classical field theory**. It answers the Bell and GHZ tests with the local bounds and
   **fails** all four counted ones.
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
-  matter are **out of scope**: 51 of the 89 counted evals of this session's board.
+  matter are **out of scope**: 51 of the 90 counted evals of this session's board.
 
 **The three numbers a reader needs** (last run of this row alone, with probes, 2026-12-16 UTC,
 `./pe run -t fluid4d --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
-`results/fluid4d/`; 89 counted evals on the board at that moment, 38 answered):
+`results/fluid4d/`; 90 counted evals on the board at the last run, 39 answered):
 
 | | |
 |---|---|
 | firm passes that are the model's own and that the status quo lacks | **0** |
 | firm passes identical to someone else's answer | **30** (27 run from the status quo's code; Fizeau's drag is the status quo's calculation written again and declared so; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
-| consequences of the model's own postulates that fail | **4** counted (three Bell tests and the GHZ test); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION); not scored: the tie a₀(Λ) run from galaxies to cosmology (Known failures, item 4) |
+| consequences of the model's own postulates that fail | **4** counted (three Bell tests and the GHZ test); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION); by the row's own rule, written before the data were scored: the speeds of distant discs at z < 1.2 (Known failures, item 3; the eval cell itself reads a marginal PASS); not scored: the tie a₀(Λ) run from galaxies to cosmology (item 4) |
 
 Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
 answered with imported postulates or borrowed fits are dark; one shown cell of its own went from a
 marginal PASS to TENSION when the last run-time fit was removed; four counted FAILs are new and are
-its own. Description length 117,775 bits (0.4: 126,460); 63% of the code it runs is imported.
+its own. Description length 117,871 bits (0.4: 126,460); 63% of the code it runs is imported.
 
 ## Lineage
 
@@ -118,7 +119,7 @@ textbook results adopted whole, none followed from P1 to P7, and their cells wer
 | P5, P6 | Rotation curves, the radial acceleration relation, the baryonic Tully–Fisher relation and galaxy–galaxy lensing from the visible matter, with no number per galaxy and nothing fitted at run time. Gravitational waves and light are delayed alike by a galaxy. | postulated | `galaxies/*`, `dynamics/gw170817-shapiro-delay` |
 | P5, P6 | Conservation bounds the law: a halo is gathered from its surroundings, so r_h Σ n v_f² ≤ (3/8π) Ω_d H₀² = 140 (km/s)²/Mpc². | derived from P5 given P6 ([derivations/07](derivations/07_one_dark_component.py)) | none: no velocity function of galaxies on this machine |
 | P6 | a₀ is made of Λ and is the same at every redshift, and ν(y) ≥ y^(−1/2): no disc's largest circular speed is below (G M_bar a₀)^(1/4) with today's a₀. | derived from P6 ([derivations/08](derivations/08_high_redshift_bound.py)) | none scored. Checked on the 135 KMOS3D discs at z = 0.6 to 2.5 that are on this machine (a table not read by the script that made the choice of Λ, but known in this repository since the first session, when the sign of its evolution was seen): 5 below the bound, none by more than twice the mass error. The other candidate tie, a₀ = cH(z)/2π, has 21 of 46 below at z > 1.9, 11 by more than twice the mass error. Speed errors are not in the table. A bound that is met confirms little. |
-| P6 | With its size, a distant disc's largest circular speed is a prediction: a thin exponential disc of the visible mass, Freeman's curve, times √ν with today's a₀. | derived from P6 ([derivations/11](derivations/11_kmos3d_speeds_from_sizes.py)) | none scored. Checked on the 114 KMOS3D discs that match the survey's size catalogue one to one, by a rule committed before the first run (a law is contradicted if the mean of log₁₀(v_obs/v_pred) exceeds 0.075 dex in either redshift bin): +0.070 ± 0.012 at z < 1.2, −0.037 ± 0.017 at z > 1.9: **not contradicted, marginally (by 0.005 dex; the verdict flips if the allowance is 10% smaller).** Visible matter alone: +0.164, +0.001: contradicted. a₀ = cH(z)/2π: +0.027, −0.108: contradicted. The row `mond` (added after the run): +0.058, −0.045: not contradicted either, so the check separates a constant a₀ from one that follows H(z) and not this model from `mond`. **The sharper test is the difference between the bins**, which a common error of the mass scale cannot produce: the model is off by 0.107 ± 0.021 dex (five times its error), `mond` by 0.103, visible matter alone by 0.163. Every law with a constant scale shows the trend, so either the data carry it (gas masses from scaling relations, sizes at different rest wavelengths, the pressure-support correction) or no law with a constant a₀ survives; this table cannot tell which. A thick disc would raise every offset by a few per cent and take the first bin across the allowance. One check, marginal, not blind, not scored, with an unexplained trend the size of the allowance: it is not a passed out-of-sample test. |
+| P6 | With its size, a distant disc's largest circular speed is a prediction: a thin exponential disc of the visible mass, Freeman's curve, times √ν with today's a₀. | derived from P6 ([derivations/11](derivations/11_kmos3d_speeds_from_sizes.py)) | none scored. Checked on the 114 KMOS3D discs that match the survey's size catalogue one to one, by a rule committed before the first run (a law is contradicted if the mean of log₁₀(v_obs/v_pred) exceeds 0.075 dex in either redshift bin): +0.070 ± 0.012 at z < 1.2, −0.037 ± 0.017 at z > 1.9: **not contradicted, marginally (by 0.005 dex; the verdict flips if the allowance is 10% smaller).** Visible matter alone: +0.164, +0.001: contradicted. a₀ = cH(z)/2π: +0.027, −0.108: contradicted. The row `mond` (added after the run): +0.058, −0.045: not contradicted either, so the check separates a constant a₀ from one that follows H(z) and not this model from `mond`. **The sharper test is the difference between the bins**, which a common error of the mass scale cannot produce: the model is off by 0.107 ± 0.021 dex (five times its error), `mond` by 0.103, visible matter alone by 0.163. Every law with a constant scale shows the trend, so either the data carry it (gas masses from scaling relations, sizes at different rest wavelengths, the pressure-support correction) or no law with a constant a₀ survives; this table cannot tell which. A thick disc would raise every offset by a few per cent and take the first bin across the allowance. That was with an infinitely thin disc, the rule as committed. **With the thickness the survey assumed when it derived the speeds** (the eval `galaxies/kmos3d-peak-speed`, built afterwards by another helper with its own error model; 116 discs) the same rule gives +0.100 at z < 1.2 and −0.011 at z > 1.9: **contradicted at z < 1.2**, +0.100 against 0.075. The second is the consistent comparison. `mond`: +0.089, contradicted too. The status quo's halo recipe: +0.067, −0.047, the only row of the six tried that the rule does not contradict. The eval cell: PASS, marginal (χ²/dof 1.88 against a band edge of 2; 5.5σ as scored), on an eval asked for by this row's owner after derivations/11 and flagged selected; the status quo's recipe does better on it (1.43), `mond` 1.69. |
 | P7 | The tilt and the tensor ratio are fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. This is Starobinsky's inflation. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
 | P1–P5, P7 | The model is a local classical field theory: fields with definite values, local equations with an initial-value problem, one cone. With freely chosen settings Bell's theorem applies to it. | derived (Bell's theorem cited) | `quantum/*`: **fails** |
 
@@ -173,7 +174,7 @@ from every published row's. The status column is the manifest's.
 | `light.moving_medium_fringe_shift` | `electromagnetism/fizeau-drag-1886` | derived | = status quo; its calculation written again here and declared `same_physics_as` | P2, P4 |
 | `cosmo.distance_modulus`, `cosmo.distance_modulus_absolute`, `cosmo.bao`, `cosmo.bao_absolute`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | = status quo (flat ΛCDM), borrowed | P1–P3, P5 |
 | `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | = `starobinsky-inflation`; this directory's code | P7 |
-| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*` | postulated; the law was fitted to SPARC by its authors | **own** (MOND's function with a₀ from Λ) | P5, P6 |
+| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*`, among them `galaxies/kmos3d-peak-speed` (through `galaxy.tully_fisher`, unchanged) | postulated; the law was fitted to SPARC by its authors | **own** (MOND's function with a₀ from Λ) | P5, P6 |
 | `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | = status quo and every metric theory (the ratio is 1) | P1–P4 |
 | `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation` | `quantum/*` | derived (Bell's theorem cited) | = `local-hidden-variables`, borrowed; **FAIL** | P1–P5, free settings |
 | `photon.delayed_choice_interferometer` | `quantum/delayed-choice-single-photon-2006` | derived | = `semiclassical-radiation`; this directory's code; **FAIL** | P4 |
@@ -272,11 +273,22 @@ from `results/fluid4d/`; numbers for other rows are from their last results on t
    - `galaxies/lensing-btfr`: TENSION, 3.64 (`mond` marginal PASS, 1.75).
    - `galaxies/lensing-circular-velocity`: FAIL, 4.68 (`mond` TENSION, 2.40).
    The zero point is low by 14 to 15% in speed (`mond`: 9 to 10%; numbers of the second review,
-   [review/REPORT-2.md](../../review/REPORT-2.md), not recomputed here). The same deficit shows at
-   redshift 0.6 to 1.2: the KMOS3D discs rotate 0.070 ± 0.012 dex (17%) faster than the law gives
-   from their visible mass and size ([derivations/11](derivations/11_kmos3d_speeds_from_sizes.py);
-   inside that check's allowance by 0.005 dex). At z > 1.9 the sign reverses (−0.037 ± 0.017).
-   Nothing was retuned.
+   [review/REPORT-2.md](../../review/REPORT-2.md), not recomputed here). Nothing was retuned.
+
+   **On distant discs the row's own rule contradicts it.** The rule was written before the numbers
+   ([derivations/11](derivations/11_kmos3d_speeds_from_sizes.py), commit c88a79d): the law is
+   contradicted if the mean of log₁₀(v_obs/v_pred) exceeds 0.075 dex in either redshift bin of the
+   KMOS3D discs. With an infinitely thin disc, the rule as committed: +0.070 and −0.037, not
+   contradicted, by 0.005 dex. With the thickness the survey assumed when it derived the speeds (the
+   eval `galaxies/kmos3d-peak-speed`, built afterwards by another helper): +0.100 ± 0.013 at z < 1.2
+   and −0.011 ± 0.016 at z > 1.9: **contradicted at z < 1.2**; the discs there rotate 26% faster than
+   the law gives from their visible mass and size. The second is the consistent comparison. `mond` is
+   contradicted too (+0.089); the status quo's halo recipe (+0.067, −0.047) is not. The eval cell
+   reads PASS, marginal (χ²/dof 1.88 against a band edge of 2; 5.5σ as scored; flagged selected,
+   because this row's owner asked for the eval after seeing derivations/11), and the status quo's
+   recipe does better on it (1.43). In every row, the status quo's included, the residual differs
+   between the two bins by about 0.11 dex (this row: −0.112 ± 0.021), which a common error of the mass
+   scale cannot make and no law tried explains; it is not evidence for or against the tie.
 4. **The model's one cross-sector consequence fails.** The tie a₀ = c²√(Λ/3)/2π joins a number of
    cosmology to a number of galaxies, and it is the only place where the model's sectors meet in one
    formula. From cosmology to galaxies it gives an a₀ that is 18% below what the SPARC rotation
@@ -286,19 +298,20 @@ from `results/fluid4d/`; numbers for other rows are from their last results on t
    in all ([derivations/07](derivations/07_one_dark_component.py), part e). A relation that loose in
    a₀ cannot predict Λ. No eval scores this; `cosmology/dark-energy-density` is out of scope for
    the row because it fits Ω_m.
-5. **Its own cells are marginal.** The counted ones: `galaxies/kids-lensing-rar` PASS but marginal,
+5. **Its own cells are marginal.** The counted ones: `galaxies/kmos3d-peak-speed` PASS but marginal
+   (item 3); `galaxies/kids-lensing-rar` PASS but marginal,
    χ²/dof 1.54 (`mond` PASS 1.47; the status quo's halo recipe FAIL 4.57, flagged approximate);
    `galaxies/sparc-rotation-curves` PASS but marginal and in-sample, median χ²/n 1.82, TENSION on
    the held-out galaxies (`mond`: the same verdicts, 1.87). Shown: binned acceleration relation PASS
    but marginal, 1.85 (`mond` 0.69); Tully–Fisher PASS 1.20 (`mond` 1.13); the outer curve from the
    inner, with nothing fitted per galaxy since 0.5, TENSION 12.7 (it was a marginal PASS, 6.34, with
    one stellar scale fitted per galaxy; `mond`, which fits one, TENSION 6.26).
-6. **Most of what the model says is another row's answer.** Of its 38 answers on counted evals, 36
-   are identical to the status quo's or a published row's, or run from borrowed code. The other two
+6. **Most of what the model says is another row's answer.** Of its 39 answers on counted evals, 36
+   are identical to the status quo's or a published row's, or run from borrowed code. The other three
    are item 5.
 7. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM background
    (`cosmology/shoes-distance-ladder`: TENSION, χ²/dof 5.94).
-8. **Out of scope, scored zero:** 51 of 89 counted evals: all of `atomic/*`, `nuclear/*`,
+8. **Out of scope, scored zero:** 51 of 90 counted evals: all of `atomic/*`, `nuclear/*`,
    `particle/*`, most of `electromagnetism/*` and `radiation/*`, bulk matter, the white dwarf, Λ
    itself, Cavendish's density. At 0.4 sixteen of these cells were answered with imported postulates or
    borrowed fits: fourteen failed strictly (seven of them counted) and two, not counted, were the
@@ -317,9 +330,9 @@ the end of [docs/KNOBS.md](docs/KNOBS.md). "0.4" is the 0.4 row run on this sess
 | declared parameters (fitted) | 18 (14) | 6 (3: Ω_m, H₀ and the choice of ν) |
 | numbers fitted at run time | one per galaxy on one eval | none |
 | charge bits / parameter bits | 19 / 177.4 | 16 / 55 |
-| description length | 126,460 bits | 117,775 bits (95,714 after the cuts and before the new packs were answered) |
+| description length | 126,460 bits | 117,871 bits (95,714 after the cuts and before the new packs were answered) |
 | imported share of code | 47% | 63% |
-| counted evals answered | 37 of 84 | 38 of 89 (the board grew during the session) |
+| counted evals answered | 37 of 84 | 39 of 90 (the board grew during the session) |
 | firm passes | 26 | 30 |
 | of those, not identical to the status quo's or a published row's answer | 0 | 0 |
 | strict FAILs on counted evals | 7 (atoms, nuclei: imports) | 4 (the Bell and GHZ tests: the model's own consequence) |
@@ -334,8 +347,9 @@ answer with the status quo's or Newton's calculation; none is the model's own. W
 dark component for both sectors, cold and collisionless (the condensate form of P5 was withdrawn
 after the reviewer showed that it contradicted P6; the lensing eval excludes it); a local
 classical field theory on the quantum pack. What was not
-achieved: no knob of P6 was derived, the contradiction of 0.4 became a gap (no dynamics), and the row
-still has no firm pass of its own.
+achieved: no knob of P6 was derived, the contradiction of 0.4 became a gap (no dynamics), the first
+look at the tie on distant discs contradicts it by the row's own rule, and the row still has no firm
+pass of its own.
 
 **0.4 (2026-12-15).** Atoms by three textbook postulates (Dirac, Bethe–Welton, Hylleraas), nuclei by
 the borrowed liquid drop; unified closeness 63% → 77%, no new firm pass, knob bits 76 → 220. After an

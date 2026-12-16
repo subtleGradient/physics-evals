@@ -27,10 +27,10 @@ larger, on a counted eval.
 | declared parameters | 18, of which 14 fitted | 6, of which 3 fitted (Ω_m, H₀, and the word that names ν) |
 | numbers fitted at run time | one per galaxy on one eval | none |
 | parameter bits / charge bits / literal bits | 177.4 / 19 / 23.3 | 55 / 16 / 6.6 |
-| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,775 bits: own 23,768, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
+| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,871 bits: own 23,864, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
 | imported share of code | 47% | 63% |
-| counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 38 of 89 (the board grew during the session) |
-| firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | 30: 28 and the same 2; the four new ones are Kepler's third law, the Moon test, aberration and Fizeau's drag |
+| counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 39 of 90 (the board grew during the session) |
+| firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | 30: 28 and the same 2; the four new ones are Kepler's third law, the Moon test, aberration and Fizeau's drag. `galaxies/kmos3d-peak-speed`, the one new cell that is the model's own, is a marginal PASS and is flagged selected |
 | firm passes not identical to the status quo's or a published row's answer | 0 | 0 |
 | strict FAILs on counted evals | 7, all on atoms and nuclei, all imports | 4, the Bell and GHZ tests: the model's own consequence, run from `local-hidden-variables`' code |
 
@@ -230,7 +230,27 @@ with a constant scale shows the trend, so either the data carry it (gas masses f
 relations, sizes at different rest wavelengths, the pressure-support correction) or no law with a
 constant a₀ survives; this table cannot tell which. That is what the check shows, more than the 0.005.
 It is not to be quoted as a passed out-of-sample test: one check, marginal, not blind, not scored,
-with an unexplained trend the size of the allowance. The check separates a constant a₀
+with an unexplained trend the size of the allowance.
+
+**What the eval then showed: with the survey's disc, the rule contradicts the tie.** The check above
+used an infinitely thin disc, the rule as committed. Another helper then built
+`galaxies/kmos3d-peak-speed` (868f50a) with its own error model and the disc the survey assumed when
+it derived the speeds (thick, axis ratio 0.25, peak 7.8% below Freeman's), which is the consistent
+choice because the tabulated speed is the peak of that template. Its diagnostics print this file's
+rule on its inputs (116 discs):
+
+| law | z < 1.2 | z > 1.9 | by the rule of c88a79d |
+|---|---|---|---|
+| this model | +0.100 ± 0.013 | −0.011 ± 0.016 | **contradicted** |
+| `mond` | +0.089 | −0.019 | contradicted |
+| visible matter only | +0.186 | +0.026 | contradicted |
+| the status quo's halo recipe | +0.067 | −0.047 | not contradicted |
+
+The eval cell itself: PASS, marginal (χ²/dof 1.88 against a band edge of 2; 5.5σ as scored), flagged
+selected because this row's owner asked for the eval after seeing derivations/11; `mond` 1.69
+(marginal), the status quo's recipe 1.43. The difference between the bins is −0.112 ± 0.021 for this
+row and about the same for every row, the status quo's included: unexplained by every law tried, and
+not evidence for or against the tie. Nothing in the row was changed for or after the eval. The check separates a constant a₀
 from one that follows H(z); it does not separate this model from `mond`, whose fitted a₀ does
 slightly better in the first bin and slightly worse in the second. Its residual changes by 0.107 ± 0.021 dex between the
 bins; the rule did not ask about a trend, and a constant a₀ does not produce one (gas masses from
@@ -326,3 +346,4 @@ the status quo's or a published row's answer**). The last number is the one to w
 | (no knob) the Λ tie as a prediction with sizes, rule committed before the run | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/11, 114 KMOS3D discs: mean log₁₀(v_obs/v_pred) +0.070 ± 0.012 (z < 1.2) and −0.037 ± 0.017 (z > 1.9) against an allowance of 0.075: not contradicted, marginally (by 0.005 dex). Visible matter alone (+0.164) and a₀ = cH(z)/2π (−0.108) are contradicted. The difference between the bins, 0.107 ± 0.021 dex, is the sharper test and is unexplained for every constant-scale law. Not scored; not a passed test. |
 | refactor: the three modules that only borrow general relativity's code are one (`modules/relativity.py`) | 117,775 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | no cell changes; 32 bits. |
 | (no knob) the natural alternative to the chosen function, an isothermal halo: tried by a rule committed first, and it fails | 117,775 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/12: χ²/dof 17.3 on the SPARC dev split against 4.74. The function of P6 stays a choice (12 bits). |
+| (no knob) first out-of-sample look at the tie with sizes: contradicted by the row's own rule with the survey's disc | 117,871 | 6 (3) | 16 | 39 of 90 | 30 (28 / 2 / **0**) | 4 | `galaxies/kmos3d-peak-speed` (another helper's eval, asked for by this row's owner): marginal PASS, χ²/dof 1.88, flagged selected; `mond` 1.69, status quo 1.43. The rule of c88a79d on the eval's thick-disc inputs: +0.100 at z < 1.2 against 0.075: contradicted (thin disc, as committed: +0.070, not contradicted by 0.005). Nothing was changed for or after the eval. The bits on the tie stay charged. |

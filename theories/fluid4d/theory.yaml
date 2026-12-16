@@ -43,16 +43,14 @@ claims:
       speed of galaxies (derivations/07).  MOND has no such budget and a halo model has its own profile.
       Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
     - >
-      a0 is made of Lambda and does not change with redshift: a distant disc's speed follows from its
-      visible mass and size with today's a0.  Checked twice on the KMOS3D discs (z = 0.6 to 2.5) that are
-      on this machine, neither check blind or scored.  As a bound without sizes (derivations/08): met.
-      As a prediction with sizes, by a rule committed before the run (derivations/11; 114 discs): mean
-      log10(v_obs/v_pred) = +0.070 +- 0.012 at z < 1.2 and -0.037 +- 0.017 at z > 1.9 against an
-      allowance of 0.075: not contradicted, marginally (by 0.005 dex in one bin), where visible matter alone
-      (+0.164) and a0 = c H(z)/2 pi (-0.108 at z > 1.9) are.  The sharper test is the difference between
-      the bins, 0.107 +- 0.021 dex, which no law with a constant a0 explains (mond: 0.103); the table
-      cannot tell whether the data carry it.  Not a passed test.  Decided by rotation curves that reach
-      the flat part at z > 1, with measured gas masses, scored as an eval.
+      a0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at
+      z > 1 sits at (G M_bar a0)^(1/4) with today's a0.  The flat part is untested.  The peak speeds of the
+      KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them
+      (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43), and the rule this row wrote
+      before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the
+      survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is
+      the consistent comparison.  Decided further by rotation curves that reach the flat part at z > 1,
+      with measured gas masses.
     - >
       In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1
       to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07).  Decided by mass
