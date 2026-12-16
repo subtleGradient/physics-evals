@@ -61,6 +61,8 @@ which gaseous ions and electrolytic ions carry different units of charge.
   counting errors), or the printed values were rounded or selected. With 3.6 % the verdicts are the same.
 - The input is the second edition's "2.8896 × 10¹⁴"; the first edition (1917, scan on this machine) prints
   "2.896 × 10¹⁴" in the same sentence. The two differ by 0.2 %, a tenth of the error used.
+- `thermal/hist-ion-diffusion-charge` tests the same relation (drift over diffusion is charge over kT) on
+  gaseous ions; the two are not independent confirmations of two laws.
 - Second-hand: Millikan's table of Fletcher's results, not Fletcher's paper; the raw displacements are not on
   this machine.
 - The factor 4/π assumes Gaussian displacements, and "per elementary charge" assumes the ladder of charges.

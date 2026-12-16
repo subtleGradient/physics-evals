@@ -34,6 +34,11 @@ independent replicates. Target: the mean of the four gas means. Error: their sta
 
 The eval is counted: the error comes from the replicates printed in the source.
 
+## Results (2026-12-15, first run)
+
+The status quo answers with the input, 1.22 × 10¹⁰, against 1.247 × 10¹⁰ ± 0.079 × 10¹⁰: 0.3 standard
+deviations below, PASS (0.5 if the twenty values were taken as independent). Every other row is out of scope.
+
 ## Who is favoured by its existing
 
 The kinetic theory with atoms of charge, and so the status quo. The author knew the outcome (Thomson prints

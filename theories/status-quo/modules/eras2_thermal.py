@@ -70,3 +70,25 @@ def brownian_charge_per_mol(inputs, ctx):
     if charge <= 0:
         raise Abstain("the electrolytic charge per mol is positive")
     return {"brownian_charge_per_mol_esu": charge}
+
+
+@observable("ions.drift_pressure_over_diffusion")
+def ion_drift_pressure_over_diffusion(inputs, ctx):
+    """Drift against diffusion for a dilute gas of ions (Nernst 1888, Townsend 1899, Einstein 1905).
+
+    In a field X the ions settle to a density n(x) in which diffusion cancels drift: D dn/dx = n u X.  In
+    equilibrium at temperature T the density follows Boltzmann's law, n proportional to exp(e X x / k T), so
+    u / D = e / (k T) for ions of charge e, whatever their size.  The gas itself has P = N k T with N molecules
+    per unit volume, so
+
+        u P / D = N e.
+
+    Ions made in a gas by Roentgen rays carry one elementary charge, and so does the hydrogen ion in
+    electrolysis; N e is therefore the electrolytic charge for as many hydrogen atoms as the unit volume of
+    gas has molecules, which the question supplies.  The answer is the input.  It is the same relation as
+    brownian_charge_per_mol above, for a carrier of molecular size.
+    """
+    charge = inputs["electrolysis_charge_per_cm3_esu"]
+    if charge <= 0:
+        raise Abstain("the electrolytic charge per unit volume is positive")
+    return {"ion_drift_pressure_over_diffusion_esu_cm3": charge}

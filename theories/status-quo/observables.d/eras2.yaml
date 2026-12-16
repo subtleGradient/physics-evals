@@ -28,3 +28,8 @@ observables:
     module: modules/eras2_quantum.py
     from: ["every isolable particle carries a whole number of elementary charges (quarks are confined)", "a body's charge is the sum of its particles' charges"]
     note: every total charge is a whole multiple of the smallest change, e; distance from whole numbers zero
+  ions.drift_pressure_over_diffusion:
+    status: derived
+    module: modules/eras2_thermal.py
+    from: ["Boltzmann distribution of a dilute gas of ions in a field (u / D = e / k T)", "P = N k T", "gaseous ions and the electrolytic hydrogen ion carry one elementary charge"]
+    note: u P / D = N e, the electrolytic charge per unit volume supplied by the question; same relation as brownian.charge_per_mol
