@@ -72,6 +72,15 @@ asymptotic-safety and superfluid-dark-matter. What changed:
   with one row for every eval that has none above it (51 when first run), reading year, sectors, counted and the
   first citation from each `eval.yaml`; `--check` fails when it is stale. It must be rerun when evals are added.
 
+## 5. radiation/alpha-decay-half-lives: two nuclides where two tables disagree
+
+Ran eng-radioactivedecay, status-quo and geiger-nuttall-law on the eval (20:26 PST, no probes) and rescored their
+answers with and without samarium-146 and platinum-190 (`docs/session3/alpha_decay_two_nuclides.py`). ICRP-107 is
+51.5 % above the ENSDF target on samarium-146 (eval error 10.3 %, 4.0 sigma in log10) and 30.8 % above on platinum-190
+(3.2 %, 8.3 sigma). All three rows FAIL with and without the two; closeness moves by 0.3 points at most; both nuclides
+are in the dev split, so no holdout number moves. The README of the eval now has a section with these numbers and
+says that the samarium-146 half-life is reported to be disputed, not verified here. Targets and errors are unchanged.
+
 ## 7. 'energy_budget: not addressed' for strong-phenomenology and thermodynamics
 
 The claims block of a part is hand-written in its `theory.yaml`; the generator does not write it. I added the key to

@@ -43,5 +43,36 @@ both is about 3 × 10⁸ per degree of freedom and is set by the few half-lives 
 it does not rank the two rows. The median χ² per nuclide does (250 against 20 000), and so does
 closeness. The status quo is worse on the holdout (46 %) than on the dev split (58 %).
 
+**Two nuclides on which two evaluated tables disagree (added 2026-12-15, session 3; targets and errors unchanged).**
+The engineering row `eng-radioactivedecay` answers 55 of the 100 nuclides by looking up the ICRP-107 table that
+ships with the `radioactivedecay` package. On two of them that table and this eval's ENSDF targets differ by far more
+than the eval's error (both rows run here at 20:26 PST, no probes; seconds as found in the files, years by
+division by 3.15576 × 10⁷ s):
+
+| nuclide | this eval's target (ENSDF, via IAEA LiveChart) | eval error | ICRP-107 (the row's answer) | difference | in the eval's σ (log₁₀) |
+|---|---|---|---|---|---|
+| samarium-146 | 2.146 × 10¹⁵ s (6.80 × 10⁷ yr) | 10.3 % | 3.250 × 10¹⁵ s (1.030 × 10⁸ yr) | +51.5 % | 4.0 |
+| platinum-190 | 1.568 × 10¹⁹ s (4.97 × 10¹¹ yr) | 3.2 % | 2.051 × 10¹⁹ s (6.50 × 10¹¹ yr) | +30.8 % | 8.3 |
+
+Both tables are evaluations of published measurements, and at most one of them can be right on each nuclide. The
+half-life of samarium-146 is reported to be disputed in the literature; that is not verified here, because no
+source for it is on this machine, and nothing is known here about platinum-190 beyond the two numbers above.
+Which table is right is not decided by this eval. What it means for the eval: the stated errors of these two
+targets (10.3 % and 3.2 %) are the ENSDF evaluator's and may understate what is known.
+
+No verdict depends on the two nuclides. Both are in the dev split, so no holdout number changes. Scored with and
+without them (`docs/session3/alpha_decay_two_nuclides.py`, which rescored the answers in `results/` with the
+harness's own scoring function):
+
+| row | all nuclides: χ²/dof, closeness, verdict | without ¹⁴⁶Sm and ¹⁹⁰Pt |
+|---|---|---|
+| `eng-radioactivedecay` (55 answered, then 53) | 29.07, 59.6 %, FAIL | 28.55, 59.4 %, FAIL |
+| `status-quo` | 3.128 × 10⁸, 54.4 %, FAIL | 3.192 × 10⁸, 54.5 %, FAIL |
+| `geiger-nuttall-law` | 2.648 × 10⁸, 25.7 %, FAIL | 2.702 × 10⁸, 26.0 %, FAIL |
+
+The engineering row's strict failure does not come from these two either: its largest residual, 28 σ, is on
+another nuclide, in the holdout.
+
 **Weaknesses.** Every row fails the strict test, so the eval ranks by closeness only. Q is an input
-measured to a precision that matters. The year is nominal.
+measured to a precision that matters. The year is nominal. Two targets (samarium-146, platinum-190) differ
+from another evaluated table by 4 and 8 of the eval's σ (section above); they are kept as ENSDF gives them.
