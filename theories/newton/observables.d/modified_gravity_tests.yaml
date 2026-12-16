@@ -14,3 +14,8 @@ observables:
     status: derived
     module: modules/modified_gravity_tests.py
     note: "abstains: action at a distance, no gravitational waves"
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["forces add; a uniform external acceleration has no effect on the relative motions (Principia, Corollary VI to the laws of motion; from memory, unchecked)"]
+    note: zero

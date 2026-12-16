@@ -1,4 +1,4 @@
-# galaxies/wide-binaries.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
+# galaxies/wide-binaries and dynamics/solar-system-quadrupole.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
 borrows: {mond: [modules/external_field.py]}
 observables:
   binary.gravity_boost:
@@ -7,3 +7,9 @@ observables:
     borrows: mond
     from: ["the quasi-linear field equation (QUMOND) with the simple interpolating function", "a point mass in a dominant uniform external field, sphere average: nu_e (1 + K_e/3) (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 37, PDF p.35)"]
     note: "about 1.4; Banik et al. print 1.4228 for this function with a0 = 1.2e-10 and an external field of 1.785 a0 (Table 4), which the module reproduces with those inputs (theories/mond/derivations/check_external_field.py)"
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/wide_binaries.py
+    borrows: mond
+    from: ["the quasi-linear field equation (QUMOND) with the simple interpolating function", "Milgrom's expression for the quadrupole, as printed in Hees et al. 2015 (arXiv:1510.01369, Eqs. 10-12), integrated in theories/mond/modules/external_field.py"]
+    note: about 3e-26 s^-2, ten times the measured value

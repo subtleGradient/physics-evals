@@ -1,7 +1,8 @@
 """Answers to the evals built from the test papers of modified gravity and extra dimensions
-(gravity/inverse-square-short-range, dynamics/graviton-mass-bound, galaxies/wide-binaries).
+(gravity/inverse-square-short-range, dynamics/graviton-mass-bound, galaxies/wide-binaries,
+dynamics/solar-system-quadrupole).
 
-All three are the statement that general relativity has one massless spin-2 field and nothing else
+All four are the statement that general relativity has one massless spin-2 field and nothing else
 that acts between neutral bodies over laboratory or stellar distances.  No parameter, no constant.
 """
 from pe_theory import observable
@@ -31,3 +32,12 @@ def gravity_boost(inputs, ctx):
     correction that both analyses model.  The smooth dark matter of the halo inside the orbit is a
     negligible mass.  The attraction is G M / r^2: one, whatever the external field."""
     return {"gravity_boost": 1.0}
+
+
+@observable("orbit.external_field_quadrupole")
+def external_field_quadrupole(inputs, ctx):
+    """The weak field is linear: a uniform external acceleration is removed by going to the freely
+    falling frame and leaves no distortion of the Sun's own field.  What remains is the Newtonian tide
+    of the Galaxy, of order g_e divided by the distance to its centre (1e-30 s^-2), which is not an
+    anomalous term and is three thousand times below the measurement error.  Zero."""
+    return {"quadrupole_s2": 0.0}

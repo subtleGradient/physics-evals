@@ -1,5 +1,5 @@
 # Answers to the evals built from the test papers of modified gravity and extra dimensions
-# (gravity/inverse-square-short-range, dynamics/graviton-mass-bound, galaxies/wide-binaries).
+# (gravity/inverse-square-short-range, dynamics/graviton-mass-bound, galaxies/wide-binaries, dynamics/solar-system-quadrupole).
 # Owner: th-gravity.  No parameters, no constants.
 observables:
   gravity.inverse_square_deviation_range:
@@ -17,3 +17,8 @@ observables:
     module: modules/modified_gravity_tests.py
     from: ["Newtonian limit of general relativity, linear in its sources: a uniform external field does not change the mutual attraction"]
     note: one; cold dark matter adds a negligible mass inside a stellar binary
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["linear weak field and the equivalence principle: a uniform external acceleration has no effect on internal dynamics"]
+    note: zero; the Newtonian tide of the Galaxy is of order 1e-30 s^-2 and is not an anomalous term

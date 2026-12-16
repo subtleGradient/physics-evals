@@ -81,6 +81,12 @@ observables:
     module: modules/galaxies.py
     borrows: mond
     from: ["the scalar's quasi-static equation is of the aquadratic-Lagrangian type, div[(dJ/dY) grad phi] = 4 pi G rho (arXiv:2007.00082 Eq. 2 and the text after it, PDF p.1-2)", "a point mass in a dominant uniform external field (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 38)", "interpolating function of theories/mond, applied to the total potential (the paper's two-potential split Phi = Phi-hat + phi is not followed)"]
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/galaxies.py
+    borrows: mond
+    from: ["the scalar's aquadratic quasi-static equation (arXiv:2007.00082 Eq. 2)", "Milgrom's quasi-linear expression for the quadrupole (Hees et al. 2015, arXiv:1510.01369, Eqs. 10-12; theories/mond/modules/external_field.py)", "interpolating function of theories/mond (the paper leaves J free)"]
+    note: "about 3e-26 s^-2, ten times the measured value.  The paper's screening or tracking of the scalar at large gradients (PDF p.2) is a choice of J that would reduce it; with the borrowed function it fails."
   orbit.perihelion_advance:
     status: derived
     module: modules/general_relativity.py

@@ -5,3 +5,12 @@ aqual   simple    printed 1.4056  computed 1.4056
 aqual   mls       printed 1.3508  computed 1.3508
 aqual   standard  printed 1.0661  computed 1.0662
 largest difference 6.0e-05
+q_nuhat1 printed  0.095 0.130 0.160 0.190 0.220 0.250 0.280 0.300 0.330
+q_nuhat1 computed 0.095 0.127 0.159 0.191 0.221 0.250 0.277 0.303 0.327
+q_nu2 printed  0.088 0.100 0.110 0.120 0.120 0.120 0.120 0.120 0.120
+q_nu2 computed 0.088 0.103 0.113 0.119 0.122 0.124 0.124 0.124 0.122
+q_nubar2 printed  0.120 0.180 0.200 0.150 0.100 0.070 0.048 0.034 0.025
+q_nubar2 computed 0.118 0.176 0.199 0.149 0.103 0.070 0.048 0.034 0.025
+largest relative difference in q 3.4e-02 (the table has two digits)
+Table 2, nu-hat_1, g_e = 1.9e-10: -q printed 0.131 computed 0.132; Q2 printed 31e-27 computed 30.9e-27
+Table 2, nu-hat_1, g_e = 2.4e-10: -q printed 0.175 computed 0.175; Q2 printed 41e-27 computed 41.0e-27

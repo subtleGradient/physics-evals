@@ -1,4 +1,4 @@
-# galaxies/wide-binaries.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
+# galaxies/wide-binaries and dynamics/solar-system-quadrupole.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
 observables:
   binary.gravity_boost:
     status: postulated
@@ -6,3 +6,9 @@ observables:
     borrows: mond
     from: ["quasi-static scalar equation of AQUAL type (Bekenstein 2004, arXiv:astro-ph/0403694, Sect. IV)", "a point mass in a dominant uniform external field: atan(sqrt L_e)/(mu_e sqrt L_e) (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 38, PDF p.35)", "interpolating function of theories/mond (the source leaves F free)"]
     note: postulated because the function is borrowed; the Newtonian potential's own rescaling by the scalar coupling is absorbed in the measured G
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/wide_binaries.py
+    borrows: mond
+    from: ["quasi-static scalar equation of AQUAL type (Bekenstein 2004, arXiv:astro-ph/0403694, Sect. IV)", "Milgrom's quasi-linear expression for the quadrupole (Hees et al. 2015, arXiv:1510.01369, Eqs. 10-12), which slightly underestimates the aquadratic value (same paper, PDF p.7)", "interpolating function of theories/mond (the source leaves F free)"]
+    note: about 3e-26 s^-2; with a sharper function the theory would pass, and the source does not fix the function

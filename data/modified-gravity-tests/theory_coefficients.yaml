@@ -71,3 +71,14 @@ banik2024_table4:
     eta_qumond_standard: {value: 1.0726, digits: "1.0726", printed: "1.0726", page: 35}
     eta_aqual_standard: {value: 1.0661, digits: "1.0661", printed: "1.0661", page: 35}
     external_field_in_a0: {value: 1.785, digits: "1.785", printed: "which implies that ge = 1.785 a0", page: 12}
+
+hees2015_tables:
+  pdf: 02a_arxiv-modified-gravity-dark-sector/mond-aqual/crit__1510.01369.pdf
+  cite: "A. Hees et al., arXiv:1510.01369v1, Table B1 (q for a grid of eta = g_e/a0; the table prints the magnitude) and Table 2"
+  what: "used by theories/mond/derivations/check_external_field.py to check the quadrupole integral; not read by any theory at run time.  Each value is a list: the row as printed, for eta = 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3"
+  numbers:
+    q_nuhat1: {value: [9.5e-2, 1.3e-1, 1.6e-1, 1.9e-1, 2.2e-1, 2.5e-1, 2.8e-1, 3.0e-1, 3.3e-1], printed: "ν̂1 9.5 × 10−2 1.3 × 10−1 1.6 × 10−1 1.9 × 10−1 2.2 × 10−1 2.5 × 10−1 2.8 × 10−1 3. × 10−1 3.3 × 10−1", page: 13, note: "nu-hat_alpha(y) = [1 - exp(-y^(alpha/2))]^(-1/alpha), Eq. (5d): alpha = 1 is the function of theories/mond"}
+    q_nu2: {value: [8.8e-2, 1.0e-1, 1.1e-1, 1.2e-1, 1.2e-1, 1.2e-1, 1.2e-1, 1.2e-1, 1.2e-1], printed: "ν2 8.8 × 10−2 1. × 10−1 1.1 × 10−1 1.2 × 10−1 1.2 × 10−1 1.2 × 10−1 1.2 × 10−1 1.2 × 10−1 1.2 × 10−1", page: 13, note: "nu_alpha(y) = [(1 + sqrt(1 + 4 y^-alpha))/2]^(1/alpha), Eq. (5a): alpha = 2 is the 'standard' function"}
+    q_nubar2: {value: [1.2e-1, 1.8e-1, 2.0e-1, 1.5e-1, 1.0e-1, 7.0e-2, 4.8e-2, 3.4e-2, 2.5e-2], printed: "ν̄2 1.2 × 10−1 1.8 × 10−1 2. × 10−1 1.5 × 10−1 1. × 10−1 7. × 10−2 4.8 × 10−2 3.4 × 10−2 2.5 × 10−2", page: 13, note: "nu-bar_alpha(y) = (1 - exp(-y^alpha))^(-1/(2 alpha)) + (1 - 1/(2 alpha)) exp(-y^alpha), Eq. (5c)"}
+    table2_nuhat1_row: {value: [1.48, 2.15, 1.30, 13.1, 31.0, 1.60, 17.5, 41.0], printed: "ν̂1 1.48 2.15 1.30 13.1 31.", page: 8, note: "a0 [1e-10 m/s^2], reduced chi2, eta, -q [1e-2], Q2 [1e-27 s^-2] for g_e = 1.9e-10; then eta, -q, Q2 for 2.4e-10 (the second half of the row is typed from the nu-bar_0.5 row, the same function, where the text is unbroken)"}
+    table2_nubar05_row: {value: [1.48, 2.15, 1.30, 13.1, 31.0, 1.60, 17.5, 41.0], printed: "ν̄0.5 1.48 2.15 1.30 13.1 31. 1.60 17.5 41.", page: 8}

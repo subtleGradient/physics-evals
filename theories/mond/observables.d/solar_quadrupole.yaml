@@ -1,0 +1,7 @@
+# dynamics/solar-system-quadrupole.  Owner: th-gravity (session 3).  Additive: no parameter, no constant.
+observables:
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/solar_quadrupole.py
+    from: ["the quasi-linear field equation (QUMOND), adopted because the algebraic law has no external-field effect of its own", "Milgrom's exact expression for the quadrupole of a point mass in a uniform external field, as printed in Hees et al. 2015 (arXiv:1510.01369, Eqs. 10-12); integrated numerically in modules/external_field.py and checked against that paper's Table B1"]
+    note: about 3e-26 s^-2 with the row's exponential interpolating function, ten times the measured value

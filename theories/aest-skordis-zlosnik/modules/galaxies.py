@@ -17,3 +17,11 @@ external_field = borrow("mond", "modules/external_field.py", only=[])
 def gravity_boost(inputs, ctx):
     ratio = inputs["external_acceleration_m_s2"] / ctx.parameters["a0_m_s2"]
     return {"gravity_boost": external_field.boost_aquadratic(mond.nu, ratio)}
+
+
+@observable("orbit.external_field_quadrupole")
+def external_field_quadrupole(inputs, ctx):
+    """The quadrupolar distortion of the Sun's field by the Galaxy's, with Milgrom's quasi-linear
+    expression (lenient for an aquadratic equation: Hees et al. 2015, arXiv:1510.01369, PDF p.7)."""
+    return {"quadrupole_s2": external_field.quadrupole_s2(mond.nu, inputs["external_acceleration_m_s2"],
+                                                          ctx.parameters["a0_m_s2"], inputs["gm_m3_s2"])}
