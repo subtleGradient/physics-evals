@@ -12,5 +12,8 @@ geometry as in `theories/hertz-electrodynamics` and in the status quo's module; 
 the same coefficient (plus a dispersion term of 3 %, smaller than the error of 1886) from the addition of
 velocities, with no ether. The eval was added knowing that it cannot tell the two apart.
 
+Also `electromagnetism/stellar-aberration-1729` (pk-history's eval): a stationary ether gives arctan(v/c), the
+observed aberration. That pass was known too.
+
 **Would fail.** The stationary ether predicts a second-order ether wind; `theories/ether-rigid` carries that
 prediction on `lorentz/light-speed-isotropy` and fails. This row does not answer that eval.

@@ -23,3 +23,12 @@ def moving_medium_fringe_shift(inputs, ctx):
     return {"fringe_displacement_on_reversal": [
         fringe_shift_on_reversal(length, speed, inputs["refractive_index"], FULL_DRAG, inputs["wavelength_m"], c)
         for length, speed in zip(inputs["column_length_m"], inputs["medium_speed_m_s"])]}
+
+
+@observable("light.annual_aberration")
+def annual_aberration(inputs, ctx):
+    """The ether at the Earth's surface moves with the Earth.  In the frame of the telescope the
+    ether is at rest and light from a star travels straight down the tube: the star is seen where it
+    is, all year.  (Stokes tried to save aberration with an irrotational flow of the ether around the
+    Earth; Hertz's equations have no such flow, and the answer here is zero.)"""
+    return {"aberration_arcsec": 0.0}

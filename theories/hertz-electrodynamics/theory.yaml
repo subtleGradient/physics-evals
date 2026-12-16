@@ -16,6 +16,11 @@ observables:
     module: modules/moving_media.py
     from: ["Maxwell's equations in the rest frame of the medium", "the ether is fully carried along by matter", "Galilean addition of velocities"]
     note: light moves at c/n + w in the laboratory; dragging coefficient 1
+  light.annual_aberration:
+    status: derived
+    module: modules/moving_media.py
+    from: ["the ether at the Earth's surface is fully carried along by the Earth"]
+    note: zero; the classic objection to a fully dragged ether
 claims:
   ftl: unspecified
   dimensions: {space: 3, time: 1}

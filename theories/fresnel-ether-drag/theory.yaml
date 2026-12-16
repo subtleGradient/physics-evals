@@ -17,6 +17,11 @@ observables:
     module: modules/moving_media.py
     from: ["a stationary ether", "ether density in a body proportional to n^2; only the excess over the vacuum density moves with the body (Fresnel 1818)"]
     note: light moves at c/n + w (1 - 1/n^2) in the laboratory; the derivation by conservation of ether is in the module, after Michelson and Morley's own account
+  light.annual_aberration:
+    status: derived
+    module: modules/moving_media.py
+    from: ["a stationary ether through which the Earth moves", "Galilean composition of the light's velocity c with the telescope's velocity v"]
+    note: arctan(v/c); the same number as special relativity's arcsin(v/c) to a part in 10^8
 claims:
   ftl: unspecified
   dimensions: {space: 3, time: 1}

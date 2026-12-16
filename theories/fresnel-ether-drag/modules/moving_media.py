@@ -11,6 +11,8 @@ Light in the body is carried with that velocity:
 
 No dispersion term: the hypothesis does not say which n to take for light whose frequency, in the
 frame of the body, is Doppler-shifted."""
+import math
+
 from pe_theory import observable
 
 
@@ -31,3 +33,14 @@ def moving_medium_fringe_shift(inputs, ctx):
     return {"fringe_displacement_on_reversal": [
         fringe_shift_on_reversal(length, speed, index, coefficient, inputs["wavelength_m"], c)
         for length, speed in zip(inputs["column_length_m"], inputs["medium_speed_m_s"])]}
+
+
+@observable("light.annual_aberration")
+def annual_aberration(inputs, ctx):
+    """The ether is at rest and the Earth moves through it (the partial dragging inside the telescope's
+    glass and air leaves the apparent direction unchanged to first order, which is what the dragging
+    coefficient was invented for).  Light crossing the telescope at speed c while the telescope moves
+    sideways at v is seen inclined by the angle whose tangent is v/c.  For a circular orbit of radius
+    c tau and period T, v/c = 2 pi tau / T."""
+    ratio = 2.0 * math.pi * inputs["light_time_sun_to_earth_s"] / inputs["orbital_period_s"]
+    return {"aberration_arcsec": math.degrees(math.atan(ratio)) * 3600.0}
