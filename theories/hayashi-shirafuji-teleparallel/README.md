@@ -23,7 +23,7 @@ Tegmark, Guth and Cabi worked out for Gravity Probe B
 
 The bias factors are adopted from the paper, not re-derived.  tau = 0 is the case of its Fig. 6.
 Choosing the extremal scheme is forced: in the autoparallel scheme the sigma = 1 theory has no
-Newtonian limit (p.9).
+Newtonian limit (p.10).
 
 ## Lorentz invariance, gravitational waves, entanglement
 

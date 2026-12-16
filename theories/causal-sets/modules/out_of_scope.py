@@ -2,11 +2,17 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.collision_maxima_spacing':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atom.ionization_energy':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'atom.lande_g':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atom.level_energy':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atom.rydberg_frequency':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'atom.valence_term_value':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atomic_beam.magnetic_splitting':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
@@ -17,6 +23,8 @@ REASONS = {
     'bell.correlations':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'blackbody.radiation':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'brownian.avogadro_times_charge':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'cathode_rays.mass_to_charge':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
@@ -39,19 +47,19 @@ REASONS = {
     'contact.charge_sign':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'cosmo.bao':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.bao_absolute':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.cmb_acoustic_scale':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.cmb_temperature':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.distance_modulus':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.distance_modulus_absolute':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.hubble_rate':
-        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, Sec. 3). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cosmo.primordial_spectrum':
         'out of scope: causal set theory has no stated mechanism for the primordial perturbations',
     'decay.lepton_flavour_ratio':
@@ -75,11 +83,11 @@ REASONS = {
     'galaxy.tully_fisher':
         'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies',
     'gas.sound_speed':
-        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'ghz.fourth_correlation':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'gravity.surface_fall_from_orbit':
-        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'hadron.glueball_mass':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'hadron.multiplet_mass':
@@ -121,7 +129,7 @@ REASONS = {
     'orbit.anomalous_acceleration':
         'out of scope: the push on the planets is Lambda c^2 r / 3; Lambda here is a fluctuating quantity of order H^2 whose value in a given realization is not predicted (nine orders of magnitude below the planetary bounds either way)',
     'orbit.distance_from_period':
-        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'particle.mass':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'phase.coexistence_slope':

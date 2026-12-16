@@ -26,7 +26,7 @@ parameters:
     status: postulated
     note: >
       Mao et al. Eq. (113): how far the static metric is from Schwarzschild's.  Set to zero, the case the
-      paper plots in Fig. 6 ("taking tau = 0 and Kerr solution G = -2", p.22); the Shapiro delay bounds it
+      paper plots in Fig. 6 ("taking tau = 0 and Kerr solution G = -2", p.23); the Shapiro delay bounds it
       to 1e-5 (their Table VII), far below anything the gyroscope eval resolves.
 observables:
   gyro.precession:
@@ -47,7 +47,7 @@ claims:
     - name: torsion of spacetime around every mass, carrying all of gravity (curvature is zero)
       share_of_energy_budget: null
   untested_predictions:
-    - "None left: the paper named the decisive measurement (gyroscope precession in Earth orbit, p.22 and Fig. 6) and Gravity Probe B made it."
+    - "None left: the paper named the decisive measurement (gyroscope precession in Earth orbit, p.23 and Fig. 6) and Gravity Probe B made it."
 references:
   - "Y. Mao, M. Tegmark, A. H. Guth and S. Cabi, Constraining torsion with Gravity Probe B, Phys. Rev. D 76, 104029 (2007), arXiv:gr-qc/0608121v4 (~/Uploads/05_arxiv-continuum-analogue-torsion/einstein-cartan-torsion/test__gr-qc_0608121.pdf): Tables III-VI pp.20-21, Eqs. (115), (120), (121), Fig. 6"
   - "K. Hayashi and T. Shirafuji, New general relativity, Phys. Rev. D 19, 3524 (1979) (cited by the paper as [75]; not on this machine)"

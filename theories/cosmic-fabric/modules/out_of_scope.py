@@ -2,11 +2,17 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.collision_maxima_spacing':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atom.ionization_energy':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'atom.lande_g':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atom.level_energy':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atom.rydberg_frequency':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'atom.valence_term_value':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atomic_beam.magnetic_splitting':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
@@ -91,17 +97,17 @@ REASONS = {
     'galaxy.tully_fisher':
         'out of scope: no galaxy dynamics is stated in this paper',
     'gas.sound_speed':
-        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'ghz.fourth_correlation':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'gravity.body_mean_density':
-        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'gravity.constant_drift':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gravity.preferred_frame':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gravity.surface_fall_from_orbit':
-        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'gw.potential_delay':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gyro.precession':
@@ -155,7 +161,7 @@ REASONS = {
     'orbit.anomalous_acceleration':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'orbit.distance_from_period':
-        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'orbit.perihelion_advance':
         'out of scope: the perihelion advance needs the metric to second order in the potential; the paper is restricted to small strains, the analogue of linearized gravity (abstract, Sec. 3.5)',
     'particle.mass':

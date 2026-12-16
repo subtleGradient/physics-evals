@@ -18,7 +18,7 @@ sigma = 1 both factors vanish: the torsion's contribution to the transport of th
 the metric's, and the gyroscope does not precess.
 
 In the paper's other scheme (bodies on autoparallels of the full connection) the sigma = 1 theory
-has no Newtonian limit: "the autoparallel scheme fails totally" (p.9, below Eq. 38).  Not used.
+has no Newtonian limit: "the autoparallel scheme fails totally" (p.10, below Eq. 38).  Not used.
 
 General relativity's two rates are not recomputed here: the Schwarzschild metric and the
 Lense-Thirring rate are those of theories/status-quo (modules/gravity.py), borrowed and declared.

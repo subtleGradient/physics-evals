@@ -2,42 +2,48 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.collision_maxima_spacing':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atom.ionization_energy':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'atom.lande_g':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atom.level_energy':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atom.rydberg_frequency':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'atomic_beam.magnetic_splitting':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'bell.ch_ratio':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'bell.correlation_scan':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'bell.correlations':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'blackbody.radiation':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'brownian.avogadro_times_charge':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'cathode_rays.mass_to_charge':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.muon_pair_asymmetry':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.r_ratio':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.three_jet_energy_sharing':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.three_jet_fraction':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.total_cross_section':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'collider.z_asymmetry_parameter':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'constants.alpha':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'contact.charge_density':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'contact.charge_sign':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'cosmo.bao':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'cosmo.bao_absolute':
@@ -45,6 +51,8 @@ REASONS = {
     'cosmo.cmb_acoustic_scale':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'cosmo.cmb_temperature':
+        "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
+    'cosmo.dark_energy_density':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'cosmo.distance_modulus':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
@@ -55,19 +63,19 @@ REASONS = {
     'cosmo.primordial_spectrum':
         'out of scope: Poplawski (arXiv:1007.0587) argues that the torsion bounce removes the flatness and horizon problems without inflation, but computes no spectrum of perturbations; the theory has no stated tilt',
     'decay.lepton_flavour_ratio':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'decay.leptonic_rate':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'decay.michel_parameters':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'em.force_law_exponent':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'em.light_speed_from_units_ratio':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'em.propagation_delay':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'fluid.sound_speed':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'galaxy.radial_acceleration':
         'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',
     'galaxy.rotation_curve':
@@ -75,85 +83,87 @@ REASONS = {
     'galaxy.tully_fisher':
         'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',
     'gas.sound_speed':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'ghz.fourth_correlation':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'gravity.body_mean_density':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'gravity.surface_fall_from_orbit':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'hadron.glueball_mass':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'hadron.multiplet_mass':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'hadron.trajectory_mass':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'lensing.galaxy_acceleration':
         'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',
     'lensing.mass_ratio':
         'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',
     'lepton.anomalous_magnetic_moment':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'light.annual_aberration':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'light.moving_medium_fringe_shift':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'magnetism.rotation_field':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'neutrino.oscillation_parameters':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nn.np_total_cross_section':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'nucleus.alpha_half_life':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.binding_energy':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.charge_radius':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.excitation_energy':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.mirror_binding_difference':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.neutron_skin':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.separation_energies':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'nucleus.shell_gaps':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'orbit.anomalous_acceleration':
         'out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to the field equations here as in general relativity',
     'orbit.distance_from_period':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
     'particle.mass':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'phase.coexistence_slope':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'photoelectric.stopping_potential_difference':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'photon.compton_edge':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'photon.delayed_choice_interferometer':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'photon.incoherent_cross_section':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'photon.pair_peaks':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'proton.parton_sums':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'qcd.alpha_s_running':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'qcd.colour_factors':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'scattering.scattered_wavelength':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'star.white_dwarf_radius':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'superfluid.vortex_dipole':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'unification.alpha_s':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'viscoelastic.shear_loss_peak':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'xray.k_alpha':
-        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion',
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
 }
 
 

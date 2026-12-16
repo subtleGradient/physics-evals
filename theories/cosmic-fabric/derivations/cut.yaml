@@ -25,6 +25,9 @@ observable_reasons:
     kg/m^3, with the zero-point energy density of free space (p.19) but does not say that this density gravitates or
     drives the expansion
 reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has the
+    Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
   dynamics: >
     out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
     derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated

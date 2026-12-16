@@ -16,7 +16,7 @@ In density parameters, with x = 1 / a0 and flat space (the constraint at z = 0),
 The elastic term is constant at late times (a cosmological constant), vanishes at 1 + z = a0 and
 grows as (1+z)^4 before that: "the behaviour of the elastic potential tracks radiation, curvature
 and cosmological constant" (p.15).  The theory has three numbers: a0, B and the matter density
-(p.19); here they are a0, Omega_m and H0, with B = 16 (1 - Omega_m - Omega_r) H0^2 / (3 c^2 (1 - x^2)^2).
+(p.21); here they are a0, Omega_m and H0, with B = 16 (1 - Omega_m - Omega_r) H0^2 / (3 c^2 (1 - x^2)^2).
 a0 -> infinity is flat Lambda-CDM.
 
 Matter is one pressureless component.  Baryons enter only through the sound speed of the
@@ -84,4 +84,4 @@ def cmb_temperature(inputs, ctx):
 
 @observable("cosmo.primordial_spectrum")
 def primordial_spectrum(inputs, ctx):
-    raise Abstain("out of scope: the paper says the defect gives an initial rapid expansion (p.19) but computes no perturbations")
+    raise Abstain("out of scope: the paper says the defect gives an initial rapid expansion (p.21) but computes no perturbations")

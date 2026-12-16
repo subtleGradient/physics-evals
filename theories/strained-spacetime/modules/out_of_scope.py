@@ -2,20 +2,26 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.collision_maxima_spacing':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.ionization_energy':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'atom.lande_g':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.level_energy':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.rydberg_frequency':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'atom.valence_term_value':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'atomic_beam.magnetic_splitting':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'bell.ch_ratio':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'bell.correlation_scan':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'bell.correlations':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'bh.shadow_diameter':
         'out of scope: only the weak-field limit is worked out (Sec. 6); the strong-field solution with the elastic term is not given',
     'binary.orbital_decay':
@@ -23,63 +29,63 @@ REASONS = {
     'binary.post_keplerian':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'blackbody.radiation':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'brownian.avogadro_times_charge':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'cathode_rays.mass_to_charge':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.muon_pair_asymmetry':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.r_ratio':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.three_jet_energy_sharing':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.three_jet_fraction':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.total_cross_section':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.z_asymmetry_parameter':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'constants.alpha':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'contact.charge_density':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'contact.charge_sign':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'cosmo.dark_energy_density':
         'out of scope: the late-time elastic energy density is set by the bulk modulus B and a0, which are fitted to the cosmology pack; it is an input here, not a prediction',
     'decay.lepton_flavour_ratio':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'decay.leptonic_rate':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'decay.michel_parameters':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'em.force_law_exponent':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'em.light_speed_from_units_ratio':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'em.propagation_delay':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'fluid.sound_speed':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'freefall.self_gravity':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'galaxy.radial_acceleration':
-        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)',
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'galaxy.rotation_curve':
-        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)',
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'galaxy.tully_fisher':
-        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)',
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'gas.sound_speed':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'ghz.fourth_correlation':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'gravity.constant_drift':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'gravity.preferred_frame':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'gravity.surface_fall_from_orbit':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'gw.polarization_content':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term with extra polarizations; the paper does not work out waves',
     'gw.potential_delay':
@@ -89,79 +95,79 @@ REASONS = {
     'gyro.precession':
         'out of scope: only the static, spherically symmetric weak field is worked out (Sec. 6); nothing is stated for a rotating body or for the transport of a spin',
     'hadron.glueball_mass':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'hadron.multiplet_mass':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'hadron.trajectory_mass':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'lensing.galaxy_acceleration':
-        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)',
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'lensing.mass_ratio':
-        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)',
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'lepton.anomalous_magnetic_moment':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'light.annual_aberration':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'light.moving_medium_fringe_shift':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'magnetism.rotation_field':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'neutrino.oscillation_parameters':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nn.np_total_cross_section':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.alpha_half_life':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.binding_energy':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.charge_radius':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.excitation_energy':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.mirror_binding_difference':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.neutron_skin':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.separation_energies':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'nucleus.shell_gaps':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'orbit.anomalous_acceleration':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'orbit.distance_from_period':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'particle.mass':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'phase.coexistence_slope':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'photoelectric.stopping_potential_difference':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'photon.compton_edge':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'photon.delayed_choice_interferometer':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'photon.incoherent_cross_section':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'photon.pair_peaks':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'proton.parton_sums':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'qcd.alpha_s_running':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'qcd.colour_factors':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'scattering.scattered_wavelength':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'star.white_dwarf_radius':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'superfluid.vortex_dipole':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'unification.alpha_s':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'viscoelastic.shear_loss_peak':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'xray.k_alpha':
-        'out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter',
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
 }
 
 

@@ -68,7 +68,7 @@ the measurement that constrains such radiation is missing from the board.
 ## Borrowed
 
 Perihelion, light deflection, Shapiro delay, redshift: "indistinguishable from GR at the Solar
-system" with the fitted B (p.19).  Gyroscopes and black-hole shadows are not borrowed: the paper
+system" with the fitted B (p.21).  Gyroscopes and black-hole shadows are not borrowed: the paper
 treats only the static weak field.
 
 Fit: `python3 theories/strained-spacetime/derivations/fit_cosmology.py`.  Generated files:

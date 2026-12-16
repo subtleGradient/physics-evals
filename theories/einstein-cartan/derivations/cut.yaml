@@ -11,8 +11,12 @@ observable_reasons:
     out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to the field equations here as in
     general relativity
 reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  Where this theory reduces to
+    general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
+    here (the general-relativity row does not borrow it either)
   cosmology: >
     out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23),
     so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions
   galaxies: "out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector"
-default_reason: "out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; it has no quantum theory of matter; spin enters only as a classical source of torsion"
+default_reason: "out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion"

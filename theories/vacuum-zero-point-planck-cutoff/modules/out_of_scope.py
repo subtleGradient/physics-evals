@@ -2,11 +2,17 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
+    'atom.collision_maxima_spacing':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atom.ionization_energy':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'atom.lande_g':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atom.level_energy':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atom.rydberg_frequency':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'atom.valence_term_value':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atomic_beam.magnetic_splitting':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
@@ -23,6 +29,8 @@ REASONS = {
     'binary.post_keplerian':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'blackbody.radiation':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'brownian.avogadro_times_charge':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'cathode_rays.mass_to_charge':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',

@@ -10,7 +10,7 @@ Causal set theory as stated in the three papers of
 | Spacetime is a locally finite partial order; order gives causal structure, number gives volume | Surya 1903.11544 p.1 | not scored (kinematics) |
 | Discreteness does not violate local Lorentz invariance | Surya p.1, p.3 (theorem of Bombelli, Henson and Sorkin) | lorentz pack, borrowed from status-quo: the answers are special relativity's |
 | The continuum approximation of a manifold-like causal set is a spacetime obeying general relativity | a conjecture: the Hauptvermutung has "no complete proof" (Surya p.25) | gravity and dynamics packs, **borrowed** under that assumption |
-| Lambda fluctuates about zero with size 1/sqrt(V), of order H^2 today and at every epoch | Ahmed et al. astro-ph/0209274 Eqs. 1-2, p.3; Zwane et al. 1703.06265 Eq. 2.4, p.3 | `cosmology/dark-energy-density`, the row's one own cell |
+| Lambda fluctuates about zero with size 1/sqrt(V), of order H^2 today and at every epoch | Ahmed et al. astro-ph/0209274 Eqs. 1-2, p.3; Zwane et al. 1703.06265 Eq. 2.4 (printed p.3, PDF p.4) | `cosmology/dark-energy-density`, the row's one own cell |
 
 ## The one own cell
 
@@ -55,6 +55,6 @@ printed order-of-magnitude relation and not the simulation.
 ## Out of scope
 
 The rest of the cosmology pack: a history of Lambda exists only per realization, and the authors fit
-realizations with the random seed as a parameter (Zwane et al. Sec. 3).  Atoms, nuclei, particles.
+realizations with the random seed as a parameter (Zwane et al., PDF p.8).  Atoms, nuclei, particles.
 
 Generated files: `python3 theories/causal-sets/derivations/sync.py`.

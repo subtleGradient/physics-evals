@@ -18,8 +18,11 @@ observable_reasons:
     out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like
     a mass term with extra polarizations; the paper does not work out waves
 reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has the
+    Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
   dynamics: >
     out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like
     a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries
-  galaxies: "out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.19)"
-default_reason: "out of scope: a classical theory of space-time as an elastic continuum; it has no quantum theory of matter"
+  galaxies: "out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)"
+default_reason: "out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them"

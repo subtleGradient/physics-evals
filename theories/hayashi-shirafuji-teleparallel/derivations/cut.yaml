@@ -2,6 +2,9 @@
 take:
   - {lender: status-quo, module: modules/gravity.py, fragments: [gravity], exclude: [gyro.precession]}
 reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has the
+    Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
   dynamics: >
     out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
     nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian
@@ -10,4 +13,4 @@ reasons:
     that does to matter and to gravitational-wave polarisations is not worked out in the paper
   cosmology: "out of scope: the paper treats the field of one body; no cosmology is stated"
   galaxies: "out of scope: the paper treats the field of one body; no dark sector is stated"
-default_reason: "out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; it has no quantum theory of matter"
+default_reason: "out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them"

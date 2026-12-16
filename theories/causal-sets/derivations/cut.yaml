@@ -9,10 +9,14 @@ observable_reasons:
     value in a given realization is not predicted (nine orders of magnitude below the planetary bounds either way)
   cosmo.primordial_spectrum: "out of scope: causal set theory has no stated mechanism for the primordial perturbations"
 reasons:
+  mechanics: >
+    out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  Where this theory reduces to
+    general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
+    here (the general-relativity row does not borrow it either)
   cosmology: >
     out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only
     for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018,
-    Sec. 3).  Only the size of Lambda today is answered (cosmology/dark-energy-density)
+    PDF p.8).  Only the size of Lambda today is answered (cosmology/dark-energy-density)
   galaxies: "out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies"
 default_reason: >
   out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of
