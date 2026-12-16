@@ -32,7 +32,9 @@ Nuclei are the liquid-drop formula, borrowed with its fitted coefficients. Two o
 contradict each other ([Known failures](#known-failures-and-gaps), item 1). What the
 postulates add to the union is (a) the tie a₀(Λ), which saves one number at the price of a
 worse fit than `mond`'s fitted a₀ (binned acceleration relation: χ²/dof 1.85 here against
-0.694 for `mond`, last run), and (b) the reading of general relativity as the mechanics of a
+0.694 for `mond`, last run; and on the one out-of-sample test, Mistele et al.'s lensing
+reduction, TENSION and FAIL where `mond` reads PASS and TENSION: Known failures, item 2),
+and (b) the reading of general relativity as the mechanics of a
 fluid with no reference configuration. A fixture with no postulates at all,
 [`_patchwork`](../_patchwork/), is on the board to show where such a union lands: in the
 results directory of the last run it has a unified closeness of 76% with 252 knob bits,
@@ -258,28 +260,38 @@ probes), read from `results/fluid4d/`.
      freely forms halos, and a halo added to the P6 response would spoil the
      rotation-curve and lensing fits; superfluid dark matter, which keeps the halo's
      gravity, fails the lensing eval for it.
-2. **Most of what the model says is another row's answer.** Of its 37 answers on
+2. **The only out-of-sample test the galaxy law has had, it did not pass; the tie a₀(Λ) is
+   what fails.** Weak lensing, the same KiDS-1000 lenses in two reductions: PASS (marginal,
+   χ²/dof 1.54) on Brouwer et al.'s (`galaxies/kids-lensing-rar`, counted), TENSION
+   (χ²/dof 3.64) and FAIL (4.68) on Mistele et al.'s (`galaxies/lensing-btfr` and
+   `galaxies/lensing-circular-velocity`; not counted: one survey, one count). `mond` with
+   its fitted a₀ reads PASS (1.75) and TENSION (2.40) on the same two. The difference
+   between the two rows is the zero point, that is a₀: the function is the same, and a₀
+   computed from Λ (8.9 × 10⁻¹¹ m/s²) is lower than the fitted one. The SPARC cells cannot
+   show this because the response law was fitted to SPARC. Nothing was retuned after
+   seeing these numbers.
+3. **Most of what the model says is another row's answer.** Of its 37 answers on
    counted evals, 27 are identical to the status quo's to one part in 10⁴ of χ²
    and cannot favour either (0.3: 31 answers, 27 identical). The
    atomic answers differ from the status quo's only because they stop at a lower order. The
    nuclear answers are `liquid-drop`'s. What is left as this model's own: the galaxy cells
    (MOND's function with a₀ from Λ), the solar-system response term, and the primordial
    tilt (Starobinsky's).
-3. **The galaxy verdicts are marginal, and the tie a₀(Λ) costs fit quality.** Binned
+4. **The galaxy verdicts are marginal, and the tie a₀(Λ) costs fit quality.** Binned
    acceleration relation: PASS, χ²/dof 1.85 (`mond` with a fitted a₀: PASS, 0.694).
    Rotation curves: PASS, median χ²/n 1.82, TENSION on the held-out galaxies (`mond`: PASS, 1.87).
    Tully–Fisher: PASS, χ²/dof 1.20 (`mond`: 1.13).
    Weak lensing: PASS, 1.54, where the status quo's halo recipe reads FAIL;
    that recipe is flagged `approximate` and the source paper finds that a full ΛCDM mock
    reproduces the measurement. All SPARC cells are in-sample for the response law.
-4. **Galaxy clusters are expected to kill P6, and no eval here asks.** A universal
+5. **Galaxy clusters are expected to kill P6, and no eval here asks.** A universal
    response ν(g_N/a₀) is known from the literature to fall short of the measured
    accelerations in clusters by about a factor of two. No cluster profile data are on
    this machine, so the board cannot show it; it is the cheapest missing test of this
    model and the first dataset to ask for.
-5. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM
+6. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM
    background (`cosmology/shoes-distance-ladder`: TENSION).
-6. **Every atomic cell fails strictly.** The data are ten digits deep and the postulates
+7. **Every atomic cell fails strictly.** The data are ten digits deep and the postulates
    stop at lowest-order QED.
 
    | eval | closeness | status quo | within its own ± | what is missing |
@@ -298,14 +310,14 @@ probes), read from `results/fluid4d/`.
    freedom alone is 0.92 of it. On the term values the closeness equals the status
    quo's because both use the same first-order method for the p levels, which dominate
    the error; it is not an independent success.
-7. **The nuclear cells are `liquid-drop`'s and fail strictly with it**: binding energies
+8. **The nuclear cells are `liquid-drop`'s and fail strictly with it**: binding energies
    50.6%, charge radii 64.6%, separation energies 44.8%,
    shell gaps 47.0% (a smooth drop has no shells), mirror differences 22.5%,
    light nuclei 20.9%, excitation energies 2.4%. No answer on the
    neutron–proton cross section.
-8. **Out of scope, scored zero:** all of `particle/*`, `atomic/fine-structure-constant`,
+9. **Out of scope, scored zero:** all of `particle/*`, `atomic/fine-structure-constant`,
    `atomic/proton-electron-mass-ratio`, `nuclear/np-total-cross-section`.
-9. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any
+10. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any
    N between 50 and 60. The module first used the leading-order 1 − 2/N (0.9636) and
    was refined to the full slow-roll expression after its first score; both pass.
 
