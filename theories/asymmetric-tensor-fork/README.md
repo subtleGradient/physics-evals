@@ -49,6 +49,209 @@ Departures from the manuscripts, in one list (details and costs in the table bel
   assignment k = j + ½ (those answers were `dirac`'s, not the fork's); a postulate that gave T(z) = T0(1 + z) from
   Tolman's relation (it needs a potential centred on us alone); a borrowed lensing routine (rewritten here).
 
+## Session 3: the new packs, predictions first
+
+The owner's question for this session: *what would it take for the fork to get closer and closer to 100% on all
+packs without abandoning the model's core concepts and without merely importing solutions from other theories?*
+The short answer, from the work below: **on the new packs the fork gained no pass that is its own.** Where its
+kept postulates say something distinctive (a local deterministic medium; orbits that always circulate; one anomaly
+for every lepton) it fails. Where it passes, it passes with another theory's physics, adopted by postulate and
+marked. The long answer, pack by pack and with the theorems that stand in the way, is [ROADMAP.md](ROADMAP.md).
+
+What was done, in order: predictions written and committed before any new eval was opened
+([LEDGER.md](LEDGER.md)); the ledger read by an independent reviewer and amended on his findings before any run;
+code written to answer by the ledger; one change after seeing data (the background temperature), made on the
+reviewer's ruling and flagged. The record is [STRESS_TEST.md](STRESS_TEST.md).
+
+### What the ledger said and what came out
+
+| subject | the ledger, before the run | outcome (run with probes) | whose physics |
+|---|---|---|---|
+| Bell tests (CHSH; human choices; NIST; Munich) | a local deterministic medium obeys \|S\| ≤ 2; expected FAIL | FAIL at 29.8σ (bell-chsh), 65.3σ (human choices), 5.4σ (NIST, both reductions); TENSION 4.1σ (Munich raw, not counted) | the fork's inference from K1, against the author's stated view; the cells are identical to `local-hidden-variables` |
+| GHZ, four photons | the local range and Mermin's bound; expected FAIL | FAIL at 101σ | as above |
+| Leggett's inequality | the medium is inside Leggett's class; expected FAIL | TENSION at 3.2σ (not counted) | identical to `leggett-nonlocal-realism` |
+| Stern–Gerlach | three beams, the outer ones at 2.0012 μ_B; expected FAIL | FAIL at 10.7σ (measured: two beams at one magneton) | the fork's own counting (K6 with K7) |
+| Landé g-factors of mercury | right for J = L + S, S = 0 and L = 0; wrong or absent otherwise; expected FAIL | FAIL (not counted); 4 of 17 levels have no counterpart and are abstained | the fork's own counting |
+| Gyromagnetic factor (Barnett) | first 2 by a borrowed assumption; amended before the run to 4/3 by the fork's own counting | FAIL at 9.0σ (the answer 1.334; steel 2.27 ± 0.27, gadolinium 2.00, FeCo 1.76 ± 0.11 as the eval prints them) | the fork's own counting |
+| Muon anomaly | α/2π as for the electron; expected FAIL | FAIL (3 × 10⁴ σ) | Schwinger's term, asserted by the author |
+| Faraday rotation | Becquerel's orbital formula; "I expect that for some substances, and then the fork FAILS there" | FAIL at 335σ (20 to 40% too high) | identical in physics to `lorentz-electron-theory` |
+| Kaufmann 1906 | the Lorentz–Einstein curve; inherits whatever tension special relativity has | FAIL at 7.9σ (not counted), identical to the status quo: the 1906 data are off by a tenth | special relativity's |
+| Fizeau drag | 1 − 1/n² | PASS (0.6σ) | special relativity's, adopted (postulate R) |
+| Sagnac, Earth rotation | S Ω sin(latitude) | PASS (1.3σ) | the same number as special relativity and as a stationary ether |
+| Speed of light from the ratio of units | the ratio is the one wave speed | PASS (1.1σ) | Maxwell's, through chain E |
+| Michelson–Morley | null | PASS (not counted) | the author's asserted null |
+| Compton shift | (h/mc)(1 − cos θ) through Q0 | PASS (0.1σ, not counted) | Compton's and Debye's, through Q0 |
+| Electrons through two slits; molecules through a grating | wave optics with de Broglie's wavelength | TENSION 1.8σ and PASS 0.8σ (not counted), identical to the status quo | quantum theory's (de Broglie's argument, postulated) |
+| Delayed choice | visibility 1 or 0, whenever the choice is made | PASS (not counted) | wave optics; the same as quantum mechanics |
+| Background temperature | "the answer stays T0" | **changed after seeing data** to T0(1+z): PASS, flagged, not counted as the fork's | Tolman's; a twin of `rh-ct` and the status quo |
+| Quantized Hall resistance | first h/(i e²); withdrawn before the run (no exclusion principle) | out of scope | — |
+| Circuits, cyclotron, cathode rays, Kepler, the Moon test, Cavendish, the photoelectric slope, Franck–Hertz | chain E, K2 and Q0 would give the textbook answers | **declined**: nothing of the model is tested; the cells would be another theory's, typed in | — |
+| Supernova time dilation | stretch exponent 1 (the author's own clock-rate statement) | no eval on the board when this was written | the same as an expanding universe |
+
+Nothing in the ledger was a prediction that differs from the status quo and that I expected to pass, and nothing
+in the outcome is one.
+
+### The count, split by whose physics
+
+Last run with probes (2026-12-15, 19:56 PST), counted evals only; the set of counted evals was still being
+changed by other contributors during the session, so the totals are those of that minute.
+
+| | count |
+|---|---|
+| counted evals on the board | 80 |
+| answered by the fork | 39 |
+| PASS | 26 |
+| … of which borrowed code (orbital decay of binary pulsars; the trapped-ion response) | 2 |
+| … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 22 |
+| … of which own code and not another row's | 2: the distance ladder (K was fitted by the author to those supernovae: in-sample) and the KiDS lensing relation (MOND's function with the author's 1/(1+z), a marginal pass) |
+| TENSION | 1 |
+| FAIL | 12 |
+| out of scope | 41 |
+
+Counted cells that are new in session 3, by whose physics:
+
+| new counted cell | verdict | whose |
+|---|---|---|
+| electromagnetism/fizeau-drag | PASS | special relativity's, adopted |
+| electromagnetism/sagnac-earth-rotation | PASS | special relativity's and a stationary ether's |
+| electromagnetism/hist-light-speed-from-units | PASS | Maxwell's, through chain E |
+| cosmology/cmb-temperature | PASS, changed after seeing data (was FAIL 53σ) | Tolman's; not counted as a pass that could have failed |
+| quantum/bell-chsh, quantum/bell-human-choices, quantum/ghz-mermin | FAIL | the fork's inference from K1 (a local medium) |
+| quantum/stern-gerlach, electromagnetism/barnett | FAIL | the fork's own counting (K6 with K7) |
+| electromagnetism/faraday-rotation | FAIL | classical electron theory's, through K6's orbits |
+| particle/muon-anomaly | FAIL | the author's asserted α/2π |
+
+So the session added three passes that are other theories' physics, one pass that was moved after the data were
+known, and seven failures. None of the four is the fork's own. The board's column "closeness the row adds" reads
+0% for the fork, as it did before.
+
+Code, from the same run: knob bits 51 (unchanged from session 2: no new number was added); one borrowed
+calculation left in the dynamics pack (the quadrupole formula) and one in the Lorentz pack; the frame-dragging
+rate, the post-Keplerian parameters of the double pulsar and the gravitational nulls are now computed in the
+fork's own modules from its own line element and clock factors (the numbers are general relativity's and are
+marked so).
+
+### Every answered cell of the last run
+
+"identical to X" means the same χ² as row X to one part in 10⁴; such a cell is X's and is not counted as the
+fork's. "implied" marks an inference of the fork that the manuscripts do not print: **a FAIL on such a cell is a
+failure of the fork's reading of the model**, which is how T(z) = T0 came to be wrong in session 2. Every eval not
+listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out_of_scope.py).
+
+| eval | verdict, closeness (σ) | whose | flags |
+|---|---|---|---|
+| atomic/helium-ionization | FAIL 42% (2e+05σ) | own code |  |
+| atomic/heliumlike-ionization (not counted) | FAIL 48% (3e+04σ) | own code |  |
+| atomic/hydrogen-levels | FAIL 47% (8e+08σ) | own code |  |
+| atomic/hydrogenlike-ionization (not counted) | FAIL 50% (3e+06σ) | own code |  |
+| cosmology/cmb-temperature | PASS 99% (0.0σ) | own code, identical to status-quo, rh-ct, general-relativity | implied, changed-after-data |
+| cosmology/cosmic-chronometers | PASS 86% (0.8σ) | own code, the law of rh-ct |  |
+| cosmology/des-dovekie-nodes | TENSION m 95% (3.4σ) | own code |  |
+| cosmology/des-dovekie (not counted) | PASS m 97% (0.0σ) | own code |  |
+| cosmology/des-sn5yr-nodes (not counted) | TENSION 95% (3.8σ) | own code |  |
+| cosmology/des-sn5yr (not counted) | PASS m 97% (0.0σ) | own code |  |
+| cosmology/desi-dr1-bao (not counted) | FAIL 90% (6.9σ) | own code, identical to rh-ct, tired-light |  |
+| cosmology/desi-dr2-bao | FAIL 91% (11.5σ) | own code, identical to rh-ct, tired-light |  |
+| cosmology/pantheonplus-nodes | FAIL m 92% (5.3σ) | own code | in-sample |
+| cosmology/pantheonplus (not counted) | PASS m 97% (0.0σ) | own code | in-sample |
+| cosmology/sdss-eboss-bao (not counted) | TENSION m 91% (3.5σ) | own code, identical to rh-ct, tired-light |  |
+| cosmology/shoes-distance-ladder | PASS 96% (1.2σ) | own code | in-sample |
+| cosmology/union3-nodes (not counted) | TENSION m 97% (3.5σ) | own code |  |
+| dynamics/binary-pulsar-orbital-decay | PASS 99% (0.7σ) | borrowed from status-quo | borrows:status-quo |
+| dynamics/double-pulsar-post-keplerian | PASS 100% (0.1σ) | own code, same physics as status-quo (declared) | implied |
+| dynamics/g-dot | PASS 100% (0.2σ) | own code, identical to status-quo, general-relativity | insensitive |
+| dynamics/gw170817-shapiro-delay (not counted) | PASS 99% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
+| dynamics/gw170817-speed | PASS 100% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive |
+| dynamics/llr-nordtvedt | PASS 100% (1.0σ) | own code, identical to status-quo, general-relativity |  |
+| dynamics/preferred-frame-gravity (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity |  |
+| dynamics/solar-system-extra-acceleration (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive |
+| electromagnetism/barnett | FAIL 40% (9.0σ) | own code | implied |
+| electromagnetism/faraday-rotation | FAIL 34% (334.9σ) | own code, same physics as lorentz-electron-theory (declared) |  |
+| electromagnetism/fizeau-drag | PASS 100% (0.6σ) | own code, identical to status-quo |  |
+| electromagnetism/hist-light-speed-from-units | PASS 95% (1.1σ) | own code, identical to status-quo |  |
+| electromagnetism/kaufmann-1906 (not counted) | FAIL 64% (7.9σ) | own code, identical to status-quo |  |
+| electromagnetism/michelson-morley (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | asserted-null |
+| electromagnetism/sagnac-earth-rotation | PASS 96% (1.3σ) | own code, identical to status-quo | implied |
+| galaxies/kids-lensing-rar | PASS m 90% (2.2σ) | own code |  |
+| galaxies/lensing-btfr (not counted) | FAIL m 78% (4.0σ) | own code |  |
+| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | own code |  |
+| galaxies/lensing-rar-deprojected (not counted) | PASS 100% (0.1σ) | own code |  |
+| galaxies/slacs-light-vs-matter | PASS 100% (0.2σ) | own code, identical to status-quo, mond, general-relativity |  |
+| galaxies/sparc-btfr (not counted) | PASS m 90% (5.9σ) | own code |  |
+| galaxies/sparc-outer-from-inner (not counted) | TENSION 75% (97.4σ) | own code | in-sample |
+| galaxies/sparc-rar-binned (not counted) | PASS 100% (0.3σ) | own code | in-sample |
+| galaxies/sparc-rotation-curves | PASS m 94% (72.5σ) | own code, identical to mond | in-sample |
+| gravity/black-hole-shadows | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity | implied |
+| gravity/cassini-shapiro-delay | PASS 100% (0.7σ) | own code, identical to status-quo, general-relativity | implied |
+| gravity/gravitational-redshift | PASS 100% (0.3σ) | own code, identical to status-quo, general-relativity |  |
+| gravity/gyroscope-precession | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | implied |
+| gravity/mercury-perihelion | PASS 100% (0.1σ) | own code, identical to status-quo, general-relativity | implied |
+| gravity/solar-light-deflection | PASS 100% (0.8σ) | own code, identical to status-quo, general-relativity |  |
+| lorentz/electron-isotropy | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
+| lorentz/free-fall-universality | PASS 100% (0.1σ) | own code, identical to status-quo, general-relativity | asserted-null |
+| lorentz/gw-polarization | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity |  |
+| lorentz/light-speed-isotropy | PASS 100% (0.5σ) | own code, identical to status-quo, general-relativity | asserted-null |
+| lorentz/time-dilation-ives-stilwell | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity |  |
+| lorentz/vacuum-dispersion-grb | PASS 100% (0.4σ) | own code, identical to status-quo, general-relativity | insensitive |
+| particle/electron-anomaly | FAIL 33% (3e+06σ) | own code |  |
+| particle/muon-anomaly | FAIL 39% (3e+04σ) | own code | insensitive |
+| quantum/bell-chsh | FAIL 45% (29.8σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/bell-human-choices | FAIL 10% (65.3σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/bell-munich-raw (not counted) | TENSION 69% (4.1σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/bell-nist-published (not counted) | FAIL m 50% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/bell-nist-raw (not counted) | FAIL m 81% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/compton-shift (not counted) | PASS 100% (0.1σ) | own code, identical to status-quo |  |
+| quantum/delayed-choice (not counted) | PASS 100% (0.5σ) | own code, identical to status-quo, quantum-theory | insensitive, implied |
+| quantum/double-slit-electrons (not counted) | TENSION 76% (1.8σ) | own code, identical to status-quo |  |
+| quantum/ghz-mermin | FAIL -18% (101.3σ) | own code, identical to local-hidden-variables | implied |
+| quantum/leggett-inequality (not counted) | TENSION m 71% (3.2σ) | own code, identical to leggett-nonlocal-realism | implied |
+| quantum/molecule-diffraction (not counted) | PASS 96% (0.8σ) | own code, identical to status-quo |  |
+| quantum/stern-gerlach | FAIL 32% (10.7σ) | own code | implied |
+| quantum/zeeman-lande-g (not counted) | FAIL 34% (5e+04σ) | own code | implied |
+
+### What is honest to claim after session 3, and what is not
+
+- **Honest**: the fork is consistent with the status quo in gravity, dynamics and the Lorentz pack, by postulates
+  that are now four checkable properties of the medium; its galaxy cells are MOND's with a0 computed from the
+  Hubble radius; it states in advance where it fails, and it fails there.
+- **Not honest to claim**: that the model "explains" the quantum-era experiments (the passes go through the
+  Planck–Einstein relation and de Broglie's argument, both adopted); that it derives electromagnetism (chain E is
+  the textbook argument with two adopted premises, and the old non-symmetric theories it resembles are known not
+  to yield the Lorentz force); that the T(z) pass counts; that a local medium can be reconciled with the Bell tests
+  by the author's argument (completed with what he prints, his expression contains no settings).
+- **The two core concepts that experiment contradicts as they stand**: locality with determinism (K1 with
+  Sec. 13.3), and the atom as circulation without an s-state (K6). The roadmap says what giving each up would cost.
+
+## F2 as four properties of the medium
+
+Session 2 adopted "Einstein's equations for the symmetric part" as a postulate. The owner asked whether the
+symmetric part's dynamics can instead be derived from stated properties of the medium. It can, in this sense:
+Lovelock's theorem (1971) says that in four dimensions the only symmetric, divergence-free tensor built from a
+metric and its first and second derivatives is a combination of the Einstein tensor and the metric itself. So
+the postulate can be replaced by four properties, each of which is a statement about the medium that an
+experiment on this board can contradict:
+
+| | property of the medium | where the author stands | what would contradict it |
+|---|---|---|---|
+| L1 | The strain of the symmetric part is sourced by the stress of the defects and waves in it, and by nothing else. | Stated: the stress–strain field equation, P Sec. 4. | — |
+| L2 | The response contains the symmetric part and **no other field of the medium**: not its rest frame u_μ, not a separate scalar (the compression is part of the symmetric tensor and is fixed by the sources), and the antisymmetric part only through its stress. | **Against** the manuscripts in two places: they use u_μ ([P#L172](PB#L172)) and they make the compressional wave the carrier of gravitational radiation ([P#L825-L830](PB#L825-L830)). In agreement with his coarse-graining argument that the antisymmetric part drops out of the large-scale curvature (P Sec. 4.3, step 5). | a preferred-frame effect, a Nordtvedt effect, a scalar polarization, Ġ ≠ 0 |
+| L3 | The response is of second order in derivatives. | Stated for weak fields: the Kröner incompatibility of the strain (P Sec. 4.3, step 4), which is the linearized Einstein tensor. The fourth-order term with the core radius r_c that the Preprint adds near a defect is not used. | dispersion of gravitational waves |
+| L4 | Stress is conserved. | Stated: "divergence equilibrium", P Sec. 5. | — |
+
+With L1–L4 the equations are Einstein's, possibly with a cosmological term, and the author's printed line element
+is their solution outside one body. **The result is general relativity's and every cell it fills is identical to
+the status quo's; the fork has derived nothing new here.** What the restatement buys is that the borrowed physics
+now hangs on four checkable statements about the medium, one of which (L2) the author's own text contradicts. The
+frame-dragging rate, the equal delay of gravitational waves and light, the constancy of G and the absence of
+preferred-frame and Nordtvedt effects are now written in the fork's own modules as direct readings of these
+properties (and marked `same_physics_as: status-quo`); the orbital decay of binary pulsars and the
+post-Keplerian parameters are still borrowed from `status-quo`, because those calculations are Einstein's and long.
+
+For the antisymmetric part no such route exists. Damour, Deser and McCarthy (1992) showed that theories built
+geometrically on a non-symmetric metric have ghosts or algebraic inconsistencies; the fork therefore takes the
+antisymmetric part to be the Maxwell field strength with Maxwell's own dynamics (the author prints both vacuum
+equations), and says plainly that "one tensor" is then book-keeping (ROADMAP.md, Fence 2).
+
 ## The baby and the bathwater
 
 What I judge to be the core of the model, which the fork keeps (permalink bases: P = [Preprint](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex),

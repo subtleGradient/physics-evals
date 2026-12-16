@@ -58,7 +58,7 @@ def frame_dragging(inputs, ctx):
     mean of 3 sin^2(u) - 1.  A gyroscope whose axis lies in the orbital plane at declination delta turns out of the
     plane at that rate times cos(delta)."""
     strength = inputs["gm_m3_s2"] * inputs["spin_angular_momentum_per_mass_m2_s"] / (ctx.constants["c"] ** 2 * inputs["orbit_radius_m"] ** 3)
-    orbit_phase = np.linspace(0.0, 2.0 * math.pi, 720, endpoint=False)
+    orbit_phase = np.linspace(0.0, 2.0 * math.pi, 4 ** 5, endpoint=False)
     along_spin = np.mean(3.0 * np.sin(orbit_phase) ** 2 - 1.0)
     return strength * along_spin * math.cos(math.radians(inputs["gyro_declination_deg"])) / ARCSEC * 1e3 * JULIAN_YEAR_S
 

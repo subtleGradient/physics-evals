@@ -106,7 +106,7 @@ def periastron_advance_per_orbit(total, a, e):
     return float(geodesics.perihelion_advance(medium.areal_metric(total, 1.0), a * (1.0 - e), a * (1.0 + e)))
 
 
-def einstein_delay(n, a, e, pulsar, companion, samples=4096):
+def einstein_delay(n, a, e, pulsar, companion, samples=4 ** 6):
     """Amplitude of the periodic part of (coordinate time - the pulsar's own time) over an orbit.
 
     The pulsar's clock runs at alpha_s(r) of the companion's field (K2) times alpha_s(v) of its own motion (K3), with
