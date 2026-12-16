@@ -94,8 +94,9 @@ What is on it:
 No row is unified. The status quo reproduces the most and is a patchwork by construction; each of
 its parts alone covers a corner. The two continuum models that answer the most (`fluid4d` and the
 fork) do so by borrowing or re-deriving published theories sector by sector, and the fixture
-`_patchwork`, which does only that, lands where they land. What they add of their own is one relation
-each between the galactic acceleration scale and cosmology. No eval on the board needs two sectors in
+`_patchwork`, which does only that, lands where they land. What they add is one relation each, a
+variant of the long-known coincidence between the galactic acceleration scale and cH₀/2π, which
+saves one fitted number and fits no better than fitting it. No eval on the board needs two sectors in
 one calculation, so the board cannot yet tell a unified theory from a stapled one; the measurements
 that could are the first section of [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.md)
 ([journal/0007](journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
@@ -113,7 +114,7 @@ that could are the first section of [docs/DATA_WISHLIST.md](docs/DATA_WISHLIST.m
 | [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |
 | [evals/OBSERVABLES.md](evals/OBSERVABLES.md) | the vocabulary shared by evals and theories |
 | [journal/](journal/) | what was tried, in order |
-| [redteam/](redteam/), [review/](review/) | attempts to game the harness; two independent reviews of fairness and of every typed number ([REPORT.md](review/REPORT.md), [REPORT-2.md](review/REPORT-2.md)) |
+| [redteam/](redteam/), [review/](review/) | attempts to game the harness; two independent reviews: the first of fairness and of every number typed in its round ([REPORT.md](review/REPORT.md)); the second of the rows and evals added in the second session, with the typed numbers it re-read listed there ([REPORT-2.md](review/REPORT-2.md)) |
 
 ## Requirements
 

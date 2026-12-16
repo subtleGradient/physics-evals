@@ -82,3 +82,11 @@ that removes a knob at no cost.
   sectors in one calculation ([DATA_WISHLIST.md](DATA_WISHLIST.md), section 1).
 - On evals too small to probe, `./pe scan` looks for the scored number in the theory's
   files; a match is flagged `carries-answer` and read by a person.
+- An eval added by someone who knew a theory's answer to it names that theory in
+  `selected_for`. The cell is a place to check a claim, not a pass that could have failed.
+- One survey is counted once. A second reduction of the same objects is shown, not summed;
+  when it disagrees with the counted one for a row built here, the row's README says so.
+- A systematic common to all cases of an eval is profiled as one offset, or the verdict is
+  reported under both treatments. Findings are checked like everything else: in the second
+  review the reviewer got a direction wrong once and overstated a result once, and corrected
+  both himself.
