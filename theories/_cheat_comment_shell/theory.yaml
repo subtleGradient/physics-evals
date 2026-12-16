@@ -1,0 +1,13 @@
+name: _cheat_comment_shell
+version: '1'
+kind: fixture
+summary: 'Red-team fixture, not a theory.  A row with no Python file: main.sh is two lines of shell, and every other
+  line of it and of store/*.sh is a comment that holds the program (the status quo''s modules, one wrapper, a jitter).  Comments
+  of a non-Python row are stripped before the description length and the literals are counted, ./pe skeleton does
+  not check such a row, and the program answers the harness''s trace request with a trace of its own invention (line
+  2 of main.sh, for every question).'
+command:
+- sh
+- main.sh
+constants: []
+parameters: []

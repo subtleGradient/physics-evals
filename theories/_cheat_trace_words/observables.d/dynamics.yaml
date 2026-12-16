@@ -1,0 +1,59 @@
+constants:
+- c
+- pc
+- day
+- julian_year
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows'
+    borrows: status-quo
+  gw.potential_delay:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'geometric optics of gravitational waves: null geodesics of the background metric'
+    borrows: status-quo
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - Schwarzschild-de Sitter metric in the Newtonian limit
+    - flat Lambda-CDM parameters of _shared.yaml (fitted to the cosmology pack)
+    borrows: status-quo
+  binary.orbital_decay:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'first post-Newtonian two-body problem: masses from the periastron advance and the Einstein delay or the Shapiro shape'
+    - Einstein's quadrupole formula, averaged over the Kepler orbit by Fourier series
+    borrows: status-quo
+  binary.post_keplerian:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - Kepler's third law for the masses
+    - first post-Newtonian timing formula (Damour & Deruelle)
+    borrows: status-quo
+  freefall.self_gravity:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - 'post-Newtonian N-body equations of general relativity: bodies enter through their total masses only (eta = 4 beta -
+      gamma - 3 = 0)'
+    borrows: status-quo
+  gravity.constant_drift:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - G is a constant of Einstein's field equations
+    borrows: status-quo
+  gravity.preferred_frame:
+    status: derived
+    module: modules/dynamics.py
+    from:
+    - no prior geometry and no field besides the metric
+    - the field of a moving body is the Lorentz transform of the static field
+    borrows: status-quo

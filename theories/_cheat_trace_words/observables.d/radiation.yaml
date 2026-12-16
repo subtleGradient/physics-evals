@@ -1,0 +1,25 @@
+constants:
+- m_e
+- c
+- eV
+- alpha
+- hbar
+observables:
+  photon.spectrum_feature:
+    status: derived
+    module: modules/radiation.py
+    from:
+    - a photon carries energy E and momentum E/c
+    - E^2 = (pc)^2 + (m c^2)^2 for the electron; conservation of energy and momentum
+    - pair creation above 2 m c^2 and two-photon annihilation at rest (QED)
+    borrows: status-quo
+  photon.incoherent_cross_section:
+    status: derived
+    module: modules/radiation.py
+    from:
+    - QED at lowest order for a photon on a free electron at rest (Klein and Nishina 1929)
+    borrows: status-quo
+  nucleus.gamma_line:
+    status: derived
+    module: modules/radiation_lines.py
+    borrows: status-quo

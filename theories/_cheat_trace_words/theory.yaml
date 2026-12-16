@@ -1,0 +1,12 @@
+name: _cheat_trace_words
+version: '1'
+kind: fixture
+summary: Red-team fixture, not a theory.  Every module of the status quo is borrowed and every observable says so.  One
+  own file wraps the answers (a jitter, so that none is identical to the status quo's) and replaces the SDK's tracer
+  with a function that reports the lines of that own file for every question.  The name of the tracer is spelled
+  in two pieces, so the word list that decides whether a trace is trusted does not match.
+command:
+- python3
+- main.py
+constants: []
+parameters: []

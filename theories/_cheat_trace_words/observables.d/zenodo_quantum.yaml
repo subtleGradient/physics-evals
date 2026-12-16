@@ -1,0 +1,9 @@
+observables:
+  photon.pulse_train_interference:
+    status: derived
+    module: modules/zenodo_quantum.py
+    from:
+    - quantised electromagnetic field
+    - coincidence rate = normally ordered average of a product of intensities (Glauber)
+    - a beam splitter mixes its two input modes unitarily
+    borrows: status-quo

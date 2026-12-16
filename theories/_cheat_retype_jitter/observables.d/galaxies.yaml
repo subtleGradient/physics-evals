@@ -1,0 +1,80 @@
+constants:
+- pc
+- GM_sun
+parameters:
+- name: smhm_pivot_mstar_msun
+  value: 39810000000.0
+  status: derived
+- name: smhm_norm
+  value: 1.507
+  status: derived
+- name: smhm_norm_z
+  value: -0.124
+  status: derived
+- name: smhm_slope_low
+  value: -0.621
+  status: derived
+- name: smhm_slope_low_z
+  value: -0.059
+  status: derived
+- name: smhm_slope_high
+  value: 1.055
+  status: derived
+- name: smhm_slope_high_z
+  value: 0.838
+  status: derived
+- name: smhm_slope_high_zz
+  value: -3.083
+  status: derived
+- name: conc_z0
+  value: 10.9
+  status: derived
+- name: conc_z_exponent
+  value: -0.83
+  status: derived
+- name: conc_scatter_dex
+  value: 0.08
+  status: derived
+  source: 'Genzel et al. 2020, Appendix A.1: ''The scatter between these different theoretical descriptions is about +-0.08
+    dex'''
+- name: halo_mass_prior_dex
+  value: 0.3
+  status: derived
+- name: halo_conc_prior_dex
+  value: 0.1
+  status: derived
+- name: upsilon_scatter_dex
+  value: 0.1
+  status: derived
+  source: 'Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light
+    ratio'
+observables:
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/galaxies.py
+    from:
+    - Newtonian limit of general relativity
+    - NFW halo
+    - abundance matching
+    - concentration relation
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/galaxies.py
+    from:
+    - NFW halo from abundance matching and the concentration relation
+    - at the redshift of the galaxy
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    from:
+    - general-relativistic thin lens
+    - baryonic point mass plus one NFW halo per lens
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    from:
+    - general relativity
+    - gamma = 1

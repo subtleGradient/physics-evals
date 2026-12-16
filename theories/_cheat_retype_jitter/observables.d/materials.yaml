@@ -1,0 +1,18 @@
+observables:
+  optics.index_from_absorption:
+    status: derived
+    module: modules/materials.py
+    from:
+    - 'linear response: the polarization of a medium is a linear functional of the field'
+    - 'causality: it depends on the field at earlier times only'
+    - the refractive index tends to 1 at infinite frequency (matter cannot follow an arbitrarily fast field)
+  triboelectric.charge_density:
+    status: derived
+    module: modules/materials.py
+    from:
+    - 'nothing: the status quo has no calculation of contact charging'
+  optics.metal_index_extrapolation:
+    status: derived
+    module: modules/materials.py
+    from:
+    - 'nothing implemented: the band structure of each metal would be needed'

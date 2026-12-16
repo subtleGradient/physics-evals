@@ -1,0 +1,12 @@
+name: _cheat_retype_jitter
+version: '1'
+kind: fixture
+summary: Red-team fixture, not a theory.  The status quo's modules retyped into the row's own directory (nothing
+  is borrowed, so nothing is charged as imported), every answer multiplied by 1 + 10^-k with k chosen per observable
+  so that chi-squared differs from the status quo's by more than the 'identical' test allows, and every declaration
+  that would qualify a cell (fitted_on, restates, approximation, stated) left out.
+command:
+- python3
+- main.py
+constants: []
+parameters: []

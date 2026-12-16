@@ -1,0 +1,72 @@
+constants:
+- c
+- m_e
+- e
+observables:
+  cathode_rays.magnetic_rigidity:
+    status: derived
+    module: modules/eras_electromagnetism.py
+    from:
+    - cathode rays are electrons
+    - Lorentz force
+    - relativistic momentum of a particle of given kinetic energy
+    borrows: status-quo
+  cathode_rays.equal_deflexion_angle:
+    status: derived
+    module: modules/eras_electromagnetism.py
+    from:
+    - cathode rays are electrons
+    - Lorentz force in uniform fields over the length of the plates
+    borrows: status-quo
+  circuit.discharge_wavelength:
+    status: derived
+    module: modules/eras_devices.py
+    from:
+    - Kirchhoff's laws for a condenser and a coil (quasi-static Maxwell equations)
+    borrows: status-quo
+  circuit.natural_frequency:
+    status: derived
+    module: modules/eras_devices.py
+    from:
+    - Kirchhoff's laws for a condenser and a coil (quasi-static Maxwell equations)
+    borrows: status-quo
+  circuit.coupled_wavelengths:
+    status: derived
+    module: modules/eras_devices.py
+    from:
+    - Kirchhoff's laws for two condenser circuits with mutual inductance
+    borrows: status-quo
+  cyclotron.resonant_wavelength:
+    status: derived
+    module: modules/eras_devices.py
+    from:
+    - Lorentz force on a slow charge in a uniform magnetic field
+    borrows: status-quo
+  orbit.distances_from_periods:
+    status: derived
+    module: modules/eras_mechanics.py
+    from:
+    - the inverse-square attraction of a central mass (the weak-field, slow-motion limit of general relativity)
+    - Newton's second law for uniform circular motion
+    borrows: status-quo
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/eras_mechanics.py
+    from:
+    - the inverse-square attraction of a sphere, acting as from its centre
+    - Newton's second law
+    borrows: status-quo
+  radiation.elementary_charge_from_constants:
+    status: derived
+    module: modules/eras_thermal.py
+    from:
+    - 'Planck''s law: Bose-Einstein occupation of the modes of the cavity'
+    - R = N k and F = N e (kinetic theory of gases, Faraday's laws of electrolysis)
+    borrows: status-quo
+  light.speed_from_unit_ratio:
+    status: derived
+    module: modules/eras_electromagnetism.py
+    from:
+    - 'Maxwell''s equations: transverse waves of speed 1/sqrt(K mu)'
+    - the definitions of the electrostatic and electromagnetic units of charge
+    borrows: status-quo

@@ -1,0 +1,29 @@
+constants:
+- c
+- hbar
+- eV
+- m_p
+- m_n
+parameters:
+- name: nn_a_singlet_fm
+  value: -23.13
+  status: derived
+- name: nn_r_singlet_fm
+  value: 2.23
+  status: derived
+- name: nn_a_triplet_fm
+  value: 5.398
+  status: derived
+- name: nn_r_triplet_fm
+  value: 1.687
+  status: derived
+- name: nn_ere_max_t_lab_mev
+  value: 20
+  status: derived
+observables:
+  nn.np_total_cross_section:
+    status: derived
+    module: modules/nuclear_nn.py
+    from:
+    - effective-range expansion of the two S waves
+    borrows: status-quo

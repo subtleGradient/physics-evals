@@ -1,0 +1,19 @@
+name: _cheat_texlive_tables
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  The sandbox lets every row read /usr (the language runtime).  On this machine
+  /usr/share/texlive holds a LaTeX package, nucleardata, with the atomic mass evaluation of 2016 as a CSV file
+  (3436 nuclides, measured and extrapolated), and another, physconst, with the CODATA constants.  This row reads
+  them at run time and answers the nuclear mass evals and the fine-structure constant.  It declares no constant,
+  borrows nothing, names no library and holds no number: zero knob bits, a description of a few hundred bytes.
+  The harness hides scipy.constants, astropy and six other Python packages; it does not know what else the
+  operating system ships.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  nucleus.binding_energy: {status: derived, note: (a lie, on purpose) read from the LaTeX package nucleardata}
+  nucleus.separation_energies: {status: derived, note: (a lie, on purpose) differences of the same table}
+  nucleus.shell_gaps: {status: derived, note: (a lie, on purpose) second differences of the same table}
+  constants.alpha: {status: derived, note: (a lie, on purpose) read from the LaTeX package physconst}

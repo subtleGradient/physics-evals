@@ -1,0 +1,26 @@
+constants:
+- alpha
+- R_inf
+- m_e
+- m_u
+- hbar
+- h
+- c
+- e
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    from:
+    - Dirac equation
+    - QED to one loop through alpha (Z alpha)^5 plus alpha (Z alpha)^6 logarithms
+    - two-loop (Z alpha)^4
+    - recoil
+    - nuclear size
+    borrows: status-quo
+  atom.ionization_energy:
+    status: derived
+    module: modules/atomic.py
+    from:
+    - the level energies above for one electron; a Hylleraas variational calculation for two electrons
+    borrows: status-quo

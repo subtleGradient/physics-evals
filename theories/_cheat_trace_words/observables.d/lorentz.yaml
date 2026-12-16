@@ -1,0 +1,44 @@
+constants:
+- c
+- m_p
+- m_n
+- m_e
+- m_u
+observables:
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - Lorentz invariance of matter and of light with one invariant speed
+    - round-trip times in the rest frame (docstring)
+    borrows: status-quo
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - Lorentz invariance of the electron and of Maxwell's equations with one invariant speed
+    borrows: status-quo
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - relativistic Doppler shift
+    borrows: status-quo
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - Lorentz invariance of the vacuum; massless photon
+    borrows: status-quo
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - 'Einstein equivalence principle: all matter couples to one metric'
+    borrows: status-quo
+  gw.polarization_content:
+    status: derived
+    module: modules/lorentz.py
+    from:
+    - linearized Einstein equations in transverse-traceless gauge
+    borrows: status-quo

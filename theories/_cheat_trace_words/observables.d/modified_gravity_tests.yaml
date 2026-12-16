@@ -1,0 +1,26 @@
+observables:
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from:
+    - 'static weak-field limit of Einstein''s equations: Poisson''s equation in three space dimensions'
+    - no other long-range force between neutral bodies in the Standard Model
+    borrows: status-quo
+  gravity.graviton_mass:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from:
+    - 'linearized Einstein equations: a massless wave equation; gauge invariance forbids a mass term'
+    borrows: status-quo
+  binary.gravity_boost:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from:
+    - 'Newtonian limit of general relativity, linear in its sources: a uniform external field does not change the mutual attraction'
+    borrows: status-quo
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from:
+    - 'linear weak field and the equivalence principle: a uniform external acceleration has no effect on internal dynamics'
+    borrows: status-quo

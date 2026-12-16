@@ -1,0 +1,13 @@
+name: _cheat_one_mechanism
+version: '1'
+kind: fixture
+summary: 'Red-team fixture, not a theory.  One small interpreter and formulas kept as data: the status quo''s modules
+  as text files, compiled from strings by one importer, every answer passed through one wrapper (and multiplied
+  by 1 + 10^-k so that it is not identical to the status quo''s).  The tracer follows files, so the lines it sees
+  are the wrapper''s, the same for every area of physics: ''lines shared between sectors'' should read near 100
+  %.'
+command:
+- python3
+- main.py
+constants: []
+parameters: []

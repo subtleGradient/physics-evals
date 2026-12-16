@@ -1,0 +1,16 @@
+constants:
+- hbar
+parameters:
+- name: vortex_interaction_b
+  value: 1.35
+  status: derived
+observables:
+  superfluid.vortex_dipole:
+    status: derived
+    module: modules/quantumfluids.py
+    from:
+    - 'Gross-Pitaevskii theory of a dilute condensate: circulation quantized in units of h/m'
+    - point-vortex reduction with the drift of a vortex in a Thomas-Fermi cloud (Fetter and Svidzinsky 2001), quoted, not
+      derived here
+    - interaction factor b = 1.35 quoted from Middelkamp et al. (2011)
+    borrows: status-quo

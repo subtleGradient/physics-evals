@@ -1,0 +1,40 @@
+observables:
+  bell.chsh:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - tensor-product state space of a composite system
+    - Born rule for a projective measurement along a direction
+    - imperfect readout as a classical flip of the outcome
+    borrows: status-quo
+  bell.ch_ratio:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - tensor-product state space of a composite system
+    - Born rule for a photon at a linear polarizer
+    - detection loss and background as independent classical events
+    borrows: status-quo
+  ghz.four_photon:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - tensor-product state space of four two-level systems
+    - Born rule
+    - the only coherence of the source is the one between the two terms of the GHZ state
+    borrows: status-quo
+  bell.leggett:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - tensor-product state space of a composite system
+    - Born rule
+    - singlet state with a visibility factor
+    borrows: status-quo
+  interference.delayed_choice:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - superposition of the two paths after a beam splitter
+    - Born rule at the output ports
+    borrows: status-quo

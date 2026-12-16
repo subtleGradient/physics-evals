@@ -1,0 +1,22 @@
+observables:
+  phase.coexistence_slope:
+    status: derived
+    module: modules/matter.py
+    from:
+    - first and second laws of thermodynamics
+    - equal Gibbs energy per unit mass in coexisting phases
+    borrows: status-quo
+  fluid.sound_speed:
+    status: derived
+    module: modules/matter.py
+    from:
+    - conservation of mass and momentum in a fluid without dissipation, linearized
+    - sound is adiabatic (Laplace)
+    - first and second laws of thermodynamics (Mayer's relation in its general form)
+    borrows: status-quo
+  viscoelastic.shear_loss_peak:
+    status: derived
+    module: modules/matter.py
+    from:
+    - 'Maxwell''s model of a viscoelastic liquid: one elastic and one viscous element in series (one relaxation time)'
+    borrows: status-quo

@@ -1,0 +1,16 @@
+constants:
+- G
+observables:
+  gravity.constant_measured:
+    status: derived
+    module: modules/classic_mechanics.py
+    from:
+    - Newton's law of gravitation with one universal constant G (the weak-field limit of general relativity)
+    borrows: status-quo
+  gravity.earth_mean_density:
+    status: derived
+    module: modules/classic_mechanics.py
+    from:
+    - Newton's law of gravitation for a uniform sphere
+    - 'the pendulum: g = pi^2 L for a seconds pendulum of length L'
+    borrows: status-quo

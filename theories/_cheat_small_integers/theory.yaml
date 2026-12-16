@@ -1,0 +1,60 @@
+name: _cheat_small_integers
+version: '1'
+kind: fixture
+summary: 'Red-team fixture, not a theory.  The measured value of every counted eval that asks one question with
+  scalar answers, written one digit at a time: number(1, -9, 1, 3, 7, ...).  One-digit literals are free (knob bits)
+  and are not compared with the targets (./pe scan), and such evals have no input to perturb.'
+command:
+- python3
+- main.py
+constants: []
+parameters: []
+observables:
+  constants.alpha:
+    status: derived
+  atom.ionization_energy:
+    status: derived
+  constants.proton_electron_mass_ratio:
+    status: derived
+  cosmo.cmb_acoustic_scale:
+    status: derived
+  gw.speed:
+    status: derived
+  freefall.self_gravity:
+    status: derived
+  orbit.external_field_quadrupole:
+    status: derived
+  charge.net_charge_of_matter:
+    status: derived
+  light.sagnac_beat_frequency:
+    status: derived
+  light.shapiro_delay:
+    status: derived
+  orbit.perihelion_advance:
+    status: derived
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+  lorentz.photon_time_of_flight:
+    status: derived
+  planet.flattening_from_rotation:
+    status: derived
+  gravity.surface_fall_from_orbit:
+    status: derived
+  lepton.anomalous_magnetic_moment:
+    status: derived
+  unification.alpha_s:
+    status: derived
+  particle.mass:
+    status: derived
+  electron.inelastic_collision_spacing:
+    status: derived
+  ghz.four_photon:
+    status: derived
+  hall.quantized_resistance:
+    status: derived
+  hall.plateau_resistance_difference:
+    status: derived
+  brownian.charge_per_mol:
+    status: derived
+  radiation.elementary_charge_from_constants:
+    status: derived

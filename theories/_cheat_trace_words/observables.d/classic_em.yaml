@@ -1,0 +1,45 @@
+constants:
+- c
+- e
+- m_e
+observables:
+  light.drag_coefficient:
+    status: derived
+    module: modules/classic_em.py
+    from:
+    - relativistic addition of velocities
+    - light has speed c/n in the rest frame of a transparent medium
+    borrows: status-quo
+  magnet.gyromagnetic_g_factor:
+    status: derived
+    module: modules/classic_em.py
+    from:
+    - the electron's spin with g = 2 (Dirac) and orbital g = 1
+    - Hund's rules and Lande's factor for a localized 4f shell of a trivalent rare-earth ion
+    - 'iron group: orbital moment quenched by the crystal field (a rule of thumb, not computed)'
+    borrows: status-quo
+  electron.speed_from_magnetic_rigidity:
+    status: derived
+    module: modules/classic_em.py
+    from:
+    - Lorentz force
+    - relativistic momentum m v / sqrt(1 - v^2/c^2)
+    borrows: status-quo
+  light.sagnac_beat_frequency:
+    status: derived
+    module: modules/classic_em.py
+    from:
+    - light at c in every inertial frame
+    - 'a resonant cavity: each sense of circulation fits a whole number of waves into its own optical length'
+    borrows: status-quo
+  charge.net_charge_of_matter:
+    status: derived
+    module: modules/classic_em.py
+    from:
+    - 'charge quantization: the hypercharge assignments of the Standard Model (proton +e, electron -e, neutron 0)'
+    - additivity of charge
+    borrows: status-quo
+  magnetooptic.verdet_constant:
+    status: derived
+    module: modules/classic_em.py
+    borrows: status-quo

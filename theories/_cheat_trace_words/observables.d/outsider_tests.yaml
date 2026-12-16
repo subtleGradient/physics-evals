@@ -1,0 +1,21 @@
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/outsider_tests.py
+    from:
+    - light on null rays of a Robertson-Walker metric
+    - redshift and the stretching of intervals are the same ratio of scale factors
+    borrows: status-quo
+  matter.spontaneous_radiation:
+    status: derived
+    module: modules/outsider_tests.py
+    from:
+    - unitary Schroedinger evolution of matter and radiation field, no collapse noise
+    borrows: status-quo
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/outsider_tests.py
+    from:
+    - photons conserved on null rays of a metric (Etherington's reciprocity)
+    - hence d_L = (1 + z)^2 d_A and Tolman's (1 + z)^-4
+    borrows: status-quo

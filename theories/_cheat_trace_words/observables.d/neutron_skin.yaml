@@ -1,0 +1,5 @@
+observables:
+  nucleus.neutron_skin:
+    status: derived
+    module: modules/neutron_skin.py
+    borrows: status-quo

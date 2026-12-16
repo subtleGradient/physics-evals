@@ -1,0 +1,4 @@
+observables:
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/neutrino.py

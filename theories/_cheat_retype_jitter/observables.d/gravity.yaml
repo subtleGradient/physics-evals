@@ -1,0 +1,39 @@
+constants:
+- c
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - 'Einstein''s vacuum field equations: Schwarzschild metric'
+    - test bodies on timelike geodesics
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - ideal clocks read proper time
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric, parallel transport of the spin (geodetic case)
+    - linearized field of a rotating body, Lense-Thirring (frame-dragging case)
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics

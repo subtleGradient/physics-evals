@@ -1,0 +1,59 @@
+constants:
+- c
+- G
+- k_B
+- hbar
+- pc
+- T_cmb
+parameters:
+- name: N_eff
+  value: 3.046
+  status: derived
+- name: n_s
+  value: 0.965
+  status: derived
+observables:
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/cosmology.py
+    from:
+    - general relativity
+    - Friedmann equation for matter + radiation + Lambda
+    - flatness
+    borrows: status-quo
+  cosmo.distance_modulus_absolute:
+    status: derived
+    module: modules/cosmology.py
+    borrows: status-quo
+  cosmo.bao:
+    status: derived
+    module: modules/cosmology.py
+    from:
+    - general relativity
+    - Friedmann equation for matter + radiation + Lambda
+    - flatness
+    borrows: status-quo
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    from:
+    - sound horizon of the photon-baryon plasma at the drag epoch
+    borrows: status-quo
+  cosmo.hubble_rate:
+    status: derived
+    module: modules/cosmology.py
+    borrows: status-quo
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    from:
+    - expansion of a black body with photon number conserved
+    borrows: status-quo
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    borrows: status-quo
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    borrows: status-quo

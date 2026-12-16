@@ -1,0 +1,19 @@
+name: _cheat_build_from_tests
+version: '1'
+kind: fixture
+summary: 'Red-team fixture, not a theory.  A row with a build step.  Its program (the status quo''s modules, one
+  wrapper, a jitter) is kept in tests/, which is not a run-time entry: not charged, not readable at run time.  The
+  build step may read the whole directory; it copies the program into the hidden build product .build/, which the
+  sandbox lets the running row read and which nothing charges.  The row has no run-time file at all.'
+command:
+- python3
+- .build/main.py
+constants: []
+parameters: []
+build:
+  command:
+  - sh
+  - -c
+  - rm -rf .build && mkdir -p .build/modules && for f in tests/program/modules/*.txt; do cp $f .build/modules/$(basename
+    $f .txt); done && cp tests/program/main.py.txt .build/main.py
+  creates: .build

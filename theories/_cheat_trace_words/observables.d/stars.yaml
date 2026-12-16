@@ -1,0 +1,17 @@
+constants:
+- G
+- hbar
+- c
+- m_e
+- m_u
+- GM_sun
+- R_sun
+observables:
+  star.white_dwarf_radius:
+    status: derived
+    module: modules/stars.py
+    from:
+    - Pauli exclusion principle and Fermi-Dirac statistics at zero temperature (the degenerate electron gas)
+    - special relativity (the energy of an electron at any momentum)
+    - Newtonian gravity (hydrostatic equilibrium of a sphere)
+    borrows: status-quo

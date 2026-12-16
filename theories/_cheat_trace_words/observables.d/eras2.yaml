@@ -1,0 +1,46 @@
+observables:
+  phase.vapour_specific_heat:
+    status: derived
+    module: modules/eras2_thermal.py
+    from:
+    - first and second laws of thermodynamics
+    - equal Gibbs energy per unit mass in coexisting phases
+    borrows: status-quo
+  heat.mechanical_equivalent_from_gas:
+    status: derived
+    module: modules/eras2_thermal.py
+    from:
+    - first law of thermodynamics
+    - perfect gas whose energy depends on temperature only
+    - adiabatic sound
+    borrows: status-quo
+  planet.flattening_from_rotation:
+    status: derived
+    module: modules/eras2_mechanics.py
+    from:
+    - Newtonian gravity and hydrostatic equilibrium in the rotating frame
+    - 'POSTULATED: pressure proportional to density squared inside a cold hydrogen planet (polytrope of index 1)'
+    borrows: status-quo
+  brownian.charge_per_mol:
+    status: derived
+    module: modules/eras2_thermal.py
+    from:
+    - Einstein relation D = k T / K for a particle in a fluid in thermal equilibrium
+    - R = N k
+    - 'Faraday''s laws: a gram-equivalent is N elementary charges'
+    borrows: status-quo
+  charge.drop_ladder_integrality:
+    status: derived
+    module: modules/eras2_quantum.py
+    from:
+    - every isolable particle carries a whole number of elementary charges (quarks are confined)
+    - a body's charge is the sum of its particles' charges
+    borrows: status-quo
+  ions.drift_pressure_over_diffusion:
+    status: derived
+    module: modules/eras2_thermal.py
+    from:
+    - Boltzmann distribution of a dilute gas of ions in a field (u / D = e / k T)
+    - P = N k T
+    - gaseous ions and the electrolytic hydrogen ion carry one elementary charge
+    borrows: status-quo
