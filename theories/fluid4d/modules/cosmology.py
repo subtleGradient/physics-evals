@@ -19,7 +19,8 @@ import math
 from pe_theory import borrow, observable
 from scipy.optimize import brentq
 
-borrow("status-quo", "modules/cosmology.py", exclude=["cosmo.primordial_spectrum"])
+status_quo = borrow("status-quo", "modules/cosmology.py", exclude=["cosmo.primordial_spectrum"])
+background = status_quo.background      # flat Lambda-CDM (P5), handed on to the borrowed surface-brightness module
 
 
 def field_at(efolds):
