@@ -32,6 +32,7 @@ observables:
   gyro.precession:
     status: derived
     module: modules/gyroscope.py
+    borrows: status-quo
     from: ["Hayashi-Shirafuji Lagrangian, Kerr-like solution with torsion (Mao et al. Sec. VIII, Eqs. 106, 110)",
            "test bodies on extremals; spin transported with the full connection (their 'extremal scheme')",
            "bias factors of Table VI (p.21) and Eqs. (120)-(121) (p.22): b_t = 1 - sigma - 4 tau/3, b_mu = (-G/2)(1 - sigma), G = -2"]
