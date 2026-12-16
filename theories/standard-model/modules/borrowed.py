@@ -45,3 +45,5 @@ borrow("status-quo", "modules/lorentz.py", only=['lorentz.doppler_two_laser_reso
 borrow("status-quo", "modules/quantum_foundations.py")
 borrow("status-quo", "modules/collapse_radiation.py")
 borrow("status-quo", "modules/constants_drift.py")
+borrow("status-quo", "modules/charge_neutrality.py")
+borrow("status-quo", "modules/quantum_hall.py")

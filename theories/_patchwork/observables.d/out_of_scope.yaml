@@ -165,6 +165,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -176,6 +186,16 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   fluid.sound_speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  gas.refractivity_extrapolation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
@@ -221,6 +241,11 @@ observables:
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
       one'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this
+      one'
+  matter.net_charge:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this

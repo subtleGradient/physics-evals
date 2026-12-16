@@ -98,6 +98,10 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'decay.michel_parameters':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'em.force_law_exponent':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics, standard-model)',
     'em.light_speed_from_units_ratio':
@@ -114,6 +118,10 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'galaxy.tully_fisher':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
+    'gas.refractivity':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
+    'gas.refractivity_extrapolation':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'ghz.fourth_correlation':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'gravity.body_mean_density':
@@ -168,6 +176,8 @@ REASONS = {
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'magnetism.rotation_field':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics, standard-model)',
+    'matter.net_charge':
+        'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)',
     'matterwave.newton_constant':
         'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies whose mechanics is given; they contain no theory of gravity or of spacetime',
     'neutrino.oscillation_parameters':

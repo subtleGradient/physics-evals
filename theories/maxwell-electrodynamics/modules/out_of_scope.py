@@ -100,6 +100,10 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'decay.michel_parameters':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
+    'dielectric.condensed_dispersion_from_gas':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
+    'dielectric.liquid_index_from_gas':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'fluid.sound_speed':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'freefall.eotvos_parameter':
@@ -112,6 +116,10 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'galaxy.tully_fisher':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
+    'gas.refractivity':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
+    'gas.refractivity_extrapolation':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'gas.sound_speed':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'ghz.fourth_correlation':
@@ -143,7 +151,7 @@ REASONS = {
     'hadron.trajectory_mass':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'hall.plateau_resistance_difference':
-        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action: the Hall resistance of classical carriers depends on their density and has no steps (row classical-carrier-hall, fails)",
     'lensing.galaxy_acceleration':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'lensing.mass_ratio':
@@ -156,6 +164,8 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'magnetism.rotation_field':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no electron spin and no quantized orientation; the answer of circulating classical charges is the row classical-orbital-magnetism",
+    'matter.net_charge':
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the charge of every particle as an input; nothing in it relates the proton's charge to the electron's (row standard-model answers)",
     'matterwave.newton_constant':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'neutrino.oscillation_parameters':

@@ -94,6 +94,10 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'decay.michel_parameters':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
     'em.force_law_exponent':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'em.light_speed_from_units_ratio':
@@ -112,6 +116,10 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'galaxy.tully_fisher':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
+    'gas.refractivity':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
+    'gas.refractivity_extrapolation':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics',
     'gas.sound_speed':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'gravity.body_mean_density':
@@ -165,6 +173,8 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics',
     'magnetism.rotation_field':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'matter.net_charge':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'matterwave.newton_constant':
         'out of scope: the phase of a matter wave in a given potential is in scope, but the potential of a source mass is gravity, which this row does not contain. The status quo answers with both',

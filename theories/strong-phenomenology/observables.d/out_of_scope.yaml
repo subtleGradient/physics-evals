@@ -188,6 +188,14 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -221,6 +229,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   galaxy.tully_fisher:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  gas.refractivity_extrapolation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
@@ -329,6 +345,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  matter.net_charge:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'

@@ -50,6 +50,10 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.time_dilation':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'fluid.sound_speed':
         'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'freefall.eotvos_parameter':
@@ -62,6 +66,10 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'galaxy.tully_fisher':
         'out of scope: the Standard Model contains no gravity and no dark matter',
+    'gas.refractivity':
+        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
+    'gas.refractivity_extrapolation':
+        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'gas.sound_speed':
         'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'gravity.body_mean_density':
@@ -86,8 +94,6 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity',
     'hadron.trajectory_mass':
         "out of scope: the spacing of hadron masses along a Regge trajectory is not computed from the Standard Model (QCD at long distance); the status quo's answer is a rule of thumb: row strong-phenomenology",
-    'hall.plateau_resistance_difference':
-        'out of scope: no calculation of this quantity from the Standard Model exists in this repository',
     'lensing.galaxy_acceleration':
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'lensing.mass_ratio':

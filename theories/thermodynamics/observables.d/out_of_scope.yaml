@@ -245,6 +245,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -288,6 +298,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; they contain no theory of gravity or of spacetime'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
   ghz.fourth_correlation:
     status: derived
     module: modules/out_of_scope.py
@@ -427,6 +447,11 @@ observables:
     note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
       whose mechanics is given; the laws of the electromagnetic field and of the electron are other rows (maxwell-electrodynamics,
       standard-model)'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: thermodynamics and statistical mechanics give the equilibrium and the fluctuations of many bodies
+      whose mechanics is given; the atom, the nucleus and the particles are other rows (standard-model, strong-phenomenology)'
   matterwave.newton_constant:
     status: derived
     module: modules/out_of_scope.py

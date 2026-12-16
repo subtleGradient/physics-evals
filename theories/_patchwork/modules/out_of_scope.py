@@ -68,11 +68,19 @@ REASONS = {
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'decay.michel_parameters':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'em.force_law_exponent':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'em.light_speed_from_units_ratio':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'fluid.sound_speed':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'gas.refractivity':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'gas.refractivity_extrapolation':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'gas.sound_speed':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
@@ -91,6 +99,8 @@ REASONS = {
     'lepton.anomalous_magnetic_moment':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'magnetism.rotation_field':
+        'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
+    'matter.net_charge':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',
     'matterwave.newton_constant':
         'out of scope: this fixture staples only the sectors that fluid4d answers, and no lender is stapled in for this one',

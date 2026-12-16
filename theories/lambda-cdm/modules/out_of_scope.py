@@ -60,6 +60,10 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'decay.michel_parameters':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
     'em.force_law_exponent':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'em.light_speed_from_units_ratio':
@@ -67,6 +71,10 @@ REASONS = {
     'em.propagation_delay':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
     'fluid.sound_speed':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
+    'gas.refractivity':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
+    'gas.refractivity_extrapolation':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
     'gas.sound_speed':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
@@ -84,6 +92,8 @@ REASONS = {
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'magnetism.rotation_field':
         'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; charges, currents and their field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)',
+    'matter.net_charge':
+        'out of scope: Lambda-CDM (general relativity with cold dark matter and a cosmological constant) is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'matterwave.newton_constant':
         "out of scope: Lambda-CDM is a classical theory of gravity and spacetime; it has no matter waves, and the phase of an atom in the source's potential is quantum mechanics. The status quo answers with both",
     'neutrino.oscillation_parameters':

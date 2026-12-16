@@ -23,6 +23,7 @@ borrows:
   - modules/atomic_bethe.py
   - modules/atomic_collisions.py
   - modules/atomic_twoelectron.py
+  - modules/charge_neutrality.py
   - modules/collapse_radiation.py
   - modules/constants_drift.py
   - modules/four_fermion.py
@@ -41,6 +42,7 @@ borrows:
   - modules/qcd_jets.py
   - modules/qcd_three_jet.py
   - modules/quantum_foundations.py
+  - modules/quantum_hall.py
   - modules/tabletop.py
   - modules/weak_decays.py
   - modules/xray_lines.py
@@ -713,3 +715,34 @@ observables:
       same at all times'
     note: 'borrowed unchanged from theories/status-quo (modules/constants_drift.py): Zero by postulate. No calculation stands
       behind it.'
+  matter.net_charge:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'none in the arithmetic.  One assumption: no right-handed neutrino with a Dirac mass only; with one,
+      the anomalies allow a neutron charge of any size and neutrality of matter with neutrons becomes an input
+
+      '
+    from:
+    - the Standard Model's field content for one generation, without a right-handed neutrino
+    - cancellation of the SU(3)^2 U(1), SU(2)^2 U(1), gravity^2 U(1) and U(1)^3 anomalies (four equations for five hypercharges;
+      solved with exact fractions in the module)
+    - 'the electron''s mass term joins the lepton doublet to e^c: fixes the normalization of the electric charge'
+    note: 'borrowed unchanged from theories/status-quo (modules/charge_neutrality.py): protons minus electrons, exactly:
+      Q(proton) = +1, Q(electron) = -1, Q(neutron) = 0 come out of the anomaly conditions. Zero for the scored molecule;
+      the off-grid ion gets +1e21 in the eval''s units.'
+  hall.plateau_resistance_difference:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'Thouless, Kohmoto, Nightingale and den Nijs (1982): the Hall conductance of filled bands is e^2/h times the sum of
+      their Chern numbers (from memory; not derived here)'
+    - 'Laughlin (1981), Halperin (1982): the integer is unchanged while the Fermi level lies among localized states (from
+      memory; not derived here)'
+    - 'computed here: the Chern numbers of the filled magnetic bands of a square lattice (a parabolic band, GaAs-like) and
+      of a honeycomb lattice (graphene), by the link-variable method'
+    note: 'borrowed unchanged from theories/status-quo (modules/quantum_hall.py): the invariant is a textbook result adopted
+      as a postulate; what the module computes is its value for two different Hamiltonians. Both give Hall conductance 2
+      e^2/h on their first step (then 4 and 6), so the ratio of the resistances on equal steps is exactly 1 and the answer
+      is index_b / index_a - 1.'

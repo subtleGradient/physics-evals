@@ -96,6 +96,10 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'decay.michel_parameters':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'em.force_law_exponent':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'em.light_speed_from_units_ratio':
@@ -113,6 +117,10 @@ REASONS = {
     'galaxy.rotation_curve':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'galaxy.tully_fisher':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gas.refractivity':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'gas.refractivity_extrapolation':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'gas.sound_speed':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
@@ -167,6 +175,8 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'magnetism.rotation_field':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'matter.net_charge':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'matterwave.newton_constant':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',

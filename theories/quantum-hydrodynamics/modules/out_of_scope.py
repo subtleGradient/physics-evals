@@ -102,6 +102,10 @@ REASONS = {
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'decay.michel_parameters':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'dielectric.liquid_index_from_gas':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'em.force_law_exponent':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'em.light_speed_from_units_ratio':
@@ -119,6 +123,10 @@ REASONS = {
     'galaxy.rotation_curve':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'galaxy.tully_fisher':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'gas.refractivity':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'gas.refractivity_extrapolation':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'gas.sound_speed':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
@@ -175,6 +183,8 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'magnetism.rotation_field':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'matter.net_charge':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'matterwave.newton_constant':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',

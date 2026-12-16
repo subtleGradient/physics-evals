@@ -227,6 +227,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) has no quantum of action
       and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the constitution
+      of matter as given'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the constitution
+      of matter as given'
   fluid.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -252,6 +262,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) contains no gravity'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the constitution
+      of matter as given'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the constitution
+      of matter as given'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -321,8 +341,8 @@ observables:
   hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the constitution
-      of matter as given'
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) has no quantum of action:
+      the Hall resistance of classical carriers depends on their density and has no steps (row classical-carrier-hall, fails)'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -349,6 +369,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) has no electron spin and
       no quantized orientation; the answer of circulating classical charges is the row classical-orbital-magnetism'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical electrodynamics (Maxwell''s equations with the Lorentz force) takes the charge of every
+      particle as an input; nothing in it relates the proton''s charge to the electron''s (row standard-model answers)'
   matterwave.newton_constant:
     status: derived
     module: modules/out_of_scope.py

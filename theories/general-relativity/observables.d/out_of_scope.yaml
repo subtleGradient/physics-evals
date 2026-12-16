@@ -191,6 +191,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution
+      of matter (row thermodynamics)'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution
+      of matter (row thermodynamics)'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -223,6 +233,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution
+      of matter (row thermodynamics)'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution
+      of matter (row thermodynamics)'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -272,6 +292,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; charges, currents and their
       field are matter that it takes as given (rows maxwell-electrodynamics, standard-model)'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
+      matter'
   matterwave.newton_constant:
     status: derived
     module: modules/out_of_scope.py

@@ -253,6 +253,16 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
       standard-model, strong-phenomenology'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -301,6 +311,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; bulk matter needs a Hamiltonian and statistical mechanics'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -439,6 +459,12 @@ observables:
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
       with no Hamiltonian of any particular system; it contains no gravity and no spacetime dynamics'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
+      with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics,
+      standard-model, strong-phenomenology'
+  matter.net_charge:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems)
