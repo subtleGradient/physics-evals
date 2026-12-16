@@ -101,7 +101,7 @@ class Page(unittest.TestCase):
         self.assertEqual(html.classify({"verdict": "PASS", "marginal": True}), "m")
         self.assertIn('<td class="p"', mercury)                  # the status quo passes firmly
         self.assertIn('<td class="nh p s"', mercury)             # the rival's identical answer carries the '=' badge
-        self.assertIn("<i>=</i>", mercury)
+        self.assertIn("<small><i>=</i>0.7σ</small>", mercury)
         self.assertIn('<td class="nh f"', mercury)
         self.assertIn('<td class="r"', mercury)                  # _noise, partial
         self.assertIn("20.0σ", self.row("hydrogen"))             # few numbers: the sigma is written in the cell
@@ -118,7 +118,8 @@ class Page(unittest.TestCase):
         rows = html.ordered_theories(tiny_board())
         self.assertEqual([row["theory"] for row in html.frontier(rows)], ["lean-rival", "status-quo"])
         self.assertIn("<svg", self.page)
-        self.assertIn("frontier: lean-rival, status-quo", self.page)
+        self.assertIn("Frontier: lean-rival, status-quo.", self.page)
+        self.assertEqual([row["theory"] for row in html.frontier(rows, html._firm)], ["lean-rival"])   # one firm pass each, the rival told less
 
 
 if __name__ == "__main__":

@@ -22,6 +22,13 @@ def _select(available, patterns):
     return chosen
 
 
+def command_scan(arguments):
+    from . import answer_scan
+    answered = {key for key, result in scoreboard.load_results().items() if result["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR")}
+    answer_scan.main(theory_module.discover(), answered)
+    return 0
+
+
 def command_list(arguments):
     print("evals:")
     for eval_id in evalspec.discover():
@@ -188,6 +195,7 @@ def main(argv=None):
     dev.set_defaults(function=command_dev_data)
     commands.add_parser("oracle", help="regenerate the oracle fixture").set_defaults(function=lambda arguments: print(f"{write_oracle()} answers") or 0)
     commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
+    commands.add_parser("scan", help="list numbers a theory carries that equal a number it is scored on").set_defaults(function=command_scan)
     report = commands.add_parser("report", help="draw scoreboard/*.png and write index.html, the page to open in a browser")
     report.add_argument("--screenshot", action="store_true", help="also draw scoreboard/index.png and index_full.png from index.html with headless Chrome")
     report.set_defaults(function=command_report)

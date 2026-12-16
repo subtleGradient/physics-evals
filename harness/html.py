@@ -16,8 +16,8 @@ import sys
 from . import paths
 
 INDEX = paths.ROOT / "index.html"
-KIND_ORDER = ["status-quo", "continuum", "alternative", "historical", "fixture"]
-KIND_COLOUR = {"status-quo": "#111111", "continuum": "#d9661f", "alternative": "#1f77b4", "historical": "#8a5fb5", "fixture": "#8c8c8c"}
+KIND_ORDER = ["status-quo", "status-quo-part", "continuum", "alternative", "historical", "fixture"]
+KIND_COLOUR = {"status-quo": "#111111", "status-quo-part": "#5d6f94", "continuum": "#d9661f", "alternative": "#1f77b4", "historical": "#8a5fb5", "fixture": "#8c8c8c"}
 # The short list behind the 'headline theories only' switch (names that do not exist are skipped).
 HEADLINE = ["status-quo", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
             "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
@@ -106,22 +106,33 @@ def _bits(value):
 # ---------------------------------------------------------------------------------------------------------------
 # the Pareto picture
 
-def frontier(rows):
-    """The real theories (fixtures excluded) that no other real theory beats on both axes: told less or the same, and closer."""
-    best, chosen = -1.0, []
-    for row in sorted((row for row in rows if _kind(row) != "fixture"), key=lambda row: (max(_told(row), 1.0), -_breadth(row))):
-        if _breadth(row) > best:
-            best = _breadth(row)
+def frontier(rows, value=_breadth):
+    """The real theories (fixtures excluded) that no other real theory beats on both axes: told less or the same, and scoring more."""
+    best, chosen = 0.0, []
+    for row in sorted((row for row in rows if _kind(row) != "fixture"), key=lambda row: (max(_told(row), 1.0), -value(row))):
+        if value(row) > best:
+            best = value(row)
             chosen.append(row)
     return chosen
+
+
+def _firm(row):
+    return float(row.get("counted_PASS", 0) or 0)
+
+
+def _counted(row):
+    return sum(int(pack.get("evals", 0)) for pack in (row.get("packs") or {}).values())
 
 
 def _overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-def pareto_svg(board, rows):
-    width, height, left, right, top, bottom = 1240, 560, 64, 24, 22, 52
+def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", axis="unified closeness: mean over packs, out of scope = 0",
+               width=770, height=560):
+    """One panel: what a theory scores (closeness by default) against the bits it had to be told."""
+    value = value or (lambda row: 100 * _breadth(row))
+    left, right, top, bottom = 58, 34, 22, 52
     told_max = max([max(_told(row), 1.0) for row in rows] + [10.0])
     decades = max(1, math.ceil(math.log10(told_max) + 0.08))
     plot_w, plot_h = width - left - right, height - top - bottom
@@ -130,34 +141,34 @@ def pareto_svg(board, rows):
     def sx(told):
         return left + pad + (plot_w - pad - 10) * math.log10(max(told, 1.0)) / decades
 
-    def sy(percent):
-        return top + 12 + (plot_h - 24) * (1.0 - percent / 100.0)
+    def sy(score):
+        return top + 12 + (plot_h - 24) * (1.0 - score / top_value)
 
     out = [f'<svg class="pareto" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
            f'aria-label="Pareto frontier: unified closeness against bits told" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">',
            f'<rect x="{left}" y="{top}" width="{plot_w}" height="{plot_h}" fill="#fcfcfb" stroke="#999"/>']
-    for percent in range(0, 101, 10):
-        y = sy(percent)
+    for tick in range(0, int(top_value / step + 1e-9) + 1):
+        y = sy(tick * step)
         out.append(f'<line x1="{left}" x2="{left + plot_w}" y1="{y:.1f}" y2="{y:.1f}" stroke="#e4e4e0"/>'
-                   f'<text x="{left - 7}" y="{y + 4:.1f}" font-size="12" text-anchor="end" fill="#333">{percent}%</text>')
+                   f'<text x="{left - 7}" y="{y + 4:.1f}" font-size="12" text-anchor="end" fill="#333">{tick * step:g}{unit}</text>')
     for decade in range(decades + 1):
         x = sx(10 ** decade)
         label = "1 = none" if decade == 0 else f"{10 ** decade:,}"
         out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{top + plot_h}" stroke="#e4e4e0"/>'
                    f'<text x="{x:.1f}" y="{top + plot_h + 17}" font-size="12" text-anchor="middle" fill="#333">{label}</text>')
-    out.append(f'<text x="{left + plot_w / 2}" y="{height - 8}" font-size="13" text-anchor="middle" fill="#111">bits the theory had to be told: '
-               'numbers in its source, declared parameters, numbers fitted at run time (log scale)</text>')
+    out.append(f'<text x="{left + plot_w / 2}" y="{height - 8}" font-size="13" text-anchor="middle" fill="#111">bits the theory had to be told '
+               '(source numbers, parameters, run-time fits; log scale)</text>')
     out.append(f'<text transform="translate(16 {top + plot_h / 2}) rotate(-90)" font-size="13" text-anchor="middle" fill="#111">'
-               'unified closeness: mean over packs, out of scope = 0</text>')
+               f'{_esc(axis)}</text>')
     out.append(f'<text x="{left + 10}" y="{top + 16}" font-size="12" fill="#2b6a3a" font-style="italic">↖ reproduces much, told little</text>')
 
-    points = [(row, sx(_told(row)), sy(100 * _breadth(row))) for row in rows]
-    edge = frontier(rows)
+    points = [(row, sx(_told(row)), sy(value(row))) for row in rows]
+    edge = frontier(rows, value)
     on_edge = {row["theory"] for row in edge}
     if edge:
         path, area = [], []
         for index, row in enumerate(edge):
-            x, y = sx(_told(row)), sy(100 * _breadth(row))
+            x, y = sx(_told(row)), sy(value(row))
             if index:
                 path.append(f"L{x:.1f} {previous_y:.1f}")
             path.append(f"{'L' if index else 'M'}{x:.1f} {y:.1f}")
@@ -172,9 +183,9 @@ def pareto_svg(board, rows):
     # Labels: the frontier and the headline first, each at the first free place around its point, with a leader line when far.
     reference = board.get("reference")
     order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] != reference,
-                                             item[0]["theory"] not in HEADLINE, -_breadth(item[0])))
+                                             item[0]["theory"] not in HEADLINE, -value(item[0])))
     taken = [(x - 6, y - 6, x + 6, y + 6) for _, x, y in points]
-    corners = [(sx(_told(row)), sy(100 * _breadth(row))) for row in edge]
+    corners = [(sx(_told(row)), sy(value(row))) for row in edge]
     for index, (x, y) in enumerate(corners):                      # the frontier line is not to be written over
         following = corners[index + 1][0] if index + 1 < len(corners) else left + plot_w
         taken.append((x, y - 3, following, y + 3))
@@ -211,7 +222,7 @@ def pareto_svg(board, rows):
     for row, x, y in sorted(points, key=lambda item: item[0]["theory"] in on_edge):
         kind, name = _kind(row), row["theory"]
         colour = KIND_COLOUR[kind]
-        title = (f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%, told {_bits(_told(row))} bits"
+        title = (f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%, firm passes {_firm(row):.0f} of {_counted(row)}, told {_bits(_told(row))} bits"
                  + (" — on the frontier" if name in on_edge else ""))
         if kind == "fixture":
             shape = f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6">'
@@ -252,7 +263,7 @@ def summary_table(board, rows):
     packs = board.get("packs", [])
     reference = board.get("reference")
     head = ['<th class="name" data-sort="text">theory</th>', '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>']
-    head += [f'<th data-sort="num" class="pkh">{_esc(pack)}</th>' for pack in packs]
+    head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
     head += ['<th data-sort="num" title="counted evals passed firmly (a marginal pass is not counted)">firm<br>passes</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s (borrowed or re-derived): consistency, not a result of this theory">= status<br>quo</th>',
@@ -286,7 +297,9 @@ def _cell(name, eval_id, cell):
     css = classify(cell)
     if css == "o":
         reason = "the theory declines to answer" if cell is not None else "no answer on record"
-        return f'<td class="o" title="{_esc(name)} · {_esc(eval_id)}&#10;OUT OF SCOPE: {reason}; scored as zero">–</td>'
+        own = " ".join(str((cell or {}).get("reason") or "").split())
+        own = f"&#10;in its own words: {_esc(own[:300])}" if own else ""
+        return f'<td class="o" title="{_esc(name)} · {_esc(eval_id)}&#10;OUT OF SCOPE: {reason}; scored as zero{own}">–</td>'
     closeness, sigma, count = _num(cell.get("closeness")), _num(cell.get("sigma")), cell.get("n") or 0
     chi2 = _num(cell.get("chi2_per_dof"))
     identical = cell.get("versus_reference") == "identical"
@@ -302,10 +315,14 @@ def _cell(name, eval_id, cell):
     elif cell.get("versus_reference") in ("better", "same", "worse"):
         lines.append(f"strict verdict against the status quo: {cell['versus_reference']}")
     text = "err" if css == "e" else _percent(closeness) + ("?" if css == "m" else "")
+    small = ""
     if css != "e" and 0 < count <= 3 and sigma is not None:
-        text += f'<small>{sigma:.1f}σ</small>' if sigma < 99.5 else '<small>&gt;99σ</small>'
-    badge = '<i>=</i>' if identical else ""
-    return f'<td class="{css}{" s" if identical else ""}" title="{"&#10;".join(_esc(line) for line in lines)}">{badge}{text}</td>'
+        small = f"{sigma:.1f}σ" if sigma < 99.5 else "&gt;99σ"
+    if identical:
+        small = "<i>=</i>" + small                                  # the badge: this is the status quo's answer
+    if small:
+        text += f"<small>{small}</small>"
+    return f'<td class="{css}{" s" if identical else ""}" title="{"&#10;".join(_esc(line) for line in lines)}">{text}</td>'
 
 
 def board_table(board, rows):
@@ -329,7 +346,7 @@ def board_table(board, rows):
                 line.append(f'<td class="o{hidden[row["theory"]]}" title="{_esc(row["theory"])} answers nothing in {_esc(pack)}: OUT OF SCOPE">–</td>')
             else:
                 line.append(f'<td class="{hidden[row["theory"]].strip()}">{_percent(summary.get("closeness"))}</td>')
-        body.append('<tr class="pack">' + "".join(line) + "</tr>")
+        body.append(f'<tr class="pack" id="pack-{_esc(pack)}">' + "".join(line) + "</tr>")
         for entry in by_pack[pack]:
             eval_id = entry["id"]
             counts = entry.get("counts", True)
@@ -349,22 +366,27 @@ CSS = """
 :root{--hatch:repeating-linear-gradient(135deg,#3a3e46 0 4px,#50555f 4px 6px)}
 *{box-sizing:border-box}
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
-.pin{position:sticky;left:0;width:100vw;max-width:1560px;padding:0 18px}
+.pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
 h2{font-size:18px;margin:30px 0 6px;border-top:2px solid #111;padding-top:10px}
 p{margin:6px 0;max-width:1180px}
 .meta{color:#555;font-size:12.5px}
 code{font:12.5px Menlo,Consolas,monospace;background:#f1f1ee;padding:0 3px}
-svg.pareto{max-width:100%;height:auto;display:block}
+svg.pareto{width:100%;height:auto;display:block}
+.panels{display:flex;flex-wrap:wrap;gap:6px 10px}
+figure{margin:0;flex:1 1 600px;max-width:1080px}
+figcaption{font-size:12.5px;color:#333;padding:0 8px 0 58px}
 .legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0;font-size:12.5px;align-items:center}
 .legend span.sw{display:inline-block;min-width:34px;height:20px;line-height:20px;text-align:center;font-size:11px;margin-right:5px;vertical-align:middle;border:1px solid #0002;padding:0 4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
 table{border-collapse:separate;border-spacing:0}
 /* the compact table */
-table.summary{font-size:12.5px;margin-top:6px}
+table.summary{font-size:12.5px;margin-top:6px;width:100%;max-width:1700px}
 table.summary th,table.summary td{padding:2px 6px;border-bottom:1px solid #fff;border-right:1px solid #fff;text-align:center;white-space:nowrap}
 table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 6px;vertical-align:bottom;cursor:default}
 table.summary thead th[data-sort]{cursor:pointer}
+table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
+table.board tr.pack{scroll-margin-top:190px}
 table.summary th.name{text-align:left;background:#f4f4f1;font-weight:600;min-width:190px}
 table.summary thead th.name{background:#222}
 table.summary th.name small{color:#666;font-weight:400;margin-left:7px;font-size:10.5px}
@@ -386,13 +408,12 @@ table.summary tr.k-fixture th.name{font-style:italic;color:#555}
 /* the full board: the header sticks to the top of the window and the eval names to its left edge */
 table.board{font-size:10.5px;margin:6px 18px 0 0}
 table.board th,table.board td{border-right:1px solid #fff;border-bottom:1px solid #fff}
-table.board td{width:30px;min-width:30px;max-width:30px;height:25px;padding:0;text-align:center;line-height:1.05;position:relative;overflow:hidden;white-space:nowrap;background:#ddd}
+table.board td{width:28px;min-width:28px;max-width:28px;height:25px;padding:0;text-align:center;line-height:1.05;position:relative;overflow:hidden;white-space:nowrap;background:#ddd}
 table.board td small{display:block;font-size:8px;line-height:1}
-table.board td i{position:absolute;left:0;top:0;font-style:normal;font-size:8px;line-height:7px;font-weight:700;background:#33415c;color:#fff;padding:0 1px 1px 1px;border-bottom-right-radius:3px}
-table.board td.s{padding-left:6px}
+table.board td i{font-style:normal;font-weight:700;background:#33415c;color:#fff;padding:0 2px;margin-right:1px;border-radius:2px}
 table.board td:nth-child(2),table.board thead th:nth-child(2){border-right:3px solid #111}
 table.board thead th{position:sticky;top:0;z-index:3;background:#fff;height:176px;vertical-align:bottom;padding:0;font-weight:600;border-bottom:6px solid #111}
-table.board thead th.th div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11.5px;line-height:29px;width:29px;max-height:168px;overflow:hidden;text-align:left;padding:4px 0}
+table.board thead th.th div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11.5px;line-height:27px;width:27px;max-height:168px;overflow:hidden;text-align:left;padding:4px 0}
 table.board thead th.corner{left:0;z-index:5;text-align:left;padding:6px 8px 8px 18px;font-size:12px;min-width:262px}
 table.board thead th.corner small{display:block;font-weight:400;color:#555;font-size:10.5px;max-width:230px;white-space:normal}
 table.board tbody th{position:sticky;left:0;z-index:2;background:#f4f4f1;text-align:left;font-weight:400;font-size:11.5px;padding:0 8px 0 18px;white-space:nowrap;min-width:262px;max-width:262px;overflow:hidden;text-overflow:ellipsis;border-right:2px solid #111}
@@ -404,7 +425,7 @@ table.board tr.unc td{opacity:.5}
 table.board tr.unc td.o{opacity:.8}
 table.board tr.unc th{opacity:1;color:#777;font-style:italic}
 .p{background:#2e9e4f!important;color:#fff;font-weight:700}
-.m{background:#bfe6bf!important;color:#14401f}
+.m{background:#d3e59a!important;color:#2c3d00}
 .t{background:#f5b83d!important;color:#3b2500}
 .f{background:#d9412f!important;color:#fff}
 .r{background:#b7b0e8!important;color:#1d1650}
@@ -419,7 +440,7 @@ table.board td.hi,table.board th.hi div{outline:2px solid #111;outline-offset:-2
 #headline-only:checked ~ table .nh{display:none}
 #counted-only:checked ~ table tr.unc{display:none}
 label{font-size:13px;margin-right:18px;cursor:pointer}
-.controls{position:sticky;left:0;width:100vw;max-width:1560px;padding:0 18px}
+.controls{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 input.ctl{margin-left:18px}
 @media print{table.board thead th,table.summary thead th{position:static}}
 """
@@ -464,6 +485,11 @@ def render(board):
     evals = board.get("evals", [])
     counted = sum(1 for entry in evals if entry.get("counts", True))
     svg, edge, unlabelled = pareto_svg(board, rows)
+    counted_evals = max([_counted(row) for row in rows] + [1])
+    step = 5 if counted_evals <= 60 else 10 if counted_evals <= 120 else 20
+    svg_firm, edge_firm, unlabelled_firm = pareto_svg(board, rows, value=_firm, top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
+                                                      axis=f"firm passes of the strict test, out of {counted_evals} counted evals")
+    unlabelled = max(unlabelled, unlabelled_firm)
     real = [row for row in rows if _kind(row) != "fixture"]
     kinds = [kind for kind in KIND_ORDER if any(_kind(row) == kind for row in rows)]
     kind_legend = "".join(f'<span><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{kind}</span>' for kind in kinds)
@@ -487,11 +513,14 @@ A question a theory does not answer is <b>out of scope</b>: it is drawn dark and
 one corner of physics cannot look better than it is. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.
 A theory is also charged for what it had to be told: the numbers in its source, its declared parameters and the numbers it fits at run time.</p>
 
-<h2>Pareto frontier: how much is reproduced against how much had to be told</h2>
+<h2>Pareto frontiers: how much is reproduced against how much had to be told</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
-<span style="color:#2b6a3a">╌╌ frontier: {_esc(", ".join(edge))}</span></div>
-{svg}
-<p class="meta">Up and to the left is better. A theory is on the frontier when no other real theory is both told less (or the same) and closer.
+<span style="color:#2b6a3a">╌╌ frontier</span></div>
+<div class="panels">
+<figure>{svg}<figcaption><b>Closeness.</b> Graded: a wrong answer that is near the measurement still earns most of its bits. Frontier: {_esc(", ".join(edge))}.</figcaption></figure>
+<figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it. Frontier: {_esc(", ".join(edge_firm))}.</figcaption></figure>
+</div>
+<p class="meta">Up and to the left is better. A theory is on a frontier when no other real theory is both told less (or the same) and scores more.
 {f"{unlabelled} crowded point{'s are' if unlabelled != 1 else ' is'} not labelled: hover over a point for its name, or read the table below." if unlabelled else "Hover over a point for its numbers."}</p>
 
 <h2>One row per theory</h2>
@@ -505,7 +534,7 @@ counted evals of the pack (<i>n oos</i>: n of them out of scope). Colour runs fr
 <h2>The full board: every eval against every theory</h2>
 <p>Colour is the <b>strict verdict</b>; the number is the closeness in percent. The header row and the eval names stay in place while you scroll.
 Hover over a cell for χ²/dof, σ and the flags on how the answer was produced.</p>
-<div class="legend">{verdict_legend}<span><span class="sw p s" style="position:relative;box-shadow:inset 0 0 0 100px #ffffff73;color:#0d3d1c"><b style="background:#33415c;color:#fff;padding:0 2px;font-size:9px;margin-right:2px">=</b>97</span>paler, “=”: identical to the status quo's answer</span>
+<div class="legend">{verdict_legend}<span><span class="sw p s" style="box-shadow:inset 0 0 0 100px #ffffff73;color:#0d3d1c">97 <b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b></span>paler, with “=”: identical to the status quo's answer</span>
 <span style="color:#777;font-style:italic">dimmed row: shown but not counted (its data are counted by another eval)</span></div>
 </div>
 <input type="checkbox" id="headline-only" class="ctl"><label for="headline-only"> headline theories only</label>
@@ -554,7 +583,7 @@ def screenshot(index=None, top_height=1900):
     text = open(index, encoding="utf-8").read()
     columns = text.split("</thead>", 2)[1].count('<th class="th') if text.count("</thead>") >= 2 else 40
     rows = text.count("<tr")
-    width = max(1500, 262 + 31 * columns + 40)
+    width = max(1500, 262 + 29 * columns + 40)
     height = 1500 + 27 * rows + 600                                   # generous: the blank tail is trimmed below
     full = paths.SCOREBOARD / "index_full.png"
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
