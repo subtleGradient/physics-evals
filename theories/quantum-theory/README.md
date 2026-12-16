@@ -31,3 +31,24 @@ contrast of a preceding run, and the "prediction" is then only that the apparatu
 | quantum/delayed-choice | no | PASS by construction of the error | out of scope |
 
 Every cell of this row is flagged `selected`: the evals were added by someone who knew these answers.
+
+## Status-quo modules of the third session that this row does not cover
+
+The row is cut by hand: it borrows `quantum_foundations.py` and `zenodo_quantum.py` (photon counting behind
+beam splitters, `quantum/hom-quantum-dot`). It leaves out, of what the status quo gained in the third session:
+
+- `quantum_lab.py`. Five of its nine observables (the Compton shift, the photoelectric effect, Stern-Gerlach,
+  the Lande factor, Franck-Hertz) are carried by [standard-model](../standard-model/), which has the
+  photon, the electron and its spin g-factor. The other four are carried by NO part: two slits with
+  electrons and the diffraction of molecules (`matterwave.*`), which are plain quantum mechanics and would
+  belong here, and the two quantum Hall evals (`hall.*`), which are counted and need the solid state as
+  well. They were not borrowed because this row declares no constants (h, e, m_e would have to be added)
+  and was written for the foundations evals; adding the two matter-wave cells is one borrow line with
+  `only=` and three constants.
+- `outsider_tests.py`, observable `matter.spontaneous_radiation` (no radiation from matter at rest, against
+  the collapse models): a statement of unitary quantum theory that would belong here; not borrowed yet. Its
+  eval is a limit scored as a measurement and is not counted.
+- `eras2_quantum.py` (whole-number charges on a drop): carried by standard-model.
+- `radiation.py`, `atomic_xray.py`, `leptons.py`, `qcd.py`: quantum field theory of particular particles;
+  standard-model.
+- everything classical (mechanics, electromagnetism, heat, devices) and everything with gravity.

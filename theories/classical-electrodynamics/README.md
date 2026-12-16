@@ -38,3 +38,24 @@ shows how much of the board this one theory covers and where it stops.
 Nothing here is computed by this row. It is a cut through the status quo, made by hand in
 `observables.d/borrowed.yaml` and `modules/borrowed.py`; when the status quo gains an electromagnetic
 observable the two files have to be extended by hand (there is no sync script for this part yet).
+
+## Status-quo modules of the third session that this row does not cover
+
+The row is cut by hand. It borrows `classic_em.py` (without the Barnett cell), `eras_electromagnetism.py`
+and the special-relativistic cells of `lorentz.py`. Of the modules the status quo gained in the third
+session it leaves out:
+
+- `eras_devices.py` (condenser circuits, coupled circuits, the cyclotron). This is the quasi-static limit of
+  Maxwell's equations with the Lorentz force, so it belongs here and nowhere else among the parts; it has
+  not been borrowed yet, and the four evals of the `devices` pack (none counted) are therefore answered by
+  no part of the status quo. One borrow line and four manifest entries would add them.
+- `quantum_lab.py`, `quantum_foundations.py`, `zenodo_quantum.py`, `eras2_quantum.py`, `radiation.py`,
+  `atomic_xray.py`, `leptons.py`, `qcd.py`: quantum physics. The photoelectric effect and the Compton shift
+  are where this theory fails, not where it is silent; the failing classical answers are shown by rows of
+  their own (`classical-wave-light`), not here.
+- `eras_thermal.py` (black-body radiation to the electron's charge): needs Planck's quanta.
+- `classic_mechanics.py`, `eras_mechanics.py`, `libs_mechanics.py`, `modified_gravity_tests.py`,
+  `outsider_tests.py`: gravity and mechanics; rows general-relativity and lambda-cdm.
+- `eras2_thermal.py`, `libs_fluids.py`, `materials.py`: heat, viscous flow and the optics of particular
+  materials. (The Kramers-Kronig relation of `materials.py` follows from causality of the linear response
+  and is the row linear-response-causality.)
