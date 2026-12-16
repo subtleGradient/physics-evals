@@ -1654,7 +1654,7 @@ table.summary th.name small.rot{color:#a3216b}
 table.summary th.name small.fr{color:#2b6a3a;font-weight:700}
 table.summary td{background:#f4f4f1}
 table.summary td small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
-table.summary td.pk{min-width:88px;font-weight:700;font-size:13px}
+table.summary td.pk{min-width:82px;font-weight:700;font-size:13px;padding:2px 3px}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px;white-space:nowrap}
 table.summary td.pk small.nc{font-style:italic;opacity:.8;font-size:9.5px}
 table.summary td.pk.pv{font-weight:400;font-size:11px;color:#777;background:#e9e9e4}
@@ -2277,7 +2277,7 @@ def _heading(text, anchor):
     return None if where < 0 else text[:where].count("<h2")
 
 
-def screenshot(index=None, folder=None, narrow=1720):
+def screenshot(index=None, folder=None, narrow=1760):
     """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
 
     index.png        the top of the page at a window narrow enough to stay legible in a README: what the run shows, one question
