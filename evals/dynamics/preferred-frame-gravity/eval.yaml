@@ -38,6 +38,11 @@ scoring:
 probes:
   null_handle: gravity_to_light_speed_ratio
   jitter: {inputs: [gravity_to_light_speed_ratio], rel: 0.001, cases: 5}
+counts: false
+counts_note: >
+  every target is zero, set by us: the sources give one-sided limits, which the eval turns into Gaussians centred
+  on zero, and zero is the status quo's answer.  Shown and not counted, like the other evals built this way
+  (third session, reviewer's consistency finding; counted until then)
 data:
   - path: data/dynamics-tests/sep_gdot_frames.yaml
     sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488

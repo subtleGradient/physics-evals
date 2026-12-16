@@ -24,6 +24,11 @@ scoring:
     second entry).  The prior is the size of the Pioneer anomaly, of order 1e-9 m/s^2 (Will 2014, p.24).
 probes:
   jitter: {inputs: [orbit_radius_m, gm_m3_s2], rel: 0.001, cases: 3}
+counts: false
+counts_note: >
+  every target is zero, set by us: the sources give one-sided limits, which the eval turns into Gaussians centred
+  on zero, and zero is the status quo's answer.  Shown and not counted, like the other evals built this way
+  (third session, reviewer's consistency finding; counted until then)
 data:
   - path: data/gravity-tests/fienga2023.yaml
     sha256: acd89603f916cf3df500a765749b8bcdeb94b44b50ba3fccf0b26f2ad66d7c56

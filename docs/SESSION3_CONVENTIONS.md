@@ -43,3 +43,17 @@ A row is worth adding when the theory makes at least one sharp statement that an
 ## What is being measured about unification in this session
 
 Two things are being added to the harness: a description length that charges borrowed code in full, and a trace of which lines of a theory's code run for which pack (code that serves several packs is the shared core). Write theories as you normally would: one module per domain, shared physics in shared functions. Do not restructure code to move a number.
+
+## Limits scored as measurements (rule as applied from 20:00 PST on the night of session 3)
+
+An eval whose targets are **all** one-sided limits that we turned into Gaussians centred on a value we chose
+(zero, which is the status quo's answer) is shown and not counted: `counts: false`, with the reason in
+`counts_note`.  This now covers seven evals: electromagnetism/michelson-morley,
+quantum/collapse-spontaneous-radiation, particle/proton-lifetime, dynamics/graviton-mass-bound,
+gravity/inverse-square-short-range (built tonight) and, by the reviewer's consistency finding,
+dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration (counted in sessions 1 and 2).
+An eval that mixes a measured value with a limit stays counted and names the limit case in its own text:
+cosmology/planck2018-primordial (n_s is measured, 0.9649 +- 0.0042; the r case is a limit centred on zero and
+can only count against a row that predicts tensor modes).  The mixed-eval clause was written after the finding;
+the rows it leaves standing are the status quo (fitted there) and starobinsky-inflation, neither built around
+the repository's two continuum rows.
