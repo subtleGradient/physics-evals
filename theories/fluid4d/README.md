@@ -46,19 +46,28 @@ sectors. It has nothing on the board that is its own and passes firmly:
 
 **The control.** The fixture [`_patchwork`](../_patchwork/) staples the same sectors from published
 rows (the status quo, `mond`, `starobinsky-inflation`, `local-hidden-variables`, `fresnel-ether-drag`,
-`semiclassical-radiation`) and has no postulates. Its
-README gives the two rows side by side (runs of 2026-12-15, 20:24 to 20:32 PST, without probes): 41
-counted evals answered by each, firm passes 32 for the fixture and 31 for this row, 5 counted FAILs
-each (the same five: the fixture borrows `mond`'s quadrupole), description length 123,320 bits for
-the fixture and 126,655 for this row; before the answers for the Galaxy's field, 40 and 40, 32 and
-31, 117,784 and 117,871. On this board the seven postulates buy nothing that stapling the same
-lenders does not buy at the same length or less. What they add is not on the board: one fitted number
+`semiclassical-radiation`) and has no postulates. The two
+rows side by side, from one spot run of both (`./pe run -t fluid4d -t _patchwork --no-probes --no-board -q`,
+2026-12-15, 21:06 to 21:10 PST, after the fixture was given the same five new staples and the same
+declines; 105 counted evals): **46 counted evals answered by each; firm passes 37 for the fixture
+and 36 for this row; 5 counted FAILs each (the same five); description length 133,232 bits for the
+fixture and 146,039 for this row.** The one firm pass between them is the weak-lensing cell, firm with
+`mond`'s fitted a₀ and marginal with this row's a₀ from Λ. The fixture is 12.8 kbit shorter; it was
+3.3 kbit shorter at 20:32 PST (41 and 41 answered, 32 and 31 firm, 123,320 and 126,655 bits) and
+0.1 kbit before the answers for the Galaxy's field. The gap grew because this row now pays for
+things the fixture gets for less or does not do: its own Yukawa module where the fixture borrows the
+status quo's three-line zero, and a reason in words for each thing it declines where the fixture has
+one sentence for all of them (`modules/out_of_scope.py` is 16 kbit alone). One difference below the
+counted board: the fixture answers the uncounted Hong–Ou–Mandel eval as its lender does (FAIL) and
+this row declines it.
+On this board the seven postulates buy nothing that stapling the same lenders does not buy at less
+length. What they add is not on the board: one fitted number
 fewer (a₀ from Λ, which costs fit quality on every galaxy eval), a single dark component where the
 fixture contradicts itself between cosmology and galaxies, and the conservation budget of P5, which
 is untested. Nothing measurable yet.
 
-**The three numbers a reader needs** (this row alone, `./pe run -t fluid4d --no-probes --no-board` on
-2026-12-15 between 21:00 and 21:04 PST; [derivations/ledger.py](derivations/ledger.py) prints them from
+**The three numbers a reader needs** (the spot run of this row and the fixture above, 2026-12-15,
+21:06 to 21:10 PST, without probes; [derivations/ledger.py](derivations/ledger.py) prints them from
 `results/fluid4d/`; 159 evals on the board, 105 of them counted, 46 answered, 59 declined):
 
 | | |
