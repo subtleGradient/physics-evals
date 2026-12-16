@@ -545,3 +545,15 @@ and both now say what they are.
   the status quo's fails as five on atoms, five on nuclei, alpha decay and hadrons and one on weak lensing, and
   the fork's 33 firm passes as 32 classical answers and the distance ladder. I read that section against the
   json and would sign it. No placeholder is left in the file (grep for "<<").
+
+- 22:38 PST: the page was rebuilt at 22:36 PST after two cold readers (board committed in c6b132c; the working
+  tree was ahead of it when I read). It now opens with an "In short" paragraph and a table of seven rows
+  (`lambda-cdm` and `string-theory` added), gives the lead's rows as fractions of the board ("fluid4d had 26 firm
+  passes of 52 (50%) ... it has 36 of 105 (34%) ... The fork had 22 of 52 (42%) ... it has 33 of 105 (31%)"),
+  and lists the fork's thirteen fails by name. I checked the seven rows, the percentages and the thirteen fails
+  against the json: right. Two sentences I asked to have reworded ([batch 84](out/audit3_batch84_to_lead.txt)):
+  "nothing added since the last board beats it anywhere" (seven counted cells of rows added tonight read better
+  than the status quo's, every one marginal, borrowed or fitted to that cell; the exact statement is "no firm
+  pass of its own that the status quo lacks"), and `fluid4d`'s Fizeau cell described as "Fresnel's drag
+  coefficient" where the row's README says it is the status quo's calculation retyped. Not seen done at the
+  time of this line.
