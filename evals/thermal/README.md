@@ -15,6 +15,15 @@ A pack enters the means only when it has at least three counted evals; until the
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed from books are in
 `data/hist-*/`, each with the string as printed, and each directory has a `check_typed_numbers.py`.
 
+## Standings (2026-12-15)
+
+| | radiation constants → electron charge |
+|---|---|
+| status-quo (Planck's law) | PASS, 0.5 σ (predicts 4.81 × 10⁻¹⁰ against 4.774 × 10⁻¹⁰ ± 1.4 %) |
+| wien-radiation-law (historical) | FAIL, 7.5 σ (10.5 % high) |
+| rayleigh-jeans (historical) | out of scope, with the reason: no finite total radiation and no maximum |
+| every other theory in the repository | out of scope |
+
 ## Who is favoured by this pack existing
 
 Thermodynamics and the quantum theory of radiation, and so the status quo. The evals are the historical
@@ -30,6 +39,13 @@ they give another number, not because they are weak.
   own side of the peak; here Rayleigh-Jeans is out of scope.
 - **Joule's mechanical equivalent of heat, Boyle's table, Regnault's gases.** None of the uploaded books
   prints the tables.
+- **Three worked comparisons in Planck's *Treatise on Thermodynamics*** (on this machine, typeset) were
+  found and not built for lack of time; each is one case with rounded inputs and no printed error, so each
+  would be shown and not counted: Mayer's mechanical equivalent of heat from the specific heat of air and
+  the velocity of sound (§§ 87-89) against Joule's (§ 61); the latent heat of steam at 100 °C from
+  Regnault's vapour-pressure slope and Wüllner's volume (§ 175: 535 against 536 cal, which the existing
+  observable `phase.coexistence_slope` could take as it stands); the specific heat of steam from the
+  second law (§ 181: 0.47 against 0.48).
 
 ## Known weaknesses of the pack
 

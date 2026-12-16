@@ -18,6 +18,13 @@ A pack enters the means only when it has at least three counted evals; until the
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed from books and
 patents are in `data/hist-*/`, each with the string as printed and a `check_typed_numbers.py`.
 
+## Standings (2026-12-15)
+
+| | condenser discharge | coupled circuits | Tesla's oscillator | cyclotron |
+|---|---|---|---|---|
+| status-quo (circuit theory, Lorentz force) | PASS, χ²/dof 0.78 | FAIL, χ²/dof 19 (ideal formula 1 to 5 % off; flagged approximate; not counted) | PASS, 1.0 σ (not counted) | PASS, 0.3 σ (not counted) |
+| every other theory in the repository | out of scope | out of scope | out of scope | out of scope |
+
 ## What the patents are good for
 
 Sixty-four patents are on this machine, from Morse's telegraph to the integrated circuit. A patent claims
