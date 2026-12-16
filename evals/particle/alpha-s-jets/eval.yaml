@@ -1,0 +1,100 @@
+id: particle/alpha-s-jets
+title: The strong coupling from jets and from gluonic decays of the Upsilon, 1.5 GeV to 1.4 TeV
+question: >
+  How strong is the coupling between quarks and gluons when it is probed at a given energy scale?  Twenty
+  extractions that particle/alpha-s-running does not use: the photon spectrum of Upsilon decays into a photon
+  and two gluons (Crystal Ball 1991, CLEO 1997), jet rates and jet cross sections in electron-proton
+  scattering (H1 1999, ZEUS 2007), jets at the Z (DELPHI 1996) and the three-jet mass spectrum at the LHC
+  (CMS 2015).  The middle of the range may be used to fix a free number; the two ends are held out.
+observable: qcd.alpha_s_running
+inputs:
+  scale_gev: energy scale Q at which each extraction quotes the coupling, GeV (array)
+outputs:
+  alpha_s:
+    unit: "1"
+    meaning: >
+      strong coupling alpha_s(Q) as the experiments quote it: modified-minimal-subtraction scheme, with the
+      quarks lighter than Q active except the top quark (five flavours at every scale above the bottom mass)
+    prior: {kind: loguniform, lo: 1.0e-7, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published errors.  Within ZEUS 2007 the second systematic error (theory) and within CMS 2015 the scale
+    and PDF errors are taken as common to all points of the analysis; everything else is uncorrelated (see
+    theory_laden).  Held-out cases are set by build.py: the Upsilon decays at the bottom, H1 1999 and CMS
+    2015 at the top.
+holdout_fraction: 0.0
+split_note: by case in build.py (dev = ZEUS 2007, DELPHI 1996; holdout = Crystal Ball 1991, CLEO 1997, H1 1999, CMS 2015)
+probes:
+  jitter: {inputs: [scale_gev], rel: 0.001, cases: 4}
+data:
+  - path: data/hepdata-qcd-jets/ins315873_crystal-ball_1991_Table-1.json
+    sha256: d90667f5c4b134e0b8fa8f90c258a86adae8bd5a8de65e408d4dceaadc529398
+    source: HEPData record ins315873, Table 1 (doi:10.17182/hepdata.45174.v1/t1), "Data from T 2"
+    cite: "Crystal Ball Collaboration, Measurement of the direct photon spectrum from Upsilon(1S) decays, Phys. Lett. B 267 (1991) 286 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins425927_cleo_1997_Table-1.json
+    sha256: e817c07ef0b049e86524a17c0e4e26b3c14eec2968f510de32ec465155d37d67
+    source: HEPData record ins425927, Table 1 (doi:10.17182/hepdata.52340.v1/t1), "Data from P 55"
+    cite: "CLEO Collaboration, Measurement of the direct photon spectrum in Upsilon(1S) decays, Phys. Rev. D 55 (1997) 5273, arXiv:hep-ex/9611020 (as given in the HEPData record)"
+  - path: data/pdg-2025/mass_width_2025.txt
+    sha256: 24df41d7db48d8be875dbc8f69aab95fdf26a0512cd8c033cef2d73cc92c24ef
+    source: PDG 2025 mass and width table, copied unmodified (see data/pdg-2025/PROVENANCE.md); the Upsilon(1S) mass, used as the scale of the CLEO value
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+  - path: data/hepdata-qcd-jets/ins473521_h1_1999_Table-2.json
+    sha256: 72e5098c3b7abf7234db5d9dfaa1d27a1c6e80fe728870cb2c1d1ebff79aa76a
+    source: HEPData record ins473521, Table 2 (doi:10.17182/hepdata.44216.v1/t2)
+    cite: "H1 Collaboration, Differential (2+1) jet event rates and determination of alpha_s in deep inelastic scattering at HERA, Eur. Phys. J. C 6 (1999) 575, arXiv:hep-ex/9807019 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins736199_zeus_2007_Table-9.json
+    sha256: 01f45f667bdec7c8d40a7ed62dcf9f7da87c7a4722e8acbdd06908cefc21729a
+    source: HEPData record ins736199, Table 9 (doi:10.17182/hepdata.45795.v1/t9), "Data from T 4,F 4"
+    cite: "ZEUS Collaboration, Jet-radius dependence of inclusive-jet cross sections in deep inelastic scattering at HERA, Phys. Lett. B 649 (2007) 12, arXiv:hep-ex/0701039 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins403254_delphi_1996_Table-1.json
+    sha256: 3ec62d5cb2d8fa7810b31e045a9c9882899f438689b9a4041c83fa413bd584b2
+    source: HEPData record ins403254, Table 1 (doi:10.17182/hepdata.48064.v1/t1), "Data from P 29 (C=PREPRINT)"
+    cite: "DELPHI Collaboration, Energy dependence of the differences between the quark and gluon jet fragmentation, Z. Phys. C 70 (1996) 179 (as given in the HEPData record)"
+  - path: data/hepdata-qcd-jets/ins1332746_cms_2015_Table-5.json
+    sha256: 6cdef6ecb4b517ad7a5bb1066788f9941a2369ab02de84264fb3f726613e9fcd
+    source: HEPData record ins1332746, Table 5 (doi:10.17182/hepdata.70049.v1/t5), "Data from Table 4"
+    cite: "CMS Collaboration, Measurement of the inclusive 3-jet production differential cross section at 7 TeV and determination of alpha_s in the TeV range, Eur. Phys. J. C 75 (2015) 186, arXiv:1412.1633 (as given in the HEPData record)"
+theory_laden:
+  - "Nobody measures alpha_s.  Every number here is the value of one parameter of perturbative QCD that makes
+    a QCD calculation agree with a measured rate or shape.  The eval asks: does your theory reproduce the
+    parameter that QCD needs?  A theory with no such parameter can be tested only on the underlying
+    distributions, which this eval does not carry (particle/three-jet-rate-energy is one such test)."
+  - "The calculations differ in age and order.  Crystal Ball 1991 and CLEO 1997 compare the rate of
+    Upsilon -> photon + two gluons with Upsilon -> three gluons using first-order corrections and a model of
+    the photon spectrum near its end point; the two analyses of the same decay quote the coupling at
+    different scales (Q^2 = 2.2 GeV^2 and the Upsilon mass) because they set the scale differently.  The
+    HERA and LHC analyses use next-to-leading-order jet calculations and parton distribution functions that
+    were themselves fitted with QCD evolution.  The systematic errors quoted by the older analyses do not
+    cover everything learned since about these decays."
+  - The scale Q attached to each value is a convention of the extraction (jet transverse energy, sqrt(Q^2) of
+    the deep-inelastic bin, half the three-jet mass for CMS as the table prints it), not a measured quantity.
+  - "Within CMS 2015 and ZEUS 2007 the running between bins is partly built in: the fits use five-flavour
+    running to relate the bins to a common alpha_s(M_Z) in their error analysis, and the PDF sets assume a
+    value of alpha_s(M_Z)."
+  - "Error model (the one of particle/alpha-s-running).  All published components in quadrature; an asymmetric
+    error enters as the mean of its two sides, without moving the central value.  Correlated between the
+    points of one analysis: the scale and PDF errors of CMS 2015, and the second systematic error of ZEUS
+    2007, which we read as the theoretical one (ZEUS's usual order is statistical, experimental,
+    theoretical; the record does not label it).  H1's four systematic errors are treated as uncorrelated,
+    which is probably too optimistic for the jet energy scale.  Nothing is correlated between analyses."
+  - "Selection rule, and what it leaves out.  In: every table of the upload that quotes alpha_s at a stated
+    scale.  Out, as extrapolations to M_Z only: CMS 2013 (ins1230937), H1 1998 (ins472304), ZEUS 2004
+    (ins650732, values per bin that are flat at 0.118).  Out, no scale value: ZEUS 1995 (ins400436, bins of
+    Q^2 only) and ARGUS 1987 (ins248655: the record's energy field says 5.0 GeV, which does not fit the
+    Lambda printed beside it).  Out, events counted elsewhere: JADE 1980 and 1982, L3 1990, OPAL 1991
+    (particle/three-jet-rate-energy), ALEPH 1997, OPAL 2001 (particle/colour-factors)."
+  - "Who is favoured by this eval existing: quantum chromodynamics with a running coupling.  The author had
+    seen the numbers and knew roughly how the two-loop running fitted at the Z compares: it is close at the
+    jet scales and well above the Crystal Ball value at 1.5 GeV.  Leaving the Upsilon decays out would have
+    favoured the status quo; the selection rule keeps them.  The rows whose answers were foreseeable are
+    named under selected_for."
+selected_for: [status-quo, standard-model, sm-lowest-order, fixed-coupling-gluons]
+status_quo_note: >
+  QCD predicts the dependence on Q (two-loop running with flavour thresholds) but not the value; the one
+  number, alpha_s(M_Z), was fitted on the dev split of particle/alpha-s-running, not here.  Every case of
+  this eval is therefore out of sample for the status quo.
+year: 2015
+sectors: [particle]

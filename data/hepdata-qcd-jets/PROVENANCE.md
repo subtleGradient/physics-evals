@@ -1,6 +1,6 @@
-# HEPData tables on jets in electron-positron annihilation (colour factors, jet rates)
+# HEPData tables on jets and gluons (colour factors, jet rates, the coupling from jets)
 
-Ten files copied byte for byte from the owner's upload `~/Uploads/03_hepdata-gluons-jets-alphas/`
+Sixteen files copied byte for byte from the owner's upload `~/Uploads/03_hepdata-gluons-jets-alphas/`
 (one folder per INSPIRE record, tables in HEPData's JSON layout, plus `record.json` with the abstract).
 Nothing was typed by hand and nothing is from memory; journal references are the ones printed in each
 `record.json`. The sha256 of every file is in the eval.yaml that uses it.
@@ -17,6 +17,12 @@ Nothing was typed by hand and nothing is from memory; journal references are the
 | `ins299833_opal_1991_Table-1.json` | `ins299833_OPAL_1991_…/001_Table-1.json` | jet fractions at the Z, E0 recombination scheme, fourteen values of y_cut ("Data from T 1,F 1") | particle/three-jet-rate-energy |
 | `ins298078_l3_1990_Table-1.json` | `ins298078_L3_1990_…/001_Table-1.json` | jet fractions at the Z, thirteen values of y_cut ("Data from T 1") | particle/three-jet-rate-energy |
 | `ins283783_opal_1990_Table-1.json` | `ins283783_OPAL_1990_…/001_Table-1.json` | jet fractions at the Z from OPAL's first data ("Data from T 1") | particle/three-jet-rate-energy (shown, not scored) |
+| `ins315873_crystal-ball_1991_Table-1.json` | `ins315873_Crystal-Ball_1991_…/001_Table-1.json` | α_s at Q² = 2.2 GeV² from the direct-photon spectrum of Υ(1S) ("Data from T 2") | particle/alpha-s-jets |
+| `ins425927_cleo_1997_Table-1.json` | `ins425927_CLEO_1997_…/001_Table-1.json` | three rows: α_s at M(Υ(1S)), its extrapolation to M_Z, Λ ("Data from P 55"); only the first row is used | particle/alpha-s-jets |
+| `ins473521_h1_1999_Table-2.json` | `ins473521_H1_1999_…/002_Table-2.json` | α_s in four bins of Q² (54, 209, 440, 1272 GeV²) from (2+1)-jet rates | particle/alpha-s-jets |
+| `ins736199_zeus_2007_Table-9.json` | `ins736199_ZEUS_2007_…/009_Table-9.json` | α_s against jet E_T, six points 8.9 to 41.2 GeV ("Data from T 4,F 4") | particle/alpha-s-jets |
+| `ins403254_delphi_1996_Table-1.json` | `ins403254_DELPHI_1996_…/001_Table-1.json` | α_s at 91.2 GeV ("Data from P 29 (C=PREPRINT)") | particle/alpha-s-jets |
+| `ins1332746_cms_2015_Table-5.json` | `ins1332746_CMS_2015_…/005_Table-5.json` | α_s(Q) in seven ranges of the three-jet mass, Q from 361.6 to 1402.7 GeV ("Data from Table 4") | particle/alpha-s-jets |
 
 Notes for whoever re-reads these.
 
@@ -29,6 +35,13 @@ Notes for whoever re-reads these.
   for detector resolution, acceptance, and initial state radiation is small". The record lists the
   energies as 22.0 to 44.0 GeV; the abstract speaks of 22 to 46.7 GeV, so the last point is an average
   over a range of energies whose limits are not in the record.
+- **CMS 2015.** The scale is the second x column, printed as text ("361.6 +- 8.0"); the eval takes the
+  number before "+-". It is close to half the middle of the three-jet-mass range in the first column.
+- **ZEUS 2007.** Errors are labelled stat, sys_1, sys_2 with no description; the eval reads sys_2 as the
+  theoretical error and treats it as common to the six points.
+- **ARGUS 1987 (ins248655), not vendored.** α_s = 0.225 with "SQRT(S) = 5.0 GeV" and Λ = 0.115 GeV in
+  the same row. A two-loop coupling with that Λ is 0.225 near 1.5 GeV, not at 5 GeV, so the energy field
+  is not the scale of the coupling, and the record states no other.
 - **Units.** JADE, OPAL 1991 and L3 print percent; OPAL 1990 prints fractions.
 - **Not vendored, and why.** The OPAL 1991 record ins317142 (three-jet energy fractions and the
   Ellis-Karliner angle, the gluon-spin measurement) has the points but not the event selection; three of

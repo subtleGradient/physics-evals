@@ -20,13 +20,33 @@ def number(text):
 
 
 def errors_of(cell):
-    """[(label, size)] of one cell; symmetric errors only (none of the tables used here has another kind)."""
+    """[(label, size)] of one cell.  An asymmetric error enters as the mean of its two sides, without
+    moving the central value (the convention of particle/alpha-s-running)."""
     found = []
     for error in cell.get("errors", []):
         if error.get("hide"):
             continue
-        found.append((error.get("label", ""), abs(float(error["symerror"]))))
+        if "symerror" in error:
+            size = abs(float(error["symerror"]))
+        else:
+            size = 0.5 * (abs(float(error["asymerror"]["plus"])) + abs(float(error["asymerror"]["minus"])))
+        found.append((error.get("label", ""), size))
     return found
+
+
+def covariance(cells, correlated=()):
+    """Covariance of the cells of one analysis: an error whose label contains one of 'correlated' is fully
+    correlated between the cells, every other error is uncorrelated."""
+    import numpy as np
+    labels = sorted({label for cell in cells for label, _ in errors_of(cell)})
+    cov = np.zeros((len(cells), len(cells)))
+    for label in labels:
+        size = np.array([dict(errors_of(cell)).get(label, 0.0) for cell in cells])
+        if any(key in label for key in correlated):
+            cov += np.outer(size, size)
+        else:
+            cov += np.diag(size ** 2)
+    return cov
 
 
 def quadrature(cell):
