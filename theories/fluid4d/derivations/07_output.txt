@@ -60,3 +60,8 @@ mean density of the dark component today = 2.206e-27 kg/m^3
     Their lenses are isolated: no neighbour above a tenth of their stellar mass within 3 to 4 Mpc (the evals' eval.yaml).
     By the table above a lens of 1e11 solar masses that follows the law to 2 Mpc has emptied a territory of about 5 Mpc,
     so for such lenses the budget is close to spent at the edge of the data: the law cannot continue much farther.
+
+(e) The tie run backwards.  a0 = c^2 sqrt(Lambda/3) / 2 pi predicts Lambda from a galactic a0:
+    a0 fitted to the dev split of the SPARC rotation curves with this nu (03_output.txt): 1.095e-10 m/s^2
+    Omega_Lambda = (2 pi a0 / c H0)^2 = 1.06   against 1 - Omega_m = 0.705 of the fitted cosmology
+    The model's a0 is -18% from the galaxies' own; squared, the relation misses Lambda by +50%.

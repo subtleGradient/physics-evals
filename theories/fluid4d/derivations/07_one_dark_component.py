@@ -14,6 +14,7 @@ WHAT IS SHOWN HERE (numbers printed below; nothing is scored; no module reads th
      visible mass of cluster size;
  (c) that Poisson's equation with rho_visible + rho_d returns nu g_N and no more: the component's gravity
      is the response, so it is not counted twice (exact in spherical symmetry, checked numerically);
+ (e) what the tie of a0 to Lambda gives when run from galaxies to cosmology;
  (d) that the displacement is a divergence, so the cosmic mean is untouched (P5: the elements are conserved),
      and what that conservation costs: a halo that follows the law out to radius r has drawn its excess from
      a territory of radius R_t(r), and territories cannot overlap.  This is a budget that can fail.
@@ -146,3 +147,13 @@ print("    (galaxies/lensing-rar-deprojected, shown; its eval.yaml says isolatio
 print("    Their lenses are isolated: no neighbour above a tenth of their stellar mass within 3 to 4 Mpc (the evals' eval.yaml).")
 print("    By the table above a lens of 1e11 solar masses that follows the law to 2 Mpc has emptied a territory of about 5 Mpc,")
 print("    so for such lenses the budget is close to spent at the edge of the data: the law cannot continue much farther.")
+
+# --- (e) the tie a0(Lambda) run backwards ---------------------------------------------------------------------------
+print("\n(e) The tie run backwards.  a0 = c^2 sqrt(Lambda/3) / 2 pi predicts Lambda from a galactic a0:")
+fitted_line = [line.split() for line in (pathlib.Path(__file__).resolve().parent / "03_output.txt").read_text().splitlines()
+               if line.split()[:2] == ["bose", "fitted"]][0]
+a0_galaxies = float(fitted_line[2])
+omega_lambda = (2 * math.pi * a0_galaxies / (C * hubble)) ** 2
+print(f"    a0 fitted to the dev split of the SPARC rotation curves with this nu (03_output.txt): {a0_galaxies:.3e} m/s^2")
+print(f"    Omega_Lambda = (2 pi a0 / c H0)^2 = {omega_lambda:.2f}   against 1 - Omega_m = {1 - parameters['Omega_m']:.3f} of the fitted cosmology")
+print(f"    The model's a0 is {a0 / a0_galaxies - 1:+.0%} from the galaxies' own; squared, the relation misses Lambda by {omega_lambda / (1 - parameters['Omega_m']) - 1:+.0%}.")

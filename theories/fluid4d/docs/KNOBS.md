@@ -21,17 +21,18 @@ larger, on a counted eval.
 
 ## Where it started (0.4, last run of 2026-12-15) and where it stands
 
-| | 0.4 | 0.5 (updated as the cuts land) |
+| | 0.4 | 0.5 (run of 2026-12-16 UTC, this row alone, no probes) |
 |---|---|---|
-| postulates | 11 (P1 to P11) | see the end of this file |
-| declared parameters | 18, of which 14 fitted | |
-| parameter bits / charge bits / literal bits | 177.4 / 19 / 23.3 | |
-| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | |
-| imported share of code | 47% | |
-| counted evals answered | 37 of 52 | |
-| firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | |
-| firm passes of its own that the status quo lacks | 0 | |
-| strict FAILs on counted evals | 7, all on atoms and nuclei, all imports | |
+| postulates | 11 (P1 to P11) | 7 (P1 to P7) |
+| declared parameters | 18, of which 14 fitted | 6, of which 3 fitted (Ω_m, H₀, and the word that names ν) |
+| numbers fitted at run time | one per galaxy on one eval | none |
+| parameter bits / charge bits / literal bits | 177.4 / 19 / 23.3 | 55 / 16 / 6.6 |
+| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,159 bits: own 23,152, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
+| imported share of code | 47% | 64% |
+| counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 38 of 87 |
+| firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | 30: 28 and the same 2; the four new ones are Kepler's third law, the Moon test, aberration and Fizeau's drag |
+| firm passes not identical to the status quo's or a published row's answer | 0 | 0 |
+| strict FAILs on counted evals | 7, all on atoms and nuclei, all imports | 4, the Bell and GHZ tests: the model's own consequence, run from `local-hidden-variables`' code |
 
 ## Numbers and fitted parameters
 
@@ -40,6 +41,7 @@ larger, on a counted eval.
 | `Omega_m` = 0.295 | today's share of everything that dilutes as a⁻³ | 10.0 bits, fitted | all of `cosmology/*` but the tilt; through Λ, a₀ and so all of `galaxies/*` and the solar-system cell | **KEPT.** The medium does not fix it: in P5 the amount of conserved excitation is an integration constant (derivations/02). It is the same number as ΛCDM's, fitted to the same data, and the cells say in-sample. |
 | `H0_km_s_mpc` = 68.85 | the expansion rate today | 13.3 bits, fitted | the same | **KEPT.** With Omega_m it fixes the one material constant Λ = 3(1 − Ω_m)H₀²/c²; the second number says when "today" is, which no theory of the medium could fix. |
 | `N_eff` = 3.046 | radiation in neutrinos, in units of one species | 13.3 bits, postulated | the sound horizon: `cosmology/planck2018-acoustic-scale`, `cosmology/desi-dr2-bao-absolute` | **KEPT AS AN IMPORT, and said.** It is the Standard Model's number. The model has no neutrinos; without this number those two cells cannot be computed. |
+| constants `hbar`, `k_B` (with `T_cmb`) | the black-body energy density of the microwave background, in the radiation term of the expansion (the status quo's module) | not charged by the harness (universal constants are free) | the sound horizon: `cosmology/planck2018-acoustic-scale`, `cosmology/desi-dr2-bao-absolute`; negligible in the others | **KEPT AS AN IMPORT, and said.** The black-body law is quantum statistics, which the model does not contain; the temperature is measured. |
 | `efolds` = 55 | e-folds of inflation after the pivot scale left the horizon | 6.6 bits, postulated | `cosmology/planck2018-primordial` | **KEPT.** Needs the reheating history, which needs the matter content and the scalaron mass (the amplitude of the spectrum, not scored here). P1 to P7 have neither. |
 | `efolds_spread` = 5 | half-width of the range of N, returned as the answer's own uncertainty | 3.3 bits, postulated | the same | **KEPT.** It covers what the postulates leave uncomputed (reheating) and nothing else. The cell passes for every N in 50 to 60. |
 | `response_law` = bose | which ν(y) | 8 bits as a word, plus the 12-bit charge below | `galaxies/*` but the mass ratio; the solar-system cell | see "Choices of form" |
@@ -223,3 +225,4 @@ cheaper and would have hidden the model's largest failure.
 | the quantum question: decided (a local classical field theory), Bell and GHZ cells answered with the local bounds | 110,026 | 7 (3) | 16 | 34 of 85 | 26 (24 / 2 / **0**) | 4 | `local-hidden-variables/modules/local_realism.py` borrowed (+13,568 bits): four counted FAILs (Munich 5.7σ, NIST 5.7σ, Innsbruck χ²/dof 47, GHZ χ²/dof 9950), all = `local-hidden-variables`. Delayed choice (shown) from this directory's code: FAIL, = `semiclassical-radiation`. `claims:` block added: ftl forbidden, 3 + 1 dimensions, entanglement denied and refuted, unseen 95% of the energy budget, four untested predictions. |
 | the new packs: electromagnetism (declared out of scope but for what needs only the one cone) and mechanics (the Newtonian limit) | 117,978 | 7 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | not a cut: cells the postulates answer and nobody had asked. `status-quo/modules/history_em.py` and `history_mechanics.py` borrowed; Fizeau's drag written here and declared `same_physics_as: status-quo`. Four more counted firm passes (aberration, Fizeau, Moon test, third law), every one the status quo's, Newton's or special relativity's. Eleven electromagnetic observables declined: no charge, no field, no quantum of light. Cavendish's density declined: G is consumed. Cost: 7,952 bits. |
 | the stellar mass scale fitted per galaxy at run time: removed | 116,071 | 6 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | the model fits nothing at run time. `galaxies/sparc-outer-from-inner` (shown): marginal PASS χ²/dof 6.34 → TENSION 12.73; no counted cell changes. |
+| out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 70 observables with seven reasons and costs 9.9 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
