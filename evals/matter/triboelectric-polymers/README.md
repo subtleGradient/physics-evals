@@ -19,7 +19,7 @@ source-data spreadsheet ([PROVENANCE](../../../data/zou-triboelectric/PROVENANCE
 converted (1 nC/cm² = 10 µC/m²).  They run from −148 µC/m² (a fluoroelastomer) through PTFE (−113),
 polystyrene (−103), polyethylene (−71), nylon 66 (−26), paper (−18) and wood (−14) to +3 (a nitrile
 rubber).  All but two of the fifty come away negative against mercury.  The standard deviations are
-typically 1 to 3 % of the value.
+between 0.5 and 9 % of the value, 2.4 % at the median.
 
 ## Error model
 
