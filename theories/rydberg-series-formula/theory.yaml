@@ -1,0 +1,26 @@
+name: rydberg-series-formula
+version: "0.1"
+kind: historical
+summary: >
+  Rydberg's formula of 1890 for the series of line spectra: term = N0 / (m + mu)^2, with N0 the same for
+  every series of every element and mu a constant of the series.  An empirical law, before the electron and
+  the nucleus; it says nothing about why mu exists or what its value is.  Here mu is read off the nearest
+  measured member given in the question, so the row has no stored number.  Kept as the first rung above
+  'no quantum defect' on atomic/sodium-series-terms: right to parts in a thousand, wrong at the precision
+  of the table because the defect drifts along a series (Ritz 1903).
+command: [python3, main.py]
+constants: [alpha, m_e, c, e, m_u]
+parameters: []
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "an empirical formula for spectral terms"}
+observables:
+  atom.series_member_binding_energy:
+    status: postulated
+    module: modules/series.py
+    from: ["Rydberg's series formula, term = N0 / (m + mu)^2", "mu constant along a series, taken from the nearest member given in the question", "N0 computed from the measured constants as the Rydberg energy with the reduced mass"]
+    note: >
+      The form is the postulate; the one number per series comes from an input of the question, not from
+      targets.  No uncertainty is stated: the formula does not say how far mu can drift.
+references:
+  - "J. R. Rydberg, Recherches sur la constitution des spectres d'emission des elements chimiques, Kungl. Svenska Vetenskapsakademiens Handlingar 23, no. 11 (1890) (from memory, unchecked: the paper is not in the uploads)"

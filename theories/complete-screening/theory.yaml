@@ -1,0 +1,26 @@
+name: complete-screening
+version: "0.1"
+kind: historical
+built_here: false
+summary: >
+  The oldest reading of the alkali spectra in Bohr's atom (1913): the closed inner shells screen the nucleus
+  completely, so the outer electron moves in the field of one unit of charge and has the levels of hydrogen,
+  Ry/n^2 with the spectroscopist's n.  No quantum defect, no dependence on l or j.  Kept as the calibrated
+  failure of atomic/sodium-series-terms: an electron that dips into the core is bound more strongly than this,
+  by a factor of four in the ground level of sodium and by parts in a thousand in the f levels.
+command: [python3, main.py]
+constants: [alpha, m_e, c, e, m_u]
+parameters: []
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "a formula for level energies"}
+observables:
+  atom.series_member_binding_energy:
+    status: postulated
+    module: modules/alkali.py
+    from: ["Bohr's levels of one electron around a charge", "Gauss's law outside a spherical closed core: net charge Z - N", "the valence electron stays outside the core"]
+    note: >
+      Ry_M (Z - N)^2 / n^2 with the reduced-mass Rydberg energy; the two given members are ignored.
+      'postulated': that the valence electron stays outside the core is an assumption, and a false one.
+references:
+  - "N. Bohr, On the Constitution of Atoms and Molecules, Part II, Philosophical Magazine 26, 476 (1913): the outer electron far from the core is attracted as by one unit of charge (from memory, unchecked: the paper is cited by theories/bohr; the page was not reopened)"

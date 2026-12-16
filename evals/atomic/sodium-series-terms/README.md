@@ -8,7 +8,15 @@
 
 **Scoring.** Gaussian, with the verdict as a band in chi-squared per degree of freedom (pass up to 2), for the reasons above. With errors of a few parts in a million the closeness is the more informative number for every row that is not exact.
 
-**What the status quo scores, and why.** To be filled in after the first run; the expectation written before it is in `status_quo_note` of eval.yaml. No theory computes these energies from first principles to this precision. Quantum mechanics gives the form of the answer (a quantum defect that varies smoothly with energy); the two given members then fix two numbers per series.
+**Not counted.** The reviewer (audit-3) computed three recipes from the red commit before any row existed and found that the question hands over most of the answer; the lead ruled the eval shown and not summed. His three lines, which the rows built afterwards reproduce:
+
+| recipe | row | closeness | strict verdict | what decides it |
+|---|---|---|---|---|
+| a bare charge +1, no quantum defect | `complete-screening` | 33 % | FAIL, chi2/dof 5.8e10 | wrong by a factor 1.7 at 5s, by 1e-3 in the f levels |
+| Rydberg 1890, constant defect from one neighbour | `rydberg-series-formula` | 77 % | FAIL, chi2/dof 7.0e5 | the defect drifts along a series |
+| Ritz 1903, defect linear in energy through both neighbours | `status-quo` | 94 % (566 of 602 bits) | FAIL, chi2/dof 1760 | 24 of 33 cases within 2 sigma; 5s is off by 229 sigma, 5p by 50, 6s by 18, 6p by 4, 5d by 6 |
+
+**What the status quo scores, and why.** No theory computes these energies from first principles to this precision, and the status-quo module does not try: it is Ritz's formula, which quantum mechanics explains (outside the core the potential is Coulomb's, so the quantum defect is a smooth function of the energy) and two measured neighbours feed. Its answer is declared 'postulated'. It fails the strict test on the lowest members, where the next term of the expansion is not small. It states an uncertainty for that term (coefficient taken as large as the slope, in Rydberg units; the rule was written in the module before the first run and was not changed): with it chi2/dof is 0.34, so the rule is cautious by a factor of about 1.7 in the error, and 9 per cent of the bits are given up to vagueness. What this shows is how far an extrapolation recipe with no theory of the atom goes; it is not evidence for the status quo over any rival that would use the same recipe.
 
 **Who is favoured by its existing.** Rows that use the given energies, and among them the quantum-defect formulas. The ionization limit in the file may itself come from fitting such a formula to these levels (the file does not say), in which case the targets lean towards it. A row for which the valence electron sees a bare charge +1 (no quantum defect) is the calibrated failure: it should be wrong by tens of per cent for s and p and by parts in a thousand for f.
 
