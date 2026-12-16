@@ -1,0 +1,38 @@
+# Precision lepton physics of the status quo (modules/leptons_g2.py).  Owner: pk-leptons.  Additive.
+# The muon anomaly is answered through the existing observable lepton.anomalous_magnetic_moment
+# (modules/particle.py delegates its muon branch to modules/leptons_g2.py), so no observable is declared for it here.
+constants: [alpha, G_F, m_Z, m_W, m_e, m_mu, m_tau, c, eV]
+parameters:
+  # The Standard Model value of the muon anomaly is typed, piece by piece, from the white paper of the Muon g-2
+  # Theory Initiative (arXiv:2505.21476, Table 1, p.8; data/muon-g2/typed.yaml holds the same numbers with the
+  # strings as printed, checked by data/muon-g2/check_typed_numbers.py).  Units of 1e-11.
+  - name: muon_anomaly_qed_e11
+    value: 116584718.8
+    status: postulated
+    note: >
+      QED through five loops with the measured lepton masses and alpha, white paper 2025 Table 1 (Eq. 7.27).  A
+      result of the Standard Model, not of a fit, and not recomputed here beyond two loops: its digits are charged
+      and the cell carries it.
+  - {name: muon_anomaly_qed_sigma_e11, value: 0.2, status: postulated, note: "its uncertainty (mostly the estimated six-loop term), same table"}
+  - name: muon_anomaly_ew_e11
+    value: 154.4
+    status: postulated
+    note: electroweak contribution through two loops, white paper 2025 Table 1 (Eq. 8.12); one loop is computed here (194.8e-11)
+  - {name: muon_anomaly_ew_sigma_e11, value: 0.4, status: postulated, note: "its uncertainty, same table"}
+  - name: muon_anomaly_hvp_lo_e11
+    value: 7132
+    status: postulated
+    note: >
+      hadronic vacuum polarization at lowest order, the white paper's consolidated LATTICE-QCD average (Table 1,
+      Eq. 3.37).  This is the choice that matters: the 2020 white paper used 6931(40) from e+e- -> hadrons data
+      through a dispersion relation, and the data-driven evaluations now disagree among themselves (Table 5), so
+      the 2025 paper gives no data-driven value.  The status quo follows the 2025 recommendation; the row
+      sm-muon-hvp-dispersive carries the other number.  Neither is computed here.
+  - {name: muon_anomaly_hvp_lo_sigma_e11, value: 61, status: postulated, note: "its uncertainty, same table"}
+  - {name: muon_anomaly_hvp_nlo_e11, value: -99.6, status: postulated, note: "hadronic vacuum polarization, next order, from e+e- data (Table 1, Eq. 2.47)"}
+  - {name: muon_anomaly_hvp_nlo_sigma_e11, value: 1.3, status: postulated, note: "its uncertainty"}
+  - {name: muon_anomaly_hvp_nnlo_e11, value: 12.4, status: postulated, note: "hadronic vacuum polarization, third order (Table 1, Eq. 2.48)"}
+  - {name: muon_anomaly_hvp_nnlo_sigma_e11, value: 0.1, status: postulated, note: "its uncertainty"}
+  - {name: muon_anomaly_hlbl_e11, value: 115.5, status: postulated, note: "hadronic light-by-light scattering, data-driven and lattice averaged, with the next order (Table 1, Eq. 9.3)"}
+  - {name: muon_anomaly_hlbl_sigma_e11, value: 9.9, status: postulated, note: "its uncertainty"}
+observables: {}

@@ -233,8 +233,11 @@ def qed_universal_coefficients(ctx):
 
 @observable("lepton.anomalous_magnetic_moment")
 def anomaly(inputs, ctx):
+    if inputs["lepton"] == "mu":          # added by pk-leptons: the muon is answered in modules/leptons_g2.py
+        import leptons_g2
+        return leptons_g2.muon_anomaly(inputs, ctx)
     if inputs["lepton"] != "e":
-        raise Abstain("only the electron is implemented: the muon needs the hadronic vacuum polarization, which is not calculated here")
+        raise Abstain("only the electron and the muon are implemented")
     a = ctx.constants["alpha"] / math.pi
     universal = sum(coefficient * a ** (order + 1) for order, coefficient in enumerate(qed_universal_coefficients(ctx)))
     # A muon loop in the photon propagator: (1/45)(m_e/m_mu)^2 at leading order in the mass ratio.

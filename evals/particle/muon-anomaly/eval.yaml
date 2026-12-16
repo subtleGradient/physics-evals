@@ -1,0 +1,61 @@
+id: particle/muon-anomaly
+title: The anomalous magnetic moment of the muon
+question: >
+  By how much does the muon's magnetic moment exceed e hbar / 2 m_mu?  The theory is told the muon's mass
+  and may use the fine-structure constant and the other lepton masses.  Measured to 124 parts in 10^9 in
+  storage rings at Brookhaven and Fermilab.
+observable: lepton.anomalous_magnetic_moment
+era: modern
+era_note: >
+  the anomaly at this precision tests loops of every known particle; the question it decides (is there
+  anything else in the loops?) belongs to the era of precision tests, although the first storage-ring
+  measurements are from the 1960s
+inputs:
+  lepton: '"mu"'
+  lepton_mass_mev: mass of the lepton asked about, MeV
+outputs:
+  anomaly:
+    unit: "1"
+    meaning: a = (g - 2)/2 = mu / (e hbar / 2 m) - 1
+    prior: {kind: loguniform, lo: 1.0e-6, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma is the experimental error of the world average alone (14.5e-11).  A theory's own stated
+    uncertainty is added in quadrature by the harness, as everywhere.  Nothing is added for alpha or for the
+    masses: the anomaly needs alpha to 124 ppb only, and it is known to better than 1 ppb by every route.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [lepton_mass_mev], rel: 0.01, cases: 1}
+selected_for: [status-quo, standard-model, sm-muon-hvp-dispersive, sm-lowest-order]
+data:
+  - path: data/muon-g2/typed.yaml
+    sha256: 864d6641a7bb967b56a0195e57058cb0d03a559a2fec974563b90922b13fb406
+    source: typed from arXiv:2506.03069 (abstract, p.2 of the PDF) and arXiv:2505.21476 (Table 1, p.8); strings as printed are in the file and are checked by data/muon-g2/check_typed_numbers.py
+    cite: "D. P. Aguillard et al. (Muon g-2 Collaboration), arXiv:2506.03069 (2025); R. Aliberti et al. (Muon g-2 Theory Initiative), arXiv:2505.21476 (2025)"
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api); the muon mass only
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The measured quantity is a ratio of two frequencies: the rate at which the muon's spin turns relative to
+    its momentum in a storage ring, and the precession frequency of protons in the same field.  Turning the
+    ratio into the anomaly uses the proton-to-electron magnetic-moment ratio, the muon-to-electron mass
+    ratio (from muonium hyperfine splitting, interpreted with QED) and the electron g factor.  These
+    external inputs contribute 26 of the 145 in the last digits (final report, p.51)."
+  - "The analysis assumes that the muon has no electric dipole moment and that its spin obeys the
+    Thomas-Bargmann-Michel-Telegdi equation in the ring's fields; corrections for the electric field and for
+    vertical motion (572 ppb in all) are computed from that equation and from measured beam distributions."
+  - "The world average combines Brookhaven E821 (positive and negative muons) with Fermilab E989 (positive
+    muons), assuming CPT invariance for the muon's magnetic moment."
+  - "The eval was added knowing the answers of the rows named in selected_for: the white paper's value with
+    lattice hadronic vacuum polarization agrees with experiment, the value with the 2020 data-driven
+    hadronic vacuum polarization does not, and the one-loop value is off by 0.4%.  None of these cells is a
+    pass or a failure that could have come out otherwise on the day it was added."
+status_quo_note: >
+  The Standard Model value is QED (five loops), electroweak (two loops) and two hadronic pieces.  The hadronic
+  vacuum polarization is the live question: from lattice QCD it gives agreement with experiment (the 2025 white
+  paper's recommendation, used by status-quo), from e+e- -> hadrons data as of 2020 it gave a 5-sigma deficit
+  (row sm-muon-hvp-dispersive).  None of the pieces is recomputed here to the needed accuracy; status-quo types
+  them from the white paper as declared parameters and the cell carries them.

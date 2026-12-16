@@ -1,0 +1,132 @@
+# Numbers typed from three papers on the muon's anomalous magnetic moment, read with pdftotext -layout.
+# Page numbers are pages of the PDF files.  'printed' is the exact string on that page (whitespace collapsed);
+# check_typed_numbers.py looks for each.  Nothing here was typed from memory.
+sources:
+  fnal2025:
+    file: 11_arxiv-subatomic-data-papers/muon_g-2_Fermilab_127ppb_PRL2025_2506.03069.pdf
+    cite: "D. P. Aguillard et al. (Muon g-2 Collaboration), 'Measurement of the Positive Muon Anomalous Magnetic Moment to 127 ppb', arXiv:2506.03069v1"
+  fnal2026:
+    file: 11_arxiv-subatomic-data-papers/muon_g-2_Fermilab_final-report_2026_2606.17323.pdf
+    cite: "D. P. Aguillard et al. (Muon g-2 Collaboration), 'Final Report on the Measurement of the Positive Muon Anomalous Magnetic Moment at Fermilab to 127 ppb', arXiv:2606.17323v1"
+  wp25:
+    file: 11_arxiv-subatomic-data-papers/muon_g-2_Theory-Initiative_white-paper_2025_2505.21476.pdf
+    cite: "R. Aliberti et al. (Muon g-2 Theory Initiative), 'The anomalous magnetic moment of the muon in the Standard Model: an update', arXiv:2505.21476"
+values:
+  # ---------------------------------------------------------------- the measurement (used as the target)
+  world_average:
+    value: 116592071.5e-11
+    sigma: 14.5e-11
+    source: fnal2025
+    page: 2
+    where: "abstract: 'The new experimental world average, dominated by the measurements at FNAL, is a_mu(exp) = 116 592 0715(145) x 10^-12 (124 ppb)'"
+    printed: ["116 592 0715(145) ×", "(124 ppb)"]
+  world_average_final_report:
+    value: 116592071.5e-11
+    sigma: 14.5e-11
+    sigma_stat: 11.2e-11
+    sigma_syst: 8.8e-11
+    sigma_external: 2.6e-11
+    source: fnal2026
+    page: 51
+    where: "the last of the five results listed on p.51 (the world average), with its breakdown; the same number as the 2025 letter.  Not used separately."
+    printed: ["116 592 0715(145)tot (112)stat (88)syst (26)ext × 10−12 (124 ppb)"]
+  fnal_combined:
+    value: 116592070.5e-11
+    sigma: 14.8e-11
+    source: fnal2025
+    page: 2
+    where: "abstract: the Fermilab runs 1 to 6 combined (127 ppb).  Typed for the record; the eval uses the world average."
+    printed: ["116 592 0705(148) × 10−12 (127 ppb)"]
+  # ---------------------------------------------------------------- the Standard Model calculation, white paper 2025, Table 1 (p.8), units of 1e-11
+  sm_total_wp25:
+    value: 116592033.0e-11
+    sigma: 62.0e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'Total SM Value'.  Typed for the record and for the README; no theory reads this file."
+    printed: ["116 592 033(62)"]
+  qed:
+    value: 116584718.8e-11
+    sigma: 0.2e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'QED' (Eq. 7.27)"
+    printed: ["116 584 718.8(2)"]
+  electroweak:
+    value: 154.4e-11
+    sigma: 0.4e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'EW' (Eq. 8.12)"
+    printed: ["154.4(4)"]
+  hvp_lo_lattice:
+    value: 7132.0e-11
+    sigma: 61.0e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'HVP LO (lattice)' (Eq. 3.37): the consolidated lattice-QCD average"
+    printed: ["7132(61)"]
+  hvp_nlo:
+    value: -99.6e-11
+    sigma: 1.3e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'HVP NLO (e+e-)' (Eq. 2.47)"
+    printed: ["−99.6(1.3)"]
+  hvp_nnlo:
+    value: 12.4e-11
+    sigma: 0.1e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'HVP NNLO (e+e-)' (Eq. 2.48)"
+    printed: ["12.4(1)"]
+  hlbl_total:
+    value: 115.5e-11
+    sigma: 9.9e-11
+    source: wp25
+    page: 8
+    where: "Table 1, 'HLbL (phenomenology + lattice + NLO)' (Eq. 9.3)"
+    printed: ["115.5(9.9)"]
+  # ---------------------------------------------------------------- the other answer: dispersive (data-driven) HVP
+  hvp_lo_dispersive_wp20:
+    value: 6931.0e-11
+    sigma: 40.0e-11
+    source: wp25
+    page: 170
+    where: "Table 33, column WP20, 'HVP LO (e+e-, tau)': '6931(40)*', the 2020 white paper's value from e+e- data only (footnote of the table).  The 2025 white paper gives no dispersive value of its own ('Estimates not provided at this point', Table 1)."
+    printed: ["6931(40)"]
+  sm_total_wp20:
+    value: 116591810.0e-11
+    sigma: 43.0e-11
+    source: wp25
+    page: 170
+    where: "Table 33, column WP20, 'Total SM Value'.  For the record."
+    printed: ["116 591 810(43)"]
+  hvp_pipi_offset_wp20:
+    value: 1873.0e-11
+    sigma: 22.0e-11
+    source: wp25
+    page: 59
+    where: "caption of Table 5: 'first the offset 187.3(2.2) x 10^-10 from WP20 is added to arrive at a_mu^HVP,LO' (everything that is not the two-pion channel below 1.8 GeV)"
+    printed: ["187.3(2.2) × 10−10"]
+  hvp_pipi_cmd3_dhmz:
+    value: 5259.0e-11
+    sigma: 42.0e-11
+    source: wp25
+    page: 59
+    where: "Table 5, row CMD-3, column DHMZ, units of 1e-10: two-pion contribution to HVP LO below 1.8 GeV from the CMD-3 measurement"
+    printed: ["525.9(4.2)"]
+  hvp_pipi_kloe_dhmz:
+    value: 5045.0e-11
+    sigma: 52.0e-11
+    source: wp25
+    page: 59
+    where: "Table 5, row KLOE, column DHMZ, units of 1e-10"
+    printed: ["504.5(5.2)"]
+  hvp_pipi_babar_dhmz:
+    value: 5141.0e-11
+    sigma: 38.0e-11
+    source: wp25
+    page: 59
+    where: "Table 5, row BaBar, column DHMZ, units of 1e-10"
+    printed: ["514.1(3.8)"]

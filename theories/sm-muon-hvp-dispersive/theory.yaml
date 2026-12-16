@@ -1,0 +1,46 @@
+name: sm-muon-hvp-dispersive
+version: "0.1"
+kind: alternative
+built_here: false
+summary: >
+  The Standard Model with the hadronic vacuum polarization of the muon anomaly taken from measured
+  e+e- -> hadrons cross sections through a dispersion relation, as in the 2020 white paper of the Muon
+  g-2 Theory Initiative (6931(40)e-11), instead of from lattice QCD (7132(61)e-11, the 2025 white paper's
+  choice and the status quo's).  Every other piece is the 2025 white paper's.  This is not a different
+  theory of nature: it is the other answer to "what does the Standard Model predict", and until 2025 it
+  was the consensus one.  It answers the muon anomaly and nothing else.  Since the CMD-3 measurement the
+  data-driven evaluations disagree among themselves (white paper 2025, Table 5) and the 2025 paper gives
+  no data-driven value; this row keeps the 2020 number so that the board shows both sides of the split.
+command: [python3, main.py]
+borrows: [status-quo]
+invokes: []
+constants: [alpha, G_F, m_Z, m_W, m_e, m_mu, m_tau, c, eV]
+parameters:
+  - {name: muon_anomaly_qed_e11, value: 116584718.8, status: postulated, note: "QED through five loops, white paper 2025 Table 1 (Eq. 7.27); not recomputed here"}
+  - {name: muon_anomaly_qed_sigma_e11, value: 0.2, status: postulated, note: "its uncertainty"}
+  - {name: muon_anomaly_ew_e11, value: 154.4, status: postulated, note: "electroweak through two loops, white paper 2025 Table 1 (Eq. 8.12)"}
+  - {name: muon_anomaly_ew_sigma_e11, value: 0.4, status: postulated, note: "its uncertainty"}
+  - name: muon_anomaly_hvp_lo_e11
+    value: 6931
+    status: postulated
+    note: >
+      hadronic vacuum polarization at lowest order from e+e- -> hadrons data, 2020 white paper, as printed in the 2025 white paper's Table 33 (p.170, column WP20, '6931(40)*', e+e- data only).  THE number that makes this row differ from status-quo.
+  - {name: muon_anomaly_hvp_lo_sigma_e11, value: 40, status: postulated, note: "its uncertainty, same place"}
+  - {name: muon_anomaly_hvp_nlo_e11, value: -99.6, status: postulated, note: "hadronic vacuum polarization, next order (white paper 2025 Table 1, Eq. 2.47)"}
+  - {name: muon_anomaly_hvp_nlo_sigma_e11, value: 1.3, status: postulated, note: "its uncertainty"}
+  - {name: muon_anomaly_hvp_nnlo_e11, value: 12.4, status: postulated, note: "hadronic vacuum polarization, third order (Eq. 2.48)"}
+  - {name: muon_anomaly_hvp_nnlo_sigma_e11, value: 0.1, status: postulated, note: "its uncertainty"}
+  - {name: muon_anomaly_hlbl_e11, value: 115.5, status: postulated, note: "hadronic light-by-light scattering (white paper 2025 Table 1, Eq. 9.3)"}
+  - {name: muon_anomaly_hlbl_sigma_e11, value: 9.9, status: postulated, note: "its uncertainty"}
+observables:
+  lepton.anomalous_magnetic_moment:
+    status: postulated
+    module: modules/muon.py
+    same_physics_as: status-quo
+    from: ["the Standard Model; each piece a published calculation typed from arXiv:2505.21476 (Tables 1 and 33)"]
+    note: >
+      muon only.  The sum of typed pieces (status-quo's modules/leptons_g2.py, borrowed) with the data-driven
+      hadronic vacuum polarization of 2020.  The cell carries the pieces; nothing is computed here except the
+      response to the muon mass.
+references:
+  - "R. Aliberti et al. (Muon g-2 Theory Initiative), arXiv:2505.21476 (2025): Table 1 (p.8), Table 33 (p.170), Table 5 (p.59)"
