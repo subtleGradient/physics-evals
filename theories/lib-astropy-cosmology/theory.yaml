@@ -1,0 +1,90 @@
+name: lib-astropy-cosmology
+version: "0.1"
+kind: engineering
+libraries: [astropy]
+summary: >
+  astropy.cosmology 8.0.3 as it ships: the library's built-in realization Planck18 (flat Lambda-CDM with the
+  parameters of Planck 2018 Paper VI, Table 2, TT,TE,EE+lowE+lensing+BAO; one massive neutrino of 0.06 eV),
+  asked the cosmology pack's questions through a thin adapter.  It is the status quo as most astronomers
+  actually call it.  Background only: distances, the expansion rate and the temperature of the microwave
+  background; no sound horizon, no perturbations.  Not a theory and not on the frontier: the row shows what an
+  off-the-shelf code already answers, and what its answers cost in description length (the whole of astropy).
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: H0_km_s_mpc
+    value: 67.66
+    status: fitted
+    fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing+BAO, by the Planck Collaboration (arXiv:1807.06209 Table 2); the library's Planck18"]
+    note: >
+      held inside the library (astropy.cosmology.Planck18.H0), not read from this manifest; declared here so that
+      the row shows the fitted numbers its answers rest on.  Value as printed by repr(Planck18) of astropy 8.0.3.
+  - name: Omega_m
+    value: 0.30966
+    status: fitted
+    fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing+BAO, by the Planck Collaboration (arXiv:1807.06209 Table 2); the library's Planck18"]
+    note: held inside the library (Planck18.Om0), as printed by repr(Planck18); the fit used the BAO of 6dFGS, SDSS MGS and BOSS DR12, none of the supernova, chronometer or DESI data of the evals answered here
+  - name: Omega_b
+    value: 0.04897
+    status: fitted
+    fitted_on: ["Planck 2018, the library's Planck18"]
+    note: held inside the library (Planck18.Ob0); it does not enter any answer given here (flat background)
+  - name: T_cmb_K
+    value: 2.7255
+    status: measured
+    note: held inside the library (Planck18.Tcmb0)
+  - name: N_eff
+    value: 3.046
+    status: postulated
+    note: held inside the library (Planck18.Neff)
+  - name: m_nu_eV
+    value: 0.06
+    status: postulated
+    note: held inside the library (Planck18.m_nu = [0, 0, 0.06] eV), the minimal mass of the Planck base model
+invokes:
+  - {what: cold dark matter, share_of_cosmic_energy: 0.26, note: "Planck18.Odm0 = 0.2607 (as the library's model does)"}
+  - {what: dark energy (a cosmological constant), share_of_cosmic_energy: 0.69, note: "Planck18.Ode0 = 0.6888"}
+observables:
+  cosmo.distance_modulus:
+    status: fitted
+    module: modules/cosmology.py
+    note: Planck18.distmod at the cosmological redshift, with the (1 + z) factor at the observed redshift as the eval instructs; shape fixed by Om0 (fitted by Planck to other data)
+  cosmo.distance_modulus_absolute:
+    status: fitted
+    module: modules/cosmology.py
+    note: the same, absolute; H0 = 67.66 as shipped
+  cosmo.bao:
+    status: fitted
+    module: modules/cosmology.py
+    note: comoving_transverse_distance and c/H in megaparsecs (the eval profiles the ruler); the volume average is formed from them as the eval defines it
+  cosmo.hubble_rate:
+    status: fitted
+    module: modules/cosmology.py
+    note: Planck18.H(z)
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/cosmology.py
+    note: Planck18.Tcmb(z)
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains (no sound horizon in the library)
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains (no sound horizon in the library)
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains (a fitted parameter of the realization)
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains (stored metadata, nothing computed)
+  cosmo.time_dilation:
+    status: derived
+    module: modules/cosmology.py
+    note: abstains (no such method)
+references:
+  - "Astropy Collaboration, astropy 8.0.3, astropy.cosmology (installed from PyPI into .libraries/astropy; see docs/ENGINEERING_CODES.md)"
+  - "Planck Collaboration 2018, 2020, A&A, 641, A6 (Paper VI), Table 2 (TT, TE, EE + lowE + lensing + BAO): the reference string the library prints for Planck18"

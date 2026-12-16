@@ -241,8 +241,7 @@ LIBRARY_REQUIREMENTS = {
     # name: what 'pip install --no-deps --target <root>/<name>' is given.  Dependencies that the ordinary runtime
     # lacks are listed, installed into the same directory and charged with it.
     "astropy": ["astropy==8.0.3", "pyerfa", "astropy-iers-data", "packaging"],
-    "rebound": ["rebound==5.2.2"],
-    "reboundx": ["reboundx==5.1.0"],
+    "rebound": ["rebound==5.2.2", "reboundx==5.1.0"],          # REBOUNDx links against REBOUND's shared object: one directory
     "coolprop": ["CoolProp==8.1.0"],
     "iapws": ["iapws==1.5.5"],
     "pyscf": ["pyscf==2.15.1", "h5py"],
@@ -251,7 +250,10 @@ LIBRARY_REQUIREMENTS = {
     "fluids": ["fluids==1.3.1"],
     "ht": ["ht==1.2.0"],
     "camb": ["camb==2.0.5"],
-    "mujoco": ["mujoco==4.1.0"],
+    "mujoco": ["mujoco==4.1.0", "mujoco-core==4.1.0", "absl-py", "etils", "glfw", "pyopengl"],
+    "xraydb": ["xraydb==4.6.2", "sqlalchemy", "greenlet", "typing_extensions"],
+    "particle": ["particle==1.1.0", "hepunits", "attrs"],
+    "einsteinpy": ["einsteinpy==0.5.0"],
 }
 
 
@@ -358,7 +360,8 @@ def sandbox_command(manifest, scratch):
     read += [Path(entry) for entry in manifest.get("_extra_read", [])]       # set by harness/skeleton_check.py only
     granted, unmasked = library_grants(manifest)
     read += granted
-    prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
+    # An installed library may consist of shared objects that load one another by name (REBOUNDx and REBOUND).
+    prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS + (("LD_LIBRARY_PATH",) if granted else ()))
     return None if prefix is None else mask_command(unmasked) + prefix
 
 
@@ -433,6 +436,7 @@ class TheoryProcess:
             "PE_THEORIES": str(self.manifest.get("_theories_root") or paths.THEORIES)})
         if granted:
             environment["PYTHONPATH"] = os.pathsep.join([environment["PYTHONPATH"]] + [str(path) for path in granted])
+            environment["LD_LIBRARY_PATH"] = os.pathsep.join(str(path) for path in granted)
         prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
         self.process = subprocess.Popen(
