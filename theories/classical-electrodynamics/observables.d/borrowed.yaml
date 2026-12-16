@@ -1,0 +1,77 @@
+# Written by hand (owner: pk-classic-em), in the form the generated files of the other parts have.
+# Every observable is the status quo's calculation, borrowed unchanged.
+constants: [c, e, m_e]
+borrows:
+  status-quo:
+  - modules/classic_em.py
+  - modules/lorentz.py
+  - modules/eras_electromagnetism.py
+parameters: []
+observables:
+  light.drag_coefficient:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["relativistic addition of velocities", "light has speed c/n in the rest frame of a transparent medium"]
+    approximation: "the dispersion term -(lambda/n) dn/dlambda (Lorentz 1895) is left out: the eval gives one refractive index and no dispersion"
+    note: "borrowed unchanged from theories/status-quo (modules/classic_em.py): x = (1 - 1/n^2)/(1 + w/(n c))"
+  electron.speed_from_magnetic_rigidity:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Lorentz force", "relativistic momentum m v / sqrt(1 - v^2/c^2)"]
+    note: "borrowed unchanged from theories/status-quo (modules/classic_em.py): beta = w / sqrt(1 + w^2), w = e B rho / (m c)"
+  light.sagnac_beat_frequency:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["light at c in every inertial frame", "a resonant cavity: each sense of circulation fits a whole number of waves into its own optical length"]
+    note: "borrowed unchanged from theories/status-quo (modules/classic_em.py): f = (4A/(L lambda)) Omega sin(latitude)"
+  charge.net_charge_of_matter:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["additivity of charge", "the charges of the proton, the electron and the neutron as given (+e, -e, 0)"]
+    note: "borrowed unchanged from theories/status-quo (modules/classic_em.py): protons minus electrons.  In this theory the charges of particles are data."
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Lorentz invariance of matter and of light with one invariant speed"]
+    note: "borrowed unchanged from theories/status-quo (modules/lorentz.py): zero"
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Lorentz invariance of the electron and of Maxwell's equations with one invariant speed"]
+    note: "borrowed unchanged from theories/status-quo (modules/lorentz.py): zero"
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: [relativistic Doppler shift]
+    note: "borrowed unchanged from theories/status-quo (modules/lorentz.py): nu_a = nu_1 nu_2 / nu_p"
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Maxwell's equations in vacuum have no dispersion"]
+    note: "borrowed unchanged from theories/status-quo (modules/lorentz.py): zero lag at every energy"
+  light.speed_from_unit_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Maxwell's equations: transverse waves of speed 1/sqrt(K mu)", "the definitions of the electrostatic and electromagnetic units of charge"]
+    note: "borrowed unchanged from theories/status-quo (modules/eras_electromagnetism.py)"
+  cathode_rays.magnetic_rigidity:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["cathode rays are electrons", "Lorentz force", "relativistic momentum of a particle of given kinetic energy"]
+    note: "borrowed unchanged from theories/status-quo (modules/eras_electromagnetism.py)"
+  cathode_rays.equal_deflexion_angle:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["cathode rays are electrons", "Lorentz force in uniform fields over the length of the plates"]
+    note: "borrowed unchanged from theories/status-quo (modules/eras_electromagnetism.py)"

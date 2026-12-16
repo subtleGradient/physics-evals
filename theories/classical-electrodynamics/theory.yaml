@@ -1,0 +1,25 @@
+name: classical-electrodynamics
+version: "0.1"
+kind: status-quo-part
+summary: >
+  Maxwell's equations with Lorentz's force law and special relativity, alone: fields, charges that are given
+  and add up, light as a wave with one invariant speed, and the relativistic mechanics of a charged particle.
+  One part of the patchwork that theories/status-quo is, with every answer borrowed from it unchanged.  It is
+  the theory of the electromagnetism pack and of the kinematic tests of the Lorentz pack.  It contains no
+  quantum of action and no spin: it has nothing to say about why matter is stable, about atomic spectra, or
+  about the factor 2 in the gyromagnetic ratio, which it gets wrong when it is asked (see
+  theories/classical-orbital-magnetism).  It contains no gravity.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the Lorentz transformation: no signal outruns c in any inertial frame (Einstein 1905, section 5)"}
+  spacetime_dimensions: {value: 4, because: "Minkowski's union of space and time (1908)"}
+  entanglement: {value: not-addressed, because: "a classical field theory"}
+  determinism: {value: deterministic, because: "Maxwell's equations and the Lorentz force are a well-posed initial-value problem for given charges"}
+  dark_matter: {value: not-addressed, because: "no gravity in the theory"}
+  quantum_gravity: {value: not-addressed, because: "neither quantum nor gravitational"}
+references:
+  - "J. C. Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. 155, 459 (1865); H. A. Lorentz, Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Koerpern (1895); A. Einstein, Zur Elektrodynamik bewegter Koerper, Ann. Phys. 17, 891 (1905) (owner's Uploads/20_wikisource-original-papers)"
+  - "theories/status-quo (modules borrowed: classic_em, lorentz, eras_electromagnetism)"
