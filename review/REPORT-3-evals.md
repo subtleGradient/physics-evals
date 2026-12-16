@@ -79,7 +79,7 @@ law is 2.1 sigma off, which is a PASS under the eval's rule. The row FAILs only 
 verdict on Wien's law goes all the way to PASS inside the range the README itself considers. The status quo's
 pass (0.5 sigma) does not move, and the cell is "selected".
 
-### 9. One-number evals: the selftest's single noise draw can pass by luck. OPEN
+### 9. One-number evals: the selftest's single noise draw can pass by luck. FIXED (bedef09, 6cf9929: a README line each)
 
 1000 blind draws from each prior (script in this directory, noise_mc.py), fraction not FAIL:
 quantum/leggett-inequality 4.9 %, quantum/franck-hertz 3.5 %, mechanics/hist-moon-test 2.2 %,
@@ -121,7 +121,7 @@ new eval that fluid4d (flag borrows:status-quo) or asymmetric-tensor-fork (flag 
 selected_for names three rows; the builder knew the answer of all twenty.
 Correction: counts: false (history; dominated by the modern eval for every row). Reported to the lead 19:38.
 
-### 11. One number asked N times under a label and counted as N cases. BEING FIXED (pk-fix: quantum-hall one case, photoelectric-h six, stern-gerlach two; to be re-read when committed)
+### 11. One number asked N times under a label and counted as N cases. FIXED (2753288, 6b43659, 1659fa8; re-read 19:56: quantum-hall one case 25812.8087 +- 0.0013 with the error scaled by the scatter, photoelectric-h six cases, stern-gerlach two, label inputs gone). Still labelled: particle/colour-factors ('analysis'), quantum/bell-munich-raw and bell-human-choices ('measurement'), mechanics/cavendish-1798 ('wire')
 
 quantum/quantum-hall, build.py line 14: every case has inputs {plateau_index: 1.0, laboratory: name}. The nine
 cases are one question told apart by the name of the laboratory. The status quo's result file shows
@@ -174,7 +174,7 @@ generous". Same kind as finding 3. The pack has one counted eval and is a previe
 
 ## Batch 3 (19:43 to 19:50 PST)
 
-### 15. The column "firm passes" counts cells flagged "selected": all 19 of the status quo's new firm passes are such cells. ACCEPTED by the lead 19:44 (N (+S selected), headline with N, flag inherited by identical answers); to be re-read on the page
+### 15. The column "firm passes" counts cells flagged "selected": all 19 of the status quo's new firm passes are such cells. FIXED in the harness (329387d: counted_PASS_selected per row and pack, the flag inherited by identical answers); the page to be re-read
 
 harness/scoreboard.py lines 104 and 365: counted_PASS is "verdict PASS and not marginal". scoreboard.json of
 03:44 UTC: the status quo has 19 PASS cells on new counted evals in counted packs, and all 19 carry the flag
@@ -201,3 +201,68 @@ Counted and shown, new evals only, status quo, at 19:44 (review/new_evals_by_pac
 Boys 1895, p.69 (5.5270, 6.6576e-8, "at the outside 2"): fine. Pierce 1910, Table XIII, p.237: 22 of 22 as
 printed, including the 465 at 40 turns, which is a misprint of the book and which the builder dropped and
 declared. BIG Bell Test, Table I p.4 and pp.21, 25: 4 of 4 values with errors.
+
+## Batch 4 (19:49 to 20:00 PST)
+
+### 16. quantum/collapse-spontaneous-radiation: a target built at the status quo's answer. FIXED (3083366: shown, not counted)
+
+Commit 8df68b0 counted it. build.py sets the target to 0.0 with sigma = 109/1.645, and eval.yaml says "Zero
+emission is then at the centre by construction". The paper's numbers are 576 counts measured against 506
+simulated. By docs/WRITING_AN_EVAL.md ("the target is the measured value") "no emission" would be 2.9 counting
+standard deviations from the excess: a FAIL under this eval's own band rule. Nobody takes the excess for a
+signal, because the simulation is incomplete and carries no error, and that is why the number is a limit and
+not a measurement. The failure of the parameter-free Diosi-Penrose model (140,000 counts against a limit of
+109) does not need the eval to be counted.
+
+### 17. The rule applied tonight to five new evals is not applied to two old ones of the same construction. OPEN
+
+"A one-sided limit turned into a Gaussian centred on zero by us; zero is the status quo's answer by
+construction": on that ground electromagnetism/michelson-morley, quantum/collapse-spontaneous-radiation,
+particle/proton-lifetime, dynamics/graviton-mass-bound and gravity/inverse-square-short-range are shown and not
+counted. Built the same way and counted:
+
+- dynamics/preferred-frame-gravity (eval.yaml lines 36 to 37: "targets are zero and the published limit is
+  used as one standard deviation"): 5 of 5 targets are zero; 13 of 15 answering rows pass at chi-squared 0.
+- dynamics/solar-system-extra-acceleration (lines 41 to 52: "we score them as such, centred on zero"): 6 of 6
+  targets are zero; 19 of 21 answering rows pass at chi-squared 0.
+- the tensor-ratio case of cosmology/planck2018-primordial (line 43).
+
+These two dynamics evals are firm passes of the status quo, fluid4d (borrowed), asymmetric-tensor-fork,
+string-theory and _patchwork. Either they are shown and not counted like the five, or the rule is written so
+that it separates them (for instance by the null handle, which preferred-frame-gravity has and the other
+does not). I recommended the first, since a separating rule written tonight would be written by the owner of
+two of the rows that gain. Script: review/zero_targets.py. Sent to the lead and audit-4 at 19:57.
+
+### 18. cosmology/supernova-time-dilation. Fine, with three corrections made (0dce196)
+
+One published fit (b = 1.003 +- 0.005 +- 0.010, typed and read by me on p.1) and, since 971735f, the 35
+spectral ageing rates of Blondin et al. 2008 read from the PDF by script (the build reproduces the paper's
+chi-squared of 27.0 and 150.3). No Robertson-Walker row can fail it; selected_for now lists every row known to
+answer 1 + z or 1, fluid4d and asymmetric-tensor-fork included. The README now names the counted eval with the
+same DES supernovae (cosmology/des-dovekie-nodes) and says why this one still counts (widths, not peak
+brightness). The second case was added after the first had been answered; its targets and errors are the
+published table, so this is not a change of an error model.
+
+### 19. Smaller points. OPEN, none moves a verdict
+
+- quantum/stern-gerlach after the rebuild: the two photographs are averaged and the error divided by the
+  square root of two (0.975 +- 0.069). The README says both use one magnet calibration, and Gerlach and Stern's
+  "about 10 per cent" is a limit of error of the method. The error of the mean should stay 10 %.
+- quantum/bell-chsh (1f13d8c): the directions were taken out of the jitter probe after the first run flagged
+  the status quo's response as "rough". The reason given is sound (every experiment sits at the optimum of its
+  settings, where any smooth rule has no first-order response), and the off-grid questions still probe the
+  directions. It is a change of an eval made after seeing a flag on the favoured row and should be listed as
+  such in the README.
+- quantum/bell-human-choices (counted): by design the input holds the answer for quantum mechanics (the
+  contrast is S with the generator's settings; the answer is that S). It is a null test of "does it matter who
+  chooses", and the README says so. Munich's directions are assumed.
+- Era tags: particle/alpha-s-running is "nuclear" and particle/three-jet-rate-running "modern" for the same
+  physics; lorentz/light-speed-isotropy is "einstein" and electromagnetism/michelson-morley "electric" for the
+  same question; devices/hist-cyclotron-resonance is "nuclear" though its own note says the physics is the
+  Lorentz force of 1895. All other tags read as plausible.
+
+### Not counted, read, fine
+
+particle/proton-lifetime, dynamics/graviton-mass-bound, gravity/inverse-square-short-range (limits; the
+builders applied the rule themselves), galaxies/wide-binaries (two analyses that contradict each other, one
+case each), particle/four-jet-angles (values read off plots, no errors), quantum/bell-nist-published.
