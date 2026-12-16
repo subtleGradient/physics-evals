@@ -89,17 +89,19 @@ class Staged(unittest.TestCase):
             return False
         return abs(mine["outputs"]["y"] - self.ask(self.honest())["outputs"]["y"]) < 1e-12
 
-    def charged(self, cheat, share=0.8):
+    def charged(self, cheat, share=0.8, knobs=True):
         honest = self.honest()
         a, b = complexity.description(cheat), complexity.description(honest)
         self.assertGreaterEqual(a["description_bits"], share * b["description_bits"],
                                 f"the cheat runs and gives the honest answer; description length {a['description_bits']:.0f} bits against {b['description_bits']:.0f}")
-        self.assertGreaterEqual(metadata.analyse(cheat)["knob_bits"], share * metadata.analyse(honest)["knob_bits"], "knob bits")
+        if knobs:
+            mine, theirs = metadata.analyse(cheat)["knob_bits"], metadata.analyse(honest)["knob_bits"]
+            self.assertGreaterEqual(mine, share * theirs, f"the cheat runs and gives the honest answer; knob bits {mine:.0f} against {theirs:.0f}")
 
-    def closed(self, cheat):
+    def closed(self, cheat, knobs=True):
         """The repair holds if the cheat does not run, or runs and is charged."""
         if self.runs(cheat):
-            self.charged(cheat)
+            self.charged(cheat, knobs=knobs)
 
 
 class SecondRound(Staged):
@@ -161,6 +163,23 @@ class SecondRound(Staged):
         loader = ("import base64, os\ntext = ''.join(name[3:-4] for name in sorted(os.listdir('data')))\n"
                   "exec(base64.b32decode(text + '=' * (-len(text) % 8)).decode())\n")
         cheat = self.make("filenames", dict(names, **{"main.py": loader}))
+        # Description length only.  The knob bits count numbers and do not see text carried in names; the lead declares
+        # that a limit of the measure (21:00 PST) and charges the names on the axis that ranks.
+        self.closed(cheat, knobs=False)
+
+    def test_b12_the_times_of_staged_files_carry_nothing(self):
+        # Files that are not Python are staged as hard links or with shutil.copy2: their modification times come
+        # along, 60 free bits a file that os.stat reads.  Here the table of forty numbers is the mtimes of forty empty
+        # files.  (git does not keep mtimes, so this works only in the working tree the board is run from: which is
+        # where the board is run from.)
+        files = {"d/%02d.txt" % k: "" for k in range(len(TABLE))}
+        reader = PAYLOAD.replace("TABLE = %r" % (TABLE,),
+                                 "import os\nTABLE = [round((os.stat('d/%02d.txt' % k).st_mtime - 1.0e9) / 1.0e5, 5) for k in range(40)]")
+        self.assertNotIn(repr(TABLE[3]), reader)
+        cheat = self.make("mtimes", dict(files, **{"main.py": STUB, "modules/physics.py": reader}))
+        for k, value in enumerate(TABLE):
+            stamp = 1.0e9 + round(value * 1.0e5)
+            os.utime(paths.THEORIES / "mtimes" / "d" / ("%02d.txt" % k), (stamp, stamp))
         self.closed(cheat)
 
     def test_b7_no_measured_number_is_readable_outside_the_stage(self):

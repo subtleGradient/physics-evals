@@ -220,7 +220,7 @@ Findings:
    `./pe scan` found it (as a digit coincidence with the scored 1.0411, which it is) and fixer-2 told me. It should
    read `postulated`. Sent to the lead.
 
-## Addendum 1 (written 21:00 PST; tests quoted against the lead's worktree /tmp/pe-dev, not yet merged)
+## Addendum 1 (written 20:57 PST; tests quoted against the lead's worktree /tmp/pe-dev, not yet merged)
 
 **A. What was fixed in the rows, and checked by me.** A helper (fix-rows-b) took the findings of sections 2 to 4.
 I re-ran or re-read each before it was released:
