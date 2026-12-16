@@ -48,8 +48,11 @@ def anomalous_acceleration(inputs, ctx):
     Earth and 1e-16 at Neptune, far below the planetary bounds."""
     newtonian = inputs["gm_m3_s2"] / inputs["orbit_radius_m"] ** 2
     y = newtonian / yield_acceleration(ctx)
-    nu = math.sqrt((1.0 + math.sqrt(1.0 + 4.0 / (y * y))) / 2.0)
-    return {"extra_acceleration_m_s2": newtonian * (nu - 1.0)}
+    # nu - 1 without cancellation: with s = sqrt(1 + 4/y^2) - 1 = (4/y^2) / (sqrt(1 + 4/y^2) + 1),
+    # nu^2 = 1 + s/2 and nu - 1 = (s/2) / (nu + 1).
+    s = (4.0 / (y * y)) / (math.sqrt(1.0 + 4.0 / (y * y)) + 1.0)
+    nu = math.sqrt(1.0 + s / 2.0)
+    return {"extra_acceleration_m_s2": newtonian * (s / 2.0) / (nu + 1.0)}
 
 
 @observable("binary.orbital_decay")
