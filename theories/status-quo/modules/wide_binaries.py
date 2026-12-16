@@ -24,6 +24,6 @@ from pe_theory import observable
 
 @observable("binary.internal_acceleration_ratio")
 def internal_acceleration_ratio(inputs, ctx):
-    internal = np.asarray(inputs["internal_newtonian_acceleration_m_s2"], dtype=float)
-    ratio = internal / internal          # the uniform external field drops out of the relative motion
-    return {"log10_acceleration_ratio": np.log10(ratio)}
+    # The uniform external field drops out of the relative motion: the ratio is 1 whatever the inputs are.
+    count = np.size(np.asarray(inputs["internal_newtonian_acceleration_m_s2"], dtype=float))
+    return {"log10_acceleration_ratio": np.zeros(count)}

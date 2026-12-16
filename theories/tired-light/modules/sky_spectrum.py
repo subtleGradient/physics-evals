@@ -26,7 +26,8 @@ the best-fitting Planck curve): T_s is found such that the Planck curve that bes
 least squares in the logarithm over the frequencies asked, has the temperature given.
 
 A shorter absorption length would make the spectrum Planckian: for the 50 parts per million of FIRAS,
-H0 L / c below about 1e-4, a universe opaque beyond a megaparsec at millimetre wavelengths, which A2 excludes.
+H0 L / c below about 1e-4, a universe opaque beyond about half a megaparsec at millimetre wavelengths,
+which A2 excludes.
 """
 import math
 

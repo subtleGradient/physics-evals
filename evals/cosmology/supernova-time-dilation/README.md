@@ -18,7 +18,7 @@ not a power of (1 + z), the mean logarithmic slope over the range. Two unscored 
 **Scoring.** One number, σ = 0.015: the paper's own "upper limit to the uncertainty", the linear sum of the
 statistical error and of the upper bound on the systematic one (p.9). Decided before any theory was run.
 
-**Why it counts beside the spectral eval.** Other supernovae (DES 2013–2018 against ESSENCE, SNLS and earlier
+**Why it counts beside the spectral eval.** Other supernovae (the Dark Energy Survey against ESSENCE, SNLS and earlier
 searches), another instrument, another clock (the width of the light curve in a fixed rest-frame band against
 the sequence of spectral features). The assumption they share is that distant supernovae are the same
 objects as nearby ones.

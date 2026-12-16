@@ -50,7 +50,8 @@ the interpolating function of the radial acceleration relation) were rows alread
 
 Flags from the probes: `insensitive` on every answer that is a constant by derivation (aging rate 1 of the static
 rows; the exponent b of every row; the status quo's ratio 1 for binaries); `implied` on the two `stated: false`
-answers. No `lookup-like`, no `carries-answer`.
+answers. No `lookup-like`. The answer scan (`./pe scan`) reads the oracle's results, which do not exist for
+the new evals until the lead's full run; by reading, no file added here contains a number it is scored on.
 
 ## What is honest to claim
 

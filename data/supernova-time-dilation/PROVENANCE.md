@@ -10,5 +10,6 @@ Written on 2026-12-16 (UTC) by the helper pk-decisive.  Table 3 was extracted fr
 regular expression, not retyped; the check script reproduces the printed chi-squared values to the rounding of the
 table (27.0 and 150.3 for all 35; 3.6 and 123.4 for the 13 distant ones; 23.4 and 26.9 for the 22 nearby ones).
 The five numbers of `white2024.yaml` were typed by hand from the pages named in the file and await a second reader.
-Neither paper tabulates more: the per-supernova DES widths exist only as a figure here (Fig. 8), and were not
+The journal reference of the first paper in the file headers (ApJ 682, 724) is the one given in the reference
+list of the second. Neither paper tabulates more: the per-supernova DES widths exist only as a figure here (Fig. 8), and were not
 digitised.
