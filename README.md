@@ -41,7 +41,8 @@ source plus numbers fitted at run time); the good corner is the upper left. In t
 the colour is the strict verdict: dark green a firm pass, light green a marginal one, yellow partial, orange tension,
 red fail. A blue-grey cell marked "=" is an answer identical to the
 status quo's (borrowed or re-derived): it shows consistency with the status quo and cannot favour
-either theory. What an alternative adds, or loses, is in its coloured cells. The same board as text, with how each
+either theory. A purple-grey cell is *out of scope* (the theory never claimed the eval) and a grey one *no answer*
+(claimed, not delivered); both count as zero. What an alternative adds, or loses, is in its coloured cells. The same board as text, with how each
 answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md); the smaller picture of the status quo,
 the continuum models and the references, coloured by closeness, is [scoreboard/matrix_headline.png](scoreboard/matrix_headline.png)
 (the complete one is [scoreboard/matrix.png](scoreboard/matrix.png)).
