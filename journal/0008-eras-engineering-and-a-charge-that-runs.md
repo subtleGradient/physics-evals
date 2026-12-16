@@ -134,6 +134,16 @@ out of the evals of the pack; and the rows built here are named on the chart in 
 with both numbers ("0 own, 36 in all"). The lesson is an old one: the people who built a page
 cannot see it.
 
+A second pair read the final page and the README. Every number they compared agreed: the first
+screen, the badges, the first rows of the table, the README. They still found three wordings of
+"its own" (under the table, in the glossary, in the chart's legend), no threshold for a pass or
+a fail anywhere on the page, no rival in the short table to give 36 and 33 a scale, "3 better"
+beside "0 its own" with no explanation, sentences that read as excuses ("which no local model
+passes") or as progress ("from 26 firm passes to 36", where the share had fallen from 50% to
+34%), and a page that said what had happened and not what to do next. The definition of "its
+own" is now one text printed in four places; the short table has ΛCDM and string theory in it
+and is sorted; the page opens with two sentences that end in what to do.
+
 ## Eras, and what they show
 
 Each eval carries two years: when its effect was first established by measurement, and the year
