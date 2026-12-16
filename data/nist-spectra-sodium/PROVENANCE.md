@@ -42,5 +42,5 @@ levels 2p5 3s nl, which the eval does not use). Neither paper is on this machine
 - He I: the page says its levels were "determined here by subtracting the theoretical ionization energy listed by
   Drake 2023 from the experimental ionization energy of the ground level"; they are calculations, not measurements of
   singlet-triplet splittings.
-- The line lists (`lines/*_lines_50-2000nm_Aki.csv`), and the level lists of H I, He I, Ne I, Cd I, Hg II. Hg I is used by
-quantum/zeeman-lande-g.
+- The line lists (`lines/*_lines_50-2000nm_Aki.csv`, wavelengths and transition probabilities of the seven spectra) are
+  read by no eval yet. The Hg I level list is used by quantum/zeeman-lande-g.
