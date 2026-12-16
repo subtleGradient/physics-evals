@@ -1,0 +1,57 @@
+id: cosmology/dark-energy-density
+title: The energy density of empty space, asked as a prediction (Planck 2018, in Planck units)
+question: >
+  The expansion of the universe is accelerating as if empty space had a constant energy density.  How
+  large is that density today, in units of the Planck density c^5 / (hbar G^2)?  The present expansion
+  rate is given, because a theory may tie the answer to the size or age of the observable universe.  The
+  density itself, and the fraction Omega_Lambda, are not given: the number has to come out of the theory.
+observable: cosmo.dark_energy_density
+inputs:
+  hubble_constant_km_s_mpc: present expansion rate, km/s/Mpc
+outputs:
+  vacuum_density_planck_units:
+    unit: "1"
+    meaning: mass density of the vacuum today (energy density over c^2) divided by the Planck density c^5 / (hbar G^2)
+    prior: {kind: loguniform, lo: 1.0e-130, hi: 1.0e+3}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number, about 1e-123.  The logarithmic prior spans 133 decades, from seven decades below the
+    measured value to three decades above the Planck density, so that a zero-point estimate with a Planck
+    cutoff sits inside it and scores close to nothing.  A theory that predicts only an order of magnitude
+    must say so with its own sigma: it then fails the strict comparison (the measurement is good to 3%)
+    and may pass within its own uncertainty, and the board shows both.  A zero or negative answer is
+    placed at the bottom of the scale.
+holdout_fraction: 0.0
+selected_for: [causal-sets, vacuum-zero-point-planck-cutoff]
+data:
+  - path: data/planck-2018-dark-energy/omega_lambda.yaml
+    sha256: 8cd5523081dbd3605e18b95e3692f7456b906caae50477ad1451183aa1664374
+    source: typed from arXiv:1807.06209, Table 2, page 16 (column TT,TE,EE+lowE+lensing); see data/planck-2018-dark-energy/PROVENANCE.md
+    cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020)"
+theory_laden:
+  - "The number is not a direct measurement.  It is Omega_Lambda times the critical density 3 H0^2 / (8 pi G),
+    both taken from a fit of flat Lambda-CDM to the CMB.  That a constant vacuum density exists, that space
+    is flat and that gravity on the largest scales is general relativity are assumed by the fit.  A theory
+    in which the acceleration has another cause has no such density; it should decline, not answer zero."
+  - "Constancy.  The fit assumes w = -1.  A theory in which the density varies answers for today."
+  - "The expansion rate handed out is the CMB-inferred one, 67.36.  The Cepheid distance ladder gives a rate
+    about 8% higher, which would raise the density by about 25% at fixed Omega_Lambda.  That is ten times
+    the error bar used here and is invisible on a scale of 133 decades."
+  - "Error model.  Table 2 gives Omega_Lambda and H0 with separate errors and no correlation.  They are
+    positively correlated in the fit, so the relative errors are added linearly: 1.07% + 2 x 0.80% = 2.7%.
+    The uncertainty of G (2.2e-5) is neglected."
+  - "Sign.  The measured density is positive.  A theory that predicts a symmetric distribution about zero
+    is asked for the magnitude."
+  - "Units.  The Planck density is formed with G, not 8 pi G.  A theory that works in reduced Planck units
+    must convert (a factor (8 pi)^2 = 632)."
+status_quo_note: >
+  General relativity with the Standard Model does not predict this number: Lambda is an input of the
+  field equations, fitted to the cosmology pack (parameter Omega_m of theories/status-quo, with flatness).
+  The status quo declines, and says so; it is not asked to restate its fitted input.  The textbook
+  estimate of the zero-point energy of quantum fields with a Planck cutoff is not a prediction of the
+  Standard Model (which is not defined up to that cutoff); it is kept as the historical row
+  vacuum-zero-point-planck-cutoff, which this eval exists to place.
+year: 2018
+sectors: [cosmology, quantum]

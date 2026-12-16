@@ -1,0 +1,15 @@
+# Two numbers typed from one table of one paper, for evals/cosmology/dark-energy-density.
+# Typed 2026-12-15 (PST) by th-qg from pdftotext -layout output of page 16 of
+#   ~/Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf
+#   (sha256 8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77).
+# To be re-read by the reviewer.  H0 is also typed in data/planck-2018/cmb_summary.yaml (by pk-cosmo); the two agree.
+source: "Planck Collaboration 2020, 'Planck 2018 results. VI. Cosmological parameters', Astron. Astrophys. 641, A6, arXiv:1807.06209"
+baseline: "base Lambda-CDM, Planck TT,TE,EE+lowE+lensing, 68% limits"
+Omega_Lambda:
+  value: 0.6847
+  sigma: 0.0073
+  where: "Table 2 (page 16), row Omega_Lambda, column TT,TE,EE+lowE+lensing"
+H0_km_s_mpc:
+  value: 67.36
+  sigma: 0.54
+  where: "Table 2 (page 16), row H0 [km s^-1 Mpc^-1], column TT,TE,EE+lowE+lensing"
