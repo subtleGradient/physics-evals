@@ -47,4 +47,26 @@ the floor was not needed for that and was added because the scatter among G expe
 already assumes the standard phase (action over ħ in a Newtonian potential); the reference mean is a choice; three
 groups contribute more than one of the 16 values.
 
-**Scores.** None yet: this is the red commit. No theory answers `matterwave.newton_constant`.
+**Scores (2026-12-15, own run without the board).**
+
+| theory | verdict | why |
+|---|---|---|
+| status-quo | PASS, 1.6 σ (χ² 2.5 for one datum, closeness 95 %) | answers the macroscopic G: the phase is the action over ħ in the Newtonian potential with the atom's weight equal to its inertia, and ħ and the mass cancel ([module](../../../theories/status-quo/modules/matter_wave_gravity.py)). The jitter probe sees the answer follow the macroscopic value with elasticity 1; the four unscored questions are answered |
+| every other row | not answered yet | |
+
+The 1.6 σ is the measurement: the atom value is the lowest of the 17 in the table.
+
+**Who can earn this cell.** Every row that answers "the same G" gives the status quo's number, and the board draws such
+a cell as a twin of the status quo's. So only the status quo can earn a counted cross-sector pass here. The cell shows
+whether a row's gravity and its quantum mechanics are connected; it does not show unification. Rows that should decline:
+general relativity alone (no matter waves), quantum mechanics alone (no source of gravity), any classical theory of gravity.
+
+**No rival row fails it, and none was invented.** The uploads were searched (outsider theories, quantum-gravity programmes,
+modified gravity, alternative cosmologies: 74 papers) for a published claim that atoms read by interference gravitate
+differently from bulk matter; none was found. The review of collapse models in the uploads (arXiv:1204.4325) discusses
+matter-wave interferometry, but for loss of coherence, not for a different phase. A row in which matter waves do not
+feel gravity would fail at the bottom of the scale, and nobody has published one since neutron interferometry in 1975.
+
+**Not built: Pound–Rebka.** The gamma-ray redshift in a tower was considered for this pack and dropped twice over. The only
+source on this machine is a dissertation that prints the error bar on the prediction; and by the reviewer's ruling a
+clock redshift needs gravity alone in its calculation (the nucleus is the instrument), so it would not be a crossing.

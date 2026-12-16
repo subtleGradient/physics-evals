@@ -11,6 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "sdk" / "python"))
 
 
 def load(path, name):
@@ -54,6 +55,44 @@ class TypedTable(unittest.TestCase):
         self.assertTrue(6.673 < mean < 6.675)
         self.assertTrue(0.0003 < tau < 0.003)
         self.assertTrue(mean_error < tau)
+
+
+
+class StatusQuoPhase(unittest.TestCase):
+    """Properties of the status quo's phase (theories/status-quo/modules/matter_wave_gravity.py); no measured number."""
+
+    @classmethod
+    def setUpClass(cls):
+        from harness.constants import CONSTANTS
+        cls.module = load(ROOT / "theories" / "status-quo" / "modules" / "matter_wave_gravity.py", "matter_wave_gravity")
+        cls.hbar, cls.m_u, cls.g = CONSTANTS["hbar"][0], CONSTANTS["m_u"][0], CONSTANTS["G"][0]
+        cls.geometry = (516.0, 0.328, 0.160, 1.0e7)
+
+    def test_planck_constant_and_mass_cancel(self):
+        """Changing hbar and the mass together so that the recoil velocity is unchanged leaves the phase alone."""
+        phase = self.module.phase
+        reference = phase(self.g, *self.geometry, 87.0 * self.m_u, self.hbar)
+        self.assertAlmostEqual(phase(self.g, *self.geometry, 87.0 * self.m_u * 5.0, self.hbar * 5.0) / reference, 1.0, delta=1e-12)
+
+    def test_leading_order_is_k_a_t_squared_for_any_atom(self):
+        """The phase is k a T^2 up to the size of the path separation over the distance, for hydrogen and for caesium."""
+        for mass_u in (1.0, 87.0, 133.0):
+            mass = mass_u * self.m_u
+            exact = self.module.phase(self.g, *self.geometry, mass, self.hbar)
+            leading = self.module.leading_order_phase(self.g, *self.geometry)
+            separation = self.hbar * self.geometry[3] / mass * self.geometry[2] / self.geometry[1]
+            self.assertAlmostEqual(exact / leading, 1.0, delta=max(3.0 * separation, 1e-9))
+
+    def test_phase_is_of_the_size_the_experiment_reports(self):
+        """A sanity check of units: a fraction of a radian for half a tonne a third of a metre away."""
+        leading = abs(self.module.leading_order_phase(self.g, *self.geometry))
+        self.assertTrue(0.01 < leading < 1.0)
+
+    def test_weight_to_inertia_scales_the_phase(self):
+        phase = self.module.phase
+        a = phase(self.g, *self.geometry, 87.0 * self.m_u, self.hbar)
+        b = phase(self.g, *self.geometry, 87.0 * self.m_u, self.hbar, weight_to_inertia=1.001)
+        self.assertAlmostEqual(b / a, 1.001, delta=1e-12)
 
 
 if __name__ == "__main__":

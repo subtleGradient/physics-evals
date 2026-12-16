@@ -1,0 +1,16 @@
+# A matter wave in the gravity of a laboratory source (eval cross/big-g-matter-wave).  Additive fragment,
+# helper pk-cross, session 3.  No parameter and no fitted number.  hbar and m_u are consumed to show that they cancel.
+constants: [hbar, m_u]
+observables:
+  matterwave.newton_constant:
+    status: derived
+    module: modules/matter_wave_gravity.py
+    from: ["quantum mechanics: the phase of a matter wave along a path is the classical action over hbar (first order in a weak potential); a light pulse transfers the momentum hbar k",
+           "Newtonian gravity as the weak-field limit of general relativity: the potential of the source",
+           "the equivalence principle (postulated by general relativity): the atom's potential energy is its inertial mass times the potential"]
+    note: >
+      the phase is k a T^2 to leading order, with Planck's constant and the atom's mass cancelled, so the
+      reduction of the experiment (which models the phase by the same expression) returns the G of macroscopic
+      bodies.  The chain is written out in the module.  The equality of gravitational and inertial mass for an
+      atom in a superposition of paths is an assumption of the status quo, not a result of it: it is what the
+      eval tests, to 2 parts in 10^4.

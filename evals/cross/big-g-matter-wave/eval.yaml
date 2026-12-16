@@ -4,7 +4,8 @@ question: >
   Torsion balances, a beam balance and pendulums, all with macroscopic test bodies, give the stated value of
   the constant of gravitation.  Half a tonne of tungsten is now moved near two clouds of free-falling
   rubidium-87 atoms, and its pull on them is read as the phase of a light-pulse matter-wave interferometer
-  (phase = effective wave vector of the light times acceleration times the square of the pulse separation).
+  (to leading order, phase = effective wave vector of the light times acceleration times the square of the pulse
+  separation).
   What value of the constant does the atom experiment read?
 observable: matterwave.newton_constant
 inputs:
@@ -18,7 +19,7 @@ inputs:
 outputs:
   g_read_m3_kg_s2:
     unit: m^3 kg^-1 s^-2
-    meaning: the constant of gravitation that the experimenters obtain from the measured phase, the known source masses and the formula of the question
+    meaning: the constant of gravitation that the experiment's reduction returns; the reduction models the phase of each atom as the classical action over hbar in the Newtonian potential of the known source masses (see theory_laden)
     prior: {kind: loguniform, lo: 1.0e-13, hi: 1.0e-9}
 scoring:
   kind: gaussian
@@ -81,7 +82,16 @@ theory_laden:
   - "Who is favoured by this eval existing: any theory in which gravity couples to everything alike, the status
     quo first.  The eval cannot tell two such theories apart.  It can fail a theory in which matter waves do
     not feel gravity, or feel it with a strength that differs from that of bulk matter by more than 6 parts in
-    10^4."
+    10^4.  Every row that answers 'the same G' gives the status quo's number, so by the harness's rule (a pass
+    counts for a row only if it is firm, unqualified and not identical to the reference) only the status quo
+    can earn a counted cross-sector pass here; for every other row the cell is a twin of the status quo's and
+    is not evidence of unification.  A row with gravity and no matter waves (general relativity alone, a
+    classical fluid theory of gravity) or with matter waves and no source of gravity (quantum mechanics
+    alone) cannot answer and should decline."
+  - "Sectors.  [gravity, quantum] by the reviewer's test: the predicted number would change if the law of the
+    other sector were different while the instrument still worked as calibrated.  The reduction computes the
+    phase as action over hbar in the source's potential, so both laws are in the calculation.  (A clock
+    redshift, by the same test, needs gravity alone: the clock is an instrument.)"
 status_quo_note: >
   In the status quo the atom is a quantum particle with Lagrangian m v^2 / 2 - m Phi, with the same m in both
   terms (the equivalence principle, postulated) and Phi the Newtonian potential of the source.  The phase of
