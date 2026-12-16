@@ -1,0 +1,64 @@
+id: thermal/hist-steam-specific-heat
+title: The specific heat of steam at 100 C from measurements on the boiling curve (Regnault and Hirn, as printed by Planck)
+question: >
+  A liquid and its vapour coexist at a given temperature.  Measured there: the heat of vaporization and how it
+  changes with temperature along the boiling curve; the specific heat of the liquid at constant pressure; the
+  volumes of a gram of vapour and of liquid; and how each volume grows with temperature at constant pressure.
+  What is the specific heat of the vapour at constant pressure?
+observable: phase.vapour_specific_heat
+era: electric
+era_note: "a consequence of the second law (Clausius, 1850s) tested on Regnault's and Hirn's steam measurements of the 1840s-60s"
+selected_for: [status-quo]
+counts: false
+counts_note: >
+  Shown, not counted.  The error is dominated by one printed number, Hirn's volume of steam at 118.5 C ("1740"),
+  for which the book gives neither an error nor a second determination; the 10 per cent that results comes from
+  our reading of how many of its digits are significant (three), not from replicates or a stated error.  Read to
+  the unit, the error would be 0.008 in place of 0.051.
+inputs:
+  temperature_k: thermodynamic temperature of the coexisting phases, K
+  latent_heat_cal_g: heat absorbed per gram going from liquid to vapour at that temperature and its saturation pressure, cal/g
+  latent_heat_slope_cal_g_k: "change of that heat per kelvin along the boiling curve, cal/g/K (negative for water)"
+  liquid_specific_heat_cal_g_k: specific heat of the saturated liquid at constant pressure, cal/g/K
+  vapour_volume_cm3_g: volume of a gram of saturated vapour, cm^3/g
+  liquid_volume_cm3_g: volume of a gram of saturated liquid, cm^3/g
+  vapour_expansion_cm3_g_k: "increase of the vapour's volume per gram per kelvin at constant pressure, cm^3/g/K"
+  liquid_expansion_cm3_g_k: "increase of the liquid's volume per gram per kelvin at constant pressure, cm^3/g/K"
+outputs:
+  vapour_specific_heat_cal_g_k:
+    unit: cal/g/K
+    meaning: specific heat of the saturated vapour at constant pressure, in the same calorie as the inputs
+    prior: {kind: loguniform, lo: 0.01, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [temperature_k, latent_heat_cal_g, latent_heat_slope_cal_g_k, liquid_specific_heat_cal_g_k, vapour_volume_cm3_g, vapour_expansion_cm3_g_k], rel: 0.001, cases: 1}
+probes_note: >
+  The liquid's volume and expansion are a thousandth of the vapour's and are not jittered (the answer moves by
+  less than the probe can see).  Three invented sets are asked as well.
+data:
+  - path: data/hist2-planck-thermodynamics/thermodynamics.yaml
+    sha256: fd192b0b3dede7111dce55bfa70218488e8fc30cc088839abb42108272b4d8a4
+    source: typed from the Project Gutenberg PDF (typeset text, not a scan); checked by data/hist2-planck-thermodynamics/check_typed_numbers.py
+    cite: M. Planck, Treatise on Thermodynamics, transl. A. Ogg (London, 1903), Project Gutenberg ebook 50880
+theory_laden:
+  - "What is input and what is predicted.  Inputs: calorimetry of the liquid and of boiling, and volumes.
+    Predicted: the specific heat of the vapour.  Target: Regnault's direct calorimetry of steam, which uses none
+    of the inputs.  Everything is in calories, so the mechanical equivalent of heat does not enter."
+  - "The target is 'the mean specific heat of steam under atmospheric pressure for temperatures somewhat higher
+    than 100 C'; the question is asked at 100 C.  The book treats them as the same number, and so does the eval."
+  - "The expansion of the vapour is a difference quotient over 18.5 degrees, (1740 - 1650.4) / 18.5 from Hirn's
+    two volumes, used as the derivative at 100 C, as Planck does."
+  - "Error model, fixed before any theory was run.  The volume of saturated steam at 100 C is printed twice
+    (Wuellner 1658, Hirn 1650.4): their mean, with half their difference.  Every other printed number carries the
+    rounding of its last printed digit, uniform over one step (step / sqrt 12).  '1740' is read as printed to the
+    ten, the cautious reading; that one term is 0.051 of the total 0.051 cal/g/K.  The terms are carried to the
+    answer with the coefficients of the relation under test, written out in build.py."
+  - "Planck prints -0.56 for the difference of the specific heats and 0.47 for the result; the inputs he prints
+    give -0.571 with his steam volume (0.459) and -0.575 with the mean volume used here (0.455).  His printed
+    result is not used anywhere."
+status_quo_note: >
+  Differentiating L = T (v1 - v2) dp/dT along the boiling curve with the first and second laws gives
+  (cp)1 - (cp)2 = dL/dT - L/T + L/(v1 - v2) [(dv1/dT)p - (dv2/dT)p], Planck's equation (115), exact for any
+  two coexisting phases.

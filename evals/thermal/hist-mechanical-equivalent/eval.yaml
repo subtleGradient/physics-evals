@@ -1,0 +1,58 @@
+id: thermal/hist-mechanical-equivalent
+title: The mechanical equivalent of heat from the specific heat of air and the velocity of sound (Mayer's method), against Joule's friction experiments
+question: >
+  A gas that follows Boyle's and Gay-Lussac's laws has a measured specific heat at constant pressure (in
+  calories per gram per degree), a molecular weight, and a measured velocity of sound at a given temperature.
+  The gas constant per mol is known in mechanical units.  How much mechanical work is equivalent to one calorie?
+observable: heat.mechanical_equivalent_from_gas
+era: electric
+era_note: "Mayer 1842 and Joule 1843-50: heat and work are interconvertible at a fixed rate; the inputs are Regnault's calorimetry and the velocity of sound"
+selected_for: [status-quo]
+counts: false
+counts_note: >
+  Shown, not counted.  The book prints no error and no second determination for the specific heat of air, the
+  velocity of sound or Joule's result, so the error used is only the rounding of the printed digits (0.45 per
+  cent in all), which is a floor and not the uncertainty of the measurements.  The answer depends on the
+  velocity of sound to the power 4.9, so a half per cent there is 2.4 per cent here.
+inputs:
+  specific_heat_constant_pressure_cal_g_k: specific heat of the gas at constant pressure measured with a calorimeter, cal/g/K
+  molar_mass_g_mol: molecular weight of the gas (for air, the apparent one), g/mol
+  gas_constant_erg_mol_k: gas constant per mol in mechanical units, erg/K/mol (from the densities of gases)
+  sound_speed_cm_s: velocity of sound in the gas at the given temperature, cm/s
+  temperature_k: absolute temperature of the gas, K
+outputs:
+  erg_per_calorie:
+    unit: erg/cal
+    meaning: mechanical work equivalent to the calorie in which the specific heat is given
+    prior: {kind: loguniform, lo: 1.0e+5, hi: 1.0e+10}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [specific_heat_constant_pressure_cal_g_k, molar_mass_g_mol, gas_constant_erg_mol_k, sound_speed_cm_s, temperature_k], rel: 0.0005, cases: 1}
+probes_note: >
+  Five inputs; the answer must move with each (steeply with the sound).  Three invented gases are asked as well.
+data:
+  - path: data/hist2-planck-thermodynamics/thermodynamics.yaml
+    sha256: fd192b0b3dede7111dce55bfa70218488e8fc30cc088839abb42108272b4d8a4
+    source: typed from the Project Gutenberg PDF (typeset text, not a scan); checked by data/hist2-planck-thermodynamics/check_typed_numbers.py
+    cite: M. Planck, Treatise on Thermodynamics, transl. A. Ogg (London, 1903), Project Gutenberg ebook 50880
+theory_laden:
+  - "What is input and what is predicted.  Inputs: calorimetry of a gas, its density (through molecular weight
+    and gas constant) and acoustics.  Predicted: the work equivalent to a calorie.  Target: Joule's friction
+    experiments (a weight falling 423.55 m per gram-calorie, reduced by Planck to 419e5 erg for the laboratory
+    calorie on the gas thermometer), which use none of the inputs."
+  - "Planck does not print Mayer's number.  He prints the ratio of specific heats of air twice, from Joule's
+    equivalent with the calorimetry (1.41) and from the sound (1.41), and says they agree; to the digits he
+    prints, they do.  Asking for the equivalent itself is the same comparison with the lever arm made visible."
+  - "Error model, fixed before any theory was run: rounding of the last printed digit of every number (uniform,
+    step / sqrt 12; 33280 is read as printed to the ten), carried with the exponents in build.py.  Total 0.45 per
+    cent, most of it from the molecular weight of air, 28.8.  It leaves out the whole uncertainty of the
+    measurements, which the book does not print; hence counts: false."
+  - "In which calorie Regnault's specific heat of air is given the book does not say; the laboratory calorie is
+    taken, as Planck does in eq. (34).  With the zero calorie the target would be 0.7 per cent higher."
+  - "The method assumes that the internal energy of the gas does not depend on its volume (Planck says so in
+    sec. 89 and gives Thomson and Joule's experiment as the proof); air departs from that slightly."
+status_quo_note: >
+  For a perfect gas the sound is adiabatic, c^2 = gamma R T / m, which gives the ratio of specific heats; the
+  first law gives m (cp - cv) = R / J; so J = R / (m cp (1 - 1/gamma)).

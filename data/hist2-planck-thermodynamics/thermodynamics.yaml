@@ -1,0 +1,46 @@
+# Numbers typed from Planck's Treatise on Thermodynamics (English translation by A. Ogg of the German edition).
+# Typed by pk-eras2, 2026-12-15.  The PDF is typeset text (Project Gutenberg, from LaTeX), not a scan;
+# pdftotext flattens superscripts, so "419 × 105" is 419e5 (parse: sci) and "cm.3" is cm^3.
+source: >
+  M. Planck, Treatise on Thermodynamics, translated by A. Ogg (London, 1903); Project Gutenberg ebook 50880.
+  Sections 60-61 (Joule's mechanical equivalent), 84-89 (perfect gases, specific heats, velocity of sound),
+  175-178 (heat of vaporization of water at 100 C), 181-182 (specific heat of saturated steam).
+file: 19_gutenberg-history-of-physics-books/Planck_Treatise-on-Thermodynamics_pg50880.pdf
+extract: pdftotext
+numbers:
+  # ---- Joule's mechanical equivalent of heat (sec. 60-61).
+  - {id: joule_height_m, value: 423.55, printed: "423.55 meters", where: "sec. 60: Joule's result, the height in metres through which a gram must fall to give one gram-calorie (laboratory calorie, mercury thermometer)"}
+  - {id: joule_height_gas_thermometer_m, value: 427, printed: "× 1.007 = 427.", parse: none, where: "sec. 61: the same referred to the gas thermometer"}
+  - {id: j_laboratory_calorie_erg, value: 419.0e+5, printed: "419 × 105", parse: sci, near: "Laboratory caloric", window: 40, where: "sec. 61, table: absolute value of the mechanical equivalent of the laboratory calorie, erg"}
+  - {id: j_zero_calorie_erg, value: 422.0e+5, printed: "422 × 105", parse: sci, near: "Zero calorie", window: 40, where: "sec. 61, table: the same for the zero calorie, erg (not used; see the READMEs)"}
+  # ---- Perfect gases (sec. 41, 84-89).
+  - {id: gas_constant_erg_mol_k, value: 826.0e+5, printed: "R = 826 × 105", parse: sci, where: "sec. 84: the gas constant per mol, erg per degree (from the density of hydrogen, sec. 41)"}
+  - {id: atmosphere_dyn_cm2, value: 1013650, printed: "p = 1013650,", where: "sec. 41 (and sec. 7): one atmosphere, 760 mm of mercury, in dyn per cm^2"}
+  - {id: atmosphere_mm, value: 760, printed: "p = 760 mm.", where: "sec. 176: atmospheric pressure in mm of mercury"}
+  - {id: air_row, value: [0.2375, 28.8, 6.84, 4.87, 1.41], printed: "Air 0.2375 28.8 6.84 4.87 1.41", parse: list, where: "sec. 87, table: air: specific heat at constant pressure (cal per gram per degree, measured), molecular weight, molecular heat at constant pressure, at constant volume (by subtracting 1.97, which uses Joule's equivalent), and their ratio"}
+  - {id: r_over_j_cal, value: 1.971, printed: "= 1.971.", where: "sec. 86, eq. (34): R/J, the difference of the molecular heats in calories (Planck's, uses Joule's equivalent; not an input)"}
+  - {id: sound_speed_air_0c_cm_s, value: 33280, printed: "= 33280", near: "the velocity of sound is", window: 40, where: "sec. 89: velocity of sound in air at 0 C, cm per second"}
+  - {id: sound_temperature_k, value: 273, printed: "θ = 273,", near: "of R from § 84, and", window: 40, where: "sec. 89: the absolute temperature of 0 C as Planck takes it"}
+  - {id: gamma_from_sound, value: 1.41, printed: "= 1.41.", near: "332802", window: 40, where: "sec. 89: Planck's gamma of air from the velocity of sound (28.8 / 826e5 x 33280^2 / 273), 'This agrees with the value calculated in sec. 87'"}
+  # ---- Heat of vaporization of water at 100 C (sec. 175-178).
+  - {id: boiling_temperature_k, value: 373, printed: "= 373.", near: "273 + 100", window: 10, where: "sec. 175: absolute temperature of 100 C as Planck takes it"}
+  - {id: steam_volume_wullner_cm3_g, value: 1658, printed: "= 1658 (volume of 1 gr. of saturated water", where: "sec. 175: volume of 1 g of saturated water vapour at 100 C, cm^3, 'according to Wuellner'"}
+  - {id: water_volume_100c_cm3_g, value: 1, printed: "= 1 (volume of 1 gr. of water at 100", where: "sec. 175: volume of 1 g of water at 100 C, cm^3"}
+  - {id: vapour_pressure_slope_mm_k, value: 27.2, printed: "27.2 mm. of", near: "gave an increase of pressure of", window: 60, where: "sec. 175: 'from the experiments of Regnault. Saturated water vapour at 100 C gave an increase of pressure of 27.2 mm. of mercury for a rise of 1 C'"}
+  - {id: latent_heat_planck_calculated_cal_g, value: 535, printed: "= 535 cal.", where: "sec. 175: Planck's own result from eq. (111) with Wuellner's volume (not a target, not an input)"}
+  - {id: latent_heat_regnault_cal_g, value: 536, printed: "to be 536.", near: "By direct observation Regnault found the heat of vaporization", window: 120, where: "sec. 175: 'By direct observation Regnault found the heat of vaporization of water at 100 C to be 536'"}
+  - {id: latent_heat_perfect_gas_shortcut_cal_g, value: 545, printed: "= 545 cal.", where: "sec. 178: the same with the vapour taken as a perfect gas, eq. (112); 'This value is somewhat large' (not used)"}
+  # ---- Specific heat of saturated steam at 100 C (sec. 181-182).
+  - {id: liquid_specific_heat_100c, value: 1.03, printed: "= 1.03 (= spec. heat of liquid water at 100", where: "sec. 181: specific heat of liquid water at 100 C, cal per gram per degree"}
+  - {id: latent_heat_sec181_cal_g, value: 536, printed: "L = 536;", where: "sec. 181: the heat of vaporization used there (Regnault's)"}
+  - {id: latent_heat_slope_cal_g_k, value: -0.708, printed: "= −0.708 (decrease of the heat of vaporization", where: "sec. 181: dL/dtheta, 'according to Regnault's observations'"}
+  - {id: steam_volume_hirn_100c_cm3_g, value: 1650.4, printed: "to be 1650.4 cm.", near: "from the observations of Hirn", window: 200, where: "sec. 181: Hirn, volume of 1 g of steam at 100 C under atmospheric pressure, cm^3"}
+  - {id: hirn_second_temperature_c, value: 118.5, printed: "and at 118.5", near: "1650.4 cm.3 ;", window: 30, where: "sec. 181: Hirn's second temperature, C, same pressure"}
+  - {id: steam_volume_hirn_118c_cm3_g, value: 1740, printed: ", 1740 cm.", near: "and at 118.5", window: 30, where: "sec. 181: Hirn, volume of 1 g of steam at 118.5 C under atmospheric pressure, cm^3"}
+  - {id: steam_expansion_planck, value: 4.843, printed: "= 4.843.", where: "sec. 181: Planck's quotient (1740 - 1650.4)/18.5 (recomputed by build.py; not read from here)"}
+  - {id: liquid_volume_sec181_cm3_g, value: 1.0, printed: "= 1.0;", near: "= 4.843.", window: 80, where: "sec. 181: volume of 1 g of liquid water at 100 C, cm^3"}
+  - {id: liquid_expansion_cm3_g_k, value: 0.001, printed: "= 0.001.", near: "= 1.0;", window: 10, where: "sec. 181: thermal expansion of the liquid at constant pressure, cm^3 per gram per degree"}
+  - {id: specific_heat_difference_planck, value: -0.56, printed: "= −0.56,", where: "sec. 181: Planck's result from eq. (115), (cp)1 - (cp)2 (not a target, not an input; the printed inputs give -0.57, see the README)"}
+  - {id: steam_specific_heat_planck, value: 0.47, printed: "− 0.56 = 0.47.", parse: none, where: "sec. 181: Planck's calculated specific heat of steam (not a target, not an input)"}
+  - {id: steam_specific_heat_regnault, value: 0.48, printed: "to be 0.48.", near: "higher than 100", window: 20, where: "sec. 181: 'By direct measurement, Regnault found the mean specific heat of steam under atmospheric pressure for temperatures somewhat higher than 100 C to be 0.48'"}
+  - {id: steam_specific_heat_perfect_gas_shortcut, value: 0.32, printed: "− 0.71 = 0.32,", parse: none, where: "sec. 182: the same with the vapour taken as a perfect gas; 'a value considerably too small' (not used)"}

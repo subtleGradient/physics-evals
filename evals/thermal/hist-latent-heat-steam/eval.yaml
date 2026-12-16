@@ -1,0 +1,56 @@
+id: thermal/hist-latent-heat-steam
+title: Steam at 100 C, the vapour-pressure slope from the heat of vaporization measured in calories (Regnault, Wuellner and Hirn, as printed by Planck)
+question: >
+  Water and its vapour coexist at a given temperature.  Turning one kilogram of the liquid into vapour at
+  that temperature takes a measured amount of heat and increases the volume by a measured amount.  By how
+  much does the pressure of coexistence rise per kelvin?
+observable: phase.coexistence_slope
+era: electric
+era_note: "Clapeyron 1834 and Clausius 1850 on Regnault's steam measurements of the 1840s; the heat is measured in calories and enters through Joule's equivalent (1843-50)"
+selected_for: [status-quo]
+inputs:
+  temperature_k: thermodynamic temperature of the coexisting phases, K
+  latent_heat_j_kg: "heat absorbed per kilogram going from liquid to vapour at that temperature and its saturation pressure, J/kg (here measured with a calorimeter in calories and converted with Joule's mechanical equivalent)"
+  volume_change_m3_kg: volume of a kilogram of saturated vapour minus that of a kilogram of saturated liquid, m^3/kg
+outputs:
+  vapour_pressure_slope_pa_k:
+    unit: Pa/K
+    meaning: dp/dT along the coexistence line at that temperature
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [temperature_k, latent_heat_j_kg, volume_change_m3_kg], rel: 0.001, cases: 1}
+probes_note: >
+  Three inputs of three kinds (a thermometer, a calorimeter, a volume); the answer must move with each.  Three
+  invented sets are asked as well.
+data:
+  - path: data/hist2-planck-thermodynamics/thermodynamics.yaml
+    sha256: fd192b0b3dede7111dce55bfa70218488e8fc30cc088839abb42108272b4d8a4
+    source: typed from the Project Gutenberg PDF (typeset text, not a scan); checked by data/hist2-planck-thermodynamics/check_typed_numbers.py
+    cite: M. Planck, Treatise on Thermodynamics, transl. A. Ogg (London, 1903), Project Gutenberg ebook 50880
+theory_laden:
+  - "What is input and what is predicted.  Inputs: a temperature, a heat measured with a calorimeter, two volumes.
+    Predicted: the slope of the vapour-pressure curve.  Target: Regnault's manometer readings, which use none of
+    the inputs.  Planck runs it the other way (heat from slope: 535 against 536 calories); the relation is the
+    same, and the direction here is that of the existing observable."
+  - "The heat is in calories and the pressure in mechanical units, so the comparison needs the mechanical
+    equivalent of heat.  It is Joule's, from friction, as the book prints it for the laboratory calorie referred
+    to the gas thermometer (419e5 erg), which is the one Planck uses in this calculation.  The book also prints
+    422e5 for the zero calorie, 0.7 per cent more; it does not say in which calorie Regnault's 536 is given.
+    With 422e5 the input heat and the predicted slope rise by 0.7 per cent, which is 2.6 times the error used
+    here.  The choice is Planck's and was not ours to tune; it is the largest thing the error model leaves out."
+  - "Error model, fixed before any theory was run.  The volume of saturated steam at 100 C is printed twice from
+    two experimenters (Wuellner 1658 cm^3/g in sec. 175, Hirn 1650.4 in sec. 181): their mean, with half their
+    difference as its error (0.23 per cent).  Every other printed number carries the rounding of its last printed
+    digit, uniform over one step (step / sqrt 12): the slope 27.2 mm (0.11 per cent), the heat 536 (0.05), Joule's
+    419e5 (0.07), the temperature 373 (0.08).  In quadrature, 0.28 per cent.  The conversion 760 mm = 1013650
+    dyn/cm^2 is taken as exact."
+  - "The input errors are carried to the slope with the first power each.  Those exponents are the ones of the
+    relation under test; a theory with other exponents would be scored with an error that is not its own."
+  - "The temperature is Planck's 273 + 100.  The thermodynamic temperature of the boiling point was not known
+    to better than a few tenths of a degree; the rounding term covers 0.29 K."
+status_quo_note: >
+  The two phases have equal Gibbs energy per unit mass along the coexistence line, so dp/dT = L / (T (v1 - v2))
+  with L in mechanical units (Clapeyron 1834, Clausius 1850).  Nothing about water enters beyond the inputs.
