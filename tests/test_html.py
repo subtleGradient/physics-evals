@@ -1,4 +1,5 @@
 """The page in the repository root.  Run:  python3 -m unittest tests.test_html"""
+import re
 import sys
 import tempfile
 import unittest
@@ -603,6 +604,9 @@ class PageWithDistinct(unittest.TestCase):
         page = html.render(board)
         self.assertIn("told-more-knows-less<span>historical</span>", table(page, "ages"))
         self.assertIn("The last column is the other theory with the most passes of its own: <i>told-more-knows-less</i> (N = 1).", page)
+        # the columns: the status quo, its parts that answer anything, newton, the theories with the most passes of their own
+        head = table(page, "ages").split("</thead>", 1)[0]
+        self.assertEqual(re.findall(r"</span>([a-z-]+)<span>", head), ["status-quo", "general-relativity", "told-more-knows-less"])
         self.assertNotIn('id="ages"', html.render(tiny_board()))    # a board without ages: no empty section
 
     def test_one_question_worked(self):
@@ -705,7 +709,13 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("<tr><th>of which its own (N)</th><td><b>0</b></td></tr>", fluid)
         self.assertIn("<tr><th>its own, known beforehand (S)</th><td>0</td></tr>", fluid)
         self.assertIn("<tr><th>identical to the status quo&#39;s, borrowed or looked up</th><td>1</td></tr>", fluid)
-        self.assertIn("<td>52.4 kbit, 57% imported</td>", fluid)
+        self.assertIn("<tr><th>description length</th><td>52.4 kbit</td></tr>", fluid)
+        self.assertIn("<tr><th>imported</th><td>57% of the description length</td></tr>", fluid)        # no trace on this board: said of what it is a share
+        # its firm passes of any kind by age, in small type with the same bar: these rows are not columns of the matrix of ages
+        self.assertIn('<p class="ages5"', fluid)
+        self.assertIn('<span>Newton <b>1</b>/1<span class="stk"><i class="ss" style="width:100.0%"></i></span></span>', fluid)
+        self.assertNotIn("fluid4d", table(page, "ages"))
+        self.assertNotIn("asymmetric-tensor", table(page, "ages"))
         self.assertIn("<td>95%</td>", fluid)
         # hydrogen: the status quo passes it (known beforehand); bell-chsh: the status quo does not answer it
         self.assertIn("<p><b>Fails where the status quo passes:</b> hydrogen (more than 1,000σ); and 1 more where the status quo fails too.</p>", fluid)
@@ -808,6 +818,9 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("<b>status-quo</b>", awards["Least likely to get you fired if you pretend to believe it"][0])
         self.assertIn("</b>: 1 of 2", awards["Least likely to get you fired if you pretend to believe it"][0])
         self.assertIn("<b>status-quo</b>: 200 kbit", awards["Hardest to explain at a cocktail party"][0])
+        self.assertIn("Runner-up:", awards["Hardest to explain at a cocktail party"][1])
+        self.assertIn("<b>status-quo</b>, <b>general-relativity</b>", awards["Least likely to get you fired if you pretend to believe it"][0])
+        self.assertNotIn("Runner-up", awards["Least likely to get you fired if you pretend to believe it"][1])      # a tie: no runner-up
         self.assertIn("nobody yet", awards["Easiest to explain at a cocktail party"][0])      # nobody is three high on the chart
         self.assertIn("<b>lean-rival</b>: declines 1 evals", awards["Most reasons given for not answering"][0])
         self.assertIn("light-hearted", self.page)

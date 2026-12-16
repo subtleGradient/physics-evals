@@ -628,6 +628,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
 
     # What a name may not be written over: every point, the two corner notes, the lines of the chart, the notes at the top edge.
     taken = [(x - 7, y - 7, x + 7, y + 7) for _, x, y in points]
+    dots = list(taken)                                              # the points alone: what a name must never be written over
     writing = [(left, top, left + 215, top + 22), (left + plot_w - 225, note_y - 14, left + plot_w, note_y + 6)]   # no leader line through these
     taken += writing
     taken += [(x0, y - 3, x, y + 3) for _, x0, x, y in tails]
@@ -651,6 +652,7 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
                    f'<text x="{left + 28}" y="{height - 7}" font-size="12" fill="#444">{_esc(text)}</text>'
                    f'<title>{_esc(text)}. {_esc(", ".join(sorted(row["theory"] for row in floor)))}</title></g>')
         taken.append((min(xs) - 5, y0 - 5, max(xs) + 5, y0 + 5))
+        dots.append(taken[-1])                                      # no name is written over the bar either
     # The notes at the top edge, right-aligned under one another.
     notes = []
     for index, row in enumerate(aside):
@@ -692,7 +694,9 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
     named = set(first) | {row["theory"] for row in rows if value(row) > 0 and (own or _kind(row) != "status-quo-part")}
     ghosts = {row["theory"] for row in rows if _kind(row) == "continuum" and row["theory"] in HEADLINE and value(row) <= 0}
     named |= ghosts
-    order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] != reference, item[0]["theory"] != "_patchwork",
+    # The rows that are always named come first, the lowest first (the bottom of the chart is where room is scarce).
+    order = sorted(points, key=lambda item: (item[0]["theory"] not in FEATURED, value(item[0]) if item[0]["theory"] in FEATURED else 0.0,
+                                             item[0]["theory"] not in on_edge, item[0]["theory"] != reference, item[0]["theory"] != "_patchwork",
                                              item[0]["theory"] not in first, item[0]["theory"] in ghosts, -value(item[0]),
                                              _kind(item[0]) != "status-quo-part", item[0]["theory"]))
     labels, leaders = [], []
@@ -733,6 +737,23 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
             labels.append((row, x, y, box, radius, text))
             written += not must
             break
+        else:
+            if leader:                                              # always named: over a faint line if need be, never over a point or a name
+                for radius, angle in ((radius, angle) for radius in (22, 36, 52, 70, 92, 120, 150, 190) for angle in (50, 130, 70, 110, 20, 160, 90, -20, -160)):
+                    cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+                    ax, ay = x + radius * cosine, y - radius * sine
+                    x0 = ax if cosine > 0.3 else ax - text_w if cosine < -0.3 else ax - text_w / 2
+                    box = (x0, ay - text_h, x0 + text_w, ay)
+                    line = (x, y, min(max(x, box[0]), box[2]), box[3])
+                    if (box[0] < left + 2 or box[2] > left + plot_w - 2 or box[1] < top + 2 or box[3] > top + plot_h - 2
+                            or any(_overlap(box, other) for other in writing + dots)
+                            or any(_crosses(other, *line) for other in writing) or any(_crosses(box, *other) for other in leaders)):
+                        continue
+                    leaders.append(line)
+                    taken.append(box)
+                    writing.append(box)
+                    labels.append((row, x, y, box, radius, text))
+                    break
     for x1, y1, x2, y2 in leaders:
         out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#888" stroke-width="0.7"/>')
     for row, x, y in sorted(points, key=lambda item: (item[0]["theory"] in on_edge, value(item[0]))):
@@ -1215,10 +1236,10 @@ def pack_table(board, rows, tally):
 # by age of discovery; one question, worked; how to add a theory
 
 AGE_NAME = {"newton": "Newton", "electric": "electricity", "einstein": "Einstein", "nuclear": "nuclear", "modern": "modern"}
-# The columns of the matrix of ages after the status quo (names that are not on the board are skipped); two more are added:
-# the two other theories with the most passes of their own.
-AGE_COLUMNS = ["newton", "classical-electrodynamics", "general-relativity", "quantum-theory", "standard-model", "lambda-cdm",
-               "fluid4d", "asymmetric-tensor", "asymmetric-tensor-fork"]
+# The columns of the matrix of ages: the status quo, its parts that answer anything, these names (those not on the board are
+# skipped), and the other theories with the most passes of their own.
+AGE_COLUMNS = ["newton"]
+AGE_LEADERS = 3                                                     # how many theories with the most passes of their own are added
 
 
 def ages_table(board, rows, tally):
@@ -1230,10 +1251,14 @@ def ages_table(board, rows, tally):
     by_name = {row["theory"]: row for row in rows}
     if not eras or reference not in by_name:
         return "", ""
-    columns = [reference] + [name for name in AGE_COLUMNS if name in by_name and name != reference]
+    # The status quo, its parts that answer anything, newton, and the theories with the most passes of their own.  The rows this
+    # repository was built around are not columns here (their firm passes of any kind would stand beside the status quo's in the
+    # one table where a reader compares columns); each has its line of ages on its card.
+    columns = [reference] + [row["theory"] for row in rows if _kind(row) == "status-quo-part" and any(entry.get("answered") for entry in tally[row["theory"]]["eras"].values())]
+    columns += [name for name in AGE_COLUMNS if name in by_name and name not in columns]
     others = sorted((row["theory"] for row in rows if _is_theory(row) and _kind(row) != "status-quo-part" and row["theory"] not in columns
-                     and tally[row["theory"]]["N"] > 0),
-                    key=lambda name: (-tally[name]["N"], name))[:2]
+                     and row["theory"] not in FEATURED and tally[row["theory"]]["N"] > 0),
+                    key=lambda name: (-tally[name]["N"], name))[:AGE_LEADERS]
     columns += others
     head = ['<th class="name">age of discovery</th>']
     for name in columns:
@@ -1253,7 +1278,7 @@ def ages_table(board, rows, tally):
     body.append('<tr class="sum">' + "".join(cells) + "</tr>")
     note = ""
     if others:
-        note = ("The last " + ("two columns are the two other theories with the most passes of their own: " if len(others) == 2 else "column is the other theory with the most passes of its own: ")
+        note = ("The last " + (f"{len(others)} columns are the other theories with the most passes of their own: " if len(others) > 1 else "column is the other theory with the most passes of its own: ")
                 + "; ".join(f'<i>{_esc(name)}</i> (N = {tally[name]["N"]})' for name in others) + ".")
     return ('<table class="summary ages" id="ages"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>"), note
 
@@ -1384,13 +1409,18 @@ def featured_box(board, rows, tally):
         passes = [eval_id for eval_id in counted if _answered(cells.get(f"{name}::{eval_id}")) and pass_kind(cells[f"{name}::{eval_id}"], whole) == "own"]
         fitted = {eval_id for eval_id in passes if "in-sample" in (cells[f"{name}::{eval_id}"].get("flags") or [])}
         unseen = _num(row.get("unseen_share"))
-        share, _ = imported_share(row, own)
+        share, source = imported_share(row, own)
+        ages = "".join(f'<span>{AGE_NAME.get(key, key)} <b>{entry["own"] + entry["known"] + entry["constant"] + entry["same"]}</b>/{entry["evals"]}'
+                       + _stack(entry["own"], entry["same"], entry["known"], max(0, entry["answered"] - entry["own"] - entry["known"] - entry["constant"] - entry["same"]),
+                                entry["evals"] - entry["answered"], entry["evals"], entry["constant"]) + "</span>"
+                       for key, _, _, _ in ERAS for entry in [mine.get("eras", {}).get(key)] if entry and entry.get("evals"))
         facts = [("firm passes of any kind", f"{firm} of {mine.get('counted', len(counted))}"),
                  ("of which its own (N)", f"<b>{own}</b>"),
                  ("its own, known beforehand (S)", f"{known}"),
                  ("a constant, where a constant passes", f"{mine.get('constant', 0)}"),
                  ("identical to the status quo&#39;s, borrowed or looked up", f"{mine.get('same', 0)}"),
-                 ("description length", f"{_kbit(_length(row))} kbit" + (f", {100 * share:.0f}% imported" if share is not None else "")),
+                 ("description length", f"{_kbit(_length(row))} kbit"),
+                 ("imported", "not known" if share is None else f"{100 * share:.0f}% of the code that ran" if source == "trace" else f"{100 * share:.0f}% of the description length"),
                  ("unseen share of the cosmic energy", "not stated" if unseen is None else f"{100 * min(1.0, max(0.0, unseen)):.0f}%")]
         failing = (", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in alone[:5])
                    + (f" and {len(alone) - 5} more" if len(alone) > 5 else "")) if alone else "nowhere"
@@ -1399,7 +1429,9 @@ def featured_box(board, rows, tally):
                    + (f" and {len(passes) - 8} more" if len(passes) > 8 else "") + ".") if passes else "none."
         cards.append(f'<div class="card" style="border-top-color:{KIND_COLOUR[_kind(row)]}"><h3>{_esc(name)}</h3><p class="what">{FEATURED_WORDS.get(name, "")}</p>'
                      '<table>' + "".join(f"<tr><th>{label}</th><td>{value}</td></tr>" for label, value in facts) + "</table>"
-                     f'<p><b>Fails where the status quo passes:</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p></div>')
+                     f'<p><b>Fails where the status quo passes:</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p>'
+                     + (f'<p class="ages5" title="firm passes of any kind out of the counted evals of each age; the bar says what kind they are">firm passes of any kind by age: {ages}</p>' if ages else "")
+                     + "</div>")
     # One sentence under the cards, from the cells of the Bell test and from the trace of shared lines.
     built = [name for name in FEATURED if name in by_name and by_name[name].get("built_here")]
     bell = [(name, (cells.get(f"{name}::{BELL_EVAL}") or {})) for name in built]
@@ -1588,7 +1620,7 @@ def badges(board, rows, tally):
                 notes.append(f'The winner was built in this repository; the first row that was not: {name(published)}, {show(published)}.')
             elif published is None:
                 notes.append("Every candidate was built in this repository.")
-        elif others:
+        elif others and len(winners) == 1:                          # after a tie a runner-up says nothing
             notes.append(f"Runner-up: {name(others[0])}, {show(others[0])}.")
         return title, who, rule + (" " + " ".join(notes) if notes else "")
 
@@ -1916,6 +1948,9 @@ details.cut{margin-left:18px}
 .card table{font-size:12.5px;width:100%}
 .card th{text-align:left;font-weight:400;color:#333;padding:1px 0}
 .card td{text-align:right;padding:1px 0 1px 8px;white-space:nowrap}
+.card p.ages5{font-size:11px;color:#444}
+.card p.ages5 span{display:inline-block;margin:2px 8px 0 0;white-space:nowrap}
+.card p.ages5 .stk{display:inline-flex;width:42px;min-width:0;height:7px;margin:0 0 0 4px;vertical-align:middle}
 p.verdict{font-size:14px;font-weight:600;background:#f4f4f1;border-left:5px solid #d9661f;padding:6px 12px;max-width:1400px}
 .example.beyond{max-width:1400px;border-left-color:#1f77b4;margin-top:8px}
 p.toc{font-size:13px}
