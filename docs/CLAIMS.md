@@ -783,7 +783,7 @@ Kind: alternative. Block written by claims-existing (session 3).
 - Unexplained: A factor of two of mass still missing in clusters of galaxies, by the programme's own review (Famaey and McGaugh 2012, arXiv:1112.3960, pp. 82-83); the expansion history and the acoustic peaks of the microwave background: the row has no cosmology.
 - Untested predictions:
   - The internal motions of a system depend on the gravitational field of its surroundings even when that field is uniform (the external field effect; from memory; the algebraic law of this row leaves it out): decided by the outer rotation curves of galaxies in dense and in empty surroundings.
-  - Pairs of stars separated by more than several thousand astronomical units orbit faster than Newton allows: decided by the Gaia wide binaries (no eval here; the published analyses disagree, from memory).
+  - Pairs of stars separated by more than several thousand astronomical units orbit faster than Newton allows: decided by the Gaia wide binaries: two evals here (galaxies/wide-binaries-chae2023 and -banik2024), shown and not counted because the two published analyses of the one survey disagree; this row is in tension with the first and fails the second.
 - Source: Our reading of M. Milgrom, ApJ 270, 365 (1983), the reference of this manifest (content recalled from memory).
 
 ### mond-simple-mu
