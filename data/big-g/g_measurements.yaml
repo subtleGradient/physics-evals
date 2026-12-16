@@ -1,0 +1,52 @@
+# Measurements of the Newtonian constant of gravitation, 1980 to 2013.
+# Typed by pk-cross on 2026-12-16 (UTC) from files in ~/Uploads/12_arxiv-tabletop-classic-experiments/gravitational-constant/.
+# Nothing is from memory.  See PROVENANCE.md.  To be re-read by a second reader (audit-evals-a).
+units: 1.0e-11 m^3 kg^-1 s^-2
+
+table_ii:
+  source: "S. Schlamminger, J. H. Gundlach and R. D. Newman, arXiv:1505.01774v2, Table II, PDF page 5 (file G_recent-measurements-table_1505.01774.pdf)"
+  columns: [identifier, g, sigma, device, mode, average_date]        # the dates are as printed, month/day/year; not used in the score
+  # The table prints the two BIPM experiments three ways each (servo, Cavendish, and combined 'sc').  The caption says
+  # the combined values are the ones the authors fit; the four separate rows are typed too and flagged not independent.
+  rows:
+    - [NIST-82,   6.6726,   0.0005,   torsion balance,   time-of-swing,        09/19/1980]
+    - [TR&D-96,   6.6729,   0.0005,   torsion balance,   time-of-swing,        06/09/1990]
+    - [LANL-97,   6.6740,   0.0007,   torsion balance,   time-of-swing,        03/15/1996]
+    - [UW-00,     6.674255, 0.000092, torsion balance,   acceleration servo,   03/29/2000]
+    - [BIPM-01s,  6.67553,  0.00040,  torsion balance,   electrostatic servo,  10/16/2000]
+    - [BIPM-01c,  6.67565,  0.00045,  torsion balance,   Cavendish,            12/04/2000]
+    - [BIPM-01sc, 6.67559,  0.00027,  torsion balance,   Cavendish & servo,    11/02/2000]
+    - [UWUP-02,   6.67422,  0.00098,  two pendulums,     "",                   03/06/2001]
+    - [MSL-03,    6.67387,  0.00027,  torsion balance,   electrostatic servo,  07/11/2002]
+    - [HUST-05,   6.6723,   0.0009,   torsion balance,   time-of-swing,        09/09/1997]
+    - [UZH-06,    6.67425,  0.00012,  beam balance,      "",                   08/21/2001]
+    - [HUST-09a,  6.67352,  0.00019,  torsion balance,   time-of-swing,        04/20/2007]
+    - [HUST-09b,  6.67346,  0.00021,  torsion balance,   time-of-swing,        10/27/2008]
+    - [JILA-10,   6.67234,  0.00014,  two pendulums,     "",                   05/28/2004]
+    - [BIPM-13s,  6.67515,  0.00041,  torsion balance,   electrostatic servo,  12/15/2007]
+    - [BIPM-13c,  6.67586,  0.00036,  torsion balance,   Cavendish,            09/05/2007]
+    - [BIPM-13sc, 6.67554,  0.00016,  torsion balance,   Cavendish & servo,    10/25/2007]
+    - [UCI-14a,   6.67435,  0.00010,  torsion balance,   time-of-swing,        10/23/2000]
+    - [UCI-14b,   6.67408,  0.00015,  torsion balance,   time-of-swing,        04/18/2002]
+    - [UCI-14c,   6.67455,  0.00013,  torsion balance,   time-of-swing,        04/26/2006]
+    - [LENS-14,   6.67191,  0.00099,  atom interferometer, "",                 07/08/2013]
+  not_independent: [BIPM-01s, BIPM-01c, BIPM-13s, BIPM-13c]          # parts of BIPM-01sc and BIPM-13sc
+  quantum_probe: [LENS-14]
+  # Printed check values: Table III of the same paper (PDF page 5), row "straight line": a constant fitted to the
+  # 17 values (16 macroscopic + LENS-14, combined BIPM numbers).  Used by the test, not by the score.
+  table_iii_straight_line: {g_mean: 6.67413, chi2: 335, ndf: 16}
+
+atom_interferometer:
+  source: "G. Rosi, F. Sorrentino, L. Cacciapuoti, M. Prevedelli and G. M. Tino, arXiv:1412.7954v1 (file G_cold-atoms_Rosi_1412.7954.pdf); published as Nature 510, 518 (2014)"
+  g: 6.67191                      # abstract, PDF page 1: "G = 6.67191(99) x 10^-11"; page 6: "6.67191(77)(65)"
+  sigma_total: 0.00099            # abstract, page 1
+  sigma_stat: 0.00077             # page 6
+  sigma_syst: 0.00065             # page 6
+  relative_uncertainty_ppm: 150   # abstract, page 1 (Table 1, last PDF page, gives 148 from 116 stat and 92 syst)
+  data_taken: "100 hours during one week in July 2013"                 # page 5
+  probe: {element: Rb, z: 37, mass_number: 87}                        # page 3: 87Rb
+  pulse_separation_s: 0.160       # Methods, page 14: "after a time T = 160 ms a pi pulse"
+  cloud_separation_m: 0.328       # page 4 and page 14: "328 mm"
+  source_mass_kg: 516             # page 5: "24 tungsten alloy cylinders, for a total mass of about 516 kg"
+  differential_phase_rad: 0.547870          # page 5: "0.547870(63) rad"; not used in the score
+  differential_phase_sigma_rad: 0.000063

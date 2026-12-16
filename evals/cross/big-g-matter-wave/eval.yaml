@@ -1,0 +1,93 @@
+id: cross/big-g-matter-wave
+title: Newton's constant read by falling atoms through the phase of their matter waves, given the constant read by macroscopic bodies (Florence 2013)
+question: >
+  Torsion balances, a beam balance and pendulums, all with macroscopic test bodies, give the stated value of
+  the constant of gravitation.  Half a tonne of tungsten is now moved near two clouds of free-falling
+  rubidium-87 atoms, and its pull on them is read as the phase of a light-pulse matter-wave interferometer
+  (phase = effective wave vector of the light times acceleration times the square of the pulse separation).
+  What value of the constant does the atom experiment read?
+observable: matterwave.newton_constant
+inputs:
+  g_bulk_m3_kg_s2: the constant of gravitation as measured with macroscopic test bodies, m^3 kg^-1 s^-2 (the mean of 16 experiments, 1980 to 2008; see theory_laden)
+  probe_z: number of protons of the probe atom (0 for a free neutron)
+  probe_n: number of neutrons of the probe atom
+  probe_mass_u: atomic mass of the probe in atomic mass units (AME2020)
+  pulse_separation_s: time T between the pulses of the pi/2 - pi - pi/2 sequence, seconds
+  cloud_separation_m: vertical separation of the two atom clouds whose phases are differenced, metres
+  source_mass_kg: mass of the moved source (tungsten alloy cylinders), kilograms
+outputs:
+  g_read_m3_kg_s2:
+    unit: m^3 kg^-1 s^-2
+    meaning: the constant of gravitation that the experimenters obtain from the measured phase, the known source masses and the formula of the question
+    prior: {kind: loguniform, lo: 1.0e-13, hi: 1.0e-9}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number.  The error is the atom experiment's published one, plus the unrecognized error of one
+    experiment of this kind as the macroscopic set reveals it, plus the error of the reference mean (see
+    theory_laden; fixed before any theory was run).  An answer of zero (matter waves that do not feel the
+    source) lies below the prior and is placed at the bottom of the scale.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [g_bulk_m3_kg_s2], rel: 0.001, cases: 1}
+probes_note: >
+  One measured case, so there is nothing to hold out and a table cannot be told from a theory by the score
+  alone.  The jitter probe scales the macroscopic value, to which any theory that relates the two readings
+  must respond; four unscored questions ask about caesium, a free neutron, hydrogen and another pulse
+  separation.
+data:
+  - path: data/big-g/g_measurements.yaml
+    sha256: 799944067729d93d9c156eb3f770aec512bb8f3b37d3fd0d24e226d65e08806f
+    source: typed from arXiv:1505.01774v2, Tables II and III (PDF page 5), and arXiv:1412.7954v1 (abstract and pages 3 to 6, 14); pages in the file and in data/big-g/PROVENANCE.md
+    cite: "Schlamminger, Gundlach and Newman, Phys. Rev. D 91, 121101 (2015); Rosi, Sorrentino, Cacciapuoti, Prevedelli and Tino, Nature 510, 518 (2014)"
+  - path: data/iaea-livechart/ground_states_all_nuclides_incl_charge_radii.csv
+    sha256: 8aee5dc431af1e35fcb49746387b83e927b3c300e7787defbda621a08212c795
+    source: IAEA LiveChart of Nuclides (see data/iaea-livechart/PROVENANCE.md); the AME2020 atomic mass of the probe
+    cite: IAEA Nuclear Data Section, LiveChart of Nuclides; Wang et al., Chinese Physics C 45, 030003 (2021)
+theory_laden:
+  - "Stated on 2026-12-15, before any theory was run on this eval."
+  - "The published number is not a phase.  The atom experiment measures a differential phase of 0.547870(63) rad
+    between two source-mass positions and turns it into G with a model: the Newtonian potential of 24 tungsten
+    cylinders and their supports, the phase of each atom computed as the classical action along its path divided
+    by hbar (the standard quantum mechanics of a particle in a potential), and a Monte Carlo over the cloud.
+    The eval asks for the G that comes out of that reduction.  A theory in which the phase of a matter wave in
+    a gravitational potential is not the action over hbar answers with the G that the reduction would then
+    return, which is its phase divided by the standard one, times the macroscopic G."
+  - "The macroscopic measurements disagree with each other.  A constant fitted to the 16 values has chi-squared
+    330 for 15 degrees of freedom; the paper the table is typed from says 'measurements of G since 1980 have
+    unrecognized large systematic errors'.  The reference handed to theories is therefore the random-effects
+    mean (DerSimonian and Laird's moment estimate, written out in build.py): 6.67394e-11, with a standard error
+    of 0.00022e-11 and a between-experiment scatter tau of 0.00079e-11 (119 ppm)."
+  - "Error model (ours).  sigma^2 = (0.00099e-11)^2 [the atom experiment, as published] + tau^2 [the atom
+    experiment is one more G experiment and is given the unrecognized error that experiments of this kind have
+    shown] + (0.00022e-11)^2 [the reference mean] = (0.00129e-11)^2, or 193 ppm.  The floor makes the eval more
+    lenient.  Without it, against the plain weighted mean of the macroscopic set (6.67413), the measured atom
+    value sits 2.2 published standard deviations low; with it, 1.6.  Neither treatment changes the verdict of
+    the answer 'the same G', which passes the 3 sigma rule under both; the floor changes how large a difference
+    between atoms and bulk matter the eval can exclude: about 6 parts in 10^4 at 3 sigma."
+  - "Not independent.  Three of the 16 are three fibres of one apparatus (UCI-14a, b, c), two are two runs of
+    one group (HUST-09a, b), and BIPM-01 and BIPM-13 are two apparatuses of one group; each BIPM experiment
+    enters once, by its combined value.  The estimate of tau treats the 16 as independent."
+  - "Which G is 'the' macroscopic one is a choice.  CODATA's adjustments weight and expand errors differently
+    and include later data; the value in the harness constants (CODATA 2022) is not used, because it postdates
+    the atom measurement and includes it."
+  - "One probe, one source.  Rubidium-87 and tungsten only.  A coupling that depends on the composition of the
+    probe is tested far more sharply by lorentz/free-fall-universality (bulk bodies, parts in 10^15); what
+    this eval adds is that the probe is a single atom in a superposition of two paths, read out by interference."
+  - "Selection.  The atom value is the lowest of the 17 in the table, and was known to be about 1.5 standard
+    deviations below the recommended value when the eval was written (the paper's abstract says so).  The
+    eval's author knew the status quo's answer (the same G) and no other theory's."
+  - "Who is favoured by this eval existing: any theory in which gravity couples to everything alike, the status
+    quo first.  The eval cannot tell two such theories apart.  It can fail a theory in which matter waves do
+    not feel gravity, or feel it with a strength that differs from that of bulk matter by more than 6 parts in
+    10^4."
+status_quo_note: >
+  In the status quo the atom is a quantum particle with Lagrangian m v^2 / 2 - m Phi, with the same m in both
+  terms (the equivalence principle, postulated) and Phi the Newtonian potential of the source.  The phase of
+  the interferometer is then k a T^2 with a = -grad Phi, Planck's constant and the atom's mass cancel, and the
+  reduction returns the macroscopic G.  General relativity alone has no matter waves and quantum mechanics
+  alone has no source of gravity: neither part can answer, and the sum can only because the potential of one
+  is put into the wave equation of the other.
+year: 2013
+sectors: [gravity, quantum]

@@ -7,11 +7,11 @@ claims to unify them ([journal/0007](../../journal/0007-out-of-scope-a-fork-and-
 This pack is for evals in which one number needs two or more sectors at once, so that a theory has to
 connect its sectors in order to answer.
 
-**The pack holds no data today.** It has one eval, and that eval is a slot: it is skipped on every run until
-measured values are supplied.
+The pack has one eval with data and one slot that is skipped on every run until measured values are supplied.
 
 | eval | sectors needed in one formula | state |
 |---|---|---|
+| [big-g-matter-wave](big-g-matter-wave/) | the gravitational potential of a source inside the wave equation of one atom on two paths | counted; one case: the G read by the Florence rubidium gradiometer (2013) against the mean of 16 measurements with macroscopic bodies, error 193 ppm including the scatter of the macroscopic set |
 | [white-dwarf-mass-radius](white-dwarf-mass-radius/) | quantum statistics of electrons, special relativity, gravity | slot, skipped: no measured mass and radius on this machine |
 
 The observable is in [OBSERVABLES.md](OBSERVABLES.md). The checks of the status quo's calculation that need no

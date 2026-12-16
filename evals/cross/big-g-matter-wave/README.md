@@ -1,0 +1,50 @@
+# cross/big-g-matter-wave
+
+**Asked.** Macroscopic test bodies (torsion balances, a beam balance, pendulums) give a value of the constant of
+gravitation. A source mass of 516 kg of tungsten is then moved near two clouds of free-falling rubidium-87 atoms, and
+its pull is read as the phase of a light-pulse matter-wave interferometer. What value of the constant does the atom
+experiment read? Observable `matterwave.newton_constant`, one output, one measured case.
+
+**Why it is in the cross pack.** The calculation needs two pillars at once: the gravitational potential of a source
+(gravity) inside the wave equation of a single atom that is in a superposition of two paths (quantum). General relativity
+alone has no matter waves. Quantum mechanics alone has no source of gravity. A row that holds the two side by side has to
+say how the one enters the other before it can answer.
+
+**Data.** Rosi et al. (arXiv:1412.7954, Nature 2014), the Florence gradiometer, data of July 2013: G = 6.67191(99) ×
+10⁻¹¹ m³ kg⁻¹ s⁻². The macroscopic reference is Table II of Schlamminger, Gundlach and Newman (arXiv:1505.01774): 16
+independent measurements from 1980 to 2008. Both typed in [data/big-g/g_measurements.yaml](../../../data/big-g/g_measurements.yaml),
+pages in [PROVENANCE.md](../../../data/big-g/PROVENANCE.md). The typed table reproduces the paper's own Table III (a
+constant fitted to all 17 values: 6.67413, χ² = 335 for 16 degrees of freedom; ours 6.674130 and 334.6), which is the
+check in [tests/test_big_g.py](../tests/test_big_g.py).
+
+**The reference and the error, fixed before any theory was run.** The 16 macroscopic values do not agree with each other
+(χ² = 330 for 15 degrees of freedom). The reference handed to theories is their random-effects mean, and the error of the
+target carries their scatter:
+
+| quantity | value (10⁻¹¹ m³ kg⁻¹ s⁻²) |
+|---|---|
+| random-effects mean of the 16 macroscopic values | 6.67394 ± 0.00022 |
+| between-experiment scatter τ (DerSimonian–Laird) | 0.00079 (119 ppm) |
+| atom interferometer, as published | 6.67191 ± 0.00099 |
+| error used: published ⊕ τ ⊕ error of the mean | 0.00129 (193 ppm) |
+
+The measured ratio of atoms to bulk is 0.99970 ± 0.00019. The answer "the same G" is 1.6 σ from the measurement with
+this error, and 2.2 σ with the published error alone against the plain weighted mean. It passes the 3 σ rule either way;
+the floor was not needed for that and was added because the scatter among G experiments is a fact about such experiments.
+
+**What the eval can and cannot show.**
+
+- It can fail a theory in which a matter wave does not feel the source mass at all (answer 0), and a theory in which
+  atoms read out by interference gravitate differently from bulk matter by more than about 6 parts in 10⁴.
+- It cannot tell apart two theories that both couple gravity to everything alike: both answer "the same G". The cheapest
+  answer passes. The cell is evidence that a row's gravity and its quantum mechanics are connected, not that the row is right.
+- It is one measurement with one species. There is no holdout.
+- Composition dependence is tested ten orders of magnitude more sharply with bulk bodies
+  ([lorentz/free-fall-universality](../../lorentz/free-fall-universality/)). What is new here is the probe: one atom on
+  two paths at once.
+
+**Theory-laden.** See `theory_laden` in [eval.yaml](eval.yaml): the published G is the output of a reduction that
+already assumes the standard phase (action over ħ in a Newtonian potential); the reference mean is a choice; three
+groups contribute more than one of the 16 values.
+
+**Scores.** None yet: this is the red commit. No theory answers `matterwave.newton_constant`.

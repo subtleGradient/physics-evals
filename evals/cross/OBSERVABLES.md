@@ -5,6 +5,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md).
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `star.white_dwarf_radius` | `mass_msun` (G M over the nominal G M_sun), `nucleons_per_electron` (2 for helium, carbon, oxygen), `effective_temperature_k` (for a theory that computes the thermal correction) | `radius_rsun` (photospheric radius in nominal solar radii, 6.957e8 m) | cross/white-dwarf-mass-radius (slot; no data yet) |
+| `matterwave.newton_constant` | `g_bulk_m3_kg_s2` (G as measured with macroscopic bodies), `probe_z`, `probe_n`, `probe_mass_u`, `pulse_separation_s`, `cloud_separation_m`, `source_mass_kg` | `g_read_m3_kg_s2` (the G that a light-pulse atom gradiometer obtains from its phase with the standard reduction) | cross/big-g-matter-wave |
 
 Conventions:
 
