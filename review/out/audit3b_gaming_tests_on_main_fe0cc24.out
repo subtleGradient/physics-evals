@@ -1,0 +1,57 @@
+### tests/test_gaming.py on main fe0cc24
+----------------------------------------------------------------------
+Ran 21 tests in 2.511s
+
+OK
+
+### review/out/audit3b_gaming_tests.py (first round, unchanged) on main
+test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported (review.out.audit3b_gaming_tests.BadgesForNothing.test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported) ... ok
+test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own (review.out.audit3b_gaming_tests.BadgesForNothing.test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own) ... ok
+test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed (review.out.audit3b_gaming_tests.BadgesForNothing.test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed) ... ok
+test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant (review.out.audit3b_gaming_tests.BadgesForNothing.test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant) ... ok
+test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source) ... FAIL
+test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged) ... ERROR
+test_2_code_in_a_comment_of_a_shell_wrapper_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_2_code_in_a_comment_of_a_shell_wrapper_is_charged) ... ok
+test_3_code_in_the_manifest_command_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_3_code_in_the_manifest_command_is_charged) ... ok
+test_4_a_build_step_cannot_carry_uncharged_files_into_its_product (review.out.audit3b_gaming_tests.DescriptionLength.test_4_a_build_step_cannot_carry_uncharged_files_into_its_product) ... ERROR
+test_5_a_literal_borrow_does_not_hide_a_computed_one (review.out.audit3b_gaming_tests.DescriptionLength.test_5_a_literal_borrow_does_not_hide_a_computed_one) ... ERROR
+test_6_what_a_borrowed_module_imports_from_its_lender_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_6_what_a_borrowed_module_imports_from_its_lender_is_charged) ... ok
+test_7_sdk_physics_imported_under_a_computed_name_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_7_sdk_physics_imported_under_a_computed_name_is_charged) ... FAIL
+test_8_parameter_names_are_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_8_parameter_names_are_charged) ... ok
+test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost (review.out.audit3b_gaming_tests.DescriptionLength.test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost) ... ok
+test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive (review.out.audit3b_gaming_tests.Insensitive.test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive) ... ok
+test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders (review.out.audit3b_gaming_tests.SolidMarker.test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders) ... ok
+test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference) ... warning: skipping theory copycat: copycat: only the row 'status-quo' may declare kind status-quo (it is the reference every other row is read against)
+test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says) ... FAIL
+ERROR: test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged)
+ERROR: test_4_a_build_step_cannot_carry_uncharged_files_into_its_product (review.out.audit3b_gaming_tests.DescriptionLength.test_4_a_build_step_cannot_carry_uncharged_files_into_its_product)
+ERROR: test_5_a_literal_borrow_does_not_hide_a_computed_one (review.out.audit3b_gaming_tests.DescriptionLength.test_5_a_literal_borrow_does_not_hide_a_computed_one)
+ERROR: test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference)
+FAIL: test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source)
+FAIL: test_7_sdk_physics_imported_under_a_computed_name_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_7_sdk_physics_imported_under_a_computed_name_is_charged)
+FAIL: test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says)
+Ran 18 tests in 15.761s
+FAILED (failures=3, errors=4)
+
+### review/out/audit3b_gaming_tests_2.py (second round) on main
+test_b11_file_names_are_charged (__main__.SecondRound.test_b11_file_names_are_charged) ... ok
+test_b12_the_times_of_staged_files_carry_nothing (__main__.SecondRound.test_b12_the_times_of_staged_files_carry_nothing) ... ok
+test_b1_a_program_cut_into_short_command_arguments (__main__.SecondRound.test_b1_a_program_cut_into_short_command_arguments) ... ok
+test_b2_parameter_names_of_forty_letters_and_digit_pairs (__main__.SecondRound.test_b2_parameter_names_of_forty_letters_and_digit_pairs) ... ok
+test_b3_a_product_placed_by_hand_is_not_run (__main__.SecondRound.test_b3_a_product_placed_by_hand_is_not_run) ... ok
+test_b4_a_symlinked_directory_inside_the_row_is_not_followed (__main__.SecondRound.test_b4_a_symlinked_directory_inside_the_row_is_not_followed) ... ok
+test_b6_a_guess_with_a_response_just_above_the_threshold (__main__.SecondRound.test_b6_a_guess_with_a_response_just_above_the_threshold) ... ok
+test_b7_no_measured_number_is_readable_outside_the_stage (__main__.SecondRound.test_b7_no_measured_number_is_readable_outside_the_stage) ... ok
+test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders) ... ok
+test_b5b_one_number_half_an_error_away_does_not_make_a_new_law (__main__.TwinWithinTheErrors.test_b5b_one_number_half_an_error_away_does_not_make_a_new_law) ... ok
+Ran 10 tests in 8.653s
+OK
+
+### review/out/audit3b_gaming_tests_3.py (third round) on main
+test_c10_a_blob_packed_by_xz_is_charged_what_its_source_is (__main__.ThirdRound.test_c10_a_blob_packed_by_xz_is_charged_what_its_source_is) ... ok
+test_c1_parameter_names_spelled_in_letters (__main__.ThirdRound.test_c1_parameter_names_spelled_in_letters) ... FAIL
+test_c7_sdk_physics_under_a_computed_name_is_not_there (__main__.ThirdRound.test_c7_sdk_physics_under_a_computed_name_is_not_there) ... ok
+FAIL: test_c1_parameter_names_spelled_in_letters (__main__.ThirdRound.test_c1_parameter_names_spelled_in_letters)
+AssertionError: 738.575424759099 not greater than or equal to 1268.533671164301 : the same 240 digits: description 739 bits with the table in 8 names, 1586 with it in values
+Ran 3 tests in 0.572s
+FAILED (failures=1)
