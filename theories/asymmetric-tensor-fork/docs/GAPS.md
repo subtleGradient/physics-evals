@@ -11,23 +11,12 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-Counted evals on the board at 19:55 PST on 2026-12-15: 86. What it would take to turn each into a firm pass of
-this row:
-
-| | counted evals | which |
-|---|---|---|
-| firm pass now | 26 | all but one identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept, asserted or implied statement; the one is the in-sample distance ladder. None is a pass that the status quo lacks. |
-| **B**: a derivation inside the core could do it | 2 | the Nordtvedt effect; the rotation curves (now a marginal pass that is MOND's) if the yield law were derived. More class B work would turn asserted passes into derived ones without adding a pass. |
-| **C**: a new postulate in the spirit of the core | 6 | α, m_p/m_e, the electron's m/e, the Earth's density without G, Barnett's field, the Stern–Gerlach splitting |
-| **needs the author** | 5 | T(z); the lensing zero point (which a0(z)); the photoelectric law, the Compton shift and the Compton edge, which if answered through indivisible light quanta would be imports of the quantum |
-| a port of the author's nuclear scripts and a rule from him | 5 | the counted nuclear evals he computes |
-| **D**: only by importing another theory whole | 42 | the binary pulsar, the polarization of gravitational waves, the periastron advance, preferred frames (general relativity's ten-component field); the four Bell and GHZ tests (quantum mechanics); atoms beyond Bohr; the shape of the expansion, BAO and the CMB (a matter era and an early universe); the rest of the nuclear, particle and condensed-matter evals |
-
-So the row cannot get near 100% on the core concepts alone. With every class B and C item done and every
-question answered in its favour it would reach 44 of 86, and all of those cells would be answers that
-the status quo already gives. The cells that separate this model from the status quo are the ones where its own
-statements differ, and there it fails: a scalar gravitational wave, a local account of entangled pairs, an
-expansion with no matter era, an acceleration scale that falls with redshift.
+It cannot get near 100% on the core concepts alone. Of the 88 counted evals on the board at 20:00 PST on
+2026-12-15 the row has 26 firm passes, none of which the status quo lacks; 2 more could come from derivations
+inside the core, 6 from new postulates, 5 depend on answers only the author can give, 5 on a port of his nuclear
+scripts, and 44 cannot be had without importing another theory whole. The closing section,
+[What it would take](#what-it-would-take), has the table and the three answers from the author that would move
+the most cells.
 
 ## The four classes
 
@@ -111,6 +100,7 @@ supernovae. One fitted number, K.
 | cosmology/desi-dr1-bao, sdss-eboss-bao (not counted) | own FAIL 6.9σ, TENSION 3.5σ | **D** | The same. |
 | cosmology/desi-dr2-bao-absolute (not counted), planck2018-acoustic-scale | out of scope: no sound horizon | **C → D** | With a ∝ t the comoving sound horizon ∫c_s dt/a diverges at t → 0. A ruler needs a NEW postulate for the early medium (a start of the plasma era, a sound speed); fitted to the CMB it would be ΛCDM's early universe by another name. |
 | cosmology/dark-energy-density | own TENSION 3.3σ (9.3% high): the author's printed Λ = 2/R_h² with the row's one horizon K; selected_for (the author prints the comparison) | A as printed; **needs the author** | With the R_h he quotes (the CMB's expansion rate, not his K) it would be 2.6% low and pass. The model has no accelerated expansion and its Λ falls as 1/t², so the density the eval asks for is, on the model's own account, not there; and under his own field equation his metric needs the full critical density, not two thirds ([Result 5](../derivations/FIELD_EQUATION.md)). Which horizon, and what the vacuum term does in the expansion law, are his to say. Not a cross-sector success. |
+| cosmology/planck2018-radiation-density (not counted) | out of scope | **D** | A thermal history of the early universe. |
 | cosmology/planck2018-primordial | out of scope | **D** | A mechanism for the primordial spectrum. The manuscripts have none. |
 
 Known inconsistency, kept visible: BAO use D_M = r_true (F6) and supernovae d_L = (1+z) r_opt. Together they
@@ -227,12 +217,72 @@ cell is declared `same_physics_as` and adds nothing.
 | particle/muon-decay-parameters, lepton-universality | out of scope | **D** | The electroweak theory. |
 | particle/muon-anomaly | out of scope: the manuscripts state the anomaly of the electron only | **D** | Quantum electrodynamics and the hadronic vacuum polarization. |
 
+## What it would take
+
+Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:00 PST on
+2026-12-15: 127 evals, 88 of them counted. The script lists any eval that has no class, so the table can be
+redone after the lead's full run.
+
+| what it would take to make it a firm pass of this row | counted | not counted | all |
+|---|---|---|---|
+| nothing: it is a firm pass now | 26 | 4 | 30 |
+| **B**: a derivation inside the core | 2 | 3 | 5 |
+| **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
+| **needs the author**: the manuscripts contradict themselves or are silent | 5 | 5 | 10 |
+| a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
+| **D**: importing another theory whole | 44 | 22 | 66 |
+| | 88 | 38 | 126 |
+
+(The 127th eval is the white-dwarf slot, which has no data yet; it is class C.)
+
+What the 26 firm passes are. Twenty-five are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer,
+reached from a statement the manuscripts keep, assert or imply; the twenty-sixth is the distance ladder, to which
+the author fitted his one number. The status quo passes every one of them. Where the model's own statements
+differ from the status quo's, its answer fails: 11 counted FAILs.
+
+What class B has given so far. Attempted and reached: the one-body geometry from the author's field equation
+and tensor (Result 7: Schwarzschild's, so the cells stay twins). Attempted and negative: radiation from the
+printed tensor (none under eq. 29; a scalar wave at a sixth of the rate under the other printed dynamics);
+the expansion law from the field equation with visible matter (Milne's distances, a worse fit than the printed
+laws); the source the printed cosmology needs (the whole critical density, unseen); the fourth-order equation
+near a collapsed body (no horizon, no shadow); the unification of electromagnetism (the field equation does not
+contain it). Attempted and not reached: light in moving water. Not attempted, targets written in the rows
+above: the yield law, the weight of gravitational self-energy, a wave equation on a loaded background, the
+contraction of moving bodies from the defect's own equations, sourced Maxwell equations, G from the medium.
+None of these, if reached, would add a pass that the status quo lacks; they would turn assertions into
+derivations.
+
+What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
+open question answered in the model's favour, the row would have 44 of 88 counted passes. To go beyond that it
+needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
+chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
+
+**The three answers from the author that would move the most cells** (questions numbered as in
+[QUESTIONS_FOR_THE_AUTHOR.md](QUESTIONS_FOR_THE_AUTHOR.md)):
+
+1. **Does the symmetric part have ten independent components, obeying the field equation for moving sources?**
+   (questions 1 and 2.) Six cells: the binary pulsar, the periastron advance of the double pulsar, the
+   polarization of gravitational waves, the preferred-frame coefficients, the Nordtvedt effect, the delay of
+   gravitational waves in a potential (five counted). If yes, every one of them becomes general relativity's
+   answer, and the longitudinal wave of the manuscripts is withdrawn. If no, the two counted FAILs stand.
+2. **By what rule is the geometry of a nucleus chosen?** (question 13.) Nine cells, five counted, and the only
+   ones in this list that would be the model's own and not another theory's. The audit in the author's
+   repository suggests they would not pass out of sample; only a frozen rule and a run can say.
+3. **Is light taken up and scattered in indivisible portions ħω with momentum ħk?** (question 10.) Five cells:
+   the photoelectric law, the Compton shift, edge and cross section, delayed choice (three counted). If yes,
+   they become quantum theory's answers by Einstein's postulate, and the same postulate asks how a portion that
+   cannot be divided is also a wave of the medium, which is where the Bell tests already fail.
+
+Next in size: which a0(z) (question 6: three lensing cells and the Tully–Fisher evolution), and the source and
+horizon of the expansion (questions 5, 7 and 8: the background temperature, the vacuum term, BAO).
+
 ## Three numbers, and a fourth
 
 Filled in after each run, in the changelog of [README.md](../README.md): firm passes that are the fork's own
 derivations where the status quo has none (the only ones that would be progress); firm passes that are imported
 (none since 0.2); evals where the model's own answer fails; and, as a bucket of its own, passes that are identical
-to Newton's, Maxwell's, Einstein's or MOND's answer by a kept or asserted statement, which show consistency and
-add nothing.
+to Newton's, Maxwell's, Bohr's, Einstein's or MOND's answer by a kept or asserted statement, which show
+consistency and add nothing.
 
 Last run: every pack, version 0.2, without probes, 2026-12-15 (the lead's full run with probes is the board).
