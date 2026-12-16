@@ -248,7 +248,11 @@ What follows, and what does not.
   static clock runs at (−S_tt)^½ = ((r − m)/(r + m))^½, which equals α_s only to first order. The printed
   statements "dτ = α_s dt" and "P_dyn = ρ_τ GM/r" hold to the order at which they have been tested.
 - The speed of the flow is not the one the manuscripts name. They attach |dh|² = 2GM/r to the body through
-  P_dyn = ½ρ_τ|dh|² (P L151, L647); the solution needs v² ≈ GM/(4r). The factor of eight is open.
+  P_dyn = ½ρ_τ|dh|² (P L151, L647), and the budget equation α_s² = 1 − |dh|²/c² (P L155; written as α_s² = γ⁻² for
+  the four-velocity u at P L426) ties the admittance to that speed. The solution has α_s² = 1 − 2m/r + … and
+  γ⁻² = 1 − m/(4r) + …: the budget equation does not hold for it, already at first order. So the field equation
+  and the budget equation cannot both describe the field of a body with this form of the tensor; which one
+  gives way is open.
 - That a static black hole can be written as a conformal factor times Gordon's optical metric of a moving
   medium, η + (1 − n⁻²) u u, is known from the analogue-gravity literature (from memory: Liberati, Tricella and
   Visser 2018 for the form without the conformal factor). Here the index is n = 1/α_s², the one the manuscripts
