@@ -122,6 +122,18 @@ def badges(rows, reference):
         """Firm passes of the row's own that could have failed and that the status quo lacks (for the status quo: its unqualified passes)."""
         return int(versus(row).get("distinct_firm_pass", 0) or 0)
 
+    def mine(row):
+        """Firm passes on answers that are the row's own: not identical to the status quo's, not a published row's twin,
+        not run from borrowed code.  A union of other rows has none, however many passes it shows."""
+        if row["theory"] == reference:
+            return int(row.get("counted_PASS", 0) or 0)
+        found = versus(row)
+        if "own_answer_firm_pass" in found:
+            return int(found["own_answer_firm_pass"] or 0)
+        if "unimported_firm_pass" in found:
+            return int(found["unimported_firm_pass"] or 0)
+        return 0 if found.get("imported_answers") else int(row.get("counted_PASS", 0) or 0)
+
     def mark(row):
         return "; a row built in this repository" if row.get("built_here") else ""
 
@@ -132,8 +144,8 @@ def badges(rows, reference):
         extra = max(0, (claims.get("space") or 3) - 3) + max(0, (claims.get("time") or 1) - 1)
         return 2 * (claims.get("ftl") == "allowed") + extra + len(claims.get("unseen") or [])
 
-    award("least likely to get you fired if you pretend to believe it", eligible, lambda row: row["counted_PASS"],
-          lambda row: f"most firm passes on the board: {row['counted_PASS']}")
+    award("least likely to get you fired if you pretend to believe it", eligible, mine,
+          lambda row: f"most firm passes on answers of its own: {mine(row)}")
     answered = [row for row in eligible if versus(row).get("answers", 0) >= 10 and row["theory"] != reference]
     award("most boring", answered, lambda row: versus(row).get("identical", 0) / max(1, versus(row).get("answers", 0)),
           lambda row: f"{versus(row).get('identical', 0)} of its {versus(row).get('answers', 0)} answers are identical to the status quo's")
@@ -142,24 +154,25 @@ def badges(rows, reference):
                       f"({versus(row).get('worse', 0)} of them worse)")
     declared = [row for row in eligible if scifi(row) is not None]
     award("most real-world sci-fi", declared, scifi,
-          lambda row: f"declares {'faster-than-light travel allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
+          lambda row: f"its manifest lists {'faster-than-light influence allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
                       f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(row['claims'].get('unseen') or [])} unseen ingredient(s)")
-    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), row["counted_PASS"]),
-          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
-    passing = [row for row in eligible if row["counted_PASS"] >= 5 and bits(row)]
+    award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), mine(row)),
+          lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {mine(row)} firm passes on answers of its own, {own(row)} of them where the status quo has none{mark(row)}")
+    passing = [row for row in eligible if mine(row) >= 5 and bits(row)]
     award("easiest to explain at a cocktail party", passing, bits,
-          lambda row: f"shortest description among rows with five or more firm passes: {bits(row) / 1000:.0f} kbit{mark(row)}", largest=False)
+          lambda row: f"shortest description among rows with five or more firm passes on answers of their own: {bits(row) / 1000:.0f} kbit, {mine(row)} passes{mark(row)}", largest=False)
     award("hardest to explain at a cocktail party", [row for row in eligible if bits(row)], bits,
           lambda row: f"longest description on the board: {bits(row) / 1000:.0f} kbit")
     award("best value", [row for row in eligible if bits(row) and own(row) > 0], lambda row: own(row) / (bits(row) / 1000.0),
           lambda row: f"{own(row)} firm pass(es) of its own that could have failed, for {bits(row) / 1000:.0f} kbit of description{mark(row)}")
     iou = [row for row in eligible if (row.get("claims") or {}).get("unseen_share") is not None]
-    # Shares are compared in whole per cent (a third digit is a fitted H0, not a different claim); ties go to the
-    # reference row, then to the row with more firm passes.
-    award("biggest IOU", iou, lambda row: (round(100 * row["claims"]["unseen_share"]), row["theory"] == reference, row["counted_PASS"]),
+    # Shares within one point of the largest are a tie (the difference is a fitted H0, not a different claim); a tie goes
+    # to the reference row, then to the row with more firm passes of its own.
+    largest = max((row["claims"]["unseen_share"] for row in iou), default=0.0)
+    award("biggest IOU", [row for row in iou if row["claims"]["unseen_share"] > largest - 0.01], lambda row: (row["theory"] == reference, mine(row)),
           lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
-    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), row["counted_PASS"]),
-          lambda row: f"posits nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
+    award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0], lambda row: (own(row), mine(row)),
+          lambda row: f"posits nothing unseen; {mine(row)} firm passes on answers of its own, {own(row)} of them where the status quo has none{mark(row)}")
     award("most falsified", eligible, lambda row: row.get("FAIL", 0),
           lambda row: f"{row.get('FAIL', 0)} strict failures")
     award("most imported", answered, lambda row: (versus(row).get("imported_answers", 0) / max(1, versus(row).get("answers", 0)), versus(row).get("answers", 0)),

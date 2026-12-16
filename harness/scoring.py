@@ -288,6 +288,9 @@ def score_eval(evaluation, answers, splits=("all", "dev", "holdout")):
             "matched_bits": matched, "available_bits": total_available,
             "closeness": matched / total_available if total_available > 0 else float("nan"),
         }
+        if 0 < zs.size <= 400:
+            # Kept so that two rows' answers can be compared in units of the measurement's error (scoreboard.told_apart).
+            summary["z"] = [round(float(value), 4) if np.isfinite(value) else None for value in zs]
         summary["verdict"] = verdict_of(summary, rule)
         if states_sigma and dof > 0:
             # The same rule applied with the theory's own stated uncertainty added.

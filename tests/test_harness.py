@@ -200,12 +200,21 @@ class Sandbox(unittest.TestCase):
                 (base / relative).write_text("1.2345")
             manifest = {"name": "snoop", "version": "0", "command": ["python3", "main.py"], "constants": [],
                         "parameters": [], "observables": {}, "directory": directory}
-            allowed = {"own_main": str(base / "main.py"), "own_module": str(base / "modules/physics.py")}
+            # The theory runs from its stage (harness/staging.py): its files are there, under the same relative names,
+            # and the copies in the repository, comments and all, are out of reach.
+            allowed = {"own_main": "main.py", "own_module": "modules/physics.py"}
             denied = {"data": str(paths.DATA), "evals": str(paths.EVALS), "results": str(paths.RESULTS),
                       "other_theory": str(paths.THEORIES / "_oracle"), "home": str(Path.home()),
                       "uploads": str(paths.uploads_root()), "own_derivations": str(base / "derivations/table.csv"),
                       "own_hidden_cache": str(base / ".cache/table.bin"), "own_manifest": str(base / "theory.yaml"),
-                      "own_tests": str(base / "tests/answers.json"), "other_processes": "/proc/1/environ"}
+                      "own_tests": str(base / "tests/answers.json"), "other_processes": "/proc/1/environ",
+                      "own_main_in_repository": str(base / "main.py"), "sdk_in_repository": str(paths.SDK / "python"),
+                      "own_derivations_relative": "derivations/table.csv", "own_manifest_relative": "theory.yaml",
+                      # documents of the system: on this machine TeX Live carries CODATA constants and a nuclear mass table
+                      "system_documents": "/usr/share/doc", "texlive": "/usr/share/texlive", "texmf": "/usr/share/texmf",
+                      "texlive_constants": "/usr/share/texlive/texmf-dist/scripts/lua-physical/physical-definition.lua",
+                      "texlive_nuclear_masses": "/usr/share/texlive/texmf-dist/tex/latex/nucleardata/massdata.csv",
+                      "opt": "/opt", "etc_whole": "/etc/hostname"}
             with TheoryProcess(manifest, sandbox=True) as process:
                 self.assertTrue(process.sandboxed)
                 answer = process.ask("test.snoop", {"paths": allowed | denied}, {})

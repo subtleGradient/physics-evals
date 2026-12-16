@@ -4,6 +4,7 @@ import math
 import subprocess
 import time
 
+from .theory import REFERENCE
 from . import answer_scan, complexity, ledger, evalspec, metadata, paths, theory as theory_module
 
 
@@ -125,6 +126,53 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     }
 
 
+
+def _numbers(value, out):
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, (int, float)):
+        out.append(float(value))
+    elif isinstance(value, dict):
+        for key in sorted(value):
+            _numbers(value[key], out)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            _numbers(item, out)
+
+
+def same_answer(cell, other):
+    """Do two rows give the same answer on an eval?  The same count of numbers scored, chi-squared equal to a per cent,
+    and, where the results keep the answers, every number equal to a part in a thousand.  (The first rule compared
+    chi-squared to a part in 10^4 and nothing else: an answer retyped with its fifth digit changed was 'different', and
+    a row built here could take a published row's pass that way.  Reviewer's trick 12 of session 3.)"""
+    score, other_score = cell["score"]["all"], other["score"]["all"]
+    if score["n"] != other_score["n"] or score["answered"] != other_score["answered"]:
+        return False
+    gap, scale = abs(score["chi2"] - other_score["chi2"]), max(1.0, abs(other_score["chi2"]))
+    if not gap <= 1e-2 * scale:
+        return False
+    mine, theirs = [], []
+    _numbers(cell.get("answers"), mine)
+    _numbers(other.get("answers"), theirs)
+    if mine and len(mine) == len(theirs):
+        return all(abs(a - b) <= 1e-3 * max(abs(a), abs(b)) for a, b in zip(mine, theirs))
+    return gap <= 1e-4 * scale                                     # no answers on record to compare: the old rule
+
+
+def told_apart(cell, other, sigmas=3.0):
+    """Can the eval's data tell two rows' answers apart?  Not if the two predictions lie within three sigma of each
+    other: the sum over the scored numbers of the squared difference of their normalised residuals is below nine
+    (the results keep the residuals, in units of each number's error, for evals of up to 400 numbers).
+    A row built here whose answer cannot be told from a published row's has shown nothing of its own on that eval,
+    even when it is not a retyped copy: the published law with its scale moved by a tenth, or by three tenths, passes
+    the retyping test (reviewer's tricks b5 and b5b: mond's law on the KiDS lensing eval with a0 moved 10% and 30%,
+    firm passes both, 0.8 and 2.3 sigma from mond's own answer)."""
+    mine, theirs = cell["score"]["all"].get("z"), other["score"]["all"].get("z")
+    if not mine or not theirs or len(mine) != len(theirs) or None in mine or None in theirs:
+        return not same_answer(cell, other)
+    return sum((a - b) ** 2 for a, b in zip(mine, theirs)) >= sigmas ** 2
+
+
 def build(record=False):
     results = load_results()
     eval_ids = evalspec.discover()
@@ -179,7 +227,8 @@ def build(record=False):
         summaries[-1]["claims"] = ledger.normal_claims(manifest)
         summaries[-1]["eras"] = ledger.eras_of_row(name, results, eval_ids, counted, specs)
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
-    reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
+    # The reference is one row by name (harness/theory.py lets no other row declare its kind).
+    reference = next((row["theory"] for row in summaries if row["theory"] == REFERENCE and row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
 
     def standing(score):
@@ -193,18 +242,16 @@ def build(record=False):
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
 
-    def same_answer(score, other_score):
-        return (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])))
-
-    # Twins: which other named rows give the identical answer on each eval (same chi-squared to one part in 10^4).
-    twins = {}
+    # Twins: which other named rows give the same answer on each eval (same_answer, above).
+    twins, close = {}, {}
     named = [row["theory"] for row in summaries if not row["theory"].startswith("_")]
     for eval_id in eval_ids:
-        scored_here = [(name, results[(name, eval_id)]["score"]["all"]) for name in named if (name, eval_id) in results]
-        scored_here = [(name, score) for name, score in scored_here if standing(score) is not None]
-        for name, score in scored_here:
-            twins[(name, eval_id)] = [other for other, other_score in scored_here if other != name and same_answer(score, other_score)]
+        scored_here = [(name, results[(name, eval_id)]) for name in named if (name, eval_id) in results]
+        scored_here = [(name, cell) for name, cell in scored_here if standing(cell["score"]["all"]) is not None]
+        for name, cell in scored_here:
+            twins[(name, eval_id)] = [other for other, other_cell in scored_here if other != name and same_answer(cell, other_cell)]
+            close[(name, eval_id)] = [other for other, other_cell in scored_here
+                                      if other != name and other not in twins[(name, eval_id)] and not told_apart(cell, other_cell)]
 
     def not_its_own(name, eval_id, cell, relation):
         """Why an answer is not counted as the row's own: a list of reasons, empty if it is."""
@@ -222,12 +269,15 @@ def build(record=False):
             for other in twins.get((name, eval_id), []):
                 if other != reference and other not in family and not manifests.get(other, {}).get("built_here"):
                     reasons.append("= " + other)
+            for other in close.get((name, eval_id), []):
+                if other not in family and not manifests.get(other, {}).get("built_here"):
+                    reasons.append(f"not told apart from {other} by this eval (the two answers are within three sigma of each other)")
         return reasons
 
     relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -246,8 +296,7 @@ def build(record=False):
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             if other_score is None or standing(other_score) is None:
                 relation = "reference_silent"
-            elif (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                  and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"]))):
+            elif same_answer(cell, other):
                 relation = "identical"
             else:
                 mine, theirs = standing(score), standing(other_score)
@@ -267,6 +316,8 @@ def build(record=False):
             taken = bool(reasons) or any(flag.startswith("borrows:") for flag in cell.get("flags", []))
             if in_count and taken:
                 versus["imported_answers"] += 1
+            if in_count and firm and (row["theory"] == reference or not taken):
+                versus["own_answer_firm_pass"] += 1          # firm passes on answers that are nobody else's (the badges rank on it)
             # Firm passes the row computes itself: not run from another row's code and not declared a lower-order copy of
             # the status quo's calculation.  (By declaration and code, so a theory that derives the status quo's answer
             # from its own postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
