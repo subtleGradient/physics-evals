@@ -1,0 +1,29 @@
+# Numbers typed from the PDG 2026 review "Muon Anomalous Magnetic Moment" (Sec. 56), on the owner's machine as PDF.
+# Typed 2026-12-15 by pk-hadrons from pdftotext -layout output; page = PDF page = printed page of the review.
+# ALL of these are THEORY values (Standard Model contributions) except 'experiment'.  They are the source of the
+# declared parameters of theories/status-quo (observables.d/muon.yaml) and of the row sm-hvp-lattice-2025.
+# No eval reads this file except for the cross-check value 'experiment'.
+source:
+  file: 10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-g-2-muon-anom-mag-moment.pdf
+  sha256: dffc610e6767c73fe51496ba651bd132d5a15cba037aa471b220983ee9bfbc68
+  cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026), Sec. 56 (1st June 2026)"
+scale: 1.0e-11     # every value below except the QED coefficients is in units of 10^-11
+values:
+  experiment: {value: 116592071.5, error: 14.5, page: 1, where: "Eq. (56.1); also Table 56.3, p. 5, 'Experiment (E989, E821)'"}
+  sm_total_2025: {value: 116592033, error: 62, page: 1, where: "Eq. (56.2); also Table 56.3, p. 5, 'Total SM Value'"}
+  difference: {value: 38, error: 63, page: 1, where: "Eq. (56.3)"}
+  hvp_lo_lattice: {value: 7132, error: 61, page: 5, where: "Table 56.3, 'HVP LO (lattice)'"}
+  hvp_nlo: {value: -99.6, error: 1.3, page: 5, where: "Table 56.3, 'HVP NLO (e+e-)'"}
+  hvp_nnlo: {value: 12.4, error: 0.1, page: 5, where: "Table 56.3, 'HVP NNLO (e+e-)'"}
+  hvp_lattice_plus_higher_orders: {value: 7045, error: 61, page: 5, where: "Table 56.3, 'HVP LO (lattice) + HVP N(N)LO (e+e-)'"}
+  hlbl_total: {value: 115.5, error: 9.9, page: 5, where: "Table 56.3, 'HLbL (phenomenology + lattice + NLO)'"}
+  qed: {value: 116584718.8, error: 0.2, page: 5, where: "Table 56.3, 'QED'"}
+  electroweak: {value: 154.4, error: 0.4, page: 5, where: "Table 56.3, 'EW'; also Eq. (56.14), p. 6"}
+  electroweak_one_loop: {value: 194.79, error: 0.01, page: 6, where: "Eq. (56.13)"}
+  electroweak_two_loop: {value: -40.4, error: 0.4, page: 6, where: "sentence after Eq. (56.13): 'Two-loop contributions are sizable, a_mu^EW[2-loop] = -40.4(4) x 10^-11'"}
+  hvp_lo_dispersive: {value: null, page: 5, where: "Table 56.3, 'HVP LO (e+e-, tau)': 'Estimates not provided at this point'"}
+qed_coefficients:   # Eq. (56.9), p. 5: a_mu^QED = alpha/2pi + c2 (alpha/pi)^2 + c3 (alpha/pi)^3 + c4 (alpha/pi)^4 + c5 (alpha/pi)^5
+  c2: {value: 0.765857420, page: 5, where: "Eq. (56.9): '0.765 857 420(8)_e(11)_tau'"}
+  c3: {value: 24.05050977, page: 5, where: "Eq. (56.9): '24.050 509 77(17)_e(16)_tau'"}
+  c4: {value: 130.8782, page: 5, where: "Eq. (56.9): '130.8782(60)_MC'"}
+  c5: {value: 750.2, page: 5, where: "Eq. (56.9): '750.2(9)_MC'"}

@@ -1,0 +1,57 @@
+id: particle/muon-anomaly
+title: The anomalous magnetic moment of the muon (Fermilab and Brookhaven storage rings)
+question: >
+  By how much does the muon's magnetic moment exceed e hbar / 2 m_mu?  The theory may use the
+  fine-structure constant, the Fermi constant and the particle masses.  Measured to 1.2 parts in 10^7.
+observable: lepton.anomalous_magnetic_moment
+inputs:
+  lepton: '"mu"'
+outputs:
+  anomaly:
+    unit: "1"
+    meaning: a = (g - 2)/2 of the muon
+    prior: {kind: loguniform, lo: 1.0e-6, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    sigma = the published experimental error of the world average (1.45e-10), nothing added.  A theory's own
+    stated uncertainty is combined with it by the harness and reported next to the strict verdict.
+holdout_fraction: 0.0
+split_note: one number; nothing is held out and nothing may be fitted to it
+probes_note: >
+  No jitter probe: the only input is the name of the lepton.  One number cannot be probed; the eval is guarded
+  by the answer scan (./pe scan) and by reading the theory's source.  The electron's anomaly
+  (particle/electron-anomaly) asks the same observable of the same code with another mass.
+selected_for: [status-quo, sm-hvp-lattice-2025, sm-hvp-dispersive-2020, standard-model]   # their answers were known to the person who added the eval
+data:
+  - path: data/pdg-2026-typed/muon_listing.yaml
+    sha256: e253d370f5bcad5e5698c9b599383a8d9e427e1ac4306af760dda5f38bc5154e
+    source: typed from the PDG 2026 Particle Listings for the muon, PDF p. 3 (file, page and line per number inside); see data/pdg-2026-typed/PROVENANCE.md
+    cite: "F. Takahashi et al. (Particle Data Group), Int. J. Mod. Phys. A 41, 2630011 (2026); the value is D. P. Aguillard et al. (Muon g-2), 2025, combined with G. W. Bennett et al. (Muon g-2), 2006"
+theory_laden:
+  - "What is measured is a ratio of two frequencies in one magnet: the rate at which the muon's spin turns
+    relative to its momentum, and the precession frequency of protons in the same field.  Turning the ratio
+    into the anomaly needs the ratio of the muon's and the proton's magnetic moments, which comes from the
+    hyperfine splitting of muonium interpreted with bound-state QED (CODATA 2022).  A theory with another
+    muonium spectrum would contest that step; it enters at 22 parts per billion."
+  - "The spin equation of motion used (Bargmann-Michel-Telegdi) is special relativity plus a point magnetic
+    moment; corrections for the electric focusing field, the vertical oscillation of the beam and the time
+    dependence of the field are computed by the collaboration and are inside the quoted error."
+  - "The value is a combination of two experiments that share the storage ring and the method (Brookhaven
+    E821 and Fermilab E989).  It is not two independent confirmations of a technique."
+  - "Who is favoured by this eval existing: the Standard Model with the hadronic vacuum polarization taken
+    from lattice QCD, which agrees with the measurement, against the same model with that one input taken
+    from a dispersion integral over e+e- -> hadrons data, which disagrees by about five standard deviations.
+    The person who added the eval on 2026-12-15 knew both outcomes, and chose the lattice input for the status
+    quo's row knowing it; hence selected_for.  The cell is a place to read the tension, not a pass that
+    could have failed."
+  - "No theory on the board computes the hadronic part.  Both Standard Model values carry it as a number
+    taken from others' work (a lattice average; an integral over measured cross sections).  The eval
+    therefore tests QED and the weak loops to about 6e-10 and, beyond that, the quoted hadronic input."
+status_quo_note: >
+  QED through five loops (coefficients from the 2026 review), the weak loops at one loop computed and at two
+  loops quoted, and the hadronic loops quoted from the 2025 White Paper of the Muon g-2 Theory Initiative
+  (vacuum polarization from lattice QCD).  Expected: agreement within the hadronic uncertainty, 0.6 sigma.
+year: 2025
+sectors: [particle]
