@@ -46,10 +46,12 @@ were made fast and that the last of them were not attacked again.
    the universe expands (section 0). The cell now carries the status quo's statement, is flagged as
    changed after the data were seen, and is nobody's own pass.
 5. The collaborator's row (theories/asymmetric-tensor) was not touched. Because it is frozen it declares
-   nothing, so two things on the page are kinder to it than to its own fork: its "2 passes of its own" are
-   the coasting law it shares with rh-ct (the fork's identical cell is declared so and not counted) and a
-   distance ladder its one number was fitted to; and it shows "0 % imported" where the fork shows 61 % for
-   the same Schwarzschild and special-relativity cells (PG11, PG13; open at the time of writing).
+   nothing, and until 22:13 two things on the page were kinder to it than to its own fork: "2 passes of its
+   own", one of them the coasting law it shares with rh-ct (the fork's identical cell is declared so and
+   not counted); and "0 % imported" beside the fork's 61 % for the same Schwarzschild and
+   special-relativity cells. Both are fixed (PG11, PG13): a declaration on the fork now holds for the
+   identical cell of its frozen parent. Its card reads 15 firm passes, 14 identical to the status quo's or
+   another row's law, 1 its own and fitted to the data it passes, 50 % of the code that ran imported.
 
 **The scoring the owner asked for.**
 
@@ -89,19 +91,23 @@ were made fast and that the last of them were not attacked again.
     scored. Two real out-of-sample passes exist on the board and neither belongs to the status quo as
     scored here or to a row of the lead's: timescape on the DES supernovae with a number fixed in 2017,
     and astropy's Planck-2018 cosmology on the later supernova and BAO data.
-12. What a sceptical physicist would still object to in one glance, at the close: in the table by age of
-    discovery the bold numbers are firm passes of any kind, so fluid4d (30) stands above Lambda-CDM (29)
-    and the fork (27) above general relativity (24) in bold (PG12, open); 6 of the status quo's 23 "own"
-    passes are fits to the data they pass, and its "cosmos" square is green on four such fits and one
-    other cell; 27 of its 55 firm passes are on questions added by someone who knew its answer (the page
-    says so); and the board still cannot tell a unified theory from a stapled one.
+12. What a sceptical physicist would still object to in one glance, at the close (the page and FINDINGS
+    now say each of these in words): 6 of the status quo's 23 "own" passes are fits to the data they pass,
+    and its "cosmos" square is green on four such fits and one other cell; 27 of its 55 firm passes are on
+    questions added by someone who knew its answer; the horizontal axis of the one chart is the size of a
+    program written here; 35 rows have not stated what they invoke; and the board still cannot tell a
+    unified theory from a stapled one. One thing the page does not say: the three cards for fluid4d, the
+    fork and the collaborator's row print "imported" on two different bases (of the code that ran; of the
+    description length), because the fork's trace is void.
 
 **What I did not do.** I did not check eval data or typed numbers (audit-3 did). I read the physics of the
 two rows' new answers for whether it follows from their stated postulates, and recomputed a few numbers
 by hand (the 4/3, the boost of 1.3, the e-fold bracket, the two-thirds for Omega_Lambda); I did not
 re-derive the rest. I read every manifest of the new rows and the READMEs of about a dozen. I saw the page
-in screenshots four times during the night, not in a browser, and not after its last rebuild. I read
-the draft of FINDINGS (section 4), not the text as shipped, and journal/0008 had not been written.
+in screenshots five times during the night, not in a browser; of the last rebuild (22:24) I saw the first
+two screens. I read
+FINDINGS as drafted and as shipped (67a2c42) and journal/0008 once, at 22:27, and sent seven corrections to
+the journal whose outcome I have not seen.
 
 ## 0. A ruling the lead asked for (conflict of interest): the fork's T(z)
 
@@ -702,24 +708,24 @@ row, printed with S, the passes known beforehand, in another colour; a box with 
 fork, the collaborator's row and _patchwork, their failures in sentences; one chart; a strip of squares
 per area of physics; tags "mostly imported" and "all answers = status quo").
 
-- PG12 (open at 22:08). "By age of discovery": twelve columns, three of them fluid4d, asymmetric-tensor and
+- PG12 (fixed, 00eb895: the three repository rows left the matrix and carry one small line by age on their cards). "By age of discovery": twelve columns, three of them fluid4d, asymmetric-tensor and
   the fork; the bold numbers are firm passes of any kind. The "all ages" line reads in bold: status-quo 55,
   fluid4d 30, lambda-cdm 29, fork 27, general-relativity 24, asymmetric-tensor 15. The lead's row is second
   on the board in the one table where a reader compares columns, and string-theory,
   loop-quantum-gravity and asymptotic-safety, which have the same 30, are not in it. The bar under each
   number says "not its own" in pale green; the number is what is read. Fix: the bold number is the green
   part; or the three repository rows leave the matrix.
-- PG11 (open at 22:08). The cards print "112 kbit, 100 % imported" (fluid4d), "117 kbit, 61 % imported"
+- PG11 (fixed, 4903aae: the share treats an answer identical to the status quo's as retyped for every row; asymmetric-tensor 50 %, newton 72 %, milne 67 %; the cards say "of the code that ran". Left: the fork's trace is void, so its card prints 61 % "of the description length", another basis than the two cards beside it). The cards print "112 kbit, 100 % imported" (fluid4d), "117 kbit, 61 % imported"
   (fork), "79.3 kbit, 0 % imported" (asymmetric-tensor). The percentage is of the lines that ran, not of
   the kilobits beside it; and the collaborator's row reads 0 % while 13 of its 15 firm passes are identical
   to the status quo's, because for a row not built here an identical answer is own code in
   harness/sharing.py. One rule: a line is imported when it ran for no cell that counts as own, known or
   constant, for every row.
-- PG13 (open at 22:08). The collaborator's card: "Passes of its own: cosmic-chronometers,
+- PG13 (fixed, 4903aae with the guard of 7e5a4ab: only for a parent named as frozen in the harness, never when the declared law is the parent's own; asymmetric-tensor N = 1; no other row's N moved). The collaborator's card: "Passes of its own: cosmic-chronometers,
   shoes-distance-ladder (fitted to these data)". The chronometer cell is the coasting law that rh-ct has
   too; the fork's identical cell is declared so and is not in the fork's N. The frozen row is scored by a
   looser rule than its fork. A declaration on a fork should apply to the identical cell of its parent.
-- PG14 (small). The fork's dot on the chart has no name; "Least science fiction" lists twelve winners at
+- PG14 (fixed, 00eb895). The fork's dot on the chart has no name; "Least science fiction" lists twelve winners at
   0 % unseen and then a runner-up at 95 %.
 - Fine: N is the same number in the headline, the chart, the first table and the cards; the cards say
   "Passes of its own: none" for fluid4d and "(fitted to these data)" for the fork's one; "Fails where the
@@ -734,8 +740,8 @@ Every number in the draft that I could recompute from scoreboard.json agrees (re
 other theories at N = 0; mond and starobinsky-inflation the only two beyond the status quo; fluid4d 30
 firm, 0 own, 6 counted FAILs; the fork 26 + 1 and 13; asymmetric-tensor 13 + 2; _patchwork 52 and 314
 kbit; the counts by age; 27 of 27 of the status quo's passes on tonight's counted evals known beforehand;
-86 new evals, 52 shown and not counted. What I sent back, most serious first (state: sent at 22:07; I have
-not seen the text as shipped):
+86 new evals, 52 shown and not counted. What I sent back, most serious first (state: all ten acted on by 22:14; the text as committed in 67a2c42
+read, and two further touches made, "about thirty" rewrites and the wording on fluid4d's ledger):
 
 1. Kinder to the collaborator's row than the board: "His printed Lambda = 2/R_h^2 gives Omega_Lambda =
    2/3, about 1 sigma from the measured value; no cell scores it." As written it advertises a hit. Any
@@ -806,3 +812,15 @@ not seen the text as shipped):
 | review/r3_retyped.py | compression distance between a row's modules and every other row's (copies read 0.03 to 0.25) |
 | review/r3_rows.py, r3_cells.py | one line per row; one line per cell of a row, from scoreboard.json |
 | review/r3_findings_numbers.py | the numbers of FINDINGS recomputed from scoreboard.json |
+
+### journal/0008 (read once, 22:27)
+
+It states the findings of this review and their outcomes correctly, with these exceptions, sent to the lead
+at 22:27 (outcome not seen): the fork's imported share did not fall "from about 0.9 to 0.28" (the 0.9 was
+my estimate; measured were 0.28 by the first definition and 0.61 on the final board); the collaborator's
+Omega_Lambda is again called "about 1 sigma" without the caveats; Damour, Deser and McCarthy's no-go does
+not make the antisymmetric part "Maxwell's field" (that is the author's statement and the fork's postulate);
+I recomputed the numbers of FINDINGS that can be read from the board, not "every sentence"; the misreading
+of the collaborator's cosmology stood because the second session's reviewer, and then I, took the lead's
+reading without opening the source, not because the lead reviewed himself; and the same act was found to
+get two treatments ten times tonight, not five (nine evened, one stated).
