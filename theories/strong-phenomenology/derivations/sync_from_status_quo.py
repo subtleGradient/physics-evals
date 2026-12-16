@@ -52,8 +52,7 @@ CUT = {
              "only": ["galaxy.rotation_curve", "galaxy.radial_acceleration", "galaxy.tully_fisher"]},
         ],
         "reasons": {
-            "cosmology": "out of scope here: with the visible matter only and no cosmological constant, general relativity "
-                         "gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)",
+            "cosmology": "out of scope: general relativity does not set the initial fluctuations of the universe",
             "atomic": NO_QUANTUM.format(who="general relativity"),
             "nuclear": NO_QUANTUM.format(who="general relativity"),
             "particle": NO_QUANTUM.format(who="general relativity"),

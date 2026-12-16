@@ -2,8 +2,9 @@
 
 The answers of the gravity, dynamics and lorentz packs are those of theories/status-quo and are borrowed
 (modules/borrowed.py).  The rotation of galaxies in the Newtonian limit with visible matter only is the
-calculation of theories/newton and is borrowed from there.  This module holds the four answers that differ
-from both lenders or that neither lender's module gives without its other physics.
+calculation of theories/newton and is borrowed from there.  This module holds three answers that differ
+from both lenders or that neither lender's module gives without its other physics; the expansion of a
+universe of visible matter is in modules/cosmology.py.
 """
 import math
 
@@ -32,10 +33,3 @@ def lensing_mass_ratio(inputs, ctx):
     """The two potentials of slowly moving matter are equal (gamma = 1): the mass that bends light is the
     mass that binds the stars, whatever that mass is made of."""
     return {"lensing_to_dynamical_mass_ratio": np.ones(len(inputs["sigma_star_kms"]))}
-
-
-@observable("cosmo.cmb_temperature")
-def cmb_temperature(inputs, ctx):
-    """In any homogeneous and isotropic metric every wavelength stretches with the scale factor; a black
-    body with its photon number conserved stays a black body at T0 (1 + z).  No matter content enters."""
-    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}

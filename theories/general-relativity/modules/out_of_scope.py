@@ -12,20 +12,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'constants.alpha':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
-    'cosmo.bao':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
-    'cosmo.bao_absolute':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
-    'cosmo.cmb_acoustic_scale':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
-    'cosmo.distance_modulus':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
-    'cosmo.distance_modulus_absolute':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
-    'cosmo.hubble_rate':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
     'cosmo.primordial_spectrum':
-        'out of scope here: with the visible matter only and no cosmological constant, general relativity gives an open, nearly empty universe; read the rows milne (empty) and eds (critical density of matter)',
+        'out of scope: general relativity does not set the initial fluctuations of the universe',
     'decay.leptonic_rate':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'hadron.multiplet_mass':
