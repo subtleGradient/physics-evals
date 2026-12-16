@@ -41,9 +41,9 @@ parameters:
     note: baryon-to-photon ratio; enters the sound speed only, and weakly
   - name: z_last_scattering
     value: 1040.0
-    status: derived
+    status: postulated
     source: "arXiv:1110.3054 p. 11: 'We found that z* ~ 1040'"
-    note: redshift of last scattering in this universe, as computed by the authors; not recomputed here
+    note: redshift of last scattering in this universe, adopted from its authors (A. Benoit-Levy and G. Chardin, arXiv:1110.3054 p. 11), who computed it; not recomputed here, hence postulated and not derived
 claims:
   source: "A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, arXiv:1110.3054 (~/Uploads/01a_arxiv-outsider-toes/dirac-milne/src__1110.3054.pdf); page numbers are of that PDF"
   ftl: forbidden
