@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import answer_scan, evalspec, metadata, paths, theory as theory_module
+from . import answer_scan, sharing, evalspec, metadata, paths, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -186,6 +186,7 @@ def build(record=False):
                 if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
+        summaries[-1]["sharing"] = sharing.measure(manifest, results, counted)
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}

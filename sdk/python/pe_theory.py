@@ -96,6 +96,51 @@ def borrow(theory, relative, only=None, exclude=()):
     return module
 
 
+def _traced(function, inputs, context, base):
+    """Call the observable and record which lines of the theory's files (its own and borrowed ones) ran.
+
+    The harness asks for this once per eval (request field "trace") to measure how much of a theory's working code
+    serves more than one pack, and how much of it is borrowed.  Only files under the theory's directory and under
+    the other theories' directories are followed; libraries and this helper are not."""
+    theories = Path(os.environ.get("PE_THEORIES", base.parent)).resolve()
+    labels, seen = {}, set()
+
+    def label_of(filename):
+        if filename not in labels:
+            label = None
+            try:
+                if filename.startswith("<"):                        # code compiled from a string has no file
+                    raise ValueError(filename)
+                path = Path(filename).resolve()
+                if base in path.parents:
+                    label = "own:" + str(path.relative_to(base))
+                elif theories in path.parents:
+                    relative = path.relative_to(theories)
+                    label = "borrowed:" + str(relative)
+            except (OSError, ValueError):
+                label = None
+            labels[filename] = label
+        return labels[filename]
+
+    def tracer(frame, event, argument):
+        label = label_of(frame.f_code.co_filename)
+        if label is None:
+            return None
+        if event == "line":
+            seen.add((label, frame.f_lineno))
+        return tracer
+
+    sys.settrace(tracer)
+    try:
+        result = function(inputs, context)
+    finally:
+        sys.settrace(None)
+    lines = {}
+    for label, number in seen:
+        lines.setdefault(label, []).append(number)
+    return result, {label: sorted(numbers) for label, numbers in lines.items()}
+
+
 def _plain(value):
     if hasattr(value, "tolist"):
         return value.tolist()
@@ -144,11 +189,17 @@ def serve(modules="modules"):
                 reply({"id": request["id"], "abstain": "observable not implemented"})
                 continue
             try:
-                result = function(request["inputs"], Context(request))
+                trace = None
+                if request.get("trace"):
+                    result, trace = _traced(function, request["inputs"], Context(request), base)
+                else:
+                    result = function(request["inputs"], Context(request))
                 extras = {}
                 if isinstance(result, tuple):
                     result, extras = result
                 message = {"id": request["id"], "outputs": result}
+                if trace is not None:
+                    message["trace"] = trace
                 message.update({key: extras[key] for key in ("sigma", "fitted") if key in extras})
                 reply(message)
             except Abstain as reason:

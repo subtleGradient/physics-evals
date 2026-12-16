@@ -256,6 +256,14 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                                     result["probes"]["jitter"] = probe_jitter(process, evaluation, answers, settings["jitter"])
                                 if evaluation.probe_inputs:
                                     result["probes"]["offgrid"] = probe_offgrid(process, evaluation)
+                                # Which lines of the theory's code ran for this eval (Python SDK theories only).
+                                try:
+                                    traced = process.ask(evaluation.observable, evalspec.canonical(answered[0]["inputs"]),
+                                                         outputs_request(evaluation, answered[0]), calibration_request(answered[0]), trace=True)
+                                except TypeError:                   # a stand-in process that knows nothing of traces
+                                    traced = {}
+                                if isinstance(traced.get("trace"), dict):
+                                    result["probes"]["trace"] = traced["trace"]
 
                         except (TheoryError, TimeoutError) as error:
                             result["probes"]["error"] = str(error)[:300]

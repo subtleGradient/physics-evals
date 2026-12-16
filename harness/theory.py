@@ -381,7 +381,7 @@ class TheoryProcess:
         except json.JSONDecodeError:
             raise TheoryError(f"reply is not JSON: {line[:200]!r}") from None
 
-    def ask(self, observable, inputs, outputs, calibration=None):
+    def ask(self, observable, inputs, outputs, calibration=None, trace=False):
         """One question.  Returns {"outputs": ...} | {"abstain": reason} | {"error": text}."""
         self._counter += 1
         if not self.manifest.get("receives_priors"):
@@ -392,6 +392,8 @@ class TheoryProcess:
                    "inputs": inputs, "outputs": outputs}
         if calibration is not None:
             request["calibration"] = calibration
+        if trace:
+            request["trace"] = True          # a theory that does not know the field ignores it
         started = time.monotonic()
         try:
             self._send(request)
@@ -417,4 +419,7 @@ class TheoryProcess:
             answer["sigma"] = reply["sigma"]
         if "fitted" in reply:
             answer["fitted"] = reply["fitted"]
+        if trace and isinstance(reply.get("trace"), dict):
+            answer["trace"] = {str(label): [int(number) for number in numbers][:20000]
+                               for label, numbers in reply["trace"].items() if isinstance(numbers, list)}
         return answer
