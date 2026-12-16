@@ -1,0 +1,104 @@
+# Third review, part 1: the new evals and their typed numbers
+
+Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). Started 2026-12-15 19:30 PST, while the
+evals were being written. A second reviewer (audit-4) has the theories, the scoring and the page.
+This file is kept running; the list at the end says what was and was not checked.
+
+## How to read this
+
+Each finding: what, where (file:line or section), what it changes, the correction proposed, and its state
+(open / fixed in commit / answered). Most serious first within each batch. Where I was wrong it says so.
+
+## Batch 1 (19:30 to 19:40 PST): 50 new evals read
+
+### 1. atomic/muonic-lamb-shift was being cut to the cases the status quo passes. FIXED (235c363)
+
+- Commit 7cd1dac had six cases; its README table printed status-quo chi-squared 34.5, 4.6 sigma, TENSION
+  (4.8 sigma against the Mainz 2010 radius).
+- The working tree then moved the two electron-proton scattering radii (Mainz 2010, PRad 2019) to NOT_CASES;
+  the result became four cases, chi-squared/dof 2.68, PASS, and the eval said "Counted".
+- The stated reason ("a case for each would fail every theory for a reason that lies in the experiments") is
+  false: the three proton cases have the same target (202.3706 meV), so a theory whose muonic shift does not
+  follow the electron radius scores zero on them. The removed cases fail only theories of the form
+  E_QED + C r^2, that is, the row named in selected_for.
+- Even the proton case that was kept passes only on the factor 1.7 by which CODATA expands its input errors.
+- Reported to the lead at 19:32; withdrawn before commit at 19:33 (235c363: six cases, TENSION, counts: false).
+
+### 2. particle/three-jet-angular is counted on an error model chosen after the theories' numbers were seen. OPEN
+
+README, "Error model": "The error model was chosen after seeing those numbers"; "What is honest to claim":
+"the status quo's pass here rests on the wide reading of the input error". With the published errors alone the
+README's own table gives chi-squared 46 for 6 points for lowest-order QCD (a FAIL); with the builder's error,
+13.3 (PASS). By docs/SESSION3_CONVENTIONS.md it is counts: false. The scalar gluon's failure survives both.
+
+### 3. electromagnetism/sagnac-earth-rotation: the error is the residual. OPEN
+
+eval.yaml, theory_laden, second item: the 1 mrad (0.31 Hz) is "the authors' reading of the very difference
+between the expected and the measured mean". Measured minus predicted is 0.38 Hz, so every row that answers
+S Omega sin(latitude) is at about 1.2 sigma by construction. The README's "Does a verdict depend on the error
+that is ours? No" is wrong in the sense that matters: that pass could not have failed. The carried ether's
+failure (0 Hz against 280 Hz) is solid. Correction: name the passing rows in selected_for, one sentence in
+the README.
+
+### 4. selected_for is missing where the builder knew the answer. OPEN
+
+pk-interference and pk-eras flag every textbook cell; pk-classic-em and pk-gamma do not. At 19:37 the only
+new counted status-quo PASSes not marked "selected", and so the only ones the board shows as passes that
+could have failed, were: electromagnetism/fizeau-drag, barnett, charge-neutrality, sagnac-earth-rotation,
+and nuclear/gamma-spectrum-features. Each README says in words that the answer was known ("chosen because
+the classical answer is famous and wrong"; "the search windows are centred on its answers").
+
+### 5. Whether an eval is counted tracks the status quo's verdict. OPEN (for the page)
+
+New evals the status quo answers, at 19:37: counted, 24 PASS, 1 TENSION, 1 FAIL; shown and not counted,
+11 PASS, 10 FAIL or TENSION. Every uncounted eval has a stated reason and I accept most of them; three were
+uncounted after a status-quo non-pass (mechanics/newtonian-constant, atomic/muonic-lamb-shift,
+quantum/bell-nist-raw), one after a pass (mechanics/cavendish-1798). A pack percentage near 100 for the
+status quo on the new packs is partly this sorting. The page should print the second tally beside the first.
+
+### 6. quantum/ghz-mermin and quantum/leggett-inequality treat the same kind of error in opposite ways. OPEN
+
+Both ways favour quantum mechanics; both are declared in the READMEs. ghz-mermin: with the printed errors
+only, the status quo has chi-squared 12.8 for 2 numbers (p = 0.0017, not a PASS); the added 0.8 % for the
+source's contrast makes it 6.2 (PASS). leggett-inequality: the same kind of term is withheld; with it the
+Leggett row is at 1.8 sigma (PASS), without it at 3.2 (TENSION). Correction: both treatments in both score
+tables; leggett-inequality not counted (one number).
+
+### 7. quantum/bell-chsh: the three Munich cases are a chain. OPEN
+
+The input of each Munich case is the S of the run before it, so the target of one case is the input of the
+next, each run's error enters two cases, and the status quo's answer there is "the same as last time". No
+verdict flips (local realism fails on Innsbruck alone; quantum mechanics 1.7 per degree of freedom).
+
+### 8. thermal/radiation-constants-to-electron-charge: Wien's failure rests on an error the README calls understated. OPEN
+
+1 % for the Stefan constant gives 7.5 sigma; the README's own 5 % gives a tension. The status quo's pass
+(0.5 sigma) does not move, and the cell is "selected".
+
+### 9. One-number evals: the selftest's single noise draw can pass by luck. OPEN
+
+1000 blind draws from each prior (script in this directory, noise_mc.py), fraction not FAIL:
+quantum/leggett-inequality 4.9 %, quantum/franck-hertz 3.5 %, mechanics/hist-moon-test 2.2 %,
+thermal/radiation-constants-to-electron-charge 1.9 %; not counted: quantum/double-slit-electrons 7.4 %,
+devices/hist-tesla-oscillator-frequency 2.3 %. All others below 1 %.
+
+### Typed numbers re-read by this reviewer on the page images
+
+| source | what | result |
+|---|---|---|
+| Millikan 1916, p.375 (PDF p.95) | Table II, nine slopes and the mean, including the four rows whose decimal point the OCR lost | 10 of 10 |
+| Gerlach and Stern 1922, p.354 (PDF p.362) | the table of deflections with subscript digits | 4 of 4 |
+| Compton 1923, p.496 (PDF p.16) | Table I, angles and wave-lengths | all |
+| Cavendish 1798, p.520 (PDF p.52) | the 29 densities | 29 of 29 |
+| GINGERINO 2020, Fig. 2 | four mean frequencies in the legends | 4 of 4 |
+
+Every data/*/check_typed_numbers.py passes (run 19:31 PST). ./pe selftest is green for all 45 evals present at 19:31.
+
+### Fine as they stand
+
+mechanics/hist-kepler-third-law (errors generous, chi-squared/dof 0.17, nothing flips), hist-moon-test,
+cavendish-1798, newtonian-constant, boys-1895 (not counted, reasons sound); particle/colour-factors (fits, and
+says so; the abelian row fails on any reading), three-jet-rate-running (left at TENSION), muon-anomaly (the
+choice of the lattice value is declared and the cell is selected); nuclear/gamma-lines;
+matter/triboelectric-series; quantum/quantum-hall, quantum-hall-universality, photoelectric-h, stern-gerlach;
+electromagnetism/hist-cathode-ray-rigidity and -crossed-fields, hist-light-speed-from-units.
