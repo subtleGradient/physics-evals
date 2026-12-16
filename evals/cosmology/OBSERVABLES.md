@@ -15,3 +15,4 @@ h0_km_s_mpc, c_km_s))`, and the two early-universe ones from the same object onc
 | `cosmo.cmb_acoustic_scale` | `z_star`, `omega_b_h2` (harness constant `T_cmb`) | `theta_star_100` = 100 r_s(z_star)/D_M(z_star) | cosmology/planck2018-acoustic-scale |
 | `cosmo.cmb_temperature` | `z[]` (harness constant `T_cmb` for today's value) | `T_K[]`, temperature of the microwave background at redshift z | cosmology/cmb-temperature |
 | `cosmo.primordial_spectrum` | `pivot_k_per_mpc` | `n_s` (scalar spectral index) or `r` (tensor-to-scalar ratio), whichever the question asks | cosmology/planck2018-primordial |
+| `cosmo.time_dilation` | `z[]` | `duration_ratio[]` = observed duration of an event at redshift z over its duration in the rest frame of the source | cosmology/supernova-time-dilation |

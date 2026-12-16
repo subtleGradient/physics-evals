@@ -1,0 +1,32 @@
+# Numbers typed from White et al. 2024 (DES Collaboration), "The Dark Energy Survey Supernova Program: slow supernovae
+# show cosmological time dilation out to z ~ 1", arXiv:2406.05050.  Each entry: value, digits (as printed), printed
+# (the string as pdftotext -layout gives it, whitespace collapsed), page (of the PDF file).
+# check_typed_numbers.py looks for each printed string on its page.  Nothing here was typed from memory.
+root: 06_arxiv-alt-cosmologies/static-plasma-cosmologies
+
+white2024:
+  pdf: crit__2406.05050.pdf
+  cite: "R. M. T. White et al. (DES Collaboration), arXiv:2406.05050 (MNRAS; journal reference not printed in the PDF, which carries 'MNRAS 000, 1-14 (2024)')"
+  what: widths of the light curves of type Ia supernovae of the DES 5-year sample relative to a data-built reference light curve, fitted as (1 + z)^b
+  numbers:
+    b: {value: 1.003, digits: "1.003", printed: "= 1.003 ± 0.005 (stat) ± 0.010 (sys)", page: 1, note: "scored"}
+    b_stat: {value: 0.005, digits: "0.005", printed: "= 1.003 ± 0.005 (stat) ± 0.010 (sys)", page: 1, note: "scored"}
+    b_sys: {value: 0.010, digits: "0.010", printed: "= 1.003 ± 0.005 (stat) ± 0.010 (sys)", page: 1, note: "scored; the authors call it a likely upper bound (p.9)"}
+    n_supernovae: {value: 1504, digits: "1504", printed: "time dilation using the light curves of 1504 type Ia supernovae", page: 1}
+    z_min: {value: 0.1, digits: "0.1", printed: "spanning a redshift range 0.1 ≲", page: 1}
+    z_max: {value: 1.2, digits: "1.2", printed: "≲ 1.2. We find that the width of supernova light curves", page: 1}
+    z_half_sample: {value: 0.5, digits: "0.5", printed: "> 0.5, compared to only 12% in the", page: 2, note: "'Over half the DES-SN5YR sample are at z > 0.5': the redshift at which the eval asks its question"}
+    reduced_chi2: {value: 1.441, digits: "1.441", printed: "≃ 1.441) is comprised of the 1504 unique SNe", page: 9, note: "of the power-law fit to the band-averaged widths; not used"}
+    linear_fit_slope: {value: 0.988, digits: "0.988", printed: "= (0.988 ± 0.016) (1 +", page: 9, note: "w = slope (1 + z) + intercept; not scored (no covariance of slope and intercept is printed)"}
+    linear_fit_intercept: {value: 0.020, digits: "0.020", printed: "+ (0.020 ± 0.024) (with the same", page: 9, note: "not scored"}
+
+# Earlier measurements as quoted in the introduction of the same paper (a secondary source; the originals are not on
+# this machine).  Not scored: context for the README.
+earlier_as_quoted:
+  pdf: crit__2406.05050.pdf
+  cite: "as quoted by White et al. 2024, Sec. 1"
+  what: exponent b of (1 + z)^b from earlier work
+  numbers:
+    goldhaber2001_b: {value: 1.07, digits: "1.07", printed: "∼ 1.07 ± 0.06.", page: 1, note: "35 supernova light curves, 0.30 <= z <= 0.70"}
+    blondin2008_b: {value: 0.97, digits: "0.97", printed: "= 0.97 ± 0.10. Most recently, Lewis & Brewer (2023)", page: 2, note: "rate of spectral ageing of supernovae"}
+    lewis_brewer2023_b: {value: 1.28, digits: "1.28", printed: "= 1.28+0.28 −0.29 using the variability of 190 quasars out to", page: 2, note: "quasar variability, to z ~ 4"}

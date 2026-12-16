@@ -47,6 +47,7 @@ Conventions of this section:
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `photon.incoherent_cross_section` | `Z`, `photon_energy_mev` (array) | `cross_section_b_per_electron` (array): incoherent (Compton) scattering cross-section of the atom divided by Z, barn | quantum/photon-attenuation (a preview; the targets are the NIST XCOM calculation) |
+| `matter.spontaneous_radiation` | `sensitivity_m3` (counts = sensitivity/L³ for an emission rate (2/3) G e² N² N_atoms/(π^{3/2} ε₀ c³ L³ ω)), `nuclear_position_spread_m` (r.m.s. displacement of a nucleus in the crystal), `window_low_kev`, `window_high_kev`, `acquisition_days`, `detector_material` | `signal_counts` = expected counts in the window from radiation emitted spontaneously by matter, beyond known radioactivity (0 if none) | quantum/collapse-spontaneous-radiation |
 
 The measured features of gamma-ray spectra (escape peaks, the annihilation line, a Compton edge) are in the nuclear
 pack: `photon.spectrum_feature`, nuclear/gamma-spectrum-features.

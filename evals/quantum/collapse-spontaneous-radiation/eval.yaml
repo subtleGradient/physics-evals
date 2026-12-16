@@ -1,0 +1,63 @@
+id: quantum/collapse-spontaneous-radiation
+title: Spontaneous radiation from matter, as a test of gravity-related collapse of the wave function (Gran Sasso germanium detector)
+question: >
+  A block of ordinary matter sits in a shielded germanium detector deep underground for 62 days.  Between 1000
+  and 3800 keV, how many counts does radiation emitted spontaneously by the matter itself add to those of the
+  known radioactivity?
+observable: matter.spontaneous_radiation
+inputs:
+  sensitivity_m3: "response of the set-up, m^3: an emission rate per unit angular frequency of (2/3) G e^2 N^2 N_atoms / (pi^(3/2) eps0 c^3 L^3 omega) from every component (N the atomic number, N_atoms the number of atoms) gives sensitivity / L^3 counts in the window, after detection efficiencies and the acquisition time"
+  nuclear_position_spread_m: "root-mean-square displacement of a nucleus from its lattice site in the germanium crystal at the detector's temperature (liquid nitrogen), from the measured Debye-Waller factor, m"
+  window_low_kev: lower edge of the energy window, keV
+  window_high_kev: upper edge of the energy window, keV
+  acquisition_days: duration of data taking, days
+  detector_material: the crystal ("germanium")
+outputs:
+  signal_counts:
+    unit: counts
+    meaning: expected number of counts in the window from radiation emitted spontaneously by the matter of the set-up, over and above the simulated background of known radioactivity; zero if the theory has no such emission
+    prior: {kind: uniform, lo: 0.0, hi: 1000000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The published result is a one-sided limit: fewer than 109 signal counts at 95%.  We score a Gaussian centred
+    on zero with sigma = 109/1.645 = 66 counts.  The Gaussian is ours, so the verdict is a band in chi-squared
+    per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  One case, one number.
+probes:
+  jitter: {inputs: [sensitivity_m3, nuclear_position_spread_m], rel: 0.001, cases: 1}
+selected_for: [status-quo, quantum-mechanics, diosi-penrose-collapse]
+data:
+  - path: data/collapse-underground/donadi2020.yaml
+    sha256: e30f6910ba9966bb5accbe39e4b66cc7c1837cfb671b2545929560b566275f55
+    source: "typed from arXiv:2111.13490 (pages in the file); the PDF is ~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/test__2111.13490.pdf"
+    cite: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, Underground test of gravity-related wave function collapse, arXiv:2111.13490"
+theory_laden:
+  - "The sensitivity is published for one spectral shape.  The coefficient a folds the detection efficiencies
+    of every component, the acquisition time and the numbers of atoms into the count expected for an emission
+    rate proportional to N^2 / omega per atom (the authors' Eq. 4, protons of a nucleus radiating coherently,
+    electrons neglected).  A theory whose spontaneous emission has another spectrum or another dependence on
+    the atomic number cannot use it and should abstain; the efficiencies themselves are in a figure of the
+    Supplementary Information and are not tabulated."
+  - "The background is a simulation.  The 506 background counts come from a GEANT4 model of the set-up fed with
+    the measured activities of its materials.  It explains 88% of the 576 measured counts; the authors
+    attribute what is missing to residual cosmic rays and bremsstrahlung from lead-210 that the model does not
+    fully account for (p.12), give the simulation no uncertainty, and quote a one-sided limit.  Read two-sided,
+    576 against 508 would be an excess of 2.8 Poisson standard deviations."
+  - "Error model (ours).  The authors' posterior for the expected total count is a gamma distribution with 576
+    observed counts, whose 95% point is 617; minus the expected background of 508 this is 109 signal counts.
+    We score a Gaussian centred on zero whose one-sided 95% point is 109 (sigma = 66.3).  Zero emission is then
+    at the centre by construction, and a theory that predicts about 70 counts (the unexplained excess) would
+    sit at 1.1 sigma: the eval cannot see an effect of that size and does not claim to."
+  - "The nuclear position spread is a measured property of the crystal (the Debye-Waller factor B = 0.20 A^2,
+    <u^2> = B / 8 pi^2), given as an input so that a theory whose emission depends on how sharply the mass of
+    a nucleus is localised has what it needs.  That the relevant length is this one is Penrose's proposal, not
+    an assumption of the eval: a theory with another length ignores the input."
+  - "No signal of this kind exists in quantum mechanics, so the null has no symmetry-breaking handle; the eval
+    asks three off-grid questions (other sensitivities and spreads) instead."
+status_quo_note: >
+  In quantum mechanics a stationary state of matter does not radiate: zero.  The parameter-free
+  Diosi-Penrose model with Penrose's length gives a / R0^3 = 1.8e-29 / (0.0503e-10)^3, about 140,000 counts.
+  The eval was added knowing both answers.
+era: modern
+era_note: "collapse models date from the 1980s (Diosi 1987, Penrose 1996); the dedicated underground test is of 2020"

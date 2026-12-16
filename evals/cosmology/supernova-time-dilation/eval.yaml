@@ -1,0 +1,55 @@
+id: cosmology/supernova-time-dilation
+title: Stretching of supernova light curves with redshift (DES 5-year sample, 1504 type Ia supernovae)
+question: >
+  A type Ia supernova brightens and fades in about seventy days as measured where it explodes.  Seen at
+  redshift z, by what factor is that duration longer in the observer's clock?
+observable: cosmo.time_dilation
+inputs:
+  z: redshift of the source (array)
+outputs:
+  duration_ratio:
+    unit: "1"
+    meaning: observed duration of an event at redshift z divided by its duration in the rest frame of the source
+    prior: {kind: uniform, lo: 0.0, hi: 4.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One case, one number: the published fit (1 + z)^b evaluated at z = 0.5, with the statistical and systematic
+    errors of b added in quadrature (0.0112) and propagated.  Published errors, so the verdict is by p-value.
+probes:
+  jitter: {inputs: [z], rel: 0.001, cases: 1}
+selected_for: [tired-light, status-quo, lambda-cdm, milne, eds, rh-ct, w0wa-cdm]
+data:
+  - path: data/des-time-dilation/white2024.yaml
+    sha256: 3c4139c6332ad079dad5026b47ab95c91a1efabe87caab4bd32d2f147e0b69d4
+    source: "typed from arXiv:2406.05050 (pages in the file); the PDF is ~/Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__2406.05050.pdf"
+    cite: "R. M. T. White et al. (DES Collaboration), The Dark Energy Survey Supernova Program: slow supernovae show cosmological time dilation out to z ~ 1, arXiv:2406.05050"
+theory_laden:
+  - "What is published is one number, the exponent b of a power law (1 + z)^b fitted to 1504 light-curve widths
+    between z = 0.1 and 1.2.  The widths themselves are not tabulated in the paper.  The eval asks for the
+    stretch at z = 0.5, above which 'over half' of the sample lies (p.2), and scores it against 1.5^b.  For an
+    answer of the form (1 + z)^b' with b' near b the chi-squared is ((b' - b)/sigma_b)^2 whatever redshift is
+    asked (the error is propagated linearly); a theory
+    whose stretch is not a power law of (1 + z) is tested at the middle of the sample only."
+  - "The widths are measured against a reference light curve built from the same survey's supernovae after
+    dividing their time axes by (1 + z).  The authors call this 'an element of circularity' and repeat the
+    analysis without that division, finding b = 1 again rather than b = 0 (Sec. 4.3).  A first method that
+    assumes nothing (the b that minimises the scatter of stacked fluxes) gives b close to 1 with no quoted error."
+  - "Supernovae are compared at equal rest-frame wavelength (a supernova at higher z in a redder band), because
+    light curves are wider in the red.  Rest-frame wavelength is observed wavelength over (1 + z) in every
+    theory in which the redshift is a uniform frequency shift; a theory in which it is not contests the matching."
+  - "Intrinsic evolution.  If distant supernovae were intrinsically slower or faster the exponent would absorb it.
+    The authors bound a drift of the stretch distribution with redshift at sigma_b = 0.01 (Appendix A), which is
+    the systematic error used here; they call it a likely upper bound.  They quote 0.015 for the linear sum
+    (p.9); in quadrature it is 0.0112.  A static theory would need an evolution that mimics (1 + z) exactly,
+    at every rest wavelength."
+  - "The redshifts are spectroscopic redshifts of the host galaxies; the classification as type Ia is
+    photometric for most of the sample (DES-SN5YR), with a light-curve model that itself assumes time dilation.
+    A misclassified population with other time scales would add scatter, not a power law."
+status_quo_note: >
+  In any Robertson-Walker metric two signals emitted dt apart arrive (1 + z) dt apart, because the redshift and
+  the stretching of intervals are the same ratio of scale factors: duration_ratio = 1 + z, with no parameter.
+  Tired light in a static space gives 1.  The eval was added knowing both answers.
+era: modern
+era_note: "the test of whether the redshift is an expansion dates from Wilson 1939; it became a measurement with supernovae in the 1990s"

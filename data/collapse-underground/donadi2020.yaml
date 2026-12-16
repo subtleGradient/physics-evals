@@ -1,0 +1,24 @@
+# Numbers typed from Donadi, Piscicchia, Curceanu, Diosi, Laubenstein and Bassi, "Underground test of gravity-related
+# wave function collapse", arXiv:2111.13490 (the PDF holds the article and its Supplementary Information).
+# Each entry: value, digits (as printed), printed (the string as pdftotext -layout gives it, whitespace collapsed),
+# page (of the PDF file).  check_typed_numbers.py looks for each printed string on its page.  Nothing here was typed
+# from memory.
+root: 01b_arxiv-outsider-toes/diosi-penrose-collapse
+
+donadi2020:
+  pdf: test__2111.13490.pdf
+  cite: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, arXiv:2111.13490 (Nature Physics 17, 74 (2021): journal reference from memory, unchecked; the PDF is the arXiv version)"
+  what: counts of a shielded high-purity germanium detector at Gran Sasso in the window 1000-3800 keV, against a simulation of the known radioactive background
+  numbers:
+    measured_counts: {value: 576, digits: "576", printed: "to be compared with the measured number zc = 576 events", page: 13}
+    simulated_background_counts: {value: 506, digits: "506", printed: "is zb = 506 events", page: 13}
+    expected_background: {value: 508, digits: "508", printed: "= Λs + Λb = + 508. (35)", page: 38, note: "the expected total count is a/R0^3 + 508 in the authors' Poisson bookkeeping (z_b + 2)"}
+    total_upper_limit_95: {value: 617, digits: "617", printed: "which yields Λc < Λ̄c = 617. Since R0", page: 39, note: "95% upper limit on the expected total count, from the gamma posterior of a Poisson mean with 576 counts observed"}
+    sensitivity_a_m3: {value: 1.8e-29, digits: "1.8", printed: "a ∼ 1.8 × 10−29 m3", page: 15, note: "signal counts = a / R0^3 for the emission rate of Eq. (4), after efficiencies and acquisition time"}
+    r0_lower_limit_m: {value: 0.54e-10, digits: "0.54", printed: "R0 > 0.54 × 10−10 m (6) with probability 0.95", page: 15, note: "the paper's result; not an input, used as a check of the build"}
+    debye_waller_b_angstrom2: {value: 0.20, digits: "0.20", printed: "where B = 0.20", page_context: "B = 0.20 A^2 is the Debye-Waller factor for the Germanium crystal, cooled down at the liquid Nitrogen temperature", page: 17, note: "mean square displacement of a nucleus <u^2> = B / (8 pi^2); the authors' source is Gao and Peng 1999 (their ref. 45)"}
+    r0_penrose_m: {value: 0.05e-10, digits: "0.05", printed: "One obtains R0 = 0.05 × 10−10 m, which is more than one order of mag-", page: 17, note: "the paper's evaluation of sqrt(<u^2>); not an input, used as a check of the build"}
+    window_low_kev: {value: 1000, digits: "1000", printed: "agree to 88% in the energy range ∆E = (1000 ÷ 3800) keV", page: 12}
+    window_high_kev: {value: 3800, digits: "3800", printed: "agree to 88% in the energy range ∆E = (1000 ÷ 3800) keV", page: 12}
+    acquisition_days: {value: 62, digits: "62", printed: "corresponding to a data taking period of about 62 days (August 2014 and August 2015)", page: 12, note: "'about'"}
+    background_agreement: {value: 0.88, digits: "88", printed: "agree to 88% in the energy range", page: 12, note: "506/576; the simulated background explains 88% of the counts"}
