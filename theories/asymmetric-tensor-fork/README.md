@@ -67,7 +67,7 @@ reviewer's ruling and flagged. The record is [STRESS_TEST.md](STRESS_TEST.md).
 
 | subject | the ledger, before the run | outcome (run with probes) | whose physics |
 |---|---|---|---|
-| Bell tests (CHSH; human choices; NIST; Munich) | a local deterministic medium obeys \|S\| ≤ 2; expected FAIL | FAIL at 29.8σ (bell-chsh), 65.3σ (human choices), 5.4σ (NIST, both reductions); TENSION 4.1σ (Munich raw, not counted) | the fork's inference from K1, against the author's stated view; the cells are identical to `local-hidden-variables` |
+| Bell tests (CHSH; human choices; NIST; Munich; Innsbruck raw) | a local deterministic medium obeys \|S\| ≤ 2; expected FAIL | FAIL at 29.8σ (bell-chsh), 65.3σ (human choices), 5.4σ (NIST, both reductions); TENSION 4.1σ (Munich raw, not counted); Innsbruck raw time tags: see the table below | the fork's inference from K1, against the author's stated view; the cells are identical to `local-hidden-variables` |
 | GHZ, four photons | the local range and Mermin's bound; expected FAIL | FAIL at 101σ | as above |
 | Leggett's inequality | the medium is inside Leggett's class; expected FAIL | TENSION at 3.2σ (not counted) | identical to `leggett-nonlocal-realism` |
 | Stern–Gerlach | three beams, the outer ones at 2.0012 μ_B; expected FAIL | FAIL at 10.7σ (measured: two beams at one magneton) | the fork's own counting (K6 with K7) |
@@ -99,7 +99,7 @@ surface-brightness exponent above 4) does worse than the status quo on both publ
 
 ### The count, split by whose physics
 
-Last run with probes (2026-12-15, 20:38 PST), counted evals only; the set of counted evals was still being
+Last run with probes (2026-12-15, 20:49 PST), counted evals only; the set of counted evals was still being
 changed by other contributors during the session, so the totals are those of that minute.
 
 | | count |
@@ -184,13 +184,13 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | cosmology/pantheonplus (not counted) | PASS m 97% (0.0σ) | own code | in-sample |
 | cosmology/sdss-eboss-bao (not counted) | TENSION m 91% (3.5σ) | own code, identical to rh-ct, tired-light |  |
 | cosmology/shoes-distance-ladder | PASS 96% (1.2σ) | own code | in-sample |
-| cosmology/supernova-time-dilation | PASS 94% (0.2σ) | own code, identical to status-quo |  |
+| cosmology/supernova-time-dilation | PASS 94% (0.2σ) | own code, identical to status-quo, rh-ct, general-relativity |  |
 | cosmology/tolman-surface-brightness (not counted) | FAIL -13% (83.8σ) | own code | implied |
 | cosmology/union3-nodes (not counted) | TENSION m 97% (3.5σ) | own code |  |
 | dynamics/binary-pulsar-orbital-decay | PASS 99% (0.7σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/double-pulsar-post-keplerian | PASS 100% (0.1σ) | borrowed from status-quo | borrows:status-quo |
 | dynamics/g-dot | PASS 100% (0.2σ) | borrowed from status-quo | insensitive, borrows:status-quo |
-| dynamics/graviton-mass-bound (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive, implied |
+| dynamics/graviton-mass-bound (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
 | dynamics/gw170817-shapiro-delay (not counted) | PASS 99% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
 | dynamics/gw170817-speed | PASS 100% (1.1σ) | own code, identical to status-quo, general-relativity | insensitive |
 | dynamics/llr-nordtvedt | PASS 100% (1.0σ) | borrowed from status-quo | borrows:status-quo |
@@ -219,7 +219,7 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | gravity/cassini-shapiro-delay | PASS 100% (0.7σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/gravitational-redshift | PASS 100% (0.3σ) | own code, identical to status-quo, general-relativity |  |
 | gravity/gyroscope-precession | PASS 100% (0.0σ) | borrowed from status-quo | implied, borrows:status-quo |
-| gravity/inverse-square-short-range (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive, implied |
+| gravity/inverse-square-short-range (not counted) | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | insensitive, implied |
 | gravity/mercury-perihelion | PASS 100% (0.1σ) | own code, identical to status-quo, general-relativity | implied |
 | gravity/solar-light-deflection | PASS 100% (0.8σ) | own code, identical to status-quo, general-relativity |  |
 | lorentz/electron-isotropy | PASS 100% (0.0σ) | borrowed from status-quo | borrows:status-quo |
@@ -228,11 +228,12 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | lorentz/light-speed-isotropy | PASS 100% (0.5σ) | own code, identical to status-quo, general-relativity | asserted-null |
 | lorentz/time-dilation-ives-stilwell | PASS 100% (0.6σ) | own code, identical to status-quo, general-relativity |  |
 | lorentz/vacuum-dispersion-grb | PASS 100% (0.4σ) | own code, identical to status-quo, general-relativity | insensitive |
-| lorentz/vacuum-dispersion-lhaaso | PASS 100% (0.0σ) | own code, identical to status-quo | insensitive |
+| lorentz/vacuum-dispersion-lhaaso | PASS 100% (0.0σ) | own code, identical to status-quo, general-relativity | insensitive |
 | particle/electron-anomaly | FAIL 33% (3e+06σ) | own code |  |
 | particle/muon-anomaly | FAIL 39% (3e+04σ) | own code | insensitive |
 | quantum/bell-chsh | FAIL 45% (29.8σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-human-choices | FAIL 10% (65.3σ) | own code, identical to local-hidden-variables | insensitive, implied |
+| quantum/bell-innsbruck-raw (not counted) | FAIL 4% (32.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-munich-raw (not counted) | TENSION 69% (4.1σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-nist-published (not counted) | FAIL m 50% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
 | quantum/bell-nist-raw (not counted) | FAIL m 81% (5.4σ) | own code, identical to local-hidden-variables | insensitive, implied |
@@ -240,6 +241,7 @@ listed is out of scope, with the reason in [modules/out_of_scope.py](modules/out
 | quantum/delayed-choice (not counted) | PASS 100% (0.5σ) | own code, identical to status-quo, quantum-theory | insensitive, implied |
 | quantum/double-slit-electrons (not counted) | TENSION 76% (1.8σ) | own code, identical to status-quo | implied |
 | quantum/ghz-mermin | FAIL -18% (101.3σ) | own code, identical to local-hidden-variables | implied |
+| quantum/hom-quantum-dot (not counted) | FAIL 47% (173.4σ) | own code | implied |
 | quantum/leggett-inequality (not counted) | TENSION m 71% (3.2σ) | own code, identical to leggett-nonlocal-realism | implied |
 | quantum/molecule-diffraction (not counted) | PASS 96% (0.8σ) | own code, identical to status-quo | implied |
 | quantum/stern-gerlach | FAIL 34% (7.9σ) | own code | implied |

@@ -6,7 +6,7 @@ so that it can be checked and repeated on another theory. It is a record, not a 
 lead's own fork of a collaborator's model, by a context with a conflict of interest (it would like the fork to
 do well), under a reviewer who had none.
 
-## The protocol in ten steps
+## The protocol in eleven steps
 
 1. **Freeze the author's statements.** The collaborator's model as he wrote it is a separate row
    (`theories/asymmetric-tensor`), pinned to a commit of his manuscripts, and is not edited. Repairs go in a fork
@@ -37,6 +37,10 @@ do well), under a reviewer who had none.
    the reason, what would only be another theory's result typed in.
 10. **Report the failures with the same prominence as the passes**, and write down what it would take to do
     better and which theorems stand in the way (ROADMAP.md).
+11. **Keep the ledger open, because the board moves.** Before each report, list the evals the row has never seen.
+    Each gets an addendum written before it is opened, or a refusal with a reason. A refusal is not available
+    where the eval tests a law the row uses elsewhere. (Four addenda were needed in the ninety minutes after the
+    first code; two of them were forced by reviewers who had noticed the silence.)
 
 ## What happened, in order (times from git, PST)
 
@@ -56,8 +60,8 @@ do well), under a reviewer who had none.
 | 20:08 | — | The reviewer (L9): abstain; do not answer the opposite of what the author prints. Done. |
 | 20:16 | f0a4a8f | Two reviewers (audit-3, seconded by audit-4 as "the most important open item"): the fork is silent on the two nearby tests of its own galaxy law. Ledger addendum 2 with the reading of F1, before opening or running either eval. |
 | 20:20 | 32829f0 | Both answered with mond's library and the fork's a0: FAIL 8.4σ (solar-system quadrupole, counted) and FAIL (wide binaries). |
-| 20:39 | 225269e | Ledger addendum 4 before opening the two-photon interference eval, which had just appeared. Then the run: FAIL. |
 | 20:31 | bc1f22b | Ledger addendum 3 before opening the Tolman eval, which had just appeared: the fork's two distances give an exponent above 4. Then the run: FAIL, worse than the status quo. |
+| 20:39 | 225269e | Ledger addendum 4 before opening the two-photon interference eval, which had just appeared. Then the run: FAIL. |
 
 ## What the reviewer found, and what was done
 
@@ -184,3 +188,4 @@ and nothing else on the row.
 7. Mark every cell: own inference, author's statement, another theory's physics, borrowed code.
 8. A change after seeing data needs someone else's ruling, a flag, and no credit.
 9. Publish the failures next to the passes, and the theorems that fence the repairs.
+10. When new tests appear, answer them by an addendum written first; never stay silent on a test of a law you use.
