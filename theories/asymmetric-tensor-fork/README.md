@@ -684,6 +684,7 @@ row would take is in [docs/GAPS.md](docs/GAPS.md).
 | dynamics/gw-graviton-mass, electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 | PASS | twins by kept or printed statements: waves at c whatever the frequency; R_K = Z₀/(2α); \|Q_p + Q_e\| = 0 |
 | lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | out of scope | needs the author: whether α stays fixed while the medium changes with epoch, and whether matter at rest radiates, are not stated (first answered from silence; withdrawn) |
 | cosmology/tolman-uv-surface-brightness (not counted) | out of scope | needs the size evolution of disc galaxies |
+| quantum/bell-spins-delft-2015 (not counted) | PASS (1.3σ) | the same local linear correlation that fails the three counted Bell tests; this experiment's 245 trials do not exclude it by much. Not a success of the model |
 | cross/big-g-matter-wave, cosmology/cmb-spectrum-firas, cross/primordial-helium, particle/proton-decay-superkamiokande | out of scope | no wave equation for the atom; no thermal history; no rule or rate for reconnections that would change the number of baryons |
 | electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: nothing is printed about photoemission from a metal or scattering by a free electron (needs the author) |
 | electromagnetism/gyromagnetic-barnett-1915, stern-gerlach-1922, cathode-rays-thomson-1897 | — | out of scope: the electron's moment is asserted, its angular momentum and the atom's shells are not; m_e and e are inputs |

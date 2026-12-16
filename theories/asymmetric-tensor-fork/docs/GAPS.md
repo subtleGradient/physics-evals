@@ -175,6 +175,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | eval | state | class | what it would take |
 |---|---|---|---|
 | quantum/bell-atoms-munich-2016 | **own FAIL** 5.7σ; the linear (Bell 1964) correlation; identical to local-hidden-variables | **D** | The manuscripts claim the quantum correlations from "a continuous loop" with contextual boundaries (P L2267, roadmap section) and print no formula that yields a number. The medium's signals travel at c or slower, so with free settings at space-like separation the model is local and bound by S ≤ 2. Passing needs quantum mechanics' non-separable state, or an influence faster than light (the model forbids it), or settings that are not free. |
+| quantum/bell-spins-delft-2015 (new on 15 December, not counted) | own PASS at 1.3σ: the same linear local correlation | — | Not a success of the model: this first loophole-free test had 245 trials and does not by itself exclude the local bound by much; the same answer fails the three counted Bell tests at 5.7σ, 63σ and 36σ. |
 | quantum/bell-photons-innsbruck-1998 | **own FAIL** 63σ | **D** | The same. (This experiment leaves the detection loophole open; a local model that lets detection depend on the hidden orientation could fit it. The manuscripts give no such rule, and the two later experiments close that loophole.) |
 | quantum/bell-photons-nist-2015 | **own FAIL** 36σ (R ≈ 0.6; any local model has R ≤ 1) | **D** | The same. |
 
