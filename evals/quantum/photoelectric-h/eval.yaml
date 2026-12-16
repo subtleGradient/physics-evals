@@ -11,7 +11,6 @@ inputs:
   frequency_low_hz: the lower frequency of the light, Hz
   frequency_high_hz: the higher frequency of the light, Hz
   irradiance_w_m2: power of the light per unit area of the surface, W/m^2, the same at both frequencies (a nominal value stipulated by the eval)
-  measurement: which measurement is being asked about (a label; it carries no physics and only tells repeated measurements of the same pair of lines apart)
 outputs:
   stopping_potential_difference_v:
     unit: V
@@ -38,7 +37,7 @@ data:
 theory_laden:
   - "The published numbers are slopes of a straight line of stopping potential against frequency, not potential
     differences.  Each target is the printed slope times the frequency span over which it was measured (the two
-    extreme lines for Millikan's Fig. 5; the named line and 5461 A for each row of his Table II; the red and the
+    extreme lines for Millikan's Fig. 5; the named line and 5461 A for each pair of lines of his Table II; the red and the
     violet LED for the photomultiplier).  That the relation is a straight line is the authors' reading of their
     points; a theory with a curved relation is tested on the chord."
   - "Irradiance is stipulated, not measured: 1 W/m^2 at both frequencies.  No source prints one.  Millikan reports
@@ -48,11 +47,22 @@ theory_laden:
     and with the wrong sign, so the verdict does not hang on the stipulation."
   - "Errors.  Fig. 5: Millikan's 'maximum uncertainty in the slope', 1 in 200, is taken as one standard deviation
     (stricter than he meant).  Table II: he says the uncertainties of the rows 'range from 1 per cent to 4 per cent'
-    without giving each; every row gets 4 per cent, the upper end, which makes the nine rows weak.  Photomultiplier:
+    without giving each; every row gets 4 per cent, the upper end, which makes the nine rows weak.  Rows that use
+    the same pair of lines are combined (next entry).  Photomultiplier:
     the fit error as printed (16 per cent); the authors say their error bars are overestimated."
   - "Table II is nine measurements on the same sodium surface as Fig. 5, on other days, each a pair of lines.
-    Four rows use the same pair (3126 and 5461 A).  They are kept as nine cases because they are printed as nine
-    measurements; their errors are taken as independent."
+    They use four pairs: 3126 A four times, 3650 A twice, 4047 A twice and 2535 A once, each against 5461 A.
+    One pair of lines is one question and one case: its target is the weighted mean of the rows of that pair
+    (each row with its 4 per cent, taken as independent), and the error of the mean would be multiplied by
+    sqrt(chi2/dof) if the rows of a pair scattered more than 4 per cent allows.  None does (chi2 0.66 for 3,
+    0.01 for 1, 0.99 for 1), so the errors are 4 per cent over the square root of the number of rows: 2.0,
+    2.8, 2.8 and 4.0 per cent.  The means are ours; the rows are Millikan's.  Until the review of session 3
+    the rows were nine cases told apart by a label input, which counted the pair 3126/5461 four times."
+  - "Fig. 5 spans 5461 to 3125 A, as printed, and Table II's most frequent pair is 5461 to 3126 A: nearly the
+    same two frequencies.  They stay two cases because they are two kinds of measurement, printed separately
+    (a line through five points on one day; the mean of four two-point chords on other days), and the inputs
+    differ as printed.  A reader should not take them as two independent tests of one surface: Fig. 5 carries
+    the weight, with an error four times smaller."
   - "Frequencies are c over the printed wave-lengths in air; the refractive index of air (3 parts in 10^4) is
     neglected, against errors of 5 parts in 10^3 or more."
   - "The stopping potential is read from the foot of a current-voltage curve; contact potentials shift all
