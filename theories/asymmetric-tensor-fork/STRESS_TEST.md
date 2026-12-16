@@ -4,7 +4,23 @@ Claude (context fork2), 2026-12-15. The owner asked that this session "demonstra
 be rigorously stress tested and validated". This page shows what was done to one row, in order, with the commits,
 so that it can be checked and repeated on another theory. It is a record, not a claim: the test was run on the
 lead's own fork of a collaborator's model, by a context with a conflict of interest (it would like the fork to
-do well), under a reviewer who had none.
+do well), under reviewers who had none. **Four of the reviewers' findings came from the fork doing what its brief
+asked**: to fill the new packs (fourteen textbook cells typed in), to replace borrowed modules by its own
+calculation (retyping published results), and to take the failures (a failure manufactured against the author's
+printed number; a gyromagnetic factor first moved toward the known answer). The pressure was in the instruction,
+and a predictions-first ledger did not protect against it. The reviewers did.
+
+## What this test does not show
+
+- It is not blind. Every famous outcome was known to me; "predictions first" here fixes the derivation and the
+  reading before the scoring, not before the experiment.
+- One reviewer, two hours. He read the ledger and the modules, not every line of the README.
+- The fork's inferences (Bell, Stern–Gerlach, g′) are mine. The author may reject them; his own row says nothing
+  on these evals and is out of scope there. A failure of the fork on an "implied" cell is a failure of my reading
+  until he confirms it.
+- The kept postulates were chosen by me. A different choice of what is core (for instance, taking the author's
+  contextual argument as a postulate of non-locality) gives a different fork; it would pass the Bell evals by
+  assertion and would then owe a number.
 
 ## The protocol in eleven steps
 
@@ -164,18 +180,6 @@ target, and in conflict with his own expansion law); the coefficient of the medi
 (ROADMAP, step E5: not yet extracted); a gyromagnetic factor and a charge quantum from a defect solution (no
 solution exists). A reader who wants to know whether the model has predicted anything should watch those five
 and nothing else on the row.
-
-## What this test does not show
-
-- It is not blind. Every famous outcome was known to me; "predictions first" here fixes the derivation and the
-  reading before the scoring, not before the experiment.
-- One reviewer, two hours. He read the ledger and the modules, not every line of the README.
-- The fork's inferences (Bell, Stern–Gerlach, g′) are mine. The author may reject them; his own row says nothing
-  on these evals and is out of scope there. A failure of the fork on an "implied" cell is a failure of my reading
-  until he confirms it.
-- The kept postulates were chosen by me. A different choice of what is core (for instance, taking the author's
-  contextual argument as a postulate of non-locality) gives a different fork; it would pass the Bell evals by
-  assertion and would then owe a number.
 
 ## A checklist for the next theory
 

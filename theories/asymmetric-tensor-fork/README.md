@@ -458,14 +458,17 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 One number fitted to supernovae by the author, K = R_h0 = 4200.4 Mpc, fixes a0 = c²/(2πK) = 1.10 × 10⁻¹⁰ m/s².
 With F1 that number, and nothing fitted to any galaxy, gives the SPARC rotation curves, the radial acceleration
 relation and the Tully–Fisher relation at the level at which `mond` gives them with an a0 fitted to the
-galaxies (1.1 × 10⁻¹⁰). On weak lensing, where the lenses are at redshift 0.2 and the model's a0 is lower by
-1/(1+z), the shape holds and the zero point is worse than `mond`'s in every reduction (see below). That link between the cosmological and the galactic scale is
-the model's strongest card and the fork keeps it whole. Two caveats, both declared: the factor 1/(2π) is
-asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed
-by data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10
-bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so. What the fork adds over
-`mond` on the board is therefore one thing: a0 is not a free number. What it adds off the board, the fall of a0
-with redshift, fails (PR-002, below).
+galaxies (1.1 × 10⁻¹⁰). That link between the cosmological and the galactic scale is the one thing the fork has
+that `mond` has not: a0 is not a free number. It is the model's strongest card, and it has to be read together
+with where the same law fails. On weak lensing, where the lenses are at redshift 0.2 and the model's a0 is lower
+by 1/(1+z), the shape holds and the zero point is worse than `mond`'s in every reduction (see below). The fall of
+a0 with redshift fails where it was registered (PR-002, below). **And since session 3: near home, where the
+Galaxy's field is of the order of a0, the same law with the same a0 predicts a quadrupole in the Sun's field ten
+times the Cassini value (FAIL, 8.4σ) and a boost in wide binaries that one published analysis excludes at 16σ**
+(`mond` fails both in the same way). Two caveats on the card itself, both declared: the factor 1/(2π) is
+asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed by
+data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10 bits,
+in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so.
 
 ## What fails, and what is not resolved
 
