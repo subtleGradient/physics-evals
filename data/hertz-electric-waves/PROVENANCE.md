@@ -18,7 +18,7 @@ How to re-read: `sed -n '7084,7117p' <file>`. The OCR prints the square-root sig
 which is also what the arithmetic of the passage requires, and has not been compared with the page image. The OCR writes decimal points as hyphens or apostrophes ("7-5 metres",
 "4'7 metres", "1-4 hundred-millionths") and doubles every space. The typing was checked against the OCR text by the context that typed it. The independent reviewer (audit-evals-a)
 re-read the numbers in the OCR text and, for conclusions 3-4 and the bounds, on the page image (PDF page 145);
-the Introduction's quotations have been compared with the OCR text only.
+the Introduction's quotations have been compared with the OCR text only (`review/typed_numbers_checked_3.md`, rows 40-41).
 
 The table of interference signs that precedes the conclusions (OCR lines 6880-7075) is a grid of +, 0 and - marks that the OCR
 has scrambled into one symbol per line; it is not used.

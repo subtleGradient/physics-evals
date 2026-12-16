@@ -63,9 +63,15 @@ In order of what each would change.
 - **Pendulum lengths by latitude** (Principia, Book III, Prop. XX). The observers disagree by as much as the
   effect, and the rival predictions differ by less.
 - **Galileo, Two New Sciences.** Prose, no table of times.
-- **Ohm, Faraday's electrolysis, Edison's lamps.** Faraday's *Experimental Researches* has electrochemical
-  equivalents (Series VII) that could be an eval (mass deposited per unit of electricity against chemical
-  equivalent); not reached. No table of Ohm's or of lamp measurements was found.
+- **Faraday's law of electrolysis** (*Experimental Researches*, Series VII, 1834, arts. 789-799 and 864-866, in the
+  uploads). The numbers are there: electrochemical equivalents of tin 57.9 (one experiment) and 58.53 (mean of
+  four) against a chemical 58; of lead 100.85 (mean of three, chloride) and 101.29 (borate) against 103.5, with
+  93.17 from the oxide, which Faraday rejects; of zinc 32.31 against 32.5. Not built: the only internal evidence of
+  the error is two pairs of determinations that agree to about 1 %, while lead is 2.5 % low for a cause Faraday
+  names (gas dissolved in the voltameter). An error model from the pairs fails the law; one wide enough to pass it
+  would be chosen knowing the answer. It is the black-body problem again, and it would rank no rival with a number.
+  With an independent error budget for the volta-electrometer it would be a good eval of the atomicity of charge.
+- **Ohm, Edison's lamps.** No table of Ohm's measurements or of lamp measurements was found in the three folders.
 - **Thermionic emission and the three-halves power law** (Thomson 1906, van der Bijl 1920). Fitted constants,
   computed tables and figures; no measured table.
 - **Transistor, integrated-circuit and ENIAC documents.** Figures and specifications, no measured physics.
@@ -114,9 +120,9 @@ In order of what each would change.
 ## What is honest to claim and what is not
 
 - Honest: the board now has measurements from 1726 to 1912, nine evals of which six are counted, and seven
-  historical rivals that fail where history says they failed. The typed numbers were re-read by the reviewer for
-  the Principia, Planck and Hertz files; the Cavendish, Maxwell, Newton-Opticks and Lodge files were typed last
-  and had not been re-read by a second person when this was written.
+  historical rivals that fail where history says they failed. Every typed number was re-read in its source by the independent
+  reviewer (review/typed_numbers_checked_3.md); the quotations from Hertz's Introduction were compared with the OCR
+  text only, not with the page image.
 - Honest: every error model in these evals is ours. The sources print errors in one case only (Hertz's bounds).
   Each rule was written down before the theories were run, except the black-body peak, which was widened on
   review after one run; that eval is not counted and its README gives both verdicts.

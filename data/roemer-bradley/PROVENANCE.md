@@ -11,4 +11,5 @@ Sources, both under `Uploads/19_gutenberg-history-of-physics-books/`:
 
 Neither is the original measurement: Roemer's and Bradley's own papers are not in these folders. Newton reports the light-time
 as a range of whole minutes; Lodge reports the aberration to the nearest second in a popular lecture. Nothing was typed from
-memory. The typing was checked against the text files by the context that typed it; **a second reader has not yet checked it**.
+memory. The typing was checked against the text files by the context that typed it; it was then re-read in the text files by the
+independent reviewer (audit-evals-a): all match (`review/typed_numbers_checked_3.md`, row 50).

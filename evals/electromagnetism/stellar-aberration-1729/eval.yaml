@@ -19,12 +19,12 @@ scoring:
   note: >
     One number.  The error is ours (the range of the light-time carried to the answer, and the rounding of the
     printed angle; see theory_laden), so the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.
-selected_for: []
+selected_for: [fresnel-ether-drag]
 known_when_added: >
   That the ratio of the Earth's speed to the speed of light gives 20 seconds of arc was known, as for every classic
-  measurement, and so was the failure of an ether carried along by the Earth.  No row other than the status quo was
-  known to pass; rows of other helpers that contain an ether at rest (ether-rigid, fresnel-ether-drag) are expected to
-  give the same answer as the status quo if their owners add it.
+  measurement, and so was the failure of an ether carried along by the Earth.  The row fresnel-ether-drag (an ether at rest,
+  added by another helper) gives the same first-order answer as the status quo; its pass was known and it is named under
+  selected_for.  The failure of an ether carried along with the Earth (row hertz-electrodynamics) was known too.
 probes:
   jitter: {inputs: [light_time_sun_to_earth_s, orbital_period_s], rel: 0.01, cases: 1}
 data:

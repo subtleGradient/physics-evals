@@ -17,4 +17,5 @@ Sources on this machine, both under `Uploads/21_archive-org-history-of-physics-c
 | "one in 72000" (not used) | Cavendish volume, Introduction, PDF p. 55, OCR line 2970 | OCR text; conflicts with the 1/21600 of the Treatise and is recorded, not used |
 
 Nothing was typed from memory. The two fractions were read on the page images by the context that typed them;
-**a second reader has not yet checked them**.
+they were then re-read on the same page images by the independent reviewer (audit-evals-a): both match
+(`review/typed_numbers_checked_3.md`, rows 45-46).

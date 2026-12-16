@@ -18,7 +18,8 @@ How to re-read: the tables are HTML tables, one cell per line; mixed fractions a
 `data-tex` attribute (`5\tfrac{2}{3}`). `sed -n '20154,20206p' <file> | sed 's/<[^>]*>//g'` shows the Jupiter table.
 Decimal commas of the original ("5,52") are typed as points. `python3 data/principia/check_typed_numbers.py` looks for every
 typed number in the stated line range of the source (it needs the upload) and was run by the context that typed them;
-**a second reader has not yet checked them**, as docs/PROCESS.md requires.
+they were then re-read in the source by the independent reviewer (audit-evals-a): all match
+(`review/typed_numbers_checked_3.md`, rows 17-26).
 
 Known oddities of the source, left as printed: Proposition IV says "the mean distance of 60 diameters" where the sense and the
 Latin are semi-diameters; the rows "From the periodic times" are Newton's computed values and are kept in the files but never scored;

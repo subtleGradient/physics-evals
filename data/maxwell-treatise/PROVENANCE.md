@@ -14,4 +14,5 @@ J. C. Maxwell, *A Treatise on Electricity and Magnetism*, second edition (Oxford
 
 The same comparison, with slightly different numbers (Fizeau 314,858,000; Foucault 298,000,000), is in Maxwell's paper of 1865
 (`1865_Maxwell_dynamical-theory_PhilTrans_ocr.txt`, lines 2742-2757); the eval uses the later table. Nothing was typed from
-memory. The table was read on the page image by the context that typed it; **a second reader has not yet checked it**.
+memory. The table was read on the page image by the context that typed it; it was then re-read on the page image by the
+independent reviewer (audit-evals-a): all six match (`review/typed_numbers_checked_3.md`, row 48).

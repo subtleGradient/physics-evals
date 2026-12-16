@@ -18,8 +18,8 @@ In the extracted text exponents are flattened ("7.061 × 10−15", "373^4" as "3
 over three lines. The unit of the final Westphal value is not printed next to it; from "a = 7.39e-15 obtained from sigma = ac/4"
 it is erg/(cm^2 s degree^4), i.e. 5.54e-8 W m^-2 K^-4.
 
-The typing was checked against the extracted text by the context that typed it; **a second reader has not yet checked it**,
-as docs/PROCESS.md requires. The book names six other determinations (Fery, Bauer and Moulin, Valentiner, Fery and Drecq,
+The typing was checked against the extracted text by the context that typed it; it was then re-read in the PDF by the
+independent reviewer (audit-evals-a): all match (`review/typed_numbers_checked_3.md`, rows 35-36). The book names six other determinations (Fery, Bauer and Moulin, Valentiner, Fery and Drecq,
 Shakespear, Gerlach) "with in some cases very divergent results" and gives no numbers for them; they are not here.
 
 Year assigned to the eval: 1912 (the latest determination scored; the others are of 1898 to 1901).
