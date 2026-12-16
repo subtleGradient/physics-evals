@@ -1,0 +1,30 @@
+name: stellar-structure
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The structure of a cold star held up by degenerate electrons: hydrostatic equilibrium in Newtonian gravity
+  with the equation of state that the exclusion principle and special relativity give a zero-temperature
+  electron gas (Chandrasekhar 1931, 1935).  One part of the patchwork that theories/status-quo is, with its
+  one answer borrowed from it unchanged.  It is the only part of the status quo on this board whose one
+  calculation draws on more than one sector: quantum statistics, special relativity and gravity.  Its eval
+  (cross/white-dwarf-mass-radius) has no data yet, so the row has no scored cell.
+command: [python3, main.py]
+constants: [G, hbar, c, m_e, m_u, GM_sun, R_sun]
+parameters: []
+borrows:
+  status-quo: [modules/stars.py]
+observables:
+  star.white_dwarf_radius:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Pauli exclusion principle and Fermi-Dirac statistics at zero temperature (the degenerate electron gas)",
+           "special relativity (the energy of an electron at any momentum)",
+           "Newtonian gravity (hydrostatic equilibrium of a sphere)"]
+    approximation: >
+      zero temperature and no envelope, no Coulomb or Thomas-Fermi correction to the equation of state, Newtonian
+      gravity; measured white dwarfs are hot and are expected to be a few per cent larger than this curve
+    note: "borrowed unchanged from theories/status-quo (modules/stars.py): Chandrasekhar's zero-temperature mass-radius relation"
+references:
+  - "S. Chandrasekhar, The maximum mass of ideal white dwarfs, Astrophys. J. 74 (1931) 81; The highly collapsed configurations of a stellar mass (second paper), Mon. Not. R. Astron. Soc. 95 (1935) 207 (cited from memory, not re-read here)"
+  - "theories/status-quo (module borrowed: stars)"

@@ -1,0 +1,65 @@
+# TEMPLATE.  This file holds NO measured value, by decision (2026-12-15): a target typed from memory would be
+# read as a result whatever its label, and could not be checked by a reader with the same memory.
+#
+# To open the eval cross/white-dwarf-mass-radius: supply the papers below, copy this file to measured.yaml,
+# fill every field from the printed tables, record the sha256 of measured.yaml in the eval.yaml, and have a
+# second reader fill reread_by.  The eval stays 'counts: false' until every star has reread_by.
+#
+# Admissible stars: a mass that is dynamical (a visual-binary orbit with a parallax, or astrometric
+# microlensing), and a radius from flux, effective temperature and parallax (or from gravitational redshift).
+# Not admissible: masses from a mass-radius relation or from spectroscopic gravity with evolutionary models.
+#
+# Papers to be fetched (author and year only; nothing below was read for this file):
+#   Sirius B        Bond et al. 2017
+#   40 Eri B        Mason et al. 2017; Bond et al. 2017
+#   Procyon B       Bond et al. 2015
+#   Stein 2051 B    Sahu et al. 2017
+stars:
+  - name: Sirius B
+    mass_msun:                    # dynamical mass, nominal solar masses
+    mass_sigma_msun:
+    radius_rsun:                  # nominal solar radii
+    radius_sigma_rsun:
+    effective_temperature_k:
+    nucleons_per_electron: 2.0    # given to every theory; the standard inference, not a measurement of this star
+    radius_method:                # e.g. flux + effective temperature + parallax; or gravitational redshift
+    source:                       # full citation with arXiv number or DOI
+    where:                        # page and table or sentence for each number
+    typed_by:
+    reread_by:
+  - name: 40 Eri B
+    mass_msun:
+    mass_sigma_msun:
+    radius_rsun:
+    radius_sigma_rsun:
+    effective_temperature_k:
+    nucleons_per_electron: 2.0
+    radius_method:
+    source:
+    where:
+    typed_by:
+    reread_by:
+  - name: Procyon B
+    mass_msun:
+    mass_sigma_msun:
+    radius_rsun:
+    radius_sigma_rsun:
+    effective_temperature_k:
+    nucleons_per_electron: 2.0
+    radius_method:
+    source:
+    where:
+    typed_by:
+    reread_by:
+  - name: Stein 2051 B
+    mass_msun:
+    mass_sigma_msun:
+    radius_rsun:
+    radius_sigma_rsun:
+    effective_temperature_k:
+    nucleons_per_electron: 2.0
+    radius_method:
+    source:
+    where:
+    typed_by:
+    reread_by:

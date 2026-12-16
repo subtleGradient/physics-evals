@@ -1,0 +1,61 @@
+id: cross/white-dwarf-mass-radius
+title: Radius of a white dwarf from its dynamically measured mass (a slot; no data yet)
+question: >
+  A star that has stopped burning has a mass measured from the orbit of a companion or from the bending of
+  light, and is made of nuclei with two nucleons per electron.  What is its radius?
+observable: star.white_dwarf_radius
+counts: false
+counts_note: >
+  A slot, skipped on every run until data/white-dwarfs/measured.yaml exists: no measured white-dwarf mass or
+  radius is on this machine, and none is typed from memory.  When the published tables are supplied and typed,
+  the eval stays uncounted until a second reader has re-read every typed value against its page (the field
+  reread_by of each star).  It is the first eval of the board that needs two sectors of physics in one
+  calculation.
+inputs:
+  mass_msun: mass of the star in nominal solar masses (G M over the IAU nominal G M_sun)
+  nucleons_per_electron: mean number of nucleons per electron of the interior (2 for helium, carbon and oxygen)
+  effective_temperature_k: effective temperature of the photosphere, K (for a theory that computes the thermal correction; not needed by a zero-temperature theory)
+outputs:
+  radius_rsun:
+    unit: nominal solar radius (IAU 2015, 6.957e8 m)
+    meaning: photospheric radius
+    prior: {kind: loguniform, lo: 1.0e-5, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error on the radius axis includes the mass error through a slope that is ours (see theory_laden), so
+    the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [mass_msun, nucleons_per_electron], rel: 0.01, cases: 4}
+probes_note: >
+  A theory must respond to the mass and to the composition.  The effective temperature is not jittered: a
+  zero-temperature theory rightly ignores it.  With a handful of stars there is no holdout.
+data:
+  - path: data/white-dwarfs/measured.yaml
+    sha256: ""
+    source: ABSENT.  To be typed from the papers named in data/white-dwarfs/TEMPLATE.yaml when the owner supplies them; the sha256 is recorded then.  Until the file exists the eval is skipped.
+    cite: see data/white-dwarfs/TEMPLATE.yaml (to be fetched)
+theory_laden:
+  - "Stated on 2026-12-15, before any measured value was on this machine and before any theory was run against one."
+  - "Radii are not measured with a ruler.  They are inferred from the flux, the effective temperature and the
+    parallax, with model atmospheres supplying the surface flux per unit area; or from the gravitational redshift
+    with a mass.  A rival that changes how light leaves a dense star would contest the radius itself."
+  - "Masses are dynamical (visual-binary orbits, or astrometric microlensing for a single star) and assume
+    Newtonian orbits or general-relativistic light deflection respectively."
+  - "Real white dwarfs are hot and carry a non-degenerate envelope of hydrogen or helium, which makes them a
+    few per cent larger than the zero-temperature relation, most of all the hottest.  A zero-temperature answer is
+    therefore an approximation and is flagged as one; a theory that states an uncertainty for the part it did not
+    compute is judged by the repository's usual rule."
+  - "Composition.  nucleons_per_electron = 2 is given to every theory for every star.  That is the standard
+    inference (carbon-oxygen or helium interiors) and is not measured for any individual star."
+  - "Error model (ours).  The harness compares on the output axis only, so the mass error is moved to the radius
+    axis: sigma^2 = sigma_R^2 + (s R sigma_M / M)^2, where s is the least-squares slope of ln R on ln M through
+    the stars of the file themselves, one number, from the data alone.  Known weakness, stated now: the relation
+    steepens with mass (the zero-temperature curve has d ln R / d ln M of about -0.6 at 0.6 solar masses and -1.3 at
+    1.0), so one slope understates the mass term for the heaviest star and overstates it for the lightest.  A
+    theory's own slope is not used, because the errors would then depend on the theory being tested."
+  - "Selection.  Only stars whose mass does not come from a mass-radius relation or from spectroscopic surface
+    gravity with evolutionary models are admissible; the Gaia catalogue masses on this machine are of that
+    model-dependent kind and are not used."
