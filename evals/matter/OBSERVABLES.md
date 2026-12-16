@@ -20,3 +20,12 @@ Added in the third session:
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `brownian.avogadro_times_charge` | `electrolysis_charge_per_equivalent_esu` (the charge that liberates one gram-equivalent in electrolysis) | `ne_brownian_esu`: N e as obtained from the Brownian movement and the drift in a field of a drop carrying counted elementary charges (Einstein relation; the drop's friction cancels), electrostatic units per gram-molecule | matter/brownian-ne-fletcher-1911 |
+
+Optical constants (third session, from the refractiveindex.info database; wavelengths in micrometres, number densities per cubic metre):
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `gas.refractivity` | `gas` (label), `nuclear_charge`, `electrons_per_atom`, `number_density_m3`, `wavelength_um` (array) | `refractivity` = n − 1 at each wavelength (array) | matter/helium-refractivity-1976 |
+| `dielectric.liquid_index_from_gas` | `substance` (label), `gas_number_density_m3`, `gas_wavelength_um` and `gas_refractivity` (the gas table, arrays), and one entry per question of `liquid_temperature_k`, `liquid_number_density_m3`, `wavelength_um` (arrays) | `refractive_index` of the liquid for each question (array) | matter/noble-liquids-clausius-mossotti-1969 |
+| `dielectric.condensed_dispersion_from_gas` | `substance`, `phase` (labels), the gas table as above, `reference_wavelength_um`, and one entry per question of `temperature_k`, `reference_index` (the condensed phase's index at the reference wavelength at that temperature), `wavelength_um` (arrays) | `refractive_index` of the condensed phase for each question (array) | matter/noble-condensed-dispersion-1969 |
+| `gas.refractivity_extrapolation` | `gas` (label), `known_wavelength_um` and `known_refractivity` (a table at longer wavelengths, arrays), `wavelength_um` (shorter wavelengths asked, array) | `refractivity` = n − 1 at each wavelength asked (array) | matter/gas-dispersion-vacuum-uv-1976 |
