@@ -7,8 +7,8 @@ module. Observatories, survey pipelines and most astronomy papers of the last de
 parameter sets; `Planck18` is flat Lambda-CDM with the Planck 2018 parameters (Paper VI, Table 2,
 TT,TE,EE+lowE+lensing+BAO: H0 = 67.66 km/s/Mpc, Omega_m = 0.30966, one neutrino of 0.06 eV).
 
-**What this row is.** Not a theory. Two modules, about 110 lines, turn requests into calls of
-`Planck18` and of `astropy.constants` / `astropy.modeling`. Nothing is fitted to this board's data: the
+**What this row is.** Not a theory. Three modules, about 160 lines, turn requests into calls of
+`Planck18`, of `astropy.constants` / `astropy.modeling`, and of ERFA. Nothing is fitted to this board's data: the
 parameters are the library's. The model is the status quo's (`same_physics_as: status-quo` on every
 cosmology cell), so the row measures two things: whether the status quo's own integrals are right, and
 how much the verdicts move between two published sets of fitted numbers.
@@ -26,6 +26,8 @@ Omega_m = 0.295, H0 = 68.85):
 | cosmology/shoes-distance-ladder | **FAIL** 8.98 (5.1 sigma) | TENSION 5.94 (3.9 sigma) |
 | cosmology/desi-dr2-bao-absolute, planck2018-acoustic-scale | out of scope | PASS |
 | electromagnetism/blackbody-radiation-constants | PASS 1.30 | PASS 1.30 |
+| gravity/solar-light-deflection | PASS 0.79: 4.0719 mas at 90 degrees, 1.75118 arcsec at the limb | PASS 0.82: 1.75119 at the limb |
+| electromagnetism/stellar-aberration-1729 | PASS 1.14: 18.480 arcsec | PASS 1.14, the same |
 
 (the numbers are chi2 per degree of freedom)
 
@@ -40,10 +42,17 @@ Omega_m = 0.295, H0 = 68.85):
 - The black-body cell is Planck's law with the CODATA 2018 constants that the library carries. It is
   declared `lookup`: a table of constants applied to a formula. It equals the status quo's answer.
 
+- The two astrometry cells call ERFA (the open twin of the IAU's SOFA library, which astropy and most
+  observatory software use for coordinates): `ld` for the deflection of light by the Sun and `ab` for
+  aberration. The adapter prepares unit vectors and units. They reproduce the status quo's formulas; the
+  deflection routine *is* general relativity at first post-Newtonian order, so this checks an
+  implementation, not the theory.
+
 **What it cannot do.** `astropy.cosmology` has no recombination and no sound horizon, so the two
 questions that need the early universe are out of scope here (see `eng-camb`). The tilt of the primordial
 spectrum is stored in `Planck18.meta` as a label and is not a result of the library; the row does not
-restate it. Everything outside cosmology and the black body is out of scope.
+restate it. ERFA has no routine for the Shapiro delay, gyroscope precession or clock rates as the evals ask them.
+Everything else is out of scope.
 
 **Reproduce.** `uv pip install --python .venv-eng/bin/python --only-binary :all: astropy`, then
 `./pe run -t eng-astropy -e 'cosmology/*' -e 'electromagnetism/blackbody*' --no-probes`. To compare two

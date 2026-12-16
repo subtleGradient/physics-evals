@@ -8,7 +8,8 @@ summary: >
   by the Planck collaboration to the CMB, lensing and BAO); nothing is refitted to the data of this board.  It
   is the status quo's cosmology with other people's fitted numbers and another code, so agreement of the
   two checks the status quo's implementation and the spread between two published fits.  The black-body cell
-  uses astropy.constants (CODATA 2018) and astropy.modeling.  Knowledge inside the library is opaque to the
+  uses astropy.constants (CODATA 2018) and astropy.modeling; the two astrometry cells (light deflection by the
+  Sun, annual aberration) call ERFA, the IAU SOFA routines under astropy that observatory software uses.  Knowledge inside the library is opaque to the
   harness and not charged.
 library:
   name: astropy
@@ -75,6 +76,17 @@ observables:
     module: modules/radiation.py
     from: ["astropy.constants.sigma_sb (CODATA 2018) times the difference of T^4; astropy.modeling.models.BlackBody.lambda_max (Wien's displacement constant from CODATA 2018)"]
     note: "Planck's law with today's constants read from the library: a table of constants applied to a formula, so 'lookup'."
+  light.deflection:
+    status: postulated
+    module: modules/astrometry.py
+    from: ["ERFA routine ld (the IAU SOFA model of light deflection by a solar-system body: general relativity at first post-Newtonian order); the adapter converts the GM of the request to solar masses with ERFA's own constants"]
+    same_physics_as: general-relativity
+  light.annual_aberration:
+    status: postulated
+    module: modules/astrometry.py
+    from: ["ERFA routine ab (special-relativistic aberration); the observer's speed over c is the circumference of the orbit in light-seconds over the period, computed by the adapter from the request"]
+    same_physics_as: status-quo
 references:
+  - "IAU SOFA Board, SOFA Astrometry Tools; ERFA (liberfa) and pyerfa 2.0.1.5, BSD-3-Clause, installed with astropy"
   - "Astropy Collaboration, Astrophys. J. 935 (2022) 167"
   - "Planck Collaboration, Astron. Astrophys. 641 (2020) A6, Table 2 (as cited by Planck18.meta['reference'])"

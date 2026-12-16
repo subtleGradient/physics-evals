@@ -44,8 +44,9 @@ the answers equal the status quo's (or the named row's) to the figures printed.
 
 | row | library (version, licence) | who uses it | what it answers here |
 |---|---|---|---|
+| `eng-iapws97` | iapws 1.5.5 (IAPWS-IF97), GPL-3 | steam-turbine and power-plant engineering (the industrial steam tables) | water sound speed PASS (0.08; the liquid is 0.05 to 0.19 % above IAPWS-95), Clausius-Clapeyron slope PASS (1.15) |
 | `eng-coolprop` | CoolProp 8.1.0, MIT | refrigeration, power-cycle and process engineers (the free counterpart of NIST REFPROP) | water sound speed PASS (0.00003: the eval's table is the same IAPWS-95 formulation), Clausius-Clapeyron slope PASS (0.92), sound in air PASS (0.53) |
-| `eng-astropy` | astropy 8.0.3, BSD | observational astronomy | the library's `Planck18` cosmology: supernovae, BAO shape, chronometers, T(z) PASS; distance ladder **FAIL 5.1 sigma** (status quo: 3.9); black body PASS (lookup of constants) |
+| `eng-astropy` | astropy 8.0.3, BSD | observational astronomy | the library's `Planck18` cosmology: supernovae, BAO shape, chronometers, T(z) PASS; distance ladder **FAIL 5.1 sigma** (status quo: 3.9); black body PASS (lookup of constants); light deflection by the Sun PASS (0.79) and annual aberration PASS (1.14) from ERFA, the IAU SOFA routines under astropy |
 | `eng-camb` | CAMB 2.0.5, LGPL-3 + citation clause | CMB and large-scale-structure analyses (Planck) | the status quo's two fitted numbers through the field's Boltzmann code: late-time cells = status quo (5e-5); BAO absolute PASS (0.82); acoustic angle **TENSION 3.8 sigma** where the status quo restates |
 | `eng-rebound` | REBOUND 5.2.2, GPL-3 | planetary dynamics research | Kepler's third law PASS (0.73), Moon test PASS, no extra acceleration PASS, Mercury **FAIL** (0.0 arcsec); all = `newton` |
 | `eng-reboundx` | REBOUNDx 5.1.0, GPL-3 (built from source) | the same, when relativity or tides matter | Mercury PASS, 42.9808 arcsec per century by integration (general relativity's formula: 42.9807) |
@@ -89,7 +90,7 @@ Each row's README has the numbers, what the library got right and wrong, and why
 
 | package | result | note |
 |---|---|---|
-| CoolProp, iapws, astropy, camb, rebound, pymunk, mujoco, qutip, pyscf, pythia8mc, py-pde, xraylib | installed, **row built** | iapws (a second IAPWS-95 implementation) is installed and not used |
+| CoolProp, iapws, astropy (with pyerfa), camb, rebound, pymunk, mujoco, qutip, pyscf, pythia8mc, py-pde, xraylib | installed, **row built** | the two implementations of IAPWS-95 (CoolProp, iapws) agree to 9 figures on the speed of sound, the two of IF97 to 15 |
 | reboundx | built from source, **row built** | needs REBOUND's shared object on the loader path (set in its `main.py`) |
 | galpy, pynbody | installed, no row | galactic dynamics; the galaxy evals give the baryonic rotation curve as an input, so the library would add nothing to Newton's quadrature sum |
 | cantera, thermo, chemicals, fluids | installed, no row | chemical engineering: cubic equations of state, combustion thermochemistry; would give a second, independent water and air (Cantera's water is not IAPWS-95): next candidate |
