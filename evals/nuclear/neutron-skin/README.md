@@ -48,5 +48,10 @@ not added.
 - A constant answer (zero, or 0.2 fm) is a legitimate physical claim here and also the cheapest guess. With
   two nuclei the eval can reject a constant only weakly: the two measured skins differ by 0.162 ± 0.079 fm.
 - The builder knew both measured values and that a one-radius drop gives zero.
+- **A blind guess passes about one time in 24.** With two numbers and errors of 0.071 and 0.035 fm, the region
+  of answers with p > 0.0027 is an ellipse of area 0.093 fm²; the prior is a square of 2.25 fm². So a pair of
+  random draws from the prior passes with probability 4.2 percent, and the selftest's check "noise is red"
+  fails that often: it failed once in 17 runs on 2026-12-15 and passed in the other 16. The prior was not
+  widened to hide this. A PASS on this eval alone is weak evidence.
 - The errors are large (25 to 30 percent). The eval separates "no skin" from "a skin of a few tenths of a
   fermi"; it does not discriminate among modern density functionals.
