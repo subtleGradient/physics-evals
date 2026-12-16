@@ -1,0 +1,67 @@
+id: lorentz/vacuum-dispersion-lhaaso
+title: Energy dependence of the speed of light at TeV energies (LHAASO, the afterglow of GRB 221009A)
+question: >
+  Photons of different energies leave a source at a given redshift together.  How much later does a
+  photon arrive per GeV of its energy (if the theory's vacuum dispersion is linear in energy) and per
+  GeV squared (if it is quadratic)?
+observable: lorentz.photon_time_of_flight
+inputs:
+  redshift: redshift of the source (0.151)
+  kappa_1: "distance measure for a delay linear in energy, dimensionless: integral from 0 to z of (1+z') / sqrt(Omega_L + Omega_M (1+z')^3) dz' with Omega_M = 0.315, Omega_L = 0.685"
+  kappa_2: the same with (1+z')^2 in the numerator, for a delay quadratic in energy
+  hubble_constant_km_s_mpc: Hubble constant that turns kappa into a light-travel time (67.36, as used in the analysis)
+outputs:
+  lag_linear_s_per_gev:
+    unit: s/GeV
+    meaning: coefficient of E in the arrival delay of a photon of observed energy E; positive when high energies arrive late
+    prior: {kind: uniform, lo: -0.1, hi: 0.1}
+  lag_quadratic_s_per_gev2:
+    unit: s/GeV^2
+    meaning: coefficient of E^2 in the arrival delay
+    prior: {kind: uniform, lo: -1.0e-4, hi: 1.0e-4}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published best-fit values with their published two-sided 95% intervals (maximum likelihood, MINOS);
+    sigma = half the width of the interval / 1.96.  The priors are about seventeen times (linear) and
+    a hundred times (quadratic) the lag of a Planck-scale effect of unit strength.
+probes:
+  jitter: {inputs: [kappa_1, kappa_2, hubble_constant_km_s_mpc], rel: 0.001, cases: 1}
+selected_for: [status-quo, standard-model, general-relativity, lambda-cdm, lqg-linear-dispersion, loop-quantum-gravity, string-theory, asymptotic-safety, asymmetric-tensor-fork]
+data:
+  - path: data/modified-gravity-tests/lhaaso_grb221009a.yaml
+    sha256: 18f3320a69dd07d5c9dabf29ce1e20c26155b7f7d6ac7c6af1205e5446dc63a2
+    source: "typed from arXiv:2402.06009v3, Table I (PDF p.6) and Eqs. (3)-(5) (p.2); the page image was read as well; the PDF is ~/Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/lorentz-violating-qg/crit__2402.06009.pdf; checked by data/modified-gravity-tests/check_typed_numbers.py"
+    cite: "LHAASO Collaboration, Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A, arXiv:2402.06009"
+theory_laden:
+  - "Emission.  The intrinsic light curve of the afterglow (a smooth rise and decay fitted to the data) and its
+    spectrum are assumed to be the same at all energies apart from the fitted spectral evolution; any
+    energy-dependent delay at the source is attributed to propagation.  The photons are from 232 to 400 s
+    after the trigger, 0.2 to 7 TeV."
+  - "Absorption.  The spectrum is corrected for pair production on the extragalactic background light with a
+    model of that background; a theory that changes the threshold of that reaction would change the
+    correction."
+  - "Error model.  The paper's maximum-likelihood fit gives a best fit and a 95% interval built with
+    Delta chi-squared = 3.84 (MINOS): eta_1 = 0.003 in [-0.11, 0.12], eta_2 = 0.01 in [-0.31, 0.32].  We score
+    the best fit with sigma = half-width / 1.96.  The paper's other method (cross-correlation) gives wider
+    intervals centred on 0.06 and 0.25, and its 'calibrated' likelihood limits are within 0.01 to 0.03 of the
+    ones used."
+  - "Conversion.  eta_1 = s E_Pl / E_QG,1 and eta_2 = 1e-15 s E_Pl^2 / E_QG,2^2 are turned into lag coefficients
+    with the paper's Eq. (3): tau_1 = eta_1 kappa_1 / (H0 E_Pl), tau_2 = (3/2) 1e15 eta_2 kappa_2 / (H0 E_Pl^2),
+    with E_Pl = 1.22e19 GeV as the paper prints it.  The build checks the conversion against the paper's
+    own limits on E_QG."
+  - "Cosmology.  Distance enters through kappa_n, computed here in the paper's flat LCDM (Omega_M = 0.315,
+    H0 = 67.36 km/s/Mpc); both are handed to the theory as inputs, and the redshift is given for a theory
+    with another expansion history."
+  - "Form of the effect.  A deterministic delay proportional to E or to E^2, the same for both polarizations.
+    The two outputs come from two fits of the same photons, one per assumed power; they are scored as
+    independent, which double-counts for a theory in which both terms matter."
+status_quo_note: >
+  Lorentz invariance gives a massless photon one speed at all energies: both coefficients are zero, 0.05
+  and 0.06 standard deviations from the best fits.  A linear effect of unit strength at the Planck energy
+  (v = c (1 - E / E_Pl)) gives 6.0e-3 s/GeV, 17 standard deviations away.  The eval was added knowing both.
+  A different burst, instrument and energy range from lorentz/vacuum-dispersion-grb (Fermi-LAT, four
+  bursts at GeV energies), so it is counted separately.
+era: modern
+era_note: "gamma-ray bursts as a test of Lorentz symmetry"

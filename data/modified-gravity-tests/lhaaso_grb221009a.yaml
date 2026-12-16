@@ -1,0 +1,23 @@
+# Numbers typed from the LHAASO Collaboration, "Stringent tests of Lorentz invariance violation from LHAASO
+# observations of GRB 221009A", arXiv:2402.06009v3.  Format as in short_range.yaml.  Table I is set with stacked
+# headers; the row strings below are as 'pdftotext -layout' gives them, and the page image was also read
+# (pdftoppm, page 6) to assign the eight numbers of each row to their columns:
+#   CCF: LL, BF, UL | ML (MINOS): LL, BF, UL | ML (Calibrated): LL, UL.
+# Nothing here was typed from memory.
+root: 03a_arxiv-gravity-tests-lorentz-extra-dims/lorentz-violating-qg
+
+lhaaso2024:
+  pdf: crit__2402.06009.pdf
+  cite: "LHAASO Collaboration (Z. Cao et al.), arXiv:2402.06009v3"
+  what: "energy-dependent arrival-time lag of more than 64,000 photons of 0.2-7 TeV from the afterglow of GRB 221009A, fitted with eta_1 = s E_Pl / E_QG,1 (linear) and eta_2 = 1e-15 s E_Pl^2 / E_QG,2^2 (quadratic)"
+  numbers:
+    eta1_row: {value: [-0.18, 0.06, 0.20, -0.11, 0.003, 0.12, -0.12, 0.11], printed: "η1 −0.18 0.06 0.20 −0.11 0.003 0.12 −0.12 0.11", page: 6, note: "Table I; the maximum-likelihood columns (4th to 6th) are scored: lower limit, best fit, upper limit at 95%"}
+    eta2_row: {value: [-0.47, 0.25, 0.66, -0.31, 0.01, 0.32, -0.30, 0.29], printed: "η2 −0.47 0.25 0.66 −0.31 0.01 0.32 −0.30 0.29", page: 6}
+    eta2_scale: {value: 1.0e-15, digits: "10−15", printed: "η2 = 10−15 × sEPl", page: 2, note: "Eq. (5): eta_2 = 1e-15 s E_Pl^2 / E_QG,2^2"}
+    planck_energy_gev: {value: 1.22e+19, digits: "1.22", printed: "1.22 × 1019 GeV", page: 2}
+    hubble_constant_km_s_mpc: {value: 67.36, digits: "67.36", printed: "H0 = 67.36 km s−1 Mpc−1", page: 2}
+    omega_m: {value: 0.315, digits: "0.315", printed: "m = 0.315, and vacuum energy", page: 2}
+    redshift: {value: 0.151, digits: "0.151", printed: "shift z = 0.151 [25, 26]", page: 3}
+    linear_limit_subluminal_1e20_gev: {value: 1.0, digits: "1.0", printed: "EQG,1 > 1.0 × 1020 GeV", page: 6, note: "the paper's headline, a check of the build: E_Pl / 0.12"}
+    quadratic_limit_subluminal_1e11_gev: {value: 6.9, digits: "6.9", printed: "6.9 × 1011 GeV", page: 6, note: "check of the build: E_Pl sqrt(1e-15 / 0.32)"}
+    delta_chi2_95: {value: 3.84, digits: "3.84", printed: "value 3.84 up the minimum", page: 4, note: "how the 95% intervals are built (MINOS)"}
