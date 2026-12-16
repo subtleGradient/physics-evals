@@ -192,8 +192,11 @@ def runtime_entries(manifest):
     these.  What a theory can read, it pays for.
     """
     directory = Path(manifest["directory"])
+    # Top-level Markdown (README, a ledger, a roadmap) is documentation: the running theory cannot read it and is
+    # not charged for it.  The same one rule as before: what a theory cannot read, it does not pay for.
     entries = [path for path in sorted(directory.iterdir())
-               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()]
+               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()
+               and not (path.is_file() and path.suffix.lower() == ".md")]
     return entries
 
 
