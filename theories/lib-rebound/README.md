@@ -37,6 +37,6 @@ the formulas of theories/status-quo to the accuracy of the evals. It is of kind 
 from the theories, not on the frontier.
 
 **What it costs.** libraries: [rebound]: the installed package (Python wrappers and the compiled shared
-objects of both codes) is charged whole to the row's description length; './pe info' prints the number.
+objects of both codes) is charged whole to the row's description length: 8.4 million bits.
 
 **Who is favoured.** Nobody new: the same physics as general-relativity and newton.

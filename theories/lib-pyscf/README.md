@@ -40,6 +40,6 @@ theories/quantum-mechanics and theories/status-quo carry those pieces and are sc
 nucleon in it.
 
 **What it costs.** libraries: [pyscf]: the package with its compiled libraries and basis-set tables (160 MB
-installed), charged whole; './pe info -t lib-pyscf' prints the bits.
+installed), charged whole: 346 million bits of description length.
 
 **Who is favoured.** Nobody: non-relativistic quantum mechanics, which theories/quantum-mechanics has.

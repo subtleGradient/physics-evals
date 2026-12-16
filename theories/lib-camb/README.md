@@ -35,7 +35,7 @@ lib-astropy-cosmology it adds the two cells that need a sound horizon. Against t
 sound horizon is a short integral written out in this repository, it is the full calculation; the two agree
 on the acoustic angle to the eval's 0.03%.
 
-**What it costs.** libraries: [camb]: the compiled solver and its Python wrappers, charged whole
-('./pe info -t lib-camb').
+**What it costs.** libraries: [camb]: the compiled solver and its Python wrappers, charged whole:
+18.5 million bits of description length.
 
 **Who is favoured.** Nobody new: the same physics as lambda-cdm.

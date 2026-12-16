@@ -27,8 +27,8 @@ the trials here close at 9 to 18 units and do not reach that regime, and no eval
 Kepler's law are not its to answer, and nothing in the other packs is either. It does not know how elastic
 wool or glass is; that is a number the user types in.
 
-**What it costs.** libraries: [box2d], charged whole ('./pe info -t lib-box2d' prints the bits; the table
-in docs/ENGINEERING_CODES.md has them).
+**What it costs.** libraries: [box2d], charged whole: 28.0 million bits of description length
+(the table in docs/ENGINEERING_CODES.md).
 
 **Who is favoured.** Nobody new: the engine contains Newton's third law in its contact solver, and the
 eval is Newton's.

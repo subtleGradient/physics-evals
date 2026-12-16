@@ -35,8 +35,8 @@ a free body moving. An engine tuned to look right is not, as shipped, an engine 
 Kepler's law are not its to answer, and nothing in the other packs is either. It does not know how elastic
 wool or glass is; that is a number the user types in.
 
-**What it costs.** libraries: [pybullet], charged whole ('./pe info -t lib-pybullet' prints the bits; the table
-in docs/ENGINEERING_CODES.md has them).
+**What it costs.** libraries: [pybullet], charged whole: 777.5 million bits (the package ships its example meshes and robot models) of description length
+(the table in docs/ENGINEERING_CODES.md).
 
 **Who is favoured.** Nobody new: the engine contains Newton's third law in its contact solver, and the
 eval is Newton's.

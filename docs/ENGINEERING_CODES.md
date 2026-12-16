@@ -50,7 +50,7 @@ To install a library on a machine with access to PyPI:
 
 ## Rows on the board (2026-12-15)
 
-Charges are description-length bits for the library alone, as measured on this machine ('./pe info -t <row>' prints them).
+Charges are description-length bits for the library alone, as measured on this machine (python3 -c "from harness import metadata; print(metadata.library_charge('rebound'))" prints one).
 
 | row | code, version | who uses it | evals it answers | result (no probes) | charged |
 |---|---|---|---|---|---|

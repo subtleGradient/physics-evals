@@ -27,7 +27,7 @@ and answers it only for the fluids it was fitted to.
 **What it cannot do.** Anything but fluid properties. It would answer a measured pipe-friction, heat-transfer
 or cycle-efficiency eval together with lib-fluids; none exists yet (docs/ENGINEERING_CODES.md).
 
-**What it costs.** libraries: [coolprop]: the compiled library and its fluid tables, charged whole as an
-opaque file (see './pe info -t lib-coolprop').
+**What it costs.** libraries: [coolprop]: the compiled library and its fluid tables, charged whole as
+opaque files: 87.1 million bits of description length.
 
 **Who is favoured.** Nobody: the same content as the table the evals are built from.
