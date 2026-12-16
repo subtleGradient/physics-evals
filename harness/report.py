@@ -4,7 +4,7 @@ import math
 
 from . import paths
 
-KIND_ORDER = ["status-quo", "continuum", "alternative", "historical", "fixture"]
+KIND_ORDER = ["status-quo", "status-quo-part", "continuum", "alternative", "historical", "fixture"]
 VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
 
 
@@ -36,7 +36,7 @@ def matrix(board, path, only=None, counted_only=False):
             cell = board["cells"].get(f"{name}::{eval_id}")
             identical = False
             if cell is None or cell["verdict"] in ("ABSTAIN",):
-                colour, text = "#eeeeee", ""
+                colour, text = "#c9c5d6", "out of\nscope"       # no answer is a result too: it scores zero
             elif cell["verdict"] == "ERROR":
                 colour, text = "#cccccc", "error"
             else:
@@ -73,7 +73,7 @@ def matrix(board, path, only=None, counted_only=False):
         if previous is not None and pack != previous:
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
-    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; grey = abstains; dark-red frame = FAIL, orange frame = tension\n"
+    axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; violet-grey = out of scope (no answer, scores 0); dark-red frame = FAIL, orange frame = tension\n"
                    "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
@@ -109,7 +109,7 @@ def economy(board, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    colours = {"status-quo": "#1b7837", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
+    colours = {"status-quo": "#1b7837", "status-quo-part": "#7fbf7b", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
     figure, axis = plt.subplots(figsize=(9.5, 6.2))
     for row in board["theories"]:
         if row["theory"].startswith("_cheat_") or row["theory"] in ("_spline", "_halofit"):

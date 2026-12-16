@@ -32,10 +32,23 @@ def _fmt(value, digits=2):
     return str(value)
 
 
+def _reason(result):
+    """Why a theory gave no answer (its own words), for cells drawn as out of scope."""
+    if result["score"]["all"]["verdict"] != "ABSTAIN":
+        return None
+    answers = result.get("answers") or {}
+    for answer in (answers.values() if isinstance(answers, dict) else answers):
+        if isinstance(answer, dict) and (answer.get("abstain") or answer.get("reason")):
+            return str(answer.get("abstain") or answer.get("reason"))[:200]
+    return "observable not implemented by this theory" if not result.get("implemented", True) else None
+
+
 def cell_text(result):
     score = result["score"]["all"]
     verdict = score["verdict"]
-    if verdict in ("ABSTAIN", "ERROR", "UNSCORED"):
+    if verdict == "ABSTAIN":
+        return "out of scope"
+    if verdict in ("ERROR", "UNSCORED"):
         return verdict.lower()
     text = f"**{verdict}**{' (marginal: ' + '; '.join(score['marginal']) + ')' if score.get('marginal') else ''} {100 * score['closeness']:.0f}% · χ²/dof {_fmt(score['chi2_per_dof'])}"
     if score.get("partial"):
@@ -210,6 +223,7 @@ def build(record=False):
                                                 "n": cell["score"]["all"]["n"],
                                                 "holdout": cell["score"].get("holdout"),
                                                 "flags": cell.get("flags", []),
+                                                "reason": _reason(cell),
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
@@ -256,7 +270,7 @@ def render(board, results, specs):
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
              "lookup-like or fits-many-numbers; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
-             "(an abstention counts as zero; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
+             "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
@@ -269,7 +283,7 @@ def render(board, results, specs):
         for pack in board["packs"]:
             entry = row["packs"].get(pack)
             if not entry or entry["answered"] == 0:
-                cells.append("–")
+                cells.append("out of scope")
                 continue
             marginal = f", {entry['marginal']} marginal" if entry.get("marginal") else ""
             cells.append(f"{_pct(entry['closeness'])} ({entry['PASS']}/{entry['evals']} pass{marginal})")
@@ -283,7 +297,7 @@ def render(board, results, specs):
                      + f" | **{_pct(row['breadth'])}** | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
     lines += ["",
              "## Theories", "",
-             "| theory | kind | pass | partial | tension | fail | abstain | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
+             "| theory | kind | pass | partial | tension | fail | out of scope | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in shown:
         meta = row["metadata"]
@@ -322,12 +336,15 @@ def render(board, results, specs):
         if not spec.get("counts", True):
             lines.insert(len(lines) - 2, "*Shown for reference; not summed into the totals (its data are counted by another eval).*")
             lines.insert(len(lines) - 2, "")
+        silent = []
         for name in names:
             result = results.get((name, entry["id"]))
             if not result:
+                silent.append(name)
                 continue
             score = result["score"]["all"]
             if score["verdict"] in ("ABSTAIN",):
+                silent.append(name)
                 continue
             probes = result.get("probes") or {}
             jitter = probes.get("jitter") or {}
@@ -343,6 +360,8 @@ def render(board, results, specs):
                          f"| {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
                          f"| {_fmt(gdf['rank_per_case'], 1) + ('+' if gdf['saturated'] else '') if gdf else '–'} | {_fmt(result.get('theory_seconds', 0.0))} |")
         lines.append("")
+        if silent:
+            lines += ["Out of scope (no answer, scored zero) for: " + ", ".join(f"`{name}`" for name in silent if not name.startswith("_")) + ".", ""]
         if notes:
             lines += notes + [""]
     if cheats:
