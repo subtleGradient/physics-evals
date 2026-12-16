@@ -239,3 +239,7 @@ declines, and that of cosmology/dark-energy-density says the frozen row asymmetr
 - Move the three copies of "take every cell general-relativity has" (fixer-1's `sync_borrowed.py` in five rows, the
   `cut.yaml` key in four, timescape's script) into one helper.
 - Type the simple-function quadrupole from a paper that prints it, if the owner has one (Hees et al. 2016 do not).
+- mog-stvg: name the eval ids of the four SPARC evals under `fitted_on` of M0 and r0 so that the in-sample flag
+  appears (the manifest says it in words only); re-run those four cells then. Left as it is tonight at the
+  reviewer's word: no pass is involved and an edit after the final run would make the result files stale.
+- status-quo: the same for its two halo priors and galaxies/sparc-btfr (a FAIL today).
