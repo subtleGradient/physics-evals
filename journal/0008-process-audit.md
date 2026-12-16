@@ -25,7 +25,7 @@ file; a compiled product whose source was charged but whose build could have rea
 repairs, in order: (1) a probe that runs the theory a second time from a copy of its directory with
 every comment and docstring removed and compares the answers; a theory whose answers change was
 reading its own prose, and is flagged (charging comments as data would instead punish a documented
-theory); (2) build in the sandbox, so a build step cannot read what the theory cannot. The first was
+theory); (2) for a compiled theory, charge the build product's size where it exceeds what its sources could carry (the build step already runs in the sandbox). The first was
 done an hour after this entry was written (harness/run.py, probe_stripped_source; fixture
 `_cheat_source_comments`; flag `reads-own-source`); the second is not.
 
