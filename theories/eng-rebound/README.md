@@ -28,7 +28,8 @@ integrator with a relativistic force added, and passes.
 
 **What it cannot do here.** Light, clocks, gravitational waves, anything that is not a point mass moving
 under forces. REBOUND could answer N-body questions the board does not ask (the precession of Mercury's
-perihelion *caused by the other planets*, 532 arcsec per century, which the eval subtracts beforehand; the
+perihelion *caused by the other planets*, about 530 arcsec per century (recalled from memory, not from a
+file here), which the eval subtracts beforehand; the
 stability of a resonant chain), and those need initial conditions that are not on this machine (no
 ephemeris file: JPL Horizons is not reachable from here).
 

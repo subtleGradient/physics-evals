@@ -46,7 +46,7 @@ further), the rest out of scope.
 | 4f, 5g | 0.8502, 0.5439 | 0.8508, 0.5443 |
 
 The penetrating orbits are short by what a frozen core lacks (its polarization by the valence electron:
-3.7 % for 3s); the non-penetrating 4f and 5g are right to 7 parts in 10 000 and 8 in 10 000. The doublet
+3.7 % for 3s); the non-penetrating 4f and 5g are both right to 7 parts in 10 000. The doublet
 splittings are absent (no spin-orbit term). On the same eval the status quo has closeness 46 % and
 Rydberg's 1890 formula with four fitted constants 56 %, all failing the strict test.
 

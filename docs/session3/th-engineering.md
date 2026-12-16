@@ -52,7 +52,9 @@ scripts under `theories/eng-pypde/derivations/`: `vortex_gpe.py` (a quantized vo
 No measured number was typed into a row. Theoretical or definitional numbers in adapters: the speed of
 light and the Julian century (exact by definition); cv = 5/2 R for a diatomic gas (`eng-pypde`, as the
 status quo). In READMEs and docs, marked where they occur: the exact non-relativistic energy of helium
-(-2.903724 hartree) and the Pade value 0.450 of the vortex density at one healing length. References
+(-2.903724 hartree), the Pade value 0.450 of the vortex density at one healing length, the size of the
+planetary part of Mercury's perihelion advance (about 530 arcsec per century), and the remark that the
+shorter samarium-146 half-life was withdrawn by its authors. References
 (authors, journals, years) in the manifests are from memory and were not checked against files on this
 machine; the library versions and licences are those in the installed packages' metadata
 (read with importlib.metadata on 2026-12-16; CAMB's reads "LGPLv3-arxiv").
@@ -109,7 +111,7 @@ testable with formulas.
 ## Data and software the owner could supply
 
 - **Ephemeris kernels** (JPL DE440 or DE421, a few tens of MB): with REBOUND or skyfield they give the
-  planetary part of Mercury's perihelion advance (532 arcsec per century), so that the eval could ask for
+  planetary part of Mercury's perihelion advance (about 530 arcsec per century, recalled from memory), so that the eval could ask for
   the whole observed advance instead of the residual, and N-body rows would have real work to do.
 - **A Fortran compiler and MPI, or conda**: opens Clawpack, Dedalus, CLASS, FEniCS, OpenFOAM.
 - **Measured sound speeds of water and steam** (raw laboratory data, not the IAPWS fit), so that the
