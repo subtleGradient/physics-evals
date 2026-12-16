@@ -68,7 +68,8 @@ What the table shows.
   nothing to `bohr`.
 - **Four fitted numbers beat it** overall (rydberg-1890), most clearly at high n, where a constant defect is
   nearly exact, and lose to it nowhere by much. A fitted formula is a description, and says nothing about
-  another atom; the calculation would give potassium or Li by changing Z and the core (not scored: no data here).
+  another atom; the calculation gives other atoms by changing Z and the core, and is asked for six of them in
+  [valence-electron-ionization](../valence-electron-ionization/README.md).
 - The two 3p levels differ by 2.13 meV; the status quo gives 1.57 meV, `bohr` and `rydberg-1890` zero. See
   [sodium-doublets](../sodium-doublets/README.md).
 

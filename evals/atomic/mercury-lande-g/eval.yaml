@@ -66,7 +66,7 @@ theory_laden:
     levels of the same J mix (the eval hands every theory the measured energies of the configuration so that
     it can compute the mixing), and the 5d9 6s2 6p levels lie among the 6s np and 6s nf series and mix with
     them.  A name identifies a level; it does not assert that the level is pure."
-  - "The energies given as inputs are measured (rows of the table without brackets, uncertainties of 1e-5 eV or
+  - "The energies given as inputs are measured (rows of the table without brackets, uncertainties of 1.1e-5 eV or
     less).  They are in eV, converted from wavenumbers by the database."
   - "The values refer to the electronic g_J.  In the odd isotopes 199Hg and 201Hg the hyperfine interaction
     couples J to the nuclear spin; the table does not say which isotopes were used."

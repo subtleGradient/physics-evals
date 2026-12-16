@@ -77,7 +77,7 @@ theory_laden:
 status_quo_note: >
   The Schroedinger equation for eleven electrons, in the approximation of one Slater determinant (Hartree-Fock):
   the ten core electrons are solved self-consistently for Na+, and the valence electron then moves in their
-  field, direct and exchange.  That gives the 3s term value to about 4 % (4.95 against 5.14 eV in the
-  literature; recalled) and the d, f and g levels much closer.  The remainder is the correlation of the valence
+  field, direct and exchange.  That gives the 3s term value to about 4 % (4.947 against 5.139 eV in this
+  repository's run) and the d, f and g levels much closer.  The remainder is the correlation of the valence
   electron with the core (mostly its polarization) and small relativistic shifts; the fine-structure splitting
   comes from the spin-orbit interaction in the same field.

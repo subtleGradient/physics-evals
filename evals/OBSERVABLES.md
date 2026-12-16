@@ -14,7 +14,7 @@ eval that uses a new observable.
 | lorentz | [lorentz/OBSERVABLES.md](lorentz/OBSERVABLES.md) | the null tests: isotropy, time dilation, dispersion, free fall, wave polarization |
 | cosmology | [cosmology/OBSERVABLES.md](cosmology/OBSERVABLES.md) | distances and expansion rate against redshift |
 | galaxies | [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md) | rotation, acceleration and lensing from the visible matter |
-| atomic | [atomic/OBSERVABLES.md](atomic/OBSERVABLES.md) | levels and ionization energies of one- and two-electron atoms; constants asked as predictions |
+| atomic | [atomic/OBSERVABLES.md](atomic/OBSERVABLES.md) | levels and ionization energies of one- and two-electron atoms; constants asked as predictions; heavier atoms: the valence levels and doublets of sodium, ionization energies of Li-like and B-like atoms, the Lande g-factors of mercury, the Franck-Hertz spacing |
 | nuclear | [nuclear/OBSERVABLES.md](nuclear/OBSERVABLES.md) | binding energies, radii, separation energies, nucleon scattering |
 | particle | [particle/OBSERVABLES.md](particle/OBSERVABLES.md) | cross sections, the running coupling, electroweak relations |
 | matter | [matter/OBSERVABLES.md](matter/OBSERVABLES.md) | ordinary matter in bulk: phase coexistence and sound in a fluid from its measured thermodynamic response; the shear relaxation of viscous liquids; a vortex pair in a trapped superfluid |
