@@ -61,6 +61,7 @@ larger, on a counted eval.
 | Λ and not H₀ in a₀ | which rate the acceleration scale is tied to | 1-bit charge | the same | **KEPT, charged.** There is an argument (below), written after the data were seen; it does not remove the bit. |
 | upper cutoff of P9 = mc²/ħ | Bethe's choice | 3-bit charge | hydrogen s levels | **DROPPED WITH ITS CELLS.** |
 | signature of the medium's metric | one of the four directions of P1 is time-like | not charged at 0.4 and not stated | everything | **KEPT, and now stated in P1.** It is a postulate. It is why static fields spread over spheres in three dimensions. |
+| the form P(X) = P₀ + P₂(X − X₀)² of P5, and its constant ε₁ | the equation of state of the dark component as a condensate | not charged at 0.4: no cell used it | none | **REMOVED**, killed by `galaxies/kids-lensing-rar` (derivations/09). Nothing replaces it: the model does not say what the component is made of. |
 | the length ℓ of P7 | coefficient of the R² term | no number in the row | none (the amplitude of the primordial spectrum is not scored) | **KEPT as a free constant that no cell uses**, and said. If the amplitude were scored it would be a fitted number. |
 
 ## Postulates
@@ -71,7 +72,7 @@ larger, on a counted eval.
 | P2 fluid symmetry (relabelling) | | **KEPT.** |
 | P3 second gradient | with P1, P2: Lovelock's theorem, Einstein's equations, two constants (G, Λ) | **KEPT.** |
 | P4 matter is excitation on one cone | assumed, as the equivalence principle is in general relativity | **KEPT.** |
-| P5 the elements are conserved | one conserved fluid near equilibrium: Λ plus a component that dilutes as a⁻³ | **KEPT, and made the one statement of the dark component** (below). |
+| P5 the elements are conserved | up to 0.4: one condensate with pressure P(X) near equilibrium, Λ plus a component that dilutes as a⁻³ | **KEPT as the one dark component, and its form changed.** The condensate form P(X) is **REMOVED**: it contradicted P6 (a pressureless fluid has no static equilibrium) and its own pressure gives halos that end inside 82 kpc, which the counted lensing eval excludes (below). P5 now says: one conserved, cold, collisionless component. That is cold dark matter. |
 | P6 critical response | ν and a₀ | **KEPT, restated as where the P5 component sits in equilibrium**; no longer a second dark sector. |
 | P7 next gradient order, R² | Starobinsky's inflation | **KEPT.** The cell is a twin of the published row `starobinsky-inflation` and is not this model's own. |
 | P8 Dirac's equation | textbook | **DROPPED WITH ITS CELLS.** |
@@ -150,6 +151,15 @@ Numbers, from one script, [derivations/07_one_dark_component.py](../derivations/
   (counted) and about 2 Mpc (shown) and see no break; for their isolated lenses (no comparable
   neighbour within 3 to 4 Mpc) the budget is close to spent at the edge of the data. Scoring it needs
   the velocity function of galaxies, which is not on this machine.
+- **What holds the component there.** As first written, P5 made it a pressureless condensate, which
+  has no static equilibrium: P5 and P6 contradicted each other (the reviewer's point).
+  [derivations/09](../derivations/09_what_holds_the_dark_component.py) works out both ways of holding
+  it. By the condensate's own second-order pressure (p ∝ ρ²) every halo ends inside 82 kpc if the
+  component is dust since equality (1 + z_eq = 3342 from the fitted cosmology), and such halos give
+  χ²/dof 5.67 on `galaxies/kids-lensing-rar` with four masses fitted, against 1.54 for the law. By
+  random motions the Jeans equation needs σ → v_f/√2 (74 and 132 km/s around 10¹⁰ and 10¹¹ solar
+  masses), w = σ²/c² of 10⁻⁷, which the expansion cannot tell from dust. So P5 was changed to "cold and
+  collisionless", the condensate was withdrawn, and the dispersion is not derived.
 - **What this does not resolve.** The model has no time-dependent equation for the component. The
   scored cosmology cells need only its mean density and that it is pressureless (derivations/02); they
   do not need it to cluster. But a cold pressureless fluid clusters under its own gravity before
@@ -170,9 +180,11 @@ tying a₀ to Λ. It was written after galaxy data had been seen, the two candid
 (the reviewer's point; accepted). What the argument does give is a prediction: a₀ does not change
 with redshift, where a₀ = cH(z)/2π would.
 
-That prediction has one check on this machine, made after the choice and on a table the choice never
-read ([derivations/08_high_redshift_bound.py](../derivations/08_high_redshift_bound.py); the choice is
-recorded in derivations/03, which reads the SPARC dev split only). Because ν(y) ≥ y^(−1/2), no disc's
+That prediction has one check on this machine, made after the choice
+([derivations/08_high_redshift_bound.py](../derivations/08_high_redshift_bound.py)). The table was not
+read by the script that made the choice (derivations/03 reads the SPARC dev split only), but it has
+been known in this repository since the first session: a prediction of another row was registered
+against it then, and the sign of its evolution was seen (first review, F15). It is not a blind test. Because ν(y) ≥ y^(−1/2), no disc's
 largest circular speed can be below (G M_bar a₀)^(1/4). On the 135 KMOS3D discs (Übler et al. 2017,
 z = 0.6 to 2.5, VizieR table, unmodified):
 
@@ -243,3 +255,4 @@ cheaper and would have hidden the model's largest failure.
 | the stellar mass scale fitted per galaxy at run time: removed | 116,071 | 6 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | the model fits nothing at run time. `galaxies/sparc-outer-from-inner` (shown): marginal PASS χ²/dof 6.34 → TENSION 12.73; no counted cell changes. |
 | out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 57 observables with eight reasons and costs 9.5 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
 | (no knob) a check of the Λ tie on data the choice never read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
+| the condensate form P(X) of P5: removed (the reviewer's objection: a pressureless fluid has no static equilibrium, so P5 contradicted P6) | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | no cell changes: no cell used P(X). derivations/09: the condensate's halos end inside 82 kpc and fail `galaxies/kids-lensing-rar` (χ²/dof 5.67 against 1.54); random motions of σ = v_f/√2 can hold P6's profile (w ≈ 10⁻⁷) and are not derived. P5 is now cold dark matter by another name. Wording of the KMOS3D check corrected: the table was known here since the first session. |

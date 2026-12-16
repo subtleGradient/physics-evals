@@ -11,12 +11,13 @@ quantum mechanics as three postulates and the liquid-drop formula with eleven fi
 function chosen with data and one asserted pure number. Every knob the row ever had, what it cost and
 what became of it is in [docs/KNOBS.md](docs/KNOBS.md).
 
-**What this row is, as scored.** A smaller model than 0.4, self-consistent in what it states, and
-with nothing on the board that is its own and passes firmly:
+**What this row is, as scored.** A smaller model than 0.4. It no longer states two different dark
+sectors. It has nothing on the board that is its own and passes firmly:
 
 - Its gravity is general relativity (Lovelock's theorem applied to P1 to P3). Those cells run the
   status quo's code and are the status quo's.
-- Its cosmology is flat ΛCDM's expansion with the same two fitted numbers, from the status quo's code.
+- Its cosmology is flat ΛCDM's expansion with the same two fitted numbers, from the status quo's code,
+  and its dark component is cold dark matter.
 - Its primordial tilt is Starobinsky's.
 - Its galaxy law is MOND's interpolating function (the one McGaugh, Lelli and Schombert fitted to
   SPARC) with a₀ tied to Λ. These are the only cells that are nobody else's, and none of them is a
@@ -61,11 +62,15 @@ and the equations of motion are second order.
 long compared with its microstructure they are fields on *g*, coupled to it universally, on one light
 cone. The model does not say which fields: it has no charge, no spin and no ħ.
 
-**P5 — The elements are conserved: the one dark component.** The number of elements is conserved,
-so the medium has a phase θ with a shift symmetry and an excitation pressure *P(X)*,
-*X* = −*g*^{μν}∂_μθ∂_νθ, with an equilibrium *P′(X₀)* = 0. Near equilibrium this excitation is a
-pressureless component that dilutes as a⁻³ (Scherrer 2004). It is the only dark component of the
-model, in cosmology and in galaxies alike. How much of it there is, is not fixed: one fitted number.
+**P5 — The elements are conserved: one cold dark component.** The medium carries a conserved
+excitation, and it is the only dark component of the model, in cosmology and in galaxies alike. It
+gravitates through Einstein's equations like any matter. It is cold and collisionless: its random
+speeds are far below *c*, so its density dilutes as a⁻³. How much of it there is, is not fixed: one
+fitted number. What it is made of is not stated. (Up to the first commits of 0.5 the component was a
+condensate with a pressure *P(X)*, after Scherrer 2004. That form is withdrawn: a pressureless
+condensate has no static equilibrium around a galaxy, and the pressure it does have gives halos that
+end inside 82 kpc, which the counted lensing eval excludes;
+[derivations/09](derivations/09_what_holds_the_dark_component.py).)
 
 **P6 — Where the dark component sits: critical response at low acceleration.** Where visible matter
 is in equilibrium, the component of P5 is displaced toward it, with density
@@ -99,17 +104,18 @@ textbook results adopted whole, none followed from P1 to P7, and their cells wer
 | P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed and polarization |
 | P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions, so the medium has no rest frame. With P4, rods and clocks are excitations on the same cone, and motion through the medium is undetectable. Light obeys the kinematics of that cone. | derived | `lorentz/*`, aberration, the delay of a signal, Fizeau's drag |
 | P4 | One light cone for all species; universal free fall. | postulated | MICROSCOPE, matter-sector anisotropy |
-| P5 | The expansion history is that of flat ΛCDM in the limit of small departure from equilibrium. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
+| P1–P3, P5 | The expansion history is that of flat ΛCDM: Λ is the medium's tension, the dark component is cold. | derived, with the same two fitted numbers as ΛCDM | `cosmology/*` |
 | P5, P6 | Rotation curves, the radial acceleration relation, the baryonic Tully–Fisher relation and galaxy–galaxy lensing from the visible matter, with no number per galaxy and nothing fitted at run time. Gravitational waves and light are delayed alike by a galaxy. | postulated | `galaxies/*`, `dynamics/gw170817-shapiro-delay` |
 | P5, P6 | Conservation bounds the law: a halo is gathered from its surroundings, so r_h Σ n v_f² ≤ (3/8π) Ω_d H₀² = 140 (km/s)²/Mpc². | derived from P5 given P6 ([derivations/07](derivations/07_one_dark_component.py)) | none: no velocity function of galaxies on this machine |
-| P6 | a₀ is made of Λ and is the same at every redshift, and ν(y) ≥ y^(−1/2): no disc's largest circular speed is below (G M_bar a₀)^(1/4) with today's a₀. | derived from P6 ([derivations/08](derivations/08_high_redshift_bound.py)) | none scored. Checked on the 135 KMOS3D discs at z = 0.6 to 2.5 that are on this machine: 5 below the bound, none by more than twice the mass error. The other candidate tie, a₀ = cH(z)/2π, has 21 of 46 below at z > 1.9, 11 by more than twice the mass error. Speed errors are not in the table. A bound that is met confirms little; with the discs' sizes each speed would be a prediction. |
+| P6 | a₀ is made of Λ and is the same at every redshift, and ν(y) ≥ y^(−1/2): no disc's largest circular speed is below (G M_bar a₀)^(1/4) with today's a₀. | derived from P6 ([derivations/08](derivations/08_high_redshift_bound.py)) | none scored. Checked on the 135 KMOS3D discs at z = 0.6 to 2.5 that are on this machine (a table not read by the script that made the choice of Λ, but known in this repository since the first session, when the sign of its evolution was seen): 5 below the bound, none by more than twice the mass error. The other candidate tie, a₀ = cH(z)/2π, has 21 of 46 below at z > 1.9, 11 by more than twice the mass error. Speed errors are not in the table. A bound that is met confirms little; with the discs' sizes each speed would be a prediction. |
 | P7 | The tilt and the tensor ratio are fixed by the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions, which at N = 55 give 0.9650 and 0.0035). N is not computed: it is postulated at 55 ± 5. This is Starobinsky's inflation. | derived in slow roll, given N | `cosmology/planck2018-primordial` |
 | P1–P5, P7 | The model is a local classical field theory: fields with definite values, local equations with an initial-value problem, one cone. With freely chosen settings Bell's theorem applies to it. | derived (Bell's theorem cited) | `quantum/*`: **fails** |
 
 Checks by machine: numerical and computer-algebra scripts in [derivations/](derivations/), and Lean
 theorems with a table of what is and is not formalized in [derivations/lean/](derivations/lean/). The
-Lean files cover P1 to P7 and the non-relativistic hydrogen levels of version 0.3, which the model no
-longer claims; they were not touched at 0.5.
+Lean files cover P1 to P7 as they stood at 0.3, including the condensate form of P5 and the
+non-relativistic hydrogen levels, neither of which the model still claims; they were not touched at
+0.5.
 
 ## What the model is on a quantum question
 
@@ -184,7 +190,8 @@ model has no answer because it has no charge.
   exactly as general relativity passes or fails it, with general relativity's code.
 - **P4 assumes what a microscopic theory would have to prove**: that every excitation sees the same
   light cone. Condensed-matter analogues generically give each species its own speed.
-- **P5 reproduces ΛCDM's expansion and does not improve on it.** The two numbers are fitted to the
+- **P5 is the statement that cold dark matter exists**, with the medium's name on it. It reproduces
+  ΛCDM's expansion and does not improve on it. The two numbers are fitted to the
   same data, and the cells say in-sample. The radiation term of the expansion uses the black-body law
   at the measured temperature (the constants ħ and k_B, through the status quo's module) and the
   Standard Model's count of neutrino species (N_eff = 3.046): two imports inside the cosmology cells
@@ -208,20 +215,34 @@ Numbers are from the run of 2026-12-16 (UTC) at version 0.5, this row alone, wit
 from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
 
 1. **The model fails every Bell test on the board** (section above). Four counted FAILs.
-2. **One dark component, and no dynamics for it.** At 0.4 cosmology used cold dark matter and
-   galaxies used a response law with none. At 0.5 both use the component of P5, displaced as P6 says.
-   That is one statement, with numbers ([derivations/07](derivations/07_one_dark_component.py)), and
-   it is **not a resolution**:
-   - The model has no time-dependent equation for the component. The scored cosmology cells need
-     only its mean density and that it is pressureless; they do not need it to cluster. But a cold
-     pressureless fluid clusters under its own gravity before visible matter has condensed, and
-     nothing shows that it then relaxes to the displaced equilibrium of P6 and not to halos of its
-     own. The heights of the acoustic peaks and the growth of structure cannot be computed.
-   - In a cluster the law gives too little. Around a visible 10¹⁴ solar masses (a round number) it
+2. **One dark component; what holds it where P6 puts it is not derived, and the first wording
+   contradicted itself.** At 0.4 cosmology used cold dark matter and galaxies used a response law
+   with none. At 0.5 both use the component of P5, displaced as P6 says
+   ([derivations/07](derivations/07_one_dark_component.py)). That is one statement and **not a
+   resolution**:
+   - *The contradiction in the first wording* (the reviewer's point). P5 made the component a
+     pressureless condensate, and a pressureless fluid has no static equilibrium in a gravitational
+     field: it falls or it orbits. Both ways of holding it were worked out
+     ([derivations/09](derivations/09_what_holds_the_dark_component.py)). (a) By the pressure the
+     condensate has at second order, p ∝ ρ²: every halo is then a polytrope that ends inside
+     82 kpc if the component is to be dust since equality, and on `galaxies/kids-lensing-rar`
+     (36 to 285 kpc) such halos give χ²/dof 5.7 with four masses fitted, against 1.54 for the law: the
+     condensate is not the component of P6. (b) By random motions: the Jeans equation gives the
+     dispersion P6's profile needs, σ → v_f/√2 (74 km/s around 10¹⁰ solar masses of visible matter,
+     132 km/s around 10¹¹), a pressure-to-density ratio of 10⁻⁷ that the expansion cannot tell from
+     dust. The model does not derive that dispersion. P5 now says cold and collisionless, and the
+     model no longer claims a condensate. The contradiction as worded is gone; what is left is that
+     **the model's dark component is ΛCDM's cold dark matter plus the assertion that it sits where
+     P6 says**.
+   - *Not derived.* Why a collisionless component settles into the profile of P6 and not into halos
+     of its own shape; there is no time-dependent equation. The heights of the acoustic peaks and
+     the growth of structure cannot be computed. "Fluid" (P2) describes the medium, not this
+     component.
+   - *In a cluster the law gives too little.* Around a visible 10¹⁴ solar masses (a round number) it
      puts 2.1 times the visible mass in dark component inside 1 Mpc and 4.6 times inside 2 Mpc; the
      cosmic ratio is 5.25. No cluster profiles are on this machine, so no eval shows it; it is the
      cheapest missing test of this model and is expected to fail.
-   - Conservation sets a budget (r_h Σ n v_f² ≤ 140 (km/s)²/Mpc²) that the lensing relation of
+   - *Conservation sets a budget* (r_h Σ n v_f² ≤ 140 (km/s)²/Mpc²) that the lensing relation of
      isolated galaxies, which is seen to hold to about 2 Mpc, has nearly spent. Untested.
 3. **Out of sample, the shape of the galaxy law holds and its zero point is low; the tie a₀(Λ)
    makes the zero point worse than `mond`'s fitted a₀ in every reduction.** The model's a₀ is
@@ -281,7 +302,9 @@ fitted per galaxy. The seven counted cells that went dark were all strict FAILs 
 light nuclei 21%, excitation energies 2%). What was added: the four firm passes are Kepler's third law,
 the Moon test, aberration and Fizeau's drag, new evals of this session that the model's postulates
 answer with the status quo's or Newton's calculation; none is the model's own. What was decided: one
-dark component for both sectors; a local classical field theory on the quantum pack. What was not
+dark component for both sectors, cold and collisionless (the condensate form of P5 was withdrawn
+after the reviewer showed that it contradicted P6; the lensing eval excludes it); a local
+classical field theory on the quantum pack. What was not
 achieved: no knob of P6 was derived, the contradiction of 0.4 became a gap (no dynamics), and the row
 still has no firm pass of its own.
 

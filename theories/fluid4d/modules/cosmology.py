@@ -1,6 +1,6 @@
 """Expansion and initial conditions.
 
-P5: one conserved fluid near equilibrium is Lambda plus pressureless matter, so the background is
+P5: the medium's tension Lambda plus one cold conserved dark component, so the background is
 flat Lambda-CDM's.  The distance integrals, the sound horizon of the photon-baryon plasma and the
 cooling of the black body are then standard and are borrowed from status-quo's module.
 
