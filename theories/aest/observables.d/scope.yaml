@@ -29,6 +29,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   atom.ionization_energy:
     status: derived
     module: modules/scope.py
@@ -183,6 +188,10 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)'
   hadron.glueball_mass:
     status: derived
     module: modules/scope.py
@@ -214,6 +223,11 @@ observables:
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   magnetism.rotation_field:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  matterwave.newton_constant:
     status: derived
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
@@ -268,6 +282,10 @@ observables:
     module: modules/scope.py
     note: 'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)'
   particle.mass:
     status: derived
     module: modules/scope.py

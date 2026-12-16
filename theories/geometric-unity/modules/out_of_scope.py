@@ -38,14 +38,19 @@ REASON_BY_PREFIX = {
 }
 
 OBSERVABLES = """
+atom.collision_maxima_spacing
+atom.fine_structure_interval
 atom.ionization_energy
+atom.lande_g
 atom.level_energy
 atom.rydberg_frequency
+atom.valence_term_value
 atomic_beam.magnetic_splitting
 bell.ch_ratio
 bell.correlation_scan
 bell.correlations
 bh.shadow_diameter
+binary.internal_acceleration_ratio
 binary.orbital_decay
 binary.post_keplerian
 blackbody.radiation
@@ -71,6 +76,8 @@ cosmo.distance_modulus
 cosmo.distance_modulus_absolute
 cosmo.hubble_rate
 cosmo.primordial_spectrum
+cosmo.relativistic_species
+cosmo.time_dilation
 decay.lepton_flavour_ratio
 decay.leptonic_rate
 decay.michel_parameters
@@ -89,6 +96,7 @@ gravity.body_mean_density
 gravity.constant_drift
 gravity.preferred_frame
 gravity.surface_fall_from_orbit
+gravity.yukawa_strength
 gw.polarization_content
 gw.potential_delay
 gw.speed
@@ -108,6 +116,7 @@ lorentz.electron_kinetic_anisotropy
 lorentz.light_speed_anisotropy
 lorentz.photon_time_of_flight
 magnetism.rotation_field
+matterwave.newton_constant
 neutrino.oscillation_parameters
 nn.np_total_cross_section
 nucleus.alpha_half_life
@@ -120,6 +129,7 @@ nucleus.separation_energies
 nucleus.shell_gaps
 orbit.anomalous_acceleration
 orbit.distance_from_period
+orbit.external_field_quadrupole
 orbit.perihelion_advance
 particle.mass
 phase.coexistence_slope

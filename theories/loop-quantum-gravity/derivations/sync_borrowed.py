@@ -3,15 +3,15 @@
 
     python3 theories/loop-quantum-gravity/derivations/sync_borrowed.py
 
-modules/classical_limit.py borrows four whole modules of status-quo (lorentz, gravity, dynamics,
-cosmology): the classical limit of loop quantum gravity is assumed to be general relativity.
+modules/classical_limit.py borrows seven whole modules of status-quo (lorentz, gravity, dynamics,
+cosmology, dark_energy, relativistic_species, time_dilation): the classical limit of loop quantum gravity is assumed to be general relativity.
 The cosmology is flat Lambda-CDM with the same fitted inputs the status quo declares (Omega_m, H0,
 n_s) and the same postulated N_eff; they are copied here with their status words, so that this row
 pays for them as theories/lambda-cdm does.  None of it is a prediction of this theory.
 
 Whatever those modules answer, this theory answers, except the observables listed in OWN, which
 theory.yaml declares itself.  Run again when status-quo changes a parameter or gains an observable
-in one of the four modules.  Run from the repository root.  (Pattern of
+in one of these modules.  Run from the repository root.  (Pattern of
 theories/superfluid-dark-matter/derivations/sync_borrowed.py and
 theories/lambda-cdm/derivations/sync_from_status_quo.py.)
 """
@@ -26,8 +26,12 @@ sys.path.insert(0, str(ROOT))
 from harness import theory as theory_module  # noqa: E402
 
 THEORY = "loop-quantum-gravity"
-LENT = ["modules/lorentz.py", "modules/gravity.py", "modules/dynamics.py", "modules/cosmology.py"]
-FRAGMENTS = ["_shared", "lorentz", "gravity", "dynamics", "cosmology"]      # whose constants and parameters are copied
+# The last three were added to the status quo in session 3 as separate modules of the same borrowed Lambda-CDM: its
+# refusal to predict the size of Lambda, its postulated N_eff, and the stretch of intervals with redshift.
+LENT = ["modules/lorentz.py", "modules/gravity.py", "modules/dynamics.py", "modules/cosmology.py",
+        "modules/dark_energy.py", "modules/relativistic_species.py", "modules/time_dilation.py"]
+FRAGMENTS = ["_shared", "lorentz", "gravity", "dynamics", "cosmology",      # whose constants and parameters are copied
+             "dark_energy", "relativistic_species", "time_dilation"]
 OWN = {}          # declared in theory.yaml with this theory's own statement
 
 

@@ -19,6 +19,9 @@ borrows:
   - modules/gravity.py
   - modules/dynamics.py
   - modules/cosmology.py
+  - modules/dark_energy.py
+  - modules/relativistic_species.py
+  - modules/time_dilation.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -108,6 +111,11 @@ observables:
     note: borrowed unchanged from theories/status-quo (modules/cosmology.py)
     restates:
     - cosmology/planck2018-primordial
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/dark_energy.py)
   gw.speed:
     status: derived
     module: modules/classical_limit.py
@@ -208,3 +216,13 @@ observables:
     module: modules/classical_limit.py
     borrows: status-quo
     note: borrowed unchanged from theories/status-quo (modules/lorentz.py)
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/relativistic_species.py)
+  cosmo.time_dilation:
+    status: derived
+    module: modules/classical_limit.py
+    borrows: status-quo
+    note: borrowed unchanged from theories/status-quo (modules/time_dilation.py)

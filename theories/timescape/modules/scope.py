@@ -6,6 +6,8 @@ borrow("newton", "modules/mechanics.py", only=['orbit.distance_from_period', 'gr
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'atom.fine_structure_interval':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.ionization_energy':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.lande_g':
@@ -24,6 +26,8 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'bell.correlations':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'binary.internal_acceleration_ratio':
+        "out of scope: not answered in this row: for a bound pair of stars the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'), whose answer is the row general-relativity's; it is not borrowed here",
     'blackbody.radiation':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'brownian.avogadro_times_charge':
@@ -52,6 +56,8 @@ REASONS = {
         "out of scope: the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",
     'cosmo.relativistic_species':
         'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
+    'cosmo.time_dilation':
+        'out of scope: not answered in this row: timescape is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; the sources on this machine do not treat supernova light curves), and no module for it has been written',
     'decay.lepton_flavour_ratio':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.leptonic_rate':
@@ -93,6 +99,8 @@ REASONS = {
     'light.moving_medium_fringe_shift':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'magnetism.rotation_field':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'matterwave.newton_constant':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'neutrino.oscillation_parameters':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

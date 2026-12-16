@@ -6,6 +6,8 @@ borrow("newton", "modules/mechanics.py", only=['orbit.distance_from_period', 'gr
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'atom.fine_structure_interval':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.ionization_energy':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'atom.lande_g':
@@ -74,6 +76,8 @@ REASONS = {
         'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t), mu(t) left to be determined; no distance law or expansion history is printed',
     'cosmo.relativistic_species':
         'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t), mu(t) left to be determined; no distance law or expansion history is printed',
+    'cosmo.time_dilation':
+        'out of scope: not answered in this row: STVG is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; Moffat 2005 does not treat supernova light curves), and no module for it has been written',
     'decay.lepton_flavour_ratio':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.leptonic_rate':
@@ -100,6 +104,8 @@ REASONS = {
         'out of scope: the theory lets G vary in time (abstract, p.1) but the sources on this machine print no rate for today',
     'gravity.preferred_frame':
         'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
+    'gravity.yukawa_strength':
+        'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds on a free coupling for Mercury and for light deflection only',
     'gw.polarization_content':
         'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
     'gyro.precession':
@@ -128,6 +134,8 @@ REASONS = {
         'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
     'magnetism.rotation_field':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'matterwave.newton_constant':
+        'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'neutrino.oscillation_parameters':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'nn.np_total_cross_section':
@@ -148,6 +156,8 @@ REASONS = {
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'nucleus.shell_gaps':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'orbit.external_field_quadrupole':
+        'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)',
     'particle.mass':
         'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'phase.coexistence_slope':

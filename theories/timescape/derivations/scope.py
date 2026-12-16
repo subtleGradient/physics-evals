@@ -39,7 +39,10 @@ OBSERVABLE_REASONS = {
     "cosmo.dark_energy_density": "the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",
     "orbit.anomalous_acceleration": "general relativity's answer here is the push of the cosmological constant, which this theory does not have; the effect of the average expansion on a bound system is not computed in the sources",
     "gravity.body_mean_density": "the constant of gravitation is an input of general relativity, not a prediction",
-    "gas.sound_speed": "no theory of gases"
+    "gas.sound_speed": "no theory of gases",
+    # added by fixer-1 (session 3): the pack reasons above are false for these two questions
+    "cosmo.time_dilation": "not answered in this row: {who} is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; the sources on this machine do not treat supernova light curves), and no module for it has been written",
+    "binary.internal_acceleration_ratio": "not answered in this row: for a bound pair of stars the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'), whose answer is the row general-relativity's; it is not borrowed here"
 }
 NEWTON = "Wiltshire 2007 (arXiv:gr-qc/0702082), abstract, p.1: 'purely in general relativity'; for a bound two-body system at low speed general relativity is Newton's inverse-square law (our reading; the source does not discuss the solar system)"
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]

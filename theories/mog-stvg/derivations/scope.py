@@ -40,7 +40,9 @@ PACK_REASONS = {
 OBSERVABLE_REASONS = {
     "gravity.body_mean_density": "the constant of gravitation G_0 is an input of the theory, not a prediction",
     "gas.sound_speed": "no theory of gases",
-    "gravity.constant_drift": "the theory lets G vary in time (abstract, p.1) but the sources on this machine print no rate for today"
+    "gravity.constant_drift": "the theory lets G vary in time (abstract, p.1) but the sources on this machine print no rate for today",
+    # added by fixer-1 (session 3): the pack reason (no expansion history printed) is beside the point for this question
+    "cosmo.time_dilation": "not answered in this row: {who} is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; Moffat 2005 does not treat supernova light curves), and no module for it has been written"
 }
 NEWTON = "Moffat 2005 (arXiv:gr-qc/0506021), Eq. (84), p.14: for r < 100 AU the law (54) 'becomes the Newtonian acceleration law a(r) = -G0 M / r^2, in agreement with solar physics observations for the inner planets'"
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]

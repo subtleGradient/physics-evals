@@ -24,3 +24,8 @@ borrow("status-quo", "modules/lorentz.py", exclude=["lorentz.photon_time_of_flig
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/dynamics.py")
 borrow("status-quo", "modules/cosmology.py")
+# Separate modules of the same borrowed Lambda-CDM (added to the status quo in session 3): its refusal to predict
+# the size of Lambda, its postulated N_eff, and the stretch of intervals with redshift.
+borrow("status-quo", "modules/dark_energy.py")
+borrow("status-quo", "modules/relativistic_species.py")
+borrow("status-quo", "modules/time_dilation.py")

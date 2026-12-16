@@ -29,6 +29,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   atom.ionization_energy:
     status: derived
     module: modules/scope.py
@@ -74,6 +79,12 @@ observables:
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not answered in this row: for a bound pair of stars the theory is general relativity (Wiltshire 2007,
+      abstract, p.1: ''purely in general relativity''), whose answer is the row general-relativity''s; it is not borrowed
+      here'
   blackbody.radiation:
     status: derived
     module: modules/scope.py
@@ -144,6 +155,12 @@ observables:
     module: modules/scope.py
     note: 'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early
       universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not answered in this row: timescape is a metric theory with light on null geodesics, so an interval
+      should stretch with the observed redshift as in general relativity (our reading; the sources on this machine do not
+      treat supernova light curves), and no module for it has been written'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/scope.py
@@ -243,6 +260,11 @@ observables:
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   magnetism.rotation_field:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  matterwave.newton_constant:
     status: derived
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

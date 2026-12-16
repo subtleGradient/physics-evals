@@ -32,6 +32,32 @@ already in `standard-model`'s take when I started; `dark_energy` and `relativist
 Spot check after the change (no probes): general-relativity PASS on both supernova time-dilation evals
 (0.2 sigma each, borrowed); lambda-cdm's cosmology pack unchanged apart from those two cells.
 
+## 3 and 9. Generated scope and borrowed lists of other rows
+
+Rerun: `derivations/scope.py` of timescape, mog-stvg, aest and lerner-static-euclidean; geometric-unity's
+`sync_out_of_scope.py`; `sync_borrowed.py` of wolfram-model, string-theory, loop-quantum-gravity, lqg-linear-dispersion,
+asymptotic-safety and superfluid-dark-matter. What changed:
+
+- The four scope rows and geometric-unity decline the observables of the evals that landed since their last run
+  (the fine-structure interval, the wide binaries, cosmological time dilation, N_eff, and others), each with its pack's reason.
+- Two pack reasons were false for a new question, so I added reasons by observable in the scripts (marked as mine).
+  timescape's cosmology reason ("the printed solution has no radiation era") says nothing about time dilation, and its
+  galaxies reason (no law for the dark matter) says nothing about a pair of stars; mog-stvg's cosmology reason ("no
+  expansion history is printed") is beside the point for time dilation. The new reasons say what is true: these are
+  metric theories, the stretch of intervals with redshift is expected as in general relativity (our reading, the
+  sources do not treat it), and the row has no module for it. They remain unanswered and score zero. Writing the
+  answer is a job for the row's owner, not for a fixer.
+- string-theory, loop-quantum-gravity, lqg-linear-dispersion and asymptotic-safety borrow the status quo's Lambda-CDM
+  whole. The status quo gained three separate modules of that same cosmology (`dark_energy.py`, which declines;
+  `relativistic_species.py`, which returns its postulated N_eff; `time_dilation.py`). The four rows now borrow these too
+  (one list in each `sync_borrowed.py`, three `borrow` lines in each module), so they answer or decline exactly as
+  lambda-cdm does. Spot check (no probes): string-theory and lqg-linear-dispersion PASS planck2018-radiation-density
+  (0.3 sigma, a restated input) and supernova-time-dilation (0.2 sigma), and decline dark-energy-density with the status
+  quo's reason. None of this is a prediction of those theories; all of it is drawn as borrowed.
+- Not changed: superfluid-dark-matter (its script lists four modules by hand and its owner's README describes them;
+  it still does not answer the three new cosmology questions) and wolfram-model (it borrows no cosmology and declines
+  dark energy itself).
+
 ## 7. 'energy_budget: not addressed' for strong-phenomenology and thermodynamics
 
 The claims block of a part is hand-written in its `theory.yaml`; the generator does not write it. I added the key to
