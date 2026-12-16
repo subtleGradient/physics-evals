@@ -25,13 +25,22 @@ sectors. It has nothing on the board that is its own and passes firmly:
 - It is a **local classical field theory**. It answers the Bell and GHZ tests with the local bounds and
   **fails** all four counted ones.
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
-  matter are **out of scope**: 49 of the 87 counted evals of this session's board.
+  matter are **out of scope**: 51 of the 89 counted evals of this session's board.
 
-Last run of this row alone, without probes (2026-12-16 UTC, `./pe run -t fluid4d --no-probes --no-board`;
-[derivations/ledger.py](derivations/ledger.py) prints these from `results/fluid4d/`): 38 of 87 counted
-evals answered; 30 firm passes, of which 28 run from borrowed code, 2 from this directory's code, and
-**0 are not identical to the status quo's or a published row's answer**; 4 strict FAILs, all on the
-quantum pack. Description length 117,159 bits; 64% of the code it runs is imported.
+**The three numbers a reader needs** (last run of this row alone, with probes, 2026-12-16 UTC,
+`./pe run -t fluid4d --no-board`; [derivations/ledger.py](derivations/ledger.py) prints them from
+`results/fluid4d/`; 89 counted evals on the board at that moment, 38 answered):
+
+| | |
+|---|---|
+| firm passes that are the model's own and that the status quo lacks | **0** |
+| firm passes identical to someone else's answer | **30** (28 run from the status quo's code; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
+| consequences of the model's own postulates that fail | **4** counted (three Bell tests and the GHZ test); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION); not scored: the tie a₀(Λ) run from galaxies to cosmology (Known failures, item 4) |
+
+Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
+answered with imported postulates or borrowed fits are dark; one shown cell of its own went from a
+marginal PASS to TENSION when the last run-time fit was removed; four counted FAILs are new and are
+its own. Description length 117,807 bits (0.4: 126,460); 63% of the code it runs is imported.
 
 ## Lineage
 
@@ -202,6 +211,12 @@ model has no answer because it has no charge.
   is asserted. That a₀ is made of Λ and not of H₀ has an argument (a constitutive law can contain the
   medium's constants and not the state of one solution), written after the data were seen; all three
   choices are charged (12 + 3 + 1 bits).
+- **A published theory has what this model lacks.** Skordis and Złośnik's relativistic MOND (row
+  [`aest`](../aest/)) has field equations that give a dust-like component in cosmology and MOND's
+  law, with lensing, in galaxies. Its galaxy cells here are `mond`'s with a fitted a₀ and do as well
+  as or better than this model's on every galaxy eval. What this model states that it does not is the
+  tie of a₀ to Λ, which costs fit quality (Known failures, items 3 and 4), and the conservation
+  budget, which is untested.
 - **P7 is Starobinsky's inflation**, reached as the next order of the medium's action. Its cell is
   identical to the row `starobinsky-inflation` and is not this model's own.
 - **The model consumes** c, G, the parsec, the day and year, T_cmb, ħ and k_B (the black-body law
@@ -211,7 +226,7 @@ model has no answer because it has no charge.
 
 ## Known failures and gaps
 
-Numbers are from the run of 2026-12-16 (UTC) at version 0.5, this row alone, without probes, read
+Numbers are from the run of 2026-12-16 (UTC) at version 0.5, this row alone, with probes, read
 from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
 
 1. **The model fails every Bell test on the board** (section above). Four counted FAILs.
@@ -252,29 +267,34 @@ from `results/fluid4d/`; numbers for other rows are from their last results on t
    - `galaxies/lensing-btfr`: TENSION, 3.64 (`mond` marginal PASS, 1.75).
    - `galaxies/lensing-circular-velocity`: FAIL, 4.68 (`mond` TENSION, 2.40).
    The zero point is low by 14 to 15% in speed (`mond`: 9 to 10%; numbers of the second review,
-   [review/REPORT-2.md](../../review/REPORT-2.md), not recomputed here). Run backwards, the tie
-   would predict Λ from a galactic a₀: with the value fitted to the dev split in
-   [derivations/03_output.txt](derivations/03_output.txt) (1.095 × 10⁻¹⁰) it gives Ω_Λ = 1.06 where
-   the fitted cosmology has 0.705. The model's a₀ is 18% below the galaxies' own; a relation that loose cannot predict a number known
-   to 1% ([derivations/07](derivations/07_one_dark_component.py), part e). Nothing was retuned.
-4. **Its own cells are marginal.** The counted ones: `galaxies/kids-lensing-rar` PASS but marginal,
+   [review/REPORT-2.md](../../review/REPORT-2.md), not recomputed here). Nothing was retuned.
+4. **The model's one cross-sector consequence fails.** The tie a₀ = c²√(Λ/3)/2π joins a number of
+   cosmology to a number of galaxies, and it is the only place where the model's sectors meet in one
+   formula. From cosmology to galaxies it gives an a₀ that is 18% below what the SPARC rotation
+   curves prefer with the same function (1.095 × 10⁻¹⁰ m/s² on the dev split,
+   [derivations/03_output.txt](derivations/03_output.txt)). From galaxies to cosmology it gives
+   Ω_Λ = 1.06, where the fitted cosmology has 0.705: more vacuum energy than a flat universe holds
+   in all ([derivations/07](derivations/07_one_dark_component.py), part e). A relation that loose in
+   a₀ cannot predict Λ. No eval scores this; `cosmology/dark-energy-density` is out of scope for
+   the row because it fits Ω_m.
+5. **Its own cells are marginal.** The counted ones: `galaxies/kids-lensing-rar` PASS but marginal,
    χ²/dof 1.54 (`mond` PASS 1.47; the status quo's halo recipe FAIL 4.57, flagged approximate);
    `galaxies/sparc-rotation-curves` PASS but marginal and in-sample, median χ²/n 1.82, TENSION on
    the held-out galaxies (`mond`: the same verdicts, 1.87). Shown: binned acceleration relation PASS
    but marginal, 1.85 (`mond` 0.69); Tully–Fisher PASS 1.20 (`mond` 1.13); the outer curve from the
    inner, with nothing fitted per galaxy since 0.5, TENSION 12.7 (it was a marginal PASS, 6.34, with
    one stellar scale fitted per galaxy; `mond`, which fits one, TENSION 6.26).
-5. **Most of what the model says is another row's answer.** Of its 38 answers on counted evals, 36
+6. **Most of what the model says is another row's answer.** Of its 38 answers on counted evals, 36
    are identical to the status quo's or a published row's, or run from borrowed code. The other two
-   are item 4.
-6. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM background
+   are item 5.
+7. **It inherits the Hubble tension** against the Cepheid distance ladder with the ΛCDM background
    (`cosmology/shoes-distance-ladder`: TENSION, χ²/dof 5.94).
-7. **Out of scope, scored zero:** 49 of 87 counted evals: all of `atomic/*`, `nuclear/*`,
+8. **Out of scope, scored zero:** 51 of 89 counted evals: all of `atomic/*`, `nuclear/*`,
    `particle/*`, most of `electromagnetism/*` and `radiation/*`, bulk matter, the white dwarf, Λ
    itself, Cavendish's density. At 0.4 sixteen of these cells were answered with imported postulates or
    borrowed fits: fourteen failed strictly (seven of them counted) and two, not counted, were the
    status quo's thermodynamic identities.
-8. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any N between 50
+9. **The primordial tilt** passes (0.9650 ± 0.0031 against 0.9649 ± 0.0042), for any N between 50
    and 60, as Starobinsky's row does.
 
 ## Changelog
@@ -288,9 +308,9 @@ the end of [docs/KNOBS.md](docs/KNOBS.md). "0.4" is the 0.4 row run on this sess
 | declared parameters (fitted) | 18 (14) | 6 (3: Ω_m, H₀ and the choice of ν) |
 | numbers fitted at run time | one per galaxy on one eval | none |
 | charge bits / parameter bits | 19 / 177.4 | 16 / 55 |
-| description length | 126,460 bits | 117,159 bits (95,714 after the cuts and before the new packs were answered) |
-| imported share of code | 47% | 64% |
-| counted evals answered | 37 of 84 | 38 of 87 |
+| description length | 126,460 bits | 117,807 bits (95,714 after the cuts and before the new packs were answered) |
+| imported share of code | 47% | 63% |
+| counted evals answered | 37 of 84 | 38 of 89 (the board grew during the session) |
 | firm passes | 26 | 30 |
 | of those, not identical to the status quo's or a published row's answer | 0 | 0 |
 | strict FAILs on counted evals | 7 (atoms, nuclei: imports) | 4 (the Bell and GHZ tests: the model's own consequence) |

@@ -1,0 +1,11 @@
+dev split of galaxies/sparc-rotation-curves; the model's tie a0 = 8.939e-11 m/s^2
+law             a0  value m/s2  chi2/dof  closeness
+bose        fitted   1.095e-10      4.69      93.7%
+bose          tied   8.939e-11      4.74      93.1%
+thermal     fitted   1.042e-10      5.09      92.3%
+thermal       tied   8.939e-11      5.15      91.1%
+simple      fitted   1.212e-10      4.73      93.6%
+simple        tied   8.939e-11      4.85      93.2%
+standard    fitted   1.274e-10      5.38      92.5%
+standard      tied   8.939e-11      5.72      89.3%
+nu at y = 1:  bose 1.582  thermal 1.35

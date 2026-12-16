@@ -21,15 +21,15 @@ larger, on a counted eval.
 
 ## Where it started (0.4, last run of 2026-12-15) and where it stands
 
-| | 0.4 | 0.5 (run of 2026-12-16 UTC, this row alone, no probes) |
+| | 0.4 | 0.5 (run of 2026-12-16 UTC, this row alone, with probes) |
 |---|---|---|
 | postulates | 11 (P1 to P11) | 7 (P1 to P7) |
 | declared parameters | 18, of which 14 fitted | 6, of which 3 fitted (Ω_m, H₀, and the word that names ν) |
 | numbers fitted at run time | one per galaxy on one eval | none |
 | parameter bits / charge bits / literal bits | 177.4 / 19 / 23.3 | 55 / 16 / 6.6 |
-| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,159 bits: own 23,152, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
-| imported share of code | 47% | 64% |
-| counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 38 of 87 |
+| description length | 126,460 bits: own 38,456, borrowed 34,520, SDK 53,288 | 117,807 bits: own 23,800, borrowed 40,648, SDK 53,288 (95,714 after the cuts, before the new packs were answered) |
+| imported share of code | 47% | 63% |
+| counted evals answered | 37 of 52 on the board of session 2; 37 of 84 on this session's | 38 of 89 (the board grew during the session) |
 | firm passes | 26: 24 run from borrowed code, 2 from this directory's code (the primordial tilt, which is Starobinsky's, and lensing mass = dynamical mass, which is general relativity's) | 30: 28 and the same 2; the four new ones are Kepler's third law, the Moon test, aberration and Fizeau's drag |
 | firm passes not identical to the status quo's or a published row's answer | 0 | 0 |
 | strict FAILs on counted evals | 7, all on atoms and nuclei, all imports | 4, the Bell and GHZ tests: the model's own consequence, run from `local-hidden-variables`' code |
@@ -211,6 +211,16 @@ field, and P5's P(X) near equilibrium does not supply it: it gives dust. The one
 derivation of such a law from a P(X) (superfluid dark matter) gives a force that is not gravity and
 does not bend light; that row fails the lensing eval here.
 
+One form that would need no choice was looked at and rejected
+([derivations/10](../derivations/10_a_form_without_a_choice_rejected.py)). Written for the true
+acceleration, the Bose factor reads g(1 − e^(−g/a₀)) = g_N: "the pull of visible matter is amplified
+by the occupation, at the temperature of the medium's de Sitter horizon, of quanta of energy ħg/c",
+and the Gibbons–Hawking temperature then gives a₀ = c²√(Λ/3)/2π with no shape parameter. It is not a
+derivation: the 2π comes from choosing that quantum (compare the Unruh temperature of g with the de
+Sitter temperature and the 2π cancels, leaving a₀ 2π times too large); nothing in P1 to P7 says a pull
+is amplified by an occupation number; the model has no ħ. And it fits worse: χ²/dof 5.15 on the dev
+split at the model's a₀, against 4.74 for the chosen form (5.09 against 4.69 with a₀ fitted). Not adopted.
+
 The model's a₀ is 8.94 × 10⁻¹¹ m/s², from the two fitted cosmological numbers and 1/2π. The lensing
 reductions of Mistele et al. put the zero point 14 to 15% higher in speed. It is left as it is.
 
@@ -256,3 +266,4 @@ cheaper and would have hidden the model's largest failure.
 | out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 57 observables with eight reasons and costs 9.5 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
 | (no knob) a check of the Λ tie on data the choice never read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
 | the condensate form P(X) of P5: removed (the reviewer's objection: a pressureless fluid has no static equilibrium, so P5 contradicted P6) | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | no cell changes: no cell used P(X). derivations/09: the condensate's halos end inside 82 kpc and fail `galaxies/kids-lensing-rar` (χ²/dof 5.67 against 1.54); random motions of σ = v_f/√2 can hold P6's profile (w ≈ 10⁻⁷) and are not derived. P5 is now cold dark matter by another name. Wording of the KMOS3D check corrected: the table was known here since the first session. |
+| (no knob) run with probes; reasons for three more evals; a form without a choice looked at and rejected | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | probes flag the NIST cell `insensitive` (the bound does not depend on the inputs) and the GHZ cell `lookup-like`; both are FAILs. `./pe scan` finds no scored number in the row's files. derivations/10: the thermal form g(1 − e^(−g/a₀)) = g_N fits worse (5.15 against 4.74) and is not a derivation. |
