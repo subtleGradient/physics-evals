@@ -171,8 +171,8 @@ cost. Their own reports are [review/REPORT-3-evals.md](../review/REPORT-3-evals.
 - *Retyping to look less borrowed.* The fork's builder typed general relativity's two-body result into the fork's
   own files, which left its "imported share" at 0.28 by the first definition with no change in what was imported.
   The cells were reverted to borrows and the measure was changed so that retyping no longer pays: on the
-  final board the fork's trace is voided by a consistency test (a cell declared borrowed whose trace shows
-  no borrowed line) and the page prints the borrowed share of its description instead, 61%.
+  final board, where lines that ran only for answers not its own are counted, the fork stands at 0.96
+  (0.46 in borrowed files, 0.51 in its own files).
 - *Silence next to its own law.* The fork's one contribution is the collaborator's tie a₀ = c²/(2πR_h) inside
   MOND's interpolating function. Two evals that arrived during the night test that function near home (the
   quadrupole it induces in the solar system; wide binaries). The fork had declined both from a refusal list
