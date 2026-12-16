@@ -197,3 +197,32 @@ print("""   => taken literally as the model's symmetric part, the printed static
       (If the static metric is only a map of the light cone of the linear expansion R_h = c t, CLE L117-L135,
       Friedmann's equations for a ~ t need rho + 3p/c^2 = 0 and, if space is flat, rho = rho_crit as well.)""")
 
+print()
+print("E. The printed fourth-order equation near a compact body: laplacian(Phi) - r_c^2 laplacian^2(Phi) = 4 pi G rho  (P#L812)")
+print("-" * 78)
+rc, GM = sp.symbols("r_c GM", positive=True)
+potential = -GM / r * (1 - sp.exp(-r / rc))
+laplacian = lambda g: sp.diff(r ** 2 * sp.diff(g, r), r) / r ** 2
+print("   Phi = -(GM/r)(1 - exp(-r/r_c)) solves it outside the origin:",
+      sp.simplify(laplacian(potential) - rc ** 2 * laplacian(laplacian(potential))) == 0,
+      "  and has the Newtonian flux at large r:", sp.limit(r ** 2 * sp.diff(potential, r), r, sp.oo) == GM,
+      "  Phi(0) =", sp.limit(potential, r, 0))
+admittance = sp.simplify((1 + 2 * potential).subs(GM, rc / 2).subs(r, x * rc))     # c = 1 and r_c = 2 GM / c^2, as printed (P#L815)
+print("   alpha_s^2 = 1 + 2 Phi/c^2 with r_c = 2GM/c^2, x = r/r_c:", admittance, "  at x -> 0:", sp.limit(admittance, x, 0),
+      "  series:", sp.series(admittance, x, 0, 3))
+shape = sp.simplify(admittance / x ** 2)                                            # a circular light orbit needs d/dr (alpha_s^2 / r^2) = 0
+numerator = sp.simplify(sp.diff(shape, x) * x ** 4 * sp.exp(x))
+print("   d/dx (alpha_s^2 / x^2) = N(x) exp(-x) / x^4 with N(x) =", sp.expand(numerator))
+print("   N(0) =", numerator.subs(x, 0), "  N'(x) =", sp.factor(sp.diff(numerator, x)),
+      " (negative for x > 0: exp(x) (1 - 2x) is 1 at x = 0 and decreases)  => alpha_s^2 / r^2 falls monotonically")
+samples = [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+print("   x = r/r_c:                  ", "  ".join(f"{value:6.2f}" for value in samples))
+print("   alpha_s^2, fourth-order:    ", "  ".join(f"{float(admittance.subs(x, value)):6.3f}" for value in samples))
+print("   alpha_s^2, printed (1 - 1/x):", "  ".join(f"{1 - 1 / value:6.3f}" for value in samples))
+print("   impact parameter r/alpha_s: ", "  ".join(f"{value / float(admittance.subs(x, value)) ** 0.5:6.3f}" for value in samples),
+      "  (units of r_c; no minimum)")
+print("""   => with the printed r_c = 2GM/c^2 the admittance of the fourth-order solution reaches zero only at r = 0: there is
+      no horizon at r_c, and since alpha_s^2 / r^2 has no stationary point there is no circular light orbit and no
+      critical impact parameter, where the printed alpha_s^2 = 1 - r_c/r has them at 1.5 r_c and sqrt(27)/2 r_c.
+      At 1.5 r_c the two printed statements differ by 0.15 in alpha_s^2 (0.482 against 0.333).""")
+

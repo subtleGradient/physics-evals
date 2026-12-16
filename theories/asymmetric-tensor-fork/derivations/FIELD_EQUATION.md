@@ -171,7 +171,30 @@ flat space the total density is again the critical one, of which visible matter 
 the claim "no dark energy" means "no acceleration", not "no unseen source": the manifest's claims block lists
 the source under `unseen`.
 
-## 6. What this means for the row
+## 6. The printed fourth-order equation near a compact body
+
+The action (e) gives, in the static limit, ∇²Φ − r_c²∇⁴Φ = 4πGρ (P L812), and the text says that the fourth-order
+term "governs microscopic boundaries (r → r_c) ... resolving the singularity", with "the Schwarzschild radius
+(r_c = 2GM/c²)" as the length for a collapsed body (P L815). Its solution for a point source is Podolsky's
+regular potential (script, E):
+
+    Φ = −(GM/r)(1 − e^(−r/r_c)),   so with the printed r_c:   α_s² = 1 + 2Φ/c² = 1 − (r_c/r)(1 − e^(−r/r_c)).
+
+> **Result 6.** This α_s² is positive for every r > 0 and reaches zero only at the centre (α_s² ≈ r/2r_c there):
+> there is no horizon at r_c. And α_s²/r² falls monotonically, so there is no circular light orbit and no critical
+> impact parameter: no shadow edge. The printed line element with α_s² = 1 − r_c/r, which the manuscripts run
+> "down to α_s = 0" at r_c (P L750-L754) and call the event horizon (P L1318), has them at 1.5 r_c and
+> (√27/2) r_c. At 1.5 r_c the two printed statements differ by 0.15 in α_s² (0.48 against 0.33).
+
+The fourth-order equation is derived in the weak-field limit (P L800-L803), so its use at r ≈ r_c goes beyond
+its stated domain; but the manuscript itself applies it there. So the manuscripts print two descriptions of the
+space around a collapsed body, and they disagree where the Event Horizon Telescope measures. The row's cell on
+`gravity/black-hole-shadows` carries the first (the areal line element with a horizon, printed in four
+documents and asserted repeatedly); under the second the model would have no shadow of that size and would
+fail that eval. Far from the body (r ≫ r_c) the two agree to e^(−r/r_c), which is why the solar-system tests
+cannot tell them apart.
+
+## 7. What this means for the row
 
 | question | the model's own answer | where it is scored |
 |---|---|---|
@@ -181,4 +204,5 @@ the source under `unseen`.
 | Frame dragging | The 0i component of (c) on the printed S_0i is Einstein's linear equation: the Lense-Thirring rate. | gravity/gyroscope-precession, marked same_physics_as |
 | Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
 | What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
+| Is there a horizon and a shadow? | Two printed answers: yes, at r_c, with Schwarzschild's shadow (the line element); no (the fourth-order equation, Result 6). | gravity/black-hole-shadows carries the first: PASS, a twin of general relativity; the second would fail |
 | What does the expansion law need as a source? | The critical density with p_r = −ρc² (Result 5); the printed Λ = 2/R_h² is two thirds of it. | not an eval; declared under `claims: unseen` |

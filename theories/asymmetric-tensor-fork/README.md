@@ -172,7 +172,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | galaxies/sparc-outer-from-inner (not counted) | FAIL 66% (2e2σ) | TENSION 75% (97.4σ) | changed F1 | in-sample | nothing fitted per galaxy; in-sample for the form of the law |
 | galaxies/sparc-rar-binned (not counted) | FAIL 84% (10.2σ) | PASS 100% | changed F1 | in-sample | in-sample: the form of the law was fitted to this relation by its authors |
 | galaxies/sparc-rotation-curves | FAIL 86% (2e2σ) | PASS 94% m | changed F1 | in-sample | in-sample for the form of the law |
-| gravity/black-hole-shadows | PASS 100% | PASS 100% | kept | implied | areal line element |
+| gravity/black-hole-shadows | PASS 100% | PASS 100% | kept | implied | areal line element with a horizon; the manuscripts' fourth-order equation gives no horizon and no shadow edge (Result 6 of the derivation note), and on it this cell would fail |
 | gravity/cassini-shapiro-delay | PASS 100% | PASS 100% | kept | implied | areal line element |
 | gravity/gravitational-redshift | PASS 100% | PASS 100% | kept |  | dτ = α_s dt |
 | gravity/gyroscope-precession | PARTIAL 85% | PASS 100% | kept + own, 0.2 | implied | geodetic own; frame dragging from the 0i component of the author's eq. 29 on his printed S_0i, which is Lense and Thirring's rate (same physics as the status quo; 0.1 borrowed it) |
@@ -267,6 +267,13 @@ with redshift, fails (PR-002, below).
   ([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), Result 5). The manuscripts print a vacuum
   term, Λ = 2/R_h², which is two thirds of that. So "no dark energy" in this model means "no acceleration", not
   "no unseen ingredient"; the manifest's claims block lists the vacuum term with the author's own share, 0.67.
+- **Two printed descriptions of a collapsed body.** The line element with α_s² = 1 − 2GM/(rc²), run down to a
+  horizon, gives Schwarzschild's shadow and passes `gravity/black-hole-shadows`. The manuscripts' own
+  fourth-order equation, applied by the author at r → r_c with r_c = 2GM/c², has the point solution
+  Φ = −(GM/r)(1 − e^(−r/r_c)): no horizon at r_c, no circular light orbit, no shadow edge
+  ([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), Result 6). The cell carries the first, which
+  is printed in four documents; on the second it would fail. The pass there is a pass of one of two printed
+  statements.
 - **The printed tensor is too small for the printed equation.** Eq. 29 is ten equations; the symmetric part has
   four functions. The 00 and 0i components can be satisfied; the rest cannot for moving sources.
 - **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
@@ -448,6 +455,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | The new electromagnetism, mechanics and radiation evals are answered where a kept statement gives Newton's or Maxwell's answer, and declared out of scope with a reason elsewhere | electromagnetism (6 of 14 answered), mechanics (2 of 4), radiation (1 of 4) | (new evals) → 9 PASS, all twins, nothing added; the rest out of scope |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
+| The printed fourth-order equation near a collapsed body has no horizon and no light ring (Result 6); recorded next to the shadow cell, which carries the other printed statement | none | |
 | What source the printed cosmological metric needs under the author's eq. 32 (Result 5); the vacuum term Λ = 2/R_h² declared under `unseen` with share 0.67 | none | |
 
 What was found while doing it (details above): the author's field equation contains no electromagnetism; his

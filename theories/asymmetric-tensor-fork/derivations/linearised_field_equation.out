@@ -50,3 +50,18 @@ D. What source the printed cosmological metric needs under the author's eq. (32)
       on us and thinning with distance.  Visible matter does not appear in it at all.
       (If the static metric is only a map of the light cone of the linear expansion R_h = c t, CLE L117-L135,
       Friedmann's equations for a ~ t need rho + 3p/c^2 = 0 and, if space is flat, rho = rho_crit as well.)
+
+E. The printed fourth-order equation near a compact body: laplacian(Phi) - r_c^2 laplacian^2(Phi) = 4 pi G rho  (P#L812)
+------------------------------------------------------------------------------
+   Phi = -(GM/r)(1 - exp(-r/r_c)) solves it outside the origin: True   and has the Newtonian flux at large r: True   Phi(0) = -GM/r_c
+   alpha_s^2 = 1 + 2 Phi/c^2 with r_c = 2GM/c^2, x = r/r_c: 1 - 1/x + exp(-x)/x   at x -> 0: 0   series: x/2 - x**2/6 + O(x**3)
+   d/dx (alpha_s^2 / x^2) = N(x) exp(-x) / x^4 with N(x) = -2*x*exp(x) - x + 3*exp(x) - 3
+   N(0) = 0   N'(x) = -2*x*exp(x) + exp(x) - 1  (negative for x > 0: exp(x) (1 - 2x) is 1 at x = 0 and decreases)  => alpha_s^2 / r^2 falls monotonically
+   x = r/r_c:                     0.25    0.50    1.00    1.50    2.00    3.00    5.00
+   alpha_s^2, fourth-order:      0.115   0.213   0.368   0.482   0.568   0.683   0.801
+   alpha_s^2, printed (1 - 1/x): -3.000  -1.000   0.000   0.333   0.500   0.667   0.800
+   impact parameter r/alpha_s:   0.737   1.083   1.649   2.160   2.655   3.629   5.585   (units of r_c; no minimum)
+   => with the printed r_c = 2GM/c^2 the admittance of the fourth-order solution reaches zero only at r = 0: there is
+      no horizon at r_c, and since alpha_s^2 / r^2 has no stationary point there is no circular light orbit and no
+      critical impact parameter, where the printed alpha_s^2 = 1 - r_c/r has them at 1.5 r_c and sqrt(27)/2 r_c.
+      At 1.5 r_c the two printed statements differ by 0.15 in alpha_s^2 (0.482 against 0.333).
