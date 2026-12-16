@@ -24,3 +24,9 @@ Added with the history-of-physics evals:
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `atom.rydberg_frequency` | `electron_charge_esu`, `charge_to_mass_emu_per_g`, `planck_constant_erg_s` (as measured without spectroscopy; Gaussian and electromagnetic units as printed) | `rydberg_frequency_hz`: N, where the lines of atomic hydrogen have frequency N (1/n1² − 1/n2²) | atomic/rydberg-from-e-m-h-1924 |
+
+Added with the evals on heavier atoms (third session, `pk-atomic2b`):
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `atom.collision_maxima_spacing` | `resonance_line_air_wavelength_nm` (the resonance line of the vapour, in air), `ionization_energy_ev` (limit of the spectral series, from spectroscopy) | `maxima_spacing_volt`: accelerating voltage between neighbouring maxima of the collector current of a Franck-Hertz tube | atomic/franck-hertz-1914 |

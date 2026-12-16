@@ -38,4 +38,11 @@ board computes the levels of an atom with eighty electrons.
 
 ## Results (first run, 2026-12-16 UTC, with probes)
 
-RESULTS_TABLE
+| row | answer | verdict | closeness | note |
+|---|---|---|---|---|
+| status-quo | 4.888 V | PASS (0.1 sigma) | 100 % | h c / (e lambda); states 0.03 % for the air wavelength |
+| bohr | 4.888 V | PASS (0.1 sigma) | 100 % | the same formula (`same_physics_as`), named under `selected_for` |
+| elastic-until-ionization | 10.44 V | FAIL (55 sigma) | 6 % | flagged `implied`: the 10.44 V is our step from the authors' premises |
+
+The jitter probe finds each row responding to the input its physics uses and dead to the other, as it should.
+
