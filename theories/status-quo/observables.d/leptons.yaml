@@ -80,6 +80,14 @@ observables:
       no weak mixing angle is read or fitted.  Truncated at the leading top-quark correction: the angle comes
       out 0.2298 against 0.2315 measured, and the stated uncertainty (0.0008 on the angle, 4% of the
       polarisation) is that of the predicted W mass.  Initial-state radiation is left out.
+  collider.lepton_pair_production:
+    status: derived
+    module: modules/leptons.py
+    from: ["photon and Z exchange at tree level with effective couplings and the running alpha of modules/particle.py", "initial-state radiation: first-order radiator with soft photons exponentiated, folded up to the experiments' cut on s'/s"]
+    note: >
+      muon and tau pairs (no t-channel, so no electron pairs).  Weak boxes, second-order and final-state
+      radiation are left out and stated as 2% on the cross section and 0.01 on the asymmetry.  The radiator
+      is written from memory (Kuraev and Fadin 1985), unchecked against a source on this machine.
   nucleus.charge_radius_electron_probe:
     status: derived
     module: modules/leptons.py

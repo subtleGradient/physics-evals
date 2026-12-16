@@ -48,6 +48,24 @@ out: the remaining one-loop corrections to the angle and photon radiation from t
 The stated uncertainty is what the W mass's stated uncertainty does to the angle (0.0008), which is
 4% of the polarisation.
 
+Lepton pairs above the Z
+------------------------
+The same amplitudes give the cross section and the forward-backward asymmetry of e+ e- -> mu+ mu-
+or tau+ tau- at any energy: sigma_0 = (4 pi alpha(s)^2 / 3s)(F_same + F_opp)/4 and
+A_FB = (3/4)(F_same - F_opp)/(F_same + F_opp), F the summed squared amplitudes for equal and for
+opposite helicities.  Above the Z most events radiate a photon from the initial state and return
+to the resonance; the experiments select the rest by asking that the pair keep a fraction
+s'/s of the squared energy.  That cut is applied here by folding sigma_0(z s), z from the cut to 1,
+with the standard radiator of the incoming electrons, first order with soft photons exponentiated,
+    G(z) = beta (1 - z)^(beta - 1) [1 + 3 beta/4 + (alpha/pi)(pi^2/3 - 1/2)] - beta (1 + z)/2,
+    beta = (2 alpha/pi)(ln(s/m_e^2) - 1)
+(the radiator of Kuraev and Fadin 1985 as used in the LEP reports; written from memory, unchecked
+against a source on this machine; derivations/leptons_selfcheck.py checks its normalisation
+against the first-order total).  Left out: weak box diagrams (W pairs in the loop), second-order
+radiation, radiation from the final state and its interference.  Their sizes, about
+(alpha/(4 pi sin^2)) ln^2(s/M_W^2) = 1% and beta^2/2 = 0.7% at 200 GeV, are stated as 2% on the
+cross section and 0.01 on the asymmetry.
+
 Charge radii seen by electrons
 ------------------------------
 In the status quo the rms charge radius is a property of the nucleus: an electron and a muon see
@@ -199,14 +217,19 @@ def effective_weak_mixing(ctx):
     return (1.0 - cos2) + cos2 * rho_top, 2.0 * cos2 * w_sigma / w
 
 
-def tau_polarisation_in_bins(sqrt_s, lows, highs, sin2, ctx):
-    """Mean helicity of the tau- in each bin of cos(theta), theta between the tau- and the incoming e-."""
+def helicity_weights(s, sin2, ctx):
+    """|amplitude|^2 of e-(i) e+ -> l-(f) l+ for helicities i, f in {L, R}, in units of the photon's alone."""
     c, particle = ctx.constants, _particle_module()
-    s = sqrt_s ** 2
     chi = c["G_F"] * c["m_Z"] ** 2 / (2 * math.sqrt(2) * math.pi * float(particle.alpha_running(s, ctx))) \
         * s / complex(s - c["m_Z"] ** 2, c["m_Z"] * c["Gamma_Z"])
     coupling = {"L": 2.0 * sin2 - 1.0, "R": 2.0 * sin2}
-    weight = {(i, f): abs(1.0 + chi * coupling[i] * coupling[f]) ** 2 for i in "LR" for f in "LR"}     # Q_e Q_tau = 1
+    return {(i, f): abs(1.0 + chi * coupling[i] * coupling[f]) ** 2 for i in "LR" for f in "LR"}     # Q_e Q_l = 1
+
+
+def tau_polarisation_in_bins(sqrt_s, lows, highs, sin2, ctx):
+    """Mean helicity of the tau- in each bin of cos(theta), theta between the tau- and the incoming e-."""
+    s = sqrt_s ** 2
+    weight = helicity_weights(s, sin2, ctx)
     result = []
     for low, high in zip(lows, highs):
         same = ((1 + high) ** 3 - (1 + low) ** 3) / 3.0           # integral of (1 + cos)^2
@@ -226,3 +249,52 @@ def tau_polarisation(inputs, ctx):
     central = tau_polarisation_in_bins(sqrt_s, lows, highs, sin2, ctx)
     shifted = tau_polarisation_in_bins(sqrt_s, lows, highs, sin2 + sin2_sigma, ctx)
     return {"polarisation": central}, {"sigma": {"polarisation": [abs(a - b) for a, b in zip(central, shifted)]}}
+
+
+# ---------------------------------------------------------------- lepton pairs above the Z
+
+GEV2_TO_PB_FACTOR = 1e40          # 1 m^2 = 1e28 barn = 1e40 pb
+
+
+def born_forward_backward_pb(s, sin2, ctx):
+    """(forward, backward) cross sections in pb of e+ e- -> l+ l- at squared energy s (GeV^2), no radiation."""
+    c, particle = ctx.constants, _particle_module()
+    weight = helicity_weights(s, sin2, ctx)
+    same = weight[("L", "L")] + weight[("R", "R")]
+    opposite = weight[("L", "R")] + weight[("R", "L")]
+    hbarc_gev_m = c["hbar"] * c["c"] / c["eV"] / 1e9
+    point = 4 * math.pi * float(particle.alpha_running(s, ctx)) ** 2 / (3 * s) * hbarc_gev_m ** 2 * GEV2_TO_PB_FACTOR
+    total = point * (same + opposite) / 4.0
+    asymmetry = 0.75 * (same - opposite) / (same + opposite)
+    return total * (1 + asymmetry) / 2.0, total * (1 - asymmetry) / 2.0
+
+
+def radiator_fold(function, s, z_min, ctx):
+    """int_{z_min}^{1} dz G(z) function(z s) with the initial-state radiator G (see the module docstring)."""
+    c = ctx.constants
+    alpha = c["alpha"]
+    electron_gev = c["m_e"] * c["c"] ** 2 / c["eV"] / 1e9
+    beta = 2 * alpha / math.pi * (math.log(s / electron_gev ** 2) - 1.0)
+    soft = 1.0 + 0.75 * beta + alpha / math.pi * (math.pi ** 2 / 3 - 0.5)
+    # soft part: substitute t = (1 - z)^beta, so that int beta (1-z)^(beta-1) f dz = int_0^{x^beta} f dt
+    upper = (1.0 - z_min) ** beta
+    soft_part, _ = integrate.quad(lambda t: function((1.0 - t ** (1.0 / beta)) * s), 0.0, upper, epsabs=0, epsrel=1e-9, limit=200)
+    hard_part, _ = integrate.quad(lambda z: -0.5 * beta * (1.0 + z) * function(z * s), z_min, 1.0, epsabs=0, epsrel=1e-9, limit=200)
+    return soft * soft_part + hard_part
+
+
+@observable("collider.lepton_pair_production")
+def lepton_pair_production(inputs, ctx):
+    if inputs["final_lepton"] not in ("mu", "tau"):
+        raise Abstain("only muon and tau pairs: electron pairs also scatter by photon exchange in the t channel, which is not computed here")
+    sin2, _ = effective_weak_mixing(ctx)
+    z_min = float(inputs["min_sprime_over_s"])
+    sigma, asymmetry = [], []
+    for sqrt_s in inputs["sqrt_s_gev"]:
+        s = float(sqrt_s) ** 2
+        forward = radiator_fold(lambda sp: born_forward_backward_pb(sp, sin2, ctx)[0], s, z_min, ctx)
+        backward = radiator_fold(lambda sp: born_forward_backward_pb(sp, sin2, ctx)[1], s, z_min, ctx)
+        sigma.append(forward + backward)
+        asymmetry.append((forward - backward) / (forward + backward))
+    # Left out: weak boxes, second-order and final-state radiation (sizes in the module docstring).
+    return {"sigma_pb": sigma, "afb": asymmetry}, {"sigma": {"sigma_pb": [0.02 * value for value in sigma], "afb": [0.01 for _ in asymmetry]}}

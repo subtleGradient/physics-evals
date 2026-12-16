@@ -1,0 +1,105 @@
+id: particle/lepton-pairs-above-z
+title: Muon and tau pairs from e+e- annihilation between 130 and 208 GeV, cross section and forward-backward asymmetry (DELPHI, L3, OPAL)
+question: >
+  Electrons and positrons annihilate at a centre-of-mass energy between 130 and 208 GeV into a pair of muons
+  or of taus.  Counting only events in which the pair keeps at least the stated fraction of the squared
+  energy (little radiation from the initial state), what is the cross section, and what is the
+  forward-backward asymmetry of the negative lepton with respect to the incoming electron?
+observable: collider.lepton_pair_production
+era: modern
+era_note: >
+  interference of the photon with the Z above the resonance, measured at LEP2 (1995-2000); the physics was
+  first seen as a forward-backward asymmetry at PETRA around 1981
+inputs:
+  sqrt_s_gev: centre-of-mass energies, GeV (the nominal values of the tables)
+  final_lepton: '"mu" or "tau"'
+  min_sprime_over_s: smallest accepted ratio of the squared mass of the lepton pair (or of the exchanged boson) to the squared centre-of-mass energy
+outputs:
+  sigma_pb:
+    unit: pb
+    meaning: cross section for the selected events, extrapolated to the full solid angle, one per energy
+    prior: {kind: loguniform, lo: 0.01, hi: 1000.0}
+  afb:
+    unit: "1"
+    meaning: (forward - backward)/(forward + backward) for the negative lepton, one per energy
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Per experiment and lepton: statistical errors independent between energies; the systematic error fully
+    correlated between the energies of one experiment, lepton and quantity.  Cross section and asymmetry of
+    the same sample are treated as independent.
+holdout_fraction: 0.0
+probes:
+  jitter: {inputs: [sqrt_s_gev, min_sprime_over_s], rel: 0.01, cases: 3}
+data:
+  - path: 05_hepdata-muons-leptons/ins699726_DELPHI_2006_Measurement-and-interpretation-of-fermion-pai/010_Table-10.json
+    root: uploads
+    sha256: 13ce314bf1b26b5cc8f9f135b60d8f1b5a51b0fbd948dc1a70e616633d308e47
+    source: HEPData record ins699726, table 10
+    cite: "DELPHI Collaboration, Eur. Phys. J. C 45, 589 (2006), arXiv:hep-ex/0512012"
+  - path: 05_hepdata-muons-leptons/ins699726_DELPHI_2006_Measurement-and-interpretation-of-fermion-pai/020_Table-20.json
+    root: uploads
+    sha256: d4430517f45423188946e690b2a29f3d9bff536a2b0bde25a983639731732b6e
+    source: HEPData record ins699726, table 20
+    cite: "DELPHI Collaboration, Eur. Phys. J. C 45, 589 (2006), arXiv:hep-ex/0512012"
+  - path: 05_hepdata-muons-leptons/ins704275_L3_2006_Measurement-of-hadron-and-lepton-pair-product/004_Table-4.json
+    root: uploads
+    sha256: d03f4eccc8dc88eede8ef4f18bb195a6800253d528ea38426b90f3eb6bfe31ea
+    source: HEPData record ins704275, table 4
+    cite: "L3 Collaboration, Eur. Phys. J. C 47, 1 (2006), arXiv:hep-ex/0603022"
+  - path: 05_hepdata-muons-leptons/ins704275_L3_2006_Measurement-of-hadron-and-lepton-pair-product/006_Table-6.json
+    root: uploads
+    sha256: 0177d919df1c0ddb56f9378268a2a6631ec9d5bd3dd5d0da234789e25de08654
+    source: HEPData record ins704275, table 6
+    cite: "L3 Collaboration, Eur. Phys. J. C 47, 1 (2006), arXiv:hep-ex/0603022"
+  - path: 05_hepdata-muons-leptons/ins704275_L3_2006_Measurement-of-hadron-and-lepton-pair-product/010_Table-10.json
+    root: uploads
+    sha256: 72f64b2d337deda2256f316efa9e67b1466962f38ad5508a53198ba8849980fb
+    source: HEPData record ins704275, table 10
+    cite: "L3 Collaboration, Eur. Phys. J. C 47, 1 (2006), arXiv:hep-ex/0603022"
+  - path: 05_hepdata-muons-leptons/ins704275_L3_2006_Measurement-of-hadron-and-lepton-pair-product/012_Table-12.json
+    root: uploads
+    sha256: 243e0f805c9c6807f9a5e79ad8470a0614df8f68c5fbe147812dc4afed67aa30
+    source: HEPData record ins704275, table 12
+    cite: "L3 Collaboration, Eur. Phys. J. C 47, 1 (2006), arXiv:hep-ex/0603022"
+  - path: 05_hepdata-muons-leptons/ins628491_OPAL_2004_Tests-of-the-standard-model-and-constraints-o/003_Table-3.json
+    root: uploads
+    sha256: 3397411d63cd209000d89a14df0a56e6d1f630deb87497611a33061ae27a3b78
+    source: HEPData record ins628491, table 3
+    cite: "OPAL Collaboration, Eur. Phys. J. C 33, 173 (2004), arXiv:hep-ex/0309053"
+  - path: 05_hepdata-muons-leptons/ins628491_OPAL_2004_Tests-of-the-standard-model-and-constraints-o/004_Table-4.json
+    root: uploads
+    sha256: 5d217880fe3fabec1fc525951eff3e4ed5ceef95bf1e62a59ea655b3b66e3907
+    source: HEPData record ins628491, table 4
+    cite: "OPAL Collaboration, Eur. Phys. J. C 33, 173 (2004), arXiv:hep-ex/0309053"
+  - path: 05_hepdata-muons-leptons/ins628491_OPAL_2004_Tests-of-the-standard-model-and-constraints-o/008_Table-8.json
+    root: uploads
+    sha256: 90e91b24e18ab676593b11817da79eb0a99e28739036c6c5b21542532767c8e0
+    source: HEPData record ins628491, table 8
+    cite: "OPAL Collaboration, Eur. Phys. J. C 33, 173 (2004), arXiv:hep-ex/0309053"
+  - path: 05_hepdata-muons-leptons/ins628491_OPAL_2004_Tests-of-the-standard-model-and-constraints-o/009_Table-9.json
+    root: uploads
+    sha256: d85e0dc0b8154d02743149205dd531e3574a7339bcce373676db1922f85721a4
+    source: HEPData record ins628491, table 9
+    cite: "OPAL Collaboration, Eur. Phys. J. C 33, 173 (2004), arXiv:hep-ex/0309053"
+theory_laden:
+  - "The cut is not one thing.  DELPHI cut on the invariant mass of the lepton pair, M/sqrt(s) > 0.85; L3 on
+    sqrt(s')/sqrt(s) > 0.85 with s' reconstructed from the event kinematics; OPAL on s'/s > 0.7225 with s'
+    the squared mass of the exchanged boson, after subtracting the interference of initial- and final-state
+    radiation using the Standard Model.  The question gives 0.7225 for all three.  The differences between
+    these definitions are about 1 to 2% of the cross section, below the errors of single points (5 to 20%)."
+  - "Cross sections are extrapolated by the experiments from their angular acceptance to the full solid
+    angle, and corrected for efficiency, with Standard Model event generators."
+  - "Energies are the nominal ones of the tables; the luminosity-weighted means differ by up to 0.5 GeV
+    (0.5% of a cross section that falls as 1/s)."
+  - "The systematic error of each table is taken as fully correlated between its energies.  The records do
+    not say.  It is below the statistical error everywhere, so the choice moves chi2 by a few units in 104 numbers."
+  - "The cross section and the asymmetry of one sample come from the same events; their correlation is ignored."
+  - "The three experiments share the LEP beam-energy calibration and the theoretical uncertainty of the
+    luminosity (small-angle Bhabha scattering), about 0.1 to 0.2%; ignored."
+status_quo_note: >
+  Photon and Z exchange at tree level with effective couplings and a running alpha, folded with the radiator
+  of the incoming electrons up to the cut.  At 189 GeV: 3.20 pb and an asymmetry of 0.569 for s'/s > 0.7225.
+  The photon alone at lowest order gives 2.43 pb and no asymmetry.
