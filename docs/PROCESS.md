@@ -38,7 +38,7 @@ generated scope and borrowed lists of the rows that have a `derivations/scope.py
 `sync_borrowed.py`, the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script
 regenerates them in order and exits non-zero if a generator or its check fails, if a module of the status quo is in
 no part (assign it in the table `CUT` of `theories/general-relativity/derivations/sync_from_status_quo.py`, or list it
-there under `NO_SINGLE_PART` with what it needs), or if a generated file changed and is not committed. A full run
+there under `NO_SINGLE_PART` with what it needs), if an eval directory is not named in its pack's `README.md` (`tools/check_pack_readmes.py`; the row is added by hand), or if a generated file changed and is not committed. A full run
 made with stale lists shows "not implemented" where a row has an answer or a reason, and the board then misstates
 what the row says.
 

@@ -9,6 +9,7 @@
 # other rows, the generated rows of evals/ERAS.md, docs/CLAIMS.md.  The script is idempotent.  It exits non-zero if
 #   - a generator or one of its checks fails (a stale typed share, a row of the general-relativity limit that lacks
 #     a cell general-relativity has, ...);
+#   - an eval directory is not named in its pack's README.md (tools/check_pack_readmes.py);
 #   - a module of the status quo is assigned to no part (edit CUT in
 #     theories/general-relativity/derivations/sync_from_status_quo.py, or list it under NO_SINGLE_PART there);
 #   - a generated file changed and is not committed (commit it, then run again).
@@ -34,6 +35,8 @@ step python3 docs/session3/claims_table.py
 step python3 "$parts" --all --check
 step python3 docs/session3/eras_rows.py --check
 step python3 docs/session3/claims_table.py --check
+# every eval directory is named in its pack's README.md (a new eval must be added to the pack's table by hand)
+step python3 tools/check_pack_readmes.py
 
 if grep -n "ot yet assigned" docs/PARTS.md; then
     echo "FAILED: a module of the status quo is in no part (lines above)" >&2

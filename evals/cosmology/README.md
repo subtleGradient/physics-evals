@@ -18,6 +18,8 @@ the same objects as a counted eval in another form or another analysis. Registry
 | What is the tilt of the primordial spectrum; are there tensor modes? | planck2018-primordial | |
 | Do distant clocks run slow by (1 + z)? (session 3, pk-decisive) | supernova-spectral-aging, supernova-time-dilation | |
 | Is the background a black body at every frequency? (session 3, pk-decisive) | cmb-spectrum-firas | |
+| How does the surface brightness of galaxies fall with redshift? (Tolman's test; session 3, pk-decisive) | | tolman-surface-brightness (the expanding side's reduction), tolman-uv-surface-brightness (the static side's own reduction, its mirror) |
+| How large is the energy density of empty space (asked as a prediction); how much radiation besides light filled the early universe? | | dark-energy-density, planck2018-radiation-density |
 
 The first paragraph counts the evals of the first two sessions. Session 3 added the two questions above (three
 counted evals on two new observables, `cosmo.time_dilation` and `cmb.monopole_spectrum`; what they can and cannot

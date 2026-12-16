@@ -28,10 +28,14 @@ law with a patch.
 | [g-dot](g-dot/) | `gravity.constant_drift` | 2 / 2 | lunar laser ranging (arXiv:2012.12032), Mars ranging (Table 5 of arXiv:1403.7377) | G tied to the expansion |
 | [preferred-frame-gravity](preferred-frame-gravity/) | `gravity.preferred_frame` | 5 / 5 | limits on α₁, α₂, ξ (Table 4 of arXiv:1403.7377; arXiv:0801.1547) | a gravitational rest frame at couplings above 10⁻⁹ to 10⁻⁴ |
 | [saturn-external-field-quadrupole](saturn-external-field-quadrupole/) | `orbit.external_field_quadrupole` | 1 / 1 | Cassini's bound on a quadrupole of the Sun's field along the direction of the Galactic centre (Hees et al. 2014, as quoted in arXiv:1510.01369, Eq. 13; the primary paper is not on this machine) | a modified law in which the Galaxy's field reaches inside the solar system (MOND's external-field effect with the interpolating function of the radial acceleration relation) |
+| [pulsar-white-dwarf-orbital-decay](pulsar-white-dwarf-orbital-decay/) | `binary.orbital_decay_from_masses` | 3 / 3 | PSR J1738+0333, J0348+0432, J1012+5307 (Table 1 of arXiv:2104.04596; arXiv:1403.7377 pp. 71–73) | no radiation; dipole radiation between a neutron star and a white dwarf (scalar-tensor theories with small ω) |
+| [gw-graviton-mass](gw-graviton-mass/) | `gw.dispersion_amplitude` | 1 / 1 (+7 unscored powers) | the mass term of the dispersion of gravitational waves from 43 mergers (Table VII of arXiv:2112.06861) | a graviton heavier than the bound; no row on the board fails it, and its author says it does not discriminate |
 
 Twenty numbers in seven counted evals, and one eval that re-reads a number
 already counted; the Saturn eval, added in session 3 by pk-decisive, is an eighth counted eval with one number,
-typed into `data/cassini-quadrupole/` (see [docs/session3/pk-decisive.md](../../docs/session3/pk-decisive.md)). Every one was typed from a paper on this machine into
+typed into `data/cassini-quadrupole/` (see [docs/session3/pk-decisive.md](../../docs/session3/pk-decisive.md)). The last two rows of the table, added in session 3 by pk-gravity2b
+(typed into `data/pulsar-white-dwarf/` and `data/lvk-gwtc3-dispersion/`; see [docs/session3/pk-gravity2b.md](../../docs/session3/pk-gravity2b.md)),
+are counted as well: ten counted evals with 25 numbers in all (recounted from the case lists on 2026-12-15). The table of scores below predates these three. Every one was typed from a paper on this machine into
 `data/gravity-tests/` (by the gravity pack) or `data/dynamics-tests/` (by this
 pack), with its page, and is checked against the PDF by a script. Observable
 signatures are in [OBSERVABLES.md](OBSERVABLES.md).

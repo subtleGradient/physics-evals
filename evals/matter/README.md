@@ -16,6 +16,7 @@ has no answer.
 | [glass-maxwell-loss-peak](glass-maxwell-loss-peak/README.md) | `viscoelastic.shear_loss_peak` | measured shear spectra of four glass-forming liquids (Roskilde, 2012 and 2021) | 4 liquids, 42 temperatures (+2 off-grid) | no (measured; error model set after seeing the data) |
 | [water-clausius-clapeyron](water-clausius-clapeyron/README.md) | `phase.coexistence_slope` | NIST WebBook, water on the saturation line, 278 K to 638 K | 37 (+4) | no (table obeys the identity by construction) |
 | [water-sound-speed](water-sound-speed/README.md) | `fluid.sound_speed` | NIST WebBook, water at 0.1 MPa, liquid and steam, 290 K to 590 K | 30 (+4) | no (the same) |
+| [bec-vortex-dipole](bec-vortex-dipole/README.md) | `superfluid.vortex_dipole` | a vortex pair in a trapped condensate of rubidium-87: where it stands still and how fast it oscillates (Middelkamp et al. 2011, arXiv:1104.0092; Freilich et al. 2010) | 1 case, 2 numbers | no (measured, with the published errors; not summed while the pack is a preview: its `counts_note`) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 

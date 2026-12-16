@@ -11,6 +11,11 @@ the answer: *given these inputs, what is measured?*
 | [gravitational-redshift](gravitational-redshift/README.md) | `clock.gravitational_redshift` | Galileo GSAT-0201/0202 (two analyses), Gravity Probe A | 3 (+4) |
 | [gyroscope-precession](gyroscope-precession/README.md) | `gyro.precession` | Gravity Probe B (geodetic, frame dragging), lunar laser ranging (de Sitter) | 3 |
 | [black-hole-shadows](black-hole-shadows/README.md) | `bh.shadow_diameter` | Event Horizon Telescope: Sgr A*, M87* | 2 (+3) |
+| [short-range-inverse-square](short-range-inverse-square/README.md) | `gravity.yukawa_strength` | Eöt-Wash torsion balances: Kapner et al. 2006 (arXiv:hep-ph/0611184, p.4), Lee et al. 2020 (arXiv:2002.11761, p.5) | 2 |
+
+The seventh eval, short-range-inverse-square, was added in session 3 by pk-gravity2b
+([docs/session3/pk-gravity2b.md](../../docs/session3/pk-gravity2b.md)); the "six questions" above and the
+standings below were written before it and do not include it.
 
 Everything that is not the static field of one body (gravitational waves, binary pulsars, lunar laser
 ranging of the equivalence principle, anomalous accelerations) is in `evals/dynamics/`.

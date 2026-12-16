@@ -7,7 +7,9 @@ A theory in which the vacuum is a medium has to explain three things before anyt
 3. why all bodies fall alike.
 
 These are the cheapest and sharpest invalidations of continuum theories, so this pack is the gate:
-six evals, 22 measured numbers, each a few lines of arithmetic for a theory to answer.
+eight evals, 28 measured numbers (recounted from the case lists on 2026-12-15; the last two rows of the
+table were added in session 3 by pk-gravity2b, see [docs/session3/pk-gravity2b.md](../../docs/session3/pk-gravity2b.md)),
+each a few lines of arithmetic for a theory to answer.
 
 | eval | what is asked | data | points |
 |---|---|---|---|
@@ -17,6 +19,8 @@ six evals, 22 measured numbers, each a few lines of arithmetic for a theory to a
 | [vacuum-dispersion-grb](vacuum-dispersion-grb/README.md) | arrival delay of photons per GeV and per GeV² over cosmological distances | four Fermi-LAT bursts, Vasileiou 2013 | 8 |
 | [free-fall-universality](free-fall-universality/README.md) | difference of the free-fall accelerations of two compositions, towards the Earth and towards the galactic centre | Eöt-Wash Be–Ti, MICROSCOPE Ti–Pt | 3 |
 | [gw-polarization](gw-polarization/README.md) | which polarizations gravitational waves from compact binaries carry | GWTC-5.0 null-stream Bayes factors | 3 |
+| [vacuum-dispersion-lhaaso](vacuum-dispersion-lhaaso/README.md) | the same arrival delay per GeV and per GeV², asked at TeV energies on one burst | LHAASO, GRB 221009A (arXiv:2402.06009, Table I) | 2 |
+| [fine-structure-drift](fine-structure-drift/README.md) | fractional rate of change of the fine-structure constant between a stated epoch and now | atomic clocks, the Oklo reactor, meteorites, quasar spectra, as compiled in Will 2014 (arXiv:1403.7377, Table 1) | 4 |
 
 Observables and field names: [OBSERVABLES.md](OBSERVABLES.md).
 
