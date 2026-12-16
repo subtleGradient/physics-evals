@@ -52,6 +52,38 @@ three numbers were in the first run of the module and have not been changed sinc
 the repository at 20:28 PST on 2026-12-15 and gave 0.2436, one minute before the reviewer asked for the target to be
 changed from Aver et al. (0.2449) to the combination (0.2486). The author therefore knew the module's number when the
 target was changed; the change moved the target away from the module's answer, not towards it. The module and the new
-target are committed together in the commit that contains this paragraph, before the module was run through the harness.
+target were committed together (d292440) before the module was run through the harness.
 
-**Scores.** None yet: no theory has been run through the harness.
+**Scores (2026-12-15, own run without the board).** Distances are in standard deviations of the measurement alone.
+
+| answer | value | verdict on the scored combination (0.2486 ± 0.0039) | Aver et al. | Peimbert et al. | Izotov et al. |
+|---|---|---|---|---|---|
+| status-quo (its own integration; stated uncertainty ± 0.0064) | 0.2436 | PASS, −1.3 σ (−0.7 σ with its stated uncertainty), flagged approximate | −0.3 | −0.3 | −5.2 |
+| for comparison, not a row: the professional codes as printed in the source | 0.2467, 0.2471 | −0.5 σ, −0.4 σ | +0.5 | +0.7 | −3.8 |
+| every other row | not answered yet | | | | |
+
+What the status quo's number is and is not. It is an integration done in this repository: the Friedmann expansion, the
+exact thermodynamics of the electron-positron pairs, six Born-level weak rates normalized to the neutron lifetime (they
+satisfy detailed balance to 10⁻⁶ and reduce to free decay when cold: [tests](../tests/test_nucleosynthesis.py)), deuterium
+at its equilibrium abundance, and D + D fusion at one tenth of the unitarity bound. It responds to the inputs as the
+professional codes do (0.73 per cent per per cent of neutron lifetime, +0.0125 for a fourth neutrino family, 0.03 per
+cent per per cent of baryon density). It is 1.3 per cent below the professional answer, inside its stated 2.6 per cent,
+and most of that 2.6 per cent is the fusion rate, which is bracketed over two decades because no measured cross section
+is on this machine. The cell is therefore flagged approximate and is not a firm unqualified pass. A nuclear reaction
+network with measured rates would remove the flag; it is the largest thing missing here.
+
+**No rival row answers yet.** Three kinds of row could, and the eval was written to receive them:
+
+- The coasting universes (`milne`, `dirac-milne`, `rh-ct`). The paper behind `dirac-milne` (arXiv:1110.3054, Sec. 4.1
+  and Eq. 11, PDF page 5) computes helium in a linearly expanding universe and states that the observed abundance
+  requires 8.8 × 10⁻⁹ ≤ η ≤ 9.6 × 10⁻⁹ baryons per photon, about 15 times the density handed out here; the row's manifest
+  already declares that η as fitted to helium. So helium is an input of that theory, not a prediction, and at the
+  density of this eval the paper prints no number (its Fig. 4 is a figure and was not read by eye). The status quo's
+  module cannot stand in: in a universe 10⁸ times older at 1 MeV the slow reactions it leaves out (D + p → ³He + γ, and
+  the steady conversion of protons to neutrons) decide the answer. The honest cell for these rows today is out of scope,
+  with that reason.
+- Rows with another early expansion rate or another number of light species (scalar-tensor gravity, early dark energy,
+  extra radiation). The module takes the number of families as an input and would take another expansion law with one
+  function changed; none of those rows has been given an answer by this helper.
+- Cosmologies with no hot dense phase (`tired-light`, `lerner-static-euclidean`): no primordial helium, unless the row
+  states a source.
