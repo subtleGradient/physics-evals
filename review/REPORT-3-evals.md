@@ -1,13 +1,48 @@
 # Third review, part 1: the new evals and their typed numbers
 
 Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). Started 2026-12-15 19:30 PST, while the
-evals were being written. A second reviewer (audit-4) has the theories, the scoring and the page.
-This file is kept running; the list at the end says what was and was not checked.
+evals were being written, and kept running through the night. A second reviewer (audit-4,
+review/REPORT-3-theories.md) has the theories, the scoring and the page.
 
-## How to read this
+## Summary (state at 21:00 PST; the batches below are the record)
 
-Each finding: what, where (file:line or section), what it changes, the correction proposed, and its state
-(open / fixed in commit / answered). Most serious first within each batch. Where I was wrong it says so.
+**What was read.** Every eval added in the session: 81 evals, 36 counted and 45 shown and not counted. For each: the typed numbers against their
+sources, what kind of thing the target is, when the error model was written and whether a verdict turns on
+it, double counting, circularity, who is favoured, the selftest, the era tag.
+
+**What was found, in one paragraph.** The builders typed carefully and wrote down their own weaknesses; no
+typed number was found wrong (about 1,250 machine-checked strings in 30 data directories, and eight tables or
+figures re-read by me on the page images and seven more against the text of the PDFs). What went wrong was at the joints. Twice an eval was shaped around
+the status quo's answer after that answer was known: cases removed until it passed (finding 1), an error
+model chosen after the numbers were seen (finding 2). Several times a target was built at the status quo's
+answer (a verbal bound or a one-sided limit centred on zero: findings 3, 10, 16, 17), which hands every row
+that says "no effect" a pass at chi-squared zero, the two rows with a conflict of interest included. And the
+counting was uneven: which evals were counted tracked the status quo's verdict (finding 5), one number was
+asked nine times under nine labels (finding 11), a pack reached the three counted evals it needs by asking one
+relation twice (finding 23), and the column "firm passes" counted cells on evals added by people who knew the
+answer (finding 15). Every one of these was reported while the work was in flight and was corrected or ruled
+on the same night; the state of each is in its heading.
+
+**What the board may say after these corrections.** Of the status quo's PASS cells on the new counted evals,
+all are on evals whose author knew its answer ("selected"): 27 of 27 at 20:50 PST. Nothing the status quo
+gained tonight could have come out otherwise on the day the eval was added; what could and did come out
+otherwise is in the evals it fails or is in tension with (atomic/xray-k-lines, particle/three-jet-rate-running,
+and, shown and not counted, the muonic Lamb shift, the proton radius, Kaufmann, the laboratory values of G,
+the NIST Bell runs, Zeeman, photon attenuation). fluid4d has 3 new counted passes and asymmetric-tensor-fork 6;
+all are "selected" and all are another row's physics. The fork answered the two evals that test its own
+galactic law near the Sun and fails both (finding 20).
+
+**Where I was wrong.** Finding 8: I repeated a README's word "tension" for Wien's law at a 5 % error without
+computing it; it is a pass. Corrected there.
+
+**Still open at 21:00.** Finding 12 is a fact about the history, not a defect that can be repaired: for about
+thirty evals git cannot show that the error model came before the theory. Finding 22 is on the record, not a
+defect. Everything else is closed or ruled.
+
+## How to read the batches
+
+Each finding: what, where, what it changes, the correction proposed, and its state in the heading (OPEN, FIXED
+with the commit, ANSWERED). Most serious first within a batch. Scripts named in the text are in review/.
 
 ## Batch 1 (19:30 to 19:40 PST): 50 new evals read
 
@@ -134,7 +169,7 @@ once"). Anything on the page that sums cases or matched bits is inflated by thes
 theory as an input. Correction: one case per distinct question, repeated measurements as one array target or
 as a weighted mean with the error scaled by the scatter.
 
-### 12. For 30 of the 52 new evals git cannot show that the error model came before the theory. OPEN
+### 12. For 30 of the first 52 new evals git cannot show that the error model came before the theory. RULE MADE (docs/PROCESS.md, 263dc2e; the later evals have separate red commits); the thirty stay on the builders' word
 
 The commit that adds eval.yaml also adds the module that answers it (all evals of pk-classic-em,
 pk-interference, pk-bell, pk-qcd, pk-leptons; for example 9280cd8, ef7e6a4, 87967e4, 7cd1dac, 1090583).
@@ -243,7 +278,7 @@ same DES supernovae (cosmology/des-dovekie-nodes) and says why this one still co
 brightness). The second case was added after the first had been answered; its targets and errors are the
 published table, so this is not a change of an error model.
 
-### 19. Smaller points. OPEN, none moves a verdict
+### 19. Smaller points, none moves a verdict. FIXED (stern-gerlach 0.975 +- 0.098; the bell-chsh README lists the probe change; colour-factors merged to two cases; era notes cross-reference each other)
 
 - quantum/stern-gerlach after the rebuild: the two photographs are averaged and the error divided by the
   square root of two (0.975 +- 0.069). The README says both use one magnet calibration, and Gerlach and Stern's
@@ -269,7 +304,7 @@ case each), particle/four-jet-angles (values read off plots, no errors), quantum
 
 ## Batch 5 (20:04 to 20:20 PST)
 
-### 20. dynamics/solar-system-quadrupole is sound, and the fork has not answered it or the wide binaries. OPEN (theory side; sent to the lead and audit-4 at 20:15)
+### 20. dynamics/solar-system-quadrupole is sound, and the fork had not answered it or the wide binaries. FIXED (the fork's LEDGER wrote its expectation first, then answered: quadrupole 2.83e-26, FAIL; wide-binary boost 1.31 to 1.33, FAIL)
 
 The eval (th-gravity, counted) is how a null should be built: the target is the measured value with its
 published error, Q2 = (3 +- 3)e-27 s^-2 (arXiv:1510.01369, Eq. 13 on p.7; the caption of Table 2 cross-checks
@@ -307,7 +342,7 @@ Joule's other printed value (422e5 erg in place of 419e5) "the predicted slope r
 digits) and are not counted. It would have been the thermal pack's second counted eval of the three a pack
 needs.
 
-### 22. mechanics/hist-jupiter-oblateness makes mechanics a counted pack. Can stay counted; three notes sent 20:27
+### 22. mechanics/hist-jupiter-oblateness makes mechanics a counted pack. Counted; the three notes are now in its README (interior postulated, both satellite distances, both of Newton's figures)
 
 A proper red commit (f1d99b5). Pound's four nights of 1719 (0.0836, 0.0701, 0.0793, 0.0682; recomputed by me
 from the typed diameters) give 0.0753 +- 0.0059 with the input error. (1) The data accept any ratio of
@@ -332,7 +367,7 @@ All three counted mechanics evals are "selected" for the status quo: N = 0 (+3).
 
 ## Batch 7 (20:30 to 20:40 PST)
 
-### 23. The thermal pack reaches three counted evals by asking one relation twice. OPEN (sent 20:38; the lead's call)
+### 23. The thermal pack reached three counted evals by asking one relation twice. FIXED (332592a: hist-ion-diffusion-charge shown, not counted; thermal stays a preview with two counted evals)
 
 thermal/hist-ion-diffusion-charge (pk-eras2, counted) is the third counted thermal eval, so the pack enters
 the means. Its data are sound: the twenty quotients of Thomson's p.77 (read by me on the page image, 20 of 20,
@@ -358,3 +393,30 @@ it has three counted evals that ask three different things; or write the opposit
 quantum/hom-quantum-dot, quantum/bell-innsbruck-raw (the rule for which run has which setting was rewritten
 after a first look, and the README says so), mechanics/hist-pendulum-collisions, mechanics/pipe-friction-oregon,
 thermal/hist-mechanical-equivalent, thermal/hist-steam-specific-heat.
+
+## Batch 8 (20:40 to 21:00 PST): re-reading the corrections
+
+- All 30 data/*/check_typed_numbers.py pass (20:48; about 1,250 strings).
+- Thomson 1906, p.77 (PDF p.87), Tables I and II: 20 of 20 values, NE = 1.22e10 and the printed mean, read on
+  the page image.
+- quantum/millikan-charge-quantization gained a second case after the first run (3ebc413), because the noise
+  row had passed the single case by a blind draw. It was added by the same rule, the first case was not
+  touched, and the README says what was added and why. No verdict changed.
+- particle/colour-factors is now two cases (the three analyses that ask the same two ratios are combined).
+- Status quo on the new evals at 20:50 (review/new_evals_by_pack.py):
+
+| pack | counted: PASS of answered | shown, not counted: PASS of answered | non-passes among the shown |
+|---|---|---|---|
+| quantum | 9 of 9 | 9 of 13 | bell-nist-raw, double-slit-electrons, photon-attenuation, zeeman-lande-g |
+| electromagnetism | 6 of 6 | 2 of 3 | kaufmann-1906 |
+| mechanics | 3 of 3 | 2 of 5 | boys-1895, newtonian-constant, pipe-friction-oregon |
+| thermal (preview) | 2 of 2 | 3 of 4 | hist-mechanical-equivalent (tension) |
+| particle | 4 of 5 (three-jet-rate-running in tension) | 4 of 4 | |
+| dynamics | 2 of 2 | 1 of 1 | |
+| cosmology, lorentz, nuclear | 1 of 1 each | 0 of 1 (tolman-surface-brightness) | |
+| atomic | 0 of 1 (xray-k-lines fails) | 1 of 3 | muonic-lamb-shift, proton-radius |
+| devices (preview) | none counted | 3 of 4 | hist-coupled-circuit-wavelengths |
+| galaxies, gravity, matter | none counted that it answers | 2 of 3 | wide-binaries |
+
+  Counted: 29 PASS, 1 TENSION, 1 FAIL of 31 answered. Shown: 27 PASS and 13 not, of 40 answered. The sorting
+  of finding 5 is still there, and the page now prints the selected part of every count.
