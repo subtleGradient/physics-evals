@@ -1,0 +1,74 @@
+id: atomic/sodium-valence-levels
+title: Binding energies of 46 measured levels of neutral sodium, asked from the atom alone (NIST ASD)
+question: >
+  A sodium atom (nuclear charge 11, ten electrons in the closed shells 1s2 2s2 2p6) has its eleventh electron
+  in the level labelled n, l, j.  How much energy removes that electron and leaves the ion Na+ in its ground
+  level?  Nothing measured on sodium is given except the mass of the atom.
+observable: atom.valence_level_binding_energy
+era: einstein
+era_note: the alkali series and their quantum defects were what the old quantum theory (Bohr 1913, Sommerfeld, Schroedinger 1921 on penetrating orbits) and then the self-consistent field (Hartree 1928) had to explain; the values are the modern compilation.
+inputs:
+  nuclear_charge: charge number Z of the nucleus (11)
+  core_electrons: number of electrons in the closed shells under the valence electron (10)
+  atomic_mass_u: mass of the neutral atom 23Na, u (AME2020); the same in every case
+  n: principal quantum number of the level, as spectroscopists label it (3s is the ground level)
+  l: orbital angular-momentum label of the valence electron (0 = s, 1 = p, 2 = d, 3 = f, 4 = g)
+  j: total angular momentum J of the level (l + 1/2 or l - 1/2)
+outputs:
+  binding_energy_ev:
+    unit: eV
+    meaning: energy that removes the valence electron from the level (n, l, j) and leaves Na+ in its ground level
+    prior: {kind: loguniform, lo: 1.0e-3, hi: 1.0e+3}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    46 levels, 3s to 12s, 3p to 11p, 3d to 10d, 4f to 9f and 5g.  The error of each is the quadrature sum of
+    two uncertainties printed in the file: of the level and of the ionization limit (2.5e-7 to 9e-6 eV, that is
+    5e-8 to 2e-5 of the binding energy).  The verdict is a band in chi-squared per degree of freedom and not a
+    p-value: the uncertainties are the compiler's, the file gives no covariance, and the error of the limit is
+    common to every target.  No calculation of a many-electron atom reaches these errors, so for every row the
+    closeness, which does not use them, is the informative number.
+holdout_fraction: 0.3
+probes_note: >
+  Integer inputs, no jitter probe.  Off-grid questions: for each l the first level whose tabulated value is
+  bracketed (13s, 9p 3/2, 11d 5/2, 10f 7/2, 6g 9/2); they have no measured answer in the file.
+data:
+  - path: 08_nist-atomic-spectra-zeeman-franck-hertz/levels/Na_I_levels_eV_lande-g.csv
+    root: uploads
+    sha256: 41fd27448d438c13b20083c204920347f4b5d1cf4065253e8d7194cb0b902030
+    source: NIST Atomic Spectra Database ver. 5.12, levels of Na I in eV with uncertainties, as downloaded by the owner on 2026-12-15 (the HTML of the same query is next to it)
+    cite: "A. Kramida, Yu. Ralchenko, J. Reader and the NIST ASD Team (2024), NIST Atomic Spectra Database (ver. 5.12), doi:10.18434/T4W30F; primary source named by ASD for Na I: Sansonetti 2008 (not on this machine)"
+  - path: data/ame2020/mass_1.mas20.txt
+    sha256: e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307
+    source: Atomic Mass Data Center, mass.mas20 (atomic mass of 23Na, given as an input)
+    cite: "Wang, Huang, Kondev, Audi and Naimi, Chinese Physics C 45, 030003 (2021)"
+theory_laden:
+  - "What is measured.  Spectroscopy measures wavelengths of transitions.  A level list is a least-squares
+    adjustment of level energies to those wavelengths, and the ionization limit is not observed directly: it
+    is the convergence point of the series, found with a series formula.  The file does not say how its limit
+    (5.13907696 eV, references L10921 and L9648, not on this machine) was obtained.  Its printed uncertainty,
+    2.5e-7 eV, is inside every sigma.  At the accuracy any row here can reach (1e-3 at best) this does not
+    matter."
+  - "Which levels count as measured: those without square brackets.  The Na I page does not explain the
+    brackets; the H I page of the same database and the same download does (interpolated, extrapolated or
+    fitted with Ritz-type formulas)."
+  - "The labels n and l.  They are the shell model's: 3s is called 3s because 1s, 2s and 2p are full.  A
+    theory without shells must still say which of its levels is meant; the order within a series of given l
+    and j is what the label carries."
+  - "Unresolved doublets (7d, 8d, 9d, every f level, 5g): the file prints one value for both J.  It is asked
+    once (as J = l + 1/2) with the printed uncertainty."
+  - "Error model, fixed before any theory was run: sigma = sqrt(u_level^2 + u_limit^2), both as printed.  The
+    error of the limit is common to all targets and is treated as independent."
+  - "Isotope: 23Na, the only stable one; hyperfine structure is taken as averaged by the compiler."
+  - "Same file as atomic/sodium-series-terms (shown, not counted), which asks 33 of these levels with two
+    neighbours given.  The file is counted once, here."
+status_quo_note: >
+  Written before any row was run.  The consensus calculation is relativistic many-body theory (coupled
+  cluster with a Dirac-Fock core), which reaches about 1e-4 to 1e-3 of these binding energies; it is not
+  implemented in this repository.  Every row will therefore fail the strict test, and the eval ranks rows by
+  closeness.  Expected before running: a valence electron that sees a bare charge +1 (no quantum defect) is
+  wrong by a factor of 3.4 at 3s (1.51 eV against 5.14) and right to parts in a thousand for f and g; a
+  frozen-core Hartree-Fock calculation should be within a few per cent at 3s and better higher up.  The
+  eval favours, by existing, any row with a self-consistent field for the core; the series recipes of
+  Rydberg and Ritz cannot answer at all without a measured neighbour, which is not given.
