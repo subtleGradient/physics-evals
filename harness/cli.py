@@ -87,7 +87,7 @@ def command_run(arguments):
                 if score["verdict"] == "ABSTAIN" and arguments.quiet:
                     return None
                 reason = next((row.get("reason", "") for row in result["score"]["per_case"] if row["status"] != "ok"), "")
-                return f"{score['verdict']:8s} {name:22s} {eval_id:44s} {reason[:90]}"
+                return f"{score['verdict']:8s} {name:22s} {eval_id:44s} {reason[:160]}"
             return (f"{score['verdict']:8s} {name:22s} {eval_id:44s} closeness {100 * score['closeness']:5.1f}%  "
                     f"chi2/dof {score['chi2_per_dof']:10.4g}  ({score['sigma']:.1f} sigma){flags}")
 
