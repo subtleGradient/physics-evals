@@ -29,9 +29,12 @@ microhertz; the absolute prediction is limited by how well the ring's normal is 
 rotation. It disfavours the carried ether, and with `fizeau-drag` it leaves that theory no classic
 experiment it passes except the one it was invented for.
 
-**Does a verdict depend on the error that is ours?** No. With the 1 mrad halved the rows that give
-S Ω sin(latitude) are 2.6 standard errors from the measurement (p = 0.009, still a pass); with it doubled,
-0.65. The carried ether fails by hundreds of standard errors in every variant. The eval is counted.
+**Could the pass have failed?** No, and the cells say so (`selected_for`). The 1 mrad is the authors'
+reading of the difference between the expected and the measured mean, so every row that answers
+S Ω sin(latitude) lands about 1.3 of these standard errors from the measurement by construction (2.6 if
+the milliradian is halved, 0.65 if doubled). The pass shows only that the difference is of a size the
+experimenters find unremarkable for the mounting of a 3.6 m ring. What the eval does show is the failure
+of the carried ether, by hundreds of standard errors in every variant.
 
 **Known weaknesses.**
 - One number, with an error that the experimenters infer from the discrepancy itself.

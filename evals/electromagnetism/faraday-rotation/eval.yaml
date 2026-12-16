@@ -8,6 +8,7 @@ question: >
 observable: magnetooptic.verdet_constant
 era: electric
 era_note: Faraday found the rotation in 1845; Becquerel's formula of 1897 tied it to the dispersion of the glass through the electron's charge-to-mass ratio, the first link between light and the electron.
+selected_for: [lorentz-electron-theory, status-quo, classical-electrodynamics]
 inputs:
   material: the glass (a label)
   wavelength_m: wavelengths of the light in vacuum, m (array)

@@ -8,6 +8,7 @@ question: >
 observable: light.sagnac_beat_frequency
 era: einstein
 era_note: Sagnac's rotating interferometer (1913) and the Michelson-Gale measurement of the Earth's rotation with light (1925) tested how light travels in a rotating frame; the data are a ring laser of 2019.
+selected_for: [status-quo, classical-electrodynamics, ether-rigid, ether-lorentz, stokes-dragged-ether]
 inputs:
   ring_scale_factor_hz_per_rad_s: "4A/(L lambda): four times the area enclosed by the light path over its perimeter and the wavelength; a beat frequency per unit rotation rate about the normal of the ring, Hz per rad/s"
   latitude_rad: geographic latitude of the laboratory, rad (the ring is horizontal, so this is the angle between its plane's normal and the equatorial plane)

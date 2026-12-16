@@ -10,6 +10,7 @@ question: >
 observable: magnet.gyromagnetic_g_factor
 era: einstein
 era_note: Barnett (1915) and Einstein and de Haas (1915) tested Ampere's molecular currents; the factor near 2 they and their successors found was explained only by the electron's spin (1925-28).
+selected_for: [status-quo, classical-orbital-magnetism]
 inputs:
   material: the material spun (a label)
   magnetic_element_atomic_number: atomic number of the element that carries the magnetism (iron for steel and for the FeCo granules)
@@ -32,7 +33,7 @@ data:
     source: "typed from the OCR text of Phys. Rev. 6, 239-270 (1915) and read on the page images of the owner's scan (Uploads/13_archive-org-original-classic-papers/1915_Barnett_...pdf, PDF pages 5, 23, 30, 31); checked by data/classic-experiments/check_typed_numbers.py"
     cite: "S. J. Barnett, Magnetization by Rotation, Phys. Rev. 6, 239 (1915)"
   - path: data/classic-experiments/gyromagnetic_2022.yaml
-    sha256: 5fc6085060a0f6e1ebd741b07a6258f9c54e905a9bb5483bcaac7d20500c4db6
+    sha256: f3a29baaae134dbe8c0f6a6e1f38af18069d0176f8954aadb0d1035f8989e23b
     source: "typed from arXiv:2211.02241 (owner's file Uploads/12_arxiv-tabletop-classic-experiments/barnett-effect/spin-current-review-with-Gd-Tb-Dy-Barnett-data_2211.02241.pdf), text below Fig. 17; checked by the same script"
     cite: "S. Maekawa, T. Kikkawa, H. Chudo, J. Ieda and E. Saitoh, Spin and spin current - from fundamentals to recent progress, J. Appl. Phys. 133, 020902 (2023), arXiv:2211.02241; the values are from its refs. 281 (Gd, Tb, Dy) and 282 (FeCo)"
   - path: data/codata-2022/codata_allascii.txt

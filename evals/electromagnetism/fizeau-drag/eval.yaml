@@ -8,6 +8,7 @@ question: >
 observable: light.drag_coefficient
 era: electric
 era_note: Fresnel's coefficient (1818) and Fizeau's experiment (1851) decided between a carried, a fixed and a partly carried ether; the data are the repetition of 1886.
+selected_for: [status-quo, classical-electrodynamics, ether-lorentz, ether-rigid, stokes-dragged-ether]
 inputs:
   refractive_index_squared: square of the refractive index of the water for the light used (1.78 as the paper prints it)
   medium_speed_m_s: speed of the water on the axis of the tube in each run, m/s (array of 3)

@@ -14,7 +14,7 @@ rare_earths:
     - {material: Gd, g: 2.00, sigma: 0.08}
     - {material: Tb, g: 1.53, sigma: 0.17}
     - {material: Dy, g: 1.15, sigma: 0.32}
-  state: paramagnetic metal at room temperature, spun at up to 1.5 kHz (Fig. 17a)
+  state: "paramagnetic metal (the review: Gd just above its ferromagnetic transition at 292 K); rotation up to 1.5 kHz"
 feco_nanogranules:
   printed: "1.76±0.11282. When the magnetic moment completely arises"
   where: "text below Fig. 17"

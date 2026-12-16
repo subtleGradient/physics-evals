@@ -34,8 +34,9 @@ paper and Barnett's later precise values are not in the files.
 
 | theory | answer | expected |
 |---|---|---|
-| status-quo, classical-electrodynamics | Landé g of the Hund's-rule ground state for rare earths; 2 for the iron group (orbital moment quenched) | pass; FeCo granules 2.2 standard errors low |
+| status-quo | Landé g of the Hund's-rule ground state for rare earths; 2 for the iron group (orbital moment quenched) | pass; FeCo granules 2.2 standard errors low |
 | classical-orbital-magnetism | 1 for every material | fail (Gd by 12 standard errors) |
+| classical-electrodynamics | does not answer: the status quo's answer needs spin, which that theory lacks; its own answer is the row above | out of scope |
 
 **Who is favoured by this eval existing.** Quantum mechanics with spin, so the status quo. The eval was
 chosen because the classical answer is famous and wrong. The status quo's answer for the iron group is a

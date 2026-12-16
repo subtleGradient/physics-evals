@@ -21,6 +21,18 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Number
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
 sources by `python3 data/classic-experiments/check_typed_numbers.py`.
 
+## Standings of the classic-experiment evals (2026-12-15, all theories, with probes)
+
+| eval | status-quo | other rows |
+|---|---|---|
+| newtonian-constant (not counted) | FAIL, χ² 335 for 16: the seventeen measurements disagree among themselves | none answers |
+| cavendish-1798 (not counted) | PASS, 1.4 σ (5.52 predicted; 5.48 ± 0.04 and 5.31 ± 0.12 measured); FAIL if the errors, which are ours, are halved | none answers |
+| boys-1895 (not counted) | FAIL, 6.9 σ with Boys's own outside error (5.513 predicted, 5.5270 measured) | none answers |
+
+The three evals are one observation seen three ways: G measured on a bench agrees with the G that holds
+the Earth together to a quarter of a per cent, and the experimenters' errors, then and now, are smaller
+than their disagreements. None of the three is counted.
+
 ## Who is favoured by this pack existing
 
 Newtonian mechanics, and therefore the status quo and every theory that reduces to it. The pack is made of

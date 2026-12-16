@@ -18,6 +18,7 @@ counts_note: >
   eval is kept as the record of a famous measurement that disagreed with every theory of its day and with
   today's, in the same direction.  The measurements that settled the question (Bucherer 1908, Neumann 1914,
   Guye and Lavanchy 1915) are not in the owner's files.
+selected_for: [status-quo, classical-electrodynamics, abraham-rigid-electron]
 inputs:
   magnetic_rigidity_t_m: "magnetic rigidity B rho of each ray, tesla metres (array of 9): the momentum of the particle divided by its charge, from the magnetic deflection"
 outputs:

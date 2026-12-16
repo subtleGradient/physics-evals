@@ -14,6 +14,7 @@ counts_note: >
   Shown as the record of an open experimental problem.
 era: newton
 era_note: Newton's law of gravitation with one universal constant (1687); Cavendish's torsion balance (1798) is the method of twelve of the seventeen.
+selected_for: [status-quo]
 inputs:
   mean_date_year: mean date of data taking of each experiment, as a year with a fraction (array of 17)
   acquisition_span_days: days between the first and the last data of each experiment (array of 17)

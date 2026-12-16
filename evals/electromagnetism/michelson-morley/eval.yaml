@@ -7,9 +7,14 @@ question: >
   (The fringes move by four times this fraction times the arm length in wavelengths when the slab is
   turned through a right angle.)
 observable: lorentz.light_speed_anisotropy
+counts: false
+counts_note: >
+  The question of lorentz/light-speed-isotropy on the 1887 and 1907 instruments; the targets are the authors'
+  verbal bounds around zero, not a fitted amplitude with a published error; shown as history, dominated by
+  the modern eval for every row.
 era: electric
 era_note: The experiment of 1887 was built to measure the Earth's motion through Fresnel's stationary ether, the ether of the electromagnetic theory of light.
-selected_for: [status-quo, ether-lorentz, ether-rigid]
+selected_for: [status-quo, classical-electrodynamics, ether-lorentz, ether-rigid]
 inputs:
   frame: "the frame hypothesised to be the rest frame: 'sun' (the Earth moves at its orbital speed), as both papers assume.  A label."
   lab_speed_kms: speed of the laboratory through that frame, km/s (1e-4 of the speed of light, the 1887 paper's round value for the orbital speed)

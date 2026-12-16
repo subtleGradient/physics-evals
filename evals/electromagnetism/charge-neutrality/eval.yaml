@@ -6,6 +6,7 @@ question: >
 observable: charge.net_charge_of_matter
 era: electric
 era_note: That the atom's positive and negative charges balance exactly is the assumption under all of nineteenth-century electricity; the first direct test (gas efflux, 1925) followed Einstein's suggestion that a small imbalance might explain the Earth's magnetism.
+selected_for: [status-quo, classical-electrodynamics]
 inputs:
   protons: number of protons in the molecule (70 for SF6)
   neutrons: number of neutrons (76)

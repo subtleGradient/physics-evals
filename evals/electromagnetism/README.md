@@ -19,12 +19,26 @@ has one row in the table below; add rows at the end.
 | [hist-cathode-ray-crossed-fields](hist-cathode-ray-crossed-fields/README.md) | `cathode_rays.equal_deflexion_angle` | J. J. Thomson 1897, second method: F, H, l and the deflexion of 7 runs | 1 (7 values, in log10) | no (same paper as the row above; one apparatus with an uncorrected error of a factor two) |
 | [sagnac-earth-rotation](sagnac-earth-rotation/README.md) | `light.sagnac_beat_frequency` | GINGERINO ring laser, mean beat over 70 days of 2019 (arXiv:2003.11819) | 1 | yes |
 | [charge-neutrality](charge-neutrality/README.md) | `charge.net_charge_of_matter` | acoustic resonator filled with SF₆ (arXiv:1102.2766) | 1 (+3 unscored ions) | yes; a null test with the number of electrons as handle |
-| [michelson-morley](michelson-morley/README.md) | `lorentz.light_speed_anisotropy` (the observable of the Lorentz pack) | Michelson and Morley 1887; Morley and Miller 1907: the authors' bounds on the fringe displacement | 2 | yes (three rows named under `selected_for`) |
+| [michelson-morley](michelson-morley/README.md) | `lorentz.light_speed_anisotropy` (the observable of the Lorentz pack) | Michelson and Morley 1887; Morley and Miller 1907: the authors' bounds on the fringe displacement | 2 | no: the Lorentz pack's question on the old instruments, with the authors' verbal bounds as errors; shown as history |
 | [faraday-rotation](faraday-rotation/README.md) | `magnetooptic.verdet_constant` | Verdet constants of SF57 (arXiv:1502.06151) and fused silica (arXiv:1908.08120) with the glasses' Sellmeier formulas (refractiveindex.info) | 2 (4 and 7 wavelengths) | yes; the status quo declines, the classical electron theory fails |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
 sources by `python3 data/classic-experiments/check_typed_numbers.py`.
+
+## Standings of the classic-experiment evals (2026-12-15, all theories, with probes)
+
+| eval | passes | fails | declines |
+|---|---|---|---|
+| fizeau-drag | status-quo, classical-electrodynamics, ether-lorentz, ether-rigid (χ²/dof 0.70) | stokes-dragged-ether (27.6 σ) | every other row |
+| barnett | status-quo (χ²/dof 1.22, flagged approximate) | classical-orbital-magnetism (14.7 σ) | every other row |
+| kaufmann-1906 (not counted) | none | abraham-rigid-electron (χ²/dof 4.1), status-quo and classical-electrodynamics (9.8) | every other row |
+| sagnac-earth-rotation | status-quo, classical-electrodynamics, ether-lorentz, ether-rigid (1.3 σ; could not have failed, see its README) | stokes-dragged-ether (916 σ) | every other row |
+| charge-neutrality | status-quo, classical-electrodynamics (0.1 σ; zero by postulate) | none | every other row |
+| michelson-morley (not counted) | status-quo and the fifteen rows that borrow its or ether-lorentz's answer; asymmetric-tensor and its fork (flagged asserted-null) | ether-rigid, newton, fluid3d-sink (89 σ) | the rest |
+| faraday-rotation | none | lorentz-electron-theory (161 σ; 20 % to 40 % too high) | status-quo, classical-electrodynamics and every other row |
+
+Every cell of a row named in an eval's `selected_for` was known to its author before the eval was run.
 
 ## Who is favoured by this pack existing
 

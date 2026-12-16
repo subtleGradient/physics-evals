@@ -1,4 +1,10 @@
-# electromagnetism/michelson-morley
+# electromagnetism/michelson-morley (shown, not counted)
+
+**Status.** `counts: false` (the reviewer's finding, accepted): this is the question of
+`lorentz/light-speed-isotropy` on the instruments of 1887 and 1907. The targets are the authors' verbal
+bounds around zero, not a fitted amplitude with a published error, and counting it would hand a second
+pass, at chi-squared zero, to every row that already passes the modern eval for the same claim. It is
+shown as history.
 
 **What is asked.** The question of `lorentz/light-speed-isotropy`, put to the two interferometer
 experiments that first answered it: Michelson and Morley's of 1887 (arms of 11 m by repeated reflection,
@@ -25,7 +31,9 @@ It was added knowing their answers and the rigid ether's (they are named under `
 most famous null result in physics, and it is here because the board's historical rows should face the
 experiments of their own time, not only the cavities of 2009.
 
-**Does a verdict depend on the reading of the errors?** No; see `eval.yaml`.
+**Does a verdict depend on the reading of the errors?** No; see `eval.yaml`. The passes could not have
+failed (the targets are zero and so are the answers); what the eval shows is the failure of the rigid
+ether on the experiment built to detect it.
 
 **What is not here: Miller's positive result.** The lead's brief asked whether Dayton Miller's later claim
 of a small positive drift (Mount Wilson, 1921-26; his 1933 review) can be an eval. It cannot be built from

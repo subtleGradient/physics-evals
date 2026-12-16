@@ -14,6 +14,7 @@ counts_note: >
   possible, so every theory that uses today's G fails here; like mechanics/newtonian-constant this is a
   statement about an experiment's error budget, not about a theory.  It is kept as part of the record of
   how measurements of G have disagreed.
+selected_for: [status-quo]
 inputs:
   newton_constant_times_earth_density_per_s2: "G times the mean density of the Earth, s^-2, from the Earth's surface gravity and figure (36.7970e-8 in C.G.S. units, which Boys takes from Poynting)"
   water_density_kg_m3: the unit in which the density is to be given, kg/m3 (one gram per cubic centimetre)
