@@ -152682,7 +152682,7 @@
    "versus_reference": null
   }
  },
- "commit": "42f0b97",
+ "commit": "efe7a4f",
  "evals": [
   {
    "counts": true,
@@ -153159,7 +153159,7 @@
    "title": "The mass of the W boson, without being told it"
   }
  ],
- "generated": "2026-12-16T01:09:02+0000",
+ "generated": "2026-12-16T01:11:03+0000",
  "packs": [
   "atomic",
   "cosmology",
