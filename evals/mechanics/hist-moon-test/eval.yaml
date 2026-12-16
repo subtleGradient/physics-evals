@@ -1,0 +1,52 @@
+id: mechanics/hist-moon-test
+title: "Newton's Moon test: the fall of a body at the Earth's surface from the Moon's orbit (Principia, Book III, Prop. IV)"
+question: >
+  A small body circles a large sphere at a known number of the sphere's radii, in a known time.  The
+  circumference of the sphere is known.  How far does a body released from rest at the surface of the
+  sphere fall in its first second?
+observable: gravity.surface_fall_from_orbit
+era: newton
+era_note: "the identification of terrestrial weight with the force that holds the Moon (1666 to 1687)"
+selected_for: [newton, status-quo, general-relativity]
+inputs:
+  orbit_radius_in_body_radii: mean distance of the satellite from the centre of the sphere, in radii of the sphere
+  orbital_period_s: sidereal period of the satellite, seconds
+  body_circumference_paris_feet: circumference of the sphere, Paris feet (the unit of the answer)
+outputs:
+  fall_first_second_paris_feet:
+    unit: Paris feet
+    meaning: distance fallen from rest in the first second at the surface of the sphere
+    prior: {kind: loguniform, lo: 0.01, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [orbit_radius_in_body_radii, orbital_period_s, body_circumference_paris_feet], rel: 0.01, cases: 1}
+data:
+  - path: data/hist-principia/book3.yaml
+    sha256: ba1d354d40ca247ecadd0fa6f5d5e9e9a110fefe40e25c8d1deca194b6fa04c0
+    source: typed from the Project Gutenberg HTML of Motte's translation (ebook 76404), Book III, Proposition IV; checked by data/hist-principia/check_typed_numbers.py
+    cite: I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd edition (1726), translated by A. Motte (1729)
+theory_laden:
+  - "The target is not a timed fall.  It is Huygens's length of the seconds pendulum at Paris (3 Paris feet
+    8 1/2 lines) turned into a fall by Huygens's theorem, fall = pi^2 x length / 2, as Newton prints it:
+    15 Paris feet 1 inch 1 7/9 lines.  The mechanics of the pendulum is assumed on the side of the data."
+  - "The Moon's distance in radii of the Earth comes from its parallax.  Newton lists 59 (Ptolemy and most
+    astronomers), 60 (Vendelin, Huygens), 60 1/3 (Copernicus), 60 2/5 (Street) and Tycho's 56 1/2, which he
+    corrects to 'about 60 1/2' for Tycho's refraction tables; then he adopts 60, the value for which the
+    test comes out to the inch.  The input here is the mean of the five listed values, Tycho's as corrected
+    by Newton, and not the adopted 60."
+  - "Error model, fixed before any theory was run.  Relative error of the comparison = three times the
+    relative standard deviation of the five listed distances (the predicted fall goes as the cube of the
+    distance in radii), in quadrature with the rounding of the pendulum length (printed to half a line).
+    The month and the circumference are taken as exact; Picard's degree was good to a part in a few
+    thousand, far below the first term."
+  - "The sphere is taken as not rotating and the satellite as a test body on a circle around its centre,
+    unperturbed.  The real Moon has about one eightieth of the Earth's mass (from memory, unchecked), the
+    Sun perturbs its orbit, and the Earth turns: each moves the comparison by a per cent or less, inside
+    the error used.  Newton applies such corrections elsewhere in Book III; they are not applied here, and
+    so the plain calculation with Newton's 60 gives 15.01 Paris feet where Newton prints 15 1/12."
+status_quo_note: >
+  With an inverse-square attraction the acceleration at the surface is (distance in radii)^2 times the
+  centripetal acceleration of the orbit, 4 pi^2 r / T^2; the fall in the first second is half of it.  The
+  rotation of the Earth and general relativity change nothing at this precision.

@@ -1,0 +1,27 @@
+# Numbers typed from Maxwell on the ratio of the electrical units and the velocity of light.
+# Typed by pk-eras, 2026-12-15.  Each 'printed' string is searched for in the source by check_typed_numbers.py.
+sources:
+  - source: >
+      J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 2nd edition (Oxford, 1881), vol. II, art. 787,
+      p. 397 (page 425 of the PDF): the table "Velocity of Light (metres per second)" against "Ratio of Electric Units".
+    file: 21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2.pdf
+    extract: pdftotext
+    pages: [425, 425]
+    numbers:
+      - {id: treatise_light_fizeau, value: 314000000, printed: "314000000", near: "Fizeau", window: 200, where: "art. 787 table, left column, row 1 (Fizeau, toothed wheel)"}
+      - {id: treatise_light_aberration, value: 308000000, printed: "308000000", near: "Velocity of Light", window: 400, where: "art. 787 table, left column, row 2 (aberration and the Sun's parallax)"}
+      - {id: treatise_light_foucault, value: 298360000, printed: "298360000", near: "Foucault", window: 200, where: "art. 787 table, left column, row 3 (Foucault, revolving mirror)"}
+      - {id: treatise_ratio_weber, value: 310740000, printed: "310740000", near: "Weber", window: 200, where: "art. 787 table, right column, row 1 (Weber and Kohlrausch)"}
+      - {id: treatise_ratio_maxwell, value: 288000000, printed: "288000000", near: "Maxwell", window: 200, where: "art. 787 table, right column, row 2 (Maxwell, Phil. Trans. 1868)"}
+      - {id: treatise_ratio_thomson, value: 282000000, printed: "282000000", near: "Thomson", window: 200, where: "art. 787 table, right column, row 3 (W. Thomson, Rep. Brit. Assoc. 1869)"}
+  - source: >
+      J. Clerk Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. R. Soc. 155, 459-512 (1865),
+      Part VI, arts. 96-97, p. 499 (Wikisource transcription).  Not used in the scored cases: kept to show what
+      Maxwell had in 1864, one electrical determination against three optical ones.
+    file: 20_wikisource-original-papers/A_Dynamical_Theory_of_the_Electromagnetic_Field_Part_VI.html
+    extract: html
+    numbers:
+      - {id: dynamical_ratio_weber, value: 310740000, printed: "v = 310,740,000", near: "Weber and Kohlrausch", where: "art. 96"}
+      - {id: dynamical_light_fizeau, value: 314858000, printed: "V = 314,858,000", near: "Fizeau", where: "art. 96"}
+      - {id: dynamical_light_foucault, value: 298000000, printed: "V = 298,000,000", near: "Foucault", where: "art. 96"}
+      - {id: dynamical_light_aberration, value: 308000000, printed: "V = 308,000,000", near: "coefficient of aberration", where: "art. 96"}

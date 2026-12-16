@@ -12,6 +12,7 @@ has one row in the table below; add rows at the end.
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [fizeau-drag](fizeau-drag/README.md) | `light.drag_coefficient` | Michelson and Morley's repetition of Fizeau's experiment, 1886 (three series, water) | 1 (3 values, common error) | yes |
+| [hist-light-speed-from-units](hist-light-speed-from-units/README.md) | `light.speed_from_unit_ratio` | the table of Maxwell's *Treatise*, art. 787: three electrical determinations of the ratio of the units against three optical determinations of the velocity of light | 1 (3 values, full covariance) | yes; errors from the printed replicates (5 %); the answer was known (cells `selected`) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
@@ -27,3 +28,4 @@ favoured the theory now held to be wrong, the eval says so and is shown without 
 ## Known weaknesses of the pack
 
 - See each eval's README. Entries below are added by the eval's author.
+- `hist-light-speed-from-units` has three numbers with errors of five per cent, and nobody fails it: it separates the theories that connect electricity to light from those that do not.

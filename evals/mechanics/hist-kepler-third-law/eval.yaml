@@ -1,0 +1,62 @@
+id: mechanics/hist-kepler-third-law
+title: Distances from periods for the planets and for the satellites of Jupiter and Saturn, from the tables of Newton's Principia (Book III)
+question: >
+  Several small bodies circle one large central body.  The time each takes to go round once, against the
+  fixed stars, is given.  What are their mean distances from the centre, up to one common scale?
+observable: orbit.distances_from_periods
+era: newton
+era_note: "Kepler's third law (1619) as the phenomenon that Newton's inverse-square law explained and the vortices of Descartes did not (1687)"
+selected_for: [newton, status-quo, general-relativity, vortex-descartes]
+inputs:
+  periods_days: "sidereal periods of the bodies of one system, days (array); any unit of time would do, only ratios matter"
+outputs:
+  distance:
+    unit: any one unit of length for the whole system (a common factor is free)
+    meaning: mean distance of each body from the centre of the central body, in the order of the periods (array)
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Scored in logarithms with one free additive constant per system, that is, one free scale: no theory is
+    asked for the mass of the Sun or the size of Jupiter.  Fifteen distances, three free scales, twelve
+    degrees of freedom.
+probes:
+  jitter: {inputs: [periods_days], rel: 0.01, cases: 3}
+probes_note: >
+  Scaling all periods of a system by one factor must scale the answers by a common factor; a table cannot.
+  Three invented systems are asked as well (build.py, OFF_GRID).
+data:
+  - path: data/hist-principia/book3.yaml
+    sha256: ba1d354d40ca247ecadd0fa6f5d5e9e9a110fefe40e25c8d1deca194b6fa04c0
+    source: typed from the Project Gutenberg HTML of Motte's translation (ebook 76404), Book III, Phaenomena I, II and IV; every printed string is checked against the HTML by data/hist-principia/check_typed_numbers.py
+    cite: I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd edition (1726), translated by A. Motte (1729)
+theory_laden:
+  - "The distances are what astronomers of 1610 to 1720 reduced from angles: greatest elongations of the
+    satellites in units of the apparent radius of the planet (or of Saturn's ring), and for the planets the
+    triangulations of Kepler and Boulliau in a heliocentric system.  A geocentric astronomer would accept
+    the periods and the elongations; the planetary distances assume that the planets go round the Sun."
+  - "Kepler's distances were obtained by Kepler before he found the third law, from Tycho's observations
+    orbit by orbit; Boulliau's are a second reduction a generation later.  Neither was fitted with the
+    inverse-square law.  But Newton chose which astronomers to print, and he printed those who agree."
+  - "Error model, fixed before any theory was run (README, 'Error model').  No error is printed.  Planets:
+    target the mean of the two astronomers; relative error pooled over the five planets as the root mean
+    square of half their relative difference (two values per planet cannot give an error planet by planet:
+    for Mars the two are identical).  Jupiter: target the mean of four observers; the relative standard
+    deviation of one observer pooled over the four satellites, divided by two for the mean of four.
+    Saturn: one observer, given the pooled relative standard deviation of one observer from the Jupiter
+    table (same kind of instrument, same decades).  The observers of the Jupiter table differ mostly by a
+    common scale (Cassini's telescope values are all low), which the free scale would absorb; the spread
+    is used without removing it, so these errors are generous."
+  - "The Earth is the unit of the planetary table (100000 for both astronomers) and is given the pooled
+    error like the others.  That wastes its exactness; it cannot help any theory."
+  - "Mean distance is taken as the semi-major axis, and every body as a test body around a fixed point
+    centre.  The mass of Jupiter (1/1067 of the Sun's by Newton's own figure, Book III, Prop. VIII) moves
+    Jupiter's own answer by a third of that, 3 parts in 10000, less than a fifth of the error used."
+status_quo_note: >
+  An inverse-square attraction towards the centre makes the square of the period proportional to the cube
+  of the mean distance, for any central mass; the relativistic correction is of order 1e-8 here.  Newton
+  printed the comparison himself (the rows 'from the periodic times'), so the answer was known to whoever
+  added this eval: the cells of newton, status-quo and general-relativity are marked selected.  The rival
+  of 1687 fails: in a vortex kept turning by a rotating central globe Newton found periods as the squares
+  of the distances (Book II, Prop. 52), so distances as the square roots of the periods.

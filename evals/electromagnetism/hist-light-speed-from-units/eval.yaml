@@ -44,9 +44,9 @@ theory_laden:
     is greater or less than the other'.  The error of one electrical determination is the sample standard
     deviation of the three printed ratios; the error of the optical mean is the sample standard deviation
     of the three printed speeds over the square root of three, common to the three comparisons."
-  - "Air is taken as vacuum (the difference, three parts in 10000, is a hundredth of the errors)."
-  - "Since 1983 the metre is defined through the speed of light and since 2019 the ampere through the
-    elementary charge, so in today's units the relation cannot be tested in this form; the eval uses the
+  - "Air is taken as vacuum (the difference is about three parts in 10000, from memory, unchecked; a hundredth of the errors)."
+  - "In today's SI the metre is defined through the speed of light and the ampere through the elementary
+    charge, so the relation cannot be tested in this form with modern units; the eval uses the
     measurements of a time when both sides were open."
 status_quo_note: >
   Maxwell's equations give transverse waves in a dielectric with speed 1/sqrt(K mu); in air this is the

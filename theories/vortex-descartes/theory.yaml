@@ -1,0 +1,32 @@
+name: vortex-descartes
+version: "0.1"
+kind: historical
+summary: >
+  The Cartesian vortex: space is full of a subtle fluid, and the planets are carried round the Sun, and the
+  satellites round their planets, by whirlpools in it.  Nothing acts at a distance.  Descartes gave no law
+  of the whirlpool; the one quantitative form is Newton's calculation of a vortex kept turning by a rotating
+  central globe (Principia, Book II, Prop. 52), in which the periods go as the squares of the distances.
+  Kept as the rival that the tables of Book III were printed to refute.  It answers one question.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a subtle fluid filling all space (the plenum), whose whirlpools carry the planets", share_of_cosmic_energy: null, note: "never observed; required, since the theory admits no vacuum and no action at a distance"}
+stances:
+  faster_than_light_signals: {value: allowed, because: "Descartes held the passage of light to be instantaneous, as Huygens reports and contests (Treatise on Light, ch. I: 'Mr. Des Cartes, who was of opinion that it is instantaneous')"}
+  spacetime_dimensions: {value: 3 space and absolute time, because: "extension is the essence of matter; space and body are the same thing (Principia Philosophiae, Part II)"}
+  determinism: {value: deterministic, because: "all change is motion of matter communicated by contact, under fixed laws of impact (Principia Philosophiae, Part II; from memory, not on this machine)"}
+  dark_matter: {value: medium, because: "the planets are moved by an invisible fluid that fills space"}
+observables:
+  orbit.distances_from_periods:
+    status: derived
+    module: modules/vortex.py
+    from: ["a uniform fluid set turning by a rotating central sphere", "friction between layers proportional to their relative velocity (Newton's hypothesis, Principia Book II, Section IX)", "a planet moves with the fluid around it"]
+    note: >
+      T proportional to r^2, so r proportional to sqrt(T).  The derivation is Newton's, a hostile witness; a
+      modern viscous fluid gives another steady state for the same problem, and Leibniz and Huygens later
+      postulated vortices that obey Kepler's law.  This row is the statement as Newton put it in 1687.
+references:
+  - "I. Newton, Principia, Book II, Section IX, Proposition 52 and Corollaries; Scholium to Prop. 53 (Project Gutenberg ebook 76404)"
+  - "R. Descartes, Principia Philosophiae (1644), Part III (not on this machine)"
+  - "C. Huygens, Treatise on Light (1690), ch. I (Project Gutenberg ebook 14725)"

@@ -1,0 +1,51 @@
+# Numbers typed from Newton's Principia, Book III (The System of the World), in Motte's translation.
+# Typed by pk-eras, 2026-12-15, from the Project Gutenberg HTML (ebook 76404).  Decimal commas as printed.
+# Small fractions are images in that HTML with the TeX in a data-tex attribute; the checker writes
+# Gutenberg's "5 2/3" as "{5+2/3}" (see data/hist-eras-common/typed.py).
+source: >
+  I. Newton, The Mathematical Principles of Natural Philosophy, translated by A. Motte (Project Gutenberg
+  ebook 76404), Book III: Phaenomena I, II and IV (pp. 386-389 of the printed edition as marked in the HTML)
+  and Proposition IV, Theorem IV (pp. 391-392).
+file: 19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm
+extract: html
+numbers:
+  # ---- Phaenomenon I: the satellites of Jupiter.  Periods as days, hours, minutes, seconds.
+  - {id: jupiter_period_1, value: [1, 18, 27, 34], printed: "1d. 18h.  27'. 34''.", parse: ints, near: "periodic times of the satellites of Jupiter", window: 200, where: "Phaen. I, table of periodic times"}
+  - {id: jupiter_period_2, value: [3, 13, 13, 42], printed: "3d. 13h.  13'  42''.", parse: ints, near: "periodic times of the satellites of Jupiter", window: 200, where: "Phaen. I"}
+  - {id: jupiter_period_3, value: [7, 3, 42, 36], printed: "7d. 3h. 42'  36''.", parse: ints, near: "periodic times of the satellites of Jupiter", window: 200, where: "Phaen. I"}
+  - {id: jupiter_period_4, value: [16, 16, 32, 9], printed: "16d. 16h. 32'  9''.", parse: ints, near: "periodic times of the satellites of Jupiter", window: 200, where: "Phaen. I"}
+  # Distances from Jupiter's centre in semi-diameters of Jupiter, satellites 1 to 4, one row per observer.
+  - {id: jupiter_distance_borelli, value: [5.666666666666667, 8.666666666666666, 14, 24.666666666666668], printed: "Borelli {5+2/3} {8+2/3} 14 {24+2/3}", parse: list, where: "Phaen. I, table of distances, row 'Borelli'"}
+  - {id: jupiter_distance_townly, value: [5.52, 8.78, 13.47, 24.72], printed: "Townly by the Microm. 5,52 8,78 13,47 24,72", parse: list, where: "Phaen. I, row 'Townly by the Microm.'"}
+  - {id: jupiter_distance_cassini_telescope, value: [5, 8, 13, 23], printed: "Cassini by the Telescope 5 8 13 23", parse: list, where: "Phaen. I, row 'Cassini by the Telescope'"}
+  - {id: jupiter_distance_cassini_eclipses, value: [5.666666666666667, 9, 14.383333333333333, 25.3], printed: "Cassini by the eclip. of the satel. {5+2/3} 9 {14+23/60} {25+3/10}", parse: list, where: "Phaen. I, row 'Cassini by the eclip. of the satel.'"}
+  - {id: jupiter_distance_from_periods, value: [5.667, 9.017, 14.384, 25.299], printed: "From the periodic times 5,667 9,017 14,384 25,299", parse: list, where: "Phaen. I, row 'From the periodic times' (Newton's own computation; not a target, kept for the README)"}
+  # ---- Phaenomenon II: the satellites of Saturn (Cassini), distances in semi-diameters of the ring.
+  - {id: saturn_period_1, value: [1, 21, 18, 27], printed: "1d.  21h.  18' 27''.", parse: ints, near: "periodic times of the satellites of Saturn", window: 200, where: "Phaen. II"}
+  - {id: saturn_period_2, value: [2, 17, 41, 22], printed: "2d.  17h.  41' 22''.", parse: ints, near: "periodic times of the satellites of Saturn", window: 200, where: "Phaen. II"}
+  - {id: saturn_period_3, value: [4, 12, 25, 12], printed: "4d.  12h.  25' 12''.", parse: ints, near: "periodic times of the satellites of Saturn", window: 200, where: "Phaen. II"}
+  - {id: saturn_period_4, value: [15, 22, 41, 14], printed: "15d.  22h.  41' 14''.", parse: ints, near: "periodic times of the satellites of Saturn", window: 200, where: "Phaen. II"}
+  - {id: saturn_period_5, value: [79, 7, 48, 0], printed: "79d.  7h.   48' 00''.", parse: ints, near: "periodic times of the satellites of Saturn", window: 200, where: "Phaen. II"}
+  - {id: saturn_distance_observed, value: [1.95, 2.5, 3.5, 8, 24], printed: "From observations {1+19/20} {2+1/2} {3+1/2} 8 24", parse: list, where: "Phaen. II, row 'From observations'"}
+  - {id: saturn_distance_from_periods, value: [1.93, 2.47, 3.45, 8, 23.35], printed: "From the periodic times 1,93 2,47 3,45 8 23,35", parse: list, where: "Phaen. II, row 'From the periodic times' (Newton's computation; not a target)"}
+  # ---- Phaenomenon IV: the primary planets.  Order as printed: Saturn, Jupiter, Mars, Earth, Venus, Mercury.
+  - {id: planet_periods_days, value: [10759.275, 4332.514, 686.9785, 365.2565, 224.6176, 87.9692], printed: "10759,275 4332,514 686,9785 365,2565 224,6176 87,9692.", parse: list, near: "in days and decimal parts of a day", window: 200, where: "Phaen. IV, periodic times with respect to the fixed stars"}
+  - {id: planet_distance_kepler_outer, value: [951000, 519650, 152350], printed: "According to Kepler 951000 519650 152350", parse: list, where: "Phaen. IV, mean distances, Saturn Jupiter Mars"}
+  - {id: planet_distance_bullialdus_outer, value: [954198, 522520, 152350], printed: "to Bullialdus 954198 522520 152350", parse: list, where: "Phaen. IV, Saturn Jupiter Mars"}
+  - {id: planet_distance_from_periods_outer, value: [954006, 520096, 152369], printed: "to the periodic times 954006 520096 152369", parse: list, where: "Phaen. IV (Newton's computation; not a target)"}
+  - {id: planet_distance_kepler_inner, value: [100000, 72400, 38806], printed: "According to Kepler 100000 72400 38806", parse: list, where: "Phaen. IV, Earth Venus Mercury"}
+  - {id: planet_distance_bullialdus_inner, value: [100000, 72398, 38585], printed: "to Bullialdus 100000 72398 38585", parse: list, where: "Phaen. IV, Earth Venus Mercury"}
+  - {id: planet_distance_from_periods_inner, value: [100000, 72333, 38710], printed: "to the periodic times 100000 72333 38710", parse: list, where: "Phaen. IV (Newton's computation; not a target)"}
+  # ---- Proposition IV: the Moon test.
+  - {id: moon_distance_ptolemy, value: 59, printed: "Ptolemy and most astronomers, 59", where: "Prop. IV: mean distance of the Moon in semi-diameters of the Earth"}
+  - {id: moon_distance_vendelin_huygens, value: 60, printed: "Vendelin and Huygens, 60", where: "Prop. IV"}
+  - {id: moon_distance_copernicus, value: 60.333333333333336, printed: "to Copernicus, {60+1/3}", parse: fraction, where: "Prop. IV"}
+  - {id: moon_distance_street, value: 60.4, printed: "to Street, {60+2/5}", parse: fraction, where: "Prop. IV"}
+  - {id: moon_distance_tycho_printed, value: 56.5, printed: "to Tycho, {56+1/2}", parse: fraction, where: "Prop. IV (Tycho's own value; Newton corrects it in the next sentence; not used)"}
+  - {id: moon_distance_tycho_corrected, value: 60.5, printed: "the distance will become about {60+1/2}", parse: fraction, where: "Prop. IV (Tycho's value after Newton's correction of the refraction)"}
+  - {id: moon_distance_adopted, value: 60, printed: "Let us assume the mean distance of 60 diameters in the syzygies", where: "Prop. IV (printed 'diameters'; semi-diameters are meant)"}
+  - {id: moon_period, value: [27, 7, 43], printed: "27d. 7h. 43'", parse: ints, near: "in respect of the fixed stars", window: 200, where: "Prop. IV: sidereal month"}
+  - {id: earth_circumference_paris_feet, value: 123249600, printed: "123249600 Paris feet", near: "circumference of the earth", window: 100, where: "Prop. IV"}
+  - {id: fall_newton_paris_feet, value: 15.083333333333334, printed: "to describe {15+1/12} of those feet", parse: fraction, where: "Prop. IV: Newton's own figure for the fall in one second from the Moon's orbit (not a target)"}
+  - {id: seconds_pendulum_feet_lines, value: [3, 8, 0.5], printed: "3 Paris feet, and 8 lines {+1/2} in length", parse: list, where: "Prop. IV: length of the seconds pendulum at Paris (Huygens), feet, lines, fraction of a line"}
+  - {id: fall_huygens_feet_inch_lines, value: [15, 1, 1, 0.7777777777777778], printed: "15 Paris feet, 1 inch, 1 line {+7/9}", parse: list, where: "Prop. IV: fall in one second from the seconds pendulum (Huygens), feet, inch, line, fraction of a line"}

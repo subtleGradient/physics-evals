@@ -42,8 +42,9 @@ to whoever added the eval (cells marked `selected`).
 ## Known weaknesses
 
 - Three numbers with errors of five per cent. The test is of the order of magnitude and of the first
-  digit, as Maxwell said. The later measurements that made it a test at one part in a thousand (Rosa and
-  Dorsey 1907 against Michelson) are not on this machine.
+  digit, as Maxwell said. The later measurements that made it a test at a part in ten thousand (Rosa and
+  Dorsey at the Bureau of Standards, 1907, against Michelson's velocity of light; from memory) are not on
+  this machine.
 - Two of the three electrical values rest on the same unit of resistance, so they are not independent;
   the rule treats them as if they were.
 - A theory that returns the ratio unchanged passes. The eval cannot tell a derivation from the assertion.
