@@ -45,7 +45,16 @@ class ChargedIsWhatRuns(unittest.TestCase):
         from harness import metadata
         source = b"# T = 2.7255 * (1 + z)\nname = 1\n"
         self.assertIn(b"2.7255", metadata.skeleton(Path("notes.toml"), source, python_row=True))     # fourth round, H1
-        self.assertNotIn(b"2.7255", metadata.skeleton(Path("notes.toml"), source, python_row=False))
+        self.assertIn(b"2.7255", metadata.skeleton(Path("notes.toml"), source, python_row=False))     # and in any other row
+        shell = b"#!/bin/sh\n# the program: T = 2.7255 * (1 + z)\nexec awk -f prog.awk\n"
+        self.assertIn(b"2.7255", metadata.skeleton(Path("main.sh"), shell))                           # scoring tests, item 1
+
+    def test_numbers_assembled_from_single_digits_are_charged(self):
+        from harness import metadata
+        plain = metadata.file_literals(Path("m.py"), b"x = number(a, b)\n")[2]
+        built = metadata.file_literals(Path("m.py"), b"x = number(1, -9, 1, 3, 7)\n")[2]
+        self.assertGreater(built - plain, 5 * 3.0)                                                    # scoring tests, item 5
+        self.assertEqual(metadata.file_literals(Path("m.py"), b"y = f(1, 2, x)\n")[2], plain)          # three numbers: a formula
 
     def test_a_text_parameter_is_charged_as_text(self):
         from harness import metadata, theory
@@ -53,6 +62,17 @@ class ChargedIsWhatRuns(unittest.TestCase):
         plain = metadata.analyse(manifest)["description_bits"]
         manifest["parameters"] = [{"name": "law", "status": "postulated", "value": "T0*(1+z); a0=c*H0/6; r_s=147.09; w=-1+0.3*a"}]
         self.assertGreater(metadata.analyse(manifest)["description_bits"] - plain, 8 * 30)            # fourth round, H2: it cost 23 bits
+
+
+class SameAnswer(unittest.TestCase):
+    def test_a_late_digit_does_not_make_an_answer_different(self):
+        from harness import scoreboard
+        scoreboard._SIGMAS["x/y"] = {"c": {"v": 0.01}}
+        def cell(value, chi2):
+            return {"eval": "x/y", "answers": {"c": {"v": value}}, "score": {"all": {"n": 1, "answered": 1, "chi2": chi2}}}
+        self.assertTrue(scoreboard._same_cells(cell(1.0000, 0.0), cell(1.0005, 0.0025)))              # 0.05 sigma apart
+        self.assertFalse(scoreboard._same_cells(cell(1.0000, 0.0), cell(1.0030, 0.09)))               # 0.3 sigma apart
+        self.assertTrue(scoreboard._same_cells(cell(1.0, 4.0), cell(7.0, 4.0)))                       # same chi-squared: as before
 
 
 if __name__ == "__main__":

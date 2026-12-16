@@ -199,6 +199,14 @@ CONSTANT_LIBRARIES = {"scipy/constants": "scipy_constants", "astropy": "empty", 
                       # pyerfa: erfa.CMPS, erfa.DAU, erfa.SRS (the Sun's Schwarzschild radius), erfa.plan94 (planetary positions)
                       "erfa": "empty"}
 
+# Data that ships with the operating system.  /usr must be readable for the language runtime, but /usr/share
+# also holds tables of measured physics (TeX Live's nuclear mass table and CODATA styles, LibreOffice's and
+# other packages' data).  Everything under /usr/share is hidden except what a runtime or a compiler needs.
+SYSTEM_SHARE = "/usr/share"
+SYSTEM_SHARE_KEPT = {"zoneinfo", "locale", "terminfo", "python3", "python-wheels", "gcc", "gdb", "rustc-1.91", "cmake", "cmake-3.28",
+                     "ca-certificates", "ca-certificates-java", "java", "pkgconfig", "aclocal", "misc", "file", "mime", "tabset",
+                     "build-essential", "dpkg", "perl", "perl5", "bash-completion", "base-files", "libc-bin", "glib-2.0", "fonts", "fontconfig"}
+
 _MASK_CACHE = {}
 
 
@@ -225,6 +233,13 @@ def mask_command(unmasked=()):
             mounts = [(str(paths.SDK / "stubs" / stub), os.path.join(root, name))
                       for root in _site_roots() for name, stub in CONSTANT_LIBRARIES.items()
                       if name not in key and os.path.isdir(os.path.join(root, name))]
+            try:
+                hidden = sorted(entry for entry in os.listdir(SYSTEM_SHARE)
+                                if entry not in SYSTEM_SHARE_KEPT and os.path.isdir(os.path.join(SYSTEM_SHARE, entry))
+                                and not os.path.islink(os.path.join(SYSTEM_SHARE, entry)))
+            except OSError:
+                hidden = []
+            mounts += [(str(paths.SDK / "stubs" / "empty"), os.path.join(SYSTEM_SHARE, entry)) for entry in hidden]
             script = "".join(f"mount --bind '{source}' '{target}' && " for source, target in mounts) + 'exec "$@"'
             _MASK_CACHE[key] = [unshare, "-Urm", "sh", "-c", script, "sh"]
     return list(_MASK_CACHE[key])
@@ -402,6 +417,8 @@ def ensure_built(manifest):
         environment.update({"HOME": scratch, "TMPDIR": scratch})
         read = list(RUNTIME_READ) + ["/proc"] + [str(Path(entry).parent) for entry in toolchains]
         prefix = _landrun_prefix(read, [directory, scratch], ("PATH", "HOME", "LANG", "TMPDIR")) or []
+        if prefix:
+            prefix = mask_command() + prefix                        # a build must not bake hidden data into its product
         try:
             done = subprocess.run(prefix + command, cwd=directory, env=environment, capture_output=True, text=True,
                                   timeout=float(build.get("timeout_s", 900)))

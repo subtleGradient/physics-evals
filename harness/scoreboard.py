@@ -211,7 +211,7 @@ def build(record=False):
                 value = entry.get(key)
                 related |= set([value] if isinstance(value, str) else (value or []))
             if (cell["theory"] in chosen or related & chosen
-                    or any(_same_answer(cell["score"]["all"], other["score"]["all"]) for other in marked)):
+                    or any(_same_cells(cell, other) for other in marked)):
                 cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
     for name in names:
         try:
@@ -264,18 +264,15 @@ def build(record=False):
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
 
-    def same_answer(score, other_score):
-        return (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])))
 
     # Twins: which other named rows give the identical answer on each eval (same chi-squared to one part in 10^4).
     twins = {}
     named = [row["theory"] for row in summaries if not row["theory"].startswith("_")]
     for eval_id in eval_ids:
-        scored_here = [(name, results[(name, eval_id)]["score"]["all"]) for name in named if (name, eval_id) in results]
-        scored_here = [(name, score) for name, score in scored_here if standing(score) is not None]
-        for name, score in scored_here:
-            twins[(name, eval_id)] = [other for other, other_score in scored_here if other != name and same_answer(score, other_score)]
+        scored_here = [(name, results[(name, eval_id)]) for name in named if (name, eval_id) in results]
+        scored_here = [(name, cell) for name, cell in scored_here if standing(cell["score"]["all"]) is not None]
+        for name, cell in scored_here:
+            twins[(name, eval_id)] = [other for other, other_cell in scored_here if other != name and _same_cells(cell, other_cell)]
 
     def not_its_own(name, eval_id, cell, relation):
         """Why an answer is not counted as the row's own: a list of reasons, empty if it is."""
@@ -323,8 +320,7 @@ def build(record=False):
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             if other_score is None or standing(other_score) is None:
                 relation = "reference_silent"
-            elif (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
-                  and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"]))):
+            elif _same_cells(cell, other):
                 relation = "identical"
             else:
                 mine, theirs = standing(score), standing(other_score)
@@ -345,7 +341,8 @@ def build(record=False):
             # does not own an answer identical to a published theory's.
             imported = sharing.cell_imported_share(manifests.get(row["theory"], {"directory": "."}), cell)
             lent_flag = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
-            own_code = (imported < 0.5) if imported is not None else not lent_flag
+            # A trace can take ownership away, never grant it: the trace is reported by the row's own process.
+            own_code = (not lent_flag) and (imported is None or imported < 0.5)
             if row["kind"] == "status-quo-part" and all(flag in ("borrows:" + str(reference),) for flag in cell.get("flags", []) if flag.startswith("borrows:")):
                 own_code = True
             if any(reason.startswith("= ") and reason != "= " + str(reference) for reason in reasons) or (
@@ -362,7 +359,11 @@ def build(record=False):
                 versus["own_code_firm_unqualified"] += firm and not qualified(cell)
                 versus["own_code_firm_selected"] += firm and "selected" in cell.get("flags", [])
                 not_a_twin = relation != "identical" or row["kind"] in ("status-quo", "status-quo-part")
-                versus["own_code_firm_not_identical"] += firm and not_a_twin
+                # A constant that no probe can move (or that moved under none) is not counted here for a row that is
+                # not the status quo or a part of it: a number assembled in the code passes such a question as well
+                # as a derivation does, and nothing in the harness can tell them apart.
+                unprobed = bool({"insensitive", "asserted-null"} & set(cell.get("flags", []))) and row["kind"] not in ("status-quo", "status-quo-part")
+                versus["own_code_firm_not_identical"] += firm and not_a_twin and not unprobed
                 if not_a_twin and score["verdict"] in ("PASS", "TENSION"):
                     pack_here = eval_id.split("/")[0]
                     own_part[pack_here] = own_part.get(pack_here, 0.0) + score["matched_bits"]
@@ -402,6 +403,10 @@ def build(record=False):
             return None, []
         own = row.get("unseen_share_declared", row.get("unseen_share"))
         best, through = own, []
+        if row["kind"] == "status-quo-part":
+            # A part is a carve-out of the status quo: what it needs is what its own manifest says (general
+            # relativity answers a question about wide binaries without Lambda-CDM's dark sector).
+            return best, through
         for lender in sorted(cosmic_lenders.get(name, ())):
             share, _ = effective_share(lender, seen + (name,))
             if share is not None and share > 0:
@@ -513,6 +518,64 @@ def build(record=False):
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
     return board
+
+
+TWIN_TOLERANCE = 0.1          # in units of the measurement error, on every number of the answer
+_SIGMAS = {}
+
+
+def _case_sigmas(eval_id):
+    if eval_id not in _SIGMAS:
+        try:
+            _SIGMAS[eval_id] = {case["id"]: (case.get("sigma") or {}) for case in evalspec.load(eval_id).cases}
+        except Exception:
+            _SIGMAS[eval_id] = None
+    return _SIGMAS[eval_id]
+
+
+def _same_cells(cell, other):
+    """Are two answers to one eval the same answer?
+
+    Yes if the chi-squared agree to one part in 10^4 (any eval).  On evals small enough for the answers to be on
+    record, also if every number of the one is within a tenth of the measurement's error of the other: an answer
+    shifted in a late digit is the same answer, for 'identical to the status quo', for twins and for the
+    inheritance of 'selected' alike."""
+    score, other_score = cell["score"]["all"], other["score"]["all"]
+    if score["n"] != other_score["n"] or score["answered"] != other_score["answered"]:
+        return False
+    if abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])):
+        return True
+    mine, theirs = cell.get("answers"), other.get("answers")
+    if not mine or not theirs or set(mine) != set(theirs):
+        return False
+    n = max(1, score["n"])
+    bound = 2 * TWIN_TOLERANCE * math.sqrt(n * max(score["chi2"], other_score["chi2"], 0.0)) + TWIN_TOLERANCE ** 2 * n
+    if abs(score["chi2"] - other_score["chi2"]) > 1.5 * bound + 1e-9:
+        return False                                            # cannot be within the tolerance everywhere
+    sigmas = _case_sigmas(cell.get("eval"))
+    if sigmas is None:
+        return False
+
+    def flat(value):
+        if isinstance(value, (int, float)):
+            return [float(value)]
+        if isinstance(value, (list, tuple)):
+            return [item for entry in value for item in flat(entry)]
+        raise ValueError(value)
+
+    try:
+        for case_id, outputs in mine.items():
+            errors = sigmas.get(case_id) or {}
+            for name, value in (outputs or {}).items():
+                a, b, e = flat(value), flat((theirs[case_id] or {})[name]), flat(errors[name])
+                if len(a) != len(b) or len(e) not in (1, len(a)):
+                    return False
+                e = e * len(a) if len(e) == 1 else e
+                if any(not (abs(x - y) <= TWIN_TOLERANCE * abs(z)) for x, y, z in zip(a, b, e)):
+                    return False
+    except (KeyError, TypeError, ValueError):
+        return False
+    return True
 
 
 def worked_example(results, eval_id="gravity/mercury-perihelion"):

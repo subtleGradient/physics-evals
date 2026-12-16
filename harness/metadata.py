@@ -70,6 +70,33 @@ def python_literals(source):
     return found
 
 
+def small_numbers_in_sequences(source):
+    """How many one-digit numeric literals sit in a call, tuple, list or set that holds four or more numbers."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError):
+        return 0
+
+    def number(node):
+        if isinstance(node, ast.UnaryOp):
+            node = node.operand
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return node.value
+        return None
+
+    count = 0
+    for node in ast.walk(tree):
+        items = node.args if isinstance(node, ast.Call) else node.elts if isinstance(node, (ast.Tuple, ast.List, ast.Set)) else None
+        if items is None:
+            continue
+        numbers = [number(item) for item in items]
+        numbers = [value for value in numbers if value is not None]
+        if len(numbers) >= 4:
+            count += sum(1 for value in numbers if significant_digits(repr(value)) < 2)
+    return count
+
+
 BLOB_TOKEN = re.compile(r"[^\s]{24,}")
 
 
@@ -224,20 +251,24 @@ def skeleton(path, data, trust_words=True, python_row=False):
             return data
     if SOURCE_EXTENSIONS.get(path.suffix) in (None, "data"):
         return data
-    if python_row:
-        # In a row run by Python, a file in another language or a config file is something the row reads, not
-        # something that is executed: its comments are as alive as its code (and the run-time check strips only
-        # Python).  Charged as it stands.
-        return data
-    lines = [line.strip() for line in LINE_COMMENT.sub("", text).splitlines()]
-    return chr(10).join(line for line in lines if line).encode("utf-8")
+    # Any other source file is charged as it stands, comments and all.  Comments cannot be told from program
+    # text without running the file (a shell script of two lines can keep its program in '#' lines and read them),
+    # and the run-time check covers Python only.
+    return data
 
 
 def runtime_files(manifest):
-    """Every file the running theory can read in its own directory (see harness.theory.runtime_entries)."""
+    """Every file the running theory can read in its own directory (see harness.theory.runtime_entries).
+
+    A row with a build step pays for every file in its directory, hidden entries and its build product excepted:
+    the build can read all of it (tests, documentation, derivations) and put it into the product."""
     from .theory import runtime_entries
     directory = Path(manifest["directory"])
-    for entry in runtime_entries(manifest):
+    entries = runtime_entries(manifest)
+    if manifest.get("build"):
+        entries = [path for path in sorted(directory.iterdir()) if not path.name.startswith(".") and not path.is_symlink()
+                   and path.name not in ("__pycache__", "theory.yaml", "observables.d")]
+    for entry in entries:
         for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
             if path.is_file() and "__pycache__" not in path.parts:
                 yield path, path.relative_to(directory)
@@ -251,6 +282,9 @@ def file_literals(path, data):
     text = data.decode("utf-8", "replace")
     if path.suffix == ".py":
         in_strings, blob_bits = string_charges(python_strings(text))
+        # A number can be assembled from one-digit literals, which cost nothing one by one: four or more numbers in
+        # one call, tuple or list are data, and each one-digit number among them is charged one digit.
+        blob_bits += math.log2(10.0) * small_numbers_in_sequences(text)
         return language, python_literals(text) + in_strings, blob_bits
     if language == "data":
         return language, NUMBER.findall(text), 0.0

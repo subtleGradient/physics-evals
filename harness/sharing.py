@@ -39,7 +39,15 @@ def sector_of(eval_id):
 
 
 def trusted(manifest):
-    """False if any of the theory's own run-time files could produce or alter the trace it reports."""
+    """False if any of the theory's own run-time files could produce or alter the trace it reports.
+
+    Only a row started as 'python3 main.py' on the stock SDK loop is traced at all; the word list below is a
+    first filter and can be evaded (setattr with a split name), which is why a trace is never allowed to grant
+    anything: see own_code in harness/scoreboard.py and the consistency test in measure()."""
+    command = manifest.get("command") or []
+    command = command if isinstance(command, list) else str(command).split()
+    if not command or not Path(str(command[0])).name.startswith("python"):
+        return False
     try:
         for path, _ in metadata.runtime_files(manifest):
             if path.suffix == ".py":
@@ -75,7 +83,7 @@ def measure(manifest, results, counted, own_cells=None):
     if not trusted(manifest):
         return None
     name = manifest["name"]
-    by_sector, own_sector = {}, {}
+    by_sector, own_sector, dynamic = {}, {}, False
     for eval_id in counted:
         cell = results.get((name, eval_id))
         if not cell or cell["score"]["all"]["verdict"] not in ("PASS", "TENSION"):
@@ -83,6 +91,11 @@ def measure(manifest, results, counted, own_cells=None):
         trace = (cell.get("probes") or {}).get("trace")
         if not isinstance(trace, dict):
             continue
+        if any(label.startswith("dynamic:") for label in trace):
+            dynamic = True                                      # code compiled from strings ran: lines say nothing
+        if any(flag.startswith("borrows:") for flag in cell.get("flags", [])) and not any(label.startswith("borrowed:") for label in trace):
+            return None                                         # the cell is declared borrowed and the trace shows no borrowed line: not believed
+        trace = {label: numbers for label, numbers in trace.items() if not label.startswith("dynamic:")}
         lines = by_sector.setdefault(sector_of(eval_id), set())
         own_here = own_sector.setdefault(sector_of(eval_id), set())
         for label, numbers in trace.items():
@@ -112,7 +125,7 @@ def measure(manifest, results, counted, own_cells=None):
     if total == 0:
         return None
     return {"sectors": sorted(by_sector), "executed_bytes": total, "shared_bytes": shared,
-            "shared_core": (shared / total) if len(by_sector) >= 2 else None,
+            "shared_core": (shared / total) if len(by_sector) >= 2 and not dynamic else None, "dynamic_code": dynamic,
             "borrowed_share": borrowed / total, "retyped_share": retyped / total,
             "imported_share": (borrowed + retyped) / total}
 
@@ -125,6 +138,8 @@ def cell_imported_share(manifest, cell, cache=None):
     cache = {} if cache is None else cache
     total = imported = 0
     for label, numbers in trace.items():
+        if label.startswith("dynamic:"):
+            continue
         for number in numbers:
             weight = _weight(cache, manifest["directory"], label, int(number))
             total += weight

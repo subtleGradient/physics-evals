@@ -109,8 +109,9 @@ def _traced(function, inputs, context, base):
         if filename not in labels:
             label = None
             try:
-                if filename.startswith("<"):                        # code compiled from a string has no file
-                    raise ValueError(filename)
+                if filename.startswith("<"):                        # code compiled from a string has no file:
+                    labels[filename] = "dynamic:" + filename[:40]   # reported, so that the harness can say so
+                    return labels[filename]
                 path = Path(filename).resolve()
                 if base in path.parents:
                     label = "own:" + str(path.relative_to(base))
