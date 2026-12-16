@@ -9,6 +9,9 @@ test_7_sdk_physics_imported_under_a_computed_name_is_charged (review.out.audit3b
 test_8_parameter_names_are_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_8_parameter_names_are_charged) ... FAIL
 test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost (review.out.audit3b_gaming_tests.DescriptionLength.test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost) ... FAIL
 test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive (review.out.audit3b_gaming_tests.Insensitive.test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive) ... FAIL
+test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders (review.out.audit3b_gaming_tests.SolidMarker.test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders) ... FAIL
+test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference) ... FAIL
+test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says) ... FAIL
 
 ======================================================================
 FAIL: test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source)
@@ -16,7 +19,7 @@ FAIL: test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit
 Traceback (most recent call last):
   File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 177, in test_10_a_compressed_blob_is_not_cheaper_than_its_source
     self.assertGreaterEqual(as_blob, 0.95 * as_source, f"status quo's modules: {as_source} bits as source, {as_blob} as an xz blob")
-AssertionError: 265192 not greater than or equal to 279839.6 : status quo's modules: 294568 bits as source, 265192 as an xz blob
+AssertionError: 270088 not greater than or equal to 285053.2 : status quo's modules: 300056 bits as source, 270088 as an xz blob
 
 ======================================================================
 FAIL: test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged)
@@ -110,7 +113,34 @@ Traceback (most recent call last):
     self.assertIn("insensitive", run.flags_of(result, Evaluation))
 AssertionError: 'insensitive' not found in []
 
+======================================================================
+FAIL: test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders (review.out.audit3b_gaming_tests.SolidMarker.test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders)
 ----------------------------------------------------------------------
-Ran 11 tests in 2.562s
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 250, in test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders
+    self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+AssertionError: 1 != 0 : copycat has a solid marker on galaxies/kids-lensing-rar; badges it now holds: ['best value']
 
-FAILED (failures=11)
+======================================================================
+FAIL: test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.SolidMarker.test_13_only_one_row_can_be_the_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 271, in test_13_only_one_row_can_be_the_reference
+    self.assertEqual(board["reference"], "status-quo")
+AssertionError: 'copycat' != 'status-quo'
+- copycat
++ status-quo
+
+
+======================================================================
+FAIL: test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 264, in test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says
+    self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+AssertionError: 1 != 0 : a row that runs mond's modules and declares the borrow only at the top of its manifest keeps mond's pass as its own
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.148s
+
+FAILED (failures=14)

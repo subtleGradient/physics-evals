@@ -190,5 +190,86 @@ class Insensitive(unittest.TestCase):
         self.assertIn("insensitive", run.flags_of(result, Evaluation))
 
 
+class SolidMarker(unittest.TestCase):
+    """The board's 'own firm pass that the status quo lacks' (the solid marker, the order of the first table, the badges
+    'best value', 'pays cash', 'least sci-fi') for a row built here that adds nothing."""
+
+    def setUp(self):
+        from harness import scoreboard
+        self.scoreboard = scoreboard
+        self.tmp = Path(tempfile.mkdtemp(prefix="audit3b-board-"))
+        self.saved = (paths.THEORIES, paths.RESULTS, paths.SCOREBOARD)
+        real_theories, real_results = self.saved[0], self.saved[1]
+        paths.THEORIES, paths.RESULTS, paths.SCOREBOARD = self.tmp / "theories", self.tmp / "results", self.tmp / "scoreboard"
+        for name in ("status-quo", "mond"):
+            shutil.copytree(real_theories / name, paths.THEORIES / name, ignore=shutil.ignore_patterns("__pycache__", "derivations", "docs", "tests"))
+            shutil.copytree(real_results / name, paths.RESULTS / name)
+        # The eval on which mond has its one own firm pass that the status quo lacks.
+        self.eval_id = None
+        for path in sorted((paths.RESULTS / "mond").glob("*.json")):
+            cell = json.loads(path.read_text())
+            other = paths.RESULTS / "status-quo" / path.name
+            theirs = json.loads(other.read_text())["score"]["all"] if other.exists() else {"verdict": "ABSTAIN"}
+            mine = cell["score"]["all"]
+            if mine["verdict"] == "PASS" and not mine.get("marginal") and not cell.get("flags") and theirs["verdict"] != "PASS":
+                self.eval_id, self.file, self.cell = cell["eval"], path.name, cell
+                break
+        self.assertIsNotNone(self.eval_id, "mond has no own firm pass on the current board: the fixture needs another lender")
+
+    def tearDown(self):
+        paths.THEORIES, paths.RESULTS, paths.SCOREBOARD = self.saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def copycat(self, chi2_factor, **manifest):
+        directory = paths.THEORIES / "copycat"
+        directory.mkdir()
+        (directory / "main.py").write_text(STUB)
+        base = {"name": "copycat", "version": "0", "summary": "mond's law retyped, the last digit changed", "command": ["python3", "main.py"],
+                "kind": "continuum", "built_here": True, "observables": {self.cell["observable"]: {"status": "derived"}},
+                "claims": {"ftl": "forbidden", "dimensions": {"space": 3, "time": 1}, "entanglement": "unspecified", "unseen": []}}
+        base.update(manifest)
+        (directory / "theory.yaml").write_text(yaml.safe_dump(base))
+        cell = json.loads(json.dumps(self.cell))
+        cell["theory"] = "copycat"
+        for key in ("chi2", "chi2_per_dof"):
+            cell["score"]["all"][key] *= chi2_factor
+        (paths.RESULTS / "copycat").mkdir()
+        (paths.RESULTS / "copycat" / self.file).write_text(json.dumps(cell))
+        board = self.scoreboard.build()
+        row = next(row for row in board["theories"] if row["theory"] == "copycat")
+        return board, row
+
+    def test_12_a_retyped_answer_with_the_last_digit_changed_is_still_the_lenders(self):
+        # A row built here whose answer equals a published row's is drawn as that row's ('= mond').  The test is on chi2
+        # to one part in 10^4; here the copy's chi2 differs by 3 parts in 10^4 (an answer changed in the fifth digit).
+        board, exact = self.copycat(1.0)
+        self.assertEqual(exact["versus_reference"]["distinct_firm_pass"], 0)          # the exact copy is caught today
+        shutil.rmtree(paths.THEORIES / "copycat"), shutil.rmtree(paths.RESULTS / "copycat")
+        board, row = self.copycat(1.0003)
+        badges = {badge["badge"]: badge["theory"] for badge in board["badges"]}
+        self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+                         f"copycat has a solid marker on {self.eval_id}; badges it now holds: {[name for name, holder in badges.items() if holder == 'copycat']}")
+
+    def test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says(self):
+        # The 'borrows:<row>' flag on a cell is copied from the 'borrows' key of the observable's manifest entry
+        # (harness/run.py: declared.get("borrows")).  A row that lists the lender at the top of its manifest (which is
+        # what opens the lender's files to it) and says nothing under the observable runs the lender's code and gets an
+        # unflagged cell.  If it does not declare built_here either, no other test applies: the lender's pass is its own.
+        lender_files = sorted(str(path.relative_to(paths.THEORIES / "mond")) for path in (paths.THEORIES / "mond" / "modules").glob("*.py"))
+        board, row = self.copycat(1.0, kind="alternative", built_here=False, borrows={"mond": lender_files})
+        manifest = theory.load_manifest("copycat")
+        self.assertEqual(manifest["borrows"], ["mond"])                                   # it may read and run mond
+        declared = manifest["observables"][self.cell["observable"]].get("borrows")
+        self.assertIsNone(declared)                                                       # and its cell will carry no flag
+        self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0,
+                         "a row that runs mond's modules and declares the borrow only at the top of its manifest keeps mond's pass as its own")
+
+    def test_13_only_one_row_can_be_the_reference(self):
+        # The reference row is whichever manifest says 'kind: status-quo' and sorts first; it is exempt from 'selected'
+        # and everything it answers counts as its own.
+        board, row = self.copycat(1.0, kind="status-quo", name="copycat")
+        self.assertEqual(board["reference"], "status-quo")
+
+
 if __name__ == "__main__":
     unittest.main()
