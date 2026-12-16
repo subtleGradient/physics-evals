@@ -64,9 +64,11 @@ Model at the precision of the data (0.3% on the angle): this repository's calcul
 short of that.
 
 **Who is favoured by this eval existing.** The electroweak theory; no other row has anything to compute.
-The status-quo's answer was not known to me when the error model was written (the angle could have come
-out anywhere between 0.229 and 0.234 depending on the order of the calculation); the eval is not marked
-`selected_for`.
+The status quo's angle (0.2298) and the LEP values of 𝒜 were known when the eval and its error model were
+written, so the eval names `status-quo` and `standard-model` under `selected_for`. What was fixed before
+looking at any answer is the order of the calculation: the on-shell route through the W mass that
+`modules/particle.py` already had, not the route (tree level with α at the Z mass, 0.2311) that happens
+to land nearer the data.
 
 **Known weaknesses.**
 

@@ -30,6 +30,7 @@ probes:
 probes_note: >
   Off-grid questions: the two hemispheres at 89.4 and 93.0 GeV, where the interference of the photon with the
   Z moves the answer.
+selected_for: [status-quo, standard-model]
 data:
   - path: 05_hepdata-muons-leptons/ins467929_L3_1998_Measurement-of-tau-polarisation-at-LEP/001_Table-1.json
     root: uploads
@@ -68,6 +69,8 @@ theory_laden:
   - "L3's three systematic sources are taken as fully correlated between its nine bins; the record gives their
     size per bin and not their correlation.  With them uncorrelated the chi2 of a smooth prediction changes by
     less than one unit."
+  - "The eval was added knowing roughly where the status quo lands (its mixing angle, 0.2298, was computed
+    before the error model was written); see selected_for."
   - "L3's bins leave out 0.72 < |cos theta| < 0.83 and everything beyond 0.94; the question gives the bin
     edges, so nothing is extrapolated for that experiment."
 status_quo_note: >
