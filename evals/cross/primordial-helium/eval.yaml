@@ -110,4 +110,6 @@ status_quo_note: >
   nearly all of them end in helium-4.  The professional codes quoted by the source give 0.2467 (PArthENoPE)
   and 0.2471 (PRIMAT) for this baryon density.
 year: 2015
+discovered: 1974
+discovered_note: "Peimbert and Torres-Peimbert extrapolated H II regions to zero metals; Hoyle and Tayler had argued in 1964 that helium is about a quarter everywhere (from memory)"
 sectors: [cosmology, nuclear, particle]

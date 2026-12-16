@@ -60,4 +60,6 @@ theory_laden:
     gravity with evolutionary models are admissible; the Gaia catalogue masses on this machine are of that
     model-dependent kind and are not used."
 year: 2026
+discovered: 1915
+discovered_note: "Adams's spectrum of Sirius B: a star of about a solar mass (from the orbit) with a planet's radius; the relation across several stars only with Hipparcos parallaxes, 1998 (from memory)"
 sectors: [gravity, quantum]
