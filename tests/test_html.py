@@ -311,6 +311,9 @@ class PageWithDistinct(unittest.TestCase):
         traced = {"theory": "x", "description_bits": 100.0, "metadata": {"borrowed_code_bits": 26.0}, "sharing": {"imported_share": 1.0}}
         self.assertTrue(html.mostly_imported(traced))
         self.assertFalse(html.mostly_imported(traced, own_new=4))
+        # The tag follows the percentage as it is printed: a row that prints '50%' is not 'above one half'.
+        self.assertFalse(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.504}}))
+        self.assertTrue(html.mostly_imported({"theory": "x", "sharing": {"imported_share": 0.506}}))
         self.assertIn('mostly imported</small>', line_of(self.summary, "lean-rival"))
         self.assertNotIn("mostly imported", line_of(self.summary, "told-more-knows-less"))
         self.assertIn('<span class="two"><i style="width:10.0%"></i><u style="width:90.0%"></u></span>', line_of(self.summary, "lean-rival"))

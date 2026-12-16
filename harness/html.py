@@ -400,7 +400,7 @@ def mostly_imported(row, reference=None, own_new=0):
     if row["theory"] == reference or _kind(row) == "status-quo-part":
         return False
     share, _ = imported_share(row, own_new)
-    return share is not None and share > 0.5
+    return share is not None and round(100 * share) > 50            # by the percentage as it is printed: '50%' is not above one half
 
 
 def classify(cell):
