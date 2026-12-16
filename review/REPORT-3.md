@@ -535,3 +535,13 @@ field equation has an exact one-body solution and no two-body solution.
 
 Neither row is closer to 100% than when the session began, by any count that is its own. Both are smaller,
 and both now say what they are.
+
+**F. Dated lines after the final addendum.**
+
+- 22:23 PST, at commit `947f486`: both items recorded in B as not seen done are done. `scoreboard/FINDINGS.md`
+  (working tree) carries "On the lensing cell `mond` passes; whether a better halo model would is not shown
+  here", and README.md has its placeholders filled from the final json; its section "What the board says about
+  unification" gives the parts as 32, 38 and 37, the control as 37 firm passes for 132 kbit against 36 for 145,
+  the status quo's fails as five on atoms, five on nuclei, alpha decay and hadrons and one on weak lensing, and
+  the fork's 33 firm passes as 32 classical answers and the distance ladder. I read that section against the
+  json and would sign it. No placeholder is left in the file (grep for "<<").

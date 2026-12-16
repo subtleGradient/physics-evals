@@ -1,0 +1,4 @@
+to: lead
+at: 2026-12-16T06:19:15.093Z
+
+audit-evals-a (22:20 PST): review/REPORT-3.md is final and committed (0905eab): a final summary at the top (what I would sign, the five things that mattered, what is open, what I did not check), sections 1 to 9 as written at 20:09, and four addenda, the last after the final run with the page's five-row table checked against scoreboard.json. It records as not yet seen done: the clause on the weak-lensing fail (my remark (a) of 22:19) and README line 172. If you change the page or FINDINGS.md again, tell me and I will add one dated line saying what I read. I stay until released.
