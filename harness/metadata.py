@@ -260,6 +260,75 @@ def file_literals(path, data):
     return language, NUMBER.findall(QUOTED.sub(" ", code)) + in_strings, blob_bits
 
 
+LIBRARY_SKIP_DIRECTORIES = {"__pycache__", "bin"}
+
+
+def library_charge(name):
+    """What a row pays for a library it declares: the compressed size of everything the library installs.
+
+    Python source is reduced to its skeleton first (no docstrings, no comments), exactly as a theory's own files
+    are; every other file (compiled extensions, data tables, basis sets) is opaque and is charged 8 bits per byte
+    of its gzip size, as an opaque file in a theory's directory is.  One gzip stream per class of file.  The
+    *.dist-info directories (licences, file lists) and byte-code caches are not charged.  Numeric literals of the
+    Python source are counted as knob bits, as for borrowed modules.  Cached in .cache/ by name, file count, total
+    size and newest modification time, because the skeleton of a million lines takes a minute."""
+    import json
+    import zlib
+    from . import paths
+    from .theory import library_directories
+    kind, directories = library_directories(name)
+    listing = []
+    for directory in directories:
+        for path in sorted(directory.rglob("*")):
+            parts = path.relative_to(directory).parts
+            if path.is_file() and not path.is_symlink() and not any(part in LIBRARY_SKIP_DIRECTORIES or part.endswith(".dist-info") for part in parts):
+                listing.append(path)
+    stamp = [len(listing), sum(path.stat().st_size for path in listing), max((int(path.stat().st_mtime) for path in listing), default=0)]
+    cache = paths.CACHE / "library_charge.json"
+    try:
+        known = json.loads(cache.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        known = {}
+    if known.get(name, {}).get("stamp") == stamp:
+        return known[name]
+    code, rest = zlib.compressobj(9, zlib.DEFLATED, 31), zlib.compressobj(9, zlib.DEFLATED, 31)
+    code_bytes = rest_bytes = source_bytes = python_files = 0
+    literal = 0.0
+    for path in listing:
+        data = path.read_bytes()
+        source_bytes += len(data)
+        if path.suffix == ".py":
+            python_files += 1
+            code_bytes += len(code.compress(skeleton(path, data, trust_words=False) + bytes([10])))
+            _, found, dense_bits = file_literals(path, data)
+            literal += sum(literal_bits(text) for text in found) + dense_bits
+        else:
+            rest_bytes += len(rest.compress(data))
+    code_bytes += len(code.flush())
+    rest_bytes += len(rest.flush())
+    version = ""
+    for directory in directories:
+        for info in sorted(directory.glob("*.dist-info")):
+            version = version or info.name[:-len(".dist-info")]
+    if kind == "runtime":
+        import importlib.metadata
+        try:
+            top = name.split(".")[0]
+            version = f"{top}-{importlib.metadata.version(top)}"
+        except Exception:
+            pass
+    charge = {"name": name, "kind": kind, "version": version, "stamp": stamp, "files": len(listing), "python_files": python_files,
+              "source_bytes": source_bytes, "code_bits": 8.0 * code_bytes, "other_bits": 8.0 * rest_bytes,
+              "bits": 8.0 * (code_bytes + rest_bytes), "literal_bits": literal, "knob_bits": literal + 8.0 * rest_bytes}
+    known[name] = charge
+    try:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(known, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+    return charge
+
+
 def analyse(manifest):
     """Measure a theory from the files it can read at run time.
 
@@ -335,8 +404,18 @@ def analyse(manifest):
     # is charged for the other's whole calculation), compressed, plus its parameters, declared choices and opaque files.
     own_code = 8.0 * len(gzip.compress(bytes([10]).join(skeletons), 9)) if skeletons else 0.0
     lent_code = 8.0 * len(gzip.compress(bytes([10]).join(lent_skeletons), 9)) if lent_skeletons else 0.0
-    description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge
+    # An off-the-shelf library the row declares ('libraries:') is part of what it runs: charged whole (library_charge).
+    libraries, library_bits, library_knob_bits = {}, 0.0, 0.0
+    for name in manifest.get("libraries") or []:
+        try:
+            libraries[name] = library_charge(name)
+        except Exception as error:
+            libraries[name] = {"name": name, "error": str(error)[:200], "bits": 0.0, "knob_bits": 0.0}
+        library_bits += libraries[name]["bits"]
+        library_knob_bits += libraries[name]["knob_bits"]
+    description_bits = own_code + lent_code + parameter_bits + opaque_bits + declared_charge + library_bits
     return {
+        "libraries": libraries, "library_bits": library_bits, "library_knob_bits": library_knob_bits,
         "own_code_bits": own_code, "borrowed_code_bits": lent_code, "description_bits": description_bits,
         "reads_own_text": self_reading, "cleared_by_run": cleared,
         "files": files, "source_bytes": total_bytes,
@@ -347,7 +426,7 @@ def analyse(manifest):
         "literal_bits": code_bits, "parameter_bits": parameter_bits,
         "opaque_files": opaque_files, "opaque_bits": opaque_bits, "borrowed_bits": borrowed_bits, "string_bits": string_bits,
         "declared_charge_bits": declared_charge,
-        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits + string_bits + declared_charge,
+        "knob_bits": code_bits + parameter_bits + opaque_bits + borrowed_bits + string_bits + declared_charge + library_knob_bits,
         "parameters": by_status, "parameters_total": len(manifest["parameters"]),
         "constants_consumed": list(manifest["constants"]),
         "observables": {name: entry["status"] for name, entry in manifest["observables"].items()},

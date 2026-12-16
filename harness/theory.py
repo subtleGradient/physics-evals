@@ -161,6 +161,15 @@ def load_manifest(name):
             raise TheoryError(f"{name}: observable {observable}: status must be derived, postulated, fitted, lookup or noise")
     if manifest.get("receives_priors") and not name.startswith("_"):
         raise TheoryError(f"{name}: only fixtures (names starting with '_') may receive the evals' priors")
+    libraries = manifest.get("libraries") or []
+    if not isinstance(libraries, list):
+        raise TheoryError(f"{name}: 'libraries' must be a list of names of installed libraries")
+    libraries = [item.get("name") if isinstance(item, dict) else item for item in libraries]
+    if not all(isinstance(item, str) and item for item in libraries):
+        raise TheoryError(f"{name}: 'libraries' must be a list of names (or of mappings with a 'name')")
+    if libraries and manifest.get("kind") != "engineering":
+        raise TheoryError(f"{name}: 'libraries' is for rows of kind 'engineering' (an off-the-shelf code run as it ships)")
+    manifest["libraries"] = list(libraries)
     if "sandbox_read" in manifest:
         raise TheoryError(f"{name}: 'sandbox_read' is not supported; a theory reads its own run-time files and declared borrows only")
     top = manifest.pop("borrows", None)
@@ -188,29 +197,108 @@ RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/opt", "/pro
 CONSTANT_LIBRARIES = {"scipy/constants": "scipy_constants", "astropy": "empty", "astropy_iers_data": "empty",
                       "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty"}
 
-_MASK_CACHE = None
+_MASK_CACHE = {}
 
 
-def mask_command():
-    """argv prefix that hides CONSTANT_LIBRARIES in a private mount namespace; [] where that is not possible."""
-    global _MASK_CACHE
-    if _MASK_CACHE is None:
+def _site_roots():
+    import site
+    import sysconfig
+    return sorted({os.path.realpath(path) for path in site.getsitepackages() + [sysconfig.get_paths()["purelib"]]
+                   + ["/usr/lib/python3/dist-packages", "/usr/local/lib/python3.12/dist-packages"] if os.path.isdir(path)})
+
+
+def mask_command(unmasked=()):
+    """argv prefix that hides CONSTANT_LIBRARIES in a private mount namespace; [] where that is not possible.
+
+    'unmasked' names entries of CONSTANT_LIBRARIES to leave visible: only for a row that declares them under
+    'libraries' in its manifest (see library_grants)."""
+    key = tuple(sorted(unmasked))
+    if key not in _MASK_CACHE:
         import shutil
-        import site
-        import sysconfig
         unshare = shutil.which("unshare")
         works = bool(unshare) and subprocess.run([unshare, "-Urm", "true"], capture_output=True).returncode == 0
         if not works:
-            _MASK_CACHE = []
+            _MASK_CACHE[key] = []
         else:
-            roots = {os.path.realpath(path) for path in site.getsitepackages() + [sysconfig.get_paths()["purelib"]]
-                     + ["/usr/lib/python3/dist-packages", "/usr/local/lib/python3.12/dist-packages"] if os.path.isdir(path)}
             mounts = [(str(paths.SDK / "stubs" / stub), os.path.join(root, name))
-                      for root in sorted(roots) for name, stub in CONSTANT_LIBRARIES.items()
-                      if os.path.isdir(os.path.join(root, name))]
+                      for root in _site_roots() for name, stub in CONSTANT_LIBRARIES.items()
+                      if name not in key and os.path.isdir(os.path.join(root, name))]
             script = "".join(f"mount --bind '{source}' '{target}' && " for source, target in mounts) + 'exec "$@"'
-            _MASK_CACHE = [unshare, "-Urm", "sh", "-c", script, "sh"]
-    return list(_MASK_CACHE)
+            _MASK_CACHE[key] = [unshare, "-Urm", "sh", "-c", script, "sh"]
+    return list(_MASK_CACHE[key])
+
+
+# Off-the-shelf codes.  A row of kind 'engineering' may name installed libraries in its manifest,
+#     libraries: [rebound, reboundx]
+# and that one row can then import them, inside the same sandbox otherwise.  Two kinds of library:
+#   installed   a directory  <libraries root>/<name>/  made by 'pip install --target' (install_library below);
+#               no ordinary theory can read it (it is outside the sandbox's read list and off its path);
+#   runtime     a part of the language runtime that is hidden from ordinary theories behind a stub
+#               (CONSTANT_LIBRARIES), named with dots: scipy.constants, sympy.physics.
+# What the row is granted it is charged for, in full: harness/metadata.py adds the compressed size of every
+# granted directory to its description length and its knob bits, and its cells carry 'library:<name>'.
+LIBRARY_REQUIREMENTS = {
+    # name: what 'pip install --no-deps --target <root>/<name>' is given.  Dependencies that the ordinary runtime
+    # lacks are listed, installed into the same directory and charged with it.
+    "astropy": ["astropy==8.0.3", "pyerfa", "astropy-iers-data", "packaging"],
+    "rebound": ["rebound==5.2.2"],
+    "reboundx": ["reboundx==5.1.0"],
+    "coolprop": ["CoolProp==8.1.0"],
+    "iapws": ["iapws==1.5.5"],
+    "pyscf": ["pyscf==2.15.1", "h5py"],
+    "pymunk": ["pymunk==7.4.0", "cffi", "pycparser"],
+    "box2d": ["Box2D==2.3.10"],
+    "fluids": ["fluids==1.3.1"],
+    "ht": ["ht==1.2.0"],
+    "camb": ["camb==2.0.5"],
+    "mujoco": ["mujoco==4.1.0"],
+}
+
+
+def libraries_root():
+    return Path(os.environ.get("PE_LIBRARIES", str(paths.ROOT / ".libraries")))
+
+
+def library_directories(name):
+    """Directories that make up the library 'name': what a row declaring it may read and is charged for.
+
+    Raises TheoryError when it is not installed, so that the row's cells say so instead of failing obscurely."""
+    if not all(part.isidentifier() for part in str(name).replace("-", "_").split(".")):
+        raise TheoryError(f"library name {name!r} is not a package name")
+    installed = libraries_root() / name
+    if installed.is_dir():
+        return "installed", [installed]
+    relative = name.replace(".", "/")
+    if relative in CONSTANT_LIBRARIES:
+        found = [Path(root) / relative for root in _site_roots() if (Path(root) / relative).is_dir()]
+        if found:
+            return "runtime", found
+    raise TheoryError(f"library {name!r} is not installed: python3 -c \"from harness.theory import install_library; "
+                      f"install_library('{name}')\" (docs/ENGINEERING_CODES.md)")
+
+
+def library_grants(manifest):
+    """(directories to add to the sandbox's read list and to PYTHONPATH, names to leave unmasked) for this manifest."""
+    paths_granted, unmasked = [], []
+    for name in manifest.get("libraries") or []:
+        kind, directories = library_directories(name)
+        if kind == "installed":
+            paths_granted += directories
+        else:
+            unmasked.append(name.replace(".", "/"))
+    return paths_granted, unmasked
+
+
+def install_library(name, quiet=True):
+    """pip install --no-deps --target <libraries root>/<name> the pinned requirement.  Needs the package index."""
+    import sys
+    target = libraries_root() / name
+    target.mkdir(parents=True, exist_ok=True)
+    ignore = libraries_root() / ".gitignore"
+    if not ignore.exists():
+        ignore.write_text("*" + chr(10))
+    command = [sys.executable, "-m", "pip", "install", "--no-deps", "--upgrade", "--target", str(target)] + (["-q"] if quiet else [])
+    return subprocess.run(command + LIBRARY_REQUIREMENTS[name]).returncode
 
 
 # Entries of a theory directory that are not part of the running theory: notes, tests, manifests,
@@ -268,8 +356,10 @@ def sandbox_command(manifest, scratch):
     for other in manifest.get("borrows", []):
         read += borrowed_files(manifest, other)
     read += [Path(entry) for entry in manifest.get("_extra_read", [])]       # set by harness/skeleton_check.py only
+    granted, unmasked = library_grants(manifest)
+    read += granted
     prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
-    return None if prefix is None else mask_command() + prefix
+    return None if prefix is None else mask_command(unmasked) + prefix
 
 
 def toolchain_directories():
@@ -330,6 +420,7 @@ class TheoryProcess:
 
     def __enter__(self):
         ensure_built(self.manifest)
+        granted, _ = library_grants(self.manifest)             # raises before anything is started if a library is missing
         self.scratch = tempfile.TemporaryDirectory(prefix="pe-theory-")
         self.stderr_file = tempfile.TemporaryFile()
         command = self.manifest["command"]
@@ -340,6 +431,8 @@ class TheoryProcess:
             "PYTHONPATH": str(paths.SDK / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
             "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name,
             "PE_THEORIES": str(self.manifest.get("_theories_root") or paths.THEORIES)})
+        if granted:
+            environment["PYTHONPATH"] = os.pathsep.join([environment["PYTHONPATH"]] + [str(path) for path in granted])
         prefix = sandbox_command(self.manifest, self.scratch.name) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
         self.process = subprocess.Popen(
