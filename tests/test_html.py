@@ -45,7 +45,8 @@ def tiny_board():
             "status-quo::gravity/mercury": cell("PASS", 1.0),
             "status-quo::gravity/mercury-again": cell("PASS", 1.0, marginal=True),
             "lean-rival::atomic/hydrogen": cell("ABSTAIN", 0.0, n=0, sigma=None, chi2_per_dof=None),
-            "lean-rival::gravity/mercury": cell("PASS", 1.0, versus_reference="identical", flags=["borrows:status-quo"]),
+            "lean-rival::gravity/mercury": cell("PASS", 1.0, versus_reference="identical", flags=["borrows:status-quo", "carries-answer"],
+                                                carried=["43.1 in theory.py"]),
             # lean-rival has no cell at all for gravity/mercury-again: that must read as out of scope too
             "told-more-knows-less::atomic/hydrogen": cell("TENSION", 0.4, versus_reference="better"),
             "told-more-knows-less::gravity/mercury": cell("FAIL", -0.3, sigma=float("nan"), versus_reference="worse"),
@@ -100,7 +101,9 @@ class Page(unittest.TestCase):
         self.assertEqual(html.classify({"verdict": "ABSTAIN"}), "o")
         self.assertEqual(html.classify({"verdict": "PASS", "marginal": True}), "m")
         self.assertIn('<td class="p"', mercury)                  # the status quo passes firmly
-        self.assertIn('<td class="p s" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
+        self.assertIn('<td class="p s c" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
+        self.assertIn("CARRIES THE ANSWER", mercury)               # and the answer scan's finding is marked and spelled out
+        self.assertIn("43.1 in theory.py", mercury)
         self.assertIn("<small><i>=</i>0.7σ</small>", mercury)
         self.assertIn('<td class="nh f"', mercury)
         self.assertIn('<td class="r"', mercury)                  # _noise, partial
@@ -120,6 +123,14 @@ class Page(unittest.TestCase):
         self.assertEqual(names, ["status-quo", "lean-rival", "told-more-knows-less", "_oracle", "_noise"])   # reference first, fixtures last, no cheat
         self.assertNotIn("_cheat_table", self.page)
         self.assertIn("&lt;with&gt; markup", self.page)          # text from manifests is escaped
+
+    def test_own_answers(self):
+        rows = {row["theory"]: row for row in tiny_board()["theories"]}
+        self.assertEqual(html.own_share(rows["lean-rival"], "status-quo"), (0, 1, 0.0))            # its one answer is the status quo's: hollow
+        self.assertEqual(html.own_share(rows["told-more-knows-less"], "status-quo"), (2, 2, 1.0))
+        self.assertEqual(html.own_share(rows["status-quo"], "status-quo"), (2, 2, 1.0))            # the reference is its own
+        rival = next(line for line in self.summary.splitlines() if "lean-rival" in line)
+        self.assertIn('0<span class="of"> of 1</span>', rival)
 
     def test_frontier(self):
         rows = html.ordered_theories(tiny_board())
