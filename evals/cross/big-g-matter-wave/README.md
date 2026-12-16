@@ -67,6 +67,14 @@ differently from bulk matter; none was found. The review of collapse models in t
 matter-wave interferometry, but for loss of coherence, not for a different phase. A row in which matter waves do not
 feel gravity would fail at the bottom of the scale, and nobody has published one since neutron interferometry in 1975.
 
+**Not built: the absolute phase, and free fall of atoms against a corner cube.** The same experiment measures a phase of
+0.547870(63) rad, and predicting that number from the source masses would be the fuller calculation. It was not built: the
+Nature paper does not print the Raman wavelength (the rubidium line is not in the NIST files on this machine), and the
+positions of the cylinders are given to the millimetre only; and it would be the same measurement again, so uncounted.
+The sharper comparison of falling atoms with a falling macroscopic body exists on this machine only as a point in a
+figure (Will, arXiv:1403.7377, Fig. 1, "matter waves"), which was not read by eye. Both are on the
+[data wish list](../../../docs/DATA_WISHLIST.md).
+
 **Not built: Pound–Rebka.** The gamma-ray redshift in a tower was considered for this pack and dropped twice over. The only
 source on this machine is a dissertation that prints the error bar on the prediction; and by the reviewer's ruling a
 clock redshift needs gravity alone in its calculation (the nucleus is the instrument), so it would not be a crossing.
