@@ -30,3 +30,4 @@ Added with the evals on heavier atoms (third session, `pk-atomic2b`):
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
 | `atom.collision_maxima_spacing` | `resonance_line_air_wavelength_nm` (the resonance line of the vapour, in air), `ionization_energy_ev` (limit of the spectral series, from spectroscopy) | `maxima_spacing_volt`: accelerating voltage between neighbouring maxima of the collector current of a Franck-Hertz tube | atomic/franck-hertz-1914 |
+| `atom.lande_g` | `nuclear_charge`, `coupling` ('LS' or 'J1K'), labels `n`, `l`, `j`; LS: `multiplicity`, `triplet_energies_ev` (J = l-1, l, l+1), `singlet_energy_ev` (measured energies of the configuration 6s nl); J1K: `core_l`, `core_multiplicity`, `core_j`, `k` | `g_factor`: splitting of neighbouring magnetic sublevels in a weak field, in units of mu_B B | atomic/mercury-lande-g |
