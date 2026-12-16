@@ -1,0 +1,60 @@
+id: dynamics/solar-system-quadrupole
+title: Does the Galaxy's pull reach inside the solar system?  (quadrupole of the Sun's field from nine years of Cassini tracking)
+question: >
+  The solar system falls freely towards the centre of the Galaxy.  If the law of gravity is linear, that
+  fall leaves no mark inside the solar system beyond the Galaxy's tide, which is far too small to measure.
+  A nonlinear law would let the external field distort the Sun's own field.  Write the leading distortion as
+  an addition -(Q2/2) x^i x^j (e_i e_j - delta_ij / 3) to the Sun's potential -GM/r, with e the unit vector
+  towards the Galactic centre.  What is Q2?
+observable: orbit.external_field_quadrupole
+inputs:
+  gm_m3_s2: GM of the Sun, m^3/s^2
+  external_acceleration_m_s2: acceleration of the solar system towards the Galactic centre, m/s^2 (1.9e-10, the lower of the two values the source uses)
+outputs:
+  quadrupole_s2:
+    unit: 1/s^2
+    meaning: >
+      coefficient Q2 of the anomalous quadrupole potential defined in the question, in addition to the
+      Newtonian potential of the Sun and to the known Newtonian tides.  Positive means an extra force that
+      grows with distance along the direction to the Galactic centre and pulls inward across it.
+    prior: {kind: uniform, lo: -1.0e-24, hi: 1.0e-24}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    A measured value with its published error, (3 +- 3)e-27 s^-2.  The prior spans ten times the natural
+    scale a0^(3/2) / sqrt(GM) = 1.1e-25 s^-2 of a law with the acceleration scale of galaxies.
+probes:
+  jitter: {inputs: [external_acceleration_m_s2, gm_m3_s2], rel: 0.001, cases: 1}
+selected_for: [status-quo, general-relativity, lambda-cdm, newton, mond, mond-simple-mu, teves, aest-skordis-zlosnik]
+data:
+  - path: data/modified-gravity-tests/solar_system_quadrupole.yaml
+    sha256: a71bf0c580d53d5c285fd42a5436acee3c7d83ff0aeab9ad18fef20f6e070804
+    source: "typed from arXiv:1510.01369v1, Eq. (13) and Sec. 4.1 (PDF p.7-8; pages in the file); the PDF is ~/Uploads/02a_arxiv-modified-gravity-dark-sector/mond-aqual/crit__1510.01369.pdf; checked by data/modified-gravity-tests/check_typed_numbers.py"
+    cite: "A. Hees, B. Famaey, G. W. Angus and G. Gentile, arXiv:1510.01369 (the measurement is quoted there from Hees et al. 2014, which is not on this machine)"
+theory_laden:
+  - "The number is a parameter fitted inside a planetary ephemeris.  Q2 was added to the equations of motion of
+    a general-relativistic ephemeris and estimated from Cassini range and Doppler data together with the
+    other parameters (orbits, masses, asteroid perturbations).  It is correlated with them, and a theory in
+    which the other parameters would come out differently is not tested cleanly."
+  - "The form and the direction are assumed: a pure quadrupole, constant over the orbit of Saturn, aligned
+    with the Galactic centre.  A distortion of another shape or direction is constrained by the same data
+    only as far as it projects on this one."
+  - "The value is read from a paper that quotes it (arXiv:1510.01369, Eq. 13) and not from the paper that
+    measured it.  The same paper's Table 2 caption gives the one-sigma interval 0 <= Q2 <= 6e-27 s^-2, which
+    agrees."
+  - "External field.  The theory is told 1.9e-10 m/s^2, the lower of the two values the source calls
+    'current estimations of galactic parameters' (the other is 2.4e-10, asked as an unscored question).
+    The measured Q2 does not depend on it; a prediction does.  Neither value is the more lenient for
+    every law: in the source's Table 2 gradual interpolating functions predict less with the lower field,
+    sharp ones more."
+  - "Overlap.  Cassini ranging also enters the planetary ephemerides behind
+    dynamics/solar-system-extra-acceleration (perihelion of Saturn), which is shown and not counted."
+status_quo_note: >
+  Newtonian gravity and general relativity are linear in the weak field: no distortion, Q2 = 0 (the
+  Galaxy's Newtonian tide is of order g_e / R0 = 1e-30 s^-2).  Zero is one standard deviation from the
+  measured value.  MOND with the external field of the Galaxy predicts Q2 between 1e-27 and 7e-26 s^-2
+  depending on its interpolating function (the source's Table 2); the eval was added knowing that gradual
+  functions are excluded and sharp ones are not.
+era: modern
+era_note: "the effect was predicted in 2009 (Milgrom) and measured with Cassini tracking in 2014"

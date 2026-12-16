@@ -1,0 +1,15 @@
+# Numbers typed from Hees, Famaey, Angus and Gentile, "Combined Solar System and rotation curve constraints on MOND",
+# arXiv:1510.01369v1.  Format as in short_range.yaml.  Nothing here was typed from memory.
+root: 02a_arxiv-modified-gravity-dark-sector/mond-aqual
+
+hees2015:
+  pdf: crit__1510.01369.pdf
+  cite: "A. Hees, B. Famaey, G. W. Angus and G. Gentile, arXiv:1510.01369v1; the measurement is quoted there from Hees et al. 2014 (Cassini), which is not on this machine"
+  what: "a quadrupolar correction -(Q2/2) x^i x^j (e_i e_j - delta_ij/3) to the Sun's Newtonian potential, e towards the Galactic centre, estimated from 9 years of Cassini range and Doppler tracking"
+  numbers:
+    quadrupole_1e27_s2: {value: 3, digits: "3", printed: "Q2 = (3 ± 3) × 10−27 s−2", page: 7, note: "Eq. (13)"}
+    quadrupole_sigma_1e27_s2: {value: 3, digits: "3", printed: "Q2 = (3 ± 3) × 10−27 s−2", page: 7}
+    tracking_years: {value: 9, digits: "9", printed: "Using 9 years of Cassini range and Doppler tracking measurements", page: 7}
+    external_field_low_m_s2: {value: 1.9e-10, digits: "1.9", printed: "ge = 1.9 × 10−10 m/s2 and ge = 2.4 × 10−10 m/s2", page: 7, note: "'current estimations of galactic parameters'"}
+    external_field_high_m_s2: {value: 2.4e-10, digits: "2.4", printed: "ge = 1.9 × 10−10 m/s2 and ge = 2.4 × 10−10 m/s2", page: 7}
+    one_sigma_interval_high_1e27_s2: {value: 6, digits: "6", printed: "Cassini estimation 0 ≤ Q2 ≤ 6 × 10−27 s−2", page: 8, note: "caption of Table 2; a check of the reading of Eq. (13)"}
