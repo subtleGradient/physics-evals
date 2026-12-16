@@ -208,6 +208,32 @@ word list is caught by it.
   random one). The path of the copy does not matter: a row that recognises the copy has no prose to read.
 - P6 (open). einstein-aether-2008 is still charged all of status-quo: its borrow sits in its lender's file.
 
+### Fourth round, after ecbf5bd, e0a6ef8, 086edb2 (20:09)
+
+Done by the lead and checked: one skeleton text is both charged and run (bare strings are charged); the
+check strips the lenders too, asks a random case in random order and records a hash of the files; the
+transitive borrow is narrowed; sector closeness is the mean of its packs; sector_mean_own beside the sector
+mean; imported share counts own-file lines that ran for no answer of the row's own (retyped_share); fork2
+reverted the retyped post-Keplerian cell and, unasked, four more cells it had retyped (2477ff3).
+
+- H1 (open). review/r3_fourth_round.py. A comment in a run-time file that is source or config but not
+  Python (.toml, .sh, .jl, .js ...) is stripped for the charge and left in the copy that the check runs.
+  Two formulas as "#" lines of notes.toml: 0 bytes charged. Fix: for a row run with python, every file
+  that is not .py is charged raw.
+- H2 (open). A string parameter in theory.yaml reaches the theory in the first message, original and copy
+  alike, and is charged for its digits only: four formulas in 85 characters cost 23 bits; as code, 696.
+  Fix: a non-numeric parameter value is charged 8 bits per compressed byte.
+- The lead's question, 086edb2 (a row whose files passed the run is no longer charged whole by the word
+  list; the status quo's charge falls 8 kbit): signed once H1 and H2 are closed; until then the run can be
+  passed by a row that reads its prose.
+- The lead's question, the mixed-eval clause (planck2018-primordial stays counted although its r case is a
+  limit centred on zero): no objection to the rule; the clause says the rows it leaves standing are "the
+  status quo and starobinsky-inflation, neither built around the repository's two continuum rows", and
+  fluid4d has a firm pass on that eval. The clause must say so.
+- A stale note: results/mond/_skeleton.json was written by the first version of the check and read "the
+  copy without prose does not run", which flagged mond as reading its own text. Re-run: ok, 8 questions.
+  The sweep must be re-run before the board.
+
 ### P1. What the page's leading measure is made of
 
 The lead's answer to S6 was to compute a mean over sectors and lead the page with it. On the board of
