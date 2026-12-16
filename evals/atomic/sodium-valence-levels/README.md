@@ -14,6 +14,14 @@
 - A self-consistent-field code can answer: the orbital energies of an electron added to the Hartree-Fock ion Na+. The row `lib-pyscf` is asked to do this.
 - The status quo's consensus calculation (relativistic many-body theory) is not implemented here; what its module does is stated in its own docstring.
 
+**Baselines, computed by the reviewer (audit-3) from the red commit before any row was run.**
+
+| trivial answer | closeness | note |
+|---|---|---|
+| the centre of the prior | 8 % | |
+| hydrogen with sodium's labels, Rydberg/n² | 30 % (283 of 930 bits) | free to any row that has the levels of hydrogen; it is what the high-l levels are. A row's gain on this eval is what it scores above 30 %. |
+| Rydberg formula with three remembered quantum defects (1.35, 0.86, 0.01 for s, p, d) | 58 % | three numbers fitted to this eval: in-sample, charged as knobs, and to be declared `fitted` with `fitted_on` this eval; `./pe scan` should see them |
+
 **What the status quo scores, and why.** To be filled in after the first run; the expectation written before it is in `status_quo_note` of eval.yaml.
 
 **Who is favoured by its existing.** Quantum mechanics of many electrons with a self-consistent field. The eval is built to show the quantum defect: the distance between the hydrogen-like answer and the measured one, which falls from a factor of 3.4 at 3s to parts in a thousand at f and g.
