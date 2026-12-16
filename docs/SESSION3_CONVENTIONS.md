@@ -55,5 +55,7 @@ dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration (c
 An eval that mixes a measured value with a limit stays counted and names the limit case in its own text:
 cosmology/planck2018-primordial (n_s is measured, 0.9649 +- 0.0042; the r case is a limit centred on zero and
 can only count against a row that predicts tensor modes).  The mixed-eval clause was written after the finding;
-the rows it leaves standing are the status quo (fitted there) and starobinsky-inflation, neither built around
-the repository's two continuum rows.
+the rows it leaves standing with a firm pass are the status quo (fitted there), starobinsky-inflation and
+fluid4d, which was built here (its answer there was changed after the data were seen and is declared
+starobinsky-inflation's physics, so the page does not count it as fluid4d's own).  The rule is written after the
+fact and one of its beneficiaries is ours.

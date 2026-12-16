@@ -208,7 +208,7 @@ def cleared_by_run(manifest):
         return False
 
 
-def skeleton(path, data, trust_words=True):
+def skeleton(path, data, trust_words=True, python_row=False):
     """The executable content of a source file: comments and docstrings removed.
 
     Used for the description length, so that prose about a calculation is not charged as the calculation.
@@ -223,6 +223,11 @@ def skeleton(path, data, trust_words=True):
         except (SyntaxError, ValueError, RecursionError):
             return data
     if SOURCE_EXTENSIONS.get(path.suffix) in (None, "data"):
+        return data
+    if python_row:
+        # In a row run by Python, a file in another language or a config file is something the row reads, not
+        # something that is executed: its comments are as alive as its code (and the run-time check strips only
+        # Python).  Charged as it stands.
         return data
     lines = [line.strip() for line in LINE_COMMENT.sub("", text).splitlines()]
     return chr(10).join(line for line in lines if line).encode("utf-8")
@@ -268,6 +273,9 @@ def analyse(manifest):
     total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
     skeletons, lent_skeletons, own_texts, self_reading = [], [], [], []
     cleared = cleared_by_run(manifest)
+    command = manifest.get("command") or []
+    command = command if isinstance(command, list) else str(command).split()
+    python_row = bool(command) and Path(str(command[0])).name.startswith("python")
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
         language, found, dense_bits = file_literals(path, data)
@@ -285,7 +293,7 @@ def analyse(manifest):
         if reads_own_text(path, data) and not cleared:
             self_reading.append(str(relative))
         if path.stem != "out_of_scope":                          # generated refusals are not part of the calculation
-            skeletons.append(skeleton(path, data, trust_words=not cleared))
+            skeletons.append(skeleton(path, data, trust_words=not cleared, python_row=python_row))
         literals += found
     borrowed_bits = 0.0
     from .theory import borrowed_files
@@ -302,7 +310,7 @@ def analyse(manifest):
             data = path.read_bytes()
             language, found, dense_bits = file_literals(path, data)
             borrowed_bits += 8.0 * len(gzip.compress(data, 9)) if language is None else sum(literal_bits(text) for text in found) + dense_bits
-            lent_skeletons.append(skeleton(path, data, trust_words=not cleared))
+            lent_skeletons.append(skeleton(path, data, trust_words=not cleared, python_row=python_row))
     code_bits = sum(literal_bits(text) for text in literals)
     # Choices made with data that no literal records (a functional form selected among candidates):
     # the manifest states them as 'charges: [{bits, reason}]'.
@@ -316,7 +324,13 @@ def analyse(manifest):
             text = repr(value) if isinstance(value, (int, float)) else str(value)
             numbers = NUMBER.findall(text) if not isinstance(value, (int, float)) else [text]
             # A number costs its digits (at least one digit's worth); a word costs what it would take to spell it.
-            parameter_bits += sum(max(literal_bits(number), math.log2(10.0)) for number in numbers) if numbers else 8.0 * len(text) / 4.0
+            if isinstance(value, (int, float)):
+                parameter_bits += sum(max(literal_bits(number), math.log2(10.0)) for number in numbers)
+            else:
+                # A parameter that is text reaches the theory as text and could be a formula: charged as text, eight
+                # bits per byte (compressed when that is shorter), whatever digits it holds.
+                raw = text.encode("utf-8", "replace")
+                parameter_bits += 8.0 * min(len(raw), len(gzip.compress(raw, 9)))
     # Description length: what it takes to write the theory down so that it computes its answers.  The executable
     # content of its own files and, in full, of every file it borrows (a theory that incorporates another as it stands
     # is charged for the other's whole calculation), compressed, plus its parameters, declared choices and opaque files.

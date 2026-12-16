@@ -41,6 +41,19 @@ class ChargedIsWhatRuns(unittest.TestCase):
         self.assertIn("2.7255", charged)                             # the third review's attack: it used to be free
         self.assertEqual(charged, skeleton_check.skeleton_source(source.decode()))
 
+    def test_in_a_python_row_a_comment_in_a_config_file_is_charged(self):
+        from harness import metadata
+        source = b"# T = 2.7255 * (1 + z)\nname = 1\n"
+        self.assertIn(b"2.7255", metadata.skeleton(Path("notes.toml"), source, python_row=True))     # fourth round, H1
+        self.assertNotIn(b"2.7255", metadata.skeleton(Path("notes.toml"), source, python_row=False))
+
+    def test_a_text_parameter_is_charged_as_text(self):
+        from harness import metadata, theory
+        manifest = dict(theory.load_manifest("_cheat_docstring"))
+        plain = metadata.analyse(manifest)["description_bits"]
+        manifest["parameters"] = [{"name": "law", "status": "postulated", "value": "T0*(1+z); a0=c*H0/6; r_s=147.09; w=-1+0.3*a"}]
+        self.assertGreater(metadata.analyse(manifest)["description_bits"] - plain, 8 * 30)            # fourth round, H2: it cost 23 bits
+
 
 if __name__ == "__main__":
     unittest.main()
