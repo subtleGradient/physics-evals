@@ -12,17 +12,38 @@ the status quo declares them (copied by `derivations/sync_from_status_quo.py`).
 
 ## What is borrowed
 
-Everything. The modules `atomic.py`, `atomic_bethe.py`, `atomic_twoelectron.py`, `particle.py` and
-`lorentz.py` of theories/status-quo are borrowed and declared, so every cell of this row is drawn as
-identical to the status quo's.
+Everything. This row has no code of its own: `derivations/sync_from_status_quo.py` (the table `CUT` in it)
+takes 21 modules of theories/status-quo with 4 helper files that travel with them, 48 observables in all,
+and declares each one `borrows: status-quo`, so every cell of this row is drawn as identical to the status
+quo's. The list is generated into `observables.d/borrowed.yaml`, and the table of every module and the parts
+that take it is [docs/PARTS.md](../../docs/PARTS.md). The modules, by pack:
 
-- particle pack: the running of alpha_s, the R ratio, the W mass from alpha, G_F and M_Z, the electron
-  anomaly through five loops, the leptonic decay rates, and the Gell-Mann-Okubo mass relations (a
-  first-order consequence of the approximate flavour symmetry of QCD, not a calculation from the Lagrangian).
-- atomic pack: bound-state QED for one electron, and a Hylleraas variational calculation with
-  relativistic and radiative corrections for two.
-- lorentz pack: the four special-relativity cells (isotropy of light and of the electron, time
-  dilation, no vacuum dispersion), which hold because the Lagrangian is Poincare invariant.
+- atomic: `atomic.py` (with `atomic_bethe.py` and `atomic_twoelectron.py`: bound-state QED for one electron, a
+  Hylleraas variational calculation with relativistic and radiative corrections for two), `atomic_alkali.py`
+  (frozen-core Hartree-Fock for sodium and other one-valence-electron atoms), `atomic_collisions.py` (Franck
+  and Hertz), `history_atomic.py` (the Rydberg constant from e, m and h), `zeeman.py` (Lande g factors),
+  `xray_lines.py` (K-alpha lines).
+- particle: `particle.py` without the total cross section (the running of alpha_s, the R ratio, the W mass
+  from alpha, G_F and M_Z, the electron anomaly through five loops, leptonic decay rates, the Gell-Mann-Okubo
+  relations, which are a first-order consequence of the approximate flavour symmetry of QCD and not a
+  calculation from the Lagrangian) with `muon.py`, `muon_pairs.py`, `z_pole.py`, `weak_decays.py` with
+  `four_fermion.py`, `neutrino.py` (which itself declines), `qcd_jets.py`, `qcd_three_jet.py`, `parton_sums.py`,
+  `glueballs.py` (three masses quoted from lattice QCD: a lookup).
+- radiation: `gamma_rays.py`, `photon_cross_sections.py`.
+- electromagnetism: `tabletop.py` and `history_em.py` (the photon, the electron's spin, and classical
+  electrodynamics as the limit of QED).
+- lorentz: four observables of `lorentz.py` (isotropy of light and of the electron, time dilation, no vacuum
+  dispersion), which hold because the Lagrangian is Poincare invariant.
+- quantum: `quantum_foundations.py` (the Bell and GHZ tests; a quantum field theory is a quantum theory).
+
+**How to read the count.** Before this session the row had 8 firm passes; on tonight's runs it has about 34.
+That jump is nesting and nothing else. The row now includes quantum theory and classical electrodynamics,
+which are limits of the Standard Model, so it takes the cells that the rows `quantum-theory` and
+`maxwell-electrodynamics` answer correctly, and the new atomic, particle and radiation modules. It is not new
+evidence for the Standard Model: no measurement was added on its account, and every one of its answers is
+computed by the status quo's code, not by anything in this directory. The counts of the parts cannot be added
+either: a cell that `standard-model`, `maxwell-electrodynamics` and `quantum-theory` all answer is one cell of
+the status quo, counted once there and once in each part that contains it.
 
 ## Out of scope, by pack
 
