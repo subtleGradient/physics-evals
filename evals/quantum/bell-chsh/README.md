@@ -45,8 +45,25 @@ Quantum mechanics with the inputs as given: 2.744 for Innsbruck, 2.278 for Delft
 Munich. PASS, χ²/dof 1.7. `quantum-theory`, `pilot-wave` and `superdeterminism` borrow the same calculation.
 `local-hidden-variables` answers 2 (Bell's sign model at full contrast, the most a local theory can say) and
 fails by 30 standard deviations, almost all of it from Innsbruck; on the loophole-free cases alone it is
-2.5 (Delft), 1.3, 3.5 and 2.0 standard deviations low, which is the honest size of the evidence in these
-numbers (the papers' own p-values, which do not assume Gaussian errors, are in the YAML).
+2.5 (Delft), 1.3, 3.5 and 2.0 standard deviations low with the errors of this eval, which include the
+characterisation's uncertainty although a bound does not use it (next section gives the printed-error values;
+the papers' own p-values, which do not assume Gaussian errors, are in the YAML).
+
+## The Munich chain, and the verdicts without it
+
+The three Munich cases are not independent: each run is the target of one case and supplies the contrast of the
+next, so neighbouring residuals share a run with opposite signs. The scored χ² treats them as independent. The
+alternative, asked for by the independent reviewer: Munich as one block, the first run (27 November 2015, 300
+events, S = 2.415 ± 0.185) as the only characterisation, the three later runs as targets, and the first run's
+error as a term common to all three in the covariance.
+
+| theory | as scored (five cases) | Munich as one block |
+|---|---|---|
+| status quo | χ² 8.7 for 5, 1.5σ: PASS | χ² 12.0 for 5 (Munich 11.2 for 3: the three runs disagree among themselves, 2.256, 2.221, 2.096), 2.1σ: PASS |
+| local-hidden-variables | χ² 912 (Innsbruck 888, Delft 6.2, Munich 1.8 + 12.3 + 4.1): FAIL | χ² 905 (Munich 10.5 for 3): FAIL |
+
+With the printed errors alone, which is the right comparison for a bound that uses no characterisation, the
+runs stand above 2 by 2.8σ (Delft, both runs) and 4.8σ, 6.7σ, 2.8σ (Munich), and 36σ (Innsbruck, statistical).
 
 ## Who is favoured, and known weaknesses
 

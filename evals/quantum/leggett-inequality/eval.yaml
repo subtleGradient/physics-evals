@@ -9,6 +9,13 @@ question: >
 observable: bell.leggett
 era: modern
 era_note: Leggett's inequality is of 2003 and this is its first test (2007)
+counts: false
+counts_note: >
+  Shown, not summed.  It is one number, and the verdict on the row it is meant to test depends on a choice of
+  error model that the reviewer of this session found to be made the other way in quantum/ghz-mermin: with
+  the printed counting error Leggett's bound is 3.2 sigma below the measurement (TENSION); with the
+  uncertainty of the source's visibility added, as the pack's rule would have it, 1.8 sigma (PASS).  Both are
+  in the README.  The treatment scored is the printed error.
 selected_for: [status-quo, quantum-theory, pilot-wave, superdeterminism, leggett-nonlocal-realism]
 inputs:
   difference_angle_deg: "phi: the angle on the Poincare sphere between a1 and b1, and between a2 and b2, degrees"

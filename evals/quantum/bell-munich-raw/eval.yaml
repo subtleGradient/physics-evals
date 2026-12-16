@@ -34,7 +34,11 @@ scoring:
     Binomial errors of the four correlations, in quadrature with the error of the preceding run's S from
     which the contrast is taken (the rule of quantum/bell-chsh).
 probes:
-  jitter: {inputs: [setting_a_deg, setting_b_deg, correlation_zz, correlation_xx], rel: 0.01, cases: 4}
+  jitter: {inputs: [correlation_zz, correlation_xx], rel: 0.01, cases: 4}
+probes_note: >
+  The directions are not jittered: the experiment sits at the optimum of its settings, where the first-order
+  response of any smooth rule vanishes (see quantum/bell-chsh, whose off-grid questions test the dependence on
+  the directions for the same observable).
 data:
   - path: 17_zenodo-quantum-foundations-data/Munich_atoms_Bell-test_Rosenfeld-2017_22936124/Bell_2016-04-15/Bell_2016-04-15_9_pairs.csv
     root: uploads

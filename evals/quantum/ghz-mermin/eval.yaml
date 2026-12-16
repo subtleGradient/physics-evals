@@ -29,8 +29,11 @@ scoring:
   pass: {p_min: 0.0027}
   note: >
     The error of each target is its printed error in quadrature with the target times the relative
-    uncertainty of the source's contrast as the three inputs give it (0.8 %; README, "Error model"), fixed
-    before any theory was run.
+    uncertainty of the source's contrast as the three inputs give it (0.8 %; README, "Error model").  This is
+    the rule written down for quantum/bell-chsh before this eval existed, and it was applied here before any
+    theory was run; but the author knew, when applying it, what it does: with it the status quo passes (chi2
+    6.0 for 2 numbers, 2.0 sigma), with the printed errors alone it is in tension (12.6, 3.1 sigma).  Both are
+    in the README.  The failure of local realism (about 100 sigma) does not depend on the choice.
 probes:
   jitter: {inputs: [correlation_xxxx, correlation_xyxy, correlation_xxyy], rel: 0.01, cases: 1}
 probes_note: Five made-up sources are asked and not scored (one case is too few to probe otherwise).

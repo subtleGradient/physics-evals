@@ -26,13 +26,22 @@ contrast as the three inputs give it (√(0.011² + 0.011² + 0.012²) / (0.820 
 the correlation and 0.049 for the combination. The three inputs differ among themselves by more than their
 errors (0.820 against 0.781); that scatter between settings is not added.
 
-## What the theories score
+This is the rule written down for `bell-chsh` before this eval existed, and it was applied here before any
+theory was run. The author did know what it does here, and the independent reviewer asked that both treatments
+be shown, because in `leggett-inequality` the other choice was made:
 
-| theory | ⟨xyyx⟩ (measured −0.789) | \|⟨A⟩\| (measured 4.433) | verdict |
-|---|---|---|---|
-| status-quo, quantum-theory (pilot-wave, superdeterminism borrow it) | −0.803 | 4.541 | PASS, χ²/dof 3.0 (2.0σ); the combination is 2.2σ high |
-| local-hidden-variables | +0.408 (the limit) | 2 (the bound) | FAIL, 101σ |
-| leggett-nonlocal-realism | out of scope (the class is defined for pairs) | | |
+## What the theories score, under both treatments
+
+| theory | ⟨xyyx⟩ (measured −0.789) | \|⟨A⟩\| (measured 4.433) | with the contrast's uncertainty (scored) | printed errors only |
+|---|---|---|---|---|
+| status-quo, quantum-theory (pilot-wave, superdeterminism borrow it) | −0.803 | 4.541 | PASS: χ² 6.0 for 2 numbers, 2.0σ (the combination is 2.2σ high) | TENSION: χ² 12.6, 3.1σ (the combination is 3.4σ high) |
+| local-hidden-variables | +0.408 (the limit) | 2 (the bound) | FAIL, 101σ (88σ and 50σ) | FAIL (100σ and 76σ) |
+| leggett-nonlocal-realism | out of scope (the class is defined for pairs) | | | |
+
+The status quo's pass is therefore a pass only if the three given correlations are allowed their own errors as
+a statement of the source's contrast. The quantum answer for the combination is 2.4 % above the measurement in
+either case; the sixteen settings of the combination were measured after the four of the GHZ argument, and
+nothing printed says the source held its contrast to 1 %.
 
 ## Who is favoured, and known weaknesses
 

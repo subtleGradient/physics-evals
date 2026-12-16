@@ -1,4 +1,4 @@
-# quantum/leggett-inequality — nonlocal realism of Leggett's kind (Gröblacher et al. 2007)
+# quantum/leggett-inequality — nonlocal realism of Leggett's kind (Gröblacher et al. 2007; shown, not counted)
 
 **What is asked.** Photon pairs from a source characterised by its visibility in three polarization bases are
 measured along directions on the Poincaré sphere: Alice along a₁ or a₂, Bob along b₁, b₂ or b₃ = a₂, with a₁, b₁ in
@@ -31,13 +31,22 @@ exact; it lies 0.5σ from the measurement, and would lie 1.2σ away with visibil
 this choice. (In `bell-chsh` and `ghz-mermin` the characterisation's uncertainty is added, because there the
 verdict of the theories that use it would otherwise be overstated.)
 
-## What the theories score
+This is the opposite of what is done in `ghz-mermin`, and the independent reviewer of this session pointed out
+that each choice happens to favour quantum mechanics. So both treatments are reported, the eval is **not
+counted**, and the reader can take either.
 
-| theory | answer | verdict |
-|---|---|---|
-| status-quo, quantum-theory (pilot-wave, superdeterminism borrow it) | 3.842 | PASS, 0.5σ |
-| leggett-nonlocal-realism | 3.779 (the bound) | TENSION, 3.2σ |
-| local-hidden-variables | out of scope | |
+## What the theories score, under both treatments
+
+| theory | answer | printed error, 0.0227 (scored) | with the visibility's uncertainty, 0.041 |
+|---|---|---|---|
+| status-quo, quantum-theory (pilot-wave, superdeterminism borrow it) | 3.842 | PASS, 0.5σ | PASS, 0.3σ |
+| leggett-nonlocal-realism | 3.779 (the bound) | TENSION, 3.2σ (p = 0.0013) | PASS, 1.8σ (p = 0.07) |
+| local-hidden-variables | out of scope | | |
+
+So: the one printed number is 3.2 counting standard deviations above Leggett's bound, as the paper says, and
+that is all it is. Whether it "excludes" the class depends on whether one takes the comparison with a bound
+to need the source's characterisation. A blind guess in the prior range would also escape a FAIL a few per
+cent of the time on a single number.
 
 ## Who is favoured, and known weaknesses
 

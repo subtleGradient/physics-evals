@@ -43,9 +43,11 @@ scoring:
     prior runs from 0 to 3: with perfect detectors and the best state the ratio is about 1.2 by quantum
     mechanics, and nothing of principle forbids more to a theory that allows signalling.
 probes:
-  jitter: {inputs: [source_weight_vv, source_coherence, alice_angle_deg, bob_angle_deg, efficiency_alice, efficiency_bob], rel: 0.01, cases: 3}
+  jitter: {inputs: [source_weight_vv, source_coherence, efficiency_alice, efficiency_bob], rel: 0.01, cases: 3}
 probes_note: >
-  The measured singles are not jittered: an answer that does not use them is legitimate.  Four made-up
+  The angles are not jittered: they were chosen by the experimenters to maximise the violation, so the
+  first-order response of a smooth rule vanishes there.  The measured singles are not jittered: an answer
+  that does not use them is legitimate.  Four made-up
   arrangements are asked and not scored.
 data:
   - path: 16_nist-loophole-free-bell-data/Peters_Data_Calculations/Diagnostic_Statistics/02-54.xlsx

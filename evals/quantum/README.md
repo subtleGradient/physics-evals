@@ -18,7 +18,7 @@ combination of correlations or the ratio of counts that the experiment reports.
 | [bell-nist-raw](bell-nist-raw/README.md) | `bell.ch_ratio` | NIST 2015: the experiment's own count tables for six runs, read directly | 6 (+4) | no (the published inputs are those of another dataset) |
 | [bell-munich-raw](bell-munich-raw/README.md) | `bell.chsh` | Munich 2016: the event files of two runs, read directly, by heralded state | 4 | no (the events behind two cases of bell-chsh) |
 | [ghz-mermin](ghz-mermin/README.md) | `ghz.four_photon` | four-photon GHZ test, Zhao et al. 2003: the fourth correlation and the MABK value | 1, two numbers (+5) | yes |
-| [leggett-inequality](leggett-inequality/README.md) | `bell.leggett` | Gröblacher et al. 2007: Leggett's combination at 20° | 1 (+8) | yes |
+| [leggett-inequality](leggett-inequality/README.md) | `bell.leggett` | Gröblacher et al. 2007: Leggett's combination at 20° | 1 (+8) | no (one number; the verdict on Leggett's bound depends on the error treatment) |
 | [delayed-choice](delayed-choice/README.md) | `interference.delayed_choice` | Jacques et al. 2007: fringe visibility with the paths recombined, and not, chosen after the photon entered | 2 (+6) | no (the source prints no errors) |
 
 No quantum-eraser eval: Kim et al. (2000) print no numbers (see the delayed-choice README).
@@ -41,7 +41,8 @@ uncertainty, the target's error is its printed error in quadrature with that unc
 (bell-chsh, bell-munich-raw, ghz-mermin). The harness has no way to let each theory propagate an input's
 uncertainty through its own formula without calling the result the theory's own ±. The price: a theory that
 does not use the characterisation (a bound) is compared with a slightly inflated error, in its favour. The
-Leggett eval is the exception and says why.
+Leggett eval is the exception, says why, reports both treatments and is not counted; ghz-mermin reports both as
+well (the reviewer's finding: each choice, as made, favoured quantum mechanics).
 
 **Known weaknesses.** Five to ten numbers per eval; one "typical" run from Innsbruck; for Munich the source is
 characterised only by its own preceding run. The CHSH eval states each source by two correlations, which is

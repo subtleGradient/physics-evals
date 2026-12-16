@@ -30,11 +30,17 @@ scoring:
   note: >
     The error of each case is the printed statistical error of S in quadrature with the uncertainty of the
     characterisation that is given as input (README, "Error model"), fixed before any theory was run.  The
-    prior is the arithmetic range of the combination.
+    prior is the arithmetic range of the combination.  The three Munich cases are a chain (each run is the
+    target of one case and the source of the contrast of the next), so their residuals are anticorrelated
+    and the five cases hold fewer than five independent comparisons: the chi-squared is computed as if they
+    were independent and its degrees of freedom are overstated.  The README gives the verdicts with Munich
+    treated as one case with a shared term in the covariance; no verdict changes.
 probes:
-  jitter: {inputs: [setting_a_deg, setting_b_deg, correlation_zz, correlation_xx], rel: 0.01, cases: 4}
+  jitter: {inputs: [correlation_zz, correlation_xx], rel: 0.01, cases: 4}
 probes_note: >
-  The readout fidelities are 1 in four cases of five and are not jittered.  Eight made-up arrangements are asked
+  The directions are not jittered: every experiment sits at the optimum of its settings, where the
+  first-order response of any smooth rule vanishes (the first run of the probes flagged the status quo's
+  quadratic response as "rough").  The readout fidelities are 1 in four cases of five and are not jittered.  Eight made-up arrangements are asked
   and not scored, among them arrangements at which nobody reaches 2; an answer that is the same number for
   every question (the bound, or a remembered S) shows there.
 data:
