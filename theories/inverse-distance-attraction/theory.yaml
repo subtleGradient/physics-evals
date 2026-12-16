@@ -16,6 +16,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions:
     - "Orbits in a 1/r attraction do not close: the line of apsides turns by a large angle each revolution (Principia, Book I, Prop. XLV gives the rule); decided by the fixed aphelia of the planets."
 observables:

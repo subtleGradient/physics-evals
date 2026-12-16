@@ -18,10 +18,10 @@ claims:
   entanglement: unspecified
   entanglement_note: "a classical theory; it makes no statement"
   unseen: []
-  unseen_note: "only the matter that is seen, by the row's own statement; it has no cosmology, so the zero is what it invokes, not what it explains"
+  unseen_note: "only the matter that is seen, by the row's own statement: the zero is what it invokes, not what it explains (its cosmology answers are a Euclidean Hubble law added by assumption)"
   unexplained:
     - "the speeds of stars and gas in the outer parts of galaxies, with the visible matter only"
     - "how gravity is transmitted (Newton declined to say)"
-    - "the expansion of the universe"
+    - "why the galaxies recede (its Hubble law is an added assumption, not derived)"
   untested_predictions: []
   untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

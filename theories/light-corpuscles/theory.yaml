@@ -16,6 +16,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: denied
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
   untested_note: "refuted since Young (1801) and Fresnel by interference, and by Foucault (1850) by the speed of light in water (from memory)"
 observables:

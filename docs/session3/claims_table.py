@@ -22,6 +22,23 @@ polarizable-vacuum quantum-mechanics quark-model-no-colour regge-simple-pole rh-
 sm-massless-neutrinos starobinsky-inflation status-quo string-theory su5-gut superfluid-dark-matter susy-gut
 susy-mssm susy-mssm-tree teves tired-light tribimaximal-mixing verlinde-emergent w0wa-cdm""".split()
 
+# Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
+FLAT_LCDM = ["status-quo", "lambda-cdm", "string-theory", "loop-quantum-gravity", "lqg-linear-dispersion", "asymptotic-safety",
+             "superfluid-dark-matter", "w0wa-cdm"]          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
+ONE_DARK_COMPONENT = ["chaplygin-gas", "eds", "rh-ct"]       # everything but the baryons: 1 - Omega_b
+
+
+def recomputed_shares(name):
+    """The shares of one row from its declared parameters and the baryon density the acoustic-scale eval supplies."""
+    from harness import theory
+    parameters = {parameter["name"]: parameter.get("value") for parameter in theory.load_manifest(name)["parameters"]}
+    planck = yaml.safe_load((ROOT / "data/planck-2018/cmb_summary.yaml").read_text(encoding="utf-8"))["planck_2018_vi"]
+    omega_b = planck["omega_b_h2"]["value"] / (parameters["H0_km_s_mpc"] / 100.0) ** 2
+    if name in FLAT_LCDM:
+        return [1 - parameters["Omega_m"], parameters["Omega_m"] - omega_b]
+    return [1 - omega_b]
+
+
 KIND_ORDER = ["status-quo", "status-quo-part", "alternative", "continuum", "historical", "engineering"]
 
 
@@ -106,6 +123,23 @@ def main():
     denied = [name for name, manifest, claims, normal in rows if normal["entanglement"] == "denied"]
     with_share = sorted(((normal["unseen_share"], name) for name, manifest, claims, normal in rows if normal["unseen_share"]), reverse=True)
     zero = [name for name, manifest, claims, normal in rows if normal["unseen_share"] == 0.0]
+    add("### Check")
+    add("")
+    add("Recomputed by the script each time it runs; a line marked STALE means a fitted parameter changed after the")
+    add("share was typed into the manifest, and the manifest must be corrected.")
+    add("")
+    add("| row | shares typed in the manifest | recomputed from its parameters | |")
+    add("|---|---|---|---|")
+    by_name = {name: normal for name, manifest, claims, normal in rows}
+    stale = []
+    for name in FLAT_LCDM + ONE_DARK_COMPONENT:
+        typed = [item["share_of_energy_budget"] for item in by_name[name]["unseen"] if isinstance(item.get("share_of_energy_budget"), (int, float))]
+        fresh = recomputed_shares(name)
+        good = len(typed) == len(fresh) and all(abs(a - b) < 0.00051 for a, b in zip(typed, fresh))
+        if not good:
+            stale.append(name)
+        add(f"| {name} | {', '.join(f'{value:.3f}' for value in typed)} | {', '.join(f'{value:.4f}' for value in fresh)} | {'agrees' if good else 'STALE'} |")
+    add("")
     add("## Tallies")
     add("")
     add(f"- {len(rows)} rows declare claims; {len(missing)} do not" + (f" ({', '.join(missing)})." if missing else "."))
@@ -167,6 +201,8 @@ def main():
         add(f"- Source: {sentence(normal['source'] or 'not stated')}")
     (ROOT / "docs" / "CLAIMS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"docs/CLAIMS.md: {len(rows)} rows with claims, {len(missing)} without: {' '.join(missing)}")
+    if stale:
+        sys.exit("STALE shares (a parameter changed after the share was typed): " + " ".join(stale))
 
 
 if __name__ == "__main__":

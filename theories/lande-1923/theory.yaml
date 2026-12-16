@@ -26,6 +26,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
   note: nothing is left untested; departures from the formula (intermediate coupling, the anomalous moment) were measured long ago
 references:

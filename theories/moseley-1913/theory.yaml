@@ -33,6 +33,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "H. G. J. Moseley, The High-Frequency Spectra of the Elements, Phil. Mag. 26, 1024 (1913); Part II, Phil. Mag. 27, 703 (1914) (from memory)"

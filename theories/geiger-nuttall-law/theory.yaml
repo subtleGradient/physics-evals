@@ -33,6 +33,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "H. Geiger and J. M. Nuttall, Phil. Mag. 22, 613 (1911); 23, 439 (1912) (the original relation between range and decay constant; from memory)"

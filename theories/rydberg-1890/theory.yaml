@@ -43,6 +43,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "J. R. Rydberg, Recherches sur la constitution des spectres d'emission des elements chimiques, Kongl. Svenska Vetenskaps-Akademiens Handlingar 23, no. 11 (1890) (from memory; not in the uploads)"

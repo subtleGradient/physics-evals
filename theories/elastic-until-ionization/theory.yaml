@@ -28,6 +28,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
   note: >
     Nothing is left untested.  The picture was given up within a few years, when ionization of mercury was found to set

@@ -30,6 +30,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
   note: our reading throughout; the theory posits nothing unseen (its carriers are the ordinary molecules of the gas)
 references:

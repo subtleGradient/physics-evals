@@ -40,6 +40,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "A. Sommerfeld, Zur Quantentheorie der Spektrallinien, Ann. Phys. 51, 1-94 and 125-167 (1916) (from memory)"

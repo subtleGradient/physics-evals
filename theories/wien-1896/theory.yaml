@@ -17,6 +17,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions:
     - "At wavelengths long compared with h c / (k T) the emitted power per unit wavelength stops growing with temperature and saturates: decided by the residual-ray measurements of Rubens and Kurlbaum (1900), where it grows in proportion to T (no table of them is on this machine)."
 observables:

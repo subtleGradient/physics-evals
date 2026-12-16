@@ -23,6 +23,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: denied
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
   untested_note: its distinctive predictions (no antibunching; Bell inequalities obeyed) have been tested and failed
 observables:

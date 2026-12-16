@@ -38,6 +38,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "A. Einstein, Zur Quantentheorie der Strahlung, Phys. Z. 18, 121 (1917) (momentum of the light quantum; from memory)"

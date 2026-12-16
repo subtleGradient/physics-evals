@@ -40,15 +40,34 @@ borrowed: their cosmology answers need the dark sector as much as the status quo
 background (chaplygin-gas, w0wa-cdm, eds, rh-ct) use their own fitted H0 and parameters in the same formulas,
 so small differences between them reflect the fitted H0, not a different claim.
 
+### Check
+
+Recomputed by the script each time it runs; a line marked STALE means a fitted parameter changed after the
+share was typed into the manifest, and the manifest must be corrected.
+
+| row | shares typed in the manifest | recomputed from its parameters | |
+|---|---|---|---|
+| status-quo | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| lambda-cdm | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| string-theory | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| loop-quantum-gravity | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| lqg-linear-dispersion | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| asymptotic-safety | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| superfluid-dark-matter | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
+| w0wa-cdm | 0.703, 0.249 | 0.7030, 0.2494 | agrees |
+| chaplygin-gas | 0.952 | 0.9525 | agrees |
+| eds | 0.898 | 0.8981 | agrees |
+| rh-ct | 0.956 | 0.9564 | agrees |
+
 ## Tallies
 
-- 138 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
-- Faster than light: allowed 18, forbidden 68, unspecified 52.
+- 139 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- Faster than light: allowed 18, forbidden 68, unspecified 53.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
-- A stated unseen share of the energy budget, largest first: rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, swampland-quintessence 71.6%, lambda-cdm 70.5%, strained-spacetime 69.0%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
-- Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, relativistic-light-quanta, strong-phenomenology, thermodynamics, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, crookes-radiant-matter, elastic-until-ionization, geiger-nuttall-law, inverse-distance-attraction, lande-1923, light-corpuscles, milne, moseley-1913, newton, newton-earth-density-guess, newtonian-light-quanta, rayleigh-jeans, rydberg-1890, semiclassical-radiation, sommerfeld-1916, sommerfeld-space-quantization, weber-action-at-a-distance, wien-1896, eng-coolprop, eng-iapws97, eng-mujoco, eng-pymunk, eng-pypde, eng-pyscf, eng-pythia8, eng-qutip, eng-rebound, eng-reboundx, eng-thermo-pr, eng-xraylib.
+- A stated unseen share of the energy budget, largest first: rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, swampland-quintessence 71.6%, strained-spacetime 69.0%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
+- Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, strong-phenomenology, thermodynamics, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, milne, newton.
   For a row that answers questions about galaxies or the universe (newton, mond, milne, general-relativity) the zero
   is a claim: it invokes nothing unseen there.  For a row about atoms, heat or a laboratory engine it only means
   that its author did not write 'energy_budget: not addressed'; read it as 'not addressed'.
@@ -62,11 +81,11 @@ every other block is its row author's.
 |---|---|---|---|---|---|---|---|
 | [status-quo](#status-quo) † | status-quo | forbidden | 3+1 | real | 95.3% | 4 | 4 |
 | [general-relativity](#general-relativity) | status-quo-part | forbidden | 3+1 | unspecified | 0.0% | 0 | 3 |
-| [lambda-cdm](#lambda-cdm) | status-quo-part | forbidden | 3+1 | unspecified | 70.5% | 2 | 3 |
+| [lambda-cdm](#lambda-cdm) | status-quo-part | forbidden | 3+1 | unspecified | 95.3% | 2 | 3 |
 | [maxwell-electrodynamics](#maxwell-electrodynamics) | status-quo-part | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
 | [quantum-hydrodynamics](#quantum-hydrodynamics) | status-quo-part | unspecified | 3+1 | real | no share stated | 1 | 1 |
 | [quantum-theory](#quantum-theory) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 2 |
-| [relativistic-light-quanta](#relativistic-light-quanta) | status-quo-part | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [relativistic-light-quanta](#relativistic-light-quanta) | status-quo-part | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
 | [sm-hvp-dispersive-2020](#sm-hvp-dispersive-2020) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 1 |
 | [sm-hvp-lattice-2025](#sm-hvp-lattice-2025) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 2 |
 | [standard-model](#standard-model) | status-quo-part | forbidden | 3+1 | real | no share stated | 2 | 3 |
@@ -133,46 +152,46 @@ every other block is its row author's.
 | [classical-fluid](#classical-fluid) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [classical-orbital-magnetism](#classical-orbital-magnetism) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [classical-wave-light](#classical-wave-light) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
-| [crookes-radiant-matter](#crookes-radiant-matter) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [crookes-radiant-matter](#crookes-radiant-matter) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [descartes-vortex](#descartes-vortex) | historical | allowed | 3+1 | unspecified | no share stated | 1 | 1 |
 | [dirac](#dirac) † | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
 | [eddington](#eddington) † | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 1 |
 | [eds](#eds) † | historical | forbidden | 3+1 | unspecified | 89.8% | 1 | 0 |
-| [elastic-until-ionization](#elastic-until-ionization) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [elastic-until-ionization](#elastic-until-ionization) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [ether-lorentz](#ether-lorentz) † | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
 | [ether-rigid](#ether-rigid) † | historical | allowed | 3+1 | unspecified | no share stated | 1 | 0 |
 | [fixed-coupling-gluons](#fixed-coupling-gluons) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [fresnel-ether-drag](#fresnel-ether-drag) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
-| [geiger-nuttall-law](#geiger-nuttall-law) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [geiger-nuttall-law](#geiger-nuttall-law) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [hayashi-shirafuji-teleparallel](#hayashi-shirafuji-teleparallel) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hertz-electrodynamics](#hertz-electrodynamics) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
-| [inverse-distance-attraction](#inverse-distance-attraction) | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 1 |
-| [lande-1923](#lande-1923) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [light-corpuscles](#light-corpuscles) | historical | unspecified | 3+1 | denied | 0.0% | 0 | 0 |
+| [inverse-distance-attraction](#inverse-distance-attraction) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 1 |
+| [lande-1923](#lande-1923) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [light-corpuscles](#light-corpuscles) | historical | unspecified | 3+1 | denied | not addressed | 0 | 0 |
 | [local-hidden-variables](#local-hidden-variables) | historical | forbidden | 3+1 | denied | no share stated | 1 | 0 |
 | [lorentz-normal-zeeman](#lorentz-normal-zeeman) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [lqg-linear-dispersion](#lqg-linear-dispersion) † | historical | unspecified | 3+1 | real | 95.3% | 3 | 1 |
 | [milne](#milne) † | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [mit-bag-model](#mit-bag-model) | historical | forbidden | 3+1 | unspecified | no share stated | 2 | 1 |
-| [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newton](#newton) † | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [newton-earth-density-guess](#newton-earth-density-guess) | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [newton-earth-density-guess](#newton-earth-density-guess) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
 | [newton-sound](#newton-sound) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
-| [newtonian-light-quanta](#newtonian-light-quanta) | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [newtonian-light-quanta](#newtonian-light-quanta) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
 | [nn-spin-independent](#nn-spin-independent) † | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [nordstrom](#nordstrom) † | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 1 |
 | [oscillator-quark-model](#oscillator-quark-model) | historical | allowed | 3+1 | real | no share stated | 1 | 1 |
 | [qed-one-photon-exchange](#qed-one-photon-exchange) | historical | forbidden | 3+1 | real | no share stated | 1 | 1 |
 | [quantum-mechanics](#quantum-mechanics) † | historical | unspecified | 3+1 | real | no share stated | 1 | 1 |
 | [quark-model-no-colour](#quark-model-no-colour) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
-| [rayleigh-jeans](#rayleigh-jeans) | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [rydberg-1890](#rydberg-1890) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [rayleigh-jeans](#rayleigh-jeans) | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
+| [rydberg-1890](#rydberg-1890) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [scalar-gluon-model](#scalar-gluon-model) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
-| [semiclassical-radiation](#semiclassical-radiation) | historical | forbidden | 3+1 | denied | 0.0% | 0 | 0 |
+| [semiclassical-radiation](#semiclassical-radiation) | historical | forbidden | 3+1 | denied | not addressed | 0 | 0 |
 | [sm-lowest-order](#sm-lowest-order) † | historical | forbidden | 3+1 | real | no share stated | 2 | 0 |
 | [sm-massless-neutrinos](#sm-massless-neutrinos) † | historical | forbidden | 3+1 | real | no share stated | 2 | 1 |
-| [sommerfeld-1916](#sommerfeld-1916) | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [sommerfeld-space-quantization](#sommerfeld-space-quantization) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [sommerfeld-1916](#sommerfeld-1916) | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
+| [sommerfeld-space-quantization](#sommerfeld-space-quantization) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [spectral-standard-model-2006](#spectral-standard-model-2006) | historical | forbidden | 3+1 | real | no share stated | 2 | 2 |
 | [su5-gut](#su5-gut) † | historical | forbidden | 3+1 | real | no share stated | 3 | 2 |
 | [susy-mssm-tree](#susy-mssm-tree) † | historical | forbidden | 3+1 | real | no share stated | 4 | 0 |
@@ -182,22 +201,23 @@ every other block is its row author's.
 | [weak-pseudoscalar-coupling](#weak-pseudoscalar-coupling) | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
 | [weak-v-plus-a](#weak-v-plus-a) | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
 | [weak-vector-parity-conserving](#weak-vector-parity-conserving) | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
-| [weber-action-at-a-distance](#weber-action-at-a-distance) | historical | allowed | 3+1 | unspecified | 0.0% | 0 | 1 |
-| [wien-1896](#wien-1896) | historical | unspecified | 3+1 | unspecified | 0.0% | 0 | 1 |
+| [weber-action-at-a-distance](#weber-action-at-a-distance) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 1 |
+| [wien-1896](#wien-1896) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 1 |
 | [eng-astropy](#eng-astropy) | engineering | forbidden | 3+1 | unspecified | 95.0% | 2 | 0 |
 | [eng-camb](#eng-camb) | engineering | forbidden | 3+1 | unspecified | no share stated | 2 | 0 |
-| [eng-coolprop](#eng-coolprop) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-iapws97](#eng-iapws97) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-mujoco](#eng-mujoco) | engineering | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-pymunk](#eng-pymunk) | engineering | allowed | 2+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-pypde](#eng-pypde) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-pyscf](#eng-pyscf) | engineering | unspecified | 3+1 | real | 0.0% | 0 | 0 |
-| [eng-pythia8](#eng-pythia8) | engineering | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-qutip](#eng-qutip) | engineering | forbidden | 3+1 | real | 0.0% | 0 | 0 |
-| [eng-rebound](#eng-rebound) | engineering | allowed | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-reboundx](#eng-reboundx) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-thermo-pr](#eng-thermo-pr) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
-| [eng-xraylib](#eng-xraylib) | engineering | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [eng-coolprop](#eng-coolprop) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-iapws97](#eng-iapws97) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-mujoco](#eng-mujoco) | engineering | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-pymunk](#eng-pymunk) | engineering | allowed | 2+1 | unspecified | not addressed | 0 | 0 |
+| [eng-pypde](#eng-pypde) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-pyscf](#eng-pyscf) | engineering | unspecified | 3+1 | real | not addressed | 0 | 0 |
+| [eng-pythia8](#eng-pythia8) | engineering | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-qutip](#eng-qutip) | engineering | forbidden | 3+1 | real | not addressed | 0 | 0 |
+| [eng-radioactivedecay](#eng-radioactivedecay) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-rebound](#eng-rebound) | engineering | allowed | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-reboundx](#eng-reboundx) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-thermo-pr](#eng-thermo-pr) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [eng-xraylib](#eng-xraylib) | engineering | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 
 ## Row by row
 
@@ -244,9 +264,9 @@ Kind: status-quo-part.
 - Faster than light: **forbidden**. As in general relativity; the recession of distant galaxies faster than c is not a signal.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**. A classical theory; it makes no statement.
-- Unseen (70.5%):
+- Unseen (95.3%):
   - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/borrowed.yaml))
-  - cold dark matter: a pressureless component that neither emits nor absorbs light (Omega_m = 0.295 less the baryons; the baryon density is an input of the evals, not a parameter of this row, so the split is not typed here)
+  - cold dark matter: a pressureless component that neither emits nor absorbs light: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2 at this row's H0 = 68.85; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml), not a parameter of this row. The same computation as in theories/status-quo; docs/session3/claims_table.py recomputes it)
 - Untested predictions:
   - The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it).
   - Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams.
@@ -299,7 +319,7 @@ Kind: status-quo-part.
 - Faster than light: **forbidden**. No particle or signal outruns light in special relativity.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading of Einstein (1905, 1917) and Compton (1923), from memory.
 
@@ -1090,7 +1110,7 @@ Kind: continuum. Built in this repository.
   - the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum
 - Untested predictions:
   - The dark component is conserved, so a galaxy's halo is gathered from its surroundings: the lensing acceleration relation must fall below the response law beyond a mean radius r_h with r_h * sum(n v_f^2) <= (3/8 pi) Omega_d H0^2 = 140 (km/s)^2/Mpc^2, n and v_f the number density and flat speed of galaxies (derivations/07). MOND has no such budget and a halo model has its own profile. Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
-  - A0 is made of Lambda and does not change with redshift: a distant disc's speed follows from its visible mass and size with today's a0. Checked twice on the KMOS3D discs (z = 0.6 to 2.5) that are on this machine, neither check blind or scored. As a bound without sizes (derivations/08): met. As a prediction with sizes, by a rule committed before the run (derivations/11; 114 discs): mean log10(v_obs/v_pred) = +0.070 +- 0.012 at z < 1.2 and -0.037 +- 0.017 at z > 1.9 against an allowance of 0.075: not contradicted, marginally (by 0.005 dex in one bin), where visible matter alone (+0.164) and a0 = c H(z)/2 pi (-0.108 at z > 1.9) are. The sharper test is the difference between the bins, 0.107 +- 0.021 dex, which no law with a constant a0 explains (mond: 0.103); the table cannot tell whether the data carry it. Not a passed test. Decided by rotation curves that reach the flat part at z > 1, with measured gas masses, scored as an eval.
+  - A0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at z > 1 sits at (G M_bar a0)^(1/4) with today's a0. The flat part is untested. The peak speeds of the KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43), and the rule this row wrote before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is the consistent comparison. Decided further by rotation curves that reach the flat part at z > 1, with measured gas masses.
   - In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1 to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07). Decided by mass profiles of clusters with their gas masses. Expected to FAIL: MOND-like laws are known to fall short in clusters (literature, from memory; no cluster data on this machine).
   - Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50). This is Starobinsky's prediction, not this model's own. Decided by B-mode polarization of the microwave background at a sensitivity of 0.001; here only an upper limit is scored.
   - Note: Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict.
@@ -1298,7 +1318,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading throughout; the theory posits nothing unseen (its carriers are the ordinary molecules of the gas).
 
@@ -1363,7 +1383,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading of Franck and Hertz (1914); the authors wrote before any of these questions was posed.
 
@@ -1425,7 +1445,7 @@ Kind: historical. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our construction; an empirical rule has no claims about the world beyond its formula.
 
@@ -1462,7 +1482,7 @@ Kind: historical.
 - Faster than light: **allowed**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions:
   - Orbits in a 1/r attraction do not close: the line of apsides turns by a large angle each revolution (Principia, Book I, Prop. XLV gives the rule); decided by the fixed aphelia of the planets.
 - Source: Not stated.
@@ -1474,7 +1494,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading; the formula predates these questions.
 
@@ -1485,7 +1505,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **denied**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
   - Note: Refuted since Young (1801) and Fresnel by interference, and by Foucault (1850) by the speed of light in water (from memory).
 - Source: Our reading of I. Newton, Opticks (1704), Queries 28-31 (from memory); the two postulates below are the modern caricature that an interferometer tests, not Newton's full theory (his 'fits of easy reflection and transmission' are left out).
@@ -1565,7 +1585,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading of Bohr (1913) and Moseley (1913, 1914), both from memory.
 
@@ -1577,8 +1597,8 @@ Kind: historical. Block written by claims-existing (session 3).
 - Dimensions: **3 of space, 1 of time**. Absolute space of three dimensions and one absolute time.
 - Entanglement: **unspecified**. A classical theory; it makes no statement.
 - Unseen: nothing (0.0%).
-  - Note: Only the matter that is seen, by the row's own statement; it has no cosmology, so the zero is what it invokes, not what it explains.
-- Unexplained: The speeds of stars and gas in the outer parts of galaxies, with the visible matter only; how gravity is transmitted (Newton declined to say); the expansion of the universe.
+  - Note: Only the matter that is seen, by the row's own statement: the zero is what it invokes, not what it explains (its cosmology answers are a Euclidean Hubble law added by assumption).
+- Unexplained: The speeds of stars and gas in the outer parts of galaxies, with the visible matter only; how gravity is transmitted (Newton declined to say); why the galaxies recede (its Hubble law is an added assumption, not derived).
 - Untested predictions: none listed.
   - Note: None is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure.
 - Source: Our reading of Newton, Principia (1687), the reference of this manifest: gravity acts at a distance with no delay.
@@ -1590,7 +1610,7 @@ Kind: historical.
 - Faster than light: **allowed**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Not stated.
 
@@ -1614,7 +1634,7 @@ Kind: historical. Built in this repository.
 - Faster than light: **allowed**. Newton's mechanics sets no limit to the speed of the electron; in this row an electron given 1 MeV moves at twice c.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading; a constructed baseline, no author to cite.
 
@@ -1705,7 +1725,7 @@ Kind: historical.
 - Faster than light: **forbidden**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Not stated.
 
@@ -1716,7 +1736,7 @@ Kind: historical. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our construction from Rydberg's formula; an empirical rule has no claims about the world beyond its formula.
 
@@ -1739,7 +1759,7 @@ Kind: historical.
 - Faster than light: **forbidden**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **denied**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
   - Note: Its distinctive predictions (no antibunching; Bell inequalities obeyed) have been tested and failed.
 - Source: Our reading; the prediction alpha >= 1 is stated for this class in Jacques et al., arXiv:quant-ph/0610241, p.2 ('Any description in which light is treated as a classical wave, like the semi-classical theory with quantized photodetectors').
@@ -1782,7 +1802,7 @@ Kind: historical.
 - Faster than light: **forbidden**. The electron obeys special-relativistic mechanics.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading of Sommerfeld (1916), from memory.
 
@@ -1793,7 +1813,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading throughout; the old quantum theory predates these questions.
 
@@ -1931,7 +1951,7 @@ Kind: historical.
 - Faster than light: **allowed**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions:
   - No electromagnetic action without a conductor to receive it can be delayed, reflected from a wall or brought to a focus: decided by Hertz's standing waves in air and his mirrors (1888).
 - Source: Not stated.
@@ -1943,7 +1963,7 @@ Kind: historical.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions:
   - At wavelengths long compared with h c / (k T) the emitted power per unit wavelength stops growing with temperature and saturates: decided by the residual-ray measurements of Rubens and Kurlbaum (1900), where it grows in proportion to T (no table of them is on this machine).
 - Source: Not stated.
@@ -1983,7 +2003,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: A property library makes no claims about space, time or quantum mechanics; these are declarations of absence (our reading).
 
@@ -1994,7 +2014,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: A property formulation makes no claims about space, time or quantum mechanics; these are declarations of absence (our reading).
 
@@ -2005,7 +2025,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **allowed**. The pull acts instantaneously at any distance.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of Newtonian mechanics with the adapter's instantaneous inverse-square pull (our reading); the engine itself claims nothing about nature.
 
@@ -2016,7 +2036,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **allowed**. The pull acts instantaneously at any distance.
 - Dimensions: **2 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of Newtonian mechanics with the adapter's instantaneous inverse-square pull (our reading); the engine itself claims nothing about nature.
 
@@ -2027,7 +2047,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**. Disturbances travel at the speed of sound; the equations are not relativistic and say nothing about light.
 - Dimensions: **3 of space, 1 of time**. The integration is done in one space dimension (a plane wave).
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of classical continuum mechanics with local thermodynamic equilibrium, which the adapter's equations state (our reading); the library itself claims nothing.
 
@@ -2038,7 +2058,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**. The Coulomb interaction in the Hamiltonian is instantaneous; the code makes no statement about signals.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **real**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of many-electron quantum mechanics with instantaneous Coulomb forces, which the library computes (our reading); the library itself claims nothing.
 
@@ -2049,7 +2069,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **forbidden**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**. The generator samples probabilities; spin correlations are kept only in some decays.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of the Standard Model, whose matrix elements the generator samples (our reading); the hadronization model is phenomenology and claims nothing about space or time.
 
@@ -2060,9 +2080,20 @@ Kind: engineering. Built in this repository.
 - Faster than light: **forbidden**. No signalling: one station's statistics do not depend on the other's setting; the correlations violate local realism.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **real**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of textbook quantum mechanics, which the library computes (our reading); the library itself claims nothing.
+
+### eng-radioactivedecay
+
+Kind: engineering. Built in this repository.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen: nothing (not addressed).
+- Untested predictions: none listed.
+- Source: A table of evaluated measurements claims nothing about space, time or quantum mechanics; these are declarations of absence (our reading).
 
 ### eng-rebound
 
@@ -2071,7 +2102,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **allowed**. The attraction is instantaneous at any distance.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of Newtonian gravity as the library implements it (our reading); the library itself claims nothing.
 
@@ -2082,7 +2113,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**. The force is an instantaneous velocity-dependent correction; the theory it approximates forbids faster-than-light signals.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: The claims of general relativity at first post-Newtonian order, which is what the force implements (our reading); the library itself claims nothing.
 
@@ -2093,7 +2124,7 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: An equation of state makes no claims about space, time or quantum mechanics; these are declarations of absence (our reading).
 
@@ -2104,6 +2135,6 @@ Kind: engineering. Built in this repository.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: A table of measured and evaluated numbers claims nothing about space, time or quantum mechanics; these are declarations of absence (our reading).

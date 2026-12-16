@@ -49,6 +49,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []
+  energy_budget: not addressed
   untested_predictions: []
 references:
   - "A. Einstein, Ann. Phys. 17, 132 (1905) (light quanta); Ann. Phys. 17, 891 (1905) and 18, 639 (1905) (relativity, rest energy); Phys. Z. 18, 121 (1917) (momentum of the quantum); all from memory"

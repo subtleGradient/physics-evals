@@ -24,10 +24,12 @@ claims:
       share_of_energy_budget: 0.705
       note: 1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/borrowed.yaml)
     - name: "cold dark matter: a pressureless component that neither emits nor absorbs light"
-      share_of_energy_budget: null
+      share_of_energy_budget: 0.248
       note: >
-        Omega_m = 0.295 less the baryons; the baryon density is an input of the evals, not a parameter of
-        this row, so the split is not typed here
+        Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2 at this row's H0 = 68.85;
+        omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale
+        (data/planck-2018/cmb_summary.yaml), not a parameter of this row.  The same computation as in
+        theories/status-quo; docs/session3/claims_table.py recomputes it
   untested_predictions:
     - "The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it)"
     - "Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams"

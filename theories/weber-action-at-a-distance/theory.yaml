@@ -17,6 +17,7 @@ claims:
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen: []                  # no medium: that was its claim against Faraday and Maxwell
+  energy_budget: not addressed
   untested_predictions:
     - "No electromagnetic action without a conductor to receive it can be delayed, reflected from a wall or brought to a focus: decided by Hertz's standing waves in air and his mirrors (1888)."
 observables:
