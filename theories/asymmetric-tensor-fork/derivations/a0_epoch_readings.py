@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Three readings of the epoch dependence of a0, scored on the lensing evals (not a fit; nothing is retuned).
+"""Three readings of the epoch dependence of a0, scored on the lensing evals and on the KMOS3D speeds (not a fit; nothing is retuned).
 
 K  a0/(1+z)   printed (P L1677, L1698; C L1255): the reading the row carries
 C  a0         constant
@@ -22,7 +22,8 @@ printed = "return ctx.constants[\"c\"] ** 2 / (2.0 * math.pi * hubble_radius * (
 readings = {"K  a0/(1+z), printed": printed,
             "C  a0 constant": printed.replace(" * (1.0 + redshift))", ")"),
             "R  a0 (1+z), time form": printed.replace(" * (1.0 + redshift))", ") * (1.0 + redshift)")}
-evals = ["galaxies/kids-lensing-rar", "galaxies/lensing-btfr", "galaxies/lensing-circular-velocity", "galaxies/lensing-rar-deprojected"]
+evals = ["galaxies/kids-lensing-rar", "galaxies/lensing-btfr", "galaxies/lensing-circular-velocity", "galaxies/lensing-rar-deprojected",
+         "galaxies/kmos3d-peak-speed"]
 
 with tempfile.TemporaryDirectory(prefix="a0-readings-") as scratch:
     scratch = pathlib.Path(scratch)
@@ -40,7 +41,7 @@ with tempfile.TemporaryDirectory(prefix="a0-readings-") as scratch:
         medium.write_text(original.replace(printed, line))
         print(label)
         for name in evals:
-            out = subprocess.run(["python3", "pe", "run", "-t", "asymmetric-tensor-fork", "-e", name, "--no-probes", "-q", "-j", "1"],
+            out = subprocess.run(["python3", "pe", "run", "-t", "asymmetric-tensor-fork", "-e", name, "--no-probes", "--no-board", "-q", "-j", "1"],
                                  cwd=scratch, capture_output=True, text=True)
             rows = [row for row in out.stdout.splitlines() if "asymmetric-tensor-fork" in row]
             for row in rows or [out.stdout[-300:] + out.stderr[-300:]]:

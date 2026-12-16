@@ -1,18 +1,21 @@
 K  a0/(1+z), printed
     PASS asymmetric-tensor-fork galaxies/kids-lensing-rar closeness 90.0% chi2/dof 1.549 (2.2 sigma)
-    FAIL asymmetric-tensor-fork galaxies/lensing-btfr closeness 78.1% chi2/dof 4.408 (4.0 sigma)
-    FAIL asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 78.4% chi2/dof 4.97 (4.4 sigma)
+    TENSION asymmetric-tensor-fork galaxies/lensing-btfr closeness 83.1% chi2/dof 3.337 (3.2 sigma)
+    FAIL asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 81.2% chi2/dof 4.313 (3.9 sigma)
     PASS asymmetric-tensor-fork galaxies/lensing-rar-deprojected closeness 99.6% chi2/dof 0.5689 (0.1 sigma)
+    TENSION asymmetric-tensor-fork galaxies/kmos3d-peak-speed closeness 84.4% chi2/dof 2.38 (7.8 sigma)
 C  a0 constant
     PASS asymmetric-tensor-fork galaxies/kids-lensing-rar closeness 93.8% chi2/dof 1.471 (2.0 sigma)
-    TENSION asymmetric-tensor-fork galaxies/lensing-btfr closeness 87.5% chi2/dof 2.399 (2.3 sigma)
-    TENSION asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 86.2% chi2/dof 2.791 (2.7 sigma)
+    PASS asymmetric-tensor-fork galaxies/lensing-btfr closeness 91.1% chi2/dof 1.729 (1.7 sigma)
+    TENSION asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 87.5% chi2/dof 2.369 (2.3 sigma)
     PASS asymmetric-tensor-fork galaxies/lensing-rar-deprojected closeness 99.6% chi2/dof 0.5689 (0.1 sigma)
+    PASS asymmetric-tensor-fork galaxies/kmos3d-peak-speed closeness 89.0% chi2/dof 1.684 (4.5 sigma)
 R  a0 (1+z), time form
     PASS asymmetric-tensor-fork galaxies/kids-lensing-rar closeness 96.4% chi2/dof 1.413 (1.8 sigma)
-    PASS asymmetric-tensor-fork galaxies/lensing-btfr closeness 94.5% chi2/dof 1.066 (0.9 sigma)
-    PASS asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 92.7% chi2/dof 1.336 (1.2 sigma)
+    PASS asymmetric-tensor-fork galaxies/lensing-btfr closeness 96.9% chi2/dof 0.7367 (0.5 sigma)
+    PASS asymmetric-tensor-fork galaxies/lensing-circular-velocity closeness 94.3% chi2/dof 1.115 (0.9 sigma)
     PASS asymmetric-tensor-fork galaxies/lensing-rar-deprojected closeness 99.6% chi2/dof 0.5689 (0.1 sigma)
+    PASS asymmetric-tensor-fork galaxies/kmos3d-peak-speed closeness 91.2% chi2/dof 1.368 (2.8 sigma)
 
 Tully-Fisher evolution, KMOS3D (evals/galaxies/prereg, PR-002): shift of log M_bar at fixed speed, z = 0.9 and 2.3
     measured (published)        -0.44  -0.27     tolerance registered: 0.15, 0.20 dex

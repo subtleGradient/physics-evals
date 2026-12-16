@@ -193,11 +193,12 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | dynamics/preferred-frame-gravity | — | PARTIAL 12% (0.1: PASS 100%, borrowed) | own, 0.2 | implied | α₁ = 0 in a weak field from the 0i component of eq. 29 (Einstein's linear equation: same physics as the status quo); α₂, ξ and neutron stars unanswered |
 | dynamics/solar-system-extra-acceleration | PASS 100% | PASS 100% | changed F1 |  | exponentially small excess instead of an abrupt zero |
 | galaxies/kids-lensing-rar | TENSION 79% m (3.4σ) | PASS 90% m | changed F1, F3 |  | own projection of the apparent mass |
-| galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | FAIL 78% m (4.0σ) | kept |  | v⁴ = a0(z) G M as printed, a0/(1+z) at the lens redshift 0.2; same answer as the original; mond 1.75 PASS; with the systematic as one common offset the fork reads 1.98 PASS |
-| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | FAIL 78% (4.4σ) | kept |  | same formula, same answer as the original; mond 2.40 TENSION; with one common offset the fork reads 2.34 TENSION |
+| galaxies/kmos3d-peak-speed (new, counted; the fork is under selected_for) | FAIL (8.75) | TENSION 84% m (χ²/dof 2.38) | changed F1 | selected | the speed at 2.2 scale lengths by F1 with a0/(1+z); mond (constant a0) 1.69; Newton 4.32; see "The speed at a named radius" |
+| galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | TENSION 83% m (χ²/dof 3.34) | changed F1 |  | F1 at the named radius, a0/(1+z) at the lens redshift 0.2; until 20:15 on 15 December the far plateau, FAIL 4.41, the original's answer; mond 1.75 |
+| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | FAIL 81% m (χ²/dof 4.31) | changed F1 |  | the same; until then the far plateau, FAIL 4.97; mond 2.40 TENSION |
 | galaxies/lensing-rar-deprojected (not counted) | (new eval) | PASS 100% | changed F1 |  | shape of the law out to 1 Mpc with a profiled common mode: χ²/dof 0.57 (mond 0.57) |
 | galaxies/slacs-light-vs-matter | PASS 100% | PASS 100% | kept |  | isotropic index |
-| galaxies/sparc-btfr (not counted) | PASS 90% m | PASS 90% m | kept |  | v⁴ = a0 G M as printed (not counted) |
+| galaxies/sparc-btfr (not counted) | PASS 90% m | PASS 94% | changed F1 | in-sample | F1 at the last measured radius: McGaugh's function on McGaugh's galaxies (mond 1.126, the fork 1.128), so this is not a pass of the model's; until then the far plateau, PASS marginal (237.3 on 123) |
 | galaxies/sparc-outer-from-inner (not counted) | FAIL 66% (2e2σ) | TENSION 75% (97.4σ) | changed F1 | in-sample | nothing fitted per galaxy; in-sample for the form of the law |
 | galaxies/sparc-rar-binned (not counted) | FAIL 84% (10.2σ) | PASS 100% | changed F1 | in-sample | in-sample: the form of the law was fitted to this relation by its authors |
 | galaxies/sparc-rotation-curves | FAIL 86% (2e2σ) | PASS 94% m | changed F1 | in-sample | in-sample for the form of the law |
@@ -309,8 +310,9 @@ with redshift, fails (PR-002, below).
 - **The epoch dependence a0(z) = a0/(1+z) fails where it has been tested.** The fork keeps the factor, so it
   inherits the outcome of PR-002 in [evals/galaxies/prereg](../../evals/galaxies/prereg/README.md): against the published KMOS3D
   Tully–Fisher evolution the predicted shift has the wrong sign and is off by 0.6 to 0.8 dex (FAIL as
-  registered; registered by the lead, not by the model's author). It is not an eval on the board, so no cell
-  shows it. The factor stays in 0.2 (see the next section).
+  registered; registered by the lead, not by the model's author). Since 15 December there is also a scored cell,
+  `galaxies/kmos3d-peak-speed`: TENSION at χ²/dof 2.38 with the factor, 1.68 without it. The factor stays in 0.2
+  (section "a0(z): two printed forms").
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
   it follows.
 - **Without F1 the SPARC passes are gone.** The fork's passes on SPARC are McGaugh's function with a computed
@@ -320,10 +322,12 @@ with redshift, fails (PR-002, below).
   counted `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same lenses, a marginal PASS). The
   shape of the law holds to 1 Mpc; the zero point is low by 15% in speed (`mond`: 9–10%), which is 2.8 to 2.9
   times the stellar-mass systematic the authors quote. It reads PASS on the reduction with a profiled common
-  mode (`galaxies/lensing-rar-deprojected`: χ²/dof 0.57, `mond` 0.57), and FAIL on the two Tully–Fisher evals as
-  scored, with the systematic per stack (`lensing-btfr` 4.41, `mond` 1.75; `lensing-circular-velocity` 4.97,
-  `mond` 2.40); PASS and TENSION if the systematic is treated as one common offset (1.98 and 2.34; `mond` 1.06
-  and 1.60; [review/lensing_btfr_common_mode.py](../../review/lensing_btfr_common_mode.py)). The tie of a0 to the
+  mode (`galaxies/lensing-rar-deprojected`: χ²/dof 0.57, `mond` 0.57), and TENSION and FAIL on the two Tully–Fisher evals as
+  scored, with the systematic per stack (`lensing-btfr` 3.34, `mond` 1.75; `lensing-circular-velocity` 4.31,
+  `mond` 2.40). Those two numbers are for F1 at the named radius; with the far plateau, which the row answered
+  until 20:15 on 15 December, they were 4.41 and 4.97 (section "The speed at a named radius"). For the plateau
+  answer the reviewer's script gives PASS and TENSION if the systematic is treated as one common offset (1.98 and
+  2.34; `mond` 1.06 and 1.60; [review/lensing_btfr_common_mode.py](../../review/lensing_btfr_common_mode.py)); it has not been rerun for the new answer. The tie of a0 to the
   Hubble radius, with the 1/(1+z) at the lenses' redshift, makes the zero point worse than `mond`'s fitted a0 in
   every reduction. Nothing was retuned.
 - **Rotation curves** pass only marginally and in-sample: median galaxy χ²/n 1.87 with a bootstrap interval
@@ -359,17 +363,22 @@ place of F1's smooth function in a scratch copy of the harness and ran every gal
 | galaxies/sparc-rotation-curves | PASS marginal, median χ²/n 1.87 (χ² 11977.5 on 2700) | point by point with the enclosed mass (not printed): TENSION marginal, 2.28 (21638.8) | FAIL, 7.52 (50425.9) | PASS marginal, 1.87 (11977.2) |
 | galaxies/sparc-rar-binned (not counted) | PASS, χ² 9.60 on 14 | FAIL 10.2σ, 146.86 on 14 | FAIL 10.2σ, 146.86 on 14 | PASS, 9.72 on 14 |
 | galaxies/sparc-outer-from-inner (not counted) | TENSION, median 2.85 | point by point (not printed): FAIL, 6.36 | FAIL, 5.34 | TENSION marginal, 2.13 |
-| galaxies/sparc-btfr (not counted) | PASS marginal, χ² 237.3 on 123 | the same number (the plateau only) | the same number | PASS, 138.5 on 123 |
+| galaxies/sparc-btfr (not counted) | PASS, χ² 138.7 on 123 (F1 at the last radius) | at the last radius, with the enclosed mass (not printed): PASS, 174.4 on 123 | the plateau: PASS marginal, 237.3 on 123 | PASS, 138.5 on 123 |
 | galaxies/kids-lensing-rar | PASS marginal, χ² 44.93 on 29, p = 0.030 | the printed plateau: PASS, 38.36 on 29, p = 0.114 | TENSION marginal, 59.98 on 29 | PASS, 42.69 on 29, p = 0.049 |
 | galaxies/lensing-rar-deprojected (not counted) | PASS, χ² 8.53 on 15 | PASS, 7.84 on 15 | PASS, 7.84 on 15 | PASS, 8.54 on 15 |
-| galaxies/lensing-btfr (not counted) | FAIL marginal, χ² 30.86 on 7 | the same number | the same number | PASS marginal, 12.27 on 7 |
-| galaxies/lensing-circular-velocity (not counted) | FAIL, χ² 34.79 on 7 | the same number | the same number | TENSION marginal, 16.79 on 7 |
+| galaxies/lensing-btfr (not counted) | TENSION marginal, χ² 23.36 on 7 | the printed plateau: FAIL marginal, 30.86 on 7 | the same: 30.86 on 7 | PASS marginal, 12.27 on 7 |
+| galaxies/lensing-circular-velocity (not counted) | FAIL marginal, χ² 30.19 on 7 | the printed plateau: FAIL, 34.79 on 7 | the same: 34.79 on 7 | TENSION marginal, 16.79 on 7 |
+| galaxies/kmos3d-peak-speed (counted; selected) | TENSION marginal, χ² 276.0 on 116 | Newtonian where g_N > a0(z), as the author says (P L1702), the plateau term elsewhere: TENSION marginal, 426.6 on 116 | the plateau at every radius: FAIL, 1015.0 on 116 | PASS marginal, 195.7 on 116 |
 | galaxies/slacs-light-vs-matter | PASS, χ² 2.00 on 5 (every row gives this) | the same | the same | the same |
 | dynamics/solar-system-extra-acceleration | PASS (excess exponentially small) | PASS (excess exactly zero above a0) | PASS | abstains |
 
 The status quo: rotation curves TENSION marginal (median 2.11), KiDS FAIL (χ² 132.5 on 29), outer-from-inner PASS
-marginal (1.93). With a constant a0 in place of a0/(1+z) the plateau column changes on the lensing evals only:
-KiDS 36.64 on 29, lensing-btfr TENSION marginal (16.79 on 7), lensing-circular-velocity TENSION (19.53 on 7).
+marginal (1.93), KMOS3D PASS (166.3 on 116). Newton with the visible matter only: KMOS3D FAIL marginal (501.0 on
+116). With a constant a0 in place of a0/(1+z) the plateau column changes on the evals at a redshift only:
+KiDS 36.64 on 29, lensing-btfr TENSION marginal (16.79 on 7), lensing-circular-velocity TENSION (19.53 on 7),
+KMOS3D TENSION (366.2 on 116). The table was first made at 20:05 on 15 December; the rows for sparc-btfr, the two
+lensing Tully–Fisher evals and KMOS3D are from the rerun at 20:14, after the change described in the next
+subsection.
 
 One more printed form, in the same script. At step 5 of the same section (P L1658-L1661) the acceleration in the
 annulus is printed as a **sum**, a = G M_bar/r² + c²k/(2αP_c r), and the matching at r_t makes the second term
@@ -399,6 +408,49 @@ What the table says, and what it does not:
 4. The question this leaves for the author is item 15 of
    [docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md). If he answers it, the row follows his
    answer, whatever it does to the cells.
+
+### The speed at a named radius (galaxy.tully_fisher; a change of 15 December, with its history)
+
+Until 20:15 PST on 15 December the observable `galaxy.tully_fisher` answered the far plateau, v⁴ = a0(z) G M_bar,
+whatever the case asked. A new eval, `galaxies/kmos3d-peak-speed`, asks for the largest circular speed of discs at
+redshift 0.6 to 2.6 and names the radius (2.2 scale lengths) and the Newtonian speed of the baryons there. At that
+radius and with a0/(1+z) the far plateau lies below the Newtonian speed, which is nobody's claim: the author
+himself says high-redshift discs rotate as Newton says
+([P#L1702](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1702)).
+So when a case names a radius and the Newtonian speed there, the fork now answers with its galaxy law at that
+point, v² = ν(g_N/a0(z)) V_bar², the law its rotation curves use; without those inputs it answers the plateau as
+before. `mond`'s row already answers this way.
+
+History, because the order of events matters. I told the eval's author what the fork would answer before his eval
+was in the tree, and wrote the branch then (20:10). Two faults of mine followed. First, I ran `galaxies/*` to check
+that nothing else had moved; the new eval had landed in the meantime, so I saw its number before the commit.
+Nothing was changed after seeing it. Second, I had not checked that three older evals carry the same two inputs;
+they moved. For those three the change was made after the data and knowing `mond`'s numbers. I put the choice to
+the reviewer (keep one rule; key the rule to the new eval; or revert to the plateau everywhere), and he ruled for
+one rule, with the conditions this subsection meets.
+
+KMOS3D, χ² on 116 degrees of freedom (PASS up to 2 per degree, TENSION up to 4):
+
+| | χ² | per degree | verdict |
+|---|---|---|---|
+| **F1 at the radius with a0/(1+z): the scored cell** (the fork is under selected_for in this eval) | 276.0 | 2.38 | TENSION marginal |
+| the author's printed law at that radius: Newtonian where g_N > a0(z), the plateau term elsewhere | 426.6 | 3.68 | TENSION marginal |
+| Newton with the visible matter only (row `newton`) | 501.0 | 4.32 | FAIL marginal |
+| F1 with a constant a0 (`mond`'s cell; the fork's reading C gives 1.68) | 195.7 | 1.69 | PASS marginal |
+| the far plateau at every radius (the frozen original) | 1015.0 | 8.75 | FAIL |
+| the status quo | 166.3 | 1.43 | PASS |
+
+What this says: the author's own law at that radius is close to Newton's and does worse than the fork's cell; the
+smooth function (F1, an import) is what lifts the fork to 2.38; and the printed fall of a0 with redshift makes
+the cell worse than a constant a0 would (2.38 against 1.69). It is the same situation as in the SPARC table above.
+
+The three older cells, none counted, before and after:
+
+| eval | far plateau (until 20:15) | F1 at the named radius (now) | mond | why it moves |
+|---|---|---|---|---|
+| galaxies/sparc-btfr | PASS marginal, χ² 237.3 on 123 | PASS, 138.7 on 123 (1.128 per degree) | 138.5 (1.126) | at the last measured radius F1 has not reached its far limit, and the baryons inside it are not a point mass. After the change this is McGaugh's function on the galaxies it was fitted to; the cell is now declared in-sample for the form of F1, and a firm PASS here is not the model's |
+| galaxies/lensing-btfr | FAIL marginal, 30.86 on 7 (4.41) | TENSION marginal, 23.36 on 7 (3.34) | 12.27 (1.75) | at 300 kpc F1 lies above its far limit: ν ≈ 1/√y + ½, so v² exceeds the plateau's by half the Newtonian v² |
+| galaxies/lensing-circular-velocity | FAIL, 34.79 on 7 (4.97) | FAIL marginal, 30.19 on 7 (4.31) | 16.79 (2.40) | the same, at 1 Mpc, where the Newtonian part is smaller |
 
 ## The vacuum term (cosmology/dark-energy-density, not counted)
 
@@ -446,14 +498,18 @@ The fork is inconsistent here too, and 0.2 does not hide it: its chronometer ans
 What each reading does (nothing was retuned; [derivations/a0_epoch_readings.py](derivations/a0_epoch_readings.py) runs the
 three in a scratch copy and leaves the row untouched; [output](derivations/a0_epoch_readings.out)):
 
-| reading | KMOS3D Tully–Fisher shift at z = 0.9, 2.3 (measured −0.44, −0.27 dex; tolerance 0.15, 0.20) | kids-lensing-rar | lensing-btfr | lensing-circular-velocity | lensing-rar-deprojected |
-|---|---|---|---|---|---|
-| **K**: a0/(1+z), printed; **the row carries this** | +0.28, +0.52: misses by 0.72, 0.79. FAIL | PASS marginal, χ²/dof 1.55 (90%) | FAIL 4.41 (4.0σ) | FAIL 4.97 (4.4σ) | PASS 0.57 |
-| C: a0 constant | 0, 0: misses by 0.44, 0.27. FAIL | PASS 1.47 (94%) | TENSION 2.40 | TENSION 2.79 | PASS 0.57 |
-| R: a0·(1+z), the t-form | −0.28, −0.52: misses by 0.16, 0.25. FAIL | PASS 1.41 (96%) | PASS 1.07 | PASS 1.34 | PASS 0.57 |
+| reading | KMOS3D Tully–Fisher shift of the far plateau at z = 0.9, 2.3 (measured −0.44, −0.27 dex; tolerance 0.15, 0.20) | kmos3d-peak-speed (speed at 2.2 scale lengths) | kids-lensing-rar | lensing-btfr | lensing-circular-velocity | lensing-rar-deprojected |
+|---|---|---|---|---|---|---|
+| **K**: a0/(1+z), printed; **the row carries this** | +0.28, +0.52: misses by 0.72, 0.79. FAIL | TENSION 2.38 | PASS marginal, χ²/dof 1.55 (90%) | TENSION 3.34 | FAIL 4.31 | PASS 0.57 |
+| C: a0 constant | 0, 0: misses by 0.44, 0.27. FAIL | PASS 1.68 | PASS 1.47 (94%) | PASS 1.73 | TENSION 2.37 | PASS 0.57 |
+| R: a0·(1+z), the t-form | −0.28, −0.52: misses by 0.16, 0.25. FAIL | PASS 1.37 | PASS 1.41 (96%) | PASS 0.74 | PASS 1.12 | PASS 0.57 |
 
-All three fail the registered test. R would turn the two failing lensing cells into passes, and that is the reason
-it is not adopted: the row keeps K on the reviewer's ruling. K is the form the author derived and argued from; C and
+(Rerun at 20:16 on 15 December after the change of `galaxy.tully_fisher` described under "The speed at a named
+radius"; with the far plateau the two lensing Tully–Fisher columns read K 4.41 and 4.97, C 2.40 and 2.79, R 1.07
+and 1.34.)
+
+All three fail the registered test, which was about the far plateau. R would turn the lensing cells and the KMOS3D
+cell into passes, and that is the reason it is not adopted: the row keeps K on the reviewer's ruling. K is the form the author derived and argued from; C and
 R would be chosen after seeing KMOS3D and the lensing zero point, would move only cells whose data I have seen,
 and would still fail PR-002. Under C the fork's answer on `kids-lensing-rar` is `mond`'s
 to 7 parts in 10⁴ (the two a0 differ by 0.3%), so a better cell there would be MOND's, not the model's. Which
