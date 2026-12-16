@@ -12,6 +12,27 @@ observables:
     module: modules/eras_electromagnetism.py
     from: ["cathode rays are electrons", "Lorentz force in uniform fields over the length of the plates"]
     note: theta = (e/m) H^2 l / (gamma F) with v = F/H; the measured m_e and e are consumed
+  circuit.discharge_wavelength:
+    status: derived
+    module: modules/eras_devices.py
+    from: ["Kirchhoff's laws for a condenser and a coil (quasi-static Maxwell equations)"]
+    note: wave length proportional to sqrt(L); the common factor 2 pi c sqrt(C) is left free by the eval
+  circuit.natural_frequency:
+    status: derived
+    module: modules/eras_devices.py
+    from: ["Kirchhoff's laws for a condenser and a coil (quasi-static Maxwell equations)"]
+    note: f = 1 / (2 pi sqrt(LC)); resistance neglected
+  circuit.coupled_wavelengths:
+    status: derived
+    module: modules/eras_devices.py
+    from: ["Kirchhoff's laws for two condenser circuits with mutual inductance"]
+    approximation: ideal lumped elements; no resistance, no spark, no capacity between the coils, bridge inductances taken as exact
+    note: the two normal modes, from the uncoupled wave lengths and k^2 = M^2 / (L1 L2)
+  cyclotron.resonant_wavelength:
+    status: derived
+    module: modules/eras_devices.py
+    from: ["Lorentz force on a slow charge in a uniform magnetic field"]
+    note: lambda = 2 pi c^2 / ((e/m) B) in Gaussian units; consumes c
   orbit.distances_from_periods:
     status: derived
     module: modules/eras_mechanics.py
