@@ -12,7 +12,7 @@
 
 | recipe | row | closeness | strict verdict | what decides it |
 |---|---|---|---|---|
-| a bare charge +1, no quantum defect | `complete-screening` | 33 % | FAIL, chi2/dof 5.8e10 | wrong by a factor 1.7 at 5s, by 1e-3 in the f levels |
+| a bare charge +1, no quantum defect | `complete-screening` | 33 % | FAIL, chi2/dof 5.8e10 | too low by a factor 1.9 at 5s (0.544 eV against 1.023) and by 5e-4 at 6f |
 | Rydberg 1890, constant defect from one neighbour | `rydberg-series-formula` | 77 % | FAIL, chi2/dof 7.0e5 | the defect drifts along a series |
 | Ritz 1903, defect linear in energy through both neighbours | `status-quo` | 94 % (566 of 602 bits) | FAIL, chi2/dof 1760 | 24 of 33 cases within 2 sigma; 5s is off by 229 sigma, 5p by 50, 6s by 18, 6p by 4, 5d by 6 |
 

@@ -8,7 +8,7 @@ spectra themselves).
 """
 import math
 
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 def rydberg_ev(constants, atomic_mass_u):
@@ -22,3 +22,8 @@ def binding_energy(inputs, ctx):
     scale = rydberg_ev(ctx.constants, inputs["atomic_mass_u"]) * (inputs["nuclear_charge"] - inputs["core_electrons"]) ** 2
     defect = inputs["known_n_near"] - math.sqrt(scale / inputs["known_binding_ev_near"])
     return {"binding_energy_ev": scale / (inputs["n"] - defect) ** 2}
+
+
+@observable("atom.valence_level_binding_energy")
+def valence_level(inputs, ctx):
+    raise Abstain("the series formula has one number per series that it cannot supply: it needs a measured member of the series, and none is given")

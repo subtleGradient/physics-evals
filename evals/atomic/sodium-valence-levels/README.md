@@ -22,7 +22,22 @@
 | hydrogen with sodium's labels, Rydberg/n² | 30 % (283 of 930 bits) | free to any row that has the levels of hydrogen; it is what the high-l levels are. A row's gain on this eval is what it scores above 30 %. |
 | Rydberg formula with three remembered quantum defects (1.35, 0.86, 0.01 for s, p, d) | 58 % | three numbers fitted to this eval: in-sample, charged as knobs, and to be declared `fitted` with `fitted_on` this eval; `./pe scan` should see them |
 
-**What the status quo scores, and why.** To be filled in after the first run; the expectation written before it is in `status_quo_note` of eval.yaml.
+**First run (three rows; every strict verdict is FAIL, as expected at errors of 1e-7).**
+
+| row | what it computes | closeness | 3s (5.139) | 3p (3.037, 3.035) | 3d (1.5221) | 4f (0.85085) | 12s (0.11992) |
+|---|---|---|---|---|---|---|---|
+| `complete-screening` | hydrogen levels for charge +1 | 30.4 % (283 of 930 bits) | 1.512 | 1.512 | 1.5117 | 0.85034 | 0.0945 |
+| `status-quo` | self-consistent field of Na+ with local exchange, valence electron in the frozen ion | 34.1 % | 6.465 | 3.603 | 1.5759 | 0.85145 | 0.1227 |
+| `lib-pyscf` | frozen-core Hartree-Fock (unoccupied orbitals of Na+) in a Gaussian basis extended by the adapter | 43.9 % | 4.947 | 2.978 | 1.5139 | 0.85036 | 0.1159 |
+| `rydberg-series-formula` | declines: needs a measured member of the series | | | | | | |
+
+Binding energies in eV, measured value in the column head. On the 30 per cent holdout: 37.8, 40.0 and 49.2 per cent, in the same order; no row fits anything, so the split only shows the scatter of the measure.
+
+**What the status quo scores, and why.** 34 per cent, four points above hydrogen levels, FAIL. The consensus calculation (relativistic many-body theory) is not implemented. What the module does is the textbook central field: the ion Na+ made self-consistent with a local electron-gas exchange potential, and the valence electron solved in that frozen field. It binds the penetrating levels too strongly (3s 6.47 eV against 5.14; 3p 3.60 against 3.04) because a local exchange potential falls off as the cube root of the core density, and for the same reason it overshoots the small defects of d and f (4f: 0.85145 against the measured 0.85085, where hydrogen's 0.85034 is closer). It states an uncertainty, the change when Slater's coefficient 1 replaces 2/3; with it chi2/dof is 8.7, still FAIL: that one ambiguity does not cover what a local potential leaves out. The rule and the module were written before the module was first run and nothing was changed after. Disclosure: before this module a Thomas-Fermi potential was tried for the status quo; it gave 10.0 eV for 3s, 5.9 for 3p and 2.05 for 3d and was replaced after those numbers were seen. The status quo's cell here is therefore the second calculation tried, and the expectation in eval.yaml ("within a few per cent at 3s") was written for Hartree-Fock, which the module is not.
+
+**What the off-the-shelf code scores.** Frozen-core Hartree-Fock is right to 4 per cent at 3s, 2 per cent at 3p, 0.5 per cent at 3d, and equals hydrogen at f and g: it has the penetration and not the polarization of the core by the valence electron, which is what binds 4f more than hydrogen. Above n = 9 its diffuse basis runs out (12s 0.116 against 0.120). Its stated uncertainty covers the basis only. The adapter's diffuse functions were chosen in two steps: ratio 2 down to 1e-5 first, then 1.7 down to 1e-6 after the first was seen to fall short above n = 9 against the measured levels; the first is kept as the comparison for the uncertainty. That second choice was made with the data in view.
+
+**A finding.** Three typed quantum defects score 58 per cent; the two calculations that type nothing score 34 and 44. On this eval a short table of fitted numbers beats first-principles mean-field theory, and only its knob charge and the in-sample flag say why. No row here carries such a table.
 
 **Who is favoured by its existing.** Quantum mechanics of many electrons with a self-consistent field. The eval is built to show the quantum defect: the distance between the hydrogen-like answer and the measured one, which falls from a factor of 3.4 at 3s to parts in a thousand at f and g.
 

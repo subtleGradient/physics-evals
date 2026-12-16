@@ -14,7 +14,16 @@ def rydberg_ev(constants, atomic_mass_u):
     return infinite * ion_mass / (ion_mass + constants["m_e"])
 
 
-@observable("atom.series_member_binding_energy")
-def binding_energy(inputs, ctx):
+def hydrogen_level(inputs, ctx):
     net_charge = inputs["nuclear_charge"] - inputs["core_electrons"]
     return {"binding_energy_ev": rydberg_ev(ctx.constants, inputs["atomic_mass_u"]) * net_charge ** 2 / inputs["n"] ** 2}
+
+
+@observable("atom.series_member_binding_energy")
+def series_member(inputs, ctx):
+    return hydrogen_level(inputs, ctx)
+
+
+@observable("atom.valence_level_binding_energy")
+def valence_level(inputs, ctx):
+    return hydrogen_level(inputs, ctx)

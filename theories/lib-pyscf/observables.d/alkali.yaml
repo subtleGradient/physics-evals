@@ -1,0 +1,20 @@
+# Levels of the valence electron of an alkali atom (evals/atomic/sodium-valence-levels): frozen-core Hartree-Fock.
+# Owner: pk-atomic2.  Additive; no parameter.
+charges:
+  - {bits: 2, reason: "the diffuse extension of the basis was chosen between two candidates after the first was compared with the measured levels of atomic/sodium-valence-levels"}
+observables:
+  atom.valence_level_binding_energy:
+    status: derived
+    module: modules/alkali.py
+    from: ["non-relativistic Coulomb Hamiltonian, fixed point nucleus", "restricted Hartree-Fock for the closed-shell ion (Na+), uncontracted cc-pVQZ",
+           "the unoccupied orbitals of the ion's Fock operator are the states of one more electron (Koopmans, frozen core)",
+           "even-tempered diffuse Gaussians added by the adapter for s to g: ratio 1.7 down to exponent 1e-6 (answer), ratio 2 down to 1e-5 (for the uncertainty)"]
+    approximation: >
+      no correlation between the valence electron and the core (core polarization), no relaxation of the
+      core, no relativity (one answer for both J of a doublet), fixed nucleus.  The diffuse functions are
+      the adapter's choice, not a shipped basis set: the library as shipped cannot hold a Rydberg orbital.
+    note: >
+      sigma is the change between the two diffuse extensions and covers the basis only.  Two ratios and two
+      cut-offs are typed in the adapter; ratio 2 down to 1e-5 was the first trial; it was seen against the measured levels to fall short above
+      n = 9, and 1.7 down to 1e-6 was then chosen for the answer: a choice made with the data in view, once.
+      No third was made.

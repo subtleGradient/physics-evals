@@ -22,5 +22,10 @@ observables:
     note: >
       The form is the postulate; the one number per series comes from an input of the question, not from
       targets.  No uncertainty is stated: the formula does not say how far mu can drift.
+  atom.valence_level_binding_energy:
+    status: postulated
+    module: modules/series.py
+    from: ["Rydberg's series formula"]
+    note: always declines; the formula holds mu as an empirical constant of each series and the question gives no member to take it from.
 references:
   - "J. R. Rydberg, Recherches sur la constitution des spectres d'emission des elements chimiques, Kungl. Svenska Vetenskapsakademiens Handlingar 23, no. 11 (1890) (from memory, unchecked: the paper is not in the uploads)"
