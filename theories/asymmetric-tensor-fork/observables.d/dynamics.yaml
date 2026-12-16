@@ -1,77 +1,26 @@
-# Dynamics pack (evals/dynamics): what the manuscripts state about gravity that moves.  Owner: pk-dynamics.
-# No parameters of its own; R_h0_mpc is declared in _shared.yaml.
-constants: [c, pc]
+# Gravity that moves.  Departure F2: the symmetric part of the tensor obeys Einstein's equations (postulated;
+# the author's static line element is already their solution).  What follows from them is general relativity's
+# and is borrowed from status-quo's module, not rewritten and not claimed as derived by the fork.
+# Own statements: the wave speed (kept from the manuscripts) and the solar-system excess of the yield law F1.
+constants: [c, pc, day, julian_year]
+borrows: {status-quo: [modules/dynamics.py]}
 observables:
   gw.speed:
     status: derived
     module: modules/dynamics.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
-    note: >
-      Zero.  The manuscripts state one d'Alembert operator with the speed c for the gravitational (symmetric,
-      longitudinal) and the electromagnetic (antisymmetric, transverse) sector.
-  gw.potential_delay:
-    status: postulated
-    module: modules/dynamics.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
-    note: >
-      abstains: light is given two refractive indices near a galaxy (the isotropic one of the baryons and a
-      cylindrical one that stands in for dark matter); gravitational waves are given a speed in vacuum and
-      no index.  What would decide it: a statement that the longitudinal wave is refracted by the same two
-      indices (then zero, a pass), or by the isotropic one only (then the wave arrives earlier than the
-      light by the whole delay of the cylindrical index, which this eval bounds at a few seconds).
+    note: Zero. Kept - one d'Alembert operator with the speed c for both parts of the tensor.
   orbit.anomalous_acceleration:
     status: postulated
     module: modules/dynamics.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1356-L1362
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1681-L1682
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
-    note: >
-      Zero wherever g_N > a0 = c^2/(2 pi R_h0): the text switches abruptly from Newtonian motion to the
-      plateau v^4 = a0 G M and prints no interpolating function.  Postulated, because the text calls the
-      matching a constitutive model whose derivation is open (Preprint L1717).
-  binary.orbital_decay:
-    status: postulated
-    module: modules/dynamics.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    note: >
-      abstains: radiation is named, no rate is given.  What would decide it: if the manuscripts stated that
-      the longitudinal potential obeys the retarded form of their Poisson equation (Preprint L815), box Phi =
-      4 pi G rho with the d'Alembertian of L839-L844, and that the wave carries the energy of a field whose
-      static limit gives the Newtonian attraction, then the derivation in theories/nordstrom/modules/dynamics.py
-      would apply line by line: scalar monopole-plus-quadrupole radiation, one sixth of the Einstein power for a
-      circular binary, and a failure of dynamics/binary-pulsar-orbital-decay by four orders of magnitude in
-      sigma.  The manuscripts do not state the sourced equation, so this is not implemented.
-  binary.post_keplerian:
-    status: postulated
-    module: modules/dynamics.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584
-    note: "abstains: only the field of one static body is stated; no two-body equations of motion"
-  freefall.self_gravity:
-    status: postulated
-    module: modules/dynamics.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2662
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L558
-    note: "abstains: the weak equivalence principle is asserted; nothing is said about gravitational self-energy"
-  gravity.constant_drift:
-    status: postulated
-    module: modules/dynamics.py
-    from:
+      - "F1: g - g_N = g_N/(exp(sqrt(g_N/a0)) - 1), with a0 = c^2/(2 pi R_h0)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677
-    note: "abstains: a0 is given a dependence on epoch, G is not"
-  gravity.preferred_frame:
-    status: postulated
-    module: modules/dynamics.py
-    from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L172
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
-    note: >
-      abstains: the continuum has a rest frame (a unit timelike vector field, as in Einstein-aether theory),
-      and the manuscripts do not state the gravitational field of a body moving through it
+    note: exponentially small for every planet; no cosmological-constant term
+  gw.potential_delay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "waves of the symmetric part follow the null geodesics that light follows (F2, F3)"}
+  binary.orbital_decay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "quadrupole formula of Einstein's equations; the manuscripts name radiation and give no rate"}
+  binary.post_keplerian: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
+  freefall.self_gravity: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
+  gravity.constant_drift: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "G is a constant of the medium; the manuscripts let a0, not G, depend on epoch"}
+  gravity.preferred_frame: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "the rest frame u_mu of the continuum is postulated not to enter the field equations"}

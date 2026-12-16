@@ -4,7 +4,10 @@
 # Section 3.1 and of the Lean library is theories/asymmetric-tensor-isotropic.
 # 'stated: false' marks the observables for which the manuscripts print no number and no formula: those
 # answers are consequences drawn in this repository from the printed metric.
+# Fork: unchanged except gyro.precession, whose frame-dragging case takes the Lense-Thirring rate of departure F2
+# (borrowed from status-quo).
 constants: [c]
+borrows: {status-quo: [modules/gravity.py]}
 observables:
   orbit.perihelion_advance:
     status: derived
@@ -57,6 +60,7 @@ observables:
     status: postulated
     stated: false
     module: modules/gravity.py
+    borrows: status-quo
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100
@@ -64,9 +68,9 @@ observables:
       - "parallel transport of a gyroscope axis along its geodesic: not in the manuscripts (assumption of this module)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262
     note: >
-      Geodetic case: computed from the printed metric under an assumption the manuscripts do not make.
-      Frame-dragging case: abstains; the Preprint names frame dragging as metric vorticity among its roadmap
-      items and gives no rate.
+      Geodetic case: parallel transport in the printed metric, as in the extraction (own code).  Frame-dragging case:
+      the Lense-Thirring rate of Einstein's equations (departure F2), borrowed from status-quo; the manuscripts name
+      frame dragging and give no rate.
   bh.shadow_diameter:
     status: derived
     stated: false

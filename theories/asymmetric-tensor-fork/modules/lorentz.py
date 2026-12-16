@@ -1,11 +1,11 @@
-"""What the manuscripts state about motion through the medium, free fall and gravitational waves.
+"""Motion through the medium, free fall and gravitational waves.
 
-Each function implements one statement and cites it.  Where the manuscripts are silent the
-function abstains.  Nothing here is derived beyond the cited lines.
+The four null statements are kept from the manuscripts as the extraction has them.  The polarization of
+gravitational waves is changed (departure F2), and the isotropy of the electron's inertia is added.
 """
 import math
 
-from pe_theory import observable
+from pe_theory import borrow, observable
 
 
 @observable("lorentz.light_speed_anisotropy")
@@ -67,14 +67,19 @@ def eotvos_parameter(inputs, ctx):
 
 @observable("gw.polarization_content")
 def polarization_content(inputs, ctx):
-    """"The Symmetric Wave (Longitudinal Propagation) ... the linearized gravitational wave
-    equation ... This operator drives the longitudinal geometric strain (metric compression and
-    expansion) through the continuum":
+    """CHANGED (departure F2).  The manuscripts say gravitational radiation is the compressional wave:
+    "The Symmetric Wave (Longitudinal Propagation) ... drives the longitudinal geometric strain",
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    "Longitudinal: Operates as propagating P-waves ... Dynamic fluctuations in this compressive
-    field propagate as Gravitational Radiation.  Transverse: ... S-waves (Electromagnetic Radiation)":
+    "Dynamic fluctuations in this compressive field propagate as Gravitational Radiation",
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    Gravitational waves are compressional: scalar, no tensor part, for any source."""
-    answer = {name: 0.0 for name in ctx.outputs}
-    answer["no_tensor_scalar_only"] = 1.0
-    return answer
+    That is a scalar wave, and the null-stream test excludes it.  In the fork the symmetric part obeys
+    Einstein's equations (F2): the compression alpha_s is fixed by the sources through a constraint, as the
+    Coulomb potential is in electrodynamics, and the two freely propagating modes of the symmetric part are
+    transverse and traceless, for every source.  No scalar and no vector part."""
+    return {name: 0.0 for name in ctx.outputs}
+
+
+# The electron is a vortex of the same medium (K6) and the fork quantizes it with the medium's own c (F4), so
+# its limiting speed is that of light.  The calculation of what a trapped ion would show if the two speeds
+# differed is the status quo's and is borrowed.
+borrow("status-quo", "modules/lorentz.py", only=["lorentz.electron_kinetic_anisotropy"])

@@ -1,4 +1,4 @@
-"""The static field of one body in the Asymmetric Metric-Tensor model.
+"""The static field of one body: kept from the Asymmetric Metric-Tensor model as the extraction has it.
 
 What the manuscripts state, and what this module takes from them:
 
@@ -35,12 +35,13 @@ returned for those are the exact geodesics of the printed metric, computed by
 sdk/python/pe_geodesics.py: consequences worked out in this repository, declared
 'stated: false' in the manifest.  Nothing is stated about how the axis of a
 gyroscope is transported; the geodetic answer assumes parallel transport along
-the geodesic and is declared 'postulated'.  Frame dragging is named
-(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the module abstains.
+the geodesic, which in the fork follows from F2.  Frame dragging is named
+(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the fork takes the rate
+of Einstein's equations (F2), borrowed from theories/status-quo.
 """
 from pe_geodesics import StaticMetric
 from pe_gravity import register
-from pe_theory import Abstain
+from pe_theory import borrow
 
 
 def alpha_s_squared(gm, c):
@@ -60,9 +61,9 @@ def isotropic_metric(gm, c):
     return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
 
 
-def frame_dragging(inputs, ctx):
-    raise Abstain("the manuscripts name frame dragging as 'metric vorticity' in a list of roadmap items "
-                  "(Preprint Sec. 16.1) and give no rate and no field of a rotating body")
+# Departure F2 (see modules/dynamics.py): the symmetric part obeys Einstein's equations, whose solution outside
+# one static body is the areal line element above.  Outside a slowly rotating body the same equations give the
+# Lense-Thirring field; that rate is borrowed from theories/status-quo (declared in the manifest), not derived here.
+relativity = borrow("status-quo", "modules/gravity.py", only=[])
 
-
-register(areal_metric, frame_dragging=frame_dragging)
+register(areal_metric, frame_dragging=relativity.frame_dragging)
