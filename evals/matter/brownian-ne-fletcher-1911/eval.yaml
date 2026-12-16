@@ -7,6 +7,13 @@ question: >
   as the theory of Brownian movement prescribes (the drop's friction cancels), the drop gives the product of the
   number of molecules in a gram-molecule and the elementary charge.  What is that product?
 observable: brownian.avogadro_times_charge
+counts: false
+counts_note: >
+  Shown, not summed, for three reasons given by the independent reviewer.  (1) The nine per-drop values were reduced
+  with the Einstein relation, the law under test, and the raw displacements are not in the book.  (2) The status
+  quo's answer is the input returned, and input and datum come from the same book.  (3) Its two sectors would make it
+  the board's counted cross-sector eval, which a one-number eval whose answer is its input must not be.  It is kept
+  for what it shows: a law of heat and the atom of charge meeting at 2.6 per cent in 1911.
 inputs:
   electrolysis_charge_per_equivalent_esu: quantity of electricity that liberates one gram-equivalent in electrolysis, electrostatic units (2.896e14, as printed in 1917)
 outputs:

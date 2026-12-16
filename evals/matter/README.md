@@ -82,11 +82,11 @@ Nothing below is on this machine.
   crystals, pipe-flow friction factors against Reynolds number, critical exponents of fluids. Each
   has a status-quo prediction that can fail and rivals that do.
 
-## A counted eval added in the third session
+## A historical eval added in the third session (shown, not counted)
 
 [brownian-ne-fletcher-1911](brownian-ne-fletcher-1911/README.md) (`brownian.avogadro_times_charge`, year 1911, sectors
 thermal and electromagnetism): Avogadro's number times the elementary charge from the Brownian movement of nine charged
 oil drops in air, against the value from electrolysis. It is measured data (Fletcher 1911, as tabulated by Millikan), its
 error is the standard error of the nine published values, and it was committed before any theory was run on it. It is
-counted; the statement at the top of this file about the pack as a whole was written before it existed and describes
-the other evals. One number, and the status quo's prediction is its input: see the eval's README for what the cell tests.
+shown and not counted (`counts: false`): the per-drop values were reduced with the law under test, and the status quo's
+prediction is its input. The statement at the top of this file about the pack as a whole therefore still holds.

@@ -6,6 +6,11 @@ jiggling and its drift in an electric field, Einstein's theory of the Brownian m
 Avogadro's number times the elementary charge, by a route that has nothing to do with chemistry. Measured
 (Fletcher 1911, nine drops, 1,735 displacements): 2.88e14. One number.
 
+**Shown, not counted** (`counts: false`), on the independent reviewer's judgement: the per-drop values were
+reduced with the law under test and the raw displacements are not in the book; the status quo's answer is its
+input, taken from the same book as the datum; and a one-number eval of that kind must not be the board's counted
+cross-sector eval.
+
 **Why it is here.** It needs two sectors in one calculation: the heat motion of a visible body (equipartition,
 the Einstein relation) and the force of an electric field on a counted charge. The friction of the drop cancels
 between the two. Millikan called it the demonstration "with a minimum of assumptions" that "a particle in a gas,
