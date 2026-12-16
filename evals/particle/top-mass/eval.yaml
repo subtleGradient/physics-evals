@@ -1,0 +1,45 @@
+id: particle/top-mass
+title: The mass of the top quark, without being told it
+question: >
+  What is the mass of the heaviest known elementary particle, the top quark?  A theory may use any other
+  measured constant it declares; one that takes the top mass itself as an input is refused.
+observable: particle.mass
+inputs:
+  particle: 'the PDG name of the particle, here "t"'
+outputs:
+  mass_gev:
+    unit: GeV
+    meaning: mass of the particle (for the top quark, the mass parameter of the direct measurements, read as the pole mass)
+    prior: {kind: loguniform, lo: 1.0, hi: 10000.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+forbidden_constants: [m_t]
+holdout_fraction: 0.0
+selected_for: [multiple-point-principle]   # theories whose answer here was known to the person who added the eval
+data:
+  - path: data/pdg-2025/mass_width_2025.txt
+    sha256: 24df41d7db48d8be875dbc8f69aab95fdf26a0512cd8c033cef2d73cc92c24ef
+    source: PDG 2025 mass and width table for Monte Carlo programs (https://pdg.lbl.gov)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The number is the PDG 2025 average of the direct measurements, 172.56 +- 0.31 GeV.  A top quark is never seen:
+    it decays before it forms a hadron, and its mass is obtained by fitting the distributions of its decay products
+    (jets and leptons) with templates from event generators.  What is measured is the mass parameter of those
+    generators."
+  - "Identifying that parameter with the pole mass, which is what a theory of the Yukawa coupling predicts after a
+    QCD conversion, is uncertain by an amount usually quoted as about half a GeV (recalled from memory; no source on
+    this machine).  The PDG also lists a pole mass extracted from the production cross section, less precise and
+    consistent with it.  This eval scores against the direct average with its published error and does NOT add the
+    interpretation uncertainty; a theory that predicts a pole mass should carry it in its own stated uncertainty."
+  - The pole mass of a quark is itself ambiguous at the level of the QCD scale (a few hundred MeV), because a quark
+    is not an asymptotic state.
+  - The prior (1 GeV to 10 TeV, logarithmic) is the one of the other particle-mass evals.
+  - "Who is favoured by this eval existing: it was added on 2026-12-15 so that theories which fix the top Yukawa
+    coupling by a condition at the Planck scale have a cell.  It was written by someone who knew the measured value."
+status_quo_note: >
+  In the Standard Model the top mass is a free Yukawa coupling.  The electroweak fit determines it indirectly
+  through loop corrections (176.4 +- 1.8 GeV without the direct measurements, PDG 2024, recalled from memory),
+  which is a consistency test of the model and not a prediction from first principles; it is not implemented.  The
+  status-quo theory consumes the top mass as a constant (for the W mass), so the harness refuses it here as
+  circular; the honest reading of that cell is "out of scope: fermion masses are inputs".
