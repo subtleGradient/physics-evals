@@ -12,13 +12,17 @@ summary: >
   adds a constant 2 c^2 / Theta to its acceleration (the author's account of the Pioneer anomaly); that
   is scored on the planetary ephemerides.  Everything else is out of scope.
 command: [python3, main.py]
-constants: [c]
+constants: [c, G, au]
 parameters:
   - name: Theta_m
     value: 8.8e+26
     status: measured
     source: "arXiv:1709.04918 p.4: 'the co-moving cosmic diameter (Theta), which is assumed to be 93 billion light years or Theta = 8.8 x 10^26 m'; the same value in arXiv:1908.01434 p.5, with 'an uncertainty in Theta of 9%'"
     note: "co-moving diameter of the observable universe, m.  Taken by the author from a textbook, computed there within standard cosmology; his earlier papers used 2.6e26 m (same page).  Not adjusted to galaxy data."
+  - name: star_mass_kg
+    value: 1.0e+30
+    status: postulated
+    note: "mass of each star of a wide binary, kg: 'An average solar mass in the study of Hernandez et al. (2011) is M = 1 x 10^30 kg', arXiv:1908.01434 p.5, where the authors allow 'an uncertainty in mass ranging from 0.5 M to 2 M'.  Used only for galaxies/wide-binaries, which does not give the masses."
 invokes:
   - {what: "Unruh radiation as the origin of inertia, with a Casimir-like cut-off at the cosmic horizon", share_of_cosmic_energy: null, note: "arXiv:1709.04918 p.2; Unruh radiation 'is still not experimentally measured in nature' (Renda, arXiv:1908.01589 p.1)"}
 stances:
@@ -42,6 +46,14 @@ observables:
       a constant extra pull of 2.0e-10 m/s^2 at any distance.  The 2017 paper applies Eq. (4) to stars in
       galaxies; the programme applies the same inertia to the Pioneer spacecraft (McCulloch 2007, as cited
       by Renda, arXiv:1908.01589 p.1), so the planets are a consequence drawn here and the cell is marked implied
+  binary.gravity_boost:
+    status: derived
+    module: modules/inertia.py
+    from: ["the same m_i for each star of a binary (arXiv:1908.01434 Eq. 10)", "v_rel^2 = G M / d + sqrt((G M / d)^2 + 8 G M c^2 / Theta) (Eq. 13)", "M = 1e30 kg per star (p.5)"]
+    note: >
+      the ratio to Newton's 2 G M / d at the widest separation of the sample; no external-field effect in this
+      theory.  About 8 at 30,000 au (6 to 12 for the paper's range of masses), where the two Gaia DR3 analyses
+      find 1.43 +- 0.06 and 0.99 +- 0.02
 references:
   - "M. E. McCulloch, Galaxy rotations from quantised inertia and visible matter only, arXiv:1709.04918 (~/Uploads/01b_arxiv-outsider-toes/quantized-inertia/src__1709.04918.pdf): Eqs. (1)-(8) pp.2-4, Theta p.4"
   - "M. E. McCulloch, Minimum accelerations from quantised inertia, arXiv:1004.3303 (same folder, src__1004.3303.pdf)"

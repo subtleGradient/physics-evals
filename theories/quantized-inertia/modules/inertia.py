@@ -11,9 +11,18 @@ One body around a point mass (Eq. 4 of the same paper, as printed):
 
 a constant addition to the Newtonian acceleration, independent of the distance and of the mass.
 
-Theta, the co-moving diameter of the observable universe, is the declared parameter; c is the measured
-constant.  Nothing is fitted.
+Two stars of mass M each, a distance d apart (arXiv:1908.01434, Eqs. 10-13): with the same inertia,
+
+    v_rel^2 = G M / d + sqrt((G M / d)^2 + 8 G M c^2 / Theta),
+
+against the Newtonian 2 G M / d.  The ratio is [1 + sqrt(1 + 4 (2 c^2 / Theta) / g_N)] / 2 with g_N = G M / d^2.
+The paper has no external-field effect: the field of the Galaxy does not enter.  It takes M = 1e30 kg.
+
+Theta, the co-moving diameter of the observable universe, and that stellar mass are the declared
+parameters; c, G and the astronomical unit are measured constants.  Nothing is fitted.
 """
+import math
+
 import numpy as np
 from pe_theory import observable
 
@@ -31,3 +40,10 @@ def radial_acceleration(inputs, ctx):
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
     return {"extra_acceleration_m_s2": minimum_acceleration(ctx)}
+
+
+@observable("binary.gravity_boost")
+def gravity_boost(inputs, ctx):
+    separation = inputs["separation_max_kau"] * 1.0e3 * ctx.constants["au"]
+    newtonian = ctx.constants["G"] * ctx.parameters["star_mass_kg"] / separation ** 2
+    return {"gravity_boost": 0.5 * (1.0 + math.sqrt(1.0 + 4.0 * minimum_acceleration(ctx) / newtonian))}
