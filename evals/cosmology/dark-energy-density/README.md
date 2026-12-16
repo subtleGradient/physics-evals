@@ -29,11 +29,17 @@ inside a flat Lambda-CDM fit.  A theory with no vacuum density should decline.
   `vacuum-zero-point-planck-cutoff` was built to fail here and is also named under `selected_for`.
 - The status quo is not favoured or harmed: Lambda is its input and it declines.
 
-**Overlap with other evals.**  Planck 2018 also supplies `cosmology/planck2018-acoustic-scale`
-(theta_*) and `cosmology/planck2018-primordial` (n_s, r).  This eval uses a third derived number of
-the same likelihood.  It asks a different question at a precision of orders of magnitude, and no
-theory's verdict here is correlated with its verdict there, so it is counted; the reviewer may
-disagree, in which case `counts: false` is the fix.
+**Not counted.**  `counts: false`, the reviewer's call (audit-evals-a), with which the author agrees.
+Planck 2018 already supplies two counted evals (theta_*; n_s and r).  And once H0 is handed out, the
+scored content is one number between 0 and 1, Omega_Lambda to 1-3%: simple fractions (2/3, ln 2,
+1 - 1/pi, 0.7) land within three sigma, so a pass is weak evidence.  The eval is shown as the place
+where the zero-point estimate fails by 120 decades and where printed coincidences can be checked.  It
+is not a cross-sector pass for anyone.
+
+**Two footings for the error.**  An answer that does not use the input H0 is compared at 2.7%
+(the verdict the harness prints).  An answer that is a fixed fraction of the critical density at the
+H0 handed out is really tested against Omega_Lambda = 0.6847 +- 0.0073 alone, 1.07%; the table below
+gives both.
 
 **Holdout.**  None: one number.
 
@@ -47,5 +53,14 @@ separates an order-of-magnitude prediction from an exact one.
 **Selftest.**  `./pe selftest -e cosmology/dark-energy-density` is green (noise FAIL at 3%, oracle
 perfect, mutation detected).
 
-**Results.**  Added after the red commit; see the rows' READMEs (`theories/causal-sets`,
-`theories/vacuum-zero-point-planck-cutoff`).
+**Results (run of 2026-12-15 PST; strict = the prediction taken as exact).**
+
+| row | answer as a fraction of the critical density | strict, 2.7% footing | strict, 1.07% footing | with the row's own stated spread |
+|---|---|---|---|---|
+| causal-sets | 0.225 (median of a zero-mean Gaussian of s.d. 1/3) | FAIL, 41.7 sigma | FAIL, 104 sigma | PASS, 1.1 sigma (spread 0.42 dex; vagueness 44%) |
+| superfluid-vacuum | see theories/superfluid-vacuum/README.md | | | states no spread |
+| vacuum-zero-point-planck-cutoff | 1.4e120 | FAIL, 10363 sigma (120 decades) | not applicable: does not use H0 | states no spread |
+| status-quo | declines: Lambda is an input | | | |
+
+The 1.07% column is computed by hand from the log-residual (0.483 dex for causal-sets, over
+0.00465 dex); the harness prints the 2.7% column.

@@ -6,6 +6,17 @@ question: >
   rate is given, because a theory may tie the answer to the size or age of the observable universe.  The
   density itself, and the fraction Omega_Lambda, are not given: the number has to come out of the theory.
 observable: cosmo.dark_energy_density
+counts: false
+counts_note: >
+  Shown, not counted (the reviewer's call, audit-evals-a, 2026-12-15; the author of the eval agrees).  Handing
+  out H0 turns a number of 123 digits into one number between 0 and 1: the scored content is Omega_Lambda to
+  1 to 3 per cent.  Simple expressions land inside three sigma (2/3, ln 2, 1 - 1/pi, 0.7), so the null
+  hypothesis is not a blind draw from 133 decades but a guess among a handful of fractions, and a pass is weak
+  evidence.  The target exists only inside a flat Lambda-CDM fit of the Planck 2018 likelihood, which two
+  counted evals already use (acoustic scale, primordial spectrum).  Every row that fits Omega_m is out of
+  scope; the rows that can pass are those whose authors printed the coincidence, and they are named under
+  selected_for.  Shown as the place where the zero-point estimate fails by 120 decades and where printed
+  coincidences can be checked; not summed, and not a cross-sector pass for anyone.
 inputs:
   hubble_constant_km_s_mpc: present expansion rate, km/s/Mpc
 outputs:
