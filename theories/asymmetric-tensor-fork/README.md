@@ -61,7 +61,9 @@ marked. The long answer, pack by pack and with the theorems that stand in the wa
 What was done, in order: predictions written and committed before any new eval was opened
 ([LEDGER.md](LEDGER.md)); the ledger read by an independent reviewer and amended on his findings before any run;
 code written to answer by the ledger; one change after seeing data (the background temperature), made on the
-reviewer's ruling and flagged. The record is [STRESS_TEST.md](STRESS_TEST.md).
+reviewer's ruling and flagged; five addenda to the ledger for evals that appeared during the evening, each
+written before the eval was opened (two of them after reviewers noticed that the fork was silent on tests of its
+own galaxy law). The record is [STRESS_TEST.md](STRESS_TEST.md).
 
 ### What the ledger said and what came out
 
