@@ -78,7 +78,7 @@ machine; the library versions and licences are those in the installed packages' 
 - **Lookup rows from PDG masses and NIST ionization energies** (`particle`, `mendeleev`): each would carry
   the scored numbers of an eval; `eng-xraylib` and `eng-radioactivedecay` stand for the type.
 - **eng-pythia8 on the three-jet energy sharing, the parton sums, and the R ratio below 10 GeV**: see its README.
-- **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels and on sodium's term values.**
+- **eng-qutip on the Innsbruck scan; eng-pyscf on excited levels of two-electron ions and on sodium above n = 6.**
 - **Probes.** One run with probes was made (2026-12-16 UTC, before the last three rows existed). Flags it
   raised, all expected: `lookup-like` on the four water cells of `eng-coolprop` and `eng-iapws97` (they
   ignore most inputs); `insensitive` on `eng-pyscf` (it ignores the nuclear mass and radius) and on
@@ -131,7 +131,7 @@ testable with formulas.
 - `.venv-eng/` is git-ignored and is 3.7 GB; it must exist for the rows to answer. Without it every cell
   of these rows is OUT OF SCOPE with the reason "library not installed".
 - Run time without probes: under a minute each, except `eng-pypde` (about 40 s) and `eng-pythia8`
-  (about 70 s); `eng-pyscf` about 20 s with one thread. With many threads PySCF is far slower on
+  (about 70 s); `eng-pyscf` about a minute with one thread. With many threads PySCF is far slower on
   a loaded machine; the harness sets OMP_NUM_THREADS=1, keep it.
 - `eng-camb` carries copies of the status quo's Omega_m and H0. If the status quo is refitted, copy the
   new values or the comparison stops being like for like.

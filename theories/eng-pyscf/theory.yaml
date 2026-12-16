@@ -38,5 +38,13 @@ observables:
     note: >
       Ground levels of one- and two-electron systems only.  Left out because the code does not contain them:
       nuclear motion, the Breit interaction, QED shifts, nuclear size.  No uncertainty is stated.
+  atom.valence_term_value:
+    status: postulated
+    module: modules/atoms.py
+    from: ["PySCF: Hartree-Fock for the closed-shell ion Na+ in an even-tempered basis (22s16p11d8f6g, the adapter's recipe, not fitted to data); the term value of the level (n, l) is minus the energy of the corresponding empty orbital of the ion (the valence electron in the field of the frozen core; Koopmans' theorem for attaching an electron)"]
+    note: >
+      Levels up to n = 6 only: the basis does not reach further.  Left out: core polarization and
+      correlation with the core (3.7 % of the 3s binding energy), spin-orbit splitting (both members of a
+      doublet get one value), nuclear motion.  No uncertainty is stated.
 references:
   - "Q. Sun et al., WIREs Comput. Mol. Sci. 8 (2018) e1340; J. Chem. Phys. 153 (2020) 024109 (PySCF)"

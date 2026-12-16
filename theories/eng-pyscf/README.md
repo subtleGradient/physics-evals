@@ -31,6 +31,25 @@ ratios and starting exponents are the adapter's choice and were not fitted to an
 Verdicts: **FAIL** on atomic/hydrogenlike-ionization (closeness 41 %), atomic/helium-ionization (40 %)
 and atomic/heliumlike-ionization (60 %); out of scope on atomic/heliumlike-term-values (excited levels).
 
+**Sodium's valence electron** (atomic/sodium-term-values, added later the same day): Hartree-Fock for the
+closed-shell ion Na+ in a 235-function even-tempered basis (about 35 s), and the term value of each level
+is minus the energy of the corresponding empty orbital of the ion, the electron in the field of the
+frozen core. **FAIL**, closeness 21 %: 24 of the 46 levels answered (n up to 6; the Gaussians do not reach
+further), the rest out of scope.
+
+| level | eng-pyscf, eV | measured, eV |
+|---|---|---|
+| 3s | 4.947 | 5.139 |
+| 4s, 5s, 6s | 1.908, 1.007, 0.620 | 1.948, 1.023, 0.629 |
+| 3p, 4p | 2.978, 1.369 | 3.037 and 3.035, 1.386 |
+| 3d, 4d | 1.515, 0.851 | 1.522, 0.856 |
+| 4f, 5g | 0.8502, 0.5439 | 0.8508, 0.5443 |
+
+The penetrating orbits are short by what a frozen core lacks (its polarization by the valence electron:
+3.7 % for 3s); the non-penetrating 4f and 5g are right to 7 parts in 10 000 and 8 in 10 000. The doublet
+splittings are absent (no spin-orbit term). On the same eval the status quo has closeness 46 % and
+Rydberg's 1890 formula with four fitted constants 56 %, all failing the strict test.
+
 **How to read them.** A professional electronic-structure code gets these energies right to between 1 part
 in 1800 and 1 part in 200 000, which is "chemical accuracy" and better, and is wrong by hundreds of thousands of standard
 errors, because atomic spectroscopy is that much more precise. What is missing is known, and none of it is in the code:
@@ -47,9 +66,10 @@ The status quo's own atomic cells fail for the same kind of reason at a smaller 
 finite order). Both rows say the same thing about the board: the atomic evals measure how far an
 implementation was pushed, not which theory it implements.
 
-**What it declines.** Excited levels (the 130 term values of Li+, Be2+, B3+): they need diffuse
-functions and excited roots that this recipe lacks. Fine structure and the Lamb shift: not in a spin-free
+**What it declines.** Excited levels of the two-electron ions (the 130 term values of Li+, Be2+, B3+):
+they need excited roots of a correlated calculation, which this recipe lacks. Sodium above n = 6. Fine structure and the Lamb shift: not in a spin-free
 calculation. A sandboxed theory could not do any of this at all: the Gaussian integrals are the library.
 
 **Reproduce.** `uv pip install --python .venv-eng/bin/python --only-binary :all: pyscf`, then
-`./pe run -t eng-pyscf -e 'atomic/*ionization' --no-probes --no-board` (about 20 s; the harness sets one thread).
+`./pe run -t eng-pyscf -e 'atomic/*ionization' -e 'atomic/sodium-term*' --no-probes --no-board` (about a
+minute; the harness sets one thread).
