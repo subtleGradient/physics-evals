@@ -166,3 +166,73 @@ the board, and a few hundred knob bits cannot offset that. It is not a ranking.
 (The first version of this document called the top of that column "the goldilocks
 zone". The independent review pointed out that it put a mass formula that fails
 every eval second and visible-matter Newton ninth.)
+
+## 4. The measures added in the third session, and what each cannot do
+
+The page ([index.html](../index.html)) uses these words; the manifest keys and flags keep their older names.
+
+**Known beforehand** (flag `selected`). An eval added by someone who already knew a theory's answer to it names that
+theory in `selected_for`. A firm pass there is printed apart, as "28 (+27 known beforehand)", and is kept out of the
+number, out of the chart and out of the order of the rows. A row inherits the mark when its answer is the same
+answer: borrowed, declared the same physics or law, or equal (next paragraph).
+
+**The same answer.** Two answers to one eval are the same if their chi-squared agree to one part in 10⁴, or, where
+the answers are on record (evals of up to 200 numbers), if every number of one is within a tenth of the measurement's
+error of the other. An answer shifted in a late digit is the same answer. This decides "identical to the status
+quo's", twins among rows, and the inheritance of "known beforehand". On larger evals only the chi-squared test
+applies, so a refit that moves the curve by less than the errors (`w0wa-cdm`, `chaplygin-gas` against ΛCDM) counts
+as a different answer; the page says so beside their names.
+
+**Passes of its own.** The one number printed for a row: firm passes, by the row's own code, not known beforehand and,
+for every row other than the status quo and its parts, not the same answer as the status quo's. An answer is by the
+row's own code when the cell does not declare a borrow, the trace (below) does not show most of the executed code in
+borrowed files, and the manifest does not call it another row's physics (`same_physics_as`) or law (`same_law_as`).
+For a row built here an answer equal to a published theory's is that theory's. A trace can take ownership away and
+never grants it. *Cannot do:* tell a derived constant from a typed one on a question that has no input to vary; such
+passes are counted beside the number ("K constants that nothing probes"), and the fixture `_cheat_small_integers`
+passes 23 single-number evals that way with no flag.
+
+**Description length** (kilobits). The gzip size of what runs: the row's own files and, in full, every file of
+another theory that it loads, each reduced to its executable text (Python: parsed and unparsed without docstrings and
+comments; any other file, and any file of a row that is not Python, whole), plus its parameters (text parameters as
+text), the numbers it fits at run time (10 bits each), declared choices among alternatives, opaque files whole, and
+for a `lib-*` row the whole library. A row with a build step pays for every file in its directory. `./pe skeleton`
+runs each Python row from exactly the charged text, its lenders' files reduced too, one random case per eval, and
+flags `reads-own-text` when an answer changes. The constants of nature are free. *Cannot do:* compare a compiled row
+fairly (its sources are charged whole, its product is trusted to come from them); see through arithmetic that lands
+on a number; measure an idea rather than this implementation of it in this language.
+
+**Imported** (a share). Of the code that ran for a row's passing answers on counted evals, the part that sits in
+borrowed files plus the part in its own files that ran only for answers that are not its own (a published
+calculation typed again imports as much as one borrowed). From the trace; where the trace saw none of the row's own
+answers the page falls back on the borrowed share of the description length.
+
+**Lines shared between sectors.** The share of a row's executed code that ran for passing answers *of its own* in
+two or more areas of physics (gravitation; cosmos; quantum; electromagnetism; nuclear and particle; matter and heat).
+It was meant as the mark of a unified theory. No row has it above zero. It can be forged by running formulas kept as
+data through one interpreter; the tracer labels code compiled from strings and the number is then withheld.
+
+**The trace** behind the last two is recorded by the SDK inside the theory's own process, for one question per
+eval, in a fresh process, and kept only if the traced answer equals the scored one. It is a description of the
+implementation reported by the party it describes. Rows not started as `python3 main.py` on the stock SDK loop are
+not traced; a declared borrow with no borrowed line in its trace voids the row's numbers.
+
+**Closeness, mean over sectors, and "of which its own".** A sector's closeness is the mean of its packs'; the
+headline is the mean over sectors, so each area of physics has one vote. It is generous to wrong answers and counts
+borrowed ones, so it is never printed without the part earned by the row's own answers that are not the status
+quo's and do not fail. A pack enters with three counted evals; until then it is a preview.
+
+**Unseen share.** The part of the cosmic energy budget that a theory's manifest says it needs and nobody has
+observed directly (`invokes`), or the larger share of a lender whose cosmology or galaxy cells the row shows
+(a part of the status quo excepted). **Stances** are what a theory says where no eval here decides. Neither is scored.
+
+**Ages.** Every eval carries the age of the physics its measurement first decided (`era`), not the year of the best
+data: newton (to 1800), electric (1800–1895), einstein (1895–1930), nuclear (1930–1975), modern (1975 on).
+
+**Withheld constants and circular pairs.** See the flags table (`circular-pair`): a theory that reads a measured
+constant in one module and is asked to predict it by another gets the question with the constant withheld.
+
+The scoring tests of the third session ([redteam/README.md](../redteam/README.md)) and the reviewer's rounds
+([review/REPORT-3-theories.md](../review/REPORT-3-theories.md)) list what was tried against each of these and what
+still gets through.
+
