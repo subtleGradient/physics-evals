@@ -9,6 +9,10 @@ summary: >
   excitations give a cosmological constant plus pressureless matter; its critical
   response at low stress gives galactic dynamics with no number per galaxy.
   Built here by invalidation; see README.md.
+# One medium for everything is the claim, so every eval is in scope: where the model has no
+# answer the board says "no answer", not "out of scope".  The Standard Model is not borrowed
+# to fill those cells (README, "Scope").
+scope: all
 command: [python3, main.py]
 constants: []
 parameters: []

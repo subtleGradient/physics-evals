@@ -110,6 +110,17 @@ on which the first row rests, is cited, not checked.
 - **The model says nothing yet about charge, spin, the particle spectrum or
   nuclei.** It abstains on those evals. The abstentions are the to-do list.
 
+## Scope
+
+The claim is one medium for everything, so the manifest declares `scope: all` and every eval
+the model cannot answer is shown as **no answer**, not as out of scope. The atomic, nuclear
+and particle packs are almost all "no answer": the model has the Bohr–Schrödinger hydrogen
+levels (a fail at the precision of the data) and nothing else in the quantum sector. It would
+be easy to borrow the Standard Model's modules as "the excitation spectrum of the medium" and
+turn twenty cells blue-grey at no cost in ideas; that is not done, because a borrowed cell
+shows consistency with the lender and nothing about this model. What a unified theory would
+have to answer on its own is listed in `docs/DATA_WANTED.md`, section 1.
+
 ## Known failures and gaps
 
 From the scoreboard ([../../scoreboard/SCOREBOARD.md](../../scoreboard/SCOREBOARD.md)) and

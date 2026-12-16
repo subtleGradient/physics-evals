@@ -7,6 +7,9 @@ summary: >
   particles, and the standard phenomenological models where first-principles
   calculation is not practical (dark halos, nuclear mass formulae).  Every fitted
   number is declared, including those the consensus tends not to count.
+# General relativity, LambdaCDM and the Standard Model together claim every pack; an eval they
+# cannot answer (the Higgs mass, the fine-structure constant) is "no answer", not out of scope.
+scope: all
 command: [python3, main.py]
 constants: []
 parameters: []
