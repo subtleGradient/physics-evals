@@ -94,3 +94,31 @@ before they are relied on.
 - T. Damour and A. M. Polyakov, Nucl. Phys. B 423, 532 (1994).
 - G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, arXiv:1806.08362.
 - A. Strominger and C. Vafa, Phys. Lett. B 379, 99 (1996).
+
+## Stances, what the theory invokes, and its sharp statements (version 0.3)
+
+`theory.yaml` now carries `invokes` and `stances`, each with a page of a paper in
+`~/Uploads/04b_arxiv-quantum-gravity-programs/string-m-theory/`.
+
+Sharp statements of the theory and whether anything here can score them:
+
+| statement | source | scored? |
+|---|---|---|
+| space-time has ten dimensions (eleven at strong coupling) | hep-th/9503124, abstract | no eval; a stance. Short-range tests of the inverse-square law constrain only large extra dimensions |
+| every particle has a superpartner | hep-th/9503124 (superstrings throughout) | no: the mass scale is not predicted. In `invokes` |
+| a positive cosmological constant is not allowed: the slope of the potential is at least c times the potential, c of order one | arXiv:1806.08362, Eq. (1.1) | not as printed: c is not fixed. The paper notes that data require c below about 0.6 (p.3), while the values from its string constructions are all above the square root of 2 (p.9) and do not accelerate at all |
+
+The critics in the same folder say the third column is the whole story: "String theory not only makes no
+predictions about physical phenomena at experimentally accessible energies, it makes no predictions whatsoever"
+(Woit, physics/0102051, p.2). On this board that is what the row shows: every answered cell is borrowed.
+
+**Quantum pack.** The foundations evals (Bell, GHZ, Leggett, delayed choice) are now answered by quantum
+mechanics' module, borrowed from `status-quo` and flagged, on the same rule that gave the row general
+relativity's cells: string theory is a quantum theory and does not modify quantum mechanics. Nothing there is a
+prediction of string theory.
+
+## Changelog
+
+- 0.3 (2026-12-15): `invokes` and `stances` with page citations from the upload folder; the swampland citation
+  is no longer from memory; the foundations evals of the quantum pack borrowed from `status-quo`
+  (`modules/quantum_foundations.py`) and flagged.

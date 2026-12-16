@@ -34,6 +34,13 @@ scale gives a density some 120 orders of magnitude too large (the source paper s
 orders of magnitude", p. 1) is not a row. No programme on the board stands behind it as a prediction, and a row
 built only to fail would be a straw man. The status quo is out of scope: Λ is a fitted parameter of ΛCDM.
 
+**A printed value that is not a row's answer.** A collaborator's manuscript (asymmetric-tensor; Cheat Sheet lines
+4515-4530, Preprint line 687, as reported by the reviewer) prints Λ = 2/R_h0², which is Ω_Λ = 2/3. On this target
+that is 2.6% low: 0.99 sigma with the eval's error (2.7%, which includes the error of H₀), and 2.5 sigma against
+the Planck error of Ω_Λ alone (0.6667 against 0.6847 ± 0.0073). His row is frozen and does not answer evals added
+after the first session, and the fork abstains here because its distance law has no cosmological term. This is not
+counted and is not a pass of any row.
+
 **Who is favoured by this eval existing.** The causal-set programme. Nobody else on the board answers, unless a
 row derives the density from the expansion rate.
 

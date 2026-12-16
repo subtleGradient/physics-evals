@@ -1,5 +1,5 @@
 name: string-theory
-version: "0.2"
+version: "0.3"
 kind: alternative
 summary: >
   String theory (the critical superstring and its compactifications), scored on what it predicts for the
@@ -14,6 +14,19 @@ summary: >
 command: [python3, main.py]
 constants: [c]
 parameters: []
+invokes:
+  - {what: "six more dimensions of space than are seen (ten space-time dimensions; eleven in the strong-coupling limit), hidden by compactification", share_of_cosmic_energy: null, note: "hep-th/9503124 p.1 (abstract): 'eleven-dimensional supergravity arises as a low energy limit of the ten-dimensional Type IIA superstring'; not observed"}
+  - {what: "supersymmetry: a partner for every known particle, at a mass the theory does not fix", share_of_cosmic_energy: null, note: "hep-th/9503124 p.1-2: the theories studied are superstrings, with supergravities as their low-energy limits; no partner has been observed"}
+  - {what: "moduli (the dilaton among them) heavy enough to mediate no long-range force", share_of_cosmic_energy: null, note: "an assumption of this row's borrowed free-fall answer, see README; Damour and Polyakov 1994, from memory, unchecked"}
+  - {what: "a dark energy that is not a cosmological constant, if the de Sitter conjecture holds", share_of_cosmic_energy: 0.68, note: "arXiv:1806.08362 Eq. (1.1), p.2: |grad V| >= c V 'forbids dS vacua'; the share is the observed dark energy (Planck 2018, data/qg-programmes/dark_energy_density.yaml).  This row's cosmology cells are nevertheless Lambda-CDM's, borrowed: the conjecture does not fix c."}
+stances:
+  spacetime_dimensions: {value: "10 (11 at strong coupling), of which 6 (7) are compact", because: "hep-th/9503124 p.1 (abstract)"}
+  quantum_gravity: {value: addressed, because: "hep-th/9503124 p.1-2: supergravity, hence gravity, is the low-energy limit of every string theory studied; physics/0102051 p.1 objects that what exists is 'a divergent series that is conjectured to be an asymptotic perturbation series for some as yet undefined non-perturbative string theory'"}
+  entanglement: {value: real-nonlocal-correlations, because: "quantum mechanics is not modified; the folder's papers do not discuss Bell tests, and the quantum-pack cells of this row are quantum mechanics', borrowed"}
+  faster_than_light_signals: {value: forbidden, because: "exact Lorentz invariance of the vacuum is this row's statement 2 (README); the folder's papers do not discuss it"}
+  singularities: {value: not-addressed, because: "not discussed in the four papers of the folder"}
+  dark_matter: {value: not-addressed, because: "not discussed in the four papers of the folder; depends on the vacuum"}
+  determinism: {value: stochastic, because: "quantum mechanics is not modified (as for entanglement)"}
 observables:
   particle.mass:
     status: derived
@@ -27,4 +40,7 @@ references:
   - "J. Polchinski, String Theory, vols. 1-2 (Cambridge, 1998): the massless spin-2 state and the low-energy effective action (vol. 1, Sect. 3.7; cited from memory, not on this machine)"
   - "C. G. Callan, D. Friedan, E. J. Martinec and M. J. Perry, Nucl. Phys. B 262, 593 (1985): Einstein's equations from the vanishing of the sigma-model beta functions (from memory)"
   - "T. Damour and A. M. Polyakov, Nucl. Phys. B 423, 532 (1994): a massless dilaton would violate the universality of free fall (from memory)"
-  - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, arXiv:1806.08362: the de Sitter swampland conjecture (from memory)"
+  - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, arXiv:1806.08362: the de Sitter swampland conjecture (see the entry with pages below)"
+  - "E. Witten, String theory dynamics in various dimensions, hep-th/9503124 (~/Uploads/04b_arxiv-quantum-gravity-programs/string-m-theory/src__hep-th_9503124.pdf): ten and eleven dimensions, p.1-3"
+  - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, De Sitter space and the swampland, arXiv:1806.08362 (same folder, src__1806.08362.pdf): the conjecture Eq. (1.1) p.2; w = -1 + lambda^2/3, Eq. (1.3) p.3; 'based on current experimental data c <~ 0.6', p.3 (replaces the from-memory citation above)"
+  - "P. Woit, String theory: an evaluation, physics/0102051 (same folder): 'it makes no predictions whatsoever', p.2; L. Smolin, How far are we from the quantum theory of gravity?, hep-th/0303185 (same folder): an assessment of open conjectures"

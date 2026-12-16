@@ -26,8 +26,8 @@ sys.path.insert(0, str(ROOT))
 from harness import theory as theory_module  # noqa: E402
 
 THEORY = "string-theory"
-LENT = ["modules/lorentz.py", "modules/gravity.py", "modules/dynamics.py", "modules/cosmology.py"]
-FRAGMENTS = ["_shared", "lorentz", "gravity", "dynamics", "cosmology"]      # whose constants and parameters are copied
+LENT = ["modules/lorentz.py", "modules/gravity.py", "modules/dynamics.py", "modules/cosmology.py", "modules/quantum_foundations.py"]
+FRAGMENTS = ["_shared", "lorentz", "gravity", "dynamics", "cosmology", "quantum_foundations"]      # whose constants and parameters are copied
 OWN = {}          # declared in theory.yaml with this theory's own statement
 
 

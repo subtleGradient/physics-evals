@@ -101,3 +101,40 @@ Cited from memory; none is on this machine.
 - D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536.
 - N. Gray, D. J. Broadhurst, W. Grafe and K. Schilcher, Z. Phys. C 48, 673 (1990).
 - K. G. Chetyrkin and M. Steinhauser, Nucl. Phys. B 573, 617 (2000); K. Melnikov and T. van Ritbergen, Phys. Lett. B 482, 99 (2000).
+
+## The printed prediction, now with its page (version 0.3)
+
+The source paper is now on this machine
+(`~/Uploads/04a_arxiv-quantum-gravity-programs/asymptotic-safety/src__0912.0208.pdf`). It prints, in 2009, three
+years before the discovery: "mH = mmin = 126 GeV, with only a few GeV uncertainty" (abstract), and as a formula
+(Eq. 12, p.4)
+
+    m_min = [126.3 + (m_t - 171.2)/2.1 x 4.1 - (alpha_s - 0.1176)/0.002 x 1.5] GeV,   theoretical uncertainty +-2.2 GeV.
+
+With today's inputs (m_t = 172.56 GeV, alpha_s = 0.1180) the formula gives 128.7 +- 2.2 GeV: 1.6 of its own standard
+deviations above the measured 125.20 GeV. The row's own two-loop calculation gives 128.1 +- 6.5 GeV
+(`modules/higgs.py`, unchanged). The two agree to 0.6 GeV; the row keeps its own number and its own, wider
+uncertainty, because that is what was computed here. **It was a prediction**, unlike the 2012 revision of the
+noncommutative-geometry scheme; and it moved with the top mass: at the 171.2 GeV of 2009 it read 126.3 GeV.
+
+The strong coupling parameter `alpha_s_mz` is no longer from memory: 0.1180 +- 0.0009 is the PDG 2025 average typed
+with its page in `data/pdg-rpp-typed/gauge_couplings_mz.yaml`. The two-loop beta functions and the three-loop
+pole-mass coefficient in `modules/higgs.py` are still from memory and unchecked: none of the folder's papers
+prints them.
+
+`theory.yaml` now carries `invokes` and `stances` with pages. Sharp statements and whether they are scored:
+
+| statement | source | scored? |
+|---|---|---|
+| the Higgs mass is the lowest value for which the quartic coupling stays non-negative up to the Planck scale: 126 GeV | arXiv:0912.0208 p.1 and Eq. (12) | yes, `particle/higgs-mass` |
+| gravity has an ultraviolet fixed point with a finite number of relevant directions | hep-th/9605030; arXiv:1810.07615 | no eval; and the critique arXiv:1911.02967 argues that the running of G and Lambda on which it rests "are not realized in the real world" (abstract) |
+
+**Quantum pack.** The foundations evals (Bell, GHZ, Leggett, delayed choice) are now answered by quantum
+mechanics' module, borrowed from `status-quo` and flagged, on the same rule that gave the row general
+relativity's cells. Nothing there is a prediction of asymptotic safety.
+
+## Changelog
+
+- 0.3 (2026-12-15): the source paper's printed prediction and formula cited by page; `alpha_s_mz` tied to the typed
+  PDG value; `invokes` and `stances` with page citations; the foundations evals of the quantum pack borrowed
+  from `status-quo` (`modules/quantum_foundations.py`) and flagged.

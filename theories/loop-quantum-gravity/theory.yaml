@@ -1,5 +1,5 @@
 name: loop-quantum-gravity
-version: "0.2"
+version: "0.3"
 kind: alternative
 summary: >
   Loop quantum gravity, scored on what it predicts for the evals of this repository.  It is a
@@ -14,9 +14,23 @@ summary: >
 command: [python3, main.py]
 constants: [c]
 parameters: []
+invokes:
+  - {what: "quanta of space: discrete spectra of area and volume, with a smallest non-zero area", share_of_cosmic_energy: null, note: "arXiv:1012.4707 p.2 ('quanta of space') and p.4 ('the area eigenvalues present a gap between zero and the lowest non-vanishing eigenvalue'); not observed"}
+  - {what: "the Barbero-Immirzi parameter, a free dimensionless constant of the quantum theory", share_of_cosmic_energy: null, note: "arXiv:1012.4707 p.2: 'a dimensionless parameter that characterizes the quantum theory'; p.13"}
+stances:
+  quantum_gravity: {value: addressed, because: "arXiv:1012.4707 p.2: 'The conjecture is that this mathematics describes the quantum properties of spacetime, reduces to the Einstein equation in the classical limit, and has no ultraviolet divergences'"}
+  singularities: {value: resolved, because: "arXiv:1012.4707 p.15: in loop quantum cosmology 'quantum effects resolve the initial singularity'; arXiv:1108.0893 p.32: 'the big-bang singularity is replaced by a quantum bounce' at a density of about 0.41 Planck densities.  A result of symmetry-reduced models, not of the full theory"}
+  spacetime_dimensions: {value: 4, because: "a quantization of general relativity in four space-time dimensions with no additional structure (arXiv:1012.4707 p.2-3: states of three-dimensional quantum geometry and their transition amplitudes)"}
+  faster_than_light_signals: {value: not-addressed, because: "arXiv:1012.4707 p.2 says of the theory 'It is Lorentz invariant'; signalling is not discussed"}
+  entanglement: {value: real-nonlocal-correlations, because: "quantum mechanics is not modified; the folder's papers do not discuss Bell tests, and the quantum-pack cells of this row are quantum mechanics', borrowed"}
+  determinism: {value: stochastic, because: "quantum mechanics is not modified (as for entanglement)"}
+  dark_matter: {value: not-addressed, because: "matter is an input: the theory 'can be coupled to fermions and Yang-Mills fields' (arXiv:1012.4707 p.2)"}
 observables: {}
 references:
   - "C. Rovelli, Quantum Gravity (Cambridge, 2004); T. Thiemann, Modern Canonical Quantum General Relativity (Cambridge, 2007) (cited from memory, not on this machine)"
   - "C. Rovelli and L. Smolin, Nucl. Phys. B 442, 593 (1995): discrete spectra of area and volume (from memory)"
   - "R. Gambini and J. Pullin, Phys. Rev. D 59, 124021 (1999), arXiv:gr-qc/9809038: nonstandard optics from quantum space-time (from memory)"
   - "C. Rovelli and S. Speziale, Phys. Rev. D 67, 064019 (2003), arXiv:gr-qc/0205108: a discrete area spectrum does not by itself break Lorentz invariance (from memory)"
+  - "C. Rovelli, Loop quantum gravity: the first twenty five years, arXiv:1012.4707 (~/Uploads/04a_arxiv-quantum-gravity-programs/lqg-lqc/rev__1012.4707.pdf): the conjecture and Lorentz invariance p.2; area gap p.4; classical limit still a conjecture p.18; singularity resolution p.15"
+  - "A. Ashtekar and P. Singh, Loop quantum cosmology: a status report, arXiv:1108.0893 (same folder): the bounce at rho ~ 0.41 rho_Planck p.32, Eq. (3.26) p.40"
+  - "H. Nicolai, K. Peeters and M. Zamaklar, Loop quantum gravity: an outside view, hep-th/0501114 (same folder): ambiguities of the Hamiltonian constraint p.1 and p.4-5; the semi-classical limit and 'how to properly derive the classical Einstein equations' open, p.4"
