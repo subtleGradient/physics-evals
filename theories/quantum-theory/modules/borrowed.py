@@ -3,3 +3,4 @@ from pe_theory import borrow
 
 borrow("status-quo", "modules/quantum_foundations.py")
 borrow("status-quo", "modules/collapse_radiation.py")
+borrow("status-quo", "modules/photon_counting.py")

@@ -178,6 +178,8 @@ REASONS = {
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'matterwave.newton_constant':
         'out of scope: the phase of a matter wave in a given potential is in scope, but the potential of a source mass is gravity, which this row does not contain. The status quo answers with both',
+    'muonic_atom.lamb_shift':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'neutrino.oscillation_parameters':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'nn.np_total_cross_section':

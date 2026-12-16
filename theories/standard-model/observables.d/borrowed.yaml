@@ -35,10 +35,12 @@ borrows:
   - modules/lorentz.py
   - modules/muon.py
   - modules/muon_pairs.py
+  - modules/muonic_lamb_shift.py
   - modules/neutrino.py
   - modules/optics.py
   - modules/particle.py
   - modules/parton_sums.py
+  - modules/photon_counting.py
   - modules/photon_cross_sections.py
   - modules/proton_decay.py
   - modules/qcd_jets.py
@@ -172,6 +174,59 @@ parameters:
   value: 40
   status: postulated
   note: copied from theories/status-quo (observables.d/glueballs.yaml). its quoted uncertainty
+- name: muonic_p_e_qed_milli_ev
+  value: 206.0344
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). radius-independent QED part of the muonic-hydrogen
+    Lamb shift, 206.0344(3) meV; a result of bound-state QED by others (Pachucki et al. 2024) not recomputed here; CODATA
+    2022 (arXiv:2409.03787), Table XV, row p, PDF p. 21 (data/muonic-atoms-typed/lamb_shifts_and_radii.yaml)
+- name: muonic_p_e_qed_error_milli_ev
+  value: 0.0003
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_p_c_milli_ev_per_fm2
+  value: -5.2259
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). coefficient of r_p^2, meV/fm^2; same table
+    and row
+- name: muonic_p_e_ns_milli_ev
+  value: 0.0289
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). nuclear-structure (two-photon exchange)
+    part, 0.0289(25) meV; same table and row; rests on measured proton structure functions, a calculation by others
+- name: muonic_p_e_ns_error_milli_ev
+  value: 0.0025
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_d_e_qed_milli_ev
+  value: 228.744
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). the same for muonic deuterium, 228.7440(3)
+    meV; Table XV, row d
+- name: muonic_d_e_qed_error_milli_ev
+  value: 0.0003
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_d_c_milli_ev_per_fm2
+  value: -6.1074
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). coefficient of r_d^2, meV/fm^2; Table XV,
+    row d
+- name: muonic_d_e_ns_milli_ev
+  value: 1.7503
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). nuclear-structure part for the deuteron
+    (mostly its polarizability), 1.7503(200) meV; Table XV, row d
+- name: muonic_d_e_ns_error_milli_ev
+  value: 0.02
+  status: postulated
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). its quoted uncertainty
+- name: muonic_reference_deuteron_mass_u
+  value: 2.013553212544
+  status: measured
+  note: copied from theories/status-quo (observables.d/muonic_lamb_shift.yaml). deuteron mass in u, CODATA 2022 (data/codata-2022/codata_allascii.txt,
+    line 'deuteron mass in u'); the mass at which the quoted deuterium coefficients hold; the harness hands out no deuteron
+    mass
 observables:
   atom.level_energy:
     status: derived
@@ -708,6 +763,29 @@ observables:
       The answer makes no allowance for the cosmic rays and the bremsstrahlung that the experiment''s background simulation
       leaves out, so it sits 2.1 sigma below the target (576 - 506 counts); see the eval''s theory_laden. A constant zero:
       the cheap pass of a null.'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'an ideal source and ideal optics: exactly one photon per pulse, successive photons identical, 50:50
+      splitters, no background and no dark counts.  What a real quantum dot adds (a second excitation within a pulse, photons
+      that are not identical) is not modelled, and no error is stated
+
+      '
+    from:
+    - Q1
+    - Q2
+    - 'F1: each pulse is one mode of the field (a harmonic oscillator); photons are identical bosons, so several pulses
+      live on the Fock space of the modes'
+    - 'F2: linear optics is a unitary on the modes'
+    - 'F3: a detector absorbs one quantum from the mode that reaches it; the joint probability is the norm of d_B d_A |psi>
+      (Glauber''s photodetection formula, adopted as the detector model, not derived here)'
+    - 'the source emits exactly one photon per pulse (an input: ''single-emitter-pulsed'')'
+    note: 'borrowed unchanged from theories/status-quo (modules/photon_counting.py): eight pulse modes, the lowering operators
+      as 256 x 256 matrices, the detector modes built from F2 and applied to |1,1,...,1>. Behind one beam splitter the zero-delay
+      coincidence is a a |1> = 0. In the interferometer with one period of delay the two ways of getting one photon into
+      each output cancel for identical photons (ratio 0), do not cancel for orthogonal ones (1/2), and the peaks at one
+      period are 3/4. Laser pulses of random phase: 1 behind a beam splitter, 1/2 at zero delay in the interferometer.'
   constants.alpha_drift:
     status: postulated
     module: modules/borrowed.py
@@ -812,3 +890,16 @@ observables:
       the long-wavelength table given in the question'
     note: 'borrowed unchanged from theories/status-quo (modules/optics.py): a continuation of the given table by resonance
       terms; expected to fall short of the data''s precision near the first line'
+  muonic_atom.lamb_shift:
+    status: lookup
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'bound-state QED of muonic atoms as summarised by CODATA 2022, Table XV (Pachucki, Lensky, Hagelstein, Li Muli, Bacca
+      and Pohl 2024): quoted'
+    - 'lepton universality: the muon sees the charge radius that electrons measure'
+    note: 'borrowed unchanged from theories/status-quo (modules/muonic_lamb_shift.py): E(2P1/2) - E(2S1/2) = E_QED + C r^2
+      + E_NS with the printed coefficients; the only input that matters is the radius. Not a calculation of bound-state
+      QED made here. The stated uncertainty, hypot(0.0003, 0.0025) meV for the proton, is the printed theory uncertainty.
+      The one-loop vacuum polarization is recomputed (205.007 meV) and used only for the response to masses away from the
+      reference ones.'

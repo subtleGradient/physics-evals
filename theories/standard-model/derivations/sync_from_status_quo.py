@@ -216,7 +216,7 @@ CUT = {
             sq("gamma_rays"), sq("photon_cross_sections"), sq("tabletop"), sq("history_em"),
             sq("lorentz", only=SR, constants=["c"]),
             # a quantum field theory is a quantum theory: the Bell tests, and unitary evolution with no collapse term
-            sq("quantum_foundations"), sq("collapse_radiation"),
+            sq("quantum_foundations"), sq("collapse_radiation"), sq("photon_counting"),
             # the couplings of the Lagrangian are constants: no drift of alpha (a postulate here too, not a calculation)
             sq("constants_drift"),
             # matter is neutral: the hypercharges of one generation are fixed by the cancellation of the gauge anomalies,
@@ -239,6 +239,11 @@ CUT = {
             # the densities are inputs, so no statistical mechanics is needed.  Assignment by the module's author
             # (pk-optics2); docs/session3/fixer-2.md.
             sq("optics"),
+            # the Lamb shift of muonic hydrogen and deuterium: bound-state quantum electrodynamics with the charge radius
+            # that electrons measure (lepton universality).  The status quo's answer is a LOOKUP of three published
+            # coefficients (status word 'lookup', parameters 'postulated'); the part inherits those words.  Assignment by
+            # the module's author (pk-proton).
+            sq("muonic_lamb_shift"),
         ],
         "reasons": {
             "gravity": NO_GRAVITY,
@@ -287,7 +292,13 @@ CUT = {
         "is": "the general framework alone: states, the Born rule, tensor products; no Hamiltonian of any particular system",
         "take": [sq("quantum_foundations"),
                  # unitary evolution is the only dynamics: matter at rest in its ground state emits nothing
-                 sq("collapse_radiation")],
+                 sq("collapse_radiation"),
+                 # coincidences of single photons at a beam splitter: the Born probability that two detectors each absorb a
+                 # quantum, for a stated state of the field and a unitary on its modes; no Hamiltonian of any system.
+                 # Beyond states, Born rule and tensor products it uses the symmetric tensor product of identical bosons
+                 # and Glauber's rule for an absorbing detector (adopted, declared in the lender's fragment): counted here
+                 # as framework, like the beam splitter of the delayed-choice answer.  Doubt in docs/session3/fixer-2.md.
+                 sq("photon_counting")],
         "reasons": dict(
             {pack: KINEMATICS.format(what="it contains no gravity and no spacetime dynamics")
              for pack in ("gravity", "dynamics", "lorentz", "cosmology", "galaxies", "mechanics")},
@@ -330,6 +341,9 @@ CUT = {
             "matter.net_charge": MAXWELL + "takes the charge of every particle as an input; nothing in it relates the proton's "
                                  "charge to the electron's (row standard-model answers)",
             "gas.sound_speed": MAXWELL_NO_MATTER,
+            "photon.pulsed_coincidence_ratio": MAXWELL + "has no single quanta and no rule for a detector's clicks; a classical "
+                                               "wave with detectors that fire in proportion to the intensity is the row "
+                                               "semiclassical-radiation (fails)",
             "photon.delayed_choice_interferometer": MAXWELL + "has no single quanta and no rule for a detector's clicks; a classical "
                                                     "wave with detectors that fire in proportion to the intensity is the row "
                                                     "semiclassical-radiation (fails)",
