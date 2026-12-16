@@ -52,6 +52,15 @@ the median over galaxies of χ²/n, the statistic of the rotation-curve evals (P
 | nuclear/* | abstain (the manuscripts print per-nuclide outputs, no formula) | out of scope | – | – | – |
 | dynamics/binary-pulsar-orbital-decay, double-pulsar-post-keplerian, g-dot, llr-nordtvedt, preferred-frame-gravity; lorentz/electron-isotropy | abstain (no two-body equations, no G-dot, no moving-body field, no moving-atom levels in the manuscripts) | unchanged: abstain, in scope (counts against coverage) | nothing; a reading would need equations the manuscripts do not give | – | – |
 
+## What the numbers are made of
+
+Of the original's eight cells worse than the status quo, the fork repairs four by borrowing the
+status quo (three cosmology cells and the gyroscope), two by declaring the particle cells out of
+scope, one by the polarization reading and one by its own galaxy law (marginally). Of its six new
+firm passes only the weak-lensing cell is the fork's own. The second reviewer (review/REPORT-2.md)
+holds that the borrowed ΛCDM, the standard ν and the reversed polarization reading together change
+what the model is; the table above gives the other view, line by line.
+
 ## What a fork cannot fix
 
 - The **rotation-curve pass is marginal** exactly as mond's is (median 1.85 against an edge of 2, holdout

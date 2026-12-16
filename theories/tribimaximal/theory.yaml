@@ -12,7 +12,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 # Scope, as the theory's authors stated it: a pattern for the neutrino mixing matrix, nothing else.
-scope: [particle/neutrino-oscillation]
+scope: [particle/neutrino-mixing-angles]
 observables:
   neutrino.oscillation_parameters:
     status: postulated

@@ -1,0 +1,52 @@
+id: particle/neutrino-mixing-angles
+title: "Neutrino mixing angles, the pattern of the mixing matrix (NuFIT 6.0)"
+question: >
+  How large are the three mixing angles of the neutrino mixing matrix?  A flavour model predicts
+  them with no parameter; the status quo fits them.
+observable: neutrino.oscillation_parameters
+inputs:
+  ordering: 'the mass ordering the fit assumes, here "normal"'
+outputs:
+  sin2_theta12:
+    unit: "1"
+    meaning: sin^2 of the solar mixing angle
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta23:
+    unit: "1"
+    meaning: sin^2 of the atmospheric mixing angle (the octant is not determined; see the scoring note)
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+  sin2_theta13:
+    unit: "1"
+    meaning: sin^2 of the reactor mixing angle
+    prior: {kind: uniform, lo: 0.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Three numbers from one global fit, treated as independent (the paper's correlations are not on
+    this machine).  sin^2 theta12 and sin^2 theta13: the asymmetric 1-sigma errors at their larger side, which
+    reproduce the printed 3-sigma ranges to 0.002.  sin^2 theta23: the fit is bimodal across the two
+    octants and the printed 3-sigma range (0.435 to 0.585) is seven times the upper 1-sigma error, so the
+    error used is a third of that range, 0.038, and the octant is left undetermined (a prediction of
+    0.561, the other variant's best fit, is then at 2.4 sigma, not 5.4).  Uniform priors on [0, 1].
+holdout_fraction: 0.0
+data:
+  - path: data/nufit-6.0/table1.yaml
+    sha256: 48e0110e074cf3d5e595ebe232f531bfa5e34fe0fb63306e36839b6ac1f68ef1
+    source: "typed from arXiv:2410.05380, Table 1, printed p.6 (PDF p.8): IC24 with SK atmospheric data, normal ordering, best fit; checked by data/nufit-6.0/check.py and by a second context (review/REPORT-2.md)"
+    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, NuFit-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380"
+theory_laden:
+  - "The numbers are the parameters of the three-flavour oscillation formula fitted to solar, atmospheric,
+    reactor and accelerator data at once.  They exist as numbers only inside that framework: a theory in
+    which flavour change is not oscillation (decoherence, decay, non-standard interactions) has to say
+    what its own parameters would be for the same experiments."
+  - "The normal ordering and the 'IC24 with SK atmospheric' variant are the paper's best fit; in that variant
+    the inverted ordering is disfavoured by delta chi^2 = 6.1.  In the other variant (IC19 without SK
+    atmospheric) the inverted ordering is the best fit and the normal one sits at delta chi^2 = 0.6.  The
+    choice moves sin^2 theta23 from 0.470 to 0.550 between orderings."
+  - "delta_CP is not asked: its 3-sigma range covers two thirds of the circle."
+status_quo_note: >
+  The status quo carries the three angles as fitted parameters of the mixing matrix, so its answer is a
+  restatement, flagged as such and not counted as a pass.  A flavour model (tribimaximal mixing,
+  theories/tribimaximal) predicts the angles with no parameter; it was within the errors on two of them
+  for a decade and failed on theta13 when Daya Bay and RENO measured it in 2012.

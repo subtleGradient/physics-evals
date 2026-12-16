@@ -11387,7 +11387,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "_halofit::particle/neutrino-oscillation": {
+  "_halofit::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "_halofit::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -14338,19 +14350,35 @@
    "verdict": "FAIL",
    "versus_reference": "worse"
   },
-  "_noise::particle/neutrino-oscillation": {
-   "chi2_per_dof": 309151.1939407726,
-   "closeness": -0.07122090158326605,
+  "_noise::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": 24099.11678396906,
+   "closeness": 0.05013895590609494,
    "flags": [
     "nondeterministic"
    ],
    "holdout": null,
    "marginal": null,
-   "n": 5,
+   "n": 2,
    "probes": {
     "deterministic": false
    },
-   "sigma": 1243.2623065424689,
+   "sigma": 219.51537335844282,
+   "verdict": "FAIL",
+   "versus_reference": "worse"
+  },
+  "_noise::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 644633.7744712821,
+   "closeness": -0.19578615893987847,
+   "flags": [
+    "nondeterministic"
+   ],
+   "holdout": null,
+   "marginal": null,
+   "n": 3,
+   "probes": {
+    "deterministic": false
+   },
+   "sigma": 1390.63739822031,
    "verdict": "FAIL",
    "versus_reference": "worse"
   },
@@ -17358,17 +17386,37 @@
    "verdict": "PASS",
    "versus_reference": "same"
   },
-  "_oracle::particle/neutrino-oscillation": {
+  "_oracle::particle/neutrino-mass-splittings": {
    "chi2_per_dof": 0.0,
    "closeness": 1.0,
    "flags": [],
    "holdout": null,
    "marginal": null,
-   "n": 5,
+   "n": 2,
    "probes": {
     "deterministic": true,
     "stripped_source": {
-     "cases": 2,
+     "cases": 1,
+     "changed": false,
+     "files_stripped": 1,
+     "max_relative_change": 0.0
+    }
+   },
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "versus_reference": "identical"
+  },
+  "_oracle::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 0.0,
+   "closeness": 1.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 3,
+   "probes": {
+    "deterministic": true,
+    "stripped_source": {
+     "cases": 1,
      "changed": false,
      "files_stripped": 1,
      "max_relative_change": 0.0
@@ -18708,7 +18756,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "_spline::particle/neutrino-oscillation": {
+  "_spline::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "_spline::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -21147,7 +21207,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "asymmetric-tensor-fork::particle/neutrino-oscillation": {
+  "asymmetric-tensor-fork::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "asymmetric-tensor-fork::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -22537,7 +22609,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "asymmetric-tensor-isotropic::particle/neutrino-oscillation": {
+  "asymmetric-tensor-isotropic::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "asymmetric-tensor-isotropic::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -23760,7 +23844,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "asymmetric-tensor-tables::particle/neutrino-oscillation": {
+  "asymmetric-tensor-tables::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "asymmetric-tensor-tables::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -26245,7 +26341,19 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "asymmetric-tensor::particle/neutrino-oscillation": {
+  "asymmetric-tensor::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "asymmetric-tensor::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -27510,7 +27618,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "bohr-lean::particle/neutrino-oscillation": {
+  "bohr-lean::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "bohr-lean::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -28842,7 +28962,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "bohr::particle/neutrino-oscillation": {
+  "bohr::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "bohr::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -30440,7 +30572,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "brans-dicke::particle/neutrino-oscillation": {
+  "brans-dicke::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "brans-dicke::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -31957,7 +32101,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "chaplygin-gas::particle/neutrino-oscillation": {
+  "chaplygin-gas::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "chaplygin-gas::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -34267,7 +34423,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "conformal-gravity::particle/neutrino-oscillation": {
+  "conformal-gravity::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "conformal-gravity::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -35429,7 +35597,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "dark-matter-emulator::particle/neutrino-oscillation": {
+  "dark-matter-emulator::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "dark-matter-emulator::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -36602,7 +36782,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "defect-count-gravity::particle/neutrino-oscillation": {
+  "defect-count-gravity::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "defect-count-gravity::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -37845,7 +38037,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "dirac::particle/neutrino-oscillation": {
+  "dirac::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "dirac::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -38981,7 +39185,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "eddington::particle/neutrino-oscillation": {
+  "eddington::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "eddington::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -40510,7 +40726,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "eds::particle/neutrino-oscillation": {
+  "eds::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "eds::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -41898,7 +42126,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "einstein-aether-2008::particle/neutrino-oscillation": {
+  "einstein-aether-2008::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "einstein-aether-2008::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -43318,7 +43558,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "einstein-aether::particle/neutrino-oscillation": {
+  "einstein-aether::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "einstein-aether::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -44500,7 +44752,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "ether-lattice::particle/neutrino-oscillation": {
+  "ether-lattice::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "ether-lattice::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -45806,7 +46070,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "ether-lorentz::particle/neutrino-oscillation": {
+  "ether-lorentz::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "ether-lorentz::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -47104,7 +47380,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "ether-rigid::particle/neutrino-oscillation": {
+  "ether-rigid::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "ether-rigid::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -48892,7 +49180,19 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "fluid3d-river::particle/neutrino-oscillation": {
+  "fluid3d-river::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "fluid3d-river::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -50678,7 +50978,19 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "fluid3d-sink::particle/neutrino-oscillation": {
+  "fluid3d-sink::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "fluid3d-sink::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -53509,7 +53821,19 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "fluid4d::particle/neutrino-oscillation": {
+  "fluid4d::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "fluid4d::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -56130,7 +56454,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "general-relativity::particle/neutrino-oscillation": {
+  "general-relativity::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "general-relativity::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -57423,7 +57759,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "liquid-drop::particle/neutrino-oscillation": {
+  "liquid-drop::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "liquid-drop::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -59835,7 +60183,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "loop-quantum-gravity::particle/neutrino-oscillation": {
+  "loop-quantum-gravity::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "loop-quantum-gravity::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -61147,7 +61507,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "maccullagh-ether::particle/neutrino-oscillation": {
+  "maccullagh-ether::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "maccullagh-ether::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -62596,7 +62968,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "milne::particle/neutrino-oscillation": {
+  "milne::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "milne::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -64506,7 +64890,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "mog::particle/neutrino-oscillation": {
+  "mog::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "mog::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -65668,7 +66064,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "mond-simple-mu::particle/neutrino-oscillation": {
+  "mond-simple-mu::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "mond-simple-mu::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -67177,7 +67585,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "mond::particle/neutrino-oscillation": {
+  "mond::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "mond::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -69698,7 +70118,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "newton::particle/neutrino-oscillation": {
+  "newton::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "newton::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -70851,7 +71283,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "nn-spin-independent::particle/neutrino-oscillation": {
+  "nn-spin-independent::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "nn-spin-independent::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -72513,7 +72957,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "nordstrom::particle/neutrino-oscillation": {
+  "nordstrom::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "nordstrom::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -74265,7 +74721,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "polarizable-vacuum::particle/neutrino-oscillation": {
+  "polarizable-vacuum::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "polarizable-vacuum::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -75385,7 +75853,19 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "quark-model-no-colour::particle/neutrino-oscillation": {
+  "quark-model-no-colour::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "quark-model-no-colour::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -76537,7 +77017,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "regge-simple-pole::particle/neutrino-oscillation": {
+  "regge-simple-pole::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "regge-simple-pole::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -78016,7 +78508,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "rh-ct::particle/neutrino-oscillation": {
+  "rh-ct::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "rh-ct::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -79226,7 +79730,19 @@
    "verdict": "FAIL",
    "versus_reference": "worse"
   },
-  "sm-lowest-order::particle/neutrino-oscillation": {
+  "sm-lowest-order::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
+  },
+  "sm-lowest-order::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -80386,9 +80902,9 @@
    "verdict": "ABSTAIN",
    "versus_reference": null
   },
-  "sm-massless-neutrinos::particle/neutrino-oscillation": {
+  "sm-massless-neutrinos::particle/neutrino-mass-splittings": {
    "chi2_per_dof": 7937.065250846414,
-   "closeness": 0.054274280425811006,
+   "closeness": 0.11975420410460622,
    "flags": [],
    "holdout": null,
    "marginal": null,
@@ -80405,6 +80921,18 @@
    "sigma": 125.95240017907201,
    "verdict": "FAIL",
    "versus_reference": "worse"
+  },
+  "sm-massless-neutrinos::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "ABSTAIN",
+   "versus_reference": null
   },
   "sm-massless-neutrinos::particle/r-ratio-continuum": {
    "chi2_per_dof": null,
@@ -82231,8 +82759,8 @@
    "verdict": "PASS",
    "versus_reference": "identical"
   },
-  "standard-model::particle/neutrino-oscillation": {
-   "chi2_per_dof": 0.0014863258026160185,
+  "standard-model::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": 0.0,
    "closeness": 1.0,
    "flags": [
     "restated",
@@ -82242,17 +82770,42 @@
    "marginal": [
     "restated: as many numbers fitted to this eval as it has data"
    ],
-   "n": 5,
+   "n": 2,
    "probes": {
     "deterministic": true,
     "stripped_source": {
-     "cases": 2,
+     "cases": 1,
      "changed": false,
      "files_stripped": 7,
      "max_relative_change": 0.0
     }
    },
-   "sigma": 3.16567441811176e-07,
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "versus_reference": "identical"
+  },
+  "standard-model::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 0.0024772096710266975,
+   "closeness": 1.0,
+   "flags": [
+    "restated",
+    "borrows:status-quo"
+   ],
+   "holdout": null,
+   "marginal": [
+    "restated: as many numbers fitted to this eval as it has data"
+   ],
+   "n": 3,
+   "probes": {
+    "deterministic": true,
+    "stripped_source": {
+     "cases": 1,
+     "changed": false,
+     "files_stripped": 7,
+     "max_relative_change": 0.0
+    }
+   },
+   "sigma": 0.00021307707767428833,
    "verdict": "PASS",
    "versus_reference": "identical"
   },
@@ -85559,8 +86112,8 @@
    "verdict": "PASS",
    "versus_reference": null
   },
-  "status-quo::particle/neutrino-oscillation": {
-   "chi2_per_dof": 0.0014863258026160185,
+  "status-quo::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": 0.0,
    "closeness": 1.0,
    "flags": [
     "restated"
@@ -85569,17 +86122,41 @@
    "marginal": [
     "restated: as many numbers fitted to this eval as it has data"
    ],
-   "n": 5,
+   "n": 2,
    "probes": {
     "deterministic": true,
     "stripped_source": {
-     "cases": 2,
+     "cases": 1,
      "changed": false,
      "files_stripped": 21,
      "max_relative_change": 0.0
     }
    },
-   "sigma": 3.16567441811176e-07,
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "versus_reference": null
+  },
+  "status-quo::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 0.0024772096710266975,
+   "closeness": 1.0,
+   "flags": [
+    "restated"
+   ],
+   "holdout": null,
+   "marginal": [
+    "restated: as many numbers fitted to this eval as it has data"
+   ],
+   "n": 3,
+   "probes": {
+    "deterministic": true,
+    "stripped_source": {
+     "cases": 1,
+     "changed": false,
+     "files_stripped": 21,
+     "max_relative_change": 0.0
+    }
+   },
+   "sigma": 0.00021307707767428833,
    "verdict": "PASS",
    "versus_reference": null
   },
@@ -88981,8 +89558,8 @@
    "verdict": "PASS",
    "versus_reference": "identical"
   },
-  "string-theory::particle/neutrino-oscillation": {
-   "chi2_per_dof": 0.0014863258026160185,
+  "string-theory::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": 0.0,
    "closeness": 1.0,
    "flags": [
     "restated",
@@ -88992,17 +89569,42 @@
    "marginal": [
     "restated: as many numbers fitted to this eval as it has data"
    ],
-   "n": 5,
+   "n": 2,
    "probes": {
     "deterministic": true,
     "stripped_source": {
-     "cases": 2,
+     "cases": 1,
      "changed": false,
      "files_stripped": 11,
      "max_relative_change": 0.0
     }
    },
-   "sigma": 3.16567441811176e-07,
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "versus_reference": "identical"
+  },
+  "string-theory::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 0.0024772096710266975,
+   "closeness": 1.0,
+   "flags": [
+    "restated",
+    "borrows:status-quo"
+   ],
+   "holdout": null,
+   "marginal": [
+    "restated: as many numbers fitted to this eval as it has data"
+   ],
+   "n": 3,
+   "probes": {
+    "deterministic": true,
+    "stripped_source": {
+     "cases": 1,
+     "changed": false,
+     "files_stripped": 11,
+     "max_relative_change": 0.0
+    }
+   },
+   "sigma": 0.00021307707767428833,
    "verdict": "PASS",
    "versus_reference": "identical"
   },
@@ -91854,7 +92456,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "superfluid-dark-matter::particle/neutrino-oscillation": {
+  "superfluid-dark-matter::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "superfluid-dark-matter::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -93988,7 +94602,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "teves::particle/neutrino-oscillation": {
+  "teves::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "teves::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -95399,7 +96025,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "tired-light::particle/neutrino-oscillation": {
+  "tired-light::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "tired-light::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -96519,9 +97157,21 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "tribimaximal::particle/neutrino-oscillation": {
-   "chi2_per_dof": 488.6735797208464,
-   "closeness": 0.3129704068712452,
+  "tribimaximal::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "tribimaximal::particle/neutrino-mixing-angles": {
+   "chi2_per_dof": 487.75551743710935,
+   "closeness": 0.5851299293024039,
    "flags": [],
    "holdout": null,
    "marginal": null,
@@ -96535,7 +97185,7 @@
      "max_relative_change": 0.0
     }
    },
-   "sigma": 38.097901697066305,
+   "sigma": 38.061787977628406,
    "verdict": "FAIL",
    "versus_reference": "worse"
   },
@@ -98057,7 +98707,19 @@
    "verdict": "OUT_OF_SCOPE",
    "versus_reference": null
   },
-  "verlinde-emergent::particle/neutrino-oscillation": {
+  "verlinde-emergent::particle/neutrino-mass-splittings": {
+   "chi2_per_dof": null,
+   "closeness": 0.0,
+   "flags": [],
+   "holdout": null,
+   "marginal": null,
+   "n": 0,
+   "probes": {},
+   "sigma": null,
+   "verdict": "OUT_OF_SCOPE",
+   "versus_reference": null
+  },
+  "verlinde-emergent::particle/neutrino-mixing-angles": {
    "chi2_per_dof": null,
    "closeness": 0.0,
    "flags": [],
@@ -98125,7 +98787,7 @@
    "versus_reference": null
   }
  },
- "commit": "7e1bf22",
+ "commit": "e8665a8",
  "evals": [
   {
    "counts": true,
@@ -98513,9 +99175,15 @@
   },
   {
    "counts": true,
-   "id": "particle/neutrino-oscillation",
+   "id": "particle/neutrino-mass-splittings",
    "observable": "neutrino.oscillation_parameters",
-   "title": "Neutrino oscillation, the mass splittings and mixing angles of the global fit (NuFIT 6.0)"
+   "title": "Neutrino mass splittings: do neutrinos have mass, and how far apart (NuFIT 6.0)"
+  },
+  {
+   "counts": true,
+   "id": "particle/neutrino-mixing-angles",
+   "observable": "neutrino.oscillation_parameters",
+   "title": "Neutrino mixing angles, the pattern of the mixing matrix (NuFIT 6.0)"
   },
   {
    "counts": true,
@@ -98536,7 +99204,7 @@
    "title": "The mass of the W boson, without being told it"
   }
  ],
- "generated": "2026-12-16T00:52:56+0000",
+ "generated": "2026-12-16T00:59:16+0000",
  "packs": [
   "atomic",
   "cosmology",
@@ -98555,22 +99223,22 @@
    "FAIL": 13,
    "OUT_OF_SCOPE": 0,
    "PARTIAL": 1,
-   "PASS": 45,
+   "PASS": 46,
    "TENSION": 3,
-   "breadth": 0.8960330337168477,
-   "closeness_answered": 0.9313843538698571,
+   "breadth": 0.8960301562492264,
+   "closeness_answered": 0.9329091460060824,
    "counted_PASS": 30,
    "coverage": {
-    "answered": 44,
-    "answered_share": 0.8979591836734694,
-    "counted": 49,
+    "answered": 45,
+    "answered_share": 0.9,
+    "counted": 50,
     "declared": true,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.6744604823909297,
-   "evals_answered": 44,
-   "evals_run": 68,
+   "coverage_closeness": 0.6744533117484341,
+   "evals_answered": 45,
+   "evals_run": 69,
    "flags": [
     "approximate",
     "in-sample",
@@ -98587,7 +99255,7 @@
    "gdf_total": 0.0,
    "kind": "status-quo",
    "knob_bits": 1425.1071527066783,
-   "matched_bits": 44741.866165622145,
+   "matched_bits": 44740.40499014632,
    "metadata": {
     "borrowed_bits": 0.0,
     "constants_consumed": [
@@ -98690,9 +99358,9 @@
     "source_bytes": 91961,
     "string_bits": 0.0
    },
-   "net_bits": 43316.75901291546,
+   "net_bits": 43315.29783743964,
    "own_PASS": 30,
-   "own_breadth": 0.8960330337168477,
+   "own_breadth": 0.8960301562492264,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -98787,16 +99455,16 @@
     },
     "particle": {
      "PASS": 5,
-     "answered": 8,
-     "available": 2204.4875637695814,
-     "closeness": 0.9652929455438375,
-     "evals": 9,
-     "marginal": 2,
-     "matched": 2127.9762938458975,
+     "answered": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.9652699258028671,
+     "evals": 10,
+     "marginal": 3,
+     "matched": 2126.515118370072,
      "own_PASS": 5,
-     "own_answered": 8,
-     "own_closeness": 0.9652929455438375,
-     "own_matched": 2127.9762938458975
+     "own_answered": 9,
+     "own_closeness": 0.9652699258028671,
+     "own_matched": 2126.515118370072
     }
    },
    "runtime_fit_bits": 0.0,
@@ -98867,7 +99535,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -98876,14 +99545,14 @@
    },
    "summary": "The working consensus, as it is actually used: general relativity for gravity, flat Lambda-CDM for cosmology, the Standard Model (QED, QCD, electroweak) for particles, and the standard phenomenological models where first-principles calculation is not practical (dark halos, nuclear mass formulae). Every fitted number is declared, including those the consensus tends not to count.",
    "theory": "status-quo",
-   "theory_seconds": 9.52,
+   "theory_seconds": 9.5,
    "version": "0.1",
    "versus_reference": {
-    "answers": 44,
+    "answers": 45,
     "better": 0,
     "better_unqualified": 0,
     "differ_firm_pass": 0,
-    "identical": 44,
+    "identical": 45,
     "own_stated": 5,
     "reference_silent": 0,
     "same": 0,
@@ -98896,22 +99565,22 @@
    "FAIL": 13,
    "OUT_OF_SCOPE": 0,
    "PARTIAL": 1,
-   "PASS": 45,
+   "PASS": 46,
    "TENSION": 3,
-   "breadth": 0.8960330337168477,
-   "closeness_answered": 0.9313843538698571,
+   "breadth": 0.8960301562492264,
+   "closeness_answered": 0.9329091460060824,
    "counted_PASS": 30,
    "coverage": {
-    "answered": 44,
-    "answered_share": 0.8979591836734694,
-    "counted": 49,
+    "answered": 45,
+    "answered_share": 0.9,
+    "counted": 50,
     "declared": true,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.6744604823909297,
-   "evals_answered": 44,
-   "evals_run": 68,
+   "coverage_closeness": 0.6744533117484341,
+   "evals_answered": 45,
+   "evals_run": 69,
    "flags": [
     "approximate",
     "borrows:status-quo",
@@ -98930,7 +99599,7 @@
    "gdf_total": 0.0,
    "kind": "alternative",
    "knob_bits": 1425.1071527066786,
-   "matched_bits": 44741.866165622145,
+   "matched_bits": 44740.40499014632,
    "metadata": {
     "borrowed_bits": 587.9812727950632,
     "constants_consumed": [
@@ -99033,7 +99702,7 @@
     "source_bytes": 2426,
     "string_bits": 0.0
    },
-   "net_bits": 43316.75901291546,
+   "net_bits": 43315.29783743964,
    "own_PASS": 0,
    "own_breadth": 0.0,
    "packs": {
@@ -99130,12 +99799,12 @@
     },
     "particle": {
      "PASS": 5,
-     "answered": 8,
-     "available": 2204.4875637695814,
-     "closeness": 0.9652929455438375,
-     "evals": 9,
-     "marginal": 2,
-     "matched": 2127.9762938458975,
+     "answered": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.9652699258028671,
+     "evals": 10,
+     "marginal": 3,
+     "matched": 2126.515118370072,
      "own_PASS": 0,
      "own_answered": 0,
      "own_closeness": 0.0,
@@ -99210,7 +99879,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -99222,11 +99892,11 @@
    "theory_seconds": 8.51,
    "version": "0.1",
    "versus_reference": {
-    "answers": 44,
+    "answers": 45,
     "better": 0,
     "better_unqualified": 0,
     "differ_firm_pass": 0,
-    "identical": 44,
+    "identical": 45,
     "own_stated": 5,
     "reference_silent": 0,
     "same": 0,
@@ -99234,7 +99904,7 @@
    }
   },
   {
-   "ABSTAIN": 25,
+   "ABSTAIN": 26,
    "ERROR": 0,
    "FAIL": 2,
    "OUT_OF_SCOPE": 0,
@@ -99246,15 +99916,15 @@
    "counted_PASS": 26,
    "coverage": {
     "answered": 31,
-    "answered_share": 0.6326530612244898,
-    "counted": 49,
+    "answered_share": 0.62,
+    "counted": 50,
     "declared": true,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.15768757181407225,
+   "coverage_closeness": 0.15769104519024416,
    "evals_answered": 31,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "in-sample",
@@ -99447,9 +100117,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -99526,7 +100196,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -99553,7 +100224,7 @@
    "ABSTAIN": 1,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 26,
+   "OUT_OF_SCOPE": 27,
    "PARTIAL": 0,
    "PASS": 36,
    "TENSION": 4,
@@ -99562,15 +100233,15 @@
    "counted_PASS": 26,
    "coverage": {
     "answered": 29,
-    "answered_share": 0.5918367346938775,
-    "counted": 49,
+    "answered_share": 0.58,
+    "counted": 50,
     "declared": true,
     "in_scope": 11,
-    "scope": 0.22448979591836735
+    "scope": 0.22
    },
-   "coverage_closeness": 0.14667442528870506,
+   "coverage_closeness": 0.14667765607885527,
    "evals_answered": 29,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "insensitive"
@@ -99757,9 +100428,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -99820,7 +100491,7 @@
    "ABSTAIN": 1,
    "ERROR": 0,
    "FAIL": 2,
-   "OUT_OF_SCOPE": 30,
+   "OUT_OF_SCOPE": 31,
    "PARTIAL": 0,
    "PASS": 33,
    "TENSION": 2,
@@ -99829,15 +100500,15 @@
    "counted_PASS": 21,
    "coverage": {
     "answered": 26,
-    "answered_share": 0.5306122448979592,
-    "counted": 49,
+    "answered_share": 0.52,
+    "counted": 50,
     "declared": true,
     "in_scope": 26,
-    "scope": 0.5306122448979592
+    "scope": 0.52
    },
-   "coverage_closeness": 0.13765257835105954,
+   "coverage_closeness": 0.1376556104174434,
    "evals_answered": 26,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "approximate",
     "borrows:status-quo",
@@ -100025,9 +100696,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -100108,7 +100779,7 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 32,
+   "OUT_OF_SCOPE": 33,
    "PARTIAL": 0,
    "PASS": 34,
    "TENSION": 2,
@@ -100117,15 +100788,15 @@
    "counted_PASS": 23,
    "coverage": {
     "answered": 27,
-    "answered_share": 0.5510204081632653,
-    "counted": 49,
+    "answered_share": 0.54,
+    "counted": 50,
     "declared": true,
     "in_scope": 27,
-    "scope": 0.5510204081632653
+    "scope": 0.54
    },
-   "coverage_closeness": 0.02274196545021749,
+   "coverage_closeness": 0.022742466386340667,
    "evals_answered": 27,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "in-sample",
@@ -100309,9 +100980,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -100388,7 +101059,7 @@
    "ABSTAIN": 8,
    "ERROR": 0,
    "FAIL": 7,
-   "OUT_OF_SCOPE": 31,
+   "OUT_OF_SCOPE": 32,
    "PARTIAL": 0,
    "PASS": 19,
    "TENSION": 3,
@@ -100397,15 +101068,15 @@
    "counted_PASS": 15,
    "coverage": {
     "answered": 19,
-    "answered_share": 0.3877551020408163,
-    "counted": 49,
+    "answered_share": 0.38,
+    "counted": 50,
     "declared": true,
     "in_scope": 25,
-    "scope": 0.5102040816326531
+    "scope": 0.5
    },
-   "coverage_closeness": 0.13188920374175625,
+   "coverage_closeness": 0.13189210885857897,
    "evals_answered": 19,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "in-sample",
@@ -100588,9 +101259,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -100669,7 +101340,7 @@
    "ABSTAIN": 10,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 26,
+   "OUT_OF_SCOPE": 27,
    "PARTIAL": 0,
    "PASS": 31,
    "TENSION": 0,
@@ -100678,15 +101349,15 @@
    "counted_PASS": 20,
    "coverage": {
     "answered": 21,
-    "answered_share": 0.42857142857142855,
-    "counted": 49,
+    "answered_share": 0.42,
+    "counted": 50,
     "declared": true,
     "in_scope": 30,
-    "scope": 0.6122448979591837
+    "scope": 0.6
    },
-   "coverage_closeness": 0.1404150499456256,
+   "coverage_closeness": 0.1404181428608316,
    "evals_answered": 21,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:status-quo",
@@ -100878,9 +101549,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -100961,7 +101632,7 @@
    }
   },
   {
-   "ABSTAIN": 23,
+   "ABSTAIN": 24,
    "ERROR": 0,
    "FAIL": 14,
    "OUT_OF_SCOPE": 8,
@@ -100973,15 +101644,15 @@
    "counted_PASS": 14,
    "coverage": {
     "answered": 26,
-    "answered_share": 0.5306122448979592,
-    "counted": 49,
+    "answered_share": 0.52,
+    "counted": 50,
     "declared": false,
-    "in_scope": 44,
-    "scope": 0.8979591836734694
+    "in_scope": 45,
+    "scope": 0.9
    },
-   "coverage_closeness": 0.13664363323888323,
+   "coverage_closeness": 0.1366466430812841,
    "evals_answered": 26,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "implied",
@@ -101172,14 +101843,14 @@
     "particle": {
      "PASS": 0,
      "answered": 3,
-     "available": 2204.4875637695814,
-     "closeness": -0.005819094964097649,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": -0.00582295452696908,
+     "evals": 10,
      "marginal": 0,
      "matched": -12.828122480747467,
      "own_PASS": 0,
      "own_answered": 3,
-     "own_closeness": -0.005819094964097649,
+     "own_closeness": -0.00582295452696908,
      "own_matched": -12.828122480747467
     }
    },
@@ -101243,7 +101914,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -101278,7 +101950,7 @@
    "ABSTAIN": 21,
    "ERROR": 0,
    "FAIL": 2,
-   "OUT_OF_SCOPE": 26,
+   "OUT_OF_SCOPE": 27,
    "PARTIAL": 2,
    "PASS": 16,
    "TENSION": 1,
@@ -101287,15 +101959,15 @@
    "counted_PASS": 13,
    "coverage": {
     "answered": 17,
-    "answered_share": 0.3469387755102041,
-    "counted": 49,
+    "answered_share": 0.34,
+    "counted": 50,
     "declared": true,
     "in_scope": 30,
-    "scope": 0.6122448979591837
+    "scope": 0.6
    },
-   "coverage_closeness": 0.13889578952746665,
+   "coverage_closeness": 0.1388988489780002,
    "evals_answered": 17,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:ether-lorentz",
@@ -101469,9 +102141,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -101557,22 +102229,22 @@
    "FAIL": 11,
    "OUT_OF_SCOPE": 38,
    "PARTIAL": 1,
-   "PASS": 12,
+   "PASS": 13,
    "TENSION": 1,
-   "breadth": 0.3896385229211623,
-   "closeness_answered": 0.869359499656238,
+   "breadth": 0.389635645453541,
+   "closeness_answered": 0.8762353154638045,
    "counted_PASS": 9,
    "coverage": {
-    "answered": 18,
-    "answered_share": 0.3673469387755102,
-    "counted": 49,
+    "answered": 19,
+    "answered_share": 0.38,
+    "counted": 50,
     "declared": true,
-    "in_scope": 23,
-    "scope": 0.46938775510204084
+    "in_scope": 24,
+    "scope": 0.48
    },
-   "coverage_closeness": 0.5368079040398703,
-   "evals_answered": 18,
-   "evals_run": 68,
+   "coverage_closeness": 0.5367977013309907,
+   "evals_answered": 19,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "in-sample",
@@ -101589,7 +102261,7 @@
    "gdf_total": 0.0,
    "kind": "component",
    "knob_bits": 1219.1476108236623,
-   "matched_bits": 35610.37010509217,
+   "matched_bits": 35608.908929616344,
    "metadata": {
     "borrowed_bits": 581.3374166052884,
     "constants_consumed": [
@@ -101656,7 +102328,7 @@
     "source_bytes": 1674,
     "string_bits": 0.0
    },
-   "net_bits": 34391.22249426851,
+   "net_bits": 34389.76131879268,
    "own_PASS": 0,
    "own_breadth": 0.0,
    "packs": {
@@ -101753,12 +102425,12 @@
     },
     "particle": {
      "PASS": 5,
-     "answered": 8,
-     "available": 2204.4875637695814,
-     "closeness": 0.9652929455438375,
-     "evals": 9,
-     "marginal": 2,
-     "matched": 2127.9762938458975,
+     "answered": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.9652699258028671,
+     "evals": 10,
+     "marginal": 3,
+     "matched": 2126.515118370072,
      "own_PASS": 0,
      "own_answered": 0,
      "own_closeness": 0.0,
@@ -101795,7 +102467,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -101815,11 +102488,11 @@
    "theory_seconds": 6.52,
    "version": "0.1",
    "versus_reference": {
-    "answers": 18,
+    "answers": 19,
     "better": 0,
     "better_unqualified": 0,
     "differ_firm_pass": 0,
-    "identical": 18,
+    "identical": 19,
     "own_stated": 5,
     "reference_silent": 0,
     "same": 0,
@@ -101827,7 +102500,7 @@
    }
   },
   {
-   "ABSTAIN": 51,
+   "ABSTAIN": 52,
    "ERROR": 0,
    "FAIL": 1,
    "OUT_OF_SCOPE": 0,
@@ -101839,15 +102512,15 @@
    "counted_PASS": 14,
    "coverage": {
     "answered": 17,
-    "answered_share": 0.3469387755102041,
-    "counted": 49,
+    "answered_share": 0.34,
+    "counted": 50,
     "declared": true,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.011045221453328086,
+   "coverage_closeness": 0.011045464745862611,
    "evals_answered": 17,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:ether-lorentz",
@@ -102003,9 +102676,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -102082,7 +102755,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -102109,7 +102783,7 @@
    "ABSTAIN": 21,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 32,
+   "OUT_OF_SCOPE": 33,
    "PARTIAL": 1,
    "PASS": 13,
    "TENSION": 0,
@@ -102118,15 +102792,15 @@
    "counted_PASS": 12,
    "coverage": {
     "answered": 14,
-    "answered_share": 0.2857142857142857,
-    "counted": 49,
+    "answered_share": 0.28,
+    "counted": 50,
     "declared": true,
     "in_scope": 27,
-    "scope": 0.5510204081632653
+    "scope": 0.54
    },
-   "coverage_closeness": 0.009851961644649392,
+   "coverage_closeness": 0.009852178653310438,
    "evals_answered": 14,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:ether-lorentz",
@@ -102285,9 +102959,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -102364,7 +103038,7 @@
    "ABSTAIN": 6,
    "ERROR": 0,
    "FAIL": 4,
-   "OUT_OF_SCOPE": 47,
+   "OUT_OF_SCOPE": 48,
    "PARTIAL": 0,
    "PASS": 11,
    "TENSION": 0,
@@ -102373,15 +103047,15 @@
    "counted_PASS": 10,
    "coverage": {
     "answered": 12,
-    "answered_share": 0.24489795918367346,
-    "counted": 49,
+    "answered_share": 0.24,
+    "counted": 50,
     "declared": true,
     "in_scope": 17,
-    "scope": 0.3469387755102041
+    "scope": 0.34
    },
-   "coverage_closeness": 0.10224866812892236,
+   "coverage_closeness": 0.10225092035516571,
    "evals_answered": 12,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "approximate",
     "borrows:status-quo",
@@ -102540,9 +103214,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -102604,7 +103278,7 @@
    "ABSTAIN": 8,
    "ERROR": 0,
    "FAIL": 27,
-   "OUT_OF_SCOPE": 26,
+   "OUT_OF_SCOPE": 27,
    "PARTIAL": 1,
    "PASS": 5,
    "TENSION": 1,
@@ -102613,15 +103287,15 @@
    "counted_PASS": 5,
    "coverage": {
     "answered": 23,
-    "answered_share": 0.46938775510204084,
-    "counted": 49,
+    "answered_share": 0.46,
+    "counted": 50,
     "declared": true,
     "in_scope": 30,
-    "scope": 0.6122448979591837
+    "scope": 0.6
    },
-   "coverage_closeness": 0.0791814129078703,
+   "coverage_closeness": 0.07918315703284913,
    "evals_answered": 23,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "insensitive"
@@ -102788,9 +103462,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -102874,7 +103548,7 @@
    "ABSTAIN": 20,
    "ERROR": 0,
    "FAIL": 6,
-   "OUT_OF_SCOPE": 36,
+   "OUT_OF_SCOPE": 37,
    "PARTIAL": 0,
    "PASS": 6,
    "TENSION": 0,
@@ -102883,15 +103557,15 @@
    "counted_PASS": 5,
    "coverage": {
     "answered": 11,
-    "answered_share": 0.22448979591836735,
-    "counted": 49,
+    "answered_share": 0.22,
+    "counted": 50,
     "declared": true,
     "in_scope": 23,
-    "scope": 0.46938775510204084
+    "scope": 0.46
    },
-   "coverage_closeness": 0.004823301087345459,
+   "coverage_closeness": 0.004823407329954652,
    "evals_answered": 11,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:status-quo",
     "insensitive"
@@ -103046,9 +103720,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -103119,7 +103793,7 @@
    }
   },
   {
-   "ABSTAIN": 51,
+   "ABSTAIN": 52,
    "ERROR": 0,
    "FAIL": 8,
    "OUT_OF_SCOPE": 0,
@@ -103131,15 +103805,15 @@
    "counted_PASS": 9,
    "coverage": {
     "answered": 17,
-    "answered_share": 0.3469387755102041,
-    "counted": 49,
+    "answered_share": 0.34,
+    "counted": 50,
     "declared": true,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.005016841810540988,
+   "coverage_closeness": 0.005016952316261905,
    "evals_answered": 17,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:ether-rigid",
@@ -103295,9 +103969,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -103374,7 +104048,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -103401,7 +104076,7 @@
    "ABSTAIN": 19,
    "ERROR": 0,
    "FAIL": 6,
-   "OUT_OF_SCOPE": 36,
+   "OUT_OF_SCOPE": 37,
    "PARTIAL": 0,
    "PASS": 7,
    "TENSION": 0,
@@ -103410,15 +104085,15 @@
    "counted_PASS": 6,
    "coverage": {
     "answered": 12,
-    "answered_share": 0.24489795918367346,
-    "counted": 49,
+    "answered_share": 0.24,
+    "counted": 50,
     "declared": true,
     "in_scope": 23,
-    "scope": 0.46938775510204084
+    "scope": 0.46
    },
-   "coverage_closeness": 0.004736927333131385,
+   "coverage_closeness": 0.00473703167319026,
    "evals_answered": 12,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "insensitive"
    ],
@@ -103569,9 +104244,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -103645,7 +104320,7 @@
    "ABSTAIN": 24,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 36,
+   "OUT_OF_SCOPE": 37,
    "PARTIAL": 0,
    "PASS": 8,
    "TENSION": 0,
@@ -103654,15 +104329,15 @@
    "counted_PASS": 7,
    "coverage": {
     "answered": 7,
-    "answered_share": 0.14285714285714285,
-    "counted": 49,
+    "answered_share": 0.14,
+    "counted": 50,
     "declared": true,
     "in_scope": 23,
-    "scope": 0.46938775510204084
+    "scope": 0.46
    },
-   "coverage_closeness": 0.004782359386698971,
+   "coverage_closeness": 0.004782464727487394,
    "evals_answered": 7,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:status-quo",
@@ -103813,9 +104488,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -103889,7 +104564,7 @@
    "ABSTAIN": 1,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 52,
+   "OUT_OF_SCOPE": 53,
    "PARTIAL": 0,
    "PASS": 13,
    "TENSION": 2,
@@ -103898,15 +104573,15 @@
    "counted_PASS": 5,
    "coverage": {
     "answered": 7,
-    "answered_share": 0.14285714285714285,
-    "counted": 49,
+    "answered_share": 0.14,
+    "counted": 50,
     "declared": true,
     "in_scope": 8,
-    "scope": 0.16326530612244897
+    "scope": 0.16
    },
-   "coverage_closeness": 0.009818518775726153,
+   "coverage_closeness": 0.009818735047742817,
    "evals_answered": 7,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample",
     "restated"
@@ -104060,9 +104735,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -104116,7 +104791,7 @@
    "ABSTAIN": 14,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 48,
+   "OUT_OF_SCOPE": 49,
    "PARTIAL": 0,
    "PASS": 5,
    "TENSION": 1,
@@ -104125,15 +104800,15 @@
    "counted_PASS": 2,
    "coverage": {
     "answered": 3,
-    "answered_share": 0.061224489795918366,
-    "counted": 49,
+    "answered_share": 0.06,
+    "counted": 50,
     "declared": true,
     "in_scope": 16,
-    "scope": 0.32653061224489793
+    "scope": 0.32
    },
-   "coverage_closeness": 0.12910025112898896,
+   "coverage_closeness": 0.12910309481369348,
    "evals_answered": 3,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample"
    ],
@@ -104277,9 +104952,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -104339,7 +105014,7 @@
    "ABSTAIN": 3,
    "ERROR": 0,
    "FAIL": 4,
-   "OUT_OF_SCOPE": 52,
+   "OUT_OF_SCOPE": 53,
    "PARTIAL": 0,
    "PASS": 7,
    "TENSION": 2,
@@ -104348,15 +105023,15 @@
    "counted_PASS": 3,
    "coverage": {
     "answered": 6,
-    "answered_share": 0.12244897959183673,
-    "counted": 49,
+    "answered_share": 0.12,
+    "counted": 50,
     "declared": true,
     "in_scope": 8,
-    "scope": 0.16326530612244897
+    "scope": 0.16
    },
-   "coverage_closeness": 0.009176646765710339,
+   "coverage_closeness": 0.00917684889924469,
    "evals_answered": 6,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample"
    ],
@@ -104499,9 +105174,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -104555,7 +105230,7 @@
    "ABSTAIN": 3,
    "ERROR": 0,
    "FAIL": 5,
-   "OUT_OF_SCOPE": 52,
+   "OUT_OF_SCOPE": 53,
    "PARTIAL": 0,
    "PASS": 6,
    "TENSION": 2,
@@ -104564,15 +105239,15 @@
    "counted_PASS": 3,
    "coverage": {
     "answered": 6,
-    "answered_share": 0.12244897959183673,
-    "counted": 49,
+    "answered_share": 0.12,
+    "counted": 50,
     "declared": true,
     "in_scope": 8,
-    "scope": 0.16326530612244897
+    "scope": 0.16
    },
-   "coverage_closeness": 0.009131586706726239,
+   "coverage_closeness": 0.00913178784772495,
    "evals_answered": 6,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample"
    ],
@@ -104718,9 +105393,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -104774,7 +105449,7 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 2,
-   "OUT_OF_SCOPE": 62,
+   "OUT_OF_SCOPE": 63,
    "PARTIAL": 1,
    "PASS": 3,
    "TENSION": 0,
@@ -104783,15 +105458,15 @@
    "counted_PASS": 3,
    "coverage": {
     "answered": 6,
-    "answered_share": 0.12244897959183673,
-    "counted": 49,
+    "answered_share": 0.12,
+    "counted": 50,
     "declared": true,
     "in_scope": 6,
-    "scope": 0.12244897959183673
+    "scope": 0.12
    },
-   "coverage_closeness": 0.0018337477382275485,
+   "coverage_closeness": 0.0018337881300962671,
    "evals_answered": 6,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:asymmetric-tensor",
     "implied"
@@ -104934,9 +105609,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -104980,7 +105655,7 @@
    "ABSTAIN": 25,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 36,
+   "OUT_OF_SCOPE": 37,
    "PARTIAL": 0,
    "PASS": 6,
    "TENSION": 0,
@@ -104989,15 +105664,15 @@
    "counted_PASS": 6,
    "coverage": {
     "answered": 7,
-    "answered_share": 0.14285714285714285,
-    "counted": 49,
+    "answered_share": 0.14,
+    "counted": 50,
     "declared": true,
     "in_scope": 23,
-    "scope": 0.46938775510204084
+    "scope": 0.46
    },
-   "coverage_closeness": 0.004150679045252561,
+   "coverage_closeness": 0.0041507704720500395,
    "evals_answered": 7,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "asserted-null",
     "borrows:einstein-aether",
@@ -105150,9 +105825,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -105226,7 +105901,7 @@
    "ABSTAIN": 6,
    "ERROR": 0,
    "FAIL": 2,
-   "OUT_OF_SCOPE": 56,
+   "OUT_OF_SCOPE": 57,
    "PARTIAL": 0,
    "PASS": 4,
    "TENSION": 0,
@@ -105235,15 +105910,15 @@
    "counted_PASS": 1,
    "coverage": {
     "answered": 3,
-    "answered_share": 0.061224489795918366,
-    "counted": 49,
+    "answered_share": 0.06,
+    "counted": 50,
     "declared": true,
     "in_scope": 9,
-    "scope": 0.1836734693877551
+    "scope": 0.18
    },
-   "coverage_closeness": 0.11722591625591483,
+   "coverage_closeness": 0.11722849838524545,
    "evals_answered": 3,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 84.75,
@@ -105383,9 +106058,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -105436,7 +106111,7 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 13,
-   "OUT_OF_SCOPE": 52,
+   "OUT_OF_SCOPE": 53,
    "PARTIAL": 0,
    "PASS": 3,
    "TENSION": 0,
@@ -105445,15 +106120,15 @@
    "counted_PASS": 2,
    "coverage": {
     "answered": 8,
-    "answered_share": 0.16326530612244897,
-    "counted": 49,
+    "answered_share": 0.16,
+    "counted": 50,
     "declared": true,
     "in_scope": 8,
-    "scope": 0.16326530612244897
+    "scope": 0.16
    },
-   "coverage_closeness": 0.008032605114293302,
+   "coverage_closeness": 0.00803278204808004,
    "evals_answered": 8,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample",
     "restated"
@@ -105605,9 +106280,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -105661,7 +106336,7 @@
    "ABSTAIN": 8,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 56,
+   "OUT_OF_SCOPE": 57,
    "PARTIAL": 0,
    "PASS": 4,
    "TENSION": 0,
@@ -105670,15 +106345,15 @@
    "counted_PASS": 4,
    "coverage": {
     "answered": 4,
-    "answered_share": 0.08163265306122448,
-    "counted": 49,
+    "answered_share": 0.08,
+    "counted": 50,
     "declared": true,
     "in_scope": 12,
-    "scope": 0.24489795918367346
+    "scope": 0.24
    },
-   "coverage_closeness": 0.004629036445034785,
+   "coverage_closeness": 0.004629138408586523,
    "evals_answered": 4,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "insensitive"
    ],
@@ -105817,9 +106492,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -105870,7 +106545,7 @@
    "ABSTAIN": 2,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 62,
+   "OUT_OF_SCOPE": 63,
    "PARTIAL": 0,
    "PASS": 4,
    "TENSION": 0,
@@ -105879,15 +106554,15 @@
    "counted_PASS": 4,
    "coverage": {
     "answered": 4,
-    "answered_share": 0.08163265306122448,
-    "counted": 49,
+    "answered_share": 0.08,
+    "counted": 50,
     "declared": true,
     "in_scope": 6,
-    "scope": 0.12244897959183673
+    "scope": 0.12
    },
-   "coverage_closeness": 0.004629036445034785,
+   "coverage_closeness": 0.004629138408586523,
    "evals_answered": 4,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "borrows:ether-lorentz",
     "insensitive"
@@ -106028,9 +106703,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -106074,7 +106749,7 @@
    "ABSTAIN": 4,
    "ERROR": 0,
    "FAIL": 11,
-   "OUT_OF_SCOPE": 52,
+   "OUT_OF_SCOPE": 53,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 1,
@@ -106083,15 +106758,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 5,
-    "answered_share": 0.10204081632653061,
-    "counted": 49,
+    "answered_share": 0.1,
+    "counted": 50,
     "declared": true,
     "in_scope": 8,
-    "scope": 0.16326530612244897
+    "scope": 0.16
    },
-   "coverage_closeness": 0.005487778433989874,
+   "coverage_closeness": 0.005487899313007987,
    "evals_answered": 5,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample",
     "insensitive"
@@ -106235,9 +106910,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -106291,7 +106966,7 @@
    "ABSTAIN": 2,
    "ERROR": 0,
    "FAIL": 7,
-   "OUT_OF_SCOPE": 59,
+   "OUT_OF_SCOPE": 60,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -106300,15 +106975,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 3,
-    "answered_share": 0.061224489795918366,
-    "counted": 49,
+    "answered_share": 0.06,
+    "counted": 50,
     "declared": true,
     "in_scope": 5,
-    "scope": 0.10204081632653061
+    "scope": 0.1
    },
-   "coverage_closeness": 0.025529693253896608,
+   "coverage_closeness": 0.02553025559515917,
    "evals_answered": 3,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [
     "insensitive"
@@ -106448,9 +107123,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -106497,7 +107172,7 @@
    "ABSTAIN": 1,
    "ERROR": 0,
    "FAIL": 7,
-   "OUT_OF_SCOPE": 60,
+   "OUT_OF_SCOPE": 61,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -106506,15 +107181,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 4,
-    "answered_share": 0.08163265306122448,
-    "counted": 49,
+    "answered_share": 0.08,
+    "counted": 50,
     "declared": true,
     "in_scope": 5,
-    "scope": 0.10204081632653061
+    "scope": 0.1
    },
-   "coverage_closeness": 0.3874381431311831,
+   "coverage_closeness": 0.38744667721157355,
    "evals_answered": 4,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample"
    ],
@@ -106663,9 +107338,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -106711,24 +107386,24 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 67,
+   "OUT_OF_SCOPE": 68,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 1,
-   "breadth": 0.05936619569533726,
+   "breadth": 0.05940557081571894,
    "closeness_answered": 0.9542771712746263,
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 1,
-    "scope": 0.02040816326530612
+    "scope": 0.02
    },
-   "coverage_closeness": 0.01578262631839047,
+   "coverage_closeness": 0.015782973961502442,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample"
    ],
@@ -106768,7 +107443,7 @@
    },
    "net_bits": 980.5377590517106,
    "own_PASS": 0,
-   "own_breadth": 0.05936619569533726,
+   "own_breadth": 0.05940557081571894,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -106864,14 +107539,14 @@
     "particle": {
      "PASS": 0,
      "answered": 1,
-     "available": 2204.4875637695814,
-     "closeness": 0.47492956556269805,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.47524456652575153,
+     "evals": 10,
      "marginal": 0,
      "matched": 1046.9763209494579,
      "own_PASS": 0,
      "own_answered": 1,
-     "own_closeness": 0.47492956556269805,
+     "own_closeness": 0.47524456652575153,
      "own_matched": 1046.9763209494579
     }
    },
@@ -106902,27 +107577,27 @@
    }
   },
   {
-   "ABSTAIN": 3,
+   "ABSTAIN": 4,
    "ERROR": 0,
    "FAIL": 5,
    "OUT_OF_SCOPE": 59,
    "PARTIAL": 0,
    "PASS": 1,
    "TENSION": 0,
-   "breadth": 0.04719100669590922,
+   "breadth": 0.047222306521471906,
    "closeness_answered": 0.6175204092955783,
    "counted_PASS": 1,
    "coverage": {
     "answered": 6,
-    "answered_share": 0.12244897959183673,
-    "counted": 49,
+    "answered_share": 0.12,
+    "counted": 50,
     "declared": true,
-    "in_scope": 9,
-    "scope": 0.1836734693877551
+    "in_scope": 10,
+    "scope": 0.2
    },
-   "coverage_closeness": 0.012545827057749228,
+   "coverage_closeness": 0.012546103404047531,
    "evals_answered": 6,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "in-sample",
     "insensitive"
@@ -106976,7 +107651,7 @@
    },
    "net_bits": 719.310343837021,
    "own_PASS": 1,
-   "own_breadth": 0.04719100669590922,
+   "own_breadth": 0.047222306521471906,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -107072,14 +107747,14 @@
     "particle": {
      "PASS": 1,
      "answered": 6,
-     "available": 2204.4875637695814,
-     "closeness": 0.37752805356727376,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.37777845217177525,
+     "evals": 10,
      "marginal": 0,
      "matched": 832.2558990631914,
      "own_PASS": 1,
      "own_answered": 6,
-     "own_closeness": 0.37752805356727376,
+     "own_closeness": 0.37777845217177525,
      "own_matched": 832.2558990631914
     }
    },
@@ -107092,7 +107767,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -107121,7 +107797,7 @@
    "ABSTAIN": 6,
    "ERROR": 0,
    "FAIL": 4,
-   "OUT_OF_SCOPE": 58,
+   "OUT_OF_SCOPE": 59,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -107130,15 +107806,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 6,
-    "scope": 0.12244897959183673
+    "scope": 0.12
    },
-   "coverage_closeness": 0.007710750411019723,
+   "coverage_closeness": 0.007710920255329183,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [
     "insensitive"
@@ -107278,9 +107954,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -107329,7 +108005,7 @@
    "ABSTAIN": 3,
    "ERROR": 0,
    "FAIL": 6,
-   "OUT_OF_SCOPE": 59,
+   "OUT_OF_SCOPE": 60,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -107338,15 +108014,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 2,
-    "answered_share": 0.04081632653061224,
-    "counted": 49,
+    "answered_share": 0.04,
+    "counted": 50,
     "declared": true,
     "in_scope": 5,
-    "scope": 0.10204081632653061
+    "scope": 0.1
    },
-   "coverage_closeness": 0.006929347034972419,
+   "coverage_closeness": 0.0069294996673492214,
    "evals_answered": 2,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [
     "insensitive"
@@ -107486,9 +108162,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -107535,7 +108211,7 @@
    "ABSTAIN": 8,
    "ERROR": 0,
    "FAIL": 3,
-   "OUT_OF_SCOPE": 56,
+   "OUT_OF_SCOPE": 57,
    "PARTIAL": 0,
    "PASS": 1,
    "TENSION": 0,
@@ -107544,15 +108220,15 @@
    "counted_PASS": 1,
    "coverage": {
     "answered": 4,
-    "answered_share": 0.08163265306122448,
-    "counted": 49,
+    "answered_share": 0.08,
+    "counted": 50,
     "declared": true,
     "in_scope": 12,
-    "scope": 0.24489795918367346
+    "scope": 0.24
    },
-   "coverage_closeness": 0.0007258031686952437,
+   "coverage_closeness": 0.0007258191559249451,
    "evals_answered": 4,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "insensitive"
    ],
@@ -107691,9 +108367,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -107744,7 +108420,7 @@
    "ABSTAIN": 19,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 48,
+   "OUT_OF_SCOPE": 49,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -107753,15 +108429,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 16,
-    "scope": 0.32653061224489793
+    "scope": 0.32
    },
-   "coverage_closeness": 0.0001575563946763181,
+   "coverage_closeness": 0.00015755986516305783,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -107893,9 +108569,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -107955,7 +108631,7 @@
    "ABSTAIN": 5,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 62,
+   "OUT_OF_SCOPE": 63,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -107964,15 +108640,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 6,
-    "scope": 0.12244897959183673
+    "scope": 0.12
    },
-   "coverage_closeness": 0.00014605625203795476,
+   "coverage_closeness": 0.00014605946921163402,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -108109,9 +108785,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -108155,7 +108831,7 @@
    "ABSTAIN": 6,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 61,
+   "OUT_OF_SCOPE": 62,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -108164,15 +108840,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 7,
-    "scope": 0.14285714285714285
+    "scope": 0.14
    },
-   "coverage_closeness": 5.1426588110871985e-05,
+   "coverage_closeness": 5.1427720881728254e-05,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -108302,9 +108978,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -108347,27 +109023,27 @@
    }
   },
   {
-   "ABSTAIN": 8,
+   "ABSTAIN": 9,
    "ERROR": 0,
    "FAIL": 1,
    "OUT_OF_SCOPE": 59,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
-   "breadth": 0.000932472437127179,
+   "breadth": 0.0009330909071846662,
    "closeness_answered": 0.020744796105932398,
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
-    "in_scope": 9,
-    "scope": 0.1836734693877551
+    "in_scope": 10,
+    "scope": 0.2
    },
-   "coverage_closeness": 0.00024789973241510935,
+   "coverage_closeness": 0.0002479051928899818,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "insensitive"
    ],
@@ -108407,7 +109083,7 @@
    },
    "net_bits": -26.740074103897477,
    "own_PASS": 0,
-   "own_breadth": 0.000932472437127179,
+   "own_breadth": 0.0009330909071846662,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -108503,14 +109179,14 @@
     "particle": {
      "PASS": 0,
      "answered": 1,
-     "available": 2204.4875637695814,
-     "closeness": 0.007459779497017432,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.007464727257477329,
+     "evals": 10,
      "marginal": 0,
      "matched": 16.444991129638233,
      "own_PASS": 0,
      "own_answered": 1,
-     "own_closeness": 0.007459779497017432,
+     "own_closeness": 0.007464727257477329,
      "own_matched": 16.444991129638233
     }
    },
@@ -108523,7 +109199,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -108552,7 +109229,7 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 2,
-   "OUT_OF_SCOPE": 66,
+   "OUT_OF_SCOPE": 67,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -108561,15 +109238,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 2,
-    "answered_share": 0.04081632653061224,
-    "counted": 49,
+    "answered_share": 0.04,
+    "counted": 50,
     "declared": true,
     "in_scope": 2,
-    "scope": 0.04081632653061224
+    "scope": 0.04
    },
-   "coverage_closeness": 0.0003216781367467234,
+   "coverage_closeness": 0.00032168522233477797,
    "evals_answered": 2,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -108700,9 +109377,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -108743,7 +109420,7 @@
    "ABSTAIN": 2,
    "ERROR": 0,
    "FAIL": 6,
-   "OUT_OF_SCOPE": 60,
+   "OUT_OF_SCOPE": 61,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -108752,15 +109429,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 4,
-    "answered_share": 0.08163265306122448,
-    "counted": 49,
+    "answered_share": 0.08,
+    "counted": 50,
     "declared": true,
     "in_scope": 5,
-    "scope": 0.10204081632653061
+    "scope": 0.1
    },
-   "coverage_closeness": 0.004272053742289563,
+   "coverage_closeness": 0.0042721478426013555,
    "evals_answered": 4,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [
     "lookup-like"
    ],
@@ -108899,9 +109576,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -108947,31 +109624,31 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 67,
+   "OUT_OF_SCOPE": 68,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
-   "breadth": 0.0005428657619472113,
-   "closeness_answered": 0.3129704068712452,
+   "breadth": 0.0005068129740789125,
+   "closeness_answered": 0.5851299293024039,
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 1,
-    "scope": 0.02040816326530612
+    "scope": 0.02
    },
-   "coverage_closeness": 0.00014432198933262772,
+   "coverage_closeness": 0.00013465094036471271,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
    "gdf_total": 0.0,
    "kind": "historical",
    "knob_bits": 0.0,
-   "matched_bits": 9.573926568071402,
+   "matched_bits": 8.932178846603868,
    "metadata": {
     "borrowed_bits": 0.0,
     "constants_consumed": [],
@@ -108996,9 +109673,9 @@
     "source_bytes": 575,
     "string_bits": 0.0
    },
-   "net_bits": 9.573926568071402,
+   "net_bits": 8.932178846603868,
    "own_PASS": 0,
-   "own_breadth": 0.0005428657619472113,
+   "own_breadth": 0.0005068129740789125,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -109094,25 +109771,25 @@
     "particle": {
      "PASS": 0,
      "answered": 1,
-     "available": 2204.4875637695814,
-     "closeness": 0.00434292609557769,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.0040545037926313,
+     "evals": 10,
      "marginal": 0,
-     "matched": 9.573926568071402,
+     "matched": 8.932178846603868,
      "own_PASS": 0,
      "own_answered": 1,
-     "own_closeness": 0.00434292609557769,
-     "own_matched": 9.573926568071402
+     "own_closeness": 0.0040545037926313,
+     "own_matched": 8.932178846603868
     }
    },
    "runtime_fit_bits": 0.0,
    "scope": {
     "declared": true,
     "evals": [
-     "particle/neutrino-oscillation"
+     "particle/neutrino-mixing-angles"
     ],
     "items": [
-     "particle/neutrino-oscillation"
+     "particle/neutrino-mixing-angles"
     ]
    },
    "summary": "Tribimaximal mixing (Harrison, Perkins and Scott 2002): the neutrino mixing matrix fixed by a flavour symmetry, sin^2 theta12 = 1/3, sin^2 theta23 = 1/2, theta13 = 0, with no parameter. It fitted the solar and atmospheric angles for a decade and was excluded when Daya Bay and RENO measured theta13 = 8.6 degrees in 2012. Says nothing about the masses. Kept as a calibrated failure: a parameter-free prediction in the one sector of the Standard Model where such a thing was possible, right on two numbers and wrong on the third.",
@@ -109135,7 +109812,7 @@
    "ABSTAIN": 0,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 67,
+   "OUT_OF_SCOPE": 68,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -109144,15 +109821,15 @@
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
     "in_scope": 1,
-    "scope": 0.02040816326530612
+    "scope": 0.02
    },
-   "coverage_closeness": 0.0012795909051787257,
+   "coverage_closeness": 0.0012796190906629,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -109290,9 +109967,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -109328,27 +110005,27 @@
    }
   },
   {
-   "ABSTAIN": 8,
+   "ABSTAIN": 9,
    "ERROR": 0,
    "FAIL": 1,
    "OUT_OF_SCOPE": 59,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
-   "breadth": 9.414196342728254e-05,
-   "closeness_answered": 0.054274280425811006,
+   "breadth": 9.42044038632832e-05,
+   "closeness_answered": 0.11975420410460622,
    "counted_PASS": 0,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": true,
-    "in_scope": 9,
-    "scope": 0.1836734693877551
+    "in_scope": 10,
+    "scope": 0.2
    },
-   "coverage_closeness": 2.5027836334290846e-05,
+   "coverage_closeness": 2.5028387621176416e-05,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -109382,7 +110059,7 @@
    },
    "net_bits": 1.660278300834361,
    "own_PASS": 0,
-   "own_breadth": 9.414196342728254e-05,
+   "own_breadth": 9.42044038632832e-05,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -109478,14 +110155,14 @@
     "particle": {
      "PASS": 0,
      "answered": 1,
-     "available": 2204.4875637695814,
-     "closeness": 0.0007531357074182603,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.0007536352309062656,
+     "evals": 10,
      "marginal": 0,
      "matched": 1.660278300834361,
      "own_PASS": 0,
      "own_answered": 1,
-     "own_closeness": 0.0007531357074182603,
+     "own_closeness": 0.0007536352309062656,
      "own_matched": 1.660278300834361
     }
    },
@@ -109498,7 +110175,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -109509,7 +110187,7 @@
    },
    "summary": "The Standard Model as written in the 1970s: three left-handed neutrinos with no right-handed partners and no mass term, so no mass splittings and no flavour change in flight. Kept as a calibrated failure in the Standard Model's own sector: the solar and atmospheric neutrino anomalies (Homestake 1968 onwards, Super-Kamiokande 1998) and the reactor and accelerator experiments since are the measurements it got wrong. Only the neutrino sector is implemented; everything else of the Standard Model is the status quo's and is not borrowed here.",
    "theory": "sm-massless-neutrinos",
-   "theory_seconds": 0.0,
+   "theory_seconds": 0.060000000000000005,
    "version": "0.1",
    "versus_reference": {
     "answers": 1,
@@ -109527,7 +110205,7 @@
    "ABSTAIN": 19,
    "ERROR": 0,
    "FAIL": 1,
-   "OUT_OF_SCOPE": 48,
+   "OUT_OF_SCOPE": 49,
    "PARTIAL": 0,
    "PASS": 0,
    "TENSION": 0,
@@ -109537,14 +110215,14 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": true,
     "in_scope": 16,
-    "scope": 0.32653061224489793
+    "scope": 0.32
    },
    "coverage_closeness": 0.0,
    "evals_answered": 0,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [
     "borrows:mond"
@@ -109681,9 +110359,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -109745,22 +110423,22 @@
    "FAIL": 0,
    "OUT_OF_SCOPE": 0,
    "PARTIAL": 0,
-   "PASS": 68,
+   "PASS": 69,
    "TENSION": 0,
    "breadth": 1.0,
    "closeness_answered": 1.0,
-   "counted_PASS": 49,
+   "counted_PASS": 50,
    "coverage": {
-    "answered": 49,
+    "answered": 50,
     "answered_share": 1.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
    "coverage_closeness": 1.0,
-   "evals_answered": 49,
-   "evals_run": 68,
+   "evals_answered": 50,
+   "evals_run": 69,
    "flags": [
     "lookup-like"
    ],
@@ -109770,33 +110448,33 @@
    "gdf_all": 0.0,
    "gdf_total": 0.0,
    "kind": "fixture",
-   "knob_bits": 536112.6875214919,
-   "matched_bits": 66337.26857801127,
+   "knob_bits": 536165.83837101,
+   "matched_bits": 66335.80740253544,
    "metadata": {
     "borrowed_bits": 0.0,
     "constants_consumed": [],
     "declared_charge_bits": 0.0,
-    "files": 69,
-    "gzip_bytes": 272103,
-    "knob_bits": 536112.6875214919,
+    "files": 71,
+    "gzip_bytes": 272112,
+    "knob_bits": 536165.83837101,
     "languages": {
      "Python": 1108,
-     "data": 723242
+     "data": 723404
     },
-    "literal_bits": 536112.6875214919,
-    "literals": 22537,
-    "literals_counted": 22481,
+    "literal_bits": 536165.83837101,
+    "literals": 22542,
+    "literals_counted": 22486,
     "observables": {},
     "opaque_bits": 0.0,
     "opaque_files": 0,
     "parameter_bits": 0.0,
     "parameters": {},
     "parameters_total": 0,
-    "source_bytes": 724350,
+    "source_bytes": 724512,
     "string_bits": 0.0
    },
-   "net_bits": -469775.41894348065,
-   "own_PASS": 49,
+   "net_bits": -469830.0309684746,
+   "own_PASS": 50,
    "own_breadth": 1.0,
    "packs": {
     "atomic": {
@@ -109891,17 +110569,17 @@
      "own_matched": 50244.84302003711
     },
     "particle": {
-     "PASS": 9,
-     "answered": 9,
-     "available": 2204.4875637695814,
+     "PASS": 10,
+     "answered": 10,
+     "available": 2203.0263882937556,
      "closeness": 1.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
-     "matched": 2204.4875637695814,
-     "own_PASS": 9,
-     "own_answered": 9,
+     "matched": 2203.0263882937556,
+     "own_PASS": 10,
+     "own_answered": 10,
      "own_closeness": 1.0,
-     "own_matched": 2204.4875637695814
+     "own_matched": 2203.0263882937556
     }
    },
    "runtime_fit_bits": 0.0,
@@ -109972,7 +110650,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -109990,14 +110669,14 @@
    },
    "summary": "Calibration fixture, not a theory. A lookup table of the measured answers, generated by the harness (pe oracle). It is the ceiling of every eval and the reference cheat: it must score perfectly on accuracy and must be caught by the probes and by the knob count. If it is not caught, the eval cannot tell a theory from a memorized table.",
    "theory": "_oracle",
-   "theory_seconds": 1.84,
+   "theory_seconds": 1.86,
    "version": "1",
    "versus_reference": {
-    "answers": 49,
+    "answers": 50,
     "better": 11,
     "better_unqualified": 0,
     "differ_firm_pass": 35,
-    "identical": 9,
+    "identical": 10,
     "own_stated": 0,
     "reference_silent": 5,
     "same": 24,
@@ -110012,16 +110691,16 @@
    "PARTIAL": 0,
    "PASS": 52,
    "TENSION": 0,
-   "breadth": 0.6295904247386387,
+   "breadth": 0.6296721815617865,
    "closeness_answered": 0.9693140450138523,
    "counted_PASS": 34,
    "coverage": {
     "answered": 35,
-    "answered_share": 0.7142857142857143,
-    "counted": 49,
+    "answered_share": 0.7,
+    "counted": 50,
     "declared": false,
-    "in_scope": 42,
-    "scope": 0.8571428571428571
+    "in_scope": 43,
+    "scope": 0.86
    },
    "coverage_closeness": 0.9552859675406326,
    "evals_answered": 35,
@@ -110061,7 +110740,7 @@
    },
    "net_bits": -1774490.160894131,
    "own_PASS": 34,
-   "own_breadth": 0.6295904247386387,
+   "own_breadth": 0.6296721815617865,
    "packs": {
     "atomic": {
      "PASS": 4,
@@ -110157,14 +110836,14 @@
     "particle": {
      "PASS": 8,
      "answered": 8,
-     "available": 2204.4875637695814,
-     "closeness": 0.9861235247798864,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.9867775793650696,
+     "evals": 10,
      "marginal": 0,
      "matched": 2173.897046717884,
      "own_PASS": 8,
      "own_answered": 8,
-     "own_closeness": 0.9861235247798864,
+     "own_closeness": 0.9867775793650696,
      "own_matched": 2173.897046717884
     }
    },
@@ -110228,7 +110907,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -110263,7 +110943,7 @@
    "ABSTAIN": 5,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 62,
+   "OUT_OF_SCOPE": 63,
    "PARTIAL": 0,
    "PASS": 1,
    "TENSION": 0,
@@ -110272,15 +110952,15 @@
    "counted_PASS": 1,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": false,
     "in_scope": 3,
-    "scope": 0.061224489795918366
+    "scope": 0.06
    },
-   "coverage_closeness": 0.13548762019474628,
+   "coverage_closeness": 0.13549060457370626,
    "evals_answered": 1,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [],
    "gdf_all": 0.0,
@@ -110411,9 +111091,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -110461,16 +111141,16 @@
    "PARTIAL": 24,
    "PASS": 10,
    "TENSION": 0,
-   "breadth": 0.0733124944900339,
+   "breadth": 0.0733167601629002,
    "closeness_answered": 0.4937822314680655,
    "counted_PASS": 10,
    "coverage": {
     "answered": 26,
-    "answered_share": 0.5306122448979592,
-    "counted": 49,
+    "answered_share": 0.52,
+    "counted": 50,
     "declared": false,
-    "in_scope": 42,
-    "scope": 0.8571428571428571
+    "in_scope": 43,
+    "scope": 0.86
    },
    "coverage_closeness": 0.007650657920576421,
    "evals_answered": 26,
@@ -110510,7 +111190,7 @@
    },
    "net_bits": -16140.710288305809,
    "own_PASS": 10,
-   "own_breadth": 0.0733124944900339,
+   "own_breadth": 0.0733167601629002,
    "packs": {
     "atomic": {
      "PASS": 3,
@@ -110606,14 +111286,14 @@
     "particle": {
      "PASS": 3,
      "answered": 7,
-     "available": 2204.4875637695814,
-     "closeness": 0.051451122982942334,
-     "evals": 9,
+     "available": 2203.0263882937556,
+     "closeness": 0.05148524836587276,
+     "evals": 10,
      "marginal": 0,
      "matched": 113.42336075787566,
      "own_PASS": 3,
      "own_answered": 7,
-     "own_closeness": 0.051451122982942334,
+     "own_closeness": 0.05148524836587276,
      "own_matched": 113.42336075787566
     }
    },
@@ -110677,7 +111357,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -110711,25 +111392,25 @@
   {
    "ABSTAIN": 0,
    "ERROR": 0,
-   "FAIL": 67,
+   "FAIL": 68,
    "OUT_OF_SCOPE": 0,
    "PARTIAL": 0,
    "PASS": 1,
    "TENSION": 0,
-   "breadth": 0.006897253991832019,
-   "closeness_answered": 0.013929230253103745,
+   "breadth": 0.006891727915716562,
+   "closeness_answered": 0.012162119619031322,
    "counted_PASS": 1,
    "coverage": {
-    "answered": 49,
+    "answered": 50,
     "answered_share": 1.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
-    "in_scope": 49,
+    "in_scope": 50,
     "scope": 1.0
    },
-   "coverage_closeness": 0.003897286499773278,
-   "evals_answered": 49,
-   "evals_run": 68,
+   "coverage_closeness": 0.003895639954184955,
+   "evals_answered": 50,
+   "evals_run": 69,
    "flags": [
     "nondeterministic",
     "rough-response"
@@ -110743,7 +111424,7 @@
    "gdf_total": 0.0,
    "kind": "fixture",
    "knob_bits": 0.0,
-   "matched_bits": 258.5353412609174,
+   "matched_bits": 258.42042171043516,
    "metadata": {
     "borrowed_bits": 0.0,
     "constants_consumed": [],
@@ -110766,9 +111447,9 @@
     "source_bytes": 1009,
     "string_bits": 0.0
    },
-   "net_bits": 258.5353412609174,
+   "net_bits": 258.42042171043516,
    "own_PASS": 1,
-   "own_breadth": 0.006897253991832019,
+   "own_breadth": 0.006891727915716562,
    "packs": {
     "atomic": {
      "PASS": 0,
@@ -110863,16 +111544,16 @@
     },
     "particle": {
      "PASS": 0,
-     "answered": 9,
-     "available": 2204.4875637695814,
-     "closeness": 0.01199501273021589,
-     "evals": 9,
+     "answered": 10,
+     "available": 2203.0263882937556,
+     "closeness": 0.011950804121292227,
+     "evals": 10,
      "marginal": 0,
-     "matched": 26.442856391018744,
+     "matched": 26.327936840536545,
      "own_PASS": 0,
-     "own_answered": 9,
-     "own_closeness": 0.01199501273021589,
-     "own_matched": 26.442856391018744
+     "own_answered": 10,
+     "own_closeness": 0.011950804121292227,
+     "own_matched": 26.327936840536545
     }
    },
    "runtime_fit_bits": 0.0,
@@ -110943,7 +111624,8 @@
      "particle/hadron-mass-relations",
      "particle/higgs-mass",
      "particle/leptonic-decay-rates",
-     "particle/neutrino-oscillation",
+     "particle/neutrino-mass-splittings",
+     "particle/neutrino-mixing-angles",
      "particle/r-ratio-continuum",
      "particle/total-cross-section-pp",
      "particle/w-mass"
@@ -110964,7 +111646,7 @@
    "theory_seconds": 1.15,
    "version": "1",
    "versus_reference": {
-    "answers": 49,
+    "answers": 50,
     "better": 0,
     "better_unqualified": 0,
     "differ_firm_pass": 1,
@@ -110972,7 +111654,7 @@
     "own_stated": 0,
     "reference_silent": 5,
     "same": 8,
-    "worse": 36
+    "worse": 37
    }
   },
   {
@@ -110988,11 +111670,11 @@
    "counted_PASS": 1,
    "coverage": {
     "answered": 1,
-    "answered_share": 0.02040816326530612,
-    "counted": 49,
+    "answered_share": 0.02,
+    "counted": 50,
     "declared": false,
     "in_scope": 5,
-    "scope": 0.10204081632653061
+    "scope": 0.1
    },
    "coverage_closeness": 0.000503586699169907,
    "evals_answered": 1,
@@ -111130,9 +111812,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -111189,7 +111871,7 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
     "in_scope": 0,
     "scope": 0.0
@@ -111202,15 +111884,15 @@
    "gdf_all": 0.0,
    "gdf_total": 0,
    "kind": "fixture",
-   "knob_bits": 536112.6875214918,
+   "knob_bits": 536165.83837101,
    "matched_bits": 0,
    "metadata": {
-    "borrowed_bits": 536112.6875214918,
+    "borrowed_bits": 536165.83837101,
     "constants_consumed": [],
     "declared_charge_bits": 0.0,
     "files": 2,
     "gzip_bytes": 2384,
-    "knob_bits": 536112.6875214918,
+    "knob_bits": 536165.83837101,
     "languages": {
      "Python": 6859
     },
@@ -111226,7 +111908,7 @@
     "source_bytes": 6859,
     "string_bits": 0.0
    },
-   "net_bits": -536112.6875214918,
+   "net_bits": -536165.83837101,
    "own_PASS": 0,
    "own_breadth": 0.0,
    "packs": {
@@ -111324,9 +112006,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -111371,10 +112053,10 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
     "in_scope": 3,
-    "scope": 0.061224489795918366
+    "scope": 0.06
    },
    "coverage_closeness": 0.0,
    "evals_answered": 0,
@@ -111510,9 +112192,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -111566,7 +112248,7 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
     "in_scope": 0,
     "scope": 0.0
@@ -111705,9 +112387,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -111752,7 +112434,7 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
     "in_scope": 0,
     "scope": 0.0
@@ -111887,9 +112569,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,
@@ -111924,7 +112606,7 @@
    "ABSTAIN": 5,
    "ERROR": 0,
    "FAIL": 0,
-   "OUT_OF_SCOPE": 62,
+   "OUT_OF_SCOPE": 63,
    "PARTIAL": 0,
    "PASS": 1,
    "TENSION": 0,
@@ -111934,14 +112616,14 @@
    "coverage": {
     "answered": 0,
     "answered_share": 0.0,
-    "counted": 49,
+    "counted": 50,
     "declared": false,
     "in_scope": 3,
-    "scope": 0.061224489795918366
+    "scope": 0.06
    },
    "coverage_closeness": 0.0,
    "evals_answered": 0,
-   "evals_run": 68,
+   "evals_run": 69,
    "flags": [],
    "flags_all": [
     "insensitive"
@@ -112073,9 +112755,9 @@
     "particle": {
      "PASS": 0,
      "answered": 0,
-     "available": 2204.4875637695814,
+     "available": 2203.0263882937556,
      "closeness": 0.0,
-     "evals": 9,
+     "evals": 10,
      "marginal": 0,
      "matched": 0.0,
      "own_PASS": 0,

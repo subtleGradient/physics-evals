@@ -1,0 +1,48 @@
+id: particle/neutrino-mass-splittings
+title: "Neutrino mass splittings: do neutrinos have mass, and how far apart (NuFIT 6.0)"
+question: >
+  Do neutrinos oscillate, and with what oscillation lengths?  The two mass-squared splittings of
+  the three-flavour fit.  No input beyond the mass ordering is given: a theory with massless
+  neutrinos answers zero; a theory with fitted masses restates the fit.
+observable: neutrino.oscillation_parameters
+inputs:
+  ordering: 'the mass ordering the fit assumes, here "normal"'
+outputs:
+  dm2_21_ev2:
+    unit: eV^2
+    meaning: m2^2 - m1^2, the solar splitting
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e-3}
+  dm2_31_ev2:
+    unit: eV^2
+    meaning: m3^2 - m1^2, the atmospheric splitting (positive for the normal ordering)
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e-2}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Two numbers from one global fit, the asymmetric errors taken at their larger side, treated as
+    independent (the paper's correlations are not on this machine).  The uniform priors are the physical
+    ranges: a splitting below 1e-3 (1e-2) eV^2.
+holdout_fraction: 0.0
+data:
+  - path: data/nufit-6.0/table1.yaml
+    sha256: 48e0110e074cf3d5e595ebe232f531bfa5e34fe0fb63306e36839b6ac1f68ef1
+    source: "typed from arXiv:2410.05380, Table 1, printed p.6 (PDF p.8): IC24 with SK atmospheric data, normal ordering, best fit; checked by data/nufit-6.0/check.py and by a second context (review/REPORT-2.md)"
+    cite: "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro and T. Schwetz, NuFit-6.0: updated global analysis of three-flavor neutrino oscillations, JHEP 12 (2024) 216, arXiv:2410.05380"
+theory_laden:
+  - "The numbers are the parameters of the three-flavour oscillation formula fitted to solar, atmospheric,
+    reactor and accelerator data at once.  They exist as numbers only inside that framework: a theory in
+    which flavour change is not oscillation (decoherence, decay, non-standard interactions) has to say
+    what its own parameters would be for the same experiments."
+  - "The normal ordering and the 'IC24 with SK atmospheric' variant are the paper's best fit; in that variant
+    the inverted ordering is disfavoured by delta chi^2 = 6.1.  In the other variant (IC19 without SK
+    atmospheric) the inverted ordering is the best fit and the normal one sits at delta chi^2 = 0.6.  The
+    choice moves sin^2 theta23 from 0.470 to 0.550 between orderings."
+  - "delta_CP is not asked: its 3-sigma range covers two thirds of the circle."
+status_quo_note: >
+  The Standard Model as written in 1975 has massless neutrinos: it answers zero for both splittings and
+  fails (theories/sm-massless-neutrinos keeps that answer on the board).  The status quo of today adds
+  neutrino masses with the measured splittings as fitted parameters, so its answer is a restatement,
+  flagged as such and not counted as a pass (it does count in closeness).  The eval exists so that the
+  board shows, in the Standard Model's own sector, a measurement that the model as originally written
+  got wrong and that its extension does not predict.

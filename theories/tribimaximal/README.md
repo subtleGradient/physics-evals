@@ -2,7 +2,7 @@
 
 Harrison, Perkins and Scott's tribimaximal mixing matrix (2002, cited from memory: the paper is
 not on this machine). A flavour-symmetric pattern with no parameter: sin²θ₁₂ = 1/3,
-sin²θ₂₃ = 1/2, θ₁₃ = 0. Against NuFIT 6.0 it is 2σ high on θ₁₂, 2σ high on θ₂₃ and 39σ off on θ₁₃
+sin²θ₂₃ = 1/2, θ₁₃ = 0. Against NuFIT 6.0 it is 2σ high on θ₁₂, 2σ high on θ₂₃ and 38σ off on θ₁₃
 (measured sin²θ₁₃ = 0.02215 ± 0.00058). It abstains on the mass splittings, which no flavour
 pattern fixes.
 

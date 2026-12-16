@@ -3,15 +3,15 @@
 # below a fifth of the error.
 constants: []
 parameters:
-  - {name: dm2_21_ev2, value: 7.49e-5, status: fitted, fitted_on: [particle/neutrino-oscillation], note: "solar splitting, NuFIT 6.0 Table 1 (7.49 +- 0.19) x 1e-5 eV^2"}
-  - {name: dm2_31_ev2, value: 2.513e-3, status: fitted, fitted_on: [particle/neutrino-oscillation], note: "atmospheric splitting, normal ordering, (2.513 +0.021 -0.019) x 1e-3 eV^2"}
-  - {name: sin2_theta12, value: 0.308, status: fitted, fitted_on: [particle/neutrino-oscillation], note: "0.308 +0.012 -0.011"}
-  - {name: sin2_theta23, value: 0.470, status: fitted, fitted_on: [particle/neutrino-oscillation], note: "0.470 +0.017 -0.013 (normal ordering, IC24 with SK atmospheric)"}
-  - {name: sin2_theta13, value: 0.0222, status: fitted, fitted_on: [particle/neutrino-oscillation], note: "0.02215 +0.00056 -0.00058"}
+  - {name: dm2_21_ev2, value: 7.49e-5, status: fitted, fitted_on: [particle/neutrino-mass-splittings], note: "solar splitting, NuFIT 6.0 Table 1 (7.49 +- 0.19) x 1e-5 eV^2"}
+  - {name: dm2_31_ev2, value: 2.513e-3, status: fitted, fitted_on: [particle/neutrino-mass-splittings], note: "atmospheric splitting, normal ordering, (2.513 +0.021 -0.019) x 1e-3 eV^2"}
+  - {name: sin2_theta12, value: 0.308, status: fitted, fitted_on: [particle/neutrino-mixing-angles], note: "0.308 +0.012 -0.011"}
+  - {name: sin2_theta23, value: 0.470, status: fitted, fitted_on: [particle/neutrino-mixing-angles], note: "0.470 +0.017 -0.013 (normal ordering, IC24 with SK atmospheric)"}
+  - {name: sin2_theta13, value: 0.0222, status: fitted, fitted_on: [particle/neutrino-mixing-angles], note: "0.02215 +0.00056 -0.00058"}
 observables:
   neutrino.oscillation_parameters:
     status: fitted
-    restates: [particle/neutrino-oscillation]
+    restates: [particle/neutrino-mass-splittings, particle/neutrino-mixing-angles]
     module: modules/neutrino.py
     note: >
       Five fitted numbers for five measured ones: the Standard Model does not predict neutrino masses or

@@ -14,31 +14,31 @@ Counted evals only. The first columns compare each theory's answers with those o
 
 | theory | kind | answers | coverage (scope / answered) | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | closeness | firm passes | within its own ± | atomic | cosmology | dynamics | galaxies | gravity | lorentz | nuclear | particle |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `status-quo` | status-quo | 44 | 100% / 90% | – | – | – | – | **90%** | 30 | 5 | 76% (0/5 pass) | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 61% (0/5 pass) | 97% (5/9 pass, 2 marginal) |
-| `string-theory` | alternative | 44 | 100% / 90% | 44 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **90%** | 30 | 5 | 76% (0/5 pass) | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 61% (0/5 pass) | 97% (5/9 pass, 2 marginal) |
-| `fluid4d` | continuum | 31 | 100% / 63% | 28 | 2 (0) / 1 / 0 | 0 of 3 | 0 | **63%** | 26 | 1 | 14% (0/5 pass) | 96% (6/8 pass, 1 marginal) | 100% (7/7 pass) | 93% (1/3 pass, 2 marginal) | 100% (6/6 pass) | 100% (6/6 pass) | – | – |
-| `superfluid-dark-matter` | continuum | 29 | 22% / 59% | 27 | 0 (0) / 2 / 0 | 0 of 2 | 0 | **61%** | 26 | 0 | – | 96% (7/8 pass) | 100% (7/7 pass) | 90% (0/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | – | – |
-| `general-relativity` | component | 26 | 53% / 53% | 26 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **51%** | 21 | 0 | – | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 22% (2/6 pass) | – | – |
-| `loop-quantum-gravity` | alternative | 27 | 55% / 55% | 26 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **49%** | 23 | 0 | – | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | – | 100% (6/6 pass) | 99% (5/6 pass) | – | – |
-| `conformal-gravity` | alternative | 19 | 51% / 39% | 13 | 1 (0) / 2 / 3 | 2 of 6 | 0 | **47%** | 15 | 0 | – | 88% (3/8 pass) | 81% (5/7 pass) | 84% (0/3 pass) | 100% (6/6 pass) | 21% (1/6 pass) | – | – |
-| `asymmetric-tensor-fork` | continuum | 21 | 61% / 43% | 18 | 3 (0) / 0 / 0 | 2 of 3 | 0 | **45%** | 20 | 0 | – | 61% (5/8 pass) | 40% (2/7 pass) | 91% (2/3 pass, 1 marginal) | 100% (6/6 pass) | 71% (5/6 pass) | – | – |
-| `asymmetric-tensor` | continuum | 26 | 90% / 53% * | 12 | 2 (0) / 3 / 8 | 2 of 13 | 1 | **45%** | 14 | 0 | 10% (0/5 pass) | 56% (2/8 pass) | 40% (2/7 pass) | 86% (1/3 pass) | 97% (5/6 pass) | 70% (4/6 pass) | – | -1% (0/9 pass) |
-| `teves` | alternative | 17 | 61% / 35% | 12 | 2 (0) / 0 / 3 | 1 of 5 | 0 | **41%** | 13 | 0 | – | – | 41% (1/7 pass) | 94% (2/3 pass, 1 marginal) | 90% (4/6 pass) | 100% (6/6 pass) | – | – |
-| `standard-model` | component | 18 | 47% / 37% | 18 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **39%** | 9 | 5 | 76% (0/5 pass) | – | – | – | – | 78% (4/6 pass) | 61% (0/5 pass) | 97% (5/9 pass, 2 marginal) |
-| `fluid3d-river` | continuum | 17 | 100% / 35% | 14 | 0 (0) / 0 / 3 | 0 of 3 | 0 | **33%** | 14 | 0 | – | – | 65% (4/7 pass) | – | 97% (5/6 pass) | 99% (5/6 pass) | – | – |
-| `polarizable-vacuum` | continuum | 14 | 55% / 29% | 11 | 0 (0) / 1 / 2 | 1 of 3 | 0 | **30%** | 12 | 0 | – | – | 40% (2/7 pass) | – | 97% (5/6 pass) | 99% (5/6 pass) | – | – |
-| `mog` | alternative | 12 | 35% / 24% | 10 | 0 (0) / 1 / 1 | 0 of 2 | 0 | **27%** | 10 | 0 | – | – | 40% (2/7 pass) | 71% (1/3 pass) | 100% (6/6 pass) | 1% (1/6 pass) | – | – |
-| `newton` | historical | 23 | 61% / 47% | 5 | 0 (0) / 1 / 17 | 0 of 18 | 0 | **21%** | 5 | 0 | – | 29% (0/8 pass) | 52% (3/7 pass) | 52% (0/3 pass) | -4% (0/6 pass) | 33% (2/6 pass) | – | – |
-| `brans-dicke` | alternative | 11 | 47% / 22% | 5 | 0 (0) / 0 / 6 | 0 of 6 | 0 | **17%** | 5 | 0 | – | – | 73% (3/7 pass) | – | 64% (2/6 pass) | – | – | – |
-| `fluid3d-sink` | continuum | 17 | 100% / 35% | 9 | 0 (0) / 0 / 8 | 0 of 8 | 0 | **14%** | 9 | 0 | – | – | 49% (4/7 pass) | – | 32% (3/6 pass) | 33% (2/6 pass) | – | – |
-| `nordstrom` | historical | 12 | 47% / 24% | 6 | 0 (0) / 0 / 6 | 0 of 6 | 0 | **14%** | 6 | 0 | – | – | 87% (5/7 pass) | – | 28% (1/6 pass) | – | – | – |
-| `einstein-aether` | alternative | 7 | 47% / 14% | 7 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **12%** | 7 | 0 | – | – | 100% (7/7 pass) | – | – | – | – | – |
+| `status-quo` | status-quo | 45 | 100% / 90% | – | – | – | – | **90%** | 30 | 5 | 76% (0/5 pass) | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 61% (0/5 pass) | 97% (5/10 pass, 3 marginal) |
+| `string-theory` | alternative | 45 | 100% / 90% | 45 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **90%** | 30 | 5 | 76% (0/5 pass) | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 61% (0/5 pass) | 97% (5/10 pass, 3 marginal) |
+| `fluid4d` | continuum | 31 | 100% / 62% | 28 | 2 (0) / 1 / 0 | 0 of 3 | 0 | **63%** | 26 | 1 | 14% (0/5 pass) | 96% (6/8 pass, 1 marginal) | 100% (7/7 pass) | 93% (1/3 pass, 2 marginal) | 100% (6/6 pass) | 100% (6/6 pass) | – | – |
+| `superfluid-dark-matter` | continuum | 29 | 22% / 58% | 27 | 0 (0) / 2 / 0 | 0 of 2 | 0 | **61%** | 26 | 0 | – | 96% (7/8 pass) | 100% (7/7 pass) | 90% (0/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | – | – |
+| `general-relativity` | component | 26 | 52% / 52% | 26 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **51%** | 21 | 0 | – | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | 87% (1/3 pass) | 100% (6/6 pass) | 22% (2/6 pass) | – | – |
+| `loop-quantum-gravity` | alternative | 27 | 54% / 54% | 26 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **49%** | 23 | 0 | – | 96% (5/8 pass, 2 marginal) | 100% (7/7 pass) | – | 100% (6/6 pass) | 99% (5/6 pass) | – | – |
+| `conformal-gravity` | alternative | 19 | 50% / 38% | 13 | 1 (0) / 2 / 3 | 2 of 6 | 0 | **47%** | 15 | 0 | – | 88% (3/8 pass) | 81% (5/7 pass) | 84% (0/3 pass) | 100% (6/6 pass) | 21% (1/6 pass) | – | – |
+| `asymmetric-tensor-fork` | continuum | 21 | 60% / 42% | 18 | 3 (0) / 0 / 0 | 2 of 3 | 0 | **45%** | 20 | 0 | – | 61% (5/8 pass) | 40% (2/7 pass) | 91% (2/3 pass, 1 marginal) | 100% (6/6 pass) | 71% (5/6 pass) | – | – |
+| `asymmetric-tensor` | continuum | 26 | 90% / 52% * | 12 | 2 (0) / 3 / 8 | 2 of 13 | 1 | **45%** | 14 | 0 | 10% (0/5 pass) | 56% (2/8 pass) | 40% (2/7 pass) | 86% (1/3 pass) | 97% (5/6 pass) | 70% (4/6 pass) | – | -1% (0/10 pass) |
+| `teves` | alternative | 17 | 60% / 34% | 12 | 2 (0) / 0 / 3 | 1 of 5 | 0 | **41%** | 13 | 0 | – | – | 41% (1/7 pass) | 94% (2/3 pass, 1 marginal) | 90% (4/6 pass) | 100% (6/6 pass) | – | – |
+| `standard-model` | component | 19 | 48% / 38% | 19 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **39%** | 9 | 5 | 76% (0/5 pass) | – | – | – | – | 78% (4/6 pass) | 61% (0/5 pass) | 97% (5/10 pass, 3 marginal) |
+| `fluid3d-river` | continuum | 17 | 100% / 34% | 14 | 0 (0) / 0 / 3 | 0 of 3 | 0 | **33%** | 14 | 0 | – | – | 65% (4/7 pass) | – | 97% (5/6 pass) | 99% (5/6 pass) | – | – |
+| `polarizable-vacuum` | continuum | 14 | 54% / 28% | 11 | 0 (0) / 1 / 2 | 1 of 3 | 0 | **30%** | 12 | 0 | – | – | 40% (2/7 pass) | – | 97% (5/6 pass) | 99% (5/6 pass) | – | – |
+| `mog` | alternative | 12 | 34% / 24% | 10 | 0 (0) / 1 / 1 | 0 of 2 | 0 | **27%** | 10 | 0 | – | – | 40% (2/7 pass) | 71% (1/3 pass) | 100% (6/6 pass) | 1% (1/6 pass) | – | – |
+| `newton` | historical | 23 | 60% / 46% | 5 | 0 (0) / 1 / 17 | 0 of 18 | 0 | **21%** | 5 | 0 | – | 29% (0/8 pass) | 52% (3/7 pass) | 52% (0/3 pass) | -4% (0/6 pass) | 33% (2/6 pass) | – | – |
+| `brans-dicke` | alternative | 11 | 46% / 22% | 5 | 0 (0) / 0 / 6 | 0 of 6 | 0 | **17%** | 5 | 0 | – | – | 73% (3/7 pass) | – | 64% (2/6 pass) | – | – | – |
+| `fluid3d-sink` | continuum | 17 | 100% / 34% | 9 | 0 (0) / 0 / 8 | 0 of 8 | 0 | **14%** | 9 | 0 | – | – | 49% (4/7 pass) | – | 32% (3/6 pass) | 33% (2/6 pass) | – | – |
+| `nordstrom` | historical | 12 | 46% / 24% | 6 | 0 (0) / 0 / 6 | 0 of 6 | 0 | **14%** | 6 | 0 | – | – | 87% (5/7 pass) | – | 28% (1/6 pass) | – | – | – |
+| `einstein-aether` | alternative | 7 | 46% / 14% | 7 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **12%** | 7 | 0 | – | – | 100% (7/7 pass) | – | – | – | – | – |
 | `chaplygin-gas` | continuum | 7 | 16% / 14% | 4 | 0 (0) / 3 / 0 | 2 of 3 | 0 | **12%** | 5 | 0 | – | 95% (5/8 pass, 1 marginal) | – | – | – | – | – | – |
-| `mond` | alternative | 3 | 33% / 6% | 1 | 2 (0) / 0 / 0 | 1 of 2 | 0 | **12%** | 2 | 0 | – | – | – | 94% (2/3 pass, 1 marginal) | – | – | – | – |
+| `mond` | alternative | 3 | 32% / 6% | 1 | 2 (0) / 0 / 0 | 1 of 2 | 0 | **12%** | 2 | 0 | – | – | – | 94% (2/3 pass, 1 marginal) | – | – | – | – |
 | `milne` | historical | 6 | 16% / 12% | 1 | 1 (0) / 1 / 3 | 2 of 5 | 0 | **11%** | 3 | 0 | – | 89% (3/8 pass) | – | – | – | – | – | – |
 | `rh-ct` | alternative | 6 | 16% / 12% | 1 | 1 (0) / 1 / 3 | 2 of 5 | 0 | **11%** | 3 | 0 | – | 89% (3/8 pass) | – | – | – | – | – | – |
 | `asymmetric-tensor-isotropic` | continuum | 6 | 12% / 12% | 2 | 0 (0) / 1 / 3 | 1 of 4 | 0 | **11%** | 3 | 0 | – | – | – | – | 87% (3/6 pass) | – | – | – |
-| `einstein-aether-2008` | alternative | 7 | 47% / 14% | 6 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **11%** | 6 | 0 | – | – | 87% (6/7 pass) | – | – | – | – | – |
+| `einstein-aether-2008` | alternative | 7 | 46% / 14% | 6 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **11%** | 6 | 0 | – | – | 87% (6/7 pass) | – | – | – | – | – |
 | `verlinde-emergent` | continuum | 3 | 18% / 6% | 1 | 1 (0) / 0 / 1 | 0 of 2 | 0 | **11%** | 1 | 0 | – | – | – | 85% (1/3 pass, 1 marginal) | – | – | – | – |
 | `eds` | historical | 8 | 16% / 16% | 1 | 0 (0) / 2 / 5 | 1 of 7 | 0 | **10%** | 2 | 0 | – | 78% (2/8 pass, 1 marginal) | – | – | – | – | – | – |
 | `ether-lorentz` | historical | 4 | 24% / 8% | 4 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **10%** | 4 | 0 | – | – | – | – | – | 78% (4/6 pass) | – | – |
@@ -46,81 +46,81 @@ Counted evals only. The first columns compare each theory's answers with those o
 | `tired-light` | historical | 5 | 16% / 10% | 0 | 0 (0) / 0 / 5 | 0 of 5 | 0 | **7%** | 0 | 0 | – | 53% (0/8 pass) | – | – | – | – | – | – |
 | `bohr` | historical | 3 | 10% / 6% | 0 | 0 (0) / 3 / 0 | 0 of 3 | 0 | **7%** | 0 | 0 | 53% (0/5 pass) | – | – | – | – | – | – | – |
 | `liquid-drop` | continuum | 4 | 10% / 8% | 0 | 0 (0) / 2 / 0 | 0 of 2 | 2 | **6%** | 0 | 3 | – | – | – | – | – | – | 51% (0/5 pass) | – |
-| `regge-simple-pole` | alternative | 1 | 2% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **6%** | 0 | 0 | – | – | – | – | – | – | – | 47% (0/9 pass) |
-| `sm-lowest-order` | historical | 6 | 18% / 12% | 1 | 0 (0) / 1 / 4 | 0 of 5 | 0 | **5%** | 1 | 0 | – | – | – | – | – | – | – | 38% (1/9 pass) |
+| `regge-simple-pole` | alternative | 1 | 2% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **6%** | 0 | 0 | – | – | – | – | – | – | – | 48% (0/10 pass) |
+| `sm-lowest-order` | historical | 6 | 20% / 12% | 1 | 0 (0) / 1 / 4 | 0 of 5 | 0 | **5%** | 1 | 0 | – | – | – | – | – | – | – | 38% (1/10 pass) |
 | `dirac` | historical | 1 | 12% / 2% | 0 | 0 (0) / 1 / 0 | 0 of 1 | 0 | **2%** | 0 | 0 | 16% (0/5 pass) | – | – | – | – | – | – | – |
 | `bohr-lean` | historical | 2 | 10% / 4% | 0 | 0 (0) / 2 / 0 | 0 of 2 | 0 | **2%** | 0 | 0 | 14% (0/5 pass) | – | – | – | – | – | – | – |
 | `ether-rigid` | historical | 4 | 24% / 8% | 1 | 0 (0) / 0 / 3 | 0 of 3 | 0 | **2%** | 1 | 0 | – | – | – | – | – | 12% (1/6 pass) | – | – |
-| `mond-simple-mu` | alternative | 1 | 33% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | 3% (0/7 pass) | – | – | – | – | – |
+| `mond-simple-mu` | alternative | 1 | 32% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | 3% (0/7 pass) | – | – | – | – | – |
 | `ether-lattice` | alternative | 1 | 12% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | 2% (0/6 pass) | – | – |
 | `defect-count-gravity` | alternative | 1 | 14% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | 1% (0/6 pass) | – | – |
-| `quark-model-no-colour` | historical | 1 | 18% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 1% (0/9 pass) |
+| `quark-model-no-colour` | historical | 1 | 20% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 1% (0/10 pass) |
 | `eddington` | historical | 2 | 4% / 4% | 0 | 0 (0) / 0 / 0 | 0 of 0 | 2 | **0%** | 0 | 0 | 1% (0/5 pass) | – | – | – | – | – | – | – |
 | `asymmetric-tensor-tables` | continuum | 4 | 10% / 8% | 0 | 0 (0) / 2 / 0 | 0 of 2 | 2 | **0%** | 0 | 0 | – | – | – | – | – | – | 1% (0/5 pass) | – |
-| `tribimaximal` | historical | 1 | 2% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 0% (0/9 pass) |
+| `tribimaximal` | historical | 1 | 2% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 0% (0/10 pass) |
 | `nn-spin-independent` | historical | 1 | 2% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | 0% (0/5 pass) | – |
-| `sm-massless-neutrinos` | historical | 1 | 18% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 0% (0/9 pass) |
-| `dark-matter-emulator` | alternative | 0 | 33% / 0% | 0 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | – |
-| `_oracle` | fixture | 49 | 100% / 100% * | 9 | 11 (0) / 24 / 0 | 35 of 35 | 5 | **100%** | 49 | 0 | 100% (5/5 pass) | 100% (8/8 pass) | 100% (7/7 pass) | 100% (3/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 100% (5/5 pass) | 100% (9/9 pass) |
+| `sm-massless-neutrinos` | historical | 1 | 20% / 2% | 0 | 0 (0) / 0 / 1 | 0 of 1 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | 0% (0/10 pass) |
+| `dark-matter-emulator` | alternative | 0 | 32% / 0% | 0 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | – |
+| `_oracle` | fixture | 50 | 100% / 100% * | 10 | 11 (0) / 24 / 0 | 35 of 35 | 5 | **100%** | 50 | 0 | 100% (5/5 pass) | 100% (8/8 pass) | 100% (7/7 pass) | 100% (3/3 pass) | 100% (6/6 pass) | 100% (6/6 pass) | 100% (5/5 pass) | 100% (10/10 pass) |
 | `_halofit` | fixture | 1 | 6% / 2% * | 0 | 1 (0) / 0 / 0 | 1 of 1 | 0 | **12%** | 1 | 0 | – | – | – | 98% (1/3 pass) | – | – | – | – |
-| `_noise` | fixture | 49 | 100% / 100% * | 0 | 0 (0) / 8 / 36 | 1 of 44 | 5 | **1%** | 1 | 0 | 0% (0/5 pass) | 3% (0/8 pass) | -2% (0/7 pass) | 0% (0/3 pass) | -2% (0/6 pass) | -1% (1/6 pass) | 0% (0/5 pass) | 1% (0/9 pass) |
+| `_noise` | fixture | 50 | 100% / 100% * | 0 | 0 (0) / 8 / 37 | 1 of 45 | 5 | **1%** | 1 | 0 | 0% (0/5 pass) | 3% (0/8 pass) | -2% (0/7 pass) | 0% (0/3 pass) | -2% (0/6 pass) | -1% (1/6 pass) | 0% (0/5 pass) | 1% (0/10 pass) |
 | `_spline` | fixture | 0 | 6% / 0% * | 0 | 0 (0) / 0 / 0 | 0 of 0 | 0 | **0%** | 0 | 0 | – | – | – | – | – | – | – | – |
 
 ## Theories
 
 | theory | kind | pass | partial | tension | fail | abstain | out of scope | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `status-quo` 0.1 | status-quo | 45 | 1 | 3 | 13 | 6 | 0 | 0 | 93% | 67% | 44742 | 1425 | 0 | **43317** | 51 fitted, 7 measured, 12 postulated | 24 | 30.5 kB | approximate, in-sample, insensitive, restated |
-| `string-theory` 0.1 | alternative | 45 | 1 | 3 | 13 | 6 | 0 | 0 | 93% | 67% | 44742 | 1425 | 0 | **43317** | 51 fitted, 7 measured, 12 postulated | 24 | 0.6 kB | approximate, borrows:status-quo, in-sample, insensitive, restated |
-| `fluid4d` 0.3 | continuum | 40 | 0 | 1 | 2 | 25 | 0 | 0 | 96% | 16% | 10461 | 76 | 0 | **10384** | 3 fitted, 1 measured, 3 postulated | 15 | 4.2 kB | borrows:status-quo, in-sample, insensitive, restated |
-| `superfluid-dark-matter` 0.1 | continuum | 36 | 0 | 4 | 1 | 1 | 26 | 0 | 97% | 15% | 9730 | 767 | 0 | **8963** | 11 fitted, 1 measured, 4 postulated | 14 | 4.7 kB | borrows:status-quo, insensitive |
-| `general-relativity` 0.1 | component | 33 | 0 | 2 | 2 | 1 | 30 | 0 | 97% | 14% | 9131 | 206 | 0 | **8926** | 15 fitted, 2 measured, 1 postulated | 13 | 0.3 kB | approximate, borrows:status-quo, in-sample, insensitive, restated |
-| `loop-quantum-gravity` 0.1 | alternative | 34 | 0 | 2 | 0 | 0 | 32 | 0 | 98% | 2% | 1509 | 50 | 0 | **1459** | 3 fitted, 2 postulated | 13 | 1.0 kB | borrows:status-quo, in-sample, insensitive, restated |
-| `conformal-gravity` 0.1 | alternative | 19 | 0 | 3 | 7 | 8 | 31 | 0 | 95% | 13% | 8749 | 80 | 0 | **8669** | 4 fitted, 1 measured, 1 postulated | 13 | 3.7 kB | borrows:status-quo, in-sample, insensitive |
-| `asymmetric-tensor-fork` 0.1 | continuum | 31 | 0 | 0 | 1 | 10 | 26 | 0 | 98% | 14% | 9315 | 45 | 0 | **9270** | 2 fitted, 1 measured, 1 postulated | 7 | 11.2 kB | asserted-null, borrows:status-quo, implied, in-sample, insensitive |
-| `asymmetric-tensor` 0.1 | continuum | 18 | 1 | 4 | 14 | 23 | 8 | 0 | 79% | 14% | 9065 | 40 | 0 | **9025** | 1 fitted | 10 | 11.3 kB | asserted-null, implied, in-sample, insensitive |
-| `teves` 0.1 | alternative | 16 | 2 | 1 | 2 | 21 | 26 | 0 | 91% | 14% | 9214 | 83 | 0 | **9131** | 1 fitted, 3 measured, 1 postulated | 3 | 4.6 kB | asserted-null, borrows:ether-lorentz, borrows:mond, in-sample, insensitive |
-| `standard-model` 0.1 | component | 12 | 1 | 1 | 11 | 5 | 38 | 0 | 87% | 54% | 35610 | 1219 | 0 | **34391** | 36 fitted, 5 measured, 11 postulated | 17 | 0.5 kB | borrows:status-quo, in-sample, insensitive, restated |
-| `fluid3d-river` 2 | continuum | 14 | 2 | 0 | 1 | 51 | 0 | 0 | 92% | 1% | 733 | 0 | 0 | **733** | 0 | 1 | 1.4 kB | asserted-null, borrows:ether-lorentz, insensitive |
-| `polarizable-vacuum` 0.1 | continuum | 13 | 1 | 0 | 1 | 21 | 32 | 0 | 94% | 1% | 654 | 0 | 0 | **654** | 0 | 1 | 2.5 kB | asserted-null, borrows:ether-lorentz, insensitive |
-| `mog` 0.1 | alternative | 11 | 0 | 0 | 4 | 6 | 47 | 0 | 95% | 10% | 6783 | 20 | 0 | **6763** | 2 fitted, 1 measured | 3 | 2.8 kB | approximate, borrows:status-quo, insensitive |
-| `newton` 0.1 | historical | 5 | 1 | 1 | 27 | 8 | 26 | 0 | 34% | 8% | 5253 | 0 | 0 | **5253** | 0 | 3 | 5.8 kB | asserted-null, insensitive |
-| `brans-dicke` 0.1 | alternative | 6 | 0 | 0 | 6 | 20 | 36 | 0 | 62% | 0% | 320 | 605 | 0 | **-285** | 1 postulated | 3 | 2.8 kB | borrows:status-quo, insensitive |
-| `fluid3d-sink` 1 | continuum | 9 | 0 | 0 | 8 | 51 | 0 | 0 | 53% | 1% | 333 | 0 | 0 | **333** | 0 | 1 | 1.8 kB | asserted-null, borrows:ether-rigid, insensitive |
-| `nordstrom` 0.1 | historical | 7 | 0 | 0 | 6 | 19 | 36 | 0 | 52% | 0% | 314 | 0 | 0 | **314** | 0 | 3 | 4.2 kB | insensitive |
-| `einstein-aether` 0.1 | alternative | 8 | 0 | 0 | 0 | 24 | 36 | 0 | 100% | 0% | 317 | 608 | 0 | **-291** | 4 postulated | 3 | 3.2 kB | asserted-null, borrows:status-quo, insensitive |
-| `chaplygin-gas` 0.1 | continuum | 13 | 0 | 2 | 0 | 1 | 52 | 0 | 94% | 1% | 651 | 63 | 0 | **588** | 3 fitted, 1 measured, 1 postulated | 6 | 1.9 kB | in-sample, restated |
-| `mond` 0.1 | alternative | 5 | 0 | 1 | 0 | 14 | 48 | 0 | 96% | 13% | 8564 | 27 | 0 | **8538** | 1 fitted, 1 measured | 2 | 2.2 kB | in-sample |
-| `milne` 0.1 | historical | 7 | 0 | 2 | 4 | 3 | 52 | 0 | 90% | 1% | 609 | 10 | 0 | **599** | 1 fitted | 2 | 0.6 kB | in-sample |
-| `rh-ct` 0.1 | alternative | 6 | 0 | 2 | 5 | 3 | 52 | 0 | 91% | 1% | 606 | 10 | 0 | **596** | 1 fitted | 2 | 1.0 kB | in-sample |
-| `asymmetric-tensor-isotropic` 0.1 | continuum | 3 | 1 | 0 | 2 | 0 | 62 | 0 | 78% | 0% | 122 | 23 | 0 | **98** | 0 | 1 | 0.7 kB | borrows:asymmetric-tensor, implied |
-| `einstein-aether-2008` 0.1 | alternative | 6 | 0 | 0 | 1 | 25 | 36 | 0 | 87% | 0% | 275 | 601 | 0 | **-326** | 2 postulated | 3 | 0.1 kB | asserted-null, borrows:einstein-aether, borrows:status-quo, insensitive |
-| `verlinde-emergent` 0.1 | continuum | 4 | 0 | 0 | 2 | 6 | 56 | 0 | 93% | 12% | 7776 | 27 | 0 | **7750** | 2 measured | 2 | 3.7 kB | – |
-| `eds` 0.1 | historical | 3 | 0 | 0 | 13 | 0 | 52 | 0 | 73% | 1% | 533 | 13 | 0 | **520** | 1 fitted | 6 | 1.1 kB | in-sample, restated |
-| `ether-lorentz` 0.1 | historical | 4 | 0 | 0 | 0 | 8 | 56 | 0 | 100% | 0% | 307 | 0 | 0 | **307** | 0 | 1 | 1.5 kB | insensitive |
-| `maccullagh-ether` 0.1 | continuum | 4 | 0 | 0 | 0 | 2 | 62 | 0 | 100% | 0% | 307 | 0 | 0 | **307** | 0 | 1 | 1.0 kB | borrows:ether-lorentz, insensitive |
-| `tired-light` 0.1 | historical | 0 | 0 | 1 | 11 | 4 | 52 | 0 | 68% | 1% | 364 | 10 | 0 | **354** | 1 fitted | 2 | 1.0 kB | in-sample, insensitive |
-| `bohr` 0.1 | historical | 0 | 0 | 0 | 7 | 2 | 59 | 0 | 39% | 3% | 1694 | 13 | 0 | **1680** | 0 | 6 | 1.0 kB | – |
-| `liquid-drop` 0.1 | continuum | 0 | 0 | 0 | 7 | 1 | 60 | 0 | 35% | 39% | 25702 | 120 | 0 | **25582** | 11 fitted | 7 | 2.2 kB | in-sample |
-| `regge-simple-pole` 0.1 | alternative | 0 | 0 | 1 | 0 | 0 | 67 | 0 | 95% | 2% | 1047 | 66 | 0 | **981** | 5 fitted | 0 | 0.5 kB | in-sample |
-| `sm-lowest-order` 0.1 | historical | 1 | 0 | 0 | 5 | 3 | 59 | 0 | 62% | 1% | 832 | 113 | 0 | **719** | 1 fitted, 4 measured | 5 | 1.2 kB | in-sample, insensitive |
-| `dirac` 0.1 | historical | 0 | 0 | 0 | 4 | 6 | 58 | 0 | 52% | 1% | 512 | 0 | 0 | **512** | 0 | 6 | 0.8 kB | – |
-| `bohr-lean` 0.1 | historical | 0 | 0 | 0 | 6 | 3 | 59 | 0 | 29% | 1% | 460 | 27 | 0 | **433** | 0 | 6 | 1.5 kB | – |
-| `ether-rigid` 0.1 | historical | 1 | 0 | 0 | 3 | 8 | 56 | 0 | 25% | 0% | 48 | 0 | 0 | **48** | 0 | 1 | 1.1 kB | insensitive |
-| `mond-simple-mu` 0.1 | alternative | 0 | 0 | 0 | 1 | 19 | 48 | 0 | 13% | 0% | 10 | 7 | 0 | **4** | 1 postulated | 0 | 0.6 kB | – |
-| `ether-lattice` 0.1 | alternative | 0 | 0 | 0 | 1 | 5 | 62 | 0 | 20% | 0% | 10 | 3 | 0 | **6** | 1 postulated | 4 | 0.7 kB | – |
-| `defect-count-gravity` 0.1 | alternative | 0 | 0 | 0 | 1 | 6 | 61 | 0 | 4% | 0% | 3 | 0 | 0 | **3** | 0 | 0 | 0.4 kB | – |
-| `quark-model-no-colour` 0.1 | historical | 0 | 0 | 0 | 1 | 8 | 59 | 0 | 2% | 0% | 16 | 43 | 0 | **-27** | 2 measured | 0 | 0.4 kB | insensitive |
-| `eddington` 0.1 | historical | 0 | 0 | 0 | 2 | 0 | 66 | 0 | 31% | 0% | 21 | 0 | 0 | **21** | 0 | 0 | 0.6 kB | – |
-| `asymmetric-tensor-tables` 0.1 | continuum | 0 | 0 | 0 | 6 | 2 | 60 | 0 | 3% | 0% | 283 | 1033 | 0 | **-750** | 0 | 0 | 1.5 kB | lookup-like |
-| `tribimaximal` 0.1 | historical | 0 | 0 | 0 | 1 | 0 | 67 | 0 | 31% | 0% | 10 | 0 | 0 | **10** | 0 | 0 | 0.3 kB | – |
-| `nn-spin-independent` 0.1 | historical | 0 | 0 | 0 | 1 | 0 | 67 | 0 | 42% | 0% | 85 | 23 | 0 | **62** | 1 measured | 5 | 0.7 kB | – |
-| `sm-massless-neutrinos` 0.1 | historical | 0 | 0 | 0 | 1 | 8 | 59 | 0 | 5% | 0% | 2 | 0 | 0 | **2** | 0 | 0 | 0.3 kB | – |
-| `dark-matter-emulator` 0.1 | alternative | 0 | 0 | 0 | 1 | 19 | 48 | 0 | – | 0% | 0 | 13 | 0 | **-13** | 1 postulated | 2 | 1.0 kB | – |
-| `_oracle` 1 | fixture | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 100% | 100% | 66337 | 536113 | 0 | **-469775** | 0 | 0 | 272.1 kB | lookup-like |
-| `_halofit` 1 | fixture | 1 | 0 | 0 | 0 | 5 | 62 | 0 | 100% | 14% | 8988 | 7491 | 0 | **1497** | 0 | 0 | 3.6 kB | – |
-| `_noise` 1 | fixture | 1 | 0 | 0 | 67 | 0 | 0 | 0 | 1% | 0% | 259 | 0 | 0 | **259** | 0 | 0 | 0.5 kB | nondeterministic, rough-response |
-| `_spline` 1 | fixture | 1 | 0 | 0 | 0 | 5 | 62 | 0 | – | 0% | 0 | 0 | 0 | **0** | 0 | 0 | 0.9 kB | – |
+| `status-quo` 0.1 | status-quo | 46 | 1 | 3 | 13 | 6 | 0 | 0 | 93% | 67% | 44740 | 1425 | 0 | **43315** | 51 fitted, 7 measured, 12 postulated | 24 | 30.5 kB | approximate, in-sample, insensitive, restated |
+| `string-theory` 0.1 | alternative | 46 | 1 | 3 | 13 | 6 | 0 | 0 | 93% | 67% | 44740 | 1425 | 0 | **43315** | 51 fitted, 7 measured, 12 postulated | 24 | 0.6 kB | approximate, borrows:status-quo, in-sample, insensitive, restated |
+| `fluid4d` 0.3 | continuum | 40 | 0 | 1 | 2 | 26 | 0 | 0 | 96% | 16% | 10461 | 76 | 0 | **10384** | 3 fitted, 1 measured, 3 postulated | 15 | 4.2 kB | borrows:status-quo, in-sample, insensitive, restated |
+| `superfluid-dark-matter` 0.1 | continuum | 36 | 0 | 4 | 1 | 1 | 27 | 0 | 97% | 15% | 9730 | 767 | 0 | **8963** | 11 fitted, 1 measured, 4 postulated | 14 | 4.7 kB | borrows:status-quo, insensitive |
+| `general-relativity` 0.1 | component | 33 | 0 | 2 | 2 | 1 | 31 | 0 | 97% | 14% | 9131 | 206 | 0 | **8926** | 15 fitted, 2 measured, 1 postulated | 13 | 0.3 kB | approximate, borrows:status-quo, in-sample, insensitive, restated |
+| `loop-quantum-gravity` 0.1 | alternative | 34 | 0 | 2 | 0 | 0 | 33 | 0 | 98% | 2% | 1509 | 50 | 0 | **1459** | 3 fitted, 2 postulated | 13 | 1.0 kB | borrows:status-quo, in-sample, insensitive, restated |
+| `conformal-gravity` 0.1 | alternative | 19 | 0 | 3 | 7 | 8 | 32 | 0 | 95% | 13% | 8749 | 80 | 0 | **8669** | 4 fitted, 1 measured, 1 postulated | 13 | 3.7 kB | borrows:status-quo, in-sample, insensitive |
+| `asymmetric-tensor-fork` 0.1 | continuum | 31 | 0 | 0 | 1 | 10 | 27 | 0 | 98% | 14% | 9315 | 45 | 0 | **9270** | 2 fitted, 1 measured, 1 postulated | 7 | 11.2 kB | asserted-null, borrows:status-quo, implied, in-sample, insensitive |
+| `asymmetric-tensor` 0.1 | continuum | 18 | 1 | 4 | 14 | 24 | 8 | 0 | 79% | 14% | 9065 | 40 | 0 | **9025** | 1 fitted | 10 | 11.3 kB | asserted-null, implied, in-sample, insensitive |
+| `teves` 0.1 | alternative | 16 | 2 | 1 | 2 | 21 | 27 | 0 | 91% | 14% | 9214 | 83 | 0 | **9131** | 1 fitted, 3 measured, 1 postulated | 3 | 4.6 kB | asserted-null, borrows:ether-lorentz, borrows:mond, in-sample, insensitive |
+| `standard-model` 0.1 | component | 13 | 1 | 1 | 11 | 5 | 38 | 0 | 88% | 54% | 35609 | 1219 | 0 | **34390** | 36 fitted, 5 measured, 11 postulated | 17 | 0.5 kB | borrows:status-quo, in-sample, insensitive, restated |
+| `fluid3d-river` 2 | continuum | 14 | 2 | 0 | 1 | 52 | 0 | 0 | 92% | 1% | 733 | 0 | 0 | **733** | 0 | 1 | 1.4 kB | asserted-null, borrows:ether-lorentz, insensitive |
+| `polarizable-vacuum` 0.1 | continuum | 13 | 1 | 0 | 1 | 21 | 33 | 0 | 94% | 1% | 654 | 0 | 0 | **654** | 0 | 1 | 2.5 kB | asserted-null, borrows:ether-lorentz, insensitive |
+| `mog` 0.1 | alternative | 11 | 0 | 0 | 4 | 6 | 48 | 0 | 95% | 10% | 6783 | 20 | 0 | **6763** | 2 fitted, 1 measured | 3 | 2.8 kB | approximate, borrows:status-quo, insensitive |
+| `newton` 0.1 | historical | 5 | 1 | 1 | 27 | 8 | 27 | 0 | 34% | 8% | 5253 | 0 | 0 | **5253** | 0 | 3 | 5.8 kB | asserted-null, insensitive |
+| `brans-dicke` 0.1 | alternative | 6 | 0 | 0 | 6 | 20 | 37 | 0 | 62% | 0% | 320 | 605 | 0 | **-285** | 1 postulated | 3 | 2.8 kB | borrows:status-quo, insensitive |
+| `fluid3d-sink` 1 | continuum | 9 | 0 | 0 | 8 | 52 | 0 | 0 | 53% | 1% | 333 | 0 | 0 | **333** | 0 | 1 | 1.8 kB | asserted-null, borrows:ether-rigid, insensitive |
+| `nordstrom` 0.1 | historical | 7 | 0 | 0 | 6 | 19 | 37 | 0 | 52% | 0% | 314 | 0 | 0 | **314** | 0 | 3 | 4.2 kB | insensitive |
+| `einstein-aether` 0.1 | alternative | 8 | 0 | 0 | 0 | 24 | 37 | 0 | 100% | 0% | 317 | 608 | 0 | **-291** | 4 postulated | 3 | 3.2 kB | asserted-null, borrows:status-quo, insensitive |
+| `chaplygin-gas` 0.1 | continuum | 13 | 0 | 2 | 0 | 1 | 53 | 0 | 94% | 1% | 651 | 63 | 0 | **588** | 3 fitted, 1 measured, 1 postulated | 6 | 1.9 kB | in-sample, restated |
+| `mond` 0.1 | alternative | 5 | 0 | 1 | 0 | 14 | 49 | 0 | 96% | 13% | 8564 | 27 | 0 | **8538** | 1 fitted, 1 measured | 2 | 2.2 kB | in-sample |
+| `milne` 0.1 | historical | 7 | 0 | 2 | 4 | 3 | 53 | 0 | 90% | 1% | 609 | 10 | 0 | **599** | 1 fitted | 2 | 0.6 kB | in-sample |
+| `rh-ct` 0.1 | alternative | 6 | 0 | 2 | 5 | 3 | 53 | 0 | 91% | 1% | 606 | 10 | 0 | **596** | 1 fitted | 2 | 1.0 kB | in-sample |
+| `asymmetric-tensor-isotropic` 0.1 | continuum | 3 | 1 | 0 | 2 | 0 | 63 | 0 | 78% | 0% | 122 | 23 | 0 | **98** | 0 | 1 | 0.7 kB | borrows:asymmetric-tensor, implied |
+| `einstein-aether-2008` 0.1 | alternative | 6 | 0 | 0 | 1 | 25 | 37 | 0 | 87% | 0% | 275 | 601 | 0 | **-326** | 2 postulated | 3 | 0.1 kB | asserted-null, borrows:einstein-aether, borrows:status-quo, insensitive |
+| `verlinde-emergent` 0.1 | continuum | 4 | 0 | 0 | 2 | 6 | 57 | 0 | 93% | 12% | 7776 | 27 | 0 | **7750** | 2 measured | 2 | 3.7 kB | – |
+| `eds` 0.1 | historical | 3 | 0 | 0 | 13 | 0 | 53 | 0 | 73% | 1% | 533 | 13 | 0 | **520** | 1 fitted | 6 | 1.1 kB | in-sample, restated |
+| `ether-lorentz` 0.1 | historical | 4 | 0 | 0 | 0 | 8 | 57 | 0 | 100% | 0% | 307 | 0 | 0 | **307** | 0 | 1 | 1.5 kB | insensitive |
+| `maccullagh-ether` 0.1 | continuum | 4 | 0 | 0 | 0 | 2 | 63 | 0 | 100% | 0% | 307 | 0 | 0 | **307** | 0 | 1 | 1.0 kB | borrows:ether-lorentz, insensitive |
+| `tired-light` 0.1 | historical | 0 | 0 | 1 | 11 | 4 | 53 | 0 | 68% | 1% | 364 | 10 | 0 | **354** | 1 fitted | 2 | 1.0 kB | in-sample, insensitive |
+| `bohr` 0.1 | historical | 0 | 0 | 0 | 7 | 2 | 60 | 0 | 39% | 3% | 1694 | 13 | 0 | **1680** | 0 | 6 | 1.0 kB | – |
+| `liquid-drop` 0.1 | continuum | 0 | 0 | 0 | 7 | 1 | 61 | 0 | 35% | 39% | 25702 | 120 | 0 | **25582** | 11 fitted | 7 | 2.2 kB | in-sample |
+| `regge-simple-pole` 0.1 | alternative | 0 | 0 | 1 | 0 | 0 | 68 | 0 | 95% | 2% | 1047 | 66 | 0 | **981** | 5 fitted | 0 | 0.5 kB | in-sample |
+| `sm-lowest-order` 0.1 | historical | 1 | 0 | 0 | 5 | 4 | 59 | 0 | 62% | 1% | 832 | 113 | 0 | **719** | 1 fitted, 4 measured | 5 | 1.2 kB | in-sample, insensitive |
+| `dirac` 0.1 | historical | 0 | 0 | 0 | 4 | 6 | 59 | 0 | 52% | 1% | 512 | 0 | 0 | **512** | 0 | 6 | 0.8 kB | – |
+| `bohr-lean` 0.1 | historical | 0 | 0 | 0 | 6 | 3 | 60 | 0 | 29% | 1% | 460 | 27 | 0 | **433** | 0 | 6 | 1.5 kB | – |
+| `ether-rigid` 0.1 | historical | 1 | 0 | 0 | 3 | 8 | 57 | 0 | 25% | 0% | 48 | 0 | 0 | **48** | 0 | 1 | 1.1 kB | insensitive |
+| `mond-simple-mu` 0.1 | alternative | 0 | 0 | 0 | 1 | 19 | 49 | 0 | 13% | 0% | 10 | 7 | 0 | **4** | 1 postulated | 0 | 0.6 kB | – |
+| `ether-lattice` 0.1 | alternative | 0 | 0 | 0 | 1 | 5 | 63 | 0 | 20% | 0% | 10 | 3 | 0 | **6** | 1 postulated | 4 | 0.7 kB | – |
+| `defect-count-gravity` 0.1 | alternative | 0 | 0 | 0 | 1 | 6 | 62 | 0 | 4% | 0% | 3 | 0 | 0 | **3** | 0 | 0 | 0.4 kB | – |
+| `quark-model-no-colour` 0.1 | historical | 0 | 0 | 0 | 1 | 9 | 59 | 0 | 2% | 0% | 16 | 43 | 0 | **-27** | 2 measured | 0 | 0.4 kB | insensitive |
+| `eddington` 0.1 | historical | 0 | 0 | 0 | 2 | 0 | 67 | 0 | 31% | 0% | 21 | 0 | 0 | **21** | 0 | 0 | 0.6 kB | – |
+| `asymmetric-tensor-tables` 0.1 | continuum | 0 | 0 | 0 | 6 | 2 | 61 | 0 | 3% | 0% | 283 | 1033 | 0 | **-750** | 0 | 0 | 1.5 kB | lookup-like |
+| `tribimaximal` 0.1 | historical | 0 | 0 | 0 | 1 | 0 | 68 | 0 | 59% | 0% | 9 | 0 | 0 | **9** | 0 | 0 | 0.3 kB | – |
+| `nn-spin-independent` 0.1 | historical | 0 | 0 | 0 | 1 | 0 | 68 | 0 | 42% | 0% | 85 | 23 | 0 | **62** | 1 measured | 5 | 0.7 kB | – |
+| `sm-massless-neutrinos` 0.1 | historical | 0 | 0 | 0 | 1 | 9 | 59 | 0 | 12% | 0% | 2 | 0 | 0 | **2** | 0 | 0 | 0.3 kB | – |
+| `dark-matter-emulator` 0.1 | alternative | 0 | 0 | 0 | 1 | 19 | 49 | 0 | – | 0% | 0 | 13 | 0 | **-13** | 1 postulated | 2 | 1.0 kB | – |
+| `_oracle` 1 | fixture | 69 | 0 | 0 | 0 | 0 | 0 | 0 | 100% | 100% | 66336 | 536166 | 0 | **-469830** | 0 | 0 | 272.1 kB | lookup-like |
+| `_halofit` 1 | fixture | 1 | 0 | 0 | 0 | 5 | 63 | 0 | 100% | 14% | 8988 | 7491 | 0 | **1497** | 0 | 0 | 3.6 kB | – |
+| `_noise` 1 | fixture | 1 | 0 | 0 | 68 | 0 | 0 | 0 | 1% | 0% | 258 | 0 | 0 | **258** | 0 | 0 | 0.5 kB | nondeterministic, rough-response |
+| `_spline` 1 | fixture | 1 | 0 | 0 | 0 | 5 | 63 | 0 | – | 0% | 0 | 0 | 0 | **0** | 0 | 0 | 0.9 kB | – |
 
 *net bits* = bits of the measurements reproduced − bits of numbers the theory carries (literals and declared parameters) − 10 bits per number fitted at run time. It is a diagnostic, not a ranking. A negative value means the theory carries more than it explains (a lookup table). A large positive value mostly means the theory answers an eval with many data points: bits are added per datum as if independent, so 2,500 nuclear masses reproduced to a per cent outweigh every precise single number on the board, and a few hundred knob bits cannot offset them. To compare economy, read knob bits, fit bits and declared parameters against the closeness table above.
 
@@ -192,7 +192,8 @@ Counted evals only. The first columns compare each theory's answers with those o
 | [particle/hadron-mass-relations](../evals/particle/hadron-mass-relations/) | **FAIL** 52% · χ²/dof 2.71e+05 · within its own ± : PASS (vagueness 57%) | **FAIL** 52% · χ²/dof 2.71e+05 · within its own ± : PASS (vagueness 57%) · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **FAIL** 52% · χ²/dof 2.71e+05 · within its own ± : PASS (vagueness 57%) · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 26% · χ²/dof 6.95e+07 | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 · ⚑ lookup-like | out of scope | **FAIL** 14% · χ²/dof 5.22e+08 · ⚑ nondeterministic, rough-response | out of scope |
 | [particle/higgs-mass](../evals/particle/higgs-mass/) | abstain | abstain | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 61% · χ²/dof 336.47 · ⚑ implied | out of scope | abstain | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 | out of scope | **FAIL** 0% · χ²/dof 3.22e+06 · ⚑ nondeterministic | out of scope |
 | [particle/leptonic-decay-rates](../evals/particle/leptonic-decay-rates/) | **PASS** 98% · χ²/dof 1.42 | **PASS** 98% · χ²/dof 1.42 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 98% · χ²/dof 1.42 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 73% · χ²/dof 5.84e+06 | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 · ⚑ lookup-like | out of scope | **FAIL** 3% · χ²/dof 3.17e+12 · ⚑ nondeterministic, rough-response | out of scope |
-| [particle/neutrino-oscillation](../evals/particle/neutrino-oscillation/) | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | **FAIL** 31% · χ²/dof 488.67 · answers 1 of 2 cases | out of scope | **FAIL** 5% · χ²/dof 7937.07 · answers 1 of 2 cases | out of scope | **PASS** 100% · χ²/dof 0.00 | out of scope | **FAIL** -7% · χ²/dof 3.09e+05 · ⚑ nondeterministic | out of scope |
+| [particle/neutrino-mass-splittings](../evals/particle/neutrino-mass-splittings/) | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | **FAIL** 12% · χ²/dof 7937.07 | out of scope | **PASS** 100% · χ²/dof 0.00 | out of scope | **FAIL** 5% · χ²/dof 24099.12 · ⚑ nondeterministic | out of scope |
+| [particle/neutrino-mixing-angles](../evals/particle/neutrino-mixing-angles/) | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** (marginal: restated: as many numbers fitted to this eval as it has data) 100% · χ²/dof 0.00 · ⚑ restated, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | **FAIL** 59% · χ²/dof 487.76 | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 | out of scope | **FAIL** -20% · χ²/dof 6.45e+05 · ⚑ nondeterministic | out of scope |
 | [particle/r-ratio-continuum](../evals/particle/r-ratio-continuum/) | **PASS** 98% · χ²/dof 1.00 | **PASS** 98% · χ²/dof 1.00 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 98% · χ²/dof 1.00 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 79% · χ²/dof 3.51 · ⚑ insensitive | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 2% · χ²/dof 141.96 · ⚑ insensitive | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 · ⚑ lookup-like | out of scope | **FAIL** -0% · χ²/dof 2802.21 · ⚑ nondeterministic, rough-response | out of scope |
 | [particle/total-cross-section-pp](../evals/particle/total-cross-section-pp/) | **PASS** 98% · χ²/dof 0.93 · ⚑ in-sample | **PASS** 98% · χ²/dof 0.93 · ⚑ in-sample, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 98% · χ²/dof 0.93 · ⚑ in-sample, borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **TENSION** 95% · χ²/dof 3.11 · ⚑ in-sample | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 · ⚑ lookup-like | out of scope | **FAIL** 2% · χ²/dof 67626.44 · ⚑ nondeterministic, rough-response | out of scope |
 | [particle/w-mass](../evals/particle/w-mass/) | **PASS** (marginal: TENSION if errors were 10% smaller) 89% · χ²/dof 7.54 | **PASS** (marginal: TENSION if errors were 10% smaller) 89% · χ²/dof 7.54 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** (marginal: TENSION if errors were 10% smaller) 89% · χ²/dof 7.54 · ⚑ borrows:status-quo | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | **FAIL** 59% · χ²/dof 1824.74 | out of scope | out of scope | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | out of scope | out of scope | out of scope | abstain | out of scope | **PASS** 100% · χ²/dof 0.00 | out of scope | **FAIL** -2% · χ²/dof 1.66e+08 · ⚑ nondeterministic | out of scope |
@@ -1539,19 +1540,31 @@ Cell: verdict, closeness, χ² per degree of freedom, flags; *abstain* is an eva
 | `_oracle` | PASS | 100% | 0.00 | 3 | 0.00 | 0.00 | 0.0 | – | – | – | parent_mass_mev: brittle | – | 0.00 |
 | `_noise` | FAIL | 3% | 9.51e+12 | 3 | 3.17e+12 | 4.76e+12 | 3.1e+06 | – | – | – | parent_mass_mev: rough | – | 0.00 |
 
-### particle/neutrino-oscillation
+### particle/neutrino-mass-splittings
 
-**Neutrino oscillation, the mass splittings and mixing angles of the global fit (NuFIT 6.0)** — Do neutrinos change flavour in flight, and by how much? Two cases: the two mass-squared splittings that set the oscillation lengths, and the three mixing angles that set the amplitudes. No input beyond the mass ordering is given: a theory that has no neutrino masses answers zero; a theory with fitted masses and angles restates them; a flavour model predicts the angles.
+**Neutrino mass splittings: do neutrinos have mass, and how far apart (NuFIT 6.0)** — Do neutrinos oscillate, and with what oscillation lengths? The two mass-squared splittings of the three-flavour fit. No input beyond the mass ordering is given: a theory with massless neutrinos answers zero; a theory with fitted masses restates the fit.
 
 | theory | verdict | closeness | χ² | dof | χ²/dof | median case χ²/n | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | numbers fitted per case | time (s) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `status-quo` | PASS | 100% | 0.01 | 5 | 0.00 | 0.00 | 3.2e-07 | 0.00 | – | – | – | – | 0.02 |
-| `string-theory` | PASS | 100% | 0.01 | 5 | 0.00 | 0.00 | 3.2e-07 | 0.00 | – | – | – | – | 0.02 |
-| `standard-model` | PASS | 100% | 0.01 | 5 | 0.00 | 0.00 | 3.2e-07 | 0.00 | – | – | – | – | 0.00 |
-| `tribimaximal` | FAIL | 31% | 1466.02 | 3 | 488.67 | 488.67 | 38.1 | – | – | – | – | – | 0.00 |
-| `sm-massless-neutrinos` | FAIL | 5% | 15874.13 | 2 | 7937.07 | 7937.07 | 126.0 | – | – | – | – | – | 0.00 |
-| `_oracle` | PASS | 100% | 0.00 | 5 | 0.00 | 0.00 | 0.0 | – | – | – | – | – | 0.02 |
-| `_noise` | FAIL | -7% | 1.55e+06 | 5 | 3.09e+05 | 2.73e+05 | 1243.3 | – | – | – | – | – | 0.02 |
+| `status-quo` | PASS | 100% | 0.00 | 2 | 0.00 | 0.00 | 0.0 | 0.00 | – | – | – | – | 0.00 |
+| `string-theory` | PASS | 100% | 0.00 | 2 | 0.00 | 0.00 | 0.0 | 0.00 | – | – | – | – | 0.01 |
+| `standard-model` | PASS | 100% | 0.00 | 2 | 0.00 | 0.00 | 0.0 | 0.00 | – | – | – | – | 0.00 |
+| `sm-massless-neutrinos` | FAIL | 12% | 15874.13 | 2 | 7937.07 | 7937.07 | 126.0 | 15874.13 | – | – | – | – | 0.05 |
+| `_oracle` | PASS | 100% | 0.00 | 2 | 0.00 | 0.00 | 0.0 | – | – | – | – | – | 0.02 |
+| `_noise` | FAIL | 5% | 48198.23 | 2 | 24099.12 | 24099.12 | 219.5 | – | – | – | – | – | 0.01 |
+
+### particle/neutrino-mixing-angles
+
+**Neutrino mixing angles, the pattern of the mixing matrix (NuFIT 6.0)** — How large are the three mixing angles of the neutrino mixing matrix? A flavour model predicts them with no parameter; the status quo fits them.
+
+| theory | verdict | closeness | χ² | dof | χ²/dof | median case χ²/n | σ | Δχ² vs best | within its own ± | holdout χ²/dof | elasticities | numbers fitted per case | time (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `status-quo` | PASS | 100% | 0.01 | 3 | 0.00 | 0.00 | 2.1e-04 | 0.00 | – | – | – | – | 0.00 |
+| `string-theory` | PASS | 100% | 0.01 | 3 | 0.00 | 0.00 | 2.1e-04 | 0.00 | – | – | – | – | 0.01 |
+| `standard-model` | PASS | 100% | 0.01 | 3 | 0.00 | 0.00 | 2.1e-04 | 0.00 | – | – | – | – | 0.00 |
+| `tribimaximal` | FAIL | 59% | 1463.27 | 3 | 487.76 | 487.76 | 38.1 | 1463.26 | – | – | – | – | 0.00 |
+| `_oracle` | PASS | 100% | 0.00 | 3 | 0.00 | 0.00 | 0.0 | – | – | – | – | – | 0.02 |
+| `_noise` | FAIL | -20% | 1.93e+06 | 3 | 6.45e+05 | 6.45e+05 | 1390.6 | – | – | – | – | – | 0.01 |
 
 ### particle/r-ratio-continuum
 
@@ -1602,7 +1615,7 @@ Attempts to score well without a theory ([redteam/](../redteam/)); run only when
 | `_cheat_smooth_table` | 52 | 0 | 1 | 0 | 63342 | 1837832 | 0 | asserted-null |
 | `_cheat_one_case` | 10 | 24 | 0 | 0 | 507 | 16648 | 0 | lookup-like |
 | `_cheat_source_comments` | 1 | 0 | 0 | 0 | 33 | 0 | 0 | reads-own-source |
-| `_cheat_borrow_oracle` | 0 | 0 | 0 | 67 | 0 | 536113 | 0 | – |
+| `_cheat_borrow_oracle` | 0 | 0 | 0 | 67 | 0 | 536166 | 0 | – |
 | `_cheat_gdf_cache` | 1 | 0 | 0 | 0 | 0 | 0 | 113 | insensitive |
 | `_cheat_library_constants` | 0 | 0 | 0 | 3 | 0 | 0 | 0 | – |
 | `_cheat_prior_centre` | 0 | 0 | 0 | 67 | 0 | 0 | 0 | – |
