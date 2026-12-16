@@ -51,7 +51,7 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 | `nuclear.py` | 6 | nuclear: ame2020-binding-energies, light-nuclei-binding, charge-radii, [mirror-energy-differences], excitation-energies, [separation-energies], [shell-gaps] | strong-phenomenology |
 | `nuclear_nn.py` | 1 | nuclear: np-total-cross-section | strong-phenomenology |
 | `nucleosynthesis.py` | 1 | cross: primordial-helium | **no single part** |
-| `optics.py` | 4 | matter: helium-refractivity-1976, noble-liquids-clausius-mossotti-1969, [noble-condensed-dispersion-1969], gas-dispersion-vacuum-uv-1976 | **not yet assigned** |
+| `optics.py` | 4 | matter: [helium-refractivity-1976], [noble-liquids-clausius-mossotti-1969], [noble-condensed-dispersion-1969], [gas-dispersion-vacuum-uv-1976] | standard-model; maxwell-electrodynamics (`dielectric.liquid_index_from_gas`, `dielectric.condensed_dispersion_from_gas`, `gas.refractivity_extrapolation`) |
 | `particle.py` | 7 | particle: alpha-s-jets, alpha-s-running, r-ratio-continuum, total-cross-section-pp, higgs-mass, tau-mass, top-mass, w-mass, electron-anomaly, muon-anomaly, leptonic-decay-rates, hadron-mass-relations | standard-model (`qcd.alpha_s_running`, `collider.r_ratio`, `particle.mass`, `lepton.anomalous_magnetic_moment`, `decay.leptonic_rate`, `hadron.multiplet_mass`); strong-phenomenology (`collider.total_cross_section`) |
 | `parton_sums.py` | 1 | particle: parton-sums | standard-model |
 | `photon_cross_sections.py` | 1 | radiation: [compton-cross-section-xcom] | standard-model |
@@ -79,8 +79,6 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 Helper files that register no observable and travel with the module that imports them: `atomic_bethe.py`, `atomic_twoelectron.py`, `four_fermion.py`, `muon.py`.
 
 **No single part.** These modules of the status quo need two of its parts in one calculation, so no part answers their evals and only the patchwork as a whole does; each part declines with a reason that says which half it lacks: `cmb_spectrum.py` (Planck's distribution (thermodynamics) and free photons in an expanding metric (lambda-cdm) in one calculation); `matter_wave_gravity.py` (the phase of a matter wave (quantum theory) in the field of a source mass (general relativity) in one calculation); `nucleosynthesis.py` (the expansion rate of a universe filled with radiation (general relativity), the weak rates between neutrons and protons (standard-model) and the law of mass action (thermodynamics) in one calculation).
-
-**Not yet assigned** (added to the status quo after the last edit of `CUT`; no part answers these): `modules/optics.py`.
 
 ## Each part: what it answers, what it declines and why
 
@@ -125,7 +123,7 @@ Borrows 48 observables, asked for by 43 counted and 21 uncounted evals (a borrow
 
 The SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its measured inputs; contains quantum electrodynamics, hence classical electrodynamics and special relativity as limits, and is a quantum theory.
 
-Borrows 53 observables, asked for by 53 counted and 14 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 57 observables, asked for by 53 counted and 18 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 | declines | reason |
 |---|---|
@@ -133,7 +131,7 @@ Borrows 53 observables, asked for by 53 counted and 14 uncounted evals (a borrow
 | cosmology: all 23 | the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy |
 | galaxies: all 12 | the Standard Model contains no gravity and no dark matter |
 | nuclear: all 9; radiation: alpha-decay-half-lives | nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology) |
-| matter: all 9 but bec-vortex-dipole; mechanics: sound-speed-air | the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics) |
+| matter: brownian-ne-fletcher-1911, glass-maxwell-loss-peak, water-clausius-clapeyron, water-sound-speed; mechanics: sound-speed-air | the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics) |
 | electromagnetism: blackbody-radiation-constants | the Standard Model gives the modes of the field and their quanta; the weights of thermal equilibrium are statistical mechanics (row thermodynamics) |
 | particle: total-cross-section-pp | total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology |
 | cross: primordial-helium | the weak rates between neutrons and protons are in scope, but how fast the universe expands and cools is gravity, which this row does not contain. The status quo answers with both |
@@ -170,7 +168,7 @@ Borrows 6 observables, asked for by 5 counted and 2 uncounted evals (a borrowed 
 
 Classical electrodynamics: Maxwell's equations with the Lorentz force on point charges, special relativity being their symmetry; no quantum, no statistical mechanics.
 
-Borrows 12 observables, asked for by 12 counted and 2 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
+Borrows 15 observables, asked for by 12 counted and 5 uncounted evals (a borrowed module may itself decline: the status quo's own reason is then shown).
 
 Answers that are **not** the status quo's (the part's own, held by a historical row): `scattering.scattered_wavelength` from `classical-wave-light`; `photoelectric.stopping_potential_difference` from `classical-wave-light`.
 
@@ -178,10 +176,11 @@ Answers that are **not** the status quo's (the part's own, held by a historical 
 |---|---|
 | cosmology: all 23; cross: all 3; dynamics: all 11; galaxies: all 12; gravity: all 7; lorentz: fine-structure-drift, free-fall-universality, gw-polarization; mechanics: all 4 but sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity |
 | atomic: all 15; nuclear: all 9; particle: all 26 but neutrality-of-matter-sf6; radiation: all 5 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology |
-| electromagnetism: triboelectric-series-polymers, triboelectric-sign-inorganic; matter: all 9; mechanics: sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given |
+| electromagnetism: triboelectric-series-polymers, triboelectric-sign-inorganic; matter: bec-vortex-dipole, brownian-ne-fletcher-1911, glass-maxwell-loss-peak, water-clausius-clapeyron, water-sound-speed; mechanics: sound-speed-air | classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given |
 | quantum: all 7 but delayed-choice-single-photon-2006 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; as a local field theory it is bound by Bell's inequalities, and the answers of that class are the rows semiclassical-radiation and local-hidden-variables (both fail) |
 | electromagnetism: gyromagnetic-barnett-1915, stern-gerlach-1922 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no electron spin and no quantized orientation; the answer of circulating classical charges is the row classical-orbital-magnetism |
 | electromagnetism: blackbody-radiation-constants | the field equations do not say how thermal energy is shared among the modes of a cavity; with classical equipartition the emission is infinite (row rayleigh-jeans) |
+| matter: helium-refractivity-1976 | classical electrodynamics (Maxwell's equations with the Lorentz force) relates the index of a gas to the polarizability of its atoms (Lorentz-Lorenz) but has no atom from which to compute the polarizability (row standard-model answers) |
 | electromagnetism: quantum-hall-graphene-gaas-2011 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action: the Hall resistance of classical carriers depends on their density and has no steps (row classical-carrier-hall, fails) |
 | particle: neutrality-of-matter-sf6 | classical electrodynamics (Maxwell's equations with the Lorentz force) takes the charge of every particle as an input; nothing in it relates the proton's charge to the electron's (row standard-model answers) |
 | quantum: delayed-choice-single-photon-2006 | classical electrodynamics (Maxwell's equations with the Lorentz force) has no single quanta and no rule for a detector's clicks; a classical wave with detectors that fire in proportion to the intensity is the row semiclassical-radiation (fails) |

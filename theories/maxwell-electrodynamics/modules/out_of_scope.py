@@ -100,10 +100,6 @@ REASONS = {
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
     'decay.michel_parameters':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) has no quantum of action and no stable atom (a bound charge radiates its energy away); rows standard-model, strong-phenomenology",
-    'dielectric.condensed_dispersion_from_gas':
-        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
-    'dielectric.liquid_index_from_gas':
-        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'fluid.sound_speed':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'freefall.eotvos_parameter':
@@ -117,9 +113,7 @@ REASONS = {
     'galaxy.tully_fisher':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) contains no gravity",
     'gas.refractivity':
-        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
-    'gas.refractivity_extrapolation':
-        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
+        "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) relates the index of a gas to the polarizability of its atoms (Lorentz-Lorenz) but has no atom from which to compute the polarizability (row standard-model answers)",
     'gas.sound_speed':
         "out of scope: classical electrodynamics (Maxwell's equations with the Lorentz force) takes the constitution of matter as given",
     'ghz.fourth_correlation':

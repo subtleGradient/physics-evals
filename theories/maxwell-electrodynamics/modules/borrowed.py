@@ -4,4 +4,5 @@ from pe_theory import borrow
 borrow("status-quo", "modules/history_em.py")
 borrow("status-quo", "modules/tabletop.py", only=['cathode_rays.mass_to_charge', 'light.moving_medium_fringe_shift'])
 borrow("status-quo", "modules/lorentz.py", only=['lorentz.doppler_two_laser_resonance', 'lorentz.electron_kinetic_anisotropy', 'lorentz.light_speed_anisotropy', 'lorentz.photon_time_of_flight'])
+borrow("status-quo", "modules/optics.py", only=['dielectric.condensed_dispersion_from_gas', 'dielectric.liquid_index_from_gas', 'gas.refractivity_extrapolation'])
 borrow("classical-wave-light", "modules/light.py")

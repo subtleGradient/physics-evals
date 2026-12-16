@@ -37,6 +37,18 @@ step python3 docs/session3/eras_rows.py --check
 step python3 docs/session3/claims_table.py --check
 # every eval directory is named in its pack's README.md (a new eval must be added to the pack's table by hand)
 step python3 tools/check_pack_readmes.py
+# two reviewer checks (audit-rows-b) that exit 0 whatever they find: a printed line is a finding and fails the sync.
+#   fit_on_implied: a row fits a parameter on an eval it answers with 'stated: false';
+#   borrow_flags:   a cell runs another row's code without declaring 'borrows' (starts every row: about 35 s)
+for check in review/audit3b_fit_on_implied.py review/audit3b_borrow_flags.py; do
+    echo "== python3 $check (must print nothing)"
+    found=$(python3 "$check" 2>&1)
+    if [ -n "$found" ]; then
+        echo "$found"
+        echo "FAILED: $check printed findings (lines above)" >&2
+        status=1
+    fi
+done
 
 if grep -n "ot yet assigned" docs/PARTS.md; then
     echo "FAILED: a module of the status quo is in no part (lines above)" >&2

@@ -18,3 +18,52 @@ question about charge.
 Checked without probes at 20:48 PST: standard-model PASS on both (0.5 sigma and 0.1 sigma; both the status quo's
 module run again, so these are nesting, not evidence; the neutrality answer is a constant zero, "the cheap pass of a
 null").
+
+At 20:50 PST pk-optics2 committed `optics.py` (four observables of the matter pack) and said, per observable, which
+part answers alone. Assigned as its author said:
+
+| observable | part | why |
+|---|---|---|
+| `gas.refractivity` (helium from the atom) | `standard-model` | the two-electron Schroedinger equation with Coulomb forces (the non-relativistic limit of quantum electrodynamics, the footing of the atomic modules) and then the Lorentz-Lorenz step, which is classical electrodynamics and is contained as a limit. `maxwell-electrodynamics` declines: it has no atom from which to compute the polarizability. |
+| `dielectric.liquid_index_from_gas`, `dielectric.condensed_dispersion_from_gas`, `gas.refractivity_extrapolation` | `maxwell-electrodynamics` (with `only`, no constants) and `standard-model` (the whole module) | the Lorentz local field and resonance terms, with the polarizability taken from the gas table in the question: no quantum input. The Standard Model has them by nesting (it contains what classical electrodynamics answers), not by a calculation of its own; the densities are inputs, so its usual reason for declining bulk matter (statistical mechanics) does not apply. |
+
+Checked without probes at 20:53 PST: both parts reproduce the status quo's cells exactly, and those are not passes:
+helium TENSION at 4.9 sigma (standard-model only), and FAIL on the three classical ones (chi2/dof 26.5, 55.8, 89.7).
+The three fails are the status quo's own (the atom's polarizability assumed unchanged in the liquid; two fitted
+resonances continued into the vacuum ultraviolet); the parts add nothing and hide nothing.
+
+## 2. Pack READMEs
+
+`tools/check_pack_readmes.py` (new, run by `tools/pre_run_sync.sh`) exits 1 and lists every eval directory whose name
+does not appear in its pack's `README.md`. On its first run it listed 46 evals: 35 because `evals/particle` and
+`evals/nuclear` had no README at all, and 11 missing rows. Added by hand: gravity (short-range-inverse-square),
+dynamics (pulsar-white-dwarf-orbital-decay, gw-graviton-mass), lorentz (vacuum-dispersion-lhaaso, fine-structure-drift),
+cosmology (the two Tolman evals), matter (bec-vortex-dipole). The count sentences were recounted from the case lists as
+the harness scores them: lorentz eight evals and 28 numbers (was "six evals, 22"); dynamics ten counted evals and 25
+numbers. The new READMEs of the particle and nuclear packs are tables written from each eval's own `title`,
+`observable`, `year` and `counts`; no standings are typed there. The standings tables of the gravity, dynamics and
+cosmology READMEs predate tonight's evals and were not extended (they are readings of results at one time; the board
+is the current one); each README now says so next to the new rows. The four optical evals of the matter pack are their
+author's to add (pk-optics2, asked 20:50 PST).
+
+One thing the owner of the matter pack may want to settle: the README of the pack says the pack is a preview and not
+summed, and `bec-vortex-dipole` is uncounted for that reason ("until it has at least three measured evals with error
+models stated in advance"); three of the four optical evals are `counts: true`. Either the preview is over, and the
+older note is stale, or the optical evals count in a pack that says it does not.
+
+## 6 to 8. Oracle, scan, selftest, doctor (run once, 20:47 to 20:52 PST)
+
+- `./pe oracle`: fixture regenerated, 13757 answers for 154 evals.
+- `./pe scan`: 182 matches, 172 of them the oracle fixture (as intended). No row is flagged on any eval added tonight.
+  Row matches, all on older evals: `n_s` 0.965 (declared fitted) against cosmology/planck2018-primordial 0.9649 in
+  status-quo, lambda-cdm, string-theory, loop-quantum-gravity, lqg-linear-dispersion, asymptotic-safety and
+  superfluid-dark-matter; dirac-milne's parameter `z_last_scattering` 1.040e+03 against planck2018-acoustic-scale
+  1.0411 after a shift of three decimal places; two shifted coincidences in status-quo (`nuc_r_shell_fm` against the
+  gyroscope target 37.2, `alpha_decay_r0_fm` against the electron anomaly). `./pe scan --weak`: 20 matches, the same
+  plus the integers 197 and 239 in two status-quo modules against three galaxy-lensing targets. Reported to the lead
+  and to audit-evals-a; nothing was changed in any row.
+- `./pe selftest` on every eval: 152 ok, 1 skipped (cross/white-dwarf-mass-radius, no data), 1 failed:
+  cross/primordial-helium, "noise is red". Cause: one scored number with sigma 0.0039 on a prior from 0 to 1, so one
+  blind draw lands within five sigma about once in 26 runs; it did so twice running (TENSION, then PASS), and 4 more
+  of 54 further draws were not FAIL. See section 7 for the fix.
+- `./pe doctor`: exit 0, 153 evals ok, 1 skipped.

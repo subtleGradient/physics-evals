@@ -50,10 +50,6 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
     'cosmo.time_dilation':
         'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark energy',
-    'dielectric.condensed_dispersion_from_gas':
-        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
-    'dielectric.liquid_index_from_gas':
-        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'fluid.sound_speed':
         'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'freefall.eotvos_parameter':
@@ -66,10 +62,6 @@ REASONS = {
         'out of scope: the Standard Model contains no gravity and no dark matter',
     'galaxy.tully_fisher':
         'out of scope: the Standard Model contains no gravity and no dark matter',
-    'gas.refractivity':
-        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
-    'gas.refractivity_extrapolation':
-        'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'gas.sound_speed':
         'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs statistical mechanics as well (row thermodynamics)',
     'gravity.body_mean_density':

@@ -38,6 +38,9 @@ sys.path.insert(0, str(ROOT))
 from harness import evalspec  # noqa: E402
 from harness import theory as theory_module  # noqa: E402
 
+OPTICS_CLASSICAL = ["dielectric.liquid_index_from_gas", "dielectric.condensed_dispersion_from_gas", "gas.refractivity_extrapolation"]
+
+
 def sq(module, *fragments, **more):
     """A take from theories/status-quo: modules/<module>.py with the constants and parameters of its fragment(s)."""
     return {"lender": "status-quo", "module": f"modules/{module}.py", "fragments": list(fragments) or [module], **more}
@@ -228,6 +231,14 @@ CUT = {
             # The lattice stands for a solid, which this part does not derive; the answer is the integer, which the module
             # computes to be the same for both lattices.  Doubt recorded in docs/session3/fixer-2.md.
             sq("quantum_hall"),
+            # the refractivity of helium gas from the atom: the two-electron Schroedinger equation with Coulomb forces
+            # (the non-relativistic limit of quantum electrodynamics, as in the atomic modules) and the Lorentz-Lorenz
+            # step (classical electrodynamics, contained as a limit).  The other three answers of the module are the
+            # classical electrodynamics of a medium of polarizable atoms, with the polarizability or the gas table given in
+            # the question; they are here because this part contains what maxwell-electrodynamics answers (nesting), and
+            # the densities are inputs, so no statistical mechanics is needed.  Assignment by the module's author
+            # (pk-optics2); docs/session3/fixer-2.md.
+            sq("optics"),
         ],
         "reasons": {
             "gravity": NO_GRAVITY,
@@ -295,6 +306,10 @@ CUT = {
             sq("history_em"),
             sq("tabletop", only=FIZEAU + ["cathode_rays.mass_to_charge"], constants=["c", "e", "m_e"]),
             sq("lorentz", only=SR, constants=["c"]),
+            # the Lorentz local field and resonance (Sellmeier) terms: the index of a liquid from that of the gas and the
+            # densities, and the continuation of a gas's dispersion table; the polarizability is taken from the table in
+            # the question, no quantum input and no constant.  Not the helium answer: that needs the atom.
+            sq("optics", only=OPTICS_CLASSICAL, constants=[]),
             # where classical electrodynamics has an answer of its own and it is not the status quo's: the
             # historical row that holds it (these two cells fail, which is what they are for)
             {"lender": "classical-wave-light", "module": "modules/light.py", "fragments": ["theory"], "constants": []},   # it uses none
@@ -308,6 +323,8 @@ CUT = {
                                    "cavity; with classical equipartition the emission is infinite (row rayleigh-jeans)",
             "magnetism.rotation_field": MAXWELL_NO_SPIN,
             "atomic_beam.magnetic_splitting": MAXWELL_NO_SPIN,
+            "gas.refractivity": MAXWELL + "relates the index of a gas to the polarizability of its atoms (Lorentz-Lorenz) but "
+                                "has no atom from which to compute the polarizability (row standard-model answers)",
             "hall.plateau_resistance_difference": MAXWELL + "has no quantum of action: the Hall resistance of classical carriers "
                                                   "depends on their density and has no steps (row classical-carrier-hall, fails)",
             "matter.net_charge": MAXWELL + "takes the charge of every particle as an input; nothing in it relates the proton's "

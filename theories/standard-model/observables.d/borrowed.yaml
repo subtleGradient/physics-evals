@@ -16,6 +16,7 @@ constants:
 - m_mu
 - m_tau
 - eV
+- a_0
 borrows:
   status-quo:
   - modules/atomic.py
@@ -35,6 +36,7 @@ borrows:
   - modules/muon.py
   - modules/muon_pairs.py
   - modules/neutrino.py
+  - modules/optics.py
   - modules/particle.py
   - modules/parton_sums.py
   - modules/photon_cross_sections.py
@@ -746,3 +748,67 @@ observables:
       as a postulate; what the module computes is its value for two different Hamiltonians. Both give Hall conductance 2
       e^2/h on their first step (then 4 and 6), so the ratio of the resistances on equal steps is exactly 1 and the answer
       is index_b / index_a - 1.'
+  gas.refractivity:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'non-relativistic; the finite nuclear mass enters through the reduced mass only (nucleus taken as 4 m_u);
+      finite basis.  The stated uncertainty, 1 part in 10^4, covers the mass-polarization term, relativistic and radiative
+      corrections and the basis, none of which is computed.  Helium only: for any other atom or molecule the module declines.
+
+      '
+    from:
+    - the Schroedinger equation for two electrons and a fixed nucleus with Coulomb forces, solved variationally in the module
+      (Hylleraas basis in r1, r2, r12; 50 + 56 functions)
+    - second-order perturbation theory for the induced dipole (the Kramers-Heisenberg dispersion formula), summed over the
+      computed dipole states
+    - the Lorentz-Lorenz relation between polarizability, number density and index (chain in the module)
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): Computed here: ground energy -2.903723 hartree,
+      static polarizability 1.38323 a0^3, oscillator strengths summing to 1.9998; with the electrons'' repulsion switched
+      off the code returns the closed-form answers. The accepted values quoted next to them in the module (-2.903724, 1.38319)
+      are from memory and are not used in the calculation. The first run on matter/helium-refractivity-1976 was made without
+      the reduced-mass factor and with 5 parts in 10^4 stated; both runs are in that eval''s README.'
+  dielectric.liquid_index_from_gas:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'the atom''s polarizability unchanged by condensation; the gas dispersion continued by two resonance
+      terms fitted to the gas table given in the question
+
+      '
+    from:
+    - the Lorentz local field E + P/(3 epsilon_0) in an isotropic medium (Lorentz 1880, Lorenz 1869; chain in the module)
+    - 'ASSUMED: the polarizability of the atom is the same in the liquid as in the dilute gas'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): (n^2 - 1)/(n^2 + 2) of the liquid = that of
+      the gas times the ratio of number densities. The status quo proper would compute the electronic structure of the liquid;
+      this repository does not.'
+  dielectric.condensed_dispersion_from_gas:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'as above.  Known to be poor for the solids: in a rare-gas crystal the lowest excitations are excitons
+      at energies shifted from the atom''s lines, which this answer ignores.
+
+      '
+    from:
+    - the Lorentz local field (as above)
+    - 'ASSUMED: the polarizability of the atom, resonances included, is the same in the liquid or solid as in the dilute
+      gas'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): the Lorentz-Lorenz function of the condensed
+      phase is given the wavelength dependence of the gas''s'
+  gas.refractivity_extrapolation:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'the oscillator strengths and positions of krypton or hydrogen are not computed from first principles;
+      two effective resonances are fitted to the table in the question (one if the second does not halve the residual).  Nothing
+      is fitted to a scored value.
+
+      '
+    from:
+    - the refractivity of a dilute gas is a sum of resonance terms f_i / (w_i^2 - w^2) over the atom's transitions (Sellmeier
+      1871; Lorentz; Kramers-Heisenberg)
+    - 'ASSUMED: two terms (one for the lines, one for the continuum) are enough, with positions and strengths inferred from
+      the long-wavelength table given in the question'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): a continuation of the given table by resonance
+      terms; expected to fall short of the data''s precision near the first line'

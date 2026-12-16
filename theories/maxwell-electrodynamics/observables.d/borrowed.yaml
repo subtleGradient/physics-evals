@@ -7,6 +7,7 @@ borrows:
   status-quo:
   - modules/history_em.py
   - modules/lorentz.py
+  - modules/optics.py
   - modules/tabletop.py
   classical-wave-light:
   - modules/light.py
@@ -106,6 +107,50 @@ observables:
     - Lorentz invariance of the vacuum; massless photon
     note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Zero lag at every energy. The plasma of the
       intergalactic medium delays low energies by an amount some thirty orders of magnitude below the data; it is not computed.'
+  dielectric.liquid_index_from_gas:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'the atom''s polarizability unchanged by condensation; the gas dispersion continued by two resonance
+      terms fitted to the gas table given in the question
+
+      '
+    from:
+    - the Lorentz local field E + P/(3 epsilon_0) in an isotropic medium (Lorentz 1880, Lorenz 1869; chain in the module)
+    - 'ASSUMED: the polarizability of the atom is the same in the liquid as in the dilute gas'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): (n^2 - 1)/(n^2 + 2) of the liquid = that of
+      the gas times the ratio of number densities. The status quo proper would compute the electronic structure of the liquid;
+      this repository does not.'
+  dielectric.condensed_dispersion_from_gas:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'as above.  Known to be poor for the solids: in a rare-gas crystal the lowest excitations are excitons
+      at energies shifted from the atom''s lines, which this answer ignores.
+
+      '
+    from:
+    - the Lorentz local field (as above)
+    - 'ASSUMED: the polarizability of the atom, resonances included, is the same in the liquid or solid as in the dilute
+      gas'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): the Lorentz-Lorenz function of the condensed
+      phase is given the wavelength dependence of the gas''s'
+  gas.refractivity_extrapolation:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    approximation: 'the oscillator strengths and positions of krypton or hydrogen are not computed from first principles;
+      two effective resonances are fitted to the table in the question (one if the second does not halve the residual).  Nothing
+      is fitted to a scored value.
+
+      '
+    from:
+    - the refractivity of a dilute gas is a sum of resonance terms f_i / (w_i^2 - w^2) over the atom's transitions (Sellmeier
+      1871; Lorentz; Kramers-Heisenberg)
+    - 'ASSUMED: two terms (one for the lines, one for the continuum) are enough, with positions and strengths inferred from
+      the long-wavelength table given in the question'
+    note: 'borrowed unchanged from theories/status-quo (modules/optics.py): a continuation of the given table by resonance
+      terms; expected to fall short of the data''s precision near the first line'
   scattering.scattered_wavelength:
     status: derived
     module: modules/borrowed.py

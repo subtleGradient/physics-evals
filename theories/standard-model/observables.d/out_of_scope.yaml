@@ -114,16 +114,6 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity, hence no expansion history, and no dark matter or dark
       energy'
-  dielectric.condensed_dispersion_from_gas:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs
-      statistical mechanics as well (row thermodynamics)'
-  dielectric.liquid_index_from_gas:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs
-      statistical mechanics as well (row thermodynamics)'
   fluid.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -149,16 +139,6 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Standard Model contains no gravity and no dark matter'
-  gas.refractivity:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs
-      statistical mechanics as well (row thermodynamics)'
-  gas.refractivity_extrapolation:
-    status: derived
-    module: modules/out_of_scope.py
-    note: 'out of scope: the Standard Model gives the constituents and their forces; the behaviour of matter in bulk needs
-      statistical mechanics as well (row thermodynamics)'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
