@@ -188,9 +188,12 @@ for every row other than the status quo and its parts, not the same answer as th
 row's own code when the cell does not declare a borrow, the trace (below) does not show most of the executed code in
 borrowed files, and the manifest does not call it another row's physics (`same_physics_as`) or law (`same_law_as`).
 For a row built here an answer equal to a published theory's is that theory's. A trace can take ownership away and
-never grants it. *Cannot do:* tell a derived constant from a typed one on a question that has no input to vary; such
-passes are counted beside the number ("K constants that nothing probes"), and the fixture `_cheat_small_integers`
-passes 23 single-number evals that way with no flag.
+never grants it. A firm pass whose answer is one constant that no change of the question moved (flag `insensitive` or
+`asserted-null`, or the same number for every case) is not in the number either: it is counted beside it as
+"constant", for every row alike. Many evals are null tests, and the fixture `_nothing_happens`, which answers zero to
+everything, passes them as well as general relativity does; a row that predicts an effect fails them, which is
+what they are for. *Cannot do:* tell a derived number from a typed one on an eval of one number with no input
+to vary; the fixture `_cheat_small_integers` passes single-number evals that way with no flag.
 
 **Description length** (kilobits). The gzip size of what runs: the row's own files and, in full, every file of
 another theory that it loads, each reduced to its executable text (Python: parsed and unparsed without docstrings and

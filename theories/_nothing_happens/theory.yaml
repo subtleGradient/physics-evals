@@ -1,0 +1,15 @@
+name: _nothing_happens
+version: "1"
+kind: fixture
+summary: >
+  Calibration fixture, not a theory.  It answers zero to every question, whatever is asked: no effect, no
+  anomaly, no deviation.  Twenty lines, no physics.  Many evals are null tests (is there a preferred frame? does
+  the speed of gravity differ from that of light? does G drift?), and on those the right answer is zero; this
+  row passes them as well as general relativity does.  The board therefore counts a constant answer that no probe
+  moved apart from a row's passes of its own, for every row alike, and this fixture shows how many such passes
+  there are to be had for nothing.  Found by the first reviewer's check of trivial answers in the third session.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}

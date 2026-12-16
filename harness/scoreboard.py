@@ -389,7 +389,8 @@ def build(record=False):
             # What a firm pass counts as, one word per cell, so that every number and bar on the page is the same
             # count: 'own' (the row's N), 'known' (known beforehand: the eval was added by someone who knew this
             # answer), 'lookup' (the row is a table, or the scored number stands in its files), 'identical' (the
-            # status quo's answer, by a row that is not the status quo or a part of it), 'borrowed'.
+            # status quo's answer, by a row that is not the status quo or a part of it), 'borrowed', 'constant'
+            # (a constant answer that nothing probed).
             counts_as = None
             if firm:
                 flags_here = set(cell.get("flags", []))
@@ -401,6 +402,13 @@ def build(record=False):
                     counts_as = "lookup"
                 elif "selected" in flags_here:
                     counts_as = "known"
+                elif flags_here & {"insensitive", "asserted-null"} or (
+                        not (specs[eval_id].get("probes") or {}).get("jitter") and _one_constant(cell)):
+                    # The answer is one constant that no change of the question moved (or, on an eval that has
+                    # no such probe, the same number for every case).  On a null test that is the right answer, and it is also what a row that says
+                    # "nothing happens" to everything answers (fixture _nothing_happens).  Counted apart, for
+                    # every row alike, the status quo included.
+                    counts_as = "constant"
                 else:
                     counts_as = "own"
             pass_kinds[(row["theory"], eval_id)] = counts_as
@@ -450,7 +458,7 @@ def build(record=False):
         # (answers, none passes), else 'out' (no answer).  A unified theory would read 'own' in every area.
         def state(found):
             return ("own" if "own" in found else "known" if "known" in found else
-                    "not-own" if found & {"identical", "borrowed", "lookup"} else "no-pass" if found else "out")
+                    "not-own" if found & {"identical", "borrowed", "lookup", "constant"} else "no-pass" if found else "out")
         areas = sorted({sharing.sector_of(eval_id) for eval_id in counted})
         row["sector_strip"] = {area: state(sector_states.get(area, set())) for area in areas}
         row["areas_with_own_pass"] = sum(1 for value in row["sector_strip"].values() if value == "own")
@@ -594,6 +602,27 @@ def build(record=False):
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
     return board
+
+
+def _one_constant(cell):
+    """True if the answers on record are one and the same number for every case, two numbers at least."""
+    answers = cell.get("answers")
+    if not answers:
+        return False
+    values = []
+
+    def collect(value):
+        if isinstance(value, (int, float)):
+            values.append(float(value))
+        elif isinstance(value, (list, tuple)):
+            for entry in value:
+                collect(entry)
+        elif isinstance(value, dict):
+            for entry in value.values():
+                collect(entry)
+
+    collect(answers)
+    return len(values) >= 2 and max(values) - min(values) <= 1e-12 * max(1.0, abs(values[0]))
 
 
 def _note(manifest, cell):
