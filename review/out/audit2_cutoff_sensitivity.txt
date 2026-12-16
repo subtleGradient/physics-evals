@@ -1,0 +1,5 @@
+ln k0(1s), ln k0(2s) computed by the module: 2.9840720215782346 2.811717920420486 (textbook 2.9841, 2.8118)
+omega_max =  0.500 m c^2/hbar: 2S-2P1/2 = 0.031757 cm^-1 =   952.06 MHz; error -10.00%; stated sigma 8.9%
+omega_max =  1.000 m c^2/hbar: 2S-2P1/2 = 0.034889 cm^-1 =  1045.93 MHz; error  -1.13%; stated sigma 8.9%
+omega_max =  0.942 m c^2/hbar: 2S-2P1/2 = 0.034618 cm^-1 =  1037.83 MHz; error  -1.89%; stated sigma 8.9%
+omega_max =  2.000 m c^2/hbar: 2S-2P1/2 = 0.038020 cm^-1 =  1139.80 MHz; error  +7.75%; stated sigma 8.9%
