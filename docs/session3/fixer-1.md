@@ -178,9 +178,10 @@ abstention in the parts it could belong to; it is never given a false reason.
 
 ## What is honest to claim, and what is not
 
-- The parts' new passes tonight are nesting and borrowing. general-relativity and lambda-cdm gained six cells in this
-  pass (time dilation twice, the Saturn quadrupole, the short-range law, the pulsar-white-dwarf decay, and one
-  wide-binary pass with one fail); standard-model gained two nulls. Every one is the status quo's module, and several are
+- The parts' new passes tonight are nesting and borrowing. general-relativity and lambda-cdm gained seven cells in this
+  pass: five passes on counted evals (time dilation twice, the Saturn quadrupole, the short-range law, the
+  pulsar-white-dwarf decay) and the two uncounted wide-binary cells (one pass, one fail); lambda-cdm also the uncounted
+  Tolman cell; standard-model gained two nulls (proton decay, and with quantum-theory the collapse-radiation bound). Every one is the status quo's module, and several are
   constant zeros ("the cheap pass of a null", as their authors wrote).
 - `_patchwork` against `fluid4d`: equal to within one firm pass; the fixture is 3.3 kbit shorter at 20:32 PST. The
   comparison moved by 8.5 kbit on one choice of lender, so differences of that size mean nothing. The runs are without
