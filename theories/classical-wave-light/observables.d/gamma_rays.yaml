@@ -1,5 +1,15 @@
 # Gamma rays in a detector (evals/radiation).  Added by pk-radiation; additive to the row.
+constants: [alpha, hbar, m_e, c]
 observables:
+  photon.incoherent_cross_section:
+    status: derived
+    module: modules/gamma_rays.py
+    from: ["Maxwell's equations", "a free classical electron driven by the wave radiates as an accelerated charge (Larmor)"]
+    note: >
+      Thomson's cross section (8 pi / 3) r_e^2 = 0.665 barn per electron, at every energy and in every
+      element.  The constants alpha and hbar enter only as the combination e^2/(4 pi eps0), which is
+      classical.  In this theory all scattering is without change of frequency; the number is offered as
+      its scattering cross section per electron.
   photon.compton_edge:
     status: derived
     module: modules/gamma_rays.py

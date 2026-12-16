@@ -20,6 +20,12 @@ elements (H to U); Z/A from Table 1 of the NIST X-ray attenuation tables. 41 ene
 **Error model (ours, fixed before any theory was run).** 1 % of each value, uncorrelated; verdict by
 χ²/dof band.
 
+**Who answers (first run, 2026-12-16, no probes; both outcomes were expected by the builder).**
+`status-quo` (Klein–Nishina for a free electron, integrated numerically): FAIL, χ²/dof 4.8, closeness
+98 %. The misfit is the binding of electrons in heavy atoms below 1 MeV, which the module does not
+compute and says so; in the elements up to silicon it is within 1 % above 0.2 MeV.
+`classical-wave-light` (Thomson, 0.665 barn at every energy): FAIL, χ²/dof 6 × 10⁴, closeness 6 %.
+
 **What the other columns of XCOM would need, and why they are not asked.**
 
 - *Pair production.* The table is zero below 1.022 MeV because the calculation puts the threshold
