@@ -1,0 +1,27 @@
+name: lib-coolprop
+version: "0.1"
+kind: engineering
+libraries: [coolprop]
+summary: >
+  CoolProp 8.1.0, the open-source thermophysical property library (Bell, Wronski, Quoilin and Lemort 2014) used
+  in refrigeration, heating and power-cycle engineering.  Its 'Water' is the IAPWS-95 formulation.  Asked the
+  two water questions of the matter pack with temperature and pressure only.  The evals' targets are the NIST
+  WebBook table, which is computed from the same formulation: the cells are identities and say how well two
+  implementations of one fitted function agree, not whether thermodynamics is right.  An equation of state
+  fitted to measurements, as shipped to engineers.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  fluid.sound_speed:
+    status: lookup
+    module: modules/water.py
+    note: "PropsSI('speed_of_sound', T, P, 'Water'): the adiabatic derivative of the fitted IAPWS-95 free energy, the function the target table was computed from; the row assumes the fluid is water"
+  phase.coexistence_slope:
+    status: lookup
+    module: modules/water.py
+    note: "PropsSI('d(P)/d(T)|sigma', T, Q=0, 'Water'): the slope of the saturation line of the same formulation"
+references:
+  - "I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, Ind. Eng. Chem. Res. 53, 2498 (2014): CoolProp (cited from the package's documentation)"
+  - "W. Wagner and A. Pruss, J. Phys. Chem. Ref. Data 31, 387 (2002): the IAPWS-95 formulation (cited from the package's documentation)"

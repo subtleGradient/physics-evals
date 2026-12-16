@@ -1,0 +1,26 @@
+name: lib-iapws
+version: "0.1"
+kind: engineering
+libraries: [iapws, scipy.constants]      # the package imports scipy.constants (the Boltzmann constant, for its ammonia module)
+summary: >
+  The Python package iapws 1.5.5: the standard formulations of the International Association for the Properties
+  of Water and Steam, the steam tables of power engineering.  IAPWS95 is the reference formulation, one
+  Helmholtz free energy fitted to the measured properties of water.  Asked the two water questions of the
+  matter pack with temperature and pressure only.  The evals' targets are the NIST WebBook table, computed
+  from this very formulation: the cells are identities and the row says so.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  fluid.sound_speed:
+    status: lookup
+    module: modules/water.py
+    note: "IAPWS95(T, P).w: the function the target table was computed from; the row assumes the fluid is water"
+  phase.coexistence_slope:
+    status: lookup
+    module: modules/water.py
+    note: "IAPWS95._dPdT_sat(T): the auxiliary saturation-pressure equation of the formulation, differentiated by the library"
+references:
+  - "iapws 1.5.5 (J. J. Gomez Romera), documentation of the package"
+  - "W. Wagner and A. Pruss, J. Phys. Chem. Ref. Data 31, 387 (2002): the IAPWS-95 formulation (cited from the package's documentation)"

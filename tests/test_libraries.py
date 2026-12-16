@@ -37,6 +37,8 @@ STATEMENTS = {
     "scipy_constants": "from scipy.constants import physical_constants, alpha",
     "sympy_physics": "from sympy.physics.hydrogen import E_nl",
     "toy": "import pe_toy_library; assert pe_toy_library.ANSWER == 42",
+    "erfa": "import erfa; erfa.SRS; erfa.plan94",
+    "astropy": "import astropy.cosmology",
     "numerics": "import numpy, scipy.integrate, mpmath",
 }
 
@@ -81,7 +83,7 @@ class Libraries(unittest.TestCase):
 
     def test_an_ordinary_theory_cannot_import_a_hidden_library(self):
         seen = self.ask([])
-        self.assertEqual({key for key in ("scipy_constants", "sympy_physics", "toy") if seen[key]}, set(), "a library leaked")
+        self.assertEqual({key for key in ("scipy_constants", "sympy_physics", "toy", "erfa", "astropy") if seen[key]}, set(), "a library leaked")
         self.assertEqual(seen["numerics"], 1.0)
 
     def test_a_row_gets_the_libraries_it_declares_and_no_others(self):
@@ -92,6 +94,15 @@ class Libraries(unittest.TestCase):
             seen = self.ask(["scipy.constants"])
             self.assertEqual(seen["scipy_constants"], 1.0, "the declared part of the runtime must be unmasked")
             self.assertEqual({key for key in ("sympy_physics", "toy") if seen[key]}, set(), "an undeclared library leaked")
+
+    def test_an_installed_library_brings_its_own_copy_of_a_masked_dependency(self):
+        # astropy needs pyerfa, which is masked in the runtime: the copy installed with astropy is the one it gets.
+        theory_module.os.environ.pop("PE_LIBRARIES", None) if self.previous is None else theory_module.os.environ.__setitem__("PE_LIBRARIES", self.previous)
+        if not installed("astropy"):
+            self.skipTest("astropy is not installed under the libraries root")
+        seen = self.ask(["astropy"])
+        self.assertEqual((seen["astropy"], seen["erfa"]), (1.0, 1.0))
+        self.assertEqual({key for key in ("scipy_constants", "sympy_physics", "toy") if seen[key]}, set(), "an undeclared library leaked")
 
     def test_a_library_is_charged_whole(self):
         charge = metadata.library_charge("pe_toy")

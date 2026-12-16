@@ -195,7 +195,9 @@ RUNTIME_READ = ["/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/opt", "/pro
 # (and could "predict" the fine-structure constant by reading it).  The sandbox therefore runs in a
 # private mount namespace in which each of these is hidden behind a stub.
 CONSTANT_LIBRARIES = {"scipy/constants": "scipy_constants", "astropy": "empty", "astropy_iers_data": "empty",
-                      "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty"}
+                      "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty",
+                      # pyerfa: erfa.CMPS, erfa.DAU, erfa.SRS (the Sun's Schwarzschild radius), erfa.plan94 (planetary positions)
+                      "erfa": "empty"}
 
 _MASK_CACHE = {}
 
