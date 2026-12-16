@@ -22,7 +22,7 @@ theory is told H₀.
 2.7%. The target is a fitted parameter of one model, not a measured density, and the distance ladder's H₀ would
 move it by 17%. None of this matters for what the eval is for: the prior spans 160 decades (10⁻⁶⁰ to 10¹⁰⁰ kg/m³,
 from far below the observed value to above the Planck density), and the informative figure is the closeness on
-that logarithmic scale, which ignores any uncertainty a theory states.
+that logarithmic scale, which ignores any uncertainty a theory states (see the last weakness below for how to read it).
 
 **Why it is not counted.** The target comes from the Planck spectra that the counted cosmology evals already
 use; the eval was written for one row (`selected_for: [causal-sets]`); and an order-of-magnitude claim with a
@@ -44,8 +44,10 @@ row derives the density from the expansion rate.
   order of the critical density" has explained why the density is comparable to that of matter today, not why
   the universe is as old and large as it is.
 - The sign is not asked.
-- A coefficient of order one in front of an order-of-magnitude argument is a knob. The closeness figure moves by
-  about 0.6 percentage points per decade of that coefficient.
+- A coefficient of order one in front of an order-of-magnitude argument is a knob.
+- The closeness figure counts the bits of the measurement that an answer matches (about 14 here: 160 decades of
+  prior against a 2.7% error). An answer within a factor of 50 matches about 6 of them and scores near 40%; the
+  figure is not a percentage of the decades.
 
 **Selftest (2026-12-15).** noise: FAIL. oracle: PASS at 100%, caught as lookup-like. Mutation detected.
 Provenance verified.

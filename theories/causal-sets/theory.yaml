@@ -1,0 +1,60 @@
+name: causal-sets
+version: "0.1"
+kind: alternative
+summary: >
+  Causal set theory (Bombelli, Lee, Meyer and Sorkin 1987): space-time is a locally finite partial order, one
+  element per Planck four-volume, and the continuum is an approximation to it.  Scored on the one number the
+  programme claims to have predicted before it was measured: the size of the cosmological constant, which
+  fluctuates about zero with a magnitude of one over the square root of the four-volume of the universe in
+  Planck units (Sorkin; Ahmed et al., astro-ph/0209274).  Evaluated here with one quantum of action per element
+  it comes out 50 times the observed dark-energy density: the right order of magnitude on a scale of 120
+  decades, with a coefficient the argument does not fix, the sign not predicted and the mean assumed to be
+  zero.  The cell is a preview and is not counted.  Local Lorentz invariance, which the programme predicts for
+  the continuum approximation, and the quantum mechanics of matter are answered by the status quo's modules,
+  borrowed and flagged.  General relativity is not borrowed: a fluctuating cosmological term violates
+  Einstein's equations, and no classical limit of a causal-set dynamics has been derived.
+command: [python3, main.py]
+constants: [G, pc]
+parameters:
+  - name: action_per_element_over_hbar
+    value: 1
+    status: postulated
+    source: "S. Surya, arXiv:1903.11544, Eq. (99), p.69: 'assuming that every element contributes +-hbar to S'"
+    note: >
+      the coefficient alpha of the fluctuation.  One is the heuristic argument's value and predates the
+      measurement.  The simulations that were compared with data afterwards need 0.01 < alpha < 0.02 'to be
+      consistent with astrophysical observations' (the same review, p.70; astro-ph/0209274 uses 0.01 and 0.02),
+      for which this module gives a typical magnitude of 0.4 to 0.7 of the critical density: a tuned value,
+      not used here.
+invokes:
+  - {what: "discrete elements of space-time at the Planck scale, ordered by causality", share_of_cosmic_energy: null, note: "arXiv:1903.11544 p.1; not observed"}
+  - {what: "a cosmological term that fluctuates about zero and is always comparable to the critical density ('everpresent Lambda')", share_of_cosmic_energy: 0.68, note: "astro-ph/0209274 Eq. (2); today's share is the observed dark energy, Planck 2018 Omega_Lambda = 0.6847 (data/qg-programmes/dark_energy_density.yaml)"}
+  - {what: "cold dark matter, kept in the cosmological fits of the model", share_of_cosmic_energy: null, note: "arXiv:1703.06265 fits the standard matter content with a stochastic dark energy; the review (p.6, p.68) mentions a proposal for dark matter from the non-local d'Alembertian, not a settled statement"}
+stances:
+  quantum_gravity: {value: addressed, because: "arXiv:1903.11544 p.1: an approach to quantum gravity in which the causal structure poset replaces the continuum"}
+  determinism: {value: stochastic, because: "arXiv:1903.11544 p.5: classical sequential growth is a stochastic process and the quantum dynamics is a quantum measure; the cosmological term is a random function of time (astro-ph/0209274 Eq. 5)"}
+  spacetime_dimensions: {value: "not fixed by the theory: the dimension belongs to the manifold a causal set approximates (4 is assumed in the Lambda estimate; large extra dimensions would spoil it)", because: "arXiv:1903.11544 p.3 (manifold-like causal sets) and p.69 ('if spacetime admits large extra directions, then the contribution to V is very different and gives the wrong answer')"}
+  faster_than_light_signals: {value: not-addressed, because: "arXiv:1903.11544 p.1: the causal order is fundamental, and discreteness with Lorentz invariance 'gives rise to a characteristic non-locality'; whether that allows signals outside the light cone is not stated there"}
+  singularities: {value: not-addressed, because: "not discussed in the three papers of the folder"}
+  dark_matter: {value: not-addressed, because: "arXiv:1903.11544 p.6 and p.68 mention a proposal (off-shell modes of the non-local d'Alembertian) as something that 'should be investigated in more detail'"}
+  entanglement: {value: not-addressed, because: "arXiv:1903.11544 p.5: quantization is by the quantum measure; Bell correlations are not discussed"}
+observables:
+  cosmo.dark_energy_density:
+    status: derived
+    stated: false
+    module: modules/everpresent_lambda.py
+    from: ["number of elements fixed, four-volume conjugate to the cosmological constant, Poisson fluctuations of the volume (astro-ph/0209274 Eq. 1)",
+           "mean value zero (assumed; astro-ph/0209274 p.3, arXiv:1903.11544 p.69)",
+           "one quantum of action per element, discreteness at the Planck length (arXiv:1903.11544 Eq. 99)",
+           "four-volume of the past light cone (astro-ph/0209274 Eq. 3), evaluated for a matter-dominated expansion"]
+    approximation: >
+      matter-dominated background without back-reaction of the cosmological term on its own history; the
+      stated uncertainty is the spread of the predicted distribution of the magnitude, not an error of the
+      calculation.  The papers print the estimate as an order of magnitude (10^-120 in Planck units against an
+      observed 2.888e-122, arXiv:1903.11544 p.68); the number with its coefficient is our evaluation, hence
+      'stated: false'.
+    note: sign not predicted; a preview eval, not counted
+references:
+  - "M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, Everpresent Lambda, astro-ph/0209274 (~/Uploads/04a_arxiv-quantum-gravity-programs/causal-sets/src__astro-ph_0209274.pdf): Eqs. 1-2 p.2-3, Eqs. 3-6 p.4-5, choice of alpha p.6"
+  - "S. Surya, The causal set approach to quantum gravity, arXiv:1903.11544 (same folder, rev__1903.11544.pdf): Lorentz invariance Sec. 3.2 p.21-23; quantum measure p.5; the prediction for Lambda Sec. 7.1 p.68-70"
+  - "N. Zwane, N. Afshordi and R. D. Sorkin, Cosmological tests of Everpresent Lambda, arXiv:1703.06265 (same folder, test__1703.06265.pdf): the models p.3-5, fit p.8"
