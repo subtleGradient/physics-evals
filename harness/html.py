@@ -19,8 +19,8 @@ INDEX = paths.ROOT / "index.html"
 KIND_ORDER = ["status-quo", "status-quo-part", "continuum", "alternative", "historical", "fixture"]
 KIND_COLOUR = {"status-quo": "#111111", "status-quo-part": "#5d6f94", "continuum": "#d9661f", "alternative": "#1f77b4", "historical": "#8a5fb5", "fixture": "#8c8c8c"}
 # The short list behind the 'headline theories only' switch (names that do not exist are skipped).
-HEADLINE = ["status-quo", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
-            "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
+HEADLINE = ["status-quo", "general-relativity", "lambda-cdm", "standard-model", "string-theory", "loop-quantum-gravity", "asymptotic-safety",
+            "w0wa-cdm", "mond", "fluid4d", "asymmetric-tensor", "asymmetric-tensor-fork", "newton", "_patchwork", "_noise", "_oracle"]
 HEAT = ["#b2182b", "#f4a582", "#fddbc7", "#d9f0d3", "#5aae61", "#1b7837"]
 # class, word on the legend, explanation
 VERDICTS = [("p", "PASS", "firm pass of the strict test"),
@@ -62,10 +62,22 @@ def _breadth(row):
 
 
 def ordered_theories(board):
-    """Status quo first, then by kind and unified closeness, fixtures last; the red team's cheats are not on this page."""
+    """The status quo, then its parts, then every other real theory by the headline measure (firm passes on answers that differ
+    from the status quo's, ties by the closeness of those answers), then the fixtures.  Kind is a colour, not an order.
+    The red team's cheats are not on this page."""
     reference = board.get("reference")
     rows = [row for row in board.get("theories", []) if not row["theory"].startswith("_cheat_")]
-    return sorted(rows, key=lambda row: (row["theory"] != reference, KIND_ORDER.index(_kind(row)), -_breadth(row), row["theory"]))
+
+    def key(row):
+        if row["theory"] == reference:
+            return (0, 0.0, 0.0, "")
+        if _kind(row) == "status-quo-part":
+            return (1, -_breadth(row), 0.0, row["theory"])
+        if _kind(row) == "fixture":
+            return (3, -_breadth(row), 0.0, row["theory"])
+        return (2, -solid(row, reference, "firm"), -solid(row, reference, "closeness"), row["theory"])
+
+    return sorted(rows, key=key)
 
 
 def classify(cell):
@@ -106,39 +118,41 @@ def _bits(value):
 # ---------------------------------------------------------------------------------------------------------------
 # the Pareto picture
 
-def frontier(rows, value=_breadth):
-    """The real theories (fixtures excluded) that no other real theory beats on both axes: told less or the same, and scoring more."""
+def scores(row, reference, metric):
+    """(total, distinct) on one of the two axes, 'closeness' in percent or 'firm' in evals.
+
+    total counts every answer; distinct counts only the answers that are not identical to the status quo's (borrowed or
+    re-derived).  distinct is None where the board does not say (a board written before the field existed, a fixture), and
+    the status quo is all its own."""
+    versus = row.get("versus_reference") or {}
+    if metric == "firm":
+        total, distinct = float(row.get("counted_PASS", 0) or 0), _num(versus.get("distinct_firm_pass"))
+    else:
+        total, distinct = 100 * _breadth(row), _num(row.get("distinct_breadth"))
+        distinct = None if distinct is None else 100 * max(0.0, distinct)
+    if row["theory"] == reference or _kind(row) == "fixture":
+        return total, None
+    if _kind(row) == "status-quo-part":
+        return total, 0.0                                           # a part of the status quo says nothing the status quo does not
+    return total, (None if distinct is None else min(distinct, total))
+
+
+def solid(row, reference, metric):
+    """Where the solid marker of a theory goes: what it says that the status quo does not (the status quo: everything)."""
+    total, distinct = scores(row, reference, metric)
+    return total if distinct is None else distinct
+
+
+def frontier(rows, reference=None, metric="closeness"):
+    """The real theories that no other real theory beats on both axes: told less or the same, and scoring more with its own answers.
+    Fixtures and the parts of the status quo are not candidates."""
     best, chosen = 0.0, []
-    for row in sorted((row for row in rows if _kind(row) != "fixture"), key=lambda row: (max(_told(row), 1.0), -value(row))):
-        if value(row) > best:
-            best = value(row)
+    candidates = [row for row in rows if _kind(row) not in ("fixture", "status-quo-part")]
+    for row in sorted(candidates, key=lambda row: (max(_told(row), 1.0), -solid(row, reference, metric))):
+        if solid(row, reference, metric) > best:
+            best = solid(row, reference, metric)
             chosen.append(row)
     return chosen
-
-
-def own_share(row, reference=None):
-    """(own, answers, fraction): the counted answers that are not identical to the status quo's, borrowed or re-derived.
-    The status quo and its parts are their own by definition; a theory with no answer has nothing borrowed."""
-    versus = row.get("versus_reference") or {}
-    answers = int(versus.get("answers", 0) or 0)
-    if row["theory"] == reference or _kind(row) in ("status-quo", "status-quo-part"):
-        return answers, answers, 1.0
-    own = max(0, answers - int(versus.get("identical", 0) or 0))
-    return own, answers, (own / answers if answers else 1.0)
-
-
-def _pie(x, y, radius, colour, fraction, stroke=None, stroke_width=1.6):
-    """A ring filled clockwise from the top by the given fraction: hollow = nothing of its own, solid = all its own."""
-    ring = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius}" fill="{colour if fraction >= 0.999 else "#fff"}" stroke="{stroke or colour}" stroke-width="{stroke_width}"/>'
-    if 0.001 < fraction < 0.999:
-        angle = 2 * math.pi * fraction
-        ex, ey = x + radius * math.sin(angle), y - radius * math.cos(angle)
-        ring += f'<path d="M{x:.1f} {y:.1f} L{x:.1f} {y - radius:.1f} A{radius} {radius} 0 {1 if fraction > 0.5 else 0} 1 {ex:.1f} {ey:.1f} Z" fill="{colour}"/>'
-    return ring
-
-
-def _firm(row):
-    return float(row.get("counted_PASS", 0) or 0)
 
 
 def _counted(row):
@@ -149,10 +163,20 @@ def _overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", axis="unified closeness: mean over packs, out of scope = 0",
-               width=770, height=560):
-    """One panel: what a theory scores (closeness by default) against the bits it had to be told."""
-    value = value or (lambda row: 100 * _breadth(row))
+def _marker(x, y, colour, filled, edge=False):
+    if filled:
+        return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{6 if edge else 4.5}" fill="{colour}" stroke="{"#2b6a3a" if edge else "#fff"}" '
+                f'stroke-width="{2.5 if edge else 1}"/>')
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#fff" fill-opacity="0.7" stroke="{colour}" stroke-width="1.6"/>'
+
+
+def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit="%", axis="unified closeness: mean over packs, out of scope = 0",
+               width=770, height=610):
+    """One panel: what a theory scores against the bits it had to be told.
+
+    Solid marker: with the answers that differ from the status quo's.  Hollow marker, joined to it: with every answer.
+    The frontier runs through the solid markers."""
+    reference = board.get("reference")
     left, right, top, bottom = 58, 34, 22, 52
     told_max = max([max(_told(row), 1.0) for row in rows] + [10.0])
     decades = max(1, math.ceil(math.log10(told_max) + 0.08))
@@ -166,7 +190,7 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
         return top + 12 + (plot_h - 24) * (1.0 - score / top_value)
 
     out = [f'<svg class="pareto" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
-           f'aria-label="Pareto frontier: unified closeness against bits told" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">',
+           f'aria-label="Pareto frontier: {_esc(axis)} against bits told" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">',
            f'<rect x="{left}" y="{top}" width="{plot_w}" height="{plot_h}" fill="#fcfcfb" stroke="#999"/>']
     for tick in range(0, int(top_value / step + 1e-9) + 1):
         y = sy(tick * step)
@@ -183,30 +207,50 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
                f'{_esc(axis)}</text>')
     out.append(f'<text x="{left + 10}" y="{top + 16}" font-size="12" fill="#2b6a3a" font-style="italic">↖ reproduces much, told little</text>')
 
-    points = [(row, sx(_told(row)), sy(value(row))) for row in rows]
-    edge = frontier(rows, value)
+    # One entry per theory: x, the y of its solid marker (None: it has none), the y of its hollow marker (None: the same place).
+    points = []
+    for row in rows:
+        total, distinct = scores(row, reference, metric)
+        x, y_total = sx(_told(row)), sy(total)
+        if _kind(row) == "fixture":
+            points.append((row, x, None, y_total))
+        elif _kind(row) == "status-quo-part":
+            points.append((row, x, None, y_total))                 # hollow only, by construction
+        elif distinct is None or abs(sy(distinct) - y_total) < 3:
+            points.append((row, x, sy(total if distinct is None else distinct), None))
+        else:
+            points.append((row, x, sy(distinct), y_total))
+    edge = frontier(rows, reference, metric)
     on_edge = {row["theory"] for row in edge}
+    corners = [(sx(_told(row)), sy(solid(row, reference, metric))) for row in edge]
     if edge:
-        path, area = [], []
-        for index, row in enumerate(edge):
-            x, y = sx(_told(row)), sy(value(row))
+        path = []
+        for index, (x, y) in enumerate(corners):
             if index:
-                path.append(f"L{x:.1f} {previous_y:.1f}")
+                path.append(f"L{x:.1f} {corners[index - 1][1]:.1f}")
             path.append(f"{'L' if index else 'M'}{x:.1f} {y:.1f}")
-            previous_y = y
-        path.append(f"L{left + plot_w:.1f} {previous_y:.1f}")
-        first_x = sx(_told(edge[0]))
-        area = f"M{first_x:.1f} {top + plot_h} L" + " ".join(path)[1:] + f" L{left + plot_w:.1f} {top + plot_h} Z"
+        path.append(f"L{left + plot_w:.1f} {corners[-1][1]:.1f}")
+        area = f"M{corners[0][0]:.1f} {top + plot_h} L" + " ".join(path)[1:] + f" L{left + plot_w:.1f} {top + plot_h} Z"
         out.append(f'<path d="{area}" fill="#2b6a3a" fill-opacity="0.05"/>')
         out.append(f'<path d="{" ".join(path)}" fill="none" stroke="#2b6a3a" stroke-width="2" stroke-dasharray="7 4"><title>Pareto frontier: '
-                   'no real theory is both told less and closer than a theory on this line</title></path>')
+                   'no real theory is both told less and scores more with its own answers than a theory on this line</title></path>')
 
-    # Labels: the frontier and the headline first, each at the first free place around its point, with a leader line when far.
-    reference = board.get("reference")
-    order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] != reference,
-                                             item[0]["theory"] not in HEADLINE, -value(item[0])))
-    taken = [(x - 7, y - 7, x + 7, y + 7) for _, x, y in points]
-    corners = [(sx(_told(row)), sy(value(row))) for row in edge]
+    # Labels: the frontier and the headline first, each at the first free place around its marker, with a leader line when far.
+    def anchor(item):
+        return item[1], (item[2] if item[2] is not None else item[3])
+
+    def anchors(item):                                              # the name may hang on either marker of a pair
+        return [(item[1], y) for y in (item[2], item[3]) if y is not None]
+
+    order = sorted(points, key=lambda item: (item[0]["theory"] not in on_edge, item[0]["theory"] not in (reference, "_patchwork"), _kind(item[0]) != "status-quo-part",
+                                             item[0]["theory"] not in HEADLINE, anchor(item)[1]))
+    taken = []
+    for row, x, y_solid, y_hollow in points:
+        for y in (y_solid, y_hollow):
+            if y is not None:
+                taken.append((x - 7, y - 7, x + 7, y + 7))
+        if y_solid is not None and y_hollow is not None:
+            taken.append((x - 2, min(y_solid, y_hollow), x + 2, max(y_solid, y_hollow)))
     for index, (x, y) in enumerate(corners):                      # the frontier line is not to be written over
         following = corners[index + 1][0] if index + 1 < len(corners) else left + plot_w
         taken.append((x, y - 3, following, y + 3))
@@ -215,17 +259,19 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
     labels, numbered = [], []
     angles = [20, -20, 0, 50, -50, 160, -160, 180, 130, -130, 90, -90, 70, -70, 110, -110]
     # A point with no room for its name gets a number instead, and the caption spells the numbers out.
-    for attempt, (row, x, y) in [(0, item) for item in order] + [(1, item) for item in order]:
+    for attempt, item in [(0, item) for item in order] + [(1, item) for item in order]:
+        row = item[0]
         name = row["theory"]
         if attempt and any(entry[0] is row for entry in labels):
             continue
         if attempt:
             numbered.append(name)
             name = str(len(numbered))
-        text_w, text_h = (7.0 if name in on_edge else 6.3) * len(name) + 4, 13
+        text_w, text_h = (7.0 if name in on_edge or name == "_patchwork" else 6.3) * len(name) + 4, 13
         done = False
-        for radius in ((8, 14, 20, 28, 40, 56) if attempt else (10, 22, 36, 52, 70, 92)):
-            for angle in angles:
+        for radius, (x, y), angle in ((radius, place, angle) for radius in ((8, 14, 20, 28, 40, 56) if attempt else (10, 22, 36, 52, 70, 92))
+                                      for place in anchors(item) for angle in angles):
+            if True:
                 cosine, sine = math.cos(math.radians(angle)), math.sin(math.radians(angle))
                 ax, ay = x + radius * cosine, y - radius * sine
                 x0 = ax if cosine > 0.3 else ax - text_w if cosine < -0.3 else ax - text_w / 2
@@ -239,33 +285,47 @@ def pareto_svg(board, rows, value=None, top_value=100.0, step=10.0, unit="%", ax
                 labels.append((row, x, y, box, radius, name))
                 done = True
                 break
-            if done:
-                break
         if attempt and not done:                                    # no room even for a number: write it over the point
+            x, y = anchor(item)
             labels.append((row, x, y, (x + 5, y - 14, x + 5 + text_w, y - 1), 0, name))
     for row, x, y, box, radius, text in labels:
         if radius > 12:
             tx, ty = min(max(x, box[0]), box[2]), min(max(y, box[1]), box[3])
             out.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="#888" stroke-width="0.7"/>')
-    for row, x, y in sorted(points, key=lambda item: item[0]["theory"] in on_edge):
+    for row, x, y_solid, y_hollow in sorted(points, key=lambda item: item[0]["theory"] in on_edge):
         kind, name = _kind(row), row["theory"]
         colour = KIND_COLOUR[kind]
-        own, answers, fraction = own_share(row, reference)
-        title = (f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%, firm passes {_firm(row):.0f} of {_counted(row)}, told {_bits(_told(row))} bits"
-                 + (f"; {own} of its {answers} answers are its own, {answers - own} identical to the status quo's" if kind != "fixture" and name != reference else "")
-                 + (" — on the frontier" if name in on_edge else ""))
-        if kind == "fixture":
-            shape = f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>'
-        elif name in on_edge:
-            shape = _pie(x, y, 6.5, colour, fraction, stroke="#2b6a3a", stroke_width=2.5)
+        total, distinct = scores(row, reference, metric)
+        versus = row.get("versus_reference") or {}
+        title = f"{name} ({row.get('kind')}): unified closeness {100 * _breadth(row):.1f}%, firm passes {row.get('counted_PASS', 0)} of {_counted(row)}, told {_bits(_told(row))} bits"
+        if distinct is not None and kind != "status-quo-part":
+            title += (f"; with only the answers that differ from the status quo's: {distinct:.1f}%" if metric == "closeness"
+                      else f"; of them {distinct:.0f} on answers that differ from the status quo's")
+        if kind not in ("fixture", "status-quo", "status-quo-part") and name != reference:
+            title += f"; {int(versus.get('identical', 0) or 0)} of its {int(versus.get('answers', 0) or 0)} answers are identical to the status quo's"
+        title += " — on the frontier" if name in on_edge else ""
+        shapes = []
+        if name == "_patchwork":                                    # a union of other rows' answers: its own marker
+            y = y_hollow
+            shapes.append(f'<rect x="{x - 6:.1f}" y="{y - 6:.1f}" width="12" height="12" fill="#ffd21f" stroke="#111" stroke-width="1.8"/>'
+                          f'<path d="M{x - 6:.1f} {y:.1f} H{x + 6:.1f} M{x:.1f} {y - 6:.1f} V{y + 6:.1f}" stroke="#111" stroke-width="1.2"/>')
+        elif kind == "fixture":
+            y = y_hollow
+            shapes.append(f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
         else:
-            shape = _pie(x, y, 5, colour, fraction)
-        out.append(f'<g>{shape}<title>{_esc(title)}</title></g>')
+            if y_solid is not None and y_hollow is not None:
+                shapes.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y_solid:.1f}" y2="{y_hollow:.1f}" stroke="{colour}" stroke-width="1.1"/>')
+            if y_hollow is not None:
+                shapes.append(_marker(x, y_hollow, colour, False))
+            if y_solid is not None:
+                shapes.append(_marker(x, y_solid, colour, True, name in on_edge))
+        out.append(f'<g>{"".join(shapes)}<title>{_esc(title)}</title></g>')
     for row, x, y, box, radius, text in labels:
         name = row["theory"]
-        weight = ' font-weight="bold"' if name in on_edge else ""
+        weight = ' font-weight="bold"' if name in on_edge or name == "_patchwork" else ""
         style = ' font-style="italic"' if _kind(row) == "fixture" else ""
-        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{KIND_COLOUR[_kind(row)]}"{weight}{style}>{_esc(text)}</text>')
+        colour = "#111" if name == "_patchwork" else KIND_COLOUR[_kind(row)]
+        out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{colour}"{weight}{style}>{_esc(text)}</text>')
     out.append("</svg>")
     key = "; ".join(f"{index + 1} {name}" for index, name in enumerate(numbered))
     return "\n".join(out), [row["theory"] for row in edge], key
@@ -282,6 +342,8 @@ def _pack_cell(pack_name, pack):
     closeness = _num(pack.get("closeness")) or 0.0
     title = (f"{pack_name}: closeness {100 * closeness:.1f}% of the bits of this pack (out of scope counts as zero); firm passes {passes} of {evals} evals; "
              f"answered {answered}; out of scope {evals - answered}")
+    if _num(pack.get("distinct_closeness")) is not None:
+        title += f"; with only the answers that differ from the status quo's: {100 * max(0.0, _num(pack.get('distinct_closeness'))):.1f}%"
     if answered == 0:
         return f'<td class="pk o" data-v="-1" title="{_esc(title)}">out of scope<small>0/{evals}</small></td>'
     background, colour = _heat(closeness)
@@ -290,26 +352,52 @@ def _pack_cell(pack_name, pack):
             f'{_percent(closeness)}%<small>{passes}/{evals}{silent}</small></td>')
 
 
+def counted_packs(board):
+    """The packs that have at least one counted eval, in the board's order.  A pack of previews (every eval 'counts: false') is
+    shown on the full board and nowhere in the totals."""
+    packs = list(board.get("packs", []))
+    evals = board.get("evals") or []
+    if not evals:
+        return packs
+    with_counted = {entry["id"].split("/")[0] for entry in evals if entry.get("counts", True)}
+    return [pack for pack in packs if pack in with_counted]
+
+
 def summary_table(board, rows):
-    packs = board.get("packs", [])
+    packs = counted_packs(board)
     reference = board.get("reference")
-    head = ['<th class="name" data-sort="text">theory</th>', '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>']
+    differ = "only the counted answers that are not identical to the status quo&#39;s (borrowed or re-derived)"
+    head = ['<th class="name" data-sort="text">theory</th>',
+            '<th data-sort="num" title="mean over the packs of the closeness, an unanswered eval counting as zero">unified<br>closeness</th>',
+            f'<th data-sort="num" class="dif" title="the same, taken over {differ}">… of answers<br>that differ</th>',
+            '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
-    head.insert(2, '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>')
-    head += ['<th data-sort="num" title="counted evals passed firmly (a marginal pass is not counted)">firm<br>passes</th>',
+    head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
+             f'<th data-sort="num" class="dif" title="firm passes among {differ}">… that<br>differ</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
-             '<th data-sort="num" title="of the answers, those that are not identical to the status quo&#39;s. An identical answer, borrowed or re-derived, shows consistency and is not a result of this theory">own answers:<br>n of m</th>',
+             '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs:<br>better·same·worse</th>',
              '<th data-sort="num" title="knob bits plus bits fitted at run time">bits<br>told</th>']
     body = []
     for row in rows:
         name, kind = row["theory"], _kind(row)
         versus = row.get("versus_reference") or {}
-        counted = sum(int(pack.get("evals", 0)) for pack in (row.get("packs") or {}).values())
+        counted = _counted(row)
         breadth = _breadth(row)
-        cells = [f'<th class="name" title="{_esc(row.get("summary", ""))}"><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{_esc(name)}'
-                 f'</th>',
+        cells = [f'<th class="name" title="{_esc(row.get("summary", ""))}"><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{_esc(name)}</th>',
                  f'<td class="uni" data-v="{breadth:.5f}"><span class="bar" style="width:{100 * breadth:.1f}%"></span><b>{100 * breadth:.1f}%</b></td>']
+
+        def differing(metric, form):
+            total, distinct = scores(row, reference, metric)
+            if name == reference:
+                return '<td data-v="-1" class="ref" title="the status quo is the reference: every answer is its own">–</td>'
+            if kind == "status-quo-part":
+                return '<td data-v="0" class="ref" title="a part of the status quo: by construction it says nothing the status quo does not">none</td>'
+            if kind == "fixture" or distinct is None:
+                return '<td data-v="-1" class="ref" title="not computed for this row">–</td>'
+            return f'<td data-v="{distinct:.5f}" class="dif">{form(distinct)}</td>'
+
+        cells.append(differing("closeness", lambda value: f"<b>{value:.1f}%</b>"))
         scope = sum(1 for pack in packs if ((row.get("packs") or {}).get(pack) or {}).get("answered"))
         cells.append(f'<td data-v="{scope}" class="{"all" if scope == len(packs) else "some"}">{scope}<span class="of">/{len(packs)}</span></td>')
         cells += [_pack_cell(pack, (row.get("packs") or {}).get(pack)) for pack in packs]
@@ -317,17 +405,13 @@ def summary_table(board, rows):
         stated = int(versus.get("own_stated", 0) or 0)
         stated = f' title="not included: {stated} answer{"s" if stated != 1 else ""} that pass{"" if stated != 1 else "es"} only within the theory&#39;s own stated ±"' if stated else ""
         cells.append(f'<td data-v="{firm}"{stated}><b>{firm}</b><span class="of">/{counted}</span></td>')
+        cells.append(differing("firm", lambda value: f"<b>{value:.0f}</b>"))
         cells.append(f'<td data-v="{answers}">{answers}<span class="of">/{counted}</span></td>')
         if name == reference:
             cells.append('<td data-v="-1" colspan="2" class="ref">is the reference</td><td class="gone" data-v="-1"></td>')
         else:
-            own, total, fraction = own_share(row, reference)
-            if not total:
-                cells.append('<td data-v="-1" class="ref" title="no counted answer">–</td>')
-            else:
-              cells.append(f'<td data-v="{own}" title="{total - own} of its {total} answers are identical to the status quo&#39;s"><svg width="12" height="12" viewBox="0 0 14 14" style="vertical-align:-2px;margin-right:4px">'
-                         f'{_pie(7, 7, 5, KIND_COLOUR[kind], fraction)}</svg>{own}<span class="of"> of {total}</span></td>')
-            better, same, worse = (int(versus.get(key, 0)) for key in ("better", "same", "worse"))
+            cells.append(f'<td data-v="{int(versus.get("identical", 0) or 0)}">{int(versus.get("identical", 0) or 0)}</td>')
+            better, same, worse = (int(versus.get(key, 0) or 0) for key in ("better", "same", "worse"))
             cells.append(f'<td data-v="{better - worse}"><span class="bt">{better}</span> · {same} · <span class="ws">{worse}</span></td>')
         cells.append(f'<td data-v="{_told(row):.1f}">{_bits(_told(row))}</td>')
         body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
@@ -343,7 +427,8 @@ def _cell(name, eval_id, cell):
         return f'<td class="o" title="{_esc(name)} · {_esc(eval_id)}&#10;OUT OF SCOPE: {reason}; scored as zero{own}">–</td>'
     closeness, sigma, count = _num(cell.get("closeness")), _num(cell.get("sigma")), cell.get("n") or 0
     chi2 = _num(cell.get("chi2_per_dof"))
-    identical = cell.get("versus_reference") == "identical"
+    borrowed = [str(reason) for reason in (cell.get("not_its_own") or [])]
+    identical = cell.get("versus_reference") == "identical" or bool(borrowed)      # the '=' badge: not this theory's own result
     lines = [f"{name} · {eval_id}", CLASS_WORD[css]]
     if closeness is not None:
         lines.append(f"closeness {100 * closeness:.1f}%")
@@ -356,7 +441,9 @@ def _cell(name, eval_id, cell):
         found = [str(item) for item in (cell.get("carried") or [])]
         lines.append("CARRIES THE ANSWER: a measured value of this eval is written in what the theory can read"
                      + (": " + "; ".join(found[:3]) + (f"; and {len(found) - 3} more" if len(found) > 3 else "") if found else ""))
-    if identical:
+    if borrowed:
+        lines.append("= not its own: " + "; ".join(borrowed))
+    elif identical:
         lines.append("= identical to the status quo's answer: it cannot favour either theory")
     elif cell.get("versus_reference") in ("better", "same", "worse"):
         lines.append(f"strict verdict against the status quo: {cell['versus_reference']}")
@@ -373,9 +460,7 @@ def _cell(name, eval_id, cell):
 
 def board_table(board, rows):
     cells = board.get("cells", {})
-    # Behind the 'headline theories only' switch: the short list, the status quo and its parts, and whatever is on a frontier.
-    headline = set(HEADLINE) | {board.get("reference")} | {row["theory"] for row in rows if _kind(row) in ("status-quo", "status-quo-part")}
-    headline |= {row["theory"] for row in frontier(rows)} | {row["theory"] for row in frontier(rows, _firm)}
+    headline = set(HEADLINE) | {board.get("reference")}           # what stays under the 'headline theories only' switch
     hidden = {row["theory"]: ("" if row["theory"] in headline else " nh") for row in rows}
     head = ['<th class="corner">eval <span>↓</span> &nbsp; theory <span>→</span><small>cell: closeness in %, and σ when the eval has 3 numbers or fewer</small></th>']
     for row in rows:
@@ -386,15 +471,19 @@ def board_table(board, rows):
     by_pack = {}
     for entry in board.get("evals", []):
         by_pack.setdefault(entry["id"].split("/")[0], []).append(entry)
+    counted = set(counted_packs(board))
     for pack in sorted(by_pack):
-        line = [f'<th>{_esc(pack)}<small>pack closeness %</small></th>']
+        preview = pack not in counted
+        line = [f'<th>{_esc(pack)}<small>{"preview: no eval of this pack is counted" if preview else "pack closeness %"}</small></th>']
         for row in rows:
             summary = (row.get("packs") or {}).get(pack)
-            if not summary or not summary.get("answered"):
+            if preview:
+                line.append(f'<td class="{hidden[row["theory"]].strip()}"></td>')
+            elif not summary or not summary.get("answered"):
                 line.append(f'<td class="o{hidden[row["theory"]]}" title="{_esc(row["theory"])} answers nothing in {_esc(pack)}: OUT OF SCOPE">–</td>')
             else:
                 line.append(f'<td class="{hidden[row["theory"]].strip()}">{_percent(summary.get("closeness"))}</td>')
-        body.append(f'<tr class="pack" id="pack-{_esc(pack)}">' + "".join(line) + "</tr>")
+        body.append(f'<tr class="pack{" preview" if preview else ""}" id="pack-{_esc(pack)}">' + "".join(line) + "</tr>")
         for entry in by_pack[pack]:
             eval_id = entry["id"]
             counts = entry.get("counts", True)
@@ -472,6 +561,9 @@ table.board tbody th small{color:#8a4a00;margin-left:6px;font-size:9.5px}
 table.board tr.pack th{background:#222;color:#fff;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
 table.board tr.pack th small{color:#bbb;font-weight:400;text-transform:none;letter-spacing:0}
 table.board tr.pack td{background:#222;color:#fff;font-size:9.5px;height:20px}
+table.board tr.preview th,table.board tr.preview td{background:#555}
+table.summary thead th.dif{background:#3b4a68}
+table.summary td.dif{background:#e6ebf3}
 table.board tr.unc td{opacity:.5}
 table.board tr.unc td.o{opacity:.8}
 table.board tr.unc th{opacity:1;color:#777;font-style:italic}
@@ -540,15 +632,20 @@ def render(board):
     svg, edge, key = pareto_svg(board, rows)
     counted_evals = max([_counted(row) for row in rows] + [1])
     step = 5 if counted_evals <= 60 else 10 if counted_evals <= 120 else 20
-    svg_firm, edge_firm, key_firm = pareto_svg(board, rows, value=_firm, top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
-                                                      axis=f"firm passes of the strict test, out of {counted_evals} counted evals")
+    svg_firm, edge_firm, key_firm = pareto_svg(board, rows, metric="firm", top_value=float(math.ceil(counted_evals / step) * step), step=step, unit="",
+                                               axis=f"firm passes of the strict test, out of {counted_evals} counted evals")
     key, key_firm = (f" Numbered points, where there is no room for the name: {_esc(text)}." if text else "" for text in (key, key_firm))
+    packs = counted_packs(board)
+    patchwork = ""
+    if any(row["theory"] == "_patchwork" for row in rows):
+        patchwork = (' <b>⊞ _patchwork.</b> A union of other theories\' answers is cheap to describe, so it lands up and to the left of each piece: '
+                     '<i>_patchwork</i> is such a union with no idea behind it. A row near it has shown stapling, not unification.')
     real = [row for row in rows if _kind(row) != "fixture"]
     kinds = [kind for kind in KIND_ORDER if any(_kind(row) == kind for row in rows)]
     kind_legend = "".join(f'<span><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{kind}</span>' for kind in kinds)
     verdict_legend = "".join(f'<span title="{_esc(explanation)}"><span class="sw {css}">{"97" if css == "p" else "81?" if css == "m" else "–" if css == "o" else "err" if css == "e" else "64"}</span>{_esc(word)}</span>'
                              for css, word, explanation in VERDICTS)
-    silent = {row["theory"]: sum(1 for pack in board.get("packs", []) if not ((row.get("packs") or {}).get(pack) or {}).get("answered")) for row in real}
+    silent = {row["theory"]: sum(1 for pack in packs if not ((row.get("packs") or {}).get(pack) or {}).get("answered")) for row in real}
     everywhere = sum(1 for value in silent.values() if value == 0)
     parts = [f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -558,7 +655,7 @@ def render(board):
 <div class="pin">
 <h1>physics-evals: the board</h1>
 <p class="meta">Run of {_esc(board.get("generated", "?"))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
-{len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals ({counted} counted) in {len(board.get("packs", []))} packs ·
+{len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals, {counted} of them counted, in {len(packs)} packs ·
 generated by <code>./pe report</code>; this file fetches nothing.</p>
 <p>Every theory is asked the same questions through the same interface and never sees the answers. <b>Closeness</b> is the share of the
 measured bits an answer reproduces (0 to 100%). The <b>strict verdict</b> is a χ² test that takes the prediction as exact.
@@ -568,20 +665,23 @@ A theory is also charged for what it had to be told: the numbers in its source, 
 
 <h2>Pareto frontiers: how much is reproduced against how much had to be told</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
-<span style="color:#2b6a3a">╌╌ frontier</span>
-<span><svg width="46" height="14" viewBox="0 0 46 14" style="vertical-align:-2px">{_pie(7, 7, 5, "#555", 1.0)}{_pie(23, 7, 5, "#555", 0.4)}{_pie(39, 7, 5, "#555", 0.0)}</svg>
-filled share = the share of a theory's answers that are its own; hollow = mostly the status quo's own answers (borrowed or re-derived)</span></div>
+<span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
+<div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
+<b>solid</b> = what the theory says that the status quo does not; <b>hollow</b> = including answers identical to the status quo's (borrowed or re-derived).
+The parts of the status quo are hollow only.</span></div>
 <div class="panels">
-<figure>{svg}<figcaption><b>Closeness.</b> Graded: a wrong answer that is near the measurement still earns most of its bits. Frontier: {_esc(", ".join(edge))}.{key}</figcaption></figure>
-<figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it. Frontier: {_esc(", ".join(edge_firm))}.{key_firm}</figcaption></figure>
+<figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.
+Frontier: {_esc(", ".join(edge_firm)) or "nobody"}.{key_firm}</figcaption></figure>
+<figure>{svg}<figcaption><b>Closeness.</b> Closeness is the share of digits reproduced, not agreement: a 1% mass formula that fails at a million sigma reads about 50%.
+Read the firm-pass panel first. Frontier: {_esc(", ".join(edge)) or "nobody"}.{key}</figcaption></figure>
 </div>
-<p class="meta">Up and to the left is better. A theory is on a frontier when no other real theory is both told less (or the same) and scores more.
-Hover over a point for its numbers.</p>
+<p class="meta">Up and to the left is better. A theory is on a frontier when no other real theory is both told less (or the same) and scores more with its own answers.
+Hover over a point for its numbers.{patchwork}</p>
 
 <h2>One row per theory</h2>
 <p>Each pack cell gives the closeness over the whole pack, an unanswered eval counting as zero, and under it the firm passes out of the
 counted evals of the pack (<i>n oos</i>: n of them out of scope). Colour runs from red (0%) to green (100%).
-“Own answers” leaves out the answers identical to the status quo's, borrowed or re-derived: those show consistency and cannot favour the theory.
+The two blue-grey columns count only the answers that <b>differ</b> from the status quo's: an identical answer, borrowed or re-derived, shows consistency and cannot favour the theory.
 “Firm passes” are passes of the strict test only; an answer that passes only within the theory's own stated ± is not one.</p>
 <div class="legend"><span><span class="sw" style="background:{_heat(0.0)[0]};color:#fff">0%</span><span class="sw" style="background:{_heat(0.25)[0]}">25%</span><span class="sw" style="background:{_heat(0.5)[0]}">50%</span><span class="sw" style="background:{_heat(0.75)[0]}">75%</span><span class="sw" style="background:{_heat(1.0)[0]};color:#fff">100%</span>closeness</span>
 <span><span class="sw o">out of scope</span>answers nothing in the pack</span>{kind_legend}</div>
@@ -590,7 +690,7 @@ counted evals of the pack (<i>n oos</i>: n of them out of scope). Colour runs fr
 <h2>The full board: every eval against every theory</h2>
 <p>Colour is the <b>strict verdict</b>; the number is the closeness in percent. The header row and the eval names stay in place while you scroll.
 Hover over a cell for χ²/dof, σ and the flags on how the answer was produced.</p>
-<div class="legend">{verdict_legend}<span><span class="sw p s" style="box-shadow:inset 0 0 0 100px #ffffff73;color:#0d3d1c">97 <b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b></span>paler, with “=”: identical to the status quo's answer</span>
+<div class="legend">{verdict_legend}<span><span class="sw p s" style="box-shadow:inset 0 0 0 100px #ffffff73;color:#0d3d1c">97 <b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b></span>paler, with “=”: not the theory's own (identical to the status quo's answer, or borrowed from another theory)</span>
 <span><span class="sw p c">97</span>magenta corner: a measured value of the eval is written in the theory's files</span>
 <span style="color:#777;font-style:italic">dimmed row: shown but not counted (its data are counted by another eval)</span></div>
 </div>

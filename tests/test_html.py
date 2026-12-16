@@ -85,7 +85,7 @@ class Page(unittest.TestCase):
     def test_out_of_scope_is_never_blank(self):
         # An abstention and a missing cell are both drawn as out of scope, and say so.
         hydrogen, again = self.row("hydrogen"), self.row("mercury-again<small>not counted</small>")
-        self.assertIn('<td class="o" title="lean-rival · atomic/hydrogen', hydrogen)
+        self.assertIn('<td class="nh o" title="lean-rival · atomic/hydrogen', hydrogen)
         self.assertIn("OUT OF SCOPE: the theory declines to answer", hydrogen)
         self.assertIn("OUT OF SCOPE: no answer on record", again)
         self.assertNotIn("<td></td>", self.page)
@@ -101,7 +101,7 @@ class Page(unittest.TestCase):
         self.assertEqual(html.classify({"verdict": "ABSTAIN"}), "o")
         self.assertEqual(html.classify({"verdict": "PASS", "marginal": True}), "m")
         self.assertIn('<td class="p"', mercury)                  # the status quo passes firmly
-        self.assertIn('<td class="p s c" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
+        self.assertIn('<td class="nh p s c" title="lean-rival', mercury)   # the rival's identical answer carries the '=' badge
         self.assertIn("CARRIES THE ANSWER", mercury)               # and the answer scan's finding is marked and spelled out
         self.assertIn("43.1 in theory.py", mercury)
         self.assertIn("<small><i>=</i>0.7σ</small>", mercury)
@@ -111,9 +111,11 @@ class Page(unittest.TestCase):
         self.assertIn("class=unc", self.row("mercury-again<small>not counted</small>"))
 
     def test_headline_switch(self):
-        # The rival is on the frontier and so stays under 'headline theories only'; the also-ran is hidden by the checkbox, without script.
+        # Theories outside the short list are hidden by the checkbox, without script; the status quo and the fixtures stay.
         self.assertIn('<td class="nh f" title="told-more-knows-less', self.row("mercury"))
-        self.assertNotIn('class="nh', self.row("mercury").split('<td class="nh f" title="told-more-knows-less')[0])
+        self.assertIn('<td class="nh p s c" title="lean-rival', self.row("mercury"))
+        self.assertIn('<td class="p" title="status-quo', self.row("mercury"))
+        self.assertIn('<td class="r" title="_noise', self.row("mercury"))
         self.assertIn("#headline-only:checked ~ table .nh{display:none}", self.page)
         self.assertLess(self.page.index('id="headline-only"'), self.page.index('<table class="board"'))
 
@@ -124,20 +126,78 @@ class Page(unittest.TestCase):
         self.assertNotIn("_cheat_table", self.page)
         self.assertIn("&lt;with&gt; markup", self.page)          # text from manifests is escaped
 
-    def test_own_answers(self):
-        rows = {row["theory"]: row for row in tiny_board()["theories"]}
-        self.assertEqual(html.own_share(rows["lean-rival"], "status-quo"), (0, 1, 0.0))            # its one answer is the status quo's: hollow
-        self.assertEqual(html.own_share(rows["told-more-knows-less"], "status-quo"), (2, 2, 1.0))
-        self.assertEqual(html.own_share(rows["status-quo"], "status-quo"), (2, 2, 1.0))            # the reference is its own
-        rival = next(line for line in self.summary.splitlines() if "lean-rival" in line)
-        self.assertIn('0<span class="of"> of 1</span>', rival)
-
-    def test_frontier(self):
-        rows = html.ordered_theories(tiny_board())
-        self.assertEqual([row["theory"] for row in html.frontier(rows)], ["lean-rival", "status-quo"])
+    def test_frontier_without_the_new_fields(self):
+        # A board written before 'distinct_breadth' existed: the solid marker is the total.
+        board = tiny_board()
+        rows = html.ordered_theories(board)
+        self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "closeness")], ["lean-rival", "status-quo"])
+        self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "firm")], ["lean-rival"])
         self.assertIn("<svg", self.page)
         self.assertIn("Frontier: lean-rival, status-quo.", self.page)
-        self.assertEqual([row["theory"] for row in html.frontier(rows, html._firm)], ["lean-rival"])   # one firm pass each, the rival told less
+
+
+def board_with_distinct():
+    """The same board as the harness writes it now: what each theory says that the status quo does not, a part of the status
+    quo, a pack of previews, an answer borrowed from a third theory, and the union fixture."""
+    board = tiny_board()
+    rows = {row["theory"]: row for row in board["theories"]}
+    rows["lean-rival"]["distinct_breadth"] = 0.0                     # its one answer is the status quo's
+    rows["lean-rival"]["versus_reference"]["distinct_firm_pass"] = 0
+    rows["told-more-knows-less"]["distinct_breadth"] = 0.2
+    rows["told-more-knows-less"]["versus_reference"]["distinct_firm_pass"] = 0
+    rows["status-quo"]["distinct_breadth"] = 0.9
+    board["theories"].append(theory("general-relativity", "status-quo-part", 0.5, 0.0, {"atomic": pack(0.0, 0, 0, 1), "gravity": pack(1.0, 1, 1, 1)},
+                                    answers=1, identical=1, distinct_firm_pass=0))
+    board["theories"][-1]["distinct_breadth"] = 0.0
+    board["theories"].append(theory("_patchwork", "fixture", 0.7, 3.0, {"atomic": pack(0.4, 0, 1, 1), "gravity": pack(1.0, 1, 1, 1)}, answers=2))
+    board["evals"].append({"id": "matter/sound", "title": "Speed of sound in water", "counts": False})
+    board["cells"]["status-quo::matter/sound"] = cell("PASS", 0.99)
+    board["cells"]["told-more-knows-less::atomic/hydrogen"]["not_its_own"] = ["= bohr", "same calculation as bohr (declared)"]
+    return board
+
+
+class PageWithDistinct(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = board_with_distinct()
+        cls.page = html.render(cls.data)
+        cls.board = cls.page.split('<table class="board"', 1)[1]
+        cls.summary = cls.page.split('<table class="summary"', 1)[1].split("</table>", 1)[0]
+
+    def test_order_is_by_what_differs_not_by_kind(self):
+        names = [row["theory"] for row in html.ordered_theories(self.data)]
+        self.assertEqual(names, ["status-quo", "general-relativity", "told-more-knows-less", "lean-rival", "_oracle", "_patchwork", "_noise"])
+
+    def test_frontier_runs_through_what_differs(self):
+        rows = html.ordered_theories(self.data)
+        # The rival only repeats the status quo and the part of the status quo is no candidate: neither is on the frontier.
+        self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "closeness")], ["status-quo"])
+        self.assertEqual([row["theory"] for row in html.frontier(rows, "status-quo", "firm")], ["status-quo"])
+        self.assertEqual(html.scores(rows[3], "status-quo", "closeness"), (50.0, 0.0))
+        self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
+        self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
+        self.assertIn("solid</b> = what the theory says that the status quo does not", self.page)
+        self.assertLess(self.page.index("<b>Firm passes.</b>"), self.page.index("<b>Closeness.</b>"))      # the strict panel comes first
+        self.assertIn("_patchwork</i> is such a union", self.page)
+
+    def test_columns_that_differ(self):
+        line = {name: next(text for text in self.summary.splitlines() if f"</span>{name}</th>" in text)
+                for name in ("status-quo", "general-relativity", "lean-rival", "told-more-knows-less")}
+        self.assertIn('class="dif"><b>0.0%</b>', line["lean-rival"])
+        self.assertIn('class="dif"><b>20.0%</b>', line["told-more-knows-less"])
+        self.assertIn(">none</td>", line["general-relativity"])
+        self.assertNotIn('class="dif"', line["status-quo"])
+
+    def test_preview_pack_is_not_a_counted_pack(self):
+        self.assertEqual(html.counted_packs(dict(self.data, packs=["atomic", "gravity", "matter"])), ["atomic", "gravity"])
+        self.assertNotIn("#pack-matter", self.summary)
+        self.assertIn('<tr class="pack preview" id="pack-matter">', self.board)
+        self.assertIn("preview: no eval of this pack is counted", self.board)
+
+    def test_badge_for_an_answer_that_is_not_its_own(self):
+        hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)
+        self.assertIn("= not its own: = bohr; same calculation as bohr (declared)", hydrogen)
+        self.assertRegex(hydrogen, r'<td class="nh t s" title="told-more-knows-less[^>]*>40<small><i>=</i>')
 
 
 if __name__ == "__main__":
