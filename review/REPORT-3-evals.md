@@ -706,3 +706,36 @@ thermal/hist-mechanical-equivalent, thermal/hist-steam-specific-heat.
 
   Counted: 29 PASS, 1 TENSION, 1 FAIL of 31 answered. Shown: 27 PASS and 14 not, of 41 answered. The sorting
   of finding 5 is still there, and the page now prints the selected part of every count.
+
+## Addendum 1 (21:21 to 21:30 PST): two late evals
+
+### 24. atomic/sodium-series-terms: the question hands over most of the answer. OPEN (sent 21:24)
+
+pk-atomic2, red commit 4535df8, counted, selected_for empty. Each of 33 cases gives the measured binding
+energies of the two lower members of a series of sodium and asks for the next. I scored three recipes with
+the harness's own scoring before any row answered (review/r3e_ritz.py):
+
+| recipe | closeness | bits matched of 602 | strict verdict |
+|---|---|---|---|
+| Ritz 1903: quantum defect linear in energy through the two given members | 94 % | 566 | FAIL (chi-squared/dof 1760; 24 of 33 cases within 2 sigma; 5s is 229 sigma off, 5p 50, 6s 18) |
+| Rydberg 1890: constant defect from one neighbour | 77 % | 465 | FAIL |
+| a bare charge +1, no defect | 33 % | 198 | FAIL |
+
+On the closeness scale the eval pays about 570 bits in the atomic pack to any row that types a
+nineteenth-century extrapolation rule, where the other atomic evals pay nothing to a row that does not
+compute quantum electrodynamics. Both rows with a conflict of interest could reach it in ten lines. The
+builder's own eval.yaml adds that the ionization limit, and possibly smoothed levels of the compilation, may
+rest on the same series formula, and that the target of one case is an input of the next two.
+Proposed: shown, not counted; or, if counted, every answer through the given energies "selected" and
+"postulated", and its closeness marked on the page.
+
+### Counted, read, sound: nuclear/alpha-decay-half-lives
+
+pk-nuclear2, red commit 5855a4c. 133 even-even alpha emitters read by script from the IAEA table; published
+errors; the selection rules are stated with the number each drops; a second extraction as a cross-check;
+30 % held out; a band verdict with every row expected to FAIL strictly. The decay energy is an input and the
+prior is 40 decades wide, so I checked that closeness still separates (review/r3e_alpha.py, whole sample and
+holdout): a constant 4 %; one fitted straight line 28 %; Gamow's integral with nothing fitted 48 % (0.65 dex
+rms); four coefficients fitted on the dev split 60 % (0.33 dex on the holdout). It does. A row that fits
+coefficients must show as in-sample. By the rule for era tags it is "einstein" (1928), as the eval's own note
+says.
