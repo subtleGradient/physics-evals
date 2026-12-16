@@ -1,0 +1,27 @@
+name: lib-sympy-physics
+version: "0.1"
+kind: engineering
+libraries: [sympy.physics]
+summary: >
+  sympy.physics of SymPy 1.14.0, the physics modules of the standard Python computer-algebra system, used in
+  teaching and for symbolic work.  Asked what its hydrogen module answers: the levels of one-electron atoms from
+  the Dirac equation for a point nucleus of infinite mass (E_nl_dirac), in Hartree units with the library's own
+  built-in fine-structure constant.  It has no reduced mass, no nuclear size and no radiative corrections, and
+  the row adds none: it shows the textbook formula as shipped, and at which digit it stops.
+command: [python3, main.py]
+constants: [R_inf, h, c, e]
+parameters: []
+invokes: []
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/hydrogen.py
+    from: ["Dirac equation, point nucleus of infinite mass (sympy.physics.hydrogen.E_nl_dirac)"]
+    note: the Rydberg constant is consumed only to convert Hartree to cm^-1; the fine-structure constant is the library's literal
+  atom.ionization_energy:
+    status: derived
+    module: modules/hydrogen.py
+    from: ["Dirac equation, point nucleus of infinite mass (sympy.physics.hydrogen.E_nl_dirac)"]
+    note: one-electron ions only; abstains on two electrons
+references:
+  - "SymPy 1.14.0, sympy.physics.hydrogen (the module's own documentation)"

@@ -1,0 +1,24 @@
+name: lib-scipy-constants
+version: "0.1"
+kind: engineering
+libraries: [scipy.constants]
+summary: >
+  scipy.constants of SciPy 1.16.3: the CODATA 2022 recommended values of the physical constants as a Python
+  table, the one engineers and students import.  Asked every question here whose answer is one entry of the
+  table, and nothing else: a lookup.  It shows what a table of measured constants scores.  Its passes are
+  identities (the evals' targets are the same CODATA adjustment or its inputs) and are not predictions;
+  the part of the runtime it reads is hidden from every ordinary theory.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  constants.alpha: {status: lookup, module: modules/table.py, note: "physical_constants['fine-structure constant']; the eval's target is the same CODATA 2022 value"}
+  constants.proton_electron_mass_ratio: {status: lookup, module: modules/table.py, note: "physical_constants['proton-electron mass ratio']"}
+  lepton.anomalous_magnetic_moment: {status: lookup, module: modules/table.py, note: "the CODATA entries for the electron and the muon: adjusted values that contain the measurements the evals score"}
+  particle.mass: {status: lookup, module: modules/table.py, note: "tau mass energy equivalent (CODATA takes it from the Particle Data Group); abstains on bosons and quarks"}
+  hall.quantized_resistance: {status: lookup, module: modules/table.py, note: "the von Klitzing constant for the first plateau (exact in the 2019 SI); abstains on the other plateaus"}
+  gravity.constant_measured: {status: lookup, module: modules/table.py, note: "one recommended G for every experiment: the table says no experiment should differ"}
+  light.speed_from_unit_ratio: {status: lookup, module: modules/table.py, note: "the defined speed of light in vacuum, whatever the ratio of units given"}
+references:
+  - "SciPy 1.16.3, scipy.constants (CODATA 2022 values: the module's own documentation)"
