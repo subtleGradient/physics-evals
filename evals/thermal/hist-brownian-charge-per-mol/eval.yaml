@@ -1,0 +1,63 @@
+id: thermal/hist-brownian-charge-per-mol
+title: "The charge of a gram-equivalent from the Brownian movement of single oil drops in air (Fletcher 1911, in Millikan's The Electron), against electrolysis"
+question: >
+  A small charged drop hangs in a gas at a known temperature.  On the same drop two things are measured: its
+  mean random displacement in a given time, and the change of its steady speed in a known electric field for
+  each elementary charge it gains.  From these, the gas constant per mol and the temperature, the combination
+  (4/pi) R T (speed per charge) (time) / (field x mean displacement squared) is formed; it has the dimensions
+  of a charge per mol, and neither the size of the drop nor the viscosity of the gas enters it.  The charge
+  that deposits one gram-equivalent of a monovalent substance in electrolysis is known.  What is the value of
+  the combination?
+observable: brownian.charge_per_mol
+era: einstein
+era_note: "Einstein's theory of the Brownian movement (1905) and its tests of 1908-1914: heat as the motion of molecules, with a number of molecules per mol that other methods share"
+selected_for: [status-quo]
+inputs:
+  electrolysis_charge_per_mol_esu: charge that deposits one gram-equivalent in electrolysis, electrostatic units per mol (measured)
+outputs:
+  brownian_charge_per_mol_esu:
+    unit: electrostatic units per mol
+    meaning: the combination (4/pi) R T (v1 + v2)_0 tau / (F (mean |dx|)^2) for a drop in a gas, as defined in the question
+    prior: {kind: loguniform, lo: 1.0e+12, hi: 1.0e+17}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [electrolysis_charge_per_mol_esu], rel: 0.005, cases: 1}
+probes_note: >
+  One input, from another laboratory (electrolysis); an answer that is tied to it must move with it.  Three
+  invented values are asked as well.
+data:
+  - path: data/hist2-millikan-electron/brownian.yaml
+    sha256: 074a386c2da40daf3be1ae9a1a9a6ecbf2bc24cfee18514815233ef3ed785053
+    source: typed from the Project Gutenberg HTML, chapter VII, Table XIV and the paragraph after it; checked by data/hist2-millikan-electron/check_typed_numbers.py
+    cite: R. A. Millikan, The Electron, 2nd edition (Chicago, 1924), Project Gutenberg ebook 73297; the measurements are H. Fletcher's, Phys. Rev. 33 (1911)
+theory_laden:
+  - "What is input and what is predicted.  Input: the Faraday constant in electrostatic units, from electrolysis.
+    Predicted: a combination of quantities measured on a drop in air (random displacements, speeds in a field,
+    temperature).  The drops use nothing from electrolysis."
+  - "The combination is defined by a formula (Millikan's equations 28 and 29), not by a theory: the factor 4/pi
+    turns the square of the mean displacement into the mean square for a Gaussian distribution of displacements,
+    which is assumed on the side of the data.  Whether the combination equals the electrolytic charge per mol is
+    what the theory says."
+  - "'Per elementary charge': the speeds of a drop in the field fall on a ladder, and (v1 + v2)_0 is the step of
+    the ladder.  That charges on drops come in steps is assumed on the side of the data
+    (quantum/millikan-charge-quantization asks it)."
+  - "The book prints the square root of the combination for each of nine drops, with the number n of
+    displacements observed on each (84 to 411; 1,735 in all).  The raw displacements are not printed.  Most
+    drops were measured through the fluctuation of their times of fall (equation 29), which takes the
+    displacement as the speed of fall times the fluctuation of the time."
+  - "Error model, fixed before any theory was run.  The nine drops are nine measurements of one quantity: the
+    mean of the nine values of the combination weighted by n (the book's weights), with the weighted standard
+    deviation of the mean, sqrt(sum w (y - mean)^2 / (8 sum w)): 2.3 per cent.  The electrolytic value is taken
+    as exact."
+  - "The scatter of the nine drops is smaller than the counting of displacements alone would give: a mean of
+    1,735 absolute values of a Gaussian variable is good to 1.8 per cent, and the combination goes as its
+    inverse square, 3.6 per cent.  The error used (2.3) is the one the rule gives; with 3.6 the verdicts of the
+    rows that answer are the same (README)."
+status_quo_note: >
+  A particle in a gas at temperature T has a diffusion coefficient D = k T / K, K the ratio of a steady force
+  to the speed it produces (Einstein 1905; Sutherland 1905), whatever the particle; the mean square
+  displacement in one dimension is 2 D tau; the field gives e F = K (v1 + v2)_0.  Eliminating K, the
+  combination is R e / k = N e, and N e is the charge of a gram-equivalent in electrolysis because ions in
+  solution carry whole numbers of the same elementary charge.

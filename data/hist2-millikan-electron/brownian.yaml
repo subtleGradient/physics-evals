@@ -1,0 +1,23 @@
+# Numbers typed from Millikan's The Electron (2nd edition, 1924), chapter VII (Brownian movements in gases).
+# Typed by pk-eras2, 2026-12-15.  The Project Gutenberg HTML prints formulae as images with the TeX in a
+# data-tex attribute; the checker reads that attribute, so some printed strings below are TeX.
+source: >
+  R. A. Millikan, The Electron: its isolation and measurement and the determination of some of its
+  properties (University of Chicago Press, 2nd edition, 1924); Project Gutenberg ebook 73297.  Chapter VII,
+  Table XIV and the paragraph after it (Fletcher's nine drops of 1911).
+file: 19_gutenberg-history-of-physics-books/Millikan_The-electron-its-isolation-and-measurement-an_pg73297.htm
+extract: html
+numbers:
+  - {id: drop_1, value: [1.68, 125], printed: "1.68 125", parse: list, near: "TABLE XIV", window: 120, where: "Table XIV, row 1: sqrt(Ne) x 10^-7 (electrostatic units per mol, square root) and the number n of displacements"}
+  - {id: drop_2, value: [1.67, 136], printed: "1.67 136", parse: list, near: "TABLE XIV", window: 140, where: "Table XIV, row 2"}
+  - {id: drop_3, value: [1.645, 321], printed: "1.645 321", parse: list, near: "TABLE XIV", window: 160, where: "Table XIV, row 3"}
+  - {id: drop_4, value: [1.695, 202], printed: "1.695 202", parse: list, near: "TABLE XIV", window: 180, where: "Table XIV, row 4"}
+  - {id: drop_5, value: [1.73, 171], printed: "1.73 171", parse: list, near: "TABLE XIV", window: 200, where: "Table XIV, row 5"}
+  - {id: drop_6, value: [1.65, 200], printed: "1.65 200", parse: list, near: "TABLE XIV", window: 220, where: "Table XIV, row 6"}
+  - {id: drop_7, value: [1.66, 84], printed: "1.66 84", parse: list, near: "TABLE XIV", window: 240, where: "Table XIV, row 7"}
+  - {id: drop_8, value: [1.785, 411], printed: "1.785 411", parse: list, near: "TABLE XIV", window: 260, where: "Table XIV, row 8"}
+  - {id: drop_9, value: [1.65, 85], printed: "1.65 85", parse: list, near: "TABLE XIV", window: 280, where: "Table XIV, row 9"}
+  - {id: displacements_total, value: 1735, printed: "1,735 displacements", where: "ch. VII, after Table XIV: 'an average of 1,735 displacements'"}
+  - {id: sqrt_ne_weighted_mean, value: 1.698e+7, printed: "\\sqrt{Ne} = 1.698 \\times 10^{7}", parse: tex-sci, where: "after Table XIV: Millikan's weighted mean, weights proportional to n (recomputed by build.py; this entry is the check)"}
+  - {id: ne_brownian_esu, value: 2.88e+14, printed: "Ne = 2.88 \\times 10^{14}", parse: tex-sci, where: "after Table XIV: Millikan's Ne from the nine drops, electrostatic units (not the target: the target is recomputed from the rows)"}
+  - {id: ne_electrolysis_esu, value: 2.8896e+14, printed: "{2.8896 \\times 10^{14}}", parse: tex-sci, near: "as against", window: 40, where: "after Table XIV: 'as against 2.8896 x 10^14, the value found in electrolysis'"}
