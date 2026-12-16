@@ -78,6 +78,10 @@ In order of what each would change.
 - **Thermionic emission and the three-halves power law** (Thomson 1906, van der Bijl 1920). Fitted constants,
   computed tables and figures; no measured table.
 - **Transistor, integrated-circuit and ENIAC documents.** Figures and specifications, no measured physics.
+- **The Fermi-Szilard reactor patent** (US 2,708,656). The HTML in the uploads holds the abstract and the claims only;
+  the full text is a 6.6 MB scan that was not read. It is the one document in the three folders likely to hold
+  measured nuclear numbers of the 1940s (reproduction factors of uranium-graphite lattices, the critical size of the
+  first pile), and so the one candidate here for the era 1930-1974, which this work leaves empty.
 - **Maxwell's paraffin test** (refractive index against the square root of the dielectric capacity: 1.422 against
   1.405, "greater than can be accounted for by errors of observation"). In the data file, not scored: no errors,
   and the two numbers are for the solid and for the melt.
@@ -169,4 +173,10 @@ In order of what each would change.
   `gas.sound_speed` with its own. No change is needed.
 - `fluid4d`, the fork and the collaborator's row were not touched. Each new observable they do not declare is
   drawn as out of scope.
-- The lead's full run is needed for the probes: my runs were without probes except the two inverse-square evals.
+- All the rows named above were run with probes on their evals (2026-12-16, about 03:45 UTC). Flags seen: `insensitive`
+  on `rayleigh-jeans`, `weber-action-at-a-distance` and `descartes-vortex` (aberration), which answer a constant by
+  their nature; none on the status quo. `newton` also answers the aberration eval (light as corpuscles, Bradley's own
+  explanation; PASS 1.14, named under `selected_for`).
+- Eras after this work: before 1800, five evals of mine (three mechanics, aberration, Cavendish 1773) and one of
+  another helper; 1800-1899, three (units ratio, inverse square 1879, Hertz); 1900-1929, two (black body, Rydberg);
+  1930-1974, none.
