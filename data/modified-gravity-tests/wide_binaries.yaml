@@ -1,0 +1,37 @@
+# Numbers typed from the two analyses of Gaia DR3 wide binaries in the upload folders.  They disagree.
+# Format as in short_range.yaml (one root for both files: the paths of the PDFs are given from it).
+root: "."
+
+chae2023:
+  pdf: 02b_arxiv-modified-gravity-dark-sector/mond-aqual/test__2305.04613.pdf
+  cite: "K.-H. Chae, Breakdown of the Newton-Einstein standard gravity at low acceleration in internal dynamics of wide binary stars, arXiv:2305.04613"
+  what: Monte Carlo deprojection of 26,615 wide binaries within 200 pc; kinematic acceleration v^2/r against G M / r^2
+  numbers:
+    acceleration_ratio: {value: 1.43, digits: "1.43", printed: "= 1.43 ± 0.06", page: 1, note: "observed to Newton-predicted acceleration at gN = 10^-10.15 m/s^2 (abstract): 10^(sqrt(2) delta)"}
+    acceleration_ratio_sigma: {value: 0.06, digits: "0.06", printed: "= 1.43 ± 0.06", page: 1}
+    log10_newtonian_acceleration: {value: -10.15, digits: "10.15", printed: "0.109 ± 0.013 at gN ≈ 10−8.91 and 10−10.15 m s−2", page: 1}
+    anomaly_delta: {value: 0.109, digits: "0.109", printed: "0.109 ± 0.013 at gN ≈ 10−8.91 and 10−10.15 m s−2", page: 1}
+    anomaly_delta_sigma: {value: 0.013, digits: "0.013", printed: "0.109 ± 0.013 at gN ≈ 10−8.91 and 10−10.15 m s−2", page: 1}
+    external_acceleration_m_s2: {value: 2.26e-10, digits: "2.26", printed: "gext ≈ 2.26×10−10 m s−2", page: 17, note: "V^2/R0 with V = 232.8 km/s, R0 = 8.20 kpc, plus a vertical gravity of a third of it"}
+    aqual_effective_g_ratio: {value: 1.37, digits: "1.37", printed: "we estimate G′ ≈ 1.37G", page: 17, note: "the author's AQUAL expectation; not used by the build"}
+    separation_max_kau: {value: 30, digits: "30", printed: "binaries with 0.2 < s < 30 kau", page: 29}
+    sample_size: {value: 26615, digits: "26,615", printed: "sample of 26,615 wide binaries within 200 pc", page: 1}
+
+banik2024:
+  pdf: 02a_arxiv-modified-gravity-dark-sector/mond-aqual/crit__2311.03436.pdf
+  cite: "I. Banik, C. Pittordis, W. Sutherland, B. Famaey, R. Ibata, S. Mieske and H. Zhao, Strong constraints on the gravitational law from Gaia DR3 wide binaries, arXiv:2311.03436v4"
+  what: "forward model of the distribution of relative velocity against separation for 8611 wide binaries within 250 pc; alpha_grav interpolates between Newtonian gravity (0) and MOND (1)"
+  numbers:
+    alpha_grav: {value: -0.021, digits: "0.021", printed: "αgrav = −0.021+0.065 −0.045", page: 1}
+    alpha_grav_plus: {value: 0.065, digits: "0.065", printed: "αgrav = −0.021+0.065 −0.045", page: 1}
+    alpha_grav_minus: {value: 0.045, digits: "0.045", printed: "αgrav = −0.021+0.065 −0.045", page: 1}
+    sqrt_eta_minus_1_per_alpha: {value: 0.193, digits: "0.193", printed: "0.193", page: 35, note: "Eq. (39): alpha_grav = (sqrt(eta) - 1) / 0.193, eta the enhancement of the radial gravity at wide separations"}
+    eta_qumond_simple: {value: 1.4228, digits: "1.4228", printed: "1.4228", page: 35, note: "Table 4, the authors' MOND expectation; used only to check Eq. (39) in the build"}
+    galactic_rotation_kms: {value: 232.8, digits: "232.8", printed: "we assume that vc,⊙ = 232.8 km/s and R0 = 8.2 kpc", page: 12}
+    galactocentric_distance_kpc: {value: 8.2, digits: "8.2", printed: "we assume that vc,⊙ = 232.8 km/s and R0 = 8.2 kpc", page: 12}
+    external_field_in_a0: {value: 1.785, digits: "1.785", printed: "which implies that ge = 1.785 a0", page: 12}
+    a0_m_s2: {value: 1.2e-10, digits: "1.2", printed: "a0 = 1.2 × 10−10 m/s2", page: 2}
+    separation_min_kau: {value: 2, digits: "2", printed: "we restrict ourselves to the range rsky = 2 − 30 kAU", page: 5}
+    separation_max_kau: {value: 30, digits: "30", printed: "we restrict ourselves to the range rsky = 2 − 30 kAU", page: 5}
+    sample_size: {value: 8611, digits: "8611", printed: "data on 8611 WBs within 250 pc of the Sun", page: 1}
+    newton_preferred_sigma: {value: 19, digits: "19", printed: "Newtonian dynamics is preferred at 19σ confidence", page: 1}

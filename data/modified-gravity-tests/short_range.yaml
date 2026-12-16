@@ -1,0 +1,35 @@
+# Numbers typed from the two Eot-Wash torsion-balance tests of the inverse-square law in the upload folder.
+# Each entry: value, digits (as printed), printed (the string as pdftotext gives it, whitespace collapsed), page (of
+# the PDF file).  check_typed_numbers.py looks for each printed string on its page.  Nothing here was typed from memory.
+root: 03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions
+
+lee2020:
+  pdf: crit__2002.11761.pdf
+  cite: "J. G. Lee, E. G. Adelberger, T. S. Cook, S. M. Fleischer and B. R. Heckel, New test of the gravitational 1/r^2 law at separations down to 52 um, arXiv:2002.11761v1"
+  what: torques on a torsion pendulum from a rotating attractor with 18-fold and 120-fold patterns, fitted with Newtonian gravity plus one Yukawa term
+  numbers:
+    separation_min_um: {value: 52, digits: "52", printed: "separations between 52 µm and 3.0 mm", page: 1}
+    separation_max_mm: {value: 3.0, digits: "3.0", printed: "separations between 52 µm and 3.0 mm", page: 1}
+    range_limit_alpha_1_um: {value: 38.6, digits: "38.6", printed: "limiting with 95% confidence any gravitational-strength Yukawa interactions to ranges < 38.6 µm", page: 1, note: "|alpha| = 1; 'our 2 sigma constraints on |alpha|' on p.5"}
+    ranges_scanned_min_um: {value: 5, digits: "5", printed: "for 66 assumed values of λ between 5 µm and 9 mm", page: 4}
+    ranges_scanned_max_mm: {value: 9, digits: "9", printed: "for 66 assumed values of λ between 5 µm and 9 mm", page: 4}
+    newtonian_chi2: {value: 275.0, digits: "275.0", printed: "χ2 = 275.0 with ν = 285", page: 4}
+    newtonian_dof: {value: 285, digits: "285", printed: "χ2 = 275.0 with ν = 285", page: 4}
+    best_yukawa_delta_chi2: {value: 3.3, digits: "3.3", printed: "the best fit ∆χ2 = 3.3 occurred for λ = 7.1µm", page: 5}
+    toroidal_radius_limit_um: {value: 30, digits: "30", printed: "must have a toroidal radius less than 30 µm", page: 5, note: "'the largest extra dimension[2]'; the paper does not print the strength it assumed for this"}
+    radion_unification_mass_limit_tev: {value: 7.1, digits: "7.1", printed: "meV and 7.1 TeV, respectively", page: 5}
+
+kapner2007:
+  pdf: crit__hep-ph_0611184.pdf
+  cite: "D. J. Kapner, T. S. Cook, E. G. Adelberger, J. H. Gundlach, B. R. Heckel, C. D. Hoyle and H. E. Swanson, Tests of the gravitational inverse-square law below the dark-energy length scale, arXiv:hep-ph/0611184v1"
+  what: three torsion-balance experiments with 21-fold and 42-fold hole patterns
+  numbers:
+    separation_min_um: {value: 55, digits: "55", printed: "between 9.53 mm and 55 µm", page: 1}
+    separation_max_mm: {value: 9.53, digits: "9.53", printed: "between 9.53 mm and 55 µm", page: 1}
+    range_limit_alpha_1_um: {value: 56, digits: "56", printed: "Yukawa interaction must have λ ≤ 56 µm", page: 4, note: "'at 95 % confidence ... any gravitational-strength (|alpha| = 1)'"}
+    one_dimension_strength: {value: [8, 3], digits: "8/3", printed: "interaction with α = 8/3 and λ = R [9]", page: 4, note: "a single extra dimension of size R, in the authors' reading of their ref. [9]"}
+    one_dimension_size_limit_um: {value: 44, digits: "44", printed: "95%-confidence upper bound of R ≤ 44 µm", page: 4}
+    two_dimension_unification_mass_limit_tev: {value: 3.2, digits: "3.2", printed: "unification mass M∗ ≥ 3.2", page: 4, note: "'a 2 sigma lower limit'"}
+    newtonian_chi2: {value: 407, digits: "407", printed: "χ2 = 407 for ν = 421 degrees of freedom", page: 4}
+    best_yukawa_delta_chi2: {value: 3.5, digits: "3.5", printed: "proved the χ2 by 3.5 for α = −0.0037, λ = 2 mm", page: 4}
+    best_yukawa_alpha: {value: -0.0037, digits: "0.0037", printed: "proved the χ2 by 3.5 for α = −0.0037, λ = 2 mm", page: 4}

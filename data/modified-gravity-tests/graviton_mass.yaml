@@ -1,0 +1,13 @@
+# Numbers typed from the LIGO-Virgo-KAGRA tests of general relativity with the third catalogue.
+# Format as in short_range.yaml.  Nothing here was typed from memory.
+root: 03a_arxiv-gravity-tests-lorentz-extra-dims/massive-bimetric-gravity
+
+gwtc3:
+  pdf: test__2112.06861.pdf
+  cite: "The LIGO Scientific Collaboration, the Virgo Collaboration and the KAGRA Collaboration, Tests of General Relativity with GWTC-3, arXiv:2112.06861"
+  what: "frequency-dependent phase shifts of binary black hole signals fitted with the dispersion relation E^2 = p^2 c^2 + A_alpha p^alpha c^alpha; alpha = 0 is a graviton mass"
+  numbers:
+    graviton_mass_limit_90_ev: {value: 2.42e-23, digits: "2.42", printed: "mg ≤ 2.42 × 10−23 eV/c2", page: 23, note: "90% credible upper bound, prior uniform in the mass, posteriors of 43 events combined"}
+    events_combined: {value: 43, digits: "43", printed: "obtained by combining posteriors of 43 GWTC-3 events", page: 23}
+    solar_system_limit_ev: {value: 3.16e-23, digits: "3.16", printed: "Solar System bound of 3.16 × 10−23 eV/c2 [240]", page: 23, note: "as quoted; the paper's ref. [240]"}
+    previous_limit_ev: {value: 3.09e-23, digits: "3.09", printed: "to the previous GWTC-2 bound 3.09 × 10−23 eV/c2 [11]", page: 23}

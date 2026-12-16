@@ -1,0 +1,62 @@
+id: galaxies/wide-binaries
+title: Is the attraction between the two stars of a very wide binary stronger than Newton's?  (Gaia DR3, two analyses that disagree)
+question: >
+  Two stars of the solar neighbourhood orbit each other thousands of astronomical units apart, where their
+  mutual Newtonian acceleration is below 1e-10 m/s^2, while the pair as a whole falls in the field of the
+  Galaxy.  By what factor does the attraction between them, averaged over the orientations of the pair,
+  exceed G M / r^2 at the widest separations?
+observable: binary.gravity_boost
+inputs:
+  external_acceleration_m_s2: acceleration of the pair as a whole towards the Galaxy, m/s^2, as the analysis took it (from the rotation speed and distance of the Sun)
+  separation_max_kau: widest separation in the sample, thousands of astronomical units (the answer is asked for the wide end, where the internal acceleration is below the external one)
+outputs:
+  gravity_boost:
+    unit: dimensionless
+    meaning: orientation-averaged radial attraction between the stars divided by G M / r^2 (the square of the ratio of orbital speed to the Newtonian circular speed)
+    prior: {kind: uniform, lo: 0.5, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: One case per analysis.  Published central values and errors; the conversions are in theory_laden.
+probes:
+  jitter: {inputs: [external_acceleration_m_s2], rel: 0.001, cases: 2}
+selected_for: [status-quo, newton, general-relativity, lambda-cdm, mond, mond-simple-mu, teves, aest-skordis-zlosnik]
+counts: false
+counts_note: >
+  the two published analyses of the same Gaia catalogue disagree by many standard deviations (1.43 +- 0.06
+  against 0.99 +- 0.02); measurements that disagree among themselves are a record, not a test.  Every theory
+  fails at least one of the two cases.
+data:
+  - path: data/modified-gravity-tests/wide_binaries.yaml
+    sha256: dee01619fbf8b9313bbadc135de7bea147584d77c9867a54a38ba3dd8191d435
+    source: "typed from arXiv:2305.04613 and arXiv:2311.03436v4 (pages in the file); the PDFs are in ~/Uploads/02b_arxiv-modified-gravity-dark-sector/mond-aqual and ~/Uploads/02a_arxiv-modified-gravity-dark-sector/mond-aqual; checked by data/modified-gravity-tests/check_typed_numbers.py"
+    cite: "K.-H. Chae, arXiv:2305.04613; I. Banik et al., arXiv:2311.03436"
+theory_laden:
+  - "Chae (2023): the sky-projected separations and velocities of 26,615 binaries are deprojected by Monte
+    Carlo with assumed distributions of eccentricity and orbital phase, and the fraction of binaries hiding
+    a third star is calibrated so that the pairs at high acceleration (1e-8 m/s^2) follow Newton.  The target
+    is the printed ratio of observed to Newton-predicted kinematic acceleration v^2/r at
+    g_N = 10^-10.15 m/s^2, 1.43 +- 0.06."
+  - "Banik et al. (2024): 8611 binaries with projected separations of 2 to 30 thousand au; the distribution
+    of relative velocity against separation is forward-modelled with orbits integrated in Newtonian gravity
+    and in MOND (QUMOND, simple interpolating function, with the Galactic external field), with undetected
+    companions and chance alignments as free populations.  One parameter alpha_grav interpolates between the
+    two models.  The target is eta = (1 + 0.193 alpha_grav)^2 from the paper's own Eq. (39), with
+    alpha_grav = -0.021 +0.065 -0.045 and the error made symmetric (0.055): 0.992 +- 0.021.  Eq. (39) is the
+    authors' approximation; 0.193 is sqrt(eta) - 1 for their MOND model (Table 4, eta = 1.4228)."
+  - "Both start from masses of the stars read from their luminosities with a mass-luminosity relation, and
+    both have to deal with undetected close companions, which raise the velocities the way stronger gravity
+    would.  The two papers treat that population differently and each attributes the disagreement to the
+    other's treatment."
+  - "The boost is asked 'at the widest separations', where both papers compare with the asymptotic
+    expectation of MOND under the Galactic field.  Chae's number belongs to his lowest acceleration bin, not
+    to a limit; Banik's to a scaling of the whole velocity distribution."
+  - "External field.  Banik et al.: v^2/R with 232.8 km/s and 8.2 kpc (2.14e-10 m/s^2).  Chae: the same plus
+    a vertical component, 2.26e-10 m/s^2.  Each case gives the theory the value its analysis used."
+status_quo_note: >
+  Newtonian gravity (and general relativity, and cold dark matter, whose local density is negligible inside
+  a binary): exactly 1.  MOND with an external field of 1.8 a0: about 1.4 with the simple interpolating
+  function, 1.07 with the standard one (Banik et al., Table 4; to be computed by the theory, not read).
+  Chae finds 1.43 +- 0.06; Banik et al. find 0.99 +- 0.02.  The eval was added knowing all of this.
+era: modern
+era_note: "the test needs Gaia astrometry (2018 on); the theory tested is of 1983"

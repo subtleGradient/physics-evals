@@ -1,0 +1,69 @@
+id: gravity/inverse-square-short-range
+title: Does gravity follow the inverse-square law below a tenth of a millimetre?  (Eot-Wash torsion balances, 2007 and 2020)
+question: >
+  Two neutral laboratory bodies attract each other across a gap between 52 micrometres and a few millimetres.
+  Write any departure from Newton's law as a Yukawa addition, V(r) = V_Newton(r) [1 + alpha exp(-r/lambda)].
+  Given a strength alpha, what is the range lambda of the longest-ranged departure of at least that strength
+  (in absolute value) that acts between the bodies?  Zero if there is none.  Only ranges between the ends of
+  the scanned interval count: a departure of much longer range is a change of the constant of gravitation,
+  which this experiment does not measure.
+observable: gravity.inverse_square_deviation_range
+inputs:
+  strength_alpha: the strength of the departure in units of Newtonian gravity (1 is 'as strong as gravity'; 8/3 is what the experimenters take for one compact extra dimension)
+  separation_min_m: smallest gap between the test bodies at which data were taken, m
+  separation_max_m: largest gap, m
+  range_scan_min_m: shortest Yukawa range the experimenters scanned, m
+  range_scan_max_m: longest Yukawa range the experimenters scanned, m
+outputs:
+  range_m:
+    unit: m
+    meaning: range lambda of the longest-ranged departure from the inverse-square law with |alpha| at least the given strength, inside the scanned interval; zero if none
+    prior: {kind: uniform, lo: 0.0, hi: 0.01}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The published results are one-sided limits at 95% confidence ('2 sigma' in the authors' words).  We score
+    a Gaussian centred on zero with sigma = limit / 2.  The Gaussian is ours, so the verdict is a band in
+    chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  The prior runs to one
+    centimetre, where gravity had been measured before these experiments.
+probes:
+  jitter: {inputs: [strength_alpha], rel: 0.001, cases: 2}
+selected_for: [status-quo, general-relativity, newton, add-large-extra-dimensions, randall-sundrum]
+counts: false
+counts_note: >
+  one-sided limits turned into Gaussians centred on zero by us (the papers print no fitted strength with an
+  error at these ranges); zero is the status quo's answer, so the eval is shown and not counted.  It shows
+  which rows the limits exclude.
+data:
+  - path: data/modified-gravity-tests/short_range.yaml
+    sha256: 2432b04ec184f0e74f55a1f6c3fca12df24ea9a015689a1ae802782ffb71bf64
+    source: "typed from arXiv:2002.11761v1 and arXiv:hep-ph/0611184v1 (pages in the file); the PDFs are in ~/Uploads/03b_arxiv-gravity-tests-lorentz-extra-dims/extra-dimensions; checked by data/modified-gravity-tests/check_typed_numbers.py"
+    cite: "J. G. Lee et al., arXiv:2002.11761; D. J. Kapner et al., arXiv:hep-ph/0611184"
+theory_laden:
+  - "The Yukawa form.  The experiments measure torques on a pendulum with a pattern of holes from a rotating
+    attractor with a matching pattern, at many gaps, and fit them with Newtonian gravity plus one Yukawa term.
+    What is published is the fit, not the torques.  Lee et al. say the form 'is a reasonable approximation for
+    the effects of extra dimensions as long as the minimum separation attained in the experiment is greater
+    than the size of the largest extra dimension' (p.1).  A theory whose departure is a power law or has
+    several ranges must translate it; the eval cannot check the translation."
+  - "Newtonian gravity of the apparatus.  The Newtonian torques are computed from the measured geometry and
+    densities of the test bodies with instrumental parameters allowed to float within their measured errors
+    (Lee et al. p.4); a departure that mimics a change of those parameters is absorbed."
+  - "Non-gravitational backgrounds (electrostatic patches, magnetic contamination, Casimir force through the
+    shield) are measured and subtracted or argued negligible by the experimenters.  A theory that changes
+    electrodynamics at these distances would contest this."
+  - "Error model (ours).  95% limits are read as two standard deviations of a Gaussian centred on zero.  The
+    Newtonian fits are good (chi-squared 275.0 for 285 degrees of freedom in 2020, 407 for 421 in 2007) and
+    no Yukawa term improved them by two standard deviations, but the papers print no central value with an
+    error at the ranges of their limits."
+  - "The two cases are two apparatuses of one laboratory, thirteen years apart, with shared methods and some
+    shared authors.  The 2020 paper's own limit for one extra dimension (a toroidal radius below 30
+    micrometres) is not scored because the paper does not print the strength it assumed."
+status_quo_note: >
+  Newtonian gravity and general relativity have the inverse-square law at these distances: zero.  Large extra
+  dimensions with two dimensions of equal size and a fundamental scale of 1 TeV predict a range of about
+  100 micrometres to a millimetre and are excluded; with three or more, or a higher scale, they are not.
+  The eval was added knowing these answers.
+era: modern
+era_note: "sub-millimetre gravity became a target with the large-extra-dimension proposals of 1998"

@@ -1,0 +1,63 @@
+id: dynamics/graviton-mass-bound
+title: Do gravitational waves of lower frequency travel slower?  The mass of the graviton from 43 binary black hole signals (GWTC-3)
+question: >
+  If the quantum of the gravitational field that carries the waves seen by the interferometers had a rest
+  mass, low frequencies would lag high ones over cosmological distances and the chirp would be distorted.
+  What is that mass, in eV/c^2?  Zero if the theory's gravitational waves are not dispersed this way.
+observable: gravity.graviton_mass
+inputs:
+  hubble_constant_km_s_mpc: present expansion rate of the universe, km/s/Mpc (73, as in dynamics/g-dot), the natural scale of a mass tied to cosmic acceleration.  A theory with its own value may use that instead.
+outputs:
+  graviton_mass_ev:
+    unit: eV/c^2
+    meaning: rest mass of the spin-2 excitation that propagates as the observed gravitational waves; zero if massless
+    prior: {kind: uniform, lo: 0.0, hi: 1.0e-20}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The published result is a one-sided limit, 2.42e-23 eV/c^2 at 90% credibility.  We score a Gaussian
+    centred on zero whose one-sided 90% point is the limit (sigma = limit / 1.2816).  The Gaussian is ours, so
+    the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.  One case, one number.
+probes:
+  jitter: {inputs: [hubble_constant_km_s_mpc], rel: 0.001, cases: 1}
+selected_for: [status-quo, general-relativity, bimetric-massive-gravity]
+counts: false
+counts_note: >
+  a one-sided credible limit turned into a Gaussian centred on zero by us; zero is the status quo's answer,
+  so the eval is shown and not counted
+data:
+  - path: data/modified-gravity-tests/graviton_mass.yaml
+    sha256: 8282a0507c211fe6a322272eacd691f08eaf4b6bb36ed0fc1399f2b02b2f9698
+    source: "typed from arXiv:2112.06861 (pages in the file); the PDF is ~/Uploads/03a_arxiv-gravity-tests-lorentz-extra-dims/massive-bimetric-gravity/test__2112.06861.pdf; checked by data/modified-gravity-tests/check_typed_numbers.py"
+    cite: "LIGO Scientific, Virgo and KAGRA Collaborations, Tests of General Relativity with GWTC-3, arXiv:2112.06861"
+  - path: data/dynamics-tests/sep_gdot_frames.yaml
+    sha256: a3a01ea55f42bc8a48c9256f18bfb9d47abe5efab134d546d8a25dd34dbac488
+    source: "the Hubble constant given as an input, typed for dynamics/g-dot from arXiv:1403.7377v1 p.48"
+    cite: "C. M. Will, Living Rev. Relativity 17, 4 (2014)"
+theory_laden:
+  - "The waveform.  Each signal is fitted with a binary black hole template of general relativity whose phase
+    is then shifted, frequency by frequency, as a wave obeying E^2 = p^2 c^2 + m^2 c^4 would be over the
+    distance travelled.  The paper assumes 'that the waveform obtained in the local wave zone of the system
+    is consistent with GR' (Sec. VI): a massive-gravity theory that also changes the generation of the waves
+    (Vainshtein screening, extra polarisations, a second metric that mixes with the first) is not tested by
+    this number and should say so."
+  - "Distance and cosmology.  The accumulated lag depends on the luminosity distance of each source, inferred
+    from the amplitude under general relativity, and on a Friedmann model to turn it into a propagation
+    distance."
+  - "The limit is Bayesian: a 90% credible bound with a prior uniform in the mass, from the product of the
+    likelihoods of 43 events.  The same table gives P(A < 0) = 86% for the coefficient of the mass term when
+    its sign is left free, that is, the combined posterior leans to the unphysical side."
+  - "Error model (ours).  A Gaussian centred on zero whose one-sided 90% point is 2.42e-23 eV/c^2
+    (sigma = 1.89e-23).  Zero is at the centre by construction."
+  - "A bound on dispersion, not on every mass.  In bimetric theories the massive excitation is a mixture that
+    couples weakly to matter and what the detector sees is mostly the massless one; the eval asks for the
+    mass of 'the excitation that propagates as the observed waves' and leaves the reading to the theory."
+  - "The Hubble constant is an input only to give a theory that ties the mass to cosmic acceleration
+    something to respond to; nothing in the target depends on it."
+status_quo_note: >
+  General relativity: zero, the wave equation of the metric has no mass term.  A graviton mass of the order
+  of the Hubble rate (hbar H0 = 1.6e-33 eV), which is what massive and bimetric gravity need to drive cosmic
+  acceleration, is ten orders of magnitude below the limit.  The eval was added knowing both answers.
+era: modern
+era_note: "gravitational-wave dispersion tests date from 2016"

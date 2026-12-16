@@ -1,0 +1,16 @@
+# data/modified-gravity-tests
+
+Numbers typed from the test and critique papers of the upload folders
+`02a_, 02b_, 02c_arxiv-modified-gravity-dark-sector` and `03a_, 03b_arxiv-gravity-tests-lorentz-extra-dims`.
+Nothing was typed from memory. Every entry carries the string as the PDF's text has it and the page of the PDF
+file; `python3 data/modified-gravity-tests/check_typed_numbers.py` finds each string on its page (two-column
+papers are extracted both with and without `pdftotext -layout`). The PDFs are born-digital arXiv files, not
+scans; no OCR was involved.
+
+| file | papers | used by |
+|---|---|---|
+| short_range.yaml | Lee et al., arXiv:2002.11761v1; Kapner et al., arXiv:hep-ph/0611184v1 | gravity/inverse-square-short-range |
+| graviton_mass.yaml | LIGO–Virgo–KAGRA, arXiv:2112.06861 | dynamics/graviton-mass-bound |
+| wide_binaries.yaml | Chae, arXiv:2305.04613; Banik et al., arXiv:2311.03436v4 | galaxies/wide-binaries |
+
+What was typed by the same context that wrote the evals; an independent reviewer re-reads it.
