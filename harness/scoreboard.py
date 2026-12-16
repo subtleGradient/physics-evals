@@ -502,16 +502,42 @@ def build(record=False):
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
+    board["worked_example"] = worked_example(results)
     paths.SCOREBOARD.mkdir(exist_ok=True)
     (paths.SCOREBOARD / "scoreboard.json").write_text(json.dumps(_strict(board), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
                 "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "distinct_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
-                "evals": len(eval_ids)}
+                "evals": len(eval_ids), "counted": len(counted), "packs": len(pack_names)}
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
     return board
+
+
+def worked_example(results, eval_id="gravity/mercury-perihelion"):
+    """One question with its measurement and every theory's number, for the page to show what a cell is."""
+    try:
+        evaluation = evalspec.load(eval_id)
+        case = evaluation.cases[0]
+        output = next(iter(case["targets"]))
+        spec = evaluation.spec
+        answers = {}
+        for (theory, cell_eval), cell in sorted(results.items()):
+            if cell_eval != eval_id or theory.startswith("_"):
+                continue
+            value = ((cell.get("answers") or {}).get(case["id"]) or {}).get(output)
+            if isinstance(value, list):
+                value = value[0] if value else None
+            if isinstance(value, (int, float)):
+                answers[theory] = {"value": float(value), "verdict": cell["score"]["all"]["verdict"], "sigma": cell["score"]["all"]["sigma"]}
+        target, sigma = case["targets"][output], case["sigma"][output]
+        return {"eval": eval_id, "title": spec.get("title"), "question": " ".join(str(spec.get("question", "")).split()),
+                "output": output, "unit": (spec.get("outputs", {}).get(output) or {}).get("unit"),
+                "measured": float(target[0] if isinstance(target, list) else target),
+                "error": float(sigma[0] if isinstance(sigma, list) else sigma), "answers": answers}
+    except Exception:
+        return None
 
 
 def _strict(value):
