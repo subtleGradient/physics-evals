@@ -23,3 +23,8 @@ observables:
     module: modules/eras2_thermal.py
     from: ["Einstein relation D = k T / K for a particle in a fluid in thermal equilibrium", "R = N k", "Faraday's laws: a gram-equivalent is N elementary charges"]
     note: the combination is N e, which is the electrolytic charge per mol supplied by the question; the drop's size and the viscosity cancel
+  charge.drop_ladder_integrality:
+    status: derived
+    module: modules/eras2_quantum.py
+    from: ["every isolable particle carries a whole number of elementary charges (quarks are confined)", "a body's charge is the sum of its particles' charges"]
+    note: every total charge is a whole multiple of the smallest change, e; distance from whole numbers zero

@@ -1,0 +1,31 @@
+name: continuous-charge
+version: "0.1"
+kind: historical
+built_here: true
+summary: >
+  Electricity as a continuous quantity with no smallest part: the electric fluid of the eighteenth century and
+  the charge of Maxwell's Treatise, where a body may hold any amount and the "molecule of electricity" that
+  electrolysis suggests is a phrase "out of harmony with the rest of this treatise" (Art. 260).  It makes one
+  sharp statement that an eval here can score: the charges found on a small body, divided by any fixed amount,
+  fall anywhere between whole numbers.  Kept as the view that Millikan's oil drops decided against; it answers
+  nothing else.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "the field equations of Maxwell's Treatise with charge as a continuous density"}
+  faster_than_light_signals: {value: not-addressed, because: "a statement about what charge is made of, not about propagation"}
+  entanglement: {value: not-addressed, because: "a classical theory of a continuous quantity"}
+  quantum_gravity: {value: not-addressed, because: "a theory of electricity of the 1870s"}
+observables:
+  charge.drop_ladder_integrality:
+    status: derived
+    module: modules/charge.py
+    from: ["charge is a continuous quantity: a body may hold any amount, and may gain or lose any amount"]
+    note: >
+      quotients by any fixed amount are spread evenly between whole numbers when the charges span several units:
+      mean square distance 1/12.  The row that fails quantum/millikan-charge-quantization.
+references:
+  - "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd edition (1881), vol. 1, Art. 260, 'Molecular charge': 'This phrase, gross as it is, and out of harmony with the rest of this treatise' (Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol1_ocr.txt, line 21135)"
+  - "R. A. Millikan, The Electron (1917; 2nd edition 1924), ch. IV: 'Instead of giving up, as Maxwell thought we should some day do, the \"provisional hypothesis of molecular charges\"' (Project Gutenberg ebook 73297)"

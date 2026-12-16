@@ -42,6 +42,18 @@ The eval is counted: the error is the source's stated accuracy, applied by a rul
 choices in that rule are ours and are stated in `eval.yaml`: the stated limit is read as one standard
 deviation, and the comparison is made on the mean square, not on its root.
 
+## Results (2026-12-15, first run)
+
+| row | answer | distance from 0.0016 ± 0.0030 |
+|---|---|---|
+| status-quo (charge is carried by particles with whole numbers of e) | 0 | 0.5 σ, PASS |
+| continuous-charge (historical; no unit of charge) | 1/12 = 0.083 (± 0.021, its own scatter for thirteen states, not used in the score) | 27.5 σ, FAIL |
+| every other row | | out of scope (rows that contain the electron could borrow the status quo's answer; none was edited) |
+
+On the scale of the root mean square the second line would be 4.6 σ; with the row's own scatter added to the
+error it would be 3.9 σ; the exact probability of thirteen evenly spread quotients lying this close to whole
+numbers is about 10⁻¹¹ (Known weaknesses). Whichever number is preferred, the row fails.
+
 ## Who is favoured by its existing
 
 The atomic theory of electricity, and so the status quo and every row that contains the electron. The eval is
