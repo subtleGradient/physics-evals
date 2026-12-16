@@ -10,6 +10,6 @@
 
 **What the status quo scores, and why.** Einstein's equation gives (h/e) times the frequency difference; h/e is 4.1357e-15 V/Hz. Millikan's strongest number is 0.3 per cent below it.
 
-**Who is favoured by its existing.** The light quantum. A classical wave gives the electron an energy that grows with the irradiance and falls with frequency; the row `classical-wave-light` answers with the quiver energy of a free electron in the wave, which is negative and twenty orders of magnitude too small, and fails. The irradiance is a stipulated input because no source prints one; the quantum answer does not use it.
+**Who is favoured by its existing.** The light quantum. A classical wave gives the electron an energy that grows with the irradiance and falls with frequency; the row `classical-wave-light` answers with the quiver energy of a free electron in the wave, which is negative and eighteen orders of magnitude too small at the stipulated 1 W/m², and fails. The irradiance is a stipulated input because no source prints one; the quantum answer does not use it.
 
 **Weaknesses.** The potential differences are reconstructed from slopes. The Table II errors are a stated range, not values. The eleven cases come from two surfaces; ten of them from one.

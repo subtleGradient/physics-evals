@@ -1,0 +1,39 @@
+name: classical-wave-light
+version: "0.1"
+kind: historical
+summary: >
+  Maxwell's light without quanta, as it stood about 1900: light is an electromagnetic wave whose energy is
+  spread continuously over the wave front, and an electron is a point charge pushed by the wave's field.
+  A scattered wave keeps its wave-length (Thomson), and the energy an electron takes from light is set by
+  the field amplitude, so by the irradiance, and falls with frequency.  It is the picture that the
+  photoelectric measurements of Millikan and the scattering experiment of Compton were read against, and it
+  is kept as the known-wrong answer of quantum/compton-shift and quantum/photoelectric-h.  It says nothing
+  about atoms, and answers nothing else.
+command: [python3, main.py]
+constants: [e, m_e, epsilon_0, c]
+parameters: []
+invokes:
+  - {what: "a medium that carries the waves (the luminiferous ether)", share_of_cosmic_energy: null, note: "Maxwell's theory of 1865-1900 was a theory of a medium; the answers given here do not depend on its state of motion"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "disturbances of the field travel at c (Maxwell 1865)"}
+  determinism: {value: deterministic, because: "fields and charges follow differential equations with unique solutions"}
+  spacetime_dimensions: {value: 3 space + time, because: "Maxwell's equations in absolute space and time, as used before 1905"}
+observables:
+  photon.scattered_wavelength_shift:
+    status: derived
+    module: modules/light.py
+    from: ["W1 light is a continuous electromagnetic wave", "W2 the electron is a point charge under the Lorentz force"]
+    note: zero at every angle (Thomson scattering); Compton 1923, p. 484, states this consequence and that it is "directly counter" to his measurement
+  photoelectric.stopping_potential_difference:
+    status: derived
+    module: modules/light.py
+    stated: false
+    from: ["W1", "W2", "the largest kinetic energy of a free electron oscillating in the wave"]
+    note: >
+      e I / (eps0 c m w^2) at each frequency.  The classical literature has no single formula for the
+      photoelectric energy (resonant atoms that store energy were also proposed); this is the simplest
+      consequence of W1 and W2 and was worked out here, hence stated: false.  What every classical version
+      shares, and what fails, is that the energy follows the irradiance and has no term linear in frequency.
+references:
+  - "A. H. Compton, Phys. Rev. 21, 483 (1923), pp. 483-485: the classical (Thomson) theory of scattering and where it fails (owner's Uploads/13_archive-org-original-classic-papers)"
+  - "R. A. Millikan, Phys. Rev. 7, 355 (1916): the test of Einstein's equation against the classical expectation (same folder)"

@@ -43,7 +43,9 @@ theory_laden:
     points; a theory with a curved relation is tested on the chord."
   - "Irradiance is stipulated, not measured: 1 W/m^2 at both frequencies.  No source prints one.  Millikan reports
     that the stopping potential did not depend on the intensity, and the question is put at equal irradiance so
-    that a theory in which the electron's energy comes from the intensity has what it needs to answer."
+    that a theory in which the electron's energy comes from the intensity has what it needs to answer.  The
+    classical answer is proportional to this number; it would reach the measured size only near 5e17 W/m^2,
+    and with the wrong sign, so the verdict does not hang on the stipulation."
   - "Errors.  Fig. 5: Millikan's 'maximum uncertainty in the slope', 1 in 200, is taken as one standard deviation
     (stricter than he meant).  Table II: he says the uncertainties of the rows 'range from 1 per cent to 4 per cent'
     without giving each; every row gets 4 per cent, the upper end, which makes the nine rows weak.  Photomultiplier:

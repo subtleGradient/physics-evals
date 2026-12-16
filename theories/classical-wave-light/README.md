@@ -1,0 +1,30 @@
+# classical-wave-light
+
+Maxwell's light without quanta, about 1900. It is here as the **known-wrong theory** of two evals of the quantum pack: the experiments of Millikan (1916) and Compton (1923) were read against it.
+
+## Postulates
+
+- **W1.** Light is an electromagnetic wave. Its energy is spread continuously over the wave front, with a density set by the field amplitude, at any frequency.
+- **W2.** An electron is a point charge *e* of mass *m* that obeys Newton's law under the Lorentz force.
+
+## What follows
+
+| observable | answer | how |
+|---|---|---|
+| `photon.scattered_wavelength_shift` | 0 at every angle | the electron is driven at the frequency of the wave and radiates at that frequency (Thomson) |
+| `photoelectric.stopping_potential_difference` | (e I / ε₀ c m)(1/ω₂² − 1/ω₁²), negative, −3.7e-18 V between Millikan's extreme lines at 1 W/m² | the largest kinetic energy of a free electron oscillating in the wave is e²E₀²/(2mω²) |
+
+The second row is our working-out, not a printed formula (`stated: false`): classical physics never had one agreed formula for the photoelectric energy. What every classical version shares is that the energy follows the irradiance and has no term linear in the frequency, and that is what the measurement contradicts.
+
+## Known failures
+
+- **quantum/compton-shift.** The measured shift is 0.022 A at 90 degrees for X-rays and grows with angle for gamma rays; the theory says none. Compton (1923, p. 484) states this himself.
+- **quantum/photoelectric-h.** Millikan found the stopping potential to rise by 4.12e-15 V per hertz whatever the intensity; the theory gives a fall, eighteen orders of magnitude smaller at 1 W/m² and proportional to the irradiance (the measured 1.69 V between the extreme lines would need 5e17 W/m², and would have the wrong sign).
+
+## What it does not address
+
+Atoms, spectra, interference of matter, entanglement: not implemented, out of scope. It does describe interference, diffraction and polarisation of light correctly; no eval in this pack asks for those yet.
+
+## Stances and what it invokes
+
+Signals travel at *c*; the evolution is deterministic; it needs a medium for the waves (listed under `invokes`), whose motion does not enter the two answers above.

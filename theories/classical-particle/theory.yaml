@@ -1,0 +1,50 @@
+name: classical-particle
+version: "0.1"
+kind: historical
+summary: >
+  Matter as classical particles, as it stood before 1913: electrons and atoms are small bodies on definite
+  paths.  Where two paths are open the arrivals add (no interference); an atom's magnetic moment is that of
+  orbiting charge, e/2m times its angular momentum, and may point in any direction (no space quantisation, no
+  spin); an atom takes any amount of energy in a collision (no levels).  It is kept as the known-wrong answer
+  of the single-particle evals of the quantum pack: one broadened band in the Stern-Gerlach magnet, g = 1 for
+  every spectral level, no fringes behind two slits.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "Newton's equations for point particles"}
+  spacetime_dimensions: {value: 3 space + time, because: "Newtonian mechanics"}
+  entanglement: {value: not-addressed, because: "particles have their own properties; the theory has no state of two particles that is not a pair of states"}
+observables:
+  atom.beam_magnetic_deflection:
+    status: derived
+    module: modules/particles.py
+    from: ["P2 a magnetic moment of e/2m times the angular momentum, free to point in any direction", "directions uniform in a thermal beam"]
+    note: >
+      one continuous band; mean repelled component half the moment, J/2 Bohr magnetons.  This is the classical
+      expectation that Stern (1921) set against space quantisation when he proposed the experiment
+      (Gerlach and Stern 1922 cite it as their reference I).
+  atom.lande_g_factor:
+    status: derived
+    module: modules/particles.py
+    from: ["P2 (Larmor's theorem for orbiting charge)"]
+    note: g = 1 for every level, the normal Zeeman effect of Lorentz.  The same physics as the row classical-orbital-magnetism, which answers for bulk magnets.
+  electron.inelastic_collision_spacing:
+    status: derived
+    module: modules/particles.py
+    from: ["P3 an atom takes any amount of energy"]
+    note: declines with the reason (no periodic structure to space); recorded as out of scope
+  matterwave.two_slit_fringes:
+    status: derived
+    module: modules/particles.py
+    from: ["P1 arrivals through two slits are the sum of the arrivals through each"]
+    note: one maximum, visibility zero; Feynman's P12 = P1 + P2, which Bach et al. (2013) show side by side with the measured pattern
+  matterwave.grating_first_order_angle:
+    status: derived
+    module: modules/particles.py
+    from: ["P1 straight paths behind a grating"]
+    note: no diffraction orders
+references:
+  - "W. Gerlach and O. Stern, Z. Phys. 9, 349 and 353 (1922) (owner's Uploads/13_archive-org-original-classic-papers)"
+  - "R. Bach, D. Pope, S.-H. Liou and H. Batelaan, arXiv:1210.6243, Fig. 1 (P1, P2 and P12)"
