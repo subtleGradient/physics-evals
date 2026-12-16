@@ -99,7 +99,7 @@ the radiation cells carry reading 3. **Both readings fail** the binary pulsar (n
 polarization test (no wave, or the wrong one); the choice moves the closeness, not the verdict, and is charged one
 bit because it was made knowing the data. Two things in the scalar-wave answer are not fixed by the manuscripts and
 are declared: the source is taken to be the rest-mass density (with the kinetic energy in the source the power
-changes by the stated uncertainty, 0.3% for the double pulsar and zero for a circular orbit), and the action is
+changes by the stated uncertainty, 0.6% for the double pulsar and zero for a circular orbit), and the action is
 normalised by the Newtonian limit.
 
 ## The repairs, one by one

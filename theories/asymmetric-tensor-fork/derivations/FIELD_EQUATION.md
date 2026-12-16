@@ -135,7 +135,7 @@ Choices made here and not fixed by the manuscripts, all declared in the manifest
 - **The source.** It is taken to be the conserved rest-mass density. If the kinetic energy is part of the source,
   the monopole varies: with K the kinetic energy of the relative orbit, tr Ï = 4K + 2W = 2K + 2E, so
   d(δM)/dt = K̇/c² = tr I⃛/(2c²), and the power becomes (G/c⁵)⟨ I⃛_ij I⃛_ij/30 + (13/30)(tr I⃛)² ⟩. The difference
-  to the rest-mass answer, (5/12)(G/c⁵)⟨(tr I⃛)²⟩, vanishes for a circular orbit and is 0.3% of the answer at the
+  to the rest-mass answer, (5/12)(G/c⁵)⟨(tr I⃛)²⟩, vanishes for a circular orbit and is 0.6% of the answer at the
   double pulsar's eccentricity (0.088); the module returns it as the answer's uncertainty. If the whole energy,
   kinetic plus potential, is the source, the monopole is constant and the rest-mass answer stands.
 - **The normalisation.** The printed action is written with "∝"; the coefficient is fixed by the Newtonian
