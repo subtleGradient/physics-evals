@@ -5,8 +5,8 @@ summary: >
   REBOUND 5.2.2 with its add-on REBOUNDx 5.1.0 (both GPL-3; Tamayo, Rein, Shi and Hernandez 2020), which
   adds forces beyond point-mass Newtonian gravity to N-body simulations: here the post-Newtonian force 'gr'.
   Not a theory: installed libraries behind an adapter.  This is the code a planetary dynamicist reaches for
-  when relativity matters over millions of orbits.  It answers one question on the board, Mercury's
-  perihelion, by integrating the orbit; compare eng-rebound, the same integrator without the add-on, which
+  when relativity matters over millions of orbits.  It answers two questions on the board by integrating orbits: Mercury's
+  perihelion and the periastron advance of the double pulsar; compare eng-rebound, the same integrator without the add-on, which
   gives zero.  REBOUNDx has no binary wheel and was built from its source distribution by pip.
 library:
   name: reboundx
@@ -34,6 +34,12 @@ observables:
     module: modules/relativity.py
     from: ["REBOUNDx force 'gr' (first post-Newtonian correction for one dominant mass), integrated with REBOUND's IAS15 for 415 revolutions; the speed of light is the SI definition"]
     same_physics_as: general-relativity
+  binary.post_keplerian:
+    status: postulated
+    module: modules/relativity.py
+    from: ["REBOUNDx force 'gr_full' (first post-Newtonian equations of motion for two comparable masses), 10 000 orbits of the double pulsar integrated with IAS15, longitude of periastron fitted with a straight line; the speed of light in orbit units follows from the timing inputs alone"]
+    same_physics_as: general-relativity
+    note: "Only the periastron advance.  The Einstein delay and the Shapiro range are declined: clocks and light are not in an N-body integration."
 references:
   - "D. Tamayo, H. Rein, P. Shi, D. M. Hernandez, Mon. Not. R. Astron. Soc. 491 (2020) 2885 (REBOUNDx)"
   - "H. Rein, S.-F. Liu, Astron. Astrophys. 537 (2012) A128 (REBOUND)"

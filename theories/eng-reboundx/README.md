@@ -19,11 +19,27 @@ The simulated advance differs from the closed formula 6 pi GM / (c^2 a (1 - e^2)
 a million. With REBOUNDx's two other forms of the force the same run gives 42.9810 (`gr_potential`, a
 potential that reproduces the precession only) and 42.9808 (`gr_full`, the full first-order equations, run with the same massless planet).
 
+**The double pulsar** (dynamics/double-pulsar-post-keplerian; the cell is PARTIAL, one case of three): the
+two neutron stars as point masses under `gr_full`, the first post-Newtonian equations of motion for
+comparable masses, integrated for 10 000 orbits. The speed of light in orbit units follows from the timing
+inputs alone (projected orbit in light-seconds, inclination, mass ratio, period). Periastron advance:
+
+| | deg per year |
+|---|---|
+| eng-reboundx, by integration | 16.8959 |
+| general-relativity row (first post-Newtonian formula) | 16.8970 |
+| measured (the eval's target and error) | 16.8993 +- 0.0180 |
+
+Integration and formula differ by 6 parts in 100 000. We did not trace it; the likely place is that the
+integration starts from a Newtonian ellipse with the timing model's period and eccentricity, which are
+not exactly the elements of the post-Newtonian orbit. It is far inside the eval's error. The other two
+cases (Einstein delay, Shapiro range) are about clocks and light and are declined.
+
 **How to read it.** This checks the status quo's formula with an orbit integration by code written by
 other people for other purposes. It is not an independent test of general relativity: the force law in
 the library *is* the post-Newtonian expansion of general relativity.
 
-**What it cannot do here.** Only this question. The other post-Newtonian evals of the board (light
+**What it cannot do here.** Only these two questions. The other post-Newtonian evals of the board (light
 deflection, Shapiro delay, gyroscope precession, binary-pulsar timing) concern light or spin or radiation
 reaction, which REBOUNDx does not model (it has a Lense-Thirring force, not tried).
 
