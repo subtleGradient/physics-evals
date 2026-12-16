@@ -63,15 +63,15 @@ def targets():
     return found
 
 
-def carried(manifest):
-    """[(value, text as written, where)] for every number of MIN_DIGITS or more digits the theory can read."""
+def carried(manifest, min_digits=MIN_DIGITS):
+    """[(value, text as written, where)] for every number of min_digits or more digits the theory can read."""
     from .theory import borrowed_files
     numbers = []
 
     def scan(path, label):
         language, literals, _ = metadata.file_literals(path, path.read_bytes())
         for text in literals or []:
-            if metadata.significant_digits(text) >= MIN_DIGITS:
+            if metadata.significant_digits(text) >= min_digits:
                 try:
                     numbers.append((float(text.replace("_", "")), text, label))
                 except ValueError:
@@ -98,10 +98,10 @@ def carried(manifest):
     return numbers
 
 
-def matches(manifest, eval_targets):
+def matches(manifest, eval_targets, min_digits=MIN_DIGITS):
     """[{eval, target, literal, where, prefix}] for one theory against {eval_id: [numbers]}."""
     import numpy as np
-    numbers = [(value, text, where) for value, text, where in carried(manifest) if value != 0.0 and math.isfinite(value)]
+    numbers = [(value, text, where) for value, text, where in carried(manifest, min_digits) if value != 0.0 and math.isfinite(value)]
     if not numbers:
         return []
     values = np.array([value for value, _, _ in numbers])
@@ -119,18 +119,25 @@ def matches(manifest, eval_targets):
     return found
 
 
-def main(theory_names, answered):
-    """Print every match; 'answered' is {(theory, eval)} of cells that have an answer."""
+def main(theory_names, answered, weak=False):
+    """Print every match; 'answered' is {(theory, eval)} of cells that have an answer.
+
+    weak: compare literals from three digits on.  A three-digit target typed as a three-digit literal is
+    invisible to the flag (which needs four), so small evals with coarse targets are guarded only by this
+    listing and a reader: expect coincidences."""
+    min_digits = MIN_DIGITS - 1 if weak else MIN_DIGITS
     from . import theory as theory_module
     eval_targets = targets()
-    print(f"{len(eval_targets)} evals with at most {MAX_TARGETS} scored numbers; literals of {MIN_DIGITS}+ digits and parameter values compared")
+    print(f"{len(eval_targets)} evals with at most {MAX_TARGETS} scored numbers; literals of {min_digits}+ digits and parameter values compared")
     total = 0
     for name in theory_names:
         try:
             manifest = theory_module.load_manifest(name)
         except Exception:
             continue
-        for match in matches(manifest, eval_targets):
+        if weak and name.startswith("_"):
+            continue
+        for match in matches(manifest, eval_targets, min_digits):
             if (name, match["eval"]) not in answered:
                 continue
             total += 1
