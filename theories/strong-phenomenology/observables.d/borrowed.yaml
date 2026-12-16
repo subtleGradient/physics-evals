@@ -14,112 +14,113 @@ parameters:
 - name: nuc_shell_closure_1
   value: 2
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_2
   value: 8
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_3
   value: 20
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_4
   value: 28
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_5
   value: 50
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_6
   value: 82
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_7
   value: 126
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. magic number, put in by hand (in the shell model it
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). magic number, put in by hand (in the shell model it
     follows from a mean field with a fitted spin-orbit strength, which is not computed here)
 - name: nuc_shell_closure_8
   value: 184
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. next neutron shell closure predicted by the spherical
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). next neutron shell closure predicted by the spherical
     shell model; used only to count valence holes above 126
 - name: nuc_a_volume_mev
   value: 15.568
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. volume energy per nucleon
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). volume energy per nucleon
 - name: nuc_a_surface_mev
   value: 18.335
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. surface energy, times A^(2/3)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). surface energy, times A^(2/3)
 - name: nuc_a_coulomb_mev
   value: 0.72108
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. direct Coulomb energy, times Z(Z-1)/A^(1/3)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). direct Coulomb energy, times Z(Z-1)/A^(1/3)
 - name: nuc_a_coulomb_exchange_mev
   value: 1.039
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: 'copied from theories/status-quo/observables.d/nuclear.yaml. term in Z^(4/3)/A^(1/3): Coulomb exchange and whatever
+  note: 'copied from theories/status-quo (observables.d/nuclear.yaml). term in Z^(4/3)/A^(1/3): Coulomb exchange and whatever
     else the fit puts there'
 - name: nuc_a_symmetry_mev
   value: 29.199
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. symmetry energy, times 4T(T+1)/A (contains the Wigner
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). symmetry energy, times 4T(T+1)/A (contains the Wigner
     term)
 - name: nuc_a_surface_symmetry_mev
   value: 43.316
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. surface correction to the symmetry energy, times 4T(T+1)/A^(4/3)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). surface correction to the symmetry energy, times 4T(T+1)/A^(4/3)
 - name: nuc_a_pairing_mev
   value: 11.155
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. pairing, +-a/sqrt(A)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). pairing, +-a/sqrt(A)
 - name: nuc_shell_s2_mev
   value: -1.2403
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. shell correction, coefficient of S2 (valence particles
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). shell correction, coefficient of S2 (valence particles
     times holes)
 - name: nuc_shell_s2_squared_mev
   value: 0.013081
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. shell correction, coefficient of S2^2
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). shell correction, coefficient of S2^2
 - name: nuc_shell_s3_mev
   value: 0.0035306
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. shell correction, coefficient of S3 (particle-hole asymmetry)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). shell correction, coefficient of S3 (particle-hole
+    asymmetry)
 - name: nuc_shell_snp_mev
   value: 0.081098
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. shell correction, coefficient of Snp (neutron-proton
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). shell correction, coefficient of Snp (neutron-proton
     valence product; deformation)
 - name: nuc_r0_fm
   value: 0.95
@@ -127,62 +128,62 @@ parameters:
   fitted_on:
   - nuclear/charge-radii (dev split
   - A >= 17)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. rms charge radius constant, times A^(1/3)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). rms charge radius constant, times A^(1/3)
 - name: nuc_r_size_fm
   value: 2.33
   status: fitted
   fitted_on:
   - nuclear/charge-radii (dev split
   - A >= 17)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. finite-size correction, times A^(1/3)/A
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). finite-size correction, times A^(1/3)/A
 - name: nuc_r_isospin_fm
   value: -0.154
   status: fitted
   fitted_on:
   - nuclear/charge-radii (dev split
   - A >= 17)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. isospin correction, times A^(1/3)(N-Z)/A
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). isospin correction, times A^(1/3)(N-Z)/A
 - name: nuc_r_shell_fm
   value: 0.0372
   status: fitted
   fitted_on:
   - nuclear/charge-radii (dev split
   - A >= 17)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. deformation term, times Snp/A^(2/3)
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). deformation term, times Snp/A^(2/3)
 - name: nuc_sigma_binding_mev
   value: 1.1
   status: fitted
   fitted_on:
   - nuclear/ame2020-binding-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. stated 1-sigma model error = rms residual on the dev
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). stated 1-sigma model error = rms residual on the dev
     split
 - name: nuc_sigma_radius_fm
   value: 0.027
   status: fitted
   fitted_on:
   - nuclear/charge-radii (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. stated 1-sigma model error = rms residual on the dev
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). stated 1-sigma model error = rms residual on the dev
     split
 - name: nuc_sigma_mirror_mev
   value: 0.61
   status: fitted
   fitted_on:
   - nuclear/mirror-energy-differences (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. stated 1-sigma model error = rms residual on the dev
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). stated 1-sigma model error = rms residual on the dev
     split
 - name: nuc_sigma_separation_mev
   value: 0.49
   status: fitted
   fitted_on:
   - nuclear/separation-energies (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. stated 1-sigma model error = rms residual on the dev
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). stated 1-sigma model error = rms residual on the dev
     split
 - name: nuc_sigma_gap_mev
   value: 0.74
   status: fitted
   fitted_on:
   - nuclear/shell-gaps (dev split)
-  note: copied from theories/status-quo/observables.d/nuclear.yaml. stated 1-sigma model error = rms residual on the dev
+  note: copied from theories/status-quo (observables.d/nuclear.yaml). stated 1-sigma model error = rms residual on the dev
     split
 - name: nn_a_singlet_fm
   value: -23.13
@@ -190,7 +191,7 @@ parameters:
   fitted_on:
   - nuclear/np-total-cross-section (dev split
   - T <= 20 MeV)
-  note: 'copied from theories/status-quo/observables.d/nuclear_nn.yaml. np spin-singlet S-wave scattering length (effective
+  note: 'copied from theories/status-quo (observables.d/nuclear_nn.yaml). np spin-singlet S-wave scattering length (effective
     value: fitted to the total cross section alone)'
 - name: nn_r_singlet_fm
   value: 2.23
@@ -198,63 +199,63 @@ parameters:
   fitted_on:
   - nuclear/np-total-cross-section (dev split
   - T <= 20 MeV)
-  note: copied from theories/status-quo/observables.d/nuclear_nn.yaml. np spin-singlet effective range
+  note: copied from theories/status-quo (observables.d/nuclear_nn.yaml). np spin-singlet effective range
 - name: nn_a_triplet_fm
   value: 5.398
   status: fitted
   fitted_on:
   - nuclear/np-total-cross-section (dev split
   - T <= 20 MeV)
-  note: copied from theories/status-quo/observables.d/nuclear_nn.yaml. np spin-triplet S-wave scattering length
+  note: copied from theories/status-quo (observables.d/nuclear_nn.yaml). np spin-triplet S-wave scattering length
 - name: nn_r_triplet_fm
   value: 1.687
   status: fitted
   fitted_on:
   - nuclear/np-total-cross-section (dev split
   - T <= 20 MeV)
-  note: copied from theories/status-quo/observables.d/nuclear_nn.yaml. np spin-triplet effective range
+  note: copied from theories/status-quo (observables.d/nuclear_nn.yaml). np spin-triplet effective range
 - name: nn_ere_max_t_lab_mev
   value: 20
   status: postulated
-  note: copied from theories/status-quo/observables.d/nuclear_nn.yaml. upper limit of the S-wave effective-range description;
+  note: copied from theories/status-quo (observables.d/nuclear_nn.yaml). upper limit of the S-wave effective-range description;
     the module abstains above it
 - name: sigma_tot_m_gev
   value: 2.119
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: 'copied from theories/status-quo/observables.d/particle.yaml. mass scale M of the log^2 term: H = pi (hbar c)^2/M^2,
+  note: 'copied from theories/status-quo (observables.d/particle.yaml). mass scale M of the log^2 term: H = pi (hbar c)^2/M^2,
     s_M = (2 m_p + M)^2; derivations/fit_total_cross_section.py'
 - name: sigma_tot_p_mb
   value: 34.83
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: copied from theories/status-quo/observables.d/particle.yaml. constant term for pp and pbar-p
+  note: copied from theories/status-quo (observables.d/particle.yaml). constant term for pp and pbar-p
 - name: sigma_tot_r1_mb
   value: 13.39
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: copied from theories/status-quo/observables.d/particle.yaml. even-signature Regge term
+  note: copied from theories/status-quo (observables.d/particle.yaml). even-signature Regge term
 - name: sigma_tot_eta1
   value: 0.5027
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: copied from theories/status-quo/observables.d/particle.yaml. its exponent
+  note: copied from theories/status-quo (observables.d/particle.yaml). its exponent
 - name: sigma_tot_r2_mb
   value: 7.38
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: copied from theories/status-quo/observables.d/particle.yaml. odd-signature Regge term (sign - for pp, + for pbar-p)
+  note: copied from theories/status-quo (observables.d/particle.yaml). odd-signature Regge term (sign - for pp, + for pbar-p)
 - name: sigma_tot_eta2
   value: 0.5368
   status: fitted
   fitted_on:
   - particle/total-cross-section-pp (dev split, sqrt(s) < 1 TeV)
-  note: copied from theories/status-quo/observables.d/particle.yaml. its exponent
+  note: copied from theories/status-quo (observables.d/particle.yaml). its exponent
 observables:
   nucleus.binding_energy:
     status: fitted

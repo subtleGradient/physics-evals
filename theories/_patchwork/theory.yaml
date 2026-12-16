@@ -1,0 +1,33 @@
+name: _patchwork
+version: "0.1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory: no postulates and no idea, only other rows' answers stapled together,
+  to show where a union of sectors lands on the Pareto chart.  General relativity, the Lambda-CDM
+  background and equilibrium thermodynamics from status-quo, galaxies from mond, one-electron atoms from
+  dirac and two-electron atoms from quantum-mechanics, nuclei from liquid-drop, the primordial tilt from
+  starobinsky-inflation.  Nothing ties the sectors to one another.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, h, e]
+parameters: []
+borrows:
+  dirac: [modules/atomic.py]
+  quantum-mechanics: [modules/atomic.py]
+  bohr: [modules/atomic.py]
+  status-quo: [modules/atomic_twoelectron.py, modules/atomic_bethe.py]
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    borrows: dirac
+    note: borrowed unchanged from theories/dirac (modules/atomic.py)
+  atom.ionization_energy:
+    status: derived
+    module: modules/atomic.py
+    borrows: [dirac, quantum-mechanics]
+    note: >
+      one electron: theories/dirac; two electrons: theories/quantum-mechanics (which itself borrows the
+      Hylleraas machinery of theories/status-quo and the one-electron formula of theories/bohr).  The
+      only code of this fixture is the switch between the two.
+references:
+  - "theories/status-quo, theories/mond, theories/dirac, theories/quantum-mechanics, theories/liquid-drop, theories/starobinsky-inflation"

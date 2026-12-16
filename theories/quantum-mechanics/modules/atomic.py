@@ -20,9 +20,12 @@ import math
 
 from pe_theory import Abstain, borrow, observable
 
-bohr = borrow("bohr", "modules/atomic.py", only=["atom.level_energy"])
+bohr = borrow("bohr", "modules/atomic.py", only=[])
 bethe = borrow("status-quo", "modules/atomic_bethe.py", only=[])
 two = borrow("status-quo", "modules/atomic_twoelectron.py", only=[])
+
+
+observable("atom.level_energy")(bohr.level_energy)      # registered here, so that a borrower of this module can leave it out
 
 
 @observable("atom.ionization_energy")
