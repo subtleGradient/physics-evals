@@ -1,7 +1,7 @@
 name: superfluid-dark-matter
 version: "0.2"
 changelog:
-  - "0.2 (session 3): no value and no code changed.  The fiducial numbers and the solar-system argument, typed from memory in 0.1, were checked against the paper itself, now on this machine (arXiv:1507.01019v2, ~/Uploads/02c_arxiv-modified-gravity-dark-sector/superfluid-dark-matter/src__1507.01019.pdf): m = 0.6 eV, Lambda = 0.2 meV and alpha = 5/2 are its Eq. (46) and the sentence after it (PDF p.15); pages in the parameter notes and in data/modified-gravity-tests/theory_coefficients.yaml (machine-checked).  stances and invokes added."
+  - "0.2 (session 3): no value and no code changed.  The fiducial numbers and the solar-system argument, typed from memory in 0.1, were checked against the paper itself, now on this machine (arXiv:1507.01019v2, ~/Uploads/02c_arxiv-modified-gravity-dark-sector/superfluid-dark-matter/src__1507.01019.pdf): m = 0.6 eV, Lambda = 0.2 meV and alpha = 5/2 are its Eq. (46) and the sentence after it (PDF p.15); pages in the parameter notes and in data/modified-gravity-tests/theory_coefficients.yaml (machine-checked).  stances and invokes added.  New answers in observables.d/local_tests.yaml from the paper's coherence criterion (Eq. 86): the solar-system quadrupole (zero) and wide binaries (implied, not stated by the source)."
 kind: continuum
 summary: >
   Berezhiani and Khoury's superfluid dark matter (2015): dark matter is a light boson that condenses into a

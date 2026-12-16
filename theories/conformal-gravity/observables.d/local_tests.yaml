@@ -1,0 +1,25 @@
+# galaxies/wide-binaries, dynamics/solar-system-extra-acceleration, dynamics/solar-system-quadrupole.
+# Owner: th-gravity (session 3).  Additive: one measured parameter and two constants for these three answers.
+constants: [GM_sun, au]
+parameters:
+  - name: sun_galactocentric_radius_kpc
+    value: 8.2
+    status: measured
+    source: "McMillan 2017 as quoted by Banik et al., arXiv:2311.03436v4, PDF p.12: 'R0 = 8.2 kpc' (typed in data/modified-gravity-tests/wide_binaries.yaml)"
+    note: distance of the Sun from the Galactic centre; enters orbit.external_field_quadrupole only
+observables:
+  binary.gravity_boost:
+    status: derived
+    module: modules/local_tests.py
+    from: ["V*(r) = -beta* c^2/r + gamma* c^2 r/2 per unit solar mass (Mannheim & O'Brien, arXiv:1011.3495v4, Eq. 8, PDF p.4)", "potentials of sources add: no external-field effect"]
+    note: "1 + 4e-11 at 30 thousand au: Newtonian.  Unlike MOND, the theory agrees with the analysis of Banik et al. and not with Chae's."
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/local_tests.py
+    from: ["the linear term of the same potential: a constant gamma* c^2 / 2 = 2.4e-22 m/s^2 per solar mass towards the source"]
+    note: "far below any ephemeris bound; 'The conformal theory thus recovers all the standard solar system Schwarzschild metric phenomenology' (same paper, PDF p.3).  Flanagan (arXiv:astro-ph/0605504) argues the opposite from the matter action; not decided here."
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/local_tests.py
+    from: ["the global linear potential gamma_0 c^2 R / 2 centred on the Galaxy (arXiv:1011.3495v4, PDF p.1): its tide across the line to the Galactic centre, gamma_0 c^2 / (2 R0)"]
+    note: 5e-32 s^-2, five orders of magnitude below the measurement error; the linear potentials of the Galaxy's stars add a term of the same order, left out

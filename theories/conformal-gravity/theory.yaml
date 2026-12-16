@@ -1,7 +1,7 @@
 name: conformal-gravity
 version: "0.2"
 changelog:
-  - "0.2 (session 3): no value and no code changed.  The three constants and the gas scale length, typed from memory in 0.1, were checked against the paper itself, now on this machine (arXiv:1011.3495v4, ~/Uploads/02a_arxiv-modified-gravity-dark-sector/conformal-gravity-mannheim/test__1011.3495.pdf): all four agree; pages in the parameter notes and in data/modified-gravity-tests/theory_coefficients.yaml (machine-checked).  stances and invokes added."
+  - "0.2 (session 3): no value and no code changed.  The three constants and the gas scale length, typed from memory in 0.1, were checked against the paper itself, now on this machine (arXiv:1011.3495v4, ~/Uploads/02a_arxiv-modified-gravity-dark-sector/conformal-gravity-mannheim/test__1011.3495.pdf): all four agree; pages in the parameter notes and in data/modified-gravity-tests/theory_coefficients.yaml (machine-checked).  stances and invokes added.  New answers from the same paper's Eq. (8), in observables.d/local_tests.yaml: wide binaries (Newtonian), the Sun's linear potential at the planets (2.4e-22 m/s^2), the tide of the global linear potential (5e-32 s^-2).  The summary's 'not implemented' still holds for lensing, cosmology and gravitational waves."
 kind: alternative
 summary: >
   Mannheim's conformal (Weyl) gravity on galactic rotation curves: the fourth-order theory's point source
