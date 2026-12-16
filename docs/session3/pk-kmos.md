@@ -18,7 +18,7 @@ This note records the order of events, what the first run showed, and what is an
 ## What was built
 
 - `evals/galaxies/kmos3d-peak-speed/`: `eval.yaml`, `build.py`, `README.md`, `diagnostics.py` (+ `.out`),
-  `band_split.py` (+ `.out`, post hoc).
+  `band_split.py` and `sensitivity.py` (+ `.out`, both post hoc and labelled so).
 - `data/kmos3d-wisnioski2019/` (the survey catalogue, unmodified, 286 kB, with provenance);
   `data/kmos3d-ubler2017/peak_speed_values.yaml` (15 typed numbers with pages; re-read by the reviewer, 15 of
   15 identical) and `table1_medians.yaml` (two more rows of Table 1, typed after the first run for a cross-check).
@@ -43,7 +43,9 @@ This note records the order of events, what the first run showed, and what is an
    0.03 dex against `derivations/11`.
 4. **The response ½ for the mass error.** It is the right response for baryon-dominated discs and the largest
    among the rows; it gives 0.075 dex where the slope of the observed relation would have given 0.04. With
-   0.04 the constant-scale rows and the status quo would all have been pushed towards TENSION. The choice was
+   0.04 no row passes (status quo 2.99, `mond` 3.62, `fluid4d` 4.05), and with the response of `mond`'s own law
+   (0.40) the constant-scale rows are in TENSION while the halo recipe still passes: `sensitivity.out`, computed
+   after the first run. The order of the rows does not depend on it; the bands do. The choice was
    made before any row answered, but after I had read `derivations/11_output.txt`, and the README says who it
    favours.
 5. **counts: true.** PR-002 used the same survey, but as a registry entry and not as a scored cell. If the
@@ -90,8 +92,8 @@ radius, is within 0.08 dex. (3) Its own distances: the masses (as D_L²) and siz
 computed with a Λ-CDM expansion history, and a model with another history must redo them before it is
 compared. (4) The redshift step: a medium with an epoch-independent response predicts no step beyond what
 the higher accelerations of distant discs give; the data show 0.11 dex more. The model must either predict a
-weakening of the response of that size between z ≈ 0.9 and 2.3 (the 1/(1+z) scale goes in this direction and
-gives 0.004 dex less split than a constant scale: far too little), or say which input is wrong by how much.
+weakening of the response of that size between z ≈ 0.9 and 2.3 (the 1/(1+z) scale goes in this direction, but
+the fork's split, −0.108, equals that of a constant scale to 0.005 dex: far too little), or say which input is wrong by how much.
 
 ## Next, and data that would help
 

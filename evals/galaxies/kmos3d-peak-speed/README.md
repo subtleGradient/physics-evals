@@ -199,6 +199,24 @@ the constant scales last) rests on differences of 0.04 to 0.08 dex in the mean, 
 cover (the thickness assumption alone is 0.035 dex). The scored order must not be quoted as evidence for a
 scale that follows the expansion.
 
+**How much the bands rest on one choice** ([sensitivity.out](sensitivity.out), written after the first run;
+the eval is not changed by it). The mass term is three fifths of the error, and its size is the response with
+which 0.15 dex of mass is moved to the speed. The order of the rows is the same under every choice; the bands
+are not.
+
+| mass term | choice | `status-quo` | `quantized-inertia` | `mond` | `fluid4d` | fork | `newton` |
+|---|---|---|---|---|---|---|---|
+| 0.075 dex | as scored: Newtonian response ½ | 1.43 PASS | 1.33 PASS | 1.69 PASS | 1.88 PASS | 2.38 TENSION | 4.32 FAIL |
+| 0.060 dex | response 0.40: what the law of `mond` itself gives at the median acceleration of these discs (0.35 to 0.41 over the sample) | 1.93 PASS | 1.76 PASS | 2.30 TENSION | 2.56 TENSION | 3.26 TENSION | 5.90 FAIL |
+| 0.040 dex | response 1/3.75, the slope of the local relation (the convention of `sparc-btfr`) | 2.99 TENSION | 2.63 TENSION | 3.62 TENSION | 4.05 FAIL | 5.16 FAIL | 9.34 FAIL |
+| 0.100 dex | response ½ with 0.20 dex (the paper's figure for gas) | 0.92 PASS | 0.88 PASS | 1.08 PASS | 1.19 PASS | 1.51 PASS | 2.74 TENSION |
+
+So the PASS of the constant-scale rows is a PASS only because they are granted the Newtonian response, which
+is larger than their own (this was said before the run, under "Who is favoured"); with their own response
+they are in TENSION while the halo recipe and the H(z) row still pass. With the paper's remark that 0.15 dex
+is likely too small taken at face value, everything but Newton and the plateau law passes. The honest summary
+of the bands is: Newton and the plateau law fail under every choice; nothing else is decided by the band.
+
 **The thing every row gets wrong.** By the reading rule fixed above, a band split beyond three standard
 errors is not rescued by a common mode. Every row that uses the size has one, of the same size: the discs at
 z > 1.8 are 0.11 to 0.13 dex slower, relative to the prediction, than the discs at z < 1.2 (5 to 6 standard

@@ -1,0 +1,18 @@
+chi2/dof and band of galaxies/kmos3d-peak-speed under four sizes of the mass term (dex in speed): 0.075, 0.060, 0.040, 0.100
+
+| row | as scored: response 1/2 | response 0.40 (the law of mond at the median acceleration) | response 1/3.75, the slope of the local relation (the convention of sparc-btfr) | response 1/2 and 0.20 dex (the paper's figure for gas) |
+|---|---|---|---|---|
+| quantized-inertia | 1.33 PASS | 1.76 PASS | 2.63 TENSION | 0.88 PASS |
+| superfluid-dark-matter | 1.38 PASS | 1.84 PASS | 2.78 TENSION | 0.90 PASS |
+| verlinde-emergent | 1.41 PASS | 1.89 PASS | 2.86 TENSION | 0.92 PASS |
+| lambda-cdm | 1.43 PASS | 1.93 PASS | 2.99 TENSION | 0.92 PASS |
+| status-quo | 1.43 PASS | 1.93 PASS | 2.99 TENSION | 0.92 PASS |
+| aest | 1.69 PASS | 2.30 TENSION | 3.62 TENSION | 1.08 PASS |
+| mond | 1.69 PASS | 2.30 TENSION | 3.62 TENSION | 1.08 PASS |
+| teves | 1.69 PASS | 2.30 TENSION | 3.62 TENSION | 1.08 PASS |
+| fluid4d | 1.88 PASS | 2.56 TENSION | 4.05 FAIL | 1.19 PASS |
+| mog-stvg | 2.25 TENSION | 3.07 TENSION | 4.83 FAIL | 1.43 PASS |
+| asymmetric-tensor-fork | 2.38 TENSION | 3.26 TENSION | 5.16 FAIL | 1.51 PASS |
+| asymmetric-tensor-fork-plus-gr | 2.38 TENSION | 3.26 TENSION | 5.16 FAIL | 1.51 PASS |
+| newton | 4.32 FAIL | 5.90 FAIL | 9.34 FAIL | 2.74 TENSION |
+| asymmetric-tensor | 8.75 FAIL | 11.99 FAIL | 19.09 FAIL | 5.55 FAIL |
