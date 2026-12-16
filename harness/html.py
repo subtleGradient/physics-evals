@@ -62,7 +62,6 @@ STANCES = [("faster_than_light_signals", "faster-than-light signals"), ("spaceti
 KNOWN_ANSWER = ("selected",)
 # Shown on a cell with the same mark: the answer was changed after its score had been seen.
 MARKED = ("selected", "changed-after-data")
-PARTY_MINIMUM = 3                                                   # own firm passes needed to be a candidate for 'easiest to explain'
 BORING_MINIMUM = 5                                                  # counted answers needed to be a candidate for 'most boring'
 
 
@@ -137,6 +136,11 @@ def _own_words(cell):
     """The reason a theory gives for declining, in its own words; '' if it gives none (or only the harness's stock phrase)."""
     reason = " ".join(str((cell or {}).get("reason") or "").split())
     return "" if reason in STOCK_REASONS else reason
+
+
+def _is_theory(row):
+    """A row that is a theory: not a fixture (a calibration) and not an engineering code (what one can already compute)."""
+    return _kind(row) not in ("fixture", "engineering")
 
 
 def sector_of(pack):
@@ -296,18 +300,48 @@ def ordered_theories(board, tally=None):
     def key(row):
         name = row["theory"]
         own = -elegance(row, tally, reference)
-        if name == reference:
+        block = block_of(row, reference)
+        if block == 0:
             return (0, 0.0, 0.0, "")
-        if _kind(row) == "status-quo-part":
-            return (1, 0.0, own, name)
-        if _kind(row) == "fixture":
-            return (5, 0.0 if name == "_patchwork" else 1.0, -_breadth(row), name)
-        added = adds(row, reference) or 0.0
-        if added > 0 and not row.get("built_here"):
-            return (2, -added, own, name)
-        return (4 if row.get("built_here") else 3, 0.0, own, name)
+        if block == 6:
+            return (6, 0.0 if name == "_patchwork" else 1.0, -_breadth(row), name)
+        return (block, -(adds(row, reference) or 0.0) if block == 2 else 0.0, own, name)
 
     return sorted(rows, key=key)
+
+
+# The blocks of the tables, in order, with the line printed above each.
+BLOCKS = {1: "The status quo and its parts. Each part alone is a carve-out of the status quo&#39;s code.",
+          2: "Theories from the literature with a firm pass of their own that the status quo lacks",
+          3: "The other theories from the literature (and one collaborator&#39;s manuscripts, asymmetric-tensor), by firm passes of their own code on answers not identical to the status quo&#39;s",
+          4: "Built in this repository. Read these against the fixtures below, _patchwork first.",
+          5: "Off-the-shelf codes run as they ship: what you can already compute, not a theory",
+          6: "Fixtures: calibrations, not theories"}
+
+
+def block_of(row, reference):
+    """Which block of the tables a row stands in: 0 the status quo, 1 its parts, 2 theories from the literature with a firm pass of
+    their own that the status quo lacks, 3 the other theories from the literature, 4 rows built here, 5 engineering codes, 6 fixtures."""
+    if row["theory"] == reference:
+        return 0
+    kind = _kind(row)
+    if kind == "status-quo-part":
+        return 1
+    if kind == "fixture":
+        return 6
+    if kind == "engineering":
+        return 5
+    if row.get("built_here"):
+        return 4
+    return 2 if (adds(row, reference) or 0.0) > 0 else 3
+
+
+def _block_row(row, previous, reference, columns):
+    """The line above the first row of a block of the tables, or ''."""
+    block = max(1, block_of(row, reference))
+    if previous is not None and max(1, block_of(previous, reference)) == block:
+        return ""
+    return f'<tr class="blk"><th class="name" colspan="{columns}">{BLOCKS[block]}</th></tr>\n'
 
 
 def classify(cell):
@@ -359,9 +393,9 @@ def _passes(firm, selected):
 
 def frontier(rows, value, reference=None, with_reference=True):
     """The theories that no other theory beats on both axes: a description no longer, and more passes.  The parts of the
-    status quo are candidates like any row; fixtures are not; a row that passes nothing is not on it."""
+    status quo are candidates like any row; fixtures and engineering codes are not; a row that passes nothing is not on it."""
     best, chosen = 0.0, []
-    candidates = [row for row in rows if _kind(row) != "fixture" and (with_reference or row["theory"] != reference)]
+    candidates = [row for row in rows if _is_theory(row) and (with_reference or row["theory"] != reference)]
     for row in sorted(candidates, key=lambda row: (_length(row), -(value(row) or 0.0), row["theory"])):
         if (value(row) or 0.0) > best:
             best = value(row) or 0.0
@@ -545,6 +579,8 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
                           f'<path d="M{x - 6:.1f} {y:.1f} H{x + 6:.1f} M{x:.1f} {y - 6:.1f} V{y + 6:.1f}" stroke="#111" stroke-width="1.2"/>')
         elif kind == "fixture":
             shapes.append(f'<path d="M{x:.1f} {y - 6:.1f} L{x + 6:.1f} {y:.1f} L{x:.1f} {y + 6:.1f} L{x - 6:.1f} {y:.1f} Z" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
+        elif kind == "engineering":                                 # an off-the-shelf code: a reference mark, not a theory
+            shapes.append(f'<rect x="{x - 4.5:.1f}" y="{y - 4.5:.1f}" width="9" height="9" fill="#fff" stroke="{colour}" stroke-width="1.6"/>')
         elif kind == "status-quo-part" or name == reference:
             # Hollow: the status quo and its parts are counted in full on the left, and are the baseline on the right.
             if name in on_edge:
@@ -687,8 +723,8 @@ def economy_table(board, rows, tally, edge=()):
             head.append(f'<th data-sort="num" class="erh" title="measurements first decided in the age of {_esc(what)} ({years}): firm passes out of the counted evals of that age; colour is that share">{key}<br><span>{years}</span></th>')
     head += ['<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
-             '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better (of which unqualified) · the same · worse">differs: better<br>(unqualified)·same·worse</th>']
-    body = []
+             '<th data-sort="num" title="where the answer differs from the status quo&#39;s: the strict verdict is better (in brackets: of which with no caveat on either answer, such as approximate, fitted to the same data, or selected) · the same · worse">differs: better<br>(no caveat)·same·worse</th>']
+    body, previous = [], None
     for row in rows:
         name, kind = row["theory"], _kind(row)
         versus = row.get("versus_reference") or {}
@@ -732,7 +768,8 @@ def economy_table(board, rows, tally, edge=()):
             cells.append(f'<td data-v="{_int(versus.get("identical"))}">{_int(versus.get("identical"))}</td>')
             better, same, worse = (_int(versus.get(key)) for key in ("better", "same", "worse"))
             cells.append(f'<td data-v="{better - worse}"><span class="bt">{better}</span><span class="of"> ({_int(versus.get("better_unqualified"))})</span> · {same} · <span class="ws">{worse}</span></td>')
-        body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
+        body.append(_block_row(row, previous, reference, len(head)) + f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
+        previous = row
     return ('<table class="summary sortable" id="summary"><thead><tr class="grp">' + "".join(group) + "</tr><tr>" + "".join(head) + "</tr></thead>\n<tbody>\n"
             + "\n".join(body) + "\n</tbody></table>")
 
@@ -785,8 +822,8 @@ def pack_table(board, rows, tally):
     reference = board.get("reference")
     sectors = board.get("sectors") or sorted({sector_of(pack) for pack in counted})
     group = ['<th class="name"></th>', f'<th colspan="3">over the {len(sectors)} sectors that have counted packs</th>']
-    own_part = ("the part of it that is the row&#39;s own: from answers by its own code that are not identical to the status quo&#39;s, not borrowed and not declared "
-                "as another row&#39;s physics. The status quo&#39;s answers are all its own")
+    own_part = ("the part of it that is the row&#39;s own: from answers by its own code that pass or are only in tension and are not identical to the status quo&#39;s, "
+                "not borrowed and not declared as another row&#39;s physics. For the status quo and its parts: from their passing answers")
     group += [f'<th colspan="{len(members)}" class="sec">{_esc(sector)}</th>' for sector, members in grouped]
     head = ['<th class="name" data-sort="text">theory</th>',
             '<th data-sort="num" title="the headline closeness: the closeness of each sector (its packs pooled, an unanswered eval counting as zero), then the mean over the sectors, so that each area of physics has one vote however many packs it has">closeness, mean<br>over sectors</th>',
@@ -796,7 +833,7 @@ def pack_table(board, rows, tally):
         preview = pack not in counted
         head.append(f'<th data-sort="num" class="pkh{" pv" if preview else ""}"{" title=&quot;a preview: no eval of this pack is counted yet&quot;" if preview else ""}>{_esc(pack)} '
                     f'<a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a>{"<br><span>preview</span>" if preview else ""}</th>')
-    body = []
+    body, previous = [], None
     for row in rows:
         name, kind = row["theory"], _kind(row)
         mine = tally.get(name, {})
@@ -819,7 +856,8 @@ def pack_table(board, rows, tally):
             len({sector_of(pack) for pack in counted if ((row.get("packs") or {}).get(pack) or {}).get("answered")})
         cells.append(f'<td data-v="{scope}" class="{"all" if scope == len(sectors) else "some"}">{scope}<span class="of">/{len(sectors)}</span></td>')
         cells += [_pack_cell(pack, (row.get("packs") or {}).get(pack), (mine.get("packs") or {}).get(pack), pack not in counted) for pack in packs]
-        body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
+        body.append(_block_row(row, previous, reference, len(head)) + f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
+        previous = row
     return ('<table class="summary sortable" id="packs"><thead><tr class="grp">' + "".join(group) + "</tr><tr>" + "".join(head) + "</tr></thead>\n<tbody>\n"
             + "\n".join(body) + "\n</tbody></table>")
 
@@ -891,7 +929,7 @@ def badges(board, rows, tally):
     in, because otherwise it ranks who has been asked; and when a row built here wins an unflattering one, the first row that
     was not built here is named next to it."""
     reference = board.get("reference")
-    real = [row for row in rows if _kind(row) != "fixture"]
+    real = [row for row in rows if _is_theory(row)]
     rivals = [row for row in real if row["theory"] != reference and _kind(row) != "status-quo-part"]
     unsaid = {"stances": sum(1 for row in real if not row.get("stances")), "invokes": sum(1 for row in real if _num(row.get("unseen_share")) is None)}
     waiting = {"stances": "stated their stances", "invokes": "said what they invoke"}
@@ -973,9 +1011,9 @@ def badges(board, rows, tally):
               lambda row: f"{versus(row, 'answers') - versus(row, 'identical')} of {versus(row, 'answers')} answers differ; {versus(row, 'worse')} of them get a worse verdict, {versus(row, 'better')} a better one",
               praise=True),
         award("Easiest to explain at a cocktail party",
-              f"The shortest description length among theories at least {PARTY_MINIMUM} high on the Elegance chart (firm passes by own code, answers identical to the status quo&#39;s left out).",
-              [row for row in real if elegance(row, tally, reference) >= PARTY_MINIMUM], lambda row: -_length(row),
-              lambda row: f"{_kbit(_length(row))} kbit, {elegance(row, tally, reference):.0f} such passes", praise=True),
+              "The shortest description length among theories with at least one firm pass of their own that the status quo lacks (one or more high on the chart “Beyond the status quo”).",
+              [row for row in rivals if (adds(row, reference) or 0.0) >= 1], lambda row: -_length(row),
+              lambda row: f"{_kbit(_length(row))} kbit, {adds(row, reference):.0f} firm pass{'' if adds(row, reference) == 1 else 'es'} the status quo lacks", praise=True),
         award("Hardest to explain at a cocktail party",
               "The longest description length of any theory (fixtures are not theories).",
               real, lambda row: _length(row), lambda row: f"{_kbit(_length(row))} kbit, {own(row)} firm passes by its own code"),
@@ -1131,7 +1169,10 @@ CSS = """
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
 .pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
-ul.findings,ul.gloss{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0;font-size:13px;color:#222}
+ul.findings,ul.gloss{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0 4px;font-size:13px;color:#222;break-inside:avoid}
+ul.gloss.cols{max-width:1560px;column-width:480px;column-gap:34px}
+p.lede{max-width:1180px;font-size:14.5px;background:#f4f4f1;border-left:5px solid #111;padding:8px 12px}
+.eqb{background:#33415c;color:#fff;padding:0 4px;font-size:11px;border-radius:2px}
 h2{font-size:18px;margin:30px 0 6px;border-top:2px solid #111;padding-top:10px}
 h2 small{font-weight:400;font-size:13px;color:#555;margin-left:8px}
 p{margin:6px 0;max-width:1180px}
@@ -1205,6 +1246,7 @@ table.summary td.gone{display:none}
 table.summary td.bw{box-shadow:inset 0 0 0 100px #ffffffa6;color:#333 !important}
 table.summary td b.eq{background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px;font-weight:700}
 table.summary tr.k-status-quo th.name{background:#ddd}
+table.summary tr.blk th.name{background:#fff;color:#444;font-weight:400;font-style:italic;font-size:12px;padding:9px 6px 2px;border-right:0;border-bottom:1px solid #999;position:static;text-align:left}
 table.summary tr.k-fixture th.name{font-style:italic;color:#555}
 table.summary thead th.dif{background:#3b4a68}
 table.summary td.dif{background:#e6ebf3}
@@ -1284,7 +1326,8 @@ JS = """
       if(!th.getAttribute('data-sort'))return;
       th.title=(th.title?th.title+' — ':'')+'click to sort';
       th.addEventListener('click',function(){
-        var body=summary.tBodies[0],rows=Array.prototype.slice.call(body.rows),text=th.getAttribute('data-sort')==='text';
+        var body=summary.tBodies[0],all=Array.prototype.slice.call(body.rows),text=th.getAttribute('data-sort')==='text';
+        var rows=all.filter(function(row){if(row.className==='blk'){row.style.display='none';return false;}return true;});
         var down=th.getAttribute('data-dir')!=='down';
         Array.prototype.forEach.call(heads,function(other){other.removeAttribute('data-dir');});
         th.setAttribute('data-dir',down?'down':'up');
@@ -1357,7 +1400,7 @@ def render(board):
     svg_own, edge_own, named_own = chart(board, rows, tally, "own", float(math.ceil(counted_evals / step) * step), step,
                                          f"firm passes by own code, identical answers left out (of {counted_evals} counted evals)")
     by_name = {row["theory"]: row for row in rows}
-    others = [row for row in rows if row["theory"] != reference and _kind(row) not in ("fixture", "status-quo-part")]
+    others = [row for row in rows if row["theory"] != reference and _is_theory(row) and _kind(row) != "status-quo-part"]
     listed = sorted((by_name[name] for name in named_own if by_name[name] in others and tally.get(name, {}).get("own_firm", 0) > 0),
                     key=lambda row: (-tally[row["theory"]]["own_firm"], row["theory"]))
     twins = "; ".join(f'{_esc(row["theory"])} {tally[row["theory"]]["own_firm"]}, of which {tally[row["theory"]]["own_twin"]} identical to the status quo&#39;s'
@@ -1367,6 +1410,19 @@ def render(board):
     finding = (f"No theory other than the status quo and its parts has more than {highest:.0f} firm pass{'' if highest == 1 else 'es'} by its own code "
                f"on answers that are not the status quo&#39;s ({_esc(', '.join(holders[:4]))}{' and others' if len(holders) > 4 else ''})." if highest > 0 else
                "No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.")
+    # How many of the leaders' passes are on evals that the status quo passes too: a different answer, not a better one.
+    cells = board.get("cells") or {}
+    also = []
+    for name in holders[:4]:
+        mine_new = [entry["id"] for entry in evals if entry.get("counts", True) and _firm(cells.get(f"{name}::{entry['id']}"))
+                    and _own(cells[f"{name}::{entry['id']}"]) and not _known(cells[f"{name}::{entry['id']}"])
+                    and cells[f"{name}::{entry['id']}"].get("versus_reference") != "identical"]
+        shared = sum(1 for eval_id in mine_new if _firm(cells.get(f"{reference}::{eval_id}")))
+        if mine_new:
+            also.append(f"{_esc(name)}: {shared} of {len(mine_new)}")
+    if also:
+        finding += (" How many of those are on evals that the status quo also passes firmly, with an answer that differs from its own and gets the same verdict: "
+                    + "; ".join(also) + ". The chart on the right counts only passes the status quo lacks.")
     most = max([adds(row, reference) or 0.0 for row in rows] + [3.0])
     step_adds = 1 if most <= 12 else 5
     svg_adds, edge_adds, _ = chart(board, rows, tally, "adds", float(math.ceil((most + 1) / step_adds) * step_adds), step_adds,
@@ -1374,8 +1430,13 @@ def render(board):
     packs = counted_packs(board)
     previews = [pack for pack in all_packs(board) if pack not in packs]
     sectors = board.get("sectors") or sorted({sector_of(pack) for pack in packs})
-    real = [row for row in rows if _kind(row) != "fixture"]
+    real = [row for row in rows if _is_theory(row)]
+    codes = [row for row in rows if _kind(row) == "engineering"]
     kinds = [kind for kind in KIND_ORDER if any(_kind(row) == kind for row in rows)]
+    kind_text = {"status-quo": "the status quo", "status-quo-part": "its parts, each alone", "alternative": "alternatives from the literature",
+                 "historical": "historical theories", "engineering": "engineering codes, run as they ship", "fixture": "fixtures",
+                 "continuum": "<i>continuum</i>, theories that treat space or matter as a medium, which this repository was built to test"}
+    kind_words = "; ".join(kind_text[kind] for kind in KIND_ORDER if kind in kinds and kind != "fixture")
     kind_legend = "".join(f'<span><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{kind}</span>' for kind in kinds)
     verdict_legend = "".join(f'<span title="{_esc(explanation)}"><span class="sw {css}">{"97" if css == "p" else "81?" if css == "m" else "–" if css == "o" else "err" if css == "e" else "64"}</span>{_esc(word)}</span>'
                              for css, word, explanation in VERDICTS)
@@ -1383,6 +1444,7 @@ def render(board):
         sum(1 for row in real if all(((row.get("packs") or {}).get(pack) or {}).get("answered") for pack in packs))
     mine = tally.get(reference, {})
     quo = (f" The status quo has {_passes(mine.get('firm', 0), mine.get('selected', 0))}." if reference in tally else "")
+    example = _passes(mine.get("firm", 0), mine.get("selected", 0)) if mine.get("selected") else "28 (+20 selected)"
     eras_present = [item for item in ERAS if item[0] in (board.get("eras") or [])]
     era_legend = "".join(f'<span>{_era_tag(key)}{key}, {years}: {_esc(what)}</span>' for key, _, years, what in eras_present)
     era_words = "; ".join(f"<i>{key}</i> ({years}: {_esc(what)})" for key, _, years, what in (eras_present or ERAS))
@@ -1399,10 +1461,14 @@ def render(board):
 <div class="pin">
 <h1>physics-evals: the board</h1>
 <p class="meta">Run of {_esc(board.get("generated", "?"))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
-{len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals, {counted} of them counted, in {len(packs)} packs{f" (and {len(previews)} packs that are previews)" if previews else ""} ·
+{len(real)} theories{f", {len(codes)} engineering codes" if codes else ""} and {len(rows) - len(real) - len(codes)} fixtures · {len(evals)} evals, {counted} of them counted, in {len(packs)} packs{f" (and {len(previews)} packs that are previews)" if previews else ""} ·
 generated by <code>./pe report</code>; this file fetches nothing.</p>
-<p>Every theory is asked the same questions through the same interface and never sees the answers. The words used on this page:</p>
-<ul class="gloss">
+<p class="lede"><b>In one minute.</b> Every theory is asked the same questions through the same interface and never sees the answers; each answer is then checked against the measurement.
+Read in this order: the sentences under <a href="#h-findings">What this run shows</a>; the chart <a href="#h-charts">Elegance</a> (what a theory passes by itself against what it takes to write it down); the <a href="#h-economy">first table</a>, one row per theory.
+Three things are easy to miss. A pale cell marked <b class="eqb">=</b> repeats the status quo's answer and is no result of the row that holds it. A number in brackets, as in “{example}”, counts passes on questions whose author already knew the answer: shown, never counted.
+A dark hatched cell means the theory gives no answer there, and it scores zero.</p>
+<p>The words used on this page:</p>
+<ul class="gloss cols">
 <li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …) and the packs in <b>sectors</b>, the areas of physics ({_esc(", ".join(sectors))}). An eval is <b>counted</b> unless its data are already counted by another eval, its errors are not yet to be trusted, or its pack is still a preview; the others are <b>shown, not counted</b> (dimmed), and their tally is printed apart.</li>
 <li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. Read this number first. It is printed as <b>N (+S selected)</b>: S are passes on evals whose author knew that answer when adding the eval, and they are kept out of N, out of the charts and out of the order of the rows.{quo}</li>
 <li><b>Own code</b>: an answer counts as a theory's own when the code that produced it is the theory's, not borrowed from another row (and, for a row built in this repository, not identical to a published theory's answer). A part of the status quo is a carve-out of the status quo's code and owns its answers. Own code is not yet an own result: a theory that types the status quo's formula again passes by its own code with the status quo's answer. Such passes are printed in brackets, “14 (12 = status quo)”, and are left out of the Elegance chart and of the order of the rows.</li>
@@ -1413,21 +1479,25 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 <li><b>Era</b>: the age of the physics a measurement first decided, not the year of the best data: {era_words}.</li>
 <li><b>Unseen share</b>: the part of the cosmic energy budget a theory needs and nobody has observed directly (dark matter, dark energy, a medium), as the theory's own manifest states it. <b>Stance</b>: what a theory says on a question that no eval here decides. Neither is scored.</li>
 <li><b>Fixture</b>: not a theory, a calibration. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them (<i>_halofit</i> and <i>_spline</i> are curve fits used by two galaxy evals).</li>
-<li><b>Kinds</b> (the colours): the status quo; its parts, each alone; published alternatives; historical theories; engineering codes, run as they ship; and <i>continuum</i>, theories that treat space or matter as a medium, which this repository was built to test. Rows marked <i>built here</i> were constructed in this repository.</li>
+<li><b>Kinds</b> (the colours): {kind_words}. Rows marked <i>built here</i> were constructed in this repository; every other row is a theory from the literature, except <i>asymmetric-tensor</i>, which is one collaborator's manuscripts.</li>
 </ul>
 <p class="meta">In full: <a href="docs/SCORING.md">docs/SCORING.md</a>. The same numbers as text: <a href="scoreboard/SCOREBOARD.md">scoreboard/SCOREBOARD.md</a>.</p>
 
 {findings(counted)}
 <h2 id="h-charts">Elegance: what a theory passes with its own code against what it takes to describe it</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are reference marks, not on the frontier</span>
-<span style="color:#2b6a3a">╌╌ frontier, through the theories (the parts of the status quo included)</span></div>
-<p>Across, in both charts and for every row: the description length, which charges borrowed code in full, so a theory that
-incorporates another theory mostly as it is moves to the <b>right</b>. A faint line running left from a point ends where the theory would stand if borrowed code were free: its length is the charge for borrowing.
-Up, on the left: firm passes by the theory's own code on answers that are <b>not identical to the status quo's</b>. Borrowed answers lift nothing, and neither does typing the status quo's formula again:
-those passes are the faint dotted whisker above the point, shown and not counted. The <b>status quo and its parts</b> are the exception, drawn as hollow circles: their answers are the status quo's by definition, so they are counted in full
-(a part is a carve-out of the status quo's code), and their whisker is the passes on evals whose author knew the answer (selected).
-So the bottom right holds the rows that import much and add little; up and to the left would be a short theory that passes much by itself.
-Only the status quo, its parts, the fixtures, the frontier and the rows above the floor are named; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey wherever they fall. Hover over any point for its name and numbers.</p>
+<span style="color:#2b6a3a">╌╌ frontier: the theories that no other theory beats on both axes (a description no longer, and more passes)</span></div>
+<ul class="gloss">
+<li><b>Across, in both charts:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.
+A faint line running left from a point ends where the theory would stand if borrowed code were free: its length is the charge for borrowing.</li>
+<li><b>Up, on the left:</b> firm passes by the theory's own code on answers that are <b>not identical to the status quo's</b>. Borrowed answers lift nothing, and neither does typing the status quo's formula again:
+those passes are the faint dotted whisker above the point, shown and not counted. <b>Up, on the right:</b> only the firm passes that the status quo does not have.</li>
+<li><b>Hollow circles</b> are the status quo and its parts. Their answers are the status quo's by definition, so on the left they are counted in full (a part is a carve-out of the status quo's code);
+their whisker is the passes on evals whose author knew the answer (selected).</li>
+<li><b>Where to look:</b> up and to the left would be a short theory that passes much by itself; the bottom right holds the rows that import much and add little.</li>
+<li><b>Names:</b> only the status quo, its parts, the fixtures, the frontier and the rows above the floor are named; the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork) are named in grey wherever they fall.
+Hover over any point for its name and numbers.</li>
+</ul>
 <div class="panels">
 <figure><h3>Elegance</h3>{svg_own}<figcaption>Firm passes by the row's own code, answers identical to the status quo's left out, against description length.
 <b>{finding}</b> Frontier (no theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.
@@ -1436,15 +1506,15 @@ Only the status quo, its parts, the fixtures, the frontier and the rows above th
 not borrowed, not fitted to the same data, not on an eval added because the answer was known. The status quo is the baseline, at zero.
 Frontier: {_esc(", ".join(edge_adds)) or "nobody"}.</figcaption></figure>
 </div>
-<p class="meta">A theory is on a frontier when no other theory has both a description no longer and more passes.{patchwork}</p>
+<p class="meta">{patchwork.strip()}</p>
 
 <h2 id="h-badges">Badges <small>light-hearted; each is a sort of the table below by the rule printed under it, and none is a result</small></h2>
 <p class="meta">{BADGE_RULES}</p>
 {badges_box(board, rows, tally)}
 
 <h2 id="h-economy">One row per theory: what its own code passes, what it costs to describe, what it invokes</h2>
-<p>Order: the status quo; its parts; the theories with a firm pass of their own that the status quo lacks; the other theories from the literature (and one collaborator's manuscripts, <i>asymmetric-tensor</i>)
-by the firm passes of their own code on answers that are not identical to the status quo's, ties by name; then the rows built in this repository, next to the fixtures they are to be read against.
+<p>The rows stand in blocks, each under a line that names it; inside a block the order is by the firm passes of a row's own code on answers that are not identical to the status quo's, ties by name.
+The rows built in this repository come after every theory from the literature, next to the fixtures they are to be read against.
 In the first column “14 (12 = status quo)” reads: 14 firm passes by its own code, 12 of them on answers identical to the status quo's. <span style="color:#2b6a3a;font-weight:700">◆ frontier</span> marks the rows on the frontier of the Elegance chart. Firm passes are printed as <b>N (+S selected)</b>.
 The blue-grey column counts only what a row adds to the status quo. In the era cells the number is the firm passes out of the counted evals of that age and the colour is that share;
 a paler cell with <b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b> holds only answers identical to the status quo's or borrowed. “–” means the board has no number for that row (hover for why). Click a heading to sort.</p>

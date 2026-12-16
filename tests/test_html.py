@@ -233,6 +233,35 @@ class PageWithDistinct(unittest.TestCase):
         names = [row["theory"] for row in html.ordered_theories(built)]
         self.assertLess(names.index("told-more-knows-less"), names.index("lean-rival"))
 
+    def test_engineering_codes_stand_in_their_own_block(self):
+        # Off-the-shelf codes: below the rows built here, above the fixtures, under a line that says what they are; never on a
+        # frontier and never a candidate for a badge.
+        board = board_with_distinct()
+        board["theories"].append(theory("lib-orbits", "engineering", 0.5, 0.0, {"atomic": pack(0.0, 0, 0, 1), "gravity": pack(1.0, 1, 1, 1)},
+                                        answers=1, distinct_firm_pass=1, own_code_firm_pass=1))
+        board["theories"][-1].update(description_bits=100.0)
+        board["cells"]["lib-orbits::gravity/mercury"] = cell("PASS", 1.0, versus_reference="better", own_code=True)
+        tally = html.tallies(board)
+        rows = html.ordered_theories(board, tally)
+        names = [row["theory"] for row in rows]
+        self.assertEqual(names[-4:], ["lib-orbits", "_patchwork", "_oracle", "_noise"])
+        self.assertNotIn("lib-orbits", [row["theory"] for row in html.frontier(rows, lambda row: html.elegance(row, tally, "status-quo"), "status-quo")])
+        page = html.render(board)
+        summary = table(page, "summary")
+        self.assertLess(summary.index("Off-the-shelf codes run as they ship: what you can already compute, not a theory"), summary.index("</span>lib-orbits<"))
+        self.assertLess(summary.index("</span>lib-orbits<"), summary.index("Fixtures: calibrations, not theories"))
+        self.assertIn("4 theories, 1 engineering codes and 3 fixtures", page)
+        for title, who, rule in html.badges(board, rows, tally):
+            self.assertNotIn("lib-orbits", who + rule)
+
+    def test_blocks_are_named(self):
+        lines = [line for line in self.summary.splitlines() if line.startswith('<tr class="blk">')]
+        self.assertEqual(len(lines), 3)                            # the status quo and its parts; the other theories; fixtures
+        self.assertIn("The status quo and its parts", lines[0])
+        self.assertIn("one collaborator&#39;s manuscripts", lines[1])
+        self.assertIn("Fixtures: calibrations, not theories", lines[2])
+        self.assertIn("row.className==='blk'", self.page)          # sorting a table drops the lines of the blocks
+
     def test_selected_passes_are_printed_apart(self):
         # The status quo has two firm passes, one on an eval whose author knew the answer: '1 (+1 selected)', never '2'.
         self.assertEqual((self.tally["status-quo"]["firm"], self.tally["status-quo"]["selected"]), (1, 1))
@@ -410,11 +439,12 @@ class PageWithDistinct(unittest.TestCase):
             self.assertNotIn("Session two", html.findings(77, path))       # no number on the first line: not shown either
 
     def test_words_are_defined_where_first_used(self):
-        gloss = self.page.split('<ul class="gloss">', 1)[1].split("</ul>", 1)[0]
+        gloss = self.page.split('<ul class="gloss cols">', 1)[1].split("</ul>", 1)[0]
         for word in ("Eval", "sectors", "Firm pass", "N (+S selected)", "Own code", "Description length", "Lines shared between sectors",
                      "Imported or retyped share", "Closeness", "Out of scope", "Era", "Unseen share", "Stance", "Fixture", "Kinds"):
             self.assertIn(f"<b>{word}</b>", gloss)
-        self.assertLess(self.page.index('<ul class="gloss">'), self.page.index("<svg"))
+        self.assertLess(self.page.index('<ul class="gloss cols">'), self.page.index("<svg"))
+        self.assertLess(self.page.index("In one minute."), self.page.index('<ul class="gloss cols">'))
 
 
 if __name__ == "__main__":

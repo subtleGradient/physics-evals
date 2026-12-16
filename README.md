@@ -49,24 +49,28 @@ The pictures are screenshots of [index.html](index.html), a single self-containe
   hand after the run ([scoreboard/FINDINGS.md](scoreboard/FINDINGS.md)).
 - **Two charts.** Across, in both: the *description length* of a theory, the compressed size of the code that runs, its own
   plus every file it borrows from another theory in full, plus its parameters. Up, on the left (*Elegance*): the firm
-  passes by the theory's own code. Up, on the right (*Beyond the status quo*): the own firm passes that the status quo
-  lacks. One rule for every row, the status quo included: a theory that incorporates another mostly as it is pays for all
-  of the borrowed code and is credited with none of the borrowed answers, so it lands at the bottom right, next to the
-  fixture `_patchwork`, which does exactly that with no idea behind it. The frontier runs through the real theories; the
-  parts of the status quo are hollow (carve-outs of its code) and the fixtures are reference marks.
+  passes by the theory's own code on answers that are not identical to the status quo's (typing the status quo's formula
+  again is a theory's own code and not its own result; those passes are a faint whisker above the point). Up, on the right
+  (*Beyond the status quo*): the own firm passes that the status quo lacks. A theory that incorporates another mostly as
+  it is pays for all of the borrowed code and is credited with none of the borrowed answers, so it lands at the bottom
+  right, next to the fixture `_patchwork`, which does exactly that with no idea behind it. The status quo and its parts
+  are hollow and counted in full (their answers are the status quo's by definition); the frontier runs through every
+  theory, the parts included; the fixtures are reference marks.
 - **Firm passes are printed as N (+S selected)** everywhere. S are passes on evals whose author knew that answer when
   adding the eval; they are kept out of N, out of the charts and out of the order of the rows.
-- **Badges**, light-hearted, each a sort of the table by the rule printed under it. When a row built in this repository
-  wins one, the first row that was not built here is printed next to it.
+- **Badges**, light-hearted, each a sort of the table by the rule printed under it. A row built in this repository cannot
+  win one that reads as praise; a badge that sorts on stances or on what a theory invokes is not awarded until every
+  theory has stated them.
 - **One row per theory**, twice. First: firm passes by its own code and in all, the description length with the share that
   is borrowed, the lines shared between sectors and the imported share (a description of the implementation, reported by
   the SDK inside the theory's own process; not a measure of the idea), the unseen share of the cosmic energy budget that
   the theory's manifest invokes, and the firm passes by age of discovery (Newton's, the electric age, Einstein's, the
   nuclear age, the modern). Second: closeness by sector and pack, the headline being the mean over sectors so that each
   area of physics has one vote; each pack cell also carries the tally of the evals that are shown but not counted.
-  Order: the status quo, its parts, the published theories with a firm pass of their own that the status quo lacks, the
-  other published theories by the firm passes of their own code, then the rows built in this repository next to the
-  fixtures they are to be read against.
+  Order: the status quo, its parts, the theories with a firm pass of their own that the status quo lacks, the other
+  theories from the literature by the firm passes of their own code on answers not identical to the status quo's (ties
+  by name), then the rows built in this repository next to the fixtures they are to be read against. The closeness over
+  sectors is never printed without the part of it that is the row's own.
 - **What each theory says where nothing here decides**: faster-than-light signals, the number of dimensions, entanglement,
   determinism, dark matter, singularities, quantum gravity, in the words of each row's manifest. Not scored.
 - **The full board**, every eval against every theory, coloured by the strict verdict: green is a firm PASS, yellow-green with
