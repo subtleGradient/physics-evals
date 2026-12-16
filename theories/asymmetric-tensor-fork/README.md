@@ -517,7 +517,7 @@ probes; the lead's full run is the reference):
   the solar-system excess, the chronometers, the strong-lensing ratio). They show that the model does not
   contradict those measurements. None is a result of the medium. The 26th is the in-sample distance ladder.
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 43.
+- Out of scope: 44. (26 + 2 marginal + 11 + 1 + 2 + 44 = 86.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.
