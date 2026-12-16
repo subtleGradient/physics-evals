@@ -148,9 +148,9 @@ def badges(rows, reference):
           lambda row: f"posits nothing unseen; {row['counted_PASS']} firm passes, {own(row)} of its own that the status quo lacks{mark(row)}")
     award("most falsified", eligible, lambda row: row.get("FAIL", 0),
           lambda row: f"{row.get('FAIL', 0)} strict failures")
-    award("most imported", [row for row in answered if row.get("complexity")], lambda row: row["complexity"].get("imported_share", 0.0),
-          lambda row: f"{100 * row['complexity'].get('imported_share', 0.0):.0f}% of what it runs is borrowed from other rows")
+    award("most imported", answered, lambda row: (versus(row).get("imported_answers", 0) / max(1, versus(row).get("answers", 0)), versus(row).get("answers", 0)),
+          lambda row: f"{versus(row).get('imported_answers', 0)} of its {versus(row).get('answers', 0)} answers are someone else's")
     cross = [row for row in eligible if (row.get("eras") or {}).get("cross-sector", {}).get("evals")]
-    award("most unified, so far", [row for row in cross if row["eras"]["cross-sector"]["PASS"] > 0], lambda row: row["eras"]["cross-sector"]["PASS"],
-          lambda row: f"{row['eras']['cross-sector']['PASS']} firm passes on the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation")
+    award("most unified, so far", [row for row in cross if row["eras"]["cross-sector"].get("own_PASS", 0) > 0], lambda row: row["eras"]["cross-sector"].get("own_PASS", 0),
+          lambda row: f"{row['eras']['cross-sector'].get('own_PASS', 0)} firm passes of its own on the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation{mark(row)}")
     return awarded

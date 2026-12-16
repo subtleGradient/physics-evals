@@ -168,7 +168,9 @@ def build(record=False):
         except Exception:                                           # a row being edited while the board is built
             described = None
         for eval_id in eval_ids:
-            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
+            # The reference row is never 'selected': every eval on a textbook experiment was added knowing the textbook
+            # answer, and docking the status quo by each author's candour would make its count depend on who wrote the eval.
+            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results and manifest.get("kind") != "status-quo":
                 cell = results[(name, eval_id)]
                 if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
@@ -262,8 +264,12 @@ def build(record=False):
                 borrowed_from[(row["theory"], eval_id)] = reasons
             # Whose answer it is, by the answer and not by who typed the code: identical to the status quo's, a twin of a
             # published row, the status quo's calculation at lower order, or run from borrowed code.
-            if in_count and (reasons or any(flag.startswith("borrows:") for flag in cell.get("flags", []))):
+            taken = bool(reasons) or any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+            if in_count and taken:
                 versus["imported_answers"] += 1
+            if in_count and firm and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
+                crossing = row["eras"]["cross-sector"]
+                crossing["own_PASS"] = crossing.get("own_PASS", 0) + 1
             is_reference = row["theory"] == reference
             if in_count and not reasons:
                 # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
