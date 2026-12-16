@@ -19,6 +19,7 @@ observables:
   atom.rydberg_frequency: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
   atom.lande_g: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
   atom.valence_term_value: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
+  atom.fine_structure_interval: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: the model has no hbar, no charge and no spin"}
   lepton.anomalous_magnetic_moment: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
   qcd.alpha_s_running: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}
   qcd.colour_factors: {status: postulated, module: modules/out_of_scope.py, note: "out of scope: no quantum field, weak interaction, colour or particle spectrum in the postulates"}

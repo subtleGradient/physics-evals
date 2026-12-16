@@ -264,6 +264,18 @@ Sitter temperature and the 2π cancels, leaving a₀ 2π times too large); nothi
 is amplified by an occupation number; the model has no ħ. And it fits worse: χ²/dof 5.15 on the dev
 split at the model's a₀, against 4.74 for the chosen form (5.09 against 4.69 with a₀ fitted). Not adopted.
 
+The natural alternative was also tried, and it fails
+([derivations/12](../derivations/12_isothermal_alternative.py); rule committed before the run, commit
+7c3740a). Since P5 now says the component is collisionless, a referee would ask why it is not in its
+maximum-entropy state: an isothermal halo, ρ_d ∝ exp(−Φ/σ²), with σ² = √(G M_b a₀)/2 (the flat part
+of P6) and one universal central surface density κ a₀/2πG. That would be a physical statement and one
+fitted number in place of a function chosen among four. On the dev split of the SPARC rotation curves
+it gives χ²/dof 17.3 at the best κ (2.0), against 4.74 for P6's function: with κ = 2 the halo is too
+heavy inside (median predicted/observed speed 1.05 at the second measured point) and has not reached
+its asymptotic speed outside (0.84 at the last point). So P6's halo is not an isothermal sphere of its
+own asymptotic dispersion, P6's function stays a choice, and this is one more way in which P6 is not
+derived from P5.
+
 The model's a₀ is 8.94 × 10⁻¹¹ m/s², from the two fitted cosmological numbers and 1/2π. The lensing
 reductions of Mistele et al. put the zero point 14 to 15% higher in speed. It is left as it is.
 
@@ -313,3 +325,4 @@ the status quo's or a published row's answer**). The last number is the one to w
 | (no knob) run with probes; reasons for three more evals; a form without a choice looked at and rejected | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | probes flag the NIST cell `insensitive` (the bound does not depend on the inputs) and the GHZ cell `lookup-like`; both are FAILs. `./pe scan` finds no scored number in the row's files. derivations/10: the thermal form g(1 − e^(−g/a₀)) = g_N fits worse (5.15 against 4.74) and is not a derivation. |
 | (no knob) the Λ tie as a prediction with sizes, rule committed before the run | 117,807 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/11, 114 KMOS3D discs: mean log₁₀(v_obs/v_pred) +0.070 ± 0.012 (z < 1.2) and −0.037 ± 0.017 (z > 1.9) against an allowance of 0.075: not contradicted, marginally (by 0.005 dex). Visible matter alone (+0.164) and a₀ = cH(z)/2π (−0.108) are contradicted. The difference between the bins, 0.107 ± 0.021 dex, is the sharper test and is unexplained for every constant-scale law. Not scored; not a passed test. |
 | refactor: the three modules that only borrow general relativity's code are one (`modules/relativity.py`) | 117,775 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | no cell changes; 32 bits. |
+| (no knob) the natural alternative to the chosen function, an isothermal halo: tried by a rule committed first, and it fails | 117,775 | 6 (3) | 16 | 38 of 89 | 30 (28 / 2 / **0**) | 4 | derivations/12: χ²/dof 17.3 on the SPARC dev split against 4.74. The function of P6 stays a choice (12 bits). |

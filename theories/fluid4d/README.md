@@ -252,7 +252,10 @@ from `results/fluid4d/`; numbers for other rows are from their last results on t
      **the model's dark component is ΛCDM's cold dark matter plus the assertion that it sits where
      P6 says**.
    - *Not derived.* Why a collisionless component settles into the profile of P6 and not into halos
-     of its own shape; there is no time-dependent equation. The heights of the acoustic peaks and
+     of its own shape; there is no time-dependent equation. Its maximum-entropy state, an isothermal
+     halo of the same asymptotic speed with one universal central surface density, was tried by a rule
+     written first and does not describe the rotation curves (χ²/dof 17.3 on the dev split against
+     4.74 for P6's function; [derivations/12](derivations/12_isothermal_alternative.py)). The heights of the acoustic peaks and
      the growth of structure cannot be computed. "Fluid" (P2) describes the medium, not this
      component.
    - *In a cluster the law gives too little.* Around a visible 10¹⁴ solar masses (a round number) it

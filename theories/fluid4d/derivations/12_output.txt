@@ -1,0 +1,19 @@
+dev split of galaxies/sparc-rotation-curves; a0 = 8.939e-11 m/s^2
+P6's function nu at the model's a0:            chi2/dof 4.74   closeness 93.1%
+isothermal halo, kappa =  0.05:                chi2/dof 23.14   closeness 54.9%
+isothermal halo, kappa =  0.10:                chi2/dof 22.53   closeness 55.7%
+isothermal halo, kappa =  0.20:                chi2/dof 21.68   closeness 58.3%
+isothermal halo, kappa =  0.30:                chi2/dof 21.03   closeness 61.6%
+isothermal halo, kappa =  0.50:                chi2/dof 19.94   closeness 67.3%
+isothermal halo, kappa =  0.70:                chi2/dof 19.16   closeness 70.7%
+isothermal halo, kappa =  1.00:                chi2/dof 18.35   closeness 73.2%
+isothermal halo, kappa =  1.40:                chi2/dof 17.68   closeness 75.0%
+isothermal halo, kappa =  2.00:                chi2/dof 17.32   closeness 76.7%
+isothermal halo, kappa =  3.00:                chi2/dof 17.68   closeness 77.9%
+isothermal halo, kappa =  5.00:                chi2/dof 19.36   closeness 78.4%
+isothermal halo, kappa = 10.00:                chi2/dof 24.01   closeness 78.2%
+isothermal halo, kappa = 30.00:                chi2/dof 30.54   closeness 78.2%
+best kappa on this grid: 2.0 with chi2/dof 17.32
+by the rule: WORSE: P6's function stays a choice; the maximum-entropy halo with these two relations does not describe the dev split as well
+
+Added after the run, for the record of why (dev galaxies with 8 points or more, kappa = 2): median predicted/observed speed 1.05 at the second measured point and 0.84 at the last; P6's function: 0.98 and 0.99.
