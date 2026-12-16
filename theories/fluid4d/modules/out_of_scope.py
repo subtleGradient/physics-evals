@@ -20,6 +20,12 @@ REASONS = {
     "out of scope: degenerate electrons hold a white dwarf up; the model has gravity and no quantum matter": [
         "star.white_dwarf_radius",
     ],
+    "out of scope: the model has no electric charge, no electromagnetic field of its own and no quantum of light": [
+        "em.force_law_exponent", "em.light_speed_from_units_ratio", "blackbody.radiation", "cathode_rays.mass_to_charge", "scattering.scattered_wavelength", "magnetism.rotation_field", "photoelectric.stopping_potential_difference", "contact.charge_density", "contact.charge_sign", "photon.compton_edge", "photon.pair_peaks",
+    ],
+    "out of scope: G is a constant of the medium taken from measurement, and this question may not use it": [
+        "gravity.body_mean_density",
+    ],
 }
 
 

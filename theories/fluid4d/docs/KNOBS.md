@@ -184,6 +184,16 @@ does not bend light; that row fails the lensing eval here.
 The model's a₀ is 8.94 × 10⁻¹¹ m/s², from the two fitted cosmological numbers and 1/2π. The lensing
 reductions of Mistele et al. put the zero point 14 to 15% higher in speed. It is left as it is.
 
+### Why cells were added while knobs were being cut
+
+A row that declines a question its postulates answer is shorter and is not more honest. The model's
+equations in the gravity sector are Einstein's, so it answers the Moon test and Kepler's third law;
+its light travels on the one cone, so it answers aberration, the delay of a signal and Fizeau's drag;
+it is local, so it answers the Bell tests and fails. None of these cells is the model's own and each
+is declared as someone else's. They cost 22.3 kbit of description (Bell 14.3, light cone 5.6,
+mechanics 2.4 by difference). The cuts alone took the row from 126.5 to 95.7 kbit; with these
+answers it stands at 118.0.
+
 ## Log of the cuts
 
 Firm passes are given as: all (run from borrowed code / from this directory's code / **of those, not identical to
@@ -211,3 +221,4 @@ manifest's claims say `ftl: forbidden`, `entanglement: denied` (by construction,
 Stating this failure costs 13.6 kbit of borrowed code; leaving the cells dark would have been
 cheaper and would have hidden the model's largest failure.
 | the quantum question: decided (a local classical field theory), Bell and GHZ cells answered with the local bounds | 110,026 | 7 (3) | 16 | 34 of 85 | 26 (24 / 2 / **0**) | 4 | `local-hidden-variables/modules/local_realism.py` borrowed (+13,568 bits): four counted FAILs (Munich 5.7σ, NIST 5.7σ, Innsbruck χ²/dof 47, GHZ χ²/dof 9950), all = `local-hidden-variables`. Delayed choice (shown) from this directory's code: FAIL, = `semiclassical-radiation`. `claims:` block added: ftl forbidden, 3 + 1 dimensions, entanglement denied and refuted, unseen 95% of the energy budget, four untested predictions. |
+| the new packs: electromagnetism (declared out of scope but for what needs only the one cone) and mechanics (the Newtonian limit) | 117,978 | 7 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | not a cut: cells the postulates answer and nobody had asked. `status-quo/modules/history_em.py` and `history_mechanics.py` borrowed; Fizeau's drag written here and declared `same_physics_as: status-quo`. Four more counted firm passes (aberration, Fizeau, Moon test, third law), every one the status quo's, Newton's or special relativity's. Eleven electromagnetic observables declined: no charge, no field, no quantum of light. Cavendish's density declined: G is consumed. Cost: 7,952 bits. |
