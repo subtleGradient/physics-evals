@@ -26,6 +26,9 @@ HALL = ("LEDGER.md: no statement: a many-electron state (the compact phase gives
         "plateau needs the many-body wave function)")
 MOLECULES = ("LEDGER.md: no statement: that the centre of mass of a composite of many excitations diffracts as one flow with "
              "lambda = h/Mv is a theorem about the wave function in configuration space, which a flow in space does not have")
+NEWTON_LIMIT = ("LEDGER.md, late entries: the ledger expected the status quo's PASS, and the cell was borrowed for fifteen minutes; "
+                "it was taken out on review for evenness with the other rows that contain general relativity: the question "
+                "tests Newton's inverse square, which every metric theory contains, and nothing of this model")
 LISTED_WITHOUT_REASON = 'LEDGER.md lists this eval with "No statement." and gives no reason'
 
 # LEDGER.md, table "Electromagnetism, mechanics, thermal, devices"
@@ -70,6 +73,8 @@ REASONS = {
     "charge.net_charge_of_matter": NO_CHARGE,
     "magnetooptic.verdet_constant": NO_CHARGE,
     # mechanics
+    "orbit.distances_from_periods": NEWTON_LIMIT,
+    "gravity.surface_fall_from_orbit": NEWTON_LIMIT,
     "gravity.earth_mean_density": G_CONSUMED,
     "gravity.constant_measured": G_CONSUMED,
     "planet.flattening_from_rotation": NOT_COVERED,

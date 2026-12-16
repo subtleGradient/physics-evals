@@ -312,3 +312,14 @@ The entry above was committed at 21:06 PST (commit bf55103; its heading says 21:
 Six of six as expected. The four passes are on evals that count; they are the status quo's answers and were
 expected at 19:44, before those evals were read. Nine observables remain that neither this ledger nor the README
 covers (the ten named above less Tolman's test).
+
+## Withdrawn on review, 21:20 PST (by the lead)
+
+Kepler's third law and the Moon test, answered at 21:07 by a borrow of the status quo's Newtonian-limit module
+(PASS, identical), are declined again. The reviewer's finding: no other row built on borrowed general relativity
+was given these cells, and the fork was made to decline them an hour earlier; the mechanics pack became a counted
+pack tonight, so the borrow would have shown this row passing Newton's age where string theory shows nothing. One
+rule for every such row: the added gravity tests (graviton mass, short-range law, the solar-system quadrupole, wide
+binaries) are answered by all of them; Kepler and the Moon by none. Fizeau and Sagnac stay: they are the classic
+tests of a medium, and this row is one.
+
