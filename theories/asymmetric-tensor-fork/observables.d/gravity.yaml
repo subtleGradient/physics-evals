@@ -1,10 +1,12 @@
-# Gravity pack (evals/gravity): the static field of one body.  Owner: pk-gravity.  No parameters.
+# Gravity pack (evals/gravity) of the fork: the original's static field of one body, plus frame dragging
+# borrowed from the status quo (see gyro.precession).  No parameters.
 # The metric is the line element ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2 that the Cheat Sheet,
 # Cavitation Mechanics, Nuclear Geometry and the CLE Preprint print; the Cartesian matrix of the Preprint's
 # Section 3.1 and of the Lean library is theories/asymmetric-tensor-isotropic.
 # 'stated: false' marks the observables for which the manuscripts print no number and no formula: those
 # answers are consequences drawn in this repository from the printed metric.
 constants: [c]
+borrows: {status-quo: [modules/gravity.py]}
 observables:
   orbit.perihelion_advance:
     status: derived
@@ -63,10 +65,13 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
       - "parallel transport of a gyroscope axis along its geodesic: not in the manuscripts (assumption of this module)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262
+    borrows: status-quo
     note: >
-      Geodetic case: computed from the printed metric under an assumption the manuscripts do not make.
-      Frame-dragging case: abstains; the Preprint names frame dragging as metric vorticity among its roadmap
-      items and gives no rate.
+      Geodetic case: computed from the printed metric under an assumption the manuscripts do not make
+      (unchanged).  Frame-dragging case, fork: the original abstains (the Preprint names frame dragging as
+      metric vorticity among its roadmap items, L2262, and gives no rate); the fork reads the weak-field
+      symmetric sector as linearized general relativity, as for its gravitational waves, and takes the
+      Lense-Thirring rate from theories/status-quo/modules/gravity.py (borrowed code).
   bh.shadow_diameter:
     status: derived
     stated: false

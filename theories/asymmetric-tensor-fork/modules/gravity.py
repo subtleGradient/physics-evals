@@ -40,7 +40,16 @@ the geodesic and is declared 'postulated'.  Frame dragging is named
 """
 from pe_geodesics import StaticMetric
 from pe_gravity import register
-from pe_theory import Abstain
+from pe_theory import borrow
+
+# FORK.  Everything in this module is the original's except frame dragging, which the original abstains on
+# ("metric vorticity" is named in the Preprint's roadmap, L2262, with no rate).  The fork reads the
+# symmetric sector in the weak field as linearized general relativity - the same reading that gives its
+# gravitational waves their transverse-traceless polarization (modules/lorentz.py) and that the areal line
+# element, Schwarzschild's, supports - and so takes the gravitomagnetic field of a slowly rotating body from
+# it: the Lense-Thirring rate, borrowed as code from theories/status-quo/modules/gravity.py.  A consequence
+# the manuscripts do not print (stated: false in the manifest).
+relativity = borrow("status-quo", "modules/gravity.py", only=[])
 
 
 def alpha_s_squared(gm, c):
@@ -60,9 +69,4 @@ def isotropic_metric(gm, c):
     return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
 
 
-def frame_dragging(inputs, ctx):
-    raise Abstain("the manuscripts name frame dragging as 'metric vorticity' in a list of roadmap items "
-                  "(Preprint Sec. 16.1) and give no rate and no field of a rotating body")
-
-
-register(areal_metric, frame_dragging=frame_dragging)
+register(areal_metric, frame_dragging=relativity.frame_dragging)

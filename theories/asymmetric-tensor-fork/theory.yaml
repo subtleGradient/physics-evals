@@ -9,6 +9,7 @@ summary: >
   failing cell.  Every change is a row of README.md (what was changed, why it keeps the core,
   what it cost).  Where no honest reading repairs a cell the fork abstains instead of answering
   wrongly.
+scope: [gravity, dynamics, lorentz, cosmology, galaxies]
 command: [python3, main.py]
 constants: []
 parameters: []
