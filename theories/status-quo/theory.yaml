@@ -8,5 +8,17 @@ summary: >
   calculation is not practical (dark halos, nuclear mass formulae).  Every fitted
   number is declared, including those the consensus tends not to count.
 command: [python3, main.py]
+invokes:
+  - {what: "cold dark matter: particles that gravitate and have been seen in no other way", share_of_cosmic_energy: 0.248, note: "Omega_m - Omega_b with the fitted Omega_m = 0.295 (observables.d/_shared.yaml) and the baryon density the cosmology evals supply"}
+  - {what: "dark energy: a cosmological constant", share_of_cosmic_energy: 0.705, note: "1 - Omega_m (radiation neglected)"}
+  - {what: "a nearly scale-invariant spectrum of primordial density fluctuations whose origin is left open", share_of_cosmic_energy: null, note: "the tilt n_s is fitted (observables.d/cosmology.yaml), not derived; no inflaton is in this row's equations"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "special relativity with local quantum fields: modules/lorentz.py and the no-signalling property of modules/quantum_foundations.py"}
+  spacetime_dimensions: {value: 4, because: "general relativity and the Standard Model are both formulated on four-dimensional spacetime (summary)"}
+  entanglement: {value: real-nonlocal-correlations, because: "modules/quantum_foundations.py answers the Bell tests with the quantum correlations, which no local hidden variable reproduces"}
+  determinism: {value: stochastic, because: "the Born rule gives probabilities of outcomes (modules/quantum_foundations.py); the interpretation behind them is not part of the working consensus"}
+  dark_matter: {value: particles, because: "cold dark matter halos (modules/galaxies.py) and Omega_m in modules/cosmology.py"}
+  singularities: {value: present, because: "classical general relativity: the Schwarzschild and Friedmann solutions it uses contain them, and nothing in the patchwork removes them"}
+  quantum_gravity: {value: not-addressed, because: "summary: a patchwork of general relativity and quantum field theory in flat spacetime; no module joins them"}
 constants: []
 parameters: []

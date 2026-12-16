@@ -8,6 +8,13 @@ summary: >
   general relativity; there is no horizon, the shadow of a compact mass is 4.6% larger, and the model's
   waves are scalar.  No parameter.
 command: [python3, main.py]
+invokes:
+  - {what: "a vacuum that is a polarizable medium with a variable refractive index K, in a flat background space", share_of_cosmic_energy: null, note: "row summary; Dicke 1957 and Puthoff 2002 (row references, not on this machine, from memory)"}
+stances:
+  singularities: {value: resolved, because: "row summary: 'there is no horizon'; Boonserm et al. 2018, by its title 'Exponential metric represents a traversable wormhole' (row reference; the paper is not on this machine)"}
+  spacetime_dimensions: {value: 4, because: "row summary: a static metric ds^2 = -exp(-2U) c^2 dt^2 + exp(2U) dx^2 on flat background space and time"}
+  determinism: {value: deterministic, because: "a classical medium"}
+  dark_matter: {value: not-addressed, because: "the model is stated for a static mass (row summary)"}
 constants: [c]
 parameters: []
 borrows: [ether-lorentz]

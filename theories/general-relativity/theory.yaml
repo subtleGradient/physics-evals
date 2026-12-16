@@ -9,6 +9,15 @@ summary: >
   cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
   on those inputs.  It has nothing to say about atoms, nuclei or particles.
 command: [python3, main.py]
+# The matter content and the cosmological constant are inputs to the equations (summary): the theory itself invokes nothing unobserved.
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "matter and fields propagate inside or on the light cones of the metric (the Einstein equivalence principle of the summary); gravitational waves on them (gw.speed)"}
+  spacetime_dimensions: {value: 4, because: "Einstein 1915 (row reference): field equations for the metric of four-dimensional spacetime"}
+  determinism: {value: deterministic, because: "a classical field theory with a well-posed initial-value problem outside singularities"}
+  dark_matter: {value: not-addressed, because: "summary: 'What the universe and the galaxies contain ... are inputs to the equations and not predictions'"}
+  singularities: {value: present, because: "the Schwarzschild solution behind bh.shadow_diameter has one at its centre; the theory does not remove it"}
+  quantum_gravity: {value: not-addressed, because: "summary: a classical theory; 'It has nothing to say about atoms, nuclei or particles'"}
 constants: [T_cmb]
 parameters: []
 observables:

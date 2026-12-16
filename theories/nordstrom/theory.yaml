@@ -8,6 +8,13 @@ summary: >
   equivalence principle in its strong form, and it is wrong: light is not deflected, and the perihelion
   of Mercury retreats by one sixth of the Einstein advance.  It is here to calibrate the gravity evals.
 command: [python3, main.py]
+# Nothing unobserved is invoked: one scalar gravitational field in flat spacetime, no free parameter.
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "row summary: spacetime is conformally flat, g = phi^2 eta, so the light cones of g are those of Minkowski spacetime and the scalar obeys a wave equation on them (Will, arXiv:1403.7377 PDF p.29)"}
+  spacetime_dimensions: {value: 4, because: "row summary: a relativistic metric theory in four-dimensional spacetime"}
+  determinism: {value: deterministic, because: "a classical field theory"}
+  dark_matter: {value: not-addressed, because: "a theory of 1913"}
 constants: [c]
 parameters: []
 observables:

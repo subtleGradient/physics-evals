@@ -26,5 +26,5 @@ computable residuals that this row does not compute; cosmological distances woul
 background evolution with the cubic and quadratic terms, which the source does not fix.
 
 **Stances and invokes.** A scalar field carrying the dark energy (0.705 of the cosmic budget as
-declared) and a screening mechanism. Gravitational waves faster than light on the cosmological
+declared), cold dark matter kept as in Lambda-CDM (0.248), and a screening mechanism. Gravitational waves faster than light on the cosmological
 background, by the sign of Eq. (7).

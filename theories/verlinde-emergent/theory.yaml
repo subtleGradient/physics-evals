@@ -8,6 +8,14 @@ summary: >
   g = g_B + sqrt(a0 g_B) with a0 = c H0 / 6.  No number besides H0.  Stated to hold for g_B < a0 only; no
   cosmology, no statement about the solar system.
 command: [python3, main.py]
+invokes:
+  - {what: "an underlying microscopic theory whose entanglement structure is spacetime, with a volume-law entropy tied to the dark energy", share_of_cosmic_energy: null, note: "Verlinde, arXiv:1611.02269 abstract (PDF p.1): 'spacetime and gravity emerge together from the entanglement structure of an underlying microscopic theory ... the positive dark energy leads to a thermal volume law contribution to the entropy'.  The dark energy itself is taken from observation (the Hubble scale H0 is the row's one input): the paper works 'near the center of the static patch of a dark energy dominated universe' and leaves cosmological evolution 'beyond the scope' (PDF p.42), so no share is entered"}
+  - {what: "an elastic response of that medium to baryonic matter, felt as an extra 'dark' gravitational force", share_of_cosmic_energy: null, note: "same abstract: 'an additional dark gravitational force describing the elastic response due to the entropy displacement'"}
+stances:
+  dark_matter: {value: medium, because: "arXiv:1611.02269 abstract: the 'dark gravity force explains the observed phenomena in galaxies and clusters currently attributed to dark matter'; it is the response of the dark-energy medium, not a particle"}
+  quantum_gravity: {value: addressed, because: "arXiv:1611.02269 abstract: 'spacetime and gravity emerge together from the entanglement structure of an underlying microscopic theory'"}
+  entanglement: {value: real-nonlocal-correlations, because: "arXiv:1611.02269 abstract: entanglement entropy (area law and volume law) is what space is built from"}
+  spacetime_dimensions: {value: 4, because: "arXiv:1611.02269 PDF p.38: 'We will also put the number of spacetime dimensions equal to d = 4' (the derivation is done for general d)"}
 constants: [c, pc]
 parameters:
   - name: H0_km_s_mpc

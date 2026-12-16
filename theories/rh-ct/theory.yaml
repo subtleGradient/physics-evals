@@ -7,6 +7,12 @@ summary: >
   E(z) = 1 + z.  In Friedmann language the total fluid has rho + 3p = 0.  No shape parameter: distances are
   (c/H0) ln(1 + z).  The same expansion law as the Milne model (theories/milne) with flat instead of open space.
 command: [python3, main.py]
+invokes:
+  - {what: "a cosmic fluid whose total pressure is exactly minus one third of its energy density at all times (rho + 3p = 0)", share_of_cosmic_energy: 1.0, note: "row summary: 'In Friedmann language the total fluid has rho + 3p = 0' (Melia & Shevchuk 2012, not on this machine, from memory, unchecked).  Matter and radiation have p >= 0, so a component with p < -rho/3 that no experiment has seen must carry most of the density and must track the rest to keep the total at -1/3.  Entered as the whole budget: the condition is on the total fluid.  The same accounting as asymmetric-tensor-fork (reviewer audit-4)"}
+stances:
+  spacetime_dimensions: {value: 4, because: "row summary: a spatially flat Friedmann-Robertson-Walker universe"}
+  dark_matter: {value: not-addressed, because: "the model fixes the expansion law and says nothing of galaxies (row summary)"}
+  determinism: {value: deterministic, because: "classical general relativity"}
 constants: [c, T_cmb]
 parameters:
   - name: H0_km_s_mpc

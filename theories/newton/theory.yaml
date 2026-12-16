@@ -5,6 +5,13 @@ summary: >
   Newtonian gravity with absolute time and only the matter that is seen.
   The baseline every later theory had to beat.
 command: [python3, main.py]
+# Nothing unobserved is invoked: "only the matter that is seen" (summary).
+invokes: []
+stances:
+  faster_than_light_signals: {value: allowed, because: "the law of gravitation acts at a distance with no delay (Principia, Book III; from memory, unchecked): moving a mass changes its pull everywhere at once"}
+  spacetime_dimensions: {value: "3 of space and one absolute time", because: "row summary: 'Newtonian gravity with absolute time'"}
+  determinism: {value: deterministic, because: "second-order equations of motion with forces fixed by the positions"}
+  dark_matter: {value: none-needed, because: "row summary: 'only the matter that is seen'; the row fails the galaxy pack for that reason"}
 constants: []
 parameters: []
 references:

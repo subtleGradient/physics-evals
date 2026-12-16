@@ -25,10 +25,11 @@ parameters:
     note: "fraction of omega_phi that comes from the quartic term, 15 c4 x^2 / 2 in Eq. (8) of arXiv:1710.05893 (PDF p.3); one means the term that modifies the wave speed is the one that drives the acceleration.  Any share above 1e-14 fails the measurement."
 invokes:
   - {what: "a scalar field (galileon) with derivative self-interactions that accelerates the expansion", share_of_cosmic_energy: 0.705, note: "arXiv:1710.05893 Eq. (5)-(8), PDF p.3; the share is the declared omega_phi"}
+  - {what: "cold dark matter, kept as in Lambda-CDM", share_of_cosmic_energy: 0.248, note: "arXiv:1710.05893 PDF p.1: the theories are 'dark energy candidates'; they do not replace dark matter.  Share as in theories/status-quo (Omega_m - Omega_b)"}
   - {what: "the Vainshtein mechanism, which hides the scalar's force inside the solar system", share_of_cosmic_energy: null, note: "arXiv:1710.05893 PDF p.1-2; not computed in this row"}
 stances:
   spacetime_dimensions: {value: 4, because: "arXiv:1710.05893 Eq. (5): a four-dimensional scalar-tensor Lagrangian"}
-  dark_matter: {value: not-addressed, because: "arXiv:1710.05893 PDF p.1: the theories are 'dark energy candidates and alternatives to Lambda-CDM'; dark matter is kept"}
+  dark_matter: {value: not-addressed, because: "arXiv:1710.05893 PDF p.1: the theories are 'dark energy candidates and alternatives to Lambda-CDM'; dark matter is kept as it is, and the theory says nothing about what it is"}
   faster_than_light_signals: {value: allowed, because: "arXiv:1710.05893 Eq. (7): c_T^2 - c^2 = 4 c4 x^2 c^2 / (1 - 3 c4 x^2) > 0 for c4 > 0; gravitational waves outrun light on the cosmological background"}
   determinism: {value: deterministic, because: "a classical field theory with second-order equations (Horndeski's condition; arXiv:1710.05893 footnote 5)"}
   quantum_gravity: {value: not-addressed, because: "an effective field theory of dark energy (arXiv:1710.05877 PDF p.1)"}

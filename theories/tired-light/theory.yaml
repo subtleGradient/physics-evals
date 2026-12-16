@@ -8,6 +8,12 @@ summary: >
   expansion, and it is excluded by the dimming and time dilation of supernovae and by the temperature of the
   microwave background in the past.
 command: [python3, main.py]
+invokes:
+  - {what: "a process by which light loses energy in proportion to the distance travelled, without being scattered or blurred", share_of_cosmic_energy: null, note: "row summary and Zwicky 1929 (row reference); no such process is known"}
+  - {what: "a static universe that looks the same at all times", share_of_cosmic_energy: null, note: "row summary: 'space does not expand, the universe looks the same at all times'"}
+stances:
+  spacetime_dimensions: {value: "3 of Euclidean space and a time, static", because: "row summary: 'a static Euclidean universe'"}
+  dark_matter: {value: not-addressed, because: "the row's postulate is about the redshift only"}
 constants: [c, T_cmb]
 parameters:
   - name: H0_km_s_mpc

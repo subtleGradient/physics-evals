@@ -9,6 +9,13 @@ summary: >
   not refitted here.  Rotation curves only; the theory's claims about the solar system, lensing, cosmology
   and gravitational waves are not implemented.
 command: [python3, main.py]
+invokes:
+  - {what: "a linear potential from the rest of the universe acting inside every galaxy (gamma_0), and a quadratic one from cosmic inhomogeneities (kappa)", share_of_cosmic_energy: null, note: "Mannheim & O'Brien, arXiv:1011.3495 PDF p.1 and Eq. (22), PDF p.9; Mannheim, arXiv:astro-ph/0505266 abstract: 'a global cosmological effect on local galactic motions which can replace galactic dark matter'"}
+  - {what: "a fourth-order gravitational field equation in place of Einstein's", share_of_cosmic_energy: null, note: "arXiv:astro-ph/0505266 PDF p.22: 'the second order Poisson equation and the fourth order' one differ in that the latter's potential of a source grows with distance"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:astro-ph/0505266 abstract and PDF p.22: 'to explain galactic rotation curve systematics without the need to invoke dark matter'"}
+  spacetime_dimensions: {value: 4, because: "arXiv:astro-ph/0505266: a metric theory in four dimensions with local conformal invariance"}
+  determinism: {value: deterministic, because: "a classical field theory"}
 constants: [c, pc]
 parameters:
   - name: gamma_star_per_m

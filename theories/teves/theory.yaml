@@ -9,6 +9,16 @@ summary: >
   the stars (gamma = 1), so galaxy lensing is derived.  Gravitational waves follow the Einstein metric and
   are not delayed by the scalar: the theory is excluded by GW170817.
 command: [python3, main.py]
+invokes:
+  - {what: "a dynamical unit timelike vector field", share_of_cosmic_energy: null, note: "Bekenstein, arXiv:astro-ph/0403694 abstract (PDF p.1): the theory 'is based on a metric, a scalar field and a 4-vector field, all three dynamical'; never observed"}
+  - {what: "a scalar field with a free function that is chosen to give the MOND law", share_of_cosmic_energy: null, note: "same abstract: 'For a simple choice of its free function, the theory has a Newtonian limit' and a MOND limit"}
+  - {what: "the MOND acceleration constant a0", share_of_cosmic_energy: null, note: "fitted to rotation curves (the row's a0_m_s2)"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:astro-ph/0403694 title and abstract: 'Relativistic gravitation theory for the MOND paradigm'"}
+  faster_than_light_signals: {value: forbidden, because: "arXiv:astro-ph/0403694 abstract: a result on the scalar field 'makes it easy to rule out superluminal propagation of metric, scalar and vector waves' for a range of initial conditions.  Gravitational waves and light follow different metrics in it, which is what GW170817 tested (this row's gw.speed)"}
+  spacetime_dimensions: {value: 4, because: "arXiv:astro-ph/0403694: an action on four-dimensional spacetime with two metrics related by the scalar and the vector"}
+  determinism: {value: deterministic, because: "a classical field theory"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:astro-ph/0403694 is classical"}
 constants: [c, pc, GM_sun]
 borrows: [mond, ether-lorentz]
 parameters:

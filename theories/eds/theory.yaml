@@ -7,6 +7,13 @@ summary: >
   1930s until 1998; it has no free shape parameter.  Kept as a calibrated failure: the supernova Hubble
   diagram excluded it.
 command: [python3, main.py]
+invokes:
+  - {what: "pressureless matter that is not baryons, enough to bring the density to the critical value", share_of_cosmic_energy: 0.9, note: "1 - Omega_b with Omega_b = 0.02237 / h^2 = 0.10 for the row's fitted H0 = 46.85 (baryon density as declared in theories/chaplygin-gas, omega_b_h2).  Einstein & de Sitter 1932 (row reference) take the density critical and do not say what the matter is"}
+stances:
+  dark_matter: {value: particles, because: "row summary: 'only pressureless matter at the critical density'; with the measured baryon density nine tenths of it is unseen (see invokes)"}
+  spacetime_dimensions: {value: 4, because: "row summary: general relativity on a spatially flat universe"}
+  singularities: {value: present, because: "the solution a ~ t^(2/3) begins at zero size and infinite density"}
+  determinism: {value: deterministic, because: "classical general relativity"}
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
   - name: H0_km_s_mpc

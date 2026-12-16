@@ -36,5 +36,5 @@ suppressed below 10⁻⁴ by screening or tracking (PDF p.2); that is a conditio
 the row does not test it.
 
 **Stances and invokes.** A preferred direction of time (the vector), a scalar with a free function, a
-cosmological constant. The shares entered for the scalar's dust-like phase and for Λ are Lambda-CDM's,
-from memory and marked so.
+cosmological constant. The shares entered for the scalar's dust-like phase and for Λ are those of the cold dark
+matter and the Λ of `theories/status-quo`, which they replace in the fit; the paper prints none.

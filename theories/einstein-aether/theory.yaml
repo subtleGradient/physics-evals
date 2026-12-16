@@ -10,6 +10,14 @@ summary: >
   this board; the README says which eval fixes which combination and by how much.  At that point the
   theory differs from general relativity by parts in a hundred million.
 command: [python3, main.py]
+invokes:
+  - {what: "a dynamical unit timelike vector field, the aether, which picks out a rest frame at every point", share_of_cosmic_energy: null, note: "Jacobson & Mattingly, arXiv:gr-qc/0007031 abstract (PDF p.1): 'local Lorentz invariance is broken by a dynamical unit timelike vector field u^a - the aether'; never observed"}
+stances:
+  faster_than_light_signals: {value: allowed, because: "Jacobson, arXiv:0801.1547 Fig. 1 (PDF p.7): the viable couplings satisfy 'stability, Cerenkov and positive energy constraints', and the Cerenkov constraint requires the spin-0, spin-1 and spin-2 waves not to be slower than light, so they are faster unless tuned (this row's parameter notes)"}
+  spacetime_dimensions: {value: 4, because: "arXiv:0801.1547 abstract: 'General Relativity coupled to a dynamical unit timelike vector field'"}
+  determinism: {value: deterministic, because: "a classical field theory"}
+  dark_matter: {value: not-addressed, because: "arXiv:0801.1547 reviews the theory as a laboratory for preferred-frame effects (PDF p.2), not as an account of dark matter"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:gr-qc/0007031 abstract: 'an effective theory of the aether'"}
 borrows: [status-quo]
 constants: [c, day, julian_year]
 parameters:

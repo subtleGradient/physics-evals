@@ -9,6 +9,13 @@ summary: >
   wa = 0 is exactly the background of status-quo.  It is a parametrization, not a theory of what the dark
   energy is.  Its counted cosmology cells are in sample.
 command: [python3, main.py]
+invokes:
+  - {what: "a dark energy whose pressure-to-density ratio changes with time, w(a) = w0 + wa (1 - a)", share_of_cosmic_energy: 0.703, note: "1 - Omega_m with the row's fitted Omega_m = 0.297 (radiation neglected); a parametrization, not a substance"}
+  - {what: "cold dark matter", share_of_cosmic_energy: 0.249, note: "Omega_m minus the baryon share, 0.02237 / h^2 = 0.048 with the row's fitted H0 = 68.55 (the baryon density is the value declared in theories/chaplygin-gas, omega_b_h2)"}
+stances:
+  dark_matter: {value: particles, because: "row summary: flat Lambda-CDM with only the cosmological constant replaced; the matter term is cold dark matter plus baryons"}
+  spacetime_dimensions: {value: 4, because: "row summary: general relativity on a flat homogeneous background"}
+  determinism: {value: deterministic, because: "classical general relativity with fluids"}
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
   - name: Omega_m

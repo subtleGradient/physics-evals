@@ -8,6 +8,14 @@ summary: >
   Photons do not couple to the phonons.  On cosmological scales and in clusters the particles behave as cold
   dark matter, and gravity is general relativity throughout: those sectors are borrowed from status-quo.
 command: [python3, main.py]
+invokes:
+  - {what: "axion-like dark matter particles with a mass of order an electronvolt and strong self-interactions, condensed into a superfluid inside galaxies", share_of_cosmic_energy: 0.248, note: "Berezhiani & Khoury, arXiv:1507.01019 abstract (PDF p.1): 'DM consists of axion-like particles with mass of order eV and strong self-interactions'.  The share is Lambda-CDM's cold dark matter, Omega_m - Omega_b with the row's copied Omega_m = 0.295 (the paper 'matches the successes of the Lambda-CDM model on cosmological scales')"}
+  - {what: "a coupling of the superfluid's phonons to ordinary matter with a MOND-like action", share_of_cosmic_energy: null, note: "same abstract: 'Superfluid phonons, in particular, are assumed to be governed by a MOND-like effective action and mediate a MONDian acceleration between baryonic matter particles'"}
+  - {what: "a cosmological constant", share_of_cosmic_energy: 0.705, note: "the borrowed Lambda-CDM background, 1 - Omega_m"}
+stances:
+  dark_matter: {value: particles, because: "arXiv:1507.01019 abstract: 'DM consists of axion-like particles with mass of order eV'; in galaxies they act as a medium ('the DM superfluid is more aptly described as collective excitations')"}
+  spacetime_dimensions: {value: 4, because: "general relativity throughout (row summary); the paper modifies the dark sector, not spacetime"}
+  quantum_gravity: {value: not-addressed, because: "arXiv:1507.01019 is an effective field theory of the dark matter"}
 constants: [c, G, hbar, eV, pc, GM_sun, k_B, T_cmb, m_p, m_n, m_e, m_u, day, julian_year]
 borrows: [status-quo]
 parameters:

@@ -7,6 +7,12 @@ summary: >
   cosmological constant late.  General relativity on a flat homogeneous background.  Two numbers for the
   fluid (A_s, alpha) and H0; alpha = 0 is exactly the background of flat Lambda-CDM.  Background only.
 command: [python3, main.py]
+invokes:
+  - {what: "one dark fluid with pressure p = -A / rho^alpha that acts as dark matter early and as dark energy late", share_of_cosmic_energy: 0.952, note: "everything but baryons and radiation: 1 - 0.02237 / h^2 with the row's omega_b_h2 and fitted H0 = 68.62 (baryons 0.048; radiation below 1e-4)"}
+stances:
+  dark_matter: {value: medium, because: "row summary: 'besides baryons and radiation the universe holds one perfect fluid with p = -A / rho^alpha'"}
+  spacetime_dimensions: {value: 4, because: "row summary: general relativity on a flat homogeneous background"}
+  determinism: {value: deterministic, because: "classical general relativity with fluids"}
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
   - name: A_s

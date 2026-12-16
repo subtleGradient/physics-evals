@@ -7,6 +7,12 @@ summary: >
   curvature parameter Omega_k = 1.  No shape parameter.  Kept as a calibrated failure: the zero-acceleration
   baseline that supernovae reject at several sigma.
 command: [python3, main.py]
+# An empty universe invokes nothing; it leaves out the matter that is seen.  Unseen share of the cosmic energy: 0.
+invokes: []
+stances:
+  spacetime_dimensions: {value: 4, because: "row summary: special relativity on an expanding cloud of test particles (Minkowski spacetime in expanding coordinates)"}
+  dark_matter: {value: none-needed, because: "row summary: 'an empty, open, coasting universe': no matter of any kind gravitates"}
+  determinism: {value: deterministic, because: "special-relativistic kinematics"}
 constants: [c, T_cmb]
 parameters:
   - name: H0_km_s_mpc

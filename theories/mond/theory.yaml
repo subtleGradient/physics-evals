@@ -9,6 +9,14 @@ summary: >
   lensing it assumes that light follows the same potential as in general
   relativity.
 command: [python3, main.py]
+invokes:
+  - {what: "a new constant of nature with the dimension of an acceleration, a0", share_of_cosmic_energy: null, note: "Famaey & McGaugh, arXiv:1112.3960 abstract (PDF p.1): 'Milgrom's law - involving an acceleration constant a0'; measured from rotation curves, not derived"}
+  - {what: "unseen mass in clusters of galaxies, about as much again as the mass that is seen there", share_of_cosmic_energy: null, note: "arXiv:1112.3960 PDF p.82: 'There is roughly a factor of two of residual missing mass in these objects'; the theory does not say what it is"}
+stances:
+  dark_matter: {value: modified-law, because: "arXiv:1112.3960 abstract: the mass discrepancies are 'the effect of a single universal force law resulting from a modification of Newtonian dynamics (MOND) on galactic scales'"}
+  spacetime_dimensions: {value: "3 of space and a time (a nonrelativistic law)", because: "row summary: 'Not a relativistic theory'; the relativistic extensions are other rows (teves, aest-skordis-zlosnik)"}
+  faster_than_light_signals: {value: not-addressed, because: "a static force law with no propagation; arXiv:1112.3960 Sec. 7 reviews the relativistic extensions, which differ on this"}
+  determinism: {value: deterministic, because: "a classical force law"}
 constants: [pc, GM_sun]
 parameters:
   - name: a0_m_s2

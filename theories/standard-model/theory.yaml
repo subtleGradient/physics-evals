@@ -9,6 +9,15 @@ summary: >
   contains no gravity, so the gravity, dynamics, cosmology and galaxy packs are out of scope; nuclei and
   total hadronic cross sections are not computed from it here and are left to strong-phenomenology.
 command: [python3, main.py]
+# Every particle of the model has been observed; it invokes nothing unseen and has no candidate for dark matter.
+invokes: []
+stances:
+  faster_than_light_signals: {value: forbidden, because: "a local relativistic quantum field theory (summary: 'quantum field theory in flat spacetime'): observables at spacelike separation commute"}
+  spacetime_dimensions: {value: 4, because: "summary: 'quantum field theory in flat spacetime', Minkowski space"}
+  entanglement: {value: real-nonlocal-correlations, because: "a quantum theory: states of two particles need not be products (the Bell tests are answered by theories/quantum-theory, which this row does not borrow)"}
+  determinism: {value: stochastic, because: "cross sections and decay rates are probabilities (Born rule)"}
+  dark_matter: {value: not-addressed, because: "summary: 'It contains no gravity'; none of its particles has the properties cold dark matter needs"}
+  quantum_gravity: {value: not-addressed, because: "summary: 'It contains no gravity'"}
 constants: []
 parameters: []
 references:

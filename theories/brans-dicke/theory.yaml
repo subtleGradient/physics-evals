@@ -10,6 +10,13 @@ summary: >
   coupling of order one where the scalar matters, as the classic rival of general relativity and a
   known-wrong comparator: the solar system requires omega > 40,000.
 command: [python3, main.py]
+invokes:
+  - {what: "a massless scalar field that sets the local value of the gravitational constant", share_of_cosmic_energy: null, note: "Will, arXiv:1403.7377 PDF p.27: in Brans-Dicke theory 'the asymptotic scalar field determines the effective value of the gravitational constant'; never observed (the solar system requires its coupling omega above 40,000, this row's parameter note)"}
+stances:
+  faster_than_light_signals: {value: forbidden, because: "the tensor and the massless scalar perturbations both obey the wave equation of the one metric that matter couples to (this row's gw.speed, modules/dynamics.py)"}
+  spacetime_dimensions: {value: 4, because: "arXiv:1403.7377 PDF p.33: the classic example of the scalar-tensor modifications of general relativity"}
+  determinism: {value: deterministic, because: "a classical field theory"}
+  dark_matter: {value: not-addressed, because: "not a subject of the theory as stated in arXiv:1403.7377 Sec. 3.3.2"}
 borrows: [status-quo]
 constants: [c]
 parameters:

@@ -8,6 +8,17 @@ summary: >
   unchanged.  It is the theory of the cosmology and galaxy packs and contains general relativity, so it
   answers gravity, dynamics and lorentz as well; it has nothing to say about atoms, nuclei or particles.
 command: [python3, main.py]
+invokes:
+  - {what: "cold dark matter: particles that gravitate and have been seen in no other way", share_of_cosmic_energy: 0.248, note: "Omega_m - Omega_b with Omega_m = 0.295 as fitted by theories/status-quo, from which every answer of this row is borrowed"}
+  - {what: "dark energy: a cosmological constant", share_of_cosmic_energy: 0.705, note: "1 - Omega_m (radiation neglected)"}
+  - {what: "a nearly scale-invariant spectrum of primordial density fluctuations whose origin is left open", share_of_cosmic_energy: null, note: "summary: n_s is among the fitted numbers"}
+stances:
+  dark_matter: {value: particles, because: "summary: 'general relativity with cold dark matter and a cosmological constant'"}
+  spacetime_dimensions: {value: 4, because: "summary: general relativity"}
+  faster_than_light_signals: {value: forbidden, because: "contains general relativity (summary)"}
+  determinism: {value: deterministic, because: "classical general relativity with fluids"}
+  singularities: {value: present, because: "the Friedmann solution begins at infinite density; the model starts after it and does not remove it"}
+  quantum_gravity: {value: not-addressed, because: "summary: 'it has nothing to say about atoms, nuclei or particles'"}
 constants: []
 parameters: []
 references:
