@@ -29,3 +29,8 @@ observables:
     module: modules/classic_em.py
     from: ["light at c in every inertial frame", "a resonant cavity: each sense of circulation fits a whole number of waves into its own optical length"]
     note: f = (4A/(L lambda)) Omega sin(latitude); first order in the rotation, general-relativistic terms (1e-9) left out.
+  charge.net_charge_of_matter:
+    status: postulated
+    module: modules/classic_em.py
+    from: ["charge quantization: the hypercharge assignments of the Standard Model (proton +e, electron -e, neutron 0)", "additivity of charge"]
+    note: protons minus electrons.  Exact neutrality is assumed, not derived.

@@ -102,3 +102,18 @@ def sagnac_beat_frequency(inputs, ctx):
     On the Earth a horizontal ring at latitude phi has Omega_n = Omega sin(phi)."""
     rate_through_ring = inputs["earth_rotation_rate_rad_s"] * math.sin(inputs["latitude_rad"])
     return {"beat_frequency_hz": inputs["ring_scale_factor_hz_per_rad_s"] * rate_through_ring}
+
+
+# ---------------------------------------------------------------- charge
+
+PROTON_CHARGE_OVER_E, ELECTRON_CHARGE_OVER_E, NEUTRON_CHARGE_OVER_E = 1.0, -1.0, 0.0
+
+
+@observable("charge.net_charge_of_matter")
+def net_charge_of_matter(inputs, ctx):
+    """Charge is additive and quantized: the proton carries +e, the electron -e, the neutron none
+    (quark charges 2/3 and -1/3 in units of the electron's, an assignment the Standard Model makes
+    and does not derive)."""
+    charge = (PROTON_CHARGE_OVER_E * inputs["protons"] + NEUTRON_CHARGE_OVER_E * inputs["neutrons"]
+              + ELECTRON_CHARGE_OVER_E * inputs["electrons"])
+    return {"net_charge_over_e": charge}

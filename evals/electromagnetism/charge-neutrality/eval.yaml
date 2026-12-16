@@ -1,0 +1,55 @@
+id: electromagnetism/charge-neutrality
+title: Is ordinary matter electrically neutral?  The charge of a molecule of sulphur hexafluoride (acoustic resonator, 2011)
+question: >
+  A molecule is made of the given numbers of protons, neutrons and electrons.  What is its total electric
+  charge, in units of the elementary charge e (the magnitude of the electron's charge)?
+observable: charge.net_charge_of_matter
+era: electric
+era_note: That the atom's positive and negative charges balance exactly is the assumption under all of nineteenth-century electricity; the first direct test (gas efflux, 1925) followed Einstein's suggestion that a small imbalance might explain the Earth's magnetism.
+inputs:
+  protons: number of protons in the molecule (70 for SF6)
+  neutrons: number of neutrons (76)
+  electrons: number of electrons (70 for the neutral molecule)
+outputs:
+  net_charge_over_e:
+    unit: "1"
+    meaning: total charge of the molecule divided by e
+    prior: {kind: uniform, lo: -1.0e-15, hi: 1.0e-15}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    A null test.  The prior is a million times the error; the first experiments (1925 to 1960, Table I of
+    the source) reached 1e-20 to 1e-15 per nucleon.
+probes:
+  null_handle: electrons
+  jitter: {inputs: [electrons], rel: 0.001, cases: 1}
+probes_note: >
+  The handle is the number of electrons: a theory in which the molecule is neutral because its charges add
+  up to zero must answer +e for one electron fewer.  Three ions are asked and not scored.
+data:
+  - path: data/classic-experiments/neutrality_2011.yaml
+    sha256: 5328de4b1b99be363de6ecb17b59479b9391085928b6f3d921d010cc3e9dff22
+    source: "typed from arXiv:1102.2766 (owner's file Uploads/12_arxiv-tabletop-classic-experiments/millikan-fractional-charge/neutrality-of-matter_acoustic-resonator_1102.2766.pdf), pp.2 and 13; checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "G. Bressi et al., Testing the neutrality of matter by acoustic means in a spherical resonator, Phys. Rev. A 83, 052101 (2011), arXiv:1102.2766"
+theory_laden:
+  - "The paper reports q, defined as the proton-electron charge sum over e and, equally, the neutron's charge
+    over e, on the assumption that charge is conserved in neutron decay and that the antineutrino is neutral.
+    The experiment is sensitive to the charge of the whole molecule; the target is (Z + N) q with Z + N = 146.
+    A theory in which the proton-electron sum and the neutron charge differ answers with
+    Z (qp + qe) + N qn and is compared with the same number."
+  - "The signal is a sound wave that an oscillating electric field would drive in a charged gas; it is
+    calibrated with the wave driven through the gas's polarizability (the Clausius-Mossotti relation) and a
+    model of the acoustic modes of a spherical cavity.  The result is the half-sum of two determinations with
+    opposite sign of a spurious signal that the authors attribute to free charges in the gas."
+  - "Error: the paper's, as printed.  It is not purely statistical; the authors say that more statistics would
+    help little."
+  - "Other experiments (gas efflux, beam deflection, suspended bodies) reach the same level and are listed in
+    the paper's Table I as one-sigma upper limits without central values.  They are kept in the data file and
+    not scored.  The paper argues that the limit from the earlier acoustic experiment (1973) was wrong by a
+    factor of about three."
+status_quo_note: >
+  Zero, by postulate: in the Standard Model the charges of quarks and leptons are assigned so that the
+  proton's and the electron's cancel, and nothing in it forces that exactly (anomaly cancellation constrains
+  the assignment; a grand unified group would derive it).  The answer is protons minus electrons.  Measured:
+  (-0.15 +- 1.6)e-19 e for the molecule.

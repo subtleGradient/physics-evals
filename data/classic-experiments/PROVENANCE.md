@@ -20,6 +20,7 @@ docs/PROCESS.md requires.
 | `cavendish_1798.yaml` | Cavendish, Phil. Trans. 88, 469 (1798): pp.509-511 (apparatus, reduction), p.520 (table of results), pp.521-522 | apparatus numbers; 29 rows of the table of results; the printed mean and bound | apparatus from the OCR text; **the table typed from the page image** (PDF page 52, read at 110 and 200 dpi), because its OCR is garbled; 15 of 29 densities are legible in the OCR and machine-checked |
 | `kaufmann_planck_1906.yaml` | Planck, Phys. Z. 7, 753 (1906), Wikisource translation (HTML), sections 1, 2, 6 | apparatus constants; the table of nine observed deflections with two theory columns; the remark β = 1,034 | typed; cells of a column run together in the HTML and are split into nine rows |
 | `gingerino_2020.yaml` | arXiv:2003.11819v2, pp.2-3 and Fig. 2 (p.4) | scale factor, latitude, the fitted latitude, the 1 mrad statement; four mean frequencies | text typed from `pdftotext -layout`; **the mean frequencies read on the page image of Fig. 2** (they are in the figure legends only) and not machine-checked |
+| `neutrality_2011.yaml` | arXiv:1102.2766, p.2 (definitions, Table I) and p.13 (result) | q = (−0.1 ± 1.1)e-21; the SF₆ row of Table I; four other limits (not scored) | typed from `pdftotext -layout` |
 
 Known oddities in the sources, kept as printed and flagged in the files:
 

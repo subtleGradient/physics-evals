@@ -1,0 +1,27 @@
+# G. Bressi, G. Carugno, F. Della Valle, G. Galeazzi, G. Ruoso and G. Sartori, "Testing the neutrality of matter
+# by acoustic means in a spherical resonator", arXiv:1102.2766 (Phys. Rev. A 83, 052101 (2011)).  pdftotext -layout.
+source_file: 12_arxiv-tabletop-classic-experiments/millikan-fractional-charge/neutrality-of-matter_acoustic-resonator_1102.2766.pdf
+text: pdftotext-layout
+definition:
+  printed: "be neutral in an experiment capable of a sensitivity δq,"
+  where: "p.2: a body of Z protons, Z electrons and N neutrons measured neutral to delta-q gives |Z eps_p-e + N eps_n| e <= delta-q; with charge conservation in neutron decay eps_p-e = eps_n = q and the body's charge is (Z + N) q e"
+result:
+  value: -0.1
+  sigma: 1.1
+  exponent: -21
+  printed: "q = (−0.1 ± 1.1) 10−21 ."
+  where: "section IV B, p.13"
+  what: "charge asymmetry of electron and proton, and charge of the neutron, in units of e"
+gas: {printed: "0.25 bar of SF6 . As noted before, the intercepts repre-", where: "p.12-13: the neutrality result is from SF6 at 0.25 bar, (1,0) mode at 552 Hz"}
+sf6_row:
+  printed: "1973 4 SF6 70 146 1.3 × 10−21 [22]"
+  where: "Table I, p.2 (the earlier acoustic experiment, whose limit this paper disputes); used here only for the molecule"
+  protons: 70
+  nucleons: 146
+table_caption: {printed: "Table I. One sigma upper limits on the neutrality of matter", where: p.2}
+# Other limits of Table I (one-sigma upper limits on q; no central values are printed, so they are not scored):
+other_limits:
+  - {printed: "1959 1 Ar 18 40 1 × 10−21 [6, 29]", method: gas efflux}
+  - {printed: "1973 1 He 2 4 1.4 × 10−21 [30]", method: gas efflux}
+  - {printed: "1984 3 steel ∼ 2 × 1019 1.6 × 10−21 [21]", method: suspended body}
+  - {printed: "1988 2 n 0 1 1.1 × 10−21 [17]", method: "neutron beam deflection (the neutron's charge)"}
