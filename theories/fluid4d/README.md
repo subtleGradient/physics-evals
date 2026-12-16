@@ -226,6 +226,7 @@ values, which are what the row [`local-hidden-variables`](../local-hidden-variab
 | `quantum/bell-photons-innsbruck-1998` | the nearest curves that obey every CHSH inequality | FAIL, χ²/dof 47 |
 | `quantum/ghz-four-photons-2003` | the local lower end for the fourth correlation | FAIL, χ²/dof 9950 |
 | `quantum/delayed-choice-single-photon-2006` (shown) | a classical wave: detectors fire independently, α = 1 | FAIL, χ²/dof 26 |
+| `quantum/photon-antibunching-quantum-dot` (shown) | a classical wave behind one beam splitter: zero-delay coincidences at least as many as at other delays, ratio 1 | FAIL, χ²/dof 96 (measured 0.02) |
 
 This is the model's largest failure and it is the reason the atoms of 0.4 could not be derived: a
 medium with definite local fields cannot be all there is to matter. The manifest's `claims:` block
@@ -258,6 +259,7 @@ from every published row's. The status column is the manifest's.
 | `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | = status quo and every metric theory (the ratio is 1) | P1–P4 |
 | `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation` | `quantum/*` | derived (Bell's theorem cited) | = `local-hidden-variables`, borrowed; **FAIL** | P1–P5, free settings |
 | `photon.delayed_choice_interferometer` | `quantum/delayed-choice-single-photon-2006` | derived | = `semiclassical-radiation`; this directory's code; **FAIL** | P4 |
+| `photon.pulsed_coincidence_ratio` | `quantum/photon-antibunching-quantum-dot` (shown); `quantum/hong-ou-mandel-quantum-dot` declined (P1–P7 have no emitter and fix no phase between successive pulses; with unrelated phases a classical wave gives 1/2, which would fail) | derived | = `semiclassical-radiation`, borrowed; **FAIL** | P4 |
 | `cosmo.dark_energy_density` | `cosmology/dark-energy-density` | — | out of scope: Λ is a constant of the medium and is fitted | — |
 | `gravity.body_mean_density` | `mechanics/cavendish-earth-density-1798` | — | out of scope: G is consumed | — |
 | `em.force_law_exponent`, `em.light_speed_from_units_ratio`, the black body, cathode rays, the photoelectric and Compton effects, magnetism by rotation, contact charging, gamma-ray spectra | the rest of `electromagnetism/*`, `radiation/*` | — | out of scope: no electric charge, no electromagnetic field of its own, no quantum of light | — |
@@ -419,6 +421,10 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
    WHAT_IT_WOULD_TAKE carried, was true only of an isolated Sun and is withdrawn. The one way out
    that was considered, that the collisionless component of P5 does not follow P6 around a star, is
    not taken ("P6 inside a galaxy's field"): the row has no dynamics that would make it so.
+
+11. **Light from one emitter.** Behind one beam splitter the row says the zero-delay coincidences are at least
+    as many as at other delays (ratio at least 1, P4 read as a classical wave); measured 0.02
+    (`quantum/photon-antibunching-quantum-dot`, an uncounted eval). A shown FAIL; the counted tallies above do not change.
 
 ## Changelog
 
