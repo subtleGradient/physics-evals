@@ -500,7 +500,7 @@ class PageWithDistinct(unittest.TestCase):
                       "1 more is a null test on which a constant passes, and 1 more was known beforehand", page)
         self.assertIn("A firm pass by a constant answer (no effect, zero) is counted apart: many questions are null tests", page)
         # the fixture that answers zero to everything is a note on the chart, with the number of its passes
-        self.assertIn("_nothing_happens, a fixture that answers zero to everything: 1 firm passes, none counted in N<title>", page)
+        self.assertIn("_nothing_happens, a fixture that answers zero to every question: 1 firm passes on the counted evals (null tests, where zero is the right answer)<title>", page)
         mercury = next(line for line in table(page, "board").splitlines() if ">mercury</th>" in line)
         self.assertIn("a constant that nothing probes: the answer does not respond to any change of the question", mercury)
 

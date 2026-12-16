@@ -663,7 +663,8 @@ def chart(board, rows, tally, panel, top_value, step, axis, width=770, height=61
         taken.append(writing[-1])
 
     if nothing is not None:
-        text = f'{NOTHING}, a fixture that answers zero to everything: {tally.get(NOTHING, {}).get("constant", 0)} firm passes, none counted in N'
+        text = (f'{NOTHING}, a fixture that answers zero to every question: {tally.get(NOTHING, {}).get("any", 0)} firm passes on the counted evals '
+                '(null tests, where zero is the right answer)')
         y = top + 15 + 14 * len(aside)
         notes.append(f'<text x="{left + plot_w - 8}" y="{y}" font-size="11.5" fill="#666" font-style="italic" text-anchor="end">{_esc(text)}'
                      f'<title>{_esc(_describe(nothing, tally, reference))} — a reference mark, not a theory: not drawn as a point</title></text>')
