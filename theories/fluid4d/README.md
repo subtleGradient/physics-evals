@@ -528,7 +528,10 @@ unchanged. Description length 132,567 → 146,039 bits: +9,048 of its own (the Y
 the reasons for declining, which are charged) and +4,424 borrowed; by the harness merged at 21:25
 PST (fe0cc24, rows run from a stage of what is charged) the same files measure 144,826 bits, and a
 spot run from the stage gave the same listing line for line. A stale result of an eval no
-longer on the board is now left out by `derivations/ledger.py`.
+longer on the board is now left out by `derivations/ledger.py`. After the final run (22:12 PST,
+the reviewer's item, the lead's leave): `galaxies/sparc-btfr` (shown, not counted) is listed under
+`fitted_on` of the response law and its cell now carries the in-sample flag, as the same law's cell
+in `asymmetric-tensor-fork` does; the answer and the verdict are unchanged (PASS, χ²/dof 1.20).
 
 **0.5, P6 inside the Galaxy's field (2026-12-15, 20:29 to 20:35 PST; no version change, no knob).**
 Two reviewer findings. The row now states that **g**_N in P6 is the total Newtonian field of visible

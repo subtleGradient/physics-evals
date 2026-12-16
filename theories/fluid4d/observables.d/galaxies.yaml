@@ -10,7 +10,7 @@ parameters:
   - name: response_law
     value: bose
     status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, "dynamics/solar-system-extra-acceleration (as a bound)"]
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, galaxies/sparc-btfr, "dynamics/solar-system-extra-acceleration (as a bound)"]
     note: >
       nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
       best and is the only one besides 'standard' that leaves no measurable extra radial acceleration at Saturn
@@ -19,6 +19,8 @@ parameters:
       reselected after that.  It
       is the function McGaugh, Lelli and Schombert (2016) fitted to these same galaxies, holdout included, so
       the holdout of the SPARC evals is not clean for this law.  The selection is charged as a fitted shape.
+      galaxies/sparc-btfr is listed since 2026-12-15 22:12 PST (the reviewer's item): its galaxies are SPARC's,
+      so the cell is in-sample for the form of the function, as the fork's manifest already said of the same law.
 charges:
   - bits: 12
     reason: >
