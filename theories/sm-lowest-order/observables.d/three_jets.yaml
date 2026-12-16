@@ -3,6 +3,8 @@
 # EXPECTATION, written before the first run: PASS was foreseeable (that is why the eval names the row); the status
 # quo's own cell, the same formula with a two-loop coupling and a stated uncertainty, was at chi2/dof 2.2 (2.1 sigma)
 # on the last board.  This row states no uncertainty, so it may come out marginal or in TENSION instead.
+# RESULT (2026-12-15 21:14 PST, without probes, not the board): PASS, chi2/dof 2.60 (2.4 sigma), against the status
+# quo's 2.23 (2.1 sigma) in the same run.  As expected; the eval does not separate one-loop from two-loop running.
 observables:
   collider.three_jet_fraction:
     status: derived

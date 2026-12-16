@@ -605,7 +605,7 @@ Kind: alternative.
 - Untested predictions:
   - Antimatter responds to gravity with the opposite sign ('antigravitate', p. 1): decided by the free fall of antihydrogen, which the paper names (p. 1: 'Gravity experiments on antihydrogen are under way'); no such measurement is on this machine.
   - If baryon acoustic oscillations exist they lie at the sound horizon of about 42 Gpc, not 150 Mpc (p. 11): decided by the BAO surveys, which are on this board (cosmology/desi-dr2-bao-absolute).
-  - Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances, for which this board has no eval.
+  - Primordial lithium-7 at 3.45e-10 per hydrogen, helium-4 at the observed level, deuterium made at the domain boundaries (Eq. 12, p. 5; Sect. 4): decided by the primordial abundances. The board has cross/primordial-helium since session 3; the row declines it with a reason (its authors fit the baryon density to helium, so helium is an input of the row, and at the eval's density the paper prints no number), so the prediction stays untested here; lithium and deuterium have no eval.
   - The age of the universe is exactly 1/H0 (Eq. 6, p. 2): decided by the ages of the oldest stars against an independent H0.
 - Source: A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, arXiv:1110.3054 (~/Uploads/01a_arxiv-outsider-toes/dirac-milne/src__1110.3054.pdf); page numbers are of that PDF.
 
@@ -620,7 +620,7 @@ Kind: alternative.
   - new fields left over when the Standard Model is fitted into E8: X, w, a pair B+-1 coupled to right-chiral fermions, and coloured Higgs fields x.Phi that mix leptons and quarks (0711.0770, pp. 22-23)
   - by Distler and Garibaldi's theorem, not the author's claim: mirror fermions of opposite chirality for whatever generations E8 holds (0905.2658, Theorem 1.3, p. 2)
 - Untested predictions:
-  - Proton decay, through the x.Phi field (0711.0770, p. 23: 'predicts proton decay, as does any grand unified theory'): no rate is given; decided by the Super-Kamiokande lifetime limits (a paper with them is in ~/Uploads/01c_arxiv-outsider-toes/gut-proton-decay), for which this board has no eval.
+  - Proton decay, through the x.Phi field (0711.0770, p. 23: 'predicts proton decay, as does any grand unified theory'): no rate is given; decided by the Super-Kamiokande lifetime limits, which are on this board since session 3 (particle/proton-decay-superkamiokande); with no rate the row declines that eval with this reason and the prediction stays untested.
   - A handful of new particles (0711.0770, pp. 22-23), 'presumably' heavy: no masses are given; the author expected 'successful predictions for the LHC' or 'a fatal contradiction with nature' (p. 30).
   - Exactly three generations, related by triality (0711.0770, p. 29; 'not perfectly clear', p. 30): the count agrees with observation; Distler and Garibaldi prove the embedding cannot be chiral.
 - Source: A. G. Lisi, An Exceptionally Simple Theory of Everything, arXiv:0711.0770; A. G. Lisi, An Explicit Embedding of Gravity and the Standard Model in E8, arXiv:1006.4908; J. Distler and S. Garibaldi, There is no 'Theory of Everything' inside E8, arXiv:0905.2658 (all in ~/Uploads/01c_arxiv-outsider-toes/e8-lisi); page numbers are of those PDFs.

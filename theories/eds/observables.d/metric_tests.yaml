@@ -4,6 +4,9 @@
 # EXPECTATION, written before the first run: time dilation is (1 + z) as for every expanding row: PASS on both
 # (the status quo's cells: 0.2 sigma each).  Tolman: 4 minus the eval's evolution midpoint, with no frame term; the
 # other expanding rows sit at 2.6 to 2.7 sigma (PASS, marginal), and this row should be near them.
+# RESULT (2026-12-15 21:14 PST, without probes, not the board): PASS at 0.2 sigma on both time-dilation evals (counted;
+# milne's module, the same numbers as every expanding row: nesting, not evidence for this row).  Tolman (not counted):
+# PASS at 3.0 sigma, chi2/dof 5.8, marginal, a little worse than milne's 2.7 sigma.  As expected.
 borrows: {milne: [modules/time_dilation.py, modules/surface_brightness.py]}
 observables:
   cosmo.time_dilation:

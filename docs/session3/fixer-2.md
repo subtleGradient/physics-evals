@@ -162,6 +162,33 @@ both evals are shown, not counted. Spot runs without probes at 21:06 PST gave th
 on the short-range law, the graviton mass, the pulsar-white-dwarf decay, supernova time dilation, Tolman's dimming,
 the delayed choice and the antibunching eval.
 
+## 3c. Rows an eval or their own claims name, which had no answer (audit-rows-b, 21:10 to 21:15 PST)
+
+Each was committed red (module, fragment, the expectation in words) before its first run, then run without probes.
+
+| row | evals | what was added | expected | result |
+|---|---|---|---|---|
+| quantized-inertia | the two wide-binary evals (not counted) | its authors' printed Eq. 13 (arXiv:1908.01434, p.4, read from the PDF), status postulated | FAIL on both | FAIL at 125 sigma (Banik 2024: +1.16 dex where no boost is measured) and 17.8 sigma (Chae 2023). Its claims block no longer lists wide binaries as untested |
+| mond-simple-mu | Saturn's quadrupole (counted), the two wide-binary evals | mond's two QUMOND integrals, borrowed, run with the simple function | FAIL on Saturn by more than mond; FAIL on Banik; at least TENSION on Chae | Saturn FAIL at 8.1 sigma (less than mond's 8.4, not more: that part of the expectation was wrong); Banik FAIL at 15.7 sigma; Chae PASS at 1.2 sigma (the expectation was wrong; uncounted and disputed) |
+| teves | the same three | mond's integrals and function, flagged approximate (a lower bound for its own Bekenstein-Milgrom equation) | mond's verdicts | FAIL 8.4, FAIL 13.8, TENSION 3.5 sigma: mond's exactly. The Saturn cell is a counted FAIL the board did not show |
+| newton | the two wide-binary evals | the external pull cancels from the relative motion: 0 dex (derived, two lines) | PASS on Banik, FAIL on Chae | PASS at 0.4 sigma, FAIL at 9.4 sigma |
+| eds | supernova time dilation, spectral aging (counted), Tolman (not counted) | milne's two modules, which are written for any expanding metric, borrowed | PASS, PASS, near the other expanding rows | PASS at 0.2 sigma twice; Tolman PASS at 3.0 sigma, marginal |
+| sm-lowest-order | particle/three-jet-rate-energy (counted) | the status quo's formula with the row's one-loop coupling (same_physics_as) | PASS or marginal | PASS, chi2/dof 2.60 against the status quo's 2.23 |
+| e8-lisi | particle/proton-decay-superkamiokande | declined with its reason (the paper gives no rate) | out of scope with words | as written |
+
+Two corrections to what I was told, both confirmed by the reviewer afterwards: Hees et al. (arXiv:1510.01369) print no
+row for the simple interpolating function in their Table 2 or Table B1 (they start at nu_2), so mond-simple-mu's
+quadrupole is this repository's number, checked only through the same integral on nu_2 (3%, two printed digits); and
+the simple function's quadrupole at a0 = 1.1e-10 m/s^2 is slightly smaller than that of mond's function, not larger.
+
+Counted cells that changed by this: mond-simple-mu and teves each gain a counted FAIL (Saturn); eds gains two counted
+passes that every expanding row has; sm-lowest-order gains one counted pass the eval had foreseen. None is evidence
+for a row that the board lacked.
+
+Words only: the claims lines of dirac-milne and e8-lisi no longer say the board has no eval for helium or proton decay
+(both rows decline those evals with reasons); the `selected_note` of cross/primordial-helium says the selected row
+declines, and that of cosmology/dark-energy-density says the frozen row asymmetric-tensor does not answer.
+
 ## Small items from the lead and the reviewers
 
 - dirac-milne: parameter `z_last_scattering` is `postulated` (adopted from arXiv:1110.3054 p.11), not `derived`. The
