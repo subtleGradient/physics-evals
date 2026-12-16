@@ -129,3 +129,4 @@ Evals added by other helpers in the same session carry their own keys and are no
 
 Added later the same day: `electromagnetism/stellar-aberration-1729` (year 1729, before 1800, sectors: electromagnetism; Bradley's discovery as dated in Lodge's lecture).
 `atomic/rydberg-from-e-m-h-1924` (year 1924, 1900-1929, sectors: quantum, as for the other hydrogen evals; the numbers of the second edition of Millikan's *The Electron*: his e of 1917 with Duane's h and Bucherer's e/m).
+`matter/brownian-ne-fletcher-1911` (year 1911, 1900-1929, sectors: thermal, electromagnetism; Fletcher's nine drops as tabulated by Millikan: the heat motion of a visible body and the force on a counted charge in one relation).

@@ -28,3 +28,13 @@ edition was found. The scan of the second edition is not on this machine.
 
 Nothing was typed from memory. The typing was checked against the file by the context that typed it;
 the independent reviewer re-read the second-edition numbers in the file and the first-edition numbers on the page image.
+
+## brownian_ne.yaml: Fletcher's nine drops (1911)
+
+Table XIV of the second edition (printed pp. 154-155; .htm lines 7950-7997; the numbers of the table are plain text, one
+cell per line, and the means are in `data-tex` attributes). The same nine rows are Table XIII of the first edition (printed
+pp. 151-152; lines 9041-9104 of `1917_Millikan_The-Electron_book_ocr.txt` in `Uploads/13_archive-org-original-classic-papers/`,
+where the OCR is legible for the last five rows and for the weighted mean). The two editions differ in one number used here:
+the electrolysis value of N e is 2.896e14 in 1917 and 2.8896e14 in 1924. The eval uses the 1917 value as its input, because
+it is the one contemporary with the measurement; the other is recorded. Typed by the context that built the eval; **a second
+reader has not yet checked this file**.

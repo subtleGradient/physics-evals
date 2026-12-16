@@ -1,0 +1,59 @@
+id: matter/brownian-ne-fletcher-1911
+title: "Avogadro's number times the electron's charge from the Brownian movement of charged oil drops in air (Fletcher 1911), against electrolysis"
+question: >
+  In electrolysis a known quantity of electricity liberates one gram-equivalent of any substance.  Separately, an
+  oil drop a few hundred nanometres across, carrying a counted number of elementary charges, is watched in air:
+  its steady speeds under gravity and in an electric field, and the random scatter of its times of fall.  Combined
+  as the theory of Brownian movement prescribes (the drop's friction cancels), the drop gives the product of the
+  number of molecules in a gram-molecule and the elementary charge.  What is that product?
+observable: brownian.avogadro_times_charge
+inputs:
+  electrolysis_charge_per_equivalent_esu: quantity of electricity that liberates one gram-equivalent in electrolysis, electrostatic units (2.896e14, as printed in 1917)
+outputs:
+  ne_brownian_esu:
+    unit: electrostatic units of charge per gram-molecule
+    meaning: "N e as obtained from the Brownian movement of a charged drop in a gas by the Einstein relation: (4/pi) R T (v1 + v2) t_g / (F v1^2 mean(dt^2)) per elementary charge on the drop"
+    prior: {kind: loguniform, lo: 1.0e+12, hi: 1.0e+17}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number: the weighted mean of nine drops.  Its error is the standard error of that mean computed from the
+    scatter of the nine published values (see theory_laden).
+selected_for: []
+known_when_added: >
+  The source prints the outcome: agreement with electrolysis to about half of one per cent.  No row other than the
+  status quo was known to pass.
+probes:
+  jitter: {inputs: [electrolysis_charge_per_equivalent_esu], rel: 0.01, cases: 1}
+data:
+  - path: data/millikan-the-electron/brownian_ne.yaml
+    sha256: 8e61857acc47616ff11570c405d3240deb1d7af8b9847c57532b4cc2273409ee
+    source: "typed from Millikan, The Electron, 2nd ed. (1924), Table XIV, printed pp. 154-155 (Gutenberg ebook 73297), and compared with Table XIII of the first edition (1917), printed pp. 151-152; see data/millikan-the-electron/PROVENANCE.md"
+    cite: "H. Fletcher, Phys. Rev. 33, 81 (1911) and Le Radium 8, 279 (1911), as tabulated in R. A. Millikan, The Electron (University of Chicago Press, 1917 and 1924)"
+theory_laden:
+  - "Error model (from the data; fixed before any theory was run).  The nine drops give nine values of sqrt(N e), each with
+    the number of displacements it rests on.  The target is the square of their mean weighted by those numbers, as in the
+    source (1.698e7 squared).  Its error is the standard error of the weighted mean from the weighted scatter of the nine
+    values about it (with the factor 9/8 for the one mean estimated), doubled for the square: 2.6 per cent.  The scatter is
+    what Gaussian displacements with these counts would give, or a little less."
+  - "The reduction is the theory under test.  Each drop's value of N e is computed with Einstein's relation between
+    the mean square displacement and the mobility, in Fletcher's form, in which the drop's friction is eliminated
+    between its Brownian displacement and its drift in the field, and mean displacements are turned into mean squares
+    with the factor for a Gaussian law.  The gas constant and the temperature enter; their values are not printed with
+    the table.  What is measured is whether the result equals the electrolysis value."
+  - "The charge on each drop is taken as a whole number of the same unit that electrolysis transports, counted by
+    Millikan's method of catching ions.  A theory in which the charges on small bodies are not multiples of one unit
+    (Ehrenhaft's sub-electrons) disputes this step."
+  - "The input is the electrolysis value of the first edition (2.896e14 electrostatic units); the second edition has
+    2.8896e14.  The difference, 0.2 per cent, is a tenth of the error."
+  - "Later tests in the same pages (Eyring in hydrogen, Weiss on silver, Przibram, Fletcher's 18,837 displacements of
+    1914) are recorded in the data file and not scored: they are given as summaries without the numbers needed for a
+    case, or are stated not to be independent."
+status_quo_note: >
+  A body of any size in a gas has mean kinetic energy 3kT/2 (equipartition), so its diffusion constant is kT times its
+  mobility (Einstein 1905); a drop with charge e in a field E drifts at mobility times eE.  Eliminating the mobility,
+  the Brownian measurement gives RT-based N e = N_A e, which is the charge per gram-equivalent of electrolysis if the
+  drop's unit of charge is the ion's.  The prediction is the input.
+year: 1911
+sectors: [thermal, electromagnetism]

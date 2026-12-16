@@ -14,3 +14,9 @@ Conventions:
 - Specific quantities are per kilogram; temperatures are thermodynamic temperatures in kelvin.
 - The fluid questions name no substance; the glass question names the liquid as a label only. A theory is told the state and the measured response functions and
   asked for another measurable; it needs no model of water.
+
+Added in the third session:
+
+| observable | inputs (main) | outputs | evals |
+|---|---|---|---|
+| `brownian.avogadro_times_charge` | `electrolysis_charge_per_equivalent_esu` (the charge that liberates one gram-equivalent in electrolysis) | `ne_brownian_esu`: N e as obtained from the Brownian movement and the drift in a field of a drop carrying counted elementary charges (Einstein relation; the drop's friction cancels), electrostatic units per gram-molecule | matter/brownian-ne-fletcher-1911 |
