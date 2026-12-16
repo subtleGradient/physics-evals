@@ -1,5 +1,5 @@
 name: susy-mssm
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   The minimal supersymmetric standard model, scored on the one number of this board that supersymmetry
@@ -7,8 +7,10 @@ summary: >
   gauge couplings, which bounds the mass by m_Z at tree level; the top and stop loop raises the bound to
   about 115 to 140 GeV for stops near 1 TeV.  The model predicts a range, not a value: the answer is the
   midpoint of the range at a declared benchmark (tan beta = 10, stops at 1 TeV), with the half-range and
-  the truncation as its own uncertainty.  Everything else on the board is out of scope; the searches for
-  superpartners, where the model is in trouble, have no eval here.
+  the truncation as its own uncertainty.  With the further postulate that the gauge couplings unify, the
+  model's particle content also fixes alpha_s(M_Z) from the other two couplings
+  (particle/gauge-coupling-unification), with all superpartners at the same declared 1 TeV.  Everything else
+  on the board is out of scope; the searches for superpartners, where the model is in trouble, have no eval here.
 command: [python3, main.py]
 constants: [G_F, m_Z, m_t]
 parameters:
@@ -23,7 +25,8 @@ parameters:
     value: 1000
     status: postulated
     note: >
-      mass scale of the top squarks, GeV; a free parameter of the model.  1 TeV is the benchmark of the
+      mass scale of the top squarks, GeV; a free parameter of the model.  Also used as the common mass of all
+      superpartners and of the second Higgs doublet in the unification cell.  1 TeV is the benchmark of the
       pre-LHC literature (the scale up to which the model was called natural).  In this leading-order formula the mass
       grows by about 10 GeV per doubling (about 3 GeV in the published higher-order calculations, from memory).  The LHC has since excluded stops below roughly 1.2 TeV in simplified models
       (from memory); the benchmark is kept at the value used when the prediction was made.
@@ -43,6 +46,18 @@ observables:
       loops and lower the result by several GeV.  A range is answered by its midpoint, with the half-range
       as the theory's own sigma (about 12 GeV).
     note: light Higgs only; abstains for the W
+  unification.alpha_s:
+    status: derived
+    module: modules/unification.py
+    from: ["one simple gauge group at high energy: the three couplings are equal at its breaking scale, hypercharge normalized as in SU(5) (an additional postulate; the MSSM itself does not require it)",
+           "renormalization-group running, two loops in the gauge couplings: Standard Model content below the superpartner scale, MSSM content above",
+           "all superpartners and the second Higgs doublet at stop_mass_scale_gev (the benchmark declared for the Higgs-mass cell)"]
+    approximation: >
+      two-loop running in the gauge couplings only (Yukawa terms dropped), one step threshold for all
+      superpartners, no threshold corrections at the unification scale; half the difference between two loops
+      and one loop is returned as sigma
 references:
+  - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991); J. Ellis, S. Kelley and D. V. Nanopoulos, Phys. Lett. B 260, 131 (1991); P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991): unification of the LEP couplings in the MSSM (from memory)"
+  - "S. P. Martin and M. T. Vaughn, Phys. Rev. D 50, 2282 (1994): two-loop coefficients of the MSSM (from memory)"
   - "Y. Okada, M. Yamaguchi and T. Yanagida, Prog. Theor. Phys. 85, 1 (1991); J. Ellis, G. Ridolfi and F. Zwirner, Phys. Lett. B 257, 83 (1991); H. E. Haber and R. Hempfling, Phys. Rev. Lett. 66, 1815 (1991) (cited from memory, not on this machine)"
   - "M. Carena, S. Heinemeyer, C. E. M. Wagner and G. Weiglein, Eur. Phys. J. C 26, 601 (2003): the no-mixing and m_h-max benchmark scenarios (from memory)"

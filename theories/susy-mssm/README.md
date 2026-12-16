@@ -29,6 +29,28 @@ spread, in quadrature with the shift when the pole mass is used (the size of the
 
 The measured value is 125.20 +- 0.11 GeV.
 
+## Gauge-coupling unification
+
+With one more postulate, that the three gauge couplings are one coupling at high energy, the MSSM's
+particle content fixes alpha_s(M_Z) from alpha and the weak mixing angle. `modules/unification.py`
+runs the three couplings at two loops (gauge terms only), with the Standard Model's content below the
+superpartner scale and the MSSM's above it, all superpartners at the same declared 1 TeV:
+
+    python3 theories/susy-mssm/derivations/unification_report.py
+    M_S =   91.2 GeV:  alpha_s(M_Z) = 0.1298 at two loops, 0.1166 at one loop
+    M_S =   1000 GeV:  alpha_s(M_Z) = 0.1209 at two loops, 0.1100 at one loop;  couplings meet at 1.5e16 GeV
+    M_S =  10000 GeV:  alpha_s(M_Z) = 0.1135 at two loops, 0.1042 at one loop
+
+The answer is 0.1209 +- 0.0055 (half the difference between the two orders) against a measured
+0.1180 +- 0.0009. The strict verdict on `particle/gauge-coupling-unification` is TENSION (3.2 standard
+deviations of the measurement's error); within the stated uncertainty it passes. The same
+calculation with the Standard Model's content alone gives 0.074 (row `su5-gut`). What is honest to
+say: the couplings meet to within 3% in alpha_s, which the Standard Model misses by 40%; the
+residual depends on the superpartner scale (0.004 per factor of three) and on particles at the
+unification scale, neither of which the model fixes; unification is an extra hypothesis; and the
+1 TeV benchmark was declared for the Higgs-mass cell before this eval existed, by someone who knew
+both answers.
+
 ## What is honest to claim
 
 - **The model predicts a range, not a number.** tan beta, the stop masses and their mixing are free.
@@ -46,12 +68,12 @@ The measured value is 125.20 +- 0.11 GeV.
   not here: no superpartner has been found at the LHC (gluinos excluded to about 2.3 TeV and stops to
   about 1.2 TeV in simplified models, from memory), no dark-matter particle in direct detection, no
   electric dipole moment. Those need evals; see
-  [docs/WISHLIST_alternatives.md](../../docs/WISHLIST_alternatives.md). The other quantitative success,
-  the unification of the gauge couplings, has no eval either.
+  [docs/WISHLIST_alternatives.md](../../docs/WISHLIST_alternatives.md). Supersymmetric unification also
+  predicts proton decay through dimension-five operators, which constrains the minimal models hard; no eval.
 
 ## Out of scope
 
-Everything except the Higgs mass. In the decoupling limit with heavy superpartners the MSSM's
+Everything except the Higgs mass and the unification relation. In the decoupling limit with heavy superpartners the MSSM's
 answers to the other particle evals are the Standard Model's up to loop corrections that are not
 computed here; they are not borrowed, to keep the row to what the model adds. `particle/w-mass` is
 declined for the same reason. Gravity is not part of the model.
