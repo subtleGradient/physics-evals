@@ -1,0 +1,8 @@
+# Drift of the fine-structure constant (eval lorentz/fine-structure-drift).
+# Additive fragment, helper pk-gravity2b, session 3.  No constants, no parameters.
+observables:
+  constants.alpha_drift:
+    status: postulated
+    module: modules/constants_drift.py
+    from: ["local position invariance (Einstein equivalence principle): the couplings of the Standard Model Lagrangian are the same at all times"]
+    note: Zero by postulate.  No calculation stands behind it.
