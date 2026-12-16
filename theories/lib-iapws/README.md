@@ -22,7 +22,7 @@ of sound (one formula, two implementations) and to one part in ten thousand on t
 package uses the auxiliary saturation equation, CoolProp the full equal-Gibbs-energy condition).
 
 **A cell that is not an identity (connected 20:49, 2026-12-15).** thermal/hist-latent-heat-steam (Regnault's
-measurements at 373.0 K; target 3627.8 +- 10.1 Pa/K): the package answers 3603.1 Pa/K from the temperature
+measurements at 373.0 K; target 3627.8 +- 10.1 Pa/K): the package answers 3603.2 Pa/K from the temperature
 alone: PASS at 2.4 sigma, closeness 87%. See lib-coolprop's README for the reading.
 
 **What it cannot do.** Anything but water.
