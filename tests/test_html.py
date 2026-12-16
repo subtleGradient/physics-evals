@@ -403,6 +403,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("has more than 1 firm pass by its own code on answers that are not the status quo&#39;s (told-more-knows-less).", page)
         self.assertIn("told-more-knows-less (a model with 3 fitted numbers): 1 of 1 on evals that the status quo also passes firmly, 1 of 1 on data its own numbers were fitted to (in-sample), all in gravity.", page)
         self.assertIn("they are not runners-up", page)
+        self.assertNotIn("are the standard cosmology", page)        # said only of the three rows that declare it
 
     def test_the_charts_are_scaled_to_the_theories(self):
         # A lookup table of the answers does not set the scale: the axis ends one step above the highest theory, and a reference
@@ -637,7 +638,9 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("<tr><th>borrowed, or identical to the status quo&#39;s</th><td>1</td></tr>", fluid)
         self.assertIn("<td>52.4 kbit, 57% imported</td>", fluid)
         self.assertIn("<td>95%</td>", fluid)
-        self.assertIn("<p><b>Fails:</b> 2 counted evals: hydrogen (more than 1,000σ), bell-chsh (29.8σ).</p>", fluid)
+        # hydrogen: the status quo passes it (known beforehand); bell-chsh: the status quo does not answer it
+        self.assertIn("<p><b>Fails where the status quo passes:</b> hydrogen (more than 1,000σ); and 1 more where the status quo fails too.</p>", fluid)
+        self.assertIn("<p><b>Fails where the status quo passes:</b> nowhere; and 1 more where the status quo fails too.</p>", cards[1])
         self.assertIn("<p><b>Passes of its own:</b> none.</p>", fluid)
         self.assertIn("<p><b>Passes of its own:</b> mercury.</p>", cards[1])
         self.assertIn("<td>not stated</td>", cards[2])               # the collaborator's row says nothing about what it invokes

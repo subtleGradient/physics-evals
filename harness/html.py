@@ -1301,6 +1301,8 @@ def featured_box(board, rows, tally):
         firm, known, own = mine.get("firm", 0), mine.get("selected", 0), mine.get("own_new", 0)
         fails = sorted(((_num(cells[f"{name}::{eval_id}"].get("sigma")) or 0.0, eval_id) for eval_id in counted
                         if (cells.get(f"{name}::{eval_id}") or {}).get("verdict") == "FAIL"), reverse=True)
+        # Where every theory fails (the atoms) a failure says little: the list is of the evals that the status quo passes.
+        alone = [(sigma, eval_id) for sigma, eval_id in fails if _firm(cells.get(f"{reference}::{eval_id}"))]
         passes = [eval_id for eval_id in counted if _firm(cells.get(f"{name}::{eval_id}")) and _own(cells[f"{name}::{eval_id}"])
                   and not _known(cells[f"{name}::{eval_id}"]) and (whole or cells[f"{name}::{eval_id}"].get("versus_reference") != "identical")]
         unseen = _num(row.get("unseen_share"))
@@ -1310,12 +1312,13 @@ def featured_box(board, rows, tally):
                  ("borrowed, or identical to the status quo&#39;s", f"{max(0, firm - own)}"),
                  ("description length", f"{_kbit(_length(row))} kbit" + (f", {100 * share:.0f}% imported" if share is not None else "")),
                  ("unseen share of the cosmic energy", "not stated" if unseen is None else f"{100 * min(1.0, max(0.0, unseen)):.0f}%")]
-        failing = (f"{len(fails)} counted eval{'' if len(fails) == 1 else 's'}" + (", the worst: " if len(fails) > 5 else ": ")
-                   + ", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in fails[:5]) + ".") if fails else "no counted eval."
+        failing = (", ".join(f"{_esc(short(eval_id))} ({_sigma(sigma)})" for sigma, eval_id in alone[:5])
+                   + (f" and {len(alone) - 5} more" if len(alone) > 5 else "")) if alone else "nowhere"
+        failing += f"; and {len(fails) - len(alone)} more where the status quo fails too." if len(fails) > len(alone) else "."
         passing = (", ".join(_esc(short(eval_id)) for eval_id in passes[:8]) + (f" and {len(passes) - 8} more" if len(passes) > 8 else "") + ".") if passes else "none."
         cards.append(f'<div class="card" style="border-top-color:{KIND_COLOUR[_kind(row)]}"><h3>{_esc(name)}</h3><p class="what">{FEATURED_WORDS.get(name, "")}</p>'
                      '<table>' + "".join(f"<tr><th>{label}</th><td>{value}</td></tr>" for label, value in facts) + "</table>"
-                     f'<p><b>Fails:</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p></div>')
+                     f'<p><b>Fails where the status quo passes:</b> {failing}</p><p><b>Passes of its own:</b> {passing}</p></div>')
     # One sentence under the cards, from the cells of the Bell test and from the trace of shared lines.
     built = [name for name in FEATURED if name in by_name and by_name[name].get("built_here")]
     bell = [(name, (cells.get(f"{name}::{BELL_EVAL}") or {})) for name in built]
@@ -2224,6 +2227,11 @@ def findings_box(board, rows, tally, counted, path=None, history=None):
     return '<h2 id="h-findings">What this run shows</h2>' + body + (f'<p class="meta new">{new}</p>' if new else "")
 
 
+# The three rows that declare themselves as the standard cosmology with added parameters (each borrows the status quo's
+# cosmology); the sentence about them is printed only while they, and nobody else, are the leaders named under the chart.
+COSMOLOGY_REFITS = {"chaplygin-gas", "string-swampland", "w0wa-cdm"}
+
+
 def render(board):
     tally = tallies(board)
     rows = ordered_theories(board, tally)
@@ -2265,6 +2273,8 @@ def render(board):
     detail = ""
     if also:
         finding += (" These are refits of data the status quo already fits, with a different answer and the same verdict: they are not runners-up." if all(refits) else "")
+        if all(refits) and set(holders) == COSMOLOGY_REFITS:
+            finding += " " + _esc(", ".join(sorted(holders)[:-1]) + " and " + sorted(holders)[-1]) + " are the standard cosmology with one or two more fitted numbers."
         detail = "<li>The leaders, one by one: " + "; ".join(also) + ".</li>"
     if twins:
         detail += ("<li>All firm passes by own code, and how many of them are on answers identical to the status quo&#39;s (the whisker, not counted in the height), "
@@ -2512,13 +2522,35 @@ def _heading(text, anchor):
     return None if where < 0 else text[:where].count("<h2")
 
 
+def _slices(image, slices, gap=30):
+    """One picture made of horizontal slices of another, one under the other; between two slices a grey line says that the
+    page goes on there."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    try:
+        font = ImageFont.load_default(15)                           # Pillow 10.1 and later: a scalable default font
+    except TypeError:
+        font = ImageFont.load_default()
+    slices = [(max(0, top), min(image.height, bottom)) for top, bottom in slices if bottom > top]
+    out = Image.new("RGB", (image.width, sum(bottom - top for top, bottom in slices) + gap * (len(slices) - 1)), (255, 255, 255))
+    draw, y = ImageDraw.Draw(out), 0
+    for index, (top, bottom) in enumerate(slices):
+        out.paste(image.crop((0, top, image.width, bottom)), (0, y))
+        y += bottom - top
+        if index + 1 < len(slices):
+            draw.rectangle((0, y, image.width, y + gap - 1), fill=(236, 236, 232))
+            draw.text((18, y + gap // 2 - 9), "· · ·   the table goes on in index.html   · · ·", fill=(90, 90, 90), font=font)
+            y += gap
+    return out
+
+
 def screenshot(index=None, folder=None, narrow=1760):
     """The pictures for the README, drawn from index.html by headless Chrome.  Returns the names written.
 
-    index.png        the top of the page at a window narrow enough to stay legible in a README: what the run shows, one question
-                     worked, the two charts, the badges, the ages of discovery and the first table (one row per theory: own
-                     passes, description length, eras; the rows with no pass of their own folded)
-    index_packs.png  the second table (closeness by sector and pack) and the stances
+    index.png        the top of the page, at a window narrow enough to stay legible in a README: what the run shows, the rows
+                     this repository was built around, one question worked, the chart, the badges and the ages of discovery
+    index_packs.png  three cuts, one under the other: the top of the first table (one row per theory: its pass number,
+                     description length, imported share, ages), the top of the table by sector and pack, the top of the stances
     index_board.png  the full board, every eval against every theory, at the width it needs
     index_full.png   the whole page in one picture"""
     from PIL import Image
@@ -2534,17 +2566,24 @@ def screenshot(index=None, folder=None, narrow=1760):
     name = re.search(r'id="board" style="--name:(\d+)px', text)
     width = max(narrow, (int(name.group(1)) if name else 262) + 26 * columns + 40)
     height = 2400 + 40 * rows                                         # generous: the blank tail is trimmed
-    packs_at, board_at = _heading(text, "h-packs"), _heading(text, "h-board")
+    economy_at, packs_at, stances_at, board_at = (_heading(text, anchor) for anchor in ("h-economy", "h-packs", "h-stances", "h-board"))
     full = _shoot(chrome, index, width, height, folder / "index_full.png")
     pictures = {"index_full.png": full}
     rules = _rules(full)
     if board_at is not None and len(rules) > board_at:
         pictures["index_board.png"] = _trim_right(full.crop((0, rules[board_at] - 8, full.width, full.height)))
-    top = _shoot(chrome, index, narrow, height, folder / "index.png") if width > narrow else full
+    scratch = folder / "index_narrow.tmp.png"                        # not index.png: a reader of the folder must never meet a half-made picture
+    top = _shoot(chrome, index, narrow, height, scratch) if width > narrow else full
+    if scratch.exists():
+        scratch.unlink()
     rules = _rules(top)
-    if packs_at is not None and board_at is not None and len(rules) > board_at:
-        pictures["index.png"] = top.crop((0, 0, top.width, rules[packs_at] - 12))
-        pictures["index_packs.png"] = top.crop((0, rules[packs_at] - 8, top.width, rules[board_at] - 12))
+    if None not in (economy_at, packs_at, board_at) and len(rules) > board_at:
+        pictures["index.png"] = top.crop((0, 0, top.width, rules[economy_at] - 12))
+        after_packs = rules[stances_at] if stances_at is not None else rules[board_at]
+        cuts = [(rules[economy_at] - 8, min(rules[economy_at] + 1900, rules[packs_at] - 12)), (rules[packs_at] - 8, min(rules[packs_at] + 1650, after_packs - 12))]
+        if stances_at is not None:
+            cuts.append((rules[stances_at] - 8, min(rules[stances_at] + 1250, rules[board_at] - 12)))
+        pictures["index_packs.png"] = _slices(top, cuts)
     else:
         pictures["index.png"] = top.crop((0, 0, top.width, min(top.height, 1900)))
     for name, picture in pictures.items():

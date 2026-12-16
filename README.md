@@ -36,9 +36,9 @@ A run of some theories or some evals writes cells only; the page is rebuilt by a
 
 ## The board
 
-![the top of the page: what this run shows, the rows this repository was built around, one question worked, the chart (passes of a theory's own against its description length), the badges, the ages of discovery, and one row per theory](scoreboard/index.png)
+![the top of the page: what this run shows, the rows this repository was built around, one question worked, the chart (passes of a theory's own against its description length), the badges, and the ages of discovery](scoreboard/index.png)
 
-![one row per theory by sector and pack, and what each theory says where no eval decides](scoreboard/index_packs.png)
+![three cuts of the tables that have one row per theory: the first table (pass number, description length, imported share, ages), the table by sector and pack, and what each theory says where no eval decides](scoreboard/index_packs.png)
 
 ![the full board: every eval against every theory, sign and colour by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
 
@@ -46,7 +46,7 @@ The three pictures ([scoreboard/index.png](scoreboard/index.png), [scoreboard/in
 [scoreboard/index_board.png](scoreboard/index_board.png)) are screenshots of [index.html](index.html), a single
 self-contained file in the root of the repository: **open index.html for the live page** (double-click it; it fetches
 nothing and stays readable with scripts off). `./pe run` and `./pe report` rewrite it, and `./pe report --screenshot` (or
-`tools/screenshot.sh`) redraws the pictures; the whole page in one picture is
+`tools/screenshot.sh`) redraws the pictures. The second picture shows only the top of each table; the whole page in one picture is
 [scoreboard/index_full.png](scoreboard/index_full.png).
 
 **Each row has one pass number, N**, the same in the headline, on the chart and in every table: its firm passes that
