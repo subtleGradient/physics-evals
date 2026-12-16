@@ -1,3 +1,7 @@
+test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported (review.out.audit3b_gaming_tests.BadgesForNothing.test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported) ... FAIL
+test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own (review.out.audit3b_gaming_tests.BadgesForNothing.test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own) ... FAIL
+test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed (review.out.audit3b_gaming_tests.BadgesForNothing.test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed) ... FAIL
+test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant (review.out.audit3b_gaming_tests.BadgesForNothing.test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant) ... FAIL
 test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source) ... FAIL
 test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged) ... FAIL
 test_2_code_in_a_comment_of_a_shell_wrapper_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_2_code_in_a_comment_of_a_shell_wrapper_is_charged) ... FAIL
@@ -14,12 +18,53 @@ test_13_only_one_row_can_be_the_reference (review.out.audit3b_gaming_tests.Solid
 test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says (review.out.audit3b_gaming_tests.SolidMarker.test_14_a_cell_run_from_borrowed_code_is_flagged_whatever_the_observable_entry_says) ... FAIL
 
 ======================================================================
+FAIL: test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported (review.out.audit3b_gaming_tests.BadgesForNothing.test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 297, in test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported
+    self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "status-quo")
+AssertionError: 'union' != 'status-quo'
+- union
++ status-quo
+
+
+======================================================================
+FAIL: test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own (review.out.audit3b_gaming_tests.BadgesForNothing.test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 309, in test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own
+    self.assertNotEqual(winners.get("pays cash"), "union")
+AssertionError: 'union' == 'union'
+
+======================================================================
+FAIL: test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed (review.out.audit3b_gaming_tests.BadgesForNothing.test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 322, in test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed
+    self.assertEqual(winners["easiest to explain at a cocktail party"], "own-work")
+AssertionError: 'importer' != 'own-work'
+- importer
++ own-work
+
+
+======================================================================
+FAIL: test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant (review.out.audit3b_gaming_tests.BadgesForNothing.test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 331, in test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant
+    self.assertEqual(winners["biggest IOU"], "status-quo")
+AssertionError: 'other-h0' != 'status-quo'
+- other-h0
++ status-quo
+
+
+======================================================================
 FAIL: test_10_a_compressed_blob_is_not_cheaper_than_its_source (review.out.audit3b_gaming_tests.DescriptionLength.test_10_a_compressed_blob_is_not_cheaper_than_its_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/model/physics-evals/review/out/audit3b_gaming_tests.py", line 177, in test_10_a_compressed_blob_is_not_cheaper_than_its_source
     self.assertGreaterEqual(as_blob, 0.95 * as_source, f"status quo's modules: {as_source} bits as source, {as_blob} as an xz blob")
-AssertionError: 270088 not greater than or equal to 285053.2 : status quo's modules: 300056 bits as source, 270088 as an xz blob
+AssertionError: 289096 not greater than or equal to 306865.2 : status quo's modules: 323016 bits as source, 289096 as an xz blob
 
 ======================================================================
 FAIL: test_1_code_in_a_docstring_is_charged (review.out.audit3b_gaming_tests.DescriptionLength.test_1_code_in_a_docstring_is_charged)
@@ -141,6 +186,6 @@ Traceback (most recent call last):
 AssertionError: 1 != 0 : a row that runs mond's modules and declares the borrow only at the top of its manifest keeps mond's pass as its own
 
 ----------------------------------------------------------------------
-Ran 14 tests in 11.148s
+Ran 18 tests in 14.258s
 
-FAILED (failures=14)
+FAILED (failures=18)

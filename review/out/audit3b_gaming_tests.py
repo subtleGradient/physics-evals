@@ -271,5 +271,65 @@ class SolidMarker(unittest.TestCase):
         self.assertEqual(board["reference"], "status-quo")
 
 
+class BadgesForNothing(unittest.TestCase):
+    """harness/ledger.py: can a row that is a union of other rows' answers take a badge?  (The fixture _patchwork is
+    excluded by kind; a row of kind 'alternative' or 'continuum' built the same way is not.)"""
+
+    def row(self, name, **extra):
+        base = {"theory": name, "kind": "alternative", "counted_PASS": 0, "FAIL": 0, "built_here": False,
+                "versus_reference": {"answers": 0, "identical": 0, "imported_answers": 0, "distinct_firm_pass": 0},
+                "complexity": {"description_bits": 10000.0, "imported_share": 0.0}, "claims": None, "eras": {}}
+        base.update(extra)
+        return base
+
+    def union(self, passes):
+        # every answer borrowed: the status quo's, plus one more lender's where the status quo is silent
+        return self.row("union", kind="continuum", built_here=True, counted_PASS=passes,
+                        versus_reference={"answers": passes, "identical": passes - 1, "imported_answers": passes, "distinct_firm_pass": 0},
+                        complexity={"description_bits": 400000.0, "imported_share": 1.0},
+                        claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [], "unseen_share": 0.0})
+
+    def test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported(self):
+        from harness import ledger
+        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, versus_reference={"answers": 98, "distinct_firm_pass": 51}),
+                self.union(71)]
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
+        self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "status-quo")
+
+    def test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own(self):
+        # Both badges rank by (own firm passes, all firm passes).  When no candidate has a pass of its own the tie is
+        # broken by borrowed passes, and the union wins 'posits nothing unseen; 40 firm passes, 0 of its own'.
+        from harness import ledger
+        honest = self.row("small-and-own", counted_PASS=2, versus_reference={"answers": 5, "imported_answers": 0, "distinct_firm_pass": 0},
+                          claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [], "unseen_share": 0.0})
+        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, versus_reference={"answers": 98, "distinct_firm_pass": 51},
+                         claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [{"name": "dark matter"}], "unseen_share": 0.95}),
+                honest, self.union(40)]
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
+        self.assertNotEqual(winners.get("pays cash"), "union")
+        self.assertNotEqual(winners.get("least sci-fi"), "union")
+
+
+    def test_17_cocktail_party_badge_needs_five_passes_that_are_not_borrowed(self):
+        # On the board built from results/ at 20:49 PST the badge 'easiest to explain at a cocktail party' is held by
+        # einstein-aether-2008: 20 kbit, 6 firm passes, 7 of 7 answers imported, 0 firm passes not run from borrowed code.
+        from harness import ledger
+        importer = self.row("importer", counted_PASS=6, own_PASS=0, complexity={"description_bits": 20000.0, "imported_share": 0.95},
+                            versus_reference={"answers": 7, "identical": 6, "imported_answers": 7, "unimported_firm_pass": 0, "distinct_firm_pass": 0})
+        own = self.row("own-work", counted_PASS=5, own_PASS=5, complexity={"description_bits": 27000.0, "imported_share": 0.0},
+                       versus_reference={"answers": 7, "identical": 1, "imported_answers": 1, "unimported_firm_pass": 5, "distinct_firm_pass": 0})
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges([importer, own], "status-quo")}
+        self.assertEqual(winners["easiest to explain at a cocktail party"], "own-work")
+
+    def test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant(self):
+        # ledger.py: 'Shares are compared in whole per cent (a third digit is a fitted H0, not a different claim); ties go
+        # to the reference row'.  Rounding has an edge: 0.956 (rh-ct, its own H0 in Omega_b) rounds to 96, 0.953 to 95.
+        from harness import ledger
+        claims = lambda share: {"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [{"name": "x"}], "unseen_share": share}  # noqa: E731
+        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, claims=claims(0.953)), self.row("other-h0", counted_PASS=5, claims=claims(0.956))]
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
+        self.assertEqual(winners["biggest IOU"], "status-quo")
+
+
 if __name__ == "__main__":
     unittest.main()
