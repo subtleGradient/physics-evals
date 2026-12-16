@@ -27,7 +27,7 @@ observables:
   muonic_atom.lamb_shift:
     status: lookup
     module: modules/muonic_lamb_shift.py
-    from: ["bound-state QED of muonic atoms as summarised by CODATA 2022, Table XV (Pachucki, Lensky, Hagelstein, Li Muli, Bacca and Pohl 2024): quoted", "lepton universality: the muon sees the charge radius that electrons measure"]
+    from: ["bound-state QED of muonic atoms as summarised by CODATA 2022, Table XV (which cites Pachucki et al. 2024), and by Schuhmann et al. (CREMA) Eq. 16 for the helion: quoted", "lepton universality: the muon sees the charge radius that electrons measure"]
     note: >
       E(2P1/2) - E(2S1/2) = E_QED + C r^2 + E_NS with the printed coefficients; the only input that matters is the
       radius.  Not a calculation of bound-state QED made here.  The stated uncertainty, hypot(0.0003, 0.0025) meV for
