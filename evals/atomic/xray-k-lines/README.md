@@ -54,12 +54,12 @@ What the table shows:
   measured line near barium (Z = 56) for that reason alone.
 - **Moseley's fitted 1 is better than the status quo's calculation below krypton** (1 % against 3 to 7 %).
   The statistical model of the atom screens the inner shells of a light atom too strongly; it has no
-  shells. Above tin the order reverses, and in tungsten and lead the parameter-free calculation is
+  shells. Above molybdenum the order reverses, and in tungsten and lead the parameter-free calculation is
   within 0.3 %, where Moseley's law is 8 to 11 % low.
 - **The doublet needs relativity and screening together.** Bohr has none, Dirac with the bare nucleus
   is high by 20 to 280 %, and the screened Dirac orbitals are within 3 % from krypton up.
 - The status quo's stated uncertainty (the change when the self-interaction correction is dropped) is
-  three to ten times smaller than its actual error. It covers one ambiguity of the model and was fixed
+  three to fourteen times smaller than its actual error, except near lead where both are small. It covers one ambiguity of the model and was fixed
   before the comparison; it is not a fair error bar and does not rescue the verdict.
 
 ## Who is favoured
