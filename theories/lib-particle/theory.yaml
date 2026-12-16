@@ -1,0 +1,20 @@
+name: lib-particle
+version: "0.1"
+kind: engineering
+libraries: [particle]
+summary: >
+  particle 1.1.0 (Scikit-HEP): the Particle Data Group's table of particle properties as a Python package, the
+  one collider analyses import for masses, widths and identifiers.  Asked the masses the board asks for by
+  name: a lookup.  The installed version carries the PDG's 2026 table, one edition later than the evals'
+  targets, so the cells compare two editions of one compilation of the same measurements.  It shows what the
+  table scores; it predicts nothing.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  particle.mass: {status: lookup, module: modules/table.py, note: "Particle.from_name(...).mass for the Higgs boson, the W, the top quark and the tau; the evals that forbid the mass as an input would refuse a theory, and this row is a table"}
+  hadron.multiplet_mass: {status: lookup, module: modules/table.py, note: "the mass of the Lambda, the Omega-minus and the eta by name; the multiplet given in the question is not used"}
+  hadron.exotic_mass: {status: lookup, module: modules/table.py, note: abstains (the question gives no name)}
+references:
+  - "E. Rodrigues and H. Schreiner, Scikit-HEP particle 1.1.0 (documentation of the package); data: Particle Data Group, Review of Particle Physics, the edition shipped with the package"

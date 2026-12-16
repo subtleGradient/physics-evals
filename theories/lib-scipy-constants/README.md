@@ -19,6 +19,8 @@ them); this row alone is let through by libraries: [scipy.constants], and is cha
 | particle/tau-mass | tau mass energy equivalent | PASS, 1.3 sigma |
 | quantum/quantum-hall | von Klitzing constant (first plateau) | PASS, 0.9 sigma |
 | electromagnetism/hist-light-speed-from-units | speed of light in vacuum | PASS |
+| atomic/deuteron-radius (shown) | deuteron rms charge radius, the same for every method | PASS, chi2/dof 0.6 |
+| atomic/proton-radius (shown) | proton rms charge radius, the same for every method | FAIL, 5.1 sigma: the 2010 scattering value (0.879) against the recommended 0.84075, the proton-radius puzzle as the table now settles it |
 | mechanics/newtonian-constant | Newtonian constant of gravitation, the same for all seventeen experiments | FAIL, chi2/dof 21: the experiments disagree with one another |
 
 **What it cannot do.** Anything that needs a law: it abstains on the other Hall plateaus, on the W, Z,

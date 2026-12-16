@@ -20,5 +20,6 @@ observables:
   hall.quantized_resistance: {status: lookup, module: modules/table.py, note: "the von Klitzing constant for the first plateau (exact in the 2019 SI); abstains on the other plateaus"}
   gravity.constant_measured: {status: lookup, module: modules/table.py, note: "one recommended G for every experiment: the table says no experiment should differ"}
   light.speed_from_unit_ratio: {status: lookup, module: modules/table.py, note: "the defined speed of light in vacuum, whatever the ratio of units given"}
+  nucleus.charge_radius_electron_probe: {status: lookup, module: modules/table.py, note: "the one recommended radius of the proton and of the deuteron, whatever the method asked about (since 2018 the adjustment follows the muonic values)"}
 references:
   - "SciPy 1.16.3, scipy.constants (CODATA 2022 values: the module's own documentation)"

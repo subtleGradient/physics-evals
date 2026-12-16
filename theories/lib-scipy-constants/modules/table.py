@@ -57,3 +57,12 @@ def constant_measured(inputs, ctx):
 def speed_from_unit_ratio(inputs, ctx):
     count = np.atleast_1d(np.asarray(inputs["units_ratio_m_s"], dtype=float)).size
     return {"light_speed_m_s": [_entry("speed of light in vacuum")] * count}
+
+
+@observable("nucleus.charge_radius_electron_probe")
+def charge_radius_electron_probe(inputs, ctx):
+    names = {(1, 1): "proton rms charge radius", (1, 2): "deuteron rms charge radius"}
+    key = (int(inputs["nuclear_charge"]), int(inputs["mass_number"]))
+    if key not in names:
+        raise Abstain("the CODATA table has the charge radius of the proton and of the deuteron only")
+    return {"charge_radius_fm": _entry(names[key]) * 1e15}

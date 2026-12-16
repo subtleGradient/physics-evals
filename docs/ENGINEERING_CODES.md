@@ -50,7 +50,7 @@ To install a library on a machine with access to PyPI:
 
 ## Rows on the board (2026-12-15)
 
-Charges are description-length bits for the library alone, as measured on this machine.
+Charges are description-length bits for the library alone, as measured on this machine ('./pe info -t <row>' prints them).
 
 | row | code, version | who uses it | evals it answers | result (no probes) | charged |
 |---|---|---|---|---|---|
@@ -62,6 +62,9 @@ Charges are description-length bits for the library alone, as measured on this m
 | lib-coolprop | CoolProp 8.1.0 | refrigeration and power engineers | water: sound speed, saturation slope | PASS, identities (the targets are the same IAPWS-95 formulation) | 87.1 Mbit |
 | lib-iapws | iapws 1.5.5 | steam-table users | the same | PASS, identities | 0.9 Mbit with scipy.constants |
 | lib-scipy-constants | scipy.constants 1.16.3 (CODATA 2022) | everyone | seven constants by lookup; the measurements of G | identity passes; FAIL on G (the experiments disagree) | 0.33 Mbit |
+| lib-particle | particle 1.1.0 (the PDG table, 2026 edition) | collider analyses | Higgs, W, top and tau masses; Lambda, Omega-minus, eta | PASS, near-identities (lookups in the next edition of the table the targets come from) | 1.6 Mbit |
+| lib-fluids | fluids 1.3.1 | chemical and mechanical engineers | pipe friction against Reynolds number | FAIL (the laminar numbers sit above 64/Re; see the eval); turbulent branch within 5 per cent by a fitted correlation | 2.1 Mbit |
+| lib-pymunk, lib-box2d, lib-pybullet, lib-mujoco | Chipmunk2D 7 (pymunk 7.4.0), Box2D 2.3.10, Bullet (pybullet 3.2.7), MuJoCo 4.1.0 | games, robotics, reinforcement learning | Newton's pendulum collisions | PASS: the sum of the motions is kept to rounding; pybullet's default damping and MuJoCo's soft contact are the findings (their READMEs) | 9.9, 28.0, 777.5 (pybullet ships its example meshes and robots), 83.9 Mbit |
 | lib-xraydb | XrayDB 4.6.2 (Elam tables) | synchrotron beamlines | K-alpha lines | strict FAIL from rounding, closeness 88.6% (best computing row: 52%) | 56.8 Mbit with scipy.constants |
 
 What the rows show together: the cosmology and orbit codes reproduce the status quo's passes and its one
@@ -74,9 +77,9 @@ repository.
 
 | code (installed version) | who uses it | eval that would use it |
 |---|---|---|
-| pymunk 7.4.0 (Chipmunk2D), Box2D 2.3.10, pybullet 3.2.7, MuJoCo 4.1.0 | games, robotics, reinforcement learning | rigid-body mechanics with measured outcomes: collisions (being built from Newton's pendulum trials, mechanics/hist-pendulum-collisions), a pendulum at large amplitude, a rolling or sliding body, a spinning top. These engines have uniform gravity only, so the Moon test and Kepler's law are not theirs to answer; a fixed-step integrator's errors would show on any eval with a time or a period in it. |
-| fluids 1.3.1, ht 1.2.0 | chemical and mechanical engineers (pipe networks, heat exchangers) | friction factor against Reynolds number (being built from the Oregon smooth-pipe measurements that the fluids package itself ships, mechanics/pipe-friction-oregon); drag of a sphere; Nusselt number of pipe flow. No measured fluid-dynamics data are in the upload folder: Princeton Superpipe and Oregon friction data, sphere-drag compilations and standard-atmosphere soundings would each make an eval. |
-| particle 1.1.0 (the PDG table for LHC analyses), einsteinpy 0.5.0 | collider analysts; teaching | particle would be a second lookup row (identity with the PDG-based targets); einsteinpy integrates geodesics and could answer light deflection and Shapiro delay by ray tracing. Not built tonight. |
+| pymunk, Box2D, pybullet, MuJoCo (rows, answering one eval) | games, robotics, reinforcement learning | more rigid-body mechanics with measured outcomes: a pendulum at large amplitude, a rolling or sliding body, a spinning top, a bouncing ball with a measured restitution. These engines have uniform gravity only, so the Moon test and Kepler's law are not theirs to answer; a fixed-step integrator's errors would show on any eval with a time or a period in it, and none exists. |
+| fluids 1.3.1 (a row), ht 1.2.0 | chemical and mechanical engineers (pipe networks, heat exchangers) | drag of a sphere against Reynolds number; Nusselt number of pipe flow; orifice-meter coefficients; the standard atmosphere. No measured fluid-dynamics data are in the upload folder; the one fluid eval (mechanics/pipe-friction-oregon) was built from numbers the fluids package itself ships. |
+| einsteinpy 0.5.0 | teaching | integrates geodesics and could answer light deflection and Shapiro delay by ray tracing. Not built tonight. |
 
 ## Checked: installable from PyPI as wheels, not yet rows
 
