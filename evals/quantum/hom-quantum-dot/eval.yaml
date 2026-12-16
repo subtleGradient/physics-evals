@@ -96,9 +96,11 @@ theory_laden:
     that the overlap of successive photons and the balance of the two arms repeat themselves; nothing in the
     record says the interferometer was untouched between the two measurements."
   - "Peak areas.  Every count within half a period of a peak is attributed to it: no background is subtracted
-    and no coincidence window is chosen.  The floor between the peaks (267 counts per bin in g2.txt, 3.4 in
-    g2_with_laser.txt) is therefore inside every fraction, inputs and targets alike; about four fifths of the
-    zero-delay counts behind the single beam splitter are this floor."
+    and no coincidence window is chosen.  The counts between the peaks (about 270 per bin midway between far
+    peaks in g2.txt, 3.5 in g2_with_laser.txt: slow tails of the neighbouring peaks and uncorrelated counts,
+    which we cannot separate) are therefore inside every fraction, inputs and targets alike.  Of the 78140
+    counts in the zero-delay window of g2.txt, 42412 lie within 2 ns of zero; the rest is spread over the
+    window."
   - "The far level.  The mean of the peaks two to thirteen periods from zero.  They are not flat: near zero
     they are up to 1 per cent higher (the source's brightness wanders over tens of nanoseconds), which is why
     the fractions at one and two periods behind the single beam splitter are inputs."

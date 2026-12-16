@@ -75,3 +75,71 @@ The experiments of 1914 to 1923 that a classical particle and a classical wave c
 **Who is favoured by these evals existing.** Quantum mechanics. Every one of these experiments is in the textbooks because it came out that way, and the person who added the evals knew the answers (`selected_for`). The old papers print few numbers and fewer errors; where an error is ours the eval says so, and where the source prints none at all (Compton) the eval is shown and not counted.
 
 **Typed numbers.** All in `data/quantum-lab/`, each with the string as printed; `python3 data/quantum-lab/check_typed_numbers.py` finds every string in the source. The scans of 1914 to 1923 were read on the page images as well as in the OCR text, which had lost decimal points, subscripts and one table column.
+
+## Raw records of quantum optics: upload folder 17 (owner: pk-zenodo)
+
+Eight Zenodo records in the owner's uploads. Two evals were built from the two records whose raw counts support
+a measured number with an error of its own; the other records are described below with the reason nothing was
+built. Nothing is typed from these records: `build.py` reads their files directly (sha256 in each eval.yaml);
+the one number typed from a paper (the coincidence window of the Innsbruck experiment) is in
+`data/zenodo-quantum/` with its checker.
+
+| eval | observable | data | cases | counted |
+|---|---|---|---|---|
+| [hom-quantum-dot](hom-quantum-dot/README.md) | `photon.pulse_train_interference` | Zenodo 18234291: four coincidence histograms of a pulsed quantum-dot source, behind one beam splitter and in an interferometer with a one-period delay | 1, two numbers (+5) | no: one case; the upload has no description of the record and the layout is read off the histograms |
+| [bell-innsbruck-raw](bell-innsbruck-raw/README.md) | `bell.chsh` | Zenodo 7185335: the time tags of eight 10 s runs of the Innsbruck 1998 experiment; coincidences found here | 2 (two runs each) | no: the experiment behind one case of bell-chsh |
+
+**What they show.** *hom-quantum-dot* is the one place in the repository where the two classical pictures of
+light are asked the same question and fail in different ways: when successive pulses of a single-photon source
+meet on a beam splitter, 3.6 per cent of the chance coincidences remain at zero delay; a classical wave cannot
+go below 50 per cent (`classical-wave-light`, at its bound), independent particles give 48 per cent
+(`classical-particle`), and a photon that is a wave in the interferometer and clicks once gives 25 per cent
+(`wave-or-particle-at-entry`, with a two-photon rule added here). Quantum mechanics, told what the same source
+did under the reference condition, predicts 0.0357 and 0.773 against 0.0364 ± 0.0012 and 0.767 ± 0.006. The
+light itself already contradicts a wave: behind a single beam splitter its zero-delay coincidences are 2.3 per
+cent of chance, where any wave gives at least 100. *bell-innsbruck-raw* shows that the printed S of the 1998
+paper follows from the public time tags (2.726 ± 0.024 for the paper's run with the experimenters' own window,
+against their 2.728 ± 0.024), that three more runs of the same afternoon agree, and how S depends on the
+coincidence window. `local-hidden-variables`, with fair sampling, fails by 32 standard deviations.
+
+**What they do not show.** Two photons at one beam splitter do not test locality, and `local-hidden-variables`
+declines that eval with the reason. The Innsbruck experiment detects one photon in twenty and selects pairs by
+time: a local theory that rejects fair sampling is not excluded by it (bell-innsbruck-raw says so under
+`theory_laden`); the experiments that close that door are Delft, NIST and Munich, in the section above.
+
+**Who is favoured.** Quantum mechanics; its answers were worked out before the error rules were fixed and the
+rows are named under `selected_for`. Neither eval is counted.
+
+**The records from which nothing was built.**
+- *HOM_hyperentangled-photons_18833943.* Coincidences of photon pairs from a down-conversion source on a beam
+  splitter against the delay of one arm (within a pair, and between independent pairs), the same resolved by
+  polarization for the two states HV + VH and HV − VH in six bases, joint spectra from a time-of-flight
+  spectrometer, and the poling pattern of the crystal. The pairs are entangled in frequency bins as well as in
+  polarization, so the coincidences beat between a dip and a peak as the delay is scanned. The upload has no
+  description of the record, and a question a theory could read (which state, which spectrum, which delay) could
+  not be written from the file names alone in the time there was. It is the richest record of the eight: the
+  sign of the beat for the symmetric and the antisymmetric state is a statement about entanglement that no
+  wave or particle picture makes.
+- *wave-particle-duality_photon-subtraction_24148733.* Homodyne quadratures of light heralded by n = 1, 2, 3
+  detected photons, at six tap reflectivities, and the phase contrast S of the quadrature variance with
+  bootstrap errors (0.046 ± 0.005 to 0.365 ± 0.005). The numbers carry errors, but no prediction can be made
+  from the stated apparatus: the record's own first-principles model (two squeezers of stated gain, the tap,
+  n clicks, 74 per cent efficiency; `code/labframe_S.py`) gives 0.005 to 0.27 where 0.05 to 0.37 is measured,
+  and the paper's comparison goes through a parameter fitted to the same reconstructed state. An eval would
+  score the fit, not a theory. No row here has a statement about the quantity either: it is not the
+  visibility-against-distinguishability relation of a two-path interferometer.
+- *electron_atomic-scale-double-slit_18189081.* Diffraction images of a focused electron probe on silicon at
+  300, 500 and 900 K and multislice simulations with correlated and uncorrelated atomic vibrations (arrays of
+  321 × 316). The comparison in the paper is image against simulation; the images carry no errors, and the
+  prediction needs a multislice calculation with a phonon model, hours of GPU time by the record's own
+  README. Not a question any row but the status quo could be asked.
+- *multiphoton-interference_entanglement-induced_10927445.* Four-fold coincidences of two pair sources against
+  a wave-plate angle for the states Ψ+ and Ψ−, with the singles and the two- and three-fold counts, and
+  two-qubit polarization tomography of both sources (36 bases). No description in the upload. The tomography
+  gives the correlations of each source in the three bases h/v, d/a, r/l, which a local model can reproduce
+  (perfect correlations in a few fixed bases do not test locality), and a CHSH value computed from them would
+  assume the linearity of quantum observables. The four-photon interference itself has no row to answer it
+  but quantum mechanics.
+- *quantum-eraser_open-source-kit_18001275.* Build files of a teaching kit (circuit boards, printed parts, an
+  assembly guide) and eight photographs of its output. No measured numbers.
+- *Munich_atoms_Bell-test_Rosenfeld-2017_22936124.* Used in the second session: bell-munich-raw, above.

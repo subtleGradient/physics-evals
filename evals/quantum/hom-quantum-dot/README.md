@@ -65,6 +65,11 @@ reproduce the counts. A row whose only statement is locality is out of scope, an
 - We do not know what "with laser" changes. The question only assumes the same source in the same
   interferometer. If the interferometer was realigned between the two measurements, the reference is a poorer
   description than the error says.
+- Whole-window peak areas mix things. Tails of the neighbouring peaks reach into the zero-delay window (of the
+  78 140 counts of g2.txt there, 42 412 lie within 2 ns of zero), and the formulas treat every count in the
+  window as light of the pulse itself. The "overlap" 0.950 that the status quo takes from the reference absorbs
+  this and is not a clean measurement of how alike the photons are; the prediction for the second condition
+  is affected only through the difference between the two conditions, by less than half the error.
 - One case, two numbers. Not counted.
 - A classical wave is asked a question whose inputs it cannot accept (a zero-delay fraction of 0.023 behind a
   single beam splitter is already impossible for a wave). It answers with its bound.

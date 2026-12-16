@@ -86,9 +86,13 @@ registries only.
 | `atom.k_alpha_xray` | [atomic](atomic/OBSERVABLES.md) | atomic/xray-k-lines |
 | `optics.index_from_absorption` | [matter](matter/OBSERVABLES.md) | matter/kramers-kronig |
 | `triboelectric.charge_density` | [matter](matter/OBSERVABLES.md) | matter/triboelectric-polymers, matter/triboelectric-series |
-| `optics.metal_index_extrapolation` | matter (used by the eval; not yet a row in [matter/OBSERVABLES.md](matter/OBSERVABLES.md)) | matter/drude-metals |
+| `optics.metal_index_extrapolation` | [matter](matter/OBSERVABLES.md) | matter/drude-metals |
 | `cosmo.time_dilation` | [cosmology](cosmology/OBSERVABLES.md) | cosmology/supernova-time-dilation |
+| `galaxy.surface_brightness_dimming` | [cosmology](cosmology/OBSERVABLES.md) | cosmology/tolman-surface-brightness |
+| `cosmo.dark_energy_density` | [cosmology](cosmology/OBSERVABLES.md) | cosmology/cosmological-constant-magnitude |
+| `decay.proton_partial_rate` | [particle](particle/OBSERVABLES.md) | particle/proton-lifetime |
 | `gravity.inverse_square_deviation_range` (inputs `strength_alpha`, `separation_min_m`, `separation_max_m`, `range_scan_min_m`, `range_scan_max_m`; output `range_m`) | gravity (not yet a row in [gravity/OBSERVABLES.md](gravity/OBSERVABLES.md)) | gravity/inverse-square-short-range |
 | `gravity.graviton_mass` (input `hubble_constant_km_s_mpc`; output `graviton_mass_ev`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/graviton-mass-bound |
 | `binary.gravity_boost` (inputs `external_acceleration_m_s2`, `separation_max_kau`; output `gravity_boost`) | galaxies (not yet a row in [galaxies/OBSERVABLES.md](galaxies/OBSERVABLES.md)) | galaxies/wide-binaries |
 | `orbit.external_field_quadrupole` (inputs `gm_m3_s2`, `external_acceleration_m_s2`; output `quadrupole_s2`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/solar-system-quadrupole |
+| `photon.pulse_train_interference` | [quantum](quantum/OBSERVABLES.md) | quantum/hom-quantum-dot (`bell.chsh` is also used by quantum/bell-innsbruck-raw) |
