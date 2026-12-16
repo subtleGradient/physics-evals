@@ -69,3 +69,16 @@ The engineering correlations (lib-fluids), which were fitted to smooth-pipe data
 these very measurements among others; the eval was added knowing roughly how lib-fluids and 64/Re compare
 with the numbers (`selected_for`). A direct numerical simulation would be the honest competitor
 and is wished for (docs/ENGINEERING_CODES.md).
+
+## Last run (2026-12-15, no probes)
+
+| row | laminar (32 points) | intermittent (7) | turbulent (20) | cell |
+|---|---|---|---|---|
+| status-quo (Hagen-Poiseuille, 64/Re) | chi2 per point 16; the answer is below the numbers at 30 of 32 points, median 2 standard deviations, 11 at Re = 2868 | declines | declines | FAIL, closeness 45% |
+| lib-fluids (64/Re; Colebrook by Clamond's method) | the same answer, the same misfit | chi2 per point 3.0 | chi2 per point 2.8, largest miss 3.4 standard deviations | FAIL, closeness 87% |
+
+Read with "What this eval cannot do": the laminar misfit is the smooth offset described there, identical for
+the exact solution and for the handbook, and says nothing against either until the numbers are checked
+against the paper. On the turbulent branch the fitted correlation follows the numbers to 1 to 4 per cent,
+which is what such correlations claim for themselves; the error used here (1.4 per cent, from scatter) is
+tighter than that. No other row answers.

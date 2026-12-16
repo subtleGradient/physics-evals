@@ -1,0 +1,9 @@
+# Fluid dynamics added with the engineering codes (evals/mechanics/pipe-friction-oregon).  Owner: pk-libs.  Additive.
+observables:
+  pipe.friction_factor:
+    status: derived
+    module: modules/libs_fluids.py
+    from: ["Navier-Stokes equations for an incompressible viscous fluid", "no slip at the wall", "steady flow parallel to the axis (Hagen-Poiseuille)"]
+    note: >
+      64/Re where the flow is observed to be laminar; abstains on turbulent and intermittent flow (no closed
+      calculation exists, and no direct numerical simulation is run here)

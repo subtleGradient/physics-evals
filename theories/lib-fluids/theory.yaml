@@ -1,0 +1,25 @@
+name: lib-fluids
+version: "0.1"
+kind: engineering
+libraries: [fluids]
+summary: >
+  fluids 1.3.1 (Caleb Bell), the fluid-dynamics part of the Chemical Engineering Design Library: friction
+  factors, fittings, pumps, valves, flow meters, two-phase flow, as the correlations of the handbooks.  Used by
+  chemical and mechanical engineers to size pipes and equipment.  Asked the one fluid-dynamics eval on the
+  board, the friction factor of a smooth pipe: the laminar formula where the flow is laminar and the package's
+  default turbulent correlation (Colebrook's equation solved by Clamond's method) elsewhere.  The turbulent
+  answer is a fit to measurements, not a derivation: the row is the status quo of engineering, which is to look
+  the friction up.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  pipe.friction_factor:
+    status: fitted
+    module: modules/pipes.py
+    from: ["laminar: friction_laminar, 64/Re (the exact solution)", "turbulent and intermittent: friction_factor with its default method, the Colebrook equation (for a smooth pipe the Prandtl-von Karman law, whose two constants were fitted to pipe-flow measurements)"]
+    note: the fitted constants live in the library and were fitted by others to other pipe data (Nikuradse and later); nothing is fitted here
+references:
+  - "C. Bell and contributors, fluids: Fluid dynamics component of Chemical Engineering Design Library (ChEDL), version 1.3.1 (documentation of the package)"
+  - "C. F. Colebrook, J. Inst. Civ. Eng. 11, 133 (1939); D. Clamond, Ind. Eng. Chem. Res. 48, 3665 (2009) (cited from the package's documentation)"
