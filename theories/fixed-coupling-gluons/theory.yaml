@@ -1,0 +1,48 @@
+name: fixed-coupling-gluons
+version: "0.1"
+kind: historical
+summary: >
+  Quarks radiate gluons with a strength that is the same at every energy.  This is the hypothesis the
+  jet experiments at PETRA and LEP named and excluded ("the hypothesis of an energy independent coupling
+  constant", JADE 1988; excluded "with a significance of 5.7 standard deviations", OPAL 1990).  It is
+  what exact scaling would look like with gluon radiation switched on, and the opposite of asymptotic
+  freedom.  Kept as a known-wrong row that calibrates the evals of the running coupling.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: alpha_s_constant
+    value: 0.1104
+    status: fitted
+    fitted_on: [particle/alpha-s-running (dev split)]
+    note: >
+      the best constant through the eight dev points (generalised least squares with the eval's
+      covariances): 0.1104 +- 0.0019, chi2 = 62.7; derivations/fit_constant_coupling.py
+observables:
+  qcd.alpha_s_running:
+    status: fitted
+    module: modules/qcd.py
+    note: one fitted constant at every scale
+  collider.three_jet_fraction:
+    status: derived
+    module: modules/qcd.py
+    from: ["postulate: the coupling does not depend on energy", "lowest order: the three-jet fraction at fixed resolution is proportional to the coupling"]
+    approximation: lowest order; no hadronisation
+    note: the reference measurement, unchanged, at every energy
+  qcd.colour_factors:
+    status: derived
+    module: modules/qcd.py
+    note: abstains; the hypothesis says nothing about the gauge group
+claims:
+  ftl: forbidden
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "quarks and the quanta they radiate, neither seen free", share_of_energy_budget: null}
+  untested_predictions: []
+  note: >
+    our reading: a relativistic quantum field theory in flat spacetime with a coupling at a fixed
+    point.  It is a hypothesis named in experimental papers, not a published theory with authors to
+    cite.  Its one prediction is tested and excluded by the evals it answers.
+references:
+  - "HEPData record ins263579 (JADE, Phys. Lett. B 213 (1988) 235), abstract: 'The hypothesis of an energy independent coupling constant can be excluded'"
+  - "HEPData record ins283783 (OPAL, Phys. Lett. B 235 (1990) 389), abstract: 'The possibility of an energy independent coupling constant can be excluded with a significance of 5.7 standard deviations'"
