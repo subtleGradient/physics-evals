@@ -8,6 +8,7 @@ eval's year. Each eval was committed with its error model before any theory was 
 | [gyromagnetic-barnett-1915](gyromagnetic-barnett-1915/README.md) | 1915 | `magnetism.rotation_field` | Barnett, Phys. Rev. 6, 239: field equivalent to rotation, steel rod | 1 number | yes |
 | [photoelectric-millikan-1916](photoelectric-millikan-1916/README.md) | 1916 | `photoelectric.stopping_potential_difference` | Millikan, Phys. Rev. 7, 355: slopes of stopping potential against frequency, sodium and lithium | 6 | yes |
 | [fizeau-drag-1886](fizeau-drag-1886/README.md) | 1886 | `light.moving_medium_fringe_shift` | Michelson and Morley, Am. J. Sci. 31, 377: fringe shift in moving water, three series | 3 numbers, one case | yes |
+| [stern-gerlach-1922](stern-gerlach-1922/README.md) | 1922 | `atomic_beam.magnetic_splitting` | Gerlach and Stern, Z. Phys. 9, 349 and 353: silver beam, number of beams and moment | 3 numbers, two cases | yes |
 | [compton-shift-1923](compton-shift-1923/README.md) | 1923 | `scattering.scattered_wavelength` | Compton, Phys. Rev. 21, 483: Mo K-alpha at 90°, gamma rays at three angles | 4 numbers, two cases | yes |
 | [cathode-rays-thomson-1897](cathode-rays-thomson-1897/README.md) | 1897 | `cathode_rays.mass_to_charge` | J. J. Thomson, Phil. Mag. 44, 293: m/e of cathode rays by two methods in three gases | 11 numbers, four cases | yes |
 | [triboelectric-series-polymers](triboelectric-series-polymers/README.md) | 2019 | `contact.charge_density` | Zou et al., Nat. Commun. 10, 1427: charge density of 49 insulators against mercury | 49 (15 held out) | yes |
@@ -18,12 +19,14 @@ triboelectric data. The observables and their fields are in [OBSERVABLES.md](OBS
 
 ## What the pack is for
 
-Five of these experiments were decisive because a well-developed classical theory gave a definite, different
+Six of these experiments were decisive because a well-developed classical theory gave a definite, different
 answer: charged molecules have a thousand times the mass-to-charge ratio Thomson found for cathode rays;
-orbiting electrons give twice Barnett's field; a wave without quanta gives no linear law of stopping
+orbiting electrons give twice Barnett's field; a classical magnetic atom gives a broadened beam where Gerlach
+and Stern found two; a wave without quanta gives no linear law of stopping
 potential against frequency and no change of wavelength on scattering; an ether fully carried by water gives
 more than twice the observed fringe shift, an ether not carried at all gives none. The rows
-`crookes-radiant-matter`, `classical-orbital-magnetism`, `classical-wave-light`, `hertz-electrodynamics` and `fresnel-ether-drag` put
+`crookes-radiant-matter`, `classical-orbital-magnetism`, `sommerfeld-space-quantization`, `classical-wave-light`,
+`hertz-electrodynamics` and `fresnel-ether-drag` put
 those answers on the board so that the evals can be seen to rank something.
 
 The last, rubbing two things together, is the oldest experiment in electricity and the one nobody can
@@ -33,11 +36,11 @@ scope on it; that dark column is the result.
 
 ## Honest limits
 
-- **Every classic here was chosen knowing who wins.** The five historical evals were added knowing the textbook
+- **Every classic here was chosen knowing who wins.** The six historical evals were added knowing the textbook
   answer and knowing that the classical rival fails; the status quo's passes here show that its calculation is
   on the board and agrees, not that a prediction could have failed. By the board's rule `selected_for` names
   only rows other than the reference row whose pass was known: `fresnel-ether-drag` on the Fizeau eval.
-- **Old papers print few errors.** Thomson, Barnett and Compton print none for the numbers scored; the error models are
+- **Old papers print few errors.** Thomson, Barnett and Compton print none for the numbers scored (Gerlach and Stern give an "error limit"); the error models are
   ours, stated in each `eval.yaml` under `theory_laden` before any theory was run, and those evals use a
   chi-squared band as verdict. Millikan and Michelson and Morley state uncertainties, which are used.
 - **One or a few numbers each.** None of the historical evals can be probed seriously; they are guarded by the
@@ -46,8 +49,8 @@ scope on it; that dark column is the result.
   them (both are "fields"). Nothing in this pack tells a unified theory from a stapled one.
 - **Not built, and why.** Kaufmann's deflection of fast electrons (the data are in Planck's 1906 paper in the
   uploads, and they at first favoured the wrong theory): the question needs the field integrals of the
-  apparatus. Millikan's oil drops: the elementary charge is an input of every theory here. Stern and Gerlach
-  (1922) and Franck and Hertz (1914): one number each, in German scans; left for a later round.
+  apparatus. Millikan's oil drops: the elementary charge is an input of every theory here. Franck and Hertz
+  (1914): one number, in a German scan; left for a later round.
   Michelson and Morley 1887: the table of fringe readings is in the uploads; reducing it to an anisotropy needs
   a fit of ours and the observable exists already in `evals/lorentz`; left for a later round.
 

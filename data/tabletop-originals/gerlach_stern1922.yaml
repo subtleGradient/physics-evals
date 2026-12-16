@@ -1,0 +1,26 @@
+# W. Gerlach and O. Stern, Zeitschrift fuer Physik 9 (1922):
+#   "Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld", pp. 349-352
+#   "Das magnetische Moment des Silberatoms", pp. 353-355
+# File: ~/Uploads/13_archive-org-original-classic-papers/1922_Gerlach-Stern_ZPhys-vol9_full-volume.pdf
+# Typed from the page images (the table from a 300 dpi rendering: the last figures are printed as small subscripts).
+splitting:
+  # printed p.351 (PDF p.359), result b): "Die Aufspaltung des Atomstrahles im Magnetfeld erfolgt in zwei diskrete Strahlen.
+  # Es sind keine unabgelenkten Atome nachweisbar."  (The beam splits in the field into two discrete beams.  No undeflected atoms are detectable.)
+  atom: silver
+  discrete_beams: 2
+  undeflected_atoms_detected: false
+moment:
+  # printed p.354 (PDF p.362), table "Die Ausmessung und Berechnung von zwei Aufnahmen ergab":
+  # columns: exposure; distance of the undeflected beam from the knife edge; mean deflection of the repelled beam, observed; the same, calculated
+  # (calculated for a moment of one Bohr magneton, with the measured inhomogeneity of the field and a mean-square speed
+  #  factor 7 where the simple formula has 6 and the theoretical maximum is 8; same page)
+  rows:      # [exposure, distance_mm, observed_deflection_mm, calculated_deflection_mm]
+    - [I, 0.32, 0.103, 0.111]
+    - [II, 0.21, 0.15, 0.146]
+  # as printed: 0,10_3 and 0,11_1 for exposure I; 0,15 and 0,14_6 for exposure II (underscore = subscript figure).  The subscript of the last
+  # number is small in the scan and was read as 6; 5 is possible.
+  error_limit_fraction: 0.10
+  # printed p.355 (PDF p.363): "Wir schaetzen die Fehlergrenze auf etwa 10 Proz." and "Aus den Messungen ergibt sich also, dass das
+  # magnetische Moment des normalen Silberatoms im Gaszustand ein Bohrsches Magneton ist."  The same page says they put more weight on exposure II.
+  speed_factor_used: 7
+  speed_factor_range: [6, 8]
