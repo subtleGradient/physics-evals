@@ -33,6 +33,7 @@ from harness import evalspec  # noqa: E402
 from harness import theory as theory_module  # noqa: E402
 
 NO_QUANTUM = "out of scope: {who} is a classical theory of gravity and spacetime; it has no quantum theory of matter"
+INPUTS = "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm"
 NO_GRAVITY = "out of scope: the Standard Model contains no gravity"
 SR = ["lorentz.light_speed_anisotropy", "lorentz.electron_kinetic_anisotropy", "lorentz.doppler_two_laser_resonance",
       "lorentz.photon_time_of_flight"]
@@ -48,11 +49,12 @@ CUT = {
             {"lender": "status-quo", "module": "modules/dynamics.py", "fragments": ["dynamics"],
              "exclude": ["orbit.anomalous_acceleration"], "constants": ["c", "day", "julian_year"]},
             {"lender": "status-quo", "module": "modules/lorentz.py", "fragments": ["lorentz"]},
-            {"lender": "newton", "module": "modules/galaxies.py", "fragments": ["galaxies"],
-             "only": ["galaxy.rotation_curve", "galaxy.radial_acceleration", "galaxy.tully_fisher"]},
         ],
         "reasons": {
-            "cosmology": "out of scope: general relativity does not set the initial fluctuations of the universe",
+            "cosmology": INPUTS,
+            "galaxies": INPUTS,
+            "dynamics": "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's equations, "
+                        "not a prediction; see lambda-cdm",
             "atomic": NO_QUANTUM.format(who="general relativity"),
             "nuclear": NO_QUANTUM.format(who="general relativity"),
             "particle": NO_QUANTUM.format(who="general relativity"),

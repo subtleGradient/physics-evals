@@ -4,4 +4,3 @@ from pe_theory import borrow
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/dynamics.py", only=['binary.orbital_decay', 'binary.post_keplerian', 'freefall.self_gravity', 'gravity.constant_drift', 'gravity.preferred_frame', 'gw.potential_delay', 'gw.speed'])
 borrow("status-quo", "modules/lorentz.py")
-borrow("newton", "modules/galaxies.py", only=['galaxy.radial_acceleration', 'galaxy.rotation_curve', 'galaxy.tully_fisher'])

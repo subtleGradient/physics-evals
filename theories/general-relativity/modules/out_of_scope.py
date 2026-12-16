@@ -12,12 +12,32 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'constants.alpha':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'cosmo.bao':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.bao_absolute':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.cmb_acoustic_scale':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.distance_modulus':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.distance_modulus_absolute':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'cosmo.hubble_rate':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'cosmo.primordial_spectrum':
-        'out of scope: general relativity does not set the initial fluctuations of the universe',
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'decay.leptonic_rate':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'galaxy.radial_acceleration':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'galaxy.rotation_curve':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
+    'galaxy.tully_fisher':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'hadron.multiplet_mass':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'lensing.galaxy_acceleration':
+        "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm",
     'lepton.anomalous_magnetic_moment':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':
@@ -34,6 +54,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.shell_gaps':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'orbit.anomalous_acceleration':
+        "out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's equations, not a prediction; see lambda-cdm",
     'particle.mass':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'qcd.alpha_s_running':

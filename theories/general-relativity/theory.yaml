@@ -1,84 +1,27 @@
 name: general-relativity
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
-  General relativity alone: Einstein's field equations with the matter that is seen, no dark matter and
-  no cosmological constant, and matter coupled to the metric only (the Einstein equivalence principle).
-  One part of the patchwork that theories/status-quo is.  It is the theory of the gravity, dynamics and
-  lorentz packs; it answers the galaxy and cosmology packs with the visible matter and fails them; it has nothing to say
-  about atoms, nuclei or particles, and those cells are left out of scope.  Its cosmology is an open universe
-  of baryons and radiation, which fails.
+  General relativity alone: Einstein's field equations and matter coupled to the metric only (the
+  Einstein equivalence principle).  One part of the patchwork that theories/status-quo is.  It is the
+  theory of the gravity, dynamics and lorentz packs.  What the universe and the galaxies contain, and
+  the value of the cosmological constant, are inputs to the equations and not predictions, so the
+  cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
+  on those inputs.  It has nothing to say about atoms, nuclei or particles.
 command: [python3, main.py]
-constants: [c, G, k_B, hbar, pc, T_cmb]
-parameters:
-  - name: omega_b_h2
-    value: 0.0224
-    status: measured
-    source: "Planck 2018 results VI (arXiv:1807.06209), abstract: baryon density Omega_b h^2 = 0.0224 +- 0.0001"
-    note: >
-      physical density of ordinary matter, the only matter this row admits.  It is an input of two cosmology
-      evals and the answer of none.  The value is inferred from the CMB within Lambda-CDM; the abundance of
-      primordial deuterium gives the same number to a few per cent without that model (recalled from memory,
-      no source on this machine).  Omega_b is about 0.05 either way and the answers hardly depend on it.
-  - name: H0_km_s_mpc
-    value: 6.607
-    status: fitted
-    fitted_on: [cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder, cosmology/cosmic-chronometers, cosmology/pantheonplus-nodes, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao]
-    note: >
-      Hubble constant, km/s/Mpc; the only fitted number.  Fitted by derivations/fit_h0.py under the rule of the
-      cosmology pack (jointly to every counted cosmology eval the theory answers): 6.607 +- 0.002.  The value is
-      absurd and that is the result.  The angular size of the sound horizon in the CMB is measured to 0.03% and
-      outweighs everything else, and a universe of baryons can meet it only by being closed, with Omega_b = 5.1.
-      Every other eval then fails.  Taken from the Cepheid distance ladder alone H0 would be 72.5 +- 1.0 (an open
-      universe, Omega_b = 0.043); at 70 the supernova nodes give chi2 = 59 and 81 for 19 degrees of freedom each,
-      the chronometers 15 for 15, DESI BAO 387 for 12, and the acoustic scale misses by a factor of about six
-      thousand standard errors.  There is no value of H0 at which this model passes the pack.
+constants: [T_cmb]
+parameters: []
 observables:
-  orbit.anomalous_acceleration:
-    status: derived
-    module: modules/visible_matter.py
-    from: ["Einstein's vacuum field equations without a cosmological constant: the Schwarzschild exterior, whose Newtonian limit is the inverse-square law exactly"]
-    note: zero.  The status quo's answer (the push of the cosmological constant) belongs to lambda-cdm.
-  lensing.galaxy_acceleration:
-    status: derived
-    module: modules/visible_matter.py
-    from: ["light on null geodesics of the weak field of the visible matter (twice the Newtonian deflection)", "the visible matter as a point mass"]
-    note: (4/pi) g_bar; no dark matter, so it falls short of the measurement at low accelerations
   lensing.mass_ratio:
     status: derived
-    module: modules/visible_matter.py
+    module: modules/metric_only.py
     from: ["the two metric potentials of slowly moving matter are equal (post-Newtonian gamma = 1)"]
-    note: one; the same argument and the same answer as theories/status-quo, which does not need dark matter either
-  cosmo.distance_modulus:
-    status: derived
-    module: modules/cosmology.py
-    from: ["Friedmann equation for baryons, radiation and curvature; no dark matter, no cosmological constant"]
-    note: shape fixed by the measured baryon density; the supernova absolute magnitude is profiled by the eval
-  cosmo.bao:
-    status: derived
-    module: modules/cosmology.py
-    note: the same expansion history; the ruler length is profiled by the eval
-  cosmo.hubble_rate:
-    status: fitted
-    module: modules/cosmology.py
-    note: H0 fitted
-  cosmo.distance_modulus_absolute:
-    status: fitted
-    module: modules/cosmology.py
-    note: the same distances in megaparsecs, with the fitted H0
-  cosmo.cmb_acoustic_scale:
-    status: derived
-    module: modules/cosmology.py
-    note: sound horizon of the photon-baryon plasma over the distance to last scattering in the open model, with the H0 fitted elsewhere
-  cosmo.bao_absolute:
-    status: derived
-    module: modules/cosmology.py
-    note: distances over the computed sound horizon at the drag epoch
+    note: one, whatever the lens is made of; the same argument and the same answer as theories/status-quo
   cosmo.cmb_temperature:
     status: derived
-    module: modules/cosmology.py
+    module: modules/metric_only.py
     from: ["photons on null geodesics of a homogeneous, isotropic metric; photon number conserved"]
-    note: T(z) = T_cmb (1 + z) whatever the expansion history; the one cosmology question that needs no matter content
+    note: T(z) = T_cmb (1 + z) whatever the expansion history and the matter content
 references:
   - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz); theories/newton (galaxies: the Newtonian limit with visible matter)"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz)"

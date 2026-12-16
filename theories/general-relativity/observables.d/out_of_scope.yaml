@@ -25,20 +25,60 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  cosmo.bao:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  cosmo.distance_modulus_absolute:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  cosmo.hubble_rate:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: general relativity does not set the initial fluctuations of the universe'
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
   decay.leptonic_rate:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
   hadron.multiplet_mass:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and Lambda are inputs to Einstein''s equations, not predictions; see lambda-cdm'
   lepton.anomalous_magnetic_moment:
     status: derived
     module: modules/out_of_scope.py
@@ -79,6 +119,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of
       matter'
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein''s equations, not
+      a prediction; see lambda-cdm'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py

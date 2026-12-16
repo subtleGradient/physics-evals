@@ -1,0 +1,39 @@
+name: quantum-mechanics
+version: "0.1"
+kind: historical
+summary: >
+  Non-relativistic quantum mechanics of 1926-1929: the Schroedinger equation for electrons and a point
+  nucleus with Coulomb forces, the nucleus moving, no spin-dependent forces, no relativity, no radiation
+  field.  For one electron it gives Bohr's levels exactly; for two electrons it gives what Bohr's model
+  could not, by Hylleraas's variational calculation.  Kept as the step between Bohr and Dirac on the way
+  to QED: right where the fine structure is below the error bar, wrong by about (Z alpha)^2 elsewhere.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, h, e]
+parameters: []
+borrows:
+  bohr: [modules/atomic.py]
+  status-quo: [modules/atomic_twoelectron.py, modules/atomic_bethe.py]
+observables:
+  atom.level_energy:
+    status: derived
+    module: modules/atomic.py
+    borrows: bohr
+    from: [Schroedinger equation for one electron in a Coulomb field, reduced mass]
+    note: >
+      E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 for every l and j: the same formula as Bohr's, so the code is
+      borrowed from theories/bohr and the cells are identical to that row's
+  atom.ionization_energy:
+    status: derived
+    module: modules/atomic.py
+    borrows: [bohr, status-quo]
+    from: [Schroedinger equation for two electrons and a nucleus, Hylleraas variational wave function, mass polarization]
+    note: >
+      One electron: Bohr's formula (borrowed).  Two electrons: the non-relativistic part of the status quo's
+      calculation (theories/status-quo/modules/atomic_twoelectron.py, borrowed), with its relativistic and
+      radiative corrections left out: the variational energy for 1s2 1S, 1s2s 3S and 1s2s 1S, first-order
+      penetration, exchange and core polarization for 1s.nl with l >= 1, the quantum defect of 1s2s for higher
+      s levels.  The stated sigma is the numerical truncation only, not the missing relativity.
+references:
+  - "E. Schroedinger, Quantisierung als Eigenwertproblem, Ann. Phys. 79, 361 (1926)"
+  - "E. A. Hylleraas, Z. Phys. 54, 347 (1929) (the helium ground state)"
+  - "theories/bohr (one-electron formula); theories/status-quo (two-electron machinery)"
