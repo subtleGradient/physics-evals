@@ -101,6 +101,26 @@ def hubble_rate(inputs, ctx):
     return {"H_km_s_Mpc": h0 * (1 + z)}
 
 
+@observable("cosmo.dark_energy_density")
+def dark_energy_density(inputs, ctx):
+    """The author's printed vacuum term, with the row's one horizon.
+
+    "P_macro (4 pi R_h^2) = c^4/G ... Lambda = 8 pi G P_macro / c^4 = 2/R_h^2"
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L294-L317
+    As a mass density, P_macro / c^2 = c^2 / (4 pi G R_h^2); over the Planck density c^5/(hbar G^2) that is
+    l_p^2 / (4 pi R_h^2).  R_h is the row's K = R_h0 (the same number that fixes a0 and the chronometer rate),
+    not the expansion rate the eval hands out and not the 1.37e26 m the author quotes next to the formula.
+
+    What is being compared (README, "The vacuum term").  The eval's number is the constant density that a
+    Lambda-CDM fit infers from an accelerating expansion.  This model has no accelerated expansion; its Lambda
+    falls as 1/t^2 and does nothing in its own distance laws.  The answer is given because the author prints the
+    formula and the comparison with Planck; the eval names this row under selected_for."""
+    constants = ctx.constants
+    planck_length_squared = constants["hbar"] * constants["G"] / constants["c"] ** 3
+    hubble_radius = ctx.parameters["R_h0_mpc"] * 1e6 * constants["pc"]
+    return {"vacuum_density_planck_units": planck_length_squared / (4.0 * np.pi * hubble_radius ** 2)}
+
+
 @observable("cosmo.cmb_temperature")
 def cmb_temperature(inputs, ctx):
     """Not stated by the model: out of scope since 0.2.

@@ -305,6 +305,33 @@ with redshift, fails (PR-002, below).
   scale and primordial spectrum, condensed matter, intervals within a shell, excited two-electron levels; and
   now also α_s and the Higgs mass.
 
+## The vacuum term (cosmology/dark-energy-density)
+
+This cell is a place to check a printed claim. It is **not** a cross-sector success of the model, and the eval
+names the row under `selected_for`, because the author prints both the formula and its comparison with Planck,
+and the reviewer computed the outcome before the row was run.
+
+The author spreads "the total tension of the spacetime manifold", c⁴/G, over the area of the causal horizon and
+gets a vacuum pressure P_macro = c⁴/(4πG R_h²), which he writes as Λ = 2/R_h² and compares with Planck's Λ
+"to within 4%" ([P#L294-L317](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L294-L317)). As a density in Planck units that is l_p²/(4πR_h²). The fork answers with it
+(lead's ruling, made before the cell was written) and with the row's **one** horizon, K = 4200.4 Mpc, the same
+number that fixes a0 and the chronometer rate. Result: **TENSION, 3.3σ** (9.3% high; run without probes).
+
+Three facts belong next to that number.
+
+1. With the R_h the author quotes beside the formula, 1.37 × 10²⁶ m, which is the expansion rate of the CMB fit
+   and not his own K, the answer would be 2.6% low and would pass. The row does not take one horizon for this
+   cell and another for the rest.
+2. The eval's number is the constant density that a ΛCDM fit infers from an accelerating expansion. This model
+   has no accelerated expansion; its Λ falls as 1/t² and does nothing in its own distance laws (the supernova
+   dimming is attributed to refraction). The eval's first caveat says that a theory in which the acceleration
+   has another cause has no such density. So what is compared is a vacuum pressure of the model against a
+   quantity the model says is not there.
+3. Put into the author's own field equation, his cosmological metric needs the full critical density with
+   pressure −ρc², not two thirds of it ([derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md), Result 5).
+   Three numbers for the same vacuum: 2/3 as printed, 0.73 with the row's K against the eval's expansion rate,
+   1 by his equation.
+
 ## a0(z): two printed forms (a finding for the author)
 
 The manuscripts print the epoch dependence of the acceleration scale twice, and the two forms contradict each
@@ -452,6 +479,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | The inference T(z) = T0 is withdrawn (its premise, a static medium, contradicts the manuscripts); T0(1+z) is not claimed (reviewer's ruling) | cosmology/cmb-temperature | FAIL 46%, 53σ → out of scope |
 | The Bell tests are answered with the model's own local numbers | quantum/bell-atoms-munich-2016, bell-photons-innsbruck-1998, bell-photons-nist-2015 | (new evals) → **FAIL** 5.7σ, 63σ, 36σ |
 | The GHZ test is answered as a local model | quantum/ghz-four-photons-2003 | (new eval) → **FAIL** 100σ |
+| The author's printed vacuum term Λ = 2/R_h² is answered with the row's one horizon K (lead's ruling, made before the cell was written; the eval names the row under selected_for) | cosmology/dark-energy-density | (new eval) → TENSION 3.3σ, 9.3% high (with the R_h the author quotes: 2.6% low) |
 | The new electromagnetism, mechanics and radiation evals are answered where a kept statement gives Newton's or Maxwell's answer, and declared out of scope with a reason elsewhere | electromagnetism (6 of 14 answered), mechanics (2 of 4), radiation (1 of 4) | (new evals) → 9 PASS, all twins, nothing added; the rest out of scope |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
