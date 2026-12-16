@@ -123,6 +123,31 @@ def orbital_decay(inputs, ctx):
     return {"orbital_period_derivative": value}, {"sigma": {"orbital_period_derivative": sigma}}
 
 
+@observable("binary.orbital_decay_from_masses")
+def orbital_decay_from_masses(inputs, ctx):
+    """The same scalar wave for a circular orbit of two given masses: one sixth of Einstein's quadrupole rate.
+
+    A neutron star and a white dwarf differ greatly in self-gravity, and a scalar wave would also carry dipole
+    radiation if the two bodies sourced it with different strengths per unit mass.  The manuscripts define the
+    source strength of every body as its mass (M = k/(rho_tau G), P#L642) and say nothing about gravitational
+    binding energy, so the answer takes equal strengths: no dipole, the quadrupole alone.  Any dipole would be an
+    additional loss on top of this."""
+    to_seconds = ctx.constants["GM_sun"] / ctx.constants["c"] ** 3
+    value, _ = scalar_wave_decay(mean_motion(inputs, ctx), 0.0, inputs["pulsar_mass_msun"] * to_seconds, inputs["companion_mass_msun"] * to_seconds)
+    return {"orbital_period_derivative": value}
+
+
+@observable("gw.dispersion_amplitude")
+def gw_dispersion_amplitude(inputs, ctx):
+    """Kept: gravitational and electromagnetic waves "propagate at the identical acoustic phase limit of the
+    continuum (c)" (P#L839-L844), whatever the frequency: E^2 = p^2 c^2, no extra term.
+
+    The printed action has a second branch that the manuscripts do not discuss.  L = S box S - r_c^2 (box S)^2
+    (P#L773-L790) gives box (1 - r_c^2 box) S = 0 in vacuum: the waves at c, and a mode with
+    omega^2 = c^2 k^2 + c^2 / r_c^2.  The detected waves are taken to be the first, as the manuscripts say."""
+    return {"dispersion_amplitude": 0.0}
+
+
 @observable("binary.post_keplerian")
 def post_keplerian_parameters(inputs, ctx):
     """Two of the three parameters follow from the one-body statements on a Newtonian orbit.

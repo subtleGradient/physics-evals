@@ -182,6 +182,25 @@ observables:
     note: 'abstains: no thermal history of the early universe and no reaction rates; the synthesis of the light elements is
       not mentioned'
     borrows: asymmetric-tensor-fork
+  cosmo.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/stapled.py
+    from:
+    - 'kept: d_L = (1 + z) r_opt; changed (F6): D_M = r_true; flux per solid angle then falls as (1 + z)^4 (r_opt/r_true)^2'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L270
+    note: 'The consequence of the fork''s own F6 (distance duality broken by r_opt/r_true), listed until now among the untested
+      predictions.  Exponent 4 + 2 ln(r_opt/r_true)/ln(1+z); with the author''s listed D_M = r_opt it would be exactly 4.
+      The luminosity evolution is the eval''s offered midpoint, not the model''s.
+
+      '
+    borrows: asymmetric-tensor-fork
+  cosmo.surface_brightness_matched_pairs:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: needs the size evolution of disc galaxies, which the model does not compute; the pairs are not matched
+      samples in the fork''s distances'
+    borrows: asymmetric-tensor-fork
   gw.speed:
     status: derived
     module: modules/stapled.py
@@ -196,6 +215,28 @@ observables:
     - 'F1: g - g_N = g_N/(exp(sqrt(g_N/a0)) - 1), with a0 = c^2/(2 pi R_h0)'
     - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677
     note: exponentially small for every planet; no cosmological-constant term
+    borrows: asymmetric-tensor-fork
+  binary.orbital_decay_from_masses:
+    status: derived
+    stated: false
+    module: modules/stapled.py
+    from:
+    - 'the same scalar wave as binary.orbital_decay, for a circular orbit of two given masses: one sixth of Einstein''s quadrupole
+      rate'
+    - equal source strength per unit mass for both bodies (M = k/(rho_tau G) for every body), hence no dipole radiation
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L642
+    note: The model's own radiation again; expected to fail as the double pulsar does.  The manuscripts say nothing about
+      the weight of gravitational binding energy, which is what a dipole would depend on.
+    borrows: asymmetric-tensor-fork
+  gw.dispersion_amplitude:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'kept: every wave of the medium travels at c, whatever its frequency'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: zero.  The printed fourth-order action also has a mode with omega^2 = c^2 k^2 + c^2/r_c^2, which the manuscripts
+      do not discuss; the detected waves are taken to be the ones at c.
     borrows: asymmetric-tensor-fork
   galaxy.rotation_curve:
     status: postulated
@@ -358,6 +399,16 @@ observables:
       horizon and the critical impact parameter is 3 sqrt(3) GM/c^2.
 
       '
+    borrows: asymmetric-tensor-fork
+  constants.alpha_drift:
+    status: postulated
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - alpha is the ratio of two capacities of the medium, and no dependence of either on epoch is printed
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L307
+    note: zero drift; an inference from silence (the printed epoch dependences are those of the horizon, a0, H and Lambda)
     borrows: asymmetric-tensor-fork
   lorentz.light_speed_anisotropy:
     status: postulated
@@ -715,6 +766,35 @@ observables:
       nothing.  The frozen original row does not answer this eval.
 
       '
+    borrows: asymmetric-tensor-fork
+  hall.plateau_resistance_difference:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'printed: R_K = Z_0/(2 alpha), a constant of the medium with nothing of the material in it'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
+    note: two devices on steps i_a and i_b differ by i_b/i_a - 1; the steps themselves are not derived
+    borrows: asymmetric-tensor-fork
+  matter.net_charge:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - 'printed: |Q_p + Q_e| = 0 and Q(n) = 0, from the conservation of the flux through the boundary of a closed vortex'
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3470
+    note: (protons - electrons) e exactly
+    borrows: asymmetric-tensor-fork
+  collapse.spontaneous_radiation_counts:
+    status: postulated
+    stated: false
+    same_physics_as: status-quo
+    module: modules/stapled.py
+    from:
+    - a bound state is a stationary standing wave reached when the radiation of an off-resonant oscillation has died away;
+      nothing disturbs it spontaneously
+    - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3456
+    note: zero counts; an inference (the manuscripts do not mention spontaneous radiation)
     borrows: asymmetric-tensor-fork
   gravity.yukawa_strength:
     status: derived

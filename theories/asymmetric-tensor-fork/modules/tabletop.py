@@ -270,6 +270,32 @@ def matter_wave_newton_constant(inputs, ctx):
                   "and an answer 'the same G' from that sentence alone would restate the status quo's")
 
 
+@observable("hall.plateau_resistance_difference")
+def hall_plateau_resistance_difference(inputs, ctx):
+    """The manuscripts print the quantum of Hall resistance as a constant of the medium, R_K = Z_0 / (2 alpha)
+    (Cheat Sheet L1803, entry 11 of the table of equivalences of alpha), with nothing of the material in it.
+    On the step of index i a device then has R_K / i, so two devices differ by i_b / i_a - 1: zero for equal
+    indices.  That a step of index i has resistance R_K / i is the definition of the constant; the manuscripts
+    do not derive the steps."""
+    return {"relative_resistance_difference": float(inputs["plateau_index_b"]) / float(inputs["plateau_index_a"]) - 1.0}
+
+
+@observable("matter.net_charge")
+def matter_net_charge(inputs, ctx):
+    """Printed: the charges of the proton and of the electron cancel exactly and the neutron has none,
+    "|Q_p + Q_e| = 0 ... Q(n^0) = 0" (Cheat Sheet L3470), as a conservation law of the flux through the boundary
+    of a closed vortex.  A body's charge is then (protons - electrons) e, whatever its number of neutrons."""
+    return {"net_charge_zepto_e": (float(inputs["protons"]) - float(inputs["electrons"])) * 1.0e21}
+
+
+@observable("collapse.spontaneous_radiation_counts")
+def collapse_spontaneous_radiation_counts(inputs, ctx):
+    """Matter at rest in its ground state does not radiate: a bound state is "a stationary 3D Helmholtz standing-wave
+    root" reached when the radiation of an off-resonant oscillation has died away (Cheat Sheet L3456), and the
+    manuscripts have no process by which such a state is disturbed spontaneously.  Zero counts."""
+    return {"excess_counts": 0.0}
+
+
 @observable("atom.fine_structure_interval")
 def fine_structure_interval(inputs, ctx):
     raise Abstain("out of scope: no statement on atoms with more than two electrons, and no spin-orbit coupling (the printed levels depend on n "

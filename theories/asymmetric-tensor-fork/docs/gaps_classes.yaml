@@ -8,6 +8,8 @@ packs:            # default for every eval of a pack not named below
   particle: D
   matter: D
 evals:
+  cosmology/tolman-uv-surface-brightness: D
+  dynamics/pulsar-white-dwarf-orbital-decay: D
   cosmology/cmb-spectrum-firas: D
   cross/primordial-helium: D
   particle/proton-decay-superkamiokande: author

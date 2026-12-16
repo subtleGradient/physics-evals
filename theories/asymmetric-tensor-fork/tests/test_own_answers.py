@@ -161,6 +161,34 @@ class SystemInAField(unittest.TestCase):
         self.assertLess(abs(galaxies.quadrupole_integral(400.0)), galaxies.quadrupole_integral(1.0) / 100.0)
 
 
+class NewCells(unittest.TestCase):
+    def test_surface_brightness_exponent_is_four_plus_the_duality_term(self):
+        import cosmology
+        inputs = {"redshift_r": [0.8], "redshift_i": [0.8, 0.9], "reference_distance_c_over_h0_r": [math.log(1.8) / 1.8],
+                  "reference_distance_c_over_h0_i": [math.log(1.8) / 1.8, math.log(1.9) / 1.9],
+                  "exponent_per_dex_of_radius": 3.0, "passive_evolution_exponent": [0.0, 0.0]}
+        r_band, i_band = cosmology.surface_brightness_dimming(inputs, context())["apparent_exponent"]
+        expected = 4.0 + 2.0 * math.log((0.4 + math.log(2.6) / 4.0) / math.log(1.8)) / math.log(1.8)
+        self.assertAlmostEqual(r_band, expected, places=12)                  # frame term zero: the reference is the fork's own distance
+        self.assertGreater(r_band, 4.2)
+        self.assertLess(i_band, 4.5)
+
+    def test_circular_orbit_of_given_masses_decays_at_a_sixth_of_einsteins_rate(self):
+        constants = {"GM_sun": 1.3271244e20, "c": 299792458.0, "day": 86400.0}
+        inputs = {"pulsar_mass_msun": 1.4, "companion_mass_msun": 0.2, "orbital_period_d": 0.3}
+        value = dynamics.orbital_decay_from_masses(inputs, context(constants=constants))["orbital_period_derivative"]
+        t_sun = constants["GM_sun"] / constants["c"] ** 3
+        n = 2.0 * math.pi / (0.3 * 86400.0)
+        chirp = (1.4 * 0.2) ** 0.6 / 1.6 ** 0.2 * t_sun
+        einstein = -192.0 * math.pi / 5.0 * (chirp * n) ** (5.0 / 3.0)         # Peters' formula, circular orbit
+        self.assertAlmostEqual(value / einstein, 1.0 / 6.0, places=9)
+
+    def test_charge_and_hall_steps(self):
+        self.assertEqual(tabletop.matter_net_charge({"protons": 70, "electrons": 70, "neutrons": 76}, context())["net_charge_zepto_e"], 0.0)
+        self.assertEqual(tabletop.hall_plateau_resistance_difference({"plateau_index_a": 2, "plateau_index_b": 2}, context())["relative_resistance_difference"], 0.0)
+        self.assertEqual(tabletop.hall_plateau_resistance_difference({"plateau_index_a": 2, "plateau_index_b": 6}, context())["relative_resistance_difference"], 2.0)
+
+
 class ComparisonRow(unittest.TestCase):
     def test_plus_gr_manifest_is_in_step_with_the_fork(self):
         import yaml

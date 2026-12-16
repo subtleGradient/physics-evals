@@ -54,6 +54,16 @@ def photon_time_of_flight(inputs, ctx):
     return {"lag_linear_s_per_gev": 0.0, "lag_quadratic_s_per_gev2": 0.0}
 
 
+@observable("constants.alpha_drift")
+def alpha_drift(inputs, ctx):
+    """alpha is "the ratio of the continuum's transverse shear capacity to its bulk compressive capacity"
+    (Cheat Sheet L307): a ratio of two capacities of the medium.  The manuscripts give an epoch to the horizon,
+    to a0, to the expansion rate and to the vacuum term, and to nothing else; no dependence of either capacity on
+    epoch is printed (c^4/G is called "an invariant geometric constant", P#L294).  So: no drift.  An inference
+    from silence, and the status quo's answer."""
+    return {"alpha_dot_over_alpha_per_yr": 0.0}
+
+
 @observable("freefall.eotvos_parameter")
 def eotvos_parameter(inputs, ctx):
     """"Because gravity is the pressure gradient of the background metric, inertial density

@@ -161,6 +161,37 @@ def cmb_temperature(inputs, ctx):
                   "is closed to the fork by its own F6, which breaks distance duality")
 
 
+@observable("cosmo.surface_brightness_dimming")
+def surface_brightness_dimming(inputs, ctx):
+    """Surface brightness falls as (1 + z)^4 times (r_true / r_opt)^2: the fork's two distances do not cancel.
+
+    Flux: L / (4 pi d_L^2) with the printed d_L = (1 + z) r_opt (kept).  Angle of a ruler R: R (1 + z) / D_M with
+    D_M = r_true (the fork's F6).  Flux per solid angle is then proportional to (1 + z)^-4 (r_true / r_opt)^2.
+    In any one metric the two distances cancel and the exponent is exactly 4; here F6 broke distance duality, and
+    the exponent at redshift z is 4 + 2 ln(r_opt / r_true) / ln(1 + z), about 4.3 at z = 0.8 to 0.9.  (With the
+    author's own listed D_M = r_opt it would be 4.)  What the eval asks is the exponent the published reduction
+    would measure, which needs two more terms, as for every row:
+      - evolution: the fork has no stellar-population calculation and takes the midpoint the eval offers;
+      - frame: the reduction's linear radii are rescaled by the fork's own angular-size distance,
+        r_true / (1 + z) in units of K = c / H0, over the reference distance."""
+    evolution = list(np.atleast_1d(np.asarray(inputs["passive_evolution_exponent"], dtype=float)))
+    answers = []
+    for index, suffix in enumerate(("r", "i")):
+        z = np.atleast_1d(np.asarray(inputs[f"redshift_{suffix}"], dtype=float))
+        reference = np.atleast_1d(np.asarray(inputs[f"reference_distance_c_over_h0_{suffix}"], dtype=float))
+        law = 4.0 + float(np.mean(2.0 * np.log(r_opt(z) / r_true(z)) / np.log1p(z)))
+        frame = inputs["exponent_per_dex_of_radius"] * float(np.mean(np.log10(r_true(z) / (1.0 + z) / reference)))
+        answers.append(law - evolution[index] + frame)
+    return {"apparent_exponent": answers}
+
+
+@observable("cosmo.surface_brightness_matched_pairs")
+def surface_brightness_matched_pairs(inputs, ctx):
+    raise Abstain("out of scope: needs the change of the sizes of disc galaxies at fixed ultraviolet luminosity between z = 1 to 5 and today, "
+                  "which the model does not compute; and the pairs were matched with the distance c z / H0, so with the fork's distances "
+                  "they are not matched samples")
+
+
 @observable("cmb.monopole_spectrum")
 def cmb_monopole_spectrum(inputs, ctx):
     raise Abstain("out of scope: the manuscripts use the microwave background as a backlight at z ~ 1100 (CLE L277, L734) and state neither its "

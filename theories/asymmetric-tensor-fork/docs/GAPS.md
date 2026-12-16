@@ -11,10 +11,10 @@ the README). What general relativity would add if it were stapled in is a second
 
 ## The answer in short
 
-It cannot get near 100% on the core concepts alone. Of the 98 counted evals on the board at 20:35 PST on
-2026-12-15 it has 30 firm passes, none of which the status quo lacks; 2 more could come from derivations
+It cannot get near 100% on the core concepts alone. Of the 104 counted evals on the board at 20:45 PST on
+2026-12-15 it has 35 firm passes, none of which the status quo lacks; 2 more could come from derivations
 inside the core, 6 from new postulates, 8 depend on answers only the author can give, 5 on a port of his nuclear
-scripts, and 47 cannot be had without importing another theory whole. The closing section,
+scripts, and 48 cannot be had without importing another theory whole. The closing section,
 [What it would take](#what-it-would-take), has the table and the three answers from the author that would move
 the most cells.
 
@@ -61,6 +61,8 @@ Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md),
 | eval | state | class | what it would take |
 |---|---|---|---|
 | dynamics/binary-pulsar-orbital-decay | 0.1: borrowed PASS. 0.2: **own FAIL** (7%, 1.3 × 10⁴σ): the scalar wave radiates 1/6 of the observed decay (J0737); B1913+16 unanswered (its masses need the two-body periastron advance) | **D** | Two transverse-traceless modes. The printed symmetric part has no such components; with a general symmetric strain eq. 29 is linearised general relativity (2 modes, quadrupole formula). That is an import and is the plus-gr row. |
+| dynamics/pulsar-white-dwarf-orbital-decay (new on 15 December) | **own FAIL** 7.5σ: the same scalar wave, one sixth of Einstein's rate, for three circular orbits of given masses; no dipole assumed | **D** | The same. A scalar wave could in addition carry dipole radiation from a neutron star and a white dwarf if the two sourced it unequally per unit mass; the manuscripts define every body's source strength as its mass (P L642) and say nothing about binding energy, so none is included. It would only add to the loss, and the quadrupole alone is already too small by a factor of six. |
+| dynamics/gw-graviton-mass (new on 15 December) | PASS, twin: no dispersion | A | Nothing: every wave of the medium travels at c (P L839-L844). The printed fourth-order action also has a mode with ω² = c²k² + c²/r_c², which the manuscripts do not discuss; with r_c the size of the source it would not propagate below about c/(2π r_c). |
 | dynamics/double-pulsar-post-keplerian | 0.1: borrowed PASS. 0.2: PARTIAL 70%: Einstein delay and Shapiro range own (K2, K3 on a Newtonian orbit; χ²/dof 0.24); periastron advance unanswered | A for two outputs, **D** for the advance | The advance of two comparable masses needs the field of two bodies at second order. Eq. 29 is linear; its consistent non-linear completion is Einstein's equations (Deser 1970, from memory). Result 8 (15 December) makes this precise: with four functions the full equation has no solution near two bodies at order 1/c⁴, while its first post-Newtonian part, which is what the advance needs, can be satisfied and is Einstein's. Answering the advance from that part alone would be a reading made after the fact; not done. |
 | dynamics/g-dot | 0.2: PASS by the author's assertion (c⁴/G "an invariant geometric constant", P L294), twin of the status quo; the original row abstains (its extraction did not use that line) | A as an assertion | **B** to make it more than a sentence: target: G as a function of the medium's constants alone, with no dependence on R_h. The manuscripts define the medium's density from G (P L287), so G is an input. |
 | lorentz/vacuum-dispersion-lhaaso (new on 15 December) | PASS, twin of the status quo: no dispersion | A | Nothing. The printed wave equation of light has no term that depends on the wavelength (P L825-L844, L1855-L1873), so photons of all energies arrive together. The manuscripts speak of a cell of the Planck length but print no dispersive term; if one were added this eval would bound it. |
@@ -96,6 +98,8 @@ supernovae. One fitted number, K.
 | cosmology/cmb-temperature | 0.1: FAIL 53σ on the fork's premise "static, so T = T₀". 0.2: out of scope | **needs the author** | The premise was the fork's and the manuscripts contradict it (linear expansion, C L864, CLE L117-135). They use the microwave background as a backlight at z ≈ 1100 (CLE L277) and do not state T(z); the author's repository lists it as under-specified. T₀(1+z) would follow from photons conserved along the null rays of one metric, but that premise also gives distance duality, which the fork's F6 breaks. To claim T₀(1+z) the model must either restore D_M = r_opt (and fail BAO at 25σ) or show why duality fails while the black body survives. The reviewer ruled: out of scope, not a pass. |
 | cosmology/cosmic-chronometers | own PASS, H = (c/K)(1+z) | A | Nothing. Same function as rh-ct with K from the author's supernova fit. |
 | cosmology/supernova-time-dilation, supernova-spectral-aging (new on 15 December) | PASS, implied twin of the status quo: durations stretch by exactly (1+z) | A as an inference | Nothing. The manuscripts do not mention light curves; they print the redshift as the product of two clock-rate factors and the Doppler factor of a receding source (C L940-L966), and each factor holds for any train of signals. Every expanding model gives this answer; the evals separate expansion from a static universe and nothing else. |
+| cosmology/tolman-surface-brightness (new on 15 December, not counted) | own PASS (2.5σ; the status quo 2.6σ): surface brightness falls as (1+z)⁴ (r_opt/r_true)², exponent about 4.3 at these redshifts, the consequence of the fork's F6 | A given F6 | Nothing, and nothing is learned: the fork's broken distance duality, until now untested, is not excluded by these data (the answer is dominated by the luminosity evolution the eval offers). With the author's listed D_M = r_opt the exponent is exactly 4. |
+| cosmology/tolman-uv-surface-brightness (new on 15 December, not counted) | out of scope | **D** | The size evolution of disc galaxies at fixed luminosity: galaxy formation. |
 | cosmology/shoes-distance-ladder | own PASS, in-sample (K was fitted to these data) | A | Nothing; not a prediction. |
 | cosmology/pantheonplus-nodes | own FAIL 5.3σ (marginal), in-sample | **D**; B attempted | The shape of d_L(z). The law has no matter term; adding a fitted matter density makes it ΛCDM in all but name. Class B attempt: the author's field equation with visible matter alone gives an open, nearly empty universe whose distances are Milne's, not the printed ones; the row `milne` shows what that scores (this eval FAIL 5.7σ, DESI DR2 FAIL 22σ): worse than the printed laws ([derivation note](../derivations/FIELD_EQUATION.md), section 5). |
 | cosmology/des-dovekie-nodes | own TENSION 3.4σ | **D** | The same. |
@@ -183,6 +187,8 @@ cell is declared `same_physics_as` and adds nothing.
 | electromagnetism/hertz-wave-speed-air (not counted) | PASS, twin: delay = distance/c | A | Nothing. |
 | electromagnetism/inverse-square-cavendish-1773, inverse-square-maxwell-1879 | PASS, twin: q = D − 3 | A | The manuscripts print αħc/r² and assert Maxwell's vacuum pair in 3 + 1 dimensions; the response to the number of dimensions is Gauss's law redone here. **B** to make it the medium's own: target: the static field of a defect from the medium's equations with sources, ∂_μ A^{μν} = J^ν with J the defect's current. The printed field equation cannot supply it (it vanishes on any A with dA = 0). |
 | electromagnetism/units-ratio-light-speed | PASS, twin | A | The textbook argument from Coulomb's law and the Lorentz transformation; the sourced Maxwell equations are not printed. **B** as above. |
+| electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 (new on 15 December) | PASS, twins by printed statements: R_K = Z₀/(2α) with nothing of the material in it (C L1803); \|Q_p + Q_e\| = 0 and Q(n) = 0 (C L3470) | A as printed | Nothing. The steps of the Hall resistance are not derived; the equality of the two charges is stated as a conservation law of the flux through a closed vortex. |
+| lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso (new on 15 December) | PASS, implied twins: no drift of α (a ratio of two capacities of the medium, with no printed dependence on epoch); no spontaneous radiation of matter at rest | A as an inference from silence | Nothing. Neither is stated by the manuscripts; a statement by the author that the capacities of the medium change with the horizon would turn the first into a prediction. |
 | electromagnetism/stellar-aberration-1729 | PASS, twin (inference: the medium is not carried along) | A | Nothing more; the manuscripts' account of the Michelson–Morley result (contraction, P L2240) implies a medium at rest. |
 | electromagnetism/fizeau-drag-1886 | PASS, twin (inference from the asserted Lorentz transformation of matter) | A as inference; **B** attempted, not reached | Target: the phase speed of the transverse wave in a medium loaded with moving defects, from the medium's own equations: c/n + w(1 − 1/n² − (λ/n)dn/dλ). Attempt: the printed tensor, η/α_s² + (1/α_s² − α_s²)u u, is a conformal factor times Gordon's optical metric of a medium with index 1/α_s² moving with u, so it does contain Fresnel's coefficient, 1 − α_s⁴, for light in a flow of the medium itself. It does not apply to water: water's index is not the medium's admittance (clocks in water do not run 13% slow), and nothing printed gives the index of matter. |
 | electromagnetism/photoelectric-millikan-1916 | out of scope | **needs the author**, then **C → D** | The manuscripts describe light as a transverse wave (C L3505) and print the energy of the wave an atom takes up in a transition (C L4036-4039). Nothing is printed about photoemission from a metal. If any electron takes up light in indivisible portions ħω (Einstein's postulate, NEW to the model and an import of the quantum) the answer is the status quo's; if not, the classical-wave answer (no linear law), which fails. |
@@ -229,21 +235,22 @@ cell is declared `same_physics_as` and adds nothing.
 ## What it would take
 
 Counts from [summarise_gaps.py](summarise_gaps.py) over the results of this row (version 0.2, run without
-probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:35 PST on
-2026-12-15: 141 evals, 98 of them counted. The script lists any eval that has no class, so the table can be
+probes) and the classes in [gaps_classes.yaml](gaps_classes.yaml), on the board as it stood at 20:45 PST on
+2026-12-15: 150 evals, 104 of them counted. The script lists any eval that has no class, so the table can be
 redone after the lead's full run.
 
 | what it would take to make it a firm pass of this row | counted | not counted | all |
 |---|---|---|---|
-| nothing: it is a firm pass now | 30 | 5 | 35 |
+| nothing: it is a firm pass now | 35 | 7 | 42 |
 | **B**: a derivation inside the core | 2 | 2 | 4 |
 | **C**: a new postulate in the spirit of the core | 6 | 0 | 6 |
 | **needs the author**: the manuscripts contradict themselves or are silent | 8 | 7 | 15 |
 | a port of the author's nuclear scripts, with a rule from him | 5 | 4 | 9 |
-| **D**: importing another theory whole | 47 | 24 | 71 |
-| | 98 | 42 | 140 |
+| **D**: importing another theory whole | 48 | 25 | 73 |
+| | 104 | 45 | 149 |
 
-(The 141st eval is the white-dwarf slot, which has no data yet; it is class C.
+(The 150th eval is the white-dwarf slot, which has no data yet; it is class C. Four evals of the matter pack
+that landed after 20:45 are not in the table; the pack is class D.
 Since 20:00 the board gained the
 two supernova time-dilation evals, both implied twins and firm passes; the KMOS3D speeds, TENSION, which needs the
 author; two atomic evals, out of scope; the inverse-square law at short range, a firm pass from the printed
@@ -252,11 +259,11 @@ fraction and proton decay, all out of scope; the absence of vacuum dispersion, a
 disputed wide-binary analyses, not counted. The uncounted sparc-btfr moved from B to a firm pass that is F1's,
 in-sample.)
 
-What the 30 firm passes are. Twenty-nine are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
+What the 35 firm passes are. Thirty-four are Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer (or, for
 the two supernova time-dilation evals, every expanding model's),
-reached from a statement the manuscripts keep, assert or imply; the thirtieth is the distance ladder, to which
+reached from a statement the manuscripts keep, assert or imply; the thirty-fifth is the distance ladder, to which
 the author fitted his one number. The status quo passes every one of them. Where the model's own statements
-differ from the status quo's, its answer fails: 12 counted FAILs.
+differ from the status quo's, its answer fails: 13 counted FAILs.
 
 What class B has given so far. Attempted and reached: the one-body geometry from the author's field equation
 and tensor (Result 7: Schwarzschild's, so the cells stay twins). Attempted and negative: two bodies (Result 8: in the tidal field of a
@@ -276,7 +283,7 @@ None of these, if reached, would add a pass that the status quo lacks; they woul
 derivations.
 
 What the ceiling is. With every class B and C item done, the nuclear port working on every nuclide, and every
-open question answered in the model's favour, the row would have 51 of 98 counted passes. To go beyond that it
+open question answered in the model's favour, the row would have 56 of 104 counted passes. To go beyond that it
 needs general relativity's ten-component field, quantum mechanics, a matter era and an early universe, quantum
 chromodynamics and the electroweak theory, each of which replaces a statement of the core with another theory.
 

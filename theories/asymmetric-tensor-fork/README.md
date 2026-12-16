@@ -128,7 +128,11 @@ equation gives for the author's tensor, not on a choice between two printed form
   (the second-order potential is −2U² whatever the flow). Read as "the equation wherever the four functions can
   meet it", the motion of bodies at that order would be Einstein's; that is a reading of an equation which as a
   whole has no solution here, and **no cell is changed on it**: the Nordtvedt effect and the periastron advance
-  of a binary stay out of scope.
+  of a binary stay out of scope (the reviewer ruled the same).
+- **Result 8 also limits what Result 7 can carry.** The one-body cells (perihelion, deflection, Shapiro delay,
+  gyroscope, shadow) stand for one isolated body and test particles around it. The perihelion of Mercury is such
+  a case: the planet is a test particle in the Sun's field, which Result 7 covers. Two bodies of comparable mass
+  are not covered by anything in the model.
 
 Which one the cells carry, and why. Readings 2 and 3 agree in the near zone (Newton's potential, and in reading 2 a
 gravitomagnetic potential from the 0i component) and disagree about radiation: none under 2 with the printed tensor,
@@ -646,6 +650,11 @@ row would take is in [docs/GAPS.md](docs/GAPS.md).
 | dynamics/saturn-external-field-quadrupole | **FAIL (8.4σ)** | F1 completed to the quasi-linear field equation (declared import, mond's cell); the author's printed zones would pass |
 | galaxies/wide-binaries-chae2023, -banik2024 (not counted) | TENSION 3.4σ, FAIL 13.8σ | the same field equation's flux integral |
 | galaxies/kmos3d-peak-speed | TENSION (χ²/dof 2.38) | F1 at the named radius with a0/(1+z); selected |
+| dynamics/pulsar-white-dwarf-orbital-decay | **FAIL (7.5σ)** | the scalar wave: a sixth of Einstein's rate; no dipole assumed |
+| cosmology/tolman-surface-brightness (not counted) | PASS (2.5σ) | the fork's F6 consequence: (1+z)⁴ (r_opt/r_true)², exponent about 4.3; not excluded, and not distinguished from 4 by these data |
+| dynamics/gw-graviton-mass, electromagnetism/quantum-hall-graphene-gaas-2011, particle/neutrality-of-matter-sf6 | PASS | twins by kept or printed statements: waves at c whatever the frequency; R_K = Z₀/(2α); \|Q_p + Q_e\| = 0 |
+| lorentz/fine-structure-drift, quantum/collapse-radiation-gran-sasso | PASS | implied twins (inferences from silence): no printed dependence of α on epoch; a bound state is a stationary wave |
+| cosmology/tolman-uv-surface-brightness (not counted) | out of scope | needs the size evolution of disc galaxies |
 | cross/big-g-matter-wave, cosmology/cmb-spectrum-firas, cross/primordial-helium, particle/proton-decay-superkamiokande | out of scope | no wave equation for the atom; no thermal history; no rule or rate for reconnections that would change the number of baryons |
 | electromagnetism/photoelectric-millikan-1916, compton-shift-1923 | — | out of scope: nothing is printed about photoemission from a metal or scattering by a free electron (needs the author) |
 | electromagnetism/gyromagnetic-barnett-1915, stern-gerlach-1922, cathode-rays-thomson-1897 | — | out of scope: the electron's moment is asserted, its angular momentum and the atom's shells are not; m_e and e are inputs |
@@ -727,29 +736,32 @@ printed symmetric part cannot radiate under it; his scalar wave radiates a sixth
 manuscripts' background is a linear expansion, not a static medium; a0(z) is printed in two contradictory forms;
 under the author's field equation his cosmological metric needs a vacuum-like source of the critical density.
 
-Four numbers, on the 98 counted evals of the board as it stood at 20:35 PST (runs of this row alone, without
+Four numbers, on the 104 counted evals of the board as it stood at 20:45 PST (runs of this row alone, without
 probes; the lead's full run is the reference):
 
 - **Firm passes that are the fork's own and that the status quo lacks: 0.** (One cell reads so on the board,
   the distance ladder; K was fitted by the author to those data, so it is in-sample and could not have failed.)
 - **Firm passes that are imported: 0** in this row (in 0.1: six borrowed counted cells, the polarization
   answer and the frame-dragging rate; they are in the plus-gr row).
-- **Evals where the model's own answer fails: 12**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
+- **Evals where the model's own answer fails: 13**: DESI DR2 BAO, Pantheon+ nodes, hydrogen levels, helium
   ionization, the electron anomaly, the binary pulsar, the polarization of gravitational waves, the three Bell
-  tests and the GHZ test (the last six are new in 0.2), and Cassini's bound on the quadrupole that the Galaxy's
+  tests and the GHZ test (the last six are new in 0.2), Cassini's bound on the quadrupole that the Galaxy's
   field induces in the Sun's (new on 15 December; it is the fork's repair F1 that fails there, not the author's
-  printed law). Besides these: two TENSIONs (DES nodes; the KMOS3D speeds, new on 15 December), two partial
+  printed law), and the orbital decay of three pulsars with white-dwarf companions (new on 15 December; the
+  scalar wave again, a sixth of the observed rate, 7.5σ). Besides these: two TENSIONs (DES nodes; the KMOS3D speeds, new on 15 December), two partial
   answers (double-pulsar timing, preferred frame), the uncounted BAO, lensing and ion evals, the uncounted
   vacuum term (TENSION), and PR-002 off the board.
 - **Firm passes that are identical to Newton's, Maxwell's, Lorentz's, Bohr's or Einstein's answer by a kept,
-  asserted or implied statement: 29 of the 30 firm passes** (the static line element: 6; null tests and
-  kinematics: 6, with the absence of vacuum dispersion; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
+  asserted or implied statement: 34 of the 35 firm passes** (the static line element: 6; null tests and
+  kinematics: 6, with the absence of vacuum dispersion; five that landed at 20:45 on 15 December: no dispersion
+  of gravitational waves, the Hall resistance the same in two materials, the neutrality of matter, no drift of α,
+  no spontaneous radiation; the new electromagnetism, mechanics, radiation and atomic evals: 9; G constant, the wave speed,
   the solar-system excess, the chronometers, the strong-lensing ratio; the two supernova time-dilation evals,
   where the answer is every expanding model's; and the inverse-square law at short range, where the printed
   fourth-order equation gives Newton's answer at every range a laboratory reaches). They show that the model does not
-  contradict those measurements. None is a result of the medium. The 30th is the in-sample distance ladder.
+  contradict those measurements. None is a result of the medium. The 35th is the in-sample distance ladder.
   Two more passes are marginal (rotation curves, the lensing relation) and are MOND's with a computed a0.
-- Out of scope: 50. (30 + 2 marginal + 12 + 2 + 2 + 50 = 98.)
+- Out of scope: 50. (35 + 2 marginal + 13 + 2 + 2 + 50 = 104.)
 
 One mistake of process in this session, recorded: a comparison script of mine edited `modules/medium.py` in
 place for a few minutes, and a board built in that window showed a reading of a0 that the row does not carry.

@@ -73,3 +73,15 @@ observables:
       argument for it implies distance duality, which F6 breaks.
   cmb.monopole_spectrum: {status: postulated, module: modules/cosmology.py, note: "abstains: the manuscripts state neither the origin nor the spectrum of the microwave background; a Planck curve needs a thermal history"}
   cosmo.primordial_helium: {status: postulated, module: modules/cosmology.py, note: "abstains: no thermal history of the early universe and no reaction rates; the synthesis of the light elements is not mentioned"}
+  cosmo.surface_brightness_dimming:
+    status: derived
+    stated: false
+    module: modules/cosmology.py
+    from:
+      - "kept: d_L = (1 + z) r_opt; changed (F6): D_M = r_true; flux per solid angle then falls as (1 + z)^4 (r_opt/r_true)^2"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L270
+    note: >
+      The consequence of the fork's own F6 (distance duality broken by r_opt/r_true), listed until now among the untested
+      predictions.  Exponent 4 + 2 ln(r_opt/r_true)/ln(1+z); with the author's listed D_M = r_opt it would be exactly 4.
+      The luminosity evolution is the eval's offered midpoint, not the model's.
+  cosmo.surface_brightness_matched_pairs: {status: postulated, module: modules/cosmology.py, note: "abstains: needs the size evolution of disc galaxies, which the model does not compute; the pairs are not matched samples in the fork's distances"}
