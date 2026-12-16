@@ -531,6 +531,7 @@ def build(record=False):
                                                 "reason": _reason(cell),
                                                 "carried": cell.get("carried"),
                                                 "withheld_constants": cell.get("withheld_constants"),
+                                                "note": _note(manifests.get(theory), cell),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
                                                 "own_code": own_cells.get((theory, eval_id)),
                                                 "versus_reference": relations.get((theory, eval_id)),
@@ -547,6 +548,15 @@ def build(record=False):
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
     return board
+
+
+def _note(manifest, cell):
+    """What the theory's manifest says about the observable this cell answers, shortened for a tooltip."""
+    try:
+        text = " ".join(str(((manifest or {}).get("observables", {}).get(cell.get("observable")) or {}).get("note") or "").split())
+    except Exception:
+        return None
+    return (text[:297] + "...") if len(text) > 300 else (text or None)
 
 
 TWIN_TOLERANCE = 0.1          # in units of the measurement error, on every number of the answer
