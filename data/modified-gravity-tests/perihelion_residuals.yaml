@@ -1,0 +1,19 @@
+# Numbers typed from Hees, Famaey and Bertone, "Emergent gravity in galaxies and in the Solar System",
+# arXiv:1702.04358v2, Table II (PDF p.8): third column, "estimation of a secular advance of periastron from the INPOP
+# planetary ephemerides (from [48])".  Format as in short_range.yaml.  The page image was read as well to assign the
+# rows to the planets.  Nothing here was typed from memory.
+root: 02a_arxiv-modified-gravity-dark-sector/verlinde-emergent
+
+hees2017:
+  pdf: crit__1702.04358.pdf
+  cite: "A. Hees, B. Famaey and G. Bertone, arXiv:1702.04358v2, Table II; the numbers are quoted there from the INPOP ephemeris paper of Fienga et al. (their ref. [48]), which is not on this machine"
+  what: "supplementary advance of the perihelion of each planet beyond what a general-relativistic ephemeris contains, milliarcseconds per century: 'the interval in which the differences of postfit residuals in the ephemerides analysis are below 5 %'"
+  numbers:
+    mercury: {value: [0.4, 0.6], printed: "0.4 ± 0.6", page: 8}
+    venus: {value: [0.2, 1.5], printed: "0.2 ± 1.5", page: 8}
+    earth: {value: [-0.2, 0.9], printed: "−0.2 ± 0.9", page: 8}
+    mars: {value: [-0.04, 0.15], printed: "−0.04 ± 0.15", page: 8}
+    jupiter: {value: [-41, 42], printed: "−41 ± 42", page: 8}
+    saturn: {value: [0.15, 0.65], printed: "0.15 ± 0.65", page: 8}
+    interval_criterion_percent: {value: 5, digits: "5", printed: "analysis are below 5 %", page: 8}
+    emergent_gravity_mercury_mas_cy: {value: -1.01e+7, digits: "1.01", printed: "Mercury -1.01 ×107", page: 8, note: "second column: the critique's evaluation of the emergent-gravity formula at Mercury; not a target"}

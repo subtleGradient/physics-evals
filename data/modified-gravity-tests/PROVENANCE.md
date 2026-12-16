@@ -14,6 +14,7 @@ scans; no OCR was involved.
 | wide_binaries.yaml | Chae, arXiv:2305.04613; Banik et al., arXiv:2311.03436v4 | galaxies/wide-binaries |
 | solar_system_quadrupole.yaml | Hees, Famaey, Angus and Gentile, arXiv:1510.01369v1 (quoting the Cassini measurement of Hees et al. 2014, which is not on this machine) | dynamics/solar-system-quadrupole |
 | lhaaso_grb221009a.yaml | LHAASO Collaboration, arXiv:2402.06009v3 (Table I read from the page image as well as from the text) | lorentz/vacuum-dispersion-lhaaso |
+| perihelion_residuals.yaml | Hees, Famaey and Bertone, arXiv:1702.04358v2, Table II (quoting the INPOP analysis; page image read as well) | dynamics/solar-system-perihelion-residuals |
 | theory_coefficients.yaml | the source papers of seven theory rows (ADD, Randall–Sundrum, de Rham's review, Moffat, Skordis–Złośnik, Sakstein–Jain, Gümrükçüoğlu et al.) and Table 4 of Banik et al. | the manifests of those rows quote these numbers; `theories/mond/derivations/check_external_field.py` reads the table. No eval target comes from this file. |
 
 What was typed by the same context that wrote the evals; an independent reviewer re-reads it.
