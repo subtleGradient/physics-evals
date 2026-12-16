@@ -51,6 +51,17 @@ FAILs and loses two declines, and the imported share stays 1.00; the row was not
 change, so the new totals are not printed here. The refusals of the row now carry their reasons on the board
 (`modules/out_of_scope.py`, which the harness does not charge as calculation).
 
+**Also not in the table (21:07 PST, the same evening).** Six more cells, after a second batch of late ledger
+entries ("Known failures and gaps", item 11). Four are passes on evals that carry no `counts: false`
+(`electromagnetism/fizeau-drag`, `sagnac-earth-rotation`, `mechanics/hist-kepler-third-law`,
+`hist-moon-test`): each is the status quo's answer, borrowed, identical to the last digit, and is a pass of
+special relativity and of Newton's limit, not of the medium. The row then has four more answers on counted
+evals, all identical to the status quo's, and still no pass of its own where the status quo is silent or
+worse. Whether the four are firm passes is the board's to say and was not recomputed: the evals were selected
+for the status quo, and by the harness's rule an answer identical to the status quo's inherits that flag. Two are failures on evals that are shown and not counted (`cosmology/tolman-surface-brightness`,
+`atomic/muonic-lamb-shift`). The borrowed code grows by three more of the status quo's files
+(`modules/classic_em.py`, `eras_mechanics.py`, `outsider_tests.py`), each charged whole.
+
 Read next: [LEDGER.md](LEDGER.md) (what the postulates predict, written before the new evals were read,
 with kill conditions, and predictions for measurements not yet made: the primordial tensor ratio, no
 gravity-mediated entanglement, the primordial non-Gaussianity, no evolution of dark energy);
@@ -118,18 +129,18 @@ shift; the two-electron Schrödinger equation; the liquid drop.)
 
 | from | consequence | status | evals |
 |---|---|---|---|
-| P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived, given the theorem; the calculations are the status quo's, borrowed | `gravity/*`, `dynamics/*` |
+| P1–P3 | Lovelock's theorem (1971): in four dimensions the only such action is ∫√−g (R − 2Λ)/2κ. The medium has two material constants: a curvature stiffness 1/κ = c⁴/8πG and an equilibrium tension Λ. Its equations of motion are Einstein's. | derived, given the theorem; the calculations are the status quo's, borrowed | `gravity/*`, `dynamics/*`; in the slow-motion limit `mechanics/hist-kepler-third-law`, `hist-moon-test` |
 | P1–P3 | Waves of the medium are transverse, two polarizations, speed *c*. A longitudinal mode exists only at the next gradient order and is massive. | derived | gravitational-wave speed, polarization, the Shapiro delay of GW170817 |
-| P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions, so it has no rest frame. Rods and clocks are excitations on the same cone, and motion through the medium is undetectable. | derived; borrowed calculation | `lorentz/*`, `electromagnetism/michelson-morley` |
+| P2, P4 | The ground state has stress −(Λ/κ) *g*: isotropic in four dimensions, so it has no rest frame. Rods and clocks are excitations on the same cone, and motion through the medium is undetectable. | derived; borrowed calculation | `lorentz/*`, `electromagnetism/michelson-morley`, `fizeau-drag`, `sagnac-earth-rotation` |
 | P4 | One cone for all species; universal free fall; the mass that bends light is the mass that holds the stars. | postulated | free fall; `galaxies/slacs-light-vs-matter` |
-| P1, P4, P5 | Every interval at a source at redshift z is seen 1 + z longer. | derived; the status quo's statement | `cosmology/supernova-time-dilation` |
+| P1, P4, P5 | Every interval at a source at redshift z is seen 1 + z longer, and the surface brightness of identical objects falls as (1 + z)⁻⁴ (Tolman). | derived; the status quo's statements | `cosmology/supernova-time-dilation`; `cosmology/tolman-surface-brightness`: **fail**, as every expanding row |
 | P5 | Near equilibrium the excitation has energy density ρ_Λ + ρ_m a⁻³ to relative accuracy ε/4, ε the fractional departure from equilibrium: one fluid gives a cosmological constant and a cold component. The expansion history is flat ΛCDM's. | derived, with the same two fitted numbers as ΛCDM; borrowed calculation | `cosmology/*` |
 | P3, P7 | The scalar mode of P7 adds a Yukawa term to Newton's law, of strength 1/3 (the known result for an R² term; from memory, unchecked) and range ħ/Mc = 6 × 10⁻³⁰ m, fixed by the same length that fixes the primordial amplitude (`modules/inflation.py` serves both). No departure from the inverse square at any distance a laboratory can reach. | derived | `gravity/inverse-square-short-range` |
 | P7 | The tilt and the tensor ratio of the primordial fluctuations follow from the number N of e-folds (to leading order n_s = 1 − 2/N, r = 12/N²; the module uses the full slow-roll expressions). N is computed from the measured amplitude of the fluctuations and today's black body, between two bounds on when the breathing mode's energy became heat: instantly (N = 55.9 at 0.05/Mpc) or as late as nucleosynthesis allows (41.8). The relation between N and the field is the exact homogeneous solution, integrated in `modules/inflation.py`. The answer is the middle, n_s = 0.9595 ± 0.0060 and r = 0.0041 at 0.002/Mpc. Starobinsky's result. | derived in slow roll; the amplitude is consumed | `cosmology/planck2018-primordial` |
 | P1, P4 | **The model is a local classical field theory.** For two systems measured far apart Bell's bounds hold: CHSH at most 2, the Clauser–Horne ratio at most 1, the local limits for four photons. Light is a wave with a definite polarization passed by Malus's law, which is inside Leggett's class too. | derived; the explicit local models are Bell's, borrowed from `local-hidden-variables` | `quantum/bell-*`, `ghz-mermin`, `leggett-inequality`: **fail** |
 | P4 | A wave takes both arms of an interferometer; the visibility depends on the final configuration only. | derived; the same answer as the status quo's | `quantum/delayed-choice` |
 | P1, P4 | **The same wave divides at every beam splitter.** Two detectors behind one beam splitter click together at least as often as chance: the zero-delay coincidence fraction is at least 1 (the mean of the squared intensity over the square of its mean). Two pulses that meet on a beam splitter leave at least half of the chance coincidences, and the peaks one period away are not lowered. | derived, given that a detector responds to the intensity on it (W1 of `classical-wave-light`, whose calculation this is, borrowed) | `quantum/photon-antibunching`, `quantum/hom-quantum-dot`: **fail** |
-| P8 | One-electron levels E_n = −μc²(Zα)²/2n², the same for every l and j. Fringes behind two slits. | postulated; Bohr's and Schrödinger's formula | `atomic/hydrogen-*` (strict FAIL: no fine structure, no Lamb shift), `quantum/double-slit-electrons` |
+| P8 | One-electron levels E_n = −μc²(Zα)²/2n², the same for every l and j. Fringes behind two slits. | postulated; Bohr's and Schrödinger's formula | `atomic/hydrogen-*` (strict FAIL: no fine structure, no Lamb shift), `atomic/muonic-lamb-shift` (FAIL: zero), `quantum/double-slit-electrons` |
 | P8 | **A flow has no spin.** Its only magnetic moment is orbital: gyromagnetic factor 1, one undeflected beam for an atom with l = 0, g = 1 or no splitting for every level in a magnetic field. | derived from P8 | `quantum/stern-gerlach`, `quantum/zeeman-lande-g`, `electromagnetism/barnett`: **fail** |
 
 Checks by machine: numerical and computer-algebra scripts in [derivations/](derivations/) (01: defects
@@ -153,6 +164,9 @@ about version 0.4 and about nothing this row answers.
 | `gravity.inverse_square_deviation_range` | `gravity/inverse-square-short-range` | derived from P7 | own: the scalar mode's Yukawa term, strength 1/3, range 6 × 10⁻³⁰ m computed from the primordial amplitude; for the strengths the eval asks about the answer is zero, as the status quo's |
 | `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame`, `orbit.anomalous_acceleration` | `dynamics/*` | derived | the status quo's, borrowed (the last one had a term of its own in 0.4; it went with P6) |
 | `lorentz.*`, `gw.polarization_content`, `freefall.eotvos_parameter` | `lorentz/*`, `electromagnetism/michelson-morley` | derived (free fall: postulated) | the status quo's, borrowed |
+| `light.drag_coefficient`, `light.sagnac_beat_frequency` | `electromagnetism/fizeau-drag`, `sagnac-earth-rotation` | derived (kinematics) | the status quo's (`modules/classic_em.py`, these two observables only), borrowed |
+| `orbit.distances_from_periods`, `gravity.surface_fall_from_orbit` | `mechanics/hist-kepler-third-law`, `hist-moon-test` | derived (slow-motion limit) | the status quo's (`modules/eras_mechanics.py`), borrowed |
+| `galaxy.surface_brightness_dimming` | `cosmology/tolman-surface-brightness` | derived | the status quo's (`modules/outsider_tests.py`, this observable only), borrowed |
 | `cosmo.distance_modulus*`, `cosmo.bao*`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | the status quo's (flat ΛCDM), borrowed |
 | `cosmo.time_dilation` | `cosmology/supernova-time-dilation` | derived | one own line; the status quo's statement |
 | `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived; the amplitude is consumed | own code; Starobinsky's model (`same_physics_as: starobinsky-inflation`), with the e-folds computed instead of typed |
@@ -164,28 +178,30 @@ about version 0.4 and about nothing this row answers.
 | `photon.zero_delay_coincidences`, `photon.pulse_train_interference` | `quantum/photon-antibunching`, `hom-quantum-dot` | derived (a wave divides) | `classical-wave-light`'s bounds, borrowed |
 | `atom.beam_magnetic_deflection`, `atom.lande_g_factor`, `magnet.gyromagnetic_g_factor` | `quantum/stern-gerlach`, `zeeman-lande-g`, `electromagnetism/barnett` | derived from P8 | own; the answers of a flow without spin |
 | `atom.level_energy`, `atom.ionization_energy` (one electron) | `atomic/hydrogen-*`, `hydrogenlike-ionization` | postulated | own lines; Bohr's and Schrödinger's formula, the same cells as `bohr` and `quantum-mechanics` |
+| `atom.muonic_lamb_shift` | `atomic/muonic-lamb-shift` | postulated | one own line: zero, the statement of the hydrogen Lamb-shift cell for a bound muon |
 
 Also declined: `cosmology/cosmological-constant-magnitude` (the equilibrium tension is one of the two fitted
 numbers, not derived from the expansion rate).
 
-Everything else is out of scope and scores zero: all of `nuclear`, `particle`, `matter`, `thermal`,
-`devices` and `mechanics`; atoms with two or more electrons, x-ray lines and muonic atoms; the
+Everything else is out of scope and scores zero: all of `nuclear`, `particle`, `matter`, `thermal` and
+`devices`, and `mechanics` but for Kepler's law and the Moon test; atoms with two or more electrons and x-ray lines; the
 fine-structure constant and the mass ratio; the photoelectric effect, Compton scattering, Kaufmann's
 experiment, cathode rays and the other evals that need charge coupled to the electromagnetic field (the
 model has no account of charge); Franck–Hertz, the quantum Hall effect, diffraction of molecules. Kepler's
-third law and the Moon test follow from P1–P3 in the Newtonian limit and would pass as the status quo's
-calculation; they are not answered because the borrowed modules do not contain them and the ledger said
-they would be answered only in that case.
+third law and the Moon test follow from P1–P3 in the Newtonian limit and pass as the status quo's
+calculation; until 21:07 PST they were not answered, because the modules borrowed then did not contain them
+and the ledger had said they would be answered only in that case (so also Fizeau's and Sagnac's experiments).
 
 Since 2026-12-15, 20:58 PST, every such refusal shows the row's own reason on the board instead of "observable
-not implemented by this theory": `modules/out_of_scope.py` registers the 77 observables (86 evals) the row does
+not implemented by this theory": `modules/out_of_scope.py` registers the 71 observables (80 evals) the row does
 not answer and declines each with a text copied from [LEDGER.md](LEDGER.md) or, where the ledger names none,
-from this file. For 19 observables (20 evals) it is the ledger's specific reason (the charge coupling that went
+from this file (77 observables at first; six of them are answered since 21:07 PST, item 11 below). For 15
+observables (16 evals) it is the ledger's specific reason (the charge coupling that went
 with P9; a many-electron state; no account of charge; G is consumed; a classical medium has no finite radiation
-constants; the borrowed module does not have the observable). For 2 it is this file's (the cosmological
-constant's magnitude; Millikan's drops). For 41 (49 evals: the atomic, nuclear, particle and matter packs) it is
+constants). For 2 it is this file's (the cosmological
+constant's magnitude; Millikan's drops). For 40 (48 evals: the atomic, nuclear, particle and matter packs) it is
 the one line the ledger or this file has for the whole pack. For 5 (photon attenuation and the devices pack)
-the ledger says "No statement." without a reason, and the text says that. For 10 (10 evals) neither file says
+the ledger says "No statement." without a reason, and the text says that. For 9 (9 evals) neither file says
 anything and the text is "not covered by the ledger: the model has no statement"; no reason was made up for
 them. No physics and no answer is in that file.
 
@@ -325,6 +341,22 @@ from `results/fluid4d/`.
     `classical-wave-light`'s, to the digit; it is this model's because P4 makes light a wave of a
     classical medium. One assumption comes with the borrow and is not in P1–P8: that a detector responds
     to the intensity that falls on it (the model has no account of charge, so none of a detector).
+11. **Six more cells the row was silent on, answered after a second batch of late ledger entries** (commit
+    bf55103 first; run of 2026-12-15 at 21:07 PST, these evals only). None is a result of the medium.
+    - `cosmology/tolman-surface-brightness` (not counted): **FAIL, 70.1σ**, closeness −5.9%. The exponent 4 of
+      any metric expansion, the status quo's cell (identical answer and χ²), borrowed. The two published
+      analyses disagree with each other and neither is corrected for the evolution of galaxies.
+    - `atomic/muonic-lamb-shift` (not counted): **FAIL, 6415σ**, closeness 16.4%. Answered zero, as the
+      hydrogen Lamb-shift cell is: a level of the flow depends on n alone. The status quo is in TENSION at
+      4.6σ here. The row had refused this eval at pack level while answering the same question for hydrogen.
+    - `electromagnetism/fizeau-drag`: PASS, 0.6σ. `electromagnetism/sagnac-earth-rotation`: PASS, 1.3σ.
+      `mechanics/hist-kepler-third-law`: PASS, 0.0σ. `mechanics/hist-moon-test`: PASS, 0.1σ. All four are
+      the status quo's answers, borrowed (identical answers and χ²), which the ledger of 19:44 expected and
+      had tied to the borrowed modules having the observables; the status quo has them now. They are passes
+      of special relativity's kinematics and of Newton's limit and add nothing that is this model's.
+
+    Left refused in the same modules of the status quo: Kaufmann's experiment and the neutrality of matter
+    (the charge coupling went with P9), the measured G and the Earth's density (G is consumed).
 
 ## What remains to be tuned, and what is invoked
 
@@ -411,6 +443,12 @@ no cell. LEDGER.md gained a late entry first (commit 76a713a); then `photon.zero
 `photon.pulse_train_interference` were borrowed from `classical-wave-light`: FAIL at 9340σ and FAIL at
 389σ, as expected. The refusals that read "observable not implemented by this theory" on the board got the
 ledger's reasons (`modules/out_of_scope.py`, `observables.d/out_of_scope.yaml`); no answer changed.
+
+**0.5, late cells, second batch (2026-12-15, 21:07 PST, the same second builder, on the lead's instruction).**
+Ledger entry first (commit bf55103), then six cells the row had been silent on: Fizeau, Sagnac, Kepler's third
+law and the Moon test borrowed from the status quo (PASS, identical to it, as the 19:44 ledger expected);
+Tolman's test borrowed from the status quo (FAIL at 70.1σ, identical to it); the muonic Lamb shift answered
+zero by `modules/atomic.py` (FAIL at 6415σ). Their six refusals were removed from `modules/out_of_scope.py`.
 
 ## References
 

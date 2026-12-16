@@ -29,7 +29,7 @@ parameters:
       amplitude of the primordial scalar fluctuations at 0.05/Mpc, times 1e9.  Consumed, not predicted: it fixes the
       energy scale of inflation (the length l of P7), from which the number of e-folds is computed.  N moves by
       0.003 for the printed error.
-borrows: {status-quo: [modules/cosmology.py]}
+borrows: {status-quo: [modules/cosmology.py, modules/outsider_tests.py]}
 observables:
   cosmo.distance_modulus: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
   cosmo.distance_modulus_absolute: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo}
@@ -40,3 +40,5 @@ observables:
   cosmo.cmb_acoustic_scale: {status: fitted, module: modules/cosmology.py, from: [P1, P2, P3, P5], borrows: status-quo, note: H0 is fitted to this number, as in Lambda-CDM}
   cosmo.time_dilation: {status: derived, same_physics_as: status-quo, module: modules/cosmology.py, from: [P1, P4, P5], note: "1 + z for any expansion history; the status quo's statement, written in one line here"}
   cosmo.primordial_spectrum: {status: derived, same_physics_as: starobinsky-inflation, module: modules/cosmology.py, from: [P7, "Starobinsky 1980"], note: "slow roll on the R^2 potential; N computed from the measured amplitude, between instantaneous reheating and the latest that nucleosynthesis allows; the answer is the middle of that bracket and the stated uncertainty its half-width"}
+  # Added after review (LEDGER.md, late entries, second batch).
+  galaxy.surface_brightness_dimming: {status: derived, module: modules/cosmology.py, from: [P1, P4, P5], borrows: status-quo, note: "light on the cone of one metric, photons conserved: the exponent is 4 for any expansion history; how galaxies evolve is not part of the answer.  Expected to fail, as every expanding row does"}

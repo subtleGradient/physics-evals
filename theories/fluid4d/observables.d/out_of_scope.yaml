@@ -18,10 +18,6 @@ observables:
   light.speed_from_unit_ratio: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   charge.net_charge_of_matter: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   magnetooptic.verdet_constant: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  light.drag_coefficient: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  light.sagnac_beat_frequency: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  orbit.distances_from_periods: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  gravity.surface_fall_from_orbit: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   gravity.earth_mean_density: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   gravity.constant_measured: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   planet.flattening_from_rotation: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
@@ -38,7 +34,6 @@ observables:
   circuit.natural_frequency: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   nucleus.charge_radius_electron_probe: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   constants.alpha: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  atom.muonic_lamb_shift: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   constants.proton_electron_mass_ratio: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   atom.k_alpha_xray: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   nucleus.binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
@@ -78,5 +73,4 @@ observables:
   phase.coexistence_slope: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   fluid.sound_speed: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   cosmo.dark_energy_density: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
-  galaxy.surface_brightness_dimming: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   star.white_dwarf_radius: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}

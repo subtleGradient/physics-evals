@@ -295,3 +295,20 @@ numbers of those four evals.
 (`electron.speed_from_magnetic_rigidity`) and the neutrality of matter need the charge and its coupling to the
 field, which went with P9; the measured G and the Earth's mean density are declined by the 19:44 entry ("G is
 the medium's curvature stiffness, a material constant that the model consumes"). No cell is added for them.
+
+### How the second batch fared (added after the six evals were run at 21:07 PST; nothing above was changed)
+
+The entry above was committed at 21:06 PST (commit bf55103; its heading says 21:08), the cells after it.
+
+| expected | eval | what happened |
+|---|---|---|
+| PASS, identical to the status quo | `electromagnetism/fizeau-drag` | PASS, 0.6σ; answers and χ² identical to the status quo's |
+| PASS, identical | `electromagnetism/sagnac-earth-rotation` | PASS, 1.3σ; identical |
+| PASS, identical | `mechanics/hist-kepler-third-law` | PASS, 0.0σ; identical |
+| PASS, identical | `mechanics/hist-moon-test` | PASS, 0.1σ; identical |
+| FAIL, as the status quo | `cosmology/tolman-surface-brightness` | FAIL, 70.1σ, closeness −5.9%; identical to the status quo's cell |
+| FAIL by a wide margin | `atomic/muonic-lamb-shift` | FAIL, 6415σ, closeness 16.4% (the status quo: TENSION, 4.6σ) |
+
+Six of six as expected. The four passes are on evals that count; they are the status quo's answers and were
+expected at 19:44, before those evals were read. Nine observables remain that neither this ledger nor the README
+covers (the ten named above less Tolman's test).

@@ -13,6 +13,9 @@ from pe_theory import borrow, observable
 import inflation
 
 borrow("status-quo", "modules/cosmology.py", exclude=["cosmo.primordial_spectrum"])
+# Tolman's test: light on the cone of one metric (P4) with photons conserved, so surface brightness falls as
+# (1 + z)^-4 whatever the expansion history.  The status quo's statement.  LEDGER.md, late entries, second batch.
+borrow("status-quo", "modules/outsider_tests.py", only=["galaxy.surface_brightness_dimming"])
 
 
 @observable("cosmo.time_dilation")

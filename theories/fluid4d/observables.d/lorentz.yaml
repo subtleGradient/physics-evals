@@ -2,7 +2,7 @@
 # no rest frame; P4 gives every excitation the same light cone.  The calculations are then those of
 # special and general relativity and are borrowed from status-quo's module, not rewritten.
 constants: [c, m_p, m_n, m_e, m_u]
-borrows: {status-quo: [modules/lorentz.py]}
+borrows: {status-quo: [modules/lorentz.py, modules/classic_em.py]}
 observables:
   lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
   lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo}
@@ -20,3 +20,7 @@ observables:
     borrows: status-quo
     note: universal coupling is assumed (P4), as the equivalence principle is in general relativity
   gw.polarization_content: {status: derived, module: modules/lorentz.py, from: [P1, P2, P3], borrows: status-quo}
+  # Added after review (LEDGER.md, late entries, second batch): the 19:44 ledger expected the status quo's answer on both
+  # "only if the observable is one the borrowed Lorentz module has"; the status quo has them in modules/classic_em.py.
+  light.drag_coefficient: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo, note: "kinematics is special relativity's: addition of velocities for light at c/n in moving water; the index is an input"}
+  light.sagnac_beat_frequency: {status: derived, module: modules/lorentz.py, from: [P2, P4], borrows: status-quo, note: "light at c in every inertial frame: the two senses round a turning ring differ"}

@@ -20,6 +20,9 @@ import inflation
 
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/modified_gravity_tests.py", only=["gravity.graviton_mass", "binary.gravity_boost", "orbit.external_field_quadrupole"])
+# The slow-motion limit of the same equations is Newton's inverse square: Kepler's third law and the Moon test.
+# LEDGER.md, late entries, second batch.
+borrow("status-quo", "modules/eras_mechanics.py", only=["orbit.distances_from_periods", "gravity.surface_fall_from_orbit"])
 
 PLANCK_PIVOT_PER_MPC = 0.05       # the scale at which the amplitude in the manifest is quoted (Planck's pivot)
 

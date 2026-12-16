@@ -3,7 +3,8 @@
 # Schroedinger equation, non-relativistic and without spin.  hbar, alpha and the masses are consumed.
 # The answers are those of the rows 'bohr' and 'quantum-mechanics' for one electron: nothing here can
 # differ from the status quo except by omission, and the cells do not count as what this row adds.
-# Two-electron atoms, the Lamb shift as a radiative effect, x-ray lines and muonic atoms are out of scope.
+# Two-electron atoms, the Lamb shift as a radiative effect and x-ray lines are out of scope.  The 2S-2P interval
+# of a muonic atom is answered as hydrogen's is: zero (added after review; LEDGER.md, late entries, second batch).
 constants: [c, h, alpha, m_e, m_u, eV]
 observables:
   atom.level_energy:
@@ -20,3 +21,11 @@ observables:
     module: modules/atomic.py
     from: ["P8 (postulated): the one-body Schroedinger equation in Madelung's variables"]
     note: one electron only; two-electron atoms are declined with the reason
+  atom.muonic_lamb_shift:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/atomic.py
+    from: ["P8 (postulated): the one-body Schroedinger equation in Madelung's variables"]
+    note: >
+      zero: the level of the flow depends on n alone, whatever the mass of what is bound, so 2P and 2S coincide.
+      No vacuum polarization and no effect of the size of the nucleus.  Expected to fail, as the hydrogen Lamb-shift cell does.

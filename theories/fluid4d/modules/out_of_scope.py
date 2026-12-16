@@ -4,7 +4,9 @@ No calculation and no physics is in this file.  Every reason is copied from LEDG
 the evals were read, with the corrections marked FL1, and the table "How the ledger fared") or, where the ledger
 names no reason, from README.md; the source is named in each.  Where neither gives a reason the text says so:
 "not covered by the ledger: the model has no statement".  Added by a second builder after review (the reviewer
-counted the refusals whose reason was in the ledger and not on the board); no answer of the row changes.
+counted the refusals whose reason was in the ledger and not on the board).  Six observables that were refused here
+at first are answered since the ledger's second batch of late entries (Fizeau, Sagnac, Kepler's third law, the Moon
+test, Tolman's test, the muonic Lamb shift) and are no longer in this file.
 
 The file has the name the harness gives to generated refusals (out_of_scope.py), as the same file of the row
 asymmetric-tensor-fork has, because that is what it is.
@@ -31,12 +33,6 @@ KAUFMANN = ("LEDGER.md, corrected after review (FL1): Kaufmann's experiment need
             "evals (they need the charge coupling that went with P9)")
 NO_CHARGE = ("LEDGER.md: no statement of its own: P4 allows Maxwell's field on the medium's metric but the model has no account "
              "of charge, and optics of media is outside it")
-LORENTZ_NOT_BORROWED = ("LEDGER.md: P2 + P4 make the kinematics special relativity's and the answer would be the status quo's, "
-                        "identical; the ledger said it would be answered only if the borrowed Lorentz module has the observable, "
-                        "and it does not (declined: the borrowed modules do not have it)")
-NEWTON_NOT_BORROWED = ("LEDGER.md: P1-P3 give Einstein's equations, whose slow-motion limit is Newton's law, and the answer would "
-                       "be the status quo's, identical; the ledger said it would be answered if the borrowed gravity module has "
-                       "the observable, otherwise declined, and it does not have it")
 G_CONSUMED = ("LEDGER.md: no prediction: G is the medium's curvature stiffness, a material constant that the model consumes; it "
               "predicts only that G is the same in every laboratory and at every time")
 BLACK_BODY = ("LEDGER.md: a classical continuous medium in equilibrium shares energy equally among its modes (Rayleigh-Jeans); it "
@@ -73,11 +69,7 @@ REASONS = {
     "light.speed_from_unit_ratio": NO_CHARGE,
     "charge.net_charge_of_matter": NO_CHARGE,
     "magnetooptic.verdet_constant": NO_CHARGE,
-    "light.drag_coefficient": LORENTZ_NOT_BORROWED,
-    "light.sagnac_beat_frequency": LORENTZ_NOT_BORROWED,
     # mechanics
-    "orbit.distances_from_periods": NEWTON_NOT_BORROWED,
-    "gravity.surface_fall_from_orbit": NEWTON_NOT_BORROWED,
     "gravity.earth_mean_density": G_CONSUMED,
     "gravity.constant_measured": G_CONSUMED,
     "planet.flattening_from_rotation": NOT_COVERED,
@@ -94,7 +86,7 @@ REASONS = {
         "circuit.discharge_wavelength", "circuit.coupled_wavelengths", "cyclotron.resonant_wavelength", "circuit.natural_frequency")},
     # atomic
     **{name: ATOMIC for name in (
-        "nucleus.charge_radius_electron_probe", "constants.alpha", "atom.muonic_lamb_shift",
+        "nucleus.charge_radius_electron_probe", "constants.alpha",
         "constants.proton_electron_mass_ratio", "atom.k_alpha_xray")},
     # nuclear
     **{name: NUCLEAR for name in (
@@ -114,7 +106,6 @@ REASONS = {
         "optics.index_from_absorption", "triboelectric.charge_density", "phase.coexistence_slope", "fluid.sound_speed")},
     # cosmology, cross
     "cosmo.dark_energy_density": TENSION_FITTED,
-    "galaxy.surface_brightness_dimming": NOT_COVERED,
     "star.white_dwarf_radius": NOT_COVERED,
 }
 
