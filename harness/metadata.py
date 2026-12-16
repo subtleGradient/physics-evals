@@ -273,9 +273,8 @@ def analyse(manifest):
     total_bytes, blob, literals, languages, files, opaque_bits, opaque_files, string_bits = 0, [], [], {}, 0, 0.0, 0, 0.0
     skeletons, lent_skeletons, own_texts, self_reading = [], [], [], []
     cleared = cleared_by_run(manifest)
-    command = manifest.get("command") or []
-    command = command if isinstance(command, list) else str(command).split()
-    python_row = bool(command) and Path(str(command[0])).name.startswith("python")
+    # The same criterion as the run-time check (harness/skeleton_check.py): a row with any Python file at run time.
+    python_row = any(path.suffix == ".py" for path, _ in runtime_files(manifest))
     for path, relative in runtime_files(manifest):
         data = path.read_bytes()
         language, found, dense_bits = file_literals(path, data)
