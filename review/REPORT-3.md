@@ -196,3 +196,70 @@ addendum.
   repeated, except the NIST Clauser–Horne ratio, which I recomputed from the count table (1.109).
 - Whether `fluid4d`'s derivations/11 was really committed before its first run cannot be checked from the
   history (23 seconds separate the two commits); I take the builder's word.
+
+## Addendum 1 (written 20:20 PST, read at commit `9c58740`)
+
+**A. An eval asked for by the owner of `fluid4d` after his own check of the same galaxies**
+(`galaxies/kmos3d-peak-speed`, helper pk-kmos, 868f50a). This is the situation the rule "error model before any
+theory is run" exists for, and it was handled in the open:
+
+- The eval said in `selected_for` that its author had read `theories/fluid4d/derivations/11_output.txt` before
+  writing the error model, and in three other places that the error model was "fixed before any theory was
+  run". I asked for the three to be corrected before the commit; they were
+  ([batch 34](out/audit3_batch34_to_pk-kmos.txt)). `fluid4d`, `mond`, `teves`, `newton` and the fork rows
+  carry the flag *selected*, which the harness treats as a qualifier (`harness/scoreboard.py` lines 191 and 276:
+  no own firm pass, no cross-sector credit).
+- I ran five rows on it after the commit. `fluid4d`: PASS, χ²/dof 1.877 against a band edge of 2, 5.5σ as
+  scored, marginal ("TENSION if errors were 10% smaller"). `status-quo` 1.43, `mond` 1.69, the fork TENSION
+  2.38, `newton` FAIL 4.32. A marginal pass is not a firm pass, so no count on the page moves.
+- **By `fluid4d`'s own rule** (committed in c88a79d before its first run: mean offset beyond 0.075 dex in either
+  redshift bin = contradicted), applied to the eval's inputs: +0.100 dex at z < 1.2. **Contradicted.** The
+  difference from the row's own first run (+0.070, "not contradicted, by 0.005") is the disc: the eval uses the
+  thick disc the survey itself assumed when it derived the speeds, which is the consistent comparison.
+  `fluid4d`'s README now says so on its first screen and under Known failures (a90284a, 561107a), at my request
+  ([batch 38](out/audit3_batch38_to_fluid-2.txt)).
+- The eval builder's own `sensitivity.py` (written after the first run and labelled so): with the response
+  0.40 in place of 1/2 in the dominant error term, `fluid4d` and `mond` are TENSION. The pass depends on that
+  one choice, which was made after reading the row's residuals. The eval's README says that it does not
+  separate a constant scale, a scale following H(z) and a halo recipe, and that every row shares an unexplained
+  trend of −0.11 dex between the redshift bands.
+- A defect I found in the eval's `diagnostics.py` and its author fixed (3239c6b): the column "χ²/dof scored"
+  was computed linearly in the speed while the harness scores in log₁₀, which flattered rows that are too slow
+  (1.53 printed for 1.877).
+
+What I would not sign: "fluid4d passes KMOS3D". What can be said: a marginal pass on an eval it asked for,
+and contradicted by its own pre-stated rule with the survey's disc.
+
+**B. A ruling asked by the fork's builder** ([batch 35](out/audit3_batch35_to_at-fork-2.txt)). The new eval gives
+a radius and the Newtonian speed there; the fork's `galaxy.tully_fisher` answered with the far plateau, which
+at z ~ 1–2.5 lies below the Newtonian speed and is nobody's claim. I ruled: answer with the fork's galaxy law
+at the radius (as `mond` does), on four conditions (history of what was seen when; before/after for three
+older uncounted cells that move in the fork's favour; `sparc-btfr` marked in-sample; the author's printed law
+shown beside the scored one). All four are in a2d0cbe and 8d10ed6. The author's printed law at the radius
+scores 3.68, the fork's cell 2.38: as on SPARC, the imported smooth function is what lifts it. The builder
+reported two faults of its own unprompted (it saw the eval's number before committing; three old cells moved).
+
+**C. Claims blocks** (f04dce1, docs/CLAIMS.md). 139 rows declare claims. The generated table prints "Source:
+Not stated." for 20 of them, against the rule that a block is sourced or marked "our reading". The helper was
+released before my note arrived; the list went to the lead (digest 7). **Open** at the time of writing. The
+blocks of the lead's two rows are careful: shares are computed from declared parameters, `fluid4d` declares
+95.3% of the energy budget unseen and entanglement "denied ... and the row is scored as failing".
+
+**D. The parts of the status quo** (helper parts-2; nine rows of kind `status-quo-part`). They run the status
+quo's code and are excluded from the frontier and from badges. `standard-model`'s strict counted passes went
+from 8 to 34 by nesting (it now borrows the Bell tests and classical electrodynamics); its README's "What is
+borrowed" was stale and did not say that the jump is not evidence. Sent to the lead (digest 6); the helper had
+been released.
+
+**E. New evals since the first version.** `cosmology/supernova-time-dilation` and
+`cosmology/supernova-spectral-aging` (helper pk-decisive): typed numbers re-read (all identical); static rows
+answer "no time dilation" with `stated: false` where the source does not discuss supernovae (Lerner et al.);
+who is favoured is said (every expanding metric). `atomic/mercury-lande-g` is shown, not counted, because its
+errors are invented, by its builder's own decision. `fluid4d/derivations/12` (the isothermal halo a referee
+would ask for, rule committed first, fails 17.3 against 4.74): a negative result against the row, reported as
+one.
+
+**F. Typed numbers:** 65 rows now, no wrong value.
+
+**G. My error, corrected to the lead in digest 6:** the row counts in digests 4 and 5 (58, 72) were wrong
+(49, 53).
