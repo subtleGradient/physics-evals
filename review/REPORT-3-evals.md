@@ -294,3 +294,38 @@ evolution).
 
 nuclear/gamma-lines, case Na-24 line 1 (1368.625 keV), is the first 2+ level of 24Mg, which is a case of
 nuclear/excitation-energies. One of 59 cases; nobody answers gamma-lines.
+
+## Batch 6 (20:18 to 20:30 PST)
+
+### 21. thermal/hist-latent-heat-steam is counted on a choice its error model leaves out. OPEN (sent 20:23, before its README existed)
+
+eval.yaml, theory_laden, second item: the book does not say in which calorie Regnault's 536 is given; with
+Joule's other printed value (422e5 erg in place of 419e5) "the predicted slope rises by 0.7 per cent, which is
+2.6 times the error used here". From the case itself: predicted 2245840/(373 x 1.6532) = 3642 Pa/K against
+3627.8 +- 10.1, 1.4 sigma, PASS; with 422e5, 3668, 4.0 sigma, FAIL. Its two neighbours
+(hist-mechanical-equivalent, hist-steam-specific-heat) have the same kind of error (rounding steps of printed
+digits) and are not counted. It would have been the thermal pack's second counted eval of the three a pack
+needs.
+
+### 22. mechanics/hist-jupiter-oblateness makes mechanics a counted pack. Can stay counted; three notes sent 20:27
+
+A proper red commit (f1d99b5). Pound's four nights of 1719 (0.0836, 0.0701, 0.0793, 0.0682; recomputed by me
+from the typed diameters) give 0.0753 +- 0.0059 with the input error. (1) The data accept any ratio of
+flattening to m = 0.1116 between 0.52 and 0.83 at three sigma, and theories may say anything from 0.50 to
+1.25; the status quo's 0.76 is a polytrope of index 1 "for a cold planet of hydrogen and helium", which the
+question does not state. That interior is postulated, and the cell is rightly "selected". (2) The known bias
+(satellite distances in radii of an enlarged disc) is larger than the error and moves the status quo from
+1.6 sigma above to 1.3 below; no verdict flips. (3) Newton's printed figure is 0.097 (3.7 sigma); the uniform
+formula with this eval's inputs gives 0.140 (10.9 sigma). The README should print both.
+All three counted mechanics evals are "selected" for the status quo: N = 0 (+3).
+
+### Counted, read, fine
+
+- lorentz/vacuum-dispersion-lhaaso (th-qg): the published best fit with its 95 % interval (Table I, p.6,
+  columns read by me; the build's check against the printed limit on the energy scale holds); another burst
+  and instrument than vacuum-dispersion-grb and sharper. For the 27 rows that answer zero it repeats their
+  cell on the older eval.
+- dynamics/solar-system-perihelion-residuals (th-gravity, red commit 99a181e): the six INPOP supplementary
+  advances with their fitted central values from Table II of arXiv:1702.04358, in place of the same
+  half-widths centred on zero. This is the repair of finding 17 done properly. The half-widths are intervals
+  of a degraded fit read as standard deviations, and the eval says so.
