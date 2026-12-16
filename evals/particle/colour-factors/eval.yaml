@@ -111,4 +111,6 @@ status_quo_note: >
   T_F = 1/2, so C_A/C_F = 9/4 and T_F/C_F = 3/8, with no uncertainty.  The abelian model with three
   quark charges has C_A = 0: the force quantum does not couple to itself.
 year: 2001
+discovered: 1990
+discovered_note: "four-jet angular correlations at LEP (L3 1990; DELPHI and OPAL 1991); AMY at TRISTAN reported evidence in 1989 (from memory)"
 sectors: [particle]

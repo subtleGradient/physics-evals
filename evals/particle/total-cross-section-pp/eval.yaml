@@ -58,4 +58,6 @@ status_quo_note: >
   (the fastest growth unitarity allows) plus a constant plus two falling Regge powers, six fitted numbers for
   this pair of reactions.  It is implemented as a fit, on the dev split, and judged on the holdout.
 year: 2022
+discovered: 1960
+discovered_note: "earliest at the energies asked: the CERN proton synchrotron (Ashmore et al.); the rise with energy 1973 (ISR), same era (from memory)"
 sectors: [particle]

@@ -72,4 +72,6 @@ status_quo_note: >
   (lattice QCD), which this repository does not compute.  Gluon splitting makes anti-up and anti-down in
   equal numbers, so the measured excess is also non-perturbative.
 year: 2021
+discovered: 1973
+discovered_note: "earliest of the two asked: quarks carry about half the momentum (Gargamelle with SLAC-MIT); the anti-down excess 1991 (NMC), which is the next era (from memory)"
 sectors: [particle]

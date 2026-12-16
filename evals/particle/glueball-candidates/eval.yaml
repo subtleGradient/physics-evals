@@ -66,4 +66,6 @@ status_quo_note: >
   QCD has no analytic answer.  The status quo carries the pure-gauge lattice masses printed in the review
   (1653(26), 2376(32), 2561(40) MeV), declared as a lookup.
 year: 2024
+discovered: 1980
+discovered_note: "the iota(1440) in radiative J/psi decay (Mark II), the first glueball candidate; the f0(1500) in 1995 (Crystal Barrel) (from memory)"
 sectors: [particle]

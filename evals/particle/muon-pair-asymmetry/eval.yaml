@@ -53,4 +53,6 @@ status_quo_note: >
   Tree-level photon and Z exchange with the running fine-structure constant and the effective mixing
   angle: A_FB = 3 F3 / 4 F1.  No initial-state radiation.  Expected: 0.56 to 0.57, within the errors.
 year: 2004
+discovered: 1982
+discovered_note: "the PETRA experiments (JADE, Mark J, TASSO, CELLO) at 34 GeV (from memory)"
 sectors: [electromagnetism, particle]

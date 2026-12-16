@@ -68,4 +68,6 @@ status_quo_note: >
   parameter is so sensitive to the angle (dA = -7.9 d sin^2) that the omission shows.  Expected: about 0.154
   against a measured 0.146 or so, a tension, with the omission stated as the uncertainty.
 year: 2001
+discovered: 1991
+discovered_note: "ALEPH and OPAL, the first tau polarization at the Z; the electron's parity-violating neutral coupling was seen in 1978 (SLAC E122), same era (from memory)"
 sectors: [particle]

@@ -84,4 +84,6 @@ status_quo_note: >
   one amplitude, vector, left-left.  The parameters follow by algebra from the general formulas of the
   review: rho = delta = 3/4, eta = 0, xi = xi' = xi'' = 1.
 year: 2011
+discovered: 1949
+discovered_note: "Leighton, Anderson and Seriff, the electron spectrum of muon decay; the decay asymmetry 1957 (from memory)"
 sectors: [particle]

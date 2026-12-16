@@ -63,4 +63,6 @@ status_quo_note: >
   which the leading logarithm is computed (-3.7%) and the rest (0.2%) is left out and stated as the
   uncertainty.  Z and W: one, corrected for the lepton masses at tree level.
 year: 2024
+discovered: 1958
+discovered_note: "earliest of the ratios asked: pion to electron against pion to muon (Fazzini et al., CERN); the Z and W ratios from 1989 on, which is the next era (from memory)"
 sectors: [particle]

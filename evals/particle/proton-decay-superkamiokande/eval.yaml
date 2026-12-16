@@ -81,4 +81,6 @@ status_quo_note: >
   passes at 0.3 and 0.4 sigma by construction of any null; what the eval does is fail theories that predict
   tens to millions of events.
 year: 2015
+discovered: 1954
+discovered_note: "Reines, Cowan and Goldhaber, the first experimental limit (above 1e21 years); this decay mode specifically from 1983 (IMB), which is the next era (from memory)"
 sectors: [particle]

@@ -88,4 +88,6 @@ status_quo_note: >
   running coupling (fitted once on particle/alpha-s-running).  The next order and the hadronisation are
   not computed; what the module states as its uncertainty is written in its docstring.
 year: 1991
+discovered: 1979
+discovered_note: "TASSO, Mark J, PLUTO and JADE at PETRA, the first three-jet events (from memory)"
 sectors: [particle]

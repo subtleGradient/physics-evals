@@ -35,4 +35,6 @@ status_quo_note: >
   electroweak precision data preferred a light Higgs before it was found, but that is a fit, with an error
   of tens of GeV.
 year: 2025
+discovered: 2012
+discovered_note: "ATLAS and CMS (from memory)"
 sectors: [particle]

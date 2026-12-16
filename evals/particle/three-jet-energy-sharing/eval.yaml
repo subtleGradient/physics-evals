@@ -70,4 +70,6 @@ counts_note: >
   the lead after the first run, in which no row passed (status quo FAIL, scalar gluon FAIL five times
   worse); both failures stay on the board.
 year: 1991
+discovered: 1980
+discovered_note: "TASSO, the Ellis-Karliner angle: a vector gluon preferred over a scalar (from memory)"
 sectors: [particle]

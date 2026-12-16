@@ -41,4 +41,6 @@ status_quo_note: >
   the running of alpha and the top-quark loop bring it within 40 MeV; the complete two-loop calculation (not
   implemented here) gives 80.36 GeV.
 year: 2025
+discovered: 1983
+discovered_note: "UA1 and UA2 (from memory)"
 sectors: [particle]

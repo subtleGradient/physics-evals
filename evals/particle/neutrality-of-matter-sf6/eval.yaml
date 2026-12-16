@@ -67,4 +67,6 @@ status_quo_note: >
   (With a right-handed neutrino that has a Dirac mass only, the anomalies leave room for a neutron charge;
   see the status quo's module.)
 year: 2011
+discovered: 1925
+discovered_note: "Piccard and Kessler, gas escaping from an insulated vessel, the first null at 1e-20 of the elementary charge per molecule; the acoustic method from 1973 (Dylla and King), same era as 1960 onwards (from memory)"
 sectors: [particle]

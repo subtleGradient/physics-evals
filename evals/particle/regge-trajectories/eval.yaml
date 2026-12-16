@@ -58,4 +58,6 @@ status_quo_note: >
   spin (Chew and Frautschi), through the two given members.  Expected: within 1 to 5% of each mass and
   outside the published errors for most.
 year: 2025
+discovered: 1965
+discovered_note: "earliest of the mesons asked: the spin-3 g meson, rho3(1690), at CERN; the spin-4 states from 1975, which is the next era (from memory)"
 sectors: [particle]

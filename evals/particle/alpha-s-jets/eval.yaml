@@ -97,4 +97,6 @@ status_quo_note: >
   number, alpha_s(M_Z), was fitted on the dev split of particle/alpha-s-running, not here.  Every case of
   this eval is therefore out of sample for the status quo.
 year: 2015
+discovered: 1979
+discovered_note: "the first values of the strong coupling, from three-jet events at PETRA (1979-80); its running between PETRA and LEP energies was shown 1988-91 (from memory)"
 sectors: [particle]

@@ -54,4 +54,6 @@ status_quo_note: >
   loops quoted, and the hadronic loops quoted from the 2025 White Paper of the Muon g-2 Theory Initiative
   (vacuum polarization from lattice QCD).  Expected: agreement within the hadronic uncertainty, 0.6 sigma.
 year: 2025
+discovered: 1960
+discovered_note: "Garwin, Hutchinson, Penman and Shapiro, the first non-zero anomaly; CERN 1961 to 2 percent; the 1957 experiment only gave g = 2.0 (from memory)"
 sectors: [particle]

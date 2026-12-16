@@ -67,4 +67,6 @@ status_quo_note: >
   number, alpha_s(M_Z), is fitted on the dev split (Z pole, ALEPH, ATLAS 8 TeV) and declared.  The test is
   the held-out charm and tau points below and the ATLAS 13 TeV points above.
 year: 2023
+discovered: 1979
+discovered_note: "the first values of the strong coupling, from three-jet events at PETRA (1979-80); its running between PETRA and LEP energies was shown 1988-91 (from memory)"
 sectors: [particle]
