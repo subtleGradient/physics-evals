@@ -12,3 +12,10 @@ It calibrates `particle/r-ratio-continuum`: if that eval could not fail this
 theory it would not be measuring anything.
 
 **Parameters.** None fitted. The two thresholds are measured meson masses.
+
+**Added for the jet and parton evals.** Taken literally the model also says that the quarks carry all
+of a proton's momentum, that a proton holds no antiquarks, and that electron-positron annihilation
+gives two jets and never three (`modules/partons_and_jets.py`). It fails `particle/parton-sums` (the
+fits find 59 % of the momentum on quarks, and more anti-down than anti-up) and
+`particle/three-jet-rate-energy` (a fifth of the events have three jets). `particle/colour-factors` is
+out of scope: there is no force quantum whose couplings could be weighed.

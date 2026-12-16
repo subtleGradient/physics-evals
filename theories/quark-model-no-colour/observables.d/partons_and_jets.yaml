@@ -1,0 +1,19 @@
+# Added by pk-qcd for particle/parton-sums, particle/three-jet-rate-energy and particle/colour-factors.  Additive.
+observables:
+  proton.parton_sums:
+    status: derived
+    module: modules/partons_and_jets.py
+    from: ["hadrons are made of quarks and of nothing else", "the proton is up-up-down"]
+    note: >
+      the quarks carry all of the momentum (fraction 1) and there are no antiquarks (asymmetry 0).  This is
+      the momentum sum rule of the quark-parton model before gluons; that deep inelastic scattering found
+      only about half was the first evidence for them (history recalled from memory).
+  collider.three_jet_fraction:
+    status: derived
+    module: modules/partons_and_jets.py
+    from: ["nothing binds the quarks that could be radiated"]
+    note: two jets always, three never; the answer is 0 at every energy and ignores the reference measurement
+  qcd.colour_factors:
+    status: derived
+    module: modules/partons_and_jets.py
+    note: abstains; the model has no force quantum

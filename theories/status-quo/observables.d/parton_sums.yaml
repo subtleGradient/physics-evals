@@ -1,0 +1,11 @@
+# Parton sums of the proton: declared so that the board shows a stated reason instead of a blank.
+# Owner: pk-qcd.  Additive; no parameter.
+observables:
+  proton.parton_sums:
+    status: derived
+    module: modules/parton_sums.py
+    note: >
+      abstains.  Perturbative QCD gives how the quark momentum share changes with scale and its limit
+      3 n_f/(16 + 3 n_f); the value at 2 GeV and the excess of anti-down over anti-up are bound-state
+      properties (lattice QCD), not computed here.  A parton-distribution fit is what the eval's targets
+      are, so it cannot serve as the answer.
