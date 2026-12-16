@@ -79,6 +79,6 @@ and is wished for (docs/ENGINEERING_CODES.md).
 
 Read with "What this eval cannot do": the laminar misfit is the smooth offset described there, identical for
 the exact solution and for the handbook, and says nothing against either until the numbers are checked
-against the paper. On the turbulent branch the fitted correlation follows the numbers to 1 to 4 per cent,
+against the paper. On the turbulent branch the fitted correlation follows the numbers to within 5 per cent (typically 1 to 3),
 which is what such correlations claim for themselves; the error used here (1.4 per cent, from scatter) is
 tighter than that. No other row answers.

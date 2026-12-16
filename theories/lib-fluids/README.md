@@ -19,7 +19,7 @@ Prandtl-von Karman law, whose constants were fitted to pipe measurements). The a
 same as the exact solution 64/Re, because it is the same answer; the numbers lie above it by a smooth
 offset that the eval's README discusses and cannot explain. Intermittent, 7 points: chi2 per point 3.0.
 Turbulent, 20 points from Re = 3264 to 10^6: chi2 per point 2.8, largest miss 3.4 standard deviations, with
-an error of 1.4 per cent estimated from scatter; the correlation follows the numbers to 1 to 4 per cent.
+an error of 1.4 per cent estimated from scatter; the correlation follows the numbers to within 5 per cent, typically 1 to 3.
 Had the adapter ignored the observed state of the flow and called the default function everywhere, the
 three laminar points between Re = 2040 and 2868 would have been given turbulent friction, 40 to 57 per
 cent too high: the package switches at 2040, and this flow stayed laminar to 2900.
