@@ -91,9 +91,9 @@ passes, passes known beforehand) is one small grey line under it. From top to bo
   else's (from the trace of the lines that ran for its passing answers, else from the description length), with the
   tag *mostly imported* after the name of a row above one half; the unseen share of the cosmic energy budget that the
   theory's manifest invokes; N by age of discovery with the same stacked bars; and how many of its answers are
-  identical to the status quo's or get a better or a worse verdict. Second: closeness by sector and pack, the headline
-  being the mean over sectors so that each area of physics has one vote; each pack cell also carries the tally of the
-  evals that are shown but not counted. Order: the status quo, its parts, the theories with a firm pass of their own
+  identical to the status quo's or get a better or a worse verdict. Second: by sector and pack: in each pack cell N, the
+  same stacked bar, the closeness of the pack, and the tally of the evals that are shown but not counted; the headline
+  closeness is the mean over sectors, so that each area of physics has one vote. Order: the status quo, its parts, the theories with a firm pass of their own
   that the status quo lacks, the other theories from the literature by N (ties by name), then the rows built in this
   repository next to the fixtures they are to be read against. In each block the rows with N = 0 are folded behind one
   line that counts them; a click on it opens them (no script needed), and nothing is left out. No theory on the board

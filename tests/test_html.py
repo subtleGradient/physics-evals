@@ -158,7 +158,7 @@ class Page(unittest.TestCase):
         # gravity/mercury-again is shown, not counted: the status quo answers it (a marginal pass, so no firm pass).
         quo = line_of(self.packs, "status-quo")
         self.assertIn('<small class="nc">not counted: 0 of 1 pass</small>', quo)
-        self.assertIn("passes 1 of 1", quo)
+        self.assertIn('<b>1</b><span class="of">/1</span><span class="stk"><i class="sg" style="width:100.0%"></i></span><small>closeness 100%</small>', quo)
         self.assertNotIn('class="nc"', line_of(self.packs, "lean-rival"))      # it answers none of them: nothing to tally
 
     def test_screenshot_finds_its_sections_by_name(self):
@@ -324,7 +324,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("The status quo has 1 (+1 known beforehand).", self.page)
         self.assertIn("+1 known beforehand</text>", self.page)     # the whisker on the chart says what it is
         # atomic: no counted pass, one known beforehand
-        self.assertIn("<small>passes 0 of 1</small><small>+1 known beforehand</small>", line_of(self.packs, "status-quo"))
+        self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span><small>closeness 80%</small>', line_of(self.packs, "status-quo"))
         self.assertIn('<b>0</b><span class="of">/1</span><span class="stk"><i class="sk" style="width:100.0%"></i></span></td>', quo)    # and the era cell of that eval
         self.assertNotIn("selected)", self.page.replace("own_selected)", ""))     # the old word is printed nowhere
         hydrogen = next(line for line in self.board.splitlines() if ">hydrogen</th>" in line)

@@ -212,7 +212,8 @@ def tallies(board):
                             parts, whose answers they are)
     own_unprobed            how many of own_new are on answers that are constants no probe moved (for the tooltip)
     eras                    {era: {evals, answered, firm, selected, own}} over the counted evals; 'own' is the part of N in that age
-    packs                   {pack: {firm, selected, shown: {evals, answered, firm}, borrowed}}; 'shown' are the evals of the pack
+    packs                   {pack: {firm, selected, own, shown: {evals, answered, firm}, borrowed}}; 'own' is the part of N in
+                            that pack; 'shown' are the evals of the pack
                             that are on the board but not counted; 'borrowed': every counted answer of the row in the pack is
                             identical to the status quo's or another row's
     declined                evals, counted or not, that the row declines with a reason in its own words
@@ -232,7 +233,7 @@ def tallies(board):
             pack, era = eval_id.split("/")[0], str(item.get("era") or "untagged")
             cell = cells.get(f"{name}::{eval_id}")
             counts = item.get("counts", True)
-            in_pack = entry["packs"].setdefault(pack, {"firm": 0, "selected": 0, "shown": {"evals": 0, "answered": 0, "firm": 0}, "borrowed": False})
+            in_pack = entry["packs"].setdefault(pack, {"firm": 0, "selected": 0, "own": 0, "shown": {"evals": 0, "answered": 0, "firm": 0}, "borrowed": False})
             if cell and cell.get("verdict") == "ABSTAIN" and _own_words(cell):
                 entry["declined"] += 1
             if not counts:
@@ -258,6 +259,7 @@ def tallies(board):
                     twin = not whole and cell.get("versus_reference") == "identical"
                     entry["own_new"] += not known and not twin
                     in_era["own"] += not known and not twin
+                    in_pack["own"] += not known and not twin
                     entry["own_unprobed"] += not known and not twin and _unprobed(cell)
         for pack, mine in mine_by_pack.items():
             entry["packs"][pack]["borrowed"] = name != reference and all(
@@ -808,10 +810,10 @@ def _era_cell(era, entry):
     out = evals - answered
     title = (f"counted evals first decided in the age '{label}': {evals}. Firm passes of its own: {own}; firm passes on answers identical to the status quo's or borrowed: {same}; "
              f"passes known beforehand: {known}; answered and not a firm pass: {failed}; out of scope: {out}")
-    parts = "".join(f'<i class="{css}" style="width:{100.0 * number / evals:.1f}%"></i>' for css, number in (("sg", own), ("ss", same), ("sk", known), ("sr", failed), ("so", out)) if number)
+    bar = _stack(own, same, known, failed, out, evals)
     if answered == 0:
-        return f'<td class="er none" data-v="-1" title="{_esc(title)}">–<span class="of">/{evals}</span><span class="stk">{parts}</span></td>'
-    return f'<td class="er" data-v="{(own + 0.001 * same) / evals:.5f}" title="{_esc(title)}"><b>{own}</b><span class="of">/{evals}</span><span class="stk">{parts}</span></td>'
+        return f'<td class="er none" data-v="-1" title="{_esc(title)}">–<span class="of">/{evals}</span>{bar}</td>'
+    return f'<td class="er" data-v="{(own + 0.001 * same) / evals:.5f}" title="{_esc(title)}"><b>{own}</b><span class="of">/{evals}</span>{bar}</td>'
 
 
 STACK_LEGEND = ('<span><span class="stk lg"><i class="sg" style="width:100%"></i></span>firm passes of its own (the number N)</span>'
@@ -1026,8 +1028,9 @@ def economy_table(board, rows, tally, edge=()):
 
 
 def _pack_cell(pack_name, pack, mine=None, preview=False):
-    """One heat-coloured cell of the table of packs: closeness of the pack with out of scope = 0; under it the firm passes out of the
-    counted evals ('+S known beforehand': further passes on evals whose author knew the answer); under that the evals shown but not counted."""
+    """One cell of the table of packs: N of the row in that pack out of its counted evals, the stacked bar of what became of all
+    of them (as in the age cells), and under it the closeness of the pack with out of scope = 0.  Last, the evals of the pack
+    that are shown but not counted.  A pack the row does not answer at all is one dark hatched cell that says 'out of scope'."""
     mine = mine or {}
     shown = mine.get("shown") or {}
     tail, tail_title = "", ""
@@ -1046,9 +1049,11 @@ def _pack_cell(pack_name, pack, mine=None, preview=False):
     evals, answered = int(pack.get("evals", 0)), int(pack.get("answered", 0))
     selected = _int(pack.get("PASS_selected")) if pack.get("PASS_selected") is not None else _int(mine.get("selected"))
     passes = int(pack.get("PASS", 0)) - selected
+    own = min(passes, _int(mine.get("own", passes)))
     closeness = _num(pack.get("closeness")) or 0.0
-    title = (f"{pack_name}: closeness {100 * closeness:.1f}% of the bits of this pack (out of scope counts as zero); firm passes {_passes(passes, selected)} of {evals} counted evals; "
-             f"answered {answered}; out of scope {evals - answered}")
+    title = (f"{pack_name}: {evals} counted evals. Firm passes of its own: {own}; firm passes on answers identical to the status quo's or borrowed: {passes - own}; "
+             f"passes known beforehand: {selected}; answered and not a firm pass: {max(0, answered - passes - selected)}; out of scope: {evals - answered}. "
+             f"Closeness {100 * closeness:.1f}% of the bits of this pack (out of scope counts as zero)")
     if _num(pack.get("distinct_closeness")) is not None:
         title += f"; with only the answers that differ from the status quo's: {100 * max(0.0, _num(pack.get('distinct_closeness'))):.1f}%"
     if passes + selected > 0 and closeness < 0.2:
@@ -1057,17 +1062,17 @@ def _pack_cell(pack_name, pack, mine=None, preview=False):
     title += tail_title
     if answered == 0:
         return f'<td class="pk o" data-v="-1" title="{_esc(title)}">out of scope<small>0 of {evals}</small>{tail}</td>'
-    # The colour is the closeness and the closeness is the number printed large; the tally of passes is the small line under it.
-    background, colour = _heat(closeness)
-    silent = f'<small><i title="{evals - answered} of {evals} evals out of scope">{evals - answered} out of scope</i></small>' if answered < evals else ""
-    chosen = f'<small>+{selected} known beforehand</small>' if selected else ""
-    tally = f'<small>passes {passes} of {evals}</small>{chosen}{silent}'
-    if mine.get("borrowed"):
-        title += "; every answer of this row in this pack is identical to the status quo's or borrowed from another row: consistency, not a result of this row"
-        return (f'<td class="pk bw" data-v="{closeness:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
-                f'{_percent(closeness)}% <b class="eq">=</b>{tally}{tail}</td>')
-    return (f'<td class="pk" data-v="{closeness:.5f}" style="background:{background};color:{colour}" title="{_esc(title)}">'
-            f'{_percent(closeness)}%{tally}{tail}</td>')
+    bar = _stack(own, passes - own, selected, max(0, answered - passes - selected), evals - answered, evals)
+    return (f'<td class="pk" data-v="{own + 0.01 * (passes - own) + 0.001 * closeness:.5f}" title="{_esc(title)}"><b>{own}</b><span class="of">/{evals}</span>{bar}'
+            f'<small>closeness {_percent(closeness)}%</small>{tail}</td>')
+
+
+def _stack(own, same, known, failed, out, evals):
+    """The stacked bar of a cell: what became of the counted evals it stands for, left to right: the N firm passes of the row's
+    own; firm passes that are the status quo's answer again or borrowed; passes known beforehand; answered and not a firm pass;
+    out of scope."""
+    return '<span class="stk">' + "".join(f'<i class="{css}" style="width:{100.0 * number / evals:.1f}%"></i>'
+                                            for css, number in (("sg", own), ("ss", same), ("sk", known), ("sr", failed), ("so", out)) if number) + "</span>"
 
 
 def pack_table(board, rows, tally):
@@ -1865,7 +1870,8 @@ table.summary th.name small.rot{color:#a3216b}
 table.summary th.name small.fr{color:#2b6a3a;font-weight:700}
 table.summary td{background:#f4f4f1}
 table.summary td small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
-table.summary td.pk{min-width:82px;font-weight:700;font-size:13px;padding:2px 3px}
+table.summary td.pk{min-width:74px;font-size:13px;padding:2px 4px}
+table.summary td.pk.o{font-size:11px}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px;white-space:nowrap}
 table.summary td.pk small.nc{font-style:italic;opacity:.8;font-size:9.5px}
 table.summary td.pk.pv{font-weight:400;font-size:11px;color:#777;background:#e9e9e4}
@@ -2302,7 +2308,7 @@ def render(board):
                      'credited with none of the answers, which is where any row that mostly imports other theories lands.')
     toc = [("h-findings", "What this run shows")] + ([("h-featured", "The rows this repository was built around")] if featured else []) \
         + [("h-charts", "Elegance (the chart)"), ("h-badges", "Badges")] + ([("h-ages", "By age of discovery")] if ages else []) \
-        + [("h-economy", "One row per theory"), ("h-packs", "Closeness by sector and pack")] \
+        + [("h-economy", "One row per theory"), ("h-packs", "By sector and pack")] \
         + ([("h-stances", "What each theory says where nothing here decides")] if stances else []) + [("h-board", "The full board")]
     toc = " · ".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in toc)
     parts = [f"""<!DOCTYPE html>
@@ -2392,12 +2398,14 @@ Rows with no pass of their own (N = 0) are folded behind a line that counts them
 {economy_table(board, rows, tally, set(edge_own))}
 <div class="pin">
 {unified}
-<h2 id="h-packs">One row per theory: closeness by sector and pack</h2>
+<h2 id="h-packs">One row per theory: by sector and pack</h2>
 <p><b>{CLOSENESS_WORDS.split(":", 1)[0]}</b>:{CLOSENESS_WORDS.split(":", 1)[1]}</p>
-<p>In each pack cell the large number is the closeness over the whole pack, an unanswered eval counting as zero, and the colour follows that number. The small lines under it: the firm passes out of the counted evals of the pack;
-<i>+S known beforehand</i>, further passes on evals whose author knew the answer; <i>n out of scope</i>, the evals the theory does not answer; <i>not counted: p of a pass</i>, of the evals of the pack that are shown but not counted the theory answers a and passes p firmly.
-Whether an eval is counted is a decision made in this repository, so both tallies are printed. The closeness of a pack weights each eval by how much it measures, so a row can pass one eval of three and stand near 0% when the other two carry most of what the pack measures. The packs stand under their sector; a sector marked “(preview)” has no counted pack yet and is not in the mean. The first column is the mean over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
+<p>Each pack cell: N of the row in that pack out of its counted evals, and the bar of what became of all of them, as in the age cells. Under the bar: the closeness over the whole pack, an unanswered eval counting as zero;
+and <i>not counted: p of a pass</i>: of the evals of the pack that are shown but not counted, the theory answers a and passes p firmly. Whether an eval is counted is a decision made in this repository, so both tallies are printed.
+The closeness of a pack weights each eval by how much it measures, so a row can pass one eval of three and stand near 0% when the other two carry most of what the pack measures.
+A dark hatched cell: the theory answers nothing in that pack. The packs stand under their sector; a sector marked “(preview)” has no counted pack yet and is not in the mean. The first column is the mean closeness over the {len(sectors)} sectors that have counted packs, and the dark part of its bar, repeated in the blue-grey column,
 is the part that is the row's own: from answers by its own code that are not identical to the status quo's. A high first column with an empty second is agreement with the status quo, not a result.</p>
+<div class="legend">{STACK_LEGEND}</div>
 </div>
 {pack_table(board, rows, tally)}
 <div class="pin">
