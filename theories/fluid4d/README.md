@@ -99,6 +99,36 @@ factor √(1 − Ω_m) = 0.84); the 1/2π has no derivation in either model. Wha
 is a statement about the component of P5 and not a second mechanism
 ([docs/KNOBS.md](docs/KNOBS.md), "One statement of the dark component").
 
+**P6 inside a galaxy's field: the reading this row takes (written 2026-12-16 UTC, before any run of
+the three evals it decides and before the calculation was written).** **g**_N in P6 is the *total*
+Newtonian field of the visible matter: for the Sun, or for two stars, inside the Galaxy it is their
+own field plus the Galaxy's. P6 is then, term for term, the source term of Milgrom's quasi-linear
+MOND (2010) with McGaugh's function, and the field of the Galaxy changes the dark density around a
+bound system inside it (MOND's external-field effect). With **g** = −∇Φ the density is
+ρ_d − mean = −∇·[(ν − 1)**g**_N]/4πG; the formula above takes **g**_N positive toward the matter.
+Three evals test this reading, and the row answers all three by it with its own a₀ and no new number:
+
+- `dynamics/saturn-external-field-quadrupole` (counted). The density of P6 around the Sun is not
+  spherical in the Galaxy's field and has a quadrupole along the direction of the Galactic centre.
+  **Expected: FAIL.** The reviewer's independent evaluation of Milgrom's integral with this row's a₀
+  gives Q₂ = 2.59 × 10⁻²⁶ s⁻² against Cassini's (3 ± 3) × 10⁻²⁷, 7.6σ
+  (review/q2_external_field_check.py). The row's own calculation is not written yet; it will be
+  compared with that number.
+- `galaxies/wide-binaries-chae2023` and `galaxies/wide-binaries-banik2024` (both shown, not
+  counted: two disputed reductions of one survey). **Expected: a pass on Chae's reduction and a FAIL
+  on Banik's**, since they contradict each other and the law predicts a boost of tens of per cent.
+
+*The other reading, not taken.* P5 says the component is cold and collisionless. Such a component
+would not rearrange itself around the Sun or around a pair of stars 10 kAU apart: then Q₂ = 0 and the
+ratio is 1, the status quo's answers. The row does not take it, because it cannot state the dynamics
+that would make the component follow P6 around a galaxy and not around a star inside it, and because
+it would withdraw every "P6 gives" sentence for a bound system inside a galaxy, the cell
+`dynamics/solar-system-extra-acceleration` among them. This is the third place where the component
+of P5 and the law of P6 are different things. The first: nothing holds a cold component where P6
+puts it (Known failures, item 2). The second: the relaxed state of a collisionless component is a
+halo of another shape (derivations/12). The third: a collisionless component has no reason to respond
+on the scale of a star, and P6 as written says it does.
+
 **P7 — The next gradient order.** P3 is the leading order at low curvature. The only correction at
 the next order that P2 allows and that keeps the medium stable is ℓ²R² (the other invariant, the
 square of the Weyl tensor, brings a ghost). It adds one massive scalar mode, the medium's breathing
@@ -168,7 +198,8 @@ from every published row's. The status column is the manifest's.
 |---|---|---|---|---|
 | `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | = status quo (general relativity), borrowed | P1–P4, Lovelock |
 | `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | `dynamics/*` | derived | = status quo, borrowed | P1–P5 |
-| `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | the status quo's Λ term plus P6's excess, which at Saturn is zero to machine precision: = status quo | P3, P6 |
+| `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | the status quo's Λ term plus P6's spherical excess around an isolated Sun, g_N e^(−√(g_N/a₀)), which at Saturn is zero to machine precision: = status quo. That is true only of an isolated Sun; in the Galaxy's field P6 also gives a quadrupole, which is the next row | P3, P6 |
+| `orbit.external_field_quadrupole`, `binary.internal_acceleration_ratio` | `dynamics/saturn-external-field-quadrupole` (counted); `galaxies/wide-binaries-chae2023`, `-banik2024` (shown) | postulated | **own** (P6 in the total field; the integrals are MOND's in its quasi-linear form, with a₀ from Λ); expected before the run: FAIL; pass and FAIL | P6 |
 | `orbit.distance_from_period`, `gravity.surface_fall_from_orbit` | `mechanics/principia-third-law`, `mechanics/moon-test` | derived | = status quo (the Newtonian limit; Newton's calculation), borrowed | P1–P3 |
 | `lorentz.*`, `gw.polarization_content` | `lorentz/*` | derived | = status quo, borrowed | P2, P4 |
 | `freefall.eotvos_parameter` | `lorentz/free-fall-universality` | postulated | = status quo, borrowed | P4 |
