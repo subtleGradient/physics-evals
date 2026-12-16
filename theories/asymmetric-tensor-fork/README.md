@@ -13,7 +13,7 @@ theory's code, and no other theory's field equations are adopted. One repair, F1
 MOND literature; it is charged, and the cells it fills are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
 [`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 [docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
-[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the thirteen places where the manuscripts
+[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the fourteen places where the manuscripts
 contradict themselves or are silent;
 [derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
 about his own tensor; the changelog is at the end of this file.
@@ -99,9 +99,21 @@ static matrix and the areal line element, and do not say which solves the field 
 equation (eq. 32 outside a body: the Ricci tensor of the symmetric part vanishes), the printed covariant tensor
 with the medium **flowing radially** has exactly one static solution that is at rest at infinity:
 α_s = (1 + GM/(rc²))⁻¹ with v² ≈ GM/(4r), and it is Schwarzschild's geometry, the geometry of the areal line
-element (Result 7). The static matrix is not a solution beyond first order. So the six one-body cells rest on
-what the author's equation gives for the author's tensor, not on a choice between two printed forms; they remain
-twins of general relativity's and add nothing to it.
+element (Result 7; re-derived independently by the reviewer, [review/fork_result7_check.py](../../review/fork_result7_check.py)).
+The static matrix is not a solution beyond first order. So the six one-body cells rest on what the author's
+equation gives for the author's tensor, not on a choice between two printed forms. What this is and is not:
+
+- The solution is Schwarzschild's, as Birkhoff's theorem requires. The content of Result 7 is only that the
+  author's restricted form of tensor can represent it, at the price of a flowing medium. The six cells remain
+  twins of general relativity's and add nothing to it.
+- Result 7 takes eq. 32 as the full non-linear Einstein equation with S as the metric, which is the author's
+  statement ([P#L375](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L375), [P#L411-L414](https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L411-L414)). It is the same equation that, applied to moving sources, is the
+  import of the plus-gr row. The one-body use is the model's because the four printed functions can satisfy the
+  equation for one static body (Result 7); the other is not, because they cannot satisfy it for moving sources
+  and cannot radiate (Result 2).
+- The flow it needs, v² ≈ GM/(4r), is an eighth of the |dh|² = 2GM/r that the manuscripts attach to a body, and
+  its α_s² = 1 − 2m/r + 3m²/r² − … agrees with the printed scalar law to first order only. Both are questions
+  for the author (items 9 and 14 of [docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md)).
 
 Which one the cells carry, and why. Readings 2 and 3 agree in the near zone (Newton's potential, and in reading 2 a
 gravitomagnetic potential from the 0i component) and disagree about radiation: none under 2 with the printed tensor,

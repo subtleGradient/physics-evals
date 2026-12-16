@@ -235,8 +235,13 @@ symmetric, u radial: u_μ = (−γ, γv, 0, 0). Three facts fix the two function
 > geometry with areal radius r + GM/c². Among static, spherically symmetric tensors of the printed form with the
 > medium at rest at infinity it is the only one.
 
-What follows, and what does not.
+What follows, and what does not. (Re-derived independently by the reviewer: review/fork_result7_check.py.)
 
+- The solution is Schwarzschild's, as Birkhoff's theorem requires; the content of Result 7 is only that the
+  author's restricted form of tensor can represent it, at the price of a flowing medium. It uses eq. (32) as the
+  full Einstein equation with S as the metric. That is the author's statement, and the same equation that,
+  applied to moving sources, is the import of the plus-gr row: the four printed functions can satisfy it for one
+  static body and cannot for moving sources (Result 2).
 - The geometry of the areal line element, on which the fork's six one-body cells rest (K2), is then not a second
   printed assertion standing beside the tensor: it is what the author's field equation gives for the author's
   tensor. That is a result inside the model. It is also Schwarzschild's solution, so the cells remain twins of

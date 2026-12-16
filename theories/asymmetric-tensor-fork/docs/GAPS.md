@@ -142,6 +142,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
 | atomic/rydberg-from-e-m-h-1924 | PASS, implied twin of `bohr` (selected: the source prints the outcome) | A as an inference | The shell energies and the energy of the wave taken up in a transition are printed (C L4030, L4036-4039), and E = ħω is used for a wave elsewhere (C L1833); one step gives the line frequency. It is Bohr's formula, was written knowing that it passes, and adds nothing. First declared "needs the author"; moved on a second reading of those lines, with the reviewer. The frozen original row does not answer it. |
 | atomic/franck-hertz-1914 | PASS, implied twin of the status quo | A as an inference | The same step: an atom takes up the energy of its transitions, so the maxima are hc/(eλ) apart. Adds nothing. |
+| atomic/sodium-term-values, mercury-lande-g | out of scope | **D** | Many-electron atoms: screening of a valence electron by the inner ones; spin, and the coupling of spin and orbit. The model's atom is one electron on a quantised circulation; its g would be 1 for every level, which fails. |
 | atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
 
 ## Nuclei

@@ -649,6 +649,17 @@ observables:
 
       '
     borrows: asymmetric-tensor-fork
+  atom.valence_term_value:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: no statement on atoms with more than two electrons'
+    borrows: asymmetric-tensor-fork
+  atom.lande_g:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: the electron''s moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta
+      of an atom''s electrons'
+    borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated
     module: modules/stapled.py

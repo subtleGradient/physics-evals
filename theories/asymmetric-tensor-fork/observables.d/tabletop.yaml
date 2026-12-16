@@ -98,3 +98,5 @@ observables:
     note: >
       h c / (e wavelength) of the resonance line.  The status quo's answer, written knowing that it passes; it adds
       nothing.  The frozen original row does not answer this eval.
+  atom.valence_term_value: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
+  atom.lande_g: {status: postulated, module: modules/tabletop.py, note: "abstains: the electron's moment is asserted (C#L725-L727); no rule for adding the moments and angular momenta of an atom's electrons"}

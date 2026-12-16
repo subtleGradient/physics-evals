@@ -237,3 +237,15 @@ def collision_maxima_spacing(inputs, ctx):
     nanometre = 1.0e-9
     energy_joule = ctx.constants["h"] * ctx.constants["c"] / (inputs["resonance_line_air_wavelength_nm"] * nanometre)
     return {"maxima_spacing_volt": energy_joule / ctx.constants["e"]}
+
+
+@observable("atom.valence_term_value")
+def valence_term_value(inputs, ctx):
+    raise Abstain("out of scope: no statement on atoms with more than two electrons (the printed shells depend on n only; the quantum defect of a "
+                  "valence electron needs the screening by the inner ones)")
+
+
+@observable("atom.lande_g")
+def lande_g(inputs, ctx):
+    raise Abstain("out of scope: the manuscripts assert the electron's moment and give no rule for adding the moments and angular momenta of an atom's electrons")
+
