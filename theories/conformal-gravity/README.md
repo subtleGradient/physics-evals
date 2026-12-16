@@ -26,7 +26,9 @@ the authors to 111 and then 138 rotation curves and declared here as fitted (not
 
 (Mannheim & O'Brien, Phys. Rev. Lett. 106, 121101 (2011) and Phys. Rev. D 85, 124020 (2012).)
 Many of those galaxies are in SPARC, so the galaxy cells here are not out of sample for the
-authors' fit; the cells are flagged by the parameters' `fitted_on`.
+authors' fit; the parameters' `fitted_on` names the three galaxy evals so that the harness flags
+those cells `in-sample`, although the fit was the authors' on their own sample, not on these
+evals' splits.
 
 **Galaxies** (the theory's own cells). For an exponential disk of N* solar masses and scale
 length R0 the circular speed is (Mannheim 2006, Eqs. 230–233; Mannheim & O'Brien 2012, Eq. 8)
@@ -56,8 +58,8 @@ choice reverses this. No answer is stated here rather than a contested one.
 
 **The solar system** is general relativity's, borrowed from the status quo. The Sun's own
 linear term pulls inward by γ* c²/2 = 2.4 × 10⁻²² m/s² at every distance: 6 × 10⁻²¹ of the
-Newtonian acceleration at Mercury, 9 × 10⁻¹⁸ at Saturn, and 10⁻²⁰ of Einstein's deflection at
-the solar limb. The global terms are large (γ0 c²/2 = 1.4 × 10⁻¹¹ m/s², κ c² D = 2 × 10⁻¹²
+Newtonian acceleration at Mercury, 4 × 10⁻¹⁸ at Saturn; its bending of light, of order γ* R at
+impact parameter R, is 4 × 10⁻²⁵ of Einstein's 4GM/(c²R) at the solar limb. The global terms are large (γ0 c²/2 = 1.4 × 10⁻¹¹ m/s², κ c² D = 2 × 10⁻¹²
 m/s² at the Sun's distance D = 8 kpc from the Galactic centre) but they are centred on the
 Galaxy, not the Sun: they accelerate the Sun and its planets alike and only their tide is felt,
 γ0 c² r/(2D) ≈ 10⁻¹⁹ m/s² across Saturn's orbit, five orders below the ephemeris bounds
@@ -108,9 +110,9 @@ claimed is the universality of free fall (one metric for all matter).
 
 No copy of these papers is on this machine; the formulas and numbers are from memory of the
 published versions. Checked: the large-R limit of the Bessel form is N* γ* c² R/2; the Freeman
-form of v²_Newton is SPARC's own; the three constants are those quoted in both 2011/2012
-papers and in the 2006 review's table (γ0 and κ were given there as 3.06 × 10⁻³⁰ cm⁻¹ and
-9.54 × 10⁻⁵⁴ cm⁻²).
+form of v²_Newton is SPARC's own; the three constants are those quoted in the 2011 Letter and the
+2012 paper (γ* and γ0 appear already in the 2006 review, γ0 as 3.06 × 10⁻³⁰ cm⁻¹; κ was
+introduced in 2011).
 
 - P. D. Mannheim and D. Kazanas, Astrophys. J. 342, 635 (1989).
 - P. D. Mannheim, Prog. Part. Nucl. Phys. 56, 340 (2006), Sects. 6, 9, 10.

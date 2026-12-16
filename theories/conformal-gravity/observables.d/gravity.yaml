@@ -3,7 +3,7 @@ constants: [c]
 borrows: {status-quo: [modules/gravity.py]}
 observables:
   orbit.perihelion_advance: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["Schwarzschild part of the Mannheim-Kazanas solution; the Sun's linear term is 6e-21 of the Newtonian pull at Mercury"]}
-  light.deflection: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; the linear term's bending is 1e-20 of Einstein's at the limb"]}
+  light.deflection: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; the Sun's linear term bends light by 4e-25 of Einstein's at the limb"]}
   light.shapiro_delay: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same"]}
   clock.gravitational_redshift: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; ideal clocks read proper time in a metric theory"]}
   gyro.precession: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same"]}

@@ -5,21 +5,21 @@ parameters:
   - name: gamma_star_per_m
     value: 5.42e-39
     status: fitted
-    fitted_on: ["rotation curves of 111 galaxies (Mannheim & O'Brien 2011) and 138 (2012), by the authors; not refitted here.  Many of those galaxies are in SPARC, so the galaxy cells are not out of sample for the authors' fit"]
+    fitted_on: ["rotation curves of 111 galaxies (Mannheim & O'Brien 2011) and 138 (2012), by the authors; not refitted here.  Many of those galaxies are in SPARC, so the cells of galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner and galaxies/sparc-btfr are not out of sample for the authors' fit and are flagged in-sample"]
     note: >
       gamma*, the coefficient of the linear potential per solar mass, V = gamma* c^2 r / 2 per solar mass of source;
       5.42e-41 cm^-1 in the papers (Mannheim & O'Brien 2012, Eq. 9 and Table I), written here per metre
   - name: gamma_0_per_m
     value: 3.06e-28
     status: fitted
-    fitted_on: ["as gamma_star_per_m"]
+    fitted_on: ["as gamma_star_per_m: by the authors on their own sample, which overlaps galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner and galaxies/sparc-btfr"]
     note: >
       gamma_0, the global linear potential that the homogeneous universe produces in a galaxy's rest frame,
       V = gamma_0 c^2 r / 2; 3.06e-30 cm^-1 in the papers
   - name: kappa_per_m2
     value: 9.54e-50
     status: fitted
-    fitted_on: ["as gamma_star_per_m"]
+    fitted_on: ["as gamma_star_per_m: by the authors on their own sample, which overlaps galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner and galaxies/sparc-btfr"]
     note: >
       kappa, the global quadratic potential that inhomogeneities outside the galaxy produce, V = -kappa c^2 r^2 / 2;
       9.54e-54 cm^-2 in the papers (introduced in the 2011 Letter to stop the largest galaxies' curves from rising)
