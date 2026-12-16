@@ -718,9 +718,11 @@ is that its background is three-dimensional and flat, which is an assumption, no
 
 **Version 0.2 in the final run of 15 December** (scoreboard/scoreboard.json): knob bits 157.9, of which the
 declared charges 17.0, the parameters (the author's K and the label of the fitted form of F1) 37.9, and 13
-counted literals 103.0; the original has 43.2. The literals are the two fractions of the helium closure and the
-limits and grid sizes of the numerical integrals written on 15 December (the quadrupole integral, the flux
-integral, the projection for lensing): numbers of method, not of physics, and charged all the same. Nothing is
+counted literals 103.0; the original has 43.2. The thirteen literals, as the harness lists them: the two
+sixteenths of the helium closure; the coefficients 3/2 and 13 of the scalar-wave rate and the grid size of its
+orbit average; 9/4 and two 3/2 in the quadrupole and the tide; a grid size and 360 in the Bell module; the
+arcsecond; and two numbers that stand in sentences and not in formulas (the "1100" of a reason for declining and
+the "29" of the author's equation number). None is fitted; all are charged. Nothing is
 borrowed (borrowed bits 0). Bits of the measurements reproduced 11293 (the original 9228). On the 52 cells it
 answers, against the status quo: identical 30, the same within errors 4, worse 15, better 3, of which none
 without a qualification (marginal, in-sample or selected); firm passes that differ from the status quo's
