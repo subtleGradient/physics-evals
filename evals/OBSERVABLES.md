@@ -97,3 +97,8 @@ registries only.
 | `orbit.external_field_quadrupole` (inputs `gm_m3_s2`, `external_acceleration_m_s2`; output `quadrupole_s2`) | dynamics (not yet a row in [dynamics/OBSERVABLES.md](dynamics/OBSERVABLES.md)) | dynamics/solar-system-quadrupole |
 | `photon.pulse_train_interference` | [quantum](quantum/OBSERVABLES.md) | quantum/hom-quantum-dot (`bell.chsh` is also used by quantum/bell-innsbruck-raw) |
 | `photon.zero_delay_coincidences` | [quantum](quantum/OBSERVABLES.md) | quantum/photon-antibunching |
+| `atom.valence_level_binding_energy` | [atomic](atomic/OBSERVABLES.md) | atomic/sodium-valence-levels |
+| `atom.series_member_binding_energy` | [atomic](atomic/OBSERVABLES.md) | atomic/sodium-series-terms |
+| `atom.valence_doublet_splitting` | [atomic](atomic/OBSERVABLES.md) | atomic/sodium-fine-structure |
+| `nucleus.alpha_half_life` | [nuclear](nuclear/OBSERVABLES.md) | nuclear/alpha-decay-half-lives |
+| `nucleus.magnetic_moment` | [nuclear](nuclear/OBSERVABLES.md) | nuclear/magnetic-moments-odd-a |

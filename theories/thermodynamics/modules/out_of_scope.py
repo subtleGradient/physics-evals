@@ -14,6 +14,12 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'atom.muonic_lamb_shift':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.series_member_binding_energy':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.valence_doublet_splitting':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'atom.valence_level_binding_energy':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'bell.ch_ratio':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'bell.chsh':
@@ -186,6 +192,8 @@ REASONS = {
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nn.np_total_cross_section':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'nucleus.alpha_half_life':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.binding_energy':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.charge_radius':
@@ -195,6 +203,8 @@ REASONS = {
     'nucleus.excitation_energy':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.gamma_line':
+        'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
+    'nucleus.magnetic_moment':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',
     'nucleus.mirror_binding_difference':
         'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter; they say nothing about what matter is made of',

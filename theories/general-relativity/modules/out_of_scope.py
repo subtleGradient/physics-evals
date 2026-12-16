@@ -14,6 +14,12 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'atom.muonic_lamb_shift':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.series_member_binding_energy':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.valence_doublet_splitting':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.valence_level_binding_energy':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'bell.ch_ratio':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'bell.chsh':
@@ -132,6 +138,8 @@ REASONS = {
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nn.np_total_cross_section':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'nucleus.alpha_half_life':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.binding_energy':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.charge_radius':
@@ -141,6 +149,8 @@ REASONS = {
     'nucleus.excitation_energy':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.gamma_line':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'nucleus.magnetic_moment':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'nucleus.mirror_binding_difference':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',

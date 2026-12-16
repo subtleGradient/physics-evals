@@ -24,6 +24,18 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  atom.series_member_binding_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  atom.valence_doublet_splitting:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  atom.valence_level_binding_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   bell.ch_ratio:
     status: derived
     module: modules/out_of_scope.py

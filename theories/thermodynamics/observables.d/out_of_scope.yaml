@@ -30,6 +30,21 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they say nothing about what matter is made of'
+  atom.series_member_binding_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
+  atom.valence_doublet_splitting:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
+  atom.valence_level_binding_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
   bell.ch_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -460,6 +475,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they say nothing about what matter is made of'
+  nucleus.alpha_half_life:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
   nucleus.binding_energy:
     status: derived
     module: modules/out_of_scope.py
@@ -481,6 +501,11 @@ observables:
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
       they say nothing about what matter is made of'
   nucleus.gamma_line:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;
+      they say nothing about what matter is made of'
+  nucleus.magnetic_moment:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: classical thermodynamics and continuum mechanics relate the measured bulk properties of matter;

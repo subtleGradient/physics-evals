@@ -134,6 +134,8 @@ REASONS = {
         "out of scope: total hadronic cross sections are not computed from the Standard Model (QCD at small momentum transfer); the status quo's answer is a fitted Regge form: row strong-phenomenology",
     'nn.np_total_cross_section':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
+    'nucleus.alpha_half_life':
+        "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.binding_energy':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.charge_radius':
@@ -141,6 +143,8 @@ REASONS = {
     'nucleus.excitation_energy':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.gamma_line':
+        "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
+    'nucleus.magnetic_moment':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",
     'nucleus.mirror_binding_difference':
         "out of scope: nuclei are bound states of QCD where it cannot be expanded in its coupling; nothing here is computed from the Standard Model (the status quo's answers are fitted models: row strong-phenomenology)",

@@ -14,6 +14,12 @@ REASONS = {
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'atom.muonic_lamb_shift':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.series_member_binding_energy':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.valence_doublet_splitting':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.valence_level_binding_energy':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'bell.ch_ratio':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'bell.chsh':

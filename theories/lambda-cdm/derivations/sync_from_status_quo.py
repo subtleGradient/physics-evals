@@ -95,6 +95,9 @@ SM_SESSION3 = [
     {"lender": SQ, "module": "modules/radiation.py", "fragments": ["radiation"],
      "only": ["photon.spectrum_feature", "photon.incoherent_cross_section"]},
     {"lender": SQ, "module": "modules/atomic_xray.py", "fragments": ["atomic_xray"]},
+    # sodium's valence levels from a central field, and the series recipe (third session, late)
+    {"lender": SQ, "module": "modules/atomic_alkali_valence.py", "fragments": ["atomic_alkali_valence"]},
+    {"lender": SQ, "module": "modules/atomic_alkali_series.py", "fragments": ["atomic_alkali_series"]},
     {"lender": SQ, "module": "modules/quantum_lab.py", "fragments": ["quantum_lab"],
      "only": ["photon.scattered_wavelength_shift", "photoelectric.stopping_potential_difference",
               "atom.beam_magnetic_deflection", "atom.lande_g_factor", "electron.inelastic_collision_spacing"],
@@ -193,6 +196,8 @@ CUT = {
         "take": [
             {"lender": SQ, "module": "modules/nuclear.py", "fragments": ["nuclear"]},
             {"lender": SQ, "module": "modules/nuclear_nn.py", "fragments": ["nuclear_nn"]},
+            # alpha decay by tunnelling (third session, late): the answer calls the charge-radius formula of nuclear.py
+            {"lender": SQ, "module": "modules/nuclear_decay.py", "fragments": ["nuclear_decay"]},
             {"lender": SQ, "module": "modules/particle.py", "fragments": ["particle"], "only": [TOTAL],
              "parameters": lambda name: name.startswith("sigma_tot_"), "constants": ["m_p", "c", "eV", "hbar"]},
             # two stated abstentions of the status quo about its own nuclear module (a mass formula has no neutron
