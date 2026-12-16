@@ -42,7 +42,11 @@ theory_laden:
     from zero.  The authors attribute this to 'another spurious effect of unknown origin' that changes sign
     with the excitation, and take the half-sum (p.13).  The error 1.1 x 10^-21 is the statistical error of
     that half-sum; it assumes the spurious effect cancels exactly between the two polarities.  If it does
-    not, the true uncertainty is larger by an amount the paper does not estimate."
+    not, the true uncertainty is larger by an amount the paper does not estimate.  An alternative, NOT
+    used: half the difference of the two groups, 9.2 x 10^-21 per nucleon, as a systematic error (1340 in the
+    eval's units instead of 161).  That would be our number, not the paper's.  No verdict on this board
+    depends on the choice (zero passes and the Lyttleton-Bondi excess fails under both); a row predicting
+    between 3 x 10^-21 and 3 x 10^-20 per nucleon would depend on it."
   - "What is measured is the charge of the molecule.  The paper's epsilon_q is that charge divided by the
     146 nucleons, under the assumption that the proton-electron charge difference and the neutron's charge
     are equal (charge conservation in neutron decay with a neutral antineutrino, p.2).  The eval undoes the
