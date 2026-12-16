@@ -49,10 +49,12 @@ rows (the status quo, `mond`, `starobinsky-inflation`, `local-hidden-variables`,
 `semiclassical-radiation`) and has no postulates. The two
 rows side by side, from one spot run of both (`./pe run -t fluid4d -t _patchwork --no-probes --no-board -q`,
 2026-12-15, 21:06 to 21:10 PST, after the fixture was given the same five new staples and the same
-declines; 105 counted evals): **46 counted evals answered by each; firm passes 37 for the fixture
-and 36 for this row; 5 counted FAILs each (the same five); description length 133,232 bits for the
-fixture and 146,039 for this row.** The one firm pass between them is the weak-lensing cell, firm with
-`mond`'s fitted a₀ and marginal with this row's a₀ from Λ. The fixture is 12.8 kbit shorter; it was
+declines, and again at 21:25 to 21:30 PST from stages, after the harness change "run what is
+charged" (fe0cc24), with every line of the listing unchanged; 105 counted evals): **46 counted evals
+answered by each; firm passes 37 for the fixture and 36 for this row; 5 counted FAILs each (the same
+five); description length 131,584 bits for the fixture and 144,826 for this row** (by the harness as
+merged at 21:25 PST; 133,232 and 146,039 by the harness of twenty minutes earlier). The one firm pass between them is the weak-lensing cell, firm with
+`mond`'s fitted a₀ and marginal with this row's a₀ from Λ. The fixture is 13.2 kbit shorter; it was
 3.3 kbit shorter at 20:32 PST (41 and 41 answered, 32 and 31 firm, 123,320 and 126,655 bits) and
 0.1 kbit before the answers for the Galaxy's field. The gap grew because this row now pays for
 things the fixture gets for less or does not do: its own Yukawa module where the fixture borrows the
@@ -523,7 +525,9 @@ reasons in the row's words (the table above); none answered as a twin of a null 
 evals answered 41 of 101 → 46 of 105; firm passes 31 → 36 (33 from borrowed code or a declared copy,
 3 from this directory's code, **0** not identical to a published row's answer); counted FAILs 5,
 unchanged. Description length 132,567 → 146,039 bits: +9,048 of its own (the Yukawa module, and
-the reasons for declining, which are charged) and +4,424 borrowed. A stale result of an eval no
+the reasons for declining, which are charged) and +4,424 borrowed; by the harness merged at 21:25
+PST (fe0cc24, rows run from a stage of what is charged) the same files measure 144,826 bits, and a
+spot run from the stage gave the same listing line for line. A stale result of an eval no
 longer on the board is now left out by `derivations/ledger.py`.
 
 **0.5, P6 inside the Galaxy's field (2026-12-15, 20:29 to 20:35 PST; no version change, no knob).**
