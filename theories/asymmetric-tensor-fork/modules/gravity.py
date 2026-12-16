@@ -41,7 +41,7 @@ of Einstein's equations (F2), borrowed from theories/status-quo.
 """
 from pe_geodesics import StaticMetric
 from pe_gravity import register
-from pe_theory import borrow
+from pe_theory import borrow, observable
 
 
 def alpha_s_squared(gm, c):
@@ -68,3 +68,12 @@ def isotropic_metric(gm, c):
 relativity = borrow("status-quo", "modules/gravity.py", only=[])
 
 register(areal_metric, frame_dragging=relativity.frame_dragging)
+
+
+@observable("gravity.inverse_square_deviation_range")
+def inverse_square_deviation_range(inputs, ctx):
+    """The weak field of the printed line element is 1/r at every separation far above 2GM/c^2, and the wave operator
+    of the tensor has no mass term, so no Yukawa addition of any range.  The yield law F1 acts on the total field, which
+    on a laboratory bench is the Earth's, eleven orders of magnitude above a0: its excess there is zero to every digit.
+    No departure of any strength inside the scanned interval.  The same answer as Newton's and general relativity's."""
+    return {"range_m": 0.0}

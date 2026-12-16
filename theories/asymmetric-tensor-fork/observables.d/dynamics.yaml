@@ -32,3 +32,10 @@ observables:
   freefall.self_gravity: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
   gravity.constant_drift: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "G is a constant of the medium; the manuscripts let a0, not G, depend on epoch"}
   gravity.preferred_frame: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "the rest frame u_mu of the continuum is postulated not to enter the field equations"}
+  gravity.graviton_mass:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/dynamics.py
+    from: ["K1: the one wave operator is d'Alembert's, with no mass term, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844"]
+    note: Zero.  Predicted in LEDGER.md ("one massless wave operator"); the same answer as general relativity's.

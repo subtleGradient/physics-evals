@@ -84,3 +84,10 @@ observables:
     note: >
       Critical impact parameter of the null geodesics of the printed metric.  The manuscripts assert the
       coordinate value r_c = 2GM/c^2 of the horizon and no shadow size.  With the areal line element the locus alpha_s = 0 is the Schwarzschild horizon and the critical impact parameter is 3 sqrt(3) GM/c^2.
+  gravity.inverse_square_deviation_range:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/gravity.py
+    from: ["K2: the weak field of the printed line element", "K1: no mass term in the wave operator", "F1 on the total field: no excess at laboratory accelerations"]
+    note: Zero.  Predicted in LEDGER.md ("no Yukawa term at any range"); the same answer as general relativity's.

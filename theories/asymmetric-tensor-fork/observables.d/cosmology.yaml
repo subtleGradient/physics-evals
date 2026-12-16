@@ -51,3 +51,20 @@ observables:
       CHANGED AFTER SEEING DATA (session 3; listed under changed_after_data in theory.yaml).  Session 2 answered
       T(z) = T_cmb on a misreading of the CLE as a static universe and failed at 53 sigma.  The reviewer ruled that the
       correction be applied and flagged.  A twin of theories/rh-ct's and the status quo's cell, never an own pass.
+  cosmo.time_dilation:
+    status: derived
+    same_physics_as: status-quo
+    module: modules/cosmology.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L525-L527
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L169-L190
+    note: >
+      duration ratio 1 + z, as the author prints it (the redshift of K5 is a clock rate).  The same statement as any
+      expanding universe's; predicted in LEDGER.md before the eval was opened.
+  cosmo.dark_energy_density:
+    status: postulated
+    module: modules/cosmology.py
+    note: >
+      abstains: the fork's law does not accelerate and has no density of empty space to report.  The author prints
+      Lambda = 2/R_h0^2 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4515-L4530), two thirds of the critical density; reported in the README as his, not
+      used and not scored.  A first answer of zero was withdrawn on review (LEDGER.md, L9).

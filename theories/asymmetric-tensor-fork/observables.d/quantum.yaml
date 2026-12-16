@@ -3,12 +3,14 @@ constants: [c, h, e, m_e, m_u, alpha]
 observables:
   photon.scattered_wavelength_shift:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/quantum.py
     from: ["Q0", "postulate R: energy and momentum of a moving defect", "K1: a wave carries momentum E / c"]
     note: Compton's and Debye's formula (1923)
   matterwave.two_slit_fringes:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/quantum.py
     from:
@@ -18,6 +20,7 @@ observables:
     note: the ratio asked for is wave optics and does not contain the wavelength
   matterwave.grating_first_order_angle:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/quantum.py
     from:

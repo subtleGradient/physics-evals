@@ -5,6 +5,7 @@ constants: [c, e, m_e, alpha]
 observables:
   light.speed_from_unit_ratio:
     status: postulated
+    stated: false
     same_physics_as: classical-electrodynamics
     module: modules/electromagnetism.py
     from:
@@ -13,6 +14,7 @@ observables:
     note: the ratio of the units is the one wave speed; Maxwell's result (1865)
   light.drag_coefficient:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/electromagnetism.py
     from: ["postulate R: composition of speeds (special relativity's, adopted)", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438"]
@@ -26,12 +28,14 @@ observables:
     note: the beat of a ring laser fixed to the Earth; the same number as special relativity and as a stationary ether
   electron.speed_from_magnetic_rigidity:
     status: postulated
+    stated: false
     same_physics_as: status-quo
     module: modules/electromagnetism.py
     from: ["postulate R with the clock factor of K3: p = m v / alpha_s (relativistic mechanics, adopted)", "chain E: p = e B rho"]
     note: the Lorentz-Einstein curve; Kaufmann's 1906 points lie a tenth above it, as for special relativity
   magnetooptic.verdet_constant:
     status: postulated
+    stated: false
     same_physics_as: lorentz-electron-theory
     module: modules/electromagnetism.py
     from: ["Larmor's theorem (chain E) for the circulating electrons of K6", "H. Becquerel's formula (1897), adopted"]

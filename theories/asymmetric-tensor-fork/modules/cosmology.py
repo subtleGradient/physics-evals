@@ -31,7 +31,7 @@ including the (1 + z) factor of d_L (its scripts read the zHD column).
 """
 import numpy as np
 from pe_cosmology import Distances, answer_bao, answer_distance_modulus, answer_distance_modulus_absolute
-from pe_theory import observable
+from pe_theory import Abstain, observable
 
 
 def r_true(z):
@@ -119,3 +119,32 @@ def cmb_temperature(inputs, ctx):
     the passage: the independent reviewer ruled that the correction be applied and flagged (LEDGER.md, "Changes made
     after seeing data"; manifest key changed_after_data).  The cell is a twin of theories/rh-ct's and the status quo's."""
     return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
+
+
+@observable("cosmo.time_dilation")
+def time_dilation(inputs, ctx):
+    """Kept, as printed: "The compound relativistic time-dilation factor between a free-fall source at radial depth r
+    and the observer at r = 0 ... d tau / d t_0 = 1 / (1 + z(r)) = 1 - v0(r) / c"
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L525-L527
+    (the product of the gravitational clock factor and the kinematic Doppler factor of #L169-L190).  The redshift of
+    K5 is a clock rate, not a loss of energy on the way: every duration at the source is seen stretched by 1 + z.
+    The same statement as an expanding universe's, and unlike tired light's."""
+    rate = 1.0 / (1.0 + np.asarray(inputs["z"], dtype=float))
+    answer = {"aging_rate": rate, "duration_ratio": 1.0 / rate}
+    return {name: answer[name] for name in ctx.outputs}
+
+
+@observable("cosmo.dark_energy_density")
+def dark_energy_density(inputs, ctx):
+    """Declined.  The fork's expansion law is K5, H = (c/K)(1 + z): it does not accelerate, and the dimming of
+    supernovae that an accelerating model reads as an energy density of empty space is, in the fork, the optical path
+    r_opt.  A row in that position has no such density to report (the eval's own text says so).
+
+    The author prints a number next to K5: Lambda = 2 / R_h0^2, "the curvature of the holographic boundary"
+    (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4515-L4530;
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L687),
+    that is the density H0^2 / (4 pi G), two thirds of the critical density.  The fork does not use it in its
+    distances (an expansion with that term accelerates; one row, one reading) and does not answer the opposite of
+    what he prints either.  A first version answered zero and took a FAIL; withdrawn on review (LEDGER.md, L9).
+    His number is reported in the README, as his."""
+    raise Abstain("the fork's expansion law does not accelerate: the dimming of supernovae is its optical path, so it has no density of empty space to report; the author's manuscripts print Lambda = 2/R_h0^2 (Omega_Lambda = 2/3), which the fork does not use")

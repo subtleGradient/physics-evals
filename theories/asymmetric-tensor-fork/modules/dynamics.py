@@ -38,8 +38,9 @@ def gw_speed(inputs, ctx):
 
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
-    """F1 in the solar system: g - g_N = g_N / (exp(sqrt(g_N / a0)) - 1), which is below 1e-300 m/s^2 for
-    every planet.  (The original answered zero because its switch is abrupt.)  Unlike the status quo the
+    """F1 in the solar system, the part that is the same in every direction: g - g_N = g_N / (exp(sqrt(g_N / a0)) - 1),
+    which is below 1e-300 m/s^2 for every planet.  (The part that is not the same in every direction, the quadrupole
+    induced by the Galaxy's field, is in modules/near_field.py and is not small.)  (The original answered zero because its switch is abrupt.)  Unlike the status quo the
     fork has no cosmological-constant term here: its expansion law (K5) is not Lambda-CDM's."""
     newtonian = inputs["gm_m3_s2"] / inputs["orbit_radius_m"] ** 2
     return {"extra_acceleration_m_s2": float(medium.excess(newtonian, medium.yield_acceleration(ctx)))}
@@ -51,3 +52,12 @@ def potential_delay(inputs, ctx):
     In the admittance of K2 a wave of either part has the radial speed c alpha_s^2, so both are held back by the same
     time on the same path, whatever the potential.  The same answer as general relativity's."""
     return {"gw_minus_light_delay_s": 0.0}
+
+
+@observable("gravity.graviton_mass")
+def graviton_mass(inputs, ctx):
+    """Kept (K1): the one wave operator of both parts of the tensor is d'Alembert's, with no mass term
+    (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844), so gravitational waves of all
+    frequencies travel at c.  (The fourth-order term with the core radius that the Preprint adds near a defect is not
+    a mass term and is not used in the fork: property L3 of F2.)  The same answer as general relativity's."""
+    return {"graviton_mass_ev": 0.0}

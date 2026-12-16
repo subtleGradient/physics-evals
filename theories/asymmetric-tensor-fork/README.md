@@ -73,7 +73,7 @@ reviewer's ruling and flagged. The record is [STRESS_TEST.md](STRESS_TEST.md).
 | Stern–Gerlach | three beams, the outer ones at 2.0012 μ_B; expected FAIL | FAIL at 10.7σ (measured: two beams at one magneton) | the fork's own counting (K6 with K7) |
 | Landé g-factors of mercury | right for J = L + S, S = 0 and L = 0; wrong or absent otherwise; expected FAIL | FAIL (not counted); 4 of 17 levels have no counterpart and are abstained | the fork's own counting |
 | Gyromagnetic factor (Barnett) | first 2 by a borrowed assumption; amended before the run to 4/3 by the fork's own counting | FAIL at 9.0σ (the answer 1.334; steel 2.27 ± 0.27, gadolinium 2.00, FeCo 1.76 ± 0.11 as the eval prints them) | the fork's own counting |
-| Muon anomaly | α/2π as for the electron; expected FAIL | FAIL (3 × 10⁴ σ) | Schwinger's term, asserted by the author |
+| Muon anomaly | α/2π as for the electron; expected FAIL | FAIL (3 × 10⁴ σ) | Schwinger's term, which the author prints for the electron under the heading "lepton anomaly"; that it holds for the muon is the fork's reading (the formula has no mass in it), and the FAIL is the fork's |
 | Faraday rotation | Becquerel's orbital formula; "I expect that for some substances, and then the fork FAILS there" | FAIL at 335σ (20 to 40% too high) | identical in physics to `lorentz-electron-theory` |
 | Kaufmann 1906 | the Lorentz–Einstein curve; inherits whatever tension special relativity has | FAIL at 7.9σ (not counted), identical to the status quo: the 1906 data are off by a tenth | special relativity's |
 | Fizeau drag | 1 − 1/n² | PASS (0.6σ) | special relativity's, adopted (postulate R) |
@@ -86,7 +86,10 @@ reviewer's ruling and flagged. The record is [STRESS_TEST.md](STRESS_TEST.md).
 | Background temperature | "the answer stays T0" | **changed after seeing data** to T0(1+z): PASS, flagged, not counted as the fork's | Tolman's; a twin of `rh-ct` and the status quo |
 | Quantized Hall resistance | first h/(i e²); withdrawn before the run (no exclusion principle) | out of scope | — |
 | Circuits, cyclotron, cathode rays, Kepler, the Moon test, Cavendish, the photoelectric slope, Franck–Hertz | chain E, K2 and Q0 would give the textbook answers | **declined**: nothing of the model is tested; the cells would be another theory's, typed in | — |
-| Supernova time dilation | stretch exponent 1 (the author's own clock-rate statement) | no eval on the board when this was written | the same as an expanding universe |
+| **The yield law near home**: the quadrupole the Galaxy's field induces in the Sun's; the attraction inside wide binaries (addendum 2 to the ledger, written before either eval was opened, after the reviewers pointed out that the fork was silent on the two nearby tests of its own law) | F1 is a local law of the medium, so it acts on the total field in divergence form: MOND's calculation with the fork's a0; expected FAIL on both | **FAIL at 8.4σ**: Q2 = 2.83 × 10⁻²⁶ s⁻² against the (3 ± 3) × 10⁻²⁷ of nine years of Cassini tracking (counted). **FAIL** on the wide binaries (not counted): a boost of 1.33, against 0.99 ± 0.02 in one analysis (16σ) and 1.43 ± 0.06 in the other (2σ), as the eval prints them | MOND's law, borrowed library, `same_law_as: [mond]`; the fork's part is a0 = c²/(2πK), which moves the numbers by 0.3%. `mond` fails both in the same way |
+| Graviton mass; the inverse-square law at short range | zero; no Yukawa term (K1, K2) | PASS, PASS (not counted) | identical to general relativity's |
+| Supernova time dilation | stretch exponent 1 (the author's own clock-rate statement) | PASS (0.2σ; 35 spectral ages and the DES light-curve widths) | the author's printed statement (CLE#L525–L527); the same as any expanding universe, and unlike tired light; identical to the status quo's cell |
+| The magnitude of the cosmological constant (addendum to the ledger, written before the eval was opened) | the fork's coasting law has no cosmological term: zero; expected FAIL | **out of scope** (the zero was withdrawn on the reviewer's finding L9: a law that does not accelerate has no density of empty space to report, and a FAIL of my own making is not the author's) | — . **A collaborator's manuscript prints Λ = 2/R_h0², that is Ω_Λ = 2/3** (C#L4515–L4530): 5.69 × 10⁻²⁷ kg/m³ with the eval's H0 against the target 5.84 × 10⁻²⁷ (Ω_Λ = 0.6847 as the eval prints it, with its 2.7% error: about 1σ). His row is frozen and does not answer evals added after session 1; the fork does not use the number (an expansion with that term accelerates, and the fork's distances are K5's) and no cell scores it. |
 
 Nothing in the ledger was a prediction that differs from the status quo and that I expected to pass, and nothing
 in the outcome is one.
@@ -124,10 +127,17 @@ Counted cells that are new in session 3, by whose physics:
 So the session added three passes that are other theories' physics, one pass that was moved after the data were
 known, and seven failures. None of the four is the fork's own.
 
-**Galaxies.** The three counted galaxy passes are MOND's law (`same_law_as: [mond]` since this session). What they
-test of the author's model is one thing, the tie a0 = c²/(2π R_h0) with its 1/(1+z) at the lenses: it passes on
-SPARC in-sample, passes marginally on the counted KiDS lensing relation, and fails on the two uncounted
-reductions of the same lenses by Mistele et al. as scored. The board's column "closeness the row adds" reads
+**Galaxies, and the same law near home.** The three counted galaxy passes are MOND's law (`same_law_as: [mond]`
+since this session). What they test of the author's model is one thing, the tie a0 = c²/(2π R_h0) with its
+1/(1+z) at the lenses: it passes on SPARC in-sample, passes marginally on the counted KiDS lensing relation, and
+fails on the two uncounted reductions of the same lenses by Mistele et al. as scored. **The law that gives the
+fork its galaxy passes fails the two nearby tests of the same function**: the quadrupole it induces in the solar
+system is ten times the Cassini value (FAIL, 8.4σ, counted), and its boost in wide binaries, 1.33, is excluded by
+one published analysis at 16σ and is 2σ below the other. Until session 3 the fork was silent on both; a reader of
+its galaxy passes should read them with these two cells beside them. A sharper yield function (one that
+approaches Newton faster at accelerations near a0) would lower both numbers and is allowed by the eval's own
+note; F1's function was chosen in session 2 for the galaxies, and I have not changed it after seeing these two
+results. The board's column "closeness the row adds" reads
 0% for the fork, as it did before.
 
 Code, from the same run: knob bits 51 (unchanged from session 2: no new number was added). What was borrowed from
@@ -327,6 +337,8 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 
 ## Eval by eval
 
+(Session 2; the table of the last run is in ["Session 3"](#every-answered-cell-of-the-last-run) above. The verdicts below are those of the end of session 2.)
+
 | eval | original | fork | how | flags on the fork's cell | note |
 |---|---|---|---|---|---|
 | atomic/fine-structure-constant | — | — | out of scope |  | α is an input of the model |
@@ -436,6 +448,17 @@ with redshift, fails (PR-002, below).
 
 ## What fails, and what is not resolved
 
+- **(Session 3) The yield law fails near home.** Read as what the fork says it is, a local law of the medium, F1
+  acts on the total Newtonian field, and the Galaxy's field at the Sun is of the order of a0. It then predicts a
+  quadrupole in the Sun's field of 2.83 × 10⁻²⁶ s⁻² where Cassini measures (3 ± 3) × 10⁻²⁷ (`dynamics/solar-system-quadrupole`,
+  FAIL at 8.4σ), and a boost of 1.33 in the attraction inside wide binaries where one analysis finds
+  0.99 ± 0.02 and another 1.43 ± 0.06 (`galaxies/wide-binaries`, FAIL). These are `mond`'s failures with a0
+  computed. There is no reading of F1 under which the wide binaries pass: applied to each pair's own field alone
+  the boost would be 1.8.
+- **(Session 3) The quantum pack.** A local deterministic medium fails every Bell and GHZ test on the board; the
+  atom of K6 with the electron of K7 gives three Stern–Gerlach beams and a gyromagnetic factor of 4/3. See
+  "Session 3" above.
+
 - **The expansion law** is the part that does not survive. DESI BAO FAIL (11.5σ on DR2); Pantheon+ nodes FAIL
   at 5.3σ (marginal, in-sample); the other supernova node evals are in TENSION. (The background temperature failed
   at 53σ in session 2 on a misreading; see the top of this page.) The law has no matter term and no sound horizon, so the acoustic scale and the absolute BAO evals are
@@ -477,6 +500,8 @@ with redshift, fails (PR-002, below).
   now also α_s and the Higgs mass.
 
 ## Cost
+
+(Session 2. In session 3 the knob bits are unchanged at 51 and no number was added; the counts of passes are in "Session 3" above.)
 
 From the last run with probes (the original's numbers are from the final run of the board):
 

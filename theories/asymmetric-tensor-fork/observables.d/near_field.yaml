@@ -1,0 +1,28 @@
+# The yield law F1 near home (galaxies/wide-binaries, dynamics/solar-system-quadrupole).  Session 3, on the reviewers'
+# finding that the fork was silent on the two nearby tests of the law that gives it its galaxy passes.  The reading of
+# F1 was written in LEDGER.md (addendum 2) before either eval was opened or run.
+constants: [c, pc]
+borrows: {mond: [modules/external_field.py]}
+observables:
+  binary.gravity_boost:
+    status: postulated
+    stated: false
+    same_law_as: [mond]
+    borrows: mond
+    module: modules/near_field.py
+    from:
+      - "F1 as a local law of the medium acts on the total Newtonian field, in divergence form (Milgrom's quasi-linear formulation, adopted)"
+      - "a point mass in a dominant uniform external field, sphere average nu_e (1 + K_e/3) (theories/mond/modules/external_field.py; Banik et al., arXiv:2311.03436, Eq. 37)"
+      - "kept: a0 = c^2/(2 pi R_h0), https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677"
+    note: MOND's calculation with a0 computed from the Hubble radius.  The manuscripts print nothing on wide binaries.
+  orbit.external_field_quadrupole:
+    status: postulated
+    stated: false
+    same_law_as: [mond]
+    borrows: mond
+    module: modules/near_field.py
+    from:
+      - "F1 as a local law of the medium acts on the total Newtonian field, in divergence form (Milgrom's quasi-linear formulation, adopted)"
+      - "Milgrom's expression for the quadrupole, as printed in Hees et al. 2015 (arXiv:1510.01369, Eqs. 10-12), integrated in theories/mond/modules/external_field.py"
+      - "kept: a0 = c^2/(2 pi R_h0)"
+    note: MOND's calculation with a0 computed from the Hubble radius.  The manuscripts print nothing on this.
