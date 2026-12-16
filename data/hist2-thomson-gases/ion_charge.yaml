@@ -1,0 +1,19 @@
+# Numbers typed from J. J. Thomson, Conduction of Electricity through Gases (2nd edition, 1906), Art. 39, p. 77.
+# Typed by pk-eras2, 2026-12-15, from the page image (PDF page 87 of the scan); 'printed' is the string of the
+# OCR text, which writes the raised decimal point as a hyphen, a bullet, a caret or nothing ("1-35", "•87",
+# "1^25", "101", "136") and garbles the powers of ten.  Every value below was read on the page image; parse is
+# 'none' because the OCR strings cannot be parsed, so the checker proves only that the strings are in the OCR.
+source: >
+  J. J. Thomson, Conduction of Electricity through Gases, 2nd edition (Cambridge University Press, 1906),
+  chapter II, Art. 39 "Charges on the ions", p. 77: Tables I and II and the paragraph after them.
+file: 21_archive-org-history-of-physics-computing/1906_Thomson_conduction-through-gases_ocr.txt
+extract: text
+numbers:
+  - {id: table1_air_oxygen_carbonic_hydrogen, value: [1.35, 1.25, 1.30, 1.00], printed: "1-35 1-25 1-30 1-00", parse: none, near: "coefficients  of  diffusion  given  by", window: 200, where: "Table I: N e x 10^-10 from Rutherford's velocities of the ions and the mean of Townsend's coefficients of diffusion; air, oxygen, carbonic acid, hydrogen", note: "page image: 1.35, 1.25, 1.30, 1.00"}
+  - {id: table2_moist_positive, value: [1.28, 1.34, 1.01, 1.24], printed: "1-28 1-34 101 1-24", parse: none, near: "Moist  Gas", window: 200, where: "Table II (Zeleny's velocities, Townsend's coefficients of diffusion), moist gas, positive ions; air, oxygen, carbonic acid, hydrogen", note: "page image: 1.28, 1.34, 1.01, 1.24 (the OCR has '101')"}
+  - {id: table2_moist_negative, value: [1.29, 1.27, 0.87, 1.18], printed: "1-29 1-27 •87 1-18", parse: none, near: "Moist  Gas", window: 200, where: "Table II, moist gas, negative ions", note: "page image: 1.29, 1.27, .87, 1.18"}
+  - {id: table2_dry_positive, value: [1.46, 1.63, 0.99, 1.63], printed: "1-46 1-63 •99 1-63", parse: none, near: "Moist  Gas", window: 250, where: "Table II, dry gas, positive ions", note: "page image: 1.46, 1.63, .99, 1.63"}
+  - {id: table2_dry_negative, value: [1.31, 1.36, 0.93, 1.25], printed: "1-31 136 •93 1^25", parse: none, near: "Moist  Gas", window: 250, where: "Table II, dry gas, negative ions", note: "page image: 1.31, 1.36, .93, 1.25 (the OCR has '136' and '1^25')"}
+  - {id: electrolysis_cc_hydrogen_per_emu, value: 1.23, printed: "liberates 1*23  c.c.  of  hydrogen", parse: none, where: "Art. 39: one electromagnetic unit liberates 1.23 c.c. of hydrogen at 15 C and 760 mm", note: "page image: 1.23"}
+  - {id: electrolysis_charge_per_cc_esu, value: 1.22e+10, printed: "or  ]SrE=  V22xW.", parse: none, where: "Art. 39: 'N E = 1.22 x 10^10', N the number of molecules in a c.c. of gas, E the charge of the hydrogen atom in electrolysis, electrostatic units", note: "page image: NE = 1.22 x 10^10 (the OCR line is garbled)"}
+  - {id: mean_of_all_values, value: 1.24e+10, printed: "Tables  I.  and  II.  is  1*24", parse: none, where: "Art. 39: 'The mean of all the values of Ne in Tables I. and II. is 1.24 x 10^10' (recomputed by build.py: 1.247; this entry is the check)", note: "page image: 1.24 x 10^10"}

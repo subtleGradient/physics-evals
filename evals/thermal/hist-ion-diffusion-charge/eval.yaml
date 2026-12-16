@@ -1,0 +1,60 @@
+id: thermal/hist-ion-diffusion-charge
+title: "The charge of gaseous ions from their drift and their diffusion (Townsend, Rutherford, Zeleny, as printed by J. J. Thomson 1906), against electrolysis"
+question: >
+  A gas is made conducting by Roentgen rays.  Its ions drift in an electric field with a measured velocity per
+  unit field, and spread through the gas with a measured coefficient of diffusion.  The drift velocity per unit
+  field, times the pressure of the gas, divided by the coefficient of diffusion, is a charge per unit volume.
+  The charge that liberates in electrolysis as many atoms of hydrogen as there are molecules in one cubic
+  centimetre of gas is known.  What is the value of the combination for the ions?
+observable: ions.drift_pressure_over_diffusion
+era: einstein
+era_note: "gaseous ions and the kinetic theory (Townsend 1899-1900, after the discovery of Roentgen rays in 1895): the relation between drift and diffusion that Einstein's theory of 1905 made general"
+selected_for: [status-quo]
+inputs:
+  electrolysis_charge_per_cm3_esu: "charge, in electrostatic units, that liberates in electrolysis as many hydrogen atoms as there are molecules in one cubic centimetre of gas at 15 C and 760 mm of mercury (measured)"
+outputs:
+  ion_drift_pressure_over_diffusion_esu_cm3:
+    unit: electrostatic units per cubic centimetre
+    meaning: drift velocity of the ions per unit electric field, times the gas pressure, divided by their coefficient of diffusion in the same gas
+    prior: {kind: loguniform, lo: 1.0e+8, hi: 1.0e+12}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [electrolysis_charge_per_cm3_esu], rel: 0.005, cases: 1}
+probes_note: >
+  One input, from electrolysis; an answer tied to it must move with it.  Three invented values are asked as well.
+data:
+  - path: data/hist2-thomson-gases/ion_charge.yaml
+    sha256: f1dd4fb55e8e20b32cb53f25d4f5de7c020885ccadb26e5637666bac11a6d458
+    source: read on the page image of the scan (book p. 77, PDF page 87); the OCR strings are kept for the machine check by data/hist2-thomson-gases/check_typed_numbers.py
+    cite: J. J. Thomson, Conduction of Electricity through Gases, 2nd edition (Cambridge, 1906), Art. 39; the measurements are J. S. Townsend's (Phil. Trans. A 193 and 195, 1900), E. Rutherford's and J. Zeleny's
+theory_laden:
+  - "What is input and what is predicted.  Input: a number from electrolysis.  Predicted: a combination of two
+    transport measurements on gaseous ions and a pressure.  The ion measurements use nothing from electrolysis."
+  - "The twenty values are Thomson's quotients, printed as 'N e', of other people's measurements: Townsend's
+    coefficients of diffusion with Rutherford's velocities (Table I, four gases) and with Zeleny's (Table II,
+    four gases, positive and negative ions, moist and dry).  The quotients are used as printed."
+  - "Same relation as thermal/hist-brownian-charge-per-mol (drift over diffusion is charge over k T), on
+    different objects by different people: there a visible oil drop whose drift is per elementary charge,
+    here ions of molecular size in four gases, five years before Einstein's paper.  The status quo's answer
+    has the same form in both (it returns the electrolytic input).  Whether the two are one question is for
+    the reader of the board to weigh; they are kept apart because the measurements share nothing."
+  - "Error model, fixed before any theory was run.  The values for one gas share Townsend's coefficients of
+    diffusion, so the independent replicates are taken to be the four gases: the target is the mean of the
+    four gas means (each the mean of that gas's five values), and its error is their standard deviation over
+    sqrt 4: 6.3 per cent.  If the twenty values were taken as independent the error would be 3.7 per cent.
+    The electrolytic value is taken as exact."
+  - "Thomson's own remark: 'the variations in the value of N e given in Tables I and II are greater than we
+    should have expected from the accuracy with which the experiments were made', and 'not sufficiently
+    regular to enable us to draw any conclusions' (carbonic acid is high in Table I and low in Table II).  The
+    spread between gases is therefore treated as error, not as a dependence on the gas."
+  - "The relation assumes that the ions press like a perfect gas (Thomson says so, and that for complex ions
+    the values would come out 'somewhat too large').  The electrolytic number is for 15 C; the ion measurements
+    were made at room temperature and no correction is applied."
+status_quo_note: >
+  For any dilute species of charge e in a gas at temperature T, drift and diffusion are tied by u / D =
+  e / (k T) (the partial pressure of the ions balances the field: Nernst 1888, Townsend 1899, Einstein 1905).
+  With P = N k T for the gas, u P / D = N e, N the number of molecules per unit volume.  Gaseous ions made by
+  Roentgen rays carry one elementary charge, the same that a hydrogen ion carries in electrolysis, so the
+  combination equals the electrolytic charge supplied by the question.
