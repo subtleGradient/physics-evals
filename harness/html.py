@@ -660,6 +660,11 @@ def _unseen_cell(row):
     """The share of the cosmic energy budget the theory's manifest says it needs and nobody has seen directly, as a bar."""
     invokes = [item for item in (row.get("invokes") or []) if isinstance(item, dict)]
     share = _num(row.get("unseen_share"))
+    # A row that shows a lender's cosmology or galaxy answers needs the lender's dark sector: the board gives the larger of what
+    # the row declares and what it inherits, and says through whom.
+    inherited = [item for item in (row.get("invokes_inherited") or []) if isinstance(item, dict) and _num(item.get("share_of_cosmic_energy")) is not None]
+    declared = _num(row.get("unseen_share_declared")) if "unseen_share_declared" in row else share
+    lender = max(inherited, key=lambda item: _num(item.get("share_of_cosmic_energy")), default=None)
     if share is None:
         return '<td class="ref" data-v="-1" title="the manifest of this row does not say what it invokes: not filled in is not the same as needing nothing">–</td>'
     share = min(1.0, max(0.0, share))
@@ -674,8 +679,15 @@ def _unseen_cell(row):
     else:
         title = "invokes, by its own manifest: " + "&#10;".join(_esc(line) for line in listed)
     extra = f'<span class="of"> +{others}</span>' if others else ""
-    return (f'<td class="uni un" data-v="{share + 0.001 * len(invokes):.5f}" title="{title if invokes else _esc(title)}"><span class="bar" style="width:{100 * share:.1f}%"></span>'
-            f'<b>{100 * share:.0f}%</b>{extra}</td>')
+    title = title if invokes else _esc(title)
+    through = ""
+    if lender is not None and (declared is None or _num(lender.get("share_of_cosmic_energy")) > declared + 1e-9):
+        through = f'<small>(through {_esc(lender.get("through", "?"))})</small>'
+        title = ("inherited: the row shows answers of " + ", ".join(f"{_esc(item.get('through', '?'))} ({100 * _num(item.get('share_of_cosmic_energy')):.3g}% of the cosmic energy unseen)" for item in inherited)
+                 + ", which need that theory&#39;s dark sector; the row itself declares "
+                 + ("nothing about what it invokes" if declared is None and not invokes else f"{100 * (declared or 0.0):.3g}%") + (".&#10;" + title if invokes else ""))
+    return (f'<td class="uni un" data-v="{share + 0.001 * len(invokes):.5f}" title="{title}"><span class="bar" style="width:{100 * share:.1f}%"></span>'
+            f'<b>{100 * share:.0f}%</b>{extra}{through}</td>')
 
 
 def _sharing_cells(row):
@@ -724,7 +736,7 @@ def economy_table(board, rows, tally, edge=()):
             '<th data-sort="num" title="description length: the compressed size of the code that runs, the row&#39;s own plus every borrowed file in full, plus its parameters and the numbers it fits at run time. In kilobits. Under it: the share that is borrowed code">description<br>length, kbit</th>',
             '<th data-sort="num" title="lines shared between sectors: the share of the row&#39;s executed code that ran for passing answers of its own in two or more sectors of physics. A description of the implementation, reported by the SDK inside the theory&#39;s own process; not a measure of the idea">lines shared<br>between sectors</th>',
             '<th data-sort="num" title="imported or retyped share: the share of the row&#39;s executed code that sits in files borrowed from other theories, or sits in its own files and ran only for answers that are another row&#39;s physics or identical to another row&#39;s. A description of the implementation, not a measure of the idea">imported<br>or retyped</th>',
-            '<th data-sort="num" title="unseen share: the part of the cosmic energy budget that the theory needs and nobody has observed directly (dark matter, dark energy, a medium...), as its own manifest states it. +n: further things invoked that carry no share of the energy (extra dimensions, a preferred frame...). Hover for the list">unseen share of<br>the cosmic energy</th>']
+            '<th data-sort="num" title="unseen share: the part of the cosmic energy budget that the theory needs and nobody has observed directly (dark matter, dark energy, a medium...), as its own manifest states it, or as it inherits it by showing another theory&#39;s cosmology or galaxy answers (then: through whom). +n: further things invoked that carry no share of the energy (extra dimensions, a preferred frame...). Hover for the list">unseen share of<br>the cosmic energy</th>']
     for key, tag, years, what in ERAS:
         if key in eras:
             head.append(f'<th data-sort="num" class="erh" title="measurements first decided in the age of {_esc(what)} ({years}): firm passes out of the counted evals of that age, selected ones in brackets; the colour is the share passed, selected included">{key}<br><span>{years}</span></th>')
@@ -1029,7 +1041,7 @@ def badges(board, rows, tally):
               real, lambda row: tally.get(row["theory"], {}).get("declined") or None,
               lambda row: f"declines {tally.get(row['theory'], {}).get('declined', 0)} evals with a stated reason", praise=True),
         award("Needs the most unseen universe",
-              "The largest share of the cosmic energy budget that the theory&#39;s own manifest says it needs and nobody has observed directly.",
+              "The largest share of the cosmic energy budget that the theory needs and nobody has observed directly, declared in its manifest or inherited with another theory&#39;s answers.",
               real, lambda row: unseen(row) or None,
               lambda row: f"{100 * unseen(row):.0f}% ({_esc(', '.join(str(item.get('what', '?')) for item in (row.get('invokes') or []) if isinstance(item, dict))[:160])})",
               needs="invokes"),
@@ -1412,8 +1424,10 @@ def render(board):
                                          f"firm passes by own code, identical answers left out (of {counted_evals} counted evals)")
     by_name = {row["theory"]: row for row in rows}
     others = [row for row in rows if row["theory"] != reference and _is_theory(row) and _kind(row) != "status-quo-part"]
-    listed = sorted((by_name[name] for name in named_own if by_name[name] in others and tally.get(name, {}).get("own_firm", 0) > 0),
-                    key=lambda row: (-tally[row["theory"]]["own_firm"], row["theory"]))
+    # The rows with the most firm passes by own code, whether or not their name found room on the chart: the reader must be
+    # able to see how much of each count is the status quo's answer given again.
+    listed = sorted((row for row in others if tally.get(row["theory"], {}).get("own_firm", 0) > 0 and (row["theory"] in named_own or tally[row["theory"]]["own_twin"] > 0)),
+                    key=lambda row: (-tally[row["theory"]]["own_firm"], row["theory"]))[:12]
     twins = "; ".join(f'{_esc(row["theory"])} {tally[row["theory"]]["own_firm"]}, of which {tally[row["theory"]]["own_twin"]} identical to the status quo&#39;s'
                       for row in listed)
     highest = max([elegance(row, tally, reference) for row in others] + [0.0])
@@ -1423,17 +1437,23 @@ def render(board):
                "No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.")
     # How many of the leaders' passes are on evals that the status quo passes too: a different answer, not a better one.
     cells = board.get("cells") or {}
-    also = []
+    also, refits = [], []
     for name in holders[:4]:
         mine_new = [entry["id"] for entry in evals if entry.get("counts", True) and _firm(cells.get(f"{name}::{entry['id']}"))
                     and _own(cells[f"{name}::{entry['id']}"]) and not _known(cells[f"{name}::{entry['id']}"])
                     and cells[f"{name}::{entry['id']}"].get("versus_reference") != "identical"]
         shared = sum(1 for eval_id in mine_new if _firm(cells.get(f"{reference}::{eval_id}")))
+        fitted = sum(1 for eval_id in mine_new if "in-sample" in (cells[f"{name}::{eval_id}"].get("flags") or []))
+        packs_here = sorted({eval_id.split("/")[0] for eval_id in mine_new})
         if mine_new:
-            also.append(f"{_esc(name)}: {shared} of {len(mine_new)}")
+            numbers = _int(((by_name[name].get("metadata") or {}).get("parameters") or {}).get("fitted"))
+            also.append(f"{_esc(name)} (a model with {numbers} fitted number{'' if numbers == 1 else 's'}): {shared} of {len(mine_new)} on evals that the status quo also passes firmly, "
+                        f"{fitted} of {len(mine_new)} on data its own numbers were fitted to (in-sample), all in {_esc(', '.join(packs_here))}")
+            refits.append(shared == len(mine_new) and fitted == len(mine_new))
     if also:
-        finding += (" How many of those are on evals that the status quo also passes firmly, with an answer that differs from its own and gets the same verdict: "
-                    + "; ".join(also) + ". The chart on the right counts only passes the status quo lacks.")
+        finding += (" Of those: " + "; ".join(also) + "."
+                    + (" These are refits of data the status quo already fits, with a different answer and the same verdict: they are not runners-up." if all(refits) else "")
+                    + " The chart on the right counts only passes the status quo lacks.")
     most = max([adds(row, reference) or 0.0 for row in rows] + [3.0])
     step_adds = 1 if most <= 12 else 5
     svg_adds, edge_adds, _ = chart(board, rows, tally, "adds", float(math.ceil((most + 1) / step_adds) * step_adds), step_adds,
@@ -1489,7 +1509,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 <li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%, and an answer further off than a random draw from a wide range of plausible values scores below zero. It is generous to wrong answers. The headline closeness is the mean over sectors, so that each area of physics has one vote however many packs it has.</li>
 <li><b>Out of scope</b>: the theory gives no answer. Drawn dark and hatched; scores zero, so a theory that covers one corner of physics is shown as covering one corner. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every sector.</li>
 <li><b>Era</b>: the age of the physics a measurement first decided, not the year of the best data: {era_words}.</li>
-<li><b>Unseen share</b>: the part of the cosmic energy budget a theory needs and nobody has observed directly (dark matter, dark energy, a medium), as the theory's own manifest states it. <b>Stance</b>: what a theory says on a question that no eval here decides. Neither is scored.</li>
+<li><b>Unseen share</b>: the part of the cosmic energy budget a theory needs and nobody has observed directly (dark matter, dark energy, a medium), as the theory's own manifest states it; a row that shows another theory's cosmology or galaxy answers inherits that theory's share, and the cell says through whom. <b>Stance</b>: what a theory says on a question that no eval here decides. Neither is scored.</li>
 <li><b>Fixture</b>: not a theory, a calibration. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them (<i>_halofit</i> and <i>_spline</i> are curve fits used by two galaxy evals).</li>
 <li><b>Kinds</b> (the colours): {kind_words}. Rows marked <i>built here</i> were constructed in this repository; every other row is a theory from the literature, except <i>asymmetric-tensor</i>, which is one collaborator's manuscripts.</li>
 </ul>
@@ -1520,7 +1540,7 @@ Hover over any point for its name and numbers.</li>
 <div class="panels">
 <figure><h3>Elegance</h3>{svg_own}<figcaption>Firm passes by the row's own code, answers identical to the status quo's left out, against description length.
 <b>{finding}</b> Frontier (no theory is both shorter and passes more): {_esc(", ".join(edge_own)) or "nobody"}.
-{"All firm passes by own code of the rows named on the chart: " + twins + "." if twins else ""}</figcaption></figure>
+{"All firm passes by own code, and how many of them are on answers identical to the status quo&#39;s (the whisker, not counted in the height), for the rows with the most: " + twins + "." if twins else ""}</figcaption></figure>
 <figure><h3>Beyond the status quo</h3>{svg_adds}<figcaption>Own firm passes that the status quo lacks: on evals where the status quo is silent or gets a worse verdict,
 not borrowed, not fitted to the same data, not on an eval added because the answer was known. The status quo is the baseline, at zero.
 Frontier: {_esc(", ".join(edge_adds)) or "nobody"}.</figcaption></figure>

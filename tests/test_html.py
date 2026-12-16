@@ -322,6 +322,13 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn('<b>1</b><span class="of">/2</span> <span class="tw" title="of these 1, 1 are on answers identical to the status quo&#39;s', line)
         self.assertIn("(1 = status quo)</span>", line)
         self.assertIn("No theory other than the status quo and its parts has a firm pass by its own code on an answer that is not the status quo&#39;s.", page)
+        # A leader whose passes are refits of data the status quo already fits is named as that in the caption (reviewer PG1).
+        rows["told-more-knows-less"]["metadata"] = {"parameters": {"fitted": 3}}
+        board["cells"]["told-more-knows-less::gravity/mercury"] = cell("PASS", 1.0, versus_reference="same", own_code=True, flags=["in-sample"])
+        page = html.render(board)
+        self.assertIn("has more than 1 firm pass by its own code on answers that are not the status quo&#39;s (told-more-knows-less).", page)
+        self.assertIn("told-more-knows-less (a model with 3 fitted numbers): 1 of 1 on evals that the status quo also passes firmly, 1 of 1 on data its own numbers were fitted to (in-sample), all in gravity.", page)
+        self.assertIn("they are not runners-up", page)
 
     def test_headline_closeness_is_the_mean_over_sectors(self):
         self.assertIn("<b>90.0%</b>", line_of(self.packs, "status-quo"))
@@ -392,6 +399,14 @@ class PageWithDistinct(unittest.TestCase):
         self.assertIn("invokes nothing that has not been observed directly", line_of(self.summary, "told-more-knows-less"))
         self.assertIn("does not say what it invokes", line_of(self.summary, "status-quo"))     # not filled in is not zero
         self.assertIn("reads own text", line_of(self.summary, "told-more-knows-less"))
+        # A row that shows a lender's cosmology inherits the lender's dark sector, and the cell says through whom (reviewer N5).
+        board = board_with_distinct()
+        rows = {row["theory"]: row for row in board["theories"]}
+        rows["told-more-knows-less"].update(unseen_share=0.95, unseen_share_declared=0.0, invokes_inherited=[{"through": "status-quo", "share_of_cosmic_energy": 0.95}])
+        line = line_of(table(html.render(board), "summary"), "told-more-knows-less")
+        self.assertIn("<b>95%</b><small>(through status-quo)</small>", line)
+        self.assertIn("inherited: the row shows answers of status-quo (95% of the cosmic energy unseen)", line)
+        self.assertIn("the row itself declares 0%", line)
 
     def test_badges_are_computed_by_their_rules(self):
         awards = {title: (who, rule) for title, who, rule in html.badges(self.data, html.ordered_theories(self.data, self.tally), self.tally)}
