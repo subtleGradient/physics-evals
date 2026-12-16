@@ -1,0 +1,65 @@
+id: mechanics/cavendish-1798
+title: The mean density of the Earth from the attraction of lead spheres on a torsion balance (Cavendish 1798)
+question: >
+  At a place where the seconds pendulum has the given length (so the acceleration of falling bodies is
+  known) and on an Earth of the given diameter, the attraction of a 158 kg lead sphere on a small ball is
+  compared, with a torsion balance, to the Earth's attraction on the same ball.  From the comparison the
+  experimenter computes how many times denser than water the Earth is on average.  What number does he find?
+observable: gravity.earth_mean_density
+era: newton
+era_note: The first laboratory measurement of the attraction between two bodies, a test of the universality of Newton's law (1687) from the bench to the planet; 1798.
+selected_for: [status-quo]
+inputs:
+  seconds_pendulum_length_m: "length of the pendulum that swings from side to side in one second at the place of the experiment, m (39.14 inches as Cavendish gives it); the local acceleration of gravity is pi^2 times this per s^2"
+  earth_diameter_m: mean diameter of the Earth, m (41 800 000 feet as Cavendish gives it)
+  water_density_kg_m3: density of water, kg/m3 (the unit in which the answer is expressed)
+  wire: "which suspension wire was in the balance: 'first' (the arm vibrates in 15 minutes) or 'second' (7 minutes).  A label; it tells the two cases apart."
+outputs:
+  earth_density_over_water:
+    unit: "1"
+    meaning: mean density of the Earth divided by the density of water, as the torsion-balance comparison gives it
+    prior: {kind: uniform, lo: 1.0, hi: 10.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The prior runs from water to well above iron; before Cavendish the estimates ran from Newton's guess of
+    five or six to 4.5 from the deflection of a plumb line by a mountain.
+probes:
+  jitter: {inputs: [seconds_pendulum_length_m, earth_diameter_m, water_density_kg_m3], rel: 0.01, cases: 2}
+data:
+  - path: data/classic-experiments/cavendish_1798.yaml
+    sha256: 8f27b458c9e15966d1bd60ca29b43c5588de338a8eacf0e6e3b35ac971b4e165
+    source: "apparatus numbers typed from the OCR text, the table of results (p.520) typed from the page image of the owner's scan (Uploads/13_archive-org-original-classic-papers/1798_Cavendish_density-of-the-earth_PhilTrans.pdf, PDF page 52); checked by data/classic-experiments/check_typed_numbers.py where the OCR is legible"
+    cite: "H. Cavendish, Experiments to determine the Density of the Earth, Phil. Trans. R. Soc. Lond. 88, 469-526 (1798)"
+  - path: data/nist-webbook-water/isobar_0.1MPa_274-600K.tsv
+    sha256: 15244ebdb776fcbc7557eab2a750aeb357bc61698dfcdbc227f46c29c91de44e
+    source: NIST Chemistry WebBook, water at 0.1 MPa (the density at 290 K, used as the unit)
+    cite: NIST WebBook (IAPWS-95)
+theory_laden:
+  - "The density is Cavendish's own reduction of each experiment: the time of vibration of the arm gives the
+    stiffness of the wire, the motion of the arm the force, and Newton's inverse-square law for spheres turns
+    the force into a ratio of the lead's attraction to the Earth's (D = N^2/(10683 B), then six corrections
+    for the arm, the rods, the far ball, the case and the position of the arm).  The eval takes his printed
+    densities.  Recomputing the uncorrected formula from his printed times and motions agrees with them to
+    1.5 % (case meta)."
+  - "What the comparison measures is G: the Earth's density follows from its surface gravity and radius as
+    3 g / (4 pi G R).  The Earth is treated as a sphere; Cavendish notes that the diameter of the sphere whose
+    attraction equals gravity 'in this climate' should be used and that 'the difference is not worth
+    regarding'.  Rotation and flattening change g at London by a few parts in a thousand."
+  - "Error model, fixed before any theory was run: each case is the mean of the determinations made with one
+    wire (6 and 23), and its error is their standard deviation divided by the square root of their number
+    (0.12 and 0.040).  This is ours.  Cavendish gives no standard error; he says the extremes lie within 0.38
+    of the mean and that an error of 1/14 of the whole 'seems very unlikely'.  Errors common to all
+    determinations (the distances of the weights, the mass of the arm, the corrections) are not included
+    because he does not quantify them; the verdict would be unchanged with his 1/14 in their place."
+  - "Cavendish prints a mean of 5.48 for each wire.  The 23 values of the second wire average 5.48; the six
+    of the first wire, as printed in his table, average 5.31 (the known slip in his arithmetic).  The
+    targets are the means of the printed values."
+  - "The determinations within an experiment share a setting of the apparatus and are not strictly independent."
+  - "Water at 290 K is used as the unit; Cavendish gives the lead's weight as 10.64 'spherical feet of water'
+    without a temperature.  The choice moves the answer by one part in a thousand."
+status_quo_note: >
+  Newton's law with today's G: 3 pi L / (2 G d rho_water) = 5.52 from Cavendish's pendulum length and Earth
+  diameter.  He found 5.48 +- 0.04 with his second wire and 5.31 +- 0.12 with his first: the constant
+  measured on a bench in 1798 is the one that holds the Earth together, to 1 %.

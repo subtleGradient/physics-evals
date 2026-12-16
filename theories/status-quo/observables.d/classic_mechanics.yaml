@@ -10,3 +10,8 @@ observables:
       The same number for every experiment.  The value is a measured input; what is claimed is that it
       does not depend on the date or the apparatus.  The published measurements contradict each other at
       their stated errors, and the status quo has no calculation that says which are wrong.
+  gravity.earth_mean_density:
+    status: derived
+    module: modules/classic_mechanics.py
+    from: ["Newton's law of gravitation for a uniform sphere", "the pendulum: g = pi^2 L for a seconds pendulum of length L"]
+    note: rho = 3 g / (4 pi G R) with the measured G; the Earth as a non-rotating sphere.

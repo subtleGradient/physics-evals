@@ -1,0 +1,53 @@
+# H. Cavendish, "Experiments to determine the Density of the Earth", Phil. Trans. R. Soc. 88, 469-526 (1798),
+# from the scan and OCR text supplied by the owner.  The apparatus numbers are found in the OCR text (printed:).
+# The table of results (p.520, PDF page 52) is garbled in the OCR and was typed from the page image, which
+# was read twice (at 110 and at 200 dots per inch); a density carries 'printed:' only where the OCR shows the
+# same token, and check_typed_numbers.py finds those.  Commas are decimal commas; times are minutes,seconds.
+source_file: 13_archive-org-original-classic-papers/1798_Cavendish_density-of-the-earth_PhilTrans_ocr.txt
+text: ocr
+apparatus:
+  ball_separation_in: {value: 73.3, printed: "is 73,3 inches, and therefore the distance of each from the centre", where: p.509}
+  seconds_pendulum_length_in: {value: 39.14, printed: "conds, in this climate, is 39,14; therefore", where: p.509}
+  scale_radius_in: {value: 38.3, printed: "scale at the end of the arm is 38,3 inches from the centre", where: p.509}
+  weight_distance_in: {value: 8.85, printed: "weights are approached to the balls, their centres are 8,85", where: p.510}
+  weight_grains: {value: 3439000, printed: "Each of the weights weighs 3439000 grains, and therefore", where: p.510}
+  earth_diameter_ft: {value: 41800000, printed: "mean diameter of the earth is 41800000 feet", where: p.510}
+  reduction_constant: {value: 10683, printed: "10683 B", where: "p.511: D = N^2 / (10683 B) before corrections, N the time of a vibration in seconds, B the motion of the arm in divisions for a move of the weights from midway to near"}
+published_mean: {value: 5.48, printed: "the density of the earth comes out 5,48 times greater than that", where: "p.521; given for each wire"}
+published_bound: {printed: "should differ from 5,48 by so much as", where: "p.522; the page reads 'it seems very unlikely that the density of the earth should differ from 5,48 by so much as 1/14 of the whole'"}
+table:
+  where: "p.520, 'CONCLUSION. The following Table contains the Result of the Experiments' (PDF page 52)"
+  read_from: page image
+  columns: [experiment, motion_of_weights, motion_of_arm_divisions, motion_corrected, time_of_vibration_min_s, density]
+  wires: {first: [1, 2, 3], second: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}
+  corrected_times: {experiment_4_first_row: "6,54", experiments_6_to_8: "7,4 by mean, corrected 6,57"}
+  rows:
+    - {experiment: 1, motion_of_weights: "m. to +", motion_of_arm: "14,32", motion_corrected: "13,42", time_of_vibration: "", density: "5,5"}
+    - {experiment: 1, motion_of_weights: "+ to m.", motion_of_arm: "14,1", motion_corrected: "13,17", time_of_vibration: "14,55", density: "5,61", printed: "5,61"}
+    - {experiment: 2, motion_of_weights: "m. to +", motion_of_arm: "15,87", motion_corrected: "14,69", time_of_vibration: "", density: "4,88"}
+    - {experiment: 2, motion_of_weights: "+ to m.", motion_of_arm: "15,45", motion_corrected: "14,14", time_of_vibration: "14,42", density: "5,07", printed: "5,07"}
+    - {experiment: 3, motion_of_weights: "+ to m.", motion_of_arm: "15,22", motion_corrected: "13,56", time_of_vibration: "14,39", density: "5,26", printed: "5,26"}
+    - {experiment: 3, motion_of_weights: "m. to +", motion_of_arm: "14,5", motion_corrected: "13,28", time_of_vibration: "14,54", density: "5,55"}
+    - {experiment: 4, motion_of_weights: "m. to +", motion_of_arm: "3,1", motion_corrected: "2,95", time_of_vibration: "", density: "5,36"}
+    - {experiment: 4, motion_of_weights: "+ to -", motion_of_arm: "6,18", motion_corrected: "", time_of_vibration: "7,1", density: "5,29", printed: "5,29"}
+    - {experiment: 4, motion_of_weights: "- to +", motion_of_arm: "5,92", motion_corrected: "", time_of_vibration: "7,3", density: "5,58"}
+    - {experiment: 5, motion_of_weights: "+ to -", motion_of_arm: "5,9", motion_corrected: "", time_of_vibration: "7,5", density: "5,65"}
+    - {experiment: 5, motion_of_weights: "- to +", motion_of_arm: "5,98", motion_corrected: "", time_of_vibration: "7,5", density: "5,57"}
+    - {experiment: 6, motion_of_weights: "m. to -", motion_of_arm: "3,03", motion_corrected: "2,9", time_of_vibration: "", density: "5,53"}
+    - {experiment: 6, motion_of_weights: "- to +", motion_of_arm: "5,9", motion_corrected: "5,71", time_of_vibration: "", density: "5,62", printed: "5,62"}
+    - {experiment: 7, motion_of_weights: "m. to -", motion_of_arm: "3,15", motion_corrected: "3,03", time_of_vibration: "", density: "5,29", printed: "5,29"}
+    - {experiment: 7, motion_of_weights: "- to +", motion_of_arm: "6,1", motion_corrected: "5,9", time_of_vibration: "", density: "5,44", printed: "5,44"}
+    - {experiment: 8, motion_of_weights: "m. to -", motion_of_arm: "3,13", motion_corrected: "3,00", time_of_vibration: "", density: "5,34", printed: "5,34"}
+    - {experiment: 8, motion_of_weights: "- to +", motion_of_arm: "5,72", motion_corrected: "5,54", time_of_vibration: "", density: "5,79", printed: "5,79"}
+    - {experiment: 9, motion_of_weights: "+ to -", motion_of_arm: "6,32", motion_corrected: "", time_of_vibration: "6,58", density: "5,1"}
+    - {experiment: 10, motion_of_weights: "+ to -", motion_of_arm: "6,15", motion_corrected: "", time_of_vibration: "6,59", density: "5,27"}
+    - {experiment: 11, motion_of_weights: "+ to -", motion_of_arm: "6,07", motion_corrected: "", time_of_vibration: "7,1", density: "5,39"}
+    - {experiment: 12, motion_of_weights: "- to +", motion_of_arm: "6,09", motion_corrected: "", time_of_vibration: "7,3", density: "5,42"}
+    - {experiment: 13, motion_of_weights: "- to +", motion_of_arm: "6,12", motion_corrected: "", time_of_vibration: "7,6", density: "5,47"}
+    - {experiment: 13, motion_of_weights: "+ to -", motion_of_arm: "5,97", motion_corrected: "", time_of_vibration: "7,7", density: "5,63"}
+    - {experiment: 14, motion_of_weights: "- to +", motion_of_arm: "6,27", motion_corrected: "", time_of_vibration: "7,6", density: "5,34", printed: "5,34"}
+    - {experiment: 14, motion_of_weights: "+ to -", motion_of_arm: "6,13", motion_corrected: "", time_of_vibration: "7,6", density: "5,46", printed: "5,46"}
+    - {experiment: 15, motion_of_weights: "- to +", motion_of_arm: "6,34", motion_corrected: "", time_of_vibration: "7,7", density: "5,3", printed: "5,3"}
+    - {experiment: 16, motion_of_weights: "- to +", motion_of_arm: "6,1", motion_corrected: "", time_of_vibration: "7,16", density: "5,75", printed: "5,75"}
+    - {experiment: 17, motion_of_weights: "- to +", motion_of_arm: "5,78", motion_corrected: "", time_of_vibration: "7,2", density: "5,68", printed: "5,68"}
+    - {experiment: 17, motion_of_weights: "+ to -", motion_of_arm: "5,64", motion_corrected: "", time_of_vibration: "7,3", density: "5,85", printed: "5,85"}
