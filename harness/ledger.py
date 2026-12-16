@@ -150,12 +150,19 @@ def badges(rows, reference):
     def mark(row):
         return "; a row built in this repository" if row.get("built_here") else ""
 
+    def claimed(row):
+        """The unseen ingredients the theory's own source claims: not those a row borrows with another theory's
+        background (the dark sector of a borrowed cosmology) and not those a critic inferred ('claimed_by')."""
+        listed = (row.get("claims") or {}).get("unseen") or []
+        return [item for item in listed if str(item.get("claimed_by", "row")).lower() == "row"
+                and "borrowed" not in (str(item.get("name", "")) + " " + str(item.get("note", ""))).lower()]
+
     def scifi(row):
         claims = row.get("claims") or {}
         if not claims.get("declared"):
             return None
         extra = max(0, (claims.get("space") or 3) - 3) + max(0, (claims.get("time") or 1) - 1)
-        return 2 * (claims.get("ftl") == "allowed") + extra + len(claims.get("unseen") or [])
+        return 2 * (claims.get("ftl") == "allowed") + extra + len(claimed(row))
 
     award("least likely to get you fired if you pretend to believe it", eligible, mine,
           lambda row: f"most firm passes on answers of its own: {mine(row)}")
@@ -168,7 +175,7 @@ def badges(rows, reference):
     declared = [row for row in eligible if scifi(row) is not None]
     award("most real-world sci-fi", declared, scifi,
           lambda row: f"its manifest lists {'faster-than-light influence allowed, ' if (row['claims'].get('ftl') == 'allowed') else ''}"
-                      f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(row['claims'].get('unseen') or [])} unseen ingredient(s)")
+                      f"{row['claims'].get('space') or 3}+{row['claims'].get('time') or 1} dimensions and {len(claimed(row))} unseen ingredient{'' if len(claimed(row)) == 1 else 's'} of its own")
     award("least sci-fi", [row for row in declared if scifi(row) == 0], lambda row: (own(row), mine(row)),
           lambda row: f"no faster-than-light travel, no extra dimension, nothing unseen; {passes(mine(row))} on answers of its own, {own(row)} of them where the status quo has none{leaves(row)}{mark(row)}")
     def computed(row):
