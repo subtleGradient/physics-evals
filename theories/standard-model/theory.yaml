@@ -1,0 +1,16 @@
+name: standard-model
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The Standard Model alone: the SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its
+  measured inputs (alpha, G_F, the masses, alpha_s fitted at one scale).  One part of the patchwork that
+  theories/status-quo is, with every answer borrowed from it unchanged.  It is the theory of the particle
+  and atomic packs (QED bound states) and of the special-relativistic cells of the lorentz pack.  It
+  contains no gravity, so the gravity, dynamics, cosmology and galaxy packs are out of scope; nuclei and
+  total hadronic cross sections are not computed from it here and are left to strong-phenomenology.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)"
+  - "theories/status-quo (modules borrowed: atomic, atomic_bethe, atomic_twoelectron, particle, lorentz)"

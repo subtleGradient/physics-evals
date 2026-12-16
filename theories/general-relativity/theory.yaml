@@ -1,0 +1,36 @@
+name: general-relativity
+version: "0.1"
+kind: status-quo-part
+summary: >
+  General relativity alone: Einstein's field equations with the matter that is seen, no dark matter and
+  no cosmological constant, and matter coupled to the metric only (the Einstein equivalence principle).
+  One part of the patchwork that theories/status-quo is.  It is the theory of the gravity, dynamics and
+  lorentz packs; it answers the galaxy pack with the visible matter and fails it; it has nothing to say
+  about atoms, nuclei or particles, and those cells are left out of scope.
+command: [python3, main.py]
+constants: [T_cmb]
+parameters: []
+observables:
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/visible_matter.py
+    from: ["Einstein's vacuum field equations without a cosmological constant: the Schwarzschild exterior, whose Newtonian limit is the inverse-square law exactly"]
+    note: zero.  The status quo's answer (the push of the cosmological constant) belongs to lambda-cdm.
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/visible_matter.py
+    from: ["light on null geodesics of the weak field of the visible matter (twice the Newtonian deflection)", "the visible matter as a point mass"]
+    note: (4/pi) g_bar; no dark matter, so it falls short of the measurement at low accelerations
+  lensing.mass_ratio:
+    status: derived
+    module: modules/visible_matter.py
+    from: ["the two metric potentials of slowly moving matter are equal (post-Newtonian gamma = 1)"]
+    note: one; the same argument and the same answer as theories/status-quo, which does not need dark matter either
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/visible_matter.py
+    from: ["photons on null geodesics of a homogeneous, isotropic metric; photon number conserved"]
+    note: T(z) = T_cmb (1 + z) whatever the expansion history; the one cosmology question that needs no matter content
+references:
+  - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz); theories/newton (galaxies: the Newtonian limit with visible matter)"
