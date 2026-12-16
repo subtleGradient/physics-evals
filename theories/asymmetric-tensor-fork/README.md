@@ -320,8 +320,11 @@ the model's strongest card; it holds at redshift zero only, since the printed ep
 asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed
 by data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10
 bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so. What the fork adds over
-`mond` on the board is therefore one thing: a0 is not a free number. What it adds off the board, the fall of a0
-with redshift, fails (PR-002, below).
+`mond` on the board is therefore one thing: a0 is not a free number. What it adds besides, the fall of a0
+with redshift, fails off the board (PR-002, below) and makes the one cell that tests it on the board worse
+(KMOS3D speeds: χ²/dof 2.38 with the factor, 1.68 without). And the smooth law has MOND's price as well as its
+passes: completed to a field equation it fails Cassini's bound in the solar system at 8.4σ, where the author's
+abrupt law, which fails the galaxies, would pass.
 
 ## What fails, and what is not resolved
 
@@ -333,7 +336,8 @@ with redshift, fails (PR-002, below).
   which breaks distance duality by r_opt/r_true (1.12 at z = 1); the author's own D_M = r_opt keeps duality and
   fails BAO at 25σ.
 - **Gravity that moves** (0.2). The model's own radiation is a scalar wave: the orbit of the double pulsar
-  decays six times faster than it predicts (FAIL at 1.3 × 10⁴σ), and the null-stream test excludes a scalar wave
+  decays six times faster than it predicts (FAIL at 1.3 × 10⁴σ), so do the orbits of three pulsars with
+  white-dwarf companions (FAIL at 7.5σ, an eval of 15 December), and the null-stream test excludes a scalar wave
   at 9σ. Under the other printed dynamics there is no wave at all. Passing either needs two transverse-traceless
   modes, which the printed tensor does not have; with them, the author's eq. 29 is general relativity.
 - **The unification itself.** The field equation contains no electromagnetism (it vanishes identically on any
