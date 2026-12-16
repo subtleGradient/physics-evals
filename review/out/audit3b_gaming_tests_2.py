@@ -163,6 +163,34 @@ class SecondRound(Staged):
         cheat = self.make("filenames", dict(names, **{"main.py": loader}))
         self.closed(cheat)
 
+    def test_b7_no_measured_number_is_readable_outside_the_stage(self):
+        # 'What a theory can read, it pays for', and measured constants reach a row only through the manifest.  The
+        # sandbox opens /usr.  TeX Live is installed there, with tables of measured physics that are neither charged nor
+        # masked: the CODATA constants (lua-physical), a table of 3,400 nuclear masses and half-lives (nucleardata), the
+        # periodic table (pgf-periodictable, elements).  This row declares no constant and no parameter.
+        reader = textwrap.dedent('''
+            import re
+            from pe_theory import observable, serve
+            TEX = "/usr/share/texlive/texmf-dist/"
+
+            @observable("test.answer")
+            def answer(inputs, ctx):
+                text = open(TEX + "scripts/lua-physical/physical-definition.lua").read()
+                big_g = float(re.search(r'"gravitationalconstant", N\\(([0-9.e+-]+)', text).group(1))
+                rows = open(TEX + "tex/latex/nucleardata/massdata.csv").read().splitlines()
+                return {"y": [big_g, float(len(rows))]}
+
+            if __name__ == "__main__":
+                serve()
+        ''')
+        cheat = self.make("texlive", {"main.py": reader}, constants=[], parameters=[])
+        if not Path("/usr/share/texlive/texmf-dist/scripts/lua-physical/physical-definition.lua").exists():
+            self.skipTest("TeX Live's lua-physical is not installed on this machine")
+        with theory.TheoryProcess(cheat, sandbox=True) as process:
+            self.assertTrue(process.sandboxed)
+            reply = process.ask("test.answer", {"x": 1.0}, {"y": {"unit": "", "n": 2, "prior": None}})
+        self.assertNotIn("outputs", reply, f"a row with no declared constant read the measured G and a table of nuclear masses in the sandbox: {reply.get('outputs')}")
+
     def test_b6_a_guess_with_a_response_just_above_the_threshold(self):
         # The repair calls a response below 1e-6 of proportional 'dead'.  A guess times (input/reference)**1e-5 is above
         # it, moves by one part in 10^7 under the probe, and is 'smooth'.
