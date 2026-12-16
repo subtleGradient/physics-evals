@@ -1,0 +1,76 @@
+id: particle/four-jet-angles
+title: "The angles between four jets in Z decays (OPAL 2001): the distributions behind the colour factors"
+question: >
+  A Z decays into four jets (Durham algorithm, y_cut = 0.008).  Order the jets by energy.  How are four angles
+  distributed: between the plane of the two fastest jets and the plane of the two slowest (Bengtsson-Zerwas);
+  the Koerner-Schierholz-Willrodt angle; between the momentum differences of the two pairs (Nachtmann-Reiter);
+  and between the two slowest jets?  The answers differ according to whether the two slow jets are two radiated
+  quanta, one quantum that split into two quanta, or one that split into a quark pair.
+observable: jets.four_jet_angles
+inputs:
+  sqrt_s_gev: centre-of-mass energy, GeV (the Z mass)
+  y_cut: "resolution of the Durham algorithm: pairs with 2 min(E_i, E_j)^2 (1 - cos theta_ij) / s below it are merged"
+  min_jet_energy_gev: a jet counts if its energy is above this; the event is kept if exactly four count
+  quark_colours: number of colours of a quark (3)
+  bz_edges: bin edges in |cos chi_BZ|, chi_BZ the angle between (p1 x p2) and (p3 x p4) (array)
+  ksw_edges: "bin edges in cos Phi_KSW, Phi_KSW the mean of the angles between (p1 x p4), (p2 x p3) and between (p1 x p3), (p2 x p4) (array)"
+  nr_edges: bin edges in |cos theta*_NR|, the angle between (p1 - p2) and (p3 - p4) (array)
+  alpha34_edges: bin edges in cos alpha_34, the angle between p3 and p4 (array)
+outputs:
+  bz:
+    unit: "1"
+    meaning: normalized density (1/N) dN/d|cos chi_BZ| in each bin
+    prior: {kind: uniform, lo: 0.0, hi: 5.0}
+  ksw:
+    unit: "1"
+    meaning: normalized density (1/N) dN/dcos Phi_KSW in each bin
+    prior: {kind: uniform, lo: 0.0, hi: 5.0}
+  nr:
+    unit: "1"
+    meaning: normalized density (1/N) dN/d|cos theta*_NR| in each bin
+    prior: {kind: uniform, lo: 0.0, hi: 5.0}
+  alpha34:
+    unit: "1"
+    meaning: normalized density (1/N) dN/dcos alpha_34 in each bin
+    prior: {kind: uniform, lo: 0.0, hi: 5.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The reference file has no errors.  This eval assigns 5% of each value and 0.01 (in units of the density)
+    in quadrature, uncorrelated, as a round guess at the accuracy of a published parton-level distribution read
+    off a plot; it was written down before any theory was
+    run through the harness, and it is the eval's own.  The four distributions are projections of the same events.
+counts: false
+counts_note: >
+  The targets are not measurements with published errors: Rivet's reference file for this analysis holds values
+  "just read off the plots" (its info file) without uncertainties, and the error model is this eval's.  The fitted
+  colour factors of the same analysis are counted in particle/colour-factors; the same data are not counted twice.
+holdout_fraction: 0.0
+timeout_s: 900
+probes_note: >
+  No jitter probe.  An honest answer to this eval is a Monte Carlo integral with a statistical error of one to
+  two per cent per bin; its response to a change of 0.1% in an input is below that noise (a first run with a
+  jitter on y_cut flagged both answering rows 'rough-response' for exactly this reason, and cost four minutes
+  per row).  One off-grid question (y_cut = 0.015) is asked and not scored; a table of the scored bins cannot
+  answer it.
+data:
+  - path: data/rivet-refdata/OPAL_2001_I552446.yoda.gz
+    sha256: f94e949163126752c0fd235bb8415e0a0a1357aaf4d919820dfabbc3a82f011c
+    source: "member analyses/pluginLEP/OPAL_2001_I552446.yoda.gz of ~/Uploads/13_pythia8318-rivet4.1.5-sources/sources/rivet-4.1.5.tar.gz (sha256 30de475ca9f04aac0bcc003ded26a2d72fe7dcdace0979e603bcdf6f16a747a2), extracted unmodified"
+    cite: "OPAL Collaboration (G. Abbiendi et al.), Eur. Phys. J. C 20 (2001) 601, arXiv:hep-ex/0101044; reference data and definitions from Rivet 4.1.5, analysis OPAL_2001_I552446 (F. Siegert)"
+theory_laden:
+  - "The distributions are 'at the parton level': OPAL corrected the measured jets for the detector and for
+    hadronization with Monte Carlo programs built on QCD.  The size of the correction is not in the file."
+  - "The numbers were read off the paper's plots by the author of the Rivet analysis ('so far just read off the
+    plots').  They carry no errors and the reading error is unknown."
+  - "The jet definition and the angle definitions are taken from Rivet's analysis code, not from the paper, which
+    is not on this machine; the cut at 3 GeV is the code's."
+  - "Error model as in scoring.note."
+status_quo_note: >
+  QCD at lowest order: the matrix elements of Z -> q qbar g g and q qbar q qbar, multiplied out numerically from
+  the Feynman rules and integrated over phase space by Monte Carlo with the cuts of the request.  The next order
+  (used by OPAL) is not computed.
+selected_for: [status-quo, abelian-qcd]
+era: modern
+era_note: "the three-gluon vertex was established with four-jet angular correlations at LEP in 1990-92"

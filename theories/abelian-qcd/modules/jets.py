@@ -12,6 +12,7 @@ from pe_theory import Abstain, borrow, observable
 
 tree = borrow("status-quo", "modules/qcd_tree.py")
 sys.modules.setdefault("qcd_tree", tree)
+sys.modules.setdefault("qcd_four_jet", borrow("status-quo", "modules/qcd_four_jet.py"))
 machinery = borrow("status-quo", "modules/qcd.py", only=[])
 
 COLOURS = 3
@@ -47,3 +48,11 @@ def three_jet_fraction_scaling(inputs, ctx):
     if np.any(fraction >= 1.0):
         raise Abstain("the one-loop coupling of the abelian theory diverges below this energy; the expansion gives no answer")
     return {"r3": fraction}, {"sigma": {"r3": sigma}}
+
+
+@observable("jets.four_jet_angles")
+def four_jet_angles(inputs, ctx):
+    """Two gluons radiated by the quark line, with no ordering in colour and no three-gluon vertex, and a gluon
+    that splits into any of the three colours of every flavour."""
+    densities, errors = machinery.four_jet_angle_densities(inputs, colour_factors(int(inputs["quark_colours"])))
+    return densities, {"sigma": errors}

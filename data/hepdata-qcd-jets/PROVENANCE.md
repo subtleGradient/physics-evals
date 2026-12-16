@@ -28,3 +28,26 @@ Not used, and why:
   0.7325 after 0.7025 in steps of 0.035).
 - ins282845 (TASSO 1990, orientation of three-jet events) and ins177210 (JADE 1982, four-jet structure): the
   tables in the record are empty.
+
+## Other sources for the strong interaction that were looked at and not used
+
+- `~/Uploads/09_lhapdf-parton-distributions` (CT18NNLO, MSHT20nnlo_as118, NNPDF40_nnlo_as_01180, PDF4LHC21_40;
+  320 MB of grids): no eval was built.  The grids are fits, not measurements.  The momentum sum rule is imposed
+  on every one of them as a constraint, so checking it tests nothing.  The dependence of a grid on the scale Q
+  is next-to-next-to-leading-order QCD evolution by construction, so asking a theory to carry a distribution
+  from one scale to another would compare it with QCD, not with data.  What the grids could honestly supply is
+  a fitted number at one scale with the spread between fitting groups as its error (for example the fraction
+  of the proton's momentum carried by gluons), in the way particle/alpha-s-running uses fitted couplings; no
+  theory on the board predicts such a number from first principles, and PDF4LHC21 is a combination of the
+  other three, so the four sets are one dataset.  The measured structure functions themselves (HERA, fixed
+  target) are not in the upload folder; they are what an eval of scaling violations needs.
+- The deep-inelastic and hadron-collider jet records of `03_hepdata-gluons-jets-alphas` (H1, ZEUS, ATLAS, CMS:
+  inclusive jet and dijet cross sections, 358 of the 539 tables in the folder's 67 records): not used.  Predicting them needs the
+  parton distributions above and next-to-leading-order matrix elements; nothing of that is computed here.
+- Quark-jet and gluon-jet multiplicities and fragmentation functions (OPAL, DELPHI, ALEPH, CLEO; 91 tables in
+  20 records): the ratio of gluon-jet to quark-jet multiplicity tends to C_A/C_F = 9/4 only asymptotically, and
+  the one ratio looked at (OPAL 1991, ins316872: 1.02 +- 0.04 (stat) +0.06 -0 (syst)) is nowhere near it at the Z;
+  what is measured depends on the jet definition, and no honest lowest-order answer was found to ask for.
+- Direct-photon spectra of Upsilon decays (CLEO, ARGUS, Crystal Ball): the tables with spectra are empty in
+  the records; the fitted alpha_s values are single numbers at 5 to 10 GeV that particle/alpha-s-running
+  could take as further cases (not added: it is another helper's eval).

@@ -22,7 +22,7 @@ parameters:
       relative uncertainty stated for the uncomputed next order: the same allowance the status quo states for its
       own lowest-order answers (alpha_s(M_Z) C_A / pi with its alpha_s); the same treatment on every row.
 borrows:
-  status-quo: [modules/qcd_tree.py, modules/qcd.py]
+  status-quo: [modules/qcd_tree.py, modules/qcd.py, modules/qcd_four_jet.py]
 observables:
   jets.three_jet_energy_sharing:
     status: derived
@@ -51,5 +51,14 @@ observables:
       the status quo's lowest-order calculation (borrowed) with C_F = 1, C_A = 0, T_F = 3: the reference fraction
       fixes the coupling, which then grows with energy.  From 34.6 GeV the one-loop coupling diverges before the
       Z mass for every resolution asked; there the row declines.
+  jets.four_jet_angles:
+    status: derived
+    module: modules/jets.py
+    borrows: status-quo
+    from: ["one generator, the unit matrix on the quark colours: C_F = 1, C_A = 0, T_F = 3"]
+    note: >
+      the status quo's tree-level four-parton calculation (borrowed) with this theory's colour factors.  With
+      C_A = 0 the two colour orderings add coherently and the three-gluon diagram cancels identically; 37% of
+      the four-jet rate is then q qbar q qbar (6% in QCD).  Monte Carlo error only.
 references:
   - "ALEPH Collaboration, Phys. Lett. B 284 (1992) 151 (HEPData ins333127); DELPHI Collaboration, Phys. Lett. B 255 (1991) 466 (HEPData ins301659): four-jet events against the abelian model"

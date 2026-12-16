@@ -1,5 +1,5 @@
 # QCD at tree level for jets in e+ e- annihilation and the colour factors of SU(3) (evals/particle).
-# Owner: pk-qcd.  Additive: two modules (qcd.py, qcd_tree.py), no new parameter; alpha_s_mz is the one
+# Owner: pk-qcd.  Additive: three modules (qcd.py, qcd_tree.py, qcd_four_jet.py), no new parameter; alpha_s_mz is the one
 # declared in particle.yaml.
 constants: [m_Z]
 observables:
@@ -49,3 +49,19 @@ observables:
       declines.  Colour-singlet states of four and five quarks are allowed by QCD, which is a statement about
       existence, not about mass; the masses need lattice simulations with open decay channels, of which none is
       run or typed here.
+  jets.four_jet_angles:
+    status: derived
+    module: modules/qcd.py
+    from: ["the QCD Lagrangian at tree level: Z -> q qbar g g (three diagrams per gluon ordering and the three-gluon vertex) and Z -> q qbar q qbar, multiplied out with two-component spinors in modules/qcd_four_jet.py",
+           "the colour sums expressed through C_F, C_A, T_F of SU(3), computed from the generators",
+           "uniform Monte Carlo integration over four-body phase space with the jet cuts of the request (fixed seed)"]
+    approximation: >
+      lowest order, partons for jets, five massless flavours.  Not included: the interference between identical
+      quarks in q qbar q qbar (suppressed by 1/N^2 relative to a class that is 6% of the rate) and the terms in
+      which the two quark pairs couple to the Z separately.  The stated uncertainty is the Monte Carlo error only
+      (a million phase-space points); the next order and hadronization are not covered by it.
+    note: >
+      derivations/qcd_four_jet_checks.py: each colour-ordered amplitude is gauge invariant to 1e-16 with the
+      three-gluon diagram included and to 10% without it; the abelian part and the quark-pair part agree with an
+      independent Dirac-trace calculation to 1e-12.  At the cuts of OPAL 2001 the four-quark states are 5.9% of
+      the four-jet rate in QCD.

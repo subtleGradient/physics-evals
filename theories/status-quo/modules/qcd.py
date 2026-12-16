@@ -94,3 +94,34 @@ def glueball_mass(inputs, ctx):
 def exotic_mass(inputs, ctx):
     raise Abstain("QCD allows four- and five-quark colour singlets; their masses are a lattice problem with open decay "
                   "channels, and no result is computed or typed in this repository")
+
+
+FOUR_JET_ANGLES = ("bz", "ksw", "nr", "alpha34")
+
+
+def four_jet_angle_densities(inputs, casimir, flavours=LIGHT_FLAVOURS):
+    """Normalized distributions of the four angles at lowest order for a gauge theory with the given Casimirs.
+    Returns (densities, Monte Carlo standard errors)."""
+    import qcd_four_jet
+
+    edges = tuple((name, tuple(float(x) for x in inputs[f"{name}_edges"])) for name in FOUR_JET_ANGLES)
+    x_min = 2 * float(inputs["min_jet_energy_gev"]) / float(inputs["sqrt_s_gev"])
+    parts = qcd_four_jet.component_histograms(float(inputs["y_cut"]), x_min, edges)
+    c_f, c_a, t_f = casimir
+    weights = np.array([c_f ** 2, c_f * (c_f - c_a / 2), flavours * t_f * c_f])
+    densities, errors = {}, {}
+    for name, bins in edges:
+        per_batch = np.einsum("c,bcn->bn", weights, parts[name])
+        width = np.diff(np.array(bins))
+        total = per_batch.sum(axis=0)
+        densities[name] = total / total.sum() / width
+        batch_density = per_batch / per_batch.sum(axis=1, keepdims=True) / width
+        errors[name] = batch_density.std(axis=0, ddof=1) / math.sqrt(per_batch.shape[0])
+    return densities, errors
+
+
+@observable("jets.four_jet_angles")
+def four_jet_angles(inputs, ctx):
+    casimir = qcd_tree.casimirs(qcd_tree.su_n_generators(int(inputs["quark_colours"])))
+    densities, errors = four_jet_angle_densities(inputs, casimir)
+    return densities, {"sigma": errors}
