@@ -18,6 +18,18 @@ The pack has two evals with data and one slot that is skipped on every run until
 The observable is in [OBSERVABLES.md](OBSERVABLES.md). The checks of the status quo's calculation that need no
 data are in [tests/](tests/): `python3 -m unittest discover -s evals/cross/tests`.
 
+State on 2026-12-15 (own runs, not the board):
+
+| eval | status quo | other rows |
+|---|---|---|
+| big-g-matter-wave | PASS, 1.6 σ (the atom value is the lowest of the 17 G values of its table) | none answers; the parts (general relativity alone, quantum theory alone, ...) are out of scope. No published theory on this machine says atoms gravitate differently, so no row fails |
+| primordial-helium | PASS, 1.3 σ, flagged approximate: its own integration gives 0.2436 ± 0.0064 against 0.2486 ± 0.0039; professional codes print 0.2467 | strained-spacetime 0.2582, +2.5 σ (registered before its run; borrowed integration, its own expansion rate). milne, rh-ct, dirac-milne decline with the reason. No historical row fails: no file here states what the neutron-start theory or the steady state gave |
+
+Both evals are single measurements. Both can be passed by any theory in which gravity couples to everything alike and the
+early universe was hot; what they add is a place where a row must connect two of its sectors in one calculation before it
+may answer at all. Only the status quo can earn the first cell (every other correct answer is its twin); the second can
+be earned or lost by a row with its own expansion law.
+
 What a cross-sector eval can and cannot show. It can show whether a theory's sectors compose: whether its
 account of matter yields a pressure that its account of gravity can balance. It cannot by itself tell a
 unified theory from a union, because a union can borrow the finished calculation from the status quo; the

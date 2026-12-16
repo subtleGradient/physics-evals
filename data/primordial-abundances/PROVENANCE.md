@@ -6,7 +6,7 @@ nucleosynthesis as quoted in Sec. 7.6.1 of Planck 2018 results VI (arXiv:1807.06
 Source on this machine: `~/Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf`
 (sha256 `8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77` as recorded in data/planck-2018-neff/PROVENANCE.md),
 PDF page 52, printed page 51. Read with `pdftotext -layout`. Typed by `pk-cross` on 2026-12-16 (UTC). Nothing is from
-memory. To be re-read by a second reader (asked of `audit-evals-a`).
+memory. Re-read by a second reader (audit-evals-a, 2026-12-15 PST): every number identical to the page.
 
 | number | value | where on the page |
 |---|---|---|

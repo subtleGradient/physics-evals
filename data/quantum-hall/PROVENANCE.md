@@ -5,7 +5,7 @@ that of GaAs/AlGaAs devices at the National Physical Laboratory and the BIPM.
 
 Source on this machine: `~/Uploads/12_arxiv-tabletop-classic-experiments/quantum-hall/graphene-vs-GaAs-comparison_Janssen_1202.2985.pdf`
 (arXiv:1202.2985v1). Read with `pdftotext -layout`. Typed by `pk-cross` on 2026-12-16 (UTC). Nothing is from memory.
-To be re-read by a second reader (asked of `audit-evals-a`).
+Re-read by a second reader (audit-evals-a, 2026-12-15 PST): every number identical to the PDF.
 
 | number | value | where |
 |---|---|---|
