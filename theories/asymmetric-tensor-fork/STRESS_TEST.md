@@ -119,7 +119,7 @@ and a predictions-first ledger did not protect against it. The reviewers did.
 | prediction in the ledger | outcome |
 |---|---|
 | Bell, GHZ: the local bound; expected FAIL | FAIL: 29.8σ, 65.3σ, 5.4σ, 101σ |
-| Stern–Gerlach: three beams at 0 and ±2 μ_B; expected FAIL | FAIL, 10.7σ |
+| Stern–Gerlach: three beams at 0 and ±2 μ_B; expected FAIL | FAIL, 7.9σ on the final board (10.7σ when first run, before the eval's error was revised at 20:19 PST, commit 032f534) |
 | Landé factors: right only for aligned or pure cases; expected FAIL | FAIL |
 | g′ (amended before the run): 4/3 | FAIL, 9.0σ |
 | muon anomaly α/2π; expected FAIL | FAIL |

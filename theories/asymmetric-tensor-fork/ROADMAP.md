@@ -226,6 +226,16 @@ On the mean over packs the fork stands above every other alternative row, and no
 general relativity's cells (F2), MOND's law (F1), special relativity's and Maxwell's cells (R and chain E) and
 rh-ct's expansion law, each adopted and marked. The board's column for what a row adds reads 0% for it.
 
+The numbers of the final board: generated 2026-12-16T06:14:34+0000, commit 4903aae; 165 evals, 84 counted: mean closeness over
+the counted packs 48.1% (the next alternative row, `superfluid-dark-matter`, 44.2%; above the fork are only the
+status quo, its part `lambda-cdm` and fixtures); 43 of 84 counted evals answered; 27 firm passes, of which the
+board counts 26 as not the fork's own and 1 as its own (the distance ladder, with K fitted by the author to those
+supernovae); 2 marginal passes (galaxies); 1 TENSION; 13 FAIL; 41 out of scope. By pack, counted evals (firm passes
+/ FAIL): gravity 6 (6 / 0), lorentz 7 (7 / 0), dynamics 7 (6 / 1, the quadrupole), cosmology 9 (4 / 2),
+electromagnetism 7 (3 / 2), galaxies 3 (1 / 0, two marginal), quantum 9 (0 / 4), atomic 7 (0 / 2), particle 18
+(0 / 2), mechanics 3 and nuclear 8 (nothing answered). The counts in the headings of "Pack by pack" above are
+those of the board before the night's work, as that section says.
+
 ## What the board would look like if every step succeeded
 
 Gravity, dynamics, lorentz, electromagnetism, devices, mechanics: passing, **with the status quo's numbers**,

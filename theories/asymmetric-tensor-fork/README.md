@@ -72,7 +72,7 @@ own galaxy law). The record is [STRESS_TEST.md](STRESS_TEST.md).
 | Bell tests (CHSH; human choices; NIST; Munich; Innsbruck raw) | a local deterministic medium obeys \|S\| ≤ 2; expected FAIL | FAIL at 29.8σ (bell-chsh), 65.3σ (human choices), 5.4σ (NIST, both reductions); TENSION 4.1σ (Munich raw, not counted); Innsbruck raw time tags: see the table below | the fork's inference from K1, against the author's stated view; the cells are identical to `local-hidden-variables` |
 | GHZ, four photons | the local range and Mermin's bound; expected FAIL | FAIL at 101σ | as above |
 | Leggett's inequality | the medium is inside Leggett's class; expected FAIL | TENSION at 3.2σ (not counted) | identical to `leggett-nonlocal-realism` |
-| Stern–Gerlach | three beams, the outer ones at 2.0012 μ_B; expected FAIL | FAIL at 10.7σ (measured: two beams at one magneton) | the fork's own counting (K6 with K7) |
+| Stern–Gerlach | three beams, the outer ones at 2.0012 μ_B; expected FAIL | FAIL at 7.9σ on the final board (10.7σ when this table was first written at 19:58 PST, before the eval's error was revised at 20:19, commit 032f534; measured: two beams at one magneton) | the fork's own counting (K6 with K7) |
 | Landé g-factors of mercury | right for J = L + S, S = 0 and L = 0; wrong or absent otherwise; expected FAIL | FAIL (not counted); 4 of 17 levels have no counterpart and are abstained | the fork's own counting |
 | Gyromagnetic factor (Barnett) | first 2 by a borrowed assumption; amended before the run to 4/3 by the fork's own counting | FAIL at 9.0σ (the answer 1.334; steel 2.27 ± 0.27, gadolinium 2.00, FeCo 1.76 ± 0.11 as the eval prints them) | the fork's own counting |
 | Muon anomaly | α/2π as for the electron; expected FAIL | FAIL (3 × 10⁴ σ) | Schwinger's term, which the author prints for the electron under the heading "lepton anomaly"; that it holds for the muon is the fork's reading (the formula has no mass in it), and the FAIL is the fork's |
@@ -101,20 +101,22 @@ surface-brightness exponent above 4) does worse than the status quo on both publ
 
 ### The count, split by whose physics
 
-Last run with probes (2026-12-15, 20:49 PST), counted evals only; the set of counted evals was still being
-changed by other contributors during the session, so the totals are those of that minute.
+Counted evals only, from the final board: generated 2026-12-16T06:14:34+0000, commit 4903aae; 165 evals, 84 counted (`scoreboard/scoreboard.json`). The
+set of counted evals was changed by other contributors during the session: at the run of 20:49 PST the board had
+86 counted evals and the fork 43 out of scope; the other rows of the table were the same then.
 
 | | count |
 |---|---|
-| counted evals on the board | 86 |
+| counted evals on the board | 84 |
 | answered by the fork | 43 |
-| PASS | 29 |
+| PASS (strict) | 29 |
 | … of which borrowed code (from `status-quo`: the binary pulsars, the Nordtvedt null, the constancy of G, frame dragging, the trapped-ion response) | 6 |
 | … of which own code but identical to, or declared the same physics or law as, another row (status quo, general relativity, MOND, rh-ct) | 22 |
 | … of which own code and not another row's | 1: the distance ladder, and K was fitted by the author to those supernovae (in-sample) |
+| firm passes, as the board counts them | 27 = 26 not its own (the board's word: borrowed) + 1 own and fitted (the distance ladder; the board's N is 1). The other two strict passes are marginal and are not firm: `galaxies/kids-lensing-rar` and `galaxies/sparc-rotation-curves` |
 | TENSION | 1 |
 | FAIL | 13 |
-| out of scope | 43 |
+| out of scope | 41 |
 
 Counted cells that are new in session 3, by whose physics:
 
@@ -149,19 +151,26 @@ note; F1's function was chosen in session 2 for the galaxies, and I have not cha
 results. The board's column "closeness the row adds" reads
 0% for the fork, as it did before.
 
-Code, from the same run: knob bits 95, of which 51 are the fork's (unchanged from session 2: no new number was
+Code, from the run of 20:49 PST: knob bits 95, of which 51 are the fork's (unchanged from session 2: no new number was
 added) and 44 are the literals of the library borrowed from `mond` for the two nearby tests of the yield law,
-which the harness charges to the borrower. What was borrowed from
+which the harness charges to the borrower. The final board, whose measure changed during the evening, has 102 knob
+bits for the row (parameters 40.6, literals in its own source 19.9, declared charges 15, literals of borrowed
+files 26.6) and a description length of 116,984 bits (own code 45,384, borrowed code 71,424, the SDK's physics
+helpers included, command line 120). What was borrowed from
 `status-quo` in session 2 is still borrowed (the binary pulsars, frame dragging, the gravitational nulls, the
 trapped-ion response), except the equal delay of gravitational waves and light, which is now a two-line reading
 of the author's K1.
 
-**On the mean over packs the fork now stands above every other alternative row on the board, and none of that
-lead is its own**: it comes from general relativity's cells (adopted by F2, mostly borrowed), MOND's law (F1),
+**On the mean over packs the fork now stands above every other alternative row on the board (48.1% on the final
+board; `superfluid-dark-matter` is next at 44.2%; above it are only the status quo, its part `lambda-cdm` at 52.7%
+and fixtures), and none of that lead is its own**: it comes from general relativity's cells (adopted by F2, mostly borrowed), MOND's law (F1),
 special relativity's and Maxwell's cells (adopted by R and chain E) and rh-ct's expansion law. The board's column
 for what a row adds is the one to read.
 
 ### Every answered cell of the last run
+
+Every row of this table was compared by script with the fork's cell on the final board (generated 2026-12-16T06:14:34+0000, commit 4903aae; 165 evals, 84 counted):
+verdict, closeness, σ, the marginal mark and "not counted" agree for all 78 answered cells.
 
 "identical to X" means the same χ² as row X to one part in 10⁴; such a cell is X's and is not counted as the
 fork's. "implied" marks an inference of the fork that the manuscripts do not print: **a FAIL on such a cell is a
@@ -358,7 +367,7 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 
 ## Eval by eval
 
-(Session 2; the table of the last run is in ["Session 3"](#every-answered-cell-of-the-last-run) above. The verdicts below are those of the end of session 2.)
+(Session 2; the table of the last run is in ["Session 3"](#every-answered-cell-of-the-last-run) above. The verdicts and the "not counted" marks below are those of the end of session 2, not of the final board: `dynamics/preferred-frame-gravity` and `dynamics/solar-system-extra-acceleration`, unmarked here, are not counted on the final board.)
 
 | eval | original | fork | how | flags on the fork's cell | note |
 |---|---|---|---|---|---|
@@ -525,7 +534,7 @@ in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are drawn so.
 
 ## Cost
 
-(Session 2. In session 3 no number was added to the fork; the knob bits rose from 51 to 95 by the literals of a library borrowed from `mond`. The counts of passes are in "Session 3" above.)
+(Session 2. In session 3 no number was added to the fork; the knob bits rose from 51 to 95 by the literals of a library borrowed from `mond`, and stand at 102 on the final board, whose measure changed during the evening (see "Session 3" above, where the counts of passes are too: 27 firm passes on the final board, 26 of them not its own).)
 
 From the last run with probes (the original's numbers are from the final run of the board):
 
