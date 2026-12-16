@@ -54,8 +54,8 @@ one; a theory with no radiation) and not from a run. The order was: error model 
 either row was computed before the error model was fixed, beyond an order-of-magnitude estimate of the
 Brans–Dicke dipole term made while deciding whether the row could answer at all (about 10⁻¹¹ against a
 measured 10⁻¹⁴). `einstein-aether` was not computed, before or after: its dipole term needs
-neutron-star sensitivities that Gupta et al. compute numerically and that are not tabulated in a form a
-row could use; it does not answer this eval.
+the neutron star's sensitivity, for which Gupta et al. derive a closed-form expression (their Eq. 82,
+Tolman VII equation of state) that was not implemented here; the row does not answer this eval yet.
 
 ## Known weaknesses
 
