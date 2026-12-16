@@ -7,3 +7,4 @@ theories/_oracle/answers.json
 theories/_oracle/answers.d/
 theories/_tmp_*/
 results/
+.DS_Store
