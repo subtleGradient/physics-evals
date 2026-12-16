@@ -195,3 +195,15 @@ def body_mean_density(inputs, ctx):
 @observable("xray.k_alpha")
 def k_alpha(inputs, ctx):
     raise Abstain("out of scope: no statement on atoms with more than two electrons")
+
+
+@observable("atom.rydberg_frequency")
+def rydberg_frequency(inputs, ctx):
+    raise Abstain("out of scope: the manuscripts give the shell energies (Cheat Sheet L4026-L4039) but not the frequency of the light an atom emits; "
+                  "with E = hbar omega applied to that light this would be Bohr's formula (same question as for the photoelectric law: needs the author)")
+
+
+@observable("nucleus.alpha_half_life")
+def alpha_half_life(inputs, ctx):
+    raise Abstain("out of scope: tunnelling through the barrier is a roadmap entry of the manuscripts (Preprint L2238) with no formula in Z, A and Q")
+

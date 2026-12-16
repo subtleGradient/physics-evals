@@ -611,6 +611,17 @@ observables:
     module: modules/stapled.py
     note: 'abstains: no statement on atoms with more than two electrons'
     borrows: asymmetric-tensor-fork
+  atom.rydberg_frequency:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: shell energies are printed, the frequency of emitted light is not (needs the author; with E = hbar omega
+      for the emitted light it is Bohr''s formula)'
+    borrows: asymmetric-tensor-fork
+  nucleus.alpha_half_life:
+    status: postulated
+    module: modules/stapled.py
+    note: 'abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q'
+    borrows: asymmetric-tensor-fork
   binary.orbital_decay:
     status: postulated
     module: modules/stapled.py

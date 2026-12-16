@@ -8,6 +8,26 @@ It is kept current; the state column is the last run named at the bottom.
 or fail. What general relativity would add if it were stapled in is a second row,
 [asymmetric-tensor-fork-plus-gr](../../asymmetric-tensor-fork-plus-gr/), kept for comparison.
 
+## The answer in short
+
+Counted evals on the board at 19:50 PST on 2026-12-15: 85. What it would take to turn each into a firm pass of
+this row:
+
+| | counted evals | which |
+|---|---|---|
+| firm pass now | 24 | all but one identical to Newton's, Maxwell's, Lorentz's or Einstein's answer by a kept or asserted statement; the one is the in-sample distance ladder. None is a pass that the status quo lacks. |
+| **B**: a derivation inside the core could do it | 2 | the Nordtvedt effect; the rotation curves (now a marginal pass that is MOND's) if the yield law were derived. More class B work would turn asserted passes into derived ones without adding a pass. |
+| **C**: a new postulate in the spirit of the core | 6 | α, m_p/m_e, the electron's m/e, the Earth's density without G, Barnett's field, the Stern–Gerlach splitting |
+| **needs the author** | 6 | T(z); the lensing zero point (which a0(z)); the photoelectric law, the Compton shift, the Compton edge and the Rydberg frequency, which if answered through light quanta would be imports of the quantum |
+| a port of the author's nuclear scripts and a rule from him | 5 | the counted nuclear evals he computes |
+| **D**: only by importing another theory whole | 42 | the binary pulsar, the polarization of gravitational waves, the periastron advance, preferred frames (general relativity's ten-component field); the four Bell and GHZ tests (quantum mechanics); atoms beyond Bohr; the shape of the expansion, BAO and the CMB (a matter era and an early universe); the rest of the nuclear, particle and condensed-matter evals |
+
+So the row cannot get near 100% on the core concepts alone. With every class B and C item done and every
+question answered in its favour it would reach 43 of 85, and all of those cells would be answers that
+the status quo already gives. The cells that separate this model from the status quo are the ones where its own
+statements differ, and there it fails: a scalar gravitational wave, a local account of entangled pairs, an
+expansion with no matter era, an acceleration scale that falls with redshift.
+
 ## The four classes
 
 - **A**: follows from the core concepts already (an equation or a sentence of the manuscripts). Done, or to do.
@@ -119,6 +139,7 @@ What the model adds in this pack is one relation, a0 = cH₀/2π, known as a coi
 | atomic/hydrogen-fine-structure, hydrogen-lamb-shift (not counted) | out of scope | **D** | Dirac; then quantum electrodynamics. |
 | atomic/helium-ionization | own FAIL (printed closure) | **D** | The two-electron Schrödinger equation with exchange. The closure's 5/16 and 9/160 are asserted. |
 | atomic/heliumlike-ionization (not counted), heliumlike-term-values | own FAIL; out of scope | **D** | The same. |
+| atomic/rydberg-from-e-m-h-1924 | out of scope | **needs the author** | The shell energies are printed (C L4026-4039), so with the frequency condition hν = ΔE this is Bohr's formula and would pass as a twin of `bohr`. The manuscripts take E = ħω as an input for a defect's own oscillation and do not say that the light an atom emits has frequency ΔE/h: the same open question as for the photoelectric law, and answered the same way. |
 | atomic/fine-structure-constant, proton-electron-mass-ratio | out of scope: inputs of the model | **C** | A NEW postulate that fixes α or m_p/m_e. The manuscripts take both as inputs ("five constants", Nuclear Geometry L95). |
 
 ## Nuclei
@@ -185,6 +206,7 @@ cell is declared `same_physics_as` and adds nothing.
 |---|---|---|---|
 | radiation/pair-escape-peaks-hpge | PASS, twin: the annihilation line is stated (C L3408-3410: two waves carrying 2mc²); the escape peaks are an inference (pair creation by a gamma ray is not printed) | A as stated and inferred | Nothing more for the line positions. |
 | radiation/compton-edge-hpge, compton-cross-section-xcom | out of scope | **needs the author**, then **C → D** | As for the Compton shift. |
+| radiation/alpha-decay-half-lives | out of scope | **D** | Quantum tunnelling through the Coulomb barrier. The manuscripts name it in the roadmap section (P L2238); the nuclear scripts compute a few decays with measured Q values typed in. |
 | radiation/k-alpha-x-ray-lines | out of scope | **D** | Many-electron atoms: screening and, for the doublet, spin-orbit coupling. |
 
 ## Quantum foundations, the other two evals

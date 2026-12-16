@@ -77,3 +77,5 @@ observables:
   gas.sound_speed: {status: postulated, module: modules/tabletop.py, note: "abstains: no thermodynamics of a gas of atoms"}
   gravity.body_mean_density: {status: postulated, module: modules/tabletop.py, note: "abstains: G is an input of the model"}
   xray.k_alpha: {status: postulated, module: modules/tabletop.py, note: "abstains: no statement on atoms with more than two electrons"}
+  atom.rydberg_frequency: {status: postulated, module: modules/tabletop.py, note: "abstains: shell energies are printed, the frequency of emitted light is not (needs the author; with E = hbar omega for the emitted light it is Bohr's formula)"}
+  nucleus.alpha_half_life: {status: postulated, module: modules/tabletop.py, note: "abstains: tunnelling is a roadmap entry (P#L2238) with no formula in Z, A and Q"}
