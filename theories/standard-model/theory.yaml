@@ -1,16 +1,36 @@
 name: standard-model
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
   The Standard Model alone: the SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its
   measured inputs (alpha, G_F, the masses, alpha_s fitted at one scale).  One part of the patchwork that
   theories/status-quo is, with every answer borrowed from it unchanged.  It is the theory of the particle
   and atomic packs (QED bound states) and of the special-relativistic cells of the lorentz pack.  It
-  contains no gravity, so the gravity, dynamics, cosmology and galaxy packs are out of scope; nuclei and
-  total hadronic cross sections are not computed from it here and are left to strong-phenomenology.
+  contains quantum electrodynamics, so it also answers the electromagnetism pack (the photon, the spin of
+  the electron, and classical electrodynamics as the limit), the gamma-ray questions of the radiation pack
+  and, being a quantum theory, the Bell tests of the quantum pack.  It contains no gravity, so the gravity,
+  dynamics, mechanics, cosmology and galaxy packs are out of scope; nuclei, Regge trajectories and total
+  hadronic cross sections are not computed from it here and are left to strong-phenomenology; matter in
+  bulk and the black body need statistical mechanics as well and are left to thermodynamics.
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: our reading of the textbook theory (S. Weinberg, The Quantum Theory of Fields, 1995-96, from memory; the Particle Data Group review for the numbers)
+  ftl: forbidden
+  ftl_note: fields at spacelike separation commute, so no measurement on one side changes the statistics on the other
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - {name: "quarks and gluons: never observed free, only inside hadrons and as jets", share_of_energy_budget: null}
+    - {name: "the constant Higgs field that fills empty space and gives the masses", share_of_energy_budget: null}
+  unseen_note: >
+    the model contains no gravity and so assigns no share of the energy budget to anything; the
+    zero-point energy of its fields is not an observable within it
+  untested_predictions:
+    - "The Higgs boson couples to itself with the strength fixed by its mass and the Fermi constant: decided by the rate of Higgs-pair production (high-luminosity LHC or a later collider)"
+    - "The proton does not decay at any rate an experiment could see: decided by Hyper-Kamiokande and its successors (a decay seen refutes the model alone)"
+    - "The electric dipole moment of the electron is many orders of magnitude below present limits: any value found near those limits refutes the model alone"
 references:
   - "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)"
-  - "theories/status-quo (modules borrowed: atomic, atomic_bethe, atomic_twoelectron, particle, lorentz)"
+  - "theories/status-quo (modules borrowed: the list is in observables.d/borrowed.yaml and in docs/PARTS.md)"

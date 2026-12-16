@@ -3,4 +3,7 @@ from pe_theory import borrow
 
 borrow("status-quo", "modules/nuclear.py")
 borrow("status-quo", "modules/nuclear_nn.py")
+borrow("status-quo", "modules/neutron_skin.py")
+borrow("status-quo", "modules/alpha_decay.py")
+borrow("status-quo", "modules/regge.py")
 borrow("status-quo", "modules/particle.py", only=['collider.total_cross_section'])

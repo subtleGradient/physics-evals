@@ -1,5 +1,5 @@
 name: quantum-hydrodynamics
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
   The quantum theory of a dilute superfluid alone: the Gross-Pitaevskii equation for the condensate and
@@ -15,6 +15,19 @@ summary: >
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: our reading of the Gross-Pitaevskii and Bogoliubov theory as reviewed by Fetter and Svidzinsky (2001)
+  ftl: unspecified
+  ftl_note: >
+    a non-relativistic effective theory of a laboratory fluid: its excitations at short wavelength outrun
+    the speed of sound, and it claims nothing about signals in empty space
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: the phonon pairs it predicts at a sonic horizon are entangled (our reading)
+  unseen:
+    - {name: "the phase of the condensate's wave function, seen only through interference and through the flow it drives", share_of_energy_budget: null}
+  untested_predictions:
+    - "Phonon pairs emitted at a sonic horizon with the temperature hbar kappa / (2 pi k_B): decided by a measured temperature printed next to a measured surface gravity of the flow (no such table is on this machine, so no eval asks for it yet)"
 references:
   - "E. P. Gross, Nuovo Cimento 20 (1961) 454; L. P. Pitaevskii, Sov. Phys. JETP 13 (1961) 451"
   - "N. N. Bogoliubov, J. Phys. (USSR) 11 (1947) 23"

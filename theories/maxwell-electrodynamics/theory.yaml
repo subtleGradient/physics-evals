@@ -1,21 +1,22 @@
 name: maxwell-electrodynamics
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
-  Maxwell's equations alone, as in the Treatise of 1873: charges, currents and a field in three dimensions of
-  space, with no quantum and no statistical mechanics.  One part of the patchwork that theories/status-quo is,
-  with every answer borrowed from it unchanged (modules/history_em.py).  It is the theory of the three
-  nineteenth-century questions of the electromagnetism pack that need nothing else: the exponent of the law of
-  electric force, the delay of electromagnetic action in air, and the speed of light from the ratio of the
-  electric units.  It has no answer for the radiation of a black body (with classical statistics added it gives
-  the divergent law of the row rayleigh-jeans), for the photoelectric or Compton effects, or for anything outside
-  electromagnetism.
+  Classical electrodynamics alone: Maxwell's equations with the Lorentz force on point charges, read as they
+  stand in the status quo today (no ether; special relativity is the symmetry of the equations), with no
+  quantum and no statistical mechanics.  One part of the patchwork that theories/status-quo is.  Where the
+  status quo's answer needs nothing else it is borrowed unchanged: the exponent of the law of electric force,
+  the delay of electromagnetic action in air, the speed of light from the ratio of the electric units, the
+  aberration of starlight, Fizeau's drag, the mass-to-charge ratio of cathode rays (the two constants of the
+  electron taken as measured), and the four special-relativistic cells of the lorentz pack.  Where classical
+  electrodynamics has an answer of its own that is not the status quo's, the row gives that answer and fails:
+  the scattered wavelength of X-rays (Thomson's scattering: unchanged) and the change of the photoelectric
+  stopping potential with frequency (none), both borrowed from the historical row classical-wave-light.
+  It declines the radiation of a black body (with classical statistics added it gives the divergent law
+  of the row rayleigh-jeans), spin magnetism, the Bell tests, atoms, and everything outside electromagnetism.
 command: [python3, main.py]
-constants: [c]
+constants: []
 parameters: []
-borrows:
-  status-quo:
-  - modules/history_em.py
 claims:
   ftl: forbidden              # disturbances of the field travel at c (Treatise, Art. 784-786); our reading for signals generally
   dimensions: {space: 3, time: 1}
@@ -23,32 +24,7 @@ claims:
   unseen:
     - {name: "the electromagnetic field in empty space, known only by its action on charges (for Maxwell: a medium, the ether)", share_of_energy_budget: null}
   untested_predictions: []
-observables:
-  em.force_law_exponent:
-    status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
-    from: ["Gauss's law", "isotropy of the field of a point charge at rest", "the area of a sphere in d dimensions grows as r^(d-1)"]
-    note: "borrowed unchanged from theories/status-quo (modules/history_em.py): q = d - 3"
-  em.propagation_delay:
-    status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
-    from: ["Maxwell's equations in empty space are a wave equation with speed c", "air treated as empty space"]
-    note: "borrowed unchanged from theories/status-quo (modules/history_em.py): distance over c"
-  em.light_speed_from_units_ratio:
-    status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
-    from: ["the ratio of the electromagnetic to the electrostatic unit of charge is 1/sqrt(epsilon_0 mu_0)", "waves of the field travel at that speed", "light is such a wave"]
-    note: "borrowed unchanged from theories/status-quo (modules/history_em.py): the speed of light equals the ratio"
-  blackbody.radiation:
-    status: derived
-    module: modules/out_of_scope.py
-    note: >
-      abstains.  The equations give the modes of the field in a cavity and say nothing about how thermal energy is
-      shared among them; classical equipartition, if added, gives an infinite emission (row rayleigh-jeans), and the
-      quantum that cures it is not part of this row.
 references:
   - "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881) (Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol1_ocr.txt and -vol2_ocr.txt)"
-  - "theories/status-quo (module borrowed: history_em)"
+  - "H. A. Lorentz, Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Koerpern (1895): the force on a moving charge (from memory; not in the uploads)"
+  - "theories/status-quo (modules borrowed: history_em, tabletop, lorentz); theories/classical-wave-light (module borrowed: light)"

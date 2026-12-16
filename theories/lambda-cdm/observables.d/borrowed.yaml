@@ -16,10 +16,15 @@ constants:
 borrows:
   status-quo:
   - modules/cosmology.py
+  - modules/dark_energy.py
   - modules/dynamics.py
   - modules/galaxies.py
   - modules/gravity.py
+  - modules/history_em.py
+  - modules/history_mechanics.py
   - modules/lorentz.py
+  - modules/relativistic_species.py
+  - modules/tabletop.py
 parameters:
 - name: Omega_m
   value: 0.295
@@ -330,6 +335,45 @@ observables:
     from:
     - linearized Einstein equations in transverse-traceless gauge
     note: 'borrowed unchanged from theories/status-quo (modules/lorentz.py): Tensor modes only.'
+  orbit.distance_from_period:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'general relativity in the weak-field, slow-motion limit: an inverse-square attraction'
+    - 'circular orbit: (2 pi / T)^2 r = GM / r^2'
+    note: 'borrowed unchanged from theories/status-quo (modules/history_mechanics.py): distance proportional to the 2/3
+      power of the period. The same calculation as Newton''s; the relativistic correction to the ratio of two distances
+      is of order GM/(r c^2), below 1e-7 for every body asked about, and is not computed.'
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'general relativity in the weak-field limit: an inverse-square attraction'
+    - a sphere attracts as a point at its centre
+    note: 'borrowed unchanged from theories/status-quo (modules/history_mechanics.py): half of (2 pi / T)^2 n^3 R. The same
+      calculation as Newton''s, with the same omissions as the question (the satellite''s mass, the Sun, the rotation of
+      the body), which the inputs do not allow to be computed.'
+  light.annual_aberration:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'special relativity: the direction of a light ray in the frame of a moving observer (Lorentz transformation of the
+      wave vector)'
+    - 'circular orbit: the observer''s speed is 2 pi times the radius over the period, and the radius is c times the light-time'
+    note: 'borrowed unchanged from theories/status-quo (modules/history_em.py): sine of the angle = v/c = 2 pi tau / T for
+      a star at right angles to the motion in the Sun''s frame; the first-order result is the classical one'
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'special relativity: Lorentz transformation of velocity and of frequency'
+    - phase velocity c/n in the rest frame of the medium
+    note: 'borrowed unchanged from theories/status-quo (modules/tabletop.py): drag coefficient 1 - 1/n^2 - (lambda/n) dn/dlambda
+      at first order in the speed of the medium; chain in the module'
   cosmo.distance_modulus:
     status: fitted
     module: modules/borrowed.py
@@ -444,3 +488,20 @@ observables:
     - gamma = 1
     note: 'borrowed unchanged from theories/status-quo (modules/galaxies.py): no number enters; dark matter drops out of
       the ratio'
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    note: 'borrowed unchanged from theories/status-quo (modules/dark_energy.py): out of scope: the cosmological constant
+      is an input of general relativity, fitted to the cosmology pack (Omega_m with flatness); neither general relativity
+      nor the Standard Model predicts its size'
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - three neutrino families of the Standard Model; neutrino decoupling before electron-positron annihilation (the calculation
+      is Mangano et al.'s, from memory; not done here)
+    note: 'borrowed unchanged from theories/status-quo (modules/relativistic_species.py): returns the parameter N_eff =
+      3.046 declared in observables.d/cosmology.yaml, the value the Planck 2018 analysis assumes. A consistency check of
+      an input, not a computed prediction.'

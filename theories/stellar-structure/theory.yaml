@@ -1,5 +1,5 @@
 name: stellar-structure
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
   The structure of a cold star held up by degenerate electrons: hydrostatic equilibrium in Newtonian gravity
@@ -9,22 +9,19 @@ summary: >
   calculation draws on more than one sector: quantum statistics, special relativity and gravity.  Its eval
   (cross/white-dwarf-mass-radius) has no data yet, so the row has no scored cell.
 command: [python3, main.py]
-constants: [G, hbar, c, m_e, m_u, GM_sun, R_sun]
+constants: []
 parameters: []
-borrows:
-  status-quo: [modules/stars.py]
-observables:
-  star.white_dwarf_radius:
-    status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
-    from: ["Pauli exclusion principle and Fermi-Dirac statistics at zero temperature (the degenerate electron gas)",
-           "special relativity (the energy of an electron at any momentum)",
-           "Newtonian gravity (hydrostatic equilibrium of a sphere)"]
-    approximation: >
-      zero temperature and no envelope, no Coulomb or Thomas-Fermi correction to the equation of state, Newtonian
-      gravity; measured white dwarfs are hot and are expected to be a few per cent larger than this curve
-    note: "borrowed unchanged from theories/status-quo (modules/stars.py): Chandrasekhar's zero-temperature mass-radius relation"
+claims:
+  source: our reading of Chandrasekhar (1931, 1935), cited from memory
+  ftl: unspecified
+  ftl_note: the electrons obey special relativity; the star's gravity is Newton's, which has no speed of propagation
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  unseen:
+    - {name: "the degenerate electron gas in the interior of the star (only the surface is seen)", share_of_energy_budget: null}
+  untested_predictions:
+    - "The radius of a cold white dwarf of given mass and composition: decided by the eval cross/white-dwarf-mass-radius once measured masses and radii with errors are on this machine"
+    - "No cold white dwarf above the limiting mass that the module computes: decided by one dynamical mass above it"
 references:
   - "S. Chandrasekhar, The maximum mass of ideal white dwarfs, Astrophys. J. 74 (1931) 81; The highly collapsed configurations of a stellar mass (second paper), Mon. Not. R. Astron. Soc. 95 (1935) 207 (cited from memory, not re-read here)"
   - "theories/status-quo (module borrowed: stars)"

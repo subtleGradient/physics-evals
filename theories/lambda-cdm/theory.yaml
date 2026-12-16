@@ -1,15 +1,37 @@
 name: lambda-cdm
-version: "0.1"
+version: "0.2"
 kind: status-quo-part
 summary: >
   Flat Lambda-CDM alone: general relativity with cold dark matter and a cosmological constant, with its
   fitted numbers declared (Omega_m, H0, n_s, and the halo relations taken from simulations and abundance
   matching).  One part of the patchwork that theories/status-quo is, with every answer borrowed from it
   unchanged.  It is the theory of the cosmology and galaxy packs and contains general relativity, so it
-  answers gravity, dynamics and lorentz as well; it has nothing to say about atoms, nuclei or particles.
+  answers gravity, dynamics and lorentz as well, and what general-relativity answers of the mechanics and
+  electromagnetism packs; it has nothing to say about atoms, nuclei, particles, charges or the constitution
+  of matter.  The status quo's refusal to predict the size of the cosmological constant is carried here too.
 command: [python3, main.py]
 constants: []
 parameters: []
+claims:
+  source: our reading of the base model of Planck Collaboration 2018 results VI (arXiv:1807.06209)
+  ftl: forbidden
+  ftl_note: as in general relativity; the recession of distant galaxies faster than c is not a signal
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: a classical theory; it makes no statement
+  unseen:
+    - name: "dark energy: a cosmological constant"
+      share_of_energy_budget: 0.705
+      note: 1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/borrowed.yaml)
+    - name: "cold dark matter: a pressureless component that neither emits nor absorbs light"
+      share_of_energy_budget: null
+      note: >
+        Omega_m = 0.295 less the baryons; the baryon density is an input of the evals, not a parameter of
+        this row, so the split is not typed here
+  untested_predictions:
+    - "The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it)"
+    - "Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams"
+    - "The black-body spectrum of the microwave background is distorted by the damping of small-scale sound waves at a level below present limits: decided by an absolute spectrometer in space"
 references:
   - "Planck Collaboration 2018 results VI, arXiv:1807.06209 (base Lambda-CDM)"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, cosmology, galaxies)"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, cosmology, galaxies, dark_energy, relativistic_species, and single answers of history_mechanics, history_em, tabletop)"
