@@ -930,6 +930,16 @@ class PageWithDistinct(unittest.TestCase):
             history.write_text('{"time": "2025-12-30T10:00:00+0000", "commit": "0000000", "evals": 9, "theories": ["a", "b", "c", "d", "e"]}\n', encoding="utf-8")
             self.assertIn("−5 evals, −1 theories.", html.since_previous(self.data, history))     # what the record does not hold is left out
             self.assertEqual(html.since_previous(self.data, Path(folder) / "nothing.jsonl"), "")
+            # A record less than two hours older than the board is a redraw of the same run, whatever its commit: the record
+            # before it is the previous run, and only the numbers that record holds are printed.  No older record: nothing.
+            redraw = '{"time": "2025-12-31T22:30:00+0000", "commit": "2222222", "evals": 4, "counted": 4, "packs": 2, "theories": {}}\n'
+            history.write_text('{"time": "2025-12-31T10:00:00+0000", "commit": "0000000", "evals": 1, "theories": {"status-quo": {}}}\n' + redraw, encoding="utf-8")
+            new = html.since_previous(self.data, history)
+            self.assertTrue(new.startswith("Since the previous recorded run (2025-12-31 10:00 UTC (2025-12-31 02:00 PST)): +3 evals, "), new)
+            self.assertNotIn("counted", new)
+            self.assertNotIn("packs", new)
+            history.write_text(redraw, encoding="utf-8")
+            self.assertEqual(html.since_previous(self.data, history), "")
 
     def test_words_are_defined_where_first_used(self):
         gloss = self.page.split('<ul class="gloss cols">', 1)[1].split("</ul>", 1)[0]

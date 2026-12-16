@@ -2308,22 +2308,37 @@ def _is_theory_name(name):
     return not str(name).startswith(("_", "lib-"))
 
 
+PREVIOUS_RUN_GAP = timedelta(hours=2)                               # a record younger than this is a redraw of the same run
+
+
 def since_previous(board, path=None):
     """'Since the previous recorded run (when): +E evals, +T theories, +P packs', from scoreboard/history.jsonl: counted against
-    the last record written before this board.  '' when there is no earlier record.  A number the records do not hold is left out."""
+    the latest record that is more than PREVIOUS_RUN_GAP older than this board (a board is redrawn many times in the hours
+    after its run, and each redraw leaves a record: those are this run, not the previous one).  '' when there is no such
+    record.  A number the record does not hold is left out."""
     path = paths.SCOREBOARD / "history.jsonl" if path is None else path
     if not os.path.isfile(path):
         return ""
-    now = str(board.get("generated") or "")
-    previous = None
+
+    def moment(stamp):
+        try:
+            return datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            return None
+
+    now = moment(board.get("generated"))
+    if now is None:
+        return ""
+    previous, latest = None, None
     with open(path, encoding="utf-8") as handle:
         for line in handle:
             try:
                 record = json.loads(line)
             except ValueError:
                 continue
-            if isinstance(record, dict) and str(record.get("time") or "") < now and record.get("commit") != board.get("commit"):
-                previous = record
+            when = moment(record.get("time")) if isinstance(record, dict) else None
+            if when is not None and now - when > PREVIOUS_RUN_GAP and (latest is None or when >= latest):
+                previous, latest = record, when
     if previous is None:
         return ""
     size = lambda value: len(value) if isinstance(value, (list, dict)) else _int(value)      # noqa: E731
