@@ -1,0 +1,7 @@
+# cosmology/supernova-time-dilation.  Added by th-outsider; the consequence was already stated in modules/cosmology.py.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["P1 static Euclidean space", "P2 energy loss in proportion to distance, and nothing else happens to the photon"]
+    note: one at every redshift

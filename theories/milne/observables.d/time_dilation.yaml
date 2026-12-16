@@ -1,0 +1,7 @@
+# cosmology/supernova-time-dilation.  Added by th-outsider.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    from: ["relativistic Doppler effect of a receding source: periods and wavelengths are stretched alike"]
+    note: 1 + z, no parameter

@@ -1,0 +1,13 @@
+# Answers to the evals built from the test papers of alternative theories (cosmology/supernova-time-dilation,
+# quantum/collapse-spontaneous-radiation).  Owner: th-outsider.  No parameters, no constants.
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/outsider_tests.py
+    from: ["light on null rays of a Robertson-Walker metric", "redshift and the stretching of intervals are the same ratio of scale factors"]
+    note: 1 + z, for any expansion history
+  matter.spontaneous_radiation:
+    status: derived
+    module: modules/outsider_tests.py
+    from: ["unitary Schroedinger evolution of matter and radiation field, no collapse noise"]
+    note: zero; a null that responds to no input of the eval (the eval has no symmetry-breaking handle)

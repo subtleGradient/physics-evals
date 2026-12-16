@@ -41,3 +41,10 @@ def hubble_rate(inputs, ctx):
 @observable("cosmo.distance_modulus_absolute")
 def distance_modulus_absolute(inputs, ctx):
     raise Abstain(NO_SCALE)
+
+
+@observable("cosmo.time_dilation")
+def time_dilation(inputs, ctx):
+    """The model is a Robertson-Walker metric with z = a0/a - 1 (arXiv:0903.4096 p.14): intervals between
+    signals are stretched by the same ratio of scale factors as wavelengths."""
+    return {"duration_ratio": 1.0 + np.asarray(inputs["z"], dtype=float)}

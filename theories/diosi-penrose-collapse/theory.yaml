@@ -1,0 +1,32 @@
+name: diosi-penrose-collapse
+version: "0.1"
+kind: alternative
+summary: >
+  The Diosi-Penrose model of gravity-related collapse of the wave function, in the parameter-free form
+  that Penrose's proposal gives it: a superposition of two mass distributions decays in a time hbar over
+  the gravitational self-energy of their difference, and the mass density is smeared over the size R0 of
+  the wave function of the nuclei.  The collapse dynamics shakes every charged particle, which then
+  radiates at the rate of Donadi et al. (arXiv:2111.13490, Eq. 4).  That rate is the model's one sharp,
+  testable number and the only thing this row answers; the underground test rules it out.  For atoms,
+  molecules and photons the model is built to agree with quantum mechanics, but nothing in this
+  repository computes by how much, so those evals are out of scope rather than borrowed.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes:
+  - {what: "a spontaneous, gravity-related collapse of superpositions, with a Brownian-like diffusion of every particle", share_of_cosmic_energy: null, note: "never observed; arXiv:2111.13490 Fig. 1 and Eq. (3)"}
+stances:
+  determinism: {value: stochastic, because: "arXiv:2111.13490 p.3-4: collapses 'are part of the dynamics'; the master equation, Eq. (3), adds a noise to the Schroedinger evolution"}
+  entanglement: {value: real-nonlocal-correlations, because: "the wave function is physical and its collapse is a physical process (arXiv:2111.13490 p.3, quoting Penrose); the paper does not discuss Bell tests"}
+  quantum_gravity: {value: addressed, because: "arXiv:2111.13490 p.3: a breakdown of superposition at macroscopic scale 'leaves open the possibility that gravity might not be quantized'; superpositions of space-times are unstable"}
+  faster_than_light_signals: {value: not-addressed, because: "not discussed in arXiv:2111.13490"}
+  spacetime_dimensions: {value: 4, because: "the model is formulated in the Newtonian limit of ordinary space-time (arXiv:2111.13490 Eqs. 1-2)"}
+observables:
+  matter.spontaneous_radiation:
+    status: derived
+    module: modules/radiation.py
+    from: ["Diosi's master equation with the Newtonian self-energy (arXiv:2111.13490 Eqs. 1-3)", "emission rate of the collapse-induced diffusion, to first order, protons coherent, electrons neglected (Eq. 4; derived by the authors of the test, Diosi among them)", "R0 = size of the wave function of a nucleus in the crystal (Penrose's prescription, p.5 and pp.16-17)"]
+    note: sensitivity / R0^3 with R0 the eval's nuclear position spread; about 140,000 counts where fewer than 109 are allowed
+references:
+  - "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, Underground test of gravity-related wave function collapse, arXiv:2111.13490 (~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/test__2111.13490.pdf): the model pp.3-5, emission rate Eq. (4) p.8, Penrose's R0 pp.16-17"
+  - "A. Bassi, K. Lochan, S. Satin, T. P. Singh and H. Ulbricht, Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (same folder, rev__1204.4325.pdf): not used for any number"
