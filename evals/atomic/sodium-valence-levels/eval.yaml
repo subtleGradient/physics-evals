@@ -30,6 +30,7 @@ scoring:
     common to every target.  No calculation of a many-electron atom reaches these errors, so for every row the
     closeness, which does not use them, is the informative number.
 holdout_fraction: 0.3
+timeout_s: 900
 probes_note: >
   Integer inputs, no jitter probe.  Off-grid questions: for each l the first level whose tabulated value is
   bracketed (13s, 9p 3/2, 11d 5/2, 10f 7/2, 6g 9/2); they have no measured answer in the file.
