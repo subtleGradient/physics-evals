@@ -15,7 +15,7 @@ speaks the [protocol](PROTOCOL.md). The language is free.
 ```yaml
 name: my-theory
 version: "0.3"
-kind: continuum            # status-quo | historical | alternative | continuum | fixture
+kind: continuum            # status-quo | component (a part of it, e.g. general-relativity) | historical | alternative | continuum | fixture
 summary: one paragraph
 command: [python3, main.py]
 constants: [c, G]          # measured constants consumed; you get these and no others
