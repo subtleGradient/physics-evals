@@ -1,0 +1,43 @@
+name: geiger-nuttall-1911
+version: "0.1"
+kind: historical
+summary: >
+  The empirical law of Geiger and Nuttall (1911): the logarithm of the decay constant of an alpha emitter is a
+  straight line in the logarithm of the range of its alpha particles in air.  With Geiger's rule that the
+  range goes as the cube of the velocity, that is a straight line in the logarithm of the decay energy.  No
+  mechanism: two fitted numbers.  Geiger and Nuttall drew one line per radioactive series; this row has one
+  line for all nuclei, so it knows nothing of the charge of the nucleus.  It is here to show what the
+  tunnelling formula adds to the regularity that was known before it.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: gn_intercept
+    value: 34.2
+    status: fitted
+    fitted_on: [nuclear/alpha-decay-half-lives (dev split)]
+    note: "a of log10(T / s) = a + b log10(Q / MeV); unweighted least squares on the 93 dev cases (a = 34.21)"
+  - name: gn_slope
+    value: -39.4
+    status: fitted
+    fitted_on: [nuclear/alpha-decay-half-lives (dev split)]
+    note: "b of the same line (b = -39.44)"
+  - name: gn_sigma_dex
+    value: 3.6
+    status: fitted
+    fitted_on: [nuclear/alpha-decay-half-lives (dev split)]
+    note: "stated 1-sigma error = rms residual of the line on the dev split (3.62 decades)"
+invokes: []
+stances:
+  determinism: {value: not-addressed, because: "an empirical regularity between two measured quantities"}
+observables:
+  nucleus.alpha_half_life:
+    status: fitted
+    module: modules/alpha.py
+    from: ["log of the decay constant is linear in the log of the range (Geiger and Nuttall 1911)", "range proportional to the cube of the velocity (Geiger's rule)"]
+    stated: false
+    note: >
+      One straight line in log10 Q for all nuclei, fitted here on the dev split; the law as published was a line
+      per radioactive series in the range of the particles, and predates the knowledge of nuclear charge.
+      In-sample on the dev split; read it on the holdout.
+references:
+  - "H. Geiger and J. M. Nuttall, The ranges of the alpha particles from various radioactive substances and a relation between range and period of transformation, Phil. Mag. 22, 613 (1911) (from memory, unchecked: the paper is not in the uploads)"

@@ -1,0 +1,32 @@
+name: classical-barrier
+version: "0.1"
+kind: historical
+summary: >
+  The alpha particle as a classical particle in the electric field of the nucleus, the picture before 1928.
+  Scattering of fast alpha particles (Rutherford and his school, 1911 to 1927) showed that Coulomb's law holds
+  around heavy nuclei down to distances where the potential energy of an alpha particle is well above the
+  energy of the alpha particles that uranium itself emits.  A classical particle with less energy than the top of a barrier does not cross it:
+  the nucleus is stable.  One with more leaves in the time it takes to cross the nucleus.  There is no
+  half-life between the two.  The row is here to state that contradiction; it computes nothing else.
+command: [python3, main.py]
+constants: [e, epsilon_0, eV]
+parameters:
+  - name: cb_radius_per_cube_root_fm
+    value: 1.2
+    status: postulated
+    note: "where the Coulomb barrier is taken to end: this many fm times the cube root of the daughter's mass number (a round number; only the comparison of Q with the barrier height uses it, and for every case of the eval Q is below the barrier for any value between 1 and 3)"
+invokes: []
+stances:
+  determinism: {value: deterministic, because: "Newtonian mechanics of a charged particle in a static field"}
+observables:
+  nucleus.alpha_half_life:
+    status: derived
+    module: modules/alpha.py
+    from: ["Newton's mechanics for the alpha particle", "Coulomb's law outside the nucleus, an attraction inside"]
+    stated: false
+    note: >
+      Declines every case in which Q is below the top of the barrier, with the reason that it predicts no
+      decay at all (an infinite half-life has no logarithm to report).  A declined cell here is a wrong
+      prediction stated in words, not a question out of scope.
+references:
+  - "E. Rutherford, The scattering of alpha and beta particles by matter and the structure of the atom, Phil. Mag. 21, 669 (1911); G. Gamow, Zur Quantentheorie des Atomkernes, Z. Phys. 51, 204 (1928), which states the contradiction this row embodies (both from memory, unchecked: the papers are not in the uploads)"
