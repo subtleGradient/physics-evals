@@ -61,17 +61,17 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 139 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
+- 141 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 18, forbidden 68, unspecified 53.
+- Faster than light: allowed 18, forbidden 69, unspecified 54.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
-- Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, eng-pymunk.
+- Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
 - A stated unseen share of the energy budget, largest first: rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, swampland-quintessence 71.6%, strained-spacetime 69.0%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
-- Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, strong-phenomenology, thermodynamics, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, milne, newton.
+- Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, milne, newton.
   For a row that answers questions about galaxies or the universe (newton, mond, milne, general-relativity) the zero
   is a claim: it invokes nothing unseen there.  For a row about atoms, heat or a laboratory engine it only means
   that its author did not write 'energy_budget: not addressed'; read it as 'not addressed'.
@@ -94,8 +94,8 @@ every other block is its row author's.
 | [sm-hvp-lattice-2025](#sm-hvp-lattice-2025) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 2 |
 | [standard-model](#standard-model) | status-quo-part | forbidden | 3+1 | real | no share stated | 2 | 3 |
 | [stellar-structure](#stellar-structure) | status-quo-part | unspecified | 3+1 | unspecified | no share stated | 1 | 2 |
-| [strong-phenomenology](#strong-phenomenology) | status-quo-part | unspecified | 3+1 | unspecified | 0.0% | 0 | 2 |
-| [thermodynamics](#thermodynamics) | status-quo-part | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
+| [strong-phenomenology](#strong-phenomenology) | status-quo-part | unspecified | 3+1 | unspecified | not addressed | 0 | 2 |
+| [thermodynamics](#thermodynamics) | status-quo-part | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [aest](#aest) | alternative | forbidden | 3+1 | unspecified | no share stated | 3 | 5 |
 | [asymptotic-safety](#asymptotic-safety) † | alternative | forbidden | 3+1 | real | 95.3% | 3 | 2 |
 | [brans-dicke](#brans-dicke) † | alternative | forbidden | 3+1 | unspecified | no share stated | 1 | 2 |
@@ -167,10 +167,12 @@ every other block is its row author's.
 | [fixed-coupling-gluons](#fixed-coupling-gluons) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [fresnel-ether-drag](#fresnel-ether-drag) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [geiger-nuttall-law](#geiger-nuttall-law) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [gravity-cutoff-dark-energy-length](#gravity-cutoff-dark-energy-length) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hayashi-shirafuji-teleparallel](#hayashi-shirafuji-teleparallel) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [hertz-electrodynamics](#hertz-electrodynamics) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
 | [inverse-distance-attraction](#inverse-distance-attraction) | historical | allowed | 3+1 | unspecified | not addressed | 0 | 1 |
 | [lande-1923](#lande-1923) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [large-extra-dimensions-add-1998](#large-extra-dimensions-add-1998) | historical | forbidden | 5+1 | real | no share stated | 2 | 2 |
 | [light-corpuscles](#light-corpuscles) | historical | unspecified | 3+1 | denied | not addressed | 0 | 0 |
 | [local-hidden-variables](#local-hidden-variables) | historical | forbidden | 3+1 | denied | no share stated | 1 | 0 |
 | [lorentz-normal-zeeman](#lorentz-normal-zeeman) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
@@ -392,7 +394,7 @@ Kind: status-quo-part.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
 - Untested predictions:
   - Masses of neutron-rich nuclei not yet measured, by extrapolation of the mass formula: decided by new mass measurements at radioactive-beam facilities (a later atomic mass evaluation is a ready holdout).
   - The total proton-proton cross section keeps rising as the square of the logarithm of the energy: decided by a collider above the LHC or by cosmic-ray air showers.
@@ -405,7 +407,7 @@ Kind: status-quo-part.
 - Faster than light: **unspecified**. The theory is about equilibrium and small departures from it; it sets no limit of its own on speeds.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**.
-- Unseen: nothing (0.0%).
+- Unseen: nothing (not addressed).
   - Note: Molecules were its unseen ingredient until Brownian motion was measured (the eval matter/brownian-ne-fletcher-1911).
 - Untested predictions: none listed.
   - Note: Its statements are relations among measured properties and are tested wherever both sides have been measured.
@@ -1453,6 +1455,19 @@ Kind: historical. Built in this repository.
 - Untested predictions: none listed.
 - Source: Our construction; an empirical rule has no claims about the world beyond its formula.
 
+### gravity-cutoff-dark-energy-length
+
+Kind: historical.
+
+- Faster than light: **unspecified**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen (no share stated):
+  - a graviton with an extended structure of about 85 micrometres
+- Untested predictions:
+  - None stated here beyond the weakening of gravity below 85 um, which gravity/short-range-inverse-square tests.
+- Source: Our reading of the one paragraph in which Kapner et al. describe the scenario; not checked against Sundrum's paper.
+
 ### hayashi-shirafuji-teleparallel
 
 Kind: historical.
@@ -1501,6 +1516,21 @@ Kind: historical.
 - Unseen: nothing (not addressed).
 - Untested predictions: none listed.
 - Source: Our reading; the formula predates these questions.
+
+### large-extra-dimensions-add-1998
+
+Kind: historical.
+
+- Faster than light: **forbidden**. Our reading: a local field theory in six dimensions; the paper does not discuss it.
+- Dimensions: **5 of space, 1 of time**.
+- Entanglement: **real**. Our reading: the Standard Model, a quantum field theory, lives on the three-dimensional wall.
+- Unseen (no share stated):
+  - two compact space dimensions of radius about 0.1 mm in which only gravity propagates
+  - a tower of massive gravitons (mass spacing hbar/(R c), about 2 meV for R = 0.1 mm) (the mass spacing is hbar c / R computed here, not a number from the paper)
+- Untested predictions:
+  - Energy carried off into the extra dimensions by gravitons in collisions at TeV energies (hep-ph/9803315, p.7: 'missing energy'); decided by searches for a single jet or photon with missing momentum at hadron colliders. No eval on this board.
+  - Extra cooling of supernova cores by graviton emission (hep-ph/9803315, p.7, where SN 1987A is discussed); decided by the duration of the neutrino burst of a supernova. No eval on this board.
+- Source: ArXiv:hep-ph/9803315 for the dimensions and the unseen gravitons; the rest is our reading.
 
 ### light-corpuscles
 
@@ -1849,7 +1879,7 @@ Kind: historical. Block written by claims-existing (session 3).
   - the constant Higgs field that fills empty space and gives the masses
   - Note: No gravity, so no share of the energy budget is assigned to anything.
 - Untested predictions:
-  - The proton decays, chiefly to a positron and a neutral pion, at a rate fixed by the unification scale: no eval here; the underground detectors decided against the minimal model in the 1980s (this manifest's summary).
+  - The proton decays, chiefly to a positron and a neutral pion, at a rate fixed by the unification scale: no longer untested, scored on particle/proton-decay-superkamiokande (FAIL); the underground detectors decided against the minimal model in the 1980s (this manifest's summary).
   - Magnetic monopoles with a mass near the unification scale exist (from memory): decided by monopole searches in large underground and under-ice detectors; none has been found.
 - Source: Our reading of Georgi and Glashow (1974) and Georgi, Quinn and Weinberg (1974), the references of this manifest (cited there from memory).
 

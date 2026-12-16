@@ -1,6 +1,9 @@
 """Writes docs/CLAIMS.md from the 'claims:' blocks of the theory manifests.  Run from the repository root:
 
-    python3 docs/session3/claims_table.py
+    python3 docs/session3/claims_table.py            # write docs/CLAIMS.md
+    python3 docs/session3/claims_table.py --check    # write nothing; fail if a typed share is stale or the file is
+
+tests/test_claims_table.py calls stale_shares() so that a share typed before a parameter changed fails the suite.
 
 Nothing is typed here: every cell of the table is read from theories/<name>/theory.yaml."""
 import pathlib
@@ -43,6 +46,11 @@ def recomputed_shares(name):
     return [1 - omega_b]
 
 
+def agrees(typed, fresh):
+    """Typed shares (three decimals) against recomputed ones: the same count, each within half a unit of the third decimal."""
+    return len(typed) == len(fresh) and all(abs(a - b) < 0.00051 for a, b in zip(typed, fresh))
+
+
 KIND_ORDER = ["status-quo", "status-quo-part", "alternative", "continuum", "historical", "engineering"]
 
 
@@ -62,7 +70,8 @@ def share_text(normal):
     return "not addressed" if share is None and not normal["unseen"] else "no share stated" if share is None else f"{100 * share:.1f}%"
 
 
-def main():
+def render():
+    """(the text of docs/CLAIMS.md, rows with claims, rows without, rows whose typed shares no longer follow from their parameters)."""
     rows, missing = [], []
     for path in sorted((ROOT / "theories").glob("*/theory.yaml")):
         name = path.parent.name
@@ -139,7 +148,7 @@ def main():
     for name in FLAT_LCDM + ONE_DARK_COMPONENT:
         typed = [item["share_of_energy_budget"] for item in by_name[name]["unseen"] if isinstance(item.get("share_of_energy_budget"), (int, float))]
         fresh = recomputed_shares(name)
-        good = len(typed) == len(fresh) and all(abs(a - b) < 0.00051 for a, b in zip(typed, fresh))
+        good = agrees(typed, fresh)
         if not good:
             stale.append(name)
         add(f"| {name} | {', '.join(f'{value:.3f}' for value in typed)} | {', '.join(f'{value:.4f}' for value in fresh)} | {'agrees' if good else 'STALE'} |")
@@ -212,7 +221,27 @@ def main():
         if claims.get("untested_note"):
             add(f"  - Note: {sentence(claims['untested_note'])}")
         add(f"- Source: {sentence(normal['source'] or 'not stated')}")
-    (ROOT / "docs" / "CLAIMS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    return "\n".join(out) + "\n", rows, missing, stale
+
+
+def stale_shares():
+    """Rows whose typed shares of the energy budget no longer follow from their declared parameters."""
+    return render()[3]
+
+
+def main():
+    text, rows, missing, stale = render()
+    target = ROOT / "docs" / "CLAIMS.md"
+    if "--check" in sys.argv:
+        problems = []
+        if stale:
+            problems.append("STALE shares (a parameter changed after the share was typed): " + " ".join(stale))
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            problems.append("docs/CLAIMS.md is not what the manifests give: run python3 docs/session3/claims_table.py")
+        if problems:
+            sys.exit("; ".join(problems))
+        return
+    target.write_text(text, encoding="utf-8")
     print(f"docs/CLAIMS.md: {len(rows)} rows with claims, {len(missing)} without: {' '.join(missing)}")
     if stale:
         sys.exit("STALE shares (a parameter changed after the share was typed): " + " ".join(stale))

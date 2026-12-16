@@ -100,3 +100,13 @@ the two manifests by hand and put a guard in the generator: a part that takes ne
 module and lists nothing unseen must carry `energy_budget: not addressed`, or the generator stops with the names
 (it stopped on exactly these two before the edit). general-relativity keeps its empty list without the key: for a
 row that answers questions about galaxies, "nothing unseen" is a claim.
+
+## 8. A test for the typed shares, and docs/CLAIMS.md
+
+`docs/session3/claims_table.py` gained `--check` (writes nothing; fails if a typed share no longer follows from the
+row's parameters, or if docs/CLAIMS.md is not what the manifests give) and two functions, `stale_shares()` and
+`agrees()`. `tests/test_claims_table.py` calls them: a stale share now fails `python3 -m unittest discover -s tests`.
+The test does not fail on a docs/CLAIMS.md that is merely behind the manifests, because twenty contexts edit
+manifests tonight; `--check` does. docs/CLAIMS.md regenerated: strong-phenomenology and thermodynamics read "not
+addressed"; the zero list is now general-relativity, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu,
+milne, newton, each of which answers questions about galaxies or the universe.
