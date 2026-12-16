@@ -38,9 +38,9 @@ tabulated curves (or the 95 torque measurements of 2020 with their geometry): se
 The fitted central values at these ranges are not published; both papers say no Yukawa term improved
 the fit by 2σ at any range. Our σ can overstate the true one by up to a factor of two. Because the
 Gaussian is ours, the verdict is a band: PASS for χ²/dof ≤ 2, TENSION up to 4, FAIL beyond. With two
-cases this means: a theory fails if its summed strength exceeds about 1.0 at 56 µm and at 38.6 µm
-together (χ²/dof = 3.84 for exactly 1 in both, TENSION), and fails outright above about 1.02·√(4/3.84).
-A single case at α = 8/3 gives 27 on its own.
+cases this means: a theory whose summed strength is exactly 1 at both ranges is at χ²/dof = 3.84
+(TENSION); it fails from 1.02 upwards; it passes below 0.72. A strength of 8/3 in one case alone
+gives χ²/dof = 13.7.
 
 **The cumulative question is our reduction.** The experiments fit one Yukawa term at a time. Asking
 for the summed strength of all terms of at least the stated range is valid because the exclusion
