@@ -1,0 +1,40 @@
+# Numbers typed from L. M. Lubin & A. Sandage, "The Tolman surface brightness test for the reality of the expansion.
+# IV. A measurement of the Tolman signal and the luminosity evolution of early-type galaxies",
+# arXiv:astro-ph/0106566v1 (29 Jun 2001).   Page = page of the PDF:
+# Uploads/06_arxiv-alt-cosmologies/static-plasma-cosmologies/crit__astro-ph_0106566.pdf
+source: arXiv:astro-ph/0106566v1
+galaxies: 34                       # abstract, p.1: "34 early-type galaxies from the three clusters"
+reduction: "q0 = 1/2, H0 = 50 (Mattig equations) for linear radii; K corrections of Table 1"     # p.12, Tables 5-7
+# Final values, Eq. 7, p.12: depression of the mean surface brightness at fixed linear radius against the local
+# relation, as the exponent n in 2.5 log10 (1 + z)^n mag, weighted mean of the Petrosian radii eta = 1.7 and 2.0.
+bands:
+  R:
+    clusters: {"Cl 1604+4321": 0.9243}                 # Table 5, p.34; Table 8, p.35
+    n: 2.59                                            # Eq. 7, p.12; abstract
+    n_sigma: 0.17
+    n_q0_0: 2.28                                       # Sec. 5, p.19
+    n_q0_1: 2.81                                       # Sec. 5, p.19
+    n_tired_light_distance: 1.61                       # Sec. 6, p.22 (sigma 0.13)
+    evolution_exponent_models: [0.85, 2.36]            # Sec. 4.2, p.18: "p = 0.85 - 2.36 in the R band", over the models and q0
+  I:
+    clusters: {"Cl 1324+3011": 0.7565, "Cl 1604+4304": 0.8967}     # Tables 6-7, p.34-35; Table 8
+    n: 3.37
+    n_sigma: 0.13
+    n_q0_0: 3.06
+    n_q0_1: 3.55
+    n_tired_light_distance: 2.27                       # Sec. 6, p.22 (sigma 0.12)
+    evolution_exponent_models: [0.76, 2.07]            # Sec. 4.2, p.18
+# Table 8, p.35: change of log R (dex) relative to the q0 = 1/2 reduction, per cluster.
+delta_log_radius:
+  "Cl 1324+3011": {q0_0: 0.082, q0_1: -0.057, tired_light: 0.305}
+  "Cl 1604+4304": {q0_0: 0.097, q0_1: -0.064, tired_light: 0.346}
+  "Cl 1604+4321": {q0_0: 0.100, q0_1: -0.065, tired_light: 0.354}
+tired_light_distance: "D = (c/H0) ln(1 + z), the same now and when the light left (Eq. 12, p.20); log A = 4.464 + log[ln(1 + z)] (Eq. 14, p.21)"
+slope_printed: 3.1                 # Sec. 5, p.19: "For our most reliable values of eta = 1.7 and 2.0, the average slope is 3.1" (of <SB> against log R)
+# Other printed statements used in the eval's text, not in its arithmetic:
+model_miss_mag: 0.4                # p.18: the tau = 0.2 Gyr model's evolution is "~0.4 mag larger in the I band tha[n] what we measure"
+no_size_evolution: "p.13: 'if the radius does not evolve over the look-back time'"
+per_eta:                           # Tables 5-7, p.34-35: eta, n, sigma (the values below eta = 1.7 are discarded by the paper, p.12)
+  "Cl 1604+4321 (R)": [[1.0, 3.43, 0.23], [1.3, 3.15, 0.23], [1.5, 3.11, 0.23], [1.7, 2.76, 0.24], [2.0, 2.48, 0.25]]
+  "Cl 1324+3011 (I)": [[1.0, 4.15, 0.25], [1.3, 3.81, 0.23], [1.5, 3.81, 0.21], [1.7, 3.48, 0.23], [2.0, 3.25, 0.25]]
+  "Cl 1604+4304 (I)": [[1.0, 4.20, 0.26], [1.3, 3.93, 0.24], [1.5, 3.91, 0.24], [1.7, 3.50, 0.26], [2.0, 3.29, 0.30]]

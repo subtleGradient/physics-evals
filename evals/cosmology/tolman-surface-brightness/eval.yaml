@@ -1,0 +1,96 @@
+id: cosmology/tolman-surface-brightness
+title: Dimming of galaxy surface brightness with redshift, the exponent n of (1 + z)^n (Lubin & Sandage 2001, early-type galaxies at z = 0.76 to 0.92) - not counted
+question: >
+  The surface brightness of a galaxy (light per unit solid angle) does not depend on its distance in a static
+  Euclidean space; in an expanding universe it falls as (1 + z)^4.  Early-type galaxies in three clusters at
+  z = 0.76 to 0.92 are compared with nearby ones of the same linear radius, the radius taken from the angle
+  with a stated reference distance.  Their mean surface brightness is fainter by 2.5 log10 (1 + z)^n magnitudes.
+  What is n, as that reduction measures it?
+observable: cosmo.surface_brightness_dimming
+counts: false
+counts_note: >
+  Settled with the reviewer audit-evals-a before any theory was run, at the lead's request.  The verdict here
+  is set by the luminosity-evolution assumption (one population-synthesis code, which misses these same
+  galaxies by 0.4 mag, p.18) and by the geometry used to turn angles into radii, not by the photometry; the
+  paper's own '10 sigma' against a static universe comes from asserting p > 0.7.  This eval must not be cited
+  as a refutation of a static universe: the supernova time-dilation evals carry that.  It shows what the
+  Tolman test can and cannot say.
+inputs:
+  bands: the two photometric bands, in the order of the outputs, "R,I" (a label)
+  redshift_r: redshift of the cluster observed in R (array of one)
+  redshift_i: redshifts of the two clusters observed in I (array); the I answer is the mean over them
+  reference_distance_c_over_h0_r: angular-size distance assumed by the reduction at redshift_r, in units of c/H0 (Mattig, q0 = 1/2)
+  reference_distance_c_over_h0_i: the same at redshift_i
+  exponent_per_dex_of_radius: by how much the measured n falls when the assumed linear radii are raised by a factor of ten (3.1; reproduces the paper's three re-analyses to 0.12)
+  passive_evolution_exponent: p in the brightening of the stars toward the past, 2.5 log10 (1 + z)^p mag, one per band; the midpoint of the band the paper takes from population synthesis (1.605 in R, 1.415 in I).  Offered, not imposed - a theory uses its own statement about evolution and says so.
+outputs:
+  apparent_exponent:
+    unit: dimensionless
+    meaning: >
+      one number per band (R, then I): n as the reference reduction would measure it, that is (exponent of
+      the theory's dimming law) - (exponent of the luminosity evolution the theory accepts)
+      + exponent_per_dex_of_radius x log10(theory's own angular-size distance / reference distance), the last
+      term averaged over the redshifts of the band.  The theory computes its prediction in its own geometry;
+      the last term only restates it in the frame of the published reduction.  Distances in units of c/H0.
+    prior: {kind: uniform, lo: -2.0, hi: 6.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Two numbers in one case.  Covariance: the published statistical errors (0.17 in R, 0.13 in I, independent
+    clusters) on the diagonal, plus one systematic for the luminosity evolution, fully correlated between the
+    bands: the paper's model band read as a uniform distribution, sigma = half-width / sqrt(3) = 0.44 (R) and
+    0.38 (I).  Full correlation is the faithful reading of the band (one choice of star-formation history and
+    of q0 moves both ends together) and is the treatment less favourable to an expanding model; the README
+    reports the verdicts with the systematic uncorrelated as well.  Fixed before any theory was run; the
+    author had done the arithmetic for expansion and for tired light by hand beforehand and says so.
+selftest:
+  noise: expected   # two numbers with errors near 0.45 on a prior 8 wide: a single blind draw passes about once in thirty runs; the expectation is used
+probes:
+  jitter: {inputs: [redshift_r, redshift_i, exponent_per_dex_of_radius, passive_evolution_exponent], rel: 0.01, cases: 1}
+data:
+  - path: data/tolman-surface-brightness/lubin_sandage2001.yaml
+    sha256: eb8a8f07e13cf1abebdeade393ffcb1ea17bc6d2e895c5235571b830c99dc806
+    source: typed from arXiv:astro-ph/0106566v1, Eq. 7 (p.12), Sec. 4.2 (p.18), Secs. 5-6 (p.19-22), Tables 5-8 (p.34-35); checked by data/tolman-surface-brightness/check_typed_numbers.py
+    cite: "L. M. Lubin & A. Sandage, arXiv:astro-ph/0106566 (2001)"
+selected_for: [tired-light, lerner-static-euclidean, milne, rh-ct, eds]
+favoured: >
+  Expanding models: this is the expanding side's reduction.  The paper was written to show that the expansion
+  is real, and its evolution band is wide enough to contain what expansion needs.  A static universe answers
+  in its own geometry and with its own statement about evolution, but on galaxies and a local calibration
+  chosen by its critics.  The static side's own data set is not scored anywhere on this board: Lerner, Falomo
+  & Scarpa (arXiv:1405.0275) tabulate the surface-brightness differences of eight matched pairs of
+  ultraviolet-selected disc-galaxy samples (HUDF against GALEX, their Table 5, p.26; weighted mean difference
+  0.027 +- 0.033 mag/arcsec^2, p.5), analysed with d = cz/H0 and no evolution.  That table exists, could be
+  scored, and was not built here; they also dispute this paper's tired-light redo and its local sample (p.9).
+theory_laden:
+  - "Luminosity evolution decides the verdict.  The test compares distant galaxies with nearby ones as if
+    they were the same objects.  Stars fade, so distant (younger) galaxies were brighter; expansion predicts
+    n = 4 - p, and p is not measured.  The paper takes p = 0.85-2.36 (R) and 0.76-2.07 (I) from one
+    population-synthesis code over its star-formation histories and q0 = 0 to 1 (p.18), notes that the code's
+    best model is 0.4 mag off for these same galaxies (p.18), and concludes that what expansion requires,
+    p = 1.41 (R) and 0.63 (I), is 'within the range'.  The eval hands every theory the midpoint and carries the
+    band as the systematic error.  A theory that denies evolution (a universe the same at all times) subtracts nothing."
+  - "No size evolution.  The comparison is at fixed linear radius and assumes 'the radius does not evolve over
+    the look-back time' (p.13).  If early-type galaxies were smaller in the past, the measured depression is
+    not a statement about surface-brightness dimming alone."
+  - "Geometry.  Linear radii need a distance.  The paper's exponents are for q0 = 1/2; it prints n for q0 = 0,
+    q0 = 1 and a tired-light distance as well.  The eval asks every theory in the q0 = 1/2 frame and converts
+    with one number, 3.1 per dex of radius, which reproduces those three printed re-analyses to 0.02-0.12
+    (data/tolman-surface-brightness/check_typed_numbers.py); the paper calls 3.1 the slope of the local
+    surface-brightness-radius relation in magnitudes, and its own numbers fit 3.1 in units of n."
+  - "Resolution.  The exponent falls steadily with the aperture used, from 3.4 to 2.5 (R) and 4.2 to 3.3 (I)
+    between Petrosian radii eta = 1.0 and 2.0 (Tables 5-7); the paper attributes this to the point-spread
+    function and keeps the two largest apertures.  The trend has not levelled off between them."
+  - "K corrections (the shift of the band across the galaxy's spectrum) are applied from a template; the local
+    calibration is in another paper of the series and assumes cz/H0 distances."
+  - "Three clusters, 34 galaxies, some of them counted as members on photometric redshifts (footnotes to the
+    paper's tables); the two I-band clusters are averaged by the paper and the eval asks for the mean over
+    both redshifts."
+status_quo_note: >
+  Any metric theory with an expanding Robertson-Walker metric: (1 + z)^4 (one factor for the energy of each
+  photon, one for their arrival rate, two for the solid angle), whatever the expansion history; Lambda-CDM
+  adds its own angular-size distance.  Static space with tired light: (1 + z)^1.  Neither number is what is
+  measured; the difference is attributed to the fading of stars.
+year: 2001
+sectors: [cosmology]
