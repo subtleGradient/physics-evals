@@ -24,7 +24,13 @@ scoring:
     and may pass within its own uncertainty, and the board shows both.  A zero or negative answer is
     placed at the bottom of the scale.
 holdout_fraction: 0.0
-selected_for: [causal-sets, vacuum-zero-point-planck-cutoff]
+selected_for: [causal-sets, vacuum-zero-point-planck-cutoff, superfluid-vacuum, asymmetric-tensor, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr]
+selected_note: >
+  causal-sets, superfluid-vacuum and the zero-point row: their answers were known to the author of the eval.
+  The three asymmetric-tensor rows: the collaborator's manuscripts print Lambda = 2 / R_h^2, that is
+  Omega_Lambda = 2/3 (pointed out by the reviewer audit-evals-a before any of those rows answered); at the
+  expansion rate handed out here that is 2.6% below the target, and with the model's own horizon
+  (71.4 km/s/Mpc) 9.3% above it.  None of these cells is a pass that could have failed unseen.
 data:
   - path: data/planck-2018-dark-energy/omega_lambda.yaml
     sha256: 8cd5523081dbd3605e18b95e3692f7456b906caae50477ad1451183aa1664374
@@ -42,6 +48,14 @@ theory_laden:
   - "Error model.  Table 2 gives Omega_Lambda and H0 with separate errors and no correlation.  They are
     positively correlated in the fit, so the relative errors are added linearly: 1.07% + 2 x 0.80% = 2.7%.
     The uncertainty of G (2.2e-5) is neglected."
+  - "The expansion rate is an input, and the error model depends on whether an answer uses it.  For an answer
+    that is a fixed fraction of the critical density 3 H0^2 / (8 pi G) at the H0 handed out (a horizon or
+    holographic argument), the error of H0 cancels and the test is Omega_Lambda = 0.6847 +- 0.0073 alone,
+    1.07%.  The 2.7% used for the verdict is right only for an answer that does not use the input.  The
+    README gives each row's distance on both footings (found by the reviewer, 2026-12-15)."
+  - "The target is Omega_Lambda of the same Planck fit that other cosmology evals use.  For every row that
+    fits Omega_m to the cosmology pack (status-quo, lambda-cdm and rows that borrow them) the number is an
+    input and the eval is out of scope, not a prediction to be scored."
   - "Sign.  The measured density is positive.  A theory that predicts a symmetric distribution about zero
     is asked for the magnitude."
   - "Units.  The Planck density is formed with G, not 8 pi G.  A theory that works in reduced Planck units
