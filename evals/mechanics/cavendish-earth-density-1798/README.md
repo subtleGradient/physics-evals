@@ -19,8 +19,10 @@ error of the mean over the 17 experiments, 0.050. (With today's G the formula 3g
 inputs, 1.2 standard errors above; that is a statement about his accuracy, not a prediction of any theory.) Cavendish prints 5.48; that is the mean for his second wire
 only (a slip noticed long ago; here it is simply recomputed from his table).
 
-**Who answers.** Nobody is expected to. No historical rival is offered by us: before 1798 there were estimates,
-not theories, of this number.
+**Who answers.** No theory is expected to. One estimate is on the board: `newton-earth-density-guess`
+(pk-history's row), the sentence of the *Principia* that the Earth is "five or six times" as dense as water,
+entered as 5.5 ± 0.5 and declared a guess. It passes, and is named under `selected_for` because that was known
+when the row was added. Every row that takes G from experiment is out of scope.
 
 **Weaknesses.** One number. Statistical error only, against an author who himself suspected a systematic
 effect of air currents. The question presupposes the inverse-square law from 0.2 m to the radius of the Earth.

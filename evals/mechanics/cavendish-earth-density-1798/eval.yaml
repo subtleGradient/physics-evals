@@ -32,6 +32,7 @@ probes:
   jitter: {inputs: [seconds_pendulum_length_m, body_mean_diameter_m, water_density_kg_m3], rel: 0.01, cases: 1}
 probes_note: one made-up body (roughly the Moon) is asked and not scored
 holdout_fraction: 0.0
+selected_for: [newton-earth-density-guess]   # a row (pk-history's) added after this eval, knowing that Newton's "five or six times" brackets the result
 split_note: one number; nothing is held out and nothing may be fitted to it
 data:
   - path: data/tabletop-originals/cavendish1798.yaml
