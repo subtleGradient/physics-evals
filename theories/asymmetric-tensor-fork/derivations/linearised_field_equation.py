@@ -226,3 +226,43 @@ print("""   => with the printed r_c = 2GM/c^2 the admittance of the fourth-order
       critical impact parameter, where the printed alpha_s^2 = 1 - r_c/r has them at 1.5 r_c and sqrt(27)/2 r_c.
       At 1.5 r_c the two printed statements differ by 0.15 in alpha_s^2 (0.482 against 0.333).""")
 
+print()
+print("F. The printed covariant tensor, with the medium in radial motion, against the full field equation (vacuum: Ricci = 0)")
+print("-" * 78)
+# S = -alpha_s^2 u u + (eta + u u) / alpha_s^2 = eta / alpha_s^2 + (1/alpha_s^2 - alpha_s^2) u u      (P#L167, with h = eta + u u, P#L173)
+# Static and spherically symmetric: alpha_s(r) and a radial four-velocity u_mu = (-gamma, gamma v, 0, 0), normalised with eta (P#L172).
+mass = sp.Symbol("m", positive=True)                                    # G M / c^2
+alpha_s = r / (r + mass)
+cubic = 4 * r ** 3 + 6 * r ** 2 * mass + 4 * r * mass ** 2 + mass ** 3     # ((r + m)^4 - r^4) / m
+gamma_squared = 1 + r ** 2 * mass / cubic
+flat = sp.diag(-1, 1, r ** 2, r ** 2 * sp.sin(th) ** 2)
+velocity = sp.Matrix([-sp.sqrt(gamma_squared), r * sp.sqrt(mass / cubic), 0, 0])
+tensor = (flat / alpha_s ** 2 + (1 / alpha_s ** 2 - alpha_s ** 2) * velocity * velocity.T).applyfunc(sp.simplify)
+inverse = tensor.inv().applyfunc(sp.simplify)
+gammas = [[[sp.simplify(sum(inverse[a, d] * (sp.diff(tensor[d, b], coords[c_]) + sp.diff(tensor[d, c_], coords[b]) - sp.diff(tensor[b, c_], coords[d]))
+                            for d in IDX) / 2) for c_ in IDX] for b in IDX] for a in IDX]
+ricci_f = sp.zeros(4, 4)
+for b in IDX:
+    for c_ in IDX:
+        ricci_f[b, c_] = sp.simplify(sum(sp.diff(gammas[a][b][c_], coords[a]) - sp.diff(gammas[a][b][a], coords[c_])
+                                         + sum(gammas[a][a][d] * gammas[d][b][c_] - gammas[a][c_][d] * gammas[d][b][a] for d in IDX)
+                                         for a in IDX))
+print("   alpha_s = r / (r + m),  gamma^2 = 1 + r^2 m / (4 r^3 + 6 r^2 m + 4 r m^2 + m^3),  m = G M / c^2")
+print("   u.u =", sp.simplify(-gamma_squared + r ** 2 * mass / cubic), "   Ricci tensor of S identically zero:", ricci_f == sp.zeros(4, 4))
+print("   S_theta_theta = (areal radius)^2 =", sp.factor(tensor[2, 2]), "   -S_tt =", sp.factor(-tensor[0, 0]),
+      " = 1 - 2m/(r + m):", sp.simplify(-tensor[0, 0] - (1 - 2 * mass / (r + mass))) == 0)
+print("   far from the body: alpha_s^2 =", sp.series(alpha_s ** 2, mass, 0, 3), "   gamma^2 - 1 =", sp.series(gamma_squared - 1, mass, 0, 2))
+print("""   => the printed form of the tensor, with the medium flowing radially at v^2 ~ G M / (4 r) and at rest at infinity,
+      is an exact vacuum solution of the author's eq. (32): Schwarzschild's geometry, with areal radius r + G M/c^2.
+      Its alpha_s^2 agrees with the printed 1 - 2 G M/(r c^2) to first order.  The printed static matrix (u = 0,
+      alpha_s^2 = 1 - 2 G M/(r c^2), Cartesian) is not a solution beyond first order.""")
+iso = sp.Symbol("rho", positive=True)
+matrix_form = sp.diag(-(1 - 2 * mass / iso), 1 / (1 - 2 * mass / iso), iso ** 2 / (1 - 2 * mass / iso), iso ** 2 * sp.sin(th) ** 2 / (1 - 2 * mass / iso))
+cm = (tt, iso, th, ph)
+inv_m = matrix_form.inv()
+gam_m = [[[sum(inv_m[a, d] * (sp.diff(matrix_form[d, b], cm[c_]) + sp.diff(matrix_form[d, c_], cm[b]) - sp.diff(matrix_form[b, c_], cm[d]))
+               for d in IDX) / 2 for c_ in IDX] for b in IDX] for a in IDX]
+ricci_tt = sp.simplify(sum(sp.diff(gam_m[a][0][0], cm[a]) - sp.diff(gam_m[a][0][a], cm[0])
+                           + sum(gam_m[a][a][d] * gam_m[d][0][0] - gam_m[a][0][d] * gam_m[d][0][a] for d in IDX) for a in IDX))
+print("   R_tt of the printed static matrix diag(-a, 1/a, 1/a, 1/a), a = 1 - 2m/rho:", sp.factor(ricci_tt), " (second order in m: not a vacuum solution)")
+

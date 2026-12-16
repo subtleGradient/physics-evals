@@ -94,6 +94,15 @@ That was wrong. They give three, which do not agree
    longitudinal gravitational wave. Its quadrupole power is (G/60c⁵)⟨2 I⃛_ij I⃛_ij + (tr I⃛)²⟩: **one sixth of
    Einstein's** for a circular orbit, 0.167 to 0.169 of it for eccentricities up to 0.7. One polarisation, no tensor part.
 
+One more result of the same note bears on the static sector (K2). The manuscripts print two one-body forms, the
+static matrix and the areal line element, and do not say which solves the field equation. Put to the full
+equation (eq. 32 outside a body: the Ricci tensor of the symmetric part vanishes), the printed covariant tensor
+with the medium **flowing radially** has exactly one static solution that is at rest at infinity:
+α_s = (1 + GM/(rc²))⁻¹ with v² ≈ GM/(4r), and it is Schwarzschild's geometry, the geometry of the areal line
+element (Result 7). The static matrix is not a solution beyond first order. So the six one-body cells rest on
+what the author's equation gives for the author's tensor, not on a choice between two printed forms; they remain
+twins of general relativity's and add nothing to it.
+
 Which one the cells carry, and why. Readings 2 and 3 agree in the near zone (Newton's potential, and in reading 2 a
 gravitomagnetic potential from the 0i component) and disagree about radiation: none under 2 with the printed tensor,
 a scalar wave under 3. The manuscripts state explicitly that gravitational radiation is the longitudinal wave, so
@@ -493,6 +502,7 @@ The row now carries the model's own answers only. Numbers are from runs without 
 | Two cells moved from "needs the author" to "implied twin of Bohr's answer" on a second reading of C L1833 and C L4036-L4039 (with the reviewer): the printed energy of the wave taken up in a transition, over h. The frozen original row does not answer them; they add nothing and could not have failed | atomic/rydberg-from-e-m-h-1924, atomic/franck-hertz-1914 | (new evals) → PASS, PASS |
 | a0(z) = a0/(1+z) kept (reviewer's ruling); the contradiction between the two printed forms recorded | galaxies lensing evals | unchanged |
 | `claims:` block in the manifest; docs/GAPS.md; derivations/FIELD_EQUATION.md | none | |
+| Class B, done: the printed covariant tensor with the medium in radial motion solves the full field equation exactly, and the solution is Schwarzschild's geometry (Result 7); the static matrix does not | the six gravity cells | unchanged (twins of general relativity); K2 is now a consequence of the author's equation for his tensor, not a choice between two printed forms |
 | The printed fourth-order equation near a collapsed body has no horizon and no light ring (Result 6); recorded next to the shadow cell, which carries the other printed statement | none | |
 | What source the printed cosmological metric needs under the author's eq. 32 (Result 5); the vacuum term Λ = 2/R_h² declared under `unseen` with share 0.67 | none | |
 

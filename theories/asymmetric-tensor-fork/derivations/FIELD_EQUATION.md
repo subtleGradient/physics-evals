@@ -196,7 +196,54 @@ documents and asserted repeatedly); under the second the model would have no sha
 fail that eval. Far from the body (r ≫ r_c) the two agree to e^(−r/r_c), which is why the solar-system tests
 cannot tell them apart.
 
-## 7. What this means for the row
+## 7. The one-body field again: the printed tensor, with the medium in motion, solves the full equation
+
+Sections 2 and 3 used the linear equation. The author calls eq. (29) "the weak-field linearized limit of the
+full non-linear Section 12 curvature" (P L375) and writes the full statement as G_μν = (8πG/c⁴)T_μν (eq. 32), so
+outside a body the full equation is: the Ricci tensor of the symmetric part vanishes. The manuscripts print
+two static forms, the matrix diag(−α_s², 1/α_s², 1/α_s², 1/α_s²) with α_s² = 1 − 2GM/(rc²) (P L199-L204) and
+the areal line element (Cheat Sheet L761), and do not say which one solves the equation. The question can be
+put to the printed covariant form of the tensor itself (P L167, with h = η + u u, P L173):
+
+    S_μν = −α_s² u_μ u_ν + (η_μν + u_μ u_ν)/α_s² = η_μν/α_s² + (1/α_s² − α_s²) u_μ u_ν,
+
+a scalar α_s and a unit four-velocity u of the medium on the flat background. Take both static and spherically
+symmetric, u radial: u_μ = (−γ, γv, 0, 0). Three facts fix the two functions α_s(r) and v(r).
+
+1. The t-r block of S has determinant −1 for any α_s and v, because u is a unit vector:
+   det = α_s⁻⁴ · det(η₂) · (1 + (1 − α_s⁴) u·u) = −1.
+2. S_θθ = r²/α_s², so the areal radius is R = r/α_s. For Schwarzschild's geometry written with any radial
+   coordinate r and any choice of time t + f(r), the t-r block has determinant −(dR/dr)². With fact 1, dR/dr = 1:
+   R = r + b, that is α_s = r/(r + b).
+3. −S_tt must be 1 − 2m/R, m = GM/c². That gives γ² = (1/α_s² − 1 + 2m/R)/(1/α_s² − α_s²), which tends to
+   (b + m)/(2b) far away. The medium is at rest at infinity only for b = m.
+
+> **Result 7.** With α_s = r/(r + m) = (1 + GM/(rc²))⁻¹ and a radial speed of the medium given by
+> γ² = 1 + r²m/(4r³ + 6r²m + 4rm² + m³) (so v² ≈ GM/(4rc²) far away, zero at infinity), the printed tensor is an
+> exact solution of the vacuum equation: its Ricci tensor vanishes identically (script, F). It is Schwarzschild's
+> geometry with areal radius r + GM/c². Among static, spherically symmetric tensors of the printed form with the
+> medium at rest at infinity it is the only one.
+
+What follows, and what does not.
+
+- The geometry of the areal line element, on which the fork's six one-body cells rest (K2), is then not a second
+  printed assertion standing beside the tensor: it is what the author's field equation gives for the author's
+  tensor. That is a result inside the model. It is also Schwarzschild's solution, so the cells remain twins of
+  general relativity's and add nothing to it.
+- It requires the medium to flow. With u = 0 the printed form is the static matrix, and that is not a solution
+  beyond first order: R_tt = −2m²/ρ⁴ for α_s² = 1 − 2m/ρ (script, F). The row asymmetric-tensor-isotropic carries
+  that matrix and fails Mercury's perihelion and the black-hole shadow.
+- The scalar law changes at second order: α_s² = 1 − 2m/r + 3m²/r² − …, not the printed 1 − 2GM/(rc²) exactly, and a
+  static clock runs at (−S_tt)^½ = ((r − m)/(r + m))^½, which equals α_s only to first order. The printed
+  statements "dτ = α_s dt" and "P_dyn = ρ_τ GM/r" hold to the order at which they have been tested.
+- The speed of the flow is not the one the manuscripts name. They attach |dh|² = 2GM/r to the body through
+  P_dyn = ½ρ_τ|dh|² (P L151, L647); the solution needs v² ≈ GM/(4r). The factor of eight is open.
+- That a static black hole can be written as a conformal factor times Gordon's optical metric of a moving
+  medium, η + (1 − n⁻²) u u, is known from the analogue-gravity literature (from memory: Liberati, Tricella and
+  Visser 2018 for the form without the conformal factor). Here the index is n = 1/α_s², the one the manuscripts
+  give light (Cheat Sheet L1009).
+
+## 8. What this means for the row
 
 | question | the model's own answer | where it is scored |
 |---|---|---|
@@ -206,5 +253,6 @@ cannot tell them apart.
 | Frame dragging | The 0i component of (c) on the printed S_0i is Einstein's linear equation: the Lense-Thirring rate. | gravity/gyroscope-precession, marked same_physics_as |
 | Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
 | What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
+| Which static geometry around one body? | Schwarzschild's: the printed tensor with the medium flowing radially solves the full equation exactly (Result 7); the printed static matrix does not. | the gravity pack: PASS, twins of general relativity |
 | Is there a horizon and a shadow? | Two printed answers: yes, at r_c, with Schwarzschild's shadow (the line element); no (the fourth-order equation, Result 6). | gravity/black-hole-shadows carries the first: PASS, a twin of general relativity; the second would fail |
 | What does the expansion law need as a source? | The critical density with p_r = −ρc² (Result 5); the printed Λ = 2/R_h² is two thirds of it. | not an eval; declared under `claims: unseen` |

@@ -65,3 +65,15 @@ E. The printed fourth-order equation near a compact body: laplacian(Phi) - r_c^2
       no horizon at r_c, and since alpha_s^2 / r^2 has no stationary point there is no circular light orbit and no
       critical impact parameter, where the printed alpha_s^2 = 1 - r_c/r has them at 1.5 r_c and sqrt(27)/2 r_c.
       At 1.5 r_c the two printed statements differ by 0.15 in alpha_s^2 (0.482 against 0.333).
+
+F. The printed covariant tensor, with the medium in radial motion, against the full field equation (vacuum: Ricci = 0)
+------------------------------------------------------------------------------
+   alpha_s = r / (r + m),  gamma^2 = 1 + r^2 m / (4 r^3 + 6 r^2 m + 4 r m^2 + m^3),  m = G M / c^2
+   u.u = -1    Ricci tensor of S identically zero: True
+   S_theta_theta = (areal radius)^2 = (m + r)**2    -S_tt = (-m + r)/(m + r)  = 1 - 2m/(r + m): True
+   far from the body: alpha_s^2 = 1 - 2*m/r + 3*m**2/r**2 + O(m**3)    gamma^2 - 1 = m/(4*r) + O(m**2)
+   => the printed form of the tensor, with the medium flowing radially at v^2 ~ G M / (4 r) and at rest at infinity,
+      is an exact vacuum solution of the author's eq. (32): Schwarzschild's geometry, with areal radius r + G M/c^2.
+      Its alpha_s^2 agrees with the printed 1 - 2 G M/(r c^2) to first order.  The printed static matrix (u = 0,
+      alpha_s^2 = 1 - 2 G M/(r c^2), Cartesian) is not a solution beyond first order.
+   R_tt of the printed static matrix diag(-a, 1/a, 1/a, 1/a), a = 1 - 2m/rho: -2*m**2/rho**4  (second order in m: not a vacuum solution)
