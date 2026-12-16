@@ -3,13 +3,13 @@
 Places where the manuscripts (commit 1e07bee) print two things that cannot both hold, or print nothing where
 an experiment asks. The fork cannot settle these; each is marked "needs the author" in [GAPS.md](GAPS.md).
 Line numbers: P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex.
-Nothing here is a claim about what the author thinks. The derivations behind items 1 to 5, 9 and 14 are in
+Nothing here is a claim about what the author thinks. The derivations behind items 1 to 5, 9 and 14 (Results 1 to 8) are in
 [../derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md).
 
 | | question | the two statements, or the silence | what hangs on it |
 |---|---|---|---|
 | 1 | Which equation moves the symmetric part: eq. 29 with eq. 32 (P L377, L411), or the scalar wave of the action (P L773-L830)? | Under eq. 29 the compression is a constraint and the printed tensor has no wave; the text says gravitational radiation is the longitudinal compression (P L825-L830). | The binary pulsar and the polarization test. As printed, both readings fail them (no radiation, or one sixth of the rate and a scalar wave). |
-| 2 | Does the symmetric part have ten independent components, or the four of the printed parametrisation (α_s and u, P L167)? | Eq. 29 is ten equations; four functions cannot satisfy them for moving sources, and have no transverse-traceless part. | With ten, eq. 29 is linearised general relativity, and its consistent completion is Einstein's theory. Is that the intention? |
+| 2 | Does the symmetric part have ten independent components, or the four of the printed parametrisation (α_s and u, P L167)? | Eq. 29 is ten equations; four functions cannot satisfy them for moving sources, and have no transverse-traceless part. With four, the full equation (32) has an exact solution for one body (Result 7) and none near two bodies at order 1/c⁴, even at rest (Result 8). | With ten, eq. 29 is linearised general relativity, and its consistent completion is Einstein's theory. Is that the intention? With four: the two orbital-decay evals and the polarization test fail, and the periastron advance of a binary and the Nordtvedt effect have no answer. |
 | 3 | How does the antisymmetric part get its equation of motion? | Eq. 29 vanishes identically on any A with dA = 0, which is the Bianchi identity imposed on A at P L1860. Maxwell's vacuum pair (P L1855-L1863) and the Lorentz force (P L2291) are stated separately; no sourced equation ∂_μ A^{μν} = J^ν is printed. | Whether electromagnetism is unified with gravity in the model or placed beside it. |
 | 4 | Near a collapsed body: the line element with α_s² = 1 − 2GM/(rc²) down to a horizon (P L750-L754, L1318), or the fourth-order equation with r_c = 2GM/c² (P L812-L815)? | The point solution of the second has no horizon at r_c and no circular light orbit. | The black-hole shadow: Schwarzschild's on the first, none on the second. |
 | 5 | What is the source of the expansion? | Under eq. 32 the printed cosmological metric needs the full critical density with p_r = −ρc² at every radius; the manuscripts print Λ = 2/R_h² (P L309), two thirds of it, and "no dark energy" (CLE L229-L238). Which R_h enters Λ: K = 4200 Mpc, or the 1.37 × 10²⁶ m quoted beside the formula? | cosmology/dark-energy-density (TENSION with K, a pass with the quoted value), and what the model needs that is not seen. |
@@ -32,7 +32,9 @@ Nothing here is a claim about what the author thinks. The derivations behind ite
 - A resolution of the dispute over Gaia wide binaries (item 16): it needs no new data, only a decision between two
   reductions of the same catalogue. One of them excludes any law with a MOND-like effect of the Galaxy's field at
   the Sun; the other excludes Newtonian motion there.
-- A baryonic Tully–Fisher zero point at z = 1 to 2.5 with measured gas masses (item 6).
+- A baryonic Tully–Fisher zero point at z = 1 to 2.5 with measured gas masses, and rotation curves at those
+  redshifts that reach the flat part (item 6). The KMOS3D speeds now on the board are taken at 2.2 scale lengths,
+  where the printed law is nearly Newtonian, and their gas masses come from a scaling relation.
 - Supernova and BAO distances at the same redshift, as a direct test of distance duality (item 8).
 - Dynamical masses of the heaviest white dwarfs (the printed limit is 1.31 solar masses, C L2002), and measured
   white-dwarf masses and radii for the board's cross-sector slot.
