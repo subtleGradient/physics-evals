@@ -53,13 +53,21 @@ What is on it:
   dispersion, free fall, polarization); cosmology (supernovae, BAO, the CMB acoustic scale, the
   distance ladder); galaxies (rotation curves, lensing); atoms; nuclei; particles.
 - **Theories**: the status quo (general relativity, ΛCDM, the Standard Model, with every fitted
-  number declared); the famous failures that calibrate the suite (Newton, a rigid ether, Nordström's
+  number declared), and its two components on their own, `general-relativity` and `standard-model`,
+  so that the board shows which half of physics each one covers and where each is out of scope;
+  the famous failures that calibrate the suite (Newton, a rigid ether, Nordström's
   scalar gravity, Einstein–de Sitter, tired light, Bohr, the quark model without colour); published
-  rivals (MOND, Verlinde's emergent gravity, superfluid dark matter, Einstein-aether, Brans–Dicke,
-  TeVeS, a Chaplygin gas, R_h = ct, a polarizable vacuum); a minimal extraction of the Asymmetric
-  Metric-Tensor model with permalinks to its manuscripts; and `fluid4d`, a continuum model built in
-  this repository by invalidation, with its two failed drafts kept on the board
-  ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
+  rivals (MOND, Moffat's MOG, Verlinde's emergent gravity, superfluid dark matter, Einstein-aether,
+  Brans–Dicke, TeVeS, conformal gravity, a Chaplygin gas, R_h = ct, a polarizable vacuum); string
+  theory and loop quantum gravity, which at these energies are the status quo with at most one cell
+  of their own, and say so; a minimal extraction of the Asymmetric Metric-Tensor model with
+  permalinks to its manuscripts, frozen, and `asymmetric-tensor-fork`, Claude's fork of it with every
+  change tabled ([journal/0007](journal/0007-forking-the-asymmetric-tensor-model.md)); and `fluid4d`,
+  a continuum model built in this repository by invalidation, with its two failed drafts kept on the
+  board ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
+- **Scope**: every theory declares what it claims to cover. A blank is either *out of scope* (the
+  theory never claimed it: purple-grey) or *no answer* (claimed and not delivered: grey); both count
+  as zero, so a theory of half of physics scores at most half.
 - **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
   ceiling and the reference cheat), and the red team's cheats (`theories/_cheat_*`, [redteam/](redteam/)).
 
@@ -73,6 +81,8 @@ What is on it:
 | [docs/WRITING_AN_EVAL.md](docs/WRITING_AN_EVAL.md), [docs/WRITING_A_THEORY.md](docs/WRITING_A_THEORY.md) | how to add either |
 | [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |
 | [evals/OBSERVABLES.md](evals/OBSERVABLES.md) | the vocabulary shared by evals and theories |
+| [scoreboard.html](scoreboard.html) | the same board, double-click to open, sticky headers, the frontier |
+| [docs/DATA_WANTED.md](docs/DATA_WANTED.md) | the data the suite needs next, and the eval each would unlock |
 | [journal/](journal/) | what was tried, in order |
 | [redteam/](redteam/), [review/](review/) | attempts to game the harness; an independent review of fairness and of every typed number |
 
