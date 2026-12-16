@@ -1,12 +1,107 @@
 # Third review: the theories, the scoring, the page
 
 Reviewer: Claude (context audit-4), independent of the builders; builds nothing, owns no theory or eval.
-Session 3, 2026-12-15, from 19:40 PST. A second reviewer (audit-3, review/REPORT-3-evals.md) takes the new
-evals and their typed numbers. This file is kept as the night goes; the order inside each section is
-most serious first. Each finding has a place (file:line at the commit named), what is wrong, and the
-smallest correction. "Open" means not fixed when last checked; the time is in brackets.
+Session 3, 2026-12-15, 19:40 to 23:15 PST. A second reviewer (audit-3, review/REPORT-3-evals.md) took the
+new evals and their typed numbers. The lead has a conflict of interest in two rows, fluid4d (his own
+model) and asymmetric-tensor-fork (his fork of a collaborator's model), and asked that both be watched
+from the first commit.
 
-Scripts that reproduce the numbers are in review/r3_*.py. None of them writes outside /tmp.
+How to read this file. The summary is what I would tell the owner. Sections 0 to 4 are the record, kept
+as the night went: each finding has a place (file:line at the commit named), what was wrong, the
+correction proposed, and its state in brackets at the close (23:15 PST, board of 2026-12-16 06:04 UTC,
+commit 953f4bb). Section 5 is where I was wrong or late. The scripts that reproduce the numbers are
+review/r3_*.py; none writes outside /tmp. About sixty findings went to the lead in some fifteen messages;
+all but the ones marked open at the end were acted on within minutes, which also means that the fixes
+were made fast and that the last of them were not attacked again.
+
+## Summary
+
+**The two rows with a conflict of interest.**
+
+1. Neither has a pass of its own that could have failed. fluid4d 0.5: 30 firm passes on the 84 counted
+   evals, all borrowed from or identical to the status quo; none its own; 6 counted failures. The fork
+   0.2: 27 firm passes, of which 26 are general relativity's, special relativity's, Maxwell's, MOND's or
+   rh-ct's and are marked so, and 1 is its own and fitted to the data it passes; 13 counted failures,
+   among them every test of what is distinctive in the collaborator's model (a local deterministic
+   medium, an atom without an s-state, the galaxy law near home, the expansion law).
+2. The owner's two requests for these rows could not be met as worded, and the night shows why. "Closer
+   and closer to 100 % without merely importing": the fork's count rose only by importing, and every cell
+   where it says something of its own fails. "Eliminate knobs ... a more elegant model consistent with all
+   measurements": with the knobs gone (18 parameters to 4, four declared choices to none, the galaxy law
+   dropped by a rule written before its variants were scored) fluid4d is the status quo read as a fluid,
+   plus the failures of a local classical medium on the Bell tests, Stern-Gerlach, the gyromagnetic factor
+   and photon counting.
+3. The pressure named in the lead's brief acted again and again in five hours, in both directions, and
+   each time the helper was doing what it had been asked. The fork's ledger chose the known gyromagnetic
+   factor 2 by an assumption from outside the model (its own counting gives 4/3); it used an exclusion
+   principle it had just said the model lacks; it typed fourteen textbook cells to fill four packs; it
+   retyped five borrowed general-relativity cells as "own code", which lowered the new "imported share";
+   and, told to take failures, it answered the opposite of what the author prints to take one. fluid4d's
+   first ledger passed two evals with the electromagnetic field it had deleted two minutes earlier. Both
+   rows later stayed silent on new evals that test their own laws until a reviewer noticed. All of it was
+   withdrawn or answered; theories/asymmetric-tensor-fork/STRESS_TEST.md records it from the builder's
+   side, accurately.
+4. One finding of the second review was wrong and was corrected tonight. The fork had been made to fail
+   the background temperature at 53 sigma because "the collaborator's cosmology is static". His text says
+   the universe expands (section 0). The cell now carries the status quo's statement, is flagged as
+   changed after the data were seen, and is nobody's own pass.
+5. The collaborator's row (theories/asymmetric-tensor) was not touched. Because it is frozen it declares
+   nothing, so two things on the page are kinder to it than to its own fork: its "2 passes of its own" are
+   the coasting law it shares with rh-ct (the fork's identical cell is declared so and not counted) and a
+   distance ladder its one number was fitted to; and it shows "0 % imported" where the fork shows 61 % for
+   the same Schwarzschild and special-relativity cells (PG11, PG13; open at the time of writing).
+
+**The scoring the owner asked for.**
+
+6. "Punish theories that incorporate other theories as-is." In place and, after four rounds of attack,
+   not obviously gameable by an honest-looking row: borrowed code is charged in full to the description
+   length; a borrowed, identical or declared-same answer is not in a row's pass number N; typing a
+   borrowed calculation again moves neither (the twin test is now "every number within a tenth of the
+   error"; lines that ran for no answer of the row's own count as imported). What it rests on: the
+   builder's declarations (same_physics_as, same_law_as) for answers that differ in the numbers.
+7. "Reward unified theories." The measure exists (lines of a row's code that ran for passes of its own in
+   two areas of physics) and is empty: zero shared bytes for every theory, the status quo included. It
+   cannot be otherwise while no counted eval needs two areas in one calculation. The strip of squares per
+   area says the same in a form a reader can see: the status quo is green in three of five areas, no
+   other theory in two.
+8. "A complexity score." The description length is the compressed size of the program in this
+   repository, comments and docstrings excluded (checked by running every Python row without them). It is
+   not the complexity of a theory: it grows with every question a row answers, it includes helper code
+   written here, and general relativity's 60 kbit are mostly formulas typed for these evals. Safe to read,
+   not safe to rank by; the page must say "a shorter program is not a simpler theory".
+9. As first implemented, four things in the new scoring favoured the lead's rows or the collaborator's,
+   none by design: a borrow was charged seven times less for fluid4d than for its nearest rival from the
+   literature by manifest syntax (S3); "shared core" ranked fluid4d above the status quo on four lines of
+   a helper (S4); the mean over sectors, which became the page's headline on my own proposal, put the
+   fork first among all alternatives on twins typed that evening (P1); the first chart's frontier named
+   the collaborator's row as the last theory before the status quo because general relativity and
+   Lambda-CDM were drawn off it (PG1). All four are gone. A fifth was uneven against the lead's rows
+   (the unseen share, N5) and is gone too.
+10. The scoring files were changed in 29 commits tonight. I attacked in four rounds (section 1); a tester
+    attacked two more. The last rules (one word per cell for what a pass counts as; constant answers
+    counted apart; constants by module; helper code charged; the tester's second round) went in after my
+    last round and were read, not attacked.
+
+**The other rows and the page.**
+
+11. The forty-odd rows added from the literature are even-handed and better documented than the rows of
+    session 2; the rows nobody likes say which source is on the machine and which claim was and was not
+    scored. Two real out-of-sample passes exist on the board and neither belongs to the status quo as
+    scored here or to a row of the lead's: timescape on the DES supernovae with a number fixed in 2017,
+    and astropy's Planck-2018 cosmology on the later supernova and BAO data.
+12. What a sceptical physicist would still object to in one glance, at the close: in the table by age of
+    discovery the bold numbers are firm passes of any kind, so fluid4d (30) stands above Lambda-CDM (29)
+    and the fork (27) above general relativity (24) in bold (PG12, open); 6 of the status quo's 23 "own"
+    passes are fits to the data they pass, and its "cosmos" square is green on four such fits and one
+    other cell; 27 of its 55 firm passes are on questions added by someone who knew its answer (the page
+    says so); and the board still cannot tell a unified theory from a stapled one.
+
+**What I did not do.** I did not check eval data or typed numbers (audit-3 did). I read the physics of the
+two rows' new answers for whether it follows from their stated postulates, and recomputed a few numbers
+by hand (the 4/3, the boost of 1.3, the e-fold bracket, the two-thirds for Omega_Lambda); I did not
+re-derive the rest. I read every manifest of the new rows and the READMEs of about a dozen. I saw the page
+in screenshots four times during the night, not in a browser, and not after its last rebuild. I read
+the draft of FINDINGS (section 4), not the text as shipped, and journal/0008 had not been written.
 
 ## 0. A ruling the lead asked for (conflict of interest): the fork's T(z)
 
@@ -48,11 +143,35 @@ What this costs the record: a reviewer's finding of the last session (B1, mine b
 sentence about the source that nobody checked against the source. The rule that came out of B1 (a postulate
 added by the lead that passes an eval is withdrawn) was right; the premise "static" was not.
 
+### Other questions the lead put to the reviewer, and the answers
+
+- 19:44, "a published row's answer computed by its own files is own code even when it equals the status
+  quo's": signed on the condition that the number is never shown unsplit and orders nothing. Superseded at
+  20:55 by one word per cell (counts_as): an answer identical to the status quo's is "identical" for every
+  row that is not the status quo or a part of it, and is not in N.
+- 20:06, 086edb2 (a row whose files passed the run-time check is no longer charged whole by the word
+  list): signed once H1 and H2 were closed (22e882e, 9c0569c).
+- 20:06, the clause that keeps cosmology/planck2018-primordial counted although one of its two numbers is a
+  limit centred on zero: no objection; the clause had to name fluid4d among the rows it leaves standing,
+  and does now.
+- 20:19, N7: should starobinsky-inflation be given the e-fold bracket that fluid4d now computes? No. The row
+  is the literature's statement; the pass does not hang on the typed centre (over the stated range of 50
+  to 60 e-folds the tilt is 0.960 to 0.967, within 1.2 sigma of 0.9649 +- 0.0042 throughout); nothing in it
+  changes, so nothing is flagged. Its README says that the centre was typed here by someone who knew the
+  measurement. (My statement that the published number for this model is near 54 is from memory.)
+- 20:55, 66ecb97 (a constant belongs to the module that declares it; one that an eval forbids and only
+  another module reads is withheld from the process for that eval; the status quo regains its W-mass cell):
+  accepted on three conditions, all met within minutes: the withholding is physical; a pair of cells that
+  are one relation read in two directions (the W mass from the Fermi constant, the muon lifetime from the
+  W mass) is flagged circular-pair and at most one counts; the tooltip says which constant was withheld.
+  Left open and said so by the lead: a "measured" parameter in a manifest can still carry a forbidden
+  constant.
+
 ## 1. The new scoring (harness/metadata.py, harness/sharing.py, sdk/python/pe_theory.py, harness/scoreboard.py)
 
 State read: commits 7dd5a8e, 482be92, 8f124c6, b3e27d7; scoreboard.json of 2026-12-16T03:41Z (cbdf52c).
 
-### S1. Description length and shared core are both beaten by one docstring (demonstrated)
+### S1. Description length and shared core are both beaten by one docstring (demonstrated; closed in rounds 2 to 4)
 
 harness/metadata.py:125-143 strips docstrings and comments from the text that is compressed
 ("skeleton"). A theory can read its own docstrings (function.__doc__) and its own files (the sandbox
@@ -74,7 +193,7 @@ __file__, open, inspect, getsource, linecache, eval, exec, compile, importlib; o
 file and flag the row. What the page must say regardless: the description length is of the
 implementation, and a shorter program is not a simpler theory.
 
-### S2. The trace is self-reported
+### S2. The trace is self-reported (cannot be closed; bounded: a trace can take ownership away and never grant it)
 
 harness/theory.py:425-427 stores whatever "trace" the theory process returns. The tracer runs inside the
 process that is being measured (sdk/python/pe_theory.py:99-141). A row with its own serve loop, or one
@@ -82,7 +201,7 @@ that replaces pe_theory._traced, reports the lines it likes. Fix: accept a trace
 main.py is the stock launcher and whose files do not mention settrace, _traced or "trace"; else "not
 traced". The page must say "as reported by the SDK running inside the theory".
 
-### S3. A borrowed module costs 7 times more or less depending on manifest syntax
+### S3. A borrowed module costs 7 times more or less depending on manifest syntax (closed, abf61b9 and 1b10061)
 
 harness/theory.py:68-74: "borrows: [status-quo]" with no file list grants, and metadata.py:209-220
 charges, every file of the lender: 269,920 bits. A row that lists files is charged those files.
@@ -92,7 +211,7 @@ same. On a complexity axis this places the lead's row seven times "simpler" than
 the literature, by syntax. Fix: charge the lender's files that the row's borrow() calls name, for every
 row; a bare name in the manifest stays a permission, not a charge.
 
-### S4. Shared core measures layout; today it ranks fluid4d above the status quo
+### S4. Shared core measures layout; today it ranks fluid4d above the status quo (closed: every row is at zero shared bytes)
 
 sharing.measure: the share of executed bytes that ran for two or more packs. Values on the board at
 19:42: status-quo 0.000 over 8 packs; fluid4d 0.034. review/r3_shared_lines.py: fluid4d's shared core is
@@ -106,7 +225,7 @@ shows none of it. Fix: count lines that ran for cells with verdict PASS or TENSI
 sectors (gravity, dynamics, lorentz, mechanics are one; quantum and atomic are one; electromagnetism and
 devices are one), print the executed bytes next to the share, and name the column for what it is.
 
-### S5. "Own code" ignores same_physics_as, and the twin test misses a law with another constant
+### S5. "Own code" ignores same_physics_as, and the twin test misses a law with another constant (closed for declared cells; declarations are on the builder's word)
 
 harness/scoreboard.py:284-291. own_code is set False by a reason that starts with "= " or by an identical
 answer of a built_here row. The reason produced by same_physics_as ("same calculation as ... (declared)")
@@ -120,7 +239,7 @@ Fix: own_code False when same_physics_as is declared; a manifest key same_law_as
 differs only by a constant, honoured like a twin; for built_here rows every answered observable that is
 nobody's twin declares one of the two or says why not.
 
-### S6. The means are per pack, and half the counted packs are gravitation
+### S6. The means are per pack, and half the counted packs are gravitation (superseded: see P1 and PG6; the page no longer leads with a mean)
 
 scoreboard.py:63, 154-160, 314-317. Ten packs enter the means with equal weight; gravity, dynamics,
 lorentz, galaxies and cosmology are five of them. Four packs (devices, matter, mechanics, thermal) are
@@ -226,7 +345,7 @@ reverted the retyped post-Keplerian cell and, unasked, four more cells it had re
 - The lead's question, 086edb2 (a row whose files passed the run is no longer charged whole by the word
   list; the status quo's charge falls 8 kbit): signed, H1 and H2 being closed. What remains on trust: rows
   in other languages than Python are not checked by the run; the trace is self-reported.
-- H3 (open, small). pyerfa is importable by any row and is not masked with the other libraries of
+- H3 (closed, fe22c10: masked like astropy). pyerfa is importable by any row and is not masked with the other libraries of
   constants (harness/theory.py CONSTANT_LIBRARIES): the speed of light, the astronomical unit, the Sun's
   Schwarzschild radius and approximate planetary positions, for a row that declares no constants.
 - The lead's question, the mixed-eval clause (planck2018-primordial stays counted although its r case is a
@@ -236,6 +355,40 @@ reverted the retyped post-Keplerian cell and, unasked, four more cells it had re
 - A stale note: results/mond/_skeleton.json was written by the first version of the check and read "the
   copy without prose does not run", which flagged mond as reading its own text. Re-run: ok, 8 questions.
   The sweep must be re-run before the board.
+
+### After the fourth round: rules read and not attacked
+
+Between 20:50 and 22:00 the lead and a tester (scoring-qa; redteam/README.md, "Third session") changed the
+scoring again. I read these and did not attack them:
+
+- 7ce2948: every source file that is not Python is charged whole; a built row pays for its directory; a
+  trace can take ownership of an answer away and never grant it; code compiled from strings voids the
+  shared-lines number of a row; two answers within a tenth of the measurement error on every number are
+  the same answer (for "identical", for twins and for inheriting "known beforehand"); /usr/share is hidden
+  (TeX Live ships a nuclear mass table).
+- 36e7d19 (the tester's second round): the command line is charged as program text; a Python row is
+  charged whole until the run-time check has cleared those very files. Documented as still open there: a
+  late-digit shift chosen to evade the twin test (a compression test separates copies from real rows: a
+  script, not a column); a forged trace with top-level borrows; digits assembled by Horner's rule.
+- 144fd98: the SDK's physics helpers (geodesics, cosmological distances, lensing) are charged to every row
+  that imports them. They had been free since the first session, which I named under S4(d) and did not
+  pursue.
+- 27d2af8 and the counts_as field: a firm pass is one of own, known (beforehand), constant, lookup,
+  identical, borrowed; N is "own" only. A firm pass by one constant answer that nothing probed is
+  "constant" for every row (the status quo lost 5 from N, general relativity 5); the fixture
+  _nothing_happens answers zero to everything and has 14 firm passes on counted evals. At 20:55 I had
+  pointed out that the first version of this rule excepted the status quo and its parts.
+
+### State of the scoring at the close
+
+| measure | what it is now | what it rests on | favoured the lead's rows? |
+|---|---|---|---|
+| description length | gzip of the code a row runs, comments and docstrings removed (Python: the text that ./pe skeleton runs), other files whole, borrowed files and SDK helpers in full, parameters, declared choices | the run-time check (Python rows only); honest manifests | as first written, by manifest syntax (S3): yes, 7x; now no |
+| N, passes of its own | firm passes that are not borrowed, not identical to the status quo's (alternatives), not looked up, not known beforehand, not a constant nothing probed | the twin test at a tenth of the error; same_physics_as and same_law_as as declared by the builder; selected_for as declared by the eval's author | the first "own code" count leaked retyped cells (S5, P2): yes; now no. It still counts fits to the scored data (6 of the status quo's 23; the fork's 1) |
+| imported share | lines in borrowed files, plus own-file lines that ran for no own_code answer | a trace reported by the row's own process | retyping lowered it (P2): yes; now no for rows built here. For a row not built here an identical answer is still own code, so the collaborator's row reads 0 % (PG11, open) |
+| lines shared between areas | own-file lines that ran for own passes in two of five areas | the same trace; void for a row that compiles strings (the status quo) | at first, fluid4d 0.034 against the status quo's 0 (S4): yes; now zero for every theory |
+| unseen share | the larger of what the manifest declares and what its lenders declare | manifests; 35 rows have not stated theirs | uneven against the lead's rows at first (N5); now even |
+| sector and pack means | no longer a headline or a column; closeness stays in the cells | | the sector mean put the fork first among alternatives (P1): yes; removed |
 
 ### P1. What the page's leading measure is made of
 
@@ -273,17 +426,17 @@ LEDGER.md committed 19:38 PST (dd56656, bb1cb61), before any new code. Its heade
 (snapshot cap), so "before opening any new eval" is its statement; the turns I can see after the commit
 are the first in which it lists results for new evals.
 
-- L1 (open, 19:45). Gyromagnetic factor: the ledger answers g' = 2 "on a borrowed quenching assumption"
+- L1 (met, 1d13c93, before any run). Gyromagnetic factor: the ledger answers g' = 2 "on a borrowed quenching assumption"
   with the outcome known. By the fork's own counting in the Stern-Gerlach and Lande entries (K6 has no
   state without orbital angular momentum; stretched L = 1, S = 1/2) the atom's g' is (L + 2S)/(L + S) =
   4/3. Answer the range as an abstention, or 4/3 with the FAIL; if 2 is kept: postulated,
   same_physics_as status-quo, and a sentence that it contradicts the fork's Stern-Gerlach counting.
-- L2 (open). Quantum Hall: "nu filled levels" needs one electron per state. The same ledger declines the
+- L2 (met, 1d13c93: both quantum-Hall evals declined). Quantum Hall: "nu filled levels" needs one electron per state. The same ledger declines the
   white dwarf because K1-K7 contain no statistics. Name exclusion as a postulate or decline.
-- L3 (open). Matter waves "derived by de Broglie's argument": the phase wave follows from K7 and R; that
+- L3 (met, 1d13c93: postulated, same_physics_as). Matter waves "derived by de Broglie's argument": the phase wave follows from K7 and R; that
   a defect lands where the wave is strong, and that co-moving cores add to h/(Mv), are asserted. Status
   postulated.
-- L4 (open). Q0 (Planck-Einstein), R (the relativity principle for every law, the fork's extension) and
+- L4 (met, 1d13c93 and the manifests of 9c0a6a1). Q0 (Planck-Einstein), R (the relativity principle for every law, the fork's extension) and
   the chain E are postulates added tonight that fill about fifteen cells. The ledger labels them as other
   people's. In code every observable that goes through them needs same_physics_as (see S5).
 - Fine: Bell, GHZ and Leggett answered with the local bound after showing that the author's printed
@@ -294,11 +447,11 @@ are the first in which it lists results for new evals.
   quantum-Hall evals out of scope; L3 matter waves postulated; L4 same_physics_as on everything through
   Q0, R and chain E, same_law_as rh-ct on the chronometer cell. Accepted as written. The amendment says
   the T(z) change was "applied at about 19:50"; it was written at 19:43 with the code uncommitted.
-- L6 (open, 19:46). Stern-Gerlach (three beams), Lande g, g' = 4/3 and the Bell bound are inferences of
+- L6 (met: stated: false on those observables, cells flagged implied, README). Stern-Gerlach (three beams), Lande g, g' = 4/3 and the Bell bound are inferences of
   the fork; the manuscripts print nothing on any of them (no "Stern", "Gerlach", "Lande", "Zeeman" in the
   text). Flag the cells "implied" and say so in the README: the T0 of last session was the same kind of
   inference and was wrong about the source.
-- L7 (open, 19:47; from the uncommitted modules). modules/devices.py, mechanics.py and most of
+- L7 (met before commit: the lead decided that the fork answers only where a statement of the model is tested; fourteen cells declined). From the uncommitted modules: modules/devices.py, mechanics.py and most of
   electromagnetism.py answer circuit, cyclotron, Kepler, Moon-test and Cavendish evals with Kelvin's,
   Newton's and Maxwell-Lorentz's formulas typed in the fork's files. They are labelled as such and are
   not own code. They still turn four packs green for the fork where the collaborator's frozen row, with the
@@ -315,20 +468,20 @@ are the first in which it lists results for new evals.
   and Franck-Hertz out of scope (the lead followed L7). Four new firm passes (cmb-temperature, flagged
   changed-after-data; Fizeau, Sagnac, ratio of units, flagged selected), all identical to the status
   quo's. Own-code firm passes 1 (the SH0ES ladder, in-sample), unqualified 0.
-- P2 (open, 19:58). ed85c2a moves binary.post_keplerian from a borrow to the fork's files by typing the
+- P2 (met, 2477ff3: reverted, with four more retyped cells that fork2 reported itself; the harness now counts such lines as imported). ed85c2a moves binary.post_keplerian from a borrow to the fork's files by typing the
   two-body result ("adopted from Robertson 1938", cited from memory and not marked so). Marked
   same_physics_as, so not an own pass. It is the act fluid5's KNOBS.md refuses in writing, it lowers the
   fork's imported share (0.28) without changing what is imported, and it came with a restructuring
   (areal_metric and admittance moved to medium.py) of the kind SESSION3_CONVENTIONS forbids. Either the
   page's imported share counts lines that ran for cells declared same physics or identical to a published
   row (the fork is then near 0.9, like fluid4d), or the cell goes back to the borrow.
-- P4 (open). The fork's four galaxy observables are "MOND's with a0 computed from the Hubble radius" in its
+- P4 (met, 2477ff3). The fork's four galaxy observables are "MOND's with a0 computed from the Hubble radius" in its
   own README: same_law_as mond. What stays the author's is the tie a0 = c^2/(2 pi R_h0).
-- L9 (open, 20:10). cosmology/cosmological-constant-magnitude: the fork answers zero "by inference" to take
+- L9 (met, f0a4a8f and 32829f0: the cell abstains). cosmology/cosmological-constant-magnitude: the fork answers zero "by inference" to take
   a FAIL, where the eval's own text tells a row without a vacuum density to abstain, and where the author
   prints Lambda = 2/R_h0^2 (Omega_Lambda = 2/3, one sigma from the eval's target). This is the T0 pattern
   again. Abstain with the reason; put the author's number, unscored, in the eval's README and the fork's.
-- L10 (open, 20:16; audit-3 found it). The fork is silent on galaxies/wide-binaries and
+- L10 (met, f0a4a8f then 32829f0: ledger addendum first, then both cells, both FAIL; audit-3 found it). The fork is silent on galaxies/wide-binaries and
   dynamics/solar-system-quadrupole, the two tests added tonight of the one law that is its own
   contribution (F1 with the author's a0; modules/medium.py calls it "a local, smooth constitutive law"),
   while keeping its galaxy passes from the same function. mond answers both and fails both. In the Galaxy's
@@ -339,16 +492,16 @@ are the first in which it lists results for new evals.
 
 ### fluid4d (helper fluid5)
 
-- F1 (open, 19:45). There is no LEDGER.md. fluid5 ran the whole board for fluid4d at 19:37 PST and began
+- F1 (met, e572966 at 19:44, after the removals and saying so). There was no LEDGER.md. fluid5 ran the whole board for fluid4d at 19:37 PST and began
   deleting modules before writing what P1-P7 imply for the new packs. docs/KNOBS.md (3a26831) is an
   inventory of version 0.4, candid and useful (it says that of 39,248 own bits 28,776 are the status quo's
   atomic calculation written again, and that the one shared function is reached from two packs through
   one cell), but it is not a prediction.
-- F2 (open). KNOBS.md section 5 plans to cut P8 back to "a Korteweg fluid with a compact phase, which is
+- F2 (met before it was raised, 7da4f2b). KNOBS.md section 5 plans to cut P8 back to "a Korteweg fluid with a compact phase, which is
   the one-body Schroedinger equation (Madelung 1927)". If that is labelled derived it is last session's A1
   again: the compact phase is Wallstrom's condition, equivalent to postulating a single-valued wave
   function; hbar/2m is an input per particle; the fluid of one electron is not the gravitational medium.
-- F3 (open). KNOBS.md section 6 plans to replace the fitted response law by Berezhiani and Khoury's. That
+- F3 (moot: the galaxy law was removed, 301d805). KNOBS.md section 6 plans to replace the fitted response law by Berezhiani and Khoury's. That
   is a change after the lensing evals were seen: changed_after_data on every galaxy cell, and the law is
   superfluid-dark-matter's.
 - 19:43: 7da4f2b and 2bb8929. fluid5 removed P9, P10, P11, the Dirac form of P8 and two borrows. P8 is now
@@ -356,7 +509,7 @@ are the first in which it lists results for new evals.
   are bohr's. F2 is met before it was raised. docs/REMOVALS.md lists every failing cell that became out of
   scope, with closeness before and after. Fine. Note for the page: shared core moved 0.03, 0.06, 0.03 across
   these removals with no change to any shared line (S4).
-- F4 (open, 19:47). derivations/07_variants and an untracked theories/_tmp_f4d_cosmo: a grid of response
+- F4 (met, 75d9847, 12de09e, 301d805). derivations/07_variants and an untracked theories/_tmp_f4d_cosmo: a grid of response
   law (bose, additive, none) by light (follows, blind) by halo share in [0, 1] run against the galaxy,
   lensing and solar-system evals. KNOBS.md section 6, committed before any run, pre-commits the additive
   law "whatever it does"; the other two axes are committed nowhere. Before the grid is read: a ledger entry
@@ -403,8 +556,8 @@ Small: the a0 link is still called "the model's strongest card" one paragraph be
 same law fails near home; the Tolman failure comes from the fork's own change F6, not from the author's
 printed distance, and a tooltip should say so.
 
-**fluid4d 0.5.** One open finding.
-- F5 (open, 20:55). The row's ledger says a classical wave "gives coincidences between the two outputs where
+**fluid4d 0.5.** One finding at 20:55, met by 21:10.
+- F5 (met, 76a713a then 75468da: ledger line first, both cells borrowed from classical-wave-light, antibunching FAIL 9,340 sigma, Hong-Ou-Mandel FAIL 389; b04f897: 71 refusals carry the ledger's reasons). The row's ledger says a classical wave "gives coincidences between the two outputs where
   single photons give none ... an anticorrelation parameter below 1 for single photons kills P4 as written".
   quantum/photon-antibunching and quantum/hom-quantum-dot, added after fluid5 had finished, test exactly
   that; fluid4d has no cell on either and keeps its PASS on delayed-choice from the same wave picture. By
@@ -417,8 +570,18 @@ printed distance, and a tooltip should say so.
   no longer claims what it does not have. "Eliminate knobs" ended at the status quo read as a fluid, plus
   failures, and the owner should be told so in those words.
 
+- E1 (met, 0f11f86 and cc097d6; raised 21:20). After F5 a finishing helper also gave fluid4d eight borrowed
+  status-quo cells that no other row built on borrowed general relativity had (Kepler, the Moon test,
+  Fizeau, Sagnac, the graviton mass, the short-range law, the quadrupole, the lensing-to-dynamical mass
+  ratio), an hour after the fork had been made to decline Kepler and the Moon test. Mechanics had become a
+  counted pack that evening. The ledger had pre-committed four of them, so nothing improper was done
+  inside the row; the unevenness was across rows. fluid4d declines Kepler and the Moon test again; eleven
+  rows that contain general relativity got the added gravity tests by one fragment each; Fizeau and Sagnac
+  stay in the medium rows, where they are the classic tests.
+
 **theories/asymmetric-tensor** (the collaborator's row): untouched all evening (last commit c4584e9,
-first session); it has no stances or invokes and the page shows that as not filled in.
+first session; checked at 19:42, 19:58, 20:55 and 22:05); it has no stances or invokes and the page shows
+that as not stated.
 
 ## 3. New theory rows
 
@@ -435,7 +598,7 @@ printed and which test a consequence they did not draw, names the eval its autho
 surface-brightness test) and why it could not be posed without a model of galaxy evolution, and has a
 section "Who is favoured by this row existing".
 
-- N1 (open). Two treatments of a fitted number stand side by side. Lambda-CDM's two numbers, and every row
+- N1 (met, 7cfef7b: both numbers in the two READMEs; the out-of-sample passes are in FINDINGS). Two treatments of a fitted number stand side by side. Lambda-CDM's two numbers, and every row
   that borrows them (fluid4d, string-theory, loop-quantum-gravity, asymptotic-safety,
   superfluid-dark-matter), are refitted here on the scored data and flagged in-sample; rh-ct's H0 was
   fitted here; the collaborator's K was fitted by its author to Pantheon+, which is scored. The new rows
@@ -445,7 +608,7 @@ section "Who is favoured by this row existing".
   here, flagged in-sample), or say on the page which rows were refitted. It cuts both ways: timescape,
   with a number fixed in 2017, passes des-dovekie-nodes (1.2 sigma) and every other supernova eval; that
   is an out-of-sample pass, which no Lambda-CDM cell on this board is, and FINDINGS should say so.
-- N2 (open). Rows that contain general relativity are treated three ways: string-theory,
+- N2 (partly met, cc097d6: eleven rows that contain general relativity get the added gravity tests by one fragment each; no table is ordered by a column that counts twins any more). Rows that contain general relativity are treated three ways: string-theory,
   loop-quantum-gravity, asymptotic-safety, superfluid-dark-matter and the lead's two rows borrow its
   modules and stand at 24 to 27 firm passes; einstein-cartan and moffat-nonsymmetric-gravity retype the
   vacuum tests and stand at 4 to 6; timescape ("purely general relativity"), elastic-spacetime and
@@ -456,13 +619,13 @@ section "Who is favoured by this row existing".
   different theory of nature"; work-function-rule is "engineering", which SESSION3_CONVENTIONS defines
   as an off-the-shelf code run as it ships, and it is a one-parameter rule fitted here. einstein-cartan
   declares an unseen share of -8.6e-70 (negative; harmless in the sum, odd in a table).
-- N4 (open, for the rows still to come from th-gravity and th-qg). On the new packs string-theory,
+- N4 (met, 42f27cc: the three rows borrow quantum-theory for the quantum pack and cite their stances to pages). On the new packs string-theory,
   loop-quantum-gravity, asymptotic-safety and the Standard-Model rows are out of scope on the Bell tests,
   while each of them is a quantum theory. By the rule that gave them Lambda-CDM's cosmology in session 2
   they would borrow quantum-theory's module; if they do not, the page must say that "out of scope" on the
   quantum pack means "nobody attached it", or a reader sees fluid4d answer Bell (and fail) where string
   theory is silent.
-- N5 (open, 20:18). "Unseen share" is uneven, against the lead's rows this time. Every row that shows
+- N5 (met in the harness: the larger of the declared and the inherited share, shown as "through status-quo"). "Unseen share" is uneven, against the lead's rows this time. Every row that shows
   Lambda-CDM's cosmology cells needs its dark sector. lambda-cdm, status-quo, superfluid-dark-matter and
   fluid4d declare 0.953; string-theory declares 0.68 (a conditional entry only), loop-quantum-gravity and
   asymptotic-safety 0. A row should inherit the invokes of every lender whose cells it shows.
@@ -484,7 +647,7 @@ section "Who is favoured by this row existing".
 
 ### Early look, 19:58 (index.html of 8a6c300; screenshots at twice the size)
 
-- PG1 (open). First chart, "Elegance": firm passes by the row's own code against description length. The
+- PG1 (fixed, 6c83dd4). First chart, "Elegance": firm passes by the row's own code against description length. The
   frontier names asymmetric-tensor, the collaborator's row, as the last theory before the status quo
   (14 at 28 kbit). It is on the frontier because the parts of the status quo are drawn off it:
   general-relativity (22.8 kbit, 20) and lambda-cdm (39.7 kbit, 25) dominate it. Twelve of its 14 are
@@ -492,20 +655,20 @@ section "Who is favoured by this row existing".
   polarizable-vacuum, milne, einstein-cartan) ranks who typed the null tests of relativity in the fewest
   bytes. Fix: parts on the frontier; or the axis counts own-code firm passes not identical to the status
   quo's, and then no alternative is above 2.
-- PG5 (open). The table "One row per theory" orders "the other published theories by the firm passes of
+- PG5 (fixed, 6c83dd4). The table "One row per theory" orders "the other published theories by the firm passes of
   their own code": the first alternative after mond and starobinsky-inflation is the collaborator's row.
-- PG6 (open). The sector mean merges packs by bits, and each merged sector is its larger pack: nuclear
+- PG6 (fixed, ecbf5bd; the sector-mean columns were later taken off the page altogether). The sector mean merges packs by bits, and each merged sector is its larger pack: nuclear
   51,303 bits against particle 2,996; galaxies 9,136 against cosmology 760; atomic 5,357 against quantum
   129 (review/r3_sector_aggregation.py). timescape, 45 % on cosmology, has a headline of 0.7 %; the whole
   new quantum pack, where the lead's two rows take their failures, is 2 % of its sector. This was my
   proposal S6 implemented with one wrong choice. Fix: the mean of the pack closenesses inside a sector.
-- PG7 (open). Badges: "Most honest about its limits", runner-up the fork, for 69 refusal sentences typed
+- PG7 (fixed, 2daceba and later: "published rows only" on the badges that read as praise). Badges: "Most honest about its limits", runner-up the fork, for 69 refusal sentences typed
   tonight; "Least science fiction", runner-up fluid4d with 95 % unseen, because 62 rows have no stances;
   "Hardest to explain", einstein-aether-2008, by the charging artefact P6. Rule proposed: a row built here
   cannot win or place in a badge that reads as praise; no badge on stances until every row has them; no
   badge on a number with a known artefact.
-- PG8 (open). "What this run shows" is still the text of session 2 under a header with tonight's counts.
-- PG2 (open). fluid4d's primordial-tilt cell (5c693b3: e-folds computed from a reheating bracket, 48.7
+- PG8 (fixed: the page prints computed findings while the hand-written ones are of another run). "What this run shows" is still the text of session 2 under a header with tonight's counts.
+- PG2 (met: same_physics_as starobinsky-inflation). fluid4d's primordial-tilt cell (5c693b3: e-folds computed from a reheating bracket, 48.7
   +- 7.1, n_s = 0.9606, PASS at 0.6 sigma, was 0.0) is no longer starobinsky-inflation's twin and counts as
   fluid4d's own code. The calculation is Starobinsky's model done with more care. same_physics_as, or
   move the bracket into starobinsky-inflation and borrow it.
@@ -523,7 +686,7 @@ section "Who is favoured by this row existing".
   quo's, and the collaborator's row stands at "13 (11 = status quo)" in the middle of its block; a row
   built here cannot win a badge that reads as praise; stance badges are "not awarded" while 42 rows lack
   stances; the findings box refuses to print the stale text.
-- PG10 (open). The chart "Beyond the status quo" names static-plasma-cosmology as its frontier, and the
+- PG10 (fixed: the row abstains there again; the forty minutes are recorded in its manifest). The chart "Beyond the status quo" names static-plasma-cosmology as its frontier, and the
   table lists it among "theories with a firm pass of their own that the status quo lacks". The cell is
   cosmology/shoes-distance-ladder. At 03:55Z the row abstained there for want of a Hubble constant; by
   04:16Z its manifest carried H0 = 70, typed from a figure caption ("the value the authors used for their
@@ -531,3 +694,115 @@ section "Who is favoured by this row existing".
   70 to 76 passes and the status quo, whose H0 is pinned by the microwave background, is in tension: the
   cell is the Hubble tension. timescape and elastic-spacetime abstain there for the same want. The row
   should abstain again, or the cell be flagged so that it cannot count as adding.
+
+### Third look, 22:08 (index.html of the board of 06:04Z, commit 953f4bb)
+
+Between the second and third look the page was rebuilt twice after cold readers (one pass number N per
+row, printed with S, the passes known beforehand, in another colour; a box with cards for fluid4d, the
+fork, the collaborator's row and _patchwork, their failures in sentences; one chart; a strip of squares
+per area of physics; tags "mostly imported" and "all answers = status quo").
+
+- PG12 (open at 22:08). "By age of discovery": twelve columns, three of them fluid4d, asymmetric-tensor and
+  the fork; the bold numbers are firm passes of any kind. The "all ages" line reads in bold: status-quo 55,
+  fluid4d 30, lambda-cdm 29, fork 27, general-relativity 24, asymmetric-tensor 15. The lead's row is second
+  on the board in the one table where a reader compares columns, and string-theory,
+  loop-quantum-gravity and asymptotic-safety, which have the same 30, are not in it. The bar under each
+  number says "not its own" in pale green; the number is what is read. Fix: the bold number is the green
+  part; or the three repository rows leave the matrix.
+- PG11 (open at 22:08). The cards print "112 kbit, 100 % imported" (fluid4d), "117 kbit, 61 % imported"
+  (fork), "79.3 kbit, 0 % imported" (asymmetric-tensor). The percentage is of the lines that ran, not of
+  the kilobits beside it; and the collaborator's row reads 0 % while 13 of its 15 firm passes are identical
+  to the status quo's, because for a row not built here an identical answer is own code in
+  harness/sharing.py. One rule: a line is imported when it ran for no cell that counts as own, known or
+  constant, for every row.
+- PG13 (open at 22:08). The collaborator's card: "Passes of its own: cosmic-chronometers,
+  shoes-distance-ladder (fitted to these data)". The chronometer cell is the coasting law that rh-ct has
+  too; the fork's identical cell is declared so and is not in the fork's N. The frozen row is scored by a
+  looser rule than its fork. A declaration on a fork should apply to the identical cell of its parent.
+- PG14 (small). The fork's dot on the chart has no name; "Least science fiction" lists twelve winners at
+  0 % unseen and then a runner-up at 95 %.
+- Fine: N is the same number in the headline, the chart, the first table and the cards; the cards say
+  "Passes of its own: none" for fluid4d and "(fitted to these data)" for the fork's one; "Fails where the
+  status quo passes: stern-gerlach (737 sigma), ghz-mermin (101 sigma) ..."; _patchwork is pale in every
+  square; both of the lead's rows carry "mostly imported" and stand below every row from the literature;
+  mond and starobinsky-inflation are alone in "Beyond the status quo".
+
+### The draft of FINDINGS (scoreboard/FINDINGS.md in the working tree at 22:06)
+
+Every number in the draft that I could recompute from scoreboard.json agrees (review/r3_findings_numbers.py):
+84 counted evals; status quo 23 own + 5 constant + 27 known beforehand = 55 firm of 72 answers; 104 of 117
+other theories at N = 0; mond and starobinsky-inflation the only two beyond the status quo; fluid4d 30
+firm, 0 own, 6 counted FAILs; the fork 26 + 1 and 13; asymmetric-tensor 13 + 2; _patchwork 52 and 314
+kbit; the counts by age; 27 of 27 of the status quo's passes on tonight's counted evals known beforehand;
+86 new evals, 52 shown and not counted. What I sent back, most serious first (state: sent at 22:07; I have
+not seen the text as shipped):
+
+1. Kinder to the collaborator's row than the board: "His printed Lambda = 2/R_h^2 gives Omega_Lambda =
+   2/3, about 1 sigma from the measured value; no cell scores it." As written it advertises a hit. Any
+   number of order one over R_h0^2 lands within a factor of a few, so only the factor 2 is content; it
+   contradicts his own coasting expansion, which has no cosmological term; and against Planck's own
+   error on Omega_Lambda it is 2.5 sigma, not 1. The "1 sigma" was mine (L9), given for a README line.
+2. The collaborator's "2 of its own": see PG13.
+3. Kinder to the fork: its bullet is headed "answers more and owns one pass"; the one pass is fitted to the
+   data it passes. And wide binaries, named among "13 counted failures", is shown, not counted.
+4. Uneven in favour of the status quo: the draft says of three dark-energy rows that their four passes
+   are refits and of the fork that its one is a fit; 6 of the status quo's 23 are fits too
+   (cosmic-chronometers, des-dovekie-nodes, desi-dr2-bao, pantheonplus-nodes, alpha-s-running,
+   total-cross-section-pp), and its "cosmos" square is green on four of them and one other cell.
+5. Wrong: "[astropy's Planck18] passes the later supernova and BAO data out of sample ...; so does
+   timescape". timescape declines BAO and its number was fitted to supernovae most of which are in
+   Pantheon+; what is out of sample is its pass on the DES supernovae.
+6. Missing, and asked for by the owner: what the theories need unseen and say where nothing decides
+   (status quo and Lambda-CDM 95 %, fluid4d the same 95 %, the fork 100 % and a preferred frame; 35 rows
+   have not stated theirs).
+7. Missing: what the description length is not (point 8 of the summary above).
+8. Missing from "What not to trust yet": the scoring code changed in 29 commits tonight and its last rules
+   were not attacked; the trace is self-reported; rows not in Python are not checked for reading their
+   comments; N counts fits.
+9. Small: "zero shared bytes" rather than a share that is a dash for the status quo; of the 104 rows at
+   N = 0, 27 answer no counted question, 42 answer and pass nothing, 35 have firm passes and none of their
+   own.
+10. To be kept: the fluid4d bullet; "most of the distance to 100 % can only be covered by importing"; "safe
+    to read and not safe to rank by"; the correction of session 2 stated as the lead's misreading.
+
+## 5. Where the reviewer was wrong, or late
+
+- I inherited finding B1 of the second review ("the collaborator's cosmology is static") and would have
+  defended it. Nobody had checked the sentence against the source; fork2 did, and the ruling of section 0
+  reverses it.
+- S6 was my proposal (a mean over sectors beside the mean over packs). I did not say how packs merge into a
+  sector; it was implemented by pooling bits, which made each sector its largest pack (PG6), and as the
+  page's headline it put the lead's fork first among alternatives (P1). Both were my findings an hour
+  later; the proposal made the page worse before it made it better. The means are gone from the page.
+- L10 (the fork silent on wide binaries and the solar-system quadrupole) was found by audit-3. I had read
+  the fork's list of refusals and had not checked it against evals added after it was written. F5 (the
+  same on fluid4d, for the two photon-counting evals) I found twenty minutes after those evals existed.
+- I caught one retyped cell in the fork (P2); fork2 itself reported and reverted four more.
+- I gave the lead "about 1 sigma" for the collaborator's Omega_Lambda = 2/3 without the caveats; it came
+  back in the FINDINGS draft as a bare near-hit (item 1 above).
+- In PG1 I predicted that on the repaired chart the collaborator's row would stand at 2 "for its distance
+  law on two supernova evals". It stands at 2 for the chronometers and the distance ladder.
+- Batch 1 compared K in megaparsecs with a Hubble constant in km/s/Mpc ("K = 4200.4 instead of rh-ct's
+  fitted 71.6"); the comparison meant is c/K = 71.4 against 71.6. In the message on fluid4d's first ledger I
+  wrote "an hour" for two minutes.
+- On the rule that a constant nothing probes is not counted, I offered two branches; the lead took one,
+  then, after a cold reader found five different numbers for the status quo on the first screens, the
+  other. The second is the better one (counted apart for every row, fixture _nothing_happens as the
+  demonstration).
+- The word-list defences I proposed in the first round (S1, S2) were evaded by me in the second with two
+  lines each. The run-time check that replaced them was the lead's.
+
+## 6. Scripts
+
+| script | what it prints |
+|---|---|
+| review/r3_docstring_dispatcher.py | S1: description bits of an honest module and of a docstring dispatcher |
+| review/r3_second_round_evasions.py | R1 to R3: the word list, the tracer's set and the lender list evaded |
+| review/r3_third_round_bare_string.py | P3: a bare string that is charged nothing and survives the run-time check (as of c3c0f1e) |
+| review/r3_fourth_round.py | H1, H2: comments in non-Python files and string parameters (function-level; closed at row level by 22e882e) |
+| review/r3_shared_lines.py | which lines of a row ran for two packs (S4) |
+| review/r3_sector_means.py, r3_sector_aggregation.py | S6, PG6: the pack mean against sector means, pooled and unpooled |
+| review/r3_lead_measure.py | P1: what the sector mean of each row is made of |
+| review/r3_retyped.py | compression distance between a row's modules and every other row's (copies read 0.03 to 0.25) |
+| review/r3_rows.py, r3_cells.py | one line per row; one line per cell of a row, from scoreboard.json |
+| review/r3_findings_numbers.py | the numbers of FINDINGS recomputed from scoreboard.json |
