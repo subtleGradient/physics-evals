@@ -53,8 +53,9 @@ still looked better for the lead's model than its own answers warrant.
 Two more after that: failing cells were green because colour is closeness (they now carry a
 dark-red frame, tension an orange one), and "differ" is decided more finely than the data can
 resolve, so a re-derivation that differs from the status quo's by a truncation counts as a
-differing answer (said in the table's caption; not changed, and it does not touch the rows of the
-status quo or of the two continuum models).
+differing answer (changed the next day: identical now also means within a twentieth of a sigma per datum of
+the status quo's answer; it does not touch the rows of the status quo or of the two continuum
+models).
 
 The sentence to keep from the report: **neither the collaborator's model nor the lead's has
 an unqualified better verdict than the status quo on any counted eval.**
