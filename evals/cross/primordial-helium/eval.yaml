@@ -25,6 +25,8 @@ scoring:
     (between-analysis scatter tau = 0.0060; see theory_laden).  The prior runs from no helium to nothing but
     helium.  The three analyses are carried in the case's meta, and the README gives each row's distance from
     each of them.
+selftest:
+  noise: expected   # one number with sigma 0.0039 on a prior 1 wide: a single blind draw is within 3 sigma (PASS) about once in 43 runs (2 x 3 x 0.0039 = 0.0234) and within 5 sigma (not FAIL) about once in 26; the expectation is used
 holdout_fraction: 0.0
 probes:
   jitter: {inputs: [neutron_lifetime_s, baryon_density_kg_m3], rel: 0.02, cases: 1}
