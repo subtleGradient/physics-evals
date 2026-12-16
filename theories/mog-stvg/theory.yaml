@@ -91,7 +91,7 @@ claims:
       share_of_energy_budget: null
   untested_predictions:
     - "Rotation curves do not stay flat: beyond a few r0 the force is Newton's again with a larger G, 'an eventual return to the familiar 1/r^2 law' (Brownstein & Moffat 2007, arXiv:astro-ph/0702146, p.2).  Decided by: circular speeds of isolated galaxies from weak lensing at 50 kpc to 1 Mpc; galaxies/lensing-btfr and galaxies/lensing-circular-velocity on this board are that measurement."
-    - "The lensing map of a merging cluster follows from its visible gas and galaxies alone, with G enhanced by about 6 (Brownstein & Moffat 2007, Eqs. 49-51, p.16 ff.).  Decided by: convergence maps of further merging clusters against their X-ray gas maps."
+    - "The lensing map of a merging cluster follows from its visible gas and galaxies alone, with G enhanced by about 6 (Brownstein & Moffat 2007, Eqs. 49-51, p.14).  Decided by: convergence maps of further merging clusters against their X-ray gas maps."
     - "M0 and r0 grow with the size of the system along one curve from dwarf galaxies to clusters (Brownstein & Moffat 2007, Fig. 2, p.7: 'a complete continuous relation ... needs to be determined').  Decided by: rotation curves and lensing of systems between galaxies and clusters (galaxy groups), once the authors print the relation."
 references:
   - "J. W. Moffat, JCAP 03 (2006) 004, arXiv:gr-qc/0506021: ~/Uploads/02c_arxiv-modified-gravity-dark-sector/mog-stvg/src__gr-qc_0506021.pdf"

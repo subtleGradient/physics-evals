@@ -56,8 +56,8 @@ galaxies with SPARC; the SPARC cells are therefore not clean out-of-sample tests
   return to the familiar 1/r^2 gravitational force law" (2007, p.2).  The lensing data show speeds that stay
   flat to hundreds of kpc.  With a larger r0 for these lenses the failure would move outward, not vanish, and
   the sources give no rule that assigns one.
-- **Rotation curves.**  chi2/dof 9.3 with the printed numbers against 4.7 (dev) for `mond` with its one fitted
-  number on the same evals.  The comparison is not quite like for like: the authors fitted a mass-to-light
+- **Rotation curves.**  chi2/n 9.65 on the dev split of galaxies/sparc-rotation-curves with the printed numbers, against
+  4.69 for `mond` with its one fitted number (theories/mond/derivations/fit_a0.out).  The comparison is not quite like for like: the authors fitted a mass-to-light
   ratio per galaxy; galaxies/sparc-rotation-curves fixes it at the SPARC values, for every theory.  Where the
   eval offers calibration data (sparc-outer-from-inner) one scale per galaxy is fitted here too, and the row
   still fails.  Refitting M0 and r0 on the dev split (derivations/fit_m0_r0.py) gives 8.14e11 Msun and 17.6 kpc
