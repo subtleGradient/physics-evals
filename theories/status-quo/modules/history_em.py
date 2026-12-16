@@ -19,7 +19,15 @@ per length between two parallel currents is mu_0 I I' / (2 pi r).  A charge meas
 defined by the first law and in the unit defined by the second (as current times time) gives two
 numbers whose ratio is 1 / sqrt(epsilon_0 mu_0), a velocity.  The wave equation above has the same
 1 / (epsilon_0 mu_0): the waves travel at the ratio of the units.  Light is such a wave.
+
+Aberration.  A ray that travels along -y in the Sun's frame has, in the frame of an observer moving
+along x with speed v = beta c, the velocity components (-v, -c / gamma) (Lorentz transformation of a
+velocity; its magnitude is still c).  The telescope must be tilted forward by the angle whose sine
+is beta.  On a circular orbit of radius a = c tau (tau the light-time from the centre) and period T,
+beta = 2 pi a / (c T) = 2 pi tau / T: the speed of light cancels.
 """
+import math
+
 from pe_theory import Abstain, observable
 
 
@@ -38,3 +46,9 @@ def force_law_exponent(inputs, ctx):
 @observable("em.light_speed_from_units_ratio")
 def light_speed_from_units_ratio(inputs, ctx):
     return {"light_speed_m_s": [float(v) for v in inputs["units_ratio_m_s"]]}
+
+
+@observable("light.annual_aberration")
+def annual_aberration(inputs, ctx):
+    beta = 2.0 * math.pi * inputs["light_time_sun_to_earth_s"] / inputs["orbital_period_s"]
+    return {"aberration_arcsec": math.degrees(math.asin(beta)) * 3600.0}

@@ -20,3 +20,9 @@ def distance_from_period(inputs, ctx):
 @observable("gravity.surface_fall_from_orbit")
 def surface_fall(inputs, ctx):
     raise Abstain("out of scope: weight is the pressure of the Earth's vortex; the theory gives no relation between it and the Moon's period")
+
+
+@observable("light.annual_aberration")
+def annual_aberration(inputs, ctx):
+    """Light is a pressure in the plenum, felt at once at any distance: a moving observer sees no displacement."""
+    return {"aberration_arcsec": 0.0}

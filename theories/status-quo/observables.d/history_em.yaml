@@ -22,3 +22,8 @@ observables:
     module: modules/history_em.py
     from: ["Maxwell's equations: the ratio of the electromagnetic to the electrostatic unit of charge is 1/sqrt(epsilon_0 mu_0)", "the same equations in empty space are a wave equation with that speed", "light is such a wave"]
     note: the speed of light equals the ratio; the answer is the input, and the content is that the theory says so
+  light.annual_aberration:
+    status: derived
+    module: modules/history_em.py
+    from: ["special relativity: the direction of a light ray in the frame of a moving observer (Lorentz transformation of the wave vector)", "circular orbit: the observer's speed is 2 pi times the radius over the period, and the radius is c times the light-time"]
+    note: "sine of the angle = v/c = 2 pi tau / T for a star at right angles to the motion in the Sun's frame; the first-order result is the classical one"

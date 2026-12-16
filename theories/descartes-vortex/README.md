@@ -13,7 +13,8 @@ Johann Bernoulli, from the secondary literature and from memory) proposed other 
 3/2 law; none of those is on this machine, and a vortex adjusted to the law predicts nothing on this eval.
 
 **Known failures.** `mechanics/principia-third-law`: the square law misses every table by tens of per cent.
-The theory has no answer for the Moon test (out of scope). Comets, which cross the planetary orbits at all
+The theory has no answer for the Moon test (out of scope). `electromagnetism/stellar-aberration-1729`: light is
+instantaneous in the plenum, so there is no aberration; Bradley found 20 seconds of arc. Comets, which cross the planetary orbits at all
 angles, are the argument Newton thought decisive; no eval here asks about them.
 
 **Why it is on the board.** It is the classical fluid model of space, and the first one to be tested against
