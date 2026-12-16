@@ -1,0 +1,11 @@
+# database paths vendored for matter/drude-metals (the infrared compilations of Ordal et al.)
+main/Al/nk/Ordal.yml
+main/Au/nk/Ordal.yml
+main/Cu/nk/Ordal.yml
+main/Fe/nk/Ordal.yml
+main/Mo/nk/Ordal.yml
+main/Ni/nk/Ordal.yml
+main/Pb/nk/Ordal.yml
+main/Ta/nk/Ordal.yml
+main/Ti/nk/Ordal.yml
+main/W/nk/Ordal.yml

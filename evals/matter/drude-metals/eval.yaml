@@ -1,0 +1,117 @@
+id: matter/drude-metals
+title: Refractive index and extinction of ten metals from the far infrared down to the visible (Ordal et al. compilations)
+question: >
+  A polished metal reflects and absorbs infrared light; both are described by its complex refractive index
+  n + ik.  For ten metals n and k are given at every tabulated wavelength from 20 micrometres outwards
+  (the far infrared, where the metal behaves much as it does for a steady current).  What are n and k at
+  shorter wavelengths: in the mid infrared (5 to 20 micrometres), the near infrared (1.5 to 5) and at the
+  red end of the visible (0.5 to 1.5)?
+observable: optics.metal_index_extrapolation
+era: einstein
+era_note: >
+  Hagen and Rubens showed in 1903 that the infrared reflectance of metals follows from their steady-current
+  conductivity, and Drude's free-electron theory of 1900 gave the frequency dependence; where and why it
+  fails towards the visible (interband transitions) was understood with the band theory of the 1930s.
+  The data are compilations of 1985 to 1988.
+counts: false
+counts_note: >
+  A preview, not summed.  The tables carry no uncertainties (the database has none; the papers are not on
+  this machine), so the error model is the eval author's.  The tables are also compilations: Ordal and
+  co-workers assembled the n and k of each metal from several laboratories' reflectance and other
+  measurements, some by Kramers-Kronig analysis, so one table is not one experiment.  To be counted when a
+  single-laboratory infrared data set with published errors is at hand.
+inputs:
+  material: chemical symbol of the metal (a label)
+  given_wavelength_um: "vacuum wavelengths of the given far-infrared points, micrometres, longest first (array; all tabulated points from 20 micrometres outwards)"
+  given_refractive_index: "tabulated n at those wavelengths (array)"
+  given_extinction_coefficient: "tabulated k at those wavelengths (array)"
+  target_wavelength_um: "wavelengths at which n and k are asked, micrometres, longest first (array)"
+outputs:
+  refractive_index:
+    unit: "1"
+    meaning: real part n of the complex refractive index at each target wavelength
+    prior: {kind: loguniform, lo: 0.02, hi: 2000.0}
+  extinction_coefficient:
+    unit: "1"
+    meaning: imaginary part k of the complex refractive index at each target wavelength
+    prior: {kind: loguniform, lo: 0.02, hi: 2000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (see theory_laden), so the verdict is a band in chi-squared per degree of freedom:
+    PASS up to 2, TENSION up to 4, FAIL beyond.  The prior spans the n and k of metals from the ultraviolet
+    to the submillimetre range as they appear in the database.
+probes:
+  jitter: {inputs: [given_extinction_coefficient, given_refractive_index, target_wavelength_um], rel: 0.01, cases: 4}
+probes_note: >
+  Scaling the given n or k, or moving the target wavelengths, must move the answer of any theory that
+  extrapolates.  One made-up metal is asked and not scored.
+data:
+  - path: data/refractiveindex-info/main/Al/nk/Ordal.yml
+    sha256: 6c4211d90694c50e4cb511a89f0855a5f112fc4f3541b843c9bd952fee3669c2
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Al/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+  - path: data/refractiveindex-info/main/Au/nk/Ordal.yml
+    sha256: c0d9a2a02a4c9bec28217c6cdf8625757798b6db87cc92856e0f31f80a20229e
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Au/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. L. Long and M. R. Querry, Optical properties of Au, Ni, and Pb at submillimeter wavelengths, Appl. Opt. 26, 744 (1987)"
+  - path: data/refractiveindex-info/main/Cu/nk/Ordal.yml
+    sha256: 9a607c3ced33327fa429ca63d6fa83aba7b287735f94d194a22e03bbc766fb7d
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Cu/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. L. Long and M. R. Querry, Optical properties of fourteen metals in the infrared and far infrared, Appl. Opt. 24, 4493 (1985)"
+  - path: data/refractiveindex-info/main/Fe/nk/Ordal.yml
+    sha256: 8502fb1c96087916c0c24806c401a5fe5ede390366c395cd1a36cb64e53e71c7
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Fe/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+  - path: data/refractiveindex-info/main/Mo/nk/Ordal.yml
+    sha256: fb7ed6a3a3184a03d9d814ea760c81a128850ff1f97afd44a07f4b522987d4a0
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Mo/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+  - path: data/refractiveindex-info/main/Ni/nk/Ordal.yml
+    sha256: f42a25877f08e0c98dad119e68c6293eaea66373a9d5a901e83337d9588925e3
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ni/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. L. Long and M. R. Querry, Optical properties of Au, Ni, and Pb at submillimeter wavelengths, Appl. Opt. 26, 744 (1987)"
+  - path: data/refractiveindex-info/main/Pb/nk/Ordal.yml
+    sha256: 26dd1e486038db97773d4a20761aa9aa0712f3df91598785915dd8b7c8072850
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Pb/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. L. Long and M. R. Querry, Optical properties of Au, Ni, and Pb at submillimeter wavelengths, Appl. Opt. 26, 744 (1987)"
+  - path: data/refractiveindex-info/main/Ta/nk/Ordal.yml
+    sha256: a5928bb54ec7ee92664fc9e60a580ac3926b484cb203ff74b9bb00fcc6b93f19
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ta/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+  - path: data/refractiveindex-info/main/Ti/nk/Ordal.yml
+    sha256: e9faf89af544661e776ecadaaa32c4edf29946123473f7cb30a1ab1c54d9a742
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/Ti/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+  - path: data/refractiveindex-info/main/W/nk/Ordal.yml
+    sha256: 9c69e415a8b0cf437db0f3861c9416062ec36dea8d61da2452e403b5e0dd8b3f
+    source: refractiveindex.info database (M. N. Polyanskiy; CC0 1.0), file database/data/main/W/nk/Ordal.yml, copied unchanged from the owner's uploads by data/refractiveindex-info/vendor.py
+    cite: "M. A. Ordal, R. J. Bell, R. W. Alexander, L. A. Newquist and M. R. Querry, Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths, Appl. Opt. 27, 1203 (1988)"
+theory_laden:
+  - "Compilations.  Each table was assembled by Ordal and co-workers from the published measurements of
+    several laboratories (reflectance at normal or oblique incidence, some transmission of films, their own
+    far-infrared non-resonant cavity measurements), in part through Kramers-Kronig analysis of reflectance;
+    this description is from the titles and from the author's memory of the papers, which are not on this
+    machine, and is unchecked.  n and k are therefore not raw and not from one sample."
+  - "Error model (ours; no uncertainties are in the database).  Per target, uncorrelated, for n and for k: 5 per
+    cent of the modulus sqrt(n^2 + k^2).  Tables of the same metal from different sources in the database
+    differ by more than this in the near infrared; 5 per cent is a guess at what one careful reflectance
+    measurement achieves.  Written before any theory was run; the README gives the verdicts at half and twice
+    this number."
+  - "Surfaces.  Infrared n and k of a metal depend on how the surface was made (evaporated film, polished
+    bulk, annealed or not) through the electron scattering rate.  The given points and the targets are
+    from one table, but not necessarily from one surface."
+  - "The split at 20 micrometres and the three target bands are the eval's choice.  A different split
+    changes how much of the Drude regime is given away."
+status_quo_note: >
+  The status quo abstains.  The optical response of a real metal is that of its conduction electrons plus
+  transitions between bands; the second needs the band structure of each metal, which the status quo can
+  compute (density-functional theory and its refinements) but which is not implemented here, and the first
+  alone is the free-electron row.
+favours: >
+  The free-electron model in the bands where it is known to work, and nobody where it is known to fail.  The
+  eval was built to show where that boundary lies, not to separate live rivals; the outcome (good in the
+  mid infrared for the simple and noble metals, poor towards the visible and for transition metals) is
+  textbook knowledge that its author had when writing it, so the row is named under selected_for.
+selected_for: [drude-free-electron]
