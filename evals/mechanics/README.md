@@ -17,6 +17,7 @@ has one row in the table below; add rows at the end.
 | [hist-moon-test](hist-moon-test/README.md) | `gravity.surface_fall_from_orbit` | Newton's Moon test, *Principia* Book III, Prop. IV: five astronomers' lunar distances, the month, the French degree, Huygens's seconds pendulum | 1 | yes; good to 3 % only; the answer was known (cells `selected`) |
 | [cavendish-1798](cavendish-1798/README.md) | `gravity.earth_mean_density` | Cavendish 1798, table of results p.520 (29 determinations, two wires) | 2 | no: the error is ours and the status quo's verdict flips when it is halved |
 | [boys-1895](boys-1895/README.md) | `gravity.earth_mean_density` | Boys 1895: adopted density 5.5270 with his own statement of error | 1 | no: his G is 0.25 % below today's, seven of his outside errors; a record of an experiment's error budget |
+| [hist-pendulum-collisions](hist-pendulum-collisions/README.md) | `collision.motion_after` | Newton's pendulum trials on impact (*Principia*, Scholium to the Laws of Motion): three worked examples in parts of motion | 3 | no: round examples, and the error is his one stated bound (3 inches) turned into a standard deviation by our rule; the second trial separates the signed sum of motions from Descartes' unsigned one |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Numbers typed or copied from
 papers are in `data/classic-experiments/`, each with the string as printed, and are checked against the
@@ -44,3 +45,4 @@ fails every theory alike.
 
 - See each eval's README. Entries below are added by the eval's author.
 - `hist-kepler-third-law` and `hist-moon-test` are the comparisons Newton printed himself, with the astronomers he chose; their errors are built from the replicates he prints and are generous. They show which theories of 1687 join the sky to the ground (the Cartesian vortex fails the first and has no answer to the second); they do not test Newton at modern precision.
+- `hist-pendulum-collisions` tests only the bookkeeping of motion in three round examples; it exists so that rigid-body engines have a measured question to answer by simulation, and so that a rule of impact without signs can fail. Not counted.

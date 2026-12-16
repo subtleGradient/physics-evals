@@ -1,0 +1,59 @@
+id: mechanics/hist-pendulum-collisions
+title: "Newton's pendulum collisions: the motion a struck body carries off (Principia, Scholium to the Laws of Motion)"
+question: >
+  Two bodies hang side by side as pendulums and meet directly at the lowest point of their swings.  The
+  quantity of motion of each just before they meet (its mass times its speed there, counted positive in the
+  direction in which the first body is moving) is given, and so is the motion of the first body just after
+  they part.  What is the motion of the second body just after they part?
+observable: collision.motion_after
+era: newton
+era_note: "the third law of motion tried by experiment: Wren, Wallis, Huygens and Mariotte on impact (1668-1673), Newton's pendulum trials in the Principia (1687)"
+selected_for: [newton, status-quo]
+counts: false
+counts_note: >
+  The three trials are the worked examples, in round numbers, by which Newton illustrates what he "found
+  always"; they are not readings with errors.  The error is his stated bound ("without an error of 3 inches")
+  turned into a standard deviation by a rule of ours.  Shown, not summed into any total.
+inputs:
+  motion_a_before: quantity of motion of body A just before the bodies meet, in parts of motion (mass times speed; any one unit for the whole trial); positive by definition of the direction
+  motion_b_before: quantity of motion of body B just before they meet, same unit; positive if B moves the way A does, negative if it comes to meet A, zero if it hangs at rest
+  motion_a_after: quantity of motion of body A just after they part, same unit and sign convention (negative if A recoils)
+outputs:
+  motion_b_after:
+    unit: parts of motion (the unit of the inputs)
+    meaning: quantity of motion of body B just after the bodies part, positive in the direction in which A was moving before
+    prior: {kind: uniform, lo: -50.0, hi: 50.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [motion_a_before, motion_a_after], rel: 0.01, cases: 3}
+data:
+  - path: data/hist-principia-collisions/scholium.yaml
+    sha256: d6d82a0b6a0ae6c7c2a5b978c0e5a02fbdb24a7970626b4702b7f3ecf39ddaaf
+    source: typed from the Project Gutenberg HTML of Motte's translation (ebook 76404), Scholium to the Laws of Motion, pp. 90-92; checked by data/hist-principia-collisions/check_typed_numbers.py
+    cite: I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd edition (1726), translated by A. Motte (1729)
+theory_laden:
+  - "What was measured.  Newton hung pairs of bodies, 'unequal as well as equal', on threads of ten feet, let them
+    fall through 8, 12 or 16 feet to meet at the bottom, and marked how high each rose afterwards.  The speed at
+    the bottom is read from the chord of the arc (a proposition of the mechanics of the pendulum, assumed on
+    the side of the data), corrected for the resistance of the air by a separate swing.  The 'motion' is the
+    product of the body and that chord."
+  - "What is printed.  Not a table: a statement ('I found always, without an error of 3 inches, that ... equal
+    changes towards the contrary parts were produced in their motions') and three examples introduced by 'As
+    if', in whole parts of motion.  The targets are the examples.  He does not say which bodies or which
+    material each example used, so the question cannot give masses or an elasticity and does not."
+  - "Error model, fixed before any theory or engine was run.  (1) Newton's bound of 3 inches is taken as one
+    standard deviation of the measure of a motion.  (2) It is referred to the smallest descent he names,
+    8 feet (96 inches), and that descent is taken to correspond to the largest motion of the trial: sigma =
+    (3/96) x the largest of |motion_a_before|, |motion_b_before|.  Both choices make the error as large as his
+    words allow.  (3) The examples are printed in whole parts: a uniform rounding of half a part, 1/sqrt(12)
+    of a part, is added in quadrature."
+  - "Sign convention.  'A receded with 2, B receded with 8' (second trial) is read as each body reversing:
+    A's motion after is -2, B's is +8, as Newton's own arithmetic in the next sentence confirms (a deduction
+    of 14 parts on each side)."
+status_quo_note: >
+  The bodies act on each other only, with equal and opposite forces for equal times, so the sum of the two
+  motions, with their signs, is the same after as before: motion_b_after = motion_a_before + motion_b_before
+  - motion_a_after, whatever the masses and however elastic the bodies.  Relativity and the quantum change
+  nothing at these speeds and sizes.

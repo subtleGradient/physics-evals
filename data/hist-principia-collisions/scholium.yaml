@@ -1,0 +1,25 @@
+# Numbers typed from Newton's Principia, the Scholium that follows the Laws of Motion (the pendulum experiments on
+# the collision of bodies), in Motte's translation.  Typed by pk-libs, 2026-12-15, from the Project Gutenberg HTML
+# (ebook 76404), the same file as data/hist-principia.  Numbers that the book writes as words ("ten", "twelve",
+# "six") are typed with parse: none: the checker finds the words, a reader checks the value.
+source: >
+  I. Newton, The Mathematical Principles of Natural Philosophy, translated by A. Motte (Project Gutenberg
+  ebook 76404), Axioms, or Laws of Motion, Scholium (pp. 90-92 of the printed edition as marked in the HTML).
+file: 19_gutenberg-history-of-physics-books/Newton_Newton-s-Principia_pg76404.htm
+extract: html
+numbers:
+  # ---- the apparatus and the stated accuracy
+  - {id: pendulum_length_feet, value: 10, printed: "trying the thing with pendulums of ten feet", parse: none, where: "Scholium, p. 91"}
+  - {id: descents_feet, value: [8, 12, 16], printed: "as of 8, 12, or 16 feet", parse: list, near: "pendulums of ten feet", window: 300, where: "Scholium, p. 91: the spaces through which the bodies descended before meeting"}
+  - {id: error_inches, value: 3, printed: "I found always, without an error of 3 inches", near: "pendulums of ten feet", window: 400, where: "Scholium, p. 91: the bound Newton states on the disagreement of his measures"}
+  - {id: error_inches_second_statement, value: 2, printed: "For the error of an inch or two in measures", parse: none, where: "Scholium, pp. 91-92: the same bound restated in words (an inch or two); not used, kept for the README"}
+  # ---- the three worked trials, in "parts of motion" (mass times velocity; the velocity is measured by the chord of the arc)
+  - {id: trial_rest, value: [9, 7, 2, 7], printed: "impinged upon the body B at rest with 9 parts of motion, and losing 7, proceeded after reflexion with 2, the body B was carried backwards with those 7 parts", parse: list, where: "Scholium, p. 91: A's motion before, A's loss, A's motion after, B's motion after"}
+  - {id: trial_contrary_a_before, value: 12, printed: "A with twelve parts of motion, and B with six", parse: none, where: "Scholium, p. 91: contrary motions, A twelve and B six (words)"}
+  - {id: trial_contrary_b_before, value: 6, printed: "from the motion of the body B of 6 parts", near: "A with twelve parts of motion", window: 600, where: "Scholium, p. 91: B's motion before, in figures in the explanation that follows"}
+  - {id: trial_contrary_after, value: [2, 8], printed: "then if A receded with 2, B receded with 8", parse: list, near: "A with twelve parts of motion", window: 100, where: "Scholium, p. 91: both bodies recede, that is, each reverses"}
+  - {id: trial_contrary_deduction, value: 14, printed: "with a deduction of 14 parts of motion on each side", near: "A with twelve parts of motion", window: 200, where: "Scholium, p. 91: the change of each body's motion (Newton's own arithmetic; not a target)"}
+  - {id: trial_same_way, value: [14, 5, 5, 14, 9], printed: "A, the swifter, with 14 parts of motion, B, the slower, with 5, and after reflexion A went on with 5, B likewise went on with 14 parts; 9 parts being transferred", parse: list, where: "Scholium, p. 91: A before, B before, A after, B after, and the motion transferred"}
+  # ---- the measured ratios of the relative velocity after to the relative velocity before (not targets; for the README)
+  - {id: restitution_wool, value: [5, 9], printed: "as about 5 to 9", parse: list, near: "balls of wool", window: 900, where: "Scholium, p. 92: wool balls"}
+  - {id: restitution_glass, value: [15, 16], printed: "in balls of glass the proportion was as about 15 to 16", parse: list, where: "Scholium, p. 92: glass balls"}
