@@ -1,0 +1,87 @@
+# Quantum pack.  Written after LEDGER.md (predictions first).
+constants: [c, h, e, m_e, m_u, alpha]
+observables:
+  photon.scattered_wavelength_shift:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/quantum.py
+    from: ["Q0", "postulate R: energy and momentum of a moving defect", "K1: a wave carries momentum E / c"]
+    note: Compton's and Debye's formula (1923)
+  matterwave.two_slit_fringes:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/quantum.py
+    from:
+      - "K7: the core frequency m c^2 / hbar, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1122"
+      - "postulate R; L. de Broglie's argument (1924) for the phase wave, adopted"
+      - "asserted: a defect lands where its phase wave is strong (de Broglie's guidance; Born's rule is not derived)"
+    note: the ratio asked for is wave optics and does not contain the wavelength
+  matterwave.grating_first_order_angle:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/quantum.py
+    from:
+      - "K7 and postulate R: lambda = h alpha_s / (m v), de Broglie's wavelength, adopted"
+      - "asserted: co-moving cores add their phases, so a molecule of total mass M has h / (M v)"
+      - "asserted: a defect lands where its phase wave is strong"
+  interference.delayed_choice:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/quantum.py
+    from: ["K1: the wave takes both paths in every run"]
+    note: visibility 1 with the paths recombined and 0 without, whenever the choice is made; the same as quantum mechanics and as classical wave optics
+  bell.chsh:
+    status: derived
+    stated: false
+    same_physics_as: local-hidden-variables
+    module: modules/quantum.py
+    from:
+      - "K1: one wave operator with one speed, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844"
+      - "determined outcomes at a polarizer, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1928"
+      - "Bell's theorem (1964; CHSH 1969) for any local deterministic model with free settings"
+      - "the author's own statement (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2267) asserts the quantum correlations; completed with what he prints it contains no settings and yields no number (LEDGER.md)"
+    note: >
+      Bell's sign model at full contrast, the answer of theories/local-hidden-variables to the digit; at most 2.  The
+      fork's inference from K1, against the author's stated view.  Fails wherever the experiments exceed 2.
+  bell.ch_ratio:
+    status: derived
+    stated: false
+    same_physics_as: local-hidden-variables
+    module: modules/quantum.py
+    from: ["as bell.chsh; Clauser and Horne (1974), Eberhard (1993)"]
+    note: the bound, 1, for every run; the answer does not respond to the inputs and is flagged so
+  ghz.four_photon:
+    status: derived
+    stated: false
+    same_physics_as: local-hidden-variables
+    module: modules/quantum.py
+    from: ["as bell.chsh; Mermin (1990)"]
+    note: the fourth correlation at the lower edge of the local range (sum of the three given minus 2); the combination at the bound 2
+  bell.leggett:
+    status: derived
+    stated: false
+    same_physics_as: leggett-nonlocal-realism
+    module: modules/quantum.py
+    from: ["definite polarization and Malus's law for each photon (Preprint Sec. 13.3) put the medium inside Leggett's class; Leggett (2003), Groeblacher et al. (2007)"]
+    note: the bound of the class, the most the fork could say; the answer of theories/leggett-nonlocal-realism
+  atom.beam_magnetic_deflection:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "K6: a single bound electron circulates with at least hbar (there is no state without circulation)"
+      - "K7: the core's moment mu_B (1 + alpha/2 pi)"
+      - "each carrier ends along or against the field, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1928"
+    note: >
+      Silver: three deposits, the outer ones at 2.0012 Bohr magnetons.  The measurement shows two, at one magneton.
+      The fork's own counting, and it fails.  Reading the label L = 0 at face value would pass; that state is quantum
+      mechanics', not K6's (LEDGER.md).
+  atom.lande_g_factor:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from: ["orbit g = 1 (K6), core g = 2 (1 + alpha/2 pi) (K7), aligned or opposed (Preprint Sec. 13.3)"]
+    note: >
+      Equal to Lande's value when J = L + S, when S = 0 and when L = 0; wrong when the two are opposed; no answer for a J
+      in between (the rule has no such arrangement: a failure of the model, declared as an abstention).

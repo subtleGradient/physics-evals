@@ -36,12 +36,14 @@ sdk/python/pe_geodesics.py: consequences worked out in this repository, declared
 'stated: false' in the manifest.  Nothing is stated about how the axis of a
 gyroscope is transported; the geodetic answer assumes parallel transport along
 the geodesic, which in the fork follows from F2.  Frame dragging is named
-(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the fork takes the rate
-of Einstein's equations (F2), borrowed from theories/status-quo.
+(https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the fork computes the rate
+of Einstein's linearized equations (F2) at the end of this file; the number is general relativity's.
 """
+import math
+
+import numpy as np
 from pe_geodesics import StaticMetric
-from pe_gravity import register
-from pe_theory import borrow
+from pe_gravity import ARCSEC, JULIAN_YEAR_S, register
 
 
 def alpha_s_squared(gm, c):
@@ -61,9 +63,20 @@ def isotropic_metric(gm, c):
     return StaticMetric(admittance, lambda r: 1 / admittance(r), lambda r: r * r / admittance(r), "asymmetric tensor, isotropic matrix")
 
 
-# Departure F2 (see modules/dynamics.py): the symmetric part obeys Einstein's equations, whose solution outside
-# one static body is the areal line element above.  Outside a slowly rotating body the same equations give the
-# Lense-Thirring field; that rate is borrowed from theories/status-quo (declared in the manifest), not derived here.
-relativity = borrow("status-quo", "modules/gravity.py", only=[])
+def frame_dragging(inputs, ctx):
+    """Turning of a gyroscope on a circular polar orbit round a slowly rotating body, mas per year.
 
-register(areal_metric, frame_dragging=relativity.frame_dragging)
+    Departure F2 (modules/dynamics.py).  In weak fields the response of the symmetric part is the author's own linear
+    equation (the Kroener incompatibility of the strain, P Sec. 4.3, which is the linearized Einstein tensor).  For a
+    source of angular momentum J it has the time-space part of a rotating body, and a gyroscope at the place r n turns
+    at (G / c^2 r^3) [3 (J.n) n - J] (Lense and Thirring 1918; Schiff 1960: general relativity's result, computed
+    here and not borrowed).  On a polar orbit J.n = J sin(u); the part along J, averaged over the orbit, is the
+    mean of 3 sin^2(u) - 1.  A gyroscope whose axis lies in the orbital plane at declination delta turns out of the
+    plane at that rate times cos(delta)."""
+    strength = inputs["gm_m3_s2"] * inputs["spin_angular_momentum_per_mass_m2_s"] / (ctx.constants["c"] ** 2 * inputs["orbit_radius_m"] ** 3)
+    orbit_phase = np.linspace(0.0, 2.0 * math.pi, 720, endpoint=False)
+    along_spin = np.mean(3.0 * np.sin(orbit_phase) ** 2 - 1.0)
+    return strength * along_spin * math.cos(math.radians(inputs["gyro_declination_deg"])) / ARCSEC * 1e3 * JULIAN_YEAR_S
+
+
+register(areal_metric, frame_dragging=frame_dragging)

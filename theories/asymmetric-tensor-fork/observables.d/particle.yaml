@@ -7,7 +7,10 @@ observables:
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
-    note: a_e = alpha/(2 pi) with the stated uncertainty (alpha/pi)^2; asserted in the manuscripts, not derived from the tensor; abstains for the muon
+    note: >
+      a = alpha/(2 pi) with the stated uncertainty (alpha/pi)^2, for the electron and, since session 3, for the muon
+      (the formula has no mass in it and the Cheat Sheet calls it the lepton anomaly, C#L3953-L3954).  Schwinger's
+      term, asserted in the manuscripts, not derived from the tensor.  Fails for both.
   qcd.alpha_s_running:
     status: postulated
     module: modules/particle.py

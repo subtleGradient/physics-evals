@@ -26,8 +26,8 @@ from pe_theory import Abstain, observable
 @observable("lepton.anomalous_magnetic_moment")
 def anomaly(inputs, ctx):
     """a_e = alpha / (2 pi) +- (alpha / pi)^2.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727"""
-    if inputs["lepton"] != "e":
-        raise Abstain("the Cheat Sheet states the anomaly of the electron only")
+    # The formula has no mass in it and the Cheat Sheet calls it the "Toroidal Lepton Anomaly" (C#L3953-L3954): the fork
+    # gives the same number for the muon (LEDGER.md, written before the muon eval was opened; expected to fail).
     alpha = ctx.constants["alpha"]
     return {"anomaly": alpha / (2 * math.pi)}, {"sigma": {"anomaly": (alpha / math.pi) ** 2}}
 

@@ -7,6 +7,8 @@ import math
 
 from pe_theory import borrow, observable
 
+from medium import admittance
+
 
 @observable("lorentz.light_speed_anisotropy")
 def light_speed_anisotropy(inputs, ctx):
@@ -19,12 +21,6 @@ def light_speed_anisotropy(inputs, ctx):
     The statement is a null for any speed; no property of the rod's matter enters, so the
     eval's handle is not used."""
     return {name: 0.0 for name in ctx.outputs}
-
-
-def admittance(beta):
-    """alpha_s = sqrt(1 - v^2/c^2), the temporal diagonal under translation:
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438"""
-    return math.sqrt(1.0 - beta * beta)
 
 
 @observable("lorentz.doppler_two_laser_resonance")

@@ -30,6 +30,21 @@ import math
 import numpy as np
 
 
+def admittance(beta):
+    """alpha_s = sqrt(1 - v^2/c^2), the temporal diagonal of a body that moves through the medium at v = beta c (K3):
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438
+    Clocks run at d tau = alpha_s dt and lengths along the motion are L_0 alpha_s (P#L2240)."""
+    return np.sqrt(1.0 - np.square(beta))
+
+
+def compose(beta_inner, beta_frame):
+    """Speed, in units of c, of something that moves at beta_inner in a frame that itself moves at beta_frame along the
+    same line.  It follows from the two factors of K3 (clocks alpha_s, rods alpha_s) and the isotropy of c once the null
+    result is extended to every law (postulate R of LEDGER.md): this is the velocity addition of Lorentz, Poincare and
+    Einstein, not a result of the fork."""
+    return (beta_inner + beta_frame) / (1.0 + beta_inner * beta_frame)
+
+
 def yield_acceleration(ctx, redshift=0.0):
     """a0(z) in m/s^2.  P#L1677: 'a_0(z) = c^2 / [2 pi R_{h,0} (1+z)]'."""
     hubble_radius = ctx.parameters["R_h0_mpc"] * 1e6 * ctx.constants["pc"]

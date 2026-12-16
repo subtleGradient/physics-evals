@@ -1,5 +1,5 @@
 name: asymmetric-tensor-fork
-version: "0.1"
+version: "0.2"
 kind: continuum
 lineage: [asymmetric-tensor]
 built_here: true
@@ -7,13 +7,46 @@ summary: >
   Claude's fork of the Asymmetric Metric-Tensor continuum model (extraction in
   theories/asymmetric-tensor, manuscripts at github.com/lilalittle/asymmetric-tensor,
   commit 1e07bee).  Not endorsed by the model's author.  Kept: the continuum with a
-  non-symmetric metric, the scalar admittance and the areal static line element, light
+  non-symmetric metric, the scalar admittance and the areal line element around a body, light
   as refraction, one acceleration scale a0 = c^2/(2 pi R_h0) and no number per galaxy,
-  the static expansion law.  Changed: a smooth yield law in galaxies (the galaxy cells
-  are then MOND's with a0 computed from the Hubble radius instead of fitted), Einstein's
-  equations adopted by postulate for the symmetric part (two transverse wave modes; the
-  rest of that sector is borrowed from status-quo), reduced mass in the atom, one BAO
-  distance.  Dropped: the strong-coupling and Higgs formulas.  See README.md.
+  the author's expansion law (a coasting expansion, R_h = c t, which he maps onto a static
+  index), his electron (core of radius hbar/mc, spin hbar/2, moment mu_B (1 + alpha/2 pi)).
+  Changed: a smooth yield law in galaxies (the galaxy cells are then MOND's with a0 computed
+  from the Hubble radius instead of fitted); four properties of the medium from which
+  Lovelock's theorem gives Einstein's equations for the symmetric part (two transverse wave
+  modes; the orbital decay and post-Keplerian cells are borrowed from status-quo); reduced
+  mass in the atom; one BAO distance.  Added by postulate in session 3 and not the fork's
+  own: the Planck-Einstein relation, the relativity principle for every law of the medium,
+  and with them the Maxwell-Lorentz theory (cells marked same_physics_as).  The fork's own
+  inferences in the quantum pack (a local deterministic medium; no state without orbital
+  circulation) fail.  Dropped: the strong-coupling and Higgs formulas.  See README.md,
+  LEDGER.md (predictions written before the new evals were opened), ROADMAP.md, STRESS_TEST.md.
+changed_after_data: [cosmology/cmb-temperature]
+invokes:
+  - what: a medium (the continuum whose strain is the non-symmetric tensor)
+    share_of_cosmic_energy: null
+    note: >
+      Not observed directly.  Its critical pressure and density are fixed by c and G in the manuscripts; the fork
+      uses none of them numerically except through G, c, alpha and the fitted K.
+  - what: a preferred frame (the rest frame u_mu of the medium)
+    share_of_cosmic_energy: null
+    note: >
+      Postulated not to enter any law (postulate R and property L2 of F2); if it did, the evals
+      dynamics/preferred-frame-gravity and lorentz/* would show it.  The yield law F1 has an acceleration scale a0
+      and no covariant form, so the fork cannot show that F1 respects this.
+  - what: an expansion with total equation of state w = -1/3 (R_h = c t)
+    share_of_cosmic_energy: 1.0
+    note: >
+      The author's "elastic vacuum"; nothing in the laboratory has this equation of state.  No dark matter particles
+      and no cosmological constant.
+stances:
+  faster_than_light_signals: {value: forbidden, because: "K1: one wave operator with one speed c for both parts of the tensor (Preprint l. 839-844)"}
+  spacetime_dimensions: {value: 4, because: "the tensor is four by four (Preprint Sec. 3.3)"}
+  entanglement: {value: local-hidden-variables, because: "the fork's inference from K1 and the determined outcomes of Preprint Sec. 13.3; the author's own text (l. 2267) asserts the quantum correlations by a contextual argument that yields no number (LEDGER.md). The fork's stance is refuted by the Bell tests on this board."}
+  determinism: {value: deterministic, because: "Preprint Sec. 13.3, 'Deterministic Eigenstates'"}
+  dark_matter: {value: medium, because: "a yield of the medium at a0 = c^2/(2 pi R_h0) (Preprint Sec. 11.6); in the fork the law is MOND's"}
+  singularities: {value: present, because: "F2 gives Einstein's equations, whose exterior solution the author prints; his cavitation limit (Preprint Sec. 6.3-6.4) is named as a resolution but the fork has no interior solution"}
+  quantum_gravity: {value: not-addressed, because: "the symmetric part is a classical field in the fork"}
 command: [python3, main.py]
 constants: []
 parameters: []

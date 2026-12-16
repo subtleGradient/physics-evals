@@ -1,0 +1,50 @@
+# Electromagnetism pack.  Written after LEDGER.md (predictions first).  Only the evals that test a statement of the
+# model are answered (see modules/electromagnetism.py); what goes through chain E or postulate R carries
+# same_physics_as and is not the fork's own.  The rest is declined in declined.yaml.
+constants: [c, e, m_e, alpha]
+observables:
+  light.speed_from_unit_ratio:
+    status: postulated
+    same_physics_as: classical-electrodynamics
+    module: modules/electromagnetism.py
+    from:
+      - "chain E (LEDGER.md): K6's force alpha hbar c / r^2, K1's vacuum equations, postulate R (the relativity principle for every law of the medium: Lorentz's, Poincare's and Einstein's, adopted)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: the ratio of the units is the one wave speed; Maxwell's result (1865)
+  light.drag_coefficient:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/electromagnetism.py
+    from: ["postulate R: composition of speeds (special relativity's, adopted)", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438"]
+    note: x = (1 - 1/n^2)/(1 + w/(n c)); n is an input.  Fresnel's coefficient, as special relativity gives it.
+  light.sagnac_beat_frequency:
+    status: derived
+    stated: false
+    same_physics_as: status-quo
+    module: modules/electromagnetism.py
+    from: ["K1: light travels at c in the medium", "the medium does not turn with the Earth (F2: frame dragging is negligible)"]
+    note: the beat of a ring laser fixed to the Earth; the same number as special relativity and as a stationary ether
+  electron.speed_from_magnetic_rigidity:
+    status: postulated
+    same_physics_as: status-quo
+    module: modules/electromagnetism.py
+    from: ["postulate R with the clock factor of K3: p = m v / alpha_s (relativistic mechanics, adopted)", "chain E: p = e B rho"]
+    note: the Lorentz-Einstein curve; Kaufmann's 1906 points lie a tenth above it, as for special relativity
+  magnetooptic.verdet_constant:
+    status: postulated
+    same_physics_as: lorentz-electron-theory
+    module: modules/electromagnetism.py
+    from: ["Larmor's theorem (chain E) for the circulating electrons of K6", "H. Becquerel's formula (1897), adopted"]
+    note: the orbital (g' = 1) Verdet constant from the measured dispersion; too high for real glasses, as the classical electron theory is
+  magnet.gyromagnetic_g_factor:
+    status: derived
+    stated: false
+    module: modules/electromagnetism.py
+    from:
+      - "K6: every bound electron circulates with at least hbar, moment one Bohr magneton"
+      - "K7 (the author's electron): spin hbar/2 and moment mu_B (1 + alpha/2 pi), https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3013-L3048 and #L3953-L3957"
+      - "alignment of both carriers, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1893-L1928"
+    note: >
+      g' = (1 + 1 + alpha/2 pi)/(3/2) = 1.3341 for every material.  The fork's own counting, and it fails for iron and
+      gadolinium.  The ledger first answered 2 with a borrowed quenching assumption; withdrawn on review before any run
+      (LEDGER.md, amendment L1).

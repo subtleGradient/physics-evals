@@ -36,12 +36,18 @@ observables:
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
-    note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
+    same_law_as: [rh-ct]
+    note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc); the law of theories/rh-ct with K in place of its number
   cosmo.cmb_temperature:
     status: postulated
     stated: false
+    same_physics_as: status-quo
     module: modules/cosmology.py
     from:
-      - "inference of the fork from the static law: a homogeneous static medium has the same radiation temperature everywhere"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242
-    note: T(z) = T_cmb for every z; fails against the measured rise with 1 + z, as theories/tired-light does.  T_cmb is a measured input.
+      - "Tolman's result for free black-body radiation in an expanding space, T = T0 (1 + z): the status quo's, adopted"
+      - "the author's universe expands: https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L113-L133 and https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L855-L861"
+      - "the existence of the radiation and its temperature today (T_cmb) are inputs; the manuscripts never mention it"
+    note: >
+      CHANGED AFTER SEEING DATA (session 3; listed under changed_after_data in theory.yaml).  Session 2 answered
+      T(z) = T_cmb on a misreading of the CLE as a static universe and failed at 53 sigma.  The reviewer ruled that the
+      correction be applied and flagged.  A twin of theories/rh-ct's and the status quo's cell, never an own pass.

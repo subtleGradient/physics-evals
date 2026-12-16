@@ -1,5 +1,7 @@
-"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below)
-and one inference that fails (the temperature of the background radiation, at the end).
+"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below).
+The author's universe is a coasting expansion (R_h = c t) that he maps onto a static refractive index
+(CLE#L113-L133).  The temperature of the background radiation, at the end, was answered on a misreading in session 2
+and corrected in session 3 after seeing data.
 
 Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
@@ -103,13 +105,17 @@ def hubble_rate(inputs, ctx):
 
 @observable("cosmo.cmb_temperature")
 def cmb_temperature(inputs, ctx):
-    """What the static law implies (the manuscripts make no statement; this is the fork's inference, and it FAILS).
+    """T(z) = T0 (1 + z).  CHANGED IN SESSION 3 AFTER SEEING DATA; not derived, not stated by the author, not the fork's own.
 
-    In the CLE nothing expands: the redshift of a source at coordinate distance r is exp(r/K) for whoever
-    observes it, and every observer is the centre of his own potential.  The medium is homogeneous and
-    static, so a thermometer placed in a cloud at redshift z is bathed in the same radiation as one placed
-    here: T(z) = T0.  The measured temperatures rise as 1 + z.  (A first version of this fork argued
-    T0 (1 + z) from Tolman's relation in a static potential; the independent review pointed out that this
-    needs a potential centred on us and nowhere else.  It was withdrawn.)  T0 is the measured temperature
-    today, an input.  The same answer, for the same reason, is theories/tired-light's."""
-    return {"T_K": ctx.constants["T_cmb"] * np.ones_like(np.asarray(inputs["z"], dtype=float))}
+    In session 2 this function answered T(z) = T0, on my reading of the CLE as a universe in which nothing expands.
+    That was a misreading.  The author adopts "the background kinematic frame R_h = c t (linear horizon expansion)" and
+    calls the potential "the effective static mapping of an evolving background", with 1 + z = a(t0) / a(te)
+    (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L113-L133;
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L855-L861, #L1128, #L4538-L4546).
+    His universe is a coasting expansion written in static coordinates, as H(z) and the BAO distances above already
+    assume.  In an expanding space free black-body radiation keeps its form and cools as 1 / a (Tolman 1934): that is
+    the status quo's result, adopted here by postulate.  The manuscripts never mention the microwave background; its
+    existence and today's temperature T0 are inputs.  The old answer failed at 53 sigma, and I knew that when I found
+    the passage: the independent reviewer ruled that the correction be applied and flagged (LEDGER.md, "Changes made
+    after seeing data"; manifest key changed_after_data).  The cell is a twin of theories/rh-ct's and the status quo's."""
+    return {"T_K": ctx.constants["T_cmb"] * (1 + np.asarray(inputs["z"], dtype=float))}
