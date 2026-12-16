@@ -60,5 +60,7 @@ another number.
 - The spread is large and not understood: carbonic acid gives 1.30 in Table I and 0.87 to 1.01 in Table II.
   Thomson says the variations are larger than the accuracy of the experiments would suggest. Treating the
   spread between gases as random error is a choice; a real dependence on the gas would be hidden by it.
+- One number known to 6.3 % against a prior of four decades: a blind draw lands within three errors about
+  4 % of the time and within five about 7 % (in one run of all rows the noise row drew a TENSION at 4.2 σ).
 - Second-hand quotients; the diffusion coefficients and velocities themselves were not typed.
 - The assumption that ions press like a perfect gas is on the side of the data.
