@@ -1,0 +1,57 @@
+# Galaxies: the theory's own cells.  The three constants are the authors' (Mannheim & O'Brien 2012), fitted by them to
+# rotation curves that overlap with SPARC; none is fitted here.
+constants: [c, pc]
+parameters:
+  - name: gamma_star_per_m
+    value: 5.42e-39
+    status: fitted
+    fitted_on: ["rotation curves of 111 galaxies (Mannheim & O'Brien 2011) and 138 (2012), by the authors; not refitted here.  Many of those galaxies are in SPARC, so the galaxy cells are not out of sample for the authors' fit"]
+    note: >
+      gamma*, the coefficient of the linear potential per solar mass, V = gamma* c^2 r / 2 per solar mass of source;
+      5.42e-41 cm^-1 in the papers (Mannheim & O'Brien 2012, Eq. 9 and Table I), written here per metre
+  - name: gamma_0_per_m
+    value: 3.06e-28
+    status: fitted
+    fitted_on: ["as gamma_star_per_m"]
+    note: >
+      gamma_0, the global linear potential that the homogeneous universe produces in a galaxy's rest frame,
+      V = gamma_0 c^2 r / 2; 3.06e-30 cm^-1 in the papers
+  - name: kappa_per_m2
+    value: 9.54e-50
+    status: fitted
+    fitted_on: ["as gamma_star_per_m"]
+    note: >
+      kappa, the global quadratic potential that inhomogeneities outside the galaxy produce, V = -kappa c^2 r^2 / 2;
+      9.54e-54 cm^-2 in the papers (introduced in the 2011 Letter to stop the largest galaxies' curves from rising)
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2"
+    note: prior width of the one stellar mass-to-light scale fitted per galaxy when calibration data are offered (as in theories/mond)
+observables:
+  galaxy.rotation_curve:
+    status: fitted
+    module: modules/galaxies.py
+    from: ["exterior solution of the Bach equations: V = -beta* c^2/r + gamma* c^2 r/2 per solar mass (Mannheim & Kazanas 1989)",
+           "linear potential of an exponential disk, (N* gamma* c^2 R^2 / 2 R0) I1 K1 (Mannheim 2006, Eq. 232)",
+           "global terms gamma_0 c^2 R/2 - kappa c^2 R^2 (Mannheim & O'Brien 2011, 2012)"]
+    note: >
+      Newtonian part from the SPARC speeds at the adopted mass-to-light ratios; N* = stars plus gas; the gas is given
+      the stellar scale length for the linear term.  With calibration data one stellar mass-to-light scale is fitted
+      per galaxy (reported as fitted = 1).
+  galaxy.tully_fisher:
+    status: fitted
+    module: modules/galaxies.py
+    from: ["the same law at the outermost measured radius"]
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: abstains; the extra pull depends on mass and radius separately, not on g_bar alone
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/galaxies.py
+    note: abstains; the deflection of light by the linear potential is disputed in the literature (README.md)
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    note: abstains, as lensing.galaxy_acceleration

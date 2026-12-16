@@ -1,0 +1,21 @@
+name: conformal-gravity
+version: "0.1"
+kind: alternative
+summary: >
+  Conformal (Weyl) gravity as Mannheim and Kazanas state it: the unique locally conformally invariant action,
+  the square of the Weyl tensor, whose fourth-order field equations give, outside a source, Newton's potential
+  plus a potential linear in distance.  Galaxy rotation curves are fitted with no dark matter and three universal
+  constants fitted by the authors (the linear term per solar mass, a global linear term and a global quadratic
+  term); the solar system is general relativity's to 1e-20; the cosmology is open with no dark matter and a
+  negative effective coupling.  Lensing by the linear term is disputed in the literature and is abstained.
+command: [python3, main.py]
+constants: []
+parameters: []
+scope: [gravity, dynamics, galaxies, cosmology, lorentz/free-fall-universality]
+references:
+  - README.md
+  - "P. D. Mannheim and D. Kazanas, Exact vacuum solution to conformal Weyl gravity and galactic rotation curves, Astrophys. J. 342, 635 (1989)"
+  - "P. D. Mannheim, Alternatives to dark matter and dark energy, Prog. Part. Nucl. Phys. 56, 340 (2006), Sects. 6, 9 and 10"
+  - "P. D. Mannheim and J. G. O'Brien, Impact of a global quadratic potential on galactic rotation curves, Phys. Rev. Lett. 106, 121101 (2011)"
+  - "P. D. Mannheim and J. G. O'Brien, Fitting galactic rotation curves with conformal gravity and a global quadratic potential, Phys. Rev. D 85, 124020 (2012)"
+  - "P. D. Mannheim, How recent is cosmic acceleration?, Int. J. Mod. Phys. D 12, 893 (2003)"

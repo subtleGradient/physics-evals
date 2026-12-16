@@ -1,0 +1,10 @@
+# The static field of one body: general relativity's to one part in 1e20 (README.md), so the status quo's module is borrowed.
+constants: [c]
+borrows: {status-quo: [modules/gravity.py]}
+observables:
+  orbit.perihelion_advance: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["Schwarzschild part of the Mannheim-Kazanas solution; the Sun's linear term is 6e-21 of the Newtonian pull at Mercury"]}
+  light.deflection: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; the linear term's bending is 1e-20 of Einstein's at the limb"]}
+  light.shapiro_delay: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same"]}
+  clock.gravitational_redshift: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; ideal clocks read proper time in a metric theory"]}
+  gyro.precession: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same"]}
+  bh.shadow_diameter: {status: derived, module: modules/gravity.py, borrows: status-quo, from: ["the same; gamma* N* r at the photon sphere of M87* is 1e-16"]}

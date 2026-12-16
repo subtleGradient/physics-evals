@@ -1,0 +1,29 @@
+# Conformal cosmology: open, no dark matter, negative effective coupling; one fitted number of the authors (q0 = -0.37)
+# and a value of H0 chosen here.  No early universe is computed.
+constants: [c, G, k_B, hbar, pc, T_cmb]
+borrows: {status-quo: [modules/cosmology.py]}
+parameters:
+  - name: Omega_Lambda_bar
+    value: 0.37
+    status: fitted
+    fitted_on: ["the supernova Hubble diagram of 1998-2003 (Riess et al. 1998, Perlmutter et al. 1999), by the author: q0 = -0.37 (Mannheim 2003; Mannheim 2006, Sect. 10.3); not refitted here"]
+    note: >
+      Omega_Lambda-bar, the cosmological-constant share of the expansion today in the conformal cosmology, with
+      q0 = -Omega_Lambda-bar; the matter share is negligible because the effective coupling is negative and tiny,
+      and the rest is curvature (open)
+  - name: H0_km_s_mpc
+    value: 70.0
+    status: postulated
+    note: >
+      Hubble constant, km/s/Mpc: a round value chosen by the implementer between the distance ladder and the CMB
+      inference, since the author's fits used relative distances only; it enters the chronometer and distance-ladder
+      cells, not the shape cells
+observables:
+  cosmo.distance_modulus: {status: fitted, module: modules/cosmology.py, from: ["H^2 = H0^2 [Omega_L + (1 - Omega_L)(1+z)^2], open; Mannheim 2006 Eq. 262"]}
+  cosmo.distance_modulus_absolute: {status: postulated, module: modules/cosmology.py, from: ["the same with the chosen H0"]}
+  cosmo.bao: {status: fitted, module: modules/cosmology.py, from: ["the same distances; the ruler is the eval's free scale"]}
+  cosmo.hubble_rate: {status: postulated, module: modules/cosmology.py, from: ["the same with the chosen H0"]}
+  cosmo.cmb_temperature: {status: derived, module: modules/cosmology.py, borrows: status-quo, from: ["adiabatic expansion of a black body"]}
+  cosmo.cmb_acoustic_scale: {status: derived, module: modules/cosmology.py, note: abstains (no early universe computed)}
+  cosmo.bao_absolute: {status: derived, module: modules/cosmology.py, note: abstains (no sound horizon computed)}
+  cosmo.primordial_spectrum: {status: derived, module: modules/cosmology.py, note: abstains}

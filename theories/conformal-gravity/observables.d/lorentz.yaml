@@ -1,0 +1,6 @@
+# Of the Lorentz pack only the universality of free fall is claimed: a metric theory with one universal coupling.
+# The polarization content of its waves is a fourth-order question the sources used do not settle; out of scope.
+constants: [c, m_p, m_n, m_e, m_u]
+borrows: {status-quo: [modules/lorentz.py]}
+observables:
+  freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, borrows: status-quo, from: ["one metric for all matter (assumed, as in general relativity)"]}

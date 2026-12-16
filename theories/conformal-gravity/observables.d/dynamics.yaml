@@ -1,0 +1,16 @@
+# Gravity that moves: a metric theory with universal coupling shares the status quo's answers on wave speed, the
+# potential delay, the Nordtvedt effect, G-dot and preferred frames (borrowed).  Radiation from binaries is not computed.
+constants: [c, pc, day, julian_year, GM_sun]
+borrows: {status-quo: [modules/dynamics.py]}
+observables:
+  gw.speed: {status: derived, module: modules/dynamics.py, borrows: status-quo, from: ["waves and light on one null cone (linearized Bach equations are Lorentz covariant)"]}
+  gw.potential_delay: {status: derived, module: modules/dynamics.py, borrows: status-quo, from: ["one metric for waves and light"]}
+  freefall.self_gravity: {status: derived, module: modules/dynamics.py, borrows: status-quo, from: ["universal coupling of matter to one metric"]}
+  gravity.constant_drift: {status: derived, module: modules/dynamics.py, borrows: status-quo, from: ["G is a constant of the exterior solution"]}
+  gravity.preferred_frame: {status: derived, module: modules/dynamics.py, borrows: status-quo, from: ["a covariant fourth-order metric theory without extra fields"]}
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/dynamics.py
+    from: ["the Sun's linear potential N* gamma* c^2 r/2: a constant pull of 2.4e-22 m/s^2 per solar mass", "the global terms are centred on the Galaxy and uniform across the solar system"]
+  binary.orbital_decay: {status: derived, module: modules/dynamics.py, note: abstains (fourth-order radiation not computed)}
+  binary.post_keplerian: {status: derived, module: modules/dynamics.py, note: abstains (includes the orbital decay)}
