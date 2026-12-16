@@ -43,8 +43,7 @@ Two things a reader should know about Eq. 8:
 | galaxies/sparc-rar-binned | TENSION, chi2/dof 3.6 | the relation the paper's Figure 1 compares with |
 | galaxies/sparc-btfr | TENSION, chi2/dof 2.1 | |
 | galaxies/sparc-outer-from-inner | FAIL, chi2/dof 14.7 | the row declines to fit a mass-to-light scale to the inner curve |
-| galaxies/lensing-rar-deprojected | PASS, chi2/dof 0.54 | see below |
-| galaxies/lensing-btfr, lensing-circular-velocity | PASS, chi2/dof 1.6 and 1.8 | see below |
+| galaxies/lensing-rar-deprojected, lensing-btfr, lensing-circular-velocity | out of scope | no law for light; recognized by their inputs, see below |
 | galaxies/kids-lensing-rar, slacs-light-vs-matter | out of scope | no law for light |
 | lorentz/free-fall-universality | PASS | eta = 0, as the author states |
 | dynamics/solar-system-extra-acceleration | FAIL, 21000 sigma | our inference; see below |
@@ -57,11 +56,14 @@ Two things a reader should know about Eq. 8:
   acceleration relation and the Tully-Fisher relation it is in tension (4.6 and 7.0 sigma). Its low-acceleration limit is the same as MOND's with a0 replaced by 2 c^2 / Theta; the printed value is
   1.9 times the a0 that `theories/mond` fits (1.1e-10 m/s^2), and the square-root interpolation is slower than MOND's, and the
   two differences partly cancel over the range of the data.
-- **The lensing cells are not a test of the theory as published.** Three evals ask the same observables from the
-  bending of light (they carry the name of the rotation-curve observable). The row answers them with the
-  acceleration of orbiting matter, because that is what Eq. 8 is; the papers here give no law for light, gravity
-  is unchanged in the theory, and a photon is not a slowly accelerated body. If light is deflected by the visible
-  mass alone, these three cells are failures. The two evals that ask about light by name are declined.
+- **Lensing is out of scope.** The theory as published has no law for light: gravity is unchanged, and a photon is
+  not a slowly accelerated body. Two evals ask about light by name and are declined. Three more ask the galaxy
+  observables from the bending of light (`lensing-rar-deprojected`, `lensing-btfr`, `lensing-circular-velocity`);
+  the module recognizes them by their inputs (a radius beyond 120 kpc, or an acceleration below 1e-12 m/s^2,
+  neither of which a rotation curve reaches) and declines them too, on the lead's ruling. In version 0.1 the row
+  answered those three with the acceleration of orbiting matter, and they came out PASS (chi2/dof 0.54, 1.6 and
+  1.8). That is recorded here because it is a fact about Eq. 8, and it is not counted for the theory because the
+  theory does not say that light follows Eq. 8.
 - **The planets.** Eq. 8, or Eq. 1, applied to a planet gives an extra sunward acceleration of about c^2 / Theta
   = 1.0e-10 m/s^2 (Eq. 1 alone: twice that). The ephemerides exclude that by four orders of magnitude. The author
   applied the same law to the Pioneer spacecraft and claimed the result as a success (1004.3303, p. 3: 6.9e-10

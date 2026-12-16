@@ -27,11 +27,25 @@ of a galaxy Eq. 8 tends to v^4 = 2 G M c^2 / Theta (Eq. 11).  At redshift z the 
 Theta = Theta_now / (1 + z) (Eq. 9).
 
 Nothing is fitted.  Theta is the number printed on p. 4 of the paper, read from the manifest.
+
+Light.  The theory as published has no law for light: gravity is unchanged and a photon is not a
+slowly accelerated body.  It therefore has no answer to a lensing measurement.  Two of the galaxy
+observables are also asked by lensing evals (the same names, larger radii, smaller accelerations);
+the module recognizes those questions by their inputs and declines them (the lead's ruling,
+2026-12-15).  The test: rotation curves end near 100 kpc and near 2e-12 m/s^2 (the largest radius
+and the smallest binned acceleration of the SPARC dev data are 108 kpc and 2.0e-12 m/s^2), so a
+question about a radius beyond BEYOND_ROTATION_CURVES_KPC or an acceleration below
+BELOW_ROTATION_CURVES_M_S2 can only have been measured with light.
 """
 import math
 
 import numpy as np
 from pe_theory import Abstain, observable
+
+
+NO_LIGHT = "out of scope: the theory as published has no law for light"
+BEYOND_ROTATION_CURVES_KPC = 120.0
+BELOW_ROTATION_CURVES_M_S2 = 1e-12
 
 
 def minimum_acceleration(ctx, redshift=0.0):
@@ -47,6 +61,8 @@ def predicted(a_bar, a_min):
 
 @observable("galaxy.radial_acceleration")
 def radial_acceleration(inputs, ctx):
+    if np.min(np.asarray(inputs["g_bar_m_s2"], dtype=float)) < BELOW_ROTATION_CURVES_M_S2:
+        raise Abstain(NO_LIGHT + "; accelerations this small are measured by lensing, not by rotation curves")
     return {"g_obs_m_s2": predicted(inputs["g_bar_m_s2"], minimum_acceleration(ctx))}
 
 
@@ -62,6 +78,8 @@ def rotation_curve(inputs, ctx):
 
 @observable("galaxy.tully_fisher")
 def tully_fisher(inputs, ctx):
+    if inputs["radius_outer_kpc"] > BEYOND_ROTATION_CURVES_KPC:
+        raise Abstain(NO_LIGHT + "; a circular speed at this radius is measured by lensing, not by a rotation curve")
     radius = inputs["radius_outer_kpc"] * 1e3 * ctx.constants["pc"]
     a_bar = (inputs["v_baryon_outer_kms"] * 1e3) ** 2 / radius
     a = float(predicted(a_bar, minimum_acceleration(ctx, inputs.get("redshift", 0.0))))
@@ -81,8 +99,6 @@ def eotvos_parameter(inputs, ctx):
     """The factor m_i / m of Eq. 1 depends on the acceleration alone: two bodies falling together have the same."""
     return {"eotvos_parameter": 0.0}
 
-
-NO_LIGHT = "out of scope: quantised inertia changes the inertia of matter; the papers on this machine give no law for the deflection of light"
 
 for name in ("lensing.galaxy_acceleration", "lensing.mass_ratio"):
     def decline(inputs, ctx, reason=NO_LIGHT):

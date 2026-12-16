@@ -1,5 +1,5 @@
 name: hydrino-gutcp
-version: "0.1"
+version: "0.2"
 kind: alternative
 summary: >
   R. Mills's "grand unified theory of classical quantum mechanics" as far as the one source on this machine
@@ -9,7 +9,8 @@ summary: >
   further states below the ground state ("hydrinos") with radius q a_H and binding energy W_1 / q^2 for
   fractions q, reached without radiation in collisions with a catalyst.  No eval on this board asks about
   those states, so the row cannot be separated from Bohr's atom here: its answers for the levels and the
-  ionization of one-electron atoms are Bohr's, borrowed and drawn as borrowed.  The critique finds that the
+  ionization of one-electron atoms are Bohr's, borrowed and drawn as borrowed.  The Bell tests are out of scope:
+  the source has no statement by Mills on them.  The critique finds that the
   orbitsphere is not a solution of the theory's own wave equation and that the equation is not Lorentz
   invariant; the README says what follows from that.  Mills's own books and papers are not on this machine,
   so his closed formulas for other atoms and for particle masses are not scored.
@@ -17,7 +18,6 @@ command: [python3, main.py]
 constants: [alpha, m_e, m_u, c, h, e]
 borrows:
   bohr: [modules/atomic.py]
-  local-hidden-variables: [modules/local_realism.py]
 parameters: []
 claims:
   source: "A. Rathke, A critical analysis of the hydrino model, arXiv:quant-ph/0505150 (~/Uploads/09_arxiv-hydrino-critique/hydrino-gutcp/crit__quant-ph_0505150.pdf), reporting R. L. Mills's claims; page numbers are of that PDF.  Mills's own texts are not on this machine"
@@ -25,7 +25,7 @@ claims:
   ftl_note: "Mills claims a Lorentz-invariant theory (as reported on p. 3); the critique finds the wave equation is not Lorentz invariant for a phase velocity other than c (p. 3)"
   dimensions: {space: 3, time: 1}
   entanglement: denied
-  entanglement_note: "our reading: the theory is presented as a deterministic, classical replacement of quantum mechanics (pp. 2-3); the source does not discuss Bell tests"
+  entanglement_note: "our reading: the theory is presented as a deterministic, classical replacement of quantum mechanics (pp. 2-3); the source does not discuss Bell tests, and the row is not scored on them"
   unseen:
     - {name: "hydrogen atoms in states below the ground state (hydrinos), binding energy W_1 / q^2 (p. 2); one of Mills's titles cited there ties them to dark matter (ref. [8], p. 8), with no share given in the source", share_of_energy_budget: null}
   untested_predictions:
@@ -51,31 +51,11 @@ observables:
       one-electron atoms from the level the eval names (n = 1 is the ordinary ground state; the theory holds
       that lower states exist, which the eval does not ask about).  Two-electron atoms: declined, Mills's
       formulas for them are not in the source on this machine
-  bell.correlations:
-    status: postulated
-    stated: false
-    borrows: local-hidden-variables
-    module: modules/orbitsphere.py
-    from: ["a deterministic theory without action at a distance, with freely chosen settings, obeys the CHSH inequalities (Bell 1964; theories/local-hidden-variables, borrowed whole)"]
-    note: our inference from the theory's stated determinism and Lorentz invariance; the source has no statement by Mills on Bell tests
-  bell.ch_ratio:
-    status: postulated
-    stated: false
-    borrows: local-hidden-variables
-    module: modules/orbitsphere.py
-    from: ["as bell.correlations (the Clauser-Horne bound)"]
-  bell.correlation_scan:
-    status: postulated
-    stated: false
-    borrows: local-hidden-variables
-    module: modules/orbitsphere.py
-    from: ["as bell.correlations"]
-  ghz.fourth_correlation:
-    status: postulated
-    stated: false
-    borrows: local-hidden-variables
-    module: modules/orbitsphere.py
-    from: ["as bell.correlations (elements of reality for each particle)"]
+  bell.correlations: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, the source (a critique) has no statement by Mills on locality, free settings or Bell tests"}
+  bell.ch_ratio: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, as bell.correlations"}
+  bell.correlation_scan: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, as bell.correlations"}
+  ghz.fourth_correlation: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, as bell.correlations"}
+  photon.delayed_choice_interferometer: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, as bell.correlations"}
   constants.alpha: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
   constants.proton_electron_mass_ratio: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
   particle.mass: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}

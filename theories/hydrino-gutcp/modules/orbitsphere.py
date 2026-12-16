@@ -20,16 +20,17 @@ source does not say what Mills's is.  hydrino_binding_joule
 below is the distinguishing claim; no eval on the board asks for it (derivations/hydrino_table.py
 prints it).
 
-Bell tests.  The theory is presented as deterministic and Lorentz invariant (p. 3).  Such a theory,
-with freely chosen settings, is a local hidden-variable theory, so the Bell questions are answered
-by theories/local-hidden-variables (borrowed; declared as our inference, not Mills's statement).
+Bell tests.  The theory is presented as deterministic and Lorentz invariant (p. 3).  A theory that is
+local in Bell's sense and leaves the settings free obeys the Bell inequalities, and would take local
+realism's failures.  But the only source here is a critic's summary; it has no statement by Mills on
+locality, on free settings or on Bell tests.  The questions are declined, with that reason (the
+independent reviewer's ruling, 2026-12-15: a theory known here only through its critic is not charged
+failures on a sentence of the critic's).  To be revisited if Mills's own text is supplied.
 """
 from pe_theory import Abstain, borrow, observable
 
 bohr = borrow("bohr", "modules/atomic.py", only=[])
 bohr_level_energy = bohr.level_energy
-borrow("local-hidden-variables", "modules/local_realism.py",
-       only=["bell.correlations", "bell.ch_ratio", "bell.correlation_scan", "ghz.fourth_correlation"])
 
 
 def hydrino_binding_joule(ctx, nuclear_mass_u, p):
@@ -65,3 +66,13 @@ for name in ("constants.alpha", "constants.proton_electron_mass_ratio", "particl
     def decline(inputs, ctx, reason=NOT_IN_SOURCE):
         raise Abstain(reason)
     observable(name)(decline)
+
+
+NO_STATEMENT_ON_BELL = ("out of scope: the only source on this machine is a critique; it reports the theory as deterministic and Lorentz "
+                        "invariant but has no statement by Mills on locality in Bell's sense, on free settings or on Bell tests, so the "
+                        "local-realist bound is not charged to it")
+
+for name in ("bell.correlations", "bell.ch_ratio", "bell.correlation_scan", "ghz.fourth_correlation", "photon.delayed_choice_interferometer"):
+    def decline_bell(inputs, ctx, reason=NO_STATEMENT_ON_BELL):
+        raise Abstain(reason)
+    observable(name)(decline_bell)

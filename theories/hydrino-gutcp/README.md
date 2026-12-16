@@ -28,7 +28,7 @@ the speed p alpha c of a Bohr orbit of radius a_H / p).
 | ionization energy, one electron | Z^2 W_1 / n^2 | **borrowed** from `theories/bohr` |
 | fine structure, Lamb shift | declined | the source reports no formula of Mills for them |
 | two-electron atoms | declined | Mills's formulas are not in the source |
-| Bell and GHZ tests | the most generous local-realist answer | **borrowed** from `theories/local-hidden-variables`; our inference (`stated: false`) from "deterministic and Lorentz invariant" |
+| Bell and GHZ tests, delayed choice | declined | the source has no statement by Mills on locality, free settings or Bell tests |
 | alpha, mass ratios, lepton moments | declined | Mills's books give closed formulas; none is on this machine |
 
 Nothing in this row is an answer of its own. That is the finding: **on the questions this board asks, the hydrino
@@ -39,12 +39,10 @@ board has no measurement of.
 
 | eval | verdict |
 |---|---|
-| atomic/hydrogen-levels | FAIL, closeness 46.6% (Bohr's answer: right to five digits, measured to twelve) |
+| atomic/hydrogen-levels | FAIL, closeness 46.6% (Bohr's answer; the measurement is far more precise than the formula) |
 | atomic/hydrogenlike-ionization | FAIL, closeness 41.8% (the same) |
 | atomic/hydrogen-fine-structure, hydrogen-lamb-shift, helium and helium-like evals | out of scope |
-| quantum/bell-atoms-munich-2016, bell-photons-nist-2015 | FAIL, 5.7 sigma each (implied) |
-| quantum/bell-photons-innsbruck-1998 | FAIL, 59 sigma (implied) |
-| quantum/ghz-four-photons-2003 | FAIL, 100 sigma (implied) |
+| the five evals of the quantum pack | out of scope |
 
 ## What the critique found (and what the row does with it)
 
@@ -66,9 +64,12 @@ the theory's equation either.
 
 - The row's failures on the hydrogen evals are Bohr's failures, at the level of the fine structure. They say
   nothing about hydrinos.
-- The failures on the Bell tests are the failures of every local deterministic theory with free settings. They are
-  our inference. If Mills's theory is not local in Bell's sense, or denies free settings, the inference does not
-  apply, and the cells should be out of scope; the source does not say.
+- The Bell tests are out of scope. A theory that is deterministic, local in Bell's sense and leaves the settings free
+  takes local realism's failures there (5.7, 5.7, 59 and 100 sigma on this board; version 0.1 of this row borrowed
+  them as our inference). The critique reports the theory as "deterministic" and "Lorentz invariant" and nothing
+  more; whether Mills's theory is local in Bell's sense, or denies free settings, the source does not say. On the
+  independent reviewer's ruling (audit-evals-a, 2026-12-15) a theory known here only through its critic is not
+  charged failures on a sentence of the critic's. The cells can be revisited if Mills's own text is supplied.
 - We do not score Mills's claimed closed formulas for ionization energies, lepton mass ratios or the anomalous
   magnetic moment, which would be the natural cells for this theory (`atomic/helium-ionization`,
   `particle/tau-mass`, `particle/electron-anomaly`). They are not in the source, and a formula typed from memory
