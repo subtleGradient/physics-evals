@@ -14,3 +14,4 @@ B(Z, N) = Z·M(¹H) + N·M(n) − M(atom).
 | `nn.np_total_cross_section` | `t_lab_mev` (neutron kinetic energy, proton at rest) | `sigma_tot_mb` | nuclear/np-total-cross-section |
 | `nucleus.shell_gaps` | `Z`, `N` | `gap_2n_mev` = 2B(Z,N) − B(Z,N−2) − B(Z,N+2), or `gap_2p_mev` = 2B(Z,N) − B(Z−2,N) − B(Z+2,N); each case asks for one | nuclear/shell-gaps |
 | `nucleus.neutron_skin` | `Z`, `N` | `neutron_skin_fm` = R_n − R_p, rms radii of the point-neutron and point-proton distributions | nuclear/neutron-skin |
+| `photon.spectrum_feature` | `feature` (single_escape, double_escape, compton_edge or annihilation), `photon_energy_kev` (the full-energy line the feature belongs to; absent for annihilation), `detector_Z` | `feature_energy_kev` (centroid of the peak, or midpoint of the fall of the edge, in the pulse-height spectrum) | nuclear/gamma-spectrum-features |

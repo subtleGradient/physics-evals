@@ -1,0 +1,163 @@
+id: nuclear/gamma-spectrum-features
+title: Escape peaks, the annihilation line and a Compton edge, located in five measured germanium spectra
+question: >
+  A gamma ray of known energy E is absorbed in a germanium crystal, and the crystal
+  records how much energy each event left behind.  Besides the sharp peak at E the
+  recorded spectrum has other features.  Where, in keV, are (a) the "single escape"
+  and "double escape" peaks that appear below lines of high energy, (b) the edge
+  at which the continuum of partly absorbed gamma rays drops, and (c) the line that
+  every spectrum shows near half an MeV whatever the source?  The features are
+  located in the raw channel counts of five measured spectra, on an energy scale
+  calibrated with full-energy peaks only.
+observable: photon.spectrum_feature
+inputs:
+  feature: >
+    which feature: single_escape, double_escape, compton_edge (each belongs to a full-energy line) or
+    annihilation (the line near half an MeV that belongs to no nuclear transition)
+  photon_energy_kev: >
+    energy of the full-energy line the feature belongs to, keV (the evaluated energy of the IAEA table, on
+    which the spectrum's scale is also calibrated); absent for the annihilation line
+  detector_Z: atomic number of the detector material (32, germanium)
+outputs:
+  feature_energy_kev:
+    unit: keV
+    meaning: energy at which the feature lies in the pulse-height spectrum (centroid of a peak; midpoint of the fall of an edge)
+    prior: {kind: loguniform, lo: 100.0, hi: 3000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Errors are statistical (the fit), calibration (covariance of the quadratic plus the scatter of the
+    calibration lines about it) and, for the edge, a stated allowance for the procedure; all fixed in
+    README.md before any theory was run.  Peaks are known to 0.03-0.2 keV, the edge to 4 keV.
+holdout_fraction: 0.0
+split_note: Nothing is offered for fitting, so there is no split.
+probes:
+  jitter: {inputs: [photon_energy_kev], rel: 0.001, cases: 6}
+probes_note: >
+  Off-grid questions: the three features for lines at 1836.1, 3200 and 6129 keV, and the Compton edge for lines
+  at 100 and 400 keV (below any threshold for escape peaks).
+data:
+  - path: "01_becquerel-gamma-spectra-hpge-nai/becquerel/tests/samples/Mendocino_07-10-13_Acq-10-10-13.Spe"
+    root: uploads
+    sha256: da89b7118abb39b220720c38c6111a2710031ac1c09bcdce1b2258a4ee452517
+    source: sample spectra of the becquerel package (github.com/lbl-anp/becquerel, tests/samples), as uploaded
+    cite: "kelp in a Marinelli beaker, HPGe (ORTEC PopTop) in a lead cave, 595642 s live (tests/samples/INVENTORY.md)"
+  - path: "01_becquerel-gamma-spectra-hpge-nai/becquerel/tests/samples/1110C NAA cave background May 2017.spe"
+    root: uploads
+    sha256: 37c6abf313543aeb3443984c1478741dab2a2cc0c83cd681e0469e6cc635f992
+    source: sample spectra of the becquerel package (github.com/lbl-anp/becquerel, tests/samples), as uploaded
+    cite: "background of a lead cave, HPGe (ORTEC PopTop), 437817 s live (tests/samples/INVENTORY.md)"
+  - path: "01_becquerel-gamma-spectra-hpge-nai/becquerel/tests/samples/1110C NAA cave pottery.Spe"
+    root: uploads
+    sha256: ce76d766a074cdf55c5e1db54034b1eeba1a447902fbaaf42548213fb0f6c1c7
+    source: sample spectra of the becquerel package (github.com/lbl-anp/becquerel, tests/samples), as uploaded
+    cite: "neutron-activated pottery fragment, HPGe (ORTEC PopTop) in a lead cave, 16543 s live (tests/samples/INVENTORY.md)"
+  - path: "01_becquerel-gamma-spectra-hpge-nai/becquerel/tests/samples_converted/01122014152731-GT01122014182338-GA37.4963000N-GO122.4633000W.spe"
+    root: uploads
+    sha256: 382d707afc768e91605f051f47fc1352deb29f4843b108367bce28725efadb73
+    source: sample spectra of the becquerel package (github.com/lbl-anp/becquerel, tests/samples_converted), as uploaded
+    cite: "beach at Half Moon Bay, HPGe (Canberra Falcon 5000), 841 s live; the text conversion of the .cnf file that ships with becquerel (tests/samples/INVENTORY.md)"
+  - path: "01_becquerel-gamma-spectra-hpge-nai/becquerel/tests/samples_converted/Alcatraz14.spe"
+    root: uploads
+    sha256: 790d687d9e673f418d150a93f4b6f76a8db5b657cde45960f4ef9f0a00437f02
+    source: sample spectra of the becquerel package (github.com/lbl-anp/becquerel, tests/samples_converted), as uploaded
+    cite: "Alcatraz Island, HPGe (ORTEC Trans-SPEC-DX100T), 900 s live; the text conversion of the .Spc file that ships with becquerel (tests/samples/INVENTORY.md)"
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/40k_gamma.csv
+    root: uploads
+    sha256: d3f11895936c24503cdfb81d2f893a0b86e7a26d19efeb1df12663092ecdc2bb
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/208tl_gamma.csv
+    root: uploads
+    sha256: 984eba17ca527d152cef77203afaabff2d6fb583a9b3fac19b0f917eabc1e6a7
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/212pb_gamma.csv
+    root: uploads
+    sha256: a0eb343fb928623dd2f729623c83dbaebc358ae1b3ace58a8b26c5465617f179
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/214pb_gamma.csv
+    root: uploads
+    sha256: c5357dbb02a55cb07d32dd4aa42789cd2db1be694740b1ba39990eb85623b340
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/214bi_gamma.csv
+    root: uploads
+    sha256: 03d73b3c92a28a7ce7cb770dbd72e97fbbe77e2d2c19a235effa36bc2e115568
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/228ac_gamma.csv
+    root: uploads
+    sha256: c831ac0a20265216f2800977de0e675432c69b2eb1bf37f4bbeaa3490e7f0d9e
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/226ra_gamma.csv
+    root: uploads
+    sha256: bbacd9b37366bf535da5038a68714a0e810d1b2560088a27dd04d9a917fa7ac4
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/235u_gamma.csv
+    root: uploads
+    sha256: 043339fa28a0badcf94c76da74c2aa788bf7081ef676693ec542cfb0bc668c9e
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/137cs_gamma.csv
+    root: uploads
+    sha256: 62408ed0b42f122364febaa0f976c060c7f461476dc3485e513518b4bbeaeb72
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/60co_gamma.csv
+    root: uploads
+    sha256: 0cd79d8c4fed07f0ac30383eede2fb09902ed93830abf95d5b2b13bf744dd725
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/152eu_gamma.csv
+    root: uploads
+    sha256: e9fd1c40108fd933e308ebe83a2269ea2fc460203bd8394ad0833e4eeac2a5a9
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/154eu_gamma.csv
+    root: uploads
+    sha256: c2ce88ad175b01d8ff1c7aefd73ef58342ccc15eb775cf844d75ce9851d846de
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+  - path: 06_iaea-gamma-decay-data/decay_radiation_gamma/134cs_gamma.csv
+    root: uploads
+    sha256: 8ac274cbcd206959a57fab0c48015081359f6b0d421a3a1151109be78d6b650a
+    source: IAEA LiveChart of Nuclides data API (fields=decay_rads, rad_types=g), extracted 2026-12-16
+    cite: ENSDF decay radiations as served by IAEA LiveChart; evaluators and cut-off date in the file
+theory_laden:
+  - "The energy scale is that of nuclear gamma-ray energies as evaluated in ENSDF (served by the IAEA): each
+    spectrum is calibrated on 10 or 11 full-energy peaks of 40K, the thorium and radium chains (152Eu, 60Co for
+    the activated sample).  Those energies rest on crystal-diffraction wavelengths of a few reference lines and
+    on energy differences measured with germanium detectors.  No escape peak, annihilation line or Compton edge
+    enters a calibration.  The evaluated energies are taken as exact within their listed uncertainties."
+  - "Channel to energy is assumed to be a quadratic.  The scatter of the calibration lines about it, beyond
+    their errors, is measured per spectrum and added to every feature's error (0 to 0.2 keV); a feature is
+    assumed to share the non-linearity of the full-energy peaks around it.  Escape peaks are known to sit a few
+    tens of eV off that scale in some detectors (the charge of an electron-positron pair is collected slightly
+    differently from that of a photoelectron); not corrected, no allowance made."
+  - "WHAT THE SEARCH ASSUMES.  A peak is searched within 15 keV of the place where an electron rest energy of
+    511 keV would put it (E - 511, E - 1022, 511), and an edge between 300 and 150 keV below the line.  A
+    feature elsewhere would not have been found by this procedure; what the eval measures is the position of
+    the feature that is there, to 0.03-4 keV, not the absence of features elsewhere."
+  - "Listed gamma lines within a fit window are fitted along with the feature at their calibrated positions;
+    lines of nuclides for which the folder has no table (212Bi, 234mPa and others) are not.  The annihilation
+    peak hides the 510.77 keV line of 208Tl; its share is bounded from the 583 keV line, added as an error, and
+    spectra in which it exceeds 10 % are dropped for that feature (three of five)."
+  - "The midpoint of the fall of the continuum is taken to be the edge.  The fall is smeared (the electrons of
+    germanium are bound and moving; events with more than one scattering fill the far side), and the midpoint
+    of a smeared step equals the step only if the smearing is symmetric.  Half the fitted smearing width is
+    added as an error for that."
+  - "That a pulse height measures deposited energy, linearly, is the detector's working principle and is
+    assumed; a theory in which a germanium crystal does something else has nothing to compare with here."
+status_quo_note: >
+  Textbook: a photon above 2 m_e c^2 can make an electron-positron pair; the positron stops and annihilates
+  into two photons of m_e c^2 each, and one or both may leave the crystal: peaks at E - m_e c^2 and
+  E - 2 m_e c^2, and a line at m_e c^2 from annihilation outside the crystal.  A photon scattered once
+  by an electron at rest leaves at most E - E/(1 + 2E/m_e c^2) (Compton 1923, relativistic kinematics).
+  The electron's mass comes from other experiments (traps, atomic spectra); nothing here is fitted.
+era: nuclear
+era_note: "Seven of the nine cases turn on pair creation and annihilation (Anderson 1932, Blackett and Occhialini 1933): the electron's rest energy appearing as radiation.  The edge is Compton's kinematics of 1923."
