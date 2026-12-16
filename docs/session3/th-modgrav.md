@@ -11,7 +11,7 @@ scripts under derivations/:
 
 | row | its own answers | borrowed and declared | fitted here |
 |---|---|---|---|
-| `timescape` | supernova distances, H(z), BAO shape (our inference), T_cmb(z) | gravity, dynamics, lorentz from general relativity (status-quo's modules); two mechanics cells from newton | f_v0 = 0.71, H0 = 72.0 (pack's common rule) |
+| `timescape` | supernova distances, H(z), BAO shape (our inference), T_cmb(z) | gravity, dynamics, lorentz from general relativity (status-quo's modules); two mechanics cells from newton | f_v0 = 0.71, H0 = 72.0 (pack's common rule); refitted later that evening without the BAO cell, which is our inference: 0.85, 72.0 (theories/timescape/README.md) |
 | `mog-stvg` | rotation curves, Tully-Fisher, galaxy lensing; GW170817 cells (our reading) | perihelion, light deflection, pulsar decay, free fall from general relativity; two mechanics cells from newton | nothing (the authors' M0, r0) |
 | `aest` | the two GW170817 cells | galaxies from mond; cosmology from flat Lambda-CDM; weak-field gravity and laboratory Lorentz tests from general relativity; two mechanics cells from newton | nothing of its own (inherits a0, Omega_m, H0) |
 | `lerner-static-euclidean` | supernova distances, BAO shape (our inference) | nothing | H0 = 72.5 (ladder only) |
