@@ -1,0 +1,21 @@
+# cosmology/supernova-time-dilation and cosmology/tolman-surface-brightness.  Added by pk-parts (session 3) at
+# the lead's request, after the row's builder had finished.
+# This row keeps the status quo's Robertson-Walker cosmology (modules/cosmology.py borrows it).
+# In any Robertson-Walker metric light travels on null rays, so intervals at the source are seen stretched by
+# 1 + z and surface brightness falls as (1 + z)^-4, whatever the expansion history: the status quo's two lines,
+# borrowed.  Nothing of this row's own enters, and neither cell can tell it from any other expanding metric theory.
+# (No 'borrows:' list here: theory.yaml declares 'borrows: [status-quo]' for the whole row, and naming one file in a
+# fragment would narrow the sandbox to that file.)
+observables:
+  cosmo.time_dilation:
+    status: derived
+    module: modules/time_dilation.py
+    borrows: status-quo
+    from: ["null rays of a Robertson-Walker metric: two signals from one comoving source arrive a(t_o)/a(t_e) = 1 + z further apart"]
+    note: "borrowed unchanged from theories/status-quo (modules/outsider_tests.py): 1 + z, no parameter"
+  galaxy.surface_brightness_dimming:
+    status: derived
+    module: modules/time_dilation.py
+    borrows: status-quo
+    from: ["a Robertson-Walker metric with conserved photons: d_L = (1 + z)^2 d_A (Tolman)"]
+    note: "borrowed unchanged from theories/status-quo (modules/outsider_tests.py): exponent 4"

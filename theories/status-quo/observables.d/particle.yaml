@@ -74,6 +74,7 @@ observables:
   lepton.anomalous_magnetic_moment:
     status: derived
     module: modules/particle.py
+    status_by_eval: {particle/muon-anomaly: postulated}
     note: >
       Two branches.  Electron: computed here, QED through five loops plus the muon loop; hadronic and weak loops
       left out.  Muon: NOT computed here.  modules/leptons_g2.py returns the Standard-Model value carried piece by
@@ -82,9 +83,8 @@ observables:
       muon_anomaly_* of observables.d/leptons.yaml with status 'postulated', and the stated uncertainty is the
       white paper's.  Only the dependence on the muon mass asked for (two-loop electron and tau loops, one-loop W
       and Z) is computed.  The status 'derived' on this observable therefore describes the electron branch only;
-      for the muon branch the honest word is 'postulated' (a published result adopted, not derived here).  It is
-      left as it stands because the status is declared per observable, not per case; read the muon cell with
-      that in mind.
+      for the muon branch the word is 'postulated' (a published result adopted, not derived here), declared
+      through status_by_eval so that the cell of particle/muon-anomaly carries it.
   decay.leptonic_rate:
     status: derived
     module: modules/particle.py

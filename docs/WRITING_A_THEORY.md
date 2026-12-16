@@ -70,6 +70,10 @@ published theory's outside its lineage is drawn as that theory's and does not co
 row adds. An observable marked `same_physics_as` keeps its own score and does not count there either.
 A textbook result adopted as a new postulate is `postulated`, with the name of whose result it is
 in `from:`.
+When one observable is computed for one eval and carried from the literature for another, say so with
+`status_by_eval: {<eval id>: <status>}` inside the observable's declaration: the cell of that eval then shows
+that status instead of the observable's (the status quo's `lepton.anomalous_magnetic_moment` is `derived` for
+the electron and `postulated` on `particle/muon-anomaly`, where the value is typed from the white paper).
 
 Status words, used consistently:
 
