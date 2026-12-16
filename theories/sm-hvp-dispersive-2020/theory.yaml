@@ -1,0 +1,38 @@
+name: sm-hvp-dispersive-2020
+version: "0.1"
+kind: status-quo-part
+built_here: false
+summary: >
+  The Standard Model value of the muon's anomalous magnetic moment as compiled by the Muon g-2 Theory
+  Initiative in 2020 (the first White Paper), in which the hadronic vacuum polarization is a dispersion
+  integral over measured e+e- -> hadrons cross sections.  It was the consensus prediction when Fermilab
+  published its first result in 2021, and it is 4 to 5 standard deviations below the measurements.  Carried
+  as one published number; nothing is recomputed.  One of two rows that differ only in the hadronic input;
+  the other is sm-hvp-lattice-2025.  Out of scope everywhere else.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: muon_anomaly_wp2020_e10
+    value: 11659181.0
+    status: postulated
+    note: "the 2020 White Paper total in units of 1e-10, as quoted in the PDG 2026 muon listing, footnote 5 of the anomaly block, p. 4: 'the standard model value of (11659181.0 +- 4.3) x 10^-10 (AOYAMA 20)'; typed in data/pdg-2026-typed/muon_listing.yaml.  A published prediction carried as a number: a lookup."
+  - name: muon_anomaly_wp2020_error_e10
+    value: 4.3
+    status: postulated
+    note: its quoted uncertainty; same footnote
+observables:
+  lepton.anomalous_magnetic_moment:
+    status: lookup
+    module: modules/anomaly.py
+    note: muon only; the published total, not recomputed (its separate QED, weak and hadronic parts are not in the files on this machine)
+claims:
+  ftl: forbidden          # our reading: a local relativistic quantum field theory
+  dimensions: {space: 3, time: 1}
+  entanglement: real      # our reading: standard quantum theory
+  unseen:
+    - {name: "nothing beyond the Standard Model; its hadronic input is measured cross sections", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left in this row: its one prediction was tested by Fermilab E989 (2021-2025) and missed by about 2.6e-9.  Whether the miss is new physics or the e+e- data is decided by new e+e- -> pi+pi- measurements and by lattice QCD"
+references:
+  - "T. Aoyama et al., Phys. Rept. 887, 1 (2020) (Ref. [87] of the PDG 2026 g-2 review; not on this machine)"
+  - "PDG 2026 muon listing, p. 4, footnote 5: ~/Uploads/10_pdg-reviews-hadron-spectroscopy/listings/rpp2026-list-muon.pdf"

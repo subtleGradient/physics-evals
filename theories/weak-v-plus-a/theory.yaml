@@ -1,0 +1,41 @@
+name: weak-v-plus-a
+version: "0.1"
+kind: historical
+summary: >
+  The weak interaction with the opposite handedness: a universal four-fermion coupling of right-handed
+  vector currents (V+A) for all leptons.  In 1957, once parity violation was established, the measured
+  asymmetries fixed the interaction to be V-A or V+A up to the sign of one helicity; the helicity of the
+  neutrino (Goldhaber, Grodzins and Sunyar 1958) and of the decay electrons settled it for V-A.  Kept as a
+  calibrated failure: it agrees with the Standard Model on every muon decay parameter that does not measure
+  a helicity, and has the wrong sign where one does.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  decay.michel_parameters:
+    status: derived
+    module: modules/michel.py
+    from: ["one amplitude, vector, right-right (g^V_RR = 1)", "the general formulas of PDG 2026 review Sec. 57, Eqs. (57.7), (57.10) (modules/four_fermion.py)",
+           "muons from pion decay have polarization -1 relative to the V-A case (the same right-handed current)"]
+    note: >
+      rho = delta = 3/4, eta = 0, xi'' = 1 as for V-A; xi = -1 and xi' = -1.  xi times the muon polarization is
+      +1: both signs flip.  Chain: g^V_RR = 1 gives b = b' = 4, A = 16, all else zero, so 1 - xi = 4(b + b')/A = 2
+      and 1 - xi' = 2.
+  decay.lepton_flavour_ratio:
+    status: derived
+    module: modules/michel.py
+    same_physics_as: status-quo
+    note: >
+      not implemented: raises no answer.  The ratios are those of V-A (helicity suppression does not depend on
+      which helicity is suppressed); answering would copy the status quo's calculation.
+claims:
+  ftl: forbidden          # our reading: a relativistic local four-fermion interaction
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # our reading: the theory is a decay amplitude; it says nothing about it
+  unseen:
+    - {name: "right-handed neutrinos and left-handed antineutrinos only (the mirror of what is found)", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left: the helicity of the positron from muon decay (xi' = -1 here) was measured as +1.00 +- 0.04"
+references:
+  - "R. P. Feynman and M. Gell-Mann, Phys. Rev. 109, 193 (1958); E. C. G. Sudarshan and R. E. Marshak, Phys. Rev. 109, 1860 (1958): the V-A proposal, which discusses the choice of sign (from memory; not on this machine)"
+  - "PDG 2026, review 'Muon Decay Parameters' (Sec. 57): ~/Uploads/10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-muon-decay-params.pdf"

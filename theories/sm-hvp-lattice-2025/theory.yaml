@@ -1,0 +1,71 @@
+name: sm-hvp-lattice-2025
+version: "0.1"
+kind: status-quo-part
+built_here: false
+summary: >
+  The Standard Model value of the muon's anomalous magnetic moment as compiled by the Muon g-2 Theory
+  Initiative in 2025 (the second White Paper), in which the leading hadronic vacuum polarization is an
+  average of lattice-QCD calculations.  One of two rows that differ only in that hadronic input; the other is
+  sm-hvp-dispersive-2020.  This row is the status quo's own calculation, borrowed unchanged (QED
+  coefficients, the two-loop weak term and both hadronic terms are quoted numbers; the Schwinger term and
+  the one-loop weak term are computed).  It answers one eval and is out of scope everywhere else.
+command: [python3, main.py]
+constants: [alpha, G_F, m_Z, m_mu, c, eV]
+borrows: {status-quo: [modules/muon.py]}
+parameters:
+  - name: muon_qed_c2
+    value: 0.765857420
+    status: postulated
+    note: "coefficient of (alpha/pi)^2 in the muon's QED anomaly (universal term plus electron and tau loops); a result of QED not recomputed here; PDG 2026 g-2 review, Eq. (56.9), p. 5 (data/pdg-2026-typed/g2_review.yaml)"
+  - name: muon_qed_c3
+    value: 24.05050977
+    status: postulated
+    note: "coefficient of (alpha/pi)^3; same equation"
+  - name: muon_qed_c4
+    value: 130.8782
+    status: postulated
+    note: "coefficient of (alpha/pi)^4, numerical; same equation"
+  - name: muon_qed_c5
+    value: 750.2
+    status: postulated
+    note: "coefficient of (alpha/pi)^5, numerical; same equation"
+  - name: muon_weak_two_loop_e11
+    value: -40.4
+    status: postulated
+    note: "two-loop electroweak contribution in units of 1e-11, -40.4(4); a result of the Standard Model not recomputed here; PDG 2026 g-2 review, p. 6, sentence after Eq. (56.13)"
+  - name: muon_hvp_e11
+    value: 7045
+    status: postulated
+    note: "hadronic vacuum polarization in units of 1e-11: leading order from LATTICE QCD (7132(61), an average of several collaborations) plus higher orders (-99.6, +12.4); PDG 2026 g-2 review, Table 56.3, p. 5, line 'HVP LO (lattice) + HVP N(N)LO (e+e-)'.  A calculation by others, carried as a number: a lookup."
+  - name: muon_hvp_error_e11
+    value: 61
+    status: postulated
+    note: its quoted uncertainty; same line
+  - name: muon_hlbl_e11
+    value: 115.5
+    status: postulated
+    note: "hadronic light-by-light scattering in units of 1e-11, 115.5(9.9): dispersive and lattice evaluations combined by the 2025 White Paper; same table, line 'HLbL (phenomenology + lattice + NLO)'.  A lookup."
+  - name: muon_hlbl_error_e11
+    value: 9.9
+    status: postulated
+    note: its quoted uncertainty; same line
+observables:
+  lepton.anomalous_magnetic_moment:
+    status: lookup
+    module: modules/anomaly.py
+    borrows: status-quo
+    note: >
+      muon only.  Identical to status-quo's answer by construction.  The hadronic terms (7160.5e-11 of the
+      total) are numbers quoted from the PDG 2026 review, Table 56.3; the stated uncertainty (62e-11) is theirs.
+claims:
+  ftl: forbidden          # our reading: a local relativistic quantum field theory
+  dimensions: {space: 3, time: 1}
+  entanglement: real      # our reading: standard quantum theory
+  unseen:
+    - {name: "virtual hadrons in the photon propagator (their effect is computed on a lattice, not observed directly)", share_of_energy_budget: null}
+  untested_predictions:
+    - "a_mu = 116 592 033(62)e-11: the measurement (14.5e-11) is four times more precise than this value; a lattice calculation of the vacuum polarization to 0.2% would decide whether they agree at that level"
+    - "the lattice vacuum polarization implies e+e- -> hadrons cross sections below 1 GeV higher than most measured sets: new measurements (CMD-3 has one; BaBar, KLOE, Belle II, BESIII are analysing) decide it"
+references:
+  - "PDG 2026, review 'Muon Anomalous Magnetic Moment' (Sec. 56), Table 56.3 and Eqs. (56.9), (56.13): ~/Uploads/10_pdg-reviews-hadron-spectroscopy/reviews/rpp2026-rev-g-2-muon-anom-mag-moment.pdf; typed in data/pdg-2026-typed/g2_review.yaml"
+  - "R. Aliberti et al., the 2025 White Paper of the Muon g-2 Theory Initiative (Ref. [9] of that review; not on this machine)"

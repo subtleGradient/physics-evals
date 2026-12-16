@@ -1,0 +1,45 @@
+name: mit-bag-model
+version: "0.1"
+kind: historical
+summary: >
+  The MIT bag model of hadrons (1974): quarks and gluons move freely inside a cavity held shut by a constant
+  pressure B.  With the two constants fitted to the light hadrons in 1975, Jaffe and Johnson (1976) predicted
+  bound states of gluons alone: a degenerate 0++ and 2++ near 1 GeV and a 0-+ and 2-+ near 1.3 GeV.  Lattice
+  QCD later put the lightest glueball at 1.6 to 1.75 GeV and the tensor at 2.4 GeV.  The row computes the bag
+  masses from the cavity boundary conditions and the two fitted constants.  Only the glueball calculation is
+  implemented; the model's fit to the light hadrons is not reproduced here.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: bag_constant_quarter_mev
+    value: 145
+    status: fitted
+    fitted_on: ["masses of the nucleon, Delta, Omega and omega, by DeGrand, Jaffe, Johnson and Kiskis, Phys. Rev. D 12, 2060 (1975); not data of this board"]
+    note: "B^(1/4) in MeV.  From memory; the paper is not on this machine."
+  - name: bag_zero_point_z0
+    value: 1.84
+    status: fitted
+    fitted_on: ["the same fit"]
+    note: "zero-point energy constant Z0 (energy -Z0/R).  From memory."
+observables:
+  hadron.glueball_mass:
+    status: derived
+    module: modules/glueballs.py
+    from: ["gluon modes of a static spherical cavity (roots computed from the boundary conditions)", "bag energy minimized over the radius",
+           "assignment of J^PC to pairs and triples of the lowest modes: Jaffe and Johnson 1976, from memory"]
+    note: >
+      (TE)^2: 0++ and 2++ at 961 MeV; (TE)(TM): 0-+ and 2-+ at 1289 MeV; (TE)^3: 1+- at 1463 MeV.  The
+      colour-magnetic splitting within each level is left out and no uncertainty is stated for it.
+claims:
+  ftl: forbidden          # our reading: relativistic fields in a cavity; the static cavity itself is not Lorentz covariant
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # our reading
+  unseen:
+    - {name: "quarks and gluons (confined; never seen free)", share_of_energy_budget: null}
+    - {name: "the bag pressure B of the vacuum outside hadrons (about 58 MeV/fm^3 with these constants)", share_of_energy_budget: null}
+  untested_predictions:
+    - "a 0++ and a 2++ glueball near 0.96 GeV: not tested cleanly, because no meson is identified as a glueball; the candidates named by the PDG lie at 1.5 to 1.7 GeV and 2.2 to 2.3 GeV (particle/glueball-candidates)"
+references:
+  - "A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn and V. F. Weisskopf, Phys. Rev. D 9, 3471 (1974) (from memory; not on this machine)"
+  - "T. DeGrand, R. L. Jaffe, K. Johnson and J. Kiskis, Phys. Rev. D 12, 2060 (1975) (from memory)"
+  - "R. L. Jaffe and K. Johnson, Phys. Lett. B 60, 201 (1976) (from memory)"

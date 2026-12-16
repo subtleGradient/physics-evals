@@ -1,0 +1,31 @@
+name: weak-pseudoscalar-coupling
+version: "0.1"
+kind: historical
+summary: >
+  The decay of the pion (and kaon) to a lepton and a neutrino through a direct pseudoscalar coupling of
+  universal strength, one of the forms of the four-fermion interaction open before 1958.  With such a
+  coupling nothing suppresses the electron mode, and the ratio of pi -> e nu to pi -> mu nu is the ratio of
+  phase spaces, about 5.5.  The electron mode was found in 1958 at one part in ten thousand of the muon mode,
+  which is what an axial-vector coupling gives.  Kept as a calibrated failure of
+  particle/lepton-universality, off by four orders of magnitude.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  decay.lepton_flavour_ratio:
+    status: derived
+    module: modules/meson_decay.py
+    from: ["a pseudoscalar meson-lepton-neutrino vertex of the same strength for electron and muon", "two-body phase space"]
+    note: >
+      ratio = [(M^2 - m1^2)/(M^2 - m2^2)]^2 for pion and kaon.  Chain: the squared amplitude of a pseudoscalar vertex
+      summed over spins is proportional to M^2 - m^2, and the two-body momentum to (M^2 - m^2)/2M.  W and Z are out of scope.
+claims:
+  ftl: forbidden          # our reading: a relativistic local four-fermion interaction
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified   # our reading: the theory is a decay amplitude; it says nothing about it
+  unseen:
+    - {name: "nothing", share_of_energy_budget: null}
+  untested_predictions:
+    - "none left: Gamma(pi -> e nu)/Gamma(pi -> mu nu) = 5.5 here, measured 1.2327(23)e-4 (first seen at CERN in 1958)"
+references:
+  - "M. Ruderman and R. Finkelstein, Phys. Rev. 76, 1458 (1949): the pi -> e nu / pi -> mu nu ratio for each coupling type (from memory; not on this machine)"
