@@ -1,0 +1,75 @@
+id: dynamics/pulsar-white-dwarf-orbital-decay
+title: Orbital decay of three pulsars with white-dwarf companions (PSR J1738+0333, J0348+0432, J1012+5307)
+question: >
+  A neutron star and a white dwarf of known masses move around each other on a circular orbit of known
+  period (measured eccentricities are below 1e-5).  At what rate does the orbital period change because of
+  gravity alone?
+observable: binary.orbital_decay_from_masses
+inputs:
+  pulsar_mass_msun: mass of the neutron star in nominal solar masses (GM_sun = 1.3271244e20 m^3/s^2), from the mass ratio and the companion mass
+  companion_mass_msun: mass of the companion in nominal solar masses, from its optical spectrum and models of white-dwarf atmospheres and cooling
+  orbital_period_d: orbital period P_b, days of 86400 s
+  companion: what the companion is ("white dwarf" in every case; a weakly self-gravitating body next to a strongly self-gravitating one)
+outputs:
+  orbital_period_derivative:
+    unit: "1"
+    meaning: dP_b/dt (seconds per second) of the orbit in its own centre-of-mass frame, caused by the gravitational interaction of the two bodies
+    prior: {kind: uniform, lo: -1.0e-11, hi: 1.0e-11}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [orbital_period_d, pulsar_mass_msun, companion_mass_msun], rel: 0.001, cases: 2}
+holdout_fraction: 0.0
+data:
+  - path: data/pulsar-white-dwarf/binaries.yaml
+    sha256: caf885c986629679d4e714a91ce1155aec971539be1519e79410fb28dd5b9ee8
+    source: "typed from arXiv:2104.04596v2, Table 1 (p.27) and p.26, and from arXiv:1403.7377v1, pp. 71-73; pages in the file; checked by evals/dynamics/pulsar-white-dwarf-orbital-decay/check_typed_numbers.py"
+    cite: "Gupta, Herrero-Valea, Blas, Barausse, Cornish, Yagi & Yunes, arXiv:2104.04596 (Table 1, compiled from Freire et al. 2012, Antoniadis et al. 2013, Lazaridis et al. 2009, Callanan et al. 1998); Will, arXiv:1403.7377"
+selected_for: [brans-dicke, newton]
+favoured: >
+  General relativity: all three measured decays agree with the quadrupole formula, and the compilation
+  typed here was made to constrain an alternative.  When the eval was added it was known that any theory
+  with dipole radiation at a coupling of order one (brans-dicke at omega = 5) and any theory without
+  gravitational radiation (newton) fail it; both are named under selected_for.
+theory_laden:
+  - "Secondary source.  The numbers are typed from a table in a paper that uses them (Gupta et al. 2021),
+    not from the papers that measured them, which are not on this machine.  That table calls the decay
+    'the observed value' without saying whether the kinematic terms have been subtracted.  For J1738+0333
+    a second file here (Will 2014, p.71) identifies the same number as 'the intrinsic period decay' after
+    accounting for 'the substantial galactic kinematic effect'.  For J0348+0432 and J1012+5307 no file on
+    this machine says which it is; from memory of the original papers they are the intrinsic values too
+    (for J1012+5307 after subtracting a proper-motion term several times larger than the result).  Not
+    checked against a file."
+  - "The kinematic correction itself.  An accelerating source changes its apparent period.  The proper-motion
+    (Shklovskii) term needs the distance and proper motion; the Galactic term needs a model of the
+    Galaxy's gravitational field at the pulsar, computed with Newtonian gravity.  A theory with another
+    Galactic field would correct differently."
+  - "Masses.  They do not come from relativistic timing.  The companion mass comes from fitting its optical
+    spectrum with model atmospheres of white dwarfs and a mass-radius relation (ordinary stellar physics:
+    quantum statistics, radiative transfer); the pulsar mass then follows from the mass ratio, which is the
+    ratio of the two orbital Doppler amplitudes (Will 2014, p.71).  They are Kepler masses: a theory in
+    which the two-body coupling differs from the one that binds a white dwarf must say how it maps them."
+  - "The inputs carry errors.  The masses are known to 2% (J0348+0432), 4% (J1738+0333) and 13% (J1012+5307).
+    Their uncertainty is moved to the data side with the response of general relativity's quadrupole
+    formula (d ln Pb-dot / d ln m = 0.70 and 0.96 for the pulsar and the companion of J1738+0333), the two
+    masses treated as independent, asymmetric errors symmetrized.  This adds 1.3e-15, 5.7e-15 and 1.7e-15 in
+    quadrature to measured errors of 3.2e-15, 4.5e-14 and 1.5e-14.  The two masses are in fact correlated
+    through the mass ratio; the table gives no correlation.  A theory whose answer depends on the masses
+    more steeply than the quadrupole formula is scored with too small an error."
+  - "Circular orbits.  Eccentricities are 3.4e-7 (J1738+0333, Will 2014 Table 8), 2e-6 (J0348+0432, Will 2014
+    p.72) and 'O(1e-7)' (J1012+5307, Gupta et al. p.26); no eccentricity is given to the theory.  One
+    sentence of Gupta et al. (p.26) attributes 0.17 to the second system; the data file records why that
+    is taken to be a slip."
+  - "Internal structure.  A neutron star is strongly self-gravitating (binding energy of order 0.2 of its
+    mass, Will 2014 p.62) and a white dwarf is not (1e-4, p.74).  In theories other than general relativity
+    the radiation depends on that difference (sensitivities), which depends on the equation of state of
+    nuclear matter.  The inputs say only what the two bodies are."
+  - "Timing.  Periods and their derivatives come from pulse arrival times referred to the solar-system
+    barycentre with a general-relativistic ephemeris."
+status_quo_note: >
+  General relativity: the quadrupole formula for two point masses on a circular orbit.  No dipole term,
+  whatever the bodies are made of (the strong equivalence principle).  The expected values are -2.75e-14,
+  -2.59e-13 and -1.09e-14.
+year: 2013
+sectors: [gravity]
