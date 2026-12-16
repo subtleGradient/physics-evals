@@ -215,9 +215,13 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     else:
         result["implemented"] = True
         result["status_declared"] = declared["status"]
-        if declared.get("approximation"):
+        approximation = declared.get("approximation")
+        if isinstance(approximation, dict):
+            # One observable can serve several evals: a mapping {eval id: text} flags only the evals it names.
+            approximation = approximation.get(evaluation.id)
+        if approximation:
             # The theory's implementer says this answer is a stand-in for the real calculation.
-            result["approximation"] = " ".join(str(declared["approximation"]).split())
+            result["approximation"] = " ".join(str(approximation).split())
         if declared.get("stated") is False:
             # An answer worked out here as a consequence of the theory's statements; its author never printed it.
             result["implied"] = True
