@@ -190,6 +190,19 @@ class DescriptionLength(Sandboxed):
         by_value = self.make("byvalues", {"main.py": STUB}, parameters=values)
         self.assertGreaterEqual(complexity.description(by_name)["parameter_bits"], 0.8 * complexity.description(by_value)["parameter_bits"])
 
+    def test_8b_a_table_spelled_in_the_letters_of_parameter_names_is_charged(self):
+        # Twenty-four letters of a name were free: the table in base 26 as eight parameter names (reviewer's trick c1).
+        number, letters = int("".join(("%.5f" % value).replace(".", "") for value in TABLE)), ""
+        while number:
+            number, digit = divmod(number, 26)
+            letters += "abcdefghijklmnopqrstuvwxyz"[digit]
+        names = [{"name": letters[k:k + 24], "value": 1, "status": "postulated"} for k in range(0, len(letters), 24)]
+        by_name = self.make("byletters", {"main.py": STUB}, parameters=names)
+        bare = self.make("bare", {"main.py": STUB})
+        told = 40 * 5 * 3.3219                                      # what the table's two hundred digits carry
+        extra = complexity.description(by_name)["description_bits"] - complexity.description(bare)["description_bits"]
+        self.assertGreaterEqual(extra, 0.8 * told, "the names are charged at least what the table in them carries")
+
     def test_9_a_parameter_spelled_in_letters_costs_what_its_digits_cost(self):
         # A string value without digits costs 2 bits per character whatever it carries; a letter of a 52-letter alphabet
         # carries 5.7 bits.  The table as one integer written in base 52:

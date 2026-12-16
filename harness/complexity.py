@@ -99,6 +99,11 @@ def description(manifest):
         return texts
 
     own = take(found["own"])
+    # The names of the declared parameters reach the row with their values.  They are compressed with the row's own
+    # source: a name the source uses costs next to nothing twice, a name that carries a table costs its entropy.
+    labels = sorted(str(parameter.get("name", "")) for parameter in manifest.get("parameters", []))
+    if labels:
+        own.append("\n".join(labels))
     borrowed = take([item for _, files in sorted(found["borrowed"].items()) for item in files])
     sdk = take([(name, paths.SDK / "python" / name) for name in found["sdk"] if (paths.SDK / "python" / name).is_file()])
     if sdk:
