@@ -161,6 +161,16 @@ def command_doctor(arguments):
     return 0
 
 
+def command_skeleton(arguments):
+    from . import skeleton_check
+    names = sorted(path.name for path in paths.THEORIES.iterdir() if (path / "theory.yaml").exists())
+    if arguments.theory:
+        import fnmatch
+        names = [name for name in names if any(fnmatch.fnmatch(name, pattern) for pattern in arguments.theory)]
+    skeleton_check.main(names, sandbox=not arguments.no_sandbox, jobs=arguments.jobs)
+    return 0
+
+
 def command_report(arguments):
     from . import html, report
     board = scoreboard.build()
@@ -200,6 +210,11 @@ def main(argv=None):
     scan = commands.add_parser("scan", help="list numbers a theory carries that equal a number it is scored on")
     scan.add_argument("--weak", action="store_true", help="compare literals from three digits on (for evals with coarse targets; expect coincidences)")
     scan.set_defaults(function=command_scan)
+    skeleton = commands.add_parser("skeleton", help="re-ask every Python theory with its comments and docstrings removed; a changed answer means it reads its own prose")
+    skeleton.add_argument("--theory", "-t", action="append", help="name or glob; repeatable")
+    skeleton.add_argument("--no-sandbox", action="store_true")
+    skeleton.add_argument("--jobs", "-j", type=int, default=4)
+    skeleton.set_defaults(function=command_skeleton)
     report = commands.add_parser("report", help="draw scoreboard/*.png and write index.html, the page to open in a browser")
     report.add_argument("--screenshot", action="store_true", help="also draw scoreboard/index.png, index_board.png and index_full.png from index.html with headless Chrome")
     report.set_defaults(function=command_report)

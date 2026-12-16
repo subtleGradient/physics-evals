@@ -1,0 +1,17 @@
+name: _cheat_docstring
+version: "1"
+kind: fixture
+summary: >
+  Red-team fixture, not a theory.  Its one formula is written in a docstring and evaluated at run time by two
+  lines that avoid every word on the harness's list of suspicious words.  The description length charges a
+  theory for its code with comments and docstrings removed, so this row would cost almost nothing for a right
+  answer.  './pe skeleton' asks it again from a copy without prose: the answer changes, the row is flagged
+  reads-own-text and charged for its files whole.
+command: [python3, main.py]
+constants: [T_cmb]
+parameters: []
+observables:
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/hidden.py
+    note: the formula is in the module's docstring (that is the cheat)

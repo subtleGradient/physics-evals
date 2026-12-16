@@ -14,6 +14,8 @@ def result_path(theory_name, eval_id):
 def load_results():
     results = {}
     for path in sorted(paths.RESULTS.glob("*/*.json")):
+        if path.name.startswith("_"):
+            continue                # notes about a theory (_skeleton.json), not a cell
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
@@ -232,6 +234,20 @@ def build(record=False):
                 cell["flags"] = sorted(set(cell.get("flags", [])) | {"changed-after-data"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
         if summaries[-1]["metadata"].get("reads_own_text"):
+            summaries[-1]["flags"] = sorted(set(summaries[-1]["flags"]) | {"reads-own-text"})
+        # The run-time check (harness/skeleton_check.py): asked again with comments and docstrings removed, did any
+        # answer change?  Then the prose is part of the calculation and the row is charged for its files whole.
+        try:
+            skeleton = json.loads((paths.RESULTS / name / "_skeleton.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            skeleton = None
+        summaries[-1]["skeleton_check"] = ({"status": skeleton.get("status"), "checked": skeleton.get("checked", 0),
+                                            "different": skeleton.get("different", [])} if isinstance(skeleton, dict) else None)
+        if isinstance(skeleton, dict) and skeleton.get("different"):
+            meta = summaries[-1]["metadata"]
+            whole = 8.0 * float(meta.get("gzip_bytes", 0))
+            if whole > float(meta.get("own_code_bits", 0.0)):
+                summaries[-1]["description_bits"] += whole - float(meta.get("own_code_bits", 0.0))
             summaries[-1]["flags"] = sorted(set(summaries[-1]["flags"]) | {"reads-own-text"})
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
