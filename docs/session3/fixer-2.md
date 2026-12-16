@@ -104,14 +104,43 @@ observable), for the 25 evals added after 20:11 PST; no run of the board was mad
   why); strained-spacetime on time dilation, the two Tolman evals, the spectrum of the background, the short-range
   law and the drift of alpha (the row has a cosmology of its own and says it is general relativity's in the solar
   system, so "matter, light and heat are inputs" is not why). No reason was invented.
-- Not fixed, listed for the lead: superfluid-dark-matter (its script lists modules by hand; silent on 9 of the 10 new
-  cells of general-relativity although "gravity is general relativity throughout"); timescape (alpha drift, graviton
-  mass, pulsar-white-dwarf, Saturn, short-range) and aest (time dilation twice, wide binaries twice, Tolman twice),
-  whose scope scripts have no reason for those packs; mog-stvg (wide binaries); fluid4d (its author's). The
-  quantum-gravity rows that borrow the status quo wholesale neither answer nor decline the nine new cells of the
-  standard-model part (proton decay, neutrality of matter, quantum Hall, collapse radiation, the four optical evals,
-  the Delft Bell test) or galaxies/kmos3d-peak-speed: whether the Standard Model is their stated limit is their
-  authors' statement to make, not a mechanical rule.
+- After the lead's and the second reviewer's words (21:00 to 21:05 PST):
+  - **swampland-quintessence** (audit-rows-b): its borrowed cells rest on an assumption made here ("the field is assumed
+    not to couple to matter or to light"), not on the paper, so all of them now carry `stated: false` and are drawn as
+    implied (`sync.py` passes the key through from `cut.yaml`). The drift of alpha is no longer borrowed: it is
+    declined with a reason ("the paper does not say whether the rolling field couples to light; if it does, alpha
+    drifts"): no pass by silence where the row's one ingredient decides. The short-range zero stays, with the
+    clause that a field with a range of the Hubble length adds no Yukawa term at 50 micrometres.
+  - **string-theory** (audit-rows-b): the note of its alpha-drift cell says the zero follows from the row's premise of
+    massive moduli (a `NOTES` table in its `sync_borrowed.py`).
+  - **superfluid-dark-matter**: "gravity is general relativity throughout" (its summary), so its `sync_borrowed.py` now
+    takes every cell of general-relativity it lacked (generated from that row's list, as string-theory's does): the
+    short-range law, the pulsar-white-dwarf decay, the graviton mass, the drift of alpha, time dilation, and the
+    Newtonian and special-relativistic limits (moon test, Kepler, aberration, Fizeau). Not taken: the wide binaries and
+    Saturn's quadrupole, where the model's own phonon force could act and the paper (not on this machine) is not known
+    to give a number; both are declined with that reason (`observables.d/out_of_scope.yaml`, generated). Spot runs
+    without probes: nine borrowed cells PASS with the lender's numbers; the two declines read as written.
+  - **timescape**: `borrow_general_relativity.py` now also takes whatever general-relativity borrows that is asked only
+    in the packs gravity, dynamics or lorentz (five today: short-range law, Saturn's quadrupole, pulsar-white-dwarf
+    decay, graviton mass, drift of alpha), on the statement the row already cites (Wiltshire 2007, abstract: "purely
+    in general relativity"). Its scope list is regenerated after it.
+  - **aest**: time dilation is borrowed on the paper's own statements (p.3: "the usual FLRW equations are satisfied",
+    matter couples only to the metric), flagged `stated: false` because the paper does not treat supernova light
+    curves. The wide binaries and the two Tolman questions are declined in words: the source gives no prediction for
+    a binary in the Galactic field; the Tolman answer would be Lambda-CDM's and is not borrowed.
+  - **mog-stvg**: the wide binaries are declined in words (the law is Newton's below 100 AU; beyond that it needs M0
+    and r0, printed for galaxies and clusters only and not universal by the authors' own statement).
+  - **fluid4d** has a maintainer again (fluid-4); its cells and the mirror in `_patchwork` are agreed with it (I edit
+    the generator of `_patchwork` on its list; see below when done).
+  - `tools/pre_run_sync.sh` now also runs `theories/timescape/derivations/borrow_general_relativity.py` and
+    `theories/aest/derivations/borrow.py` (before the scope scripts). mog-stvg's copy of the first is not run: its list
+    of four answers is kept by hand and the script copies general-relativity's whole list of constants, so a rerun
+    would declare two constants the row does not use.
+- Still open, for the rows' authors: the quantum-gravity rows that borrow the status quo wholesale neither answer nor
+  decline the new cells of the standard-model part (proton decay, neutrality of matter, quantum Hall, collapse
+  radiation, the optical evals, the Delft Bell test, the muonic Lamb shift, the photon coincidences) or
+  galaxies/kmos3d-peak-speed: whether the Standard Model is their stated limit is their authors' statement to make,
+  not a mechanical rule.
 
 ## Small items from the lead and the reviewers
 

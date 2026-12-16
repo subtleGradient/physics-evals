@@ -26,6 +26,8 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'bell.correlations':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'binary.internal_acceleration_ratio':
+        "out of scope: Skordis & Zlosnik (arXiv:2007.00082) give no prediction for a wide binary in the Galactic field: the quasistatic limit is the MOND template (p.3, Eq. 6) with the interpolating function left free, and what the Galaxy's field does to a pair of stars in the theory's own field equations is not worked out in the source; neither general relativity's answer nor MOND's is borrowed",
     'binary.orbital_decay_from_masses':
         'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)',
     'blackbody.radiation':
@@ -60,6 +62,10 @@ REASONS = {
         "out of scope: the cosmological constant 'remains a freely specifiable parameter, just as in the Lambda-CDM model' (Skordis & Zlosnik, p.2)",
     'cosmo.primordial_helium':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'cosmo.surface_brightness_dimming':
+        "out of scope: not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the background 'resembling Lambda-CDM' (p.3) gives the angular-size distance the question needs, so AeST has an answer, Lambda-CDM's (our reading); the source does not treat surface brightness and the answer is not borrowed here",
+    'cosmo.surface_brightness_matched_pairs':
+        "out of scope: the question needs how the sizes of galaxies evolve, which the source does not treat (Lambda-CDM's own row declines it for the same reason)",
     'decay.lepton_flavour_ratio':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'decay.leptonic_rate':
@@ -110,6 +116,8 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'matterwave.newton_constant':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'muonic_atom.lamb_shift':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'neutrino.oscillation_parameters':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'nn.np_total_cross_section':
@@ -145,6 +153,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'photon.pair_peaks':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'proton.decay_signal_events':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

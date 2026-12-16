@@ -35,6 +35,9 @@ LENT = ["modules/lorentz.py", "modules/gravity.py", "modules/dynamics.py", "modu
 FRAGMENTS = ["_shared", "lorentz", "gravity", "dynamics", "cosmology",      # whose constants and parameters are copied
              "dark_energy", "relativistic_species", "time_dilation", "surface_brightness", "uv_surface_brightness"]
 OWN = {}          # declared in theory.yaml with this theory's own statement
+# A clause added to the note of a borrowed cell where the borrowing rests on a premise of this row (reviewer's request).
+NOTES = {"constants.alpha_drift": "zero because the moduli and the dilaton are taken massive, the premise of this row (summary of "
+                                  "theory.yaml); with a light modulus coupled to light, alpha would drift"}
 
 # The cells of general relativity that sit in other modules of the status quo.  Nothing is listed here: main() reads
 # what the row general-relativity borrows (theories/general-relativity/observables.d/borrowed.yaml, generated from
@@ -88,6 +91,8 @@ def main():
                                  "note": f"borrowed unchanged from theories/status-quo ({module})"}
             if entry.get("restates"):
                 observables[name]["restates"] = entry["restates"]
+            if name in NOTES:
+                observables[name]["note"] += "; " + NOTES[name]
     for names in cells.values():
         for name in names:
             observables[name]["module"] = CELLS_MODULE

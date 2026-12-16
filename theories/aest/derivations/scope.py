@@ -39,7 +39,11 @@ PACK_REASONS = {
 OBSERVABLE_REASONS = {
     "cosmo.dark_energy_density": "the cosmological constant 'remains a freely specifiable parameter, just as in the Lambda-CDM model' (Skordis & Zlosnik, p.2)",
     "gravity.body_mean_density": "the constant of gravitation is an input of the theory, not a prediction",
-    "gas.sound_speed": "no theory of gases"
+    "gas.sound_speed": "no theory of gases",
+    # added by fixer-2 (session 3, at the lead's word): explicit reasons where the source gives no number
+    "binary.internal_acceleration_ratio": "Skordis & Zlosnik (arXiv:2007.00082) give no prediction for a wide binary in the Galactic field: the quasistatic limit is the MOND template (p.3, Eq. 6) with the interpolating function left free, and what the Galaxy's field does to a pair of stars in the theory's own field equations is not worked out in the source; neither general relativity's answer nor MOND's is borrowed",
+    "cosmo.surface_brightness_dimming": "not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the background 'resembling Lambda-CDM' (p.3) gives the angular-size distance the question needs, so {who} has an answer, Lambda-CDM's (our reading); the source does not treat surface brightness and the answer is not borrowed here",
+    "cosmo.surface_brightness_matched_pairs": "the question needs how the sizes of galaxies evolve, which the source does not treat (Lambda-CDM's own row declines it for the same reason)"
 }
 NEWTON = "Skordis & Zlosnik (arXiv:2007.00082), requirement (i), p.1: the theory 'must return to GR (hence, Newtonian gravity)' where gradients of the potential are far above a0, as they are for planets and moons; a requirement the action is built to meet"
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]

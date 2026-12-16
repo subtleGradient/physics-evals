@@ -5,4 +5,5 @@ borrow("status-quo", "modules/cosmology.py", only=['cosmo.bao', 'cosmo.bao_absol
 borrow("status-quo", "modules/gravity.py", only=['clock.gravitational_redshift', 'light.deflection', 'light.shapiro_delay', 'orbit.perihelion_advance'])
 borrow("status-quo", "modules/lorentz.py", only=['freefall.eotvos_parameter', 'lorentz.doppler_two_laser_resonance', 'lorentz.electron_kinetic_anisotropy', 'lorentz.light_speed_anisotropy', 'lorentz.photon_time_of_flight'])
 borrow("status-quo", "modules/relativistic_species.py", only=['cosmo.relativistic_species'])
+borrow("status-quo", "modules/time_dilation.py", only=['cosmo.time_dilation'])
 borrow("mond", "modules/galaxies.py")

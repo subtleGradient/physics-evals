@@ -32,6 +32,10 @@ MOND = ("p.3, Eq. (6) and the text after it: in the quasistatic weak field the a
 RADIATION = ("p.3: 'the usual perturbed Boltzmann equations for baryon, photons and neutrinos' are kept, 'since they couple only to "
              "g_mu_nu'; the scalar field is built to behave as dust, not as radiation (its pressure is 'w < ~0.02 at a ~ 1e-4').  So the "
              "radiation besides light is the Standard Model's three neutrino species, as in Lambda-CDM")
+CLOCKS = ("p.3: 'the usual FLRW equations are satisfied' and matter fields 'couple only to g_mu_nu': light then travels on the null "
+          "geodesics of a Robertson-Walker metric, and an interval between two signals stretches with the wavelength, (1 + z), whatever "
+          "the expansion history (the same ground on which cosmo.cmb_temperature is borrowed).  Our reading: the source does not "
+          "treat supernova light curves")
 LENS = "p.3: 'Since Psi = Phi, (6) leads to the right lensing whenever the solution for Phi mimics DM'"
 
 STATUS_QUO = {
@@ -41,8 +45,11 @@ STATUS_QUO = {
     "modules/cosmology.py": {"cosmo.distance_modulus": FLRW, "cosmo.distance_modulus_absolute": FLRW, "cosmo.bao": FLRW, "cosmo.bao_absolute": FLRW,
                              "cosmo.hubble_rate": FLRW, "cosmo.cmb_temperature": FLRW, "cosmo.cmb_acoustic_scale": FLRW},
     "modules/relativistic_species.py": {"cosmo.relativistic_species": RADIATION},
+    # added by fixer-2 (session 3, at the lead's word): the stretch of intervals with redshift is the metric's
+    "modules/time_dilation.py": {"cosmo.time_dilation": CLOCKS},
 }
 POSTULATED = {"orbit.perihelion_advance", "light.deflection", "light.shapiro_delay", "clock.gravitational_redshift"}
+IMPLIED = {"cosmo.time_dilation"}      # worked out here from what the source states, not stated by it: drawn as implied
 MOND_OBSERVABLES = {"galaxy.rotation_curve": MOND, "galaxy.radial_acceleration": MOND, "galaxy.tully_fisher": MOND,
                     "lensing.galaxy_acceleration": LENS, "lensing.mass_ratio": LENS}
 
@@ -58,6 +65,8 @@ def main():
             entry["module"] = "modules/borrowed.py"
             if name in POSTULATED:
                 entry["status"] = "postulated"
+            if name in IMPLIED:
+                entry["stated"] = False
             entry["from"] = [why] + list(entry.get("from", []))
             observables[name] = entry
     for name, why in MOND_OBSERVABLES.items():

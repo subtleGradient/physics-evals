@@ -85,7 +85,9 @@ observables:
     status: postulated
     module: modules/general_relativity_cells.py
     borrows: status-quo
-    note: borrowed unchanged from theories/status-quo (modules/constants_drift.py)
+    note: borrowed unchanged from theories/status-quo (modules/constants_drift.py); zero because the moduli and the dilaton
+      are taken massive, the premise of this row (summary of theory.yaml); with a light modulus coupled to light, alpha would
+      drift
   cosmo.distance_modulus:
     status: fitted
     module: modules/low_energy.py

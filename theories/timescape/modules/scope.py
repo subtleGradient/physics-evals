@@ -124,6 +124,8 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'matterwave.newton_constant':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'muonic_atom.lamb_shift':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'neutrino.oscillation_parameters':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'nn.np_total_cross_section':
@@ -159,6 +161,8 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'photon.pair_peaks':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'photon.pulsed_coincidence_ratio':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'proton.decay_signal_events':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

@@ -41,6 +41,8 @@ OBSERVABLE_REASONS = {
     "gravity.body_mean_density": "the constant of gravitation G_0 is an input of the theory, not a prediction",
     "gas.sound_speed": "no theory of gases",
     "gravity.constant_drift": "the theory lets G vary in time (abstract, p.1) but the sources on this machine print no rate for today",
+    # added by fixer-2 (session 3, at the lead's word): an explicit reason where the sources give no number
+    "binary.internal_acceleration_ratio": "the sources on this machine give no prediction for a wide binary in the Galactic field: the law (54) of Moffat 2005 is Newton's below 100 AU (Eq. 84, p.14), and beyond that it needs M0 and r0, which are printed for galaxies and clusters and are, by the authors' own statement, not universal; none is given for a pair of stars thousands of AU apart",
     # added by fixer-1 (session 3): the pack reason (no expansion history printed) is beside the point for this question
     "cosmo.time_dilation": "not answered in this row: {who} is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; Moffat 2005 does not treat supernova light curves), and no module for it has been written"
 }

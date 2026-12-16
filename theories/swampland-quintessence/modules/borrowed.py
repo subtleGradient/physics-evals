@@ -4,7 +4,6 @@ from pe_theory import borrow
 borrow("status-quo", "modules/gravity.py")
 borrow("status-quo", "modules/dynamics.py", only=['binary.orbital_decay', 'binary.post_keplerian', 'freefall.self_gravity', 'gravity.constant_drift', 'gravity.preferred_frame', 'gw.potential_delay', 'gw.speed'])
 borrow("status-quo", "modules/lorentz.py")
-borrow("status-quo", "modules/constants_drift.py")
 borrow("status-quo", "modules/external_field_quadrupole.py")
 borrow("status-quo", "modules/gw_dispersion.py")
 borrow("status-quo", "modules/short_range_gravity.py")

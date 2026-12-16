@@ -8,17 +8,18 @@ constants:
 - m_n
 - m_e
 - m_u
+- GM_sun
 - G
 - k_B
 - hbar
 - T_cmb
-- GM_sun
 borrows:
   status-quo:
   - modules/cosmology.py
   - modules/gravity.py
   - modules/lorentz.py
   - modules/relativistic_species.py
+  - modules/time_dilation.py
   mond:
   - modules/galaxies.py
 parameters:
@@ -273,6 +274,20 @@ observables:
     note: 'borrowed unchanged from theories/status-quo (modules/relativistic_species.py): returns the parameter N_eff = 3.046
       declared in observables.d/cosmology.yaml, the value the Planck 2018 analysis assumes. A consistency check of an input,
       not a computed prediction.'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'p.3: ''the usual FLRW equations are satisfied'' and matter fields ''couple only to g_mu_nu'': light then travels on
+      the null geodesics of a Robertson-Walker metric, and an interval between two signals stretches with the wavelength,
+      (1 + z), whatever the expansion history (the same ground on which cosmo.cmb_temperature is borrowed).  Our reading:
+      the source does not treat supernova light curves'
+    - light on null geodesics of a Robertson-Walker metric (general relativity with a homogeneous, isotropic universe)
+    note: 'borrowed unchanged from theories/status-quo (modules/time_dilation.py): two signals emitted dt apart from a comoving
+      source arrive (1 + z) dt apart, by the same integral that defines the redshift; independent of the expansion history,
+      of curvature and of every fitted number. The chain is written out in the module.'
+    stated: false
   galaxy.rotation_curve:
     status: postulated
     module: modules/borrowed.py

@@ -10,7 +10,9 @@ which other theory this row answers with ('take'), and gives a one-line reason, 
 every observable the row does not answer ('reasons', 'default_reason').  A take may carry
 'status' (the status word the borrowed cells get in this row, when it is weaker than the lender's:
 an answer that is derived in general relativity is postulated in a theory that only asserts it
-reduces to general relativity) and 'basis' (one sentence saying on what the borrowing rests).  Generated, never edited
+reduces to general relativity), 'basis' (one sentence saying on what the borrowing rests) and 'stated: false' (the
+borrowing rests on an assumption made in this repository and not on the theory's source: the cells are then drawn
+as implied).  Generated, never edited
 by hand:
 
     observables.d/borrowed.yaml       constants, parameters (copied with their status words) and
@@ -100,7 +102,7 @@ def build():
                      "fragments": [stem] if (ROOT / "theories" / "status-quo" / "observables.d" / f"{stem}.yaml").exists() else []}
             if not extra["fragments"]:
                 extra["constants"] = []
-            for key in ("status", "basis"):
+            for key in ("status", "basis", "stated"):
                 if key in cells:
                     extra[key] = cells[key]
             takes.append(extra)
@@ -117,6 +119,8 @@ def build():
             for key in ("approximation", "restates", "from"):
                 if key in entry:
                     copied[key] = entry[key]
+            if "stated" in take:
+                copied["stated"] = take["stated"]     # false: the borrowing rests on our assumption, not on the source
             note = " ".join(str(entry.get("note", "")).split())
             basis = " ".join(str(take.get("basis", "")).split())
             copied["note"] = (f"{basis}  " if basis else "") + f"borrowed unchanged from theories/{lender} ({take['module']})" + (f": {note}" if note else "")

@@ -50,6 +50,8 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'constants.alpha':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'constants.alpha_drift':
+        'out of scope: the paper (1806.08362) does not say whether the rolling field couples to light; if it does, alpha drifts, which is the classic signature of quintessence; a zero here would be our assumption',
     'contact.charge_density':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'contact.charge_sign':

@@ -326,6 +326,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  muonic_atom.lamb_shift:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/scope.py
@@ -412,6 +417,11 @@ observables:
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   photon.pair_peaks:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

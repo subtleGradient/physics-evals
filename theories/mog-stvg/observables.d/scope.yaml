@@ -82,6 +82,13 @@ observables:
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds
       on a free coupling for Mercury and for light deflection only'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the sources on this machine give no prediction for a wide binary in the Galactic field: the law (54)
+      of Moffat 2005 is Newton''s below 100 AU (Eq. 84, p.14), and beyond that it needs M0 and r0, which are printed for galaxies
+      and clusters and are, by the authors'' own statement, not universal; none is given for a pair of stars thousands of
+      AU apart'
   binary.orbital_decay_from_masses:
     status: derived
     module: modules/scope.py
@@ -410,6 +417,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  muonic_atom.lamb_shift:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/scope.py
@@ -495,6 +507,11 @@ observables:
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   photon.pair_peaks:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
