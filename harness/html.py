@@ -37,6 +37,7 @@ def headline_rows(board, rows):
     return names
 
 
+ERA_HEAD = {"cross-sector": "needs two sectors"}                       # the heading of the column of two-sector evals
 MAIN_PARTS = ("general-relativity", "lambda-cdm", "standard-model")   # the parts of the status quo named on the chart
 HEAT = ["#b2182b", "#f4a582", "#fddbc7", "#d9f0d3", "#5aae61", "#1b7837"]
 # class, word on the legend, explanation
@@ -304,6 +305,24 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         if index:
             taken.append((x - 3, y, x + 3, corners[index - 1][1]))
     labels, numbered = [], []
+    placed = set()
+    if metric == "firm":
+        # The rows built here: a list at the floor, right of the reference's line, largest total at the bottom.  Each
+        # name stands level with its solid marker (what the row adds), never beside the ring of what it borrows.
+        stack = sorted((item for item in points if item[0]["theory"] in ghosts and item[2] is not None),
+                       key=lambda item: -scores(item[0], reference, metric)[0])
+        anchor_x = max([x for row, x, _, _ in points if row["theory"] == reference] + [left + 0.55 * plot_w])
+        for index, item in enumerate(stack):
+            row = item[0]
+            total, distinct = scores(row, reference, metric)
+            text = f"{row['theory']}\n{0 if distinct is None else distinct:.0f} own, {total:.0f} in all"   # two lines: name, numbers
+            text_w = 6.3 * len(row["theory"]) + 4
+            x0 = min(anchor_x + 14, left + plot_w - 4 - text_w)
+            y1 = sy(0) - 5 - 28 * index
+            box = (x0, y1 - 26, x0 + text_w, y1)
+            taken.append(box)
+            labels.append((row, item[1], item[2], box, 99, text))
+            placed.add(row["theory"])
     angles = [20, -20, 0, 50, -50, 160, -160, 180, 130, -130, 90, -90, 70, -70, 110, -110]
     # A point with no room for its name gets a number instead, and the caption spells the numbers out.
     # On a crowded panel only the headline rows and the frontier are written out; the rest are numbered from the start.
@@ -312,6 +331,8 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
     for attempt, item in [(0, item) for item in order]:
         row = item[0]
         name = row["theory"]
+        if name in placed:
+            continue
         if not attempt and named is not None and name not in named:
             continue
         if attempt and any(entry[0] is row for entry in labels):
@@ -334,6 +355,8 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
             box = (x0, y0, x0 + text_w, y0 + text_h)
             if box[0] < left + 2 or box[2] > left + plot_w - 2 or box[1] < top + 2 or box[3] > top + plot_h - 2:
                 continue
+            if not attempt and row["theory"] in ghosts and box[1] < sy(0.15 * top_value):
+                continue                                            # a row built here is named near the floor, where its marker is
             if any(_overlap(box, other) for other in taken):
                 continue
             taken.append(box)
@@ -387,6 +410,11 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         colour = "#111" if name == "_patchwork" else "#9a4a06" if name in ghosts else KIND_COLOUR[_kind(row)]
         strong = name in on_edge or name == "_patchwork" or name == reference or name in ghosts or (solid(row, reference, metric) or 0.0) > 0.0
         fade = "" if strong else ' fill-opacity="0.55"'
+        if "\n" in text:                                            # a row built here: its name, and under it its two numbers
+            first, second = text.split("\n", 1)
+            out.append(f'<text x="{box[0] + 2:.1f}" y="{box[1] + 11:.1f}" font-size="11.5" fill="{colour}">{_esc(first)}</text>'
+                       f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="10.5" fill="{colour}">{_esc(second)}</text>')
+            continue
         out.append(f'<text x="{box[0] + 2:.1f}" y="{box[3] - 3:.1f}" font-size="11.5" fill="{colour}"{weight}{style}{fade}>{_esc(text)}</text>')
     out.append("</svg>")
     key = "; ".join(f"{index + 1} {name}" for index, name in enumerate(numbered))
@@ -428,7 +456,7 @@ def _pack_cell(pack_name, pack, borrowed=False, tally=None):
     if answered == 0:
         return f'<td class="pk o" data-v="-1" title="{_esc(title)}">out of scope<small>0/{evals}</small></td>'
     background, colour = _heat(passes / evals)
-    notes = ([f'<em>{tally["fail"]} fail</em>'] if tally["fail"] else []) + ([f'{tally["rest"]} other'] if tally["rest"] else [])
+    notes = ([f'<em>{tally["fail"]} fail</em>'] if tally["fail"] else []) + ([f'{tally["rest"]} neither'] if tally["rest"] else [])
     notes += [f'<i title="{evals - answered} of {evals} evals out of scope">{evals - answered} oos</i>'] if answered < evals else []
     small = f'<small>{" ".join(notes)}</small>' if notes else "<small>&nbsp;</small>"
     if borrowed:
@@ -450,7 +478,13 @@ def counted_packs(board):
     return [pack for pack in packs if pack in with_counted]
 
 
-OWN = "firm passes on answers that are the row's own (not identical to the status quo's, not borrowed, not a published row's answer for a row built here) on evals the status quo does not also pass firmly, not counting a pass that is in-sample, restated, implied, approximate, insensitive, selected (the eval was added knowing this theory's answer) or on a cell that carries the answer"
+# One definition, printed under the short table, in the glossary, in the chart's legend and in the column's tooltip.
+OWN = ("a firm pass on an answer that is the row's own (not borrowed, not identical to the status quo's and, for a row built "
+       "here, not a published row's), that could have failed (not fitted to the same data, not on an eval added because the "
+       "answer was known, no flag that the answer is restated, implied, approximate or insensitive to its inputs), on an eval "
+       "the status quo does not also pass firmly")
+STRICT = ("the strict test is a χ² test with the answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a "
+          "tension between; an eval may state its own bands")
 
 
 def verdict_table(board, rows):
@@ -459,10 +493,14 @@ def verdict_table(board, rows):
     reference = board.get("reference")
     by_name = {row["theory"]: row for row in rows}
     wanted = [(reference, "today's working theories, used together: the reference"),
-              ("fluid4d", "the continuum model built in this repository"),
+              ("lambda-cdm", "one part of the status quo, alone"),
+              ("string-theory", "a programme whose every answer here is the status quo's"),
               ("_patchwork", "published rows stapled together with no idea behind them: the control for fluid4d"),
-              ("asymmetric-tensor-fork", "this repository's fork of a collaborator's model: only what that model says itself"),
+              ("fluid4d", "the continuum model built in this repository"),
+              ("asymmetric-tensor-fork", "this repository's fork of a collaborator's model, without the general relativity it used to borrow"),
               ("asymmetric-tensor", "the collaborator's model as extracted from its manuscripts, untouched")]
+    # By firm passes, the reference first: a row is read against the rows around it.
+    wanted.sort(key=lambda item: (item[0] != reference, -int((by_name.get(item[0]) or {}).get("counted_PASS", 0) or 0)))
     body = []
     for name, what in wanted:
         row = by_name.get(name)
@@ -484,8 +522,9 @@ def verdict_table(board, rows):
             '<th title="answered, and neither a firm pass nor a fail: a marginal pass, a tension, a partial answer">neither</th>'
             '<th title="the row gives no answer; scored as zero">out of<br>scope</th><th title="description length: the compressed size of everything the row runs, in thousands of bits">cost,<br>kbit</th></tr></thead>'
             '<tbody>' + "".join(body) + '</tbody></table>'
-            '<p class="meta">A <b>firm pass</b>: the measurement does not exclude the answer under a strict test. A <b>fail</b>: it does. '
-            '<b>Its own</b>: not borrowed, not identical to a published row\'s answer, and on an eval the status quo does not also pass.</p>')
+            '<p class="meta"><b>Answers</b>: counted evals the row answers; the others are <b>out of scope</b> (the row gives no answer, which scores zero). '
+            'A <b>firm pass</b>: the measurement does not exclude the answer; a <b>fail</b>: it does; <b>neither</b>: a marginal pass, a tension or a partial answer '
+            f'({_esc(STRICT)}). <b>Its own</b>: {_esc(OWN)}. <b>Cost</b>: the description length, the compressed size of everything the row runs, in thousands of bits.</p>')
 
 
 def summary_table(board, rows):
@@ -504,11 +543,11 @@ def summary_table(board, rows):
     era_names = [era["name"] for era in board.get("eras", [])] + (["cross-sector"] if board.get("eras") else [])
     era_what = {era["name"]: era.get("what", "") for era in board.get("eras", [])}
     era_what["cross-sector"] = "evals that need two or more sectors of physics in one calculation: the only kind that can tell a unified theory from a union of sector theories"
-    head += [f'<th data-sort="num" class="erah" title="counted evals about an effect first established by measurement in {_esc(era)} (the measurement scored may be recent): {_esc(era_what.get(era, ""))}. Firm passes out of the evals of the era; out of scope counts against.">{_esc(era).replace("-", "–")}</th>'
+    head += [f'<th data-sort="num" class="erah" title="counted evals about an effect first established by measurement in {_esc(era)} (the measurement scored may be recent): {_esc(era_what.get(era, ""))}. Firm passes out of the evals of the era; out of scope counts against.">{_esc(ERA_HEAD.get(era, era)).replace("-", "–")}</th>'
              for era in era_names]
     head += ['<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs: better<br>·same·worse</th>',
-             '<th data-sort="num" title="description length in kbit: the compressed size of everything the row runs (own source without comments, every file of another row it is granted, the physics helpers of the SDK it names, parameters)">description<br>kbit</th>',
+             '<th data-sort="num" title="description length in kbit: the compressed size of everything the row runs (own source without comments, every file of another row it is granted, the physics helpers of the SDK it names, parameters)">cost,<br>kbit</th>',
              '<th data-sort="num" title="how much of the row is someone else&#39;s: by answers (identical to the status quo&#39;s, not told apart from a published row&#39;s for a row built here, a lower order of the status quo&#39;s calculation, or run from borrowed code), then by code (share of what it runs that is borrowed)">imported:<br>answers · code</th>',
              '<th data-sort="num" title="mean over the packs of the closeness (how much of the measured precision the answers reproduce), an unanswered eval counting as zero. Generous to wrong answers: read the firm passes first">closeness,<br>all packs</th>',
              f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness<br>it adds</th>']
@@ -584,7 +623,7 @@ def summary_table(board, rows):
             cells.append(f'<td data-v="{by_answers:.3f}" class="{"imp" if by_answers >= 0.5 else ""}" title="by answers: {taken} of its {of} counted answers are someone else&#39;s '
                          f'(identical to the status quo&#39;s, a published row&#39;s for a row built here, the status quo&#39;s calculation at lower order, or run from borrowed code); by code: {100 * share:.0f}% of what it runs is borrowed">'
                          f'{taken}/{of}<span class="of"> · {100 * share:.0f}%</span></td>')
-        cells.append(f'<td class="uni" data-v="{breadth:.5f}"><span class="bar" style="width:{100 * breadth:.1f}%"></span><b>{100 * breadth:.1f}%</b></td>')
+        cells.append(f'<td class="close" data-v="{breadth:.5f}">{100 * breadth:.1f}%</td>')
         cells.append(differing("closeness", lambda value: f"{value:.1f}%"))
         body.append(f'<tr class="k-{kind}{"" if name in main else " nh"}">' + "".join(cells) + "</tr>")
     return ('<table class="summary" id="summary"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>")
@@ -756,9 +795,11 @@ table.verdict thead th{background:#222;color:#fff;font-size:12px;font-weight:600
 table.verdict tbody th{text-align:left;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
 table.verdict td.what{text-align:left;color:#444;font-size:12.5px;max-width:470px}
 table.verdict td.bad b{color:#b2182b}
+p.lead{font-size:15px;max-width:1120px;margin:8px 0 10px 0;line-height:1.45}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px}
 table.summary td.o{background:var(--hatch);color:#e8eaee;font-weight:400;font-size:11px}
+table.summary td.close{color:#555}
 table.summary td.uni{position:relative;min-width:84px;text-align:right;background:#e9e9e4}
 table.summary td.uni .bar{position:absolute;left:0;top:0;bottom:0;background:#9bd0a4}
 table.summary td.uni b{position:relative}
@@ -876,16 +917,19 @@ def findings(verdict=""):
         text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
         return re.sub(chr(96) + r"(.+?)" + chr(96), r"<code>\1</code>", text)
 
-    items, head = [], []
+    items, head, lead = [], [], []
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
-        if line.startswith("- "):
+        if line.startswith("> "):
+            lead.append(inline(line[2:]))
+        elif line.startswith("- "):
             items.append(f"<li>{inline(line[2:])}</li>")
         elif line and not line.startswith("#"):
             head.append(inline(line))
     if not items:
         return ""
-    return ('<h2>What this run shows</h2>' + verdict + '<p class="meta">' + " ".join(head) + '</p><ul class="findings">' + "".join(items) + "</ul>")
+    return ('<h2>What this run shows</h2>' + (f'<p class="lead">{" ".join(lead)}</p>' if lead else "") + verdict
+            + '<p class="meta">' + " ".join(head) + '</p><ul class="findings">' + "".join(items) + "</ul>")
 
 
 def render(board):
@@ -919,15 +963,16 @@ def render(board):
 <div class="pin">
 <h1>physics-evals: the board</h1>
 <p class="meta">Run of {_esc(board.get("generated", "?"))} at commit <code>{_esc(board.get("commit", "?"))}</code> ·
-{len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals in {len({entry["id"].split("/")[0] for entry in evals})} packs, {counted} of them counted ·
+{len(real)} theories and {len(rows) - len(real)} fixtures · {len(evals)} evals in {len({entry["id"].split("/")[0] for entry in evals})} packs, {counted} of them counted ({len(packs)} packs have a counted eval) ·
 generated by <code>./pe report</code>; this file fetches nothing.</p>
-<p>Every theory is asked the same questions through the same interface and never sees the answers.</p>
+<p>Every theory is asked the same questions through the same interface and cannot read the data. Where a number of a theory was fitted to an eval, the cell says so and the pass is not counted as its own.</p>
 
 {findings(verdict_table(board, rows))}
 <h2>The words used on this page</h2>
 <ul class="gloss">
 <li><b>Eval</b>: one question put to nature, with its measured answer. Evals are grouped in <b>packs</b> (atoms, cosmology, …). An eval is <b>counted</b> unless its data are already counted by another eval or its errors are not yet to be trusted; the others are shown dimmed.</li>
-<li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. Read this number first.</li>
+<li><b>Firm pass</b>: the measurement does not exclude the theory's answer under the strict test, and still would not if the error bars were 10% smaller. Read this number first. {_esc(STRICT[0].upper() + STRICT[1:])}.</li>
+<li><b>Its own</b>: {_esc(OWN)}. For the status quo, the reference, every pass is its own.</li>
 <li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%, and an answer further off than a random draw from a wide range of plausible values scores below zero. It is generous to wrong answers.</li>
 <li><b>Out of scope</b>: the theory gives no answer. Drawn dark and hatched; scores zero, so a theory that covers one corner of physics is shown as covering one corner. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.</li>
 <li><b>Description length</b>: the cost of a row, in thousands of bits: the compressed size of everything it runs. That is its own source (comments removed), every file of another row it is granted, the shared physics helpers it names, and its declared parameters. The row is then run from a copy that holds exactly that text and can read nothing else here, so what is not charged cannot be used. A row that incorporates another theory pays what that theory costs, so a union is never cheaper than its parts; <b>imported</b> is the borrowed share.</li>
@@ -941,7 +986,7 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are not on the frontier</span>
 <span style="color:#2b6a3a">╌╌ frontier, through the solid markers</span></div>
 <div class="legend"><span><svg width="16" height="34" viewBox="0 0 16 34" style="vertical-align:-11px;margin-right:6px"><line x1="8" x2="8" y1="7" y2="27" stroke="#555" stroke-width="1.1"/>{_marker(8, 7, "#555", False)}{_marker(8, 27, "#555", True)}</svg>
-<b>solid</b> = what the theory adds: firm passes of its own that could have failed and that the status quo lacks (not borrowed, not retyped from a published theory, not fitted to the same data, not on an eval added because the answer was known). <b>Grey circles</b> = its firm passes with every answer, including those borrowed from or identical to another theory's (hover for the name). The horizontal axis charges a row for everything it runs, borrowed code included: a row that incorporates other theories, by borrowing or by retyping, moves right and its solid marker does not move up. Named: the status quo, its three main parts, the fixtures, the rows that add something, and the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork), each with both its numbers: the name stands at the solid marker, which is what the row adds, and the ring above it in the same colour is what it reproduces with borrowed and identical answers. The status quo is the reference and is drawn at its total.
+<b>solid</b> = the firm passes that are the row's own (the definition is under the short table at the top). <b>Rings</b> (grey; in colour for the parts of the status quo and for the rows built here) = its firm passes with every answer, including those borrowed from or identical to another theory's. The fixtures have no passes of their own and are drawn at their totals. The horizontal axis charges a row for everything it runs, borrowed code included: a row that incorporates other theories, by borrowing or by retyping, moves right and its solid marker does not move up. Named: the status quo, its three main parts, the fixtures, the rows that add something, and the continuum rows this repository was built around (<i>fluid4d</i>, <i>asymmetric-tensor</i> and its fork), each with both its numbers: the name stands at the solid marker, which is what the row adds, and the ring above it in the same colour is what it reproduces with borrowed and identical answers. The status quo is the reference and is drawn at its total.
 The parts of the status quo are hollow only.</span></div>
 <div class="panels">
 <figure>{svg_firm}<figcaption><b>Firm passes.</b> Strict: an answer counts only if the χ² test does not exclude it; a pass only within a theory's own stated ± is not counted.
@@ -955,11 +1000,18 @@ Hover over a point for its numbers.{patchwork}</p>
 {badges_list(board)}
 <h2>One row per theory</h2>
 <input type="checkbox" id="all-rows" class="ctl" style="margin-left:0"><label for="all-rows"> show all {len(rows)} rows <span class="of">(unticked: the {len(headline_rows(board, rows) & {row["theory"] for row in rows})} main rows: the status quo and its parts, the best-known programmes, rows with a firm pass of their own, badge holders, a few engineering libraries, the rows built here and the fixtures)</span></label>
-<p>Each pack cell gives the firm passes out of the counted evals of the pack, and under it the fails, the answers that are neither
-(<i>other</i>: a marginal pass, a tension, a partial answer) and the evals out of scope (<i>oos</i>). Colour runs from red (no firm pass) to green (all).
-“Firm passes” are passes of the strict test only; an answer that passes only within the theory's own stated ± is not one. “Its own” is the same
-count as in the short table at the top of the page. Closeness, which is generous to wrong answers, is in the last two columns.
-The five era columns file each counted eval under the year its effect was first established by measurement (not the year of today's best number) and give firm passes out of the evals of the era; the years are from memory unless the eval cites a file (<a href="evals/ERAS.md">evals/ERAS.md</a>). <i>Cross-sector</i> counts the evals that need two sectors of physics in one calculation.</p>
+<p>The first columns are those of the short table at the top of the page, with the same meanings. Each pack cell gives the firm passes out of the
+counted evals of the pack, and under it the fails, the answers that are neither and the evals out of scope (<i>oos</i>); colour runs from red (no firm pass)
+to green (all). One pack of the {len({entry["id"].split("/")[0] for entry in evals})}, ordinary matter, has no counted eval yet and no column.
+The five era columns file each counted eval under the year its effect was first established by measurement (not the year of today's best number) and give
+firm passes out of the evals of the era; the years are from memory unless the eval cites a file (<a href="evals/ERAS.md">evals/ERAS.md</a>).
+<i>Needs two sectors</i> counts the evals that need two sectors of physics in one calculation, wherever they are filed (two are in the pack <i>cross</i>, one in cosmology).</p>
+<p class="meta"><b>= status quo</b>: answers identical to the status quo's. <b>Differs: better · same · worse</b>: the other answers, on evals the status quo also
+answers, by whether their strict verdict is better than, the same as or worse than the status quo's; a better verdict that is marginal, fitted to the same data or on an
+eval added knowing the answer is not a pass of the row's own, which is why a row can show “3 better” and “0 its own”. <b>Cost, kbit</b>: the description length
+(engineering libraries are not charged: –). <b>Imported</b>: the share of the row's answers that are someone else's, then the share of its code that is borrowed;
+in bold when half or more. <b>Closeness</b>, in the last two columns, is how much of the measured precision the answers reproduce; it is generous to wrong
+answers and counts answers in tension, so “closeness it adds” can be above zero where “its own” is 0.</p>
 <div class="legend"><span><span class="sw" style="background:{_heat(0.0)[0]};color:#fff">0/8</span><span class="sw" style="background:{_heat(0.25)[0]}">2/8</span><span class="sw" style="background:{_heat(0.5)[0]}">4/8</span><span class="sw" style="background:{_heat(0.75)[0]}">6/8</span><span class="sw" style="background:{_heat(1.0)[0]};color:#fff">8/8</span>firm passes of the pack</span>
 <span><span class="sw o">out of scope</span>answers nothing in the pack</span><span><b style="background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px">=</b> every answer in the pack is the status quo's or borrowed</span>{kind_legend}</div>
 {summary_table(board, rows)}
@@ -1076,11 +1128,11 @@ def screenshot(index=None, folder=None, narrow=1600):
     wide = 520 + 66 * (text.count('class="pkh"') + text.count('class="erah"')) + 900      # the width of the one-row-per-theory table
     page = _shoot(chrome, index, max(narrow, wide, 262 + 26 * main + 40), height, folder / "index_board.png")
     rules = _rules(page)
-    if len(rules) >= 4:                                               # rules: findings, chart, badges, one row per theory, ...
-        pictures["index_board.png"] = page.crop((0, rules[3] - 8, page.width, page.height))
+    if len(rules) >= 5:                                               # rules: findings, words, chart, badges, one row per theory, ...
+        pictures["index_board.png"] = page.crop((0, rules[4] - 8, page.width, page.height))
     top = _shoot(chrome, index, narrow, height, folder / "index.png") if page.width > narrow else page
     rules = _rules(top)
-    pictures["index.png"] = top.crop((0, 0, top.width, rules[3] - 12 if len(rules) >= 4 else min(top.height, 1900)))
+    pictures["index.png"] = top.crop((0, 0, top.width, rules[4] - 12 if len(rules) >= 5 else min(top.height, 1900)))
     for name, picture in pictures.items():
         # A 256-colour palette (octree, no dithering) keeps the flat colours of the page and is a third of the true-colour file.
         picture.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(folder / name, optimize=True)

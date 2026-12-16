@@ -270,15 +270,16 @@ def build(record=False):
             for other in twins.get((name, eval_id), []):
                 if other != reference and other not in family and not manifests.get(other, {}).get("built_here"):
                     reasons.append("= " + other)
-            for other in close.get((name, eval_id), []):
-                if other not in family and not manifests.get(other, {}).get("built_here"):
-                    reasons.append(f"not told apart from {other} by this eval (the two answers are within three sigma of each other)")
+            near = [other for other in close.get((name, eval_id), []) if other not in family and not manifests.get(other, {}).get("built_here")]
+            if near:
+                listed = ", ".join(near[:2]) + (f" and {len(near) - 2} more rows" if len(near) > 2 else "")
+                reasons.append(f"not told apart from {listed} by this eval (the answers are within three sigma of each other)")
         return reasons
 
     relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0, "unqualified_firm_pass": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -295,6 +296,7 @@ def build(record=False):
             other = results.get((reference, eval_id)) if reference else None
             other_score = other["score"]["all"] if other else None
             firm = score["verdict"] == "PASS" and not score.get("marginal")
+            versus["unqualified_firm_pass"] += bool(in_count and firm and not qualified(cell))
             if other_score is None or standing(other_score) is None:
                 relation = "reference_silent"
             elif same_answer(cell, other):

@@ -21,7 +21,8 @@ The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the la
 
 ## The idea in five lines
 
-1. An **eval** asks: *given these inputs, what is measured?* The theory never sees the answer.
+1. An **eval** asks: *given these inputs, what is measured?* The theory cannot read the data; where one of its
+   numbers was fitted to an eval, the cell says so and the pass is not counted as its own.
 2. A **theory** is any executable that speaks JSON lines over stdin/stdout, run in a sandbox
    that cannot read the data.
 3. Scores are **graded** (closeness, 0–100%) and **strict** (χ² verdict), side by side.
@@ -32,11 +33,11 @@ The committed [index.html](index.html) and [scoreboard/](scoreboard/) are the la
    theory's entry on the board (its row) runs, borrowed code included. The row is run from a copy
    that holds exactly the text it is charged for, so what is not charged is not there to be used.
    Noise is low on both axes; a lookup table is high on both; the zone between memorizing and saying
-   nothing is the upper left of the chart at the top of [index.html](index.html).
+   nothing is the upper left of the chart on [index.html](index.html).
 
 ## The board
 
-![the top of the page: a table of five rows and what the run shows, the words the page uses, one chart of firm passes against description length, and the badges](scoreboard/index.png)
+![the top of the page: a short table and what the run shows, the words the page uses, one chart of firm passes against description length, and the badges](scoreboard/index.png)
 
 ![the rest of the page as it opens: one row per main theory, what each theory claims about the untested, and every eval against the main theories, coloured by strict verdict, with out of scope drawn dark](scoreboard/index_board.png)
 
@@ -48,17 +49,20 @@ everything, with both switches on.
 
 The page and this file use the same five words for an answer. A **firm pass**: the measurement does not exclude
 the answer under a strict test. A **fail**: it does. **Neither**: a marginal pass, a tension or a partial answer.
-**Out of scope**: the theory gives no answer, and the cell scores zero. A firm pass is a row's **own** when it is not
-borrowed, not identical to a published row's answer, and on an eval that the status quo (today's working theories,
-used together) does not also pass. From top to bottom:
+**Out of scope**: the theory gives no answer, and the cell scores zero. A firm pass is a row's **own** when the answer is the row's (not
+borrowed, not identical to the status quo's and, for a row built here, not a published row's), when it could have
+failed (not fitted to the same data, not on an eval added because the answer was known), and when the status quo
+(today's working theories, used together) does not also pass that eval. The strict test is a χ² test with the
+answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension between. From top to bottom:
 
-- **What this run shows**: a table of five rows (the status quo; `fluid4d`, the continuum model built here;
-  `_patchwork`, its control; `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
+- **What this run shows**: two sentences, then a short table (the status quo; one of its parts; string theory,
+  whose every answer here is the status quo's; `_patchwork`, the control; `fluid4d`, the continuum model built here;
+  `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
   answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Then a
   few sentences written by hand after the run.
 - **The words used on this page.**
 - **The chart**: firm passes against the length of the description in kbit. Up and to the left is better. A solid
-  marker counts the firm passes that are a row's own. The grey circle above it counts all its firm passes, including
+  marker counts the firm passes that are a row's own. The ring above it (grey; in colour for the parts of the status quo and the rows built here) counts all its firm passes, including
   answers borrowed from or identical to another theory's, which show consistency and are not a result of the row. A
   row that incorporates another theory, by borrowing its code or by retyping it, pays what that theory costs: it
   moves right, and its solid marker does not move up. The rows built here are named at their solid markers with both
@@ -75,15 +79,18 @@ used together) does not also pass. From top to bottom:
     evals of each. An eval is filed under the year its effect was first established by measurement (its field
     `discovered`), not under the year of today's best number: a 2010 table of the hydrogen lines belongs to 1885.
     Most of these years are from memory, and the eval says so;
-  - **cross-sector**: firm passes on the evals that need two sectors of physics in one calculation. Each eval lists
+  - **needs two sectors** (cross-sector evals): firm passes on the evals that need two sectors of physics in one calculation. Each eval lists
     the sectors its answer needs; it is cross-sector when they span two of three domains: spacetime (gravity,
     cosmology), fields (electromagnetism, quantum, nuclear, particle) and heat;
   - **= status quo** and **differs: better · same · worse**: how many of the row's answers are identical to the
-    status quo's, and how the others compare with it;
-  - **description kbit**: the horizontal axis of the chart;
+    status quo's, and whether the strict verdict of the others is better than, the same as or worse than the status
+    quo's. A better verdict that is marginal or fitted to the same data is not a pass of the row's own, which is why
+    a row can show "3 better" and "0 its own";
+  - **cost, kbit**: the description length, the horizontal axis of the chart;
   - **imported (answers · code)**: the share of the row's answers that are someone else's (identical to the status
     quo's or to a published row's, or run from borrowed code), then the share of its description that is borrowed;
-  - **closeness**, last, in two columns. Closeness is generous to wrong answers: read the firm passes first.
+  - **closeness**, last, in two columns. Closeness is generous to wrong answers and counts answers in tension, so
+    "closeness it adds" can be above zero where "its own" is 0: read the firm passes first.
 - **What each theory claims about the untested**: whether anything travels faster than light, how many dimensions
   there are, whether entanglement is real, and what the theory needs to exist that nobody has seen, with its share of
   the energy budget of the universe. These are declarations from each theory's manifest (its `theory.yaml`). They
@@ -187,24 +194,27 @@ interferometer. A union of sector theories can also borrow the finished calculat
 the cell as the status quo's. What the three add is a place where a row must connect its sectors before it may
 answer at all.
 
-`fluid4d`, the continuum model built here, has no firm pass of its own and 5 fails. Each of its 36 firm passes is
-run from borrowed code or is identical to a published row's answer. The fails are three Bell tests and a GHZ test,
-which no local model passes, and `dynamics/saturn-external-field-quadrupole`: the one postulate that is the model's
-own gives the Sun a quadrupole 7.6σ above Cassini's bound, with no number left to adjust. The control `_patchwork`,
+`fluid4d`, the continuum model built here, has no firm pass of its own and 5 fails. Of its 36 firm passes, 32 are
+run from the status quo's code and the other four repeat a published answer. It fails three Bell tests and
+a GHZ test, as any local model does, and it is one. It fails `dynamics/saturn-external-field-quadrupole`: the one
+postulate that is the model's own gives the Sun a quadrupole 7.6σ above Cassini's bound, and nothing in that
+postulate is left to adjust (its scale is tied to the cosmological constant). The control `_patchwork`,
 published rows stapled together with no idea behind them, does slightly better on both axes: 37 firm passes for
-132 kbit against 36 for 145. The model now has 7 postulates (11 on the last board) and 6 parameters (18); that made
-it shorter to state and did not move its score. For any fluid model of space the Bell cells are a result and not a gap: a local field on
-spacetime cannot pass them. The continuum theory that does is the pilot wave of de Broglie and Bohm, which is
+132 kbit against 36 for 145. The model has 7 postulates (11 on the last board) and 6 parameters (18); that made
+it shorter to state and did not earn it a pass. The Bell fails are not a gap to be filled later: a local field on
+spacetime cannot pass those evals. The continuum theory that does is the pilot wave of de Broglie and Bohm, which is
 non-local and lives in configuration space.
 
 `asymmetric-tensor-fork` has no firm pass of its own and 13 fails. It answers only from what the manuscripts of the
 model it forks state and from five declared departures, two of them imports from the MOND literature (a smooth
 galaxy law in place of the author's abrupt one, and the field equation that completes it); the general relativity it
-used to borrow is a separate row. Of its 33 firm passes, 32 are where those statements reduce to Newton's, Maxwell's,
+used to borrow is a separate row. Of its 33 firm passes, 32 are identical to Newton's, Maxwell's,
 Lorentz's, Bohr's or Einstein's answers; the other is the distance ladder, to which the author fitted the model's
-one number. Its fails include the binary pulsar, the polarization of
-gravitational waves, the Bell and GHZ tests, and the Saturn quadrupole at 8.4σ, where the author's printed law would
-pass and the fork's smooth replacement of it fails.
+one number. Its 13 fails: hydrogen's levels and helium; the electron's anomaly; baryon acoustic oscillations and
+supernovae; the orbital decay of the binary pulsar and of pulsars with white dwarfs; the polarization of
+gravitational waves; three Bell tests and the GHZ test; and the Saturn quadrupole at 8.4σ. On that last one the
+author's printed law would pass by the fork's own calculation (no cell shows it: the collaborator's row does not
+answer that eval), and the fork's smooth replacement of it fails.
 
 What it would take for either row to answer more is written pack by pack in
 [WHAT_IT_WOULD_TAKE.md](theories/fluid4d/docs/WHAT_IT_WOULD_TAKE.md) and

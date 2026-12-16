@@ -182,7 +182,7 @@ class PageWithDistinct(unittest.TestCase):
         self.assertEqual(html.scores(by_name["lean-rival"], "status-quo", "closeness"), (50.0, 0.0))
         self.assertEqual(html.scores(rows[1], "status-quo", "firm"), (1.0, 0.0))
         self.assertEqual(html.scores(rows[0], "status-quo", "firm"), (1.0, None))
-        self.assertIn("solid</b> = what the theory adds", self.page)
+        self.assertIn("solid</b> = the firm passes that are the row", self.page)
         self.assertNotIn("<b>Closeness.</b>", self.page)                                      # one panel: firm passes against description length
         self.assertIn("_patchwork</i> is such a union", self.page)
 

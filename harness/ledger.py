@@ -169,8 +169,8 @@ def badges(rows, reference):
     award("most boring", answered, lambda row: versus(row).get("identical", 0) / max(1, versus(row).get("answers", 0)),
           lambda row: f"{versus(row).get('identical', 0)} of its {versus(row).get('answers', 0)} answers are identical to the status quo's")
     award("least boring", answered, lambda row: versus(row).get("better", 0) + versus(row).get("same", 0) + versus(row).get("worse", 0),
-          lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} of its answers differ from the status quo's, "
-                      f"{versus(row).get('worse', 0)} of them for the worse and {versus(row).get('better', 0)} for the better "
+          lambda row: f"{versus(row).get('better', 0) + versus(row).get('same', 0) + versus(row).get('worse', 0)} of its answers differ from the status quo's: "
+                      f"{versus(row).get('worse', 0)} with a worse verdict, {versus(row).get('same', 0)} with the same, {versus(row).get('better', 0)} with a better one "
                       f"({versus(row).get('better_unqualified', 0)} of the better ones without a qualifier such as in-sample or marginal)")
     declared = [row for row in eligible if scifi(row) is not None]
     award("most real-world sci-fi", declared, scifi,
@@ -180,7 +180,9 @@ def badges(rows, reference):
           lambda row: f"no faster-than-light influence, no extra dimension, nothing unseen; {passes(firm(row))}, {own(row)} of them its own and not the status quo's{leaves(row)}{mark(row)}")
     passing = [row for row in own_answers if firm(row) >= 5 and bits(row)]
     award("easiest to explain at a cocktail party", passing, bits,
-          lambda row: f"shortest description among rows with five or more firm passes and mostly their own answers: {bits(row) / 1000:.0f} kbit, {passes(firm(row))}{mark(row)}", largest=False)
+          lambda row: f"shortest description among rows with five or more firm passes and mostly their own answers: {bits(row) / 1000:.0f} kbit, {passes(firm(row))}"
+                      + (f", {versus(row)['unqualified_firm_pass']} of them with no flag on how the answer was produced (in-sample, marginal and the like)"
+                         if "unqualified_firm_pass" in versus(row) and row["theory"] != reference else "") + mark(row), largest=False)
     award("hardest to explain at a cocktail party", [row for row in eligible if bits(row)], bits,
           lambda row: f"longest description of any theory on the board: {bits(row) / 1000:.0f} kbit")
     award("best value", [row for row in eligible if bits(row) and own(row) > 0], lambda row: own(row) / (bits(row) / 1000.0),
@@ -190,7 +192,9 @@ def badges(rows, reference):
     # to the reference row, then to the row with more firm passes.
     largest = max((row["claims"]["unseen_share"] for row in iou), default=0.0)
     award("biggest IOU", [row for row in iou if row["claims"]["unseen_share"] > largest - 0.01], lambda row: (row["theory"] == reference, firm(row)),
-          lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen")
+          lambda row: f"{100 * row['claims']['unseen_share']:.0f}% of the energy budget is something it posits and nobody has seen"
+                      + (f" (a tie with {sum(1 for other in iou if other is not row and other['claims']['unseen_share'] > largest - 0.01)} rows that take over the same dark sector; the tie goes to the reference)"
+                         if any(other is not row and other['claims']['unseen_share'] > largest - 0.01 for other in iou) else ""))
     award("pays cash", [row for row in iou if row["claims"]["unseen_share"] == 0.0 and mostly_own(row)], lambda row: (own(row), firm(row)),
           lambda row: f"posits nothing unseen; {passes(firm(row))}, {own(row)} of them its own and not the status quo's{leaves(row)}{mark(row)}")
     award("most falsified", eligible, lambda row: row.get("counted_FAIL", row.get("FAIL", 0)),
@@ -200,5 +204,5 @@ def badges(rows, reference):
     cross = [row for row in eligible if (row.get("eras") or {}).get("cross-sector", {}).get("evals")]
     award("most unified, so far", [row for row in cross if row["eras"]["cross-sector"].get("own_PASS", 0) > 0], lambda row: row["eras"]["cross-sector"].get("own_PASS", 0),
           lambda row: f"firm passes on {row['eras']['cross-sector'].get('PASS', 0)} of the {row['eras']['cross-sector']['evals']} evals that need two sectors in one calculation, "
-                      f"{row['eras']['cross-sector'].get('own_PASS', 0)} of them with no flag on how the answer was produced{mark(row)}")
+                      f"{row['eras']['cross-sector'].get('own_PASS', 0)} of them with no flag on how the answer was produced; still separate theories used together{mark(row)}")
     return awarded
