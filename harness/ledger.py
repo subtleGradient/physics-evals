@@ -132,8 +132,8 @@ def badges(rows, reference):
         listed = (row.get("claims") or {}).get("unexplained") or []
         if not listed:
             return ""
-        text = listed[0].split(" (from memory)")[0]
-        return "; it leaves unexplained: " + (text if len(text) <= 140 else text[:137] + "...")
+        text = listed[0].split(" (")[0]                                # the entry without its reference
+        return "; it leaves unexplained: " + (text if len(text) <= 160 else text[:157] + "...")
 
     def mark(row):
         return "; a row built in this repository" if row.get("built_here") else ""
