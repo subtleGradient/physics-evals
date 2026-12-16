@@ -256,6 +256,7 @@ LIBRARY_REQUIREMENTS = {
     "xraydb": ["xraydb==4.6.2", "sqlalchemy", "greenlet", "typing_extensions"],
     "particle": ["particle==1.1.0", "hepunits", "attrs"],
     "einsteinpy": ["einsteinpy==0.5.0"],
+    "scikit_rf": ["scikit-rf==2.2.0"],
     "pybullet": ["pybullet==3.2.7"],                          # no wheel for this Python: builds from source, twenty minutes
 }
 

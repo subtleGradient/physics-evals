@@ -1,0 +1,30 @@
+name: lib-scikit-rf
+version: "0.1"
+kind: engineering
+libraries: [scikit_rf]
+summary: >
+  scikit-rf 2.2.0, the open-source Python library for RF and microwave network analysis (Arsenovic and
+  others): S-parameters, calibration, lumped and transmission-line circuits.  Used by microwave engineers
+  for measurement and design.  Asked the two resonance questions of the devices pack: a coil and a condenser
+  are built from the library's lumped elements and the frequency at which the loop's reactance vanishes is
+  found from the library's impedance.  Circuit theory as shipped to radio engineers; SPICE itself (ngspice) is
+  not a pip package and is on the wish list.
+command: [python3, main.py]
+constants: []
+parameters: []
+invokes: []
+observables:
+  circuit.natural_frequency:
+    status: derived
+    module: modules/circuits.py
+    from: ["scikit-rf lumped inductor and capacitor in a closed loop", "the frequency at which the library's loop reactance is zero (root-finding)"]
+  circuit.discharge_wavelength:
+    status: derived
+    module: modules/circuits.py
+    from: ["the same, for each coil, with one arbitrary capacitance (the eval leaves a common factor free)"]
+  circuit.coupled_wavelengths:
+    status: derived
+    module: modules/circuits.py
+    note: abstains (no mutual inductance among the library's lumped elements)
+references:
+  - "A. Arsenovic et al., scikit-rf: an open source Python package for microwave network creation, analysis and calibration, IEEE Microwave Magazine 23, 98 (2022) (cited from the package's documentation); scikit-rf 2.2.0"
