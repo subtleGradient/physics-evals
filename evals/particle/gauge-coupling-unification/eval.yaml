@@ -19,7 +19,7 @@ scoring:
   kind: gaussian
   pass: {p_min: 0.0027}
 holdout_fraction: 0.0
-selected_for: [susy-mssm, su5-gut]   # theories whose answer here was known to the person who added the eval
+selected_for: [susy-gut, su5-gut]   # theories whose answer here was known to the person who added the eval
 probes:
   jitter: {inputs: [alpha_inverse_mz, sin2_theta_w_mz], rel: 0.001, cases: 1}   # not z_mass_gev: with no intermediate scale the answer does not depend on it
 data:

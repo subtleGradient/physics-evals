@@ -25,10 +25,10 @@ Nothing in this file has been checked against the papers it names; the reference
 | w0wa-cdm | growth of structure, which distinguishes dark-energy models with the same background | redshift-space distortion f sigma_8(z) compilation; DES/KiDS S_8 | not here |
 | w0wa-cdm | an out-of-sample test | DESI DR3 when released; the fit here is in sample | future |
 | asymptotic-safety | the Higgs mass at the precision of the claim | here (`particle/higgs-mass`); the implementation needs three-loop running and two-loop matching to be fair to a 1 GeV prediction | data here, calculation truncated |
-| asymptotic-safety | the top mass (about 171 GeV) and the Abelian gauge coupling from the fixed point (Eichhorn and Held 2018) | PDG top mass (here as a constant); needs an eval `particle/top-mass` that forbids `m_t` | cheap to add |
+| asymptotic-safety, multiple-point-principle | the top mass from conditions at the Planck scale | PDG top mass | ADDED 2026-12-15: `particle/top-mass`, answered by `multiple-point-principle`; the fixed-point prediction of Eichhorn and Held (2018, about 171 GeV) is not implemented |
 | starobinsky-inflation | spectral index and tensor ratio | here (`cosmology/planck2018-primordial`); a tighter r from BICEP/Keck 2018 and, later, LiteBIRD or CMB-S4 (the prediction r of about 0.004 is a target of both) | here; sharper data wanted |
 | susy-mssm | superpartner searches | as for string-theory, first row | not here |
-| susy-mssm | gauge-coupling unification: alpha_s(M_Z) predicted from alpha and sin^2(theta_W) | PDG values (alpha_s and the weak mixing angle; partly here) ; this is where supersymmetric unification shines and the Standard Model alone fails | cheap to add |
+| susy-gut, su5-gut | gauge-coupling unification: alpha_s(M_Z) predicted from alpha and sin^2(theta_W) | PDG values; this is where supersymmetric unification shines and the Standard Model alone fails | ADDED 2026-12-15: `particle/gauge-coupling-unification` |
 | susy-mssm | proton decay | Super-Kamiokande lifetime limits, p -> e+ pi0 and p -> K+ nu | not here |
 | susy-mssm | dark matter direct detection | LZ and XENONnT spin-independent limits against mass | not here |
 | susy-mssm | electron electric dipole moment | ACME II and JILA limits | not here |
@@ -36,9 +36,9 @@ Nothing in this file has been checked against the papers it names; the reference
 | conformal-gravity | rotation curves on its author's terms (mass-to-light ratio free per galaxy, his photometry) | the 111-galaxy sample of Mannheim and O'Brien with their adopted distances and scale lengths; SPARC is here and is what the row is scored on | partly here |
 | conformal-gravity | the rest of the theory: lensing by the linear potential, clusters, its cosmology without deceleration, the speed and polarizations of its gravitational waves | supernova evals and GW170817 are here; the theory's answers are not implemented (its cosmology and wave sector are contested and were not written from memory) | data here, theory not written |
 | f(R) (Hu-Sawicki; not implemented) | screened fifth force | Cepheid against tip-of-the-red-giant-branch distances in screened and unscreened hosts (Jain et al. 2013); cluster abundance; f sigma_8(z) | not here |
-| koide (not implemented) | the tau mass from the electron and muon masses | PDG tau mass (here as the constant `m_tau`); needs an eval `particle/tau-mass` that forbids `m_tau`. The relation gives 1776.97 MeV against a measured 1776.93 +- 0.09 (numbers from memory) | cheap to add |
+| koide | the tau mass from the electron and muon masses | PDG tau mass | ADDED 2026-12-15: `particle/tau-mass` (1776.97 MeV against 1776.93 +- 0.09) |
 
-## The three cheapest additions
+## The three cheapest additions (all three were added on 2026-12-15; kept here for the record)
 
 1. **`particle/tau-mass`** (forbid `m_tau`; inputs: the particle name). One case, data already in
    `data/pdg-2025`. It would put the Koide relation on the board, and every other theory would abstain.

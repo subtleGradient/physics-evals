@@ -19,7 +19,7 @@ difference between the two-loop and the one-loop answers.  Not counted, because 
 fixes them: the masses of the heavy particles at the unification scale.
 
 The coefficients are group theory for the stated content (Machacek and Vaughn 1983); they were typed from memory and not re-derived here.
-(The integration routine is the same as in theories/susy-mssm/modules/unification.py; each theory carries
+(The integration routine is the same as in theories/susy-gut/modules/unification.py; each theory carries
 its own copy with its own coefficients.)
 """
 import math

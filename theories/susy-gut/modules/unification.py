@@ -74,7 +74,7 @@ def unified_alpha_s(inputs, ctx, two_loop=True):
     inverse_1 = 3 / 5 * (1 - sine_squared) / alpha
     inverse_2 = sine_squared / alpha
     z_mass = inputs["z_mass_gev"]
-    threshold = ctx.parameters["stop_mass_scale_gev"]
+    threshold = ctx.parameters["superpartner_mass_scale_gev"]
     segments = [(z_mass, threshold, STANDARD_MODEL), (threshold, HIGHEST_SCALE_GEV, MSSM)]
     weakest, strongest = 0.03, 0.5
     answer = brentq(lambda value: mismatch(value, inverse_1, inverse_2, segments, two_loop)[0], weakest, strongest, xtol=1e-10)

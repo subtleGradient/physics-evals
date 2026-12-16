@@ -19,10 +19,10 @@ PDFs by a second reader (audit-2).
 p-value (pass above 0.0027). The input errors are worth 0.00015 in the answer and are not added. One
 case, one number, no holdout.
 
-**Who is favoured by this eval existing.** Supersymmetric unification (`susy-mssm`). The eval was
+**Who is favoured by this eval existing.** Supersymmetric unification (`susy-gut`). The eval was
 added on 2026-12-15 by the same hand that wrote the two theories that answer it, knowing the measured
 alpha_s and knowing in advance which particle content hits and which misses. The benchmark of the
-supersymmetric row (all superpartners at 1 TeV) was fixed for another cell before this eval existed,
+supersymmetric row (all superpartners at 1 TeV) was fixed for another row (`susy-mssm`) before this eval existed,
 but by someone who knew this answer too. A reader should also know what is *not* on the board: the
 searches that have not found superpartners, and the proton decay that minimal unified theories
 predict and experiments exclude. One hit on an eval chosen because the theory hits it is weak evidence.

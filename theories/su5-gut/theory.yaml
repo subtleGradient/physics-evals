@@ -7,7 +7,7 @@ summary: >
   running down to the Z mass (Georgi, Quinn and Weinberg 1974) relates them.  Given alpha and the weak mixing
   angle it predicts alpha_s(M_Z) of about 0.07, far from the measured 0.118: the couplings do not meet.  The
   model also predicts proton decay at a rate excluded since the 1980s (no eval here).  Kept as the famous
-  miss next to susy-mssm.
+  miss next to susy-gut.
 command: [python3, main.py]
 constants: []
 parameters: []

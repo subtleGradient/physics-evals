@@ -34,7 +34,7 @@ sin^2(theta_W) near 0.21, and the measured 0.2313 excludes it.
   from memory). There is no eval for proton decay; see docs/WISHLIST_alternatives.md.
 - The two-loop coefficients were typed from memory. The one-loop answer, which needs only
   (41/10, -19/6, -7), already gives the result.
-- The eval was written by the same hand, knowing that this row would fail it and `susy-mssm` would not.
+- The eval was written by the same hand, knowing that this row would fail it and `susy-gut` would not.
 
 ## Out of scope
 
