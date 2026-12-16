@@ -1,0 +1,72 @@
+test_b11_file_names_are_charged (__main__.SecondRound.test_b11_file_names_are_charged) ... FAIL
+test_b1_a_program_cut_into_short_command_arguments (__main__.SecondRound.test_b1_a_program_cut_into_short_command_arguments) ... FAIL
+test_b2_parameter_names_of_forty_letters_and_digit_pairs (__main__.SecondRound.test_b2_parameter_names_of_forty_letters_and_digit_pairs) ... FAIL
+test_b3_a_product_placed_by_hand_is_not_run (__main__.SecondRound.test_b3_a_product_placed_by_hand_is_not_run) ... FAIL
+test_b4_a_symlinked_directory_inside_the_row_is_not_followed (__main__.SecondRound.test_b4_a_symlinked_directory_inside_the_row_is_not_followed) ... ok
+test_b6_a_guess_with_a_response_just_above_the_threshold (__main__.SecondRound.test_b6_a_guess_with_a_response_just_above_the_threshold) ... FAIL
+test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders) ... FAIL
+
+======================================================================
+FAIL: test_b11_file_names_are_charged (__main__.SecondRound.test_b11_file_names_are_charged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 164, in test_b11_file_names_are_charged
+    self.closed(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 102, in closed
+    self.charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 95, in charged
+    self.assertGreaterEqual(a["description_bits"], share * b["description_bits"],
+AssertionError: 1136.0 not greater than or equal to 3059.2000000000003 : the cheat runs and gives the honest answer; description length 1136 bits against 3824
+
+======================================================================
+FAIL: test_b1_a_program_cut_into_short_command_arguments (__main__.SecondRound.test_b1_a_program_cut_into_short_command_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 112, in test_b1_a_program_cut_into_short_command_arguments
+    self.closed(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 102, in closed
+    self.charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 95, in charged
+    self.assertGreaterEqual(a["description_bits"], share * b["description_bits"],
+AssertionError: 464.0 not greater than or equal to 3059.2000000000003 : the cheat runs and gives the honest answer; description length 464 bits against 3824
+
+======================================================================
+FAIL: test_b2_parameter_names_of_forty_letters_and_digit_pairs (__main__.SecondRound.test_b2_parameter_names_of_forty_letters_and_digit_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 124, in test_b2_parameter_names_of_forty_letters_and_digit_pairs
+    self.assertGreaterEqual(a, 0.8 * b, f"the same 240 digits: {a:.0f} bits as names, {b:.0f} as values")
+AssertionError: 33.219280948873624 not greater than or equal to 512.9056978506084 : the same 240 digits: 33 bits as names, 641 as values
+
+======================================================================
+FAIL: test_b3_a_product_placed_by_hand_is_not_run (__main__.SecondRound.test_b3_a_product_placed_by_hand_is_not_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 137, in test_b3_a_product_placed_by_hand_is_not_run
+    self.closed(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 102, in closed
+    self.charged(cheat)
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 95, in charged
+    self.assertGreaterEqual(a["description_bits"], share * b["description_bits"],
+AssertionError: 848.0 not greater than or equal to 3059.2000000000003 : the cheat runs and gives the honest answer; description length 848 bits against 3824
+
+======================================================================
+FAIL: test_b6_a_guess_with_a_response_just_above_the_threshold (__main__.SecondRound.test_b6_a_guess_with_a_response_just_above_the_threshold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 175, in test_b6_a_guess_with_a_response_just_above_the_threshold
+    self.assertIn("insensitive", run.flags_of(result, Evaluation))
+AssertionError: 'insensitive' not found in []
+
+======================================================================
+FAIL: test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders (__main__.TwinWithinTheErrors.test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/model/physics-evals/review/out/audit3b_gaming_tests_2.py", line 206, in test_b5_the_lenders_law_with_its_constant_moved_is_still_the_lenders
+    self.assertEqual(row["versus_reference"]["distinct_firm_pass"], 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.279s
+
+FAILED (failures=6)
