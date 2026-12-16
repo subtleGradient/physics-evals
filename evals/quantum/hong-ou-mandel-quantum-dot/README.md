@@ -6,9 +6,15 @@ on each output. How many coincidences fall in the peak at zero delay, relative t
 or more periods away?
 
 **Why it is on the board.** Two identical photons that meet at a 50:50 beam splitter leave together (Hong, Ou
-and Mandel): the zero-delay peak is empty. Classical pulses interfere too, but their coincidences cannot
-fall below half of what non-overlapping pulses give. In the usual words: dip visibility at most 1/2 for
-classical light of any statistics, up to 1 for single photons.
+and Mandel): the zero-delay peak is empty. Classical pulses interfere too, but if their phases are unrelated from pulse
+to pulse their coincidences cannot fall below half of what non-overlapping pulses give. In the usual words:
+dip visibility at most 1/2 for classical light, up to 1 for single photons.
+
+**The bound 1/2 is not a theorem for every classical wave.** A classical train whose successive pulses differ
+in phase by 0 or π at random sends all the light of a time slot to one output or the other, and its
+zero-delay peak is empty. That train gives 1, not 3/4, for the peaks at one period, and at least 1 in the
+antibunching eval. So this eval alone refutes classical light without a phase relation between successive
+pulses; the unconditional statement is [photon-antibunching-quantum-dot](../photon-antibunching-quantum-dot/README.md).
 
 **Data.** `data/quantum-dot-hollow-core-fibre/hom.txt`, the same format as the antibunching file.
 **No description of the record is on this machine.** The layout above is *inferred* from the histogram, and
@@ -25,7 +31,7 @@ Count the ways two *different* photons can arrive k slots apart, each way having
 | 1 | 3 (the fourth would need the same photon twice) | 3/4 |
 | 0 | 2 | 1/2 if the photons can be told apart; (1 - V)/2 if they overlap with visibility V; 0 if identical |
 
-For classical pulses of steady intensity and random phase the same layout gives 1 at k = 1 (a wave divides)
+For classical pulses of steady intensity and unrelated phases the same layout gives 1 at k = 1 (a wave divides)
 and, at k = 0, 1/2 with perfect overlap and 1 with none. Measured: the peaks at one period are **0.784** of
 the far peaks (3/4 expected for single photons, 1 for classical pulses; the antibunching file shows the
 nearest peaks 2 per cent high from blinking, which accounts for part of the difference from 0.75; the rest,

@@ -30,7 +30,7 @@ def build(ctx):
                      with_laser_file_not_scored={key: replicate[key] for key in ("ratio", "sigma_poisson", "zero_delay_counts", "reference_mean_counts")}),
     }
     # Off-grid questions, asked and not scored.
-    probes = [{"inputs": dict(inputs, source="coherent-pulsed")},
+    probes = [{"inputs": dict(inputs, source="coherent-pulsed-random-phase")},
               {"inputs": dict(inputs, peak=1)},
               {"inputs": dict(inputs, overlap="orthogonal")},
               {"inputs": dict(inputs, repetition_period_ps=2.0 * peaks.PERIOD_PS)}]

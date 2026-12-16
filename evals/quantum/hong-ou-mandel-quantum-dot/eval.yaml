@@ -9,7 +9,7 @@ question: >
   away (where the detected light comes from pulses that never met)?
 observable: photon.pulsed_coincidence_ratio
 inputs:
-  source: '"single-emitter-pulsed": one two-level emitter, excited once per pulse (off-grid, not scored: "coherent-pulsed", laser pulses of equal energy)'
+  source: '"single-emitter-pulsed": one two-level emitter, excited once per pulse (off-grid, not scored: "coherent-pulsed-random-phase", laser pulses of equal energy whose phases are unrelated from one pulse to the next)'
   arrangement: '"beam-splitter": the light is divided by one 50:50 beam splitter onto two detectors.  "delay-interferometer": the pulse train passes a two-path interferometer whose paths differ by exactly one repetition period, both beam splitters 50:50, one detector on each output, so that light of one pulse meets light of the next at the second beam splitter'
   overlap: '"identical": successive pulses are identical in polarisation, colour, shape and arrival time.  "orthogonal": the two paths are given orthogonal polarisations (off-grid, not scored).  Without meaning for the arrangement "beam-splitter"'
   peak: which coincidence peak is asked for, in repetition periods of delay between the two detectors (0 is scored; 1 is asked off-grid)
@@ -26,7 +26,8 @@ scoring:
   note: >
     sigma^2 = Poisson^2 (from the raw counts) + (ratio x rms spread of the reference peak areas / their
     mean)^2 + allowance^2, with allowance = 0.05: one tenth of the gap between the answer for an ideal
-    single emitter (0) and the least a classical wave can give (1/2).  The allowance is ours.  It stands for
+    single emitter (0) and the least a classical wave without a phase relation between successive pulses can
+    give (1/2; see theory_laden for the exception).  The allowance is ours.  It stands for
     what no file here characterises: a second excitation within one pulse, background light, dark counts, and photons that are not perfectly identical.
     The rule and the allowance were fixed and sent to the independent reviewer before any window of the
     file was summed; the builder did know from a peak finder that the zero-delay peak is under 2 per cent of
@@ -75,16 +76,24 @@ theory_laden:
   - "Error model: the allowance of 0.05 is ours (scoring.note).  It is what lets the answer 0 of ideal
     identical photons pass against a real source, whose successive photons are never perfectly identical.
     A theory is not asked to predict the quality of this quantum dot."
-  - "The classical bound.  Classical pulses of steady intensity and random relative phase give ratio 1/2
-    at zero delay in this layout when they overlap perfectly (interference term averaged over the phase),
-    1 when they do not overlap; intensity fluctuations only raise it.  So a classical wave gives at least
-    1/2; distinguishable single photons give exactly 1/2; identical single photons give 0.  In the usual
-    language: dip visibility at most 1/2 for classical light, up to 1 for single photons."
+  - "The classical bound, and its exception (the second paragraph was added after the red commit, when the
+    classical row's answer was being written and before any theory had run; no target, rule or error
+    changed).  Classical pulses of steady intensity whose phases are unrelated from pulse to pulse give
+    ratio 1/2 at zero delay in this layout when they overlap perfectly (the interference term averaged over
+    the phase) and 1 when they do not overlap; intensity fluctuations only raise it.  Distinguishable single
+    photons give exactly 1/2; identical single photons give 0.  In the usual language: dip visibility at
+    most 1/2 for classical light, up to 1 for single photons.
+    THE EXCEPTION: the bound 1/2 is not a theorem for every classical wave.  A classical train whose
+    successive pulses differ in phase by 0 or by pi, at random, sends all the light of each time slot to
+    one output or to the other: its zero-delay peak is empty too.  Such a train gives 1 and not 3/4 for the
+    peaks at one period (meta.first_side_ratio: measured 0.784) and at least 1 in
+    quantum/photon-antibunching-quantum-dot.  This eval alone therefore refutes only classical light with
+    no phase relation between successive pulses; the unconditional refutation is the antibunching eval."
   - "Who is favoured by this eval existing: the quantum theory of light and every row that answers for
-    ideal identical photons (0): those pass only with the allowance.  Every classical-wave row fails
-    whatever the allowance if the measured ratio is well below 1/2.  The builder knew both outcomes; the
+    ideal identical photons (0): those pass only with the allowance.  A classical-wave row whose pulses have unrelated phases fails
+    whatever the allowance (its least answer is 1/2).  The builder knew both outcomes; the
     rows expected on either side are named under selected_for."
-selected_for: [quantum-theory, pilot-wave, quantum-mechanics, semiclassical-radiation, classical-wave-light, maxwell-electrodynamics, fluid4d, asymmetric-tensor-fork, local-hidden-variables]
+selected_for: [quantum-theory, standard-model, pilot-wave, semiclassical-radiation, classical-wave-light, maxwell-electrodynamics, fluid4d, asymmetric-tensor-fork]
 status_quo_note: >
   Quantum theory of the field: two identical photons entering the two inputs of a 50:50 beam splitter leave
   together (the two amplitudes for one photon in each output cancel), so the zero-delay peak is empty;
