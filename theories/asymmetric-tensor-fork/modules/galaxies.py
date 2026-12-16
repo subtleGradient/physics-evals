@@ -31,13 +31,19 @@ What this fork changes, and nothing else in this sector:
      of the text's second, cylindrical index with its shear ring at R_max = v / H0.  The thin-lens
      projection of a spherical lens is the SDK's (sdk/python/pe_lensing.py, theory-neutral).
 
-Calibration data are not used (nothing is fitted per galaxy), as in the original.
+  4. Where an eval offers the inner half of a rotation curve as calibration data
+     (galaxies/sparc-outer-from-inner), one number per galaxy is fitted to it: a common scale of the
+     stellar mass-to-light ratios, with the population-synthesis scatter (0.1 dex, a measured width
+     declared in the manifest) as a prior.  This is the procedure of theories/mond/modules/galaxies.py,
+     rewritten here; the harness counts the fit (reported as fitted = 1).  Without calibration data
+     nothing is fitted, as in the original.
 """
 import math
 
 import numpy as np
 from pe_lensing import lensing_ratio
 from pe_theory import observable
+from scipy.optimize import minimize_scalar
 
 
 def yield_acceleration(ctx, redshift=0.0):
@@ -56,22 +62,38 @@ def kpc_m(ctx):
     return 1e3 * ctx.constants["pc"]
 
 
-def newtonian_speed_squared(inputs):
-    """V^2 of the visible matter, (km/s)^2, at the adopted mass-to-light ratios (as in the original)."""
+def newtonian_speed_squared(inputs, stellar_scale=1.0):
+    """V^2 of the visible matter, (km/s)^2, at the adopted mass-to-light ratios (as in the original),
+    the stellar part scaled by stellar_scale (1 unless calibration data are offered)."""
     gas, disk, bulge = (np.asarray(inputs[key], dtype=float) for key in ("v_gas_kms", "v_disk_kms", "v_bulge_kms"))
-    return gas * np.abs(gas) + inputs["upsilon_disk"] * disk * np.abs(disk) + inputs["upsilon_bulge"] * bulge * np.abs(bulge)
+    stars = inputs["upsilon_disk"] * disk * np.abs(disk) + inputs["upsilon_bulge"] * bulge * np.abs(bulge)
+    return gas * np.abs(gas) + stellar_scale * stars
 
 
-def speed(inputs, ctx):
+def speed(inputs, ctx, stellar_scale=1.0):
     """Circular speed, km/s, from the pull g = nu(g_N / a0) g_N at each radius."""
     radius = np.asarray(inputs["radius_kpc"], dtype=float) * kpc_m(ctx)
-    squared = np.maximum(newtonian_speed_squared(inputs), 1.0) * 1e6          # (m/s)^2; token 1 km/s where the net pull is outward
+    squared = np.maximum(newtonian_speed_squared(inputs, stellar_scale), 1.0) * 1e6     # (m/s)^2; token 1 km/s where the net pull is outward
     return np.sqrt(nu(squared / radius / yield_acceleration(ctx)) * squared) / 1e3
 
 
 @observable("galaxy.rotation_curve")
 def rotation_curve(inputs, ctx):
-    return {"v_circ_kms": speed(inputs, ctx)}
+    if not ctx.calibration:
+        return {"v_circ_kms": speed(inputs, ctx)}
+    # Calibration data offered: one number per galaxy, the common scale of the stellar mass-to-light
+    # ratios, with the population-synthesis scatter as a prior (point 4 of the module docstring).
+    calibration = ctx.calibration
+    target = np.asarray(calibration["targets"]["v_circ_kms"], dtype=float)
+    sigma = np.asarray(calibration["sigma"]["v_circ_kms"], dtype=float)
+    width = ctx.parameters["upsilon_scatter_dex"]
+
+    def cost(log_scale):
+        model = speed(calibration["inputs"], ctx, 10.0 ** log_scale)
+        return float(np.sum(((model - target) / sigma) ** 2) + (log_scale / width) ** 2)
+
+    best = minimize_scalar(cost, bounds=(-5.0 * width, 5.0 * width), method="bounded", options={"xatol": 1e-6})
+    return {"v_circ_kms": speed(inputs, ctx, 10.0 ** best.x)}, {"fitted": 1}
 
 
 @observable("galaxy.radial_acceleration")

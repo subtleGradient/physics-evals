@@ -12,8 +12,9 @@ model is about:
 - the yield acceleration a₀ = c²/(2π R_h0) tied to the Hubble radius, with the author's R_h0 = 4200.4 Mpc;
 - the refractive-index picture of lensing: light is bent by the gradient of an index set by the potential.
 
-Nothing is fitted in this fork.  One functional form was *selected* on a dev split and is charged
-(2 bits).  Two cells borrow code from the status quo and are flagged on the board.  Three packs are
+No parameter of this fork is fitted to data (the one run-time fit, a mass-to-light scale per galaxy
+where an eval offers its inner rotation curve, is counted by the harness).  One functional form was
+*selected* on a dev split and is charged (2 bits).  Two cells borrow code from the status quo and are flagged on the board.  Three packs are
 declared out of scope.  The author's own cells are not touched: the original stays on the board as
 it was extracted; this directory is the fork's and only the fork's.
 
@@ -31,7 +32,7 @@ the median over galaxies of χ²/n, the statistic of the rotation-curve evals (P
 |---|---|---|---|---|---|
 | galaxies/sparc-rotation-curves | Newtonian inside r_t = √(GM_bar/a₀), flat v⁴ = a₀GM_bar outside, switch abrupt, one r_t per galaxy from the total mass. **FAIL**, median 7.5, χ²/dof 18.7 | g⁴ = g_N²(g² + a₀²) at each radius, i.e. g = ν(g_N/a₀) g_N with ν(y) = √((1 + √(1 + 4/y²))/2). **PASS** (marginal: median 1.85 in [1.76, 2.12]; holdout TENSION), χ²/dof 5.06 | the abrupt switch between the text's two zones replaced by one smooth relation whose two limits are exactly those zones; applied point by point | a₀ is the model's own c²/(2πR_h0) (1.10e-10 m/s²); the text calls the matching of the zones a constitutive model whose derivation is open (Preprint L1717) and prints no interpolating function, so one is supplied, with no new number | 2 bits charged: the form was selected among four parameter-free candidates on the dev split ([derivations/choose_interpolation.out](derivations/choose_interpolation.out)); the quadrature form had the lowest median but leaves a constant pull a₀/2 in the solar system, which would fail the planetary null test the original passes |
 | galaxies/sparc-rar-binned (not counted) | g_N above a₀, √(a₀g_N) below. **FAIL**, χ²/dof 10.5 | the same ν. **FAIL**, χ²/dof 4.18 (the band edge for TENSION is 4) | as above | as above | none beyond the 2 bits.  The exponential ν of McGaugh et al., which was fitted to this binned relation by its authors, would pass it (mond: 0.69) but was not the dev-split choice and is not adopted |
-| galaxies/sparc-outer-from-inner (not counted) | **FAIL**, χ²/dof 30 | **FAIL**, χ²/dof 20 | as above; calibration data still ignored (fitted 0) | as above | none; a per-galaxy mass-to-light fit (as mond does) would help and was not added |
+| galaxies/sparc-outer-from-inner (not counted) | calibration data ignored. **FAIL**, χ²/dof 30 | the same ν, with one stellar mass-to-light scale per galaxy fitted to the inner half the eval offers (0.1 dex prior). **PASS** (marginal: median 1.96 in [1.68, 2.44]; holdout TENSION), χ²/dof 8.1 | as above, plus the one-number fit the eval invites and measures (fitted = 1) | the fit is to the eval's calibration data, which every theory may use; nothing of the model changes | one declared measured width (0.1 dex, Lelli et al. 2016); the procedure is mond's, rewritten |
 | galaxies/sparc-btfr (not counted) | v⁴ = a₀(z) G M_bar. **PASS** (marginal), χ²/dof 1.93 | the same ν at the outermost measured radius. **PASS**, χ²/dof 1.26 | the plateau value replaced by the law at the finite radius where the speed is measured | far outside an isolated mass the law tends to the text's v⁴ = a₀GM_bar | none |
 | galaxies/kids-lensing-rar | isotropic index of the baryons plus a cylindrical index with a shear ring at R_max = v/H₀, discs randomly oriented. **TENSION**, χ²/dof 2.07 (3.4σ) | light bent by the gradient of n = 1 + 2|Φ|/c² with ∇Φ = −g of the same law; thin-lens projection of a point mass. **PASS**, χ²/dof 1.35 (1.7σ) | the second, cylindrical index dropped; the one index is that of the potential that moves matter | keeps the text's picture (deflection = ∫∇⊥n dl) and its own isotropic index n_iso = 1 + 2GM/(rc²) in the Newtonian zone; only the dark-matter stand-in n_cyl, whose ring diverges, goes | none; the projection is the SDK's theory-neutral `pe_lensing.lensing_ratio` |
 | galaxies/slacs-light-vs-matter | ratio 1. **PASS** | unchanged. **PASS** | – | – | – |
@@ -54,8 +55,8 @@ the median over galaxies of χ²/n, the statistic of the rotation-curve evals (P
 
 - The **rotation-curve pass is marginal** exactly as mond's is (median 1.85 against an edge of 2, holdout
   TENSION): the smooth law with a₀ = c²/(2πR_h0) is as good as, and no better than, Milgrom's law with a
-  fitted a₀.  The binned RAR is still failed at the band edge, and the outer-from-inner test with nothing
-  fitted per galaxy.
+  fitted a₀.  The binned RAR is still failed at the band edge, and outer-from-inner passes only marginally
+  with a mass-to-light scale fitted per galaxy.
 - The **cosmology is borrowed**.  The CLE Preprint's optical distance is not a small correction away from a
   passing BAO model; it is the wrong shape in D_M/D_H by 7–17 per cent, and neither of his two distances, nor
   the R_h = ct universe they are built on, passes DESI.  His H₀ survives; his distance law does not.

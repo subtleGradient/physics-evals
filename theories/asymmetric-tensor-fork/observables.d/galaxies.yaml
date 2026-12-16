@@ -3,6 +3,14 @@
 # point by point; lensing uses the refractive index of the potential of that same pull.  a0 is the
 # model's own c^2 / (2 pi R_h0 (1 + z)) (R_h0_mpc in _shared.yaml); nothing is fitted per galaxy.
 constants: [c, pc, GM_sun]
+parameters:
+  - name: upsilon_scatter_dex
+    value: 0.1
+    status: measured
+    source: "Lelli, McGaugh & Schombert 2016 (arXiv:1606.09251), Sect. 5.3.2: scatter of the 3.6 micron stellar mass-to-light ratio"
+    note: >
+      Width of the prior on the per-galaxy stellar mass-to-light scale, used only where an eval offers
+      calibration data (galaxies/sparc-outer-from-inner); the same number theories/mond declares.
 charges:
   - bits: 2
     reason: >
@@ -18,8 +26,9 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
     note: >
       The text calls the matching of the two zones a constitutive model whose derivation is open (Preprint
-      L1717) and prints no interpolating function; the fork supplies one with no new number.  Calibration data
-      are ignored (fitted 0), as in the original.
+      L1717) and prints no interpolating function; the fork supplies one with no new number.  Where an eval
+      offers calibration data, one stellar mass-to-light scale per galaxy is fitted to it (reported as
+      fitted = 1, the procedure of theories/mond); otherwise nothing is fitted, as in the original.
   galaxy.radial_acceleration:
     status: postulated
     module: modules/galaxies.py
