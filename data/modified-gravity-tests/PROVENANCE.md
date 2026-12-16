@@ -17,3 +17,7 @@ scans; no OCR was involved.
 | theory_coefficients.yaml | the source papers of seven theory rows (ADD, Randall–Sundrum, de Rham's review, Moffat, Skordis–Złośnik, Sakstein–Jain, Gümrükçüoğlu et al.) and Table 4 of Banik et al. | the manifests of those rows quote these numbers; `theories/mond/derivations/check_external_field.py` reads the table. No eval target comes from this file. |
 
 What was typed by the same context that wrote the evals; an independent reviewer re-reads it.
+
+`python3 -m unittest discover -s data/modified-gravity-tests -p "test_*.py"` runs the typed-number check, the
+comparison of `theories/mond/modules/external_field.py` with the published tables, the targets of the five evals
+against what their READMEs state, and the rankings the evals exist to produce (12 tests, about half a minute).
