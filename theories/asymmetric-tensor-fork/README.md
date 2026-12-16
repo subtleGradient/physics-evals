@@ -116,9 +116,9 @@ in the extraction (they are [`asymmetric-tensor-tables`](../asymmetric-tensor-ta
 | dynamics/preferred-frame-gravity | — | PASS 100% | borrowed (F2) | borrows:status-quo | status-quo; needs the extra postulate that u_μ does not enter |
 | dynamics/solar-system-extra-acceleration | PASS 100% | PASS 100% | changed F1 |  | exponentially small excess instead of an abrupt zero |
 | galaxies/kids-lensing-rar | TENSION 79% m (3.4σ) | PASS 90% m | changed F1, F3 |  | own projection of the apparent mass |
-| galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | FAIL 78% m (4.0σ) | kept |  | v⁴ = a0(z) G M as printed, a0 at the lens redshift 0.2; same answer as the original (FAIL 78%); mond: PASS 91% |
-| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | FAIL 78% (4.4σ) | kept |  | same formula; same answer as the original (FAIL 78%); mond: TENSION 87% |
-| galaxies/lensing-rar-deprojected (not counted) | (new eval) | PASS 100% | out of scope |  |  |
+| galaxies/lensing-btfr (not counted) | FAIL 78% (4.0σ) | FAIL 78% m (4.0σ) | kept |  | v⁴ = a0(z) G M as printed, a0/(1+z) at the lens redshift 0.2; same answer as the original; mond 1.75 PASS; with the systematic as one common offset the fork reads 1.98 PASS |
+| galaxies/lensing-circular-velocity (not counted) | FAIL 78% (4.4σ) | FAIL 78% (4.4σ) | kept |  | same formula, same answer as the original; mond 2.40 TENSION; with one common offset the fork reads 2.34 TENSION |
+| galaxies/lensing-rar-deprojected (not counted) | (new eval) | PASS 100% | changed F1 |  | shape of the law out to 1 Mpc with a profiled common mode: χ²/dof 0.57 (mond 0.57) |
 | galaxies/slacs-light-vs-matter | PASS 100% | PASS 100% | kept |  | isotropic index |
 | galaxies/sparc-btfr (not counted) | PASS 90% m | PASS 90% m | kept |  | v⁴ = a0 G M as printed (not counted) |
 | galaxies/sparc-outer-from-inner (not counted) | FAIL 66% (2e2σ) | TENSION 75% (97.4σ) | changed F1 | in-sample | nothing fitted per galaxy; in-sample for the form of the law |
@@ -178,8 +178,7 @@ One number fitted to supernovae by the author, K = R_h0 = 4200.4 Mpc, fixes a0 =
 With F1 that number, and nothing fitted to any galaxy, gives the SPARC rotation curves, the radial acceleration
 relation and the Tully–Fisher relation at the level at which `mond` gives them with an a0 fitted to the
 galaxies (1.1 × 10⁻¹⁰). On weak lensing, where the lenses are at redshift 0.2 and the model's a0 is lower by
-1/(1+z), it does worse than `mond`: a marginal PASS on one reduction of the KiDS-1000 lenses and a FAIL on
-another (see below). That link between the cosmological and the galactic scale is
+1/(1+z), the shape holds and the zero point is worse than `mond`'s in every reduction (see below). That link between the cosmological and the galactic scale is
 the model's strongest card and the fork keeps it whole. Two caveats, both declared: the factor 1/(2π) is
 asserted, and the coincidence a0 ≈ cH0/2π has been known since Milgrom (1983), so it is a postulate informed
 by data (3 bits); and the shape of the law between the two limits was fitted to these galaxies by others (10
@@ -199,12 +198,16 @@ bits, in-sample). With F1 the fork's galaxy cells are `mond`'s cells and are dra
 - **F1 is algebraic.** It is a law for g given g_N, like MOND's; the fork gives no field equation from which
   it follows and no account of how it sits inside F2. The epoch dependence a0(z) = a0/(1+z) is kept and is not
   tested by any eval here.
-- **Weak lensing, same KiDS-1000 lenses**: PASS (marginal) on Brouwer et al.'s reduction (counted,
-  `galaxies/kids-lensing-rar`), FAIL on Mistele et al.'s (`galaxies/lensing-btfr`, χ²/dof 4.4, and
-  `galaxies/lensing-circular-velocity`, 5.0; not counted: one survey, one count). `mond` with its fitted a0 is
-  PASS and TENSION there. The difference is the zero point, that is a0 and the 1/(1+z) at the lenses' redshift.
-  These two evals are the only test the fork's galaxy law has had on data it was not shaped on, and it did not
-  pass. Nothing was retuned.
+- **Weak lensing out of sample** (three reductions of the KiDS-1000 lenses by Mistele et al., none counted: the
+  counted `galaxies/kids-lensing-rar` is Brouwer et al.'s reduction of the same lenses, a marginal PASS). The
+  shape of the law holds to 1 Mpc; the zero point is low by 15% in speed (`mond`: 9–10%), which is 2.8 to 2.9
+  times the stellar-mass systematic the authors quote. It reads PASS on the reduction with a profiled common
+  mode (`galaxies/lensing-rar-deprojected`: χ²/dof 0.57, `mond` 0.57), and FAIL on the two Tully–Fisher evals as
+  scored, with the systematic per stack (`lensing-btfr` 4.41, `mond` 1.75; `lensing-circular-velocity` 4.97,
+  `mond` 2.40); PASS and TENSION if the systematic is treated as one common offset (1.98 and 2.34; `mond` 1.06
+  and 1.60; [review/lensing_btfr_common_mode.py](../../review/lensing_btfr_common_mode.py)). The tie of a0 to the
+  Hubble radius, with the 1/(1+z) at the lenses' redshift, makes the zero point worse than `mond`'s fitted a0 in
+  every reduction. Nothing was retuned.
 - **Rotation curves** pass only marginally and in-sample: median galaxy χ²/n 1.87 with a bootstrap interval
   [1.69, 2.17] that straddles the edge of 2, and TENSION on the holdout. Outer-from-inner is in TENSION.
 - **The atom** is Bohr's with reduced mass: every atomic cell FAILS the strict verdict; fine structure and the
