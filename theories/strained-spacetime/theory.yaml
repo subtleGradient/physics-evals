@@ -15,10 +15,11 @@ summary: >
   must be read with that number.  (1) The authors' own printed values (a0 = 1.97, psi = 10.1, from 307
   supernovae in 2009) fail the same evals by a chi2 of 7e7, almost all of it the CMB acoustic scale.
   (2) The gain comes from the early, radiation-like part of the elastic energy, 16% of the photon and
-  neutrino density, which raises H0 as extra neutrino species would (about 1.2 of them).  The board has
-  no eval of the CMB damping tail or of primordial helium; Planck 2018 quotes N_eff = 2.99 +- 0.17
-  (arXiv:1807.06209 p.1), which would exclude this fit.  So the cosmology cells are in-sample fits that
-  pass a background-only test, not evidence for an elastic space-time.  Solar-system statics and the
+  neutrino density, which raises H0 as extra neutrino species would (about 1.2 of them).  The eval
+  cosmology/planck2018-radiation-density was added to check exactly that, after the fit: the row answers
+  4.23 against Planck's N_eff = 2.99 +- 0.17 and FAILS at 7.3 sigma, out of sample.  So the cosmology
+  cells are in-sample fits that pass background-only tests, the one cell that looks at the early radiation
+  fails, and nothing here is evidence for an elastic space-time.  Solar-system statics and the
   kinematics of matter are general relativity's by the authors' statement (p.21; minimal coupling, p.15):
   borrowed.  Gravitational waves are not worked out: out of scope.
 command: [python3, main.py]
@@ -108,7 +109,7 @@ claims:
     - name: a flat unstrained reference manifold, and a cosmic defect from which the Robertson-Walker strain originates
       share_of_energy_budget: null
   untested_predictions:
-    - "Before 1 + z = a0 the elastic energy scales as radiation (p.15).  At the fitted a0 it adds 16% to the photon and neutrino density, like 1.2 extra neutrino species.  Decided by the CMB damping tail and primordial helium: Planck 2018 quotes N_eff = 2.99 +- 0.17 (arXiv:1807.06209 p.1), which would exclude the fitted value; no eval on the board tests it."
+    - "Before 1 + z = a0 the elastic energy scales as radiation (p.15).  At the fitted a0 it adds 16% to the photon and neutrino density, like 1.2 extra neutrino species.  Tested by cosmology/planck2018-radiation-density (Planck 2018 N_eff = 2.99 +- 0.17, arXiv:1807.06209 p.1): FAIL at 7.3 sigma.  A measurement that does not assume neutrino-like radiation (primordial helium and deuterium, which feel only the expansion rate) would decide it cleanly."
     - "The elastic energy density passes through zero at 1 + z = a0 (z = 14.4 at the fitted value) and its equation of state runs from 1/3 to -1 (p.15).  Decided by the expansion rate between z = 5 and 20 (21 cm intensity mapping)."
     - "The elastic term is quadratic in the strain of the metric, so gravitational waves should disperse as if the graviton had a mass of order sqrt(B) (our reading; the paper does not compute it).  Decided by the phase of binary-merger signals; the mass scale, about 1e-33 eV, is ten orders below LIGO's bound."
 references:

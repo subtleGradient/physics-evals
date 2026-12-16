@@ -28,4 +28,12 @@ named under `selected_for`: its failure was computed before the eval was written
 
 **Selftest.**  `./pe selftest -e cosmology/planck2018-radiation-density` green when committed.
 
-**Results.**  Filled in after the red commit.
+**Results (run of 2026-12-15 PST).**
+
+| row | answer | verdict |
+|---|---|---|
+| status-quo | 3.046 (a postulated parameter, the Standard-Model value as the Planck paper states it) | PASS, 0.3 sigma |
+| strained-spacetime | 4.23 (3.046 + 1.18 from the early elastic energy at its fitted a0 = 15.4) | FAIL, 7.3 sigma, out of sample |
+
+Other rows with their own expansion history (chaplygin-gas, w0wa-cdm, the rows that borrow Lambda-CDM)
+are not answered by their owners yet; those with no early component beyond N_eff would answer 3.046.

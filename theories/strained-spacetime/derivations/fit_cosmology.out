@@ -50,6 +50,7 @@ chi2 of every cosmology eval at the declared values:
   cosmology/pantheonplus                 chi2 =   1404.84  dof =  1589   out of sample (uncounted)
   cosmology/pantheonplus-nodes           chi2 =     28.88  dof =    19   fitted on this
   cosmology/planck2018-acoustic-scale    chi2 =      0.01  dof =     1   fitted on this
+  cosmology/planck2018-radiation-density chi2 =     52.84  dof =     1   out of sample (uncounted)
   cosmology/sdss-eboss-bao               chi2 =     10.44  dof =    12   out of sample (uncounted)
   cosmology/shoes-distance-ladder        chi2 =      2.45  dof =     4   fitted on this
   cosmology/union3-nodes                 chi2 =     27.53  dof =    21   out of sample (uncounted)

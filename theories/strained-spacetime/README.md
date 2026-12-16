@@ -37,14 +37,14 @@ Lambda-CDM.
   the gain is the distance ladder (chi2 2.5 instead of 25): the early radiation-like elastic energy
   shrinks the sound horizon and lets H0 rise to 73.  This is the familiar "extra radiation raises
   H0" degeneracy of a background-only test.
-- **What the board does not test and would decide it:** the damping tail of the CMB and primordial
-  helium.  The fitted early elastic energy is 0.158 of the photon-plus-neutrino density, equivalent
-  to about 1.2 extra neutrino species (0.158 x (1 + 0.227 N_eff)/0.227; the factor 0.227 is the
-  standard neutrino-to-photon ratio per species, from memory).  Planck 2018 quotes N_eff = 2.99 +-
-  0.17 (arXiv:1807.06209, p.1).  On that number the fitted row would fail by about seven sigma.
-  That comparison is not an eval here, and a stiff elastic energy need not act on the damping tail
-  exactly as neutrinos do, so the row's cells stand as the harness scores them, with this paragraph
-  as the warning.
+- **The cell that checks the gain.**  The fitted early elastic energy is 0.158 of the
+  photon-plus-neutrino density, equivalent to 1.18 extra neutrino species.  The eval
+  `cosmology/planck2018-radiation-density` was written after the fit to test that (Planck 2018,
+  N_eff = 2.99 +- 0.17, arXiv:1807.06209 p.1).  The row answers 4.23 and **FAILS at 7.3 sigma**, out of
+  sample.  Caveat stated in the eval: Planck's number assumes neutrino-like radiation, and the
+  elastic energy is smooth, so the comparison is of the effect on the early expansion rate; that
+  effect is the larger part of the constraint.  Primordial helium and deuterium, which feel only
+  the expansion rate, would decide it cleanly; there is no such eval.
 - Every cosmology cell is flagged in-sample: the three numbers are fitted to those evals.
 
 ## What is honest to claim
@@ -52,7 +52,8 @@ Lambda-CDM.
 That an elastic term of this form can be fitted to the background expansion as well as a
 cosmological constant, and better if the distance ladder is included.  Not that the data favour an
 elastic space-time: the same improvement is available to any model with early dark radiation, and
-the measurement that constrains such radiation is missing from the board.
+the one cell that constrains such radiation fails.  On the board's evidence the refitted theory is
+in trouble too, for a different reason than the published one.
 
 ## Lorentz invariance, gravitational waves, entanglement
 
