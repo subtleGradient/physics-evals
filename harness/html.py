@@ -54,7 +54,17 @@ def _kind(row):
 
 
 def _told(row):
-    return (_num(row.get("knob_bits")) or 0.0) + (_num(row.get("runtime_fit_bits")) or 0.0)
+    """The cost of a row: the description length of everything it runs, in kbit (harness/complexity.py), plus ten bits
+    per number fitted at run time.  Boards older than that measure fall back on the bits of numbers told."""
+    described = _num((row.get("complexity") or {}).get("description_bits"))
+    fitted = _num(row.get("runtime_fit_bits")) or 0.0
+    if described is None:
+        return (_num(row.get("knob_bits")) or 0.0) + fitted
+    return (described + fitted) / 1000.0
+
+
+def _imported(row):
+    return _num((row.get("complexity") or {}).get("imported_share"))
 
 
 def _breadth(row):
@@ -195,7 +205,7 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         return top + 12 + (plot_h - 24) * (1.0 - score / top_value)
 
     out = [f'<svg class="pareto" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
-           f'aria-label="Pareto frontier: {_esc(axis)} against bits told" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">',
+           f'aria-label="Pareto frontier: {_esc(axis)} against description length" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">',
            f'<rect x="{left}" y="{top}" width="{plot_w}" height="{plot_h}" fill="#fcfcfb" stroke="#999"/>']
     for tick in range(0, int(top_value / step + 1e-9) + 1):
         y = sy(tick * step)
@@ -203,11 +213,11 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
                    f'<text x="{left - 7}" y="{y + 4:.1f}" font-size="12" text-anchor="end" fill="#333">{tick * step:g}{unit}</text>')
     for decade in range(decades + 1):
         x = sx(10 ** decade)
-        label = "none" if decade == 0 else f"{10 ** decade:,}"
+        label = f"{10 ** decade:,}"
         out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{top}" y2="{top + plot_h}" stroke="#e4e4e0"/>'
                    f'<text x="{x:.1f}" y="{top + plot_h + 17}" font-size="12" text-anchor="middle" fill="#333">{label}</text>')
-    out.append(f'<text x="{left + plot_w / 2}" y="{height - 8}" font-size="13" text-anchor="middle" fill="#111">bits the theory had to be told '
-               '(source numbers, parameters, run-time fits; log scale)</text>')
+    out.append(f'<text x="{left + plot_w / 2}" y="{height - 8}" font-size="13" text-anchor="middle" fill="#111">description length in kbit: everything the row runs, borrowed code included '
+               '(log scale)</text>')
     out.append(f'<text transform="translate(16 {top + plot_h / 2}) rotate(-90)" font-size="13" text-anchor="middle" fill="#111">'
                f'{_esc(axis)}</text>')
     out.append(f'<text x="{left + 10}" y="{top + 16}" font-size="12" fill="#2b6a3a" font-style="italic">↖ reproduces much, told little</text>')
@@ -314,7 +324,7 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
         colour = KIND_COLOUR[kind]
         total, distinct = scores(row, reference, metric)
         versus = row.get("versus_reference") or {}
-        title = f"{name} ({row.get('kind')}): closeness over all packs {100 * _breadth(row):.1f}%, firm passes {row.get('counted_PASS', 0)} of {_counted(row)}, told {_bits(_told(row))} bits"
+        title = f"{name} ({row.get('kind')}): closeness over all packs {100 * _breadth(row):.1f}%, firm passes {row.get('counted_PASS', 0)} of {_counted(row)}, description {_bits(_told(row))} kbit"
         if distinct is not None and kind != "status-quo-part":
             title += (f"; with only the answers that differ from the status quo's: {distinct:.1f}%" if metric == "closeness"
                       else f"; of them {distinct:.0f} on answers that differ from the status quo's")
@@ -400,12 +410,18 @@ def summary_table(board, rows):
             f'<th data-sort="num" class="dif" title="the same, taken over {differ}">closeness<br>the row adds</th>',
             '<th data-sort="num" title="packs in which the theory answers at least one counted eval; the others are out of scope">packs<br>in scope</th>']
     head += [f'<th data-sort="num" class="pkh">{_esc(pack)} <a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a></th>' for pack in packs]
+    era_names = [era["name"] for era in board.get("eras", [])] + (["cross-sector"] if board.get("eras") else [])
+    era_what = {era["name"]: era.get("what", "") for era in board.get("eras", [])}
+    era_what["cross-sector"] = "evals that need two or more sectors of physics in one calculation: the only kind that can tell a unified theory from a union of sector theories"
+    head += [f'<th data-sort="num" class="erah" title="counted evals whose measurement dates from {_esc(era)}: {_esc(era_what.get(era, ""))}. Firm passes out of the evals of the era; out of scope counts against.">{_esc(era).replace("-", "–")}</th>'
+             for era in era_names]
     head += ['<th data-sort="num" title="counted evals passed firmly under the strict test. A marginal pass is not counted, and neither is a pass only within the theory&#39;s own stated ±">firm<br>passes</th>',
              f'<th data-sort="num" class="dif" title="firm passes among {differ}, on evals the status quo does not also pass firmly, not counting a pass that is borrowed, in-sample, restated, implied, approximate, selected (the eval was added knowing this theory&#39;s answer) or on a cell that carries the answer">own firm passes<br>the status quo lacks</th>',
              '<th data-sort="num" title="counted evals the theory answers; the rest are out of scope">answers</th>',
              '<th data-sort="num" title="answers identical to the status quo&#39;s, borrowed or re-derived: consistency, not a result of this theory">= status<br>quo</th>',
              '<th data-sort="num" title="where the answer differs from the status quo&#39;s: strict verdict better / the same / worse">differs: better<br>(unqualified)·same·worse</th>',
-             '<th data-sort="num" title="knob bits plus bits fitted at run time">bits<br>told</th>']
+             '<th data-sort="num" title="description length in kbit: the compressed size of everything the row runs (own source without comments or layout, every borrowed file in full, the physics helpers of the SDK it imports, parameters), plus ten bits per number fitted at run time">description<br>kbit</th>',
+             '<th data-sort="num" title="how much of the code the row runs is borrowed from other rows">imported</th>']
     body = []
     for row in rows:
         name, kind = row["theory"], _kind(row)
@@ -438,6 +454,17 @@ def summary_table(board, rows):
             return bool(mine) and all(cell.get("not_its_own") or cell.get("versus_reference") == "identical" for cell in mine)
 
         cells += [_pack_cell(pack, (row.get("packs") or {}).get(pack), all_borrowed(pack)) for pack in packs]
+        for era in era_names:
+            entry = (row.get("eras") or {}).get(era) or {}
+            total, passed, answered_here = int(entry.get("evals", 0) or 0), int(entry.get("PASS", 0) or 0), int(entry.get("answered", 0) or 0)
+            if total == 0:
+                cells.append('<td class="era" data-v="-1" title="no counted eval in this group yet">·</td>')
+            elif answered_here == 0:
+                cells.append(f'<td class="era pk o" data-v="0" title="{_esc(era)}: out of scope on all {total} evals">0/{total}</td>')
+            else:
+                background, colour = _heat(passed / total)
+                cells.append(f'<td class="era" data-v="{passed / total:.4f}" style="background:{background};color:{colour}" '
+                             f'title="{_esc(era)}: {passed} firm passes of {total} counted evals; answers {answered_here}">{passed}/{total}</td>')
         firm, answers = int(row.get("counted_PASS", 0) or 0), int(versus.get("answers", row.get("evals_answered", 0)) or 0)
         stated = int(versus.get("own_stated", 0) or 0)
         stated = f' title="not included: {stated} answer{"s" if stated != 1 else ""} that pass{"" if stated != 1 else "es"} only within the theory&#39;s own stated ±"' if stated else ""
@@ -451,9 +478,55 @@ def summary_table(board, rows):
             better, same, worse = (int(versus.get(key, 0) or 0) for key in ("better", "same", "worse"))
             unqualified = int(versus.get("better_unqualified", 0) or 0)
             cells.append(f'<td data-v="{better - worse}"><span class="bt">{better}</span><span class="of"> ({unqualified})</span> · {same} · <span class="ws">{worse}</span></td>')
-        cells.append(f'<td data-v="{_told(row):.1f}">{_bits(_told(row))}</td>')
+        parts = row.get("complexity") or {}
+        detail = (f"own {(_num(parts.get('own_bits')) or 0) / 1000:.1f} kbit, borrowed {(_num(parts.get('borrowed_bits')) or 0) / 1000:.1f}, "
+                  f"shared SDK physics {(_num(parts.get('sdk_bits')) or 0) / 1000:.1f}, parameters and charges {((_num(parts.get('parameter_bits')) or 0) + (_num(parts.get('charge_bits')) or 0)) / 1000:.2f}, "
+                  f"opaque files {(_num(parts.get('opaque_bits')) or 0) / 1000:.1f}; numbers told {_bits((_num(row.get('knob_bits')) or 0.0))} bits") if parts else ""
+        cells.append(f'<td data-v="{_told(row):.2f}" title="{_esc(detail)}">{_bits(_told(row))}</td>')
+        share = _imported(row)
+        cells.append('<td data-v="-1">–</td>' if share is None else f'<td data-v="{share:.3f}" class="{"imp" if share >= 0.5 else ""}">{100 * share:.0f}%</td>')
         body.append(f'<tr class="k-{kind}">' + "".join(cells) + "</tr>")
     return ('<table class="summary" id="summary"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>")
+
+
+def badges_list(board):
+    """The badges: playful superlatives, each a stated rule over the numbers (harness/ledger.py)."""
+    badges = board.get("badges") or []
+    if not badges:
+        return ""
+    items = "".join(f'<li><b>{_esc(badge["badge"].capitalize())}</b>: <code>{_esc(badge["theory"])}</code> <span class="of">({_esc(badge["why"])})</span></li>' for badge in badges)
+    return ('<h2>Badges</h2><p class="meta">Not to be taken seriously, but not made up either: each is a fixed rule applied to the numbers on this page '
+            '(the rules are in <code>harness/ledger.py</code>). Fixtures, superseded drafts, the parts of the status quo and engineering libraries cannot win one.</p>'
+            f'<ul class="badges">{items}</ul>')
+
+
+def claims_table(board, rows):
+    """What each theory says about things no eval here tests: declarations from its manifest, not scores."""
+    declared = [row for row in rows if (row.get("claims") or {}).get("declared")]
+    if not declared:
+        return ""
+
+    def word(value):
+        return "–" if value in (None, "") else _esc(str(value))
+
+    body = []
+    for row in declared:
+        claims = row["claims"]
+        unseen = claims.get("unseen") or []
+        share = claims.get("unseen_share")
+        listed = "; ".join(_esc(str(item.get("name"))) + (f" ({100 * item['share_of_energy_budget']:.0f}%)" if isinstance(item.get("share_of_energy_budget"), (int, float)) else "") for item in unseen) or "nothing"
+        total = "" if share is None else f'<b>{100 * share:.0f}%</b> of the energy budget: '
+        predictions = claims.get("untested_predictions") or []
+        more = f' <span class="of">(+{len(predictions) - 2} more in its manifest)</span>' if len(predictions) > 2 else ""
+        dims = "–" if claims.get("space") is None else f"{claims.get('space')}+{claims.get('time') if claims.get('time') is not None else 1}"
+        body.append(f'<tr><th><span class="dot" style="background:{KIND_COLOUR[_kind(row)]}"></span>{_esc(row["theory"])}</th>'
+                    f'<td>{word(claims.get("ftl"))}</td><td>{dims}</td><td>{word(claims.get("entanglement"))}</td>'
+                    f'<td>{total}{listed}</td><td>{"<br>".join(_esc(text) for text in predictions[:2]) or "–"}{more}</td></tr>')
+    return ('<h2>What each theory says about what has not been tested</h2>'
+            '<p class="meta">Declarations taken from each theory\'s manifest (its authors\' statements, or our reading where marked there), not scores. '
+            '“Unseen” is what the theory needs to exist that has not been observed directly, with its share of the energy budget of the universe where the theory gives one.</p>'
+            '<table class="claims"><thead><tr><th>theory</th><th>faster than light</th><th>dimensions<br>space+time</th><th>entanglement</th>'
+            '<th>what it posits unseen</th><th>predictions no eval here can test yet</th></tr></thead><tbody>' + "\n".join(body) + "</tbody></table>")
 
 
 def _cell(name, eval_id, cell):
@@ -580,6 +653,13 @@ table.summary .ws{color:#b2182b;font-weight:700}
 table.summary td.ref{color:#666;font-style:italic}
 table.summary td.all{font-weight:700;color:#1b7837}
 table.summary td.gone{display:none}
+table.summary td.imp{color:#8a4a00;font-weight:700}
+table.summary td.era{min-width:46px;font-size:11.5px}
+table.summary th.erah{background:#3b3054}
+table.claims{font-size:12.5px;margin-top:6px;max-width:1500px}
+table.claims th,table.claims td{padding:3px 7px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+table.claims thead th{background:#222;color:#fff;position:sticky;top:0}
+ul.badges{columns:2;max-width:1300px;padding-left:20px;font-size:13px}ul.badges li{margin:3px 0;break-inside:avoid}
 table.summary td.pk.bw{box-shadow:inset 0 0 0 100px #ffffffa6;color:#333 !important}
 table.summary td.pk b.eq{background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px;font-weight:700}
 table.summary tr.k-status-quo th.name{background:#ddd}
@@ -729,7 +809,7 @@ generated by <code>./pe report</code>; this file fetches nothing.</p>
 <li><b>Firm pass</b>: the measurement does not exclude the theory's answer under a strict χ² test (the answer is taken as exact), and still would not if the error bars were 10% smaller. Read this number first.</li>
 <li><b>Closeness</b>: how much of the measured precision an answer reproduces, from 0 to 100%: three right digits of six measured is about 50%, and an answer further off than a random draw from a wide range of plausible values scores below zero. It is generous to wrong answers.</li>
 <li><b>Out of scope</b>: the theory gives no answer. Drawn dark and hatched; scores zero, so a theory that covers one corner of physics is shown as covering one corner. Of the {len(real)} theories, {everywhere} answer{"s" if everywhere == 1 else ""} something in every pack.</li>
-<li><b>Bits told</b>: what a theory had to be told beyond the universal constants (G, c, ħ and the like are free for every row): 3.3 bits per digit of each number in its source and each declared parameter, ten bits per number it fits at run time. A row is charged only for what it uses.</li>
+<li><b>Description length</b>: the cost of a row, in thousands of bits: the compressed size of everything it runs. That is its own source (comments and layout removed), every file it borrows from another row in full, the shared physics helpers it imports, and its declared parameters. A row that incorporates another theory pays what that theory costs, so a union is never cheaper than its parts; <b>imported</b> is the borrowed share.</li>
 <li><b>Fixture</b>: not a theory, a calibration. <i>_noise</i> answers at random, <i>_oracle</i> is a lookup table of the answers, <i>_patchwork</i> staples published theories together with no idea behind them (<i>_halofit</i> and <i>_spline</i> are curve fits used by two galaxy evals).</li>
 <li><b>Kinds</b> (the colours): the status quo; its parts, each alone; published alternatives; historical theories; and <i>continuum</i>, theories that treat space or matter as a medium, which this repository was built to test. Rows marked <i>built here</i> were constructed in this repository.</li>
 </ul>
@@ -760,6 +840,9 @@ The two blue-grey columns count only the answers that <b>differ</b> from the sta
 <div class="legend"><span><span class="sw" style="background:{_heat(0.0)[0]};color:#fff">0%</span><span class="sw" style="background:{_heat(0.25)[0]}">25%</span><span class="sw" style="background:{_heat(0.5)[0]}">50%</span><span class="sw" style="background:{_heat(0.75)[0]}">75%</span><span class="sw" style="background:{_heat(1.0)[0]};color:#fff">100%</span>closeness</span>
 <span><span class="sw o">out of scope</span>answers nothing in the pack</span>{kind_legend}</div>
 {summary_table(board, rows)}
+
+{claims_table(board, rows)}
+{badges_list(board)}
 
 <h2>The full board: every eval against every theory</h2>
 <p>Colour is the <b>strict verdict</b>; the number is the closeness in percent. The header row and the eval names stay in place while you scroll.
