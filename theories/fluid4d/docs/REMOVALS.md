@@ -16,6 +16,7 @@ scored zero.
 | (not a removal) the quantum pack answered by the ledger; supernova time dilation and the Shapiro delay of GW170817 answered | 43,871 | 53.2 | 0.00 | 0.91 | 27 | 0 | 35 | 41.0% |
 | 4. the typed N = 55 ± 5 replaced by a computed bracket | 47,171 | 56.5 | 0.00 | 0.73 | 27 | 0 | 35 | 40.1% |
 | (not a removal) graviton mass, wide binaries and the short-range law answered; final run at 20:08 PST on a board whose counted set had changed (75 counted evals; two dynamics evals uncounted by reviewers) | 49,043 | 56.5 | 0.00 | 1.00 by the harness's later definition (0.69 in borrowed files) | 25 | 0 | 33 | 40.9% |
+| (not a removal) the count of e-folds taken from the exact solution; scoreboard of 20:14 PST | 51,979 | 56.5 | 0.00 | 1.00 (0.62 in borrowed files) | 25 | 0 | 33 | 40.9% |
 
 Note on the count of firm passes: between steps 1 and 2 a reviewer's commit (8de0ae3) made
 `electromagnetism/michelson-morley` shown, not counted. That eval was one of the 27; the model still
@@ -155,8 +156,9 @@ now an unexplained fact for this model, as it is for the status quo.
 Removed: the parameters `efolds: 55` and `efolds_spread: 5` (10 bits). Added: one measured input, the
 amplitude of the primordial scalar fluctuations, 10⁹A_s = 2.1 (Planck 2018 VI, Table 2, page 16, printed
 "2.100 ± 0.030"; 7 bits), one two-digit coefficient of the calculation (the 11 of the neutrino
-temperature, 7 bits), and 3,300 bits of own code that compute N. By the harness's count the knob bits go
-*up* by 3 (53.2 to 56.5) and the description by 3,300 bits. What went down is not counted by it: the 55
+temperature, 7 bits), and own code that computes N (3,300 bits in its first form, 6,200 with the exact
+solution). By the harness's count the knob bits go *up* by 3 (53.2 to 56.5) and the description by those
+bits. What went down is not counted by it: the 55
 was typed by someone who knew that the measured tilt needs N near 57, and the ±5 was the textbook
 range. The eval is listed under `changed_after_data` in the manifest, because this change was made with
 the measured tilt in view, although it moves the answer away from it.
@@ -172,13 +174,23 @@ half-width.
 
 | | 0.4 (typed) | 0.5 (computed) | measured |
 |---|---|---|---|
-| N at k = 0.05/Mpc | 55 ± 5 | 48.7 ± 7.1 (41.6 to 55.8) | – |
-| n_s | 0.9650 ± 0.0031 | 0.9606 ± 0.0057 (0.9540 to 0.9654) | 0.9649 ± 0.0042 |
-| r at k = 0.002/Mpc | 0.0035 | 0.0039 (0.0031 to 0.0052) | < 0.058 |
-| verdict on `cosmology/planck2018-primordial` | PASS, 0.0σ, closeness 100.0% | PASS, 0.6σ, closeness 99.5% | |
+| | 0.4 (typed) | 0.5, first form (slow-roll count) | 0.5, final (exact solution) | measured |
+|---|---|---|---|---|
+| N at k = 0.05/Mpc | 55 ± 5 | 48.7 ± 7.1 (41.6 to 55.8) | 48.9 ± 7.1 (41.8 to 55.9) | – |
+| n_s | 0.9650 ± 0.0031 | 0.9606 ± 0.0057 (0.9540 to 0.9654) | 0.9595 ± 0.0060 (0.9527 to 0.9646) | 0.9649 ± 0.0042 |
+| r at k = 0.002/Mpc | 0.0035 | 0.0039 (0.0031 to 0.0052) | 0.0041 (0.0032 to 0.0054) | < 0.058 |
+| verdict on `cosmology/planck2018-primordial` | PASS, 0.0σ, closeness 100.0% | PASS, 0.6σ, 99.5% | PASS, 0.8σ, 96.5% | |
+
+The first form kept the slow-roll relation between N and the field value, N = (3/4)[(x − ln x) − …].
+A check against the exact homogeneous solution (derivations/09_efolds_check.py) showed that this
+relation counts 1.4 to 1.5 e-folds too few to the true end of inflation and overstates the density
+there by a factor 1.8; together they put the point of horizon exit 1.3 e-folds too early and the tilt
+0.001 too high, in the direction of the measurement. The module now integrates the exact solution. The
+formulas for the tilt and the tensor ratio at the exit point are still first order in slow roll;
+second-order terms are a few parts in 10⁴ and are not included.
 
 The pass is weaker and the prediction is wider, which is what the postulates support. Instantaneous
-reheating gives 0.9654, almost exactly the measured tilt; the latest reheating gives 0.9540, which is
-2.6 of the measurement's standard deviations low. So the measured tilt says, within this model, that
+reheating gives 0.9646, the measured tilt within a tenth of its error; the latest reheating gives
+0.9527, which is 2.9 of the measurement's standard deviations low. So the measured tilt says, within this model, that
 the medium reheated early. With the Standard Model's fields the breathing mode would reheat late enough
 to cost a few e-folds; the model cannot use that, because it has no particle content.

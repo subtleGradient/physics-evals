@@ -167,8 +167,9 @@ term are **from memory, unchecked**: no file on this machine was opened for them
 
 **Note added after prediction 1 was written (same evening).** The number of e-folds is now computed
 instead of typed (docs/REMOVALS.md, step 4). The prediction for the tensor ratio at 0.002/Mpc becomes
-r = 0.0039, between 0.0031 (instantaneous reheating) and 0.0052 (the latest reheating nucleosynthesis
-allows); the kill condition (above 0.007 or below 0.002) is unchanged.
+r = 0.0041, between 0.0032 (instantaneous reheating) and 0.0054 (the latest reheating nucleosynthesis
+allows), with the exact homogeneous solution for the count of e-folds; the kill condition (above 0.007
+or below 0.002) is unchanged. The tilt that goes with it is 0.9595, between 0.9527 and 0.9646.
 
 ## What the author expects of this ledger
 
@@ -199,6 +200,9 @@ calculations, borrowed. Nothing on this page is a pass that only this model has.
 | PASS on every bound, identical | `dynamics/graviton-mass-bound` (added to the board later the same evening) | PASS, identical to the status quo (zero) |
 | PASS on every bound | `gravity/inverse-square-short-range` (added later the same evening) | PASS. The model's own number is used: the scalar of P7 has strength 1/3, below the strengths the eval asks about, and a range of 6 × 10⁻³⁰ m (4 × 10⁵ Planck lengths, computed from the primordial amplitude; the ledger said "of the order of 10⁵") |
 | Newtonian, if P6 is dropped | `galaxies/wide-binaries` (added later; two analyses of the same catalogue that disagree) | answered 1: agrees with Banik et al. (0.992 ± 0.021), 7σ from Chae (1.43 ± 0.06); FAIL on the eval as a whole, as for the status quo |
+
+Prediction 5 (a₀ constant in redshift) was conditional on P6 surviving. P6 did not survive, and the
+prediction is withdrawn: the model now says nothing about the Tully–Fisher zero point at any redshift.
 
 Three of eighteen expectations were wrong in the verdict (Leggett and Munich were TENSION, not FAIL; the
 double slit was TENSION, not PASS), none in the direction.
