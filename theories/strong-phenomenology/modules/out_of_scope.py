@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
+    'atom.fine_structure_interval':
+        'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'atom.ionization_energy':
         'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else',
     'atom.lande_g':

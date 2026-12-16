@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
+    'atom.fine_structure_interval':
+        'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'atom.ionization_energy':
         'out of scope: this row is the general framework of quantum theory (states, the Born rule, composite systems) with no Hamiltonian of any particular system; atoms, nuclei and particles need the interactions: rows quantum-mechanics, standard-model, strong-phenomenology',
     'atom.lande_g':

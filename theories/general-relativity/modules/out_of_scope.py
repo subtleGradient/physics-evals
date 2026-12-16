@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
+    'atom.fine_structure_interval':
+        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'atom.ionization_energy':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'atom.lande_g':
@@ -89,7 +91,7 @@ REASONS = {
     'ghz.fourth_correlation':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'gravity.body_mean_density':
-        'out of scope: general relativity is a classical theory of gravity and spacetime; it has no theory of the constitution of matter (row thermodynamics)',
+        'out of scope: the constant of gravitation is an input of general relativity, taken from this experiment and its successors, not a prediction',
     'hadron.glueball_mass':
         'out of scope: general relativity is a classical theory of gravity and spacetime; it has no quantum theory of matter',
     'hadron.multiplet_mass':

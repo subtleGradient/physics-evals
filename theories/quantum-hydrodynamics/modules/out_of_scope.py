@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
+    'atom.fine_structure_interval':
+        'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'atom.ionization_energy':
         'out of scope: this row is the theory of a dilute superfluid (Gross-Pitaevskii) and says nothing else',
     'atom.lande_g':

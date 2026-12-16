@@ -26,6 +26,10 @@ identical to the status quo's.
 
 ## Out of scope, by pack
 
+This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
+mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+same table as `observables.d/out_of_scope.yaml`.
+
 | pack | | reason |
 |---|---|---|
 | particle | answered, except two | `higgs-mass`: the Higgs mass is a free parameter (the module declines). `total-cross-section-pp`: not computed from the Standard Model; the status quo's answer is a fitted Regge form, see [strong-phenomenology](../strong-phenomenology/) |
@@ -48,6 +52,53 @@ Particle pack: five of the six answered cells pass strictly, and the Gell-Mann-O
 closeness is nevertheless below one half, because `total-cross-section-pp`, which this row declines,
 has many data points and carries about half of the pack's weight. The status quo earns that half with a
 six-parameter fit.
+
+## Added in session 3
+
+The status quo gained many additive modules; those that are quantum field theory in flat spacetime, or a limit of it, are borrowed here: the sodium atom in the Hartree-Fock approximation, the weak decays and the Z pole, jets and colour factors, the muon's anomaly with its quoted hadronic input, three glueball masses quoted from lattice QCD (a lookup), the kinematics and the cross section of Compton scattering, pair creation, the table-top classics that need the photon or the electron's spin, the classical-electrodynamics answers (the limit of QED), and the Bell tests (a quantum field theory is a quantum theory; the row quantum-theory is the framework alone). The row therefore now covers the electromagnetism, quantum and radiation packs as well. Declined with reasons: alpha decay and Regge trajectories (row strong-phenomenology), the black body, Brownian motion and sound (statistical mechanics as well: row thermodynamics), and everything that needs gravity. The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+
+This changes what the row's count means. Before tonight it had 8 firm passes; most of the cells below are passes, and all are the status quo's code. They show where the status quo's answers come from, not new evidence.
+
+| eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
+|---|---|
+| atomic/sodium-term-values | FAIL, 855854.9 sigma (frozen-core Hartree-Fock, no uncertainty stated; module atomic_alkali, committed 20:07 PST) |
+| atomic/sodium-doublets (not counted) | FAIL, 72492.3 sigma |
+| atomic/franck-hertz-1914 | PASS, 0.1 sigma |
+| atomic/mercury-lande-g | FAIL, 6069.1 sigma |
+| atomic/rydberg-from-e-m-h-1924 | PASS, 0.5 sigma |
+| particle/alpha-s-jets | PASS, 2.1 sigma |
+| particle/colour-factors | PASS, 0.0 sigma |
+| particle/glueball-candidates (not counted) | PASS, 1.0 sigma |
+| particle/lepton-universality | PASS, 1.0 sigma |
+| particle/muon-anomaly | PASS, 2.6 sigma [approximate] |
+| particle/muon-decay-parameters | PASS, 0.8 sigma |
+| particle/muon-pair-asymmetry | PASS, 1.7 sigma |
+| particle/neutrino-oscillations | declined by the status quo itself: masses and mixings are inputs of the three-neutrino extension of the S… |
+| particle/three-jet-energy-sharing (not counted) | FAIL, 11.0 sigma [approximate] |
+| particle/three-jet-rate-energy | PASS, 2.1 sigma [approximate] |
+| particle/z-pole-tau-polarization | PASS, 2.4 sigma [approximate] |
+| electromagnetism/cathode-rays-thomson-1897 | PASS, 1.9 sigma |
+| electromagnetism/compton-shift-1923 | PASS, 0.4 sigma |
+| electromagnetism/fizeau-drag-1886 | PASS, 0.7 sigma |
+| electromagnetism/gyromagnetic-barnett-1915 | PASS, 1.1 sigma |
+| electromagnetism/hertz-wave-speed-air (not counted) | PASS, 0.3 sigma |
+| electromagnetism/inverse-square-cavendish-1773 (not counted) | PASS, 0.0 sigma |
+| electromagnetism/inverse-square-maxwell-1879 | PASS, 0.0 sigma |
+| electromagnetism/photoelectric-millikan-1916 | PASS, 0.1 sigma |
+| electromagnetism/stellar-aberration-1729 | PASS, 1.1 sigma |
+| electromagnetism/stern-gerlach-1922 | PASS, 0.9 sigma |
+| electromagnetism/triboelectric-sign-inorganic (not counted) | FAIL, 10.4 sigma |
+| electromagnetism/units-ratio-light-speed | PASS, 1.1 sigma |
+| quantum/bell-atoms-munich-2016 | PASS, 2.7 sigma [approximate] |
+| quantum/bell-photons-innsbruck-1998 | PASS, 1.2 sigma [approximate] |
+| quantum/bell-photons-nist-2015 | PASS, 0.6 sigma [approximate] |
+| quantum/delayed-choice-single-photon-2006 (not counted) | PASS, 0.5 sigma [approximate] |
+| quantum/ghz-four-photons-2003 | PASS, 1.2 sigma [approximate] |
+| radiation/compton-cross-section-xcom (not counted) | FAIL, 35.3 sigma [approximate] |
+| radiation/compton-edge-hpge | PASS, 0.1 sigma |
+| radiation/pair-escape-peaks-hpge | PASS, 0.1 sigma |
+
+The tables further down are from the run with probes made before these packs existed; the next full run replaces them.
 
 ## Last run
 

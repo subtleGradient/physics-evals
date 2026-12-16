@@ -2,8 +2,6 @@
 from pe_theory import Abstain, observable
 
 REASONS = {
-    'atom.valence_term_value':
-        'out of scope: no calculation of this quantity from the Standard Model exists in this repository',
     'bh.shadow_diameter':
         'out of scope: the Standard Model contains no gravity',
     'binary.orbital_decay':

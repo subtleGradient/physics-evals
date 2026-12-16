@@ -4,6 +4,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: these are fitted models of nuclei and of hadron scattering and say nothing else'
   atom.ionization_energy:
     status: derived
     module: modules/out_of_scope.py

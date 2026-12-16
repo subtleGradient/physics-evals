@@ -4,6 +4,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else'
   atom.ionization_energy:
     status: derived
     module: modules/out_of_scope.py

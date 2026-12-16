@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
+    'atom.fine_structure_interval':
+        'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'atom.ionization_energy':
         'out of scope: this row is the structure of a cold star of degenerate electrons and says nothing else',
     'atom.lande_g':

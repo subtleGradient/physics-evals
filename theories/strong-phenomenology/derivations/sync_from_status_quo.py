@@ -50,6 +50,8 @@ GR_NO_MATTER = ("out of scope: {who} is a classical theory of gravity and spacet
                 "of matter (row thermodynamics)")
 GR_NO_DEGENERACY = ("out of scope: {who} supplies the gravity of the star but not the pressure of its degenerate electrons, "
                     "which is quantum statistics (row stellar-structure)")
+G_INPUT = ("out of scope: the constant of gravitation is an input of {who}, taken from this experiment and its successors, "
+           "not a prediction")
 INPUTS = "out of scope: the matter content and Lambda are inputs to Einstein's equations, not predictions; see lambda-cdm"
 NO_GRAVITY = "out of scope: the Standard Model contains no gravity"
 SM_NOT_COMPUTED = "out of scope: no calculation of this quantity from the Standard Model exists in this repository"
@@ -117,6 +119,7 @@ CUT = {
         "reasons": dict(GR_REASONS, cosmology=INPUTS, galaxies=INPUTS,
                         dynamics="out of scope: the push on the planets is Lambda c^2 r / 3, and Lambda is an input to Einstein's "
                                  "equations, not a prediction; see lambda-cdm"),
+        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="general relativity")},
         "default": NO_QUANTUM.format(who="general relativity"),
     },
     "lambda-cdm": {
@@ -125,6 +128,7 @@ CUT = {
                              # N_eff: a number of the Standard Model's neutrinos that the fitted cosmology carries as a parameter
                              sq("relativistic_species", constants=[])],
         "reasons": LCDM_REASONS,
+        "observable_reasons": {"gravity.body_mean_density": G_INPUT.format(who="Lambda-CDM")},
         "default": NO_QUANTUM.format(who=LCDM),
     },
     "standard-model": {
@@ -132,7 +136,7 @@ CUT = {
               "electrodynamics, hence classical electrodynamics and special relativity as limits, and is a quantum theory",
         "take": [
             sq("atomic", files=["modules/atomic_bethe.py", "modules/atomic_twoelectron.py"]),
-            sq("atomic_collisions"), sq("history_atomic"), sq("zeeman"), sq("xray_lines"),
+            sq("atomic_alkali"), sq("atomic_collisions"), sq("history_atomic"), sq("zeeman"), sq("xray_lines"),
             sq("particle", "particle", "muon", exclude=[TOTAL], parameters=lambda name: not name.startswith("sigma_tot_"),
                files=["modules/muon.py"], preload_as={"modules/muon.py": "theory_module_muon"}),
             sq("muon_pairs"), sq("z_pole"), sq("weak_decays", files=["modules/four_fermion.py"]), sq("neutrino"),
@@ -294,6 +298,12 @@ def manifest_of(lender):
     return theory_module.load_manifest(lender)
 
 
+@functools.lru_cache(maxsize=None)
+def specs():
+    """Every eval on disk: ((eval id, its spec), ...)."""
+    return tuple((eval_id, evalspec.load_spec(eval_id)[1]) for eval_id in evalspec.discover())
+
+
 def fragment(lender, name):
     """A fragment of the lender's manifest; 'theory' is the whole manifest (theory.yaml and every fragment)."""
     if name == "theory":
@@ -361,9 +371,8 @@ def build(name):
 
     # Everything else an eval asks for: declared, and declined with the reason of its observable or of its pack.
     reasons = {}
-    for eval_id in evalspec.discover():
+    for eval_id, spec in specs():
         pack = eval_id.split("/")[0]
-        _, spec = evalspec.load_spec(eval_id)
         observable = spec["observable"]
         if observable in observables or observable in own_observables:
             continue
@@ -416,15 +425,24 @@ status quo answers a question of Newton's it does so as the weak-field limit of 
 """
 
 
+def brief(pack, names, everything):
+    """'pack: a, b' or 'pack: all 9' or 'pack: all 24 but x, y'."""
+    others = [name for name in everything if name not in names]
+    if not others and len(names) > 1:
+        return f"{pack}: all {len(names)}"
+    if others and len(others) <= 3 and len(names) > 2 * len(others):
+        return f"{pack}: all {len(everything)} but {', '.join(others)}"
+    return f"{pack}: {', '.join(names)}"
+
+
 def parts_md():
     status_quo = manifest_of("status-quo")
     evals_of = {}
-    for eval_id in evalspec.discover():
-        _, spec = evalspec.load_spec(eval_id)
+    for eval_id, spec in specs():
         evals_of.setdefault(spec["observable"], []).append((eval_id, spec.get("counts", True)))
-    pack_size = {}
-    for eval_id in evalspec.discover():
-        pack_size[eval_id.split("/")[0]] = pack_size.get(eval_id.split("/")[0], 0) + 1
+    all_of = {}
+    for eval_id, _ in specs():
+        all_of.setdefault(eval_id.split("/")[0], []).append(eval_id.split("/", 1)[1])
     by_module = {}
     for observable, entry in status_quo["observables"].items():
         by_module.setdefault(entry.get("module"), []).append(observable)
@@ -466,6 +484,10 @@ def parts_md():
                   f"Borrows {len(mine)} observables, asked for by {sum(c for _, c in own_evals)} counted and "
                   f"{sum(not c for _, c in own_evals)} uncounted evals (a borrowed module may itself decline: the status quo's "
                   "own reason is then shown)."]
+        own = yaml.safe_load((ROOT / "theories" / part / "theory.yaml").read_text(encoding="utf-8")).get("observables") or {}
+        if own:
+            lines += ["", "Written in the part itself, not borrowed: " + ", ".join(
+                f"`{observable}` ({', '.join(eval_id for eval_id, _ in evals_of.get(observable, []))})" for observable in own) + "."]
         foreign = [(lender, observable) for lender, observable in mine if lender != "status-quo"]
         if foreign:
             lines += ["", "Answers that are **not** the status quo's (the part's own, held by a historical row): "
@@ -478,8 +500,7 @@ def parts_md():
             packs = {}
             for eval_id in sorted(ids):
                 packs.setdefault(eval_id.split("/")[0], []).append(eval_id.split("/", 1)[1])
-            what = "; ".join(f"{pack}: all {len(names)}" if len(names) == pack_size[pack] and len(names) > 1 else f"{pack}: {', '.join(names)}"
-                             for pack, names in packs.items())
+            what = "; ".join(brief(pack, names, all_of[pack]) for pack, names in packs.items())
             lines.append(f"| {what} | {reason.replace('out of scope: ', '')} |")
         lines.append("")
     return "\n".join(lines)
